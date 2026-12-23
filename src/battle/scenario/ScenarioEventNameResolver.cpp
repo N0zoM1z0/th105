@@ -2,6 +2,7 @@
 #include "battle/fighter/CharacterPolicyMaps.hpp"
 
 #include <string.h>
+#include "battle/scenario/ScenarioEventNameResolver.hpp"
 
 namespace th105 {
 

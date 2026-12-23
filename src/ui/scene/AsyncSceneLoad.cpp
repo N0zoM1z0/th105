@@ -1,5 +1,9 @@
 #include "SceneTransitionState.hpp"
 #include "battle/GameMode.hpp"
+#include "battle/scenario/StoryLoadRuntime.hpp"
+#include "ui/IndexedEventWaveResources.hpp"
+#include "ui/scene/AsyncSceneLoad.hpp"
+#include "ui/scene/SceneManagerBootstrap.hpp"
 
 namespace th105 {
 
@@ -30,14 +34,6 @@ struct SceneLoadEventWait {
 extern "C" __declspec(dllimport) long __stdcall CoInitialize(void *);
 extern "C" __declspec(dllimport) void __stdcall CoUninitialize();
 
-void __cdecl load_indexed_event_wave_resources();
-void __cdecl prepare_scene_resources_by_mode();
-void __cdecl apply_story_match_setup(MatchSetup *setup);
-void __cdecl initialize_story_slot_two();
-void __cdecl reset_story_loading_runtime();
-
-unsigned long __stdcall async_scene_load_worker(void *context);
-
 unsigned char __cdecl start_async_engine_scene_load(int scene)
 {
     SceneLoadEventWait event;
@@ -49,7 +45,6 @@ unsigned char __cdecl start_async_engine_scene_load(int scene)
         g_async_scene_thread.start(async_scene_load_worker, 0);
     return started;
 }
-
 
 unsigned long __stdcall async_scene_load_worker(void *)
 {

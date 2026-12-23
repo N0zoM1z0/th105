@@ -3,6 +3,7 @@
 #include "battle/effects/EffectObjectHierarchy.hpp"
 #include "battle/effects/EventEffectState.hpp"
 #include "battle/effects/EventEffectStateData.hpp"
+#include "battle/effects/EffectGlobalForwarders.hpp"
 namespace th105 {
 WeatherEffectObject *__cdecl emit_weather_effect(int id,float x,float y,int facing,int flag)
 {

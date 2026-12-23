@@ -6,10 +6,10 @@
 #include "platform/ApplicationState.hpp"
 #include "engine/D3DBackend.hpp"
 #include "ui/profile/ProfileImeRuntime.cpp"
+#include "engine/D3DBackendReset.hpp"
+#include "platform/ApplicationWindowMessages.hpp"
 
 namespace th105 {
-
-void toggle_application_window_mode();
 
 static bool __stdcall change_application_window_mode(
     ApplicationState *owner, bool expected_current_fullscreen)

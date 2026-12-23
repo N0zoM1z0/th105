@@ -1,9 +1,9 @@
 #include "AudioSchedulerRuntime.hpp"
+#include "audio/AudioSchedulerThread.hpp"
 
 namespace th105 {
 
 extern "C" __declspec(dllimport) unsigned __stdcall timeBeginPeriod(unsigned);
-unsigned long __stdcall AudioScheduler_thread_main(void *);
 
 AudioSchedulerState::AudioSchedulerState()
 {

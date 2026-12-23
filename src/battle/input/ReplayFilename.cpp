@@ -5,10 +5,9 @@
 #include "assets/FileReader.hpp"
 #include <string>
 #include <ctime>
+#include "battle/scenario/ScenarioEventNameResolver.hpp"
 
 namespace th105 {
-
-const char *__cdecl character_key_to_name(int);
 
 // The replay's path: configex.ini's [replay] patterns, or the date, time
 // and characters; a number is appended until the name is unused.

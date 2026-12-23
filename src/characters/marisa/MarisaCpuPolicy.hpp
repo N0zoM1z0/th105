@@ -1,9 +1,6 @@
 #ifndef TH105_MARISA_CPU_POLICY_HPP
 #define TH105_MARISA_CPU_POLICY_HPP
-namespace th105 {
-
-unsigned __cdecl mt19937_next_u32();
-int __cdecl selector_random_roll(int limit);
-float __cdecl atan2_degrees(float y, float x);
-}
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/AngleAtan2.hpp"
+#include "engine/Mt19937.hpp"
 #endif

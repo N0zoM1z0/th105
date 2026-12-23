@@ -1,6 +1,7 @@
 #pragma once
 
 #include "NetworkWinsockOwner.hpp"
+#include "network/transport/NetworkWinsockConnectionWorker.hpp"
 
 namespace th105 {
 
@@ -17,7 +18,5 @@ typedef char NetworkConnectionHandoffLayout[
     offsetof(NetworkConnectionHandoff, size) == 4 &&
     offsetof(NetworkConnectionHandoff, data) == 8 &&
     offsetof(NetworkConnectionHandoff, copied) == 12 ? 1 : -1];
-
-extern "C" unsigned long __stdcall network_winsock_connection_thread(void *parameter);
 
 } // namespace th105

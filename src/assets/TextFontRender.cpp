@@ -5,6 +5,8 @@
 #include <new>
 #include <deque>
 #include <string.h>
+#include "assets/TextFontRender.hpp"
+#include "platform/ApplicationStartupData.hpp"
 
 #ifdef TH105_TEXT_FONT_LINKED
 #ifndef TH105_SEPARATE_FONT_MARKUP
@@ -32,12 +34,9 @@ enum ShiftJisByte {
     ShiftJisLeadEnd = 0xff
 };
 
-
-extern HWND__ *g_main_window;
 extern "C" __declspec(dllimport) void *__stdcall SelectObject(HDC__ *, void *);
 extern "C" __declspec(dllimport) int __stdcall DeleteObject(void *);
 extern "C" __declspec(dllimport) int __stdcall ReleaseDC(HWND__ *, HDC__ *);
-
 
 // ANSI Win32 TEXTMETRICA layout, 56 bytes in the pinned x86 SDK.
 struct TextMetricsA {
@@ -247,7 +246,6 @@ static void __stdcall draw_font_glyph(TextFontOwner *font,
 #pragma auto_inline(off)
 #endif
 #ifdef TH105_FONT_MARKUP_PROVIDER
-void __stdcall set_markup_color(TextFontOwner *, unsigned char, unsigned char, unsigned char);
 #else
 void __stdcall set_markup_color(TextFontOwner *font,
     unsigned char red, unsigned char green, unsigned char blue)

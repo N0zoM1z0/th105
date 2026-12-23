@@ -3,10 +3,10 @@
 #include "battle/BattleManagerStory.hpp"
 #include "battle/BattlePhaseBlock.hpp"
 #include "battle/info/InfoManager.hpp"
+#include "battle/scenario/StoryLoadRuntime.hpp"
+#include "ui/scene/SceneManagerBootstrap.hpp"
 
 namespace th105 {
-
-void __cdecl initialize_story_managers();
 
 void __cdecl initialize_normal_scene_managers()
 {

@@ -1,4 +1,5 @@
 #include "PlayerSlotRecord.hpp"
+#include "ui/profile/DefaultPlayerProfiles.hpp"
 
 namespace th105 {
 

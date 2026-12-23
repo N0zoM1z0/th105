@@ -6,6 +6,7 @@
 #include "ui/replay/FileList.hpp"
 #include "ui/design/DesignBaseLifetime.hpp"
 #include "ui/select/UiMenuStackControl.hpp"
+#include "ui/profile/ProfileUiMenuPresentation.hpp"
 
 namespace th105 {
 
@@ -77,7 +78,6 @@ void Menu::render_profile_player_slot(
             anchor->position_x + 88.0 + x,
             anchor->position_y + 10.0 + y);
 }
-
 
 void Menu::render_profile_tiles()
 {

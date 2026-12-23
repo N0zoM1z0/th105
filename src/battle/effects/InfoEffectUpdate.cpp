@@ -3,12 +3,9 @@
 #include "battle/GameMode.hpp"
 #include "battle/WeatherIds.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
+#include "battle/BattleState.hpp"
+#include "engine/AngleLookup.hpp"
 namespace th105 {
-extern int g_announced_weather;
-extern int g_weather_forecast;
-extern int g_weather;
-float __cdecl lookup_orientation_cosine_quantized_abs(float);
-float __cdecl lookup_orientation_sine_quantized_abs(float);
 static inline void fade_late_info_effect(
     const short &frame, unsigned char &alpha, int &state)
 {

@@ -4,6 +4,7 @@
 #include "battle/BattleObjectManagerRuntime.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
 #include "battle/info/InfoManager.hpp"
+#include "battle/scenario/StoryLoadRuntime.hpp"
 
 namespace th105 {
 

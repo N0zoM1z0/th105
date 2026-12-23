@@ -6,6 +6,7 @@
 #include "ui/design/DesignBaseLifetime.hpp"
 #include "engine/Sprite.hpp"
 #include <stddef.h>
+#include "ui/menu/ConfigClose.hpp"
 
 namespace th105 {
 
@@ -64,7 +65,5 @@ typedef char MenuConfigLayout[
     offsetof(CMenuConfig, setting_cursor) == 0x264 &&
     offsetof(CMenuConfig, value_cursor) == 0x278 &&
     sizeof(CMenuConfig) == 0x28c ? 1 : -1];
-
-void close_config_menu();
 
 } // namespace th105

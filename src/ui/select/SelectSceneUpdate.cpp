@@ -8,14 +8,12 @@
 #include "input/MenuInputRuntime.hpp"
 #include "battle/GameMode.hpp"
 #include "input/DirectInputScanCodes.hpp"
+#include "input/InputSelection.hpp"
+#include "input/InputSelectionInitialization.hpp"
+#include "ui/menu/MenuSceneData.hpp"
 
 namespace th105 {
 
-
-CInputManager *get_selected_input(unsigned slot);
-signed char get_selected_input_source(unsigned slot);
-void __cdecl rebind_selected_input(int slot,signed char distinct);
-extern "C" int g_scene_mode;
 int CSelect::update()
 {
     if(has_menu_above_suspended())return g_scene_mode==SceneTitle?SceneTitle:SceneSelect;

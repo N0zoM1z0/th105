@@ -2,12 +2,12 @@
 
 #include <deque>
 #include <string>
+#include "ui/connect/MenuConnectText.hpp"
 
 namespace th105 {
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);
-extern "C" const char connect_endpoint_port_format[];
 
 // Moves "host:port" to the front of the connection history, which keeps
 // the last five.

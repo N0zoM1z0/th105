@@ -2,11 +2,10 @@
 #include "battle/CardRewards.hpp"
 #include "ui/profile/ProfileUiInfrastructure.hpp"
 #include "ui/scene/Title.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "ui/profile/ProfileUiLifecycle.hpp"
 
 namespace th105 {
-
-int __cdecl selector_random_roll(int limit);
-void draw_profile_overlay(unsigned char alpha);
 
 void ScenarioResultResource::hide_and_reset()
 {

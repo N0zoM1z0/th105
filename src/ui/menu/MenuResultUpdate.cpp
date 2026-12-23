@@ -11,18 +11,12 @@
 
 #include "input/InputManager.hpp"
 #include "input/DirectInputScanCodes.hpp"
-
-extern "C" th105::CInputManager *g_active_menu_input;
-extern "C" int g_next_scene_mode;
+#include "ui/menu/MatchModePreparation.hpp"
+#include "ui/menu/MenuSceneData.hpp"
+#include "ui/menu/ScenarioMatchPreparation.hpp"
+#include "ui/scene/UiSceneStateFacades.hpp"
 
 namespace th105 {
-void __cdecl prepare_scenario_match(int player);
-void __cdecl prepare_title_match_mode(int mode, int option);
-
-void __cdecl install_menu_object(void *object);
-
-extern MatchSetup *get_match_setup();
-
 
 bool CMenuResult::update_active()
 {

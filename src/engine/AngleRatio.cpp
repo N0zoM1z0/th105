@@ -1,14 +1,14 @@
 #include "AngleRatio.hpp"
 
 #include <stdlib.h>
+#include "engine/AngleLookup.hpp"
+#include "engine/AngleRatio.hpp"
 
 // Preserve strict single-precision rounding without exception-sensitive
 // scheduling. See docs/ANGLE_RATIO_EVIDENCE_2026_09_12.md.
 #pragma float_control(except, off, push)
 
 namespace th105 {
-
-extern float g_orientation_cosine_table[3600];
 
 float __cdecl lookup_orientation_ratio_quantized_abs(int angle)
 {

@@ -8,11 +8,11 @@
 
 #include <cstring>
 #include <vector>
+#include "input/MenuInputRuntime.hpp"
 
 template __declspec(noinline) void std::vector<long>::push_back(const long &);
 
 extern "C" const char menu_result_design_path[] = "data/menu/result/result.dat";
-extern "C" th105::CInputManager *g_active_menu_input;
 
 namespace th105 {
 

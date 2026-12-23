@@ -3,22 +3,9 @@
 #include "platform/ApplicationState.hpp"
 #include "ui/scene/Fade.hpp"
 #include "engine/SceneManager.hpp"
-
-namespace th105 {
-extern const char startup_mutex_name[];
-extern const char startup_icon_name[];
-extern const char startup_window_class[];
-extern const char startup_window_title[];
-extern const char startup_title_format[];
-extern const char startup_package_b[];
-extern const char startup_package_a[];
-extern const char startup_package_c[];
-extern const char startup_error_message[];
-extern const char startup_error_title[];
-
-extern "C" LRESULT __stdcall application_window_proc(HWND, UINT, WPARAM, LPARAM);
-bool __cdecl load_package_archive(const char *path);
-} // namespace th105
+#include "assets/PackageArchiveLoader.hpp"
+#include "platform/ApplicationStartupData.hpp"
+#include "platform/ApplicationWindowMessages.hpp"
 
 extern "C" int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous,
     char *command_line, int show)

@@ -1,6 +1,6 @@
 #include <stdlib.h>
 #include <math.h>
-
+#include "engine/AngleLookup.hpp"
 
 #pragma float_control(except, off, push)
 

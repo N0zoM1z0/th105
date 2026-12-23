@@ -2,13 +2,12 @@
 #include "characters/Character.hpp"
 #include "characters/CharacterObjectManager.hpp"
 #include <vector>
+#include "battle/fighter/FighterCommonUpdate.hpp"
+#include "battle/fighter/FighterContinuity.hpp"
+#include "battle/fighter/FighterPosition.hpp"
+#include "battle/fighter/FighterPhases.hpp"
 
 namespace th105 {
-
-void __fastcall integrate_and_clamp_fighter_position(Character *fighter);
-void __fastcall run_common_character_update(Character *fighter);
-void __fastcall process_fighter_transient_status(Character *fighter);
-void __fastcall decrement_fighter_timers_and_cleanup(Character *fighter);
 
 void __fastcall run_active_character_and_owned_object_callbacks(
     FighterPhaseContext *context)

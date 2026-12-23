@@ -8,6 +8,7 @@
 #include "audio/WaveService.hpp"
 
 #include <deque>
+#include "battle/scenario/ScenarioEventNameResolver.hpp"
 
 template __declspec(noinline) void std::deque<unsigned>::push_back(const unsigned &);
 
@@ -17,8 +18,6 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *destination,
     const char *format,
     ...);
-const char *__cdecl character_key_to_name(int character_key);
-
 
 void Character::load_indexed_character_wave_resources()
 {

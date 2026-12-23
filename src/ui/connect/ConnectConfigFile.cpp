@@ -1,5 +1,6 @@
 #include <string.h>
 #include "ConnectConfigFile.hpp"
+#include "ui/connect/ConnectConfigFile.hpp"
 
 namespace th105 {
 

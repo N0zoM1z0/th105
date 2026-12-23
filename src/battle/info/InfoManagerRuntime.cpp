@@ -2,12 +2,10 @@
 #include "battle/WeatherIds.hpp"
 #include "engine/CRenderer.hpp"
 #include "ui/design/DesignObjects.hpp"
+#include "battle/BattleState.hpp"
+#include "engine/AngleLookup.hpp"
 
 namespace th105 {
-
-float __cdecl lookup_orientation_cosine(int angle);
-extern short g_weather_timer;
-extern int g_weather;
 
 void CInfoManager::update_info()
 {

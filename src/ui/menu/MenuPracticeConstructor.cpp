@@ -3,6 +3,7 @@
 #include "ui/menu/MenuPractice.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "input/InputManager.hpp"
+#include "input/MenuInputRuntime.hpp"
 #ifndef TH105_MENU_CURSOR_BINDINGS_ELSEWHERE
 #include "ui/menu/MenuCursorBindings.cpp"
 #endif
@@ -10,7 +11,6 @@
 #include "ui/design/DesignObjectLookup.cpp"
 #endif
 namespace th105 {
-extern "C" CInputManager *g_active_menu_input;
 CMenuPractice::CMenuPractice(CBattleManagerBase *owner) : texture(0)
 {
     battle = owner;

@@ -1,5 +1,6 @@
 #include "ui/select/UiMenuStackControl.hpp"
 #include "ui/menu/Menu.hpp"
+#include "ui/profile/ProfileUiPop.hpp"
 
 namespace th105 {
 

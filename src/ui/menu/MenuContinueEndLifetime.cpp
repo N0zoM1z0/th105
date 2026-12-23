@@ -4,9 +4,7 @@
 #include "ui/profile/ProfileUiInfrastructure.hpp"
 #include "config/GameConfig.hpp"
 #include "input/InputSelection.hpp"
-
-extern "C" const char menu_continue_design_path[];
-extern "C" const char menu_end_design_path[];
+#include "ui/menu/MenuSceneData.hpp"
 
 namespace th105 {
 

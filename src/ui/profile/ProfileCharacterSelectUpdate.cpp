@@ -10,14 +10,11 @@
 
 #include <stddef.h>
 #include "input/DirectInputScanCodes.hpp"
-
-extern "C" th105::CInputManager *g_active_menu_input;
+#include "ui/scene/UiSceneStateFacades.hpp"
 
 namespace th105 {
 
 struct PlayerSlotRecord;
-
-void __cdecl install_menu_object(void *object);
 
 bool CProfileCharacterSelect::update()
 {

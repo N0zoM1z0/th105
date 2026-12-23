@@ -1,4 +1,5 @@
 #include "engine/SceneIds.hpp"
+#include "ui/menu/MenuSceneData.hpp"
 
 extern "C" {
 

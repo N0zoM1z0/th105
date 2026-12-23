@@ -6,11 +6,11 @@
 #include "battle/WeatherIds.hpp"
 #include "engine/BattleMath.hpp"
 #include "characters/aya/AyaActions.hpp"
+#include "battle/BattleState.hpp"
 
 using namespace th105;
 
 namespace th105 {
-extern int g_battle_difficulty;
 
 #define RANDOM_FLOAT(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
 #define JITTER_ANGLE(packet, opposite)                                                               \
@@ -4176,6 +4176,3 @@ default:update_common_action_state();return;
     advance_frame_and_dispatch();
 }
 
-namespace th105 {
-
-}

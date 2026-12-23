@@ -3,17 +3,15 @@
 #include "config/ScoreData.hpp"
 #include <cstring>
 #include <string>
+#include "assets/CaseInsensitivePathHash.hpp"
+#include "audio/BgmTransition.hpp"
+#include "audio/BgmPlayback.hpp"
 
 extern template std::string &std::string::assign(const char *, size_t);
 
 namespace th105 {
 
 std::string g_bgm_source_path;
-extern int g_bgm_handle;
-
-unsigned __cdecl case_insensitive_crc32(
-    const unsigned char *bytes,
-    int length);
 
 unsigned int __cdecl current_bgm_path_key()
 {

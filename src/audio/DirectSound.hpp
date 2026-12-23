@@ -1,6 +1,8 @@
 #pragma once
 
 #include <stddef.h>
+#include "audio/BgmServiceRuntime.hpp"
+#include "audio/DirectSoundDevice.hpp"
 
 namespace th105 {
 
@@ -91,10 +93,5 @@ struct DirectSoundGlobals {
 
 extern DirectSoundGlobals g_direct_sound_globals;
 
-void shutdown_direct_sound();
-HResult __stdcall create_secondary_buffer8(
-    const DirectSoundBufferDescription *description,
-    DirectSoundBuffer8 **buffer);
-int __stdcall linear_gain_to_ds_volume(float gain);
-
+HResult __stdcall create_secondary_buffer8( const DirectSoundBufferDescription *description, DirectSoundBuffer8 **buffer);
 } // namespace th105

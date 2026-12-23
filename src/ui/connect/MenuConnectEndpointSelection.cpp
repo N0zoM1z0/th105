@@ -7,8 +7,8 @@
 #include <deque>
 #include <string>
 #include "input/DirectInputScanCodes.hpp"
+#include "ui/connect/MenuConnectText.hpp"
 namespace th105 {
-extern "C" const char connect_endpoint_edit_prompt[];
 void CMenuConnect::begin_address_edit()
 {
     show_profile_result(connect_endpoint_edit_prompt);

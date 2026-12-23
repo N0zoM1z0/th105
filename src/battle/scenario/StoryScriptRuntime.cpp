@@ -4,16 +4,14 @@
 #include <string>
 #include <stddef.h>
 #include <string.h>
+#include "battle/scenario/ScenarioEventNameResolver.hpp"
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
 
 namespace th105 {
-const char * __cdecl character_key_to_name(int character_key);
 extern "C" const char scenario_page_path_format[] = "data/scenario/%s/%03d.txt";
 extern "C" const char scenario_csv_prefix[] = "data/csv/";
 extern "C" const char scenario_story_suffix[] = "/story.csv";
-
-
 
 void BattlePhaseBlock::load_next_story_page()
 {

@@ -1,5 +1,6 @@
 #include "input/DirectInputInterfaces.hpp"
 #include "input/InputManager.hpp"
+#include "input/DirectInputMouseBootstrap.hpp"
 
 namespace th105 {
 

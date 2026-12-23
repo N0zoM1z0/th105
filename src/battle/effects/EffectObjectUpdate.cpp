@@ -3,15 +3,14 @@
 #include "characters/Character.hpp"
 #include "battle/WeatherIds.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/AngleLookup.hpp"
+#include "engine/Mt19937.hpp"
 
 using namespace th105;
 
 namespace th105 {
-unsigned __cdecl mt19937_next_u32();
-int __cdecl selector_random_roll(int limit);
-float __cdecl lookup_orientation_sine(int angle);
-extern int g_weather;
-extern short g_weather_timer;
 
 #define RANDOM_BELOW(n) static_cast<unsigned>(selector_random_roll(n))
 #define RANDOM_FLOAT(n) static_cast<float>(RANDOM_BELOW(n))

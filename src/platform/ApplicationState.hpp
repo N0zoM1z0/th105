@@ -4,6 +4,7 @@
 #include "platform/BattleThreadHandle.hpp"
 #include "engine/CCriticalSection.hpp"
 #include <list>
+#include "platform/ApplicationLifecycle.hpp"
 
 class CSceneManager;
 class CFade;
@@ -38,8 +39,6 @@ struct ApplicationState {
     CCriticalSection scene_lock;
     int requested_scene_id, active_scene_id;
 };
-
-extern ApplicationState g_application_state;
 
 typedef char ApplicationStateSize[sizeof(ApplicationState) == 0xb8 ? 1 : -1];
 typedef char ApplicationStateOptions[offsetof(ApplicationState, options) == 8 ? 1 : -1];

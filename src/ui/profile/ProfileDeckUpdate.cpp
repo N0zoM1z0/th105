@@ -8,8 +8,6 @@
 #include <map>
 #include "input/DirectInputScanCodes.hpp"
 
-extern "C" th105::CInputManager *g_active_menu_input;
-
 namespace th105 {
 
 bool CProfileDeckEdit::update()

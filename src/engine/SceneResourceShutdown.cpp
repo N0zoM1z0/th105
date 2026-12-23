@@ -14,10 +14,11 @@
 #include "audio/WaveService.hpp"
 #include "network/NetworkSessionShutdown.hpp"
 #include "D3DBackend.hpp"
+#include "platform/ApplicationStartupData.hpp"
+#include "ui/scene/SharedSceneTeardown.hpp"
+#include "engine/SceneResourceShutdown.hpp"
 
 namespace th105 {
-void __cdecl destroy_shared_battle_runtime();
-extern HWND g_main_window;
 void __cdecl shutdown_scene_resources()
 {
     g_async_scene_thread.set_priority(0);

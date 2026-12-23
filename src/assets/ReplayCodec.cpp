@@ -1,5 +1,6 @@
 #include <zlib.h>
 #include <stddef.h>
+#include "assets/ReplayCodec.hpp"
 
 // Shared game-memory codec for score files and network replay packets.
 // Provider headers/sources are independently pinned by png-source-lock.json.

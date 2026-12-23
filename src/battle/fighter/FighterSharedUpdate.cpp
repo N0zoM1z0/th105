@@ -5,12 +5,10 @@
 #include <math.h>
 #include <stddef.h>
 #include "characters/CharacterEx.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
 
 namespace th105 {
-
-int __cdecl selector_random_roll(int limit);
-extern int g_weather;
-extern short g_weather_timer;
 
 void CharacterEx::update_shared_state()
 {

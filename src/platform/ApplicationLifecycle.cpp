@@ -2,6 +2,7 @@
 #include "platform/ApplicationInitialization.cpp"
 #include "platform/ApplicationStartupOptions.cpp"
 #include "platform/BattleThreadHandleRuntime.cpp"
+#include "platform/ApplicationLifecycle.hpp"
 #ifndef TH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE
 #include "engine/CCriticalSection.cpp"
 #endif

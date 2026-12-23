@@ -1,12 +1,11 @@
 #include "audio/WaveService.hpp"
+#include "audio/BgmRuntimeData.hpp"
 
 #ifndef TH105_WAVE_MERGED
 #include "audio/BgmStreamRuntime.cpp"
 #endif
 
 namespace th105 {
-
-extern const float bgm_minimum_gain;
 
 #pragma float_control(precise, on, push)
 #pragma fenv_access(on)

@@ -6,17 +6,14 @@
 #include "battle/WeatherIds.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/youmu/YoumuActions.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/AngleLookup.hpp"
+#include "engine/Mt19937.hpp"
 
 using namespace th105;
 
 namespace th105 {
-
-int __cdecl selector_random_roll(int limit);
-unsigned int __cdecl mt19937_next_u32(void);
-float __cdecl lookup_orientation_sine_quantized_abs(float phase);
-float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
-
-
 
 // Target-pinned Character prefix and sequence slots +8/+0C/+14/+1C.
 // The opponent uses the same accessed layout; offsets below are checked by VC8.
@@ -49,12 +46,6 @@ __forceinline bool Youmu::sequence_entry(short sequence)
         return sequence_time == 0 && frame_timer == 0
         && frame_index == 0 && sequence_index == sequence;
     }
-
-namespace th105 {
-
-extern int g_battle_difficulty;
-
-} // namespace th105
 
 void Youmu::update_action()
 {

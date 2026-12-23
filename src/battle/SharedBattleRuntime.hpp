@@ -3,6 +3,8 @@
 #include "battle/effects/EffectManager.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include <stddef.h>
+#include "ui/scene/SharedSceneBootstrap.hpp"
+#include "ui/scene/SharedSceneTeardown.hpp"
 
 namespace th105 {
 
@@ -84,8 +86,5 @@ typedef char PracticeSettingsOptions[
 
 extern PracticeSettings *g_practice_settings;
 extern CEffectManager<EffectObject> *g_battle_effect_pool;
-
-void initialize_shared_battle_runtime();
-void destroy_shared_battle_runtime();
 
 } // namespace th105

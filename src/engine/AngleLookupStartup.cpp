@@ -1,10 +1,10 @@
 #include <math.h>
+#include "engine/AngleLookup.hpp"
+#include "engine/Mt19937.hpp"
 
 #pragma function(cos)
 
 namespace th105 {
-extern float g_orientation_cosine_table[3600];
-void __cdecl mt19937_seed_u32(unsigned seed);
 
 namespace {
 

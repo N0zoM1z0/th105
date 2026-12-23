@@ -3,10 +3,9 @@
 #include "characters/Character.hpp"
 #include "characters/CharacterObjectManager.hpp"
 #include "engine/CRenderer.hpp"
+#include "battle/BattleState.hpp"
 
 namespace th105 {
-
-extern signed char g_foreground_fighter_slot;
 
 void FighterPhaseContext::render_fighters_with_priority()
 {

@@ -1,4 +1,5 @@
 #include "AudioSchedulerRuntime.hpp"
+#include "audio/AudioSchedulerThread.hpp"
 // Preserve the native repeated drift evaluation and single-precision rounding
 // even when this callback is included in a whole-owner LTCG translation unit.
 #pragma float_control(precise, on, push)

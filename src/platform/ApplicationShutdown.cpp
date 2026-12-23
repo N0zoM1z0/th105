@@ -5,15 +5,15 @@
 #include "engine/SceneManager.hpp"
 #include "ui/scene/Fade.hpp"
 #include "ui/profile/ProfileMenuControllerRuntime.hpp"
+#include "audio/DirectSoundDevice.hpp"
+#include "input/DirectInputShutdown.hpp"
+#include "platform/ApplicationStartupData.hpp"
 
 struct HWND__;
 namespace th105 {
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void *handle);
 extern "C" __declspec(dllimport) void __stdcall CoUninitialize();
 extern "C" int __stdcall ImmReleaseContext(HWND__ *window, void *context);
-extern HWND__ *g_main_window;
-void __cdecl shutdown_direct_sound();
-void __cdecl shutdown_direct_input();
 
 void ApplicationState::shutdown()
 {

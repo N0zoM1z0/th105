@@ -1,10 +1,10 @@
 #include "ui/profile/ProfileSubmenus.hpp"
+#include "battle/scenario/ScenarioEventNameResolver.hpp"
+#include "ui/menu/MenuSceneData.hpp"
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
-extern "C" const char profile_stand_path_format[];
 
 namespace th105 {
-const char *__cdecl character_key_to_name(int character_key);
 
 void CProfileCharacterSelect::refresh_character_preview()
 {

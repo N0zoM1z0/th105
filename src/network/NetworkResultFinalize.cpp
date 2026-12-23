@@ -3,8 +3,7 @@
 #include "engine/Sprite.hpp"
 #include "ui/scene/Title.hpp"
 #include <string>
-
-extern "C" const char profile_ui_effect_label[];
+#include "ui/profile/PlayerSlotStorage.hpp"
 
 namespace th105 {
 

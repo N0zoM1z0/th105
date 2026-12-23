@@ -1,12 +1,10 @@
 #include "characters/FighterCommandBits.hpp"
 #include "Collision.hpp"
 #include "battle/SharedBattleRuntime.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
 
 namespace th105 {
-
-extern int g_battle_difficulty;
-
-int __cdecl selector_random_roll(int limit);
 
 int Character::select_guard_outcome(unsigned incoming_attack_flags)
 {

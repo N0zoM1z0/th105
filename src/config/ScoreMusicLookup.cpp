@@ -2,13 +2,12 @@
 #include "battle/GameMode.hpp"
 #include "input/InputSelection.hpp"
 #include <cstring>
+#include "assets/CaseInsensitivePathHash.hpp"
 #ifndef TH105_ARCHIVE_READER_ELSEWHERE
 #include "assets/CaseInsensitivePathHash.cpp"
 #endif
 
 namespace th105 {
-
-unsigned __cdecl case_insensitive_crc32(const unsigned char *, int);
 
 // Current score/profile runtime prefix used by the music-selection menus.  The
 // checked std::set at +0x44 is independently fixed by the current 105-byte

@@ -4,13 +4,12 @@
 #include "engine/AngleAtan2.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/aya/AyaActions.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/Mt19937.hpp"
 
 using namespace th105;
 
 namespace th105 {
-
-int __cdecl selector_random_roll(int limit);
-unsigned int __cdecl mt19937_next_u32();
 
 __forceinline static float unsigned_random_as_float(int limit)
 {

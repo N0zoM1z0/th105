@@ -1,8 +1,9 @@
 #include "input/MenuInputRuntime.hpp"
 #include "ui/scene/SceneTransitionState.hpp"
+#include "ui/profile/UiMenuStackUpdate.hpp"
+#include "engine/SceneFrameUpdate.hpp"
 
 namespace th105 {
-void __cdecl update_ui_menu_stack();
 
 void __cdecl update_scene_runtime()
 {

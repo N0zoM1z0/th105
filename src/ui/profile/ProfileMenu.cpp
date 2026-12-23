@@ -3,14 +3,13 @@
 #include "ProfileUiFont.hpp"
 
 #include "input/InputManager.hpp"
+#include "input/MenuInputRuntime.hpp"
+#include "ui/profile/DefaultPlayerProfiles.hpp"
+#include "ui/profile/ProfileUiMenuPresentation.hpp"
 
 extern "C" const char profile_menu_design_path[] = "data/profile/profile.dat";
 
-extern "C" th105::CInputManager *g_active_menu_input;
-extern "C" void __stdcall render_menu_list(bool alternate);
-
 namespace th105 {
-void __cdecl initialize_default_player_profiles();
 
 CProfileMenu::CProfileMenu()
 {

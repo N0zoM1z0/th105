@@ -1,12 +1,11 @@
 #include "input/ReplayStorage.hpp"
 #include "input/BattleControlWord.hpp"
 #include "input/DirectInputScanCodes.hpp"
+#include "input/GlobalInputStateFacade.hpp"
 
 template __declspec(noinline) unsigned short &std::deque<unsigned short>::front();
 
 namespace th105 {
-
-void __cdecl set_menu_input_state(unsigned char index, bool state);
 
 unsigned short ReplayStorageSlot::pop_control_word(unsigned short *output)
 {

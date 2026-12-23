@@ -12,6 +12,8 @@
 #include "audio/DirectSoundWaveLoad.cpp"
 #include "audio/WaveService.hpp"
 #include <cstring>
+#include "audio/BgmRuntimeData.hpp"
+#include "audio/WaveResourceDispatch.hpp"
 
 #ifndef TH105_RESOURCE_TOKEN_MANAGER_EXTERNAL
 // Acquisition keeps the checked slot accessor and list erase out of line.
@@ -23,8 +25,6 @@ extern template std::list<unsigned>::iterator
 #endif
 
 namespace th105 {
-
-extern const float bgm_minimum_gain;
 
 extern "C" bool __fastcall dispatch_wave_resource(WaveData *output, const char *path)
 {

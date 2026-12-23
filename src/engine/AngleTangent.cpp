@@ -1,13 +1,12 @@
 #include "AngleTangent.hpp"
+#include "engine/AngleLookup.hpp"
+#include "engine/AngleTangent.hpp"
 
 // Strict rounding with exception-sensitive scheduling disabled, as in the
 // separately accepted integer-angle ratio.
 #pragma float_control(except, off, push)
 
 namespace th105 {
-
-float __cdecl lookup_orientation_sine_quantized_abs(float);
-float __cdecl lookup_orientation_cosine_quantized_abs(float);
 
 float __cdecl lookup_orientation_tangent(float phase)
 {

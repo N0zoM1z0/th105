@@ -2,14 +2,12 @@
 #include "characters/Character.hpp"
 
 #include <string.h>
+#include "battle/fighter/FighterPhaseContextLifetime.hpp"
 
 template void std::list<th105::Character *>::push_back(th105::Character *const &);
 template void std::list<th105::FighterPhaseInitRequest>::push_back(const th105::FighterPhaseInitRequest &);
 
 namespace th105 {
-
-unsigned long __stdcall pending_worker_entry(void *context);
-unsigned long __stdcall released_worker_entry(void *context);
 
 FighterPhaseContext::FighterPhaseContext()
 {
@@ -50,7 +48,6 @@ FighterPhaseContext::~FighterPhaseContext()
         }
     }
 }
-
 
 void FighterPhaseContext::pending_worker_loop()
 {

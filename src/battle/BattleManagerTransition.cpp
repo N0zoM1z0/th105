@@ -4,11 +4,10 @@
 #include "ui/menu/MenuContinueEnd.hpp"
 
 #include <new>
+#include "battle/fighter/FighterRoundTransition.hpp"
+#include "ui/scene/UiSceneStateFacades.hpp"
 
 namespace th105 {
-
-void __cdecl install_menu_object(void *object);
-void __fastcall reset_fighter_round_counters(Character *fighter);
 
 void CBattleManager::enter_battle_phase(int phase)
 {

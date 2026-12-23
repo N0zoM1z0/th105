@@ -2,6 +2,7 @@
 #include "assets/CsvFileLoading.cpp"
 #include "audio/WaveDataRuntime.cpp"
 #include <cstring>
+#include "audio/WaveResourceDispatch.hpp"
 namespace th105 {
 extern "C" bool __fastcall dispatch_wave_resource(WaveData *output, const char *path)
 {

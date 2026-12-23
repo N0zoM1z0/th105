@@ -13,6 +13,11 @@
 
 #include <deque>
 #include <map>
+#include "battle/StageGeometry.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "battle/fighter/FighterCommonUpdateHelpers.hpp"
+#include "battle/fighter/FighterGates.hpp"
+#include "battle/fighter/FighterInitialization.hpp"
 
 class ICharacterObjectManager;
 class CharacterObject;
@@ -234,13 +239,9 @@ public:
 };
 
 // 0x00464200: fill the 90-entry input history with the current packed input.
-void __fastcall reset_input_history(Character *fighter);
 // The stage surface under a fighter: its height at the fighter's x, and
 // whether the fighter is at or below it.
-float __fastcall stage_surface_height_at_x(::AnimationObject *object);
 // A battle random number in [0, limit).
-int __cdecl selector_random_roll(int limit);
-int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
 enum FighterReactionActionRange {
     FighterHitReactionFirst = 50,
     // The resolver adds the attacker's prepared PAT offset (0-3) to these
@@ -280,12 +281,7 @@ enum FighterAttackActionRange {
     FighterSpellActionLast = 689,
 };
 
-bool __fastcall is_in_basic_movement_range(Character *fighter);
-bool __fastcall is_in_hit_reaction(Character *fighter);
-int __fastcall is_in_guard_or_recovery_range(Character *fighter);
 // Absolute Y above zero and no remaining untech time, in a hit reaction.
-int __fastcall has_expired_air_hitstun(Character *fighter);
-void __fastcall update_air_recovery(Character *fighter);
 
 typedef char CharacterPhaseSize[sizeof(FighterPhaseRenderState) == 0x14 ? 1 : -1];
 typedef char CharacterSpellSize[sizeof(SpellDeck) == 0x68 ? 1 : -1];

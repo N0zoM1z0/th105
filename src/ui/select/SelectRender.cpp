@@ -3,9 +3,9 @@
 #include "ui/menu/MenuCursor.hpp"
 #include "engine/CRenderer.hpp"
 #include <math.h>
+#include "ui/menu/MenuSceneData.hpp"
+#include "ui/profile/ProfileUiLifecycle.hpp"
 namespace th105 {
-extern "C" const int select_character_grid_ids[];
-void __cdecl draw_profile_overlay(unsigned char alpha);
 
 static const unsigned int CharacterDesignBeforePortraits = 115;
 static const unsigned int CharacterDesignBeforeProfileNames = 301;

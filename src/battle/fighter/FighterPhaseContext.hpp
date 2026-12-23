@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <vector>
 #include <windows.h>
+#include "battle/fighter/FighterPhases.hpp"
 
 namespace th105 {
 
@@ -60,7 +61,5 @@ typedef char FighterPhaseContext_slot_layout[
     offsetof(FighterPhaseContext, retired_fighters) == 0x48 ? 1 : -1];
 
 extern FighterPhaseContext *g_fighter_phase_context;
-void __fastcall run_active_character_and_owned_object_callbacks(FighterPhaseContext *context);
-void __fastcall commit_fighter_physics_status_timers(FighterPhaseContext *context);
 
 } // namespace th105

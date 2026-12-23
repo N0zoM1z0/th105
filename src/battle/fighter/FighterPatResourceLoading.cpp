@@ -11,12 +11,11 @@
 #include <map>
 #include <vector>
 #include "battle/animation/PatGroup.cpp"
+#include "battle/scenario/ScenarioEventNameResolver.hpp"
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
 
 namespace th105 {
-
-const char *__cdecl character_key_to_name(int character_key);
 
 typedef char PatActionOffsetAndOwnerFlags[
     offsetof(CharacterFrameData, airborne_hit_action) == 0x36 &&

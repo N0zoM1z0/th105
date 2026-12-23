@@ -1,8 +1,7 @@
 #include "battle/BattleObjectManagerRuntime.hpp"
+#include "battle/BattleState.hpp"
 
 namespace th105 {
-
-extern unsigned char g_battle_stage;
 
 void BattleObjectManager::publish_stage(int stage, int fade_ticks, bool allow_queue)
 {

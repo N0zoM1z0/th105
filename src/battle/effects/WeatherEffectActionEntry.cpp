@@ -1,13 +1,12 @@
 #include "battle/effects/EffectIds.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/AngleLookup.hpp"
 
 using namespace th105;
 
 namespace th105 {
-int __cdecl selector_random_roll(int);
-float __cdecl lookup_orientation_cosine_quantized_abs(float);
-float __cdecl lookup_orientation_sine_quantized_abs(float);
-extern int g_event_runtime_state;
 
 #define RANDOM_FLOAT(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
 } // namespace th105
@@ -93,5 +92,3 @@ void WeatherEffectObject::initialize_effect_action()
     }
 }
 
-namespace th105 {
-}

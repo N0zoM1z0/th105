@@ -86,6 +86,6 @@ typedef char ScoreData_record_vector_size[
     sizeof(std::vector<StoryCardResultRecord>) == 0x10 ? 1 : -1];
 
 extern ScoreData g_score_data;
-ScoreData *get_score_data();
 
+ScoreData *get_score_data();
 } // namespace th105

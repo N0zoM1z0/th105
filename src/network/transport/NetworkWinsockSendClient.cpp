@@ -3,6 +3,7 @@
 #include "assets/ResourceHandleManager.hpp"
 #include <string.h>
 #include "platform/Win32Constants.hpp"
+#include "network/transport/NetworkWinsockSendClient.hpp"
 
 extern template void std::deque<unsigned int>::push_back(const unsigned int &);
 
@@ -16,7 +17,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *handle);
 extern "C" int __stdcall sendto(unsigned int socket, const char *buffer,
     int size, int flags, const void *endpoint, int endpoint_size);
-
 
 int CNetworkUDP::send_client(
     const void *payload, unsigned int size,

@@ -11,14 +11,11 @@
 #include <deque>
 #include <map>
 #include <vector>
+#include "battle/BattleState.hpp"
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
 
 namespace th105 {
-
-extern int g_event_runtime_state;
-extern int g_event_runtime_zero;
-extern unsigned char g_battle_stage;
 
 void EventEffectStateData::initialize_effect_runtime()
 {

@@ -17,10 +17,11 @@
 extern "C" double __cdecl log10(double);
 #pragma function(log10)
 #include <math.h>
+#include "audio/BgmRuntimeData.hpp"
+#include "audio/DirectSoundDevice.hpp"
+#include "audio/BgmServiceRuntime.hpp"
 namespace th105 {
 static const Guid iid_direct_sound_buffer8 = {0x6825a449,0x7524,0x4d82,{0x92,0x0f,0x50,0xe3,0x6a,0xb3,0xab,0x1e}};
-extern const float logarithmic_volume_scale, direct_sound_volume_units;
-extern "C" const char create_sound_buffer_error[], direct_sound_error_title[];
 extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void *,const char *,const char *,unsigned);
 #ifndef TH105_WAVE_MERGED
 HResult __stdcall create_secondary_buffer8(
@@ -60,7 +61,6 @@ int __stdcall linear_gain_to_ds_volume(float gain)
     return volume;
 }
 
-
 }
 #pragma fenv_access(off)
 #pragma float_control(pop)
@@ -71,17 +71,6 @@ int __stdcall linear_gain_to_ds_volume(float gain)
 
 // Decoder callbacks and opening.
 namespace th105 {
-extern unsigned long __cdecl read_ogg_data_source(
-    void *buffer,
-    unsigned long item_size,
-    unsigned long item_count,
-    void *data_source);
-extern int __cdecl seek_ogg_data_source(
-    void *data_source,
-    OggOffset offset,
-    int origin);
-int __cdecl close_ogg_data_source(void *);
-long __cdecl tell_ogg_data_source(void *);
 OggCallbacks ogg_callbacks = {
     read_ogg_data_source,
     seek_ogg_data_source,
@@ -187,7 +176,6 @@ bool OggStreamSource::open(const char *path)
     load_sfl_metadata(path);
     return true;
 }
-
 
 }
 
@@ -329,10 +317,6 @@ typedef char OggPcmLoopEndOffset[
 #include <cstring>
 #include <stddef.h>
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
-namespace th105 {
-extern const float bgm_minimum_gain;
-extern "C" const char wave_lock_error[], wave_error_title[];
-} // namespace th105
 
 using namespace th105;
 

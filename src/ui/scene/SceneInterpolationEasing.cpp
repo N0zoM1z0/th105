@@ -1,8 +1,6 @@
 #include "SceneInterpolationRuntime.hpp"
+#include "engine/AngleLookup.hpp"
 namespace th105 {
-
-float __cdecl lookup_orientation_sine_quantized_abs(float phase);
-float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 
 float SceneRenderCluster::apply_easing(int mode, float value)
 {

@@ -5,10 +5,10 @@
 #include "config/GameConfig.hpp"
 
 #include <deque>
+#include "engine/Mt19937.hpp"
+#include "ui/menu/MatchRuntimeByMode.hpp"
 
 namespace th105 {
-
-unsigned __cdecl mt19937_next_u32();
 
 unsigned __cdecl prepare_match_runtime_by_mode(int)
 {

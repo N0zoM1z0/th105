@@ -12,10 +12,10 @@
 #include "audio/BgmStreamLifetime.cpp"
 #undef TH105_FILE_READER_OWNER_DTOR_VISIBLE
 #include "audio/BgmService.hpp"
+#include "audio/DirectSoundDevice.hpp"
+#include "audio/DirectSound.hpp"
 namespace th105 {
 static const Guid bgm_buffer_iid={0x6825a449,0x7524,0x4d82,{0x92,0x0f,0x50,0xe3,0x6a,0xb3,0xab,0x1e}};
-extern "C" const char create_sound_buffer_error[];
-extern "C" const char direct_sound_error_title[];
 HResult __stdcall create_secondary_buffer8(const DirectSoundBufferDescription *description,DirectSoundBuffer8 **buffer)
 {
  DirectSoundBuffer *temporary=0;

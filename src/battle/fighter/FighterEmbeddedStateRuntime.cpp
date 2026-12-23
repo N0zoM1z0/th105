@@ -1,8 +1,7 @@
 #include "SpellCutIn.hpp"
+#include "engine/AngleLookup.hpp"
 
 namespace th105 {
-
-float __cdecl lookup_orientation_sine(int angle);
 
 void SpellCutIn::update()
 {

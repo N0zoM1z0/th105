@@ -15,16 +15,14 @@
 #include "input/Input.hpp"
 #include "input/ReplayStorage.hpp"
 #include <new>
+#include "ui/menu/MatchModePreparation.hpp"
+#include "ui/menu/MenuSceneData.hpp"
 
 namespace th105 {
 
 // CTitle's two-level state machine: scene-mode transition dispatch first,
 // then the MenuCursorState-owned title selection. Typed new expressions keep
 // all six target allocation-cleanup states compiler-generated.
-extern "C" int g_scene_mode;
-extern "C" int g_next_scene_mode;
-
-void __cdecl prepare_title_match_mode(int game_mode, int setup_option);
 
 typedef char ConnectSize[sizeof(CMenuConnect) == 0x118C ? 1 : -1];
 typedef char ReplaySize[sizeof(CMenuReplay) == 0x280 ? 1 : -1];

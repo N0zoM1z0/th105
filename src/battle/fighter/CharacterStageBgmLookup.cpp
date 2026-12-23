@@ -1,4 +1,5 @@
 #include "CharacterPolicyMaps.hpp"
+#include "battle/fighter/CharacterStageBgmLookup.hpp"
 
 namespace th105 {
 unsigned char __cdecl get_stage_for_character(int character_key)

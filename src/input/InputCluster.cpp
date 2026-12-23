@@ -2,6 +2,7 @@
 #include "InputCluster.hpp"
 
 #include <cstring>
+#include "input/MenuInputRuntime.hpp"
 
 signed char CInputManagerCluster::get_active_source() const
 {
@@ -9,8 +10,6 @@ signed char CInputManagerCluster::get_active_source() const
 }
 
 namespace th105 {
-
-void __stdcall clear_input_key_list_storage(std::vector<unsigned char> *storage);
 
 InputStateTableStorage::InputStateTableStorage()
 {

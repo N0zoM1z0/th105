@@ -1,5 +1,6 @@
 #include "battle/spell/SpellData.hpp"
 #include "assets/TextFontOwner.hpp"
+#include "battle/spell/CommonSpellStorage.hpp"
 
 extern "C" const char common_spell_name[] = "common";
 extern "C" const char common_spell_csv_path[] = "data/csv/common/spellcard.csv";

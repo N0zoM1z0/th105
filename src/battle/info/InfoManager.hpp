@@ -4,6 +4,7 @@
 #include "SpellCardBanner.hpp"
 #include "InfoManagerResources.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
+#include "battle/BattleState.hpp"
 
 namespace th105 {
 
@@ -39,8 +40,6 @@ struct CInfoManagerBase : ::Environment {
     // Frames of the HUD's slide-in, counted up to 30 and back down.
     int slide_progress;
 };
-
-extern CInfoManagerBase *g_info_manager;
 
 struct CInfoManager : CInfoManagerBase {
     CInfoManager();

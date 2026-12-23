@@ -1,10 +1,10 @@
 #include "Input.hpp"
 #include "InputCluster.hpp"
 #include "ReplayStorage.hpp"
+#include "input/MenuInputRuntime.hpp"
+#include "input/Input.hpp"
 
 namespace th105 {
-
-extern CInputManagerCluster g_combined_menu_input;
 
 CInputManagerCluster *get_combined_menu_input()
 {

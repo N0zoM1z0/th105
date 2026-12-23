@@ -8,11 +8,9 @@
 #include <deque>
 #include <map>
 #include <vector>
+#include "battle/BattleState.hpp"
 
 namespace th105 {
-
-extern int g_event_runtime_state;
-extern int g_event_runtime_zero;
 
 void EventEffectStateData::refresh_stage_sky(signed char stage_id)
 {

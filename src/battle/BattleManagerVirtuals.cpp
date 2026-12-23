@@ -1,16 +1,9 @@
 #include "BattleManagerVirtuals.hpp"
 #include "battle/GameMode.hpp"
 #include "battle/info/InfoManager.hpp"
+#include "audio/BgmPlayback.hpp"
 
 namespace th105 {
-
-extern "C" void __cdecl play_bgm(const char *path);
-unsigned __cdecl get_session_setup_option();
-
-namespace {
-
-
-} // namespace
 
 void CBattleManager::advance_round_resolution()
 {

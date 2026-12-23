@@ -1,4 +1,5 @@
 #include "InputManager.hpp"
+#include "input/InputManager.hpp"
 
 namespace th105 {
 
@@ -58,7 +59,6 @@ void CInputManager::reset_counters()
     hold.buttons[th105::InputButton7] = 0;
 }
 
-
 namespace th105 {
 
 namespace {
@@ -104,7 +104,6 @@ void poll_direct_input_gamepads()
             &g_direct_input_backend.gamepad_states[index]);
     }
 }
-
 
 struct DIDEVICEOBJECTINSTANCE {
     unsigned char guid_and_offset[24];

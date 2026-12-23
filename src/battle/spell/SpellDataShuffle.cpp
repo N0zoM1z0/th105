@@ -1,10 +1,10 @@
 #include "battle/spell/SpellData.hpp"
 #include <deque>
+#include "battle/collision/OutcomeRandom.hpp"
 
 template __declspec(noinline) std::deque<short>::iterator std::deque<short>::erase(std::deque<short>::iterator);
 
 namespace th105 {
-int __cdecl selector_random_roll(int modulus);
 typedef std::deque<short> CardQueue;
 
 void SpellDeck::shuffle_draw_queue()

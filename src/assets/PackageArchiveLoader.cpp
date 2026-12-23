@@ -6,13 +6,11 @@
 #include <string>
 #include <vector>
 #include "platform/Win32Constants.hpp"
+#include "assets/PackageFileIndexRuntime.hpp"
+#include "engine/Mt19937.hpp"
+#include "assets/PackageArchiveLoader.hpp"
 
 namespace th105 {
-void __cdecl mt19937_seed_u32(unsigned int seed);
-unsigned int __cdecl mt19937_next_u32();
-void __stdcall register_package_file_entry(
-    const char *path, unsigned int archive_index,
-    unsigned int size, unsigned int offset);
 
 // Observed private ECX entry; the ordinary typed helper and real wrapper
 // let VC8 generate this boundary without a custom register convention.

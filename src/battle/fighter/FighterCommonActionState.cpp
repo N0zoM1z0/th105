@@ -8,20 +8,15 @@
 #include "battle/PairEmbeddedMode.hpp"
 #include "characters/CharacterEx.hpp"
 #include "characters/FighterCommandBits.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/StageGeometry.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
 
 namespace th105 {
-
-int __cdecl selector_random_roll(int limit);
-extern int g_weather;
-extern int g_weather_forecast;
-extern short g_weather_timer;
 
 // Target4399C0 is the checked VC8 deque member (94 canonical bytes).
 typedef std::deque<FighterSequenceSlot> CommonNativeSequenceDeque;
 typedef char CommonNativeSequenceDeque_size[(sizeof(CommonNativeSequenceDeque)==0x14)?1:-1];
-
-
-float __fastcall stage_surface_height_at_x(::AnimationObject *object);
 
 void CharacterEx::update_common_action_state()
 {

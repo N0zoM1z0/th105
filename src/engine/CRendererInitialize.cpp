@@ -2,6 +2,7 @@
 #include "engine/D3DBackendListenerRuntime.cpp"
 #include "engine/CCriticalSection.cpp"
 #include "battle/CBaseEffectInitialize.cpp"
+#include "engine/CRendererInitialize.hpp"
 namespace th105 {
 bool initialize_renderer()
 {

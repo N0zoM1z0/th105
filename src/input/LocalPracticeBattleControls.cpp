@@ -7,13 +7,10 @@
 #include "battle/SharedBattleRuntime.hpp"
 #include "input/BattleControlWord.hpp"
 #include "input/DirectInputScanCodes.hpp"
+#include "battle/BattleState.hpp"
 
 namespace th105 {
 struct CNetworkBase;
-CNetworkBase *get_network_session();
-
-extern short g_weather_timer;
-extern int g_weather;
 
 namespace {
 enum TrainingScanCode {

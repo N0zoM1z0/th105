@@ -2,9 +2,8 @@
 #include "ui/select/SelectConstructor.hpp"
 #include "battle/animation/EffectSprite.hpp"
 #include <stddef.h>
+#include "engine/AngleLookup.hpp"
 namespace th105 {
-
-float __cdecl lookup_orientation_cosine(int angle);
 
 int CSelect::update_selection()
 {

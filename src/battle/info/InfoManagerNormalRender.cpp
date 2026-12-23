@@ -10,10 +10,9 @@
 
 #include <string>
 #include <string.h>
+#include "engine/AngleLookup.hpp"
 
 namespace th105 {
-
-float __cdecl lookup_orientation_cosine(int angle);
 
 // Reached through an inline accessor: calling get_player_slot_record
 // directly leaves VC8 computing &display_name once more before the second call.

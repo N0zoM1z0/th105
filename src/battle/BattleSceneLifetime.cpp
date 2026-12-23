@@ -1,9 +1,8 @@
 #include "ui/scene/SceneTransitionState.hpp"
 #include "BattleScenes.hpp"
+#include "ui/scene/AsyncSceneLoad.hpp"
 
 namespace th105 {
-
-unsigned char __cdecl start_async_engine_scene_load(int scene);
 
 CBattle::CBattle()
 {

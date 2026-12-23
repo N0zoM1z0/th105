@@ -1,4 +1,5 @@
 #pragma once
+#include "input/DirectInputMouseBootstrap.hpp"
 
 struct HWND__;
 struct HINSTANCE__;
@@ -14,8 +15,12 @@ struct ModulePathText {
 };
 
 extern ModulePathText g_module_path_text;
+
+} // namespace th105
+
+struct HINSTANCE__;
+struct HWND__;
+namespace th105 {
 unsigned char __stdcall initialize_direct_input(HWND__ *window, HINSTANCE__ *instance);
 unsigned char initialize_keyboard_device();
-unsigned char initialize_mouse_device();
-
 } // namespace th105

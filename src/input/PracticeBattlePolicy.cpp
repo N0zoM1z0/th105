@@ -6,10 +6,9 @@
 #include "battle/SharedBattleRuntime.hpp"
 #include "input/InputSelection.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
+#include "battle/BattleState.hpp"
 
 namespace th105 {
-extern short g_weather_timer;
-extern int g_weather;
 
 void PracticeSettings::apply_to_fighters()
 {

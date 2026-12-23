@@ -3,8 +3,9 @@
 #include "ui/replay/FileList.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
-extern "C" const char profile_name_empty[];
-extern "C" const char profile_file_extension[];
+#include "ui/profile/PlayerSlotStorage.hpp"
+#include "ui/profile/ProfileMenuCommit.hpp"
+#include "ui/profile/ProfileMenuCreate.hpp"
 extern "C" const char profile_copy_suffix[] = " \x82\xc9\x8f\xe3\x8f\x91\x82\xab\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48";
 extern template bool std::operator==(const std::string &, const char *);
 extern template __declspec(noinline) std::string std::operator+(const std::string &, const char *);

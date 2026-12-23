@@ -1,15 +1,10 @@
 #include "EffectSprite.hpp"
 
 #include <string.h>
-
-namespace th105 {
-float __cdecl lookup_orientation_sine_quantized_abs(float phase);
-float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
-}
+#include "engine/AngleLookup.hpp"
 
 using th105::lookup_orientation_sine_quantized_abs;
 using th105::lookup_orientation_cosine_quantized_abs;
-
 
 void CSpriteEx::set_uv_size(float width, float height)
 {
@@ -31,7 +26,6 @@ void CSpriteEx::reset_transform()
 {
     memcpy(working_quad, source_quad, sizeof(source_quad));
 }
-
 
 void CSpriteEx::commit_transform()
 {
@@ -98,7 +92,6 @@ void CSpriteEx::scale_z(float scale, float pivot)
         working_quad[i].z =
             (working_quad[i].z - pivot) * scale + pivot;
 }
-
 
 // Preserve the runtime floating-point environment for the rotation tests.
 #pragma fenv_access(on)

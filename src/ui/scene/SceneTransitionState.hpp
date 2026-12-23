@@ -1,6 +1,7 @@
 #pragma once
 
 #include "platform/BattleThreadHandle.hpp"
+#include "ui/scene/AsyncSceneLoad.hpp"
 
 namespace th105 {
 
@@ -20,10 +21,8 @@ extern float g_scene_fade_value;
 extern float g_scene_fade_delta;
 extern unsigned g_scene_fade_color;
 
-unsigned char start_async_engine_scene_load(int scene);
 int get_async_scene_load_request();
-void start_scene_fade_out(unsigned int color, int duration);
-void start_scene_fade_in(unsigned int color, int duration);
 int is_scene_fade_in_progress();
-
+void start_scene_fade_in(unsigned int color, int duration);
+void start_scene_fade_out(unsigned int color, int duration);
 } // namespace th105

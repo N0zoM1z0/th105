@@ -13,13 +13,13 @@
 #include "input/InputSelection.hpp"
 #include "ui/scene/SceneTransitionState.hpp"
 #include "input/DirectInputScanCodes.hpp"
+#include "ui/scene/UiSceneStateFacades.hpp"
 
 namespace th105 {
 
 extern "C" __declspec(dllimport) void *__stdcall CreateEventA(void *, int, int, const char *);
 extern "C" __declspec(dllimport) unsigned __stdcall WaitForSingleObject(void *, unsigned);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
-extern "C" void __cdecl clear_menu_objects();
 
 struct SceneEventWait {
     void *handle;

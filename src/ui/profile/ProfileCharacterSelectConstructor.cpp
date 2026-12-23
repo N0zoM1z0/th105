@@ -9,9 +9,8 @@
 #include "config/ScoreData.hpp"
 
 #include <stddef.h>
-
-extern "C" th105::CInputManager *g_active_menu_input;
-extern "C" const char profile_character_select_design_path[];
+#include "input/MenuInputRuntime.hpp"
+#include "ui/menu/MenuSceneData.hpp"
 
 namespace th105 {
 

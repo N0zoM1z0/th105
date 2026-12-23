@@ -1,5 +1,6 @@
 #include "input/InputButtonIndex.hpp"
 #include "battle/collision/Collision.hpp"
+#include "battle/fighter/FighterResets.hpp"
 
 namespace th105 {
 

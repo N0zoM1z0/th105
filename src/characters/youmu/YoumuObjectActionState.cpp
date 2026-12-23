@@ -6,6 +6,7 @@
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/youmu/YoumuActions.hpp"
+#include "battle/BattleState.hpp"
 
 using namespace th105;
 
@@ -23,7 +24,6 @@ namespace th105 {
                                     payload, c)
 #define OUTSIDE(xhi,xlo,yhi,ylo) (position_x>xhi || position_x<xlo || position_y>yhi || position_y<ylo)
 #define random_float(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
-extern int g_battle_difficulty;
 #define RADIAL_HANSHA_GEKAI_ZAN_B(final_kind, hard_only)                                                          \
     {                                                                                              \
         if (owner_character->attack_state.health <= 0)                                             \

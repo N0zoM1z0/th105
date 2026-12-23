@@ -6,10 +6,9 @@
 #include "ProfileMenuControllerRuntime.hpp"
 
 #include <string.h>
-
-extern "C" const char profile_name_empty[];
-extern "C" const char profile_file_extension[];
-extern "C" const char profile_copy_suffix[];
+#include "ui/profile/PlayerSlotStorage.hpp"
+#include "ui/profile/ProfileMenuCommit.hpp"
+#include "ui/profile/ProfileMenuCreate.hpp"
 
 extern template bool std::operator==(const std::string &, const char *);
 extern template __declspec(noinline) std::string std::operator+(const std::string &, const char *);

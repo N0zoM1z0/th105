@@ -1,8 +1,8 @@
 #include "MenuConnectStateRuntime.hpp"
+#include "ui/connect/MenuConnectText.hpp"
+#include "ui/connect/ConnectKey.hpp"
 
 namespace th105 {
-
-extern const NetworkProtocolKey g_connect_key;
 
 NetworkProtocolKey __cdecl get_connect_key()
 {

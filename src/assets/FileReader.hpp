@@ -144,9 +144,7 @@ public:
     CFileReader *reader;
 };
 
-FileHandle __stdcall open_package_file_entry(
-    const char *path,
-    FileSize *entry_size,
-    PackageByteOffset *entry_offset);
+struct PackageByteOffset;
 
+FileHandle __stdcall open_package_file_entry( const char *path, FileSize *entry_size, PackageByteOffset *entry_offset);
 } // namespace th105

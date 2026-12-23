@@ -1,4 +1,5 @@
 #include "input/MenuInputRuntime.hpp"
+#include "input/GlobalInputStateFacade.hpp"
 
 namespace th105 {
 

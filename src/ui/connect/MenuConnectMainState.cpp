@@ -13,7 +13,6 @@
 #include <vector>
 #include <stddef.h>
 #include "input/DirectInputScanCodes.hpp"
-extern "C" th105::CInputManager *g_active_menu_input;
 extern "C" const char connect_main_select_prompt[] =
     "\x90\xda\x91\xb1\x90\xe6\x82\xf0\x91\x49\x91\xf0\x82\xb5\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82"
     "\xa2";

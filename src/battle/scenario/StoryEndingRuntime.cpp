@@ -1,13 +1,12 @@
 #include "battle/BattlePhaseBlock.hpp"
 #include "config/ScoreData.hpp"
+#include "battle/scenario/ScenarioEventNameResolver.hpp"
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);
 extern "C" const char scenario_ending_path_format[] = "data/scenario/%s/ed.txt";
 
 namespace th105 {
-
-int __cdecl resolve_scenario_event_name(std::string value);
 
 void BattlePhaseBlock::load_story_ending_page()
 {

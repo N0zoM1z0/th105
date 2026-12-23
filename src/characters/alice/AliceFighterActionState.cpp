@@ -6,14 +6,16 @@
 #include "battle/WeatherIds.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/alice/AliceActions.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "battle/fighter/FighterGates.hpp"
+#include "engine/AngleAtan2.hpp"
+#include "engine/AngleLookup.hpp"
+#include "engine/Mt19937.hpp"
 
 using namespace th105;
 
 class AnimationObject;
-
-namespace th105 {
-unsigned __cdecl mt19937_next_u32();
-} // namespace th105
 
 __forceinline void Alice::idle_motion()
 {
@@ -32,16 +34,6 @@ __forceinline void Alice::dash_dust(bool reverse)
    reverse?static_cast<unsigned char>(-facing):static_cast<unsigned char>(facing),1);
  }
 
-namespace th105 {
-
-int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
-extern int g_battle_difficulty;
-unsigned __cdecl mt19937_next_u32();
-int __cdecl selector_random_roll(int);
-float __cdecl atan2_degrees(float,float);
-float __cdecl lookup_orientation_sine_quantized_abs(float);
-float __cdecl lookup_orientation_cosine_quantized_abs(float);
-}
 // JP1.06a Alice Character +0x28 root; offsets retain descriptive names where semantics are unknown.
 // See docs/ALICE_FIGHTER_UPDATE_2026_10_25.md.
 

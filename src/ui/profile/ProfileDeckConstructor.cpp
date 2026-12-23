@@ -18,18 +18,18 @@
 #include "input/InputManager.hpp"
 #include <string>
 #include <string.h>
+#include "battle/scenario/ScenarioEventNameResolver.hpp"
+#include "input/MenuInputRuntime.hpp"
+#include "ui/profile/PlayerSlotStorage.hpp"
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
-extern "C" th105::CInputManager *g_active_menu_input;
 extern "C" const char deck_name_path_format[] = "data/profile/deck2/name/%s.bmp";
 extern "C" const char deck_digit_text_format[] = "%d  <color FF8080>%d</color>  /%d <color FF8080>/%d</color><br>";
 extern "C" const char deck_design_path[] = "data/profile/deck2/deck2.dat";
-extern "C" const char profile_ui_effect_label[];
 extern "C" const char deck_disabled_text[39] =
     "<color 808080>\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48</color>";
 
 namespace th105 {
-const char *__cdecl character_key_to_name(int);
 
 #define FIND_DECK_DESIGN(index,id) design.find_object(&objects[index],id)
 

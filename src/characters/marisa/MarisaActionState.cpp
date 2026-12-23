@@ -7,11 +7,11 @@
 #include "engine/BattleMath.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/marisa/MarisaActions.hpp"
+#include "battle/BattleState.hpp"
 
 using namespace th105;
 
 namespace th105 {
-    extern int g_battle_difficulty;
     // Target-observed member widths and sequence vslots for this action root.
     // Every accessed offset is checked below; the opponent uses the same view.
 
@@ -213,9 +213,6 @@ __forceinline void Marisa::ground_face()
             if(position_x<peer()->position_x)facing=1;
         }
 
-namespace th105 {
-
-}
 // Original Japanese v1.06a action root at 0x004A3710.
 // Canonical unit: exact-first-marisa-action-state.
     void Marisa::update_action() {
@@ -4139,5 +4136,3 @@ namespace th105 {
         advance_frame_and_dispatch();
     }
 
-namespace th105 {
-}

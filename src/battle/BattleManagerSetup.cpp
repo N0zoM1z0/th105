@@ -6,16 +6,16 @@
 #include "GameMode.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
 #include "input/ReplayStorage.hpp"
+#include "audio/BgmPlayback.hpp"
+#include "battle/BattleStageMusic.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/Mt19937.hpp"
 
 namespace th105 {
 
-extern int g_battle_difficulty;
-extern "C" const char arcade_bgm_path_format[];
-extern "C" void __cdecl load_bgm_source(const char *path);
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);
-void __cdecl mt19937_seed_u32(unsigned seed);
-int __cdecl selector_random_roll(int limit);
 
 void CBattleManager::prepare_battle_setup(MatchSetup *setup)
 {

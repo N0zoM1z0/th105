@@ -1,6 +1,7 @@
 #include "engine/CRenderer.hpp"
 #include "SceneTransitionState.hpp"
 #include "ui/profile/ProfileUiInfrastructure.hpp"
+#include "ui/scene/SceneFadeOverlay.hpp"
 
 namespace th105 {
 

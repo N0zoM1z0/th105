@@ -1,6 +1,5 @@
 #include "SelectScenario.hpp"
-
-extern "C" void __cdecl clear_menu_objects();
+#include "ui/scene/UiSceneStateFacades.hpp"
 
 namespace th105 {
 

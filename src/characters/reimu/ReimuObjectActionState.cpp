@@ -10,6 +10,12 @@
 #include <math.h>
 #include "characters/reimu/ReimuActions.hpp"
 #include "audio/IndexedSoundEvents.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/StageGeometry.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/AngleAtan2.hpp"
+#include "engine/AngleLookup.hpp"
+#include "engine/Mt19937.hpp"
 
 typedef char ReimuTimedObjectSkillOffset[offsetof(Reimu, skill_levels) + 9 == 0x60d ? 1 : -1];
 
@@ -19,13 +25,6 @@ namespace th105 {
 
 // This caller-side float view follows869/901 consumers; the original lookup
 // C++ return types remain unproved.
-float __cdecl lookup_orientation_sine_quantized_abs(float angle);
-float __cdecl lookup_orientation_cosine_quantized_abs(float angle);
-int __cdecl selector_random_roll(int limit);
-unsigned int __cdecl mt19937_next_u32();
-float __fastcall stage_surface_height_at_x(::AnimationObject *object);
-float __cdecl atan2_degrees(float y, float x);
-extern int g_battle_difficulty;
 
 // Eight calls retain the observed full-width slots of 0x00465190. The
 // shared typed Character call reschedules action 869's x87 heading update.
@@ -35,7 +34,6 @@ public:
         int action, float x, float y, int facing, int variant,
         int copied_words, int copied_word_count);
 };
-
 
 static __forceinline void retire_sequence_effect(ReimuObject &object)
 {
@@ -120,7 +118,6 @@ void ReimuObject::update_action()
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
             --active;
         return;
-
 
     case ReimuObjectShotC:
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 || position_y < -240.0 ||
@@ -214,7 +211,6 @@ void ReimuObject::update_action()
             return;
         }
         return;
-
 
     case 804:
         if (attack_state.collision_result == th105::CollisionClashOverpowered || (sequence_index < 2 &&

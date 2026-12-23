@@ -11,9 +11,8 @@
 #include "characters/CharacterIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/spell/SpellRuntime.hpp"
+#include "battle/scenario/ScenarioEventNameResolver.hpp"
 namespace th105 {
-const char *__cdecl character_key_to_name(int);
-int __cdecl resolve_scenario_event_name(std::string);
 void ScoreData::initialize_defaults()
 {
     PlayerSlotRecord defaults;

@@ -1,3 +1,4 @@
+#include "engine/StrictFpMathPrimitives.hpp"
 namespace th105 {
 
 float __cdecl square_float_value(float value)

@@ -4,16 +4,10 @@
 #include "battle/spell/SpellRuntime.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/udonge/UdongeActions.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/AngleLookup.hpp"
 
 using namespace th105;
-
-namespace th105 {
-
-int __cdecl selector_random_roll(int limit);
-float __cdecl lookup_orientation_sine_quantized_abs(float phase);
-float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
-
-} // namespace th105
 
 void Udonge::update_control_mode()
 {

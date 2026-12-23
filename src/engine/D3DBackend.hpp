@@ -220,8 +220,6 @@ extern D3DBackend g_d3d_backend;
 extern "C" __declspec(dllimport) int __stdcall TryEnterCriticalSection(
     Win32CriticalSection *critical_section);
 
-void shutdown_d3d_backend();
-
 typedef char D3DPresentParameters_layout[
     sizeof(D3DPresentParameters) == 0x38 &&
     offsetof(D3DPresentParameters, flags) == 0x2c &&
@@ -249,4 +247,5 @@ typedef char D3DBackend_cooperative_offset_must_be_0x1a4[
 typedef char D3DBackend_listener_list_offset_must_be_0x1ac[
     offsetof(D3DBackend, reset_listeners) == 0x1ac ? 1 : -1];
 
+void shutdown_d3d_backend();
 } // namespace th105

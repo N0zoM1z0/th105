@@ -7,6 +7,9 @@
 #include "engine/CCriticalSection.hpp"
 #include "battle/spell/SpellData.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
+#include "battle/GameMode.hpp"
+#include "input/Input.hpp"
+#include "ui/scene/UiSceneStateFacades.hpp"
 
 namespace th105 {
 
@@ -15,12 +18,5 @@ struct CInfoManagerStory;
 struct MatchSetup;
 struct CBattleManagerBase;
 struct ReplayStorage;
-
-unsigned __cdecl get_session_setup_option();
-ReplayStorage *__cdecl get_player2_input();
-void __cdecl install_menu_object(void *object);
-
-
-
 
 } // namespace th105

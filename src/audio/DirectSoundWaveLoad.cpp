@@ -1,12 +1,12 @@
 #include "audio/BgmBufferRuntime.hpp"
 #include "audio/WaveData.hpp"
 #include <string.h>
+#include "audio/BgmRuntimeData.hpp"
+#include "audio/WaveResourceDispatch.hpp"
 
 namespace th105 {
-extern "C" bool __fastcall dispatch_wave_resource(WaveData *, const char *);
 extern "C" __declspec(dllimport) int __stdcall MessageBoxA(
     void *, const char *, const char *, unsigned);
-extern "C" const char wave_lock_error[], wave_error_title[];
 }
 
 bool CDSBuffer::load_wave_file(const char *path)

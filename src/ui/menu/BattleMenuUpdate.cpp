@@ -12,13 +12,10 @@
 #include "config/GameConfig.hpp"
 #include <vector>
 #include "input/DirectInputScanCodes.hpp"
-
-extern "C" th105::CInputManager *g_active_menu_input;
-extern "C" const char battle_save_select_prompt[], battle_save_title_prompt[], battle_save_success[];
+#include "ui/menu/MenuSceneData.hpp"
+#include "ui/scene/UiSceneStateFacades.hpp"
 
 namespace th105 {
-
-void __cdecl install_menu_object(void *);
 
 typedef char PauseMenuSceneResultOffset[
     offsetof(CBattleManagerBase, scene_result) == 0x84 ? 1 : -1];

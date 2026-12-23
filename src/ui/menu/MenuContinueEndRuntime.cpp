@@ -13,16 +13,13 @@
 
 #include <new>
 #include "input/DirectInputScanCodes.hpp"
+#include "ui/menu/MenuSceneData.hpp"
+#include "ui/scene/UiSceneStateFacades.hpp"
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);
-extern "C" const char continue_save_prompt[];
-extern "C" const char continue_save_success[];
-extern "C" const char continue_count_prompt_format[];
 
 namespace th105 {
-
-void __cdecl install_menu_object(void *object);
 
 bool CMenuContinue::update()
 {

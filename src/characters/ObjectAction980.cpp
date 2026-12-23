@@ -1,9 +1,6 @@
 #include "characters/RosterFighters.hpp"
 #include "characters/RosterObjectPools.hpp"
-
-namespace th105 {
-int __cdecl selector_random_roll(int limit);
-}
+#include "battle/collision/OutcomeRandom.hpp"
 
 __forceinline static float unsigned_random_as_float(int limit)
 {

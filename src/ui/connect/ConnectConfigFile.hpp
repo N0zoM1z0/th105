@@ -15,4 +15,6 @@ struct IniFile {
 
 extern IniFile g_configex_ini;
 
+extern "C" const char connect_config_file[];
+extern "C" const char connect_config_section[];
 } // namespace th105

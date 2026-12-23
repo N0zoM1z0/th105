@@ -3,6 +3,7 @@
 #include "engine/SceneBase.hpp"
 #include "platform/ApplicationState.hpp"
 #include "platform/Win32Constants.hpp"
+#include "platform/ApplicationSceneLifecycle.hpp"
 
 namespace th105 {
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);

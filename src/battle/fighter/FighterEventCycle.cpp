@@ -1,10 +1,8 @@
 #include "battle/collision/Collision.hpp"
 #include "battle/WeatherIds.hpp"
+#include "battle/BattleState.hpp"
 
 namespace th105 {
-
-extern int g_weather;
-extern int g_weather_forecast;
 
 void Character::advance_secondary_event_effect_cycle()
 {

@@ -1,5 +1,6 @@
 #include "engine/D3DBackend.hpp"
 #include "platform/ApplicationState.hpp"
+#include "engine/D3DBackendReset.hpp"
 
 namespace th105 {
 struct ApplicationMessage {
@@ -17,7 +18,6 @@ extern "C" __declspec(dllimport) int __stdcall PeekMessageA(ApplicationMessage *
 extern "C" __declspec(dllimport) int __stdcall GetMessageA(ApplicationMessage *, void *, unsigned, unsigned);
 extern "C" __declspec(dllimport) int __stdcall TranslateMessage(const ApplicationMessage *);
 extern "C" __declspec(dllimport) long __stdcall DispatchMessageA(const ApplicationMessage *);
-bool __cdecl reset_application_d3d_device();
 void ApplicationState::run()
 {
     ApplicationMessage message;

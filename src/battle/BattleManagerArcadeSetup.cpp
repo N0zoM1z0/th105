@@ -8,13 +8,11 @@
 #include "ui/profile/PlayerSlotRecord.hpp"
 
 #include <deque>
+#include "battle/collision/OutcomeRandom.hpp"
+#include "battle/fighter/CharacterStageBgmLookup.hpp"
+#include "ui/scene/AsyncSceneLoad.hpp"
 
 namespace th105 {
-
-int __cdecl selector_random_roll(int limit);
-unsigned char __cdecl get_stage_for_character(int character_key);
-unsigned char __cdecl get_bgm_for_character(int character_key);
-unsigned char __cdecl start_async_engine_scene_load(int scene);
 
 void CBattleManagerArcade::preload_next_opponent()
 {

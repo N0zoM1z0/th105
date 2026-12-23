@@ -5,9 +5,5 @@
 #include "battle/animation/SecondaryAnimationRender.hpp"
 
 #include <stddef.h>
+#include "battle/BattleState.hpp"
 
-namespace th105 {
-
-extern unsigned char g_battle_render_pass;
-
-} // namespace th105

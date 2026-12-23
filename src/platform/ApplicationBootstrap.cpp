@@ -10,6 +10,13 @@
 #include "audio/DirectSound.hpp"
 #include "assets/PaletteData.hpp"
 #include <string.h>
+#include "engine/CRendererInitialize.hpp"
+#include "engine/Mt19937.hpp"
+#include "input/DirectInputGamepadBootstrap.hpp"
+#include "platform/ApplicationSceneLifecycle.hpp"
+#include "platform/ApplicationStartupData.hpp"
+#include "platform/ApplicationThreadEntries.hpp"
+#include "ui/profile/ProfileImeWindow.hpp"
 
 // A link with ApplicationLifecycle.cpp uses its real thread-handle methods.
 #ifndef TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE
@@ -28,21 +35,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 extern "C" __declspec(dllimport) long __stdcall CoInitialize(void *);
 extern "C" __declspec(dllimport) int __stdcall ShowCursor(int);
 extern "C" __declspec(dllimport) long __stdcall CoCreateInstance(const Guid &, void *, unsigned long, const Guid &, void **);
-
-extern HWND__ *g_main_window;
-extern HINSTANCE__ *g_bootstrap_instance;
-extern const char graphics_error_title[], graphics_create_error[];
-extern const char graphics_display_error[], graphics_device_error[];
-extern const char sound_error_title[], sound_create_error[], sound_initialize_error[];
-extern const char sound_cooperative_error[], sound_buffer_error[], sound_listener_error[];
-extern const Guid sound_class_id, sound_interface_id, sound_listener_id;
-void __cdecl mt19937_seed_u32(unsigned);
-bool initialize_renderer();
-unsigned char initialize_gamepad_devices();
-void __cdecl initialize_ime_window_state();
-extern "C" unsigned long __stdcall bootstrap_control_thread(void *);
-extern "C" unsigned long __stdcall bootstrap_graphics_thread(void *);
-extern "C" unsigned long __stdcall bootstrap_scene_thread(void *);
 
 struct BootstrapRect { long left, top, right, bottom; };
 struct BootstrapWindowInfo {

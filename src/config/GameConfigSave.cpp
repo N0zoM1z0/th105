@@ -5,8 +5,8 @@
 #include <string>
 #include <deque>
 #include <stddef.h>
+#include "ui/replay/ReplayHeaderVersion.hpp"
 namespace th105 {
-int __cdecl get_current_replay_header_code();
 void GameConfig::save_config()
 {
     CFileWriter writer("config.dat");

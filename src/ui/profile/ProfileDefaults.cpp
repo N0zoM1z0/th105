@@ -2,10 +2,9 @@
 #include "PlayerSlotRecord.hpp"
 #include <string.h>
 #include "characters/CharacterIds.hpp"
+#include "ui/profile/PlayerSlotStorage.hpp"
 
 extern template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
-
-extern "C" const char profile_name_empty[];
 
 namespace th105 {
 
@@ -49,6 +48,5 @@ void PlayerSlotRecord::initialize_defaults()
     for (int character = 0; character < CharacterCount; ++character)
         load_default_deck(&decks[character], character);
 }
-
 
 }

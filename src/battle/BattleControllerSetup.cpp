@@ -14,22 +14,19 @@
 #include "BattleCamera.hpp"
 #include "GameMode.hpp"
 #include "input/ReplayStorage.hpp"
+#include "audio/BgmPlayback.hpp"
+#include "battle/BattleStageMusic.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/GameMode.hpp"
+#include "battle/fighter/CharacterStageBgmLookup.hpp"
+#include "engine/Mt19937.hpp"
 
 namespace th105 {
 
-void __cdecl mt19937_seed_u32(unsigned seed);
-void __cdecl set_session_setup_option(unsigned option);
-CInputManager *__cdecl get_selected_input(unsigned side);
-unsigned char __cdecl get_stage_for_character(int character_key);
-unsigned char __cdecl get_bgm_for_character(int character_key);
-extern int g_battle_difficulty;
-extern "C" const char arcade_bgm_path_format[];
-extern "C" void __cdecl play_bgm(const char *path);
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer,
     const char *format,
     ...);
-
 
 inline signed char current_phase_setup_slot()
 {

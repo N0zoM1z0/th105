@@ -3,8 +3,9 @@
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/InputManager.hpp"
+#include "input/MenuInputRuntime.hpp"
+#include "ui/replay/ReplayMenuDelete.hpp"
 
-extern "C" th105::CInputManager *g_active_menu_input;
 extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char *path);
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);

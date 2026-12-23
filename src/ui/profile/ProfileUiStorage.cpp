@@ -3,6 +3,7 @@
 #include "ui/design/DesignBaseLifetime.hpp"
 #include "ui/replay/FileList.hpp"
 #include "assets/TextFontOwner.hpp"
+#include "ui/profile/ProfileUiStorage.hpp"
 
 extern "C" const char profile_menu_back_path[] = "data/menu/menuBack.dat";
 extern "C" const char profile_menu_profile_path[] = "data/menu/menuProfile.dat";

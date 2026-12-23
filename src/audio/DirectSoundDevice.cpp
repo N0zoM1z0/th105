@@ -1,4 +1,6 @@
 #include "DirectSound.hpp"
+#include "audio/DirectSound.hpp"
+#include "audio/DirectSoundDevice.hpp"
 
 extern "C" __declspec(dllimport) int __stdcall MessageBoxA(
     void *window,

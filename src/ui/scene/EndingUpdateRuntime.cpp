@@ -7,10 +7,9 @@
 #include "input/MenuInputRuntime.hpp"
 #include "ui/select/UiMenuStackControl.hpp"
 #include "input/DirectInputScanCodes.hpp"
+#include "ui/menu/MenuSceneData.hpp"
 
 namespace th105 {
-
-extern "C" int g_scene_mode;
 
 int Ending::update()
 {

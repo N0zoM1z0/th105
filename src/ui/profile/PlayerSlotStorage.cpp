@@ -1,4 +1,5 @@
 #include "PlayerSlotRecord.hpp"
+#include "ui/profile/PlayerSlotStorage.hpp"
 
 extern "C" const char profile_name_empty[] = "";
 extern "C" const char profile_directory_prefix[] = "profile/";

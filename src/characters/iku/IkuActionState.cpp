@@ -6,22 +6,16 @@
 #include "battle/WeatherIds.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/iku/IkuActions.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/StageGeometry.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "battle/fighter/FighterGates.hpp"
+#include "engine/AbsoluteScalarFloat.hpp"
+#include "engine/AngleAtan2.hpp"
+#include "engine/AngleLookup.hpp"
+#include "engine/Mt19937.hpp"
 
 using namespace th105;
-
-namespace th105 {
-int __cdecl selector_random_roll(int limit);
-unsigned __cdecl mt19937_next_u32();
-float __cdecl atan2_degrees(float y, float x);
-float __cdecl lookup_orientation_sine_quantized_abs(float phase);
-float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
-float __cdecl absolute_scalar_float(float value);
-extern int g_battle_difficulty;
-
-float __fastcall stage_surface_height_at_x(::AnimationObject *object);
-int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
-
-} // namespace th105
 
 __forceinline int Iku::signed_facing()
 { return facing; }
@@ -3470,6 +3464,3 @@ void Iku::update_action()
     advance_frame_and_dispatch();
 }
 
-namespace th105 {
-
-} // namespace th105

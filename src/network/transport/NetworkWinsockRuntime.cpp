@@ -7,6 +7,10 @@
 #include <stdlib.h>
 #include <stddef.h>
 #include "platform/Win32Constants.hpp"
+#include "network/transport/NetworkWinsockProbeThread.hpp"
+#include "network/transport/NetworkWinsockReceiveThread.hpp"
+#include "network/transport/NetworkWinsockRuntime.hpp"
+#include "network/transport/NetworkWinsockSendClient.hpp"
 
 namespace th105 {
 // Focused linked units bind these literals to the canonical PE addresses.
@@ -16,12 +20,7 @@ extern "C" const char network_udp_socket_error[] =
 extern "C" const char network_udp_bind_error[] =
     "bind\x82\xc9\x8e\xb8\x94\x73\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
 #else
-extern "C" const char network_udp_socket_error[];
-extern "C" const char network_udp_bind_error[];
 #endif
-extern "C" unsigned long __stdcall network_winsock_send_thread(void *owner);
-extern "C" unsigned long __stdcall network_winsock_receive_thread(void *owner);
-extern "C" unsigned long __stdcall network_udp_service_thread(void *owner);
 
 static bool __stdcall bind_udp_socket(CNetworkUDP *owner, int port);
 

@@ -14,7 +14,6 @@
 namespace th105 {
 
 struct CNetworkBase;
-CNetworkBase *__cdecl get_network_session();
 
 void CBattleManagerStory::update_battle_input()
 {

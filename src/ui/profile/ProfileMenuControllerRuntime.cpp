@@ -1,5 +1,7 @@
 #include <string.h>
 #include "ProfileMenuControllerRuntime.hpp"
+#include "ui/profile/ProfileImeRuntime.hpp"
+#include "ui/profile/ProfileMenuControllerRuntime.hpp"
 
 namespace th105 {
 
@@ -10,8 +12,6 @@ enum {
     ImeResultReading = 0x0200,
     ImeResultString = 0x0800
 };
-
-void __cdecl commit_profile_ime_composition();
 
 static bool profile_non_lead(unsigned char value)
 {
@@ -208,6 +208,5 @@ unsigned char ProfileMenuControllerRuntime::consume_submit_request()
     }
     return 0;
 }
-
 
 } // namespace th105

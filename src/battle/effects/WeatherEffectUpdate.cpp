@@ -1,19 +1,11 @@
 #include "battle/effects/EffectIds.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
 #include "battle/WeatherIds.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/AngleLookup.hpp"
 
 using namespace th105;
-
-namespace th105 {
-extern unsigned char g_battle_stage;
-extern int g_event_runtime_state;
-int __cdecl selector_random_roll(int);
-float __cdecl lookup_orientation_sine(int);
-float __cdecl lookup_orientation_cosine(int);
-float __cdecl lookup_orientation_cosine_quantized_abs(float);
-float __cdecl lookup_orientation_sine_quantized_abs(float);
-
-} // namespace th105
 
 void WeatherEffectObject::update_action()
 {
@@ -458,5 +450,3 @@ void WeatherEffectObject::update_action()
     }
 }
 
-namespace th105 {
-}

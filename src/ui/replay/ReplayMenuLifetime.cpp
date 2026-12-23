@@ -5,9 +5,9 @@
 
 #include "input/InputManager.hpp"
 #include <stddef.h>
+#include "input/MenuInputRuntime.hpp"
+#include "ui/menu/MenuSceneData.hpp"
 
-extern "C" th105::CInputManager *g_active_menu_input;
-extern "C" int g_next_scene_mode;
 extern "C" const char menu_replay_design_path[] = "data/menu/replay/replay.dat";
 
 namespace th105 {

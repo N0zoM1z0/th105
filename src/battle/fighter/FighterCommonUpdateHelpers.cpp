@@ -1,10 +1,9 @@
 #include "battle/collision/Collision.hpp"
 #include "battle/SharedBattleRuntime.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "battle/fighter/FighterCommonUpdateHelpers.hpp"
 
 namespace th105 {
-
-
-int __cdecl selector_random_roll(int limit);
 
 // The random retreat reads the fighter's vtable before rolling, which a
 // plain virtual call (arguments first) does not do.

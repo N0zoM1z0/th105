@@ -4,11 +4,10 @@
 #include "characters/CharacterEx.hpp"
 #include "battle/BattleCamera.hpp"
 #include "characters/FighterCommandBits.hpp"
+#include "battle/BattleState.hpp"
+#include "ui/scene/SceneTransitionState.hpp"
 
 namespace th105 {
-extern unsigned char g_battle_stage;
-void __cdecl start_scene_fade_in(unsigned color, int duration);
-void __cdecl start_scene_fade_out(unsigned color, int duration);
 
 unsigned char CharacterEx::handle_system_command(int command)
 {

@@ -1,4 +1,5 @@
 #include "MenuConnectStateRuntime.hpp"
+#include "ui/connect/MenuConnectText.hpp"
 
 namespace th105 {
 // The network protocol identifier is copied by the connection setup getter.

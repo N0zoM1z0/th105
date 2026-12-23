@@ -1,11 +1,10 @@
 #pragma once
 #include <stddef.h>
 #include "engine/BattleMath.hpp"
+#include "battle/BattleState.hpp"
 
 namespace th105 {
-extern int g_battle_difficulty;
 
 // Partial receiver; never instantiate as a recovered complete Character.
-
 
 }

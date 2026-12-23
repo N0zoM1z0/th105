@@ -1,4 +1,5 @@
 #include "battle/collision/Collision.hpp"
+#include "battle/StageGeometry.hpp"
 
 namespace {
 const int StageSurfaceSampleCount = 1280;
@@ -43,7 +44,6 @@ int Character::stage_surface_blocks_x_move(float world_delta_x)
     }
     return 0;
 }
-
 
 float __fastcall stage_surface_height_at_x(::AnimationObject *object)
 {

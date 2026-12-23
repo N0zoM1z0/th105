@@ -1,8 +1,8 @@
 #include "battle/info/SpellCardBanner.hpp"
 #include "ui/scene/Title.hpp"
+#include "battle/spell/CommonSpellStorage.hpp"
 
 namespace th105 {
-extern DesignTextureHandle g_common_spell_extra_handle;
 
 void SpellCardBanner::bind(SpellDeck *deck, unsigned char side)
 {

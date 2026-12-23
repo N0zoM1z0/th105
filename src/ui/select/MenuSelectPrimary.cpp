@@ -10,8 +10,7 @@
 #include "input/InputManager.hpp"
 #include "input/InputSelection.hpp"
 #include "input/DirectInputScanCodes.hpp"
-
-extern "C" th105::CInputManager *g_active_menu_input;
+#include "ui/scene/UiSceneStateFacades.hpp"
 
 namespace th105 {
 
@@ -26,7 +25,6 @@ enum CharacterSelectMenuItem {
     SelectMenuTitle,
     SelectMenuClose,
 };
-void __cdecl install_menu_object(void *object);
 
 bool CMenuSelect::update_primary_selection()
 {

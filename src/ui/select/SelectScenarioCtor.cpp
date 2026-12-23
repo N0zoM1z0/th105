@@ -5,13 +5,9 @@
 #include "config/ScoreData.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
 #include "characters/CharacterIds.hpp"
+#include "ui/menu/MenuSceneData.hpp"
 
 template __declspec(noinline) void std::vector<int>::push_back(const int &);
-
-extern "C" const char select_background_path[];
-extern "C" const char select_clear_path[];
-extern "C" const char select_character_name_path[];
-extern "C" const char select_design_path[];
 
 namespace th105 {
 

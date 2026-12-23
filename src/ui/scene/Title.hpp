@@ -77,3 +77,5 @@ extern TitleResourceManager g_title_resource_manager;
 class CTitle;
 
 } // namespace th105
+
+extern "C" const char title_bgm_path[];

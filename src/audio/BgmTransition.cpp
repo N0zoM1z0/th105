@@ -1,5 +1,6 @@
 #include "BgmTransition.hpp"
 #include "BgmService.hpp"
+#include "audio/BgmTransition.hpp"
 
 namespace th105 {
 

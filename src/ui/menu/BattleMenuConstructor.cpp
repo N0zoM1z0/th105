@@ -9,8 +9,8 @@
 #include "battle/GameMode.hpp"
 #include <stddef.h>
 #include <vector>
-extern "C" th105::CInputManager *g_active_menu_input;
-extern "C" const char battle_menu_story_path[], battle_menu_normal_path[], battle_menu_practice_path[];
+#include "input/MenuInputRuntime.hpp"
+#include "ui/menu/MenuSceneData.hpp"
 namespace th105 {
 CMenuBattle::CMenuBattle(CBattleManagerBase *owner)
  : battle(owner)

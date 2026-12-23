@@ -113,7 +113,6 @@ typedef char BattleObjectManager_background_update_tick_offset[
 extern BattleObjectManager *g_battle_object_manager;
 extern const unsigned char battle_object_effect_blob[0x4d0];
 
-DWORD WINAPI battle_background_load_worker_entry(void *argument);
-DWORD WINAPI battle_background_release_worker_entry(void *argument);
-
+unsigned long WINAPI battle_background_load_worker_entry(void *argument);
+unsigned long WINAPI battle_background_release_worker_entry(void *argument);
 } // namespace th105

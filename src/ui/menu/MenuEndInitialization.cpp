@@ -7,12 +7,10 @@
 #include "ui/profile/ProfileUiInfrastructure.hpp"
 
 #include <string>
+#include "battle/collision/OutcomeRandom.hpp"
+#include "ui/profile/ProfileUiStorage.hpp"
 
 namespace th105 {
-
-int __cdecl selector_random_roll(int limit);
-
-extern DesignTextureHandle g_profile_back_texture;
 
 void CMenuEnd::initialize_runtime()
 {

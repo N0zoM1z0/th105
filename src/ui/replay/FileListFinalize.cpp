@@ -5,7 +5,7 @@
 #include "assets/TextFontOwner.hpp"
 #include "ui/design/Tile.hpp"
 #include <string.h>
-extern "C" const char profile_ui_effect_label[];
+#include "ui/profile/PlayerSlotStorage.hpp"
 extern template __declspec(noinline) void std::deque<unsigned>::push_back(const unsigned &);
 extern template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
 

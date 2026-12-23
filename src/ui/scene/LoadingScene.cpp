@@ -4,10 +4,7 @@
 #include "SceneTransitionState.hpp"
 #include "Title.hpp"
 #include "engine/CRenderer.hpp"
-
-namespace th105 {
-float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
-}
+#include "engine/AngleLookup.hpp"
 
 using namespace th105;
 

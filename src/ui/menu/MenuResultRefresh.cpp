@@ -1,14 +1,14 @@
 #include "ResultMenu.hpp"
 
 #include "input/InputManager.hpp"
+#include "battle/scenario/ScenarioEventNameResolver.hpp"
+#include "input/MenuInputRuntime.hpp"
+#include "ui/menu/MenuSceneData.hpp"
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);
-extern "C" const char scenario_stand_path_format[];
-extern "C" th105::CInputManager *g_active_menu_input;
 
 namespace th105 {
-const char *__cdecl character_key_to_name(int character_key);
 
 void CMenuResult::refresh_selected_character()
 {

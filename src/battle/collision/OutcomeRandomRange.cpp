@@ -1,8 +1,5 @@
 #include "battle/animation/AttackObject.hpp"
-
-namespace th105 {
-int __cdecl selector_random_roll(int limit);
-}
+#include "battle/collision/OutcomeRandom.hpp"
 
 int AnimationObjectBase::selector_random_range(int lower, int upper)
 {

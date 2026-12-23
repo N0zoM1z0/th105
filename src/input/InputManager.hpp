@@ -108,6 +108,6 @@ struct DirectInputBackend {
 };
 
 extern DirectInputBackend g_direct_input_backend;
-void poll_direct_input_gamepads();
 
+void poll_direct_input_gamepads();
 } // namespace th105

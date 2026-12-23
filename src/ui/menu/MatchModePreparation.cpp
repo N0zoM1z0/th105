@@ -6,6 +6,7 @@
 #include "network/NetworkOwners.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
 #include "ui/scene/SceneTransitionState.hpp"
+#include "ui/menu/MatchModePreparation.hpp"
 
 #ifndef TH105_INPUT_SELECTION_RUNTIME_ELSEWHERE
 #include "input/InputSelectionInitialization.cpp"
@@ -13,8 +14,6 @@
 #endif
 
 namespace th105 {
-
-extern unsigned g_session_setup_option;
 
 void __cdecl prepare_title_match_mode(int mode, int option)
 {

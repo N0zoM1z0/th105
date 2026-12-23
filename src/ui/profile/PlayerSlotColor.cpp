@@ -1,8 +1,7 @@
 #include "assets/TextFontOwner.hpp"
 #include "PlayerSlotRecord.hpp"
 #include "ui/scene/Title.hpp"
-
-extern "C" const char profile_ui_effect_label[];
+#include "ui/profile/PlayerSlotStorage.hpp"
 
 namespace th105 {
 

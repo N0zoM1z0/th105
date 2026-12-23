@@ -7,7 +7,7 @@
 #include "input/ReplayStorage.hpp"
 #include "input/Input.hpp"
 #include "input/InputManager.hpp"
-extern "C" th105::CInputManager *g_active_menu_input;
+#include "input/MenuInputRuntime.hpp"
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
 namespace th105 {
 bool CMenuReplay::update_browse_state()

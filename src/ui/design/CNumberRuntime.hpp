@@ -3,6 +3,7 @@
 #include "Tile.hpp"
 
 #include <new>
+#include "ui/design/DesignNumberRender.hpp"
 
 class CNumber;
 class CDesignBase;
@@ -10,9 +11,6 @@ class CDesignBase;
 namespace th105 {
 using ::CNumber;
 struct INumberValue;
-void __stdcall render_bound(CNumber *number, float x, float y);
-void __stdcall render_floating(CNumber *number, float value,
-    float x, float y, int integer_digits, int fractional_digits, char show_positive_sign);
 } // namespace th105
 
 // Native RTTI names the 0xCC owner at CMenuConnect+0x108 as ::CNumber.

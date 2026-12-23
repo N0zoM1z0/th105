@@ -1,10 +1,9 @@
 #include "InfoComboRuntime.hpp"
 #include "battle/collision/Collision.hpp"
 #include "engine/CRenderer.hpp"
+#include "engine/AngleLookup.hpp"
 
 namespace th105 {
-
-float __cdecl lookup_orientation_cosine(int angle);
 
 void ComboCounter::render()
 {

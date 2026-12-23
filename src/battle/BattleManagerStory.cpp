@@ -5,6 +5,7 @@
 #include "BattleController.hpp"
 #include "GameMode.hpp"
 #include "../ui/scene/SceneTransitionState.hpp"
+#include "battle/BattleState.hpp"
 
 namespace th105 {
 
@@ -22,8 +23,6 @@ struct StoryEventWait {
     ~StoryEventWait() { CloseHandle(handle); }
     void wait() { WaitForSingleObject(handle, wait_ms); }
 };
-
-extern short g_weather_timer;
 
 void CBattleManagerStory::update_presentation()
 {

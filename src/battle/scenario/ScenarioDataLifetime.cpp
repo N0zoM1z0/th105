@@ -2,7 +2,7 @@
 // implicit: no redundant vptr publication or hand-authored cleanup sequence.
 #include "battle/scenario/ScenarioData.hpp"
 #include "ScenarioCommandIds.hpp"
-extern "C" const char profile_ui_effect_label[];
+#include "ui/profile/PlayerSlotStorage.hpp"
 namespace th105 {
 // Unmapped emission helper only. It instantiates the implicit C++ destructor;
 // no target address, authored bytes or runtime call is assigned to this helper.

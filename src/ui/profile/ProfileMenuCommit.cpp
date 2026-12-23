@@ -1,4 +1,7 @@
 #include "ProfileMenu.hpp"
+#include "ui/profile/PlayerSlotStorage.hpp"
+#include "ui/replay/ReplayMenuDelete.hpp"
+#include "ui/profile/ProfileMenuCommit.hpp"
 
 extern "C" unsigned char *__cdecl _mbschr(
     const unsigned char *text, unsigned int ch);
@@ -8,13 +11,10 @@ extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char *path);
 extern "C" __declspec(dllimport) int __stdcall MoveFileA(
     const char *old_path, const char *new_path);
 
-extern "C" const char profile_directory_prefix[];
 extern "C" const char profile_copy_stem_suffix[] = "_";
 extern "C" const char profile_file_extension[] = ".dat";
 extern "C" const char profile_copy_success_text[] = "\x83\x52\x83\x73\x81\x5b\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
 extern "C" const char profile_copy_failure_text[] = "\x83\x52\x83\x73\x81\x5b\x82\xc9\x8e\xb8\x94\x73\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
-extern "C" const char profile_delete_success_text[];
-extern "C" const char profile_delete_failure_text[];
 extern "C" const char profile_rename_success_text[] = "\x96\xbc\x91\x4f\x82\xf0\x95\xcf\x8d\x58\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
 extern "C" const char profile_rename_failure_text[] =
     "\x96\xbc\x91\x4f\x82\xcc\x95\xcf\x8d\x58\x82\xc9\x8e\xb8\x94\x73\x82\xb5\x82\xdc\x82\xb5\x82"

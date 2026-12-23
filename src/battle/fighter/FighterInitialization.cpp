@@ -10,6 +10,8 @@
 #include <cstring>
 #include <deque>
 #include "characters/FighterCommandBits.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/fighter/FighterInitialization.hpp"
 
 // The target outlines these two checked deque operations.
 extern template th105::FighterSequenceSlot &
@@ -17,7 +19,6 @@ extern template th105::FighterSequenceSlot &
 extern template void std::deque<th105::FighterSequenceSlot>::_Tidy();
 
 namespace th105 {
-extern int g_weather;
 
 extern "C" void __cdecl _invalid_parameter_noinfo(void);
 

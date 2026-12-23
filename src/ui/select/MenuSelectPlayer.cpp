@@ -2,10 +2,9 @@
 #include "ui/design/DesignObjects.hpp"
 
 #include "input/InputSelection.hpp"
+#include "ui/menu/ConfigClose.hpp"
 
 namespace th105 {
-
-void close_config_menu();
 
 bool CMenuSelect::update_player_assignment()
 {

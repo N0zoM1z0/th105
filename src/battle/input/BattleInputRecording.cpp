@@ -8,6 +8,7 @@
 #include <cstring>
 #include <deque>
 #include <vector>
+#include "ui/replay/ReplayHeaderVersion.hpp"
 
 extern template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
 
@@ -15,7 +16,6 @@ namespace th105 {
 
 // The recording-format marker comes from a constant-return helper at
 // 0x0043AA40, not an inlined literal.
-int __cdecl get_current_replay_header_code();
 
 typedef char CFileReader_size_must_be_0x0c[
     sizeof(CFileReader) == 0x0c ? 1 : -1];

@@ -4,10 +4,10 @@
 #include "input/Input.hpp"
 #include <windows.h>
 #include <string>
+#include "battle/collision/OutcomeRandom.hpp"
+#include "battle/scenario/ScenarioEventNameResolver.hpp"
 
 namespace th105 {
-const char *__cdecl character_key_to_name(int);
-int __cdecl selector_random_roll(int);
 
 void CBattleManager::begin_win_quote()
 {

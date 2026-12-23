@@ -5,6 +5,7 @@
 #include "TextureHandleValue.hpp"
 
 #include <stddef.h>
+#include "engine/FramePresent.hpp"
 
 namespace th105 {
 
@@ -95,8 +96,6 @@ struct CRenderer : IRestore {
 };
 
 extern CRenderer g_renderer;
-
-bool present_d3d_frame();
 
 typedef char RenderStateCache_layout[
     sizeof(RenderStateCache) == 0x1c &&

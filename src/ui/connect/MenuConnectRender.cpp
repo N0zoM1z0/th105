@@ -6,8 +6,8 @@
 #include "config/GameConfig.hpp"
 #include <deque>
 #include <string>
+#include "ui/profile/ProfileUiMenuPresentation.hpp"
 namespace th105 {
-extern "C" void __stdcall render_menu_list(bool);
 void CMenuConnect::render()
 {
     if (state == ConnectProfileSelect) {

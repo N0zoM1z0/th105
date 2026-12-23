@@ -1,4 +1,5 @@
 #include "audio/DirectSound.hpp"
+#include "audio/BgmRuntimeData.hpp"
 
 namespace th105 {
 

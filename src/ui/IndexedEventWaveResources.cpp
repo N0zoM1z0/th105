@@ -1,11 +1,12 @@
 #include "audio/IndexedSoundEvents.hpp"
 #include "audio/WaveService.hpp"
+#include "ui/scene/SharedSceneBootstrap.hpp"
+#include "ui/IndexedEventWaveResources.hpp"
 
 namespace th105 {
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *destination, const char *format, ...);
-void __cdecl initialize_shared_battle_runtime();
 
 void __cdecl load_indexed_event_wave_resources()
 {

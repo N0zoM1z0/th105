@@ -4,6 +4,7 @@
 #include "ui/menu/Menu.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "input/DirectInputScanCodes.hpp"
+#include "ui/profile/UiMenuStackUpdate.hpp"
 
 namespace th105 {
 

@@ -1,4 +1,5 @@
 #include "platform/Win32Constants.hpp"
+#include "audio/BgmLoadingWorker.hpp"
 #ifdef TH105_WAVE_MERGED
 #include "audio/BgmService.hpp"
 #include "assets/ResourceHandleManager.hpp"

@@ -1,4 +1,6 @@
 #include "audio/BgmService.hpp"
+#include "audio/BgmRuntimeData.hpp"
+#include "audio/BgmServiceRuntime.hpp"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
@@ -12,7 +14,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #pragma function(log10)
 
 namespace th105 {
-extern const float logarithmic_volume_scale, direct_sound_volume_units;
 int __stdcall linear_gain_to_ds_volume(float gain)
 {
     gain = log10(static_cast<double>(gain));

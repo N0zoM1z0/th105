@@ -8,14 +8,13 @@
 #include <stddef.h>
 #include "characters/RosterFighters.hpp"
 #include "characters/youmu/YoumuActions.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/Mt19937.hpp"
 
 using namespace th105;
 
 namespace th105 {
-
-int __cdecl selector_random_roll(int limit);
-unsigned int __cdecl mt19937_next_u32();
-extern int g_battle_difficulty;
 
 __forceinline static float unsigned_random_as_float(int limit)
 {

@@ -7,10 +7,10 @@
 #include "ui/menu/MenuCursor.hpp"
 #include "input/InputManager.hpp"
 #include "ProfileDeckEdit.hpp"
+#include "input/MenuInputRuntime.hpp"
 #ifndef TH105_MENU_CURSOR_BINDINGS_ELSEWHERE
 #include "ui/menu/MenuCursorBindings.cpp"
 #endif
-extern "C" th105::CInputManager *g_active_menu_input;
 namespace th105 {
 void CProfileDeckEdit::select_filter(signed char page)
 {

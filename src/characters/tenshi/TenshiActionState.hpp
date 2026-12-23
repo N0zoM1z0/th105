@@ -6,16 +6,11 @@
 #include "battle/info/InfoManager.hpp"
 #include <deque>
 #include "characters/AnimationSequenceVirtuals.hpp"
+#include "battle/BattleState.hpp"
 namespace th105 {
 #define ENTRY(seq) (sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==(seq))
 
 struct InfoManager;
-extern int g_battle_difficulty;
-extern int g_weather;
-extern short g_weather_timer;
-extern unsigned char g_battle_stage;
-
 
 }
 
-namespace th105 {  }

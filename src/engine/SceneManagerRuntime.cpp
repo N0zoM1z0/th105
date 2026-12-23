@@ -4,15 +4,10 @@
 #include "audio/BgmService.hpp"
 #include "audio/WaveService.hpp"
 #include "engine/D3DRenderStates.hpp"
-
-namespace th105 {
-
-void __cdecl initialize_scene_resources();
-void __cdecl shutdown_scene_resources();
-void __cdecl update_scene_runtime();
-unsigned char __cdecl render_scene_fade_overlay();
-
-} // namespace th105
+#include "engine/SceneFrameUpdate.hpp"
+#include "engine/SceneResourceBootstrap.hpp"
+#include "engine/SceneResourceShutdown.hpp"
+#include "ui/scene/SceneFadeOverlay.hpp"
 
 void CSceneManager::update()
 {

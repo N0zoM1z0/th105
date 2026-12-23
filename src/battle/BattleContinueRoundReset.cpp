@@ -12,12 +12,10 @@
 #include <string>
 #include <cstring>
 #include <list>
-
-extern float stage_surface_heights[1280];
+#include "battle/BattleState.hpp"
+#include "battle/StageGeometry.hpp"
 
 namespace th105 {
-extern int g_pair_state;
-void __cdecl set_session_setup_option(unsigned);
 void CBattleManagerStory::continue_battle()
 {
     set_session_setup_option(SESSION_REPLAY_NONE);

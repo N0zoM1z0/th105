@@ -1,10 +1,10 @@
 #include "ScoreData.hpp"
 #include "ScoreBuffer.hpp"
 #include "assets/FileReader.hpp"
+#include "assets/ReplayCodec.hpp"
+#include "ui/replay/ReplayHeaderVersion.hpp"
 
 namespace th105 {
-int __cdecl get_current_replay_header_code();
-unsigned __cdecl encode_score_payload(const unsigned char *, unsigned, unsigned char *, unsigned);
 void ScoreData::save()
 {
     if (!initialized)

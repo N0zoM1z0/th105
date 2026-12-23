@@ -1,13 +1,9 @@
 #include "ui/scene/TitleScene.hpp"
 #include "battle/GameMode.hpp"
 #include "input/MenuInputRuntime.hpp"
+#include "ui/menu/MenuSceneData.hpp"
 
 namespace th105 {
-
-unsigned int get_session_setup_option();
-extern "C" const char title_base_path[];
-extern "C" const char title_menu_item_path[];
-extern "C" const char title_design_path[];
 
 CTitle::CTitle()
 {

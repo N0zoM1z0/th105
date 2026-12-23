@@ -5,15 +5,8 @@
 #include "EventEffectState.hpp"
 #include "EventEffectStateData.hpp"
 #include "battle/info/InfoManager.hpp"
-
-namespace th105 {
-
-extern int g_announced_weather;
-extern int g_weather_forecast;
-int __cdecl lookup_event_effect_record(int event_id);
-
-
-} // namespace th105
+#include "battle/BattleState.hpp"
+#include "battle/effects/EventEffectRecordLookup.hpp"
 
 using namespace th105;
 

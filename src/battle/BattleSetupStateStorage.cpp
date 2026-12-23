@@ -3,6 +3,7 @@
 #include "battle/WeatherIds.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "SharedBattleRuntime.hpp"
+#include "battle/BattleState.hpp"
 
 namespace th105 {
 

@@ -4,12 +4,10 @@
 #include "battle/BattleCamera.hpp"
 #include "characters/Character.hpp"
 #include "characters/FighterCommandBits.hpp"
+#include "battle/StageGeometry.hpp"
+#include "battle/fighter/FighterGates.hpp"
 
 namespace th105 {
-
-
-float __fastcall stage_surface_height_at_x(::AnimationObject *object);
-int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
 
 unsigned char Character::resolve_stage_surface_landing_transition()
 {
@@ -58,9 +56,6 @@ unsigned char Character::resolve_stage_surface_landing_transition()
     set_action(FighterFall);
     return 1;
 }
-
-
-
 
 } // namespace th105
 

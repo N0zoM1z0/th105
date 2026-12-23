@@ -2,13 +2,10 @@
 #include "battle/WeatherIds.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "battle/PairEmbeddedMode.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
 
 namespace th105 {
-extern int g_weather;
-extern int g_weather_forecast;
-extern short g_weather_timer;
-extern int g_pair_state;
-int __cdecl selector_random_roll(int limit);
 
 void CBattleManager::update_presentation()
 {

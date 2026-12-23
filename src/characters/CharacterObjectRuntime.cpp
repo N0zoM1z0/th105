@@ -2,13 +2,7 @@
 #include "battle/animation/AttackObject.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/RosterObjectPools.hpp"
-
-namespace th105 {
-
-float __cdecl lookup_orientation_sine_quantized_abs(float angle);
-float __cdecl lookup_orientation_cosine_quantized_abs(float angle);
-
-} // namespace th105
+#include "engine/AngleLookup.hpp"
 
 void AnimationObjectBase::set_velocity_polar(float angle, float magnitude)
 {

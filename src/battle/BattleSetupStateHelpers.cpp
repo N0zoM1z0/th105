@@ -4,11 +4,9 @@
 #include "SharedBattleRuntime.hpp"
 
 #include <math.h>
+#include "engine/AngleLookup.hpp"
 
 namespace th105 {
-
-float __cdecl lookup_orientation_sine_quantized_abs(float phase);
-float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 
 // Static storage starts zeroed; pair setup supplies the live state later.
 BattleCamera::BattleCamera()
@@ -235,6 +233,5 @@ unsigned char FighterPhaseContext::finish_fighter_slot_setup(int slot)
     }
     return 0;
 }
-
 
 } // namespace th105

@@ -1,4 +1,5 @@
 #include "audio/BgmService.hpp"
+#include "audio/BgmServiceLeaves.hpp"
 
 extern "C" __declspec(dllimport) long __stdcall CoInitialize(void *);
 extern "C" __declspec(dllimport) void __stdcall CoUninitialize();

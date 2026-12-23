@@ -11,16 +11,10 @@
 #include "SharedBattleRuntime.hpp"
 
 #include <cstring>
-
-extern float stage_surface_heights[0x500];
+#include "battle/BattleState.hpp"
+#include "battle/StageGeometry.hpp"
 
 namespace th105 {
-
-
-
-extern EventEffectStateData *g_event_effect_state;
-extern int g_pair_state;
-extern short g_weather_timer;
 
 void CBattleManagerBase::initialize_fighter_pair()
 {

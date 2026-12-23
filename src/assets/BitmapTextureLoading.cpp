@@ -2,9 +2,8 @@
 #include "assets/CBitmapData.hpp"
 #include "assets/PaletteData.hpp"
 #include <string.h>
+#include "assets/TextureLoaderRuntime.hpp"
 namespace th105 {
-extern int g_bitmap_texture_levels;
-extern int g_bitmap_texture_base_level;
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
 struct TextureFileLoading {
     static void __stdcall upload(const CBitmapData *bitmap, void *bits, unsigned pitch, unsigned char pixel_format);

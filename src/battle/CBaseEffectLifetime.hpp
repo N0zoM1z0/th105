@@ -1,5 +1,6 @@
 #pragma once
 #include "engine/CRenderer.hpp"
+#include "battle/BattleEffectBootstrap.hpp"
 
 namespace th105 {
 
@@ -22,7 +23,5 @@ private:
 
 typedef char CBaseEffectSize[sizeof(CBaseEffect) == 8 ? 1 : -1];
 extern CBaseEffect g_battle_effect;
-void __cdecl initialize_scene_auxiliary();
-void __cdecl shutdown_scene_auxiliary();
 
 } // namespace th105

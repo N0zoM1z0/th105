@@ -55,6 +55,6 @@ typedef char GameConfigLayout[
     sizeof(GameConfig) == 0x74 ? 1 : -1];
 
 extern GameConfig g_game_config;
-GameConfig *get_game_config();
 
+GameConfig *get_game_config();
 } // namespace th105

@@ -3,12 +3,12 @@
 #include "battle/GameMode.hpp"
 #include "network/NetworkOwners.hpp"
 #include "input/ReplayStorage.hpp"
+#include "ui/menu/ContinueReplaySave.hpp"
 
 namespace th105 {
 
 // This caller uses the storage directly; unlike the accessor TU, the target
 // emits a memory CMP and therefore does not see this object through volatile.
-extern unsigned g_session_setup_option;
 
 void save_recorded_replay()
 {

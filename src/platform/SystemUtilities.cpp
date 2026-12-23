@@ -5,6 +5,7 @@
 #include <objbase.h>
 #include <string.h>
 #include <stdlib.h>
+#include "platform/SystemUtilities.hpp"
 
 namespace th105 {
 
@@ -129,6 +130,5 @@ unsigned char initialize_keyboard_device()
             static_cast<IDirectInputDevice8 *>(g_direct_input_backend.keyboard_device));
     return 1;
 }
-
 
 } // namespace th105

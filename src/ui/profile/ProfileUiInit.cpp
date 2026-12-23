@@ -9,16 +9,11 @@
 #include "input/InputManager.hpp"
 
 #include <string.h>
+#include "ui/profile/PlayerSlotStorage.hpp"
+#include "ui/profile/ProfileUiStorage.hpp"
+#include "ui/profile/ProfileUiInit.hpp"
 
 namespace th105 {
-
-extern "C" const char profile_ui_effect_label[];
-extern "C" const char profile_menu_back_path[];
-extern "C" const char profile_menu_profile_path[];
-extern "C" const char profile_menu_window_path[];
-extern "C" const char profile_menu_profile_edit_path[];
-extern "C" const char profile_cursor_path[];
-extern "C" const char profile_list_seat_path[];
 
 bool __cdecl initialize_profile_ui(CInputManager *input)
 {

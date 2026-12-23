@@ -1,12 +1,11 @@
 #include "ui/select/SelectConstructor.hpp"
 #include "SelectScenario.hpp"
+#include "battle/scenario/ScenarioEventNameResolver.hpp"
+#include "ui/menu/MenuSceneData.hpp"
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);
-extern "C" const char scenario_stand_path_format[];
 namespace th105 {
-
-const char *__cdecl character_key_to_name(int character);
 
 void CSelectScenario::apply_scenario(int scenario_id)
 {

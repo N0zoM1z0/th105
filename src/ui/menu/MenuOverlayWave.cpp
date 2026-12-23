@@ -12,12 +12,11 @@
 #include "input/InputManager.hpp"
 
 #include <vector>
-
-extern "C" th105::CInputManager *g_active_menu_input;
+#include "input/MenuInputRuntime.hpp"
+#include "ui/profile/ProfileUiStorage.hpp"
 
 namespace th105 {
 
-extern ::CDesignObjectBase *g_profile_message_main;
 void CMenuConnect::on_resume()
 {
     state=ConnectMain;

@@ -19,14 +19,9 @@
 #include "audio/BgmService.hpp"
 #include "input/DirectInputScanCodes.hpp"
 #include "characters/CharacterIds.hpp"
-
-namespace th105 {
-
-extern HWND g_main_window;
-
-void __cdecl initialize_player_profiles_from_game_config();
-
-} // namespace th105
+#include "platform/ApplicationStartupData.hpp"
+#include "ui/profile/GameConfigProfileStartup.hpp"
+#include "engine/SceneResourceBootstrap.hpp"
 
 // Keep the deque body visible to VC8's alias analysis, but retain both calls.
 template __declspec(noinline) void std::deque<CInputManager *>::push_back(

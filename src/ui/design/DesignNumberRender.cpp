@@ -8,14 +8,12 @@
 #include "DesignObjects.hpp"
 #include <math.h>
 #include <stddef.h>
+#include "ui/design/DesignNumberRender.hpp"
 
 #pragma float_control(except, off, push)
 
 namespace th105 {
 // Ordinary unexported definitions let VC8 choose the private calling protocol.
-void __stdcall render_floating(CNumber *number, float value,
-    float x, float y, int integer_digits, int fractional_digits, char show_positive_sign);
-void __stdcall render_bound(CNumber *number, float x, float y);
 
 } // namespace th105
 

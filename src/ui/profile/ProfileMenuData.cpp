@@ -3,8 +3,7 @@
 #include "assets/FileReader.hpp"
 
 #include <string.h>
-
-extern "C" const char profile_directory_prefix[];
+#include "ui/profile/PlayerSlotStorage.hpp"
 
 namespace th105 {
 

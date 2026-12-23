@@ -1,10 +1,9 @@
 #include "AnimationAuxiliarySprite.hpp"
 #include "battle/BattleRenderHelpers.hpp"
 #include "engine/CRenderer.hpp"
+#include "battle/BattleState.hpp"
 
 namespace th105 {
-
-extern unsigned char g_battle_render_pass;
 
 void AuxiliarySprite::render_auxiliary()
 {

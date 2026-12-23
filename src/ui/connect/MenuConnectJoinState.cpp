@@ -5,9 +5,8 @@
 #include "engine/SceneIds.hpp"
 #include "ui/connect/MenuConnectStateRuntime.hpp"
 #include "input/DirectInputScanCodes.hpp"
+#include "ui/connect/MenuConnectText.hpp"
 namespace th105 {
-extern "C" const char connect_play_prompt[],connect_connecting_message[],connect_watch_instead_prompt[],
- connect_failed_message[],connect_match_in_progress_message[],connect_no_match_message[],connect_watching_refused_message[];
 bool CMenuConnect::update_join()
 {
  switch(substate) {

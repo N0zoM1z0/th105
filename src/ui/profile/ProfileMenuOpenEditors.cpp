@@ -1,11 +1,9 @@
 #include "ProfileMenu.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "ProfileSubmenus.hpp"
-
+#include "ui/scene/UiSceneStateFacades.hpp"
 
 namespace th105 {
-
-void __cdecl install_menu_object(void *object);
 
 bool CProfileMenu::update_deck_edit()
 {

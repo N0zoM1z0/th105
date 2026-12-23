@@ -2,16 +2,14 @@
 #include "TitleScene.hpp"
 #include "ui/select/UiMenuStackControl.hpp"
 #include "LoadingWatch.hpp"
-
-extern "C" void __cdecl play_bgm(const char *path);
-extern "C" void __cdecl clear_network_session();
-extern "C" const char title_bgm_path[];
+#include "audio/BgmPlayback.hpp"
+#include "engine/AngleLookup.hpp"
+#include "network/NetworkSessionClear.hpp"
+#include "ui/scene/Title.hpp"
 
 const char title_bgm_path[] = "data/bgm/op.ogg";
 
 namespace th105 {
-
-float __cdecl lookup_orientation_cosine(int angle);
 
 void CTitle::uncalled_scene_hook()
 {

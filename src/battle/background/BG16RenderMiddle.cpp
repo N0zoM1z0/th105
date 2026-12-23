@@ -1,8 +1,8 @@
 #include "battle/background/BackgroundDerived.hpp"
 #include "battle/BattleCamera.hpp"
 #include "engine/CRenderer.hpp"
+#include "engine/AngleLookup.hpp"
 namespace th105 {
-extern float __cdecl lookup_orientation_sine(int angle);
 
 void BG16::render_middle()
 {

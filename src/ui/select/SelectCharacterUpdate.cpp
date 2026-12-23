@@ -7,11 +7,11 @@
 #include "ui/menu/MenuCursor.hpp"
 #include "battle/GameMode.hpp"
 #include <stddef.h>
+#include "battle/collision/OutcomeRandom.hpp"
+#include "ui/menu/MenuSceneData.hpp"
+#include "ui/menu/ScenarioMatchPreparation.hpp"
 
 namespace th105 {
-int __cdecl selector_random_roll(int count);
-void __cdecl prepare_scenario_match(int player);
-extern "C" const int select_character_grid_ids[];
 
 int CSelect::update_characters()
 {

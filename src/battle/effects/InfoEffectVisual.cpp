@@ -5,10 +5,7 @@
 #include "battle/info/InfoManager.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
 #include <stddef.h>
-namespace th105 {
-
-float __cdecl lookup_orientation_cosine(int);
-} // namespace th105
+#include "engine/AngleLookup.hpp"
 
 using namespace th105;
 

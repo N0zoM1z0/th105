@@ -1,3 +1,4 @@
+#include "engine/Mt19937.hpp"
 namespace th105 {
 
 int g_mt19937_index = 625;

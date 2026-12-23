@@ -2,8 +2,7 @@
 
 #include <string>
 #include "engine/SceneIds.hpp"
-
-extern "C" int g_scene_mode;
+#include "ui/menu/MenuSceneData.hpp"
 
 namespace th105 {
 

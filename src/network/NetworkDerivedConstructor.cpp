@@ -1,4 +1,5 @@
 #include "NetworkOwners.hpp"
+#include "network/NetworkDerivedConstructor.hpp"
 
 namespace th105 {
 

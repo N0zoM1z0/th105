@@ -1,5 +1,6 @@
 #include "audio/IndexedSoundEvents.hpp"
 #include "audio/WaveService.hpp"
+#include "battle/BattleEvents.hpp"
 
 namespace th105 {
 

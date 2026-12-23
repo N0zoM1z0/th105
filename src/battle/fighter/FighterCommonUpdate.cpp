@@ -1,4 +1,5 @@
 #include "battle/collision/Collision.hpp"
+#include "battle/fighter/FighterCommonUpdate.hpp"
 
 namespace th105 {
 

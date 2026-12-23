@@ -5,10 +5,9 @@
 #include "ui/menu/MenuContinueEnd.hpp"
 
 #include <new>
+#include "ui/scene/UiSceneStateFacades.hpp"
 
 namespace th105 {
-
-void __cdecl install_menu_object(void *object);
 
 void CBattleManagerArcade::enter_battle_phase(int phase)
 {

@@ -8,9 +8,9 @@
 #include "ui/menu/MenuCursor.hpp"
 #include <vector>
 #include <stddef.h>
+#include "battle/collision/OutcomeRandom.hpp"
 
 namespace th105 {
-int __cdecl selector_random_roll(int count);
 
 int CSelect::update_stage()
 {

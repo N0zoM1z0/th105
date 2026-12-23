@@ -1,6 +1,7 @@
 #include "config/GameConfig.hpp"
 
 #include "PlayerSlotRecord.hpp"
+#include "ui/profile/GameConfigProfileStartup.hpp"
 
 namespace th105 {
 

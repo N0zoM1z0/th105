@@ -1,13 +1,14 @@
 // Native application thread callbacks.
 #include "platform/ApplicationState.hpp"
 #include "engine/SceneManager.hpp"
+#include "platform/ApplicationControlWorker.hpp"
+#include "platform/ApplicationGraphicsWorker.hpp"
+#include "platform/ApplicationThreadEntries.hpp"
 
 extern "C" __declspec(dllimport) long __stdcall CoInitialize(void *);
 extern "C" __declspec(dllimport) void __stdcall CoUninitialize();
 
 namespace th105 {
-extern "C" void __cdecl application_control_worker();
-extern "C" void __cdecl application_graphics_worker();
 
 extern "C" unsigned long __stdcall bootstrap_control_thread(void *)
 {

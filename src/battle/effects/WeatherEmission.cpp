@@ -2,13 +2,12 @@
 #include "battle/effects/EventEffectStateData.hpp"
 #include "battle/WeatherIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "battle/effects/EffectGlobalForwarders.hpp"
+#include "battle/effects/WeatherEmission.hpp"
 class WeatherEffectObject;
 namespace th105 {
-extern unsigned char g_battle_stage;
-extern int g_event_runtime_state;
-extern int g_event_runtime_zero;
-int __cdecl selector_random_roll(int);
-WeatherEffectObject *__cdecl emit_weather_effect(int, float, float, int, int);
 #define WEATHER_TICKS g_event_runtime_zero
 #define RANDOM_FLOAT(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
 void __cdecl update_weather_emission(int weather_id)

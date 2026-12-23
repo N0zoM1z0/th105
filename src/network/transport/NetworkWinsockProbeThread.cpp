@@ -5,6 +5,7 @@
 #include <vector>
 #include <string.h>
 #include "platform/Win32Constants.hpp"
+#include "network/transport/NetworkWinsockProbeThread.hpp"
 
 namespace th105 {
 extern "C" __declspec(dllimport) void *__stdcall CreateEventA(

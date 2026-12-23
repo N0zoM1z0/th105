@@ -1,4 +1,5 @@
 #include "ScenarioData.hpp"
+#include "engine/AngleLookup.hpp"
 
 template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
 
@@ -86,8 +87,6 @@ void CScenarioData::reset_runtime_state()
 
 namespace th105 {
 
-float __cdecl lookup_orientation_cosine(int angle);
-
 void ScenarioTextEntryDC::render_dynamic()
 {
     if (visible == 0)
@@ -106,7 +105,6 @@ void ScenarioTextEntryDC::render_dynamic()
 }
 
 } // namespace th105
-
 
 namespace th105 {
 

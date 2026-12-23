@@ -4,12 +4,7 @@
 #include "battle/spell/SpellRuntime.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/youmu/YoumuActions.hpp"
-
-namespace th105 {
-
-int __cdecl selector_random_roll(int limit);
-
-} // namespace th105
+#include "battle/collision/OutcomeRandom.hpp"
 
 using namespace th105;
 

@@ -1,9 +1,9 @@
 #include "ui/select/SelectScenario.hpp"
 #include "engine/CRenderer.hpp"
+#include "ui/menu/MenuSceneData.hpp"
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);
-extern "C" const char guide_texture_path_format[];
 
 namespace th105 {
 

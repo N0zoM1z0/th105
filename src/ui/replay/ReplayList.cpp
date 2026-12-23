@@ -1,6 +1,7 @@
 #include "FileList.hpp"
 #include "input/ReplayStorage.hpp"
 #include "input/Input.hpp"
+#include "ui/replay/ReplayHeaderVersion.hpp"
 
 extern template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
 extern template __declspec(noinline) std::string &std::string::assign(const std::string &, std::size_t, std::size_t);
@@ -11,7 +12,6 @@ extern const char replay_list_pattern[] = "Replay/*.rep";
 extern const char replay_extension_pattern[] = "*.rep";
 extern const char replay_directory_name[] = "Replay";
 
-extern int get_current_replay_header_code();
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);
 

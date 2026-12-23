@@ -21,7 +21,8 @@ typedef char NetworkAcceptPacketLayout[
     offsetof(NetworkAcceptPacketHeader, code) == 4 &&
     offsetof(NetworkAcceptPacketHeader, payload_size) == 8 ? 1 : -1];
 
-void __stdcall network_udp_accept(CNetworkUDP *owner,
-    const NetworkSocketAddress *sender, const NetworkAcceptPacketHeader *packet);
+class CNetworkUDP;
+struct NetworkSocketAddress;
 
+void __stdcall network_udp_accept(CNetworkUDP *owner, const NetworkSocketAddress *sender, const NetworkAcceptPacketHeader *packet);
 } // namespace th105

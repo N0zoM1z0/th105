@@ -11,7 +11,7 @@
 #include <deque>
 #include <string>
 #include <cstring>
-extern "C" const char connect_address_list_path[];
+#include "ui/connect/MenuConnectText.hpp"
 
 namespace th105 {
 // address.txt: one "host:port" per line, at most 16.

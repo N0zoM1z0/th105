@@ -12,21 +12,19 @@
 #include "network/NetworkOwners.hpp"
 
 #include <deque>
+#include "battle/GameMode.hpp"
+#include "ui/menu/MenuSceneData.hpp"
+#include "ui/scene/AsyncSceneLoad.hpp"
+#include "ui/scene/SceneTransitionState.hpp"
 
 namespace th105 {
 
-unsigned char __cdecl start_async_engine_scene_load(int scene);
-int __cdecl get_async_scene_load_request();
-
-extern "C" const char ending_staffroll_path[];
 void Ending::on_scene_enter(int)
 {
     g_battle_phase_block->load_story_ending_page();
     cluster.register_builtin_commands();
     cluster.load_script(ending_staffroll_path);
 }
-
-CNetworkBase *get_network_session();
 
 Ending::Ending()
 {

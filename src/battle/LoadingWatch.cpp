@@ -10,10 +10,9 @@
 #include "input/InputSelection.hpp"
 #include "ui/scene/SceneTransitionState.hpp"
 #include "input/DirectInputScanCodes.hpp"
+#include "ui/scene/AsyncSceneLoad.hpp"
 
 namespace th105 {
-
-unsigned char __cdecl start_async_engine_scene_load(int scene);
 
 int CLoadingWatch::update()
 {

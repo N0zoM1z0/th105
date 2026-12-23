@@ -1,5 +1,6 @@
 #include "AudioSchedulerRuntime.hpp"
 #include "platform/Win32Constants.hpp"
+#include "audio/AudioSchedulerListeners.hpp"
 
 namespace th105 {
 

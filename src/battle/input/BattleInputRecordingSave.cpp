@@ -4,10 +4,9 @@
 #include <deque>
 #include <time.h>
 #include <vector>
+#include "ui/replay/ReplayHeaderVersion.hpp"
 
 namespace th105 {
-
-int __cdecl get_current_replay_header_code();
 
 // Write the captured matches, not every slot reserved for the session.
 void ReplayStorage::save(const char *path)

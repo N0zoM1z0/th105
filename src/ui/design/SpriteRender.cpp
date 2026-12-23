@@ -4,13 +4,7 @@
 
 #include <stddef.h>
 #include "engine/D3DRenderStates.hpp"
-
-namespace th105 {
-
-float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
-float __cdecl lookup_orientation_sine_quantized_abs(float phase);
-
-} // namespace th105
+#include "engine/AngleLookup.hpp"
 
 using th105::g_title_resource_manager;
 using th105::g_d3d_backend;

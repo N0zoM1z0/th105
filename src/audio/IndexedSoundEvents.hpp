@@ -1,4 +1,5 @@
 #pragma once
+#include "battle/BattleEvents.hpp"
 
 namespace th105 {
 
@@ -41,6 +42,5 @@ enum SystemSound {
 };
 
 extern unsigned g_indexed_event_handles[128];
-void __cdecl dispatch_indexed_event(unsigned index);
 
 } // namespace th105

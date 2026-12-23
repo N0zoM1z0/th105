@@ -9,14 +9,12 @@
 
 #include "ui/menu/MenuContinueEnd.hpp"
 #include <new>
+#include "battle/BattleState.hpp"
+#include "battle/fighter/FighterRoundTransition.hpp"
+#include "ui/scene/AsyncSceneLoad.hpp"
+#include "ui/scene/UiSceneStateFacades.hpp"
 
 namespace th105 {
-
-void __fastcall reset_fighter_round_counters(Character *fighter);
-
-extern unsigned char g_battle_stage;
-unsigned char __cdecl start_async_engine_scene_load(int scene);
-void __cdecl install_menu_object(void *object);
 
 void CBattleManagerStory::enter_battle_phase(int phase)
 {

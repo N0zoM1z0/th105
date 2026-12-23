@@ -1,8 +1,7 @@
 #include "input/InputManager.hpp"
+#include "input/DirectInputShutdown.hpp"
 
 namespace th105 {
-
-__declspec(noinline) void shutdown_direct_input();
 
 DirectInputBackend g_direct_input_backend;
 

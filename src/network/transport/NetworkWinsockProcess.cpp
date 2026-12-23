@@ -2,9 +2,9 @@
 #include <winsock2.h>
 #include <windows.h>
 #include "platform/Win32Constants.hpp"
+#include "network/transport/NetworkWinsockStorage.hpp"
 
 namespace th105 {
-extern "C" WSADATA g_winsock_data;
 
 static void __stdcall show_winsock_error(const char *text)
 {

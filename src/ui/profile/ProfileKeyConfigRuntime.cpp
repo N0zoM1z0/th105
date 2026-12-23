@@ -11,13 +11,10 @@
 #include <string.h>
 #include <cstdlib>
 #include "input/DirectInputScanCodes.hpp"
+#include "input/InputActiveSourceFacade.hpp"
+#include "input/InputSelectionInitialization.hpp"
 
 namespace th105 {
-
-signed char __cdecl get_active_input_source();
-extern "C" CInputManager *g_active_menu_input;
-
-void __cdecl rebind_selected_input(int slot, signed char prefer_other);
 
 CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
     : keyboard_labels(0), gamepad_labels(0)

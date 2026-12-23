@@ -1,10 +1,10 @@
 #include "battle/CBaseEffectLifetime.hpp"
+#include "battle/BattleEffectBootstrap.hpp"
 
 namespace th105 {
 
 CBaseEffect g_battle_effect;
 // D3DX effect data recovered from the original executable by the game build.
-extern const unsigned char battle_effect_program[0xac8];
 
 void __cdecl initialize_scene_auxiliary()
 {

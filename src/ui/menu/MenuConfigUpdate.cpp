@@ -10,10 +10,9 @@
 
 #include <windows.h>
 #include "input/DirectInputScanCodes.hpp"
+#include "platform/ApplicationStartupData.hpp"
 
 namespace th105 {
-
-extern HWND g_main_window;
 
 bool CMenuConfig::update()
 {

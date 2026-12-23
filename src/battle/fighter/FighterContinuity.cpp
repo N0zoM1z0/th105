@@ -3,10 +3,10 @@
 #include "battle/WeatherIds.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
 #include "battle/info/InfoManager.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/fighter/FighterContinuity.hpp"
 
 namespace th105 {
-
-extern int g_weather;
 
 enum { CardChargeFullSound = 0x24 };
 

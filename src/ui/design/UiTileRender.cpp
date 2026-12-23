@@ -4,13 +4,8 @@
 
 #include <stddef.h>
 #include "engine/D3DRenderStates.hpp"
+#include "engine/AngleLookup.hpp"
 
-namespace th105 {
-
-float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
-float __cdecl lookup_orientation_sine_quantized_abs(float phase);
-
-} // namespace th105
 using namespace th105;
 
 // The target materializes shared geometry/UV values as float before reuse.

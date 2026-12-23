@@ -1,6 +1,7 @@
 #include "ui/menu/MenuConfig.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
 #include "config/GameConfig.hpp"
+#include "ui/menu/ConfigClose.hpp"
 
 namespace th105 {
 

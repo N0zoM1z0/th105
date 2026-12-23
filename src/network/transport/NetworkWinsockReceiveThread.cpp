@@ -11,6 +11,7 @@
 #include <stdlib.h>
 #include <stddef.h>
 #include "platform/Win32Constants.hpp"
+#include "network/transport/NetworkWinsockReceiveThread.hpp"
 
 namespace th105 {
 extern "C" int __stdcall recvfrom(unsigned int socket, char *buffer, int size,

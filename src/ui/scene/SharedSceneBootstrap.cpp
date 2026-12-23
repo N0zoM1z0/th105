@@ -7,10 +7,10 @@
 
 #include <string.h>
 #include <utility>
+#include "assets/CaseInsensitivePathHash.hpp"
+#include "ui/scene/SharedSceneBootstrap.hpp"
 
 namespace th105 {
-
-unsigned __cdecl case_insensitive_crc32(const unsigned char *bytes, int length);
 
 void __cdecl initialize_shared_battle_runtime()
 {

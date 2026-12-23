@@ -3,11 +3,11 @@
 #include "characters/Character.hpp"
 #include <deque>
 #include "characters/FighterCommandBits.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
 
 namespace th105 {
 
-extern int g_battle_difficulty;
-int __cdecl selector_random_roll(int);
 // 0x00463E40: sample the player's input, or let the CPU policy choose it.
 void Character::update_scripted_input_state()
 {

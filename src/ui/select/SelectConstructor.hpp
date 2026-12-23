@@ -13,6 +13,7 @@
 #include <deque>
 #include <vector>
 #include <stddef.h>
+#include "battle/GameMode.hpp"
 namespace th105 {
 extern "C" const int select_stage_ids[],select_default_bgm_ids[],select_alternate_bgm_ids[];
 extern "C" const char select_ctor_bg[],select_ctor_names[],select_ctor_rnd_names[],select_ctor_character_design[];
@@ -20,7 +21,6 @@ extern "C" const char select_ctor_cursor_format[],select_ctor_back1[],select_cto
 extern "C" const char select_ctor_bg_picture_format[],select_ctor_bg_name_format[],select_ctor_music[];
 extern "C" const char select_ctor_palette_format[],select_ctor_stand_format[];
 struct CNetworkBase;
-CNetworkBase *get_network_session();
 struct SelectCursor2D {
     MenuCursorState horizontal;
     MenuCursorState vertical;

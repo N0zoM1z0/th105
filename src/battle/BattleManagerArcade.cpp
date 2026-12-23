@@ -7,15 +7,13 @@
 #include "battle/effects/BattleEnvironment.hpp"
 #include "GameMode.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
+#include "audio/BgmPlayback.hpp"
+#include "battle/BattleStageMusic.hpp"
 
 template __declspec(noinline) std::list<int>::iterator std::list<int>::erase(std::list<int>::iterator);
 
 namespace th105 {
 
-
-
-extern "C" const char arcade_bgm_path_format[];
-extern "C" void __cdecl load_bgm_source(const char *path);
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);
 

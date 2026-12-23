@@ -1,10 +1,11 @@
 #include "ProfileMenuControllerRuntime.hpp"
 #include <stddef.h>
+#include "platform/ApplicationStartupData.hpp"
+#include "ui/profile/ProfileImeWindow.hpp"
 
 struct HWND__;
 
 namespace th105 {
-extern HWND__ *g_main_window;
 
 struct ImeRect { long left, top, right, bottom; };
 struct ImePoint { long x, y; };

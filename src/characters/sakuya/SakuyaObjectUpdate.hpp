@@ -1,15 +1,10 @@
 #pragma once
 
 #include <stddef.h>
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/AngleAtan2.hpp"
+#include "engine/AngleLookup.hpp"
+#include "engine/SqrtFloat.hpp"
+#include "engine/StrictFpMathPrimitives.hpp"
 
-namespace th105 {
-
-int __cdecl selector_random_roll(int);
-float __cdecl atan2_degrees(float,float);
-float __cdecl square_float_value(float);
-float __cdecl sqrt_float_value(float);
-float __cdecl lookup_orientation_sine_quantized_abs(float);
-float __cdecl lookup_orientation_cosine_quantized_abs(float);
-
-extern int g_battle_difficulty;
-}

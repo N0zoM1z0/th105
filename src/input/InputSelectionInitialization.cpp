@@ -1,5 +1,6 @@
 #include "MenuInputRuntime.hpp"
 #include "InputSelection.hpp"
+#include "input/InputSelectionInitialization.hpp"
 
 extern template __declspec(noinline) std::vector<CInputManagerEx>::reference
 std::vector<CInputManagerEx>::operator[](size_type);

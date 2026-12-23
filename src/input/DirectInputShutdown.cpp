@@ -1,5 +1,6 @@
 #include "input/InputManager.hpp"
 #include <stddef.h>
+#include "input/DirectInputShutdown.hpp"
 struct _GUID;
 namespace th105 {
 // Actual IDirectInputDevice8 COM prefix. Uncalled descriptor types stay

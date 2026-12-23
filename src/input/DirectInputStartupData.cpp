@@ -1,4 +1,5 @@
 #include "input/DirectInputInterfaces.hpp"
+#include "input/DirectInputStartupData.hpp"
 
 namespace th105 {
 

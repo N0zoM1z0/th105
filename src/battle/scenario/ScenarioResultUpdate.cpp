@@ -1,8 +1,7 @@
 #include "battle/scenario/ScenarioData.hpp"
+#include "engine/AngleLookup.hpp"
 
 namespace th105 {
-float __cdecl lookup_orientation_cosine(int value);
-float __cdecl lookup_orientation_sine(int value);
 
 bool ScenarioResultResource::update()
 {

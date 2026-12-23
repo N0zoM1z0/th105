@@ -1,8 +1,8 @@
 #include "InputCluster.hpp"
+#include "input/MenuInputRuntime.hpp"
+#include "input/InputActiveSourceFacade.hpp"
 
 namespace th105 {
-
-extern CInputManagerCluster g_combined_menu_input;
 
 signed char get_active_input_source()
 {

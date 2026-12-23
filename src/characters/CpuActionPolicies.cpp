@@ -9,11 +9,10 @@
 #include "characters/RosterFighters.hpp"
 
 #include <stdlib.h>
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/Mt19937.hpp"
 
 namespace th105 {
-
-unsigned int __cdecl mt19937_next_u32();
-int __cdecl selector_random_roll(int limit);
 
 #define RANDOM_BELOW(n) static_cast<unsigned>(selector_random_roll(n))
 #define PREPARE()                                                                                  \

@@ -1,5 +1,6 @@
 #include "NetworkSessionShutdown.hpp"
 #include "ui/scene/Title.hpp"
+#include "network/NetworkSessionClear.hpp"
 
 namespace th105 {
 

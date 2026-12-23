@@ -2,6 +2,8 @@
 // The included input runtime supplies the actual axis callback and vector types.
 #include "input/DirectInputFormats.hpp"
 #include "input/InputManager.cpp"
+#include "input/DirectInputStartupData.hpp"
+#include "input/DirectInputGamepadBootstrap.hpp"
 namespace th105 {
 struct EnumDeviceInstance { unsigned size; unsigned char instance_guid[16]; };
 struct EnumDirectInput;
@@ -59,8 +61,6 @@ struct DirectInputEnumVtable {
  long (__stdcall *enum_devices)(DirectInputEnum8 *,unsigned,int (__stdcall *)(const EnumDeviceInstance *,void *),void *,unsigned);
 };
 struct DirectInputEnum8 { DirectInputEnumVtable *vtable; };
-extern const char direct_input_enum_gamepads_error[];
-extern const char direct_input_error_title[];
 unsigned char initialize_gamepad_devices()
 {
  DirectInputEnum8 *di=static_cast<DirectInputEnum8 *>(g_direct_input_backend.direct_input);

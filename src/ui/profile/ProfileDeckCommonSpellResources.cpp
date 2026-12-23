@@ -1,15 +1,12 @@
 #include "ui/CommonSpellResources.hpp"
 #include "assets/TextFontOwner.hpp"
 #include "ui/scene/Title.hpp"
+#include "battle/spell/CommonSpellStorage.hpp"
+#include "ui/profile/PlayerSlotStorage.hpp"
 
 namespace th105 {
 
 ProfileDeckRefreshFacade g_bootstrap_deck_refresh;
-
-extern "C" const char profile_ui_effect_label[];
-extern "C" const char common_spell_bar_path[];
-extern "C" const char common_spell_name[];
-extern "C" const char common_spell_csv_path[];
 
 void ProfileDeckRefreshFacade::clear_common_resources()
 {

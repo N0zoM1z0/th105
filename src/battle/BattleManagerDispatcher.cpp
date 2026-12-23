@@ -9,13 +9,13 @@
 #include <new>
 #include "input/ReplayStorage.hpp"
 #include "input/DirectInputScanCodes.hpp"
+#include "battle/GameMode.hpp"
+#include "ui/scene/UiSceneStateFacades.hpp"
 
 namespace th105 {
 
 struct CNetworkBase;
-CNetworkBase *get_network_session();
 
-void __cdecl install_menu_object(void *object);
 int CBattleManager::update_frame()
 {
     if (has_menu_above_suspended())

@@ -4,15 +4,9 @@
 #include "battle/info/InfoManager.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "battle/info/InfoManager.hpp"
-
-namespace th105 {
-
-extern int g_weather_forecast;
-extern int g_weather;
-int __cdecl lookup_event_effect_record(int event_id);
-int __cdecl selector_random_roll(int limit);
-
-} // namespace th105
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "battle/effects/EventEffectRecordLookup.hpp"
 
 using namespace th105;
 

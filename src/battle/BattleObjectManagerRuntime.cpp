@@ -4,6 +4,7 @@
 #include "battle/effects/EventEffectStateData.hpp"
 
 #include <objbase.h>
+#include "battle/effects/WeatherEmission.hpp"
 
 namespace th105 {
 
@@ -117,8 +118,6 @@ DWORD WINAPI battle_background_release_worker_entry(void *argument)
 } // namespace th105
 
 namespace th105 {
-
-void __cdecl update_weather_emission(int event);
 
 void BattleObjectManager::update_background_runtime()
 {

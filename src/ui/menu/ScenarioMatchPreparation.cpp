@@ -1,11 +1,11 @@
 #include "ui/profile/PlayerSlotRecord.hpp"
 #include "battle/GameMode.hpp"
 #include <stddef.h>
+#include "engine/Mt19937.hpp"
+#include "input/MenuInputRuntime.hpp"
+#include "ui/menu/ScenarioMatchPreparation.hpp"
 
 namespace th105 {
-
-extern signed char g_selected_input_sources[];
-unsigned __cdecl mt19937_next_u32();
 
 void __cdecl prepare_scenario_match(int player)
 {

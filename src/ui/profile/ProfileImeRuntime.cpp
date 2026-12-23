@@ -1,4 +1,5 @@
 #include "ProfileMenuControllerRuntime.cpp"
+#include "ui/profile/ProfileImeRuntime.hpp"
 namespace th105 {
 
 // WM_IME_NOTIFY commands whose default windows the menu suppresses.

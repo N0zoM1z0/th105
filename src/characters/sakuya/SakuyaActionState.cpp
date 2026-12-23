@@ -7,6 +7,7 @@
 #include "engine/BattleMath.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/sakuya/SakuyaActions.hpp"
+#include "battle/BattleState.hpp"
 
 using namespace th105;
 
@@ -37,10 +38,6 @@ __forceinline void Sakuya::idle_motion()
             }
         }
 
-namespace th105 {
-
-    extern int g_battle_difficulty;
-    }
 namespace th105 {
 #define RANDOM_FLOAT(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
 #define KNIFE(packet, r, yoff, xoff)                                                                    \
@@ -5289,5 +5286,3 @@ namespace th105 {
         advance_frame_and_dispatch();
     }
 
-namespace th105 {
-}

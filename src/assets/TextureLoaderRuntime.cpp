@@ -4,6 +4,7 @@
 #include "assets/BitmapTextureLoading.cpp"
 #define TH105_ANGLE_LOOKUPS_COFF
 #include "ui/design/DesignBaseLoadLinked.cpp"
+#include "assets/TextureLoaderRuntime.hpp"
 #undef TH105_ANGLE_LOOKUPS_COFF
 
 namespace th105 {

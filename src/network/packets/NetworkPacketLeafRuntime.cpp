@@ -9,6 +9,7 @@
 
 #include <deque>
 #include <string.h>
+#include "assets/ReplayCodec.hpp"
 
 namespace th105 {
 
@@ -19,10 +20,6 @@ struct ReplayPacketDequeOwner {
     ~ReplayPacketDequeOwner();
 };
 
-
-
-extern "C" const char connect_config_file[];
-extern "C" const char connect_config_section[];
 extern "C" const char network_save_replay_key[] = "savereplay";
 
 class ScopedNetworkCriticalSection {
@@ -51,8 +48,6 @@ struct ReplayPacketRecord {
 };
 
 // The score file codec (0x004067F0 and 0x00406890) also packs replay packets.
-unsigned __cdecl encode_score_payload(const unsigned char *, unsigned, unsigned char *, unsigned);
-unsigned __cdecl decode_score_payload(const unsigned char *, unsigned, unsigned char *, unsigned);
 extern "C" {
 int g_replay_request_poll_counter;
 }

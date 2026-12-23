@@ -16,6 +16,7 @@
 #include <mbstring.h>
 #include <windows.h>
 #include "input/ReplayStorage.hpp"
+#include "battle/BattleState.hpp"
 
 // The inlined peeks and pops use the SDK's checked iterator dereference.
 template __forceinline const unsigned short &
@@ -36,8 +37,6 @@ extern template std::string::const_iterator &
     std::string::const_iterator::operator+=(int);
 
 namespace th105 {
-
-extern int g_pair_state;
 
 typedef std::map<std::string, ScenarioTextEntryDC> ScenarioTextMap;
 struct ScenarioEventHandle {

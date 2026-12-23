@@ -1,10 +1,10 @@
 #include "engine/SceneIds.hpp"
 #include "MenuSelect.hpp"
 #include "ui/design/DesignObjects.hpp"
-
-extern "C" void __stdcall render_menu_list(bool alternate);
-extern "C" const char menu_select_design_path[];
-extern "C" unsigned char *g_active_menu_input;
+#include "input/InputManager.hpp"
+#include "input/MenuInputRuntime.hpp"
+#include "ui/menu/MenuSceneData.hpp"
+#include "ui/profile/ProfileUiMenuPresentation.hpp"
 
 namespace th105 {
 
@@ -14,8 +14,7 @@ CMenuSelect::CMenuSelect()
     design.load(menu_select_design_path);
 
     if (g_active_menu_input != 0)
-        cursor.input_counter =
-            reinterpret_cast<int *>(g_active_menu_input + 0x3C);
+        cursor.input_counter = &g_active_menu_input->hold.vertical;
     else
         cursor.input_counter = 0;
     cursor.selection = 0;

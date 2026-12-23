@@ -11,17 +11,16 @@
 
 #include "input/InputSelection.hpp"
 #include "input/DirectInputScanCodes.hpp"
+#include "audio/BgmPlayback.hpp"
+#include "battle/GameMode.hpp"
+#include "engine/AngleLookup.hpp"
+#include "ui/menu/MenuSceneData.hpp"
+#include "ui/menu/ScenarioMatchPreparation.hpp"
+#include "ui/scene/Title.hpp"
 
-extern "C" void __cdecl play_bgm(const char *path);
-extern "C" const char title_bgm_path[];
-void __cdecl install_menu_object(void *object);
 extern "C" void __cdecl _invalid_parameter_noinfo();
-extern "C" int g_scene_mode;
 
 namespace th105 {
-
-float __cdecl lookup_orientation_cosine(int angle);
-void __cdecl prepare_scenario_match(int player);
 
 namespace {
 
@@ -52,8 +51,6 @@ inline void bind_scenario_cursor_horizontal(
 }
 
 } // namespace
-
-extern MatchSetup *get_match_setup();
 
 int CSelectScenario::update()
 {

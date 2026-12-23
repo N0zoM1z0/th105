@@ -4,8 +4,11 @@
 #include "ui/menu/MenuCursor.hpp"
 #include "battle/GameMode.hpp"
 #include "config/GameConfig.hpp"
-
-extern "C" void __cdecl clear_menu_objects();
+#include "audio/BgmPlayback.hpp"
+#include "input/InputSelection.hpp"
+#include "ui/menu/MenuSceneData.hpp"
+#include "ui/scene/Title.hpp"
+#include "ui/scene/UiSceneStateFacades.hpp"
 
 namespace th105 {
 
@@ -14,11 +17,6 @@ void CSelect::on_scene_exit(int)
     clear_menu_objects();
 }
 
-
-CInputManager *get_selected_input(unsigned slot);
-extern "C" void __cdecl play_bgm(const char *);
-extern "C" const char title_bgm_path[];
-extern "C" const int select_character_grid_ids[];
 static void bind_cursor(MenuCursorState *cursor,CInputManager *input,int count,bool vertical)
 {
     if(input)cursor->input_counter=&(vertical ? input->hold.vertical : input->hold.horizontal);

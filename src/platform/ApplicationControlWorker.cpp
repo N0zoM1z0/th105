@@ -9,6 +9,12 @@
 #include "ui/scene/Fade.hpp"
 #include <float.h>
 #include <string.h>
+#include "audio/AudioSchedulerListeners.hpp"
+#include "platform/ApplicationLifecycle.hpp"
+#include "platform/ApplicationSceneLifecycle.hpp"
+#include "platform/ApplicationStartupData.hpp"
+#include "platform/ApplicationThreadEntries.hpp"
+#include "platform/ApplicationControlWorker.hpp"
 
 // The worker inlines start(), but calls the separate wait_for_exit entry.
 // A combined LTCG context that already compiles the thread-handle methods
@@ -26,14 +32,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
 extern "C" __declspec(dllimport) int __stdcall SetWindowTextA(void *, const char *);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
-extern "C" unsigned long __stdcall bootstrap_scene_creation_thread(void *);
-extern "C" void __cdecl application_commit_pending_scene();
-void *__cdecl create_audio_scheduler_listener_event();
-int __stdcall wait_audio_scheduler_listener_event(void *);
 int __stdcall remove_audio_scheduler_listener_event(void *);
-extern const char control_fps_format[], control_fps_prefix[];
-
-extern ApplicationState g_application_state;
 
 extern "C" void __cdecl application_control_worker()
 {

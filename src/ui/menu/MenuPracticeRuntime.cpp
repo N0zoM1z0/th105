@@ -2,8 +2,7 @@
 #include "battle/WeatherIds.hpp"
 
 #include "input/InputManager.hpp"
-
-extern "C" th105::CInputManager *g_active_menu_input;
+#include "input/MenuInputRuntime.hpp"
 
 namespace th105 {
 

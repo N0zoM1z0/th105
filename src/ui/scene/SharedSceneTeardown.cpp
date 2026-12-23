@@ -5,10 +5,10 @@
 #include "battle/SharedBattleRuntime.hpp"
 
 #include <new>
+#include "ui/scene/SceneManagerBootstrap.hpp"
+#include "ui/scene/SharedSceneTeardown.hpp"
 
 namespace th105 {
-
-void __cdecl destroy_scene_managers();
 
 void __cdecl destroy_shared_battle_runtime()
 {

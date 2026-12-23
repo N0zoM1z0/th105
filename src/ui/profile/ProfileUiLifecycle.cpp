@@ -11,12 +11,13 @@
 
 #include "engine/CRenderer.hpp"
 #include "input/InputManager.hpp"
+#include "battle/GameMode.hpp"
+#include "input/InputSelection.hpp"
+#include "ui/profile/ProfileUiLifecycle.hpp"
 
 namespace th105 {
 
 struct CNetworkBase;
-extern CNetworkBase *get_network_session();
-extern PlayerSlotRecord *get_player_slot_record(unsigned slot);
 
 void draw_profile_overlay(unsigned char alpha)
 {

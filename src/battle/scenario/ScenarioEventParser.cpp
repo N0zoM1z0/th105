@@ -1,12 +1,11 @@
 #include "battle/BattlePhaseBlock.hpp"
+#include "battle/scenario/ScenarioEventNameResolver.hpp"
 
 // Keep the same checked-deque calls used by the target's Side payload.
 template __declspec(noinline) void std::deque<short>::clear();
 template __declspec(noinline) void std::deque<short>::push_back(const short &);
 
 namespace th105 {
-
-int __cdecl resolve_scenario_event_name(std::string value);
 
 void BattlePhaseBlock::read_opponent_row(MatchSetup::Side *destination)
 {

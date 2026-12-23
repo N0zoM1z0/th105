@@ -3,11 +3,10 @@
 #include <math.h>
 #include <vector>
 #include <stddef.h>
+#include "engine/AngleLookup.hpp"
+#include "battle/collision/CollisionPreparation.hpp"
 
 namespace th105 {
-
-float __cdecl lookup_orientation_sine(int angle);
-float __cdecl lookup_orientation_cosine(int angle);
 
 namespace {
 

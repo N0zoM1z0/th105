@@ -1,11 +1,10 @@
 #include "ui/replay/FileList.hpp"
+#include "ui/profile/CreateDefaultProfileForList.hpp"
+#include "ui/profile/ProfileUiStorage.hpp"
 
 extern template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
 
 namespace th105 {
-
-extern const char profile_file_pattern[];
-void create_default_profile_for_list();
 
 CProfileList::CProfileList()
 {

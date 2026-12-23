@@ -1,10 +1,10 @@
+#include "assets/CaseInsensitivePathHash.hpp"
+#include "assets/PackageFileIndexRuntime.hpp"
 #ifndef TH105_PACKAGE_INDEX_CSV_LINK
 #include "PackageFileIndexNode.cpp"
 #endif
 
 namespace th105 {
-
-unsigned int __cdecl case_insensitive_crc32(const unsigned char *, int);
 
 #ifdef TH105_PACKAGE_INDEX_CSV_LINK
 #pragma optimize("t", on)

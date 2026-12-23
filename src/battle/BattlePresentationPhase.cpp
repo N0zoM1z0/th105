@@ -4,9 +4,9 @@
 #include "battle/BattleObjectManagerRuntime.hpp"
 #include "battle/GameMode.hpp"
 #include <stddef.h>
+#include "battle/BattleState.hpp"
 
 namespace th105 {
-extern int g_pair_state;
 
 void CBattleManagerBase::update_presentation()
 {

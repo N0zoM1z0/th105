@@ -4,6 +4,7 @@ extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
 #else
 // JP1.06a 403B90: actual service, stream and token-queue call graph.
 #define TH105_BGM_SEPARATE_BUFFER_VOLUME
+#include "audio/BgmPlaybackWorker.hpp"
 #define TH105_BGM_START_LOCAL_OPTIMIZATION
 #include "audio/BgmServiceLoad.cpp"
 #undef TH105_BGM_START_LOCAL_OPTIMIZATION

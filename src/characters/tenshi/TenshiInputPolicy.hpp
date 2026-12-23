@@ -1,9 +1,6 @@
 #ifndef TH105_TENSHI_INPUT_POLICY_HPP
 #define TH105_TENSHI_INPUT_POLICY_HPP
+#include "battle/fighter/FighterGates.hpp"
 class AnimationObject;
 
-namespace th105 {
-
-int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object);
-}
 #endif

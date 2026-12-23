@@ -7,6 +7,9 @@
 #include <list>
 #include <stddef.h>
 #include <vector>
+#include "audio/BgmLoadingWorker.hpp"
+#include "audio/BgmPlaybackWorker.hpp"
+#include "audio/BgmRuntimeData.hpp"
 
 namespace th105 {
 
@@ -56,10 +59,6 @@ struct BgmService {
 };
 
 extern BgmService g_bgm_service;
-extern const float bgm_minimum_gain;
-
-void run_bgm_playback_worker();
-void run_bgm_loading_worker();
 
 typedef char BgmManagerExtent[sizeof(BgmStreamManager) == 0x50 ? 1 : -1];
 typedef char BgmManagerGenerationOffset[offsetof(BgmStreamManager, last_generation) == 0x30 ? 1 : -1];

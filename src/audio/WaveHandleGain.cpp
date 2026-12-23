@@ -1,4 +1,5 @@
 #include "audio/WaveService.hpp"
+#include "audio/BgmRuntimeData.hpp"
 
 #ifndef TH105_BGM_RUNTIME_ELSEWHERE
 #include "audio/BgmStreamRuntime.cpp"
@@ -8,8 +9,6 @@
 #endif
 
 namespace th105 {
-
-extern const float bgm_minimum_gain;
 
 void WaveServiceLifetime::set_handle_gain(unsigned handle, float gain)
 {

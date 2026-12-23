@@ -3,6 +3,7 @@
 #include "network/transport/NetworkWinsockConnection.hpp"
 #include <string.h>
 #include "platform/Win32Constants.hpp"
+#include "network/transport/NetworkWinsockConnectionWorker.hpp"
 
 namespace th105 {
 extern "C" int __stdcall sendto(unsigned int socket, const char *buffer, int size,

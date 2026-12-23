@@ -1,8 +1,8 @@
 #include "ui/design/DesignObjects.hpp"
 #include "ui/scene/TitleScene.hpp"
 #include "engine/CRenderer.hpp"
+#include "engine/AngleLookup.hpp"
 namespace th105 {
-float __cdecl lookup_orientation_cosine(int angle);
 
 bool CTitle::render()
 {

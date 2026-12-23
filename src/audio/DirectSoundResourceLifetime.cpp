@@ -1,13 +1,11 @@
 #include "BgmBufferRuntime.hpp"
 #include <string.h>
+#include "audio/BgmRuntimeData.hpp"
 
 namespace th105 {
 
 extern "C" __declspec(dllimport) int __stdcall MessageBoxA(
     void *, const char *, const char *, unsigned);
-extern "C" const char direct_sound_buffer8_acquire_error[];
-extern "C" const char direct_sound_3d_buffer8_acquire_error[];
-extern const Guid iid_direct_sound_3d_buffer;
 
 } // namespace th105
 

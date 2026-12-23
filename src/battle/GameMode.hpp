@@ -2,6 +2,7 @@
 
 #include <deque>
 #include <stddef.h>
+#include "ui/menu/MatchRuntimeByMode.hpp"
 
 namespace th105 {
 
@@ -73,8 +74,12 @@ typedef char MatchSetup_size_must_be_0x50[
 extern GameMode g_game_mode;
 extern MatchSetup g_match_setup;
 
+struct CNetworkBase;
+
+extern unsigned g_session_setup_option;
 GameMode get_game_mode();
 MatchSetup *get_match_setup();
-unsigned __cdecl prepare_match_runtime_by_mode(int unused);
-
+CNetworkBase *get_network_session();
+unsigned __cdecl get_session_setup_option();
+void set_session_setup_option(unsigned value);
 } // namespace th105

@@ -1,8 +1,8 @@
 #include "ui/select/SelectConstructor.hpp"
 #include "battle/fighter/CharacterPolicyMaps.hpp"
+#include "ui/menu/MenuSceneData.hpp"
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
 namespace th105 {
-extern "C" const char select_character_portrait_format[];
 void CSelect::bind_character(int side,int character)
 {
     g_title_resource_manager.release_title_resource_handle(portrait_textures[side]);

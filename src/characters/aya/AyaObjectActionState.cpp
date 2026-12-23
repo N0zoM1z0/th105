@@ -5,12 +5,11 @@
 #include "Aya.hpp"
 #include "engine/BattleMath.hpp"
 #include "characters/aya/AyaActions.hpp"
+#include "battle/BattleState.hpp"
 
 using namespace th105;
 
 namespace th105 {
-
-extern int g_battle_difficulty;
 
 // Only action 811 keeps this call view of 0x0064CCB0. Using the shared
 // byte parameters there reverses the rotation/spin loads in action 817.

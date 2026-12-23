@@ -2,6 +2,7 @@
 #include "input/DirectInputFormats.hpp"
 #include <stddef.h>
 #include <windows.h>
+#include "input/DirectInputStartupData.hpp"
 
 namespace th105 {
 struct IDirectInput8;
@@ -53,7 +54,6 @@ typedef char ControlMouseStateSize[sizeof(ControlMouseState) == 20 ? 1 : -1];
 
 extern const char direct_input_create_error[];
 extern const char direct_input_initialize_error[];
-extern const char direct_input_error_title[];
 extern const char direct_input_create_keyboard_error[];
 extern const char direct_input_set_format_error[];
 extern const char direct_input_cooperative_error[];

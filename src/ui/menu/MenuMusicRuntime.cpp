@@ -9,12 +9,11 @@
 #include "config/ScoreData.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "input/DirectInputScanCodes.hpp"
+#include "ui/scene/Title.hpp"
 
 extern "C" const char menu_music_design_path[] = "data/menu/musicroom/musicroom.dat";
-extern "C" const char title_bgm_path[];
 
 namespace th105 {
-
 
 CMenuMusic::CMenuMusic()
 {

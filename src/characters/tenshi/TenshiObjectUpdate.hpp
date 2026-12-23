@@ -4,22 +4,17 @@
 #include <stddef.h>
 #include <deque>
 #include "battle/spell/SpellRuntime.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/AngleAtan2.hpp"
+#include "engine/AngleLookup.hpp"
+#include "engine/StrictFpMathPrimitives.hpp"
 
 namespace th105 {
 
 // Matches CharacterObject's non-primary CObjectBase subobject at +0x330.
 
 // Matches CharacterObject's primary AttackObject base at +0x000..+0x330.
-
-
-int __cdecl selector_random_roll(int limit);
-float __cdecl lookup_orientation_sine_quantized_abs(float angle);
-float __cdecl lookup_orientation_cosine_quantized_abs(float angle);
-float __cdecl atan2_degrees(float y, float x);
-float __cdecl square_float_value(float value);
-
-extern int g_announced_weather, g_battle_difficulty;
-extern unsigned char g_battle_stage;
 
 } // namespace th105
 

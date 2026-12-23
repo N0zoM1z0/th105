@@ -1,5 +1,6 @@
 #include "engine/CRenderer.hpp"
 #include "platform/Win32Constants.hpp"
+#include "engine/D3DBackendReset.hpp"
 namespace th105 {
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int index);
 extern "C" __declspec(dllimport) int __stdcall SetWindowPos(void *,void *,int,int,int,int,unsigned);

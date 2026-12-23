@@ -59,4 +59,8 @@ struct BgmStreamRuntime {
     void prepare(std::string path, float master, float gain);
 };
 
+int __cdecl close_ogg_data_source(void *);
+unsigned long __cdecl read_ogg_data_source( void *buffer, unsigned long item_size, unsigned long item_count, void *data_source);
+int __cdecl seek_ogg_data_source( void *data_source, OggOffset offset, int origin);
+long __cdecl tell_ogg_data_source(void *);
 } // namespace th105

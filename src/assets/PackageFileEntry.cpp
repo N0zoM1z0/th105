@@ -6,12 +6,10 @@
 #include <string>
 #include <vector>
 #include <cstring>
+#include "assets/CaseInsensitivePathHash.hpp"
+#include "assets/FileReader.hpp"
 
 namespace th105 {
-
-
-
-unsigned int __cdecl case_insensitive_crc32(const unsigned char *, int);
 
 typedef char PackageMapSize[sizeof(PackageEntryMap) == 12 ? 1 : -1];
 typedef char PackageVectorSize[sizeof(PackageArchiveNames) == 16 ? 1 : -1];

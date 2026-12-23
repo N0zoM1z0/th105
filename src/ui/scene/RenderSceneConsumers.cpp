@@ -9,10 +9,9 @@
 #include "battle/animation/EffectSprite.hpp"
 
 #include <stddef.h>
+#include "engine/AngleLookup.hpp"
 
 namespace th105 {
-
-extern float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 
 bool CBattle::render()
 {

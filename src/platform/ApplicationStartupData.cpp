@@ -2,6 +2,7 @@
 #include "assets/PaletteData.hpp"
 #include "audio/DirectSound.hpp"
 #include "input/DirectInputInterfaces.hpp"
+#include "platform/ApplicationStartupData.hpp"
 
 namespace th105 {
 

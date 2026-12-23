@@ -1,9 +1,9 @@
 #include "ScoreData.hpp"
 #include "ScoreBuffer.hpp"
 #include "assets/FileReader.hpp"
+#include "assets/ReplayCodec.hpp"
 
 namespace th105 {
-unsigned __cdecl decode_score_payload(const unsigned char *, unsigned, unsigned char *, unsigned);
 bool ScoreData::load()
 {
     CFileReader file("score.dat");
