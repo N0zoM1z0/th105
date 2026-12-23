@@ -8768,3 +8768,64 @@ Manual vtable calls (`set_action`, `next_sequence_block`, `spawn_object`) turned
 out to match as ordinary virtual calls. Still different, so the narrow layout
 views stay: `size()`, `operator[]` and `at()` on the gamepad vector, and
 `size()` on the scenario control deque.
+
+## Name census and the six closures — 2026-12-23
+
+The debt scanner was zero, but it cannot tell whether a name says what the code
+does. A census of every function, type, global, parameter and file name, read
+against the bodies, found names that were vague or wrong.
+
+| Was | Is | What the code does |
+| --- | --- | --- |
+| `run_*_pipeline`, `constant_one` | `update_entrance` … `update_end_menu` | one update per battle phase |
+| `FighterSequenceSlot`, `FighterSequenceDeque`, `dispatch_indexed_sequence_window` | `HandCard`, `HandCardDeque`, `use_hand_card` | the player's hand |
+| `ShapeWords`, `*_descriptor_*` | `RotatedBoxEdges`, `*_rotated_box*` | edge vectors of a rotated hit box |
+| `dispatch_wave_handle`, `dispatch_indexed_event` | `play_sound`, `play_system_sound` | sound playback |
+| `publish_texture_state`, `publish_battle_layout_scalar` | `show_spell_background`, `shake_camera` | screen effects |
+| `EventEffectStateData`, `g_event_runtime_zero` | `WeatherScenery`, `g_scenery_weather_frames` | weather sky and particles; frames since it changed |
+| `FighterPhaseContext`, `FighterPhaseRenderState` | `FighterRoster`, `AfterimageTrail` | fighter slots and loading threads; afterimages |
+| `SceneRenderCluster`, `BattlePhaseBlock` | `SceneTimelinePlayer`, `StoryScenario` | opening and ending timeline; story script |
+| `g_pair_state` | `g_battle_frames` | battle frame counter used by replays |
+| `option_flag`, `option_bits` | `watchers_allowed`, `join_reply_code` | network join settings |
+| `advance_frame_and_dispatch` | `advance_animation` | one tick; true when the sequence starts over |
+
+The same pass named the easing modes, the render layer passed as `flag`, the
+send timeout passed as `option`, the spawn variant and heading passed as `mode`,
+and replaced the literal blend mode `2` in the secondary animation calls with
+`RenderBlendAdditive`. Three declarations without a definition or caller are
+gone.
+
+A rename touches more than `src/`: `match-units.toml` spells some symbols as
+`Class_function` or `_function@N`, moved files can be included by bare name, and
+type names appear inside decorated symbols after a type code.
+
+The six closures of TH08's semantic playbook, for this tree:
+
+1. **Representation.** `report-semantic-debt.py` is zero in every category apart
+   from its listed justifications. The three narrow views it lists and the two
+   layout views with a comment are needed for the object code; the other layout
+   types only hold offset assertions. Ogg Vorbis state and reserved DDS words
+   stay opaque because their owners are external formats.
+2. **Consumer.** Names follow producers and consumers as above. Work-slot
+   aliases were checked against their arithmetic in
+   [Alias meaning verification](#alias-meaning-verification) and are unchanged.
+3. **Protocol.** Battle phases, scene ids, network opcodes, script command ids,
+   weather ids, sounds, effects, easing and blend modes are enums;
+   [ACTION_IDS.md](ACTION_IDS.md) records the action ids, including the ones
+   whose move is not identified.
+4. **Ownership.** The game builds and links in the normal and the relocatable
+   variant. Every implemented name joins to `functions.csv` and
+   `reccmp-functions.csv` and every `source_file` exists; a renamed durable
+   name, one older mismatched one and one moved source path needed fixing.
+   Where a durable name is spelled differently from its symbol, the set is the
+   same as before these renames.
+5. **Oracle.** A cold replay of all 810 units (1729 functions) matched after
+   the three rename batches. The parameter and file renames that followed
+   replayed their 565 affected units. The scanner then showed three numeric
+   spawn-parameter indices, left by an earlier removal of pointer aliases; the
+   one affected unit matched after naming them. Five recorded battles ran
+   silently: four differed on no captured frame, and Youmu against Marisa showed
+   three single-frame differences at machine load 30 that did not recur when
+   that battle was run again.
+6. **Memory.** This record and `report-semantic-debt.py --fail`. A scanner can
+   reject a placeholder, not a plausible wrong name; that takes reading bodies.

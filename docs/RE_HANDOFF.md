@@ -21,8 +21,10 @@ remote, and push only when asked.
   covers comments, headers, names, SDK imports and formatting; the
   [completion audit](SEMANTIC_HISTORY.md#readability-completion-audit--2026-12-23)
   and [alias meaning pass](SEMANTIC_HISTORY.md#alias-meaning-verification)
-  cover names, and
-  [neutral items](SEMANTIC_HISTORY.md#neutral-items-and-why-they-stay) what
+  cover names, the
+  [name census](SEMANTIC_HISTORY.md#name-census-and-the-six-closures--2026-12-23)
+  records the last renames and the six closures, and
+  [neutral items](SEMANTIC_HISTORY.md#neutral-items-and-why-they-stay) says what
   stays `work_*`, `unread_*` or numeric on purpose.
 
 The debt report does not judge names. A slot alias is a reading of the code:
