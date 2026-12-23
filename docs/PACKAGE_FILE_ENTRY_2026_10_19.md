@@ -173,6 +173,27 @@ block. None matches, and the closest two shapes bound the problem:
   allocator pick one register fewer, or two more, before the retry would close
   this form.
 
+A second sweep of about 680 spellings started from the walk that tests the
+successor before advancing:
+
+```cpp
+if (node->next) {
+    for (; _stricmp(node->path, path) != 0; node = node->next) {
+        if (!node->next)
+            return 0;
+    }
+}
+```
+
+It matches the target except for register names: the first filename takes EDX
+and the retry EAX, where the target has EAX and ECX. One more local-allocator
+pick between the iterator range check and the first comparison would align all
+of them. Argument spellings for both `_stricmp` operands, guard and successor
+spellings, node bindings and inline walk helpers do not supply it. A
+force-inlined first comparison gives the correct head and publication registers
+(14 or 15 bytes), but then the retry takes EAX or EDX, and in the 14-byte form
+`path` moves from EBX to EDI.
+
 `build/gpt-6.2-sol-package-opener/probe.py` regenerates scratch variants by
 name from the selected source and the configured link's metadata. Build
 that unit first if its inputs are missing. `caller-context-audit.py` checks
