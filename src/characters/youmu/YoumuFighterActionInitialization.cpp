@@ -59,7 +59,7 @@ void Youmu::finalize_action()
         }
         attack_state.collision_result = 0;
         work_short_4 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         attack_state.remaining_hits = 1;
         pending_pose.mimic_hit_reload = 1;
         return;
@@ -67,7 +67,7 @@ void Youmu::finalize_action()
     case FighterAttack3A:
         carry_dash_momentum = 0;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         attack_state.remaining_hits = 1;
         pending_pose.mimic_hit_reload = 1;
         zero_velocity_acceleration();
@@ -126,7 +126,7 @@ void Youmu::finalize_action()
         work_short_2 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirShotB:
@@ -136,7 +136,7 @@ void Youmu::finalize_action()
         work_short_2 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterDashShotB:
@@ -162,7 +162,7 @@ void Youmu::finalize_action()
         work_short_2 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterDashShotC:
@@ -179,7 +179,7 @@ void Youmu::finalize_action()
     case YoumuSkillHanshaGekaiZan + SkillStrong:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case YoumuSkillKekkaFuzaZan:
@@ -195,7 +195,7 @@ void Youmu::finalize_action()
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case YoumuSkillGengetsuZan:
@@ -207,7 +207,7 @@ void Youmu::finalize_action()
         attack_state.remaining_hits = 1;
         pending_pose.mimic_hit_reload = 1;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case YoumuSkillFushiOriMuken:
@@ -217,7 +217,7 @@ void Youmu::finalize_action()
         pending_pose.mimic_hit_reload = 1;
         zero_velocity_acceleration();
         signed char sequence = skill_levels[YoumuLevelFushiOriMuken];
-        work_flag_0 = 1;
+        button_held = 1;
         if (sequence >= 2) {
             select_sequence(static_cast<short>(sequence));
         }
@@ -227,7 +227,7 @@ void Youmu::finalize_action()
     case YoumuSkillFushiOriMuken + 4:
         carry_dash_momentum = 0;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         attack_state.remaining_hits = 1;
         pending_pose.mimic_hit_reload = 1;
         zero_velocity_acceleration();
@@ -238,7 +238,7 @@ void Youmu::finalize_action()
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case YoumuSkillShinshouZan + SkillStrong:
@@ -247,7 +247,7 @@ void Youmu::finalize_action()
         pending_pose.mimic_hit_reload = 3;
         zero_velocity_acceleration();
         count_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case YoumuSpellGenseiZan:

@@ -182,7 +182,7 @@ __forceinline void Remilia::fire_shot_b(float low, float high, int count, int ra
 __forceinline void Remilia::air_shot_b(float low, float high, int x, double y)
 {
         if (sequence_index == 2) resolve_stage_surface_landing_transition();
-        if (!input_b) work_flag_0 = 0;
+        if (!input_b) button_held = 0;
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
             sequence_index < 2) {
@@ -195,7 +195,7 @@ __forceinline void Remilia::air_shot_b(float low, float high, int x, double y)
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (entry(1) || entry(2)) { set_action(FighterFall); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && work_flag_0 == 1) { charge(-22, 96.0); return; }
+            if (!frame_timer && frame_index == 3 && button_held == 1) { charge(-22, 96.0); return; }
             if (!frame_timer && frame_index == 4) fire_shot_b(low, high, 6, 20, 10.0, 15.0, x, y, true);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) fire_shot_b(low, high, 10, 30, 15.0, 10.0, x, y, true);
@@ -273,7 +273,7 @@ __forceinline void Remilia::ground_servant_flier(unsigned &control, float speed)
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 1;
     if (!control)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -281,7 +281,7 @@ __forceinline void Remilia::ground_servant_flier(unsigned &control, float speed)
         return;
     }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && work_flag_0) { charge(0, 107.0); return; }
+            if (!frame_timer && frame_index == 3 && button_held) { charge(0, 107.0); return; }
             if (!frame_timer && frame_index == 5) ring_servant_flier(speed, false);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) ring_servant_flier(speed, true);
@@ -289,8 +289,8 @@ __forceinline void Remilia::ground_servant_flier(unsigned &control, float speed)
 
 __forceinline void Remilia::ground_chain_gang(unsigned &control)
 {
-        resolve_stage_surface_landing_transition(); attack_state.skill_index = 5; if (!control) work_flag_0 = 0;
-        if (sequence_index == 2 && (sequence_time >= 10 * (skill_levels[RemiliaLevelChainGang] + 1) || !work_flag_0)) { next_sequence_block(); return; }
+        resolve_stage_surface_landing_transition(); attack_state.skill_index = 5; if (!control) button_held = 0;
+        if (sequence_index == 2 && (sequence_time >= 10 * (skill_levels[RemiliaLevelChainGang] + 1) || !button_held)) { next_sequence_block(); return; }
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (entry(1)) {
@@ -346,7 +346,7 @@ __forceinline void Remilia::ground_demons_dinner_fork(unsigned &control, double 
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 9;
     if (!control)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -354,7 +354,7 @@ __forceinline void Remilia::ground_demons_dinner_fork(unsigned &control, double 
         return;
     }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 10 && work_flag_0) { charge(-140, 160.0); return; }
+            if (!frame_timer && frame_index == 10 && button_held) { charge(-140, 160.0); return; }
             if (!frame_timer && frame_index == 12) fan_demons_dinner_fork(offset, false);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) fan_demons_dinner_fork(offset, true);
@@ -656,8 +656,8 @@ __forceinline void Remilia::burst_story_remilia_stalker(float *packet, int count
 
 void Remilia::update_action() {
 default_center_x=0;default_center_y=76;
-if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !work_flag_1) {
-    work_flag_1=1;
+if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !guard_barrier_spawned) {
+    guard_barrier_spawned=1;
     if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
         spawn_offset(FighterObjectGuardBarrier, 35, 95.0, 0, 0);
     if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard)
@@ -1112,7 +1112,7 @@ case FighterAttack6A:
     if (carry_dash_momentum)
         decelerate(0.5, true);
     if (!input_a)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -1121,7 +1121,7 @@ case FighterAttack6A:
     }
     if (!sequence_index) {
         if (!frame_timer && frame_index == 5) {
-            if (work_flag_0 == 1) {
+            if (button_held == 1) {
                 next_sequence_block();
                 emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 28 * facing),
                             static_cast<float>(position_y + 160.0),
@@ -1197,7 +1197,7 @@ case FighterAirAttackA:
         dispatch_indexed_event_member(SystemSoundSwingMedium);
     return;
 case FighterAirAttack6A:
-    if(!input_a)work_flag_0=0;
+    if(!input_a)button_held=0;
     if (sequence_index >= 2 || (!sequence_index && frame_index >= 6)) {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1346,7 +1346,7 @@ case FighterAttackAAAA:
     if (carry_dash_momentum)
         decelerate(0.5, true);
     if (!input_a)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -1385,14 +1385,14 @@ case RemiliaAirAttackAA:
 case FighterShotB:
     resolve_stage_surface_landing_transition();
     if (!input_b)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
         set_action(FighterStand);
         return;
     }
-    if(!sequence_index){if(!frame_timer && frame_index==2 && work_flag_0==1){charge(-22,96.0);return;}
+    if(!sequence_index){if(!frame_timer && frame_index==2 && button_held==1){charge(-22,96.0);return;}
         if (!frame_timer && frame_index == 5) {
             attack_state.collision_result = th105::CollisionHitConfirm;
             aim_shot_b(-5.0f, 5.0f);
@@ -1414,7 +1414,7 @@ case FighterShotB:
 case FighterShot6B:
     resolve_stage_surface_landing_transition();
     if (!input_b)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -1422,7 +1422,7 @@ case FighterShot6B:
         return;
     }
     if (!sequence_index) {
-        if (!frame_timer && frame_index == 2 && work_flag_0 == 1) {
+        if (!frame_timer && frame_index == 2 && button_held == 1) {
             charge(-22, 96.0);
             return;
         }
@@ -1455,7 +1455,7 @@ case FighterAirShot4B:
 case FighterShotC:
     resolve_stage_surface_landing_transition();
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -1463,7 +1463,7 @@ case FighterShotC:
         return;
     }
     if (!sequence_index) {
-        if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
+        if (!frame_timer && frame_index == 3 && button_held == 1) {
             charge(5, 107.0);
             return;
         }
@@ -1482,12 +1482,12 @@ case FighterShotC:
 case FighterShot6C:
     resolve_stage_surface_landing_transition();
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1))
         set_action(FighterStand);
-    if(!sequence_index && !frame_timer && frame_index==7 && work_flag_0)charge(-140,160.0);return;
+    if(!sequence_index && !frame_timer && frame_index==7 && button_held)charge(-140,160.0);return;
 case FighterShot2C:
     resolve_stage_surface_landing_transition();
     if (advance_frame_and_dispatch())
@@ -1506,11 +1506,11 @@ case FighterAirShotC:
             return;
         }
     }
-    if(sequence_index<2 && !input_c)work_flag_0=0;
+    if(sequence_index<2 && !input_c)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(entry(1) || entry(2)){set_action(FighterFall);return;}
     if(!sequence_index){
-        if(!frame_timer && frame_index==3 && work_flag_0==1){charge(5,107.0);return;}
+        if(!frame_timer && frame_index==3 && button_held==1){charge(5,107.0);return;}
         if(!frame_timer && frame_index==5)start_shot_c(36,102.0,0.0f);
         if(!frame_timer && frame_index==12)acceleration_y=0.5f;
     }
@@ -1531,11 +1531,11 @@ case FighterAirShot6C:
             return;
         }
     }
-    if(sequence_index<2 && !input_c)work_flag_0=0;
+    if(sequence_index<2 && !input_c)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(entry(1) || entry(2)){set_action(FighterFall);return;}
     if(!sequence_index){
-        if(!frame_timer && frame_index==3 && work_flag_0==1){charge(5,107.0);return;}
+        if(!frame_timer && frame_index==3 && button_held==1){charge(5,107.0);return;}
         if(!frame_timer && frame_index==5)start_shot_c(36,102.0,0.0f);
         if(!frame_timer && frame_index==12)acceleration_y=0.5f;
     }
@@ -1558,7 +1558,7 @@ case FighterAirShot2C:
         }
     }
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1) || entry(2)) {
@@ -1566,7 +1566,7 @@ case FighterAirShot2C:
         return;
     }
     if (!sequence_index) {
-        if (!frame_timer && frame_index == 2 && work_flag_0) {
+        if (!frame_timer && frame_index == 2 && button_held) {
             next_sequence_block();
             emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 50 * facing),
                         static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing),
@@ -1772,7 +1772,7 @@ case RemiliaSkillChainGang + SkillStrong:ground_chain_gang(input_c);return;
 case RemiliaSkillDemonsDinnerFork:ground_demons_dinner_fork(input_b,0.0);return;
 case RemiliaSkillDemonsDinnerFork + SkillStrong:ground_demons_dinner_fork(input_c,20.0);return;
 case RemiliaSkillDemonLordCradle:
-    if(!sequence_index || sequence_index==6)resolve_stage_surface_landing_transition();attack_state.skill_index=2;if(!input_b)work_flag_0=0;
+    if(!sequence_index || sequence_index==6)resolve_stage_surface_landing_transition();attack_state.skill_index=2;if(!input_b)button_held=0;
     if (sequence_index < 6) {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1803,7 +1803,7 @@ case RemiliaSkillDemonLordCradle:
     }
     if(entry(4))velocity_x=static_cast<float>(velocity_x*0.5);return;
 case RemiliaSkillDemonLordCradle + SkillStrong:
-    if(!sequence_index || sequence_index==6)resolve_stage_surface_landing_transition();attack_state.skill_index=2;if(!input_c)work_flag_0=0;
+    if(!sequence_index || sequence_index==6)resolve_stage_surface_landing_transition();attack_state.skill_index=2;if(!input_c)button_held=0;
     if (sequence_index < 6) {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1850,7 +1850,7 @@ case RemiliaSkillRocketKickUp + SkillAirborne:
         }
     }
     if (sequence_index <= 1 && !input_b)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterFall);
     if (entry(1)) {
@@ -1858,7 +1858,7 @@ case RemiliaSkillRocketKickUp + SkillAirborne:
         return;
     }
     if (!sequence_index) {
-        if (!frame_timer && frame_index == 8 && work_flag_0 == 1) {
+        if (!frame_timer && frame_index == 8 && button_held == 1) {
             next_sequence_block();
             return;
         }
@@ -1883,7 +1883,7 @@ case RemiliaSkillDemonLordArrow + SkillStrong:
         resolve_stage_surface_landing_transition();
     attack_state.skill_index = 3;
     if (!input_b)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {

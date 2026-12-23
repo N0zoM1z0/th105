@@ -2508,10 +2508,10 @@ void SuikaObject::update_action()
                         packet[0] = static_cast<float>(static_cast<double>(RANDOM_FLOAT(60))+(index*60.0-30.0));
                         packet[1] = 30.0f;
                         packet[2] = 2.0f;
-                        if (packet[0] < 0.0f || packet[0] > 180.0f) delay_0 = -1; else delay_0 = 1;
+                        if (packet[0] < 0.0f || packet[0] > 180.0f) side_0 = -1; else side_0 = 1;
                         spawn_unparented_related_object(
                             SuikaStoryObjectMissingPurplePowerA, position_x, position_y, static_cast<unsigned char>(facing),
-                            static_cast<signed char>(delay_0),
+                            static_cast<signed char>(side_0),
                             packet, 3);
                     }
                     for (float index = 0.0f;index < 6.0f;index += 1.0) {
@@ -2523,7 +2523,7 @@ void SuikaObject::update_action()
                             static_cast<float>(static_cast<double>(RANDOM_FLOAT(300)) +
                                                (static_cast<double>(position_x) - 150.0)),
                             position_y, static_cast<unsigned char>(facing),
-                            static_cast<signed char>(delay_0),
+                            static_cast<signed char>(side_0),
                             packet, 3);
                     }
                 }
@@ -4950,7 +4950,7 @@ void SuikaObject::update_action()
                 }
                 if (owner_character->current_action < FighterStandingGuardFirst || owner_character->current_action > FighterAirGuard) {
                     next_sequence_block();
-                    owner_character->work_flag_1 = 0;
+                    owner_character->guard_barrier_spawned = 0;
                 }
             }
             if (sequence_index == 1) {

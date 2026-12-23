@@ -80,13 +80,13 @@ void Reimu::finalize_action()
   attack_state.collision_result=0;orb_charge_locked=0;attack_state.remaining_hits=1;return;
  case FighterAttack6A:
   if(static_cast<unsigned char>(carry_dash_momentum)==0)zero_velocity_acceleration();
-  work_flag_0=1;attack_state.remaining_hits=1;carry_dash_momentum=0;attack_state.collision_result=0;orb_charge_locked=0;return;
+  button_held=1;attack_state.remaining_hits=1;carry_dash_momentum=0;attack_state.collision_result=0;orb_charge_locked=0;return;
  case FighterAttack2A:
   if(static_cast<unsigned char>(carry_dash_momentum)==0)zero_velocity_acceleration();
   attack_state.collision_result=0;orb_charge_locked=0;attack_state.remaining_hits=6;return;
  case FighterAttack3A:
      zero_velocity_acceleration();
-     work_flag_0 = 1;
+     button_held = 1;
      attack_state.remaining_hits = 1;
      carry_dash_momentum = 0;
      attack_state.collision_result = 0;
@@ -127,7 +127,7 @@ void Reimu::finalize_action()
   return;
  case FighterShotB:case FighterShot6B:case FighterShotC:case FighterShot2C:
   attack_state.collision_result=0;zero_velocity_acceleration();work_short_3=count_1=timer_0=work_short_4=0;
-  work_flag_0=1;orb_charge_locked=1;return;
+  button_held=1;orb_charge_locked=1;return;
  case FighterShot2B:
      attack_state.collision_result = 0;
      zero_velocity_acceleration();
@@ -171,7 +171,7 @@ void Reimu::finalize_action()
      attack_state.collision_result = 0;
      zero_velocity_acceleration();
      state_3 = work_short_1 = work_short_0 = 0;
-     work_flag_0 = 1;
+     button_held = 1;
      orb_charge_locked = 1;
      return;
  case ReimuSkillHakureiAmulet + SkillAirborne:
@@ -183,7 +183,7 @@ void Reimu::finalize_action()
      velocity_x *= 0.25;
      velocity_y *= 0.25;
      state_3 = work_short_1 = work_short_0 = 0;
-     work_flag_0 = 1;
+     button_held = 1;
      orb_charge_locked = 1;
      return;
  case ReimuSkillYoukaiBuster:case ReimuSkillYoukaiBuster + SkillStrong:
@@ -191,18 +191,18 @@ void Reimu::finalize_action()
      attack_state.collision_result = 0;
      zero_velocity_acceleration();
      state_3 = work_short_1 = work_short_0 = 0;
-     work_flag_0 = 1;
+     button_held = 1;
      orb_charge_locked = 1;
      return;
  case ReimuSkillYoukaiBuster + SkillAirborne:case ReimuSkillYoukaiBuster + SkillAirborneStrong:
   attack_state.skill_index=4;attack_state.collision_result=0;velocity_x*=0.25;velocity_y*=0.25;
-  state_3=work_short_1=work_short_0=0;work_flag_0=1;orb_charge_locked=1;return;
+  state_3=work_short_1=work_short_0=0;button_held=1;orb_charge_locked=1;return;
  case ReimuSkillSpreadAmulet:case ReimuSkillSpreadAmulet + SkillStrong:
      attack_state.skill_index = 8;
      attack_state.collision_result = 0;
      zero_velocity_acceleration();
      state_3 = work_short_1 = work_short_0 = 0;
-     work_flag_0 = 1;
+     button_held = 1;
      orb_charge_locked = 1;
      return;
  case ReimuSkillKeiseijin:case ReimuSkillKeiseijin + SkillStrong:
@@ -257,7 +257,7 @@ void Reimu::finalize_action()
      return;
  case ReimuSkillShouchiShoutenkyaku:case ReimuSkillShouchiShoutenkyaku + SkillStrong:
   velocity_y=velocity_x=0;work_short_1=work_short_0=0;acceleration_y=0;carry_dash_momentum=0;attack_state.collision_result=0;
-  orb_charge_locked=0;attack_state.skill_index=7;attack_state.remaining_hits=1;work_flag_0=1;return;
+  orb_charge_locked=0;attack_state.skill_index=7;attack_state.remaining_hits=1;button_held=1;return;
  case ReimuSpellMusouMyouju:
  case ReimuSpellMusouFuuin:
  case FighterSpellActionFirst + 2:
@@ -362,7 +362,7 @@ void Reimu::finalize_action()
  }
 
  work_short_3 = work_short_1 = work_short_0 = work_short_4 = 0;
- work_flag_0 = 1;
+ button_held = 1;
  orb_charge_locked = 1;
  return;
 }

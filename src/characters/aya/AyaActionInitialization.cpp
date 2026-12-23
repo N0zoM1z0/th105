@@ -49,7 +49,7 @@ void Aya::finalize_action()
         carry_dash_momentum = 0;
         velocity_x = 0;
         attack_state.remaining_hits = 1;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAttack3A:
@@ -57,7 +57,7 @@ void Aya::finalize_action()
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterDashAttackA:
@@ -125,7 +125,7 @@ void Aya::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterShot2B:
@@ -146,7 +146,7 @@ void Aya::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterDashShotB: {
@@ -186,7 +186,7 @@ void Aya::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case FighterAirShotC:
@@ -198,7 +198,7 @@ void Aya::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirShot6C:
@@ -209,7 +209,7 @@ void Aya::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case FighterDashShotC:

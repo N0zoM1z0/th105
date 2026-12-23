@@ -224,10 +224,10 @@ __forceinline void Yukari::fan_shot_b(double height, bool air)
 
 __forceinline void Yukari::ground_shot_b()
 {
-        resolve_stage_surface_landing_transition(); if (!input_b) work_flag_0 = 0; fan_shot_b(135.0, false);
+        resolve_stage_surface_landing_transition(); if (!input_b) button_held = 0; fan_shot_b(135.0, false);
         if (advance_frame_and_dispatch()) set_action(FighterStand); if (entry(1)) { set_action(FighterStand); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 2 && work_flag_0) { charge_shot_b(); return; }
+            if (!frame_timer && frame_index == 2 && button_held) { charge_shot_b(); return; }
             if (!frame_timer && frame_index == 3) {
                 flag_0 = 1;
                 angle_2 = -atan2_degrees(
@@ -282,7 +282,7 @@ __forceinline void Yukari::split_shot_c(int x, double y)
 
 __forceinline void Yukari::ground_tamatebako(unsigned &control, int frame, int x)
 {
-        resolve_stage_surface_landing_transition(); attack_state.skill_index = 0; if (!control) work_flag_0 = 0;
+        resolve_stage_surface_landing_transition(); attack_state.skill_index = 0; if (!control) button_held = 0;
         if (advance_frame_and_dispatch()) set_action(FighterStand); if (entry(1)) { set_action(FighterStand); return; }
         if (!sequence_index && !frame_timer && frame_index == frame) {
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -298,7 +298,7 @@ __forceinline void Yukari::ground_tamatebako(unsigned &control, int frame, int x
 
 __forceinline void Yukari::air_tamatebako(unsigned &control, int x)
 {
-        if (sequence_index == 2) resolve_stage_surface_landing_transition(); attack_state.skill_index = 0; if (!control) work_flag_0 = 0;
+        if (sequence_index == 2) resolve_stage_surface_landing_transition(); attack_state.skill_index = 0; if (!control) button_held = 0;
         if (advance_frame_and_dispatch()) set_action(FighterStand); if (entry(1) || entry(2)) { set_action(FighterFall); return; }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 4) {
@@ -318,7 +318,7 @@ __forceinline void Yukari::air_tamatebako(unsigned &control, int x)
 
 __forceinline void Yukari::ground_itarutokoro_seizan(unsigned &control)
 {
-        resolve_stage_surface_landing_transition(); attack_state.skill_index = 4; if (!control) work_flag_0 = 0;
+        resolve_stage_surface_landing_transition(); attack_state.skill_index = 4; if (!control) button_held = 0;
         if (advance_frame_and_dispatch()) set_action(FighterStand); if (entry(1)) { set_action(FighterStand); return; }
         if (!sequence_index && !frame_timer && frame_index == 5) {
             consume_spirit(200, 120);
@@ -331,10 +331,10 @@ __forceinline void Yukari::ground_itarutokoro_seizan(unsigned &control)
 
 __forceinline void Yukari::ground_miwaku_no_esa(unsigned &control, int x, double y)
 {
-        resolve_stage_surface_landing_transition(); attack_state.skill_index = 8; if (!control) work_flag_0 = 0;
+        resolve_stage_surface_landing_transition(); attack_state.skill_index = 8; if (!control) button_held = 0;
         if (advance_frame_and_dispatch()) set_action(FighterStand); if (entry(1)) { set_action(FighterStand); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 4 && work_flag_0) {
+            if (!frame_timer && frame_index == 4 && button_held) {
                 next_sequence_block();
                 emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 40 * facing),
                             static_cast<float>(position_y + 158.0),
@@ -401,10 +401,10 @@ __forceinline void Yukari::air_zenji_youchou_a(float speed, float first_x, float
 
 __forceinline void Yukari::hold_gensou_manji_gasa(unsigned &control, float angle)
 {
-        resolve_stage_surface_landing_transition(); attack_state.skill_index = 5; if (!control) work_flag_0 = 0;
+        resolve_stage_surface_landing_transition(); attack_state.skill_index = 5; if (!control) button_held = 0;
         if (sequence_index == 1) {
             rotation_z = static_cast<float>(rotation_z - 40.0);
-            if ((count_0 >= 15 && !work_flag_0) || count_0 >= 120) {
+            if ((count_0 >= 15 && !button_held) || count_0 >= 120) {
                 next_sequence_block();
                 rotation_z = 0.0f;
                 return;
@@ -826,8 +826,8 @@ __forceinline void Yukari::finish_story_state()
 
 void Yukari::update_action() {
 default_center_x=0;default_center_y=100;
-if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !work_flag_1) {
-    work_flag_1=1;float packet[1];
+if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !guard_barrier_spawned) {
+    guard_barrier_spawned=1;float packet[1];
     if(current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst) {
         packet[0]=10.0f;spawn_offset(FighterObjectGuardBarrier,80,130.0,packet,1);
         packet[0]=-10.0f;spawn_offset(FighterObjectGuardBarrier,80,130.0,packet,1);
@@ -1522,11 +1522,11 @@ case FighterAttack6A:
     if (carry_dash_momentum)
         decelerate(0.5, true);
     if (!input_a)
-        work_flag_0 = 0;
+        button_held = 0;
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1)){set_action(FighterStand);return;}
     if(!sequence_index) {
         if (!frame_timer && frame_index == 2) {
-            if (work_flag_0) {
+            if (button_held) {
                 next_sequence_block();
                 emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 92 * facing),
                             static_cast<float>(position_y + 224.0),
@@ -1565,7 +1565,7 @@ case FighterAttack3A:
     if (carry_dash_momentum)
         decelerate(0.5, true);
     if (!input_a)
-        work_flag_0 = 0;
+        button_held = 0;
     if(advance_frame_and_dispatch())set_action(FighterCrouch);if(entry(1)){set_action(FighterCrouch);return;}
     if (!sequence_index) {
         if (!frame_timer && frame_index == 1)
@@ -1733,7 +1733,7 @@ case FighterAttackAAAA:
 case FighterShotB:ground_shot_b();return;
 case FighterShot6B:ground_shot_b();return;
 case FighterShot2B:
-    resolve_stage_surface_landing_transition();if(!input_b)work_flag_0=0;
+    resolve_stage_surface_landing_transition();if(!input_b)button_held=0;
     if (entry(0)) {
         float packet[3] = {0.0f, 0.0f, 3.0f};
         spawn_owned_object_via_manager(YukariObjectShotB, position_x, position_y, facing, -1,
@@ -1773,7 +1773,7 @@ case FighterAirShotB:
         zero_velocity_acceleration();
         return;
     }
-    if(!input_b)work_flag_0=0;fan_shot_b(104.0,true);
+    if(!input_b)button_held=0;fan_shot_b(104.0,true);
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -1785,7 +1785,7 @@ case FighterAirShotB:
         return;
     }
     if (!sequence_index) {
-        if (!frame_timer && frame_index == 2 && work_flag_0) {
+        if (!frame_timer && frame_index == 2 && button_held) {
             charge_shot_b();
             return;
         }
@@ -1822,7 +1822,7 @@ case FighterAirShot2B:
         spawn_owned_object_via_manager(YukariObjectShotB, position_x, static_cast<float>(position_y + 30.0),
                                        facing, -1, packet, 3);
     }
-    if(!input_b)work_flag_0=0;
+    if(!input_b)button_held=0;
     if (flag_0 == 1) {
         if (!sequence_index && count_1 % 3 == 0 && counter_1 < 5.0f) {
             if (counter_1 == 0.0f)
@@ -1869,7 +1869,7 @@ case FighterDashShotB:
 case FighterShotC:
     resolve_stage_surface_landing_transition();
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -1887,7 +1887,7 @@ case FighterShotC:
 case FighterShot6C:
     resolve_stage_surface_landing_transition();
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -1905,7 +1905,7 @@ case FighterShot6C:
 case FighterShot2C:
     resolve_stage_surface_landing_transition();
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(3)) {
@@ -1939,7 +1939,7 @@ case FighterAirShotC:
             return;
         }
     }
-    if(!input_c)work_flag_0=0;if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1)){set_action(FighterFall);return;}
+    if(!input_c)button_held=0;if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1)){set_action(FighterFall);return;}
     if (!sequence_index && !frame_timer && frame_index == 4) {
         attack_state.collision_result = th105::CollisionHitConfirm;
         consume_spirit(200, 60);
@@ -1963,7 +1963,7 @@ case FighterAirShot6C:
             return;
         }
     }
-    if(!input_c)work_flag_0=0;if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1)){set_action(FighterFall);return;}
+    if(!input_c)button_held=0;if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1)){set_action(FighterFall);return;}
     if (!sequence_index && !frame_timer && frame_index == 4) {
         attack_state.collision_result = th105::CollisionHitConfirm;
         consume_spirit(200, 60);
@@ -1987,7 +1987,7 @@ case FighterAirShot2C:
             return;
         }
     }
-    if(!input_c)work_flag_0=0;if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1)){set_action(FighterFall);return;}
+    if(!input_c)button_held=0;if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1)){set_action(FighterFall);return;}
     if (!sequence_index && !frame_timer && frame_index == 4) {
         attack_state.collision_result = th105::CollisionHitConfirm;
         consume_spirit(200, 60);
@@ -2004,7 +2004,7 @@ case FighterDashShotC:
     carry_dash_momentum = 0;
     decelerate(0.5, false);
     if (!input_a)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterCrouch);
     if (entry(1)) {
@@ -2121,7 +2121,7 @@ case YukariSkillNikutaiBunkaiKi:
     if (sequence_index == 3)
         resolve_stage_surface_landing_transition();
     if (!input_b)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1))
@@ -2142,7 +2142,7 @@ case YukariSkillNikutaiBunkaiKi:
                 velocity_x = -6.0f;
             if (!input_horizontal)
                 velocity_x = 0.0f;
-            if (sequence_time >= 15 && !work_flag_0)
+            if (sequence_time >= 15 && !button_held)
                 next_sequence_frame();
         }
         if (!frame_timer && !frame_index)
@@ -2156,7 +2156,7 @@ case YukariSkillNikutaiBunkaiKi + SkillStrong:
     if (sequence_index == 3)
         resolve_stage_surface_landing_transition();
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (!sequence_index) {
@@ -2176,7 +2176,7 @@ case YukariSkillNikutaiBunkaiKi + SkillStrong:
                     velocity_x = -6.0f;
                 if (!input_horizontal)
                     velocity_x = 0.0f;
-                if (frame_timer >= 15 && !work_flag_0)
+                if (frame_timer >= 15 && !button_held)
                     frame_timer = 75;
             }
             if (frame_timer == 75)

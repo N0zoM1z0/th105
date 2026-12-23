@@ -717,8 +717,8 @@ advance_and_retire_on_completion:
             velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading3]) *
                 this->speed_0 + velocity_y);
             this->speed_0 = static_cast<float>(this->speed_0 - 0.25);
-            if (this->work_float_0 < 0.0f)
-                this->work_float_0 = 0.0f;
+            if (this->speed_0 < 0.0f)
+                this->speed_0 = 0.0f;
             count_projectile_graze(3);
             if (attack_state.collision_result != 0) {
                 select_sequence(3);
@@ -1131,8 +1131,8 @@ advance_and_retire_on_completion:
                 scale_x = static_cast<float>(scale_x * static_cast<double>(0.9f));
                 scale_y += this->growth_0;
                 this->growth_0 = static_cast<float>(this->growth_0 - static_cast<double>(0.1f));
-                if (this->work_float_0 < 0.0f)
-                    this->work_float_0 = 0.0f;
+                if (this->growth_0 < 0.0f)
+                    this->growth_0 = 0.0f;
                 if (color_alpha >= 10) color_alpha = static_cast<unsigned char>(color_alpha - 10); else color_alpha = 0;
             }
             break;
@@ -2454,8 +2454,8 @@ advance_and_retire_on_completion:
                     draw_layer = 1;
                 spawn_params[SpawnParamRadius1] += this->speed_2;
                 this->speed_2 = static_cast<float>(this->speed_2 - static_cast<double>(0.4f));
-                if (this->work_float_2 < 0.0f)
-                    this->work_float_2 = 0.0f;
+                if (this->speed_2 < 0.0f)
+                    this->speed_2 = 0.0f;
             }
             if (flag_0 == 0 && owner_character->orb_charges > spawn_params[SpawnParamOrdinal3]) {
                 flag_0 = 1;
@@ -4337,7 +4337,7 @@ advance_and_retire_on_completion:
             if (owner->current_action < FighterStandingGuardFirst ||
                     owner->current_action > FighterAirGuard) {
                 next_sequence_block();
-                owner_character->work_flag_1 = 0;
+                owner_character->guard_barrier_spawned = 0;
             }
         }
         if (sequence_index == 1) {

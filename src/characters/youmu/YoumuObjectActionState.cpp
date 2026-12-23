@@ -1111,9 +1111,9 @@ void YoumuObject::update_action()
    if(owner_character->attack_state.health<=0) RETIRE();
    if(sequence_time%4==0) {
     payload[0]=10.0-random_float(45); payload[1]=0; payload[2]=2;
-    spin_0=static_cast<float>(position_y+20.0-random_float(40));
-    SPAWN_AT(YoumuStoryObjectSoumokuJoubutsuZan, static_cast<float>(random_float(100) + position_x - 50.0), spin_0,
-             static_cast<signed char>(2 * (spin_0 <= position_y) - 1), 3);
+    height_0=static_cast<float>(position_y+20.0-random_float(40));
+    SPAWN_AT(YoumuStoryObjectSoumokuJoubutsuZan, static_cast<float>(random_float(100) + position_x - 50.0), height_0,
+             static_cast<signed char>(2 * (height_0 <= position_y) - 1), 3);
    }
    if(sequence_time%5==0) {
     payload[0]=0; payload[1]=0; payload[2]=4; SPAWN(YoumuStoryObjectSoumokuJoubutsuZan,1,3); payload[2]=0;

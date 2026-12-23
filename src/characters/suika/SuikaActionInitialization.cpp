@@ -31,7 +31,7 @@ void Suika::finalize_action()
 
     case FighterAttackA:
     case FighterAttackFarA:
-        work_flag_0 = 1;
+        button_held = 1;
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }
@@ -44,7 +44,7 @@ void Suika::finalize_action()
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAttack2A:
@@ -53,7 +53,7 @@ void Suika::finalize_action()
         }
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAttack3A:
@@ -61,7 +61,7 @@ void Suika::finalize_action()
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterDashAttackA:
@@ -81,7 +81,7 @@ void Suika::finalize_action()
     case FighterAirAttack6A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         acceleration_y = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -90,7 +90,7 @@ void Suika::finalize_action()
     case FighterAirAttack2A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirAttack8A:
@@ -102,7 +102,7 @@ void Suika::finalize_action()
         if (velocity_x < -8.0f) {
             velocity_x = -8.0f;
         }
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirDiveAttack:
@@ -148,7 +148,7 @@ void Suika::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterShot6B:
@@ -157,7 +157,7 @@ void Suika::finalize_action()
         work_short_3 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterShot2B:
@@ -167,7 +167,7 @@ void Suika::finalize_action()
         work_short_3 = 0;
         work_short_1 = 0;
         side_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirShotB:
@@ -177,7 +177,7 @@ void Suika::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         acceleration_y = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -207,7 +207,7 @@ void Suika::finalize_action()
         zero_velocity_acceleration();
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirShotC:
@@ -219,7 +219,7 @@ void Suika::finalize_action()
         velocity_y *= 0.2f;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterDashShotC:
@@ -233,7 +233,7 @@ void Suika::finalize_action()
 
     case SuikaSkillYoukiMitsu:
     case SuikaSkillYoukiMitsu + SkillStrong:
-        work_flag_0 = 1;
+        button_held = 1;
         attack_state.skill_index = 0;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
@@ -248,7 +248,7 @@ void Suika::finalize_action()
     case SuikaSkillGanKiDama + SkillAirborne:
     case SuikaSkillGanKiDama + SkillAirborneStrong:
         attack_state.skill_index = 4;
-        work_flag_0 = 1;
+        button_held = 1;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         carry_dash_momentum = 0;
@@ -297,14 +297,14 @@ void Suika::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case SuikaSkillYoukiSo + SkillAirborne:
         attack_state.collision_result = 0;
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case SuikaSkillEnmu:
@@ -313,7 +313,7 @@ void Suika::finalize_action()
         attack_state.skill_index = 6;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case SuikaSkillSuiki:
@@ -321,7 +321,7 @@ void Suika::finalize_action()
         attack_state.skill_index = 3;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case SuikaSkillSoki:
@@ -332,7 +332,7 @@ void Suika::finalize_action()
         work_short_3 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case SuikaSkillSoki + SkillAirborne:
@@ -341,7 +341,7 @@ void Suika::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         acceleration_y = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -431,12 +431,12 @@ void Suika::finalize_action()
         work_short_3 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterSpellActionFirst + 13:
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterStoryIdle:

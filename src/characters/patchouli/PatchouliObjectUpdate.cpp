@@ -1475,7 +1475,7 @@ void PatchouliObject::update_action()
                         state_0 = 2;
                     if (state_0 <= 1) {
                         position_x = owner_character->position_x+offset_0;
-                        position_y = owner_character->position_y+distance_1;
+                        position_y = owner_character->position_y+offset_1;
                     }
                     if (state_0 == 0) {
                         if (color_alpha <= 235) color_alpha += 20;
@@ -1535,7 +1535,7 @@ void PatchouliObject::update_action()
                     } else state_0 = 2;
                     if (state_0 <= 1) {
                         position_x = owner_character->position_x+offset_0;
-                        position_y = owner_character->position_y+distance_1;
+                        position_y = owner_character->position_y+offset_1;
                     }
                     if (state_0 == 0) {
                         if (color_alpha <= 235) color_alpha += 20;
@@ -3486,7 +3486,7 @@ void PatchouliObject::update_action()
                                 scale_y);
                             if (amplitude_0 > 0.0f) {
                                 amplitude_0 -= static_cast<double>(0.025f);
-                                if (amplitude_0 < 0.0f) work_float_0 = 0.0f;
+                                if (amplitude_0 < 0.0f) amplitude_0 = 0.0f;
                             }
                             if (health_1 != attack_state.health) {
                                 health_1 = attack_state.health;
@@ -4215,7 +4215,7 @@ void PatchouliObject::update_action()
                                                scale_y);
                         if (amplitude_0 > 0.0f) {
                             amplitude_0 -= static_cast<double>(0.025f);
-                            if (amplitude_0 < 0.0f) work_float_0 = 0.0f;
+                            if (amplitude_0 < 0.0f) amplitude_0 = 0.0f;
                         }
                         if (health_1 != attack_state.health) {
                             health_1 = attack_state.health;
@@ -4784,7 +4784,7 @@ void PatchouliObject::update_action()
                 }
                 if (owner_character->current_action < FighterStandingGuardFirst || owner_character->current_action > FighterAirGuard) {
                     next_sequence_block();
-                    owner_character->work_flag_1 = 0;
+                    owner_character->guard_barrier_spawned = 0;
                 }
             }
             if (sequence_index == 1) {

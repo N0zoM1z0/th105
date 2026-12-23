@@ -44,7 +44,7 @@ void Sakuya::finalize_action()
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAttack3A:
@@ -52,7 +52,7 @@ void Sakuya::finalize_action()
         attack_state.remaining_hits = 2;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterDashAttackA:
@@ -76,7 +76,7 @@ void Sakuya::finalize_action()
     case FighterAirAttack8A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirAttack2A:
@@ -85,7 +85,7 @@ void Sakuya::finalize_action()
         acceleration_y = 0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirDiveAttack:
@@ -108,7 +108,7 @@ void Sakuya::finalize_action()
     case FighterShot2B:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
@@ -122,7 +122,7 @@ void Sakuya::finalize_action()
         acceleration_y = 0;
         work_short_0 = 0;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
         return;
@@ -151,13 +151,13 @@ void Sakuya::finalize_action()
         angle_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterShot6C:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         work_short_3 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
@@ -180,7 +180,7 @@ void Sakuya::finalize_action()
         count_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_y *= 0.2f;
         return;
 
@@ -188,7 +188,7 @@ void Sakuya::finalize_action()
     case FighterAirShot2C:
         acceleration_y = 0;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_x *= 0.2f;
         work_short_0 = 0;
         work_short_1 = 0;
@@ -275,7 +275,7 @@ void Sakuya::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case SakuyaSkillSquareRicochet:
@@ -287,7 +287,7 @@ void Sakuya::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case SakuyaSkillMagicStarSword:
@@ -299,7 +299,7 @@ void Sakuya::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case SakuyaSkillMagicStarSword + SkillAirborne:
@@ -311,7 +311,7 @@ void Sakuya::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        work_flag_0 = 0;
+        button_held = 0;
         attack_state.skill_index = 2;
         velocity_y *= 0.2f;
         return;
@@ -325,7 +325,7 @@ void Sakuya::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case SakuyaSkillRikenNoKen + SkillAirborne:
@@ -339,7 +339,7 @@ void Sakuya::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case SakuyaSkillVanishingEverything:
@@ -347,7 +347,7 @@ void Sakuya::finalize_action()
         attack_state.skill_index = 3;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         work_short_3 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
@@ -360,7 +360,7 @@ void Sakuya::finalize_action()
         acceleration_y = 0;
         count_0 = 0;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
         return;
@@ -370,7 +370,7 @@ void Sakuya::finalize_action()
         attack_state.skill_index = 7;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         work_short_3 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
@@ -425,7 +425,7 @@ void Sakuya::finalize_action()
     case FighterSpellActionFirst + 15:
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         work_short_4 = 0;
         work_short_3 = 0;
         work_short_1 = 0;
@@ -434,7 +434,7 @@ void Sakuya::finalize_action()
 
     case FighterSpellActionFirst + 13:
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterStoryDashForward:

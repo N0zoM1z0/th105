@@ -17,7 +17,7 @@ void CharacterEx::initialize_battle_state()
     motion_x = 0.0f;
     work_short_4 = 0;
     motion_y = 0.0f;
-    work_flag_0 = 0;
+    button_held = 0;
     policy_x = 0.0f;
     cpu_input_plan = CPU_PLAN_UNSELECTED;
     policy_y = 0.0f;
@@ -34,9 +34,9 @@ void CharacterEx::initialize_battle_state()
     default_center_y = 0;
     skill_and_card_lock_frames = 0;
     weather_seal_time = 0;
-    work_flag_1 = 0;
+    guard_barrier_spawned = 0;
     limit_effect_shown = 0;
-    work_flag_2 = 0;
+    story_card_crush_pending = 0;
     skill_cancel_blocked_0 = 0;
     skill_cancel_blocked_1 = 0;
     skill_cancel_blocked_2 = 0;

@@ -45,7 +45,7 @@ void Yuyuko::finalize_action()
         }
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAttack3A:
@@ -53,7 +53,7 @@ void Yuyuko::finalize_action()
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterDashAttackA:
@@ -75,13 +75,13 @@ void Yuyuko::finalize_action()
     case FighterAirAttack8A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirAttack2A:
         attack_state.remaining_hits = 4;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirDiveAttack:
@@ -114,7 +114,7 @@ void Yuyuko::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterShot2B:
@@ -125,7 +125,7 @@ void Yuyuko::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirShotB:
@@ -135,7 +135,7 @@ void Yuyuko::finalize_action()
         acceleration_y = 0;
         work_short_0 = 0;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
         return;
@@ -165,7 +165,7 @@ void Yuyuko::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_y *= 0.2f;
         return;
 
@@ -175,7 +175,7 @@ void Yuyuko::finalize_action()
         acceleration_y = 0;
         work_short_0 = 0;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
         return;
@@ -283,7 +283,7 @@ void Yuyuko::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case YuyukoSkillYuureiNoKanmitsu:
@@ -295,14 +295,14 @@ void Yuyuko::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case YuyukoSkillYuureiNoKanmitsu + SkillAirborne:
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case YuyukoSkillKochouYumeNoMai:
@@ -311,7 +311,7 @@ void Yuyuko::finalize_action()
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case YuyukoSkillKochouYumeNoMai + SkillAirborne:
@@ -321,7 +321,7 @@ void Yuyuko::finalize_action()
         acceleration_y = 0;
         count_0 = 0;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
         return;
@@ -333,7 +333,7 @@ void Yuyuko::finalize_action()
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterSkillActionLast:
@@ -397,12 +397,12 @@ void Yuyuko::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterSpellActionFirst + 13:
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterStoryIdle:

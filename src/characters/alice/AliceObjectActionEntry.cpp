@@ -501,7 +501,7 @@ void AliceObject::finalize_action()
         radius_3 = 100;
         SELECT();
         if (sequence_index == 0) {
-            saved_x_0 = position_x;
+            anchor_x_0 = position_x;
             saved_y_1 = position_y;
             payload[0] = 0;
             payload[1] = 0;
@@ -575,7 +575,7 @@ void AliceObject::finalize_action()
         speed_2 = 30;
         SELECT();
         if (sequence_index == 0) {
-            saved_x_0 = position_x;
+            anchor_x_0 = position_x;
             saved_y_1 = position_y;
             payload[0] = 0;
             payload[1] = 0;

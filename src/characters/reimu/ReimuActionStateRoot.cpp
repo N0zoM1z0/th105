@@ -27,8 +27,8 @@ void Reimu::update_action()
     default_center_x = 0;
     reimu_center_height = 85;
     default_center_y = static_cast<short>(reimu_center_height);
-    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !work_flag_1) {
-        work_flag_1 = 1;
+    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !guard_barrier_spawned) {
+        guard_barrier_spawned = 1;
         // Each call can change owner state. Preserve the three later action
         // reads and the unsigned direction argument independently of signed X.
         if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst) {
@@ -1521,7 +1521,7 @@ reimu_attack_a_event_gate:
         if (try_directional_high_jump(1))
             return;
         if (frame_index < 4 && input_a == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (velocity_x > 0.0f)
             velocity_x = static_cast<float>(velocity_x - 1.5);
         if (velocity_x < 0.0f)
@@ -1533,7 +1533,7 @@ reimu_attack_a_event_gate:
             set_action(FighterStand);
         if (sequence_index == 0 && frame_timer == 0) {
             if (frame_index == 3) {
-                if (work_flag_0 == 1) {
+                if (button_held == 1) {
                     next_sequence_block();
                     emit_effect(CommonEffectShockwave,
                         static_cast<float>(static_cast<float>(facing * 40) + position_x),
@@ -1594,7 +1594,7 @@ reimu_attack_a_event_gate:
                 || sequence_index == 5 || sequence_index == 6)
             resolve_stage_surface_landing_transition();
         if (input_a == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (sequence_index == 1) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1635,7 +1635,7 @@ reimu_attack_a_event_gate:
             set_action(FighterStand);
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1) {
-            if (work_flag_0 == 1) {
+            if (button_held == 1) {
                 select_sequence(3);
                 emit_effect(CommonEffectShockwave, static_cast<float>(position_x + 0.0),
                     static_cast<float>(position_y + 50.0),
@@ -1851,10 +1851,10 @@ reimu_attack_aa_advance:
         case FighterShotB: {
         resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && input_b == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (timer_0 > 0) {
             timer_0 = static_cast<short>(timer_0 + 1);
-            if (work_flag_0 == 0) {
+            if (button_held == 0) {
                 if (timer_0 % 3 == 1 && count_1 < 5) {
                     attack_state.collision_result = th105::CollisionHitConfirm;
                     if (count_1 == 0)
@@ -1899,7 +1899,7 @@ reimu_attack_aa_advance:
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && work_flag_0 == 1) {
+                && frame_index == 0 && sequence_index == 1 && button_held == 1) {
             select_sequence(4);
             emit_effect(CommonEffectShockwave,
                 static_cast<float>(static_cast<float>(facing * 65) + position_x),
@@ -1953,10 +1953,10 @@ reimu_attack_aa_advance:
         case FighterShot6B: {
         resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && input_b == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (timer_0 > 0) {
             timer_0 = static_cast<short>(timer_0 + 1);
-            if (work_flag_0 == 0) {
+            if (button_held == 0) {
                 if (timer_0 % 3 == 1 && count_1 < 5) {
                     attack_state.collision_result = th105::CollisionHitConfirm;
                     if (count_1 == 0)
@@ -2001,7 +2001,7 @@ reimu_attack_aa_advance:
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && work_flag_0 == 1) {
+                && frame_index == 0 && sequence_index == 1 && button_held == 1) {
             select_sequence(4);
             emit_effect(CommonEffectShockwave,
                 static_cast<float>(static_cast<float>(facing * 65) + position_x),
@@ -2100,10 +2100,10 @@ reimu_attack_aa_advance:
             }
         }
         if (sequence_index == 0 && input_b == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (timer_0 > 0) {
             timer_0 = static_cast<short>(timer_0 + 1);
-            if (work_flag_0 == 0) {
+            if (button_held == 0) {
                 if (timer_0 % 3 == 1 && count_1 < 5) {
                     attack_state.collision_result = th105::CollisionHitConfirm;
                     charge_card_gauge(10);
@@ -2148,7 +2148,7 @@ reimu_attack_aa_advance:
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && work_flag_0 == 1) {
+                && frame_index == 0 && sequence_index == 1 && button_held == 1) {
             select_sequence(4);
             emit_effect(CommonEffectShockwave,
                 static_cast<float>(position_x - static_cast<float>(facing * 35)),
@@ -2220,10 +2220,10 @@ reimu_attack_aa_advance:
             }
         }
         if (sequence_index == 0 && input_b == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (timer_0 > 0) {
             timer_0 = static_cast<short>(timer_0 + 1);
-            if (work_flag_0 == 0) {
+            if (button_held == 0) {
                 if (timer_0 % 3 == 1 && count_1 < 5) {
                     attack_state.collision_result = th105::CollisionHitConfirm;
                     charge_card_gauge(10);
@@ -2268,7 +2268,7 @@ reimu_attack_aa_advance:
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && work_flag_0 == 1) {
+                && frame_index == 0 && sequence_index == 1 && button_held == 1) {
             emit_effect(CommonEffectShockwave,
                 static_cast<float>(position_x - static_cast<float>(facing * 35)),
                 static_cast<float>(position_y + (135.0)),
@@ -2359,7 +2359,7 @@ reimu_attack_aa_advance:
         case FighterShotC: {
         resolve_stage_surface_landing_transition();
         if (input_c == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0
@@ -2378,7 +2378,7 @@ reimu_attack_aa_advance:
         }
         if (frame_index != (6))
             goto reimu_shot_c_frame3_done;
-        if (work_flag_0 != static_cast<unsigned char>(frame_timer_value)) {
+        if (button_held != static_cast<unsigned char>(frame_timer_value)) {
             register int frame3_direction =
                 static_cast<unsigned char>(facing);
             emit_effect(CommonEffectShockwave,
@@ -2444,7 +2444,7 @@ reimu_shot_c_after_frame_gates:
         case FighterShot2C:
         resolve_stage_surface_landing_transition();
         if (input_c == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (sequence_time == 0 && frame_timer == 0
@@ -2484,7 +2484,7 @@ reimu_shot_c_after_frame_gates:
             }
         }
         if (input_c == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0
@@ -2497,7 +2497,7 @@ reimu_air_shot_c_fall_exit:
             return;
         }
         if (sequence_index == 0) {
-            if (frame_timer == 0 && frame_index == (frame_threshold) && work_flag_0 != 0) {
+            if (frame_timer == 0 && frame_index == (frame_threshold) && button_held != 0) {
                 register int frame3_direction =
                     static_cast<unsigned char>(facing);
                 emit_effect(CommonEffectShockwave,
@@ -2566,7 +2566,7 @@ reimu_air_shot_c_fall_exit:
             goto reimu_air_shot_2c_gravity;
 reimu_air_shot_2c_common:
         if (input_c == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0
@@ -2576,7 +2576,7 @@ reimu_air_shot_2c_common:
                 && sequence_index == 3)
             goto reimu_shot_fall_exit;
         if (sequence_index == 0) {
-            if (frame_timer == 0 && frame_index == 3 && work_flag_0 != 0) {
+            if (frame_timer == 0 && frame_index == 3 && button_held != 0) {
                 register int frame3_direction =
                     static_cast<unsigned char>(facing);
                 emit_effect(CommonEffectShockwave,
@@ -2668,7 +2668,7 @@ reimu_air_shot_2c_gravity:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
         if (sequence_index <= 1 && (input_b) == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (2)) {
             consume_spirit(200, 120);
@@ -2738,9 +2738,9 @@ reimu_air_shot_2c_gravity:
             }
             if (sequence_time > 60) {
                 state_3 = 2;
-                work_flag_0 = 0;
+                button_held = 0;
             }
-            if (work_flag_0 == 0)
+            if (button_held == 0)
                 next_sequence_block();
         }
         if (sequence_index == 3 && sequence_time > (state_3 + 1) * 10)
@@ -2753,7 +2753,7 @@ reimu_air_shot_2c_gravity:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
         if (sequence_index <= 1 && (input_c) == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (2)) {
             consume_spirit(200, 120);
@@ -2823,9 +2823,9 @@ reimu_air_shot_2c_gravity:
             }
             if (sequence_time > 60) {
                 state_3 = 2;
-                work_flag_0 = 0;
+                button_held = 0;
             }
-            if (work_flag_0 == 0)
+            if (button_held == 0)
                 next_sequence_block();
         }
         if (sequence_index == 3 && sequence_time > (state_3 + 1) * 10)
@@ -2839,7 +2839,7 @@ reimu_air_shot_2c_gravity:
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
         if (sequence_index <= 1 && (input_b) == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (sequence_index < 5) {
             if (sequence_index == 4) {
                 acceleration_y = 0.6f;
@@ -2926,9 +2926,9 @@ reimu_air_shot_2c_gravity:
             }
             if (sequence_time > 60) {
                 state_3 = 2;
-                work_flag_0 = 0;
+                button_held = 0;
             }
-            if (work_flag_0 == 0)
+            if (button_held == 0)
                 next_sequence_block();
         }
         if (sequence_index == 3 && sequence_time > (state_3 + 1) * 10)
@@ -2942,7 +2942,7 @@ reimu_air_shot_2c_gravity:
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
         if (sequence_index <= 1 && (input_c) == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (sequence_index < 5) {
             if (sequence_index == 4) {
                 acceleration_y = 0.6f;
@@ -3029,9 +3029,9 @@ reimu_air_shot_2c_gravity:
             }
             if (sequence_time > 60) {
                 state_3 = 2;
-                work_flag_0 = 0;
+                button_held = 0;
             }
-            if (work_flag_0 == 0)
+            if (button_held == 0)
                 next_sequence_block();
         }
         if (sequence_index == 3 && sequence_time > (state_3 + 1) * 10)
@@ -3044,7 +3044,7 @@ reimu_air_shot_2c_gravity:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 4;
         if (sequence_index <= 1 && (input_b) == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (2)) {
             consume_spirit(200, 120);
@@ -3134,9 +3134,9 @@ reimu_air_shot_2c_gravity:
             }
             if (sequence_time > 60) {
                 state_3 = 2;
-                work_flag_0 = 0;
+                button_held = 0;
             }
-            if (work_flag_0 == 0)
+            if (button_held == 0)
                 next_sequence_block();
         }
         if (sequence_index == 3 && sequence_time > (state_3 + 1) * 10)
@@ -3149,7 +3149,7 @@ reimu_air_shot_2c_gravity:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 4;
         if (sequence_index <= 1 && (input_c) == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (2)) {
             consume_spirit(200, 120);
@@ -3239,9 +3239,9 @@ reimu_air_shot_2c_gravity:
             }
             if (sequence_time > 60) {
                 state_3 = 2;
-                work_flag_0 = 0;
+                button_held = 0;
             }
-            if (work_flag_0 == 0)
+            if (button_held == 0)
                 next_sequence_block();
         }
         if (sequence_index == 3 && sequence_time > (state_3 + 1) * 10)
@@ -3257,7 +3257,7 @@ reimu_air_shot_2c_gravity:
         attack_state.skill_index = 4;
         frame_one = 1;
         if (sequence_index <= frame_one && (input_b) == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (sequence_index < frame_threshold) {
             if (sequence_index == 4) {
                 acceleration_y = 0.6f;
@@ -3364,9 +3364,9 @@ reimu_air_shot_2c_gravity:
             }
             if (sequence_time > 60) {
                 state_3 = 2;
-                work_flag_0 = 0;
+                button_held = 0;
             }
-            if (work_flag_0 == 0)
+            if (button_held == 0)
                 next_sequence_block();
         }
         if (sequence_index == 3 && sequence_time > (state_3 + 1) * 10)
@@ -3382,7 +3382,7 @@ reimu_air_shot_2c_gravity:
         attack_state.skill_index = 4;
         frame_one = 1;
         if (sequence_index <= frame_one && (input_c) == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (sequence_index < frame_threshold) {
             if (sequence_index == 4) {
                 acceleration_y = 0.6f;
@@ -3489,9 +3489,9 @@ reimu_air_shot_2c_gravity:
             }
             if (sequence_time > 60) {
                 state_3 = 2;
-                work_flag_0 = 0;
+                button_held = 0;
             }
-            if (work_flag_0 == 0)
+            if (button_held == 0)
                 next_sequence_block();
         }
         if (sequence_index == 3 && sequence_time > (state_3 + 1) * 10)
@@ -3504,7 +3504,7 @@ reimu_air_shot_2c_gravity:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 8;
         if (sequence_index <= 1 && (input_b) == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (2)) {
             consume_spirit(200, 120);
@@ -3612,9 +3612,9 @@ reimu_air_shot_2c_gravity:
             }
             if (sequence_time > 60) {
                 state_3 = 2;
-                work_flag_0 = 0;
+                button_held = 0;
             }
-            if (work_flag_0 == 0)
+            if (button_held == 0)
                 next_sequence_block();
         }
         if (sequence_index == 3 && sequence_time > (state_3 + 1) * 10)
@@ -3627,7 +3627,7 @@ reimu_air_shot_2c_gravity:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 8;
         if (sequence_index <= 1 && (input_c) == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (2)) {
             consume_spirit(200, 120);
@@ -3735,9 +3735,9 @@ reimu_air_shot_2c_gravity:
             }
             if (sequence_time > 60) {
                 state_3 = 2;
-                work_flag_0 = 0;
+                button_held = 0;
             }
-            if (work_flag_0 == 0)
+            if (button_held == 0)
                 next_sequence_block();
         }
         if (sequence_index == 3 && sequence_time > (state_3 + 1) * 10)
@@ -3753,7 +3753,7 @@ reimu_air_shot_2c_gravity:
         attack_state.skill_index = 8;
         frame_one = 1;
         if (sequence_index <= frame_one && (input_b) == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (sequence_index < frame_threshold) {
             if (sequence_index == 4) {
                 acceleration_y = 0.6f;
@@ -3878,9 +3878,9 @@ reimu_air_shot_2c_gravity:
             }
             if (sequence_time > 60) {
                 state_3 = 2;
-                work_flag_0 = 0;
+                button_held = 0;
             }
-            if (work_flag_0 == 0)
+            if (button_held == 0)
                 next_sequence_block();
         }
         if (sequence_index == 3 && sequence_time > (state_3 + 1) * 10)
@@ -3896,7 +3896,7 @@ reimu_air_shot_2c_gravity:
         attack_state.skill_index = 8;
         frame_one = 1;
         if (sequence_index <= frame_one && (input_c) == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (sequence_index < frame_threshold) {
             if (sequence_index == 4) {
                 acceleration_y = 0.6f;
@@ -4021,9 +4021,9 @@ reimu_air_shot_2c_gravity:
             }
             if (sequence_time > 60) {
                 state_3 = 2;
-                work_flag_0 = 0;
+                button_held = 0;
             }
-            if (work_flag_0 == 0)
+            if (button_held == 0)
                 next_sequence_block();
         }
         if (sequence_index == 3 && sequence_time > (state_3 + 1) * 10)
@@ -4952,7 +4952,7 @@ reimu_air_shot_2c_gravity:
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 7;
         if ((input_b) == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index < 1) {
             position_y = stage_surface_height_at_x(this);
@@ -4968,7 +4968,7 @@ reimu_air_shot_2c_gravity:
             select_sequence(6);
         }
         if (sequence_index == 1) {
-            if (sequence_time >= 10 && work_flag_0 != 0) {
+            if (sequence_time >= 10 && button_held != 0) {
                 next_sequence_block();
                 return;
             }
@@ -5007,7 +5007,7 @@ reimu_air_shot_2c_gravity:
             charge_card_gauge(50);
         }
         if (sequence_index == 4 && frame_timer == 0 && frame_index == 4
-                && work_flag_0 != 0 && skill_levels[ReimuLevelShouchiShoutenkyaku] >= 4) {
+                && button_held != 0 && skill_levels[ReimuLevelShouchiShoutenkyaku] >= 4) {
             select_sequence(7);
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
@@ -5043,7 +5043,7 @@ reimu_air_shot_2c_gravity:
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 7;
         if ((input_c) == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index < 1) {
             position_y = stage_surface_height_at_x(this);
@@ -5059,7 +5059,7 @@ reimu_air_shot_2c_gravity:
             select_sequence(6);
         }
         if (sequence_index == 1) {
-            if (sequence_time >= 10 && work_flag_0 != 0) {
+            if (sequence_time >= 10 && button_held != 0) {
                 next_sequence_block();
                 return;
             }
@@ -5098,7 +5098,7 @@ reimu_air_shot_2c_gravity:
             charge_card_gauge(50);
         }
         if (sequence_index == 4 && frame_timer == 0 && frame_index == 4
-                && work_flag_0 != 0 && skill_levels[ReimuLevelShouchiShoutenkyaku] >= 4) {
+                && button_held != 0 && skill_levels[ReimuLevelShouchiShoutenkyaku] >= 4) {
             select_sequence(7);
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;

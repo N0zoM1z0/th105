@@ -47,7 +47,7 @@ void Tenshi::finalize_action()
         }
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAttack3A:
@@ -55,7 +55,7 @@ void Tenshi::finalize_action()
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterDashAttackA:
@@ -77,20 +77,20 @@ void Tenshi::finalize_action()
         attack_state.collision_result = 0;
         count_0 = 0;
         attack_state.remaining_hits = 1;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirAttack2A:
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirAttack8A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirDiveAttack:
@@ -120,7 +120,7 @@ void Tenshi::finalize_action()
         flag_0 = 0;
         work_short_1 = 0;
         aim_2 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterShot6B:
@@ -130,7 +130,7 @@ void Tenshi::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirShotB: {
@@ -140,7 +140,7 @@ void Tenshi::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_y *= 0.2f;
         hisou_no_ken_payload[0] = 0;
         hisou_no_ken_payload[1] = 0;
@@ -160,7 +160,7 @@ void Tenshi::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         payload[0] = 0;
         payload[1] = 0;
         payload[2] = 2;
@@ -191,7 +191,7 @@ void Tenshi::finalize_action()
     case FighterShot6C:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterShot2C:
@@ -204,7 +204,7 @@ void Tenshi::finalize_action()
         acceleration_y = 0;
         attack_state.collision_result = 0;
         velocity_x *= 0.2f;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_y *= 0.2f;
         payload[0] = 0;
         payload[1] = 0;
@@ -219,7 +219,7 @@ void Tenshi::finalize_action()
         float payload[3];
         attack_state.collision_result = 0;
         acceleration_y = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
         payload[0] = 0;
@@ -296,14 +296,14 @@ void Tenshi::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case TenshiSkillHisouNoIkou + SkillAirborne:
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = th105::CollisionHitConfirm;
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case TenshiSkillHeavenEarthPress:
@@ -313,7 +313,7 @@ void Tenshi::finalize_action()
         attack_state.skill_index = 6;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         if (current_action == TenshiSkillHeavenEarthPress + SkillAirborne ||
             current_action == TenshiSkillHeavenEarthPress + SkillAirborneStrong) {
             float payload[3];
@@ -336,7 +336,7 @@ void Tenshi::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case TenshiSkillScarletThoughtSword:

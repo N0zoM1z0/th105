@@ -49,7 +49,7 @@ void Komachi::finalize_action()
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAttack3A:
@@ -57,7 +57,7 @@ void Komachi::finalize_action()
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterDashAttackA:
@@ -80,7 +80,7 @@ void Komachi::finalize_action()
     case FighterAirAttack8A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirDiveAttack:
@@ -106,7 +106,7 @@ void Komachi::finalize_action()
         work_short_1 = 0;
         work_float_2 = 0;
         work_short_2 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirShotB:
@@ -120,7 +120,7 @@ void Komachi::finalize_action()
         work_short_2 = 0;
         acceleration_y = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
         return;
@@ -149,7 +149,7 @@ void Komachi::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterShot6C:
@@ -158,7 +158,7 @@ void Komachi::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case REQUEST_ORB_BURSTS:
@@ -178,7 +178,7 @@ void Komachi::finalize_action()
         work_short_3 = 0;
         work_short_4 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_y *= 0.2f;
         return;
 
@@ -187,7 +187,7 @@ void Komachi::finalize_action()
         acceleration_y = 0;
         work_short_0 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_x *= 0.2f;
         work_short_1 = 0;
         work_short_3 = 0;
@@ -219,7 +219,7 @@ void Komachi::finalize_action()
         attack_state.remaining_hits = 0;
         carry_dash_momentum = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case KomachiSkillReaperScythe + SkillAirborne:
@@ -229,7 +229,7 @@ void Komachi::finalize_action()
         carry_dash_momentum = 0;
         attack_state.skill_index = 4;
         attack_state.collision_result = th105::CollisionHitConfirm;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_y *= 0.1f;
         acceleration_y = 0;
         return;
@@ -280,7 +280,7 @@ void Komachi::finalize_action()
         work_short_4 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case KomachiSkillMugenNoMichi:
@@ -288,7 +288,7 @@ void Komachi::finalize_action()
         attack_state.skill_index = 6;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case KomachiSkillTrialWelcome:
@@ -297,7 +297,7 @@ void Komachi::finalize_action()
         attack_state.skill_index = 10;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case KomachiSkillTrialWelcome + SkillStrong:
@@ -306,7 +306,7 @@ void Komachi::finalize_action()
         attack_state.skill_index = 10;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case KomachiSkillLazyFuyuurei:
@@ -318,7 +318,7 @@ void Komachi::finalize_action()
         work_short_1 = 0;
         work_short_2 = 0;
         work_short_3 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case KomachiSkillLonelyJibakurei:
@@ -330,7 +330,7 @@ void Komachi::finalize_action()
         work_short_1 = 0;
         work_short_2 = 0;
         work_short_3 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterSkillActionLast:
@@ -393,12 +393,12 @@ void Komachi::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterSpellActionFirst + 13:
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case KomachiAwakenedJibakureiPatternA:

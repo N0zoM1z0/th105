@@ -104,12 +104,12 @@ __forceinline void Komachi::face_peer()
 __forceinline void Komachi::check_story_card_damage_expiry()
 {
     story_card_damage_remaining = story_card_damage_threshold - attack_state.round_damage;
-    if (story_card_damage_remaining <= 0 && current_action >= FighterStoryIdle && work_flag_2 == 1) {
+    if (story_card_damage_remaining <= 0 && current_action >= FighterStoryIdle && story_card_crush_pending == 1) {
         if ((facing == 1 && position_x > peer()->position_x) ||
             (facing == -1 && position_x < peer()->position_x))
             facing = static_cast<signed char>(-facing);
         set_action(FighterStoryCardCrush);
-        work_flag_2 = 0;
+        story_card_crush_pending = 0;
         unread_story_flag = 0;
         emit_effect(CommonEffectStoryCardCrushBanner, position_x, static_cast<float>(position_y + 100.0), ufacing(), 1);
     }
@@ -268,7 +268,7 @@ __forceinline void Komachi::stream_shot_b(int limit,double bias,int x,double y,b
 
 __forceinline void Komachi::ground_shot_b(bool reverse,float low,float high)
 {
-        resolve_stage_surface_landing_transition();if(!input_b)work_flag_0=0;
+        resolve_stage_surface_landing_transition();if(!input_b)button_held=0;
         if (flag_0 == 1) {
             if (!sequence_index)
                 stream_shot_b(6, 15.0, 113, 128.0, reverse, false);
@@ -277,7 +277,7 @@ __forceinline void Komachi::ground_shot_b(bool reverse,float low,float high)
         }
         if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1)){set_action(FighterStand);return;}
         if(!sequence_index){
-            if(!frame_timer && frame_index==3 && work_flag_0==1){charge(-35,155.0);return;}
+            if(!frame_timer && frame_index==3 && button_held==1){charge(-35,155.0);return;}
             if(!frame_timer && frame_index==5)start_shot_b(low,high,false);
         }
         if(sequence_index==1 && !frame_timer && frame_index==3)start_shot_b(low,high,false);
@@ -437,13 +437,13 @@ __forceinline void Komachi::ground_mugen_no_michi(unsigned &control)
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 6;
     if (!control)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1))
         set_action(FighterStand);
     if (!sequence_index) {
-        if (!frame_timer && frame_index == 7 && work_flag_0) {
+        if (!frame_timer && frame_index == 7 && button_held) {
             charge(-100, 164.0);
             return;
         }
@@ -468,7 +468,7 @@ __forceinline void Komachi::publish_trial_welcome()
 
 __forceinline void Komachi::movement_trial_welcome(unsigned &control,unsigned &alternate,bool clear_first)
 {
-        resolve_stage_surface_landing_transition();attack_state.skill_index=10;if(!control)work_flag_0=0;
+        resolve_stage_surface_landing_transition();attack_state.skill_index=10;if(!control)button_held=0;
         if(!sequence_index && frame_index>=4){accelerate_trial_welcome();publish_trial_welcome();}
         if(sequence_index==1){
             accelerate_trial_welcome();
@@ -484,7 +484,7 @@ __forceinline void Komachi::movement_trial_welcome(unsigned &control,unsigned &a
             }
             publish_trial_welcome();
             if(sequence_time>=10){
-                if (!work_flag_0 || sequence_time >= 90) {
+                if (!button_held || sequence_time >= 90) {
                     if (clear_first) {
                         attack_state.collision_result = 0;
                         next_sequence_block();
@@ -535,7 +535,7 @@ __forceinline void Komachi::primary_lazy_fuyuurei_b()
 
 __forceinline void Komachi::ground_lazy_fuyuurei_b(unsigned &control)
 {
-        resolve_stage_surface_landing_transition();attack_state.skill_index=3;if(sequence_index<2 && !control)work_flag_0=0;
+        resolve_stage_surface_landing_transition();attack_state.skill_index=3;if(sequence_index<2 && !control)button_held=0;
         if(flag_0==1){
             if (!sequence_index) {
                 if (!(count_1 % 6)) {
@@ -558,7 +558,7 @@ __forceinline void Komachi::ground_lazy_fuyuurei_b(unsigned &control)
         }
         if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1)){set_action(FighterStand);return;}
         if(!sequence_index){
-            if(!frame_timer && frame_index==3 && work_flag_0){charge(10,135.0);return;}
+            if(!frame_timer && frame_index==3 && button_held){charge(10,135.0);return;}
             if(!frame_timer && frame_index==5){flag_0=1;consume_spirit(200,120);charge_card_gauge(50);aim(-20.0f,10.0f);}
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
@@ -588,7 +588,7 @@ __forceinline void Komachi::burst_lazy_fuyuurei_a()
 
 __forceinline void Komachi::ground_lonely_jibakurei_b(unsigned &control)
 {
-        resolve_stage_surface_landing_transition();if(!control)work_flag_0=0;
+        resolve_stage_surface_landing_transition();if(!control)button_held=0;
         if(flag_0==1){
             if (!sequence_index) {
                 if (!(count_1 % 5) && count_2 < 1) {
@@ -611,7 +611,7 @@ __forceinline void Komachi::ground_lonely_jibakurei_b(unsigned &control)
         }
         if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1))set_action(FighterStand);
         if(!sequence_index){
-            if(!frame_timer && frame_index==3 && work_flag_0){charge(10,135.0);return;}
+            if(!frame_timer && frame_index==3 && button_held){charge(10,135.0);return;}
             if(!frame_timer && frame_index==4){flag_0=1;consume_spirit(200,120);charge_card_gauge(50);}
         }
         if(sequence_index==1 && !frame_timer && frame_index==2){flag_0=1;consume_spirit(200,120);charge_card_gauge(50);}
@@ -1172,10 +1172,10 @@ case FighterAttackA:
     return;
 case FighterAttackFarA:resolve_stage_surface_landing_transition();if(!try_directional_high_jump(0))attack_far_a();return;
 case FighterAttack6A:
-    resolve_stage_surface_landing_transition();if(try_directional_high_jump(1))return;if(!input_a)work_flag_0=0;
+    resolve_stage_surface_landing_transition();if(try_directional_high_jump(1))return;if(!input_a)button_held=0;
     if(advance_frame_and_dispatch()){set_action(FighterStand);return;}if(entry(1)){set_action(FighterStand);return;}
     if (!sequence_index) {
-        if (!frame_timer && frame_index == 4 && work_flag_0) {
+        if (!frame_timer && frame_index == 4 && button_held) {
             charge(246, 90.0);
             return;
         }
@@ -1201,12 +1201,12 @@ case FighterAttack3A:
     if (try_directional_high_jump(1))
         return;
     if (!input_a)
-        work_flag_0 = 0;
+        button_held = 0;
     if (carry_dash_momentum)
         decelerate(0.5, true);
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1)){set_action(FighterStand);return;}
     if (!sequence_index && !frame_timer && frame_index == 3) {
-        if (work_flag_0) {
+        if (button_held) {
             charge(-45, 40.0);
             return;
         }
@@ -1365,12 +1365,12 @@ case FighterAttackAAAA:
 case FighterShotB:ground_shot_b(false,-20.0f,10.0f);return;
 case FighterShot6B:ground_shot_b(true,-40.0f,-20.0f);return;
 case FighterShot2B:
-    resolve_stage_surface_landing_transition();if(!input_b)work_flag_0=0;
+    resolve_stage_surface_landing_transition();if(!input_b)button_held=0;
     if(flag_0==1 && !sequence_index)stream_shot_b(8,20.0,-5,160.0,false,false);
     if(advance_frame_and_dispatch())set_action(FighterCrouch);if(entry(1)){set_action(FighterCrouch);return;}
     if(!sequence_index && !frame_timer && frame_index==4)start_shot_b(-80.0f,-45.0f,false);return;
 case FighterAirShotB:
-    if(sequence_index==2)resolve_stage_surface_landing_transition();if(!input_b)work_flag_0=0;velocity_y-=acceleration_y;
+    if(sequence_index==2)resolve_stage_surface_landing_transition();if(!input_b)button_held=0;velocity_y-=acceleration_y;
     if (sequence_index < 2 &&
         static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         select_sequence(2);
@@ -1396,7 +1396,7 @@ case FighterAirShotB:
         return;
     }
     if(!sequence_index){
-        if(!frame_timer && frame_index==3 && work_flag_0==1){charge(-20,145.0);return;}
+        if(!frame_timer && frame_index==3 && button_held==1){charge(-20,145.0);return;}
         if(!frame_timer && frame_index==8)start_shot_b(-30.0f,10.0f,false);
         if(!frame_timer && frame_index==12)acceleration_y=0.5f;
     }
@@ -1408,7 +1408,7 @@ case FighterAirShotB:
     }
     return;
 case FighterAirShot6B:
-    if(sequence_index==2)resolve_stage_surface_landing_transition();if(!input_b)work_flag_0=0;velocity_y-=acceleration_y;
+    if(sequence_index==2)resolve_stage_surface_landing_transition();if(!input_b)button_held=0;velocity_y-=acceleration_y;
     if (sequence_index < 2) {
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             select_sequence(2);
@@ -1441,7 +1441,7 @@ case FighterAirShot6B:
     }
     return;
 case FighterAirShot2B:
-    if(sequence_index==2)resolve_stage_surface_landing_transition();if(!input_b)work_flag_0=0;velocity_y-=acceleration_y;
+    if(sequence_index==2)resolve_stage_surface_landing_transition();if(!input_b)button_held=0;velocity_y-=acceleration_y;
     if (sequence_index < 2 &&
         static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         select_sequence(2);
@@ -1468,7 +1468,7 @@ case FighterAirShot2B:
         return;
     }
     if (!sequence_index) {
-        if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
+        if (!frame_timer && frame_index == 3 && button_held == 1) {
             charge(-20, 190.0);
             return;
         }
@@ -1504,7 +1504,7 @@ case FighterAirShot4B:
 case FighterShotC:
     resolve_stage_surface_landing_transition();
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1))
@@ -1522,13 +1522,13 @@ case FighterShotC:
 case FighterShot6C:
     resolve_stage_surface_landing_transition();
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1))
         set_action(FighterStand);
     if (!sequence_index) {
-        if (!frame_timer && frame_index == 7 && work_flag_0) {
+        if (!frame_timer && frame_index == 7 && button_held) {
             charge(-100, 164.0);
             return;
         }
@@ -1539,7 +1539,7 @@ case FighterShot6C:
 case REQUEST_ORB_BURSTS:
     resolve_stage_surface_landing_transition();
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1))
@@ -1580,7 +1580,7 @@ case FighterAirShotC:
         return;
     }
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -1613,7 +1613,7 @@ case FighterAirShot6C:
         return;
     }
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1))
@@ -1621,7 +1621,7 @@ case FighterAirShot6C:
     if (entry(2))
         set_action(FighterFall);
     if (!sequence_index) {
-        if (!frame_timer && frame_index == 2 && work_flag_0) {
+        if (!frame_timer && frame_index == 2 && button_held) {
             charge(-70, 170.0);
             return;
         }
@@ -1648,7 +1648,7 @@ case FighterAirShot2C:
         return;
     }
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1))
@@ -1656,7 +1656,7 @@ case FighterAirShot2C:
     if (entry(2))
         set_action(FighterFall);
     if (!sequence_index) {
-        if (!frame_timer && frame_index == 4 && work_flag_0) {
+        if (!frame_timer && frame_index == 4 && button_held) {
             charge(-104, 224.0);
             return;
         }
@@ -2143,7 +2143,7 @@ case KomachiSkillLazyFuyuurei + SkillAirborne:{
         zero_velocity_acceleration();
         return;
     }
-    if(sequence_index<2 && !input_c)work_flag_0=0;
+    if(sequence_index<2 && !input_c)button_held=0;
     if(count_0>0 && (sequence_index==2 || sequence_index==3)){
         if (count_0 % 4 == 1) {
             charge_card_gauge(10);
@@ -2158,9 +2158,9 @@ case KomachiSkillLazyFuyuurei + SkillAirborne:{
         ++count_0;
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(5)){set_action(FighterFall);return;}
-    if(sequence_index==1 && sequence_time>4 && (!work_flag_0||sequence_time>25))next_sequence_block();
+    if(sequence_index==1 && sequence_time>4 && (!button_held||sequence_time>25))next_sequence_block();
     if (entry(1)) {
-        if (work_flag_0 == 1) {
+        if (button_held == 1) {
             int direction = ufacing();
             emit_effect(
                 CommonEffectShockwave, static_cast<float>(position_x - 23 * static_cast<signed char>(direction)),
@@ -2169,7 +2169,7 @@ case KomachiSkillLazyFuyuurei + SkillAirborne:{
         float params[3]={0.0f,0.0f,4.0f};spawn_offset(KomachiObjectLazyFuyuureiA,-23,107.0,params,3);
     }
     if(sequence_index==2 && frame_index==2 && !frame_timer){count_0=1;consume_spirit(200,120);}
-    if(sequence_index==3 && ((sequence_time>10 && !work_flag_0)||sequence_time>25))next_sequence_block();
+    if(sequence_index==3 && ((sequence_time>10 && !button_held)||sequence_time>25))next_sequence_block();
     if(sequence_index==4 && !frame_timer && frame_index==5)acceleration_y=0.6f;return;}
 case KomachiSkillLonelyJibakurei:ground_lonely_jibakurei_b(input_b);return;
 case KomachiSkillLonelyJibakurei + SkillStrong:ground_lonely_jibakurei_b(input_c);return;
@@ -2187,7 +2187,7 @@ case KomachiSkillLonelyJibakurei + SkillAirborne:{
         zero_velocity_acceleration();
         return;
     }
-    if(sequence_index<2 && !input_c)work_flag_0=0;
+    if(sequence_index<2 && !input_c)button_held=0;
     if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
         aim_short();
         dispatch_character_wave_handle(29);
@@ -2207,7 +2207,7 @@ case KomachiSkillLonelyJibakurei + SkillAirborne:{
         spawn_offset(KomachiObjectLonelyJibakureiA, -48, 104.0, params, 3);
     }
     if(entry(5)){set_action(FighterFall);return;}
-    if(sequence_index==1 && sequence_time>10 && (!work_flag_0||sequence_time>25))next_sequence_block();
+    if(sequence_index==1 && sequence_time>10 && (!button_held||sequence_time>25))next_sequence_block();
     if(sequence_index==3 && sequence_time>40)next_sequence_block();
     if(sequence_index==4 && !frame_timer && frame_index==5)acceleration_y=0.6f;return;}
 

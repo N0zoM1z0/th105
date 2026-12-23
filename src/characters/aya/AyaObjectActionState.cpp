@@ -2037,7 +2037,7 @@ aya_story_sarutahiko_guidance_advance:
             if (owner->current_action < FighterStandingGuardFirst
                 || owner->current_action > FighterAirGuard) {
                 next_sequence_block();
-                owner_character->work_flag_1 = 0;
+                owner_character->guard_barrier_spawned = 0;
             }
         }
         if (sequence_index == 1) {

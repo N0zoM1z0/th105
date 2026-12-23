@@ -48,7 +48,7 @@ void Marisa::finalize_action()
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAttack3A:
@@ -56,7 +56,7 @@ void Marisa::finalize_action()
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterDashAttackA:
@@ -78,13 +78,13 @@ void Marisa::finalize_action()
     case FighterAirAttack2A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirAttack8A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         zero_velocity_acceleration();
         return;
 
@@ -110,7 +110,7 @@ void Marisa::finalize_action()
         work_short_3 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirShotB:
@@ -120,7 +120,7 @@ void Marisa::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         acceleration_y = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -150,7 +150,7 @@ void Marisa::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         flag_4 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterShot2C:
@@ -170,7 +170,7 @@ void Marisa::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         flag_4 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_y *= 0.2f;
         return;
 
@@ -318,14 +318,14 @@ void Marisa::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case MarisaSkillGroundStardust + SkillAirborne:
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case MarisaSkillDevildomTorch:
@@ -336,14 +336,14 @@ void Marisa::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case MarisaSkillDevildomTorch + SkillAirborne:
         attack_state.skill_index = 6;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case FighterSkillSlot3First + 10:
@@ -355,7 +355,7 @@ void Marisa::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case MarisaSkillMeteonicDebris:
@@ -366,7 +366,7 @@ void Marisa::finalize_action()
         work_short_3 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case MarisaSkillMeteonicDebris + SkillAirborne:
@@ -376,7 +376,7 @@ void Marisa::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         acceleration_y = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -390,7 +390,7 @@ void Marisa::finalize_action()
         work_short_3 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case MarisaSkillNarrowSpark + SkillAirborne:
@@ -400,7 +400,7 @@ void Marisa::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         acceleration_y = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -414,7 +414,7 @@ void Marisa::finalize_action()
         work_short_3 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case MarisaSkillGreenSpread + SkillAirborne:
@@ -424,7 +424,7 @@ void Marisa::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         acceleration_y = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -498,12 +498,12 @@ void Marisa::finalize_action()
         work_short_3 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterSpellActionFirst + 13:
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case MarisaSpellFruitfulMasterSpark:

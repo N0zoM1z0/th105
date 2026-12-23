@@ -268,8 +268,8 @@ void Udonge::update_action() {
             if (opacity_scale > 1.0f) opacity_scale = 1.0f;
         }
     }
-    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !work_flag_1) {
-        work_flag_1 = 1;
+    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !guard_barrier_spawned) {
+        guard_barrier_spawned = 1;
         float packet[3];
         packet[0] = 0.0f;
         packet[2] = 0.0f;
@@ -863,7 +863,7 @@ void Udonge::update_action() {
         return;
     case FighterAttack6A:
         resolve_stage_surface_landing_transition(); if (try_directional_high_jump(1)) return;
-        if (!input_a) work_flag_0 = 0;
+        if (!input_a) button_held = 0;
         if (entry(1)) velocity_x = 17.5f;
         if (!sequence_index) {
             if (velocity_x > 0.0f)
@@ -873,7 +873,7 @@ void Udonge::update_action() {
         }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (entry(1)) {
-            if (work_flag_0 == 1) {
+            if (button_held == 1) {
                 select_sequence(3);
                 emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 86 * facing),
                             static_cast<float>(position_y + 108.0), facing, 1);
@@ -929,10 +929,10 @@ void Udonge::update_action() {
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
             zero_velocity_acceleration();
-            work_flag_0 = 1;
+            button_held = 1;
         }
         if (entry(3)) { velocity_x = velocity_0; attack_state.remaining_hits = 1; }
-        if (!input_a) work_flag_0 = 0;
+        if (!input_a) button_held = 0;
         if ((!sequence_index || sequence_index == 2 || sequence_index == 4) && velocity_x > 0.0f) {
             velocity_x = static_cast<float>(velocity_x - 1.0); if (velocity_x < 0.0f) velocity_x = 0.0f;
         }
@@ -943,7 +943,7 @@ void Udonge::update_action() {
             dispatch_indexed_event_member(SystemSoundSwingMedium);
         }
         if (sequence_index == 1 && sequence_time > 16) {
-            if (!work_flag_0) { next_sequence_block(); return; }
+            if (!button_held) { next_sequence_block(); return; }
             float packet[3] = {0.0f, velocity_x, 10.0f}; spawn_offset(UdongeObjectMeleeA, 0, 0.0, packet, 3);
             opacity = 0;
             color_alpha = 0;
@@ -977,7 +977,7 @@ void Udonge::update_action() {
         if (!frame_timer && frame_index == 4) dispatch_indexed_event_member(SystemSoundSwingMedium);
         return;
     case FighterAirAttack6A:
-        if (!input_a) work_flag_0 = 0;
+        if (!input_a) button_held = 0;
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             set_action(FighterLand);
@@ -1014,13 +1014,13 @@ void Udonge::update_action() {
                 return;
             }
         }
-        if (!input_a) work_flag_0 = 0;
+        if (!input_a) button_held = 0;
         if (advance_frame_and_dispatch()) { set_action(FighterStand); return; }
         if (entry(1)) { set_action(FighterFall); return; }
         if (!sequence_index && !frame_timer && frame_index == 9) dispatch_indexed_event_member(SystemSoundSwingMedium);
         return;
     case FighterAirAttack8A:
-        if (!input_a) work_flag_0 = 0;
+        if (!input_a) button_held = 0;
         if (sequence_index != 1) velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             set_action(FighterLand);
@@ -1115,14 +1115,14 @@ void Udonge::update_action() {
     case FighterShotB:
         resolve_stage_surface_landing_transition();
         if (!input_b)
-            work_flag_0 = 0;
+            button_held = 0;
         if (advance_frame_and_dispatch()) {
             set_action(FighterStand);
             return;
         }
         if (entry(1)) { set_action(FighterStand); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && work_flag_0) {
+            if (!frame_timer && frame_index == 3 && button_held) {
                 next_sequence_block();
                 emit_effect(CommonEffectShockwave, static_cast<float>(80 * facing + position_x),
                             static_cast<float>(position_y + 108.0), facing, 1);
@@ -1145,14 +1145,14 @@ void Udonge::update_action() {
     case FighterShot6B:
         resolve_stage_surface_landing_transition();
         if (!input_b)
-            work_flag_0 = 0;
+            button_held = 0;
         if (advance_frame_and_dispatch()) {
             set_action(FighterStand);
             return;
         }
         if (entry(1)) { set_action(FighterStand); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && work_flag_0) {
+            if (!frame_timer && frame_index == 3 && button_held) {
                 next_sequence_block();
                 emit_effect(CommonEffectShockwave, static_cast<float>(72 * facing + position_x),
                             static_cast<float>(position_y + 136.0), facing, 1);
@@ -1175,12 +1175,12 @@ void Udonge::update_action() {
     case FighterShot2B:
         resolve_stage_surface_landing_transition();
         if (!input_b)
-            work_flag_0 = 0;
+            button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterCrouch);
         if (entry(1)) { set_action(FighterCrouch); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && work_flag_0) {
+            if (!frame_timer && frame_index == 3 && button_held) {
                 next_sequence_block();
                 emit_effect(CommonEffectShockwave, static_cast<float>(70 * facing + position_x),
                             static_cast<float>(position_y + 64.0), facing, 1);
@@ -1199,7 +1199,7 @@ void Udonge::update_action() {
         }
         return;
     case FighterAirShotB:
-        if (sequence_index == 2) resolve_stage_surface_landing_transition(); if (!input_b) work_flag_0 = 0;
+        if (sequence_index == 2) resolve_stage_surface_landing_transition(); if (!input_b) button_held = 0;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1214,7 +1214,7 @@ void Udonge::update_action() {
         if (entry(1)) { set_action(FighterFall); return; }
         if (entry(2)) { set_action(FighterFall); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && work_flag_0) {
+            if (!frame_timer && frame_index == 3 && button_held) {
                 next_sequence_block();
                 emit_effect(CommonEffectShockwave, static_cast<float>(66 * facing + position_x),
                             static_cast<float>(position_y + 129.0), facing, 1);
@@ -1245,7 +1245,7 @@ void Udonge::update_action() {
         }
         return;
     case FighterAirShot2B:
-        if (sequence_index == 2) resolve_stage_surface_landing_transition(); if (!input_b) work_flag_0 = 0;
+        if (sequence_index == 2) resolve_stage_surface_landing_transition(); if (!input_b) button_held = 0;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1260,7 +1260,7 @@ void Udonge::update_action() {
         if (entry(1)) { set_action(FighterFall); return; }
         if (entry(2)) { set_action(FighterFall); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 4 && work_flag_0) {
+            if (!frame_timer && frame_index == 4 && button_held) {
                 next_sequence_block();
                 emit_effect(CommonEffectShockwave, static_cast<float>(56 * facing + position_x),
                             static_cast<float>(position_y + 100.0), facing, 1);
@@ -1298,9 +1298,9 @@ void Udonge::update_action() {
             velocity_x = 12.0f;
             attack_state.collision_result = 0;
             zero_velocity_acceleration();
-            work_flag_0 = 1;
+            button_held = 1;
         }
-        if (!input_a) work_flag_0 = 0;
+        if (!input_a) button_held = 0;
         if (sequence_index == 2 && velocity_x > 0.0f) {
             velocity_x = static_cast<float>(velocity_x - 1.0);
             if (velocity_x < 0.0f)
@@ -1347,12 +1347,12 @@ void Udonge::update_action() {
             work_short_0 = 0;
             work_short_1 = 0;
             work_short_3 = 0;
-            work_flag_0 = 1;
+            button_held = 1;
         }
-        if (!input_c) work_flag_0 = 0;
+        if (!input_c) button_held = 0;
         if (advance_frame_and_dispatch() || entry(1)) { set_action(FighterStand); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
+            if (!frame_timer && frame_index == 3 && button_held == 1) {
                 emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 46 * facing),
                             static_cast<float>(position_y + 128.0), facing, 1);
                 next_sequence_block();
@@ -1373,12 +1373,12 @@ void Udonge::update_action() {
             work_short_0 = 0;
             work_short_1 = 0;
             work_short_3 = 0;
-            work_flag_0 = 1;
+            button_held = 1;
         }
-        if (!input_c) work_flag_0 = 0;
+        if (!input_c) button_held = 0;
         if (advance_frame_and_dispatch() || entry(1)) { set_action(FighterStand); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
+            if (!frame_timer && frame_index == 3 && button_held == 1) {
                 emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 46 * facing),
                             static_cast<float>(position_y + 128.0), facing, 1);
                 next_sequence_block();
@@ -1403,7 +1403,7 @@ void Udonge::update_action() {
         if (advance_frame_and_dispatch()) set_action(FighterCrouch);
         return;
     case FighterAirShotC:
-        if (!input_c) work_flag_0 = 0;
+        if (!input_c) button_held = 0;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1417,7 +1417,7 @@ void Udonge::update_action() {
         if (entry(1)) { set_action(FighterFall); return; }
         if (entry(2)) { set_action(FighterFall); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
+            if (!frame_timer && frame_index == 3 && button_held == 1) {
                 emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 47 * facing),
                             static_cast<float>(position_y + 142.0), facing, 1);
                 next_sequence_block();
@@ -1432,7 +1432,7 @@ void Udonge::update_action() {
         }
         return;
     case FighterAirShot6C:
-        if (!input_c) work_flag_0 = 0;
+        if (!input_c) button_held = 0;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1446,7 +1446,7 @@ void Udonge::update_action() {
         if (entry(1)) { set_action(FighterFall); return; }
         if (entry(2)) { set_action(FighterFall); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
+            if (!frame_timer && frame_index == 3 && button_held == 1) {
                 emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 47 * facing),
                             static_cast<float>(position_y + 142.0), facing, 1);
                 next_sequence_block();
@@ -1461,7 +1461,7 @@ void Udonge::update_action() {
         }
         return;
     case FighterAirShot2C:
-        if (!input_c) work_flag_0 = 0;
+        if (!input_c) button_held = 0;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1475,7 +1475,7 @@ void Udonge::update_action() {
         if (entry(1)) { set_action(FighterFall); return; }
         if (entry(2)) { set_action(FighterFall); return; }
         if (!sequence_index) {
-            if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
+            if (!frame_timer && frame_index == 3 && button_held == 1) {
                 next_sequence_block();
                 emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 47 * facing),
                             static_cast<float>(position_y + 142.0), facing, 1);
@@ -1529,7 +1529,7 @@ void Udonge::update_action() {
         if (sequence_index == 4 && !frame_timer && frame_index == 3) { acceleration_y = 0.5f; velocity_x = -10.0f; velocity_y = 7.0f; }
         return;
     case UdongeSkillMindExplosion:
-        resolve_stage_surface_landing_transition(); if (!input_b) work_flag_0 = 0;
+        resolve_stage_surface_landing_transition(); if (!input_b) button_held = 0;
         if (advance_frame_and_dispatch()) set_action(FighterStand); if (entry(1)) set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4) {
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1550,7 +1550,7 @@ void Udonge::update_action() {
         }
         return;
     case UdongeSkillMindExplosion + SkillStrong:
-        resolve_stage_surface_landing_transition(); if (!input_c) work_flag_0 = 0;
+        resolve_stage_surface_landing_transition(); if (!input_c) button_held = 0;
         if (advance_frame_and_dispatch()) set_action(FighterStand); if (entry(1)) set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4) {
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1571,7 +1571,7 @@ void Udonge::update_action() {
         }
         return;
     case UdongeSkillMindBending:
-        resolve_stage_surface_landing_transition(); if (!input_b) work_flag_0 = 0;
+        resolve_stage_surface_landing_transition(); if (!input_b) button_held = 0;
         if (advance_frame_and_dispatch()) set_action(FighterStand); if (entry(1)) set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4) {
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1592,7 +1592,7 @@ void Udonge::update_action() {
         }
         return;
     case UdongeSkillMindBending + SkillStrong:
-        resolve_stage_surface_landing_transition(); if (!input_c) work_flag_0 = 0;
+        resolve_stage_surface_landing_transition(); if (!input_c) button_held = 0;
         if (advance_frame_and_dispatch()) set_action(FighterStand); if (entry(1)) set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4) {
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1613,7 +1613,7 @@ void Udonge::update_action() {
         }
         return;
     case UdongeSkillMindDropping:
-        resolve_stage_surface_landing_transition(); if (!input_b) work_flag_0 = 0;
+        resolve_stage_surface_landing_transition(); if (!input_b) button_held = 0;
         if (advance_frame_and_dispatch()) set_action(FighterStand); if (entry(1)) set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4) {
             attack_state.collision_result = th105::CollisionHitConfirm; consume_spirit(200, 120); charge_card_gauge(50);
@@ -1627,7 +1627,7 @@ void Udonge::update_action() {
         }
         return;
     case UdongeSkillMindDropping + SkillStrong:
-        resolve_stage_surface_landing_transition(); if (!input_c) work_flag_0 = 0;
+        resolve_stage_surface_landing_transition(); if (!input_c) button_held = 0;
         if (advance_frame_and_dispatch()) set_action(FighterStand); if (entry(1)) set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4) {
             attack_state.collision_result = th105::CollisionHitConfirm; consume_spirit(200, 120); charge_card_gauge(50);
@@ -1643,7 +1643,7 @@ void Udonge::update_action() {
     case UdongeSkillIllusionaryBlast:
         resolve_stage_surface_landing_transition();
         if (!input_b)
-            work_flag_0 = 0;
+            button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (entry(4))
@@ -1666,7 +1666,7 @@ void Udonge::update_action() {
     case UdongeSkillIllusionaryBlast + SkillStrong:
         resolve_stage_surface_landing_transition();
         if (!input_c)
-            work_flag_0 = 0;
+            button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (entry(4))
@@ -1684,7 +1684,7 @@ void Udonge::update_action() {
         if (sequence_index == 6 && sequence_time >= 20) next_sequence_block();
         return;
     case UdongeSkillEyesightCleaning:
-        resolve_stage_surface_landing_transition(); if (!input_b) work_flag_0 = 0; expand_cone();
+        resolve_stage_surface_landing_transition(); if (!input_b) button_held = 0; expand_cone();
         if (sequence_index == 1) {
             if (sequence_time % 30 == 0) {
                 float packet[3] = {0.0f, 1.0f, 4.0f};
@@ -1693,7 +1693,7 @@ void Udonge::update_action() {
                 packet[2] = 4.0f;
                 spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, packet, 3);
             }
-            if (!work_flag_0 || sequence_time >= 180) { next_sequence_block(); flag_0 = 0; return; }
+            if (!button_held || sequence_time >= 180) { next_sequence_block(); flag_0 = 0; return; }
         }
         if (flag_0 == 1) { if (count_1 % 60 == 0) dispatch_character_wave_handle(13); ++count_1; }
         if (entry(2)) {
@@ -1715,7 +1715,7 @@ void Udonge::update_action() {
         }
         return;
     case UdongeSkillEyesightCleaning + SkillStrong:
-        resolve_stage_surface_landing_transition(); if (!input_c) work_flag_0 = 0; expand_cone();
+        resolve_stage_surface_landing_transition(); if (!input_c) button_held = 0; expand_cone();
         if (sequence_index == 1) {
             if (sequence_time % 30 == 0) {
                 float packet[3] = {0.0f, 1.0f, 4.0f};
@@ -1724,7 +1724,7 @@ void Udonge::update_action() {
                 packet[2] = 4.0f;
                 spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, packet, 3);
             }
-            if (!work_flag_0 || sequence_time >= 180) { next_sequence_block(); flag_0 = 0; return; }
+            if (!button_held || sequence_time >= 180) { next_sequence_block(); flag_0 = 0; return; }
         }
         if (flag_0 == 1) { if (count_1 % 60 == 0) dispatch_character_wave_handle(13); ++count_1; }
         if (entry(2)) {
@@ -1746,7 +1746,7 @@ void Udonge::update_action() {
         }
         return;
     case UdongeSkillEyesightCleaning + SkillAirborne:
-        if (!input_b) work_flag_0 = 0; expand_cone();
+        if (!input_b) button_held = 0; expand_cone();
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             zero_velocity_acceleration();
@@ -1762,7 +1762,7 @@ void Udonge::update_action() {
                 packet[2] = 4.0f;
                 spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, packet, 3);
             }
-            if (!work_flag_0 || sequence_time >= 180) { next_sequence_block(); flag_0 = 0; return; }
+            if (!button_held || sequence_time >= 180) { next_sequence_block(); flag_0 = 0; return; }
         }
         if (flag_0 == 1) { if (count_1 % 60 == 0) dispatch_character_wave_handle(13); ++count_1; }
         if (entry(2)) {
@@ -1785,7 +1785,7 @@ void Udonge::update_action() {
         }
         return;
     case UdongeSkillEyesightCleaning + SkillAirborneStrong:
-        if (!input_c) work_flag_0 = 0; expand_cone();
+        if (!input_c) button_held = 0; expand_cone();
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             zero_velocity_acceleration();
@@ -1801,7 +1801,7 @@ void Udonge::update_action() {
                 packet[2] = 4.0f;
                 spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, packet, 3);
             }
-            if (!work_flag_0 || sequence_time >= 180) { next_sequence_block(); flag_0 = 0; return; }
+            if (!button_held || sequence_time >= 180) { next_sequence_block(); flag_0 = 0; return; }
         }
         if (flag_0 == 1) { if (count_1 % 60 == 0) dispatch_character_wave_handle(13); ++count_1; }
         if (entry(2)) {
@@ -1829,7 +1829,7 @@ void Udonge::update_action() {
     case UdongeSkillRippleVision:
         resolve_stage_surface_landing_transition();
         if (!input_b)
-            work_flag_0 = 0;
+            button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (entry(1)) {
@@ -1837,7 +1837,7 @@ void Udonge::update_action() {
             return;
         }
         if (!sequence_index && !frame_timer) {
-            if (frame_index == 4 && work_flag_0 == 1) {
+            if (frame_index == 4 && button_held == 1) {
                 next_sequence_block();
                 emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 45 * facing),
                             static_cast<float>(position_y + 132.0), facing, 1);
@@ -1863,7 +1863,7 @@ void Udonge::update_action() {
     case UdongeSkillRippleVision + SkillStrong:
         resolve_stage_surface_landing_transition();
         if (!input_c)
-            work_flag_0 = 0;
+            button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (entry(1)) {
@@ -1871,7 +1871,7 @@ void Udonge::update_action() {
             return;
         }
         if (!sequence_index && !frame_timer) {
-            if (frame_index == 3 && work_flag_0 == 1) {
+            if (frame_index == 3 && button_held == 1) {
                 next_sequence_block();
                 emit_effect(CommonEffectShockwave, static_cast<float>(32 * facing + position_x),
                             static_cast<float>(position_y + 57.0), facing, 1);
@@ -1897,7 +1897,7 @@ void Udonge::update_action() {
     case UdongeSkillFieldUltraRed:
         resolve_stage_surface_landing_transition();
         if (!input_b)
-            work_flag_0 = 0;
+            button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (entry(4))
@@ -1917,7 +1917,7 @@ void Udonge::update_action() {
     case UdongeSkillFieldUltraRed + SkillStrong:
         resolve_stage_surface_landing_transition();
         if (!input_b)
-            work_flag_0 = 0;
+            button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (entry(4))
@@ -1940,7 +1940,7 @@ void Udonge::update_action() {
     case UdongeSkillFieldUltraViolet:
         resolve_stage_surface_landing_transition();
         if (!input_b)
-            work_flag_0 = 0;
+            button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (entry(4))
@@ -1962,7 +1962,7 @@ void Udonge::update_action() {
     case UdongeSkillFieldUltraViolet + SkillStrong:
         resolve_stage_surface_landing_transition();
         if (!input_c)
-            work_flag_0 = 0;
+            button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (entry(4))
@@ -1983,7 +1983,7 @@ void Udonge::update_action() {
         if (sequence_index == 6 && sequence_time >= 20) next_sequence_block();
         return;
     case UdongeSkillUnderSenseBreak:
-        resolve_stage_surface_landing_transition(); if (!input_b) work_flag_0 = 0; if (flag_3 && !sequence_index) graze_time = 2;
+        resolve_stage_surface_landing_transition(); if (!input_b) button_held = 0; if (flag_3 && !sequence_index) graze_time = 2;
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index) {
             if (sequence_index != 1) return;
@@ -1997,7 +1997,7 @@ void Udonge::update_action() {
         if (sequence_index == 1 && sequence_time >= 25) next_sequence_block();
         return;
     case UdongeSkillUnderSenseBreak + SkillStrong:
-        resolve_stage_surface_landing_transition(); if (!input_b) work_flag_0 = 0; if (flag_3 && !sequence_index) graze_time = 2;
+        resolve_stage_surface_landing_transition(); if (!input_b) button_held = 0; if (flag_3 && !sequence_index) graze_time = 2;
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index) {
             if (sequence_index != 1) return;
@@ -2011,7 +2011,7 @@ void Udonge::update_action() {
         if (sequence_index == 1 && sequence_time >= 25) next_sequence_block();
         return;
     case UdongeSkillDisbeliefAspect:
-        if (!input_b) work_flag_0 = 0; if (!sequence_index) resolve_stage_surface_landing_transition();
+        if (!input_b) button_held = 0; if (!sequence_index) resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             zero_velocity_acceleration();
@@ -2035,7 +2035,7 @@ void Udonge::update_action() {
         }
         return;
     case UdongeSkillDisbeliefAspect + SkillStrong:
-        resolve_stage_surface_landing_transition(); if (!input_b) work_flag_0 = 0;
+        resolve_stage_surface_landing_transition(); if (!input_b) button_held = 0;
         if (sequence_index == 1 || sequence_index == 2) { if (color_alpha <= 245) color_alpha += 10; else color_alpha = 255; }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (entry(1)) {
@@ -2049,7 +2049,7 @@ void Udonge::update_action() {
         }
         return;
     case UdongeSkillDisorderEye:
-        if (!input_b) work_flag_0 = 0;
+        if (!input_b) button_held = 0;
         if (sequence_index == 2) resolve_stage_surface_landing_transition();
         if (sequence_index == 1) {
             if (!count_0) {
@@ -2080,7 +2080,7 @@ void Udonge::update_action() {
         if (entry(1)) begin_beams_disorder_eye(false);
         return;
     case UdongeSkillDisorderEye + SkillStrong:
-        if (!input_b) work_flag_0 = 0;
+        if (!input_b) button_held = 0;
         if (sequence_index == 2) resolve_stage_surface_landing_transition();
         if (sequence_index == 1) {
             if (!count_0) {
@@ -2111,7 +2111,7 @@ void Udonge::update_action() {
         if (entry(1)) begin_beams_disorder_eye(true);
         return;
     case UdongeSkillDisorderEye + SkillAirborne:
-        if (!input_b) work_flag_0 = 0;
+        if (!input_b) button_held = 0;
         if (sequence_index == 4) resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
         if (sequence_index < 4 &&
@@ -2152,7 +2152,7 @@ void Udonge::update_action() {
         if (sequence_index == 2 && !frame_timer && frame_index == 6) acceleration_y = 0.5f;
         return;
     case UdongeSkillDisorderEye + SkillAirborneStrong:
-        if (!input_b) work_flag_0 = 0;
+        if (!input_b) button_held = 0;
         if (sequence_index == 4) resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
         if (sequence_index < 4 &&

@@ -96,8 +96,8 @@ extern int g_battle_difficulty;
 void Aya::update_action()
 {
 default_center_x=0;default_center_y=101;
-if(current_action > FighterHitReactionLast&&current_action < FighterAirGuard + 1&&!work_flag_1){
- work_flag_1=1;
+if(current_action > FighterHitReactionLast&&current_action < FighterAirGuard + 1&&!guard_barrier_spawned){
+ guard_barrier_spawned=1;
  if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
      spawn_owned_object_via_manager(FighterObjectGuardBarrier, 57 * facing + position_x, position_y + 94.0, facing, 1, 0,
                                     0);
@@ -877,7 +877,7 @@ case FighterAttackFarA: {
 }
 
 case FighterAttack6A:{
- resolve_stage_surface_landing_transition();if(try_directional_high_jump(1))return;if(frame_index<4&&!input_a)work_flag_0=0;
+ resolve_stage_surface_landing_transition();if(try_directional_high_jump(1))return;if(frame_index<4&&!input_a)button_held=0;
  if (!sequence_index) {
      if (velocity_x > 0.0)
          velocity_x -= 1.5;
@@ -903,7 +903,7 @@ case FighterAttack6A:{
      }
  }
  ADVANCE_TO(FighterStand);if(ENTRY(1))set_action(FighterStand);
- if (FRAME(0, 4) && work_flag_0 == 1) {
+ if (FRAME(0, 4) && button_held == 1) {
      emit_effect(CommonEffectShockwave, 7 * facing + position_x, position_y + 180.0, facing, 1);
      next_sequence_block();
  }
@@ -928,11 +928,11 @@ case FighterAttack2A: {
 }
 
 case FighterAttack3A:{
- resolve_stage_surface_landing_transition();if(try_directional_high_jump(1))return;if(frame_index<4&&!input_a)work_flag_0=0;
+ resolve_stage_surface_landing_transition();if(try_directional_high_jump(1))return;if(frame_index<4&&!input_a)button_held=0;
  if(advance_frame_and_dispatch()||ENTRY(1)){set_action(FighterCrouch);return;}
  if(!sequence_index){
      if (!frame_timer && frame_index == 3) {
-         if (work_flag_0 == 1) {
+         if (button_held == 1) {
              next_sequence_block();
              emit_effect(CommonEffectShockwave, 64 * facing + position_x, position_y + 108.0, facing, 1);
              return;
@@ -1152,7 +1152,7 @@ case FighterAttackAAAA: {
 case FighterShotB:{
     resolve_stage_surface_landing_transition();
     if (sequence_index < 2 && !input_b)
-        work_flag_0 = 0;
+        button_held = 0;
     ADVANCE_TO(FighterStand);
     if (ENTRY(1)) {
         set_action(FighterStand);
@@ -1160,7 +1160,7 @@ case FighterShotB:{
     }
 
  if(!sequence_index){
-     if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
+     if (!frame_timer && frame_index == 3 && button_held == 1) {
          next_sequence_block();
          emit_effect(CommonEffectShockwave, position_x + 0.0, position_y + 216.0, facing, 1);
          return;
@@ -1210,7 +1210,7 @@ case FighterShotB:{
 case FighterShot6B:{
     resolve_stage_surface_landing_transition();
     if (sequence_index < 2 && !input_b)
-        work_flag_0 = 0;
+        button_held = 0;
     ADVANCE_TO(FighterStand);
     if (ENTRY(1)) {
         set_action(FighterStand);
@@ -1218,7 +1218,7 @@ case FighterShot6B:{
     }
 
  if(!sequence_index){
-     if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
+     if (!frame_timer && frame_index == 3 && button_held == 1) {
          next_sequence_block();
          emit_effect(CommonEffectShockwave, position_x + 0.0, position_y + 216.0, facing, 1);
          return;
@@ -1281,7 +1281,7 @@ case FighterShot2B: {
 }
 
 case FighterAirShotB:{
- if(sequence_index==2)resolve_stage_surface_landing_transition();if(sequence_index<2&&!input_b)work_flag_0=0;
+ if(sequence_index==2)resolve_stage_surface_landing_transition();if(sequence_index<2&&!input_b)button_held=0;
  if((!sequence_index&&frame_index>6)||(sequence_index==1&&frame_index>4))velocity_y-=acceleration_y;
  if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
      sequence_index < 2) {
@@ -1293,7 +1293,7 @@ case FighterAirShotB:{
  ADVANCE_TO(FighterStand);if(ENTRY(1)||ENTRY(2)){set_action(FighterFall);return;}
 
  if(!sequence_index){
-     if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
+     if (!frame_timer && frame_index == 3 && button_held == 1) {
          next_sequence_block();
          emit_effect(CommonEffectShockwave, position_x - 14 * facing, position_y + 226.0, facing, 1);
          return;
@@ -1341,7 +1341,7 @@ case FighterAirShotB:{
 }
 
 case FighterAirShot2B:{
- if(sequence_index==2)resolve_stage_surface_landing_transition();if(sequence_index<2&&!input_b)work_flag_0=0;
+ if(sequence_index==2)resolve_stage_surface_landing_transition();if(sequence_index<2&&!input_b)button_held=0;
  if((!sequence_index&&frame_index>6)||(sequence_index==1&&frame_index>4))velocity_y-=acceleration_y;
  if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
      sequence_index < 2) {
@@ -1353,7 +1353,7 @@ case FighterAirShot2B:{
  ADVANCE_TO(FighterStand);if(ENTRY(1)||ENTRY(2)){set_action(FighterFall);return;}
 
  if(!sequence_index){
-     if (!frame_timer && frame_index == 3 && work_flag_0 == 1) {
+     if (!frame_timer && frame_index == 3 && button_held == 1) {
          next_sequence_block();
          emit_effect(CommonEffectShockwave, position_x - 14 * facing, position_y + 226.0, facing, 1);
          return;
@@ -1426,7 +1426,7 @@ case FighterAirShot4B: {
 case FighterShotC:{
     resolve_stage_surface_landing_transition();
     if (sequence_index < 2 && !input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     ADVANCE_TO(FighterStand);
     if (ENTRY(1)) {
         set_action(FighterStand);
@@ -1434,7 +1434,7 @@ case FighterShotC:{
     }
 
  if(!sequence_index&&!frame_timer){
-     if (frame_index == 4 && work_flag_0 == 1) {
+     if (frame_index == 4 && button_held == 1) {
          next_sequence_block();
          emit_effect(CommonEffectShockwave, 7 * facing + position_x, position_y + 180.0, facing, 1);
      }
@@ -1473,7 +1473,7 @@ case FighterShotC:{
 case FighterShot6C:{
     resolve_stage_surface_landing_transition();
     if (sequence_index < 2 && !input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     ADVANCE_TO(FighterStand);
     if (ENTRY(1)) {
         set_action(FighterStand);
@@ -1503,7 +1503,7 @@ case FighterShot6C:{
 case FighterShot2C:{
     resolve_stage_surface_landing_transition();
     if (sequence_index < 2 && !input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     ADVANCE_TO(FighterStand);
     if (ENTRY(1)) {
         set_action(FighterStand);
@@ -1511,7 +1511,7 @@ case FighterShot2C:{
     }
 
  if(!sequence_index&&!frame_timer){
-     if (frame_index == 4 && work_flag_0 == 1) {
+     if (frame_index == 4 && button_held == 1) {
          next_sequence_block();
          emit_effect(CommonEffectShockwave, 7 * facing + position_x, position_y + 180.0, facing, 1);
      }
@@ -1553,7 +1553,7 @@ case FighterAirShotC:{
      if ((!sequence_index && frame_index > 8) || (sequence_index == 1 && frame_index > 5))
          velocity_y -= acceleration_y;
      if (!input_c)
-         work_flag_0 = 0;
+         button_held = 0;
      if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
          select_sequence(2);
          zero_velocity_acceleration();
@@ -1564,7 +1564,7 @@ case FighterAirShotC:{
  ADVANCE_TO(FighterStand);if(ENTRY(1)){set_action(FighterFall);return;}if(ENTRY(2)){set_action(FighterFall);return;}
 
  if(!sequence_index&&!frame_timer){
-     if (frame_index == 4 && work_flag_0 == 1) {
+     if (frame_index == 4 && button_held == 1) {
          next_sequence_block();
          emit_effect(CommonEffectShockwave, 7 * facing + position_x, position_y + 187.0, facing, 1);
      }
@@ -1607,7 +1607,7 @@ case FighterAirShot6C:{
         if ((!sequence_index && frame_index > 8) || (sequence_index == 1 && frame_index > 5))
             velocity_y -= acceleration_y;
         if (!input_c)
-            work_flag_0 = 0;
+            button_held = 0;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             select_sequence(2);
             zero_velocity_acceleration();
@@ -1634,7 +1634,7 @@ case FighterAirShot2C:{
      if ((!sequence_index && frame_index > 8) || (sequence_index == 1 && frame_index > 5))
          velocity_y -= acceleration_y;
      if (!input_c)
-         work_flag_0 = 0;
+         button_held = 0;
      if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
          select_sequence(2);
          zero_velocity_acceleration();
@@ -1645,7 +1645,7 @@ case FighterAirShot2C:{
  ADVANCE_TO(FighterStand);if(ENTRY(1)){set_action(FighterFall);return;}if(ENTRY(2)){set_action(FighterFall);return;}
 
  if(!sequence_index&&!frame_timer){
-     if (frame_index == 4 && work_flag_0 == 1) {
+     if (frame_index == 4 && button_held == 1) {
          next_sequence_block();
          emit_effect(CommonEffectShockwave, 7 * facing + position_x, position_y + 187.0, facing, 1);
      }

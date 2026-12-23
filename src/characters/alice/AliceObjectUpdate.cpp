@@ -2880,7 +2880,7 @@ case AliceObjectArtfulSacrifice: {
 case AliceObjectLittleLegion: {
 
     if(sequence_index<=1) {
-        offset_0 = facing * speed_2 + offset_0;
+        anchor_x_0 = facing * speed_2 + anchor_x_0;
         speed_2 -= 1.0;
         if (speed_2 < 1.0f)
             speed_2 = 1.0f;
@@ -2892,7 +2892,7 @@ case AliceObjectLittleLegion: {
         double orbitX = lookup_orientation_cosine_quantized_abs(
             static_cast<float>(spawn_params[SpawnParamAngle3] + static_cast<double>(degrees_3)));
         double elevationX = lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_4));
-        position_x = static_cast<float>(elevationX * radius_3 * orbitX + offset_0);
+        position_x = static_cast<float>(elevationX * radius_3 * orbitX + anchor_x_0);
         double orbitY = lookup_orientation_sine_quantized_abs(
             static_cast<float>(spawn_params[SpawnParamAngle3] + static_cast<double>(degrees_3)));
         position_y = static_cast<float>(
@@ -2925,7 +2925,7 @@ case AliceObjectLittleLegion: {
             attack_state.remaining_hits = 0;
             next_sequence_block();
             draw_layer = -1;
-            work_float_0 = 0.0f;
+            anchor_x_0 = 0.0f;
             if (position_x - owner_character->position_x > 0.0f)
                 facing = -1;
             if (position_x - owner_character->position_x < 0.0f)
@@ -3237,7 +3237,7 @@ case AliceObjectDollsWar: {
 
     if(sequence_index<=1) {
         if(spawn_params[SpawnParamAngle3]<=359.0f) {
-            offset_0 = facing * speed_2 + offset_0;
+            anchor_x_0 = facing * speed_2 + anchor_x_0;
             speed_2 -= 2.0;
             if (speed_2 < 2.0f)
                 speed_2 = 2.0f;
@@ -3249,7 +3249,7 @@ case AliceObjectDollsWar: {
                 static_cast<float>(spawn_params[SpawnParamAngle3] + static_cast<double>(degrees_3)));
             double elevationX =
                 lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_4));
-            position_x = static_cast<float>(elevationX * 100.0 * orbitX + offset_0);
+            position_x = static_cast<float>(elevationX * 100.0 * orbitX + anchor_x_0);
             position_y = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(
                     static_cast<float>(spawn_params[SpawnParamAngle3] + static_cast<double>(degrees_3))) *
@@ -3258,7 +3258,7 @@ case AliceObjectDollsWar: {
                 saved_y_1);
         }
         else {
-            offset_0 = facing * speed_2 + offset_0;
+            anchor_x_0 = facing * speed_2 + anchor_x_0;
             speed_2 -= 2.0;
             if (speed_2 < 2.0f)
                 speed_2 = 2.0f;
@@ -3270,7 +3270,7 @@ case AliceObjectDollsWar: {
                 static_cast<float>(spawn_params[SpawnParamAngle3] + static_cast<double>(degrees_3)));
             double elevationX =
                 lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_4));
-            position_x = static_cast<float>(elevationX * 200.0 * orbitX + offset_0);
+            position_x = static_cast<float>(elevationX * 200.0 * orbitX + anchor_x_0);
             position_y = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(
                     static_cast<float>(spawn_params[SpawnParamAngle3] + static_cast<double>(degrees_3))) *
@@ -3304,7 +3304,7 @@ case AliceObjectDollsWar: {
             attack_state.remaining_hits = 0;
             next_sequence_block();
             draw_layer = -1;
-            work_float_0 = 0.0f;
+            anchor_x_0 = 0.0f;
             if (position_x - owner_character->position_x > 0.0f)
                 facing = -1;
             if (position_x - owner_character->position_x < 0.0f)
@@ -5095,7 +5095,7 @@ case FighterObjectGuardBarrier: {
         }
         if (owner_character->current_action < FighterStandingGuardFirst || owner_character->current_action > FighterAirGuard) {
             next_sequence_block();
-            owner_character->work_flag_1 = 0;
+            owner_character->guard_barrier_spawned = 0;
         }
     }
     if(sequence_index==1) {if(color_alpha<10) RETIRE();color_green-=10;color_blue-=10;color_alpha-=10;}FINISH();

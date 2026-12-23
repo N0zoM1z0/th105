@@ -47,7 +47,7 @@ void Patchouli::finalize_action()
         }
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAttack6A:
@@ -57,7 +57,7 @@ void Patchouli::finalize_action()
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAttack2A:
@@ -75,7 +75,7 @@ void Patchouli::finalize_action()
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterDashAttackA:
@@ -96,20 +96,20 @@ void Patchouli::finalize_action()
         attack_state.collision_result = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
-        work_flag_0 = 1;
+        button_held = 1;
         acceleration_y = 0;
         return;
 
     case FighterAirAttack2A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirAttack8A:
         attack_state.remaining_hits = 0;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirDiveAttack:
@@ -138,7 +138,7 @@ void Patchouli::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirShotB:
@@ -149,7 +149,7 @@ void Patchouli::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_3 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         acceleration_y = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -172,7 +172,7 @@ void Patchouli::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterShot6C:
@@ -180,7 +180,7 @@ void Patchouli::finalize_action()
         zero_velocity_acceleration();
         flag_0 = 0;
         work_short_1 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterShot2C:
@@ -200,7 +200,7 @@ void Patchouli::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_y *= 0.2f;
         return;
 
@@ -223,7 +223,7 @@ void Patchouli::finalize_action()
     case PatchouliSkillSummerRed + SkillStrong:
     case PatchouliSkillSummerRed + SkillAirborne:
     case PatchouliSkillSummerRed + SkillAirborneStrong:
-        work_flag_0 = 1;
+        button_held = 1;
         attack_state.skill_index = 0;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
@@ -233,7 +233,7 @@ void Patchouli::finalize_action()
     case PatchouliSkillSummerFlame:
     case PatchouliSkillSummerFlame + SkillStrong:
         attack_state.skill_index = 5;
-        work_flag_0 = 1;
+        button_held = 1;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
         work_short_0 = 0;
@@ -268,12 +268,12 @@ void Patchouli::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case PatchouliSkillSpringWind + SkillAirborne:
         attack_state.collision_result = 0;
-        work_flag_0 = 0;
+        button_held = 0;
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
         return;
@@ -283,7 +283,7 @@ void Patchouli::finalize_action()
         attack_state.skill_index = 6;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case PatchouliSkillAutumnEdge:
@@ -294,7 +294,7 @@ void Patchouli::finalize_action()
         work_short_0 = 0;
         work_float_2 = 0;
         work_short_1 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case PatchouliSkillAutumnBlade:
@@ -302,14 +302,14 @@ void Patchouli::finalize_action()
         attack_state.skill_index = 8;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case PatchouliSkillAutumnBlade + SkillAirborne:
     case PatchouliSkillAutumnBlade + SkillAirborneStrong:
         attack_state.skill_index = 8;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         acceleration_y = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -323,7 +323,7 @@ void Patchouli::finalize_action()
         work_short_0 = 0;
         work_float_2 = 0;
         work_short_1 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case PatchouliSkillEmeraldCity:
@@ -331,7 +331,7 @@ void Patchouli::finalize_action()
         attack_state.skill_index = 10;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case PatchouliSpellStElmoPillar:
@@ -388,12 +388,12 @@ void Patchouli::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         work_short_4 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterSpellActionFirst + 13:
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FIGHTER_USE_SKILL_CARD: {

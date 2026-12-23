@@ -91,7 +91,7 @@ void IkuObject::update_action()
             }
             if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 && ++timer_0 >= 15) {
                 attack_state.collision_result = 0;
-                work_short_0 = 0;
+                timer_0 = 0;
             }
             if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) {
                 retire();
@@ -171,7 +171,7 @@ void IkuObject::update_action()
                 color_alpha = 0;
                 opacity_0 -= 5;
                 if (opacity_0 <= 0) {
-                    work_short_0 = 0;
+                    opacity_0 = 0;
                     {
                         retire();
                         return;
@@ -198,7 +198,7 @@ void IkuObject::update_action()
                         return;
                     }
                     if (++timer_0 >= 4) {
-                        work_short_0 = 0;
+                        timer_0 = 0;
                         attack_state.collision_result = 0;
                     }
                 }
@@ -495,7 +495,7 @@ void IkuObject::update_action()
                     PACKET(static_homing_bullet_params_2, RANDOM_FLOAT(360), RANDOM_FLOAT(10)+2.0, 4);
                     SPAWN(IkuObjectStaticHomingBullet, 1, static_homing_bullet_params_2);
                 }
-                if (sequence_time >= 25 && owner_character->work_flag_0 != 0 && flag_0 == 0) {
+                if (sequence_time >= 25 && owner_character->button_held != 0 && flag_0 == 0) {
                     attack_state.remaining_hits = 0;
                     attack_state.collision_result = 0;
                     select_sequence(3);
@@ -1337,7 +1337,7 @@ void IkuObject::update_action()
                 spawn_params[SpawnParamHeading] += 4.0;
                 count_projectile_graze(0);
                 count_recoverable_clash(2);
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamSpeed]*facing+growth_0;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamSpeed]*facing+saved_x_0;
                 position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamSpeed]+saved_y_1;
                 if (sequence_time < 60 && attack_state.remaining_hits > 0) break;
                 select_sequence(2);
@@ -2997,7 +2997,7 @@ void IkuObject::update_action()
         }
         if (sequence_index == 1) FADE(10, 10);
         if (advance_frame_and_dispatch()) retire();
-        if (ENTRY(1)) owner_character->work_flag_1 = 0;
+        if (ENTRY(1)) owner_character->guard_barrier_spawned = 0;
         return;
     }
     return;

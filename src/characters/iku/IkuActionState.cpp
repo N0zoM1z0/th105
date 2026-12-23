@@ -463,8 +463,8 @@ void Iku::update_action()
         melee_ward_ticks = 0;
     if (melee_ward_ticks > 0)
         --melee_ward_ticks;
-    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && work_flag_1 == 0) {
-        work_flag_1 = 1;
+    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && guard_barrier_spawned == 0) {
+        guard_barrier_spawned = 1;
         if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst) {
             spawn_owned_object_via_manager(FighterObjectGuardBarrier, static_cast<float>(signed_facing() * 71) + position_x,
                 static_cast<float>(position_y + 137.0), facing, 1, 0, 0);
@@ -1238,7 +1238,7 @@ void Iku::update_action()
             if (try_directional_high_jump(1)) return;
 
             {
-                if (input_a == 0) work_flag_0 = 0;
+                if (input_a == 0) button_held = 0;
                 if (sequence_index == 0) {
                     if (velocity_x > 0.0f) velocity_x -= 0.5;
                     if (velocity_x < 0.0f) velocity_x = 0.0f;
@@ -1255,7 +1255,7 @@ void Iku::update_action()
                 if (sequence_entry(1)) { set_action(FighterStand); return; }
                 if (sequence_index == 0) {
                     if (middle_frame(5)) {
-                        if (work_flag_0) {
+                        if (button_held) {
                             next_sequence_block();
                             emit_effect(CommonEffectShockwave, position_x, static_cast<float>(position_y + 150.0), facing, 1);
                             return;
@@ -1311,14 +1311,14 @@ void Iku::update_action()
 
             if (try_directional_high_jump(1)) return;
 
-            { if (input_a == 0) work_flag_0 = 0; middle_decelerate(0.5); }
+            { if (input_a == 0) button_held = 0; middle_decelerate(0.5); }
 
             advance_or_action(FighterCrouch);
 
             {
                 if (sequence_entry(1)) { set_action(FighterCrouch); return; }
                 if (sequence_index == 0) {
-                    if (middle_frame(3) && work_flag_0 == 1) {
+                    if (middle_frame(3) && button_held == 1) {
                         next_sequence_block();
                         emit_effect(CommonEffectShockwave, static_cast<float>(signed_facing() * 11) + position_x,
                             static_cast<float>(position_y + 88.0), facing, 1);
@@ -1375,7 +1375,7 @@ void Iku::update_action()
 
     case FighterAirAttack6A: {
         {
-            if (input_a == 0) work_flag_0 = 0;
+            if (input_a == 0) button_held = 0;
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 set_action(FighterLand);
@@ -1399,7 +1399,7 @@ void Iku::update_action()
 
     case FighterAirAttack2A: {
         {
-            if (input_a == 0) work_flag_0 = 0;
+            if (input_a == 0) button_held = 0;
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 set_action(FighterLand);
@@ -1524,11 +1524,11 @@ void Iku::update_action()
 
     case FighterShotB: {
         resolve_stage_surface_landing_transition();
-        if (input_b == 0) work_flag_0 = 0;
+        if (input_b == 0) button_held = 0;
         advance_or_action(FighterStand);
         if (sequence_entry(1)) { set_action(FighterStand); return; }
         if (sequence_index == 0) {
-            if (frame_timer == 0 && frame_index == 4 && work_flag_0) {
+            if (frame_timer == 0 && frame_index == 4 && button_held) {
                 emit_effect(CommonEffectShockwave,
                             position_x - static_cast<float>(signed_facing() * 30),
                             static_cast<float>(position_y + 112.0), facing, 1);
@@ -1554,11 +1554,11 @@ void Iku::update_action()
 
     case FighterShot6B: {
         resolve_stage_surface_landing_transition();
-        if (input_b == 0) work_flag_0 = 0;
+        if (input_b == 0) button_held = 0;
         advance_or_action(FighterStand);
         if (sequence_entry(1)) { set_action(FighterStand); return; }
         if (sequence_index == 0) {
-            if (frame_timer == 0 && frame_index == 4 && work_flag_0) {
+            if (frame_timer == 0 && frame_index == 4 && button_held) {
                 emit_effect(CommonEffectShockwave,
                             position_x - static_cast<float>(signed_facing() * 30),
                             static_cast<float>(position_y + 112.0), facing, 1);
@@ -1584,11 +1584,11 @@ void Iku::update_action()
 
     case FighterShot2B: {
         resolve_stage_surface_landing_transition();
-        if (input_b == 0) work_flag_0 = 0;
+        if (input_b == 0) button_held = 0;
         advance_or_action(FighterCrouch);
         if (sequence_entry(1)) { set_action(FighterCrouch); return; }
         if (sequence_index == 0) {
-            if (frame_timer == 0 && frame_index == 4 && work_flag_0) {
+            if (frame_timer == 0 && frame_index == 4 && button_held) {
                 emit_effect(CommonEffectShockwave,
                             position_x - static_cast<float>(signed_facing() * 30),
                             static_cast<float>(position_y + 70.0), facing, 1);
@@ -1614,7 +1614,7 @@ void Iku::update_action()
 
     case FighterAirShotB: {
         if (sequence_index == 2) resolve_stage_surface_landing_transition();
-        if (input_b == 0) work_flag_0 = 0;
+        if (input_b == 0) button_held = 0;
         velocity_y -= acceleration_y;
         if (sequence_index < 2 && static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             select_sequence(2);
@@ -1625,7 +1625,7 @@ void Iku::update_action()
         if (sequence_entry(1)) { set_action(FighterFall); return; }
         if (sequence_entry(2)) { set_action(FighterFall); return; }
         if (sequence_index == 0) {
-            if (frame_timer == 0 && frame_index == 4 && work_flag_0) {
+            if (frame_timer == 0 && frame_index == 4 && button_held) {
                 emit_effect(CommonEffectShockwave,
                             position_x - static_cast<float>(signed_facing() * 30),
                             static_cast<float>(position_y + 135.0), facing, 1);
@@ -1653,7 +1653,7 @@ void Iku::update_action()
 
     case FighterAirShot2B: {
         if (sequence_index == 2) resolve_stage_surface_landing_transition();
-        if (input_b == 0) work_flag_0 = 0;
+        if (input_b == 0) button_held = 0;
         velocity_y -= acceleration_y;
         if (sequence_index < 2 && static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             select_sequence(2);
@@ -1664,7 +1664,7 @@ void Iku::update_action()
         if (sequence_entry(1)) { set_action(FighterFall); return; }
         if (sequence_entry(2)) { set_action(FighterFall); return; }
         if (sequence_index == 0) {
-            if (frame_timer == 0 && frame_index == 4 && work_flag_0) {
+            if (frame_timer == 0 && frame_index == 4 && button_held) {
                 emit_effect(CommonEffectShockwave,
                             position_x - static_cast<float>(signed_facing() * 30),
                             static_cast<float>(position_y + 135.0), facing, 1);
@@ -1723,7 +1723,7 @@ void Iku::update_action()
     case FighterShotC: {
         {
             resolve_stage_surface_landing_transition();
-            if (input_c == 0) work_flag_0 = 0;
+            if (input_c == 0) button_held = 0;
 
             advance_or_action(FighterStand);
             if (sequence_entry(1)) {
@@ -1731,7 +1731,7 @@ void Iku::update_action()
             }
             if (sequence_index == 0) {
                 if (frame_timer == 0) {
-                    if (frame_index == (5) && work_flag_0) {
+                    if (frame_index == (5) && button_held) {
                         float x = (position_x);
                         emit_effect(CommonEffectShockwave, x,
                             static_cast<float>(position_y + ((160.0))), facing, 1);
@@ -1767,7 +1767,7 @@ void Iku::update_action()
     case FighterShot6C: {
         {
             resolve_stage_surface_landing_transition();
-            if (input_c == 0) work_flag_0 = 0;
+            if (input_c == 0) button_held = 0;
 
             advance_or_action(FighterStand);
             if (sequence_entry(1)) {
@@ -1775,7 +1775,7 @@ void Iku::update_action()
             }
             if (sequence_index == 0) {
                 if (frame_timer == 0) {
-                    if (frame_index == (5) && work_flag_0) {
+                    if (frame_index == (5) && button_held) {
                         float x = (position_x);
                         emit_effect(CommonEffectShockwave, x,
                             static_cast<float>(position_y + ((160.0))), facing, 1);
@@ -1824,7 +1824,7 @@ void Iku::update_action()
     case FighterAirShotC: {
         {
             if (sequence_index == 2) resolve_stage_surface_landing_transition();
-            if (input_c == 0) work_flag_0 = 0;
+            if (input_c == 0) button_held = 0;
             if (sequence_index < 2) {
                 velocity_y -= acceleration_y;
                 if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1839,7 +1839,7 @@ void Iku::update_action()
                 set_action(FighterFall); return;
             }
             if (sequence_index == 0) {
-                if (frame_timer == 0 && frame_index == 5 && work_flag_0) {
+                if (frame_timer == 0 && frame_index == 5 && button_held) {
                     emit_effect(CommonEffectShockwave, position_x,
                         static_cast<float>(position_y + 155.0), facing, 1);
                     next_sequence_block();
@@ -1873,7 +1873,7 @@ void Iku::update_action()
     case FighterAirShot6C: {
         {
             if (sequence_index == 2) resolve_stage_surface_landing_transition();
-            if (input_c == 0) work_flag_0 = 0;
+            if (input_c == 0) button_held = 0;
             if (sequence_index < 2) {
                 velocity_y -= acceleration_y;
                 if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1888,7 +1888,7 @@ void Iku::update_action()
                 set_action(FighterFall); return;
             }
             if (sequence_index == 0) {
-                if (frame_timer == 0 && frame_index == 5 && work_flag_0) {
+                if (frame_timer == 0 && frame_index == 5 && button_held) {
                     emit_effect(CommonEffectShockwave, position_x,
                         static_cast<float>(position_y + 155.0), facing, 1);
                     next_sequence_block();
@@ -1916,7 +1916,7 @@ void Iku::update_action()
     case FighterAirShot2C: {
         {
             if (sequence_index == 2) resolve_stage_surface_landing_transition();
-            if (input_c == 0) work_flag_0 = 0;
+            if (input_c == 0) button_held = 0;
             if (sequence_index < 2) {
                 velocity_y -= acceleration_y;
                 if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1931,7 +1931,7 @@ void Iku::update_action()
                 set_action(FighterFall); return;
             }
             if (sequence_index == 0) {
-                if (frame_timer == 0 && frame_index == 3 && work_flag_0) {
+                if (frame_timer == 0 && frame_index == 3 && button_held) {
                     emit_effect(CommonEffectShockwave, position_x - static_cast<float>(signed_facing() * 47),
                                 static_cast<float>(position_y + 132.0), facing, 1);
                     next_sequence_block();
@@ -1967,7 +1967,7 @@ void Iku::update_action()
     case IkuShot4C: {
         {
             if (sequence_index == 2) resolve_stage_surface_landing_transition();
-            if (input_c == 0) work_flag_0 = 0;
+            if (input_c == 0) button_held = 0;
             if (sequence_index < 2) {
                 velocity_y -= acceleration_y;
                 if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1982,7 +1982,7 @@ void Iku::update_action()
                 set_action(FighterFall); return;
             }
             if (sequence_index == 0) {
-                if (frame_timer == 0 && frame_index == 3 && work_flag_0) {
+                if (frame_timer == 0 && frame_index == 3 && button_held) {
                     emit_effect(CommonEffectShockwave, position_x - static_cast<float>(signed_facing() * 47),
                                 static_cast<float>(position_y + 132.0), facing, 1);
                     next_sequence_block();
@@ -2090,11 +2090,11 @@ void Iku::update_action()
     case IkuSkillRyuujinStrike: {
         {
             resolve_stage_surface_landing_transition(); attack_state.skill_index = 4;
-            if (input_b == 0) work_flag_0 = 0;
+            if (input_b == 0) button_held = 0;
             advance_or_action(FighterStand);
             if (sequence_entry(1)) set_action(FighterStand);
             if (sequence_index == 0) {
-                if (frame_timer == 0 && frame_index == 7 && work_flag_0 == 1) {
+                if (frame_timer == 0 && frame_index == 7 && button_held == 1) {
                     next_sequence_block();
                     emit_effect(CommonEffectShockwave, position_x - static_cast<float>(signed_facing() * 41),
                         static_cast<float>(position_y + 192.0), facing, 1); return;
@@ -2119,11 +2119,11 @@ void Iku::update_action()
     case IkuSkillRyuujinStrike + SkillStrong: {
         {
             resolve_stage_surface_landing_transition(); attack_state.skill_index = 4;
-            if (input_c == 0) work_flag_0 = 0;
+            if (input_c == 0) button_held = 0;
             advance_or_action(FighterStand);
             if (sequence_entry(1)) set_action(FighterStand);
             if (sequence_index == 0) {
-                if (frame_timer == 0 && frame_index == 7 && work_flag_0 == 1) {
+                if (frame_timer == 0 && frame_index == 7 && button_held == 1) {
                     next_sequence_block();
                     emit_effect(CommonEffectShockwave, position_x - static_cast<float>(signed_facing() * 41),
                         static_cast<float>(position_y + 192.0), facing, 1); return;
@@ -2204,7 +2204,7 @@ void Iku::update_action()
 
     case IkuSkillRyuugyoWrath: {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 2;
-        if (input_b == 0) work_flag_0 = 0; advance_or_action(FighterStand);
+        if (input_b == 0) button_held = 0; advance_or_action(FighterStand);
         if (sequence_entry(1)) { set_action(FighterStand); return; }
         if (sequence_index == 0) {
             if (frame_index >= 6 && frame_index <= 13 && skill_levels[IkuLevelRyuugyoWrath] >= 4) melee_invulnerable_time = 2;
@@ -2236,7 +2236,7 @@ void Iku::update_action()
                 }
             }
         }
-        if (sequence_index == 1 && frame_index == 0 && !work_flag_0) {
+        if (sequence_index == 1 && frame_index == 0 && !button_held) {
             select_sequence(0); frame_index = 7;
         }
         return;
@@ -2244,7 +2244,7 @@ void Iku::update_action()
 
     case IkuSkillRyuugyoWrath + SkillStrong: {
         resolve_stage_surface_landing_transition(); attack_state.skill_index = 2;
-        if (input_c == 0) work_flag_0 = 0; advance_or_action(FighterStand);
+        if (input_c == 0) button_held = 0; advance_or_action(FighterStand);
         if (sequence_entry(1)) { set_action(FighterStand); return; }
         if (sequence_index == 0) {
             if (frame_index >= 6 && frame_index <= 13 && skill_levels[IkuLevelRyuugyoWrath] >= 4) melee_invulnerable_time = 2;
@@ -2276,7 +2276,7 @@ void Iku::update_action()
                 }
             }
         }
-        if (sequence_index == 1 && frame_index == 0 && !work_flag_0) {
+        if (sequence_index == 1 && frame_index == 0 && !button_held) {
             select_sequence(0); frame_index = 7;
         }
         return;
@@ -2315,11 +2315,11 @@ void Iku::update_action()
                 zero_velocity_acceleration(); select_sequence(2); position_y = stage_surface_height_at_x(this); return;
             }
         }
-        if (sequence_index <= 1) if (input_b == 0) work_flag_0 = 0;
+        if (sequence_index <= 1) if (input_b == 0) button_held = 0;
         advance_or_action(FighterFall);
         if (sequence_entry(1)) { set_action(FighterFall); return; }
         if (sequence_index == 0) {
-            if (frame_timer == 0 && frame_index == 8 && work_flag_0 == 1) { next_sequence_block(); return; }
+            if (frame_timer == 0 && frame_index == 8 && button_held == 1) { next_sequence_block(); return; }
             if (frame_timer == 0 && frame_index == 6) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 dispatch_character_wave_handle(7);
@@ -2338,7 +2338,7 @@ void Iku::update_action()
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 3;
         if (input_b == 0)
-            work_flag_0 = 0;
+            button_held = 0;
 
         advance_or_action(FighterStand);
         if (sequence_entry(1)) {
@@ -2348,7 +2348,7 @@ void Iku::update_action()
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 7)
                 emit_static_homing_bullet_aimed(0);
-            if (frame_timer == 0 && frame_index == 8 && work_flag_0) {
+            if (frame_timer == 0 && frame_index == 8 && button_held) {
                 next_sequence_block();
                 return;
             }
@@ -2361,7 +2361,7 @@ void Iku::update_action()
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 3;
         if (input_c == 0)
-            work_flag_0 = 0;
+            button_held = 0;
 
         advance_or_action(FighterStand);
         if (sequence_entry(1)) {
@@ -2371,7 +2371,7 @@ void Iku::update_action()
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 7)
                 emit_static_homing_bullet_aimed(((1)));
-            if (frame_timer == 0 && frame_index == 8 && work_flag_0) {
+            if (frame_timer == 0 && frame_index == 8 && button_held) {
                 next_sequence_block();
                 return;
             }
@@ -2385,7 +2385,7 @@ void Iku::update_action()
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 3;
         if (input_b == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -2407,7 +2407,7 @@ void Iku::update_action()
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 7)
                 emit_static_homing_bullet_aimed(0);
-            if (frame_timer == 0 && frame_index == 8 && work_flag_0) {
+            if (frame_timer == 0 && frame_index == 8 && button_held) {
                 next_sequence_block();
                 return;
             }
@@ -2424,7 +2424,7 @@ void Iku::update_action()
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 3;
         if (input_c == 0)
-            work_flag_0 = 0;
+            button_held = 0;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -2446,7 +2446,7 @@ void Iku::update_action()
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 7)
                 emit_static_homing_bullet_aimed(((2)));
-            if (frame_timer == 0 && frame_index == 8 && work_flag_0) {
+            if (frame_timer == 0 && frame_index == 8 && button_held) {
                 next_sequence_block();
                 return;
             }
@@ -2465,7 +2465,7 @@ void Iku::update_action()
 
         attack_state.skill_index = 7;
         if (input_b == 0)
-            work_flag_0 = 0;
+            button_held = 0;
 
         if (flag_0 == 1) {
             if (sequence_index == 0)
@@ -2485,7 +2485,7 @@ void Iku::update_action()
         }
 
         if (sequence_index == 0) {
-            if (frame_timer == 0 && frame_index == 5 && work_flag_0) {
+            if (frame_timer == 0 && frame_index == 5 && button_held) {
                 emit_effect(CommonEffectShockwave, position_x,
                             static_cast<float>(position_y + 150.0), facing, 1);
                 next_sequence_block();
@@ -2510,7 +2510,7 @@ void Iku::update_action()
 
         attack_state.skill_index = 7;
         if (input_c == 0)
-            work_flag_0 = 0;
+            button_held = 0;
 
         if (flag_0 == 1) {
             if (sequence_index == 0)
@@ -2530,7 +2530,7 @@ void Iku::update_action()
         }
 
         if (sequence_index == 0) {
-            if (frame_timer == 0 && frame_index == 5 && work_flag_0) {
+            if (frame_timer == 0 && frame_index == 5 && button_held) {
                 emit_effect(CommonEffectShockwave, position_x,
                             static_cast<float>(position_y + 150.0), facing, 1);
                 next_sequence_block();
@@ -2563,7 +2563,7 @@ void Iku::update_action()
 
         attack_state.skill_index = 7;
         if (input_b == 0)
-            work_flag_0 = 0;
+            button_held = 0;
 
         if (flag_0 == 1) {
             if (sequence_index == 0)
@@ -2585,7 +2585,7 @@ void Iku::update_action()
         }
 
         if (sequence_index == 0) {
-            if (frame_timer == 0 && frame_index == 5 && work_flag_0) {
+            if (frame_timer == 0 && frame_index == 5 && button_held) {
                 emit_effect(CommonEffectShockwave, position_x,
                             static_cast<float>(position_y + 150.0), facing, 1);
                 next_sequence_block();
@@ -2622,7 +2622,7 @@ void Iku::update_action()
 
         attack_state.skill_index = 7;
         if (input_c == 0)
-            work_flag_0 = 0;
+            button_held = 0;
 
         if (flag_0 == 1) {
             if (sequence_index == 0)
@@ -2644,7 +2644,7 @@ void Iku::update_action()
         }
 
         if (sequence_index == 0) {
-            if (frame_timer == 0 && frame_index == 5 && work_flag_0) {
+            if (frame_timer == 0 && frame_index == 5 && button_held) {
                 emit_effect(CommonEffectShockwave, position_x,
                             static_cast<float>(position_y + 150.0), facing, 1);
                 next_sequence_block();
@@ -3335,7 +3335,7 @@ void Iku::update_action()
                 if (state_0 == 3) {
                     float adjusted = static_cast<float>(amplitude_1 - 2.0);
                     amplitude_1 = adjusted;
-                    if (adjusted < 0.0f) work_float_1 = 0.0f;
+                    if (adjusted < 0.0f) amplitude_1 = 0.0f;
                 }
             }
         }

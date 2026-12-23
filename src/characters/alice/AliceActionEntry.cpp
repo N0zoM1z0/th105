@@ -124,7 +124,7 @@ void Alice::finalize_action()
             carry_dash_momentum = 0;
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
-            work_flag_0 = 1;
+            button_held = 1;
             return;
 
             case FighterShotB:
@@ -138,7 +138,7 @@ void Alice::finalize_action()
             work_short_1 = 0;
             work_short_3 = 0;
             work_short_4 = 0;
-            work_flag_0 = 1;
+            button_held = 1;
             return;
 
             case FighterShot2B:
@@ -158,7 +158,7 @@ void Alice::finalize_action()
             work_short_3 = 0;
             velocity_x = static_cast<float>(velocity_x * 0.2f);
             work_short_4 = 0;
-            work_flag_0 = 1;
+            button_held = 1;
             velocity_y = static_cast<float>(0.2f * velocity_y);
             acceleration_y = 0.6000000238418579f;
             return;
@@ -189,7 +189,7 @@ void Alice::finalize_action()
             work_short_1 = 0;
             work_short_3 = 0;
             work_short_4 = 0;
-            work_flag_0 = 1;
+            button_held = 1;
             return;
 
             case FighterDashShotC:
@@ -251,14 +251,14 @@ void Alice::finalize_action()
                 work_short_1 = 0;
                 work_short_3 = 0;
                 work_short_4 = 0;
-                work_flag_0 = 1;
+                button_held = 1;
                 return;
 
                 case AliceSkillOoedoKarakuriDoll:
                 case AliceSkillOoedoKarakuriDoll + SkillStrong:
                 attack_state.collision_result = 0;
                 zero_velocity_acceleration();
-                work_flag_0 = 1;
+                button_held = 1;
                 return;
 
                 case AliceSkillNingyouOkisou + SkillAirborne:
@@ -345,7 +345,7 @@ void Alice::finalize_action()
 
                 case AliceSuicideSquadPatternB:
                 zero_velocity_acceleration();
-                flag_0 = 1;
+                count_0 = 1;
                 return;
 
                 case AliceSoldierOfCrossPatternA:

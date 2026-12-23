@@ -3076,7 +3076,7 @@ void TenshiObject::update_action()
             }
             if (owner_character->current_action < FighterStandingGuardFirst || owner_character->current_action > FighterAirGuard) {
                 next_sequence_block();
-                owner_character->work_flag_1 = 0;
+                owner_character->guard_barrier_spawned = 0;
             }
         }
         if (sequence_index == 1) FADE(10, 10);

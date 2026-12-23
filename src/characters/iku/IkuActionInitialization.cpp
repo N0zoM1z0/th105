@@ -48,7 +48,7 @@ void Iku::finalize_action()
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAttack3A:
@@ -56,7 +56,7 @@ void Iku::finalize_action()
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterDashAttackA:
@@ -78,13 +78,13 @@ void Iku::finalize_action()
     case FighterAirAttack2A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirAttack8A:
         attack_state.remaining_hits = 4;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirDiveAttack:
@@ -107,14 +107,14 @@ void Iku::finalize_action()
     case FighterShot2B:
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirShotB:
     case FighterAirShot2B:
         attack_state.collision_result = 0;
         acceleration_y = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
         return;
@@ -143,7 +143,7 @@ void Iku::finalize_action()
         work_short_4 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterShot6C:
@@ -152,7 +152,7 @@ void Iku::finalize_action()
         work_short_3 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterShot2C:
@@ -172,14 +172,14 @@ void Iku::finalize_action()
         work_short_4 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_y *= 0.2f;
         return;
 
     case FighterAirShot6C:
         work_short_3 = 0;
         acceleration_y = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_x *= 0.2f;
         attack_state.collision_result = 0;
         work_short_1 = 0;
@@ -191,7 +191,7 @@ void Iku::finalize_action()
     case IkuShot4C:
         acceleration_y = 0;
         work_short_3 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_x *= 0.15f;
         attack_state.collision_result = 0;
         work_short_1 = 0;
@@ -231,7 +231,7 @@ void Iku::finalize_action()
         carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case IkuSkillHagoromoWater:
@@ -259,7 +259,7 @@ void Iku::finalize_action()
         attack_state.skill_index = 2;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 0;
+        button_held = 0;
         return;
 
     case IkuSkillRyuujinWrath:
@@ -271,7 +271,7 @@ void Iku::finalize_action()
 
     case IkuSkillRyuujinWrath + SkillAirborne:
         attack_state.collision_result = 0;
-        work_flag_0 = 0;
+        button_held = 0;
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
         return;
@@ -283,7 +283,7 @@ void Iku::finalize_action()
         attack_state.skill_index = 3;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case IkuSkillRyuujinLightning:
@@ -294,7 +294,7 @@ void Iku::finalize_action()
         work_short_2 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case IkuSkillRyuujinLightning + SkillAirborne:
@@ -302,7 +302,7 @@ void Iku::finalize_action()
         attack_state.skill_index = 7;
         work_short_2 = 0;
         acceleration_y = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         velocity_x *= 0.2f;
         attack_state.collision_result = 0;
         work_short_1 = 0;
@@ -317,7 +317,7 @@ void Iku::finalize_action()
         attack_state.skill_index = 11;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterSkillActionLast:
@@ -386,12 +386,12 @@ void Iku::finalize_action()
         work_short_4 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterSpellActionFirst + 13:
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case IkuThunderThornfishPattern:

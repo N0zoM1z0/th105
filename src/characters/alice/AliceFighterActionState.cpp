@@ -70,8 +70,8 @@ void Alice::update_action()
  default_center_x=0; default_center_y=100;
  ++doll_orbit_phase; if(doll_orbit_phase>=360) doll_orbit_phase=0;
  if(attack_state.health<=0) doll_counter_pair=0;
- if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && work_flag_1==0) {
-  work_flag_1=1;
+ if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && guard_barrier_spawned==0) {
+  guard_barrier_spawned=1;
   if(current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
       SPAWN(FighterObjectGuardBarrier, static_cast<float>(60 * facing + position_x),
             static_cast<float>(position_y + 110.0), static_cast<unsigned char>(facing), 1, 0, 0);
@@ -1346,7 +1346,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             if (velocity_x < 0.0f)
             velocity_x = 0.0f;
         if (!input_a)
-            work_flag_0 = 0;
+            button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (!static_cast<unsigned>(sequence_time)
@@ -1358,7 +1358,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
         }
         if (!static_cast<unsigned short>(sequence_index)) {
             if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 7) {
-                if (work_flag_0 == 1) {
+                if (button_held == 1) {
                     next_sequence_block();
                     facing_value = static_cast<unsigned char>(facing);
                     emit_effect(
@@ -1386,10 +1386,10 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
     }
 
  case FighterShotB: {
-  RESOLVE(); if(input_b==0) work_flag_0=0;
+  RESOLVE(); if(input_b==0) button_held=0;
   if(FRAME()) ACTION(FighterStand);
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
-   if(static_cast<signed char>(work_flag_0)==1) {
+   if(static_cast<signed char>(button_held)==1) {
     SEQUENCE(4);
     EFFECT(CommonEffectShockwave,static_cast<float>(25*facing+position_x),static_cast<float>(position_y+148.0),static_cast<unsigned char>(facing),1);
     float packet[3]={-74,100,0};
@@ -1414,7 +1414,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
         int facing_value;
         resolve_stage_surface_landing_transition();
         if (!static_cast<unsigned>(input_b))
-            work_flag_0 = 0;
+            button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (!static_cast<unsigned>(sequence_time)
@@ -1478,10 +1478,10 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index==8) RESOLVE();
   if(sequence_index==3 || sequence_index==7) velocity_y-=acceleration_y;
   if(CROSSED() && sequence_index<=7) { SEQUENCE(8); position_y=GROUND(); ZERO(); return; }
-  if(input_b==0) work_flag_0=0;
+  if(input_b==0) button_held=0;
   if(FRAME()) ACTION(FighterStand);
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
-   if(static_cast<signed char>(work_flag_0)==1) {
+   if(static_cast<signed char>(button_held)==1) {
        SEQUENCE(4);
        EFFECT(CommonEffectShockwave, static_cast<float>(25 * facing + position_x),
               static_cast<float>(position_y + 148.0), static_cast<unsigned char>(facing), 1);
@@ -1511,10 +1511,10 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index==8) RESOLVE();
   if(sequence_index==3 || sequence_index==7) velocity_y-=acceleration_y;
   if(CROSSED() && sequence_index<=7) { SEQUENCE(8); position_y=GROUND(); ZERO(); return; }
-  if(input_b==0) work_flag_0=0;
+  if(input_b==0) button_held=0;
   if(FRAME()) ACTION(FighterStand);
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
-   if(static_cast<signed char>(work_flag_0)==1) {
+   if(static_cast<signed char>(button_held)==1) {
        SEQUENCE(4);
        EFFECT(CommonEffectShockwave, static_cast<float>(25 * facing + position_x),
               static_cast<float>(position_y + 148.0), static_cast<unsigned char>(facing), 1);
@@ -1590,7 +1590,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
         int facing_value;
         resolve_stage_surface_landing_transition();
         if (!static_cast<unsigned>(input_c))
-            work_flag_0 = 0;
+            button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (!static_cast<unsigned short>(sequence_index)
@@ -1614,7 +1614,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             && !static_cast<unsigned short>(frame_timer)
             && !static_cast<unsigned short>(frame_index)
             && static_cast<unsigned short>(sequence_index) == 1) {
-            if (!work_flag_0) {
+            if (!button_held) {
                 set_action(FighterStand);
                 return;
             }
@@ -1633,7 +1633,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
 
         resolve_stage_surface_landing_transition();
         if (!static_cast<unsigned>(input_c))
-            work_flag_0 = 0;
+            button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (!static_cast<unsigned short>(sequence_index)
@@ -1661,7 +1661,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             && !static_cast<unsigned short>(frame_timer)
             && !static_cast<unsigned short>(frame_index)
             && static_cast<unsigned short>(sequence_index) == 1) {
-            if (!work_flag_0) {
+            if (!button_held) {
                 set_action(FighterStand);
                 return;
             }
@@ -1683,7 +1683,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
 
         resolve_stage_surface_landing_transition();
         if (!static_cast<unsigned>(input_c))
-            work_flag_0 = 0;
+            button_held = 0;
         if (!static_cast<unsigned short>(sequence_index)
             && !static_cast<unsigned short>(frame_timer)
             && static_cast<unsigned short>(frame_index) == 10)
@@ -1717,7 +1717,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
             && !static_cast<unsigned short>(frame_timer)
             && !static_cast<unsigned short>(frame_index)
             && static_cast<unsigned short>(sequence_index) == 1) {
-            if (!work_flag_0) {
+            if (!button_held) {
                 set_action(FighterStand);
                 return;
             }
@@ -1735,7 +1735,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
 
     case FighterAirShotC: {
   if(sequence_index==2) RESOLVE();
-  if(input_c==0) work_flag_0=0;
+  if(input_c==0) button_held=0;
   if(sequence_index==1 && frame_index>=12) velocity_y-=acceleration_y;
   if((sequence_index==0 || (sequence_index==1 && frame_index>=12)) && CROSSED()) {
    SEQUENCE(2); position_y=GROUND(); ZERO(); return;
@@ -1748,7 +1748,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
           static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1, packet, 3);
     WAVE(2); ADJUST(200,60); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(30); return;
    }
-   if(frame_timer==0 && frame_index==11 && static_cast<signed char>(work_flag_0)==1) {
+   if(frame_timer==0 && frame_index==11 && static_cast<signed char>(button_held)==1) {
        EFFECT(CommonEffectShockwave, static_cast<float>(position_x - 47 * facing),
               static_cast<float>(position_y + 185.0), static_cast<unsigned char>(facing), 1);
        BLOCK();
@@ -1761,7 +1761,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
  }
  case FighterAirShot6C: {
   if(sequence_index==2) RESOLVE();
-  if(input_c==0) work_flag_0=0;
+  if(input_c==0) button_held=0;
   if(sequence_index==1 && frame_index>=12) velocity_y-=acceleration_y;
   if((sequence_index==0 || (sequence_index==1 && frame_index>=12)) && CROSSED()) {
    SEQUENCE(2); position_y=GROUND(); ZERO(); return;
@@ -1774,7 +1774,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
           static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1, packet, 3);
     WAVE(2); attack_state.collision_result=th105::CollisionHitConfirm; ADJUST(200,60); SCALE(30); return;
    }
-   if(frame_timer==0 && frame_index==11 && static_cast<signed char>(work_flag_0)==1) {
+   if(frame_timer==0 && frame_index==11 && static_cast<signed char>(button_held)==1) {
        EFFECT(CommonEffectShockwave, static_cast<float>(position_x - 47 * facing),
               static_cast<float>(position_y + 185.0), static_cast<unsigned char>(facing), 1);
        BLOCK();
@@ -1787,7 +1787,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
  }
  case FighterAirShot2C: {
   if(sequence_index==2) RESOLVE();
-  if(input_c==0) work_flag_0=0;
+  if(input_c==0) button_held=0;
   if(sequence_index==1 && frame_index>=12) velocity_y-=acceleration_y;
   if((sequence_index==0 || (sequence_index==1 && frame_index>=12)) && CROSSED()) {
    SEQUENCE(2); position_y=GROUND(); ZERO(); return;
@@ -1800,7 +1800,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
           static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1, packet, 3);
     WAVE(2); attack_state.collision_result=th105::CollisionHitConfirm; ADJUST(200,60); SCALE(30); return;
    }
-   if(frame_timer==0 && frame_index==8 && static_cast<signed char>(work_flag_0)==1) {
+   if(frame_timer==0 && frame_index==8 && static_cast<signed char>(button_held)==1) {
        EFFECT(CommonEffectShockwave, static_cast<float>(position_x - 47 * facing),
               static_cast<float>(position_y + 185.0), static_cast<unsigned char>(facing), 1);
        BLOCK();
@@ -2034,7 +2034,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
 
  case AliceSkillNingyouMusou: {
   if(sequence_index==0 || sequence_index==4 || sequence_index==8) RESOLVE();
-  if(input_b==0) work_flag_0=0;
+  if(input_b==0) button_held=0;
   if((sequence_index==2 || sequence_index==3) && sequence_time>=0) {
    switch(skill_levels[AliceLevelNingyouMusou]) { case 0: limit_1=3; break; case 1: case 2: limit_1=4; break; case 3: case 4: limit_1=5; break; }
    if(sequence_time%6==0 && count_0<limit_1) {
@@ -2060,7 +2060,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    if(CROSSED()) { position_y=GROUND(); ZERO(); SEQUENCE(8); return; }
   }
   if(FRAME()) ACTION(FighterStand);
-  if(sequence_index==0 && frame_timer==0 && frame_index==3 && static_cast<signed char>(work_flag_0)==1) {
+  if(sequence_index==0 && frame_timer==0 && frame_index==3 && static_cast<signed char>(button_held)==1) {
       SEQUENCE(4);
       EFFECT(CommonEffectShockwave, static_cast<float>(position_x - 4 * facing),
              static_cast<float>(position_y + 116.0), static_cast<unsigned char>(facing), -1);
@@ -2072,7 +2072,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
  }
  case AliceSkillNingyouMusou + SkillStrong: {
   if(sequence_index==0 || sequence_index==4 || sequence_index==8) RESOLVE();
-  if(input_b==0) work_flag_0=0;
+  if(input_b==0) button_held=0;
   if((sequence_index==2 || sequence_index==3) && sequence_time>=0) {
    switch(skill_levels[AliceLevelNingyouMusou]) { case 0: limit_1=3; break; case 1: case 2: limit_1=4; break; case 3: case 4: limit_1=5; break; }
    if(sequence_time%6==0 && count_0<limit_1) {
@@ -2098,7 +2098,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    if(CROSSED()) { position_y=GROUND(); ZERO(); SEQUENCE(8); return; }
   }
   if(FRAME()) ACTION(FighterStand);
-  if(sequence_index==0 && frame_timer==0 && frame_index==3 && static_cast<signed char>(work_flag_0)==1) {
+  if(sequence_index==0 && frame_timer==0 && frame_index==3 && static_cast<signed char>(button_held)==1) {
       SEQUENCE(4);
       EFFECT(CommonEffectShockwave, static_cast<float>(position_x - 4 * facing),
              static_cast<float>(position_y + 116.0), static_cast<unsigned char>(facing), -1);
@@ -2110,7 +2110,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
  }
  case AliceSkillNingyouMusou + SkillAirborne: {
   if(sequence_index==8) RESOLVE();
-  if(input_b==0) work_flag_0=0;
+  if(input_b==0) button_held=0;
   if((sequence_index==2 || sequence_index==3) && sequence_time>=0) {
    switch(skill_levels[AliceLevelNingyouMusou]) { case 0: limit_1=3; break; case 1: case 2: limit_1=4; break; case 3: case 4: limit_1=5; break; }
    if(sequence_time%6==0 && count_0<limit_1) {
@@ -2136,7 +2136,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    if(CROSSED()) { position_y=GROUND(); ZERO(); SEQUENCE(8); return; }
   }
   if(FRAME()) ACTION(FighterStand);
-  if(sequence_index==0 && frame_timer==0 && frame_index==3 && static_cast<signed char>(work_flag_0)==1) {
+  if(sequence_index==0 && frame_timer==0 && frame_index==3 && static_cast<signed char>(button_held)==1) {
       SEQUENCE(4);
       EFFECT(CommonEffectShockwave, static_cast<float>(position_x - 4 * facing),
              static_cast<float>(position_y + 116.0), static_cast<unsigned char>(facing), -1);
@@ -2148,7 +2148,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
  }
  case AliceSkillNingyouMusou + SkillAirborneStrong: {
   if(sequence_index==8) RESOLVE();
-  if(input_b==0) work_flag_0=0;
+  if(input_b==0) button_held=0;
   if((sequence_index==2 || sequence_index==3) && sequence_time>=0) {
    switch(skill_levels[AliceLevelNingyouMusou]) { case 0: limit_1=3; break; case 1: case 2: limit_1=4; break; case 3: case 4: limit_1=5; break; }
    if(sequence_time%6==0 && count_0<limit_1) {
@@ -2174,7 +2174,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
    if(CROSSED()) { position_y=GROUND(); ZERO(); SEQUENCE(8); return; }
   }
   if(FRAME()) ACTION(FighterStand);
-  if(sequence_index==0 && frame_timer==0 && frame_index==3 && static_cast<signed char>(work_flag_0)==1) {
+  if(sequence_index==0 && frame_timer==0 && frame_index==3 && static_cast<signed char>(button_held)==1) {
       SEQUENCE(4);
       EFFECT(CommonEffectShockwave, static_cast<float>(position_x - 4 * facing),
              static_cast<float>(position_y + 116.0), static_cast<unsigned char>(facing), -1);
@@ -2185,11 +2185,11 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   return;
  }
  case AliceSkillNingyouKasou: {
-  RESOLVE(); if(input_b==0) work_flag_0=0;
+  RESOLVE(); if(input_b==0) button_held=0;
   if(sequence_index==1 && sequence_time>15) { BLOCK(); return; }
   if(FRAME()) ACTION(FighterStand);
   if(sequence_index==0) {
-      if (frame_timer == 0 && frame_index == 8 && static_cast<signed char>(work_flag_0) == 1) {
+      if (frame_timer == 0 && frame_index == 8 && static_cast<signed char>(button_held) == 1) {
           BLOCK();
           EFFECT(CommonEffectShockwave, static_cast<float>(position_x - 33 * facing),
                  static_cast<float>(position_y + 112.0), static_cast<unsigned char>(facing), -1);
@@ -2217,11 +2217,11 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   return;
  }
  case AliceSkillNingyouKasou + SkillStrong: {
-  RESOLVE(); if(input_c==0) work_flag_0=0;
+  RESOLVE(); if(input_c==0) button_held=0;
   if(sequence_index==1 && sequence_time>15) { BLOCK(); return; }
   if(FRAME()) ACTION(FighterStand);
   if(sequence_index==0) {
-      if (frame_timer == 0 && frame_index == 8 && static_cast<signed char>(work_flag_0) == 1) {
+      if (frame_timer == 0 && frame_index == 8 && static_cast<signed char>(button_held) == 1) {
           BLOCK();
           EFFECT(CommonEffectShockwave, static_cast<float>(position_x - 33 * facing),
                  static_cast<float>(position_y + 112.0), static_cast<unsigned char>(facing), -1);
@@ -2249,7 +2249,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   return;
  }
  case AliceSkillOoedoKarakuriDoll: {
-  RESOLVE(); if(input_b==0) work_flag_0=0;
+  RESOLVE(); if(input_b==0) button_held=0;
   if(FRAME()) ACTION(FighterStand);
   if(sequence_index==0 && frame_timer==0 && frame_index==3) {
       float packet[3] = {3, 5, 0};
@@ -2263,7 +2263,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   return;
  }
  case AliceSkillOoedoKarakuriDoll + SkillStrong: {
-  RESOLVE(); if(input_c==0) work_flag_0=0;
+  RESOLVE(); if(input_c==0) button_held=0;
   if(FRAME()) ACTION(FighterStand);
   if(sequence_index==0 && frame_timer==0 && frame_index==3) {
       float packet[3] = {3, 5, 9};

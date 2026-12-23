@@ -8441,6 +8441,10 @@ The remaining literals are not protocol names waiting to be recovered:
 - Resource numbers the target itself formats into paths, such as stage, BGM and
   guide numbers (`BG%02d`, `st%02d.ogg`), and per-character sound, animation and
   auxiliary sprite (989-995) ids.
+  Character sound numbers name `data/se/<character>/NNN` files. All 1236
+  numeric calls were checked against the three archives; 25 name a number that
+  character has no file for. The target makes those calls anyway, so they are
+  silent in the original too and are left as they are.
 - Object actions that only spawn themselves or nothing ([ACTION_IDS.md](ACTION_IDS.md)
   lists them), secondary animation ids 989 and 990, HUD effect ids 900-922,
   effect ids 301-309 and weather ids 133 and 170.
@@ -8529,6 +8533,24 @@ on the way: the tether petals of `YuyukoObjectKoushiNoRei` read a saved X, not a
 spin. The script command members `arg0`-`arg4` belong to the generic
 `TCommandN` templates and keep positional names; the timeline loader states each
 command's arguments beside its case.
+
+### Fighter flags and cross-handler alias check
+
+The three fighter flags after the work slots each have one meaning in every
+action, so the earlier "neutral by design" decision was wrong for them.
+`button_held` is set on move entry and cleared when the button is released; it
+picks the charged or sustained variant. `guard_barrier_spawned` keeps the guard
+barrier from spawning twice. `story_card_crush_pending` gates Komachi's timed
+story-card crush; no writer of 1 is known.
+
+A check that compares, for each action label, the aliases its entry and update
+handlers give one slot found more wrong names: the orbit anchor X of the two
+Alice doll patterns, the anchor X of `IkuObjectRaikoDan`, the Y offset of
+`PatchouliObjectAutumnEdge`, two spawn heights named as spin and roll, two
+draw-side values named as counts, and a few single-counter resets left under
+the neutral name. The remaining cases where one slot has two names are reuse
+across sequences or branches. The check cannot find a name that is wrong in
+every handler.
 
 ### Skill levels
 

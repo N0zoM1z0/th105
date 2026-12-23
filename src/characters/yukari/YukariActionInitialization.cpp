@@ -190,7 +190,7 @@ void Yukari::finalize_action()
         }
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAttack3A:
@@ -200,7 +200,7 @@ void Yukari::finalize_action()
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterDashAttackA:
@@ -253,7 +253,7 @@ void Yukari::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterShot6B:
@@ -266,7 +266,7 @@ void Yukari::finalize_action()
         work_short_3 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterShot2B:
@@ -289,7 +289,7 @@ void Yukari::finalize_action()
         work_short_1 = 0;
         flag_0 = 0;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterAirShot2B:
@@ -303,7 +303,7 @@ void Yukari::finalize_action()
         count_1 = 0;
         flag_0 = 0;
         attack_state.collision_result = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case FighterDashShotB:
@@ -326,7 +326,7 @@ void Yukari::finalize_action()
         work_short_3 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case YukariSkillTamatebako:
@@ -336,7 +336,7 @@ void Yukari::finalize_action()
         attack_state.skill_index = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case YukariSkillItarutokoroSeizan:
@@ -347,7 +347,7 @@ void Yukari::finalize_action()
         work_short_3 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case YukariSkillMiwakuNoEsa:
@@ -358,7 +358,7 @@ void Yukari::finalize_action()
         work_short_3 = 0;
         work_short_1 = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case YukariSkillZenjiYouchou:
@@ -388,7 +388,7 @@ void Yukari::finalize_action()
         attack_state.remaining_hits = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case OPEN_CAPTURE_GAP:
@@ -445,7 +445,7 @@ void Yukari::finalize_action()
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case YukariSkillNikutaiBunkaiKi + SkillStrong:
@@ -455,7 +455,7 @@ void Yukari::finalize_action()
         attack_state.remaining_hits = 10;
         attack_state.collision_result = 0;
         work_short_0 = 0;
-        work_flag_0 = 1;
+        button_held = 1;
         return;
 
     case YukariSpellShijuuKekkai:

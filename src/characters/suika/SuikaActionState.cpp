@@ -101,8 +101,8 @@ __forceinline void Suika::release_fragments_jirei_mitsu()
         do {
             packet[0] = static_cast<float>((n * 60.0 - 20.0) + static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
             packet[1] = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 30.0);
-            if (packet[0] < 0.0f || packet[0] > 180.0f) count_0 = -1; else count_0 = 1;
-            spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3, static_cast<unsigned char>(count_0));
+            if (packet[0] < 0.0f || packet[0] > 180.0f) side_0 = -1; else side_0 = 1;
+            spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3, static_cast<unsigned char>(side_0));
             n = static_cast<float>(n + 1.0);
         } while (n < 6.0f);
     }
@@ -154,7 +154,7 @@ __forceinline void Suika::suiki_a_burst(bool air, bool phase)
                 if (phase) charge_card_gauge(10);
                 attack_state.collision_result = th105::CollisionHitConfirm; aim_short(-10, 10); dispatch_character_wave_handle(9);
                 if (!air) emit_effect(CommonEffectSmokeD, position_x, position_y, facing, -1);
-                if (air ? flag_4 == 1 : work_flag_0 == 1) {
+                if (air ? flag_4 == 1 : button_held == 1) {
                     double base = tilt_2 + 30.0;
                     float packet[3];
                     packet[0] = static_cast<float>(base - static_cast<float>(mt19937_next_u32() % 60u));
@@ -840,10 +840,10 @@ case FighterAttackA:
     if(!frame_timer && frame_index==3)velocity_x=4.0f;
     if(!frame_timer && frame_index==4){dispatch_indexed_event_member(SystemSoundSwingMedium);carry_dash_momentum=0;}return;
 case FighterAttackFarA:
-    resolve_stage_surface_landing_transition();if(try_directional_high_jump(0))return;if(!input_a)work_flag_0=0;decelerate(0.5,true);
+    resolve_stage_surface_landing_transition();if(try_directional_high_jump(0))return;if(!input_a)button_held=0;decelerate(0.5,true);
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1)){set_action(FighterStand);return;}
     if(!sequence_index){
-        if (!frame_timer && frame_index == 3 && work_flag_0) {
+        if (!frame_timer && frame_index == 3 && button_held) {
             next_sequence_block();
             emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 43 * facing),
                         static_cast<float>(position_y + 150.0), facing, 1);
@@ -856,10 +856,10 @@ case FighterAttackFarA:
         if(!frame_timer && frame_index==4){dispatch_indexed_event_member(SystemSoundSwingHeavy);carry_dash_momentum=0;}
     }return;
 case FighterAttack6A:
-    resolve_stage_surface_landing_transition();if(try_directional_high_jump(1))return;if(!input_a)work_flag_0=0;
+    resolve_stage_surface_landing_transition();if(try_directional_high_jump(1))return;if(!input_a)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1)){set_action(FighterStand);return;}
     if(!sequence_index){
-        if (!frame_timer && frame_index == 3 && work_flag_0) {
+        if (!frame_timer && frame_index == 3 && button_held) {
             next_sequence_block();
             emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 16 * facing),
                         static_cast<float>(position_y + 135.0), facing, 1);
@@ -882,7 +882,7 @@ case FighterAttack2A:
     if (try_directional_high_jump(0))
         return;
     if (!input_a)
-        work_flag_0 = 0;
+        button_held = 0;
     if (carry_dash_momentum > 0)
         decelerate(static_cast<double>(0.6f), true);
     if(advance_frame_and_dispatch())set_action(FighterCrouch);if(entry(1)){set_action(FighterCrouch);return;}
@@ -905,14 +905,14 @@ case FighterAttack3A:
     if (try_directional_high_jump(1))
         return;
     if (!input_a)
-        work_flag_0 = 0;
+        button_held = 0;
     if (carry_dash_momentum > 0)
         decelerate(static_cast<double>(0.6f), true);
     if(advance_frame_and_dispatch())set_action(FighterCrouch);if(entry(1)){set_action(FighterCrouch);return;}
     if(!sequence_index){
         if(frame_index>=6)decelerate(0.5,false);
         if(!frame_timer && frame_index==4){
-            if (work_flag_0) {
+            if (button_held) {
                 next_sequence_block();
                 emit_effect(CommonEffectShockwave, static_cast<float>(34 * facing + position_x),
                             static_cast<float>(position_y + 40.0), facing, 1);
@@ -955,7 +955,7 @@ case FighterAirAttackA:
         dispatch_indexed_event_member(SystemSoundSwingMedium);
     return;
 case FighterAirAttack6A:
-    if(!input_a)work_flag_0=0;
+    if(!input_a)button_held=0;
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         set_action(FighterLand);
@@ -977,7 +977,7 @@ case FighterAirAttack6A:
         velocity_x=-12.5f;velocity_y=6.0f;acceleration_y=0.5f;
     }return;
 case FighterAirAttack2A:
-    if(!input_a)work_flag_0=0;
+    if(!input_a)button_held=0;
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         set_action(FighterLand);
@@ -996,7 +996,7 @@ case FighterAirAttack2A:
     }
     return;
 case FighterAirAttack8A:
-    if(!input_a)work_flag_0=0;
+    if(!input_a)button_held=0;
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         set_action(FighterLand);
@@ -1112,7 +1112,7 @@ case SuikaRollAttack:
 case FighterShotB:
     resolve_stage_surface_landing_transition();
     if (!input_b)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -1120,7 +1120,7 @@ case FighterShotB:
         return;
     }
     if(!sequence_index){
-        if (!frame_timer && frame_index == 4 && work_flag_0) {
+        if (!frame_timer && frame_index == 4 && button_held) {
             next_sequence_block();
             emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 40 * facing),
                         static_cast<float>(position_y + 70.0), facing, 1);
@@ -1148,7 +1148,7 @@ case FighterShotB:
 case FighterShot6B:
     resolve_stage_surface_landing_transition();
     if (!input_b)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -1181,12 +1181,12 @@ case FighterShot6B:
 case FighterShot2B:
     resolve_stage_surface_landing_transition();
     if (!input_b)
-        work_flag_0 = 0;
+        button_held = 0;
     if (carry_dash_momentum > 0)
         decelerate(static_cast<double>(0.6f), true);
     if(advance_frame_and_dispatch())set_action(FighterCrouch);if(entry(1)){set_action(FighterCrouch);return;}
     if(!sequence_index){
-        if (!frame_timer && frame_index == 2 && work_flag_0) {
+        if (!frame_timer && frame_index == 2 && button_held) {
             next_sequence_block();
             emit_effect(CommonEffectShockwave, static_cast<float>(28 * facing + position_x),
                         static_cast<float>(position_y + 57.0), facing, 1);
@@ -1230,7 +1230,7 @@ case FighterShot2B:
         decelerate(static_cast<double>(0.7f),false);
     }return;
 case FighterAirShotB:
-    if(sequence_index==2)resolve_stage_surface_landing_transition();if(sequence_index<2 && !input_b)work_flag_0=0;
+    if(sequence_index==2)resolve_stage_surface_landing_transition();if(sequence_index<2 && !input_b)button_held=0;
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
         sequence_index < 2) {
@@ -1251,7 +1251,7 @@ case FighterAirShotB:
         return;
     }
     if(!sequence_index){
-        if (!frame_timer && frame_index == 4 && work_flag_0) {
+        if (!frame_timer && frame_index == 4 && button_held) {
             next_sequence_block();
             emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 35 * facing),
                         static_cast<float>(position_y + 80.0), facing, 1);
@@ -1281,7 +1281,7 @@ case FighterAirShotB:
         if(!frame_timer && frame_index==16)acceleration_y=0.5f;
     }return;
 case FighterAirShot6B:
-    if(sequence_index==2)resolve_stage_surface_landing_transition();if(sequence_index<2 && !input_b)work_flag_0=0;
+    if(sequence_index==2)resolve_stage_surface_landing_transition();if(sequence_index<2 && !input_b)button_held=0;
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
         sequence_index < 2) {
@@ -1321,7 +1321,7 @@ case FighterAirShot6B:
         if(!frame_timer && frame_index==6)acceleration_y=0.5f;
     }return;
 case FighterAirShot2B:
-    if(sequence_index==2)resolve_stage_surface_landing_transition();if(sequence_index<2 && !input_b)work_flag_0=0;
+    if(sequence_index==2)resolve_stage_surface_landing_transition();if(sequence_index<2 && !input_b)button_held=0;
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
         sequence_index < 2) {
@@ -1333,7 +1333,7 @@ case FighterAirShot2B:
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(1) || entry(2)){set_action(FighterFall);return;}
     if(!sequence_index){
-        if (!frame_timer && frame_index == 4 && work_flag_0) {
+        if (!frame_timer && frame_index == 4 && button_held) {
             next_sequence_block();
             emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 40 * facing),
                         static_cast<float>(position_y + 70.0), facing, 1);
@@ -1391,7 +1391,7 @@ case FighterAirShot4B:
 case FighterShotC:
     resolve_stage_surface_landing_transition();
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -1418,7 +1418,7 @@ case FighterShotC:
 case FighterShot6C:
     resolve_stage_surface_landing_transition();
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -1445,7 +1445,7 @@ case FighterShot6C:
 case FighterShot2C:
     resolve_stage_surface_landing_transition();
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterCrouch);
     if (entry(1)) {
@@ -1462,7 +1462,7 @@ case FighterShot2C:
     }
     return;
 case FighterAirShotC:
-    if(sequence_index==2)resolve_stage_surface_landing_transition();if(sequence_index<2 && !input_b)work_flag_0=0;
+    if(sequence_index==2)resolve_stage_surface_landing_transition();if(sequence_index<2 && !input_b)button_held=0;
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
         sequence_index < 2) {
@@ -1496,7 +1496,7 @@ case FighterAirShotC:
         if(!frame_timer && frame_index==7)acceleration_y=0.5f;
     }return;
 case FighterAirShot6C:
-    if(sequence_index==2)resolve_stage_surface_landing_transition();if(sequence_index<2 && !input_b)work_flag_0=0;
+    if(sequence_index==2)resolve_stage_surface_landing_transition();if(sequence_index<2 && !input_b)button_held=0;
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
         sequence_index < 2) {
@@ -1530,7 +1530,7 @@ case FighterAirShot6C:
         if(!frame_timer && frame_index==7)acceleration_y=0.5f;
     }return;
 case FighterAirShot2C:
-    if(sequence_index==2)resolve_stage_surface_landing_transition();if(sequence_index<2 && !input_b)work_flag_0=0;
+    if(sequence_index==2)resolve_stage_surface_landing_transition();if(sequence_index<2 && !input_b)button_held=0;
     velocity_y -= acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
         sequence_index < 2) {
@@ -1594,12 +1594,12 @@ case SuikaSkillYoukiMitsu:
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 0;
     if (!input_b)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if(entry(3) || entry(4)){set_action(FighterStand);return;}
     if(sequence_index==1){
-        if(count_0>=14 && (!work_flag_0 || count_0>=120)){
+        if(count_0>=14 && (!button_held || count_0>=120)){
             if(skill_levels[SuikaLevelYoukiMitsu]<=1){next_sequence_block();return;}
             if(skill_levels[SuikaLevelYoukiMitsu]==2 || skill_levels[SuikaLevelYoukiMitsu]==3){select_sequence(3);return;}
             if(skill_levels[SuikaLevelYoukiMitsu]>=4){select_sequence(4);return;}
@@ -1632,13 +1632,13 @@ case SuikaSkillYoukiMitsu + SkillStrong:
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 0;
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if(entry(3)){set_action(FighterStand);return;}
     if(entry(4)){set_action(FighterStand);return;}
     if(sequence_index==1){
-        if(count_0>=14 && (!work_flag_0 || count_0>=120)){
+        if(count_0>=14 && (!button_held || count_0>=120)){
             if(skill_levels[SuikaLevelYoukiMitsu]<=1){next_sequence_block();return;}
             if(skill_levels[SuikaLevelYoukiMitsu]==2 || skill_levels[SuikaLevelYoukiMitsu]==3){select_sequence(3);return;}
             if(skill_levels[SuikaLevelYoukiMitsu]>=4){select_sequence(4);return;}
@@ -1668,7 +1668,7 @@ case SuikaSkillYoukiMitsu + SkillStrong:
         }
     }return;
 case SuikaSkillGanKiDama:
-    resolve_stage_surface_landing_transition();attack_state.skill_index=4;if(!input_b)work_flag_0=0;
+    resolve_stage_surface_landing_transition();attack_state.skill_index=4;if(!input_b)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if (!sequence_index && !frame_timer && frame_index == 2) {
         float packet[3] = {0.0f, 0.0f, 7.0f};
@@ -1676,10 +1676,10 @@ case SuikaSkillGanKiDama:
         consume_spirit(200, 120);
         charge_card_gauge(50);
     }
-    if(sequence_index==1){if(count_0>=0 && (!work_flag_0 || count_0>=180)){next_sequence_block();return;}++count_0;}
+    if(sequence_index==1){if(count_0>=0 && (!button_held || count_0>=180)){next_sequence_block();return;}++count_0;}
     if(sequence_index==2 && !frame_timer && frame_index==2)release_fragments_jirei_mitsu();return;
 case SuikaSkillGanKiDama + SkillStrong:
-    resolve_stage_surface_landing_transition();attack_state.skill_index=4;if(!input_c)work_flag_0=0;
+    resolve_stage_surface_landing_transition();attack_state.skill_index=4;if(!input_c)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if (!sequence_index && !frame_timer && frame_index == 2) {
         float packet[3] = {0.0f, 0.0f, 7.0f};
@@ -1687,10 +1687,10 @@ case SuikaSkillGanKiDama + SkillStrong:
         consume_spirit(200, 120);
         charge_card_gauge(50);
     }
-    if(sequence_index==1){if(count_0>=0 && (!work_flag_0 || count_0>=180)){next_sequence_block();return;}++count_0;}
+    if(sequence_index==1){if(count_0>=0 && (!button_held || count_0>=180)){next_sequence_block();return;}++count_0;}
     if(sequence_index==2 && !frame_timer && frame_index==2)release_fragments_jirei_mitsu();return;
 case SuikaSkillGanKiDama + SkillAirborne:
-    if(sequence_index==3)resolve_stage_surface_landing_transition();attack_state.skill_index=4;if(!input_b)work_flag_0=0;
+    if(sequence_index==3)resolve_stage_surface_landing_transition();attack_state.skill_index=4;if(!input_b)button_held=0;
     if (sequence_index <= 2) {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1706,13 +1706,13 @@ case SuikaSkillGanKiDama + SkillAirborne:
         consume_spirit(200, 120);
         charge_card_gauge(50);
     }
-    if(sequence_index==1){if(count_0>=0 && (!work_flag_0 || count_0>=180)){next_sequence_block();return;}++count_0;}
+    if(sequence_index==1){if(count_0>=0 && (!button_held || count_0>=180)){next_sequence_block();return;}++count_0;}
     if(sequence_index==2){
         if(!frame_timer && frame_index==2){release_fragments_jirei_mitsu();acceleration_y=0.5f;velocity_x=-6.0f;velocity_y=7.5f;}
         if(!frame_timer && frame_index==8)acceleration_y=0.5f;
     }return;
 case SuikaSkillGanKiDama + SkillAirborneStrong:
-    if(sequence_index==3)resolve_stage_surface_landing_transition();attack_state.skill_index=4;if(!input_c)work_flag_0=0;
+    if(sequence_index==3)resolve_stage_surface_landing_transition();attack_state.skill_index=4;if(!input_c)button_held=0;
     if (sequence_index <= 2) {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1728,7 +1728,7 @@ case SuikaSkillGanKiDama + SkillAirborneStrong:
         consume_spirit(200, 120);
         charge_card_gauge(50);
     }
-    if(sequence_index==1){if(count_0>=0 && (!work_flag_0 || count_0>=180)){next_sequence_block();return;}++count_0;}
+    if(sequence_index==1){if(count_0>=0 && (!button_held || count_0>=180)){next_sequence_block();return;}++count_0;}
     if(sequence_index==2){
         if(!frame_timer && frame_index==2){release_fragments_jirei_mitsu();acceleration_y=0.5f;velocity_x=-6.0f;velocity_y=7.5f;}
         if(!frame_timer && frame_index==8)acceleration_y=0.5f;
@@ -1941,7 +1941,7 @@ case SuikaSkillHiOni:
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 9;
     if (!input_b)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -1963,7 +1963,7 @@ case SuikaSkillHiOni + SkillStrong:
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 9;
     if (!input_b)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -1985,7 +1985,7 @@ case SuikaSkillYoukiSo:
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 2;
     if (!input_b)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -2007,7 +2007,7 @@ case SuikaSkillYoukiSo + SkillStrong:
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 2;
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -2024,7 +2024,7 @@ case SuikaSkillYoukiSo + SkillStrong:
         }dispatch_character_wave_handle(13);
     }return;
 case SuikaSkillEnmu:
-    attack_state.skill_index=6;if(!input_b)work_flag_0=0;
+    attack_state.skill_index=6;if(!input_b)button_held=0;
     if (sequence_index >= 2) {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -2102,7 +2102,7 @@ case SuikaSkillEnmu:
         }steer_cloud(static_cast<double>(0.05f));
     }return;
 case SuikaSkillEnmu + SkillStrong:
-    attack_state.skill_index=6;if(!input_b)work_flag_0=0;
+    attack_state.skill_index=6;if(!input_b)button_held=0;
     if (sequence_index >= 2) {
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -2163,7 +2163,7 @@ case SuikaSkillEnmu + SkillAirborne:
         }
     }
     if (sequence_index <= 1 && !input_b)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterFall);
     if (entry(1)) {
@@ -2171,7 +2171,7 @@ case SuikaSkillEnmu + SkillAirborne:
         return;
     }
     if(!sequence_index){
-        if(!frame_timer && frame_index==8 && work_flag_0==1){next_sequence_block();return;}
+        if(!frame_timer && frame_index==8 && button_held==1){next_sequence_block();return;}
         if (!frame_timer && frame_index == 6) {
             attack_state.collision_result = th105::CollisionHitConfirm;
             dispatch_character_wave_handle(7);
@@ -2187,7 +2187,7 @@ case SuikaSkillSuiki:
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 3;
     if (!input_b)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -2213,7 +2213,7 @@ case SuikaSkillSuiki + SkillStrong:
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 3;
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -2250,24 +2250,24 @@ case SuikaSkillSuiki + SkillAirborne:
             return;
         }
     }
-    if(sequence_index<2 && !input_c)work_flag_0=0;suiki_a_burst(true,true);
+    if(sequence_index<2 && !input_c)button_held=0;suiki_a_burst(true,true);
     if(advance_frame_and_dispatch())set_action(FighterStand);if(entry(5)){set_action(FighterFall);return;}
-    if(sequence_index==1 && sequence_time>4 && (!work_flag_0 || sequence_time>25))next_sequence_block();
+    if(sequence_index==1 && sequence_time>4 && (!button_held || sequence_time>25))next_sequence_block();
     if (entry(1)) {
-        if (work_flag_0 == 1)
+        if (button_held == 1)
             emit_effect(CommonEffectShockwave, static_cast<float>(position_x - 23 * facing),
                         static_cast<float>(position_y + 107.0), facing, 1);
         float packet[3] = {0.0f, 0.0f, 4.0f};
         spawn_offset(SuikaObjectSuikiA, -23, 107.0, packet, 3);
     }
     if(sequence_index==2 && frame_index==2 && !frame_timer){flag_0=1;consume_spirit(200,120);}
-    if(sequence_index==3 && ((sequence_time>10 && !work_flag_0) || sequence_time>25))next_sequence_block();
+    if(sequence_index==3 && ((sequence_time>10 && !button_held) || sequence_time>25))next_sequence_block();
     if(sequence_index==4 && !frame_timer && frame_index==5)acceleration_y=0.6f;return;
 case SuikaSkillSoki:
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 7;
     if (!input_b)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {
@@ -2293,7 +2293,7 @@ case SuikaSkillSoki + SkillStrong:
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 7;
     if (!input_c)
-        work_flag_0 = 0;
+        button_held = 0;
     if (advance_frame_and_dispatch())
         set_action(FighterStand);
     if (entry(1)) {

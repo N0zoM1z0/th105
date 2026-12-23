@@ -222,8 +222,8 @@ void Tenshi::update_action()
             set_bgm_volume(2000, 0);
         }
     }
-    if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !work_flag_1) {
-        work_flag_1=1;
+    if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !guard_barrier_spawned) {
+        guard_barrier_spawned=1;
         if(current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
             spawn_owned_object_via_manager(FighterObjectGuardBarrier,static_cast<float>(57*facing+static_cast<double>(position_x)),
                   static_cast<float>(position_y+94.0),static_cast<unsigned char>(facing),1,0,0);
@@ -884,11 +884,11 @@ case FighterAttack6A:
     if((sequence_index==0 && (frame_index<=3 || frame_index>=8)) || sequence_index==1)resolve_stage_surface_landing_transition();
     if(try_directional_high_jump(1))return;
     if(carry_dash_momentum){velocity_x=static_cast<float>(velocity_x-0.5);if(velocity_x<0.0f){velocity_x=0.0f;carry_dash_momentum=0;}}
-    if(!input_a)work_flag_0=0;
+    if(!input_a)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(ENTRY(1)){set_action(FighterStand);return;}
     if(sequence_index==0) {
-        if(!frame_timer && frame_index==2 && work_flag_0) {
+        if(!frame_timer && frame_index==2 && button_held) {
             next_sequence_block();
             int direction=static_cast<unsigned char>(facing);
             float y=static_cast<float>(position_y+140.0);
@@ -924,7 +924,7 @@ case FighterAttack2A:
 case FighterAttack3A:
     resolve_stage_surface_landing_transition();if(try_directional_high_jump(1))return;
     if(velocity_x>0.0f){velocity_x=static_cast<float>(velocity_x-2.0);if(velocity_x<0.0f)velocity_x=0.0f;}
-    if(!input_a)work_flag_0=0;
+    if(!input_a)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(ENTRY(1)){set_action(FighterStand);return;}
     if(sequence_index!=0)return;
@@ -952,7 +952,7 @@ case FighterAirAttackA:
     if(!frame_timer && frame_index==2)dispatch_indexed_event_member(SystemSoundSwingLight);
     return;
 case FighterAirAttack6A:
-    if(!input_a)work_flag_0=0;
+    if(!input_a)button_held=0;
     velocity_y-=acceleration_y;
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         set_action(FighterLand);
@@ -985,7 +985,7 @@ case FighterAirAttack6A:
     return;
 case FighterAirAttack2A:
     if(sequence_index==2)resolve_stage_surface_landing_transition();
-    if(!input_a)work_flag_0=0;
+    if(!input_a)button_held=0;
     if(sequence_index==1 && static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         next_sequence_block();position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();publish_battle_layout_scalar(5.0f);
         float payload[3]={0.0f,20.0f,1.0f};
@@ -1062,7 +1062,7 @@ case FighterAttackAAA:
     }
     return;
 case FighterShotB:
-    resolve_stage_surface_landing_transition();if(!input_b)work_flag_0=0;
+    resolve_stage_surface_landing_transition();if(!input_b)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(ENTRY(1)){set_action(FighterStand);return;}
     if(!sequence_index && !frame_timer && frame_index==6) {
@@ -1080,7 +1080,7 @@ case FighterShotB:
     }
     return;
 case FighterShot6B:
-    resolve_stage_surface_landing_transition();if(!input_b)work_flag_0=0;
+    resolve_stage_surface_landing_transition();if(!input_b)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(ENTRY(1)){set_action(FighterStand);return;}
     if(!sequence_index && !frame_timer && frame_index==6) {
@@ -1098,7 +1098,7 @@ case FighterShot6B:
     }
     return;
 case FighterShot2B:
-    resolve_stage_surface_landing_transition();if(!input_b)work_flag_0=0;
+    resolve_stage_surface_landing_transition();if(!input_b)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterCrouch);
     if(!frame_timer && frame_index==3) {
         attack_state.collision_result=th105::CollisionHitConfirm;aim(-70.0f,-45.0f);flag_0=1;
@@ -1116,7 +1116,7 @@ case FighterShot2B:
     return;
 case FighterAirShotB: {
         if(sequence_index==2)resolve_stage_surface_landing_transition();
-        if(sequence_index<2 && !input_b)work_flag_0=0;
+        if(sequence_index<2 && !input_b)button_held=0;
         velocity_y-=acceleration_y;
         if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index<2) {
             select_sequence(2);air_action_count=0;
@@ -1142,7 +1142,7 @@ case FighterAirShotB: {
     }
 case FighterAirShot6B: {
         if(sequence_index==2)resolve_stage_surface_landing_transition();
-        if(sequence_index<2 && !input_b)work_flag_0=0;
+        if(sequence_index<2 && !input_b)button_held=0;
         velocity_y-=acceleration_y;
         if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index<2) {
             select_sequence(2);air_action_count=0;
@@ -1168,7 +1168,7 @@ case FighterAirShot6B: {
     }
 case FighterAirShot2B: {
         if(sequence_index==2)resolve_stage_surface_landing_transition();
-        if(sequence_index<2 && !input_b)work_flag_0=0;
+        if(sequence_index<2 && !input_b)button_held=0;
         velocity_y-=acceleration_y;
         if(static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index<2) {
             select_sequence(2);air_action_count=0;
@@ -1325,7 +1325,7 @@ case FighterDashShotC:
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!frame_timer && frame_index==4){dispatch_indexed_event_member(SystemSoundSwingHeavy);carry_dash_momentum=0;}return;
 case TenshiSkillKongiNoKen: {
-    resolve_stage_surface_landing_transition();attack_state.skill_index=0;if(!input_b)work_flag_0=0;
+    resolve_stage_surface_landing_transition();attack_state.skill_index=0;if(!input_b)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(sequence_index || frame_timer || frame_index!=10)return;
     float packet[3]={0.0f,15.0f,0.0f};
@@ -1338,7 +1338,7 @@ case TenshiSkillKongiNoKen: {
     consume_spirit(200,120);charge_card_gauge(50);publish_battle_layout_scalar(10.0f);return;
 }
 case TenshiSkillKongiNoKen + SkillStrong: {
-    resolve_stage_surface_landing_transition();attack_state.skill_index=0;if(!input_b)work_flag_0=0;
+    resolve_stage_surface_landing_transition();attack_state.skill_index=0;if(!input_b)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(sequence_index || frame_timer || frame_index!=10)return;
     float packet[3]={0.0f,30.0f,0.0f};
@@ -1352,7 +1352,7 @@ case TenshiSkillKongiNoKen + SkillStrong: {
 }
 
 case TenshiSkillSixQuakes:
-    resolve_stage_surface_landing_transition();attack_state.skill_index=4;if(!input_b)work_flag_0=0;
+    resolve_stage_surface_landing_transition();attack_state.skill_index=4;if(!input_b)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(sequence_index || frame_timer || frame_index!=10)return;
     {
@@ -1402,7 +1402,7 @@ case TenshiSkillSixQuakes:
         consume_spirit(200,120);dispatch_character_wave_handle(18);charge_card_gauge(50);publish_battle_layout_scalar(10.0f);
     }return;
 case TenshiSkillPunishmentPillar:
-    resolve_stage_surface_landing_transition();attack_state.skill_index=1;if(!input_b)work_flag_0=0;
+    resolve_stage_surface_landing_transition();attack_state.skill_index=1;if(!input_b)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==6) {
         float packet[3]={90.0f,30.0f,0.0f};
@@ -1417,7 +1417,7 @@ case TenshiSkillPunishmentPillar:
         consume_spirit(200,120);charge_card_gauge(50);dispatch_character_wave_handle(11);
     }return;
 case TenshiSkillPunishmentPillar + SkillStrong:
-    resolve_stage_surface_landing_transition();attack_state.skill_index=1;if(!input_b)work_flag_0=0;
+    resolve_stage_surface_landing_transition();attack_state.skill_index=1;if(!input_b)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==6) {
         float packet[3]={90.0f,30.0f,0.0f};
@@ -1485,7 +1485,7 @@ case RELEASE_ALL_ORBITERS:
     }
     return;
 case TenshiSkillHisouNoIkou:
-    resolve_stage_surface_landing_transition();attack_state.skill_index=2;if(!input_b)work_flag_0=0;
+    resolve_stage_surface_landing_transition();attack_state.skill_index=2;if(!input_b)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==8) {
         float packet[3]={-10.0f,20.0f,3.0f};
@@ -1501,7 +1501,7 @@ case TenshiSkillHisouNoIkou:
     return;
 
 case TenshiSkillHisouNoIkou + SkillStrong:
-    resolve_stage_surface_landing_transition();attack_state.skill_index=2;if(!input_b)work_flag_0=0;
+    resolve_stage_surface_landing_transition();attack_state.skill_index=2;if(!input_b)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==8) {
         float packet[3]={-10.0f,20.0f,3.0f};
@@ -1525,7 +1525,7 @@ case TenshiSkillHisouNoIkou + SkillAirborne:
             zero_velocity_acceleration();select_sequence(2);position_y=stage_surface_height_at_x(this);return;
         }
     }
-    if(sequence_index<=1 && !input_b)work_flag_0=0;
+    if(sequence_index<=1 && !input_b)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterFall);
     if(ENTRY(1)){set_action(FighterFall);return;}
     if(!sequence_index && !frame_timer && frame_index==6) {
@@ -1539,23 +1539,23 @@ case TenshiSkillHisouNoIkou + SkillAirborne:
         spawn_owned_object_via_manager(SKILL_ORBITER,x,y,direction,1,0,0);consume_spirit(200,120);charge_card_gauge(50);
     }return;
 case TenshiSkillHeavenEarthPress:
-    resolve_stage_surface_landing_transition();attack_state.skill_index=6;if(!input_b)work_flag_0=0;
+    resolve_stage_surface_landing_transition();attack_state.skill_index=6;if(!input_b)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==8)spawn_vertical_pair();
-    if(sequence_index==1 && sequence_time>=12 && (sequence_time>=40 || !work_flag_0)) {
+    if(sequence_index==1 && sequence_time>=12 && (sequence_time>=40 || !button_held)) {
         attack_state.collision_result=th105::CollisionHitConfirm;next_sequence_block();
     }return;
 case TenshiSkillHeavenEarthPress + SkillStrong:
-    resolve_stage_surface_landing_transition();attack_state.skill_index=6;if(!input_c)work_flag_0=0;
+    resolve_stage_surface_landing_transition();attack_state.skill_index=6;if(!input_c)button_held=0;
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if(!sequence_index && !frame_timer && frame_index==8)spawn_vertical_pair();
-    if(sequence_index==1 && sequence_time>=20 && (sequence_time>=120 || !work_flag_0)) {
+    if(sequence_index==1 && sequence_time>=20 && (sequence_time>=120 || !button_held)) {
         attack_state.collision_result=th105::CollisionHitConfirm;next_sequence_block();
     }return;
 case TenshiSkillHeavenEarthPress + SkillAirborne: {
         if(sequence_index==4)resolve_stage_surface_landing_transition();
         attack_state.skill_index=6;
-        if(!input_b)work_flag_0=0;
+        if(!input_b)button_held=0;
         velocity_y-=acceleration_y;
         if(sequence_index==3 && frame_index>=2 && static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             zero_velocity_acceleration();position_y=stage_surface_height_at_x(this);next_sequence_block();return;
@@ -1564,7 +1564,7 @@ case TenshiSkillHeavenEarthPress + SkillAirborne: {
         if(ENTRY(4))set_action(FighterFall);
         if(!sequence_index && !frame_timer && frame_index==8)spawn_vertical_pair();
         if(sequence_index==1 && sequence_time>=12 &&
-           (sequence_time>=40 || !work_flag_0)) {
+           (sequence_time>=40 || !button_held)) {
             attack_state.collision_result=th105::CollisionHitConfirm;next_sequence_block();return;
         }
         if(sequence_index==3 && !frame_timer && frame_index==2)acceleration_y=0.5f;
@@ -1574,7 +1574,7 @@ case TenshiSkillHeavenEarthPress + SkillAirborne: {
 case TenshiSkillHeavenEarthPress + SkillAirborneStrong: {
         if(sequence_index==4)resolve_stage_surface_landing_transition();
         attack_state.skill_index=6;
-        if(!input_c)work_flag_0=0;
+        if(!input_c)button_held=0;
         velocity_y-=acceleration_y;
         if(sequence_index==3 && frame_index>=2 && static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             zero_velocity_acceleration();position_y=stage_surface_height_at_x(this);next_sequence_block();return;
@@ -1583,7 +1583,7 @@ case TenshiSkillHeavenEarthPress + SkillAirborneStrong: {
         if(ENTRY(4))set_action(FighterFall);
         if(!sequence_index && !frame_timer && frame_index==8)spawn_vertical_pair();
         if(sequence_index==1 && sequence_time>=20 &&
-           (sequence_time>=120 || !work_flag_0)) {
+           (sequence_time>=120 || !button_held)) {
             attack_state.collision_result=th105::CollisionHitConfirm;next_sequence_block();return;
         }
         if(sequence_index==3 && !frame_timer && frame_index==2)acceleration_y=0.5f;
@@ -1591,7 +1591,7 @@ case TenshiSkillHeavenEarthPress + SkillAirborneStrong: {
         return;
     }
 case TenshiSkillHisouNoKen:
-    resolve_stage_surface_landing_transition();attack_state.skill_index=3;if(!input_c)work_flag_0=0;
+    resolve_stage_surface_landing_transition();attack_state.skill_index=3;if(!input_c)button_held=0;
     if(sequence_index==2){velocity_x=static_cast<float>(velocity_x-0.75);if(velocity_x<0.0f)velocity_x=0.0f;}
     if(sequence_index==3){velocity_x=static_cast<float>(velocity_x-0.5);if(velocity_x<0.0f)velocity_x=0.0f;}
     if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -1636,7 +1636,7 @@ case TenshiSkillHisouNoKen:
     }
     return;
 case TenshiSkillHisouNoKen + SkillStrong:
-    resolve_stage_surface_landing_transition();attack_state.skill_index=3;if(!input_c)work_flag_0=0;
+    resolve_stage_surface_landing_transition();attack_state.skill_index=3;if(!input_c)button_held=0;
     if(sequence_index==2){velocity_x=static_cast<float>(velocity_x-0.75);if(velocity_x<0.0f)velocity_x=0.0f;}
     if(sequence_index==3){velocity_x=static_cast<float>(velocity_x-0.5);if(velocity_x<0.0f)velocity_x=0.0f;}
     if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -1735,7 +1735,7 @@ case TenshiSkillScarletThoughtSword + SkillAirborne:
             select_sequence(5);air_action_count=0;position_y=stage_surface_height_at_x(this);zero_velocity_acceleration();return;
         }
     }
-    if(sequence_index<2 && !input_c)work_flag_0=0;
+    if(sequence_index<2 && !input_c)button_held=0;
     if(sequence_index==2 && frame_index==2 && !frame_timer) {
         float dx=static_cast<float>((attack_state.opponent->position_x-position_x)*static_cast<double>(facing));
         tilt_2 = static_cast<short>(-static_cast<short>(
@@ -1763,7 +1763,7 @@ case TenshiSkillScarletThoughtSword + SkillAirborne:
         spawn_owned_object_via_manager(TenshiObjectScarletThoughtSword,x,y,direction,1,packet,3);
     }
     if(ENTRY(5)){set_action(FighterFall);return;}
-    if(sequence_index==1 && sequence_time>10 && (!work_flag_0 || sequence_time>25))next_sequence_block();
+    if(sequence_index==1 && sequence_time>10 && (!button_held || sequence_time>25))next_sequence_block();
     if(sequence_index==3 && sequence_time>40)next_sequence_block();
     if(sequence_index==4 && !frame_timer && frame_index==5)acceleration_y=0.6f;
     return;

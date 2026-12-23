@@ -92,9 +92,11 @@ public:
     union { float work_float_2; float aim_2; float anchor_x_2; float angle_2; float counter_2; float distance_2; float ease_2; float factor_2; float growth_2; float heading_2; float offset_2; float radius_2; float roll_2; float scale_2; float separation_2; float speed_2; float spread_2; };
     union { float work_float_3; float anchor_y_3; float angle_3; float drift_3; float heading_3; float radius_3; float scale_3; float spin_3; float target_y_3; float velocity_3; };
     union { float work_float_4; float radius_4; float remaining_4; float speed_4; float target_x_4; float velocity_4; };
-    unsigned char work_flag_0;
-    unsigned char work_flag_1;
-    unsigned char work_flag_2;
+    // Set on move entry and cleared when the button is released; picks the
+    // charged or sustained variant.
+    unsigned char button_held;
+    unsigned char guard_barrier_spawned;
+    unsigned char story_card_crush_pending;
     unsigned char limit_effect_shown;
     // Blue Sky clears these outside skill actions. Each roster policy maps
     // its own motion commands to the five window-override latches.

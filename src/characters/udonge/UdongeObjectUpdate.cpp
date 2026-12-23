@@ -4135,7 +4135,7 @@ void UdongeObject::update_action()
                     if (owner_character->current_action < FighterStandingGuardFirst ||
                         owner_character->current_action > FighterAirGuard) {
                         flag_0 = 1;
-                        if (spawn_params[SpawnParamSelector1] == 0.0f) owner_character->work_flag_1 = 0;
+                        if (spawn_params[SpawnParamSelector1] == 0.0f) owner_character->guard_barrier_spawned = 0;
                     }
                 }
                 if (flag_0 == 1) {
