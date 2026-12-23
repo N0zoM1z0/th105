@@ -53,6 +53,7 @@ void ReimuObject::finalize_action()
         if (shared_parameters[3] != 0.0f)
             attack_state.remaining_hits = 6;
         goto zero_scales_angle_and_positive_sequence;
+    // No move creates this object.
     case 804:
         attack_state.remaining_hits = 5;
     angle_and_positive_sequence:

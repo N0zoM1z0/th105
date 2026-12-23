@@ -349,6 +349,7 @@ void PatchouliObject::finalize_action()
         }
         return;
     }
+    // No move creates this object.
     case 822:
         attack_state.remaining_hits = 3;
         replace_auxiliary_sprite(990);
@@ -356,6 +357,7 @@ void PatchouliObject::finalize_action()
         aux_sprite->position_y = 0;
         aux_sprite->facing = facing;
         return;
+    // No move creates this object.
     case 823:
         attack_state.remaining_hits = 1;
         scale_y = scale_x = 2;
@@ -615,6 +617,7 @@ void PatchouliObject::finalize_action()
             ease_0 = 1;
         }
         return;
+    // No move creates this object.
     case 861:
         ignores_time_stop = 1;
         rotation_z = spawn_params[SpawnParamHeading];

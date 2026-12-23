@@ -105,6 +105,7 @@ void SakuyaObject::finalize_action()
         }
         return;
     }
+    // No move creates this object.
     case 804:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];

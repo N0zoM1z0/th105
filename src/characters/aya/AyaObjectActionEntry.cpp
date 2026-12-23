@@ -59,6 +59,7 @@ void AyaObject::finalize_action()
         select_sequence(spawn_params[SpawnParamVariant]);
         return;
 
+    // No move creates this object.
     case 803: {
         float *const heading = spawn_params;
         attack_state.remaining_hits = 1;

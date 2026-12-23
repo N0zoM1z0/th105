@@ -115,6 +115,7 @@ void MarisaObject::finalize_action()
     case MarisaObjectMeleeA:
         attack_state.remaining_hits = 1;
         return;
+    // No move creates this object.
     case 809:
         scale_x = spawn_params[SpawnParamScale1];
         scale_y = spawn_params[SpawnParamScale1];
@@ -392,6 +393,7 @@ void MarisaObject::finalize_action()
         attack_state.remaining_hits = 1;
         scale_y = 1;
         return;
+    // No move creates this object.
     case 856:
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 6) {
@@ -633,6 +635,7 @@ void MarisaObject::finalize_action()
             scale_y = 0.1f;
         }
         return;
+    // No move creates this object.
     case 902:
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
@@ -641,6 +644,7 @@ void MarisaObject::finalize_action()
             rotation_z = modulo_float(360);
         }
         return;
+    // No move creates this object.
     case 910: {
         float payload[3];
         rotation_z = spawn_params[SpawnParamHeading];
@@ -678,6 +682,7 @@ void MarisaObject::finalize_action()
         }
         return;
     }
+    // No move creates this object.
     case 912:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
@@ -685,6 +690,7 @@ void MarisaObject::finalize_action()
         set_sequence_frame(spawn_params[SpawnParamFrame3]);
         work_short_0 = 0;
         return;
+    // No move creates this object.
     case 913:
         color_alpha = 255;
         scale_x = 1;
@@ -744,6 +750,7 @@ void MarisaObject::finalize_action()
         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         scale_y = scale_x = random_float(50) * 0.01f + 0.75;
         return;
+    // No move creates this object.
     case 989: {
         float payload[3];
         attack_state.remaining_hits = 1;

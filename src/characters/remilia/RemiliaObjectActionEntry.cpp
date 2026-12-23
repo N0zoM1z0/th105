@@ -63,6 +63,7 @@ void RemiliaObject::finalize_action()
             rotation_z = spawn_params[SpawnParamHeading];
         }
         return;
+    // No move creates this object.
     case 803:
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
