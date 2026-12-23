@@ -208,6 +208,11 @@ To rerun the trace under the current shared Wine, start gdb on
 `0x10B00000` (catch `mprotect`); hardware breakpoints set at `starti` no longer
 fire.
 
+Moving the whole lookup (hash, map find and walk) into one force-inlined
+helper is ruled out too: twelve pointer, reference and out-parameter shapes all
+drop the opener's aligned frame (`and esp, -8`), so the iterator local belongs
+to the opener itself.
+
 `build/gpt-6.2-sol-package-opener/probe.py` regenerates scratch variants by
 name from the selected source and the configured link's metadata. Build
 that unit first if its inputs are missing. `caller-context-audit.py` checks
