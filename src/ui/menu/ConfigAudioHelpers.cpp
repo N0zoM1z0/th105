@@ -17,11 +17,8 @@ void apply_se_percent(int value)
 {
     const float scaled = value * 0.01f * 0.75;
     g_wave_service_lifetime.set_master_gain(scaled);
-    unsigned *current = g_indexed_event_handles;
-    do {
-        g_wave_service_lifetime.set_handle_gain(*current, 1.0f);
-        ++current;
-    } while (reinterpret_cast<int>(current) < reinterpret_cast<int>(g_indexed_event_handles + 128));
+    for (int index = 0; index < 128; ++index)
+        g_wave_service_lifetime.set_handle_gain(g_indexed_event_handles[index], 1.0f);
 }
 
 } // namespace th105
