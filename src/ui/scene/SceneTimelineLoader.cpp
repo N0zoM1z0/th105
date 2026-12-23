@@ -20,10 +20,10 @@ bool SceneRenderCluster::load_script(const char *path)
         switch(command->command_id) {
         // arg0 beat, arg1 beats per minute
         case TimelineTempo: {
-            TCommand2<int,int> *c=static_cast<TCommand2<int,int> *>(command);
-            tempo_anchor_ms+=(static_cast<unsigned>(c->arg0)-tempo_anchor_beat)*60000u/static_cast<unsigned>(bpm);
-            tempo_anchor_beat=c->arg0;
-            bpm=c->arg1;
+            TCommand2<int,int> *args=static_cast<TCommand2<int,int> *>(command);
+            tempo_anchor_ms+=(static_cast<unsigned>(args->arg0)-tempo_anchor_beat)*60000u/static_cast<unsigned>(bpm);
+            tempo_anchor_beat=args->arg0;
+            bpm=args->arg1;
             break;
         }
         // arg0 BGM path
@@ -34,16 +34,16 @@ bool SceneRenderCluster::load_script(const char *path)
         // arg4 blend mode
         case TimelinePicture: {
             typedef TCommand5<int,std::string,int,int,int> Picture;
-            Picture *c=static_cast<Picture *>(command);
-            if(c->arg1.empty()) break;
-            std::map<int,RenderTimelineEntry *>::iterator found=pictures_by_id.find(c->arg0);
+            Picture *args=static_cast<Picture *>(command);
+            if(args->arg1.empty()) break;
+            std::map<int,RenderTimelineEntry *>::iterator found=pictures_by_id.find(args->arg0);
             RenderTimelineEntry *record;
             if(found==pictures_by_id.end()) {
                 pictures_in_draw_order.push_back(RenderTimelineEntry());
                 record=&pictures_in_draw_order.back();
-                pictures_by_id.insert(std::pair<int,RenderTimelineEntry *>(c->arg0,record));
+                pictures_by_id.insert(std::pair<int,RenderTimelineEntry *>(args->arg0,record));
             } else record=found->second;
-            switch (c->arg2) {
+            switch (args->arg2) {
             case TimelinePictureWrapUV:
                 record->address_u = D3DAddressWrap;
                 record->address_v = D3DAddressWrap;
@@ -62,9 +62,9 @@ bool SceneRenderCluster::load_script(const char *path)
                 break;
             }
             unsigned width,height,handle;
-            record->texture_handles.push_back(*g_title_resource_manager.load_texture(&handle,c->arg1.c_str(),&width,&height));
+            record->texture_handles.push_back(*g_title_resource_manager.load_texture(&handle,args->arg1.c_str(),&width,&height));
             record->sprites.push_back(CSpriteEx());
-            switch (c->arg3) {
+            switch (args->arg3) {
             case TimelinePictureTopLeft:
                 record->sprites.back().set_texture(record->texture_handles.back(), 0, 0, width, height);
                 break;
@@ -85,7 +85,7 @@ bool SceneRenderCluster::load_script(const char *path)
                     record->texture_handles.back(), 0, 0, width, height, width, height);
                 break;
             }
-            record->blend_mode=c->arg4;
+            record->blend_mode=args->arg4;
             break;
         }
         // arg0 picture id, arg1 start beat, arg2 length in beats,
@@ -94,18 +94,18 @@ bool SceneRenderCluster::load_script(const char *path)
         case TimelineUvWidth: case TimelineUvHeight:
         case TimelineScaleX: case TimelineScaleY: case TimelineRotate: {
             typedef TCommand5<int,float,float,float,int> Float;
-            Float *c=static_cast<Float *>(command);
-            if(pictures_by_id.find(c->arg0)==pictures_by_id.end()) break;
+            Float *args=static_cast<Float *>(command);
+            if(pictures_by_id.find(args->arg0)==pictures_by_id.end()) break;
             event.command_id=command->command_id;
-            event.object_id=c->arg0;
+            event.object_id=args->arg0;
             event.start_ms=static_cast<unsigned>(
-                (c->arg1-static_cast<float>(tempo_anchor_beat))*60000.0/
+                (args->arg1-static_cast<float>(tempo_anchor_beat))*60000.0/
                 static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms));
             event.end_ms=static_cast<unsigned>(
-                (c->arg1+c->arg2-static_cast<float>(tempo_anchor_beat))*60000.0/
+                (args->arg1+args->arg2-static_cast<float>(tempo_anchor_beat))*60000.0/
                 static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms));
-            event.target.scalar=c->arg3;
-            event.easing=c->arg4;
+            event.target.scalar=args->arg3;
+            event.easing=args->arg4;
             pending_timeline_events.insert(event);
             break;
         }
@@ -113,26 +113,26 @@ bool SceneRenderCluster::load_script(const char *path)
         // arg3 target channel value, arg4 easing
         case TimelineRed: case TimelineGreen: case TimelineBlue: case TimelineAlpha: {
             typedef TCommand5<int,float,float,int,int> Color;
-            Color *c=static_cast<Color *>(command);
-            if(pictures_by_id.find(c->arg0)==pictures_by_id.end()) break;
+            Color *args=static_cast<Color *>(command);
+            if(pictures_by_id.find(args->arg0)==pictures_by_id.end()) break;
             event.command_id=command->command_id;
-            event.object_id=c->arg0;
+            event.object_id=args->arg0;
             event.start_ms=static_cast<unsigned>(
-                (c->arg1-static_cast<float>(tempo_anchor_beat))*60000.0/
+                (args->arg1-static_cast<float>(tempo_anchor_beat))*60000.0/
                 static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms));
             event.end_ms=static_cast<unsigned>(
-                (c->arg1+c->arg2-static_cast<float>(tempo_anchor_beat))*60000.0/
+                (args->arg1+args->arg2-static_cast<float>(tempo_anchor_beat))*60000.0/
                 static_cast<float>(bpm)+static_cast<float>(tempo_anchor_ms));
-            event.target.channel_word=c->arg3;
-            event.easing=c->arg4;
+            event.target.channel_word=args->arg3;
+            event.easing=args->arg4;
             pending_timeline_events.insert(event);
             break;
         }
         // arg0 picture id, arg1 milliseconds per frame
         case TimelineFrameInterval: {
-            TCommand2<int,int> *c=static_cast<TCommand2<int,int> *>(command);
-            std::map<int,RenderTimelineEntry *>::iterator found=pictures_by_id.find(c->arg0);
-            if(found!=pictures_by_id.end()) found->second->frame_interval_ms=c->arg1;
+            TCommand2<int,int> *args=static_cast<TCommand2<int,int> *>(command);
+            std::map<int,RenderTimelineEntry *>::iterator found=pictures_by_id.find(args->arg0);
+            if(found!=pictures_by_id.end()) found->second->frame_interval_ms=args->arg1;
             break;
         }
         // arg0 beat

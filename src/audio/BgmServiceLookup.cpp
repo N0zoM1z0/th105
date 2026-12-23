@@ -5,7 +5,7 @@
 namespace th105 {
 struct BgmLoadLookupLock {
     CCriticalSection *lock;
-    BgmLoadLookupLock(CCriticalSection *p):lock(p) { EnterCriticalSection(&lock->native); }
+    BgmLoadLookupLock(CCriticalSection *section):lock(section) { EnterCriticalSection(&lock->native); }
     ~BgmLoadLookupLock() { LeaveCriticalSection(&lock->native); }
 };
 BgmStreamRuntime *BgmStreamManager::lookup(unsigned handle)

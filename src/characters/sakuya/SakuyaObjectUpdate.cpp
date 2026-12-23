@@ -651,8 +651,8 @@ void SakuyaObject::update_action()
       fade_0 -= AS_DOUBLE(0.2f);
       if (fade_0 < 0.001f)
           fade_0 = 0.01f;
-      double const d = fade_0;
-      scale_y = scale_x = static_cast<float>(d + scale_x);
+      double const delta = fade_0;
+      scale_y = scale_x = static_cast<float>(delta + scale_x);
       if (sequence_time >= 5) {
           if (color_alpha <= 10)
               RETIRE();

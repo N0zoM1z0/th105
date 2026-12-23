@@ -20,7 +20,7 @@ namespace th105 {
 #define FADE(t,d) do {if(color_alpha>=t)color_alpha-=d;else{retire();return;}}while(0)
 #define ENTRY(n) (sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==n)
 #define OUTSIDE(xh,xl,yh,yl) (position_x>xh || position_x<xl || position_y>yh || position_y<yl)
-#define PACKET(p,a,b,c) do{p[0]=a;p[1]=b;p[2]=c;}while(0)
+#define PACKET(packet,a,b,c) do{packet[0]=a;packet[1]=b;packet[2]=c;}while(0)
 #define SPAWN(a, l, p)                                                                             \
     spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
                                     l, p, 3)

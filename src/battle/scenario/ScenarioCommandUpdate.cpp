@@ -103,11 +103,11 @@ typedef char ScenarioStringIterator_size[sizeof(std::string::iterator) == 8 ? 1 
 typedef char ScenarioConstStringIterator_size[
     sizeof(std::string::const_iterator) == 8 ? 1 : -1];
 
-static __forceinline void scenario_install_character(CScenarioData &s, CComCharacter *c)
+static __forceinline void scenario_install_character(CScenarioData &scenario, CComCharacter *command)
 {
-    s.install_character(c->directory, c->directory,
-        static_cast<signed char>(c->slot), c->x, c->y,
-        c->color[0], c->color[1], c->color[2]);
+    scenario.install_character(command->directory, command->directory,
+        static_cast<signed char>(command->slot), command->x, command->y,
+        command->color[0], command->color[1], command->color[2]);
 }
 
 static __forceinline void scenario_append_render_entry(
@@ -224,40 +224,40 @@ static __forceinline std::string::iterator scenario_checked_continuation_end(std
 
 signed char CScenarioData::update()
 {
-    CScenarioData &s = *this;
+    CScenarioData &scenario = *this;
     ScenarioTextMap::iterator it;
-    s.staff_roll_requested = 0;
-    s.system_effects.update_and_prune(&SystemEffectObjectBase::update_state);
-    s.update_list(&s.background_layers);
-    s.update_list(&s.cg_layers);
+    scenario.staff_roll_requested = 0;
+    scenario.system_effects.update_and_prune(&SystemEffectObjectBase::update_state);
+    scenario.update_list(&scenario.background_layers);
+    scenario.update_list(&scenario.cg_layers);
     {
-        it = s.actors.begin();
-        while (scenario_text_available(it, s.actors)) {
+        it = scenario.actors.begin();
+        while (scenario_text_available(it, scenario.actors)) {
             scenario_text_entry(it).update_dynamic_state();
             scenario_next_text_entry(it);
         }
     }
 
-    if (s.dialogue_window_requested) {
-        if (s.dialogue_window_half_height < DialogueWindowOpenHalfHeight)
-            s.dialogue_window_half_height += 4;
+    if (scenario.dialogue_window_requested) {
+        if (scenario.dialogue_window_half_height < DialogueWindowOpenHalfHeight)
+            scenario.dialogue_window_half_height += 4;
         else
-            s.update_list(&s.dialogue_text_layers);
-    } else if (s.dialogue_text_layers.empty()) {
-        if (s.dialogue_window_half_height > 0)
-            s.dialogue_window_half_height -= 4;
+            scenario.update_list(&scenario.dialogue_text_layers);
+    } else if (scenario.dialogue_text_layers.empty()) {
+        if (scenario.dialogue_window_half_height > 0)
+            scenario.dialogue_window_half_height -= 4;
     } else {
         for (std::list<ScenarioRenderEntry>::iterator p =
-                 s.dialogue_text_layers.begin();
-             scenario_render_entry_available(p, s.dialogue_text_layers);
+                 scenario.dialogue_text_layers.begin();
+             scenario_render_entry_available(p, scenario.dialogue_text_layers);
              scenario_next_render_entry(p))
             p->delta = -20;
-        s.update_list(&s.dialogue_text_layers);
+        scenario.update_list(&scenario.dialogue_text_layers);
     }
 
     {
-        it = s.actors.begin();
-        while (scenario_text_available(it, s.actors)) {
+        it = scenario.actors.begin();
+        while (scenario_text_available(it, scenario.actors)) {
             if (scenario_text_entry(it).system_command_pending) {
                 if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
                     if (static_cast<unsigned short>(g_pair_state) !=
@@ -292,55 +292,55 @@ signed char CScenarioData::update()
                 scenario_text_entry(it).system_command_pending = scenario_character(command_slot)
                     ->handle_system_command(scenario_text_entry(it).pending_system_command);
                 if (!scenario_text_entry(it).system_command_pending)
-                    s.command_dispatch_paused = 0;
+                    scenario.command_dispatch_paused = 0;
                 goto keep_running;
             }
             scenario_next_text_entry(it);
         }
     }
 
-    if (s.story_result.update()) {
+    if (scenario.story_result.update()) {
         if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
             if (static_cast<unsigned short>(g_pair_state) ==
                 scenario_peek_inline()) {
                 scenario_pop_inline();
-                s.story_result.begin_dismissal();
+                scenario.story_result.begin_dismissal();
             }
         } else {
-            CInputManager *input = s.input;
+            CInputManager *input = scenario.input;
             if (input->hold.buttons[InputButtonA] == 1 || input->hold.buttons[InputButtonC] != 0) {
                 if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
                     const unsigned short word = static_cast<unsigned short>(g_pair_state);
                     get_player2_input()->queue_control_word(word);
                 }
-                s.story_result.begin_dismissal();
+                scenario.story_result.begin_dismissal();
             }
         }
         return 1;
     }
-    if (s.script_sleep_frames != 0) {
-        --s.script_sleep_frames;
+    if (scenario.script_sleep_frames != 0) {
+        --scenario.script_sleep_frames;
         goto keep_running;
     }
-    if (s.scenario_end_pending) {
+    if (scenario.scenario_end_pending) {
         {
-            it = s.actors.begin();
-            while (scenario_text_available(it, s.actors)) {
+            it = scenario.actors.begin();
+            while (scenario_text_available(it, scenario.actors)) {
                 if (scenario_text_entry(it).visible)
                     return -1;
                 scenario_next_text_entry(it);
             }
         }
-        s.reset_runtime_state();
+        scenario.reset_runtime_state();
         return 0;
     }
-    if (s.advance_without_input) {
-        if (s.advance_delay_frames != 0 && --s.advance_delay_frames == 0)
-            s.command_dispatch_paused = 0;
-    } else if (s.command_dispatch_paused) {
-        if (s.advance_delay_frames != 0) {
-            if (--s.advance_delay_frames == 0)
-                s.command_dispatch_paused = 0;
+    if (scenario.advance_without_input) {
+        if (scenario.advance_delay_frames != 0 && --scenario.advance_delay_frames == 0)
+            scenario.command_dispatch_paused = 0;
+    } else if (scenario.command_dispatch_paused) {
+        if (scenario.advance_delay_frames != 0) {
+            if (--scenario.advance_delay_frames == 0)
+                scenario.command_dispatch_paused = 0;
             goto keep_running;
         }
         if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
@@ -353,7 +353,7 @@ signed char CScenarioData::update()
             input->selected_slot->pop_control_word(&word);
             input->control_queue_lock.leave();
         } else {
-            CInputManager *input = s.input;
+            CInputManager *input = scenario.input;
             if (input->hold.buttons[InputButtonA] != 1 && input->hold.buttons[InputButtonC] == 0)
                 goto keep_running;
             if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
@@ -361,35 +361,35 @@ signed char CScenarioData::update()
                 get_player2_input()->queue_control_word(word);
             }
         }
-        s.advance_delay_frames = 0;
-        s.command_dispatch_paused = 0;
+        scenario.advance_delay_frames = 0;
+        scenario.command_dispatch_paused = 0;
     }
-    while (!s.command_dispatch_paused) {
-        CCommandBase *command = s.script.next_command();
+    while (!scenario.command_dispatch_paused) {
+        CCommandBase *command = scenario.script.next_command();
         if (!command)
             return 0;
         int command_id = command->command_id;
         switch (command_id) {
         case ScenarioDialogue: {
-            if (s.dialogue_page_reset_pending) {
-                s.dialogue_markup = s.dialogue_color_open_tag;
+            if (scenario.dialogue_page_reset_pending) {
+                scenario.dialogue_markup = scenario.dialogue_color_open_tag;
                 {
-                    it = s.actors.begin();
-                    while (scenario_text_available(it, s.actors)) {
+                    it = scenario.actors.begin();
+                    while (scenario_text_available(it, scenario.actors)) {
                         scenario_text_entry(it).focused = 0;
                         scenario_next_text_entry(it);
                     }
                 }
-                s.trim_render_entries_and_begin_fade();
-                s.dialogue_page_reset_pending = 0;
+                scenario.trim_render_entries_and_begin_fade();
+                scenario.dialogue_page_reset_pending = 0;
             }
-            it = s.actors.find(s.dialogue_speaker_key);
-            if (scenario_text_available(it, s.actors))
+            it = scenario.actors.find(scenario.dialogue_speaker_key);
+            if (scenario_text_available(it, scenario.actors))
                 scenario_text_entry(it).focused = 1;
             TCommand1<std::string> *text =
                 static_cast<TCommand1<std::string> *>(command);
-            s.dialogue_window_requested = 1;
-            scenario_append_text(s.dialogue_markup, text->arg0);
+            scenario.dialogue_window_requested = 1;
+            scenario_append_text(scenario.dialogue_markup, text->arg0);
             const char *at = reinterpret_cast<const char *>(_mbsrchr(
                 reinterpret_cast<const unsigned char *>(scenario_string_data(text->arg0)), '@'));
             const char *slash = reinterpret_cast<const char *>(_mbsrchr(
@@ -401,42 +401,42 @@ signed char CScenarioData::update()
             if (slash)
                 continuation = slash - scenario_string_data(text->arg0) + 1 == text->arg0.size();
             if (wait) {
-                const std::string::iterator end = s.dialogue_markup.end();
-                s.dialogue_markup.erase(
-                    scenario_checked_suffix_end(s.dialogue_markup) - 1, end);
-                s.rebuild_text(&s.dialogue_markup);
-                s.dialogue_markup.append("<br>", 4);
-                s.command_dispatch_paused = 1;
+                const std::string::iterator end = scenario.dialogue_markup.end();
+                scenario.dialogue_markup.erase(
+                    scenario_checked_suffix_end(scenario.dialogue_markup) - 1, end);
+                scenario.rebuild_text(&scenario.dialogue_markup);
+                scenario.dialogue_markup.append("<br>", 4);
+                scenario.command_dispatch_paused = 1;
             } else if (continuation) {
-                s.dialogue_markup.erase(
-                    scenario_checked_continuation_end(s.dialogue_markup) - 1,
-                    scenario_checked_continuation_end(s.dialogue_markup));
-                s.rebuild_text(&s.dialogue_markup);
-                s.dialogue_page_reset_pending = 1;
-                s.command_dispatch_paused = 1;
+                scenario.dialogue_markup.erase(
+                    scenario_checked_continuation_end(scenario.dialogue_markup) - 1,
+                    scenario_checked_continuation_end(scenario.dialogue_markup));
+                scenario.rebuild_text(&scenario.dialogue_markup);
+                scenario.dialogue_page_reset_pending = 1;
+                scenario.command_dispatch_paused = 1;
             } else {
-                s.dialogue_markup.append("<br>", 4);
+                scenario.dialogue_markup.append("<br>", 4);
             }
             break;
         }
         case ScenarioCharacter: {
-            CComCharacter *c = static_cast<CComCharacter *>(command);
-            scenario_install_character(s, c);
+            CComCharacter *character_command = static_cast<CComCharacter *>(command);
+            scenario_install_character(scenario, character_command);
             break;
         }
         case ScenarioFace: {
             typedef TCommand2<std::string, std::string> StandCommand;
-            StandCommand *c = static_cast<StandCommand *>(command);
-            ScenarioTextMap::iterator it = s.actors.find(c->arg0);
-            if (scenario_text_available(it, s.actors)) {
+            StandCommand *character_command = static_cast<StandCommand *>(command);
+            ScenarioTextMap::iterator it = scenario.actors.find(character_command->arg0);
+            if (scenario_text_available(it, scenario.actors)) {
                 ScenarioTextEntryDC &entry = scenario_text_entry(it);
                 ScenarioStandPath path;
                 unsigned int width, height;
-                if (!c->arg1.empty()) {
+                if (!character_command->arg1.empty()) {
                     // The map key may be a role such as "win" or "lose".
                     // The record text holds the character resource directory.
                     path.text = "data/character/" + entry.character_directory + "/stand/" +
-                                c->arg1 + ".bmp";
+                                character_command->arg1 + ".bmp";
                     g_title_resource_manager.release_title_resource_handle(
                         entry.resource_handle);
                     entry.resource_handle = g_title_resource_manager.load_texture(scenario_string_data(path.text), &width, &height);
@@ -447,20 +447,20 @@ signed char CScenarioData::update()
                 } else {
                     entry.show_requested = 0;
                 }
-                s.set_effect_color_bytes(entry.dialogue_red,
+                scenario.set_effect_color_bytes(entry.dialogue_red,
                     entry.dialogue_green, entry.dialogue_blue);
-                s.dialogue_speaker_key = scenario_text_key(it);
+                scenario.dialogue_speaker_key = scenario_text_key(it);
             }
             break;
         }
         case ScenarioAction: {
-            TCommand2<std::string, int> *c =
+            TCommand2<std::string, int> *character_command =
                 static_cast<TCommand2<std::string, int> *>(command);
-            ScenarioTextMap::iterator it = s.actors.find(c->arg0);
-            if (scenario_text_available(it, s.actors)) {
+            ScenarioTextMap::iterator it = scenario.actors.find(character_command->arg0);
+            if (scenario_text_available(it, scenario.actors)) {
                 scenario_text_entry(it).system_command_pending = 1;
-                scenario_text_entry(it).pending_system_command = c->arg1;
-                s.command_dispatch_paused = 1;
+                scenario_text_entry(it).pending_system_command = character_command->arg1;
+                scenario.command_dispatch_paused = 1;
                 if (scenario_text_entry(it).fighter_slot != 0 &&
                     it->second.fighter_slot != 1)
                     goto keep_running;
@@ -470,20 +470,20 @@ signed char CScenarioData::update()
                     scenario_text_entry(it).pending_system_command);
                 if (scenario_text_entry(it).system_command_pending)
                     goto keep_running;
-                s.command_dispatch_paused = 0;
+                scenario.command_dispatch_paused = 0;
             }
             break;
         }
         case ScenarioObject: {
             typedef TCommand4<std::string, int, float, float> Effect;
-            Effect *c = static_cast<Effect *>(command);
-            s.system_effects.spawn(scenario_string_data(c->arg0),
-                static_cast<unsigned short>(c->arg1), c->arg2, c->arg3);
+            Effect *character_command = static_cast<Effect *>(command);
+            scenario.system_effects.spawn(scenario_string_data(character_command->arg0),
+                static_cast<unsigned short>(character_command->arg1), character_command->arg2, character_command->arg3);
             break;
         }
         case ScenarioStage: {
-            TCommand2<int, int> *c = static_cast<TCommand2<int, int> *>(command);
-            s.change_stage(c->arg0, c->arg1);
+            TCommand2<int, int> *character_command = static_cast<TCommand2<int, int> *>(command);
+            scenario.change_stage(character_command->arg0, character_command->arg1);
             break;
         }
         case ScenarioPlayBgm:
@@ -493,91 +493,91 @@ signed char CScenarioData::update()
             stop_bgm();
             break;
         case ScenarioFadeBgm: {
-            TCommand2<int, int> *c = static_cast<TCommand2<int, int> *>(command);
-            set_bgm_volume(c->arg0, c->arg1);
+            TCommand2<int, int> *character_command = static_cast<TCommand2<int, int> *>(command);
+            set_bgm_volume(character_command->arg0, character_command->arg1);
             break;
         }
         case ScenarioCrossFadeBgm: {
             typedef TCommand3<std::string, int, bool> Sound;
-            Sound *c = static_cast<Sound *>(command);
-            transition_bgm(scenario_string_data(c->arg0), c->arg1, c->arg2);
+            Sound *character_command = static_cast<Sound *>(command);
+            transition_bgm(scenario_string_data(character_command->arg0), character_command->arg1, character_command->arg2);
             break;
         }
         case ScenarioPlaySound: {
-            TCommand2<std::string, int> *c =
+            TCommand2<std::string, int> *character_command =
                 static_cast<TCommand2<std::string, int> *>(command);
-            ScenarioTextMap::iterator it = s.actors.find(c->arg0);
-            if (!scenario_text_available(it, s.actors))
-                dispatch_indexed_event(c->arg1);
+            ScenarioTextMap::iterator it = scenario.actors.find(character_command->arg0);
+            if (!scenario_text_available(it, scenario.actors))
+                dispatch_indexed_event(character_command->arg1);
             else {
                 const signed char slot = scenario_text_entry(it).fighter_slot;
-                scenario_character(slot)->dispatch_character_wave_handle(c->arg1);
+                scenario_character(slot)->dispatch_character_wave_handle(character_command->arg1);
             }
             break;
         }
         case ScenarioBackground: {
-            TCommand1<std::string> *c =
+            TCommand1<std::string> *character_command =
                 static_cast<TCommand1<std::string> *>(command);
             for (std::list<ScenarioRenderEntry>::iterator p =
-                     s.background_layers.begin();
-                 scenario_render_entry_available(p, s.background_layers);
+                     scenario.background_layers.begin();
+                 scenario_render_entry_available(p, scenario.background_layers);
                  scenario_next_render_entry(p))
                 scenario_begin_entry_fade(p);
-            if (!c->arg0.empty()) {
-                scenario_append_render_entry(s.background_layers,
+            if (!character_command->arg0.empty()) {
+                scenario_append_render_entry(scenario.background_layers,
                 ScenarioRenderEntry());
                 unsigned int width, height;
-                const char *filename = scenario_string_data(c->arg0);
+                const char *filename = scenario_string_data(character_command->arg0);
                 ScenarioRenderEntry &destination =
-                    scenario_last_render_entry(s.background_layers);
+                    scenario_last_render_entry(scenario.background_layers);
                 destination.resource_handle =
                     g_title_resource_manager.load_texture(filename, &width, &height);
-                scenario_last_render_entry(s.background_layers)
+                scenario_last_render_entry(scenario.background_layers)
                     .sprite.set_texture(
-                        scenario_last_render_entry(s.background_layers)
+                        scenario_last_render_entry(scenario.background_layers)
                             .resource_handle,
                         0, 0, width, height);
-                scenario_last_render_entry(s.background_layers)
+                scenario_last_render_entry(scenario.background_layers)
                     .sprite.set_color(0x00ffffff);
             }
             break;
         }
         case ScenarioCg: {
             typedef TCommand3<std::string, int, int> Backdrop;
-            Backdrop *c = static_cast<Backdrop *>(command);
+            Backdrop *character_command = static_cast<Backdrop *>(command);
             for (std::list<ScenarioRenderEntry>::iterator p =
-                     s.cg_layers.begin();
-                 scenario_render_entry_available(p, s.cg_layers);
+                     scenario.cg_layers.begin();
+                 scenario_render_entry_available(p, scenario.cg_layers);
                  scenario_next_render_entry(p))
                 scenario_begin_entry_fade(p);
-            scenario_append_render_entry(s.cg_layers,
+            scenario_append_render_entry(scenario.cg_layers,
                 ScenarioRenderEntry());
-            const std::string &name = c->arg0;
+            const std::string &name = character_command->arg0;
             if (name.compare("BLACK") == 0) {
-                scenario_last_render_entry(s.cg_layers).resource_handle = 0;
-                scenario_last_render_entry(s.cg_layers).sprite.set_texture(0, 0, 0, 640, 480);
-                scenario_last_render_entry(s.cg_layers).sprite.set_color(0);
-                s.dialogue_text_fade_in_step = 4;
-            } else if (!c->arg0.empty()) {
+                scenario_last_render_entry(scenario.cg_layers).resource_handle = 0;
+                scenario_last_render_entry(scenario.cg_layers).sprite.set_texture(0, 0, 0, 640, 480);
+                scenario_last_render_entry(scenario.cg_layers).sprite.set_color(0);
+                scenario.dialogue_text_fade_in_step = 4;
+            } else if (!character_command->arg0.empty()) {
                 unsigned int width, height;
-                const char *filename = scenario_string_data(c->arg0);
+                const char *filename = scenario_string_data(character_command->arg0);
                 ScenarioRenderEntry &destination =
-                    scenario_last_render_entry(s.cg_layers);
+                    scenario_last_render_entry(scenario.cg_layers);
                 destination.resource_handle =
                     g_title_resource_manager.load_texture(filename, &width, &height);
-                scenario_last_render_entry(s.cg_layers)
+                scenario_last_render_entry(scenario.cg_layers)
                     .sprite.set_texture_options(
-                        scenario_last_render_entry(s.cg_layers)
+                        scenario_last_render_entry(scenario.cg_layers)
                             .resource_handle,
-                        0, 0, width, height, -c->arg1, -c->arg2);
-                scenario_last_render_entry(s.cg_layers)
+                        0, 0, width, height, -character_command->arg1, -character_command->arg2);
+                scenario_last_render_entry(scenario.cg_layers)
                     .sprite.set_color(0x00ffffff);
             }
             break;
         }
         case ScenarioNext:
-            s.advance_delay_frames = static_cast<TCommand1<int> *>(command)->arg0;
-            s.advance_without_input = 1;
+            scenario.advance_delay_frames = static_cast<TCommand1<int> *>(command)->arg0;
+            scenario.advance_without_input = 1;
             break;
         case ScenarioLabel: {
             // Bind the C-string overload here to keep the native outlined call.
@@ -589,55 +589,55 @@ signed char CScenarioData::update()
         }
         case ScenarioFont: {
             typedef TCommand4<std::string, int, int, int> Font;
-            Font *c = static_cast<Font *>(command);
-            const char *face = scenario_string_data(c->arg0);
-            TextFontConfig &config = s.dialogue_font_config;
+            Font *character_command = static_cast<Font *>(command);
+            const char *face = scenario_string_data(character_command->arg0);
+            TextFontConfig &config = scenario.dialogue_font_config;
             strcpy_s(config.face_name, sizeof(config.face_name), face);
-            s.dialogue_font_config.height = c->arg1;
-            const int origin_y = c->arg2;
+            scenario.dialogue_font_config.height = character_command->arg1;
+            const int origin_y = character_command->arg2;
             config.origin_x = 0;
             config.origin_y = origin_y;
-            const int spacing_y = c->arg3;
+            const int spacing_y = character_command->arg3;
             config.spacing_x = 0;
             config.spacing_y = spacing_y;
-            s.dialogue_font.configure(&config);
+            scenario.dialogue_font.configure(&config);
             break;
         }
         case ScenarioColor:
-            if (!s.dialogue_color_open_tag.empty())
-                s.dialogue_markup.append("</color>");
-            s.dialogue_color_open_tag.assign("<color ", 7);
-            scenario_append_text(s.dialogue_color_open_tag,
+            if (!scenario.dialogue_color_open_tag.empty())
+                scenario.dialogue_markup.append("</color>");
+            scenario.dialogue_color_open_tag.assign("<color ", 7);
+            scenario_append_text(scenario.dialogue_color_open_tag,
                 static_cast<TCommand1<std::string> *>(command)->arg0);
-            s.dialogue_color_open_tag.append(">", 1);
-            scenario_append_text(s.dialogue_markup, s.dialogue_color_open_tag);
+            scenario.dialogue_color_open_tag.append(">", 1);
+            scenario_append_text(scenario.dialogue_markup, scenario.dialogue_color_open_tag);
             break;
         case ScenarioWindow: {
             typedef TCommand4<unsigned char, unsigned char, unsigned char,
                               unsigned char> Color;
-            Color *c = static_cast<Color *>(command);
-            if (c->arg0)
-                s.dialogue_window_argb = (static_cast<unsigned>(c->arg0) << 24) |
-                    (static_cast<unsigned>(c->arg1) << 16) |
-                    (static_cast<unsigned>(c->arg2) << 8) | c->arg3;
+            Color *character_command = static_cast<Color *>(command);
+            if (character_command->arg0)
+                scenario.dialogue_window_argb = (static_cast<unsigned>(character_command->arg0) << 24) |
+                    (static_cast<unsigned>(character_command->arg1) << 16) |
+                    (static_cast<unsigned>(character_command->arg2) << 8) | character_command->arg3;
             else
-                s.dialogue_window_argb = 0;
+                scenario.dialogue_window_argb = 0;
             break;
         }
         case ScenarioHide:
             if (static_cast<TCommand1<int> *>(command)->arg0 != 0) {
                 {
-                    it = s.actors.begin();
-                    while (scenario_text_available(it, s.actors)) {
+                    it = scenario.actors.begin();
+                    while (scenario_text_available(it, scenario.actors)) {
                         scenario_text_entry(it).show_requested = 0;
                         scenario_next_text_entry(it);
                     }
                 }
-                s.dialogue_window_requested = 0;
+                scenario.dialogue_window_requested = 0;
             } else {
                 {
-                    it = s.actors.begin();
-                    while (scenario_text_available(it, s.actors)) {
+                    it = scenario.actors.begin();
+                    while (scenario_text_available(it, scenario.actors)) {
                         scenario_text_entry(it).show_requested = 1;
                         scenario_next_text_entry(it);
                     }
@@ -645,25 +645,25 @@ signed char CScenarioData::update()
             }
             break;
         case ScenarioSleep:
-            s.script_sleep_frames = static_cast<TCommand1<int> *>(command)->arg0;
+            scenario.script_sleep_frames = static_cast<TCommand1<int> *>(command)->arg0;
             goto keep_running;
         case ScenarioResult:
-            s.story_result.start();
+            scenario.story_result.start();
             goto keep_running;
         case ScenarioStaffRoll:
-            s.staff_roll_requested = 1;
-            s.advance_without_input = 1;
+            scenario.staff_roll_requested = 1;
+            scenario.advance_without_input = 1;
             goto keep_running;
         case ScenarioEnd:
             {
-                it = s.actors.begin();
-                while (scenario_text_available(it, s.actors)) {
+                it = scenario.actors.begin();
+                while (scenario_text_available(it, scenario.actors)) {
                     scenario_text_entry(it).show_requested = 0;
                     scenario_next_text_entry(it);
                 }
             }
-            s.dialogue_window_requested = 0;
-            s.scenario_end_pending = 1;
+            scenario.dialogue_window_requested = 0;
+            scenario.scenario_end_pending = 1;
             return -1;
         }
     }

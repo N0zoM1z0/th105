@@ -6,7 +6,7 @@ void CScenarioData::install_character(
     std::string actor_key, std::string character_directory,
     int slot, int x, int y, unsigned char red, unsigned char green, unsigned char blue)
 {
-    CScenarioData &s = *this;
+    CScenarioData &scenario = *this;
     const signed char fighter_slot = static_cast<signed char>(slot);
     ScenarioTextEntryDC entry;
     entry.character_directory = character_directory;
@@ -24,14 +24,14 @@ void CScenarioData::install_character(
     entry.dialogue_red = red;
     entry.dialogue_green = green;
     entry.dialogue_blue = blue;
-    s.actors.insert(std::pair<std::string, ScenarioTextEntryDC>(actor_key, entry));
-    TextFontConfig *config = &s.dialogue_font_config;
+    scenario.actors.insert(std::pair<std::string, ScenarioTextEntryDC>(actor_key, entry));
+    TextFontConfig *config = &scenario.dialogue_font_config;
     config->gradient.top_red = 0xff;
     config->gradient.top_green = 0xff;
     config->gradient.top_blue = 0xff;
     config->gradient.bottom_red = entry.dialogue_red;
     config->gradient.bottom_green = entry.dialogue_green;
     config->gradient.bottom_blue = entry.dialogue_blue;
-    s.dialogue_font.configure(config);
+    scenario.dialogue_font.configure(config);
 }
 } // namespace th105

@@ -69,7 +69,7 @@ public:
     __forceinline void aim_shot_b(float cap);
     __forceinline void air_zenji_youchou_a(float speed, float first_x, float first_square, float second_x, float second_square);
     __forceinline void air_tamatebako(unsigned &control, int x);
-    __forceinline void burst_story_split_everything(float *p, int count, double angle, int range, int speed_range, double speed);
+    __forceinline void burst_story_split_everything(float *packet, int count, double angle, int range, int speed_range, double speed);
     __forceinline void charge_shot_b();
     __forceinline void dash_dust(bool reverse);
     __forceinline void dash_effects(bool reverse, double height, bool ahead);
@@ -112,7 +112,7 @@ public:
     __forceinline void simple_spell(int object, int flash_frame, int flash_x, double flash_y,
                                     int window, int shot_frame, int shot_x, double shot_y,
                                     int wave);
-    __forceinline void spawn_offset(int object, int xoff, double height, float *p, int count);
+    __forceinline void spawn_offset(int object, int xoff, double height, float *packet, int count);
     __forceinline void spell_flash(int xoff, double height, int outcome);
     __forceinline void split_shot_c(int x, double y);
     __forceinline void vanish_gensou_kyousou_ana();

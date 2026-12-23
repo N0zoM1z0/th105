@@ -43,20 +43,20 @@ namespace th105 {
     }
 namespace th105 {
 #define RANDOM_FLOAT(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
-#define KNIFE(p, r, yoff, xoff)                                                                    \
+#define KNIFE(packet, r, yoff, xoff)                                                                    \
     do {                                                                                           \
         if ((xoff) == 0.0)                                                                         \
             spawn_owned_object_via_manager(                                                        \
-                800, lookup_orientation_cosine_quantized_abs(-(p)[0]) * (r) * facing + position_x, \
-                lookup_orientation_sine_quantized_abs(-(p)[0]) * (r) + position_y + (yoff),        \
-                static_cast<unsigned char>(facing), 1, p, 3);  \
+                800, lookup_orientation_cosine_quantized_abs(-(packet)[0]) * (r) * facing + position_x, \
+                lookup_orientation_sine_quantized_abs(-(packet)[0]) * (r) + position_y + (yoff),        \
+                static_cast<unsigned char>(facing), 1, packet, 3);  \
         else                                                                                       \
             spawn_owned_object_via_manager(                                                        \
                 800,                                                                               \
-                (lookup_orientation_cosine_quantized_abs(-(p)[0]) * (r) + (xoff)) * facing +       \
+                (lookup_orientation_cosine_quantized_abs(-(packet)[0]) * (r) + (xoff)) * facing +       \
                     position_x,                                                                    \
-                lookup_orientation_sine_quantized_abs(-(p)[0]) * (r) + position_y + (yoff),        \
-                static_cast<unsigned char>(facing), 1, p, 3);  \
+                lookup_orientation_sine_quantized_abs(-(packet)[0]) * (r) + position_y + (yoff),        \
+                static_cast<unsigned char>(facing), 1, packet, 3);  \
     } while (0)
 #define AIM_KNIVES()                                                                       \
     do {                                                                                   \

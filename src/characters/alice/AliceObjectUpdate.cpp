@@ -34,9 +34,9 @@ __forceinline bool AliceObject::retire_on_collision5()
         return false;
     }
 
-__forceinline bool AliceObject::emit_or_retire(int mode, int c1, int c2)
+__forceinline bool AliceObject::emit_or_retire(int mode, int big_orb_count, int small_orb_count)
 {
-        if (emit_repeated_effects_for_owner_state(mode, c1, c2)) { --active; return true; }
+        if (emit_repeated_effects_for_owner_state(mode, big_orb_count, small_orb_count)) { --active; return true; }
         return false;
     }
 

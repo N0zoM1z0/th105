@@ -74,14 +74,14 @@ __forceinline void Yuyuko::release_flight(int sequence)
         }
     }
 
-__forceinline void Yuyuko::spawn_offset(int object,int xoff,double yoff,float *p,int count)
+__forceinline void Yuyuko::spawn_offset(int object,int xoff,double yoff,float *packet,int count)
 {
         int direction=static_cast<unsigned char>(facing);
         float y=yoff==0.0?position_y:(yoff<0.0?static_cast<float>(position_y-(-yoff)):static_cast<float>(position_y+yoff));
         float x=xoff==0?position_x:(xoff<0?
             static_cast<float>(position_x-static_cast<float>(-xoff*static_cast<signed char>(direction))):
             static_cast<float>(xoff*static_cast<signed char>(direction)+static_cast<double>(position_x)));
-        spawn_owned_object_via_manager(object,x,y,direction,1,p,count);
+        spawn_owned_object_via_manager(object,x,y,direction,1,packet,count);
     }
 
 __forceinline Character * Yuyuko::peer()
@@ -101,7 +101,7 @@ __forceinline void Yuyuko::decelerate(double amount,bool clear)
 
 __forceinline void Yuyuko::mode_melee(float mode,int xoff,double height)
 {
-        float p[3]={0.0f,0.0f,mode};spawn_offset(YuyukoObjectMelee,xoff,height,p,3);
+        float packet[3]={0.0f,0.0f,mode};spawn_offset(YuyukoObjectMelee,xoff,height,packet,3);
     }
 
 __forceinline void Yuyuko::charge_flash(int xoff,double height)
@@ -128,52 +128,52 @@ __forceinline void Yuyuko::fan_charge()
         next_sequence_block();
     }
 
-__forceinline void Yuyuko::circle_shot_c(float *p)
+__forceinline void Yuyuko::circle_shot_c(float *packet)
 {
     spawn_owned_object_via_manager(
         YuyukoObjectShotC,
-        static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0]) * 100.0 * facing +
+        static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) * 100.0 * facing +
                            position_x),
-        static_cast<float>(lookup_orientation_sine_quantized_abs(p[0]) * 100.0 + position_y +
+        static_cast<float>(lookup_orientation_sine_quantized_abs(packet[0]) * 100.0 + position_y +
                            100.0),
-        static_cast<unsigned char>(facing), 1, p, 3);
+        static_cast<unsigned char>(facing), 1, packet, 3);
     }
 
-__forceinline void Yuyuko::spread_yuukochou_loop(float *p,double base,int count)
+__forceinline void Yuyuko::spread_yuukochou_loop(float *packet,double base,int count)
 {
-        for(int n=0;n<count;++n){p[0]=static_cast<float>(base-n*10);spawn_offset(YuyukoObjectYuukochou,38,177.0,p,3);}
+        for(int n=0;n<count;++n){packet[0]=static_cast<float>(base-n*10);spawn_offset(YuyukoObjectYuukochou,38,177.0,packet,3);}
     }
 
 __forceinline void Yuyuko::spread_yuukochou(double base)
 {
-        float p[3];p[1]=6.0f;p[2]=12.0f;
-        if(skill_levels[YuyukoLevelYuukochou]>=4)spread_yuukochou_loop(p,base,6);
-        else if(skill_levels[YuyukoLevelYuukochou]>=1)spread_yuukochou_loop(p,base,5);
-        else spread_yuukochou_loop(p,base,4);
+        float packet[3];packet[1]=6.0f;packet[2]=12.0f;
+        if(skill_levels[YuyukoLevelYuukochou]>=4)spread_yuukochou_loop(packet,base,6);
+        else if(skill_levels[YuyukoLevelYuukochou]>=1)spread_yuukochou_loop(packet,base,5);
+        else spread_yuukochou_loop(packet,base,4);
         charge_card_gauge(50);consume_spirit(200,120);dispatch_character_wave_handle(10);
     }
 
 __forceinline void Yuyuko::fire_koushi_no_rei(float angle)
 {
-        float p[3];p[1]=6.0f;p[2]=12.0f;p[0]=angle;
-        spawn_offset(YuyukoObjectKoushiNoRei,38,177.0,p,3);charge_card_gauge(50);consume_spirit(200,120);dispatch_character_wave_handle(6);
+        float packet[3];packet[1]=6.0f;packet[2]=12.0f;packet[0]=angle;
+        spawn_offset(YuyukoObjectKoushiNoRei,38,177.0,packet,3);charge_card_gauge(50);consume_spirit(200,120);dispatch_character_wave_handle(6);
     }
 
 __forceinline void Yuyuko::arc_sphere_bloom_emit(float limit,double angle_scale,double speed_scale)
 {
         if(angle_1<limit) {
-            float p[4];p[0]=static_cast<float>(80.0-angle_1*9.0);
-            p[1]=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(angle_1*angle_scale))*speed_scale+2.0);
-            p[2]=0.0f;p[3]=angle_1;
+            float packet[4];packet[0]=static_cast<float>(80.0-angle_1*9.0);
+            packet[1]=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(angle_1*angle_scale))*speed_scale+2.0);
+            packet[2]=0.0f;packet[3]=angle_1;
             spawn_owned_object_via_manager(
                 YuyukoObjectSphereBloom,
-                static_cast<float>((lookup_orientation_cosine_quantized_abs(-p[0]) * 100.0 +
+                static_cast<float>((lookup_orientation_cosine_quantized_abs(-packet[0]) * 100.0 +
                                     (angle_1 * 5.0 - 85.0)) *
                                        facing +
                                    position_x),
-                static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0]) * 40.0 +
+                static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) * 40.0 +
                                    (static_cast<double>(position_y) + 120.0)),
-                static_cast<unsigned char>(facing), 1, p, 4);
+                static_cast<unsigned char>(facing), 1, packet, 4);
         }
         angle_1=static_cast<float>(angle_1+1.0);
     }
@@ -181,12 +181,12 @@ __forceinline void Yuyuko::arc_sphere_bloom_emit(float limit,double angle_scale,
 __forceinline void Yuyuko::spread_mishou_no_hikari(int step,double bias,bool ground_first)
 {
     attack_state.collision_result = th105::CollisionHitConfirm;
-    float p[3] = {0.0f, 0.0f, 0.0f};
-    spawn_offset(YuyukoObjectMishouNoHikari, 95, 150.0, p, 3);
-    p[2] = 1.0f;
+    float packet[3] = {0.0f, 0.0f, 0.0f};
+    spawn_offset(YuyukoObjectMishouNoHikari, 95, 150.0, packet, 3);
+    packet[2] = 1.0f;
     for (int n = 0; n < step * 5; n += step) {
-        p[0] = static_cast<float>(n - bias);
-        spawn_offset(YuyukoObjectMishouNoHikari, 95, 150.0, p, 3);
+        packet[0] = static_cast<float>(n - bias);
+        spawn_offset(YuyukoObjectMishouNoHikari, 95, 150.0, packet, 3);
     }
         if (ground_first) {
             charge_card_gauge(50);
@@ -204,12 +204,12 @@ __forceinline void Yuyuko::ring_shikkai_houkou(float mode)
     consume_spirit(200, 120);
     dispatch_character_wave_handle(13);
     attack_state.collision_result = th105::CollisionHitConfirm;
-    float p[3];
+    float packet[3];
     int n = 0;
     for (int angle = 0; angle < 360; ++n, angle += 60) {
-        p[0] = static_cast<float>(angle);
-        p[1] = 300.0f;
-        p[2] = mode;
+        packet[0] = static_cast<float>(angle);
+        packet[1] = 300.0f;
+        packet[2] = mode;
         spawn_owned_object_via_manager(
             YuyukoObjectShikkaiHoukou,
             static_cast<float>((lookup_orientation_cosine_quantized_abs(
@@ -222,14 +222,14 @@ __forceinline void Yuyuko::ring_shikkai_houkou(float mode)
                                    static_cast<float>(static_cast<float>(n) - 6.0)) *
                                    300.0 +
                                (position_y + 170.0)),
-            static_cast<unsigned char>(facing), 1, p, 3);
+            static_cast<unsigned char>(facing), 1, packet, 3);
     }
     }
 
 __forceinline void Yuyuko::petal_sakasa_byoubu(int xoff,double height)
 {
-    float p[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))), 0.0f, 0.0f};
-    spawn_offset(YuyukoObjectSakasaByoubu, xoff, height, p, 3);
+    float packet[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))), 0.0f, 0.0f};
+    spawn_offset(YuyukoObjectSakasaByoubu, xoff, height, packet, 3);
     }
 
 __forceinline void Yuyuko::spell_flash(int xoff,double height,int outcome)
@@ -241,39 +241,39 @@ __forceinline void Yuyuko::spell_flash(int xoff,double height,int outcome)
         dispatch_indexed_sequence_window(0,outcome,60);advance_secondary_event_effect_cycle();
     }
 
-__forceinline void Yuyuko::orbit_spell(int object,float *p,bool reverse)
+__forceinline void Yuyuko::orbit_spell(int object,float *packet,bool reverse)
 {
         if(reverse) {
             spawn_owned_object_via_manager(
                 object,
                 static_cast<float>(position_x -
-                                   lookup_orientation_cosine_quantized_abs(-p[0]) * 100.0 * facing),
-                static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0]) * 100.0 +
+                                   lookup_orientation_cosine_quantized_abs(-packet[0]) * 100.0 * facing),
+                static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) * 100.0 +
                                    position_y + 100.0),
-                static_cast<unsigned char>(-facing), 1, p, 3);
+                static_cast<unsigned char>(-facing), 1, packet, 3);
         } else {
             spawn_owned_object_via_manager(
                 object,
-                static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0]) * 100.0 * facing +
+                static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) * 100.0 * facing +
                                    position_x),
-                static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0]) * 100.0 +
+                static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) * 100.0 +
                                    position_y + 100.0),
-                static_cast<unsigned char>(facing), 1, p, 3);
+                static_cast<unsigned char>(facing), 1, packet, 3);
         }
     }
 
 __forceinline void Yuyuko::ring_spell(int object,bool growing)
 {
-        float p[3];
+        float packet[3];
         for(float n=0.0f;n<12.0f;n=static_cast<float>(n+1.0)) {
             double angle=n*30.0;
-            p[0]=static_cast<float>(angle);p[1]=growing?static_cast<float>(speed_1+4.0):4.0f;p[2]=0.0f;orbit_spell(object,p,false);
-            p[0]=static_cast<float>(angle);p[1]=growing?static_cast<float>(speed_1+4.0):4.0f;p[2]=0.0f;orbit_spell(object,p,true);
-            p[0] = static_cast<float>(angle + 15.0);
-            p[1] = growing ? static_cast<float>(speed_1 + 7.0) : 7.0f;
-            p[2] = 2.0f;
-            orbit_spell(object, p, false);
-            p[0]=static_cast<float>(angle+15.0);p[1]=growing?static_cast<float>(speed_1+7.0):7.0f;p[2]=2.0f;orbit_spell(object,p,true);
+            packet[0]=static_cast<float>(angle);packet[1]=growing?static_cast<float>(speed_1+4.0):4.0f;packet[2]=0.0f;orbit_spell(object,packet,false);
+            packet[0]=static_cast<float>(angle);packet[1]=growing?static_cast<float>(speed_1+4.0):4.0f;packet[2]=0.0f;orbit_spell(object,packet,true);
+            packet[0] = static_cast<float>(angle + 15.0);
+            packet[1] = growing ? static_cast<float>(speed_1 + 7.0) : 7.0f;
+            packet[2] = 2.0f;
+            orbit_spell(object, packet, false);
+            packet[0]=static_cast<float>(angle+15.0);packet[1]=growing?static_cast<float>(speed_1+7.0):7.0f;packet[2]=2.0f;orbit_spell(object,packet,true);
         }
         dispatch_character_wave_handle(50);
     }
@@ -282,25 +282,25 @@ __forceinline void Yuyuko::pair_ageha_shisou(bool air)
 {
         float radius=static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(125)))+50.0);
         float height=static_cast<float>(count_0*60.0+100.0);
-        float p[3]={static_cast<float>(5.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(10)))),35.0f,12.0f};
+        float packet[3]={static_cast<float>(5.0-static_cast<float>(static_cast<unsigned>(selector_random_roll(10)))),35.0f,12.0f};
         spawn_owned_object_via_manager(
             YuyukoObjectAgehaShisou, static_cast<float>(signed_facing() * static_cast<double>(radius) + position_x),
             air ? static_cast<float>(position_y + height) : height,
-            static_cast<unsigned char>(facing), -1, p, 3);
+            static_cast<unsigned char>(facing), -1, packet, 3);
         spawn_owned_object_via_manager(
             YuyukoObjectAgehaShisou, static_cast<float>(position_x - signed_facing() * static_cast<double>(radius)),
             air ? static_cast<float>(position_y + height) : height,
-            static_cast<unsigned char>(facing), 1, p, 3);
+            static_cast<unsigned char>(facing), 1, packet, 3);
         dispatch_character_wave_handle(16);++count_0;
     }
 
-__forceinline void Yuyuko::difficulty_story_meikai_mystery_spot(float *p,bool every_wave)
+__forceinline void Yuyuko::difficulty_story_meikai_mystery_spot(float *packet,bool every_wave)
 {
         float phase=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));if(!every_wave)dispatch_character_wave_handle(13);
         int n=0;
         for(int angle=0;angle<360;++n,angle+=40) {
             if(every_wave)dispatch_character_wave_handle(13);
-            p[0]=static_cast<float>(static_cast<double>(angle)+phase);p[1]=700.0f;p[2]=0.0f;
+            packet[0]=static_cast<float>(static_cast<double>(angle)+phase);packet[1]=700.0f;packet[2]=0.0f;
             spawn_owned_object_via_manager(
                 YuyukoStoryObjectMeikaiMysterySpot,
                 static_cast<float>((lookup_orientation_cosine_quantized_abs(
@@ -313,18 +313,18 @@ __forceinline void Yuyuko::difficulty_story_meikai_mystery_spot(float *p,bool ev
                                        static_cast<float>(static_cast<float>(n) - 6.0)) *
                                        300.0 +
                                    (position_y + 170.0)),
-                static_cast<unsigned char>(facing), 1, p, 3);
+                static_cast<unsigned char>(facing), 1, packet, 3);
         }
     }
 
-__forceinline void Yuyuko::difficulty_story_chou_no_hane(float *p,int period,double turn)
+__forceinline void Yuyuko::difficulty_story_chou_no_hane(float *packet,int period,double turn)
 {
         if(!sequence_time)roll_1=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
         if(sequence_time%period==0 && counter_0<=100.0f) {
-        dispatch_character_wave_handle(10);p[0]=static_cast<float>(counter_0*turn+roll_1);p[1]=6.0f;p[2]=0.0f;
-        spawn_offset(YuyukoStoryObjectChouNoHane, 0, 120.0, p, 3);
-        p[2] = 5.0f;
-        spawn_offset(YuyukoStoryObjectChouNoHane, 0, 120.0, p, 3);
+        dispatch_character_wave_handle(10);packet[0]=static_cast<float>(counter_0*turn+roll_1);packet[1]=6.0f;packet[2]=0.0f;
+        spawn_offset(YuyukoStoryObjectChouNoHane, 0, 120.0, packet, 3);
+        packet[2] = 5.0f;
+        spawn_offset(YuyukoStoryObjectChouNoHane, 0, 120.0, packet, 3);
         counter_0 = static_cast<float>(counter_0 + 1.0);
         }
     }
@@ -1143,21 +1143,21 @@ case FighterShotB:{
         if(count_0>0) {
             ++count_0;
             if(!sequence_index) {if(count_0%10==1 && count_1<3){
-        attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float p[3];
+        attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float packet[3];
         for(n=0;n<5;++n) {
-            p[0]=static_cast<float>(tilt_2+(count_1+3)*n*5-static_cast<float>(10*(count_1+3)));
-            p[1]=1.0f;p[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
+            packet[0]=static_cast<float>(tilt_2+(count_1+3)*n*5-static_cast<float>(10*(count_1+3)));
+            packet[1]=1.0f;packet[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,packet,3);
         }
-        p[2]=static_cast<float>(count_1+16.0);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
+        packet[2]=static_cast<float>(count_1+16.0);spawn_offset(YuyukoObjectShotB,60,160.0,packet,3);
         dispatch_character_wave_handle(1);++count_1;
     }}
             else if(count_0%10==1 && count_1<4){
-        attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float p[3];
+        attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float packet[3];
         for(n=0;n<5;++n) {
-            p[0]=static_cast<float>(tilt_2+(count_1+2)*n*5-static_cast<float>(10*(count_1+2)));
-            p[1]=1.0f;p[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
+            packet[0]=static_cast<float>(tilt_2+(count_1+2)*n*5-static_cast<float>(10*(count_1+2)));
+            packet[1]=1.0f;packet[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,packet,3);
         }
-        p[2]=static_cast<float>(count_1+16.0);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
+        packet[2]=static_cast<float>(count_1+16.0);spawn_offset(YuyukoObjectShotB,60,160.0,packet,3);
         dispatch_character_wave_handle(1);++count_1;
     }
         }
@@ -1177,19 +1177,19 @@ case FighterShot6B:{
         if(count_0>0) {
             ++count_0;
             if(!sequence_index) {if(count_0%10==1 && count_1<3){
-        attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float p[3];
+        attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float packet[3];
         for(n=0;n<5;++n) {
-            p[0]=static_cast<float>(tilt_2+(count_1+3)*n*5-static_cast<float>(10*(count_1+3)));
-            p[1]=1.0f;p[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
+            packet[0]=static_cast<float>(tilt_2+(count_1+3)*n*5-static_cast<float>(10*(count_1+3)));
+            packet[1]=1.0f;packet[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,packet,3);
         }
 
         dispatch_character_wave_handle(1);++count_1;
     }}
             else if(count_0%10==1 && count_1<3){
-        attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float p[3];
+        attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float packet[3];
         for(n=0;n<5;++n) {
-            p[0]=static_cast<float>(tilt_2+(count_1+2)*n*5-static_cast<float>(10*(count_1+2)));
-            p[1]=1.0f;p[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
+            packet[0]=static_cast<float>(tilt_2+(count_1+2)*n*5-static_cast<float>(10*(count_1+2)));
+            packet[1]=1.0f;packet[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,packet,3);
         }
 
         dispatch_character_wave_handle(1);++count_1;
@@ -1211,34 +1211,34 @@ case FighterShot2B:
     if(velocity_x<0.0f){velocity_x=static_cast<float>(velocity_x+0.75);if(velocity_x>0.0f)velocity_x=0.0f;}
     if(flag_0==1) {
         if(count_1%3==0 && count_2<4) {
-            float p[3];
+            float packet[3];
             for (n = 0; n < 30; n += 10) {
-                p[0] = static_cast<float>(-20 * count_2);
-                p[1] = static_cast<float>(n + 10.0);
-                p[2] = static_cast<float>(count_2 + 12.0);
+                packet[0] = static_cast<float>(-20 * count_2);
+                packet[1] = static_cast<float>(n + 10.0);
+                packet[2] = static_cast<float>(count_2 + 12.0);
                 spawn_owned_object_via_manager(
                     YuyukoObjectShotB, position_x,
                     static_cast<float>(lookup_orientation_sine_quantized_abs(
                                            static_cast<float>(20 * count_2)) *
                                            150.0 +
                                        position_y + 50.0),
-                    static_cast<unsigned char>(facing), 1, p,
+                    static_cast<unsigned char>(facing), 1, packet,
                     3);
             }
             for (n = 4; n; --n) {
-                p[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
-                p[1] = static_cast<float>(
+                packet[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
+                packet[1] = static_cast<float>(
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(50))) *
                         static_cast<double>(0.1f) +
                     5.0);
-                p[2] = static_cast<float>(count_2 + 4.0);
+                packet[2] = static_cast<float>(count_2 + 4.0);
                 spawn_owned_object_via_manager(
                     YuyukoObjectShotB, position_x,
                     static_cast<float>(lookup_orientation_sine_quantized_abs(
                                            static_cast<float>(20 * count_2)) *
                                            150.0 +
                                        position_y + 50.0),
-                    static_cast<unsigned char>(facing), 1, p,
+                    static_cast<unsigned char>(facing), 1, packet,
                     3);
             }
             ++count_2;
@@ -1269,21 +1269,21 @@ case FighterAirShotB:{
         if(count_0>0) {
             ++count_0;
             if(!sequence_index) {if(count_0%10==1 && count_1<3){
-        attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float p[3];
+        attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float packet[3];
         for(n=0;n<5;++n) {
-            p[0]=static_cast<float>(tilt_2+(count_1+3)*n*5-static_cast<float>(10*(count_1+3)));
-            p[1]=1.0f;p[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
+            packet[0]=static_cast<float>(tilt_2+(count_1+3)*n*5-static_cast<float>(10*(count_1+3)));
+            packet[1]=1.0f;packet[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,packet,3);
         }
-        p[2]=static_cast<float>(count_1+16.0);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
+        packet[2]=static_cast<float>(count_1+16.0);spawn_offset(YuyukoObjectShotB,60,160.0,packet,3);
         dispatch_character_wave_handle(1);++count_1;
     }}
             else if(count_0%10==1 && count_1<4){
-        attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float p[3];
+        attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float packet[3];
         for(n=0;n<5;++n) {
-            p[0]=static_cast<float>(tilt_2+(count_1+2)*n*5-static_cast<float>(10*(count_1+2)));
-            p[1]=1.0f;p[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
+            packet[0]=static_cast<float>(tilt_2+(count_1+2)*n*5-static_cast<float>(10*(count_1+2)));
+            packet[1]=1.0f;packet[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,packet,3);
         }
-        p[2]=static_cast<float>(count_1+16.0);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
+        packet[2]=static_cast<float>(count_1+16.0);spawn_offset(YuyukoObjectShotB,60,160.0,packet,3);
         dispatch_character_wave_handle(1);++count_1;
     }
         }
@@ -1313,21 +1313,21 @@ case FighterAirShot2B:{
         if(count_0>0) {
             ++count_0;
             if(!sequence_index) {if(count_0%10==1 && count_1<3){
-        attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float p[3];
+        attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float packet[3];
         for(n=0;n<5;++n) {
-            p[0]=static_cast<float>(tilt_2+(count_1+3)*n*5-static_cast<float>(10*(count_1+3)));
-            p[1]=1.0f;p[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
+            packet[0]=static_cast<float>(tilt_2+(count_1+3)*n*5-static_cast<float>(10*(count_1+3)));
+            packet[1]=1.0f;packet[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,packet,3);
         }
-        p[2]=static_cast<float>(count_1+16.0);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
+        packet[2]=static_cast<float>(count_1+16.0);spawn_offset(YuyukoObjectShotB,60,160.0,packet,3);
         dispatch_character_wave_handle(1);++count_1;
     }}
             else if(count_0%10==1 && count_1<4){
-        attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float p[3];
+        attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);float packet[3];
         for(n=0;n<5;++n) {
-            p[0]=static_cast<float>(tilt_2+(count_1+2)*n*5-static_cast<float>(10*(count_1+2)));
-            p[1]=1.0f;p[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
+            packet[0]=static_cast<float>(tilt_2+(count_1+2)*n*5-static_cast<float>(10*(count_1+2)));
+            packet[1]=1.0f;packet[2]=static_cast<float>(count_1);spawn_offset(YuyukoObjectShotB,60,160.0,packet,3);
         }
-        p[2]=static_cast<float>(count_1+16.0);spawn_offset(YuyukoObjectShotB,60,160.0,p,3);
+        packet[2]=static_cast<float>(count_1+16.0);spawn_offset(YuyukoObjectShotB,60,160.0,packet,3);
         dispatch_character_wave_handle(1);++count_1;
     }
         }
@@ -1377,12 +1377,12 @@ case FighterShotC:
             dispatch_character_wave_handle(2);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(10);
-            float p[3] = {static_cast<float>(-135 - 10 * count_2), 8.0f, 1.0f};
-            spawn_offset(YuyukoObjectShotC, 57, 200.0, p, 3);
-            p[0] = 0.0f;
-            p[1] = 0.0f;
-            p[2] = 0.0f;
-            spawn_offset(YuyukoObjectShotC, 57, 200.0, p, 3);
+            float packet[3] = {static_cast<float>(-135 - 10 * count_2), 8.0f, 1.0f};
+            spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
+            packet[0] = 0.0f;
+            packet[1] = 0.0f;
+            packet[2] = 0.0f;
+            spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
             ++count_2;
         }
         ++count_1;
@@ -1392,12 +1392,12 @@ case FighterShotC:
             dispatch_character_wave_handle(2);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(10);
-            float p[3] = {static_cast<float>(-120 - 7 * count_2), 8.0f, 1.0f};
-            spawn_offset(YuyukoObjectShotC, 57, 200.0, p, 3);
-            p[0] = 0.0f;
-            p[1] = 0.0f;
-            p[2] = 0.0f;
-            spawn_offset(YuyukoObjectShotC, 57, 200.0, p, 3);
+            float packet[3] = {static_cast<float>(-120 - 7 * count_2), 8.0f, 1.0f};
+            spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
+            packet[0] = 0.0f;
+            packet[1] = 0.0f;
+            packet[2] = 0.0f;
+            spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
             ++count_2;
         }
         ++count_1;
@@ -1424,20 +1424,20 @@ case FighterShot6C:
         dispatch_character_wave_handle(3);
         attack_state.collision_result = th105::CollisionHitConfirm;
         consume_spirit(200, 60);
-        float p[3] = {0.0f, 15.0f, 3.0f};
-        spawn_offset(YuyukoObjectShotC, 120, 150.0, p, 3);
-        p[0] = 0.0f;
-        p[1] = 0.0f;
-        p[2] = 0.0f;
-        spawn_offset(YuyukoObjectShotC, 120, 150.0, p, 3);
+        float packet[3] = {0.0f, 15.0f, 3.0f};
+        spawn_offset(YuyukoObjectShotC, 120, 150.0, packet, 3);
+        packet[0] = 0.0f;
+        packet[1] = 0.0f;
+        packet[2] = 0.0f;
+        spawn_offset(YuyukoObjectShotC, 120, 150.0, packet, 3);
     }
     if (sequence_index == 1 && !frame_timer && frame_index == 4) {
         charge_card_gauge(50);
         dispatch_character_wave_handle(3);
         attack_state.collision_result = th105::CollisionHitConfirm;
         consume_spirit(200, 60);
-        float p[3] = {0.0f, 15.0f, 3.0f};
-        spawn_offset(YuyukoObjectShotC, 120, 150.0, p, 3);
+        float packet[3] = {0.0f, 15.0f, 3.0f};
+        spawn_offset(YuyukoObjectShotC, 120, 150.0, packet, 3);
     }
     return;
 case FighterShot2C:
@@ -1456,16 +1456,16 @@ case FighterShot2C:
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){velocity_y=10.0f;acceleration_y=0.3f;}
         if(!sequence_time) {
             if((!sequence_time && !frame_timer && !frame_index && sequence_index==2)) {
-                float p[3];
+                float packet[3];
                 for (float n = 0.0f; n < 6.0f; n = static_cast<float>(n + 1.0)) {
-                    p[0] = static_cast<float>(n * 60.0);
-                    p[1] = 6.0f;
-                    p[2] = 1.0f;
-                    circle_shot_c(p);
-                    p[0] = 0.0f;
-                    p[1] = 0.0f;
-                    p[2] = 0.0f;
-                    circle_shot_c(p);
+                    packet[0] = static_cast<float>(n * 60.0);
+                    packet[1] = 6.0f;
+                    packet[2] = 1.0f;
+                    circle_shot_c(packet);
+                    packet[0] = 0.0f;
+                    packet[1] = 0.0f;
+                    packet[2] = 0.0f;
+                    circle_shot_c(packet);
                 }
                 velocity_y = static_cast<float>(velocity_y * 0.25);
                 consume_spirit(200, 60);
@@ -1489,12 +1489,12 @@ case FighterAirShotC:{
         if(!sequence_index && flag_0==1) {
             if(count_1%5==0 && count_2<=5) {
                 dispatch_character_wave_handle(2);attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);
-                float p[3]={static_cast<float>(-135-10*count_2),8.0f,1.0f};
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, p, 3);
-                p[0] = 0.0f;
-                p[1] = 0.0f;
-                p[2] = 0.0f;
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, p, 3);
+                float packet[3]={static_cast<float>(-135-10*count_2),8.0f,1.0f};
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
+                packet[0] = 0.0f;
+                packet[1] = 0.0f;
+                packet[2] = 0.0f;
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
                 ++count_2;
             }
             ++count_1;
@@ -1502,12 +1502,12 @@ case FighterAirShotC:{
         if(sequence_index==1 && flag_0==1) {
             if(count_1%3==0 && count_2<=10) {
                 dispatch_character_wave_handle(2);attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);
-                float p[3]={static_cast<float>(-120-7*count_2),8.0f,1.0f};
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, p, 3);
-                p[0] = 0.0f;
-                p[1] = 0.0f;
-                p[2] = 0.0f;
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, p, 3);
+                float packet[3]={static_cast<float>(-120-7*count_2),8.0f,1.0f};
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
+                packet[0] = 0.0f;
+                packet[1] = 0.0f;
+                packet[2] = 0.0f;
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
                 ++count_2;
             }
             ++count_1;
@@ -1547,12 +1547,12 @@ case FighterAirShot6C:
             dispatch_character_wave_handle(3);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
-            float p[3] = {0.0f, 15.0f, 3.0f};
-            spawn_offset(YuyukoObjectShotC, 120, 150.0, p, 3);
-            p[0] = 0.0f;
-            p[1] = 0.0f;
-            p[2] = 0.0f;
-            spawn_offset(YuyukoObjectShotC, 120, 150.0, p, 3);
+            float packet[3] = {0.0f, 15.0f, 3.0f};
+            spawn_offset(YuyukoObjectShotC, 120, 150.0, packet, 3);
+            packet[0] = 0.0f;
+            packet[1] = 0.0f;
+            packet[2] = 0.0f;
+            spawn_offset(YuyukoObjectShotC, 120, 150.0, packet, 3);
         }
         if(!frame_timer && frame_index==15)acceleration_y=0.5f;
     }
@@ -1562,8 +1562,8 @@ case FighterAirShot6C:
             dispatch_character_wave_handle(3);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
-            float p[3] = {0.0f, 15.0f, 3.0f};
-            spawn_offset(YuyukoObjectShotC, 120, 150.0, p, 3);
+            float packet[3] = {0.0f, 15.0f, 3.0f};
+            spawn_offset(YuyukoObjectShotC, 120, 150.0, packet, 3);
         }
         if(!frame_timer && frame_index==13)acceleration_y=0.5f;
     }return;
@@ -1579,12 +1579,12 @@ case FighterAirShot2C:{
         if(!sequence_index && flag_0==1) {
             if(count_1%5==0 && count_2<=5) {
                 dispatch_character_wave_handle(2);attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);
-                float p[3]={static_cast<float>(10*(count_2+12)),8.0f,1.0f};
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, p, 3);
-                p[0] = 0.0f;
-                p[1] = 0.0f;
-                p[2] = 0.0f;
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, p, 3);
+                float packet[3]={static_cast<float>(10*(count_2+12)),8.0f,1.0f};
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
+                packet[0] = 0.0f;
+                packet[1] = 0.0f;
+                packet[2] = 0.0f;
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
                 ++count_2;
             }
             ++count_1;
@@ -1592,12 +1592,12 @@ case FighterAirShot2C:{
         if(sequence_index==1 && flag_0==1) {
             if(count_1%3==0 && count_2<=10) {
                 dispatch_character_wave_handle(2);attack_state.collision_result=th105::CollisionHitConfirm;charge_card_gauge(10);
-                float p[3]={static_cast<float>(7*(-30-count_2)),8.0f,1.0f};
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, p, 3);
-                p[0] = 0.0f;
-                p[1] = 0.0f;
-                p[2] = 0.0f;
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, p, 3);
+                float packet[3]={static_cast<float>(7*(-30-count_2)),8.0f,1.0f};
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
+                packet[0] = 0.0f;
+                packet[1] = 0.0f;
+                packet[2] = 0.0f;
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
                 ++count_2;
             }
             ++count_1;
@@ -1926,9 +1926,9 @@ case YuyukoSkillAgehaYari:
     }
     if (!sequence_index && !frame_timer && frame_index == 6) {
         attack_state.collision_result = th105::CollisionHitConfirm;
-        float p[3] = {0.0f, 20.0f, 12.0f};
-        spawn_offset(YuyukoObjectAgehaYari, 95, 145.0, p, 3);
-        p[2] = 1.0f;
+        float packet[3] = {0.0f, 20.0f, 12.0f};
+        spawn_offset(YuyukoObjectAgehaYari, 95, 145.0, packet, 3);
+        packet[2] = 1.0f;
         dispatch_character_wave_handle(16);
         charge_card_gauge(50);
         consume_spirit(200, 120);
@@ -1945,9 +1945,9 @@ case YuyukoSkillAgehaYari + SkillStrong:
     }
     if (!sequence_index && !frame_timer && frame_index == 6) {
         attack_state.collision_result = th105::CollisionHitConfirm;
-        float p[3] = {0.0f, 20.0f, 12.0f};
-        spawn_offset(YuyukoObjectAgehaYari, 95, 145.0, p, 3);
-        p[2] = 1.0f;
+        float packet[3] = {0.0f, 20.0f, 12.0f};
+        spawn_offset(YuyukoObjectAgehaYari, 95, 145.0, packet, 3);
+        packet[2] = 1.0f;
         dispatch_character_wave_handle(16);
         charge_card_gauge(50);
         consume_spirit(200, 120);
@@ -1981,7 +1981,7 @@ case YuyukoSkillYuureiNoKanmitsu:{
             consume_spirit(200, 120);
             dispatch_character_wave_handle(18);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float p[3]={0.0f,10.0f,0.0f};spawn_offset(YuyukoObjectYuureiNoKanmitsu,55,180.0,p,3);
+            float packet[3]={0.0f,10.0f,0.0f};spawn_offset(YuyukoObjectYuureiNoKanmitsu,55,180.0,packet,3);
         }
         if(sequence_index==1){int time=sequence_time;if((time>=24 && !work_flag_0) || time>=20*(skill_levels[YuyukoLevelYuureiNoKanmitsu]+3))next_sequence_block();}
 
@@ -1995,7 +1995,7 @@ case YuyukoSkillYuureiNoKanmitsu + SkillStrong:{
             consume_spirit(200, 120);
             dispatch_character_wave_handle(18);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float p[3]={-90.0f,10.0f,0.0f};spawn_offset(YuyukoObjectYuureiNoKanmitsu,55,180.0,p,3);
+            float packet[3]={-90.0f,10.0f,0.0f};spawn_offset(YuyukoObjectYuureiNoKanmitsu,55,180.0,packet,3);
         }
         if(sequence_index==1){int time=sequence_time;if((time>=24 && !work_flag_0) || time>=20*(skill_levels[YuyukoLevelYuureiNoKanmitsu]+3))next_sequence_block();}
 
@@ -2011,7 +2011,7 @@ case YuyukoSkillKochouYumeNoMai:{
                 return;
             }
             if(sequence_time%2==0) {
-                float p[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
+                float packet[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
                               static_cast<float>(static_cast<float>(static_cast<unsigned>(
                                                      selector_random_roll(50))) *
                                                      static_cast<double>(0.1f) +
@@ -2025,15 +2025,15 @@ case YuyukoSkillKochouYumeNoMai:{
                     static_cast<float>(
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) +
                         position_y),
-                    static_cast<unsigned char>(facing), 1, p,
+                    static_cast<unsigned char>(facing), 1, packet,
                     3);
             }
         }
         if (sequence_index == 2) {
             decelerate(0.5, false);
             if (frame_index <= 4 && sequence_time % 4 == 0) {
-                float p[3] = {0.0f, 0.0f, 0.0f};
-                spawn_offset(YuyukoObjectKochouYumeNoMaiB, 56, 127.0, p, 3);
+                float packet[3] = {0.0f, 0.0f, 0.0f};
+                spawn_offset(YuyukoObjectKochouYumeNoMaiB, 56, 127.0, packet, 3);
             }
         }
         if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -2055,7 +2055,7 @@ case YuyukoSkillKochouYumeNoMai + SkillStrong:{
                 return;
             }
             if(sequence_time%2==0) {
-                float p[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
+                float packet[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
                               static_cast<float>(static_cast<float>(static_cast<unsigned>(
                                                      selector_random_roll(50))) *
                                                      static_cast<double>(0.1f) +
@@ -2069,15 +2069,15 @@ case YuyukoSkillKochouYumeNoMai + SkillStrong:{
                     static_cast<float>(
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) +
                         position_y),
-                    static_cast<unsigned char>(facing), 1, p,
+                    static_cast<unsigned char>(facing), 1, packet,
                     3);
             }
         }
         if (sequence_index == 2) {
             decelerate(0.5, false);
             if (frame_index <= 4 && sequence_time % 4 == 0) {
-                float p[3] = {0.0f, 0.0f, 0.0f};
-                spawn_offset(YuyukoObjectKochouYumeNoMaiB, 56, 127.0, p, 3);
+                float packet[3] = {0.0f, 0.0f, 0.0f};
+                spawn_offset(YuyukoObjectKochouYumeNoMaiB, 56, 127.0, packet, 3);
             }
         }
         if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -2134,7 +2134,7 @@ case YuyukoSkillKochouYumeNoMai + SkillAirborne: {
             emit_effect(
                 CommonEffectShockwave, static_cast<float>(position_x - static_cast<float>(23 * signed_facing())),
                 static_cast<float>(position_y + 107.0), static_cast<unsigned char>(facing), 1);
-        float p[3]={0.0f,0.0f,4.0f};spawn_offset(YuyukoObjectKochouYumeNoMaiA,-23,107.0,p,3);
+        float packet[3]={0.0f,0.0f,4.0f};spawn_offset(YuyukoObjectKochouYumeNoMaiA,-23,107.0,packet,3);
     }
     if(sequence_index==2 && frame_index==2 && !frame_timer){count_0=1;consume_spirit(200,120);}
     if(sequence_index==3 && ((sequence_time>10 && !work_flag_0) || sequence_time>25))next_sequence_block();
@@ -2218,20 +2218,20 @@ case YuyukoSkillSakasaByoubu + SkillAirborne:
 case FighterSkillActionLast:
     if(count_0>0 && frame_index<7 && count_0<12) {
         random_2=static_cast<short>(mt19937_next_u32()%35u);
-        float p[3]={static_cast<float>(-20-random_2),static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10)),0.0f};
+        float packet[3]={static_cast<float>(-20-random_2),static_cast<float>(static_cast<short>(mt19937_next_u32()%5u+10)),0.0f};
         spawn_owned_object_via_manager(
             YuyukoObjectUnlistedSkill,
             static_cast<float>(20 * signed_facing() * (count_0 + 1) +
                                static_cast<double>(position_x)),
             position_y, static_cast<unsigned char>(facing), 1,
-            p, 3);
-        p[0]=static_cast<float>(mt19937_next_u32()%360u);p[1]=0.0f;p[2]=1.0f;
+            packet, 3);
+        packet[0]=static_cast<float>(mt19937_next_u32()%360u);packet[1]=0.0f;packet[2]=1.0f;
         spawn_owned_object_via_manager(
             YuyukoObjectShotC,
             static_cast<float>(20 * signed_facing() * (count_0 + 1) +
                                static_cast<double>(position_x)),
             position_y, static_cast<unsigned char>(facing), 1,
-            p, 3);
+            packet, 3);
         if(count_0==1){dispatch_character_wave_handle(0);consume_spirit(200,120);}++count_0;
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);if(!frame_timer && frame_index==5)count_0=1;return;
@@ -2263,8 +2263,8 @@ case YuyukoSpellYomotsuHirasaka:
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if ((!sequence_time && !frame_timer && !frame_index && sequence_index == 1)) {
-        float p[3] = {0.0f, 0.0f, 4.0f};
-        spawn_offset(YuyukoObjectYomotsuHirasaka, 105, 146.0, p, 3);
+        float packet[3] = {0.0f, 0.0f, 4.0f};
+        spawn_offset(YuyukoObjectYomotsuHirasaka, 105, 146.0, packet, 3);
         dispatch_character_wave_handle(51);
     }
     if(!sequence_index && !frame_timer && frame_index==2)spell_flash(-40,150.0,1);return;
@@ -2282,8 +2282,8 @@ case YuyukoSpellYomotsuHirasaka + SpellAirborne:
     if(sequence_index==1 && sequence_time>=48){next_sequence_block();return;}
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if ((!sequence_time && !frame_timer && !frame_index && sequence_index == 1)) {
-        float p[3] = {0.0f, 0.0f, 4.0f};
-        spawn_offset(YuyukoObjectYomotsuHirasaka, 105, 146.0, p, 3);
+        float packet[3] = {0.0f, 0.0f, 4.0f};
+        spawn_offset(YuyukoObjectYomotsuHirasaka, 105, 146.0, packet, 3);
         dispatch_character_wave_handle(51);
     }
     if (!sequence_index) {
@@ -2303,8 +2303,8 @@ case YuyukoSpellMujuNoYume:
     resolve_stage_surface_landing_transition();publish_texture_state(2,2);if(advance_frame_and_dispatch())set_action(FighterStand);
     if (!frame_timer) {
         if (frame_index == 7) {
-            float p[3] = {0.0f, 25.0f, 0.0f};
-            spawn_offset(YuyukoObjectMujuNoYume, 85, 140.0, p, 3);
+            float packet[3] = {0.0f, 25.0f, 0.0f};
+            spawn_offset(YuyukoObjectMujuNoYume, 85, 140.0, packet, 3);
             dispatch_character_wave_handle(52);
         }
         if (!frame_timer && frame_index == 2)
@@ -2339,10 +2339,10 @@ case YuyukoSpellGensoukyouYomigaeri:
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);
     if ((!sequence_time && !frame_timer && !frame_index && sequence_index == 1)) {
-        float p[3] = {0.0f, 0.0f, 4.0f};
+        float packet[3] = {0.0f, 0.0f, 4.0f};
         spawn_owned_object_via_manager(YuyukoObjectGensoukyouYomigaeri, peer()->position_x, 0.0f,
                                        static_cast<unsigned char>(facing), 1,
-                                       p, 3);
+                                       packet, 3);
         dispatch_character_wave_handle(54);
     }
     if(!sequence_index && !frame_timer && frame_index==1)spell_flash(10,130.0,5);return;
@@ -2350,8 +2350,8 @@ case YuyukoSpellMujuPromissoryNote:
     resolve_stage_surface_landing_transition();publish_texture_state(2,2);if(advance_frame_and_dispatch())set_action(FighterStand);
     if (!frame_timer) {
         if (frame_index == 7) {
-            float p[3] = {0.0f, 25.0f, 0.0f};
-            spawn_offset(YuyukoObjectMujuPromissoryNote, 85, 140.0, p, 3);
+            float packet[3] = {0.0f, 25.0f, 0.0f};
+            spawn_offset(YuyukoObjectMujuPromissoryNote, 85, 140.0, packet, 3);
             dispatch_character_wave_handle(52);
         }
         if (!frame_timer && frame_index == 2)
@@ -2373,12 +2373,12 @@ case YuyukoSpellChouNoHane:
         if (!frame_timer && frame_index == 2)
             spell_flash(0, 125.0, 2);
         if (!frame_timer && frame_index == 4) {
-            float p[3];
+            float packet[3];
             for (float n = 0.0f; n < 12.0f; n = static_cast<float>(n + 1.0)) {
-                p[0] = static_cast<float>(n * 30.0);
-                p[1] = 4.0f;
-                p[2] = 12.0f;
-                orbit_spell(YuyukoObjectChouNoHane, p, false);
+                packet[0] = static_cast<float>(n * 30.0);
+                packet[1] = 4.0f;
+                packet[2] = 12.0f;
+                orbit_spell(YuyukoObjectChouNoHane, packet, false);
             }
             dispatch_character_wave_handle(10);
         }
@@ -2394,10 +2394,10 @@ case YuyukoSpellAgehaShisou:
         sequence_time = 0;
     if (!sequence_index && !frame_timer && frame_index == 3) {
         spell_flash(-40, 153.0, 4);
-        float p[3] = {0.0f, 0.0f, 14.0f};
+        float packet[3] = {0.0f, 0.0f, 14.0f};
         spawn_owned_object_via_manager(YuyukoObjectAgehaShisou, static_cast<float>(position_x - 20 * signed_facing()),
                                        position_y, static_cast<unsigned char>(facing), -1,
-                                       p, 3);
+                                       packet, 3);
     }
     return;
 case YuyukoSpellAgehaShisou + SpellAirborne:
@@ -2419,10 +2419,10 @@ case YuyukoSpellAgehaShisou + SpellAirborne:
         sequence_time = 0;
     if (!sequence_index && !frame_timer && frame_index == 3) {
         spell_flash(-40, 153.0, 4);
-        float p[3] = {0.0f, 0.0f, 14.0f};
+        float packet[3] = {0.0f, 0.0f, 14.0f};
         spawn_owned_object_via_manager(YuyukoObjectAgehaShisou, static_cast<float>(position_x - 20 * signed_facing()),
                                        position_y, static_cast<unsigned char>(facing), -1,
-                                       p, 3);
+                                       packet, 3);
     }
     if(sequence_index==3 && !frame_timer && frame_index==2)acceleration_y=0.25f;return;
 
@@ -2437,14 +2437,14 @@ case YuyukoSpellYuugaYuugatou:
     if ((!sequence_time && !frame_timer && !frame_index && sequence_index == 1)) {
         dispatch_character_wave_handle(13);
         attack_state.collision_result = th105::CollisionHitConfirm;
-        float p[3];
+        float packet[3];
         for (int angle = 0; angle < 360; angle += 40) {
-            p[0] = static_cast<float>(angle);
-            p[1] = 600.0f;
-            p[2] = 1.0f;
+            packet[0] = static_cast<float>(angle);
+            packet[1] = 600.0f;
+            packet[2] = 1.0f;
             spawn_owned_object_via_manager(
                 YuyukoObjectYuugaYuugatou, peer()->position_x, static_cast<float>(peer()->position_y + 100.0),
-                static_cast<unsigned char>(facing), 1, p, 3);
+                static_cast<unsigned char>(facing), 1, packet, 3);
         }
     }
     if(!sequence_index && !frame_timer && frame_index==4)spell_flash(0,150.0,3);return;
@@ -2539,11 +2539,11 @@ case FighterStoryLand:
     if(advance_frame_and_dispatch())set_action(FighterStoryIdle);return;
 case YuyukoMeikaiMysterySpotPattern: {
     if(sequence_index==1) {
-        float p[3];
+        float packet[3];
         switch(g_battle_difficulty) {
         case DifficultyLunatic:
             if (!sequence_time || sequence_time == 60 || sequence_time == 120)
-                difficulty_story_meikai_mystery_spot(p, false);
+                difficulty_story_meikai_mystery_spot(packet, false);
             if (sequence_time >= 180) {
                 next_sequence_block();
                 return;
@@ -2551,34 +2551,34 @@ case YuyukoMeikaiMysterySpotPattern: {
             break;
         case DifficultyHard:
             if (!sequence_time || sequence_time == 60)
-                difficulty_story_meikai_mystery_spot(p, false);
+                difficulty_story_meikai_mystery_spot(packet, false);
             if (sequence_time >= 150) {
                 next_sequence_block();
                 return;
             }
             break;
-        case DifficultyNormal:if(!sequence_time)difficulty_story_meikai_mystery_spot(p,true);if(sequence_time>=120){next_sequence_block();return;}break;
-        case DifficultyEasy:if(!sequence_time)difficulty_story_meikai_mystery_spot(p,true);if(sequence_time>=90){next_sequence_block();return;}break;
+        case DifficultyNormal:if(!sequence_time)difficulty_story_meikai_mystery_spot(packet,true);if(sequence_time>=120){next_sequence_block();return;}break;
+        case DifficultyEasy:if(!sequence_time)difficulty_story_meikai_mystery_spot(packet,true);if(sequence_time>=90){next_sequence_block();return;}break;
         }
     }
     if(advance_frame_and_dispatch())set_action(FighterStoryIdle);
     if ((!sequence_time && !frame_timer && !frame_index && sequence_index == 1)) {
-        float p[3] = {0.0f, 0.0f, 4.0f};
-        spawn_offset(YuyukoStoryObjectMeikaiMysterySpot, 50, 170.0, p, 3);
-        p[2] = 5.0f;
-        spawn_offset(YuyukoStoryObjectMeikaiMysterySpot, 50, 170.0, p, 3);
+        float packet[3] = {0.0f, 0.0f, 4.0f};
+        spawn_offset(YuyukoStoryObjectMeikaiMysterySpot, 50, 170.0, packet, 3);
+        packet[2] = 5.0f;
+        spawn_offset(YuyukoStoryObjectMeikaiMysterySpot, 50, 170.0, packet, 3);
     }
     return;
 }
 case YuyukoChouNoHanePatternA: {
     if(!sequence_index && frame_index==2 && velocity_y>0.0f){velocity_y-=acceleration_y;if(velocity_y<1.0f)velocity_y=1.0f;}
     if(sequence_index==1) {
-        float p[3];
+        float packet[3];
         switch(g_battle_difficulty) {
-        case DifficultyLunatic:difficulty_story_chou_no_hane(p,5,10.0);break;
-        case DifficultyHard:difficulty_story_chou_no_hane(p,10,12.0);break;
-        case DifficultyNormal:difficulty_story_chou_no_hane(p,15,15.0);break;
-        case DifficultyEasy:difficulty_story_chou_no_hane(p,20,20.0);break;
+        case DifficultyLunatic:difficulty_story_chou_no_hane(packet,5,10.0);break;
+        case DifficultyHard:difficulty_story_chou_no_hane(packet,10,12.0);break;
+        case DifficultyNormal:difficulty_story_chou_no_hane(packet,15,15.0);break;
+        case DifficultyEasy:difficulty_story_chou_no_hane(packet,20,20.0);break;
         default:goto difficulty_story_chou_no_hane_done;
         }
         if(sequence_time>=210){next_sequence_block();return;}

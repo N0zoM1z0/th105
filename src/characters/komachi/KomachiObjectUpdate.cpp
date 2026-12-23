@@ -62,7 +62,7 @@ namespace th105 {
                                         1, pkt, 3);          \
     }
 #define OUTSIDE(xh, xl, yh, yl) (position_x > (xh) || position_x < (xl) || position_y > (yh) || position_y < (yl))
-#define RETURN_ON_ENTRY_PHASE(p) (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == (p))
+#define RETURN_ON_ENTRY_PHASE(packet) (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == (packet))
 #define CURVED_FADE_VALUES() \
     { \
         if (sequence_time >= delay_0) FADE_GE(10);      \
@@ -1087,17 +1087,17 @@ void KomachiObject::update_action() {
             owner_character->publish_battle_layout_scalar(5);
             owner_character->dispatch_character_wave_handle(54);
             {
-                float p[3];
+                float packet[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
-                    p[0] = -RANDOM_FLOAT(160) - 10.0;
-                    p[1] = RANDOM_FLOAT(200) * AS_DOUBLE(0.01f) + 20.0;
-                    p[2] = 1;
-                    SPAWN(KomachiObjectSenbetsuScythe, 1, p);
+                    packet[0] = -RANDOM_FLOAT(160) - 10.0;
+                    packet[1] = RANDOM_FLOAT(200) * AS_DOUBLE(0.01f) + 20.0;
+                    packet[2] = 1;
+                    SPAWN(KomachiObjectSenbetsuScythe, 1, packet);
                 }
-                p[0] = 0;
-                p[1] = 0;
-                p[2] = 2;
-                SPAWN(KomachiObjectSenbetsuScythe, -1, p);
+                packet[0] = 0;
+                packet[1] = 0;
+                packet[2] = 2;
+                SPAWN(KomachiObjectSenbetsuScythe, -1, packet);
             }
             RETIRE();
         }
@@ -1397,19 +1397,19 @@ void KomachiObject::update_action() {
             SPAWN(KomachiStoryObjectSenbetsuScythe, 1, pkt);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
                 owner_character->dispatch_character_wave_handle(54);
-                float p[3];
+                float packet[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
-                    p[0] = -RANDOM_FLOAT(160) - 10.0;
-                    p[1] = RANDOM_FLOAT(200) * AS_DOUBLE(0.01f) + 20.0;
-                    p[2] = 7;
-                    SPAWN(KomachiStoryObjectSenbetsuScythe, 1, p);
+                    packet[0] = -RANDOM_FLOAT(160) - 10.0;
+                    packet[1] = RANDOM_FLOAT(200) * AS_DOUBLE(0.01f) + 20.0;
+                    packet[2] = 7;
+                    SPAWN(KomachiStoryObjectSenbetsuScythe, 1, packet);
                 }
-                p[0] = 0;
-                p[1] = 0;
-                p[2] = 8;
-                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, p);
-                p[2] = 9;
-                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, p);
+                packet[0] = 0;
+                packet[1] = 0;
+                packet[2] = 8;
+                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, packet);
+                packet[2] = 9;
+                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, packet);
                 RETIRE();
             }
             position_y += velocity_y;
@@ -1423,19 +1423,19 @@ void KomachiObject::update_action() {
             SPAWN(KomachiStoryObjectSenbetsuScythe, 1, pkt);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
                 owner_character->dispatch_character_wave_handle(54);
-                float p[3];
+                float packet[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
-                    p[0] = -RANDOM_FLOAT(160) - 10.0;
-                    p[1] = RANDOM_FLOAT(200) * AS_DOUBLE(0.01f) + 20.0;
-                    p[2] = 7;
-                    SPAWN(KomachiStoryObjectSenbetsuScythe, 1, p);
+                    packet[0] = -RANDOM_FLOAT(160) - 10.0;
+                    packet[1] = RANDOM_FLOAT(200) * AS_DOUBLE(0.01f) + 20.0;
+                    packet[2] = 7;
+                    SPAWN(KomachiStoryObjectSenbetsuScythe, 1, packet);
                 }
-                p[0] = 0;
-                p[1] = 0;
-                p[2] = 8;
-                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, p);
-                p[2] = 9;
-                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, p);
+                packet[0] = 0;
+                packet[1] = 0;
+                packet[2] = 8;
+                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, packet);
+                packet[2] = 9;
+                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, packet);
                 RETIRE();
             }
             position_y += velocity_y;
@@ -1449,19 +1449,19 @@ void KomachiObject::update_action() {
             SPAWN(KomachiStoryObjectSenbetsuScythe, 1, pkt);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
                 owner_character->dispatch_character_wave_handle(54);
-                float p[3];
+                float packet[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
-                    p[0] = -RANDOM_FLOAT(160) - 10.0;
-                    p[1] = RANDOM_FLOAT(200) * AS_DOUBLE(0.01f) + 20.0;
-                    p[2] = 7;
-                    SPAWN(KomachiStoryObjectSenbetsuScythe, 1, p);
+                    packet[0] = -RANDOM_FLOAT(160) - 10.0;
+                    packet[1] = RANDOM_FLOAT(200) * AS_DOUBLE(0.01f) + 20.0;
+                    packet[2] = 7;
+                    SPAWN(KomachiStoryObjectSenbetsuScythe, 1, packet);
                 }
-                p[0] = 0;
-                p[1] = 0;
-                p[2] = 8;
-                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, p);
-                p[2] = 9;
-                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, p);
+                packet[0] = 0;
+                packet[1] = 0;
+                packet[2] = 8;
+                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, packet);
+                packet[2] = 9;
+                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, packet);
                 RETIRE();
             }
             position_y += velocity_y;
@@ -1475,19 +1475,19 @@ void KomachiObject::update_action() {
             SPAWN(KomachiStoryObjectSenbetsuScythe, 1, pkt);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
                 owner_character->dispatch_character_wave_handle(54);
-                float p[3];
+                float packet[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
-                    p[0] = -RANDOM_FLOAT(160) - 10.0;
-                    p[1] = RANDOM_FLOAT(200) * AS_DOUBLE(0.01f) + 20.0;
-                    p[2] = 7;
-                    SPAWN(KomachiStoryObjectSenbetsuScythe, 1, p);
+                    packet[0] = -RANDOM_FLOAT(160) - 10.0;
+                    packet[1] = RANDOM_FLOAT(200) * AS_DOUBLE(0.01f) + 20.0;
+                    packet[2] = 7;
+                    SPAWN(KomachiStoryObjectSenbetsuScythe, 1, packet);
                 }
-                p[0] = 0;
-                p[1] = 0;
-                p[2] = 8;
-                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, p);
-                p[2] = 9;
-                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, p);
+                packet[0] = 0;
+                packet[1] = 0;
+                packet[2] = 8;
+                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, packet);
+                packet[2] = 9;
+                SPAWN(KomachiStoryObjectSenbetsuScythe, -1, packet);
                 RETIRE();
             }
             position_y += velocity_y;

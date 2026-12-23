@@ -18,7 +18,7 @@ __forceinline bool Udonge::entry(short seq)
         return !sequence_time && !frame_timer && !frame_index && sequence_index == seq;
     }
 
-__forceinline void Udonge::spawn_offset(int object, int xoff, double height, float *p, int count, int layer)
+__forceinline void Udonge::spawn_offset(int object, int xoff, double height, float *packet, int count, int layer)
 {
         spawn_owned_object_via_manager(
             object,
@@ -30,7 +30,7 @@ __forceinline void Udonge::spawn_offset(int object, int xoff, double height, flo
                                : static_cast<float>(position_y + height),
             facing,
             layer,
-            p,
+            packet,
             count);
     }
 
@@ -97,18 +97,18 @@ __forceinline void Udonge::aim_to_peer()
 
 __forceinline void Udonge::fan_shot_b(int xoff, double height, bool aimed)
 {
-        float p[3];
+        float packet[3];
         if (aimed)
             aim_2 = static_cast<float>(
                 (static_cast<float>(static_cast<unsigned>(selector_random_roll(9))) - 4.0) +
                 aim_2);
         else aim_2 = static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(9))) - 4.0);
-        p[0] = aim_2; p[1] = 25.0f; p[2] = 0.0f; spawn_offset(UdongeObjectShotB, xoff, height, p, 3);
-        p[2] = 1.0f; spawn_offset(UdongeObjectShotB, xoff, height, p, 3);
-        p[0] = static_cast<float>(aim_2 + 5.0); p[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, p, 3);
-        p[0] = static_cast<float>(aim_2 - 5.0); p[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, p, 3);
-        p[0] = static_cast<float>(aim_2 + 10.0); p[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, p, 3);
-        p[0] = static_cast<float>(aim_2 - 10.0); p[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, p, 3);
+        packet[0] = aim_2; packet[1] = 25.0f; packet[2] = 0.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
+        packet[2] = 1.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
+        packet[0] = static_cast<float>(aim_2 + 5.0); packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
+        packet[0] = static_cast<float>(aim_2 - 5.0); packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
+        packet[0] = static_cast<float>(aim_2 + 10.0); packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
+        packet[0] = static_cast<float>(aim_2 - 10.0); packet[2] = 4.0f; spawn_offset(UdongeObjectShotB, xoff, height, packet, 3);
         charge_card_gauge(10);
     }
 
@@ -123,14 +123,14 @@ __forceinline void Udonge::aim_short(short lo, short hi)
 
 __forceinline void Udonge::fan_shot_c(int xoff, double height, bool charged, bool air)
 {
-        float p[3]; p[0] = static_cast<float>(tilt_2); p[1] = 5.0f; p[2] = charged ? 7.0f : 0.0f;
-        spawn_offset(UdongeObjectShotC, xoff, height, p, 3); p[2] = 4.0f; spawn_offset(UdongeObjectShotC, xoff, height, p, 3);
-        p[0] = static_cast<float>(tilt_2 + (charged ? 45.0 : 15.0));
-        p[2] = charged ? 9.0f : 8.0f;
-        spawn_offset(UdongeObjectShotC, xoff, height, p, 3);
-        p[0] = static_cast<float>(tilt_2 - (charged ? 45.0 : 15.0));
-        p[2] = charged ? 9.0f : 8.0f;
-        spawn_offset(UdongeObjectShotC, xoff, height, p, 3);
+        float packet[3]; packet[0] = static_cast<float>(tilt_2); packet[1] = 5.0f; packet[2] = charged ? 7.0f : 0.0f;
+        spawn_offset(UdongeObjectShotC, xoff, height, packet, 3); packet[2] = 4.0f; spawn_offset(UdongeObjectShotC, xoff, height, packet, 3);
+        packet[0] = static_cast<float>(tilt_2 + (charged ? 45.0 : 15.0));
+        packet[2] = charged ? 9.0f : 8.0f;
+        spawn_offset(UdongeObjectShotC, xoff, height, packet, 3);
+        packet[0] = static_cast<float>(tilt_2 - (charged ? 45.0 : 15.0));
+        packet[2] = charged ? 9.0f : 8.0f;
+        spawn_offset(UdongeObjectShotC, xoff, height, packet, 3);
         if (air) { dispatch_character_wave_handle(3); velocity_x = -6.0f; velocity_y = 5.0f; acceleration_y = 0.6f; charge_card_gauge(50); }
         else { charge_card_gauge(50); dispatch_character_wave_handle(3); }
     }
@@ -144,11 +144,11 @@ __forceinline void Udonge::expand_cone()
         }
     }
 
-__forceinline void Udonge::spawn_at_peer(int object, float *p)
+__forceinline void Udonge::spawn_at_peer(int object, float *packet)
 {
     spawn_owned_object_via_manager(object, attack_state.opponent->position_x,
                                    static_cast<float>(attack_state.opponent->position_y + 100.0),
-                                   facing, 1, p, 3);
+                                   facing, 1, packet, 3);
     }
 
 __forceinline bool Udonge::peer_in_cone()
@@ -176,13 +176,13 @@ __forceinline bool Udonge::peer_in_cone()
     return false;
     }
 
-__forceinline void Udonge::beam_pair_disorder_eye(float *p)
+__forceinline void Udonge::beam_pair_disorder_eye(float *packet)
 {
-        spawn_owned_object_via_manager(UdongeObjectDisorderEye, position_x, position_y, facing, 1, p, 3);
+        spawn_owned_object_via_manager(UdongeObjectDisorderEye, position_x, position_y, facing, 1, packet, 3);
         spawn_owned_object_via_manager(
             UdongeObjectDisorderEye, position_x, position_y,
             static_cast<unsigned char>(-static_cast<signed char>(facing)), 1,
-            p, 3);
+            packet, 3);
     }
 
 __forceinline void Udonge::begin_beams_disorder_eye(bool diagonal)
@@ -192,26 +192,26 @@ __forceinline void Udonge::begin_beams_disorder_eye(bool diagonal)
         consume_spirit(200, 120);
         charge_card_gauge(50);
         attack_state.collision_result = th105::CollisionHitConfirm;
-        float p[3];
+        float packet[3];
         if (diagonal) {
-            p[0] = -45.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair_disorder_eye(p);
-            p[0] = 45.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair_disorder_eye(p);
+            packet[0] = -45.0f; packet[1] = 0.0f; packet[2] = 1.0f; beam_pair_disorder_eye(packet);
+            packet[0] = 45.0f; packet[1] = 0.0f; packet[2] = 1.0f; beam_pair_disorder_eye(packet);
             if (skill_levels[UdongeLevelDisorderEye] >= 4) {
-                p[1] = 0.0f; p[2] = 1.0f; p[0] = 90.0f; spawn_offset(UdongeObjectDisorderEye, 0, 0.0, p, 3);
-                p[0] = 90.0f;
+                packet[1] = 0.0f; packet[2] = 1.0f; packet[0] = 90.0f; spawn_offset(UdongeObjectDisorderEye, 0, 0.0, packet, 3);
+                packet[0] = 90.0f;
                 spawn_owned_object_via_manager(
                     UdongeObjectDisorderEye, position_x, position_y,
                     static_cast<unsigned char>(-static_cast<signed char>(facing)), 1,
-                    p, 3);
+                    packet, 3);
             }
         } else {
-            p[0] = 0.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair_disorder_eye(p);
+            packet[0] = 0.0f; packet[1] = 0.0f; packet[2] = 1.0f; beam_pair_disorder_eye(packet);
             if (skill_levels[UdongeLevelDisorderEye] >= 4) {
-                p[0] = -45.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair_disorder_eye(p);
-                p[0] = 45.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair_disorder_eye(p);
+                packet[0] = -45.0f; packet[1] = 0.0f; packet[2] = 1.0f; beam_pair_disorder_eye(packet);
+                packet[0] = 45.0f; packet[1] = 0.0f; packet[2] = 1.0f; beam_pair_disorder_eye(packet);
             }
         }
-        p[2] = 5.0f; spawn_offset(UdongeObjectDisorderEye, 0, 100.0, p, 3);
+        packet[2] = 5.0f; spawn_offset(UdongeObjectDisorderEye, 0, 100.0, packet, 3);
     }
 
 __forceinline void Udonge::spell_flash(int xoff, double height, int window)
@@ -227,27 +227,27 @@ __forceinline void Udonge::spell_flash(int xoff, double height, int window)
         dispatch_indexed_sequence_window(0, window, 60); advance_secondary_event_effect_cycle();
     }
 
-__forceinline void Udonge::orbit_story_obsessioner(float *p)
+__forceinline void Udonge::orbit_story_obsessioner(float *packet)
 {
         spawn_owned_object_via_manager(
             UdongeStoryObjectObsessioner,
-            static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0]) * 100.0 * static_cast<signed char>(facing) + position_x),
-            static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0]) * 100.0 + position_y + 85.0),
+            static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) * 100.0 * static_cast<signed char>(facing) + position_x),
+            static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) * 100.0 + position_y + 85.0),
             facing,
             1,
-            p,
+            packet,
             3);
     }
 
-__forceinline void Udonge::orbit_mind_starmine(float *p)
+__forceinline void Udonge::orbit_mind_starmine(float *packet)
 {
         spawn_owned_object_via_manager(
             UdongeObjectMindStarmine,
-            static_cast<float>(lookup_orientation_cosine_quantized_abs(-p[0]) * 100.0 * static_cast<signed char>(facing) + position_x),
-            static_cast<float>(lookup_orientation_sine_quantized_abs(-p[0]) * 100.0 + (position_y + 130.0)),
+            static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) * 100.0 * static_cast<signed char>(facing) + position_x),
+            static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) * 100.0 + (position_y + 130.0)),
             facing,
             1,
-            p,
+            packet,
             4);
     }
 
@@ -270,20 +270,20 @@ void Udonge::update_action() {
     }
     if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !work_flag_1) {
         work_flag_1 = 1;
-        float p[3];
-        p[0] = 0.0f;
-        p[2] = 0.0f;
+        float packet[3];
+        packet[0] = 0.0f;
+        packet[2] = 0.0f;
         if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst) {
-            p[1] = 0.0f; spawn_offset(FighterObjectGuardBarrier, 20, 130.0, p, 3);
-            p[1] = 1.0f; spawn_offset(FighterObjectGuardBarrier, 60, 130.0, p, 3);
+            packet[1] = 0.0f; spawn_offset(FighterObjectGuardBarrier, 20, 130.0, packet, 3);
+            packet[1] = 1.0f; spawn_offset(FighterObjectGuardBarrier, 60, 130.0, packet, 3);
         }
         if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard) {
-            p[1] = 0.0f; spawn_offset(FighterObjectGuardBarrier, 30, 80.0, p, 3);
-            p[1] = 1.0f; spawn_offset(FighterObjectGuardBarrier, 70, 80.0, p, 3);
+            packet[1] = 0.0f; spawn_offset(FighterObjectGuardBarrier, 30, 80.0, packet, 3);
+            packet[1] = 1.0f; spawn_offset(FighterObjectGuardBarrier, 70, 80.0, packet, 3);
         }
         if (current_action == FighterAirGuard) {
-            p[1] = 0.0f; spawn_offset(FighterObjectGuardBarrier, 30, 150.0, p, 3);
-            p[1] = 1.0f; spawn_offset(FighterObjectGuardBarrier, 70, 150.0, p, 3);
+            packet[1] = 0.0f; spawn_offset(FighterObjectGuardBarrier, 30, 150.0, packet, 3);
+            packet[1] = 1.0f; spawn_offset(FighterObjectGuardBarrier, 70, 150.0, packet, 3);
         }
     }
     if (self_buff_level != 0.0f) {
@@ -295,22 +295,22 @@ void Udonge::update_action() {
             (static_cast<double>(0.975f) - self_buff_level * static_cast<double>(0.025f)) *
             damage_taken_multiplier);
         if (self_buff_ticks % 30 == 0) {
-            float p[3] = {0.0f, 0.0f, 4.0f};
-            spawn_offset(UdongeObjectKokushiMusouPill, 0, 100.0, p, 3);
+            float packet[3] = {0.0f, 0.0f, 4.0f};
+            spawn_offset(UdongeObjectKokushiMusouPill, 0, 100.0, packet, 3);
         }
         if (self_buff_level > 1.0f && self_buff_ticks % 45 == 0) {
-            float p[3] = {0.0f, 0.0f, 5.0f};
+            float packet[3] = {0.0f, 0.0f, 5.0f};
             spawn_owned_object_via_manager(UdongeObjectKokushiMusouPill,
                   static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) + position_x - 100.0),
                   static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(100))) + position_y - 50.0),
-                  facing, 1, p, 3);
+                  facing, 1, packet, 3);
         }
         if (self_buff_level > 2.0f && self_buff_ticks % 40 == 0) {
-            float p[3] = {0.0f, 0.0f, 5.0f};
+            float packet[3] = {0.0f, 0.0f, 5.0f};
             spawn_owned_object_via_manager(UdongeObjectKokushiMusouPill,
                   static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(200))) + position_x - 100.0),
                   static_cast<float>(static_cast<float>(static_cast<unsigned>(selector_random_roll(100))) + position_y - 50.0),
-                  facing, 1, p, 3);
+                  facing, 1, packet, 3);
         }
         ++self_buff_ticks;
     } else {
@@ -857,7 +857,7 @@ void Udonge::update_action() {
             }
         }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
-        if (!frame_timer && frame_index == 4) { float p[3] = {0.0f, 0.0f, 1.0f}; spawn_offset(UdongeObjectMeleeB, 0, 0.0, p, 3); }
+        if (!frame_timer && frame_index == 4) { float packet[3] = {0.0f, 0.0f, 1.0f}; spawn_offset(UdongeObjectMeleeB, 0, 0.0, packet, 3); }
         if (!frame_timer && frame_index == 5) dispatch_character_wave_handle(0);
         if (!frame_timer && frame_index == 4) { velocity_x = 7.5f; carry_dash_momentum = 0; }
         return;
@@ -881,8 +881,8 @@ void Udonge::update_action() {
                 return;
             }
             dispatch_indexed_event_member(SystemSoundSwingHeavy);
-            float p[3] = {0.0f, 0.0f, 4.0f};
-            spawn_offset(UdongeObjectMeleeA, 0, 0.0, p, 3);
+            float packet[3] = {0.0f, 0.0f, 4.0f};
+            spawn_offset(UdongeObjectMeleeA, 0, 0.0, packet, 3);
             opacity = 0;
             color_alpha = 0;
             velocity_x = -250.0f;
@@ -944,7 +944,7 @@ void Udonge::update_action() {
         }
         if (sequence_index == 1 && sequence_time > 16) {
             if (!work_flag_0) { next_sequence_block(); return; }
-            float p[3] = {0.0f, velocity_x, 10.0f}; spawn_offset(UdongeObjectMeleeA, 0, 0.0, p, 3);
+            float packet[3] = {0.0f, velocity_x, 10.0f}; spawn_offset(UdongeObjectMeleeA, 0, 0.0, packet, 3);
             opacity = 0;
             color_alpha = 0;
             attack_state.remaining_hits = 0;
@@ -962,7 +962,7 @@ void Udonge::update_action() {
         resolve_stage_surface_landing_transition(); if (try_directional_high_jump(1)) return;
         if (frame_index > 5) { velocity_x = static_cast<float>(velocity_x - 0.5); if (velocity_x < 0.0f) velocity_x = 0.0f; }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
-        if (!frame_timer && frame_index == 3) { float p[3] = {0.0f, 0.0f, 5.0f}; spawn_offset(UdongeObjectMeleeB, 0, 0.0, p, 3); }
+        if (!frame_timer && frame_index == 3) { float packet[3] = {0.0f, 0.0f, 5.0f}; spawn_offset(UdongeObjectMeleeB, 0, 0.0, packet, 3); }
         if (!frame_timer && frame_index == 5) dispatch_character_wave_handle(1);
         return;
     case FighterAirAttackA:
@@ -988,7 +988,7 @@ void Udonge::update_action() {
         if (advance_frame_and_dispatch()) set_action(FighterFall);
         if (entry(1)) set_action(FighterFall);
         if (!sequence_index && !frame_timer) {
-            if (frame_index == 5) { float p[3] = {0.0f, 0.0f, 3.0f}; spawn_offset(UdongeObjectMeleeB, 0, 0.0, p, 3); }
+            if (frame_index == 5) { float packet[3] = {0.0f, 0.0f, 3.0f}; spawn_offset(UdongeObjectMeleeB, 0, 0.0, packet, 3); }
             if (!frame_timer && frame_index == 6) {
                 dispatch_character_wave_handle(1);
                 velocity_x = -7.0f;
@@ -1032,7 +1032,7 @@ void Udonge::update_action() {
         if (entry(2)) velocity_y = static_cast<float>(velocity_y * 0.25);
         if (!sequence_index && !frame_timer && frame_index == 5) {
             dispatch_character_wave_handle(1); velocity_x = 4.0f; velocity_y = 15.0f; acceleration_y = 0.5f;
-            float p[3] = {0.0f, 0.0f, 7.0f}; spawn_offset(UdongeObjectMeleeB, 0, 0.0, p, 3);
+            float packet[3] = {0.0f, 0.0f, 7.0f}; spawn_offset(UdongeObjectMeleeB, 0, 0.0, packet, 3);
         }
         return;
     case FighterAirDiveAttack:
@@ -1091,7 +1091,7 @@ void Udonge::update_action() {
         }
         if (frame_index > 4) { velocity_x = static_cast<float>(velocity_x - 0.75); if (velocity_x < 0.0f) velocity_x = 0.0f; }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
-        if (!frame_timer && frame_index == 3) { float p[3] = {0.0f, 0.0f, 1.0f}; spawn_offset(UdongeObjectMeleeB, 0, 0.0, p, 3); }
+        if (!frame_timer && frame_index == 3) { float packet[3] = {0.0f, 0.0f, 1.0f}; spawn_offset(UdongeObjectMeleeB, 0, 0.0, packet, 3); }
         if (!frame_timer && frame_index == 4) { dispatch_character_wave_handle(0); velocity_x = 10.0f; carry_dash_momentum = 0; }
         if (!frame_timer && frame_index == 6) velocity_x = 0.0f;
         return;
@@ -1107,8 +1107,8 @@ void Udonge::update_action() {
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!frame_timer && frame_index == 3) {
             velocity_x = 15.0f;
-            float p[3] = {0.0f, 0.0f, 5.0f};
-            spawn_offset(UdongeObjectMeleeB, 0, 0.0, p, 3);
+            float packet[3] = {0.0f, 0.0f, 5.0f};
+            spawn_offset(UdongeObjectMeleeB, 0, 0.0, packet, 3);
         }
         if (!frame_timer && frame_index == 5) { dispatch_character_wave_handle(1); velocity_x = 5.0f; carry_dash_momentum = 0; }
         return;
@@ -1309,8 +1309,8 @@ void Udonge::update_action() {
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 1) {
             velocity_x = 12.0f;
-            float p[3] = {0.0f, 0.0f, 3.0f};
-            spawn_offset(UdongeObjectMeleeA, 0, 0.0, p, 3);
+            float packet[3] = {0.0f, 0.0f, 3.0f};
+            spawn_offset(UdongeObjectMeleeA, 0, 0.0, packet, 3);
             color_alpha = 0;
             opacity = 0;
         }
@@ -1519,8 +1519,8 @@ void Udonge::update_action() {
                     velocity_x = 12.0f;
                     velocity_y = 6.0f;
                     acceleration_y = 0.35f;
-                    float p[3] = {0.0f, velocity_x, 9.0f};
-                    spawn_offset(UdongeObjectMeleeA, 0, 0.0, p, 3);
+                    float packet[3] = {0.0f, velocity_x, 9.0f};
+                    spawn_offset(UdongeObjectMeleeA, 0, 0.0, packet, 3);
                 }
                 if (!frame_timer && frame_index == 8) dispatch_indexed_event_member(SystemSoundSwingHeavy);
             }
@@ -1540,8 +1540,8 @@ void Udonge::update_action() {
                 aim_2 = -10.0f;
             if (aim_2 > 10.0f)
                 aim_2 = 10.0f;
-            float p[3] = {aim_2, 1.0f, 0.0f}; spawn_offset(UdongeObjectMindExplosion, 72, 95.0, p, 3);
-            p[2] = 5.0f; spawn_offset(UdongeObjectMindExplosion, 72, 95.0, p, 3);
+            float packet[3] = {aim_2, 1.0f, 0.0f}; spawn_offset(UdongeObjectMindExplosion, 72, 95.0, packet, 3);
+            packet[2] = 5.0f; spawn_offset(UdongeObjectMindExplosion, 72, 95.0, packet, 3);
             dispatch_character_wave_handle(5);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
@@ -1561,8 +1561,8 @@ void Udonge::update_action() {
                 aim_2 = -50.0f;
             if (aim_2 > -30.0)
                 aim_2 = -30.0f;
-            float p[3] = {aim_2, 1.0f, 0.0f}; spawn_offset(UdongeObjectMindExplosion, 68, 127.0, p, 3);
-            p[2] = 5.0f; spawn_offset(UdongeObjectMindExplosion, 68, 127.0, p, 3);
+            float packet[3] = {aim_2, 1.0f, 0.0f}; spawn_offset(UdongeObjectMindExplosion, 68, 127.0, packet, 3);
+            packet[2] = 5.0f; spawn_offset(UdongeObjectMindExplosion, 68, 127.0, packet, 3);
             dispatch_character_wave_handle(5);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
@@ -1582,8 +1582,8 @@ void Udonge::update_action() {
                 aim_2 = -10.0f;
             if (aim_2 > 10.0f)
                 aim_2 = 10.0f;
-            float p[3] = {aim_2, 20.0f, 0.0f}; spawn_offset(UdongeObjectMindBending, 72, 95.0, p, 3);
-            p[2] = 4.0f; spawn_offset(UdongeObjectMindBending, 72, 95.0, p, 3);
+            float packet[3] = {aim_2, 20.0f, 0.0f}; spawn_offset(UdongeObjectMindBending, 72, 95.0, packet, 3);
+            packet[2] = 4.0f; spawn_offset(UdongeObjectMindBending, 72, 95.0, packet, 3);
             dispatch_character_wave_handle(15);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
@@ -1603,8 +1603,8 @@ void Udonge::update_action() {
                 aim_2 = -50.0f;
             if (aim_2 > -30.0)
                 aim_2 = -30.0f;
-            float p[3] = {aim_2, 20.0f, 0.0f}; spawn_offset(UdongeObjectMindBending, 68, 127.0, p, 3);
-            p[2] = 4.0f;
+            float packet[3] = {aim_2, 20.0f, 0.0f}; spawn_offset(UdongeObjectMindBending, 68, 127.0, packet, 3);
+            packet[2] = 4.0f;
             dispatch_character_wave_handle(15);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
@@ -1617,8 +1617,8 @@ void Udonge::update_action() {
         if (advance_frame_and_dispatch()) set_action(FighterStand); if (entry(1)) set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4) {
             attack_state.collision_result = th105::CollisionHitConfirm; consume_spirit(200, 120); charge_card_gauge(50);
-            float p[3] = {-40.0f, 30.0f, 0.0f}; spawn_offset(UdongeObjectMindDropping, 68, 127.0, p, 3);
-            p[2] = 5.0f; spawn_offset(UdongeObjectMindDropping, 68, 127.0, p, 3);
+            float packet[3] = {-40.0f, 30.0f, 0.0f}; spawn_offset(UdongeObjectMindDropping, 68, 127.0, packet, 3);
+            packet[2] = 5.0f; spawn_offset(UdongeObjectMindDropping, 68, 127.0, packet, 3);
             dispatch_character_wave_handle(5);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
@@ -1631,8 +1631,8 @@ void Udonge::update_action() {
         if (advance_frame_and_dispatch()) set_action(FighterStand); if (entry(1)) set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4) {
             attack_state.collision_result = th105::CollisionHitConfirm; consume_spirit(200, 120); charge_card_gauge(50);
-            float p[3] = {-30.0f, 50.0f, 0.0f}; spawn_offset(UdongeObjectMindDropping, 68, 127.0, p, 3);
-            p[2] = 5.0f; spawn_offset(UdongeObjectMindDropping, 68, 127.0, p, 3);
+            float packet[3] = {-30.0f, 50.0f, 0.0f}; spawn_offset(UdongeObjectMindDropping, 68, 127.0, packet, 3);
+            packet[2] = 5.0f; spawn_offset(UdongeObjectMindDropping, 68, 127.0, packet, 3);
             dispatch_character_wave_handle(5);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
@@ -1653,8 +1653,8 @@ void Udonge::update_action() {
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float p[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(UdongeObjectIllusionaryBlast, 60, 108.0, p, 3);
+            float packet[3] = {0.0f, 0.0f, 0.0f};
+            spawn_offset(UdongeObjectIllusionaryBlast, 60, 108.0, packet, 3);
         }
         if (sequence_index == 2 && sequence_time >= 20) next_sequence_block();
         if (sequence_index == 4 && !frame_timer && frame_index == 6) {
@@ -1676,8 +1676,8 @@ void Udonge::update_action() {
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float p[3] = {-25.0f, -0.5f, 0.0f};
-            spawn_offset(UdongeObjectIllusionaryBlast, 20, 145.0, p, 3);
+            float packet[3] = {-25.0f, -0.5f, 0.0f};
+            spawn_offset(UdongeObjectIllusionaryBlast, 20, 145.0, packet, 3);
         }
         if (sequence_index == 2 && sequence_time >= 30) next_sequence_block();
         if (entry(5)) { dispatch_character_wave_handle(7); attack_state.collision_result = th105::CollisionHitConfirm; }
@@ -1687,30 +1687,30 @@ void Udonge::update_action() {
         resolve_stage_surface_landing_transition(); if (!input_b) work_flag_0 = 0; expand_cone();
         if (sequence_index == 1) {
             if (sequence_time % 30 == 0) {
-                float p[3] = {0.0f, 1.0f, 4.0f};
-                spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, p, 3);
-                p[1] = -1.0f;
-                p[2] = 4.0f;
-                spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, p, 3);
+                float packet[3] = {0.0f, 1.0f, 4.0f};
+                spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, packet, 3);
+                packet[1] = -1.0f;
+                packet[2] = 4.0f;
+                spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, packet, 3);
             }
             if (!work_flag_0 || sequence_time >= 180) { next_sequence_block(); flag_0 = 0; return; }
         }
         if (flag_0 == 1) { if (count_1 % 60 == 0) dispatch_character_wave_handle(13); ++count_1; }
         if (entry(2)) {
-            float p[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
+            float packet[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
                           0.0f, 3.0f};
-            spawn_at_peer(UdongeObjectEyesightCleaning, p);
+            spawn_at_peer(UdongeObjectEyesightCleaning, packet);
             dispatch_character_wave_handle(14);
-            if (peer_in_cone()) { p[2] = 1.0f; spawn_at_peer(UdongeObjectEyesightCleaning, p); }
+            if (peer_in_cone()) { packet[2] = 1.0f; spawn_at_peer(UdongeObjectEyesightCleaning, packet); }
         }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8) {
             flag_0 = 1; consume_spirit(200, 120); charge_card_gauge(50); attack_state.collision_result = th105::CollisionHitConfirm;
-            float p[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, p, 3);
-            p[1] = 1.0f;
-            p[2] = 0.0f;
-            spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, p, 3);
+            float packet[3] = {0.0f, 0.0f, 0.0f};
+            spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, packet, 3);
+            packet[1] = 1.0f;
+            packet[2] = 0.0f;
+            spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, packet, 3);
             cone_half_angle = 0.0f; growth_0 = 1.2f;
         }
         return;
@@ -1718,30 +1718,30 @@ void Udonge::update_action() {
         resolve_stage_surface_landing_transition(); if (!input_c) work_flag_0 = 0; expand_cone();
         if (sequence_index == 1) {
             if (sequence_time % 30 == 0) {
-                float p[3] = {0.0f, 1.0f, 4.0f};
-                spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, p, 3);
-                p[1] = -1.0f;
-                p[2] = 4.0f;
-                spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, p, 3);
+                float packet[3] = {0.0f, 1.0f, 4.0f};
+                spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, packet, 3);
+                packet[1] = -1.0f;
+                packet[2] = 4.0f;
+                spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, packet, 3);
             }
             if (!work_flag_0 || sequence_time >= 180) { next_sequence_block(); flag_0 = 0; return; }
         }
         if (flag_0 == 1) { if (count_1 % 60 == 0) dispatch_character_wave_handle(13); ++count_1; }
         if (entry(2)) {
-            float p[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
+            float packet[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
                           0.0f, 3.0f};
-            spawn_at_peer(UdongeObjectEyesightCleaning, p);
+            spawn_at_peer(UdongeObjectEyesightCleaning, packet);
             dispatch_character_wave_handle(14);
-            if (peer_in_cone()) { p[2] = 1.0f; spawn_at_peer(UdongeObjectEyesightCleaning, p); }
+            if (peer_in_cone()) { packet[2] = 1.0f; spawn_at_peer(UdongeObjectEyesightCleaning, packet); }
         }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8) {
             flag_0 = 1; consume_spirit(200, 120); charge_card_gauge(50); attack_state.collision_result = th105::CollisionHitConfirm;
-            float p[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, p, 3);
-            p[1] = 1.0f;
-            p[2] = 0.0f;
-            spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, p, 3);
+            float packet[3] = {0.0f, 0.0f, 0.0f};
+            spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, packet, 3);
+            packet[1] = 1.0f;
+            packet[2] = 0.0f;
+            spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, packet, 3);
             cone_half_angle = 0.0f; growth_0 = 1.2f;
         }
         return;
@@ -1756,31 +1756,31 @@ void Udonge::update_action() {
         }
         if (sequence_index == 1) {
             if (sequence_time % 30 == 0) {
-                float p[3] = {0.0f, 1.0f, 4.0f};
-                spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, p, 3);
-                p[1] = -1.0f;
-                p[2] = 4.0f;
-                spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, p, 3);
+                float packet[3] = {0.0f, 1.0f, 4.0f};
+                spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, packet, 3);
+                packet[1] = -1.0f;
+                packet[2] = 4.0f;
+                spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, packet, 3);
             }
             if (!work_flag_0 || sequence_time >= 180) { next_sequence_block(); flag_0 = 0; return; }
         }
         if (flag_0 == 1) { if (count_1 % 60 == 0) dispatch_character_wave_handle(13); ++count_1; }
         if (entry(2)) {
-            float p[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
+            float packet[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
                           0.0f, 3.0f};
-            spawn_at_peer(UdongeObjectEyesightCleaning, p);
+            spawn_at_peer(UdongeObjectEyesightCleaning, packet);
             dispatch_character_wave_handle(14);
-            if (peer_in_cone()) { p[2] = 1.0f; spawn_at_peer(UdongeObjectEyesightCleaning, p); }
+            if (peer_in_cone()) { packet[2] = 1.0f; spawn_at_peer(UdongeObjectEyesightCleaning, packet); }
         }
         if (advance_frame_and_dispatch()) set_action(FighterFall);
         if (entry(3)) acceleration_y = 0.5f;
         if (!sequence_index && !frame_timer && frame_index == 6) {
             flag_0 = 1; consume_spirit(200, 120); charge_card_gauge(50); attack_state.collision_result = th105::CollisionHitConfirm;
-            float p[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, p, 3);
-            p[1] = 1.0f;
-            p[2] = 0.0f;
-            spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, p, 3);
+            float packet[3] = {0.0f, 0.0f, 0.0f};
+            spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, packet, 3);
+            packet[1] = 1.0f;
+            packet[2] = 0.0f;
+            spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, packet, 3);
             cone_half_angle = 0.0f; growth_0 = 1.2f;
         }
         return;
@@ -1795,31 +1795,31 @@ void Udonge::update_action() {
         }
         if (sequence_index == 1) {
             if (sequence_time % 30 == 0) {
-                float p[3] = {0.0f, 1.0f, 4.0f};
-                spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, p, 3);
-                p[1] = -1.0f;
-                p[2] = 4.0f;
-                spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, p, 3);
+                float packet[3] = {0.0f, 1.0f, 4.0f};
+                spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, packet, 3);
+                packet[1] = -1.0f;
+                packet[2] = 4.0f;
+                spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, packet, 3);
             }
             if (!work_flag_0 || sequence_time >= 180) { next_sequence_block(); flag_0 = 0; return; }
         }
         if (flag_0 == 1) { if (count_1 % 60 == 0) dispatch_character_wave_handle(13); ++count_1; }
         if (entry(2)) {
-            float p[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
+            float packet[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
                           0.0f, 3.0f};
-            spawn_at_peer(UdongeObjectEyesightCleaning, p);
+            spawn_at_peer(UdongeObjectEyesightCleaning, packet);
             dispatch_character_wave_handle(14);
-            if (peer_in_cone()) { p[2] = 1.0f; spawn_at_peer(UdongeObjectEyesightCleaning, p); }
+            if (peer_in_cone()) { packet[2] = 1.0f; spawn_at_peer(UdongeObjectEyesightCleaning, packet); }
         }
         if (advance_frame_and_dispatch()) set_action(FighterFall);
         if (entry(3)) acceleration_y = 0.5f;
         if (!sequence_index && !frame_timer && frame_index == 6) {
             flag_0 = 1; consume_spirit(200, 120); charge_card_gauge(50); attack_state.collision_result = th105::CollisionHitConfirm;
-            float p[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, p, 3);
-            p[1] = 1.0f;
-            p[2] = 0.0f;
-            spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, p, 3);
+            float packet[3] = {0.0f, 0.0f, 0.0f};
+            spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, packet, 3);
+            packet[1] = 1.0f;
+            packet[2] = 0.0f;
+            spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, packet, 3);
             cone_half_angle = 0.0f; growth_0 = 1.2f;
         }
         return;
@@ -1843,8 +1843,8 @@ void Udonge::update_action() {
                             static_cast<float>(position_y + 132.0), facing, 1);
             }
             if (!frame_timer && frame_index == 6) {
-                float p[3] = {0.0f, 10.0f, 0.0f};
-                spawn_offset(UdongeObjectRippleVision, 60, 100.0, p, 3);
+                float packet[3] = {0.0f, 10.0f, 0.0f};
+                spawn_offset(UdongeObjectRippleVision, 60, 100.0, packet, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
@@ -1852,8 +1852,8 @@ void Udonge::update_action() {
             }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) {
-            float p[3] = {0.0f, 10.0f, 1.0f};
-            spawn_offset(UdongeObjectRippleVision, 60, 100.0, p, 3);
+            float packet[3] = {0.0f, 10.0f, 1.0f};
+            spawn_offset(UdongeObjectRippleVision, 60, 100.0, packet, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -1877,8 +1877,8 @@ void Udonge::update_action() {
                             static_cast<float>(position_y + 57.0), facing, 1);
             }
             if (!frame_timer && frame_index == 5) {
-                float p[3] = {-30.0f, 10.0f, 0.0f};
-                spawn_offset(UdongeObjectRippleVision, 25, 145.0, p, 3);
+                float packet[3] = {-30.0f, 10.0f, 0.0f};
+                spawn_offset(UdongeObjectRippleVision, 25, 145.0, packet, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
@@ -1886,8 +1886,8 @@ void Udonge::update_action() {
             }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
-            float p[3] = {-30.0f, 10.0f, 1.0f};
-            spawn_offset(UdongeObjectRippleVision, 25, 145.0, p, 3);
+            float packet[3] = {-30.0f, 10.0f, 1.0f};
+            spawn_offset(UdongeObjectRippleVision, 25, 145.0, packet, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -1907,8 +1907,8 @@ void Udonge::update_action() {
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float p[3] = {2.5f, static_cast<float>(skill_levels[UdongeLevelFieldUltraRed] * 45.0 + 120.0), 0.0f};
-            spawn_offset(UdongeObjectFieldUltraRed, -8, 120.0, p, 3);
+            float packet[3] = {2.5f, static_cast<float>(skill_levels[UdongeLevelFieldUltraRed] * 45.0 + 120.0), 0.0f};
+            spawn_offset(UdongeObjectFieldUltraRed, -8, 120.0, packet, 3);
         }
         if (sequence_index == 2 && sequence_time >= 12) next_sequence_block();
         if (entry(5)) { dispatch_character_wave_handle(8); attack_state.collision_result = th105::CollisionHitConfirm; }
@@ -1927,11 +1927,11 @@ void Udonge::update_action() {
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float p[3] = {1.5f, static_cast<float>(skill_levels[UdongeLevelFieldUltraRed] * 20.0 + 60.0), 0.0f};
+            float packet[3] = {1.5f, static_cast<float>(skill_levels[UdongeLevelFieldUltraRed] * 20.0 + 60.0), 0.0f};
             spawn_owned_object_via_manager(
                 UdongeObjectFieldUltraRed, attack_state.opponent->position_x,
                 static_cast<float>(attack_state.opponent->position_y + 120.0), facing, 1,
-                p, 3);
+                packet, 3);
         }
         if (sequence_index == 2 && sequence_time >= 12) next_sequence_block();
         if (entry(5)) { dispatch_character_wave_handle(8); attack_state.collision_result = th105::CollisionHitConfirm; }
@@ -1950,10 +1950,10 @@ void Udonge::update_action() {
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float p[3] = {static_cast<float>(skill_levels[UdongeLevelFieldUltraViolet] * static_cast<double>(0.3f) +
+            float packet[3] = {static_cast<float>(skill_levels[UdongeLevelFieldUltraViolet] * static_cast<double>(0.3f) +
                                              static_cast<double>(2.2f)),
                           180.0f, 0.0f};
-            spawn_offset(UdongeObjectFieldUltraViolet, -8, 120.0, p, 3);
+            spawn_offset(UdongeObjectFieldUltraViolet, -8, 120.0, packet, 3);
         }
         if (sequence_index == 2 && sequence_time >= 12) next_sequence_block();
         if (entry(5)) { dispatch_character_wave_handle(8); attack_state.collision_result = th105::CollisionHitConfirm; }
@@ -1972,11 +1972,11 @@ void Udonge::update_action() {
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float p[3] = {static_cast<float>(skill_levels[UdongeLevelFieldUltraViolet] * 0.25 + 1.5), 90.0f, 0.0f};
+            float packet[3] = {static_cast<float>(skill_levels[UdongeLevelFieldUltraViolet] * 0.25 + 1.5), 90.0f, 0.0f};
             spawn_owned_object_via_manager(
                 UdongeObjectFieldUltraViolet, attack_state.opponent->position_x,
                 static_cast<float>(attack_state.opponent->position_y + 120.0), facing, 1,
-                p, 3);
+                packet, 3);
         }
         if (sequence_index == 2 && sequence_time >= 12) next_sequence_block();
         if (entry(5)) { dispatch_character_wave_handle(8); attack_state.collision_result = th105::CollisionHitConfirm; }
@@ -1991,8 +1991,8 @@ void Udonge::update_action() {
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float p[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(UdongeObjectUnderSenseBreak, 0, 120.0, p, 3);
+            float packet[3] = {0.0f, 0.0f, 0.0f};
+            spawn_offset(UdongeObjectUnderSenseBreak, 0, 120.0, packet, 3);
         }
         if (sequence_index == 1 && sequence_time >= 25) next_sequence_block();
         return;
@@ -2005,8 +2005,8 @@ void Udonge::update_action() {
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float p[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(UdongeObjectUnderSenseBreak, 0, 120.0, p, 3);
+            float packet[3] = {0.0f, 0.0f, 0.0f};
+            spawn_offset(UdongeObjectUnderSenseBreak, 0, 120.0, packet, 3);
         }
         if (sequence_index == 1 && sequence_time >= 25) next_sequence_block();
         return;
@@ -2030,8 +2030,8 @@ void Udonge::update_action() {
             acceleration_y = 0.45f;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float p[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(UdongeObjectDisbeliefAspect, 0, 0.0, p, 3);
+            float packet[3] = {0.0f, 0.0f, 0.0f};
+            spawn_offset(UdongeObjectDisbeliefAspect, 0, 0.0, packet, 3);
         }
         return;
     case UdongeSkillDisbeliefAspect + SkillStrong:
@@ -2044,8 +2044,8 @@ void Udonge::update_action() {
             color_alpha = 0;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float p[3] = {0.0f, 0.0f, 2.0f};
-            spawn_offset(UdongeObjectDisbeliefAspect, 0, 0.0, p, 3);
+            float packet[3] = {0.0f, 0.0f, 2.0f};
+            spawn_offset(UdongeObjectDisbeliefAspect, 0, 0.0, packet, 3);
         }
         return;
     case UdongeSkillDisorderEye:
@@ -2197,8 +2197,8 @@ void Udonge::update_action() {
         if (!frame_timer) {
             if (frame_index == 3) spell_flash(-45, 143.0, 1);
             if (!frame_timer && frame_index == 6) {
-                float p[3] = {0.0f, 10.0f, 0.0f};
-                spawn_offset(UdongeObjectCorollaVision, 60, 100.0, p, 3);
+                float packet[3] = {0.0f, 10.0f, 0.0f};
+                spawn_offset(UdongeObjectCorollaVision, 60, 100.0, packet, 3);
                 dispatch_character_wave_handle(12);
             }
         }
@@ -2209,37 +2209,37 @@ void Udonge::update_action() {
         if (entry(1)) {
             {
                 float n = 0.0f;
-                float p[4];
+                float packet[4];
                 do {
-                    p[0] = static_cast<float>(n * 60.0);
-                    p[1] = 25.0f;
-                    p[2] = 0.0f;
-                    p[3] = 5.0f;
-                    orbit_mind_starmine(p);
+                    packet[0] = static_cast<float>(n * 60.0);
+                    packet[1] = 25.0f;
+                    packet[2] = 0.0f;
+                    packet[3] = 5.0f;
+                    orbit_mind_starmine(packet);
                     n = static_cast<float>(n + 1.0);
                 } while (n < 6.0f);
             }
             {
                 float n = 0.0f;
-                float p[4];
+                float packet[4];
                 do {
-                    p[0] = static_cast<float>(n * 60.0 + 30.0);
-                    p[1] = 25.0f;
-                    p[2] = 0.0f;
-                    p[3] = 20.0f;
-                    orbit_mind_starmine(p);
+                    packet[0] = static_cast<float>(n * 60.0 + 30.0);
+                    packet[1] = 25.0f;
+                    packet[2] = 0.0f;
+                    packet[3] = 20.0f;
+                    orbit_mind_starmine(packet);
                     n = static_cast<float>(n + 1.0);
                 } while (n < 6.0f);
             }
             {
                 float n = 0.0f;
-                float p[4];
+                float packet[4];
                 do {
-                    p[0] = static_cast<float>(60.0 + n * 60.0);
-                    p[1] = 25.0f;
-                    p[2] = 0.0f;
-                    p[3] = 35.0f;
-                    orbit_mind_starmine(p);
+                    packet[0] = static_cast<float>(60.0 + n * 60.0);
+                    packet[1] = 25.0f;
+                    packet[2] = 0.0f;
+                    packet[3] = 35.0f;
+                    orbit_mind_starmine(packet);
                     n = static_cast<float>(n + 1.0);
                 } while (n < 6.0f);
             }
@@ -2250,8 +2250,8 @@ void Udonge::update_action() {
         resolve_stage_surface_landing_transition(); publish_texture_state(0, 2);
         if (sequence_index == 1) {
             if (sequence_time % 10 == 0 && count_0 < 10) {
-                float p[3] = {0.0f, 25.0f, 0.0f};
-                spawn_offset(UdongeObjectCrownVision, 60, 100.0, p, 3);
+                float packet[3] = {0.0f, 25.0f, 0.0f};
+                spawn_offset(UdongeObjectCrownVision, 60, 100.0, packet, 3);
                 dispatch_character_wave_handle(12);
                 ++count_0;
             }
@@ -2268,9 +2268,9 @@ void Udonge::update_action() {
             if (sequence_time % 5 == 0) {
                 if (!sequence_time) dispatch_character_wave_handle(50);
                 if (count_0 <= 15) {
-                    float p[3] = {0.0f, 0.0f, 0.0f};
-                    if (count_0 == 15) { dispatch_character_wave_handle(51); p[2] = 1.0f; }
-                    spawn_offset(UdongeObjectLunaticRedEyes, 0, 130.0, p, 3); ++count_0;
+                    float packet[3] = {0.0f, 0.0f, 0.0f};
+                    if (count_0 == 15) { dispatch_character_wave_handle(51); packet[2] = 1.0f; }
+                    spawn_offset(UdongeObjectLunaticRedEyes, 0, 130.0, packet, 3); ++count_0;
                 }
             }
         }
@@ -2282,15 +2282,15 @@ void Udonge::update_action() {
         if (!frame_timer) {
             if (frame_index == 3) spell_flash(-45, 143.0, 1);
             if (!frame_timer && frame_index == 5) {
-                float p[3] = {0.0f, 10.0f, 0.0f}; spawn_offset(UdongeObjectDemotivation, 150, 110.0, p, 3);
+                float packet[3] = {0.0f, 10.0f, 0.0f}; spawn_offset(UdongeObjectDemotivation, 150, 110.0, packet, 3);
                 int angle = 0;
                 do {
-                    p[0] = static_cast<float>(
+                    packet[0] = static_cast<float>(
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) +
                         (static_cast<float>(angle) + 30.0));
-                    p[1] = 10.0f; p[2] = 8.0f;
-                    if (p[0] >= 0.0f && p[0] <= 180.0f) spawn_offset(UdongeObjectDemotivation, 150, 0.0, p, 3, 1);
-                    else spawn_offset(UdongeObjectDemotivation, 150, 0.0, p, 3, -1);
+                    packet[1] = 10.0f; packet[2] = 8.0f;
+                    if (packet[0] >= 0.0f && packet[0] <= 180.0f) spawn_offset(UdongeObjectDemotivation, 150, 0.0, packet, 3, 1);
+                    else spawn_offset(UdongeObjectDemotivation, 150, 0.0, packet, 3, -1);
                     angle += 60;
                 } while (angle < 360);
                 dispatch_character_wave_handle(55);
@@ -2302,16 +2302,16 @@ void Udonge::update_action() {
         if (!frame_timer) {
             if (frame_index == 2) spell_flash(-47, 122.0, 3);
             if (!frame_timer && frame_index == 4) {
-                float p[3] = {0.0f, 5.0f, 9.0f}; spawn_offset(UdongeObjectDiscarder, 70, 96.0, p, 3);
-                p[2] = 1.0f; spawn_offset(UdongeObjectDiscarder, 70, 96.0, p, 3);
+                float packet[3] = {0.0f, 5.0f, 9.0f}; spawn_offset(UdongeObjectDiscarder, 70, 96.0, packet, 3);
+                packet[2] = 1.0f; spawn_offset(UdongeObjectDiscarder, 70, 96.0, packet, 3);
                 int angle = 0;
                 do {
-                    p[0] = static_cast<float>(
+                    packet[0] = static_cast<float>(
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) +
                         (static_cast<float>(angle) + 30.0));
-                    p[1] = 10.0f; p[2] = 8.0f;
-                    if (p[0] >= 0.0f && p[0] <= 180.0f) spawn_offset(UdongeObjectDemotivation, 96, 0.0, p, 3, 1);
-                    else spawn_offset(UdongeObjectDemotivation, 96, 0.0, p, 3, -1);
+                    packet[1] = 10.0f; packet[2] = 8.0f;
+                    if (packet[0] >= 0.0f && packet[0] <= 180.0f) spawn_offset(UdongeObjectDemotivation, 96, 0.0, packet, 3, 1);
+                    else spawn_offset(UdongeObjectDemotivation, 96, 0.0, packet, 3, -1);
                     angle += 60;
                 } while (angle < 360);
                 dispatch_character_wave_handle(5);
@@ -2326,8 +2326,8 @@ void Udonge::update_action() {
         if (!frame_timer) {
             if (frame_index == 3) spell_flash(35, 160.0, 2);
             if (!frame_timer && frame_index == 6) {
-                float p[3] = {80.0f, 40.0f, 0.0f};
-                spawn_offset(UdongeObjectGasWeaveBall, 50, 50.0, p, 3);
+                float packet[3] = {80.0f, 40.0f, 0.0f};
+                spawn_offset(UdongeObjectGasWeaveBall, 50, 50.0, packet, 3);
             }
         }
         return;
@@ -2351,8 +2351,8 @@ void Udonge::update_action() {
             if (flag_0 == 1) {
                 self_buff_level = 0.0f;
                 publish_battle_layout_scalar(10.0f);
-                float p[3] = {0.0f, 0.0f, 6.0f};
-                spawn_offset(UdongeObjectKokushiMusouPill, 0, 100.0, p, 3);
+                float packet[3] = {0.0f, 0.0f, 6.0f};
+                spawn_offset(UdongeObjectKokushiMusouPill, 0, 100.0, packet, 3);
                 select_sequence(3);
                 dispatch_character_wave_handle(56);
                 velocity_x = -30.0f;
@@ -2369,8 +2369,8 @@ void Udonge::update_action() {
                 if (self_buff_level <= 2.0f) self_buff_level = static_cast<float>(self_buff_level + 1.0);
                 else flag_0 = 1;
                 dispatch_character_wave_handle(54);
-                float p[3] = {0.0f, 0.0f, 0.0f};
-                spawn_offset(UdongeObjectKokushiMusouPill, 0, 100.0, p, 3);
+                float packet[3] = {0.0f, 0.0f, 0.0f};
+                spawn_offset(UdongeObjectKokushiMusouPill, 0, 100.0, packet, 3);
             }
             if (entry(3)) { set_action(FighterStand); return; }
         }
@@ -2388,8 +2388,8 @@ void Udonge::update_action() {
         if (!sequence_index && !frame_timer) {
             if (frame_index == 4) { spell_flash(-10, 145.0, 1); zero_velocity_acceleration(); }
             if (!frame_timer && frame_index == 6) {
-                float p[3] = {0.0f, 10.0f, 0.0f};
-                spawn_offset(UdongeObjectCorollaVision, 60, 135.0, p, 3);
+                float packet[3] = {0.0f, 10.0f, 0.0f};
+                spawn_offset(UdongeObjectCorollaVision, 60, 135.0, packet, 3);
                 dispatch_character_wave_handle(12);
                 velocity_x = -7.0f;
                 velocity_y = 6.0f;
@@ -2417,37 +2417,37 @@ void Udonge::update_action() {
         if (entry(1)) {
             {
                 float n = 0.0f;
-                float p[4];
+                float packet[4];
                 do {
-                    p[0] = static_cast<float>(n * 60.0);
-                    p[1] = 25.0f;
-                    p[2] = 0.0f;
-                    p[3] = 5.0f;
-                    orbit_mind_starmine(p);
+                    packet[0] = static_cast<float>(n * 60.0);
+                    packet[1] = 25.0f;
+                    packet[2] = 0.0f;
+                    packet[3] = 5.0f;
+                    orbit_mind_starmine(packet);
                     n = static_cast<float>(n + 1.0);
                 } while (n < 6.0f);
             }
             {
                 float n = 0.0f;
-                float p[4];
+                float packet[4];
                 do {
-                    p[0] = static_cast<float>(n * 60.0 + 30.0);
-                    p[1] = 25.0f;
-                    p[2] = 0.0f;
-                    p[3] = 20.0f;
-                    orbit_mind_starmine(p);
+                    packet[0] = static_cast<float>(n * 60.0 + 30.0);
+                    packet[1] = 25.0f;
+                    packet[2] = 0.0f;
+                    packet[3] = 20.0f;
+                    orbit_mind_starmine(packet);
                     n = static_cast<float>(n + 1.0);
                 } while (n < 6.0f);
             }
             {
                 float n = 0.0f;
-                float p[4];
+                float packet[4];
                 do {
-                    p[0] = static_cast<float>(60.0 + n * 60.0);
-                    p[1] = 25.0f;
-                    p[2] = 0.0f;
-                    p[3] = 35.0f;
-                    orbit_mind_starmine(p);
+                    packet[0] = static_cast<float>(60.0 + n * 60.0);
+                    packet[1] = 25.0f;
+                    packet[2] = 0.0f;
+                    packet[3] = 35.0f;
+                    orbit_mind_starmine(packet);
                     n = static_cast<float>(n + 1.0);
                 } while (n < 6.0f);
             }
@@ -2461,9 +2461,9 @@ void Udonge::update_action() {
             if (sequence_time % 5 == 0) {
                 if (!sequence_time) dispatch_character_wave_handle(50);
                 if (count_0 <= 15) {
-                    float p[3] = {0.0f, 0.0f, 0.0f};
-                    if (count_0 == 15) { dispatch_character_wave_handle(51); p[2] = 1.0f; }
-                    spawn_offset(UdongeObjectLunaticRedEyes, 0, 130.0, p, 3); ++count_0;
+                    float packet[3] = {0.0f, 0.0f, 0.0f};
+                    if (count_0 == 15) { dispatch_character_wave_handle(51); packet[2] = 1.0f; }
+                    spawn_offset(UdongeObjectLunaticRedEyes, 0, 130.0, packet, 3); ++count_0;
                 }
             }
         }
@@ -2519,8 +2519,8 @@ void Udonge::update_action() {
         }
         if (sequence_index != 1) return;
         if (sequence_time % 12 == 0 && count_0 > 0) {
-            float p[3] = {spread_0, 20.0f, 0.0f}; orbit_story_obsessioner(p);
-            p[0] = -spread_0; p[1] = 20.0f; p[2] = 0.0f; orbit_story_obsessioner(p);
+            float packet[3] = {spread_0, 20.0f, 0.0f}; orbit_story_obsessioner(packet);
+            packet[0] = -spread_0; packet[1] = 20.0f; packet[2] = 0.0f; orbit_story_obsessioner(packet);
             dispatch_character_wave_handle(5); --count_0; spread_0 = static_cast<float>(spread_0 + 10.0);
         }
         if (!count_0) { ++count_1; if (count_1 >= 90) next_sequence_block(); }
@@ -2529,31 +2529,31 @@ void Udonge::update_action() {
         resolve_stage_surface_landing_transition(); if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index) {
             if (sequence_index != 1) return;
-            dispatch_character_wave_handle(8); float p[3];
+            dispatch_character_wave_handle(8); float packet[3];
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
-                p[0] = 3.0f;
-                p[1] = 360.0f;
-                p[2] = 0.0f;
-                spawn_offset(UdongeStoryObjectBluffBarrageA, -8, 120.0, p, 3);
+                packet[0] = 3.0f;
+                packet[1] = 360.0f;
+                packet[2] = 0.0f;
+                spawn_offset(UdongeStoryObjectBluffBarrageA, -8, 120.0, packet, 3);
                 break;
             case DifficultyHard:
-                p[0] = 2.75f;
-                p[1] = 300.0f;
-                p[2] = 0.0f;
-                spawn_offset(UdongeStoryObjectBluffBarrageA, -8, 120.0, p, 3);
+                packet[0] = 2.75f;
+                packet[1] = 300.0f;
+                packet[2] = 0.0f;
+                spawn_offset(UdongeStoryObjectBluffBarrageA, -8, 120.0, packet, 3);
                 break;
             case DifficultyNormal:
-                p[0] = 2.5f;
-                p[1] = 240.0f;
-                p[2] = 0.0f;
-                spawn_offset(UdongeStoryObjectBluffBarrageA, -8, 120.0, p, 3);
+                packet[0] = 2.5f;
+                packet[1] = 240.0f;
+                packet[2] = 0.0f;
+                spawn_offset(UdongeStoryObjectBluffBarrageA, -8, 120.0, packet, 3);
                 break;
             case DifficultyEasy:
-                p[0] = 2.5f;
-                p[1] = 240.0f;
-                p[2] = 0.0f;
-                spawn_offset(UdongeStoryObjectBluffBarrageA, -8, 120.0, p, 3);
+                packet[0] = 2.5f;
+                packet[1] = 240.0f;
+                packet[2] = 0.0f;
+                spawn_offset(UdongeStoryObjectBluffBarrageA, -8, 120.0, packet, 3);
                 break;
             }
         }
@@ -2563,23 +2563,23 @@ void Udonge::update_action() {
         resolve_stage_surface_landing_transition(); expand_cone();
         if (sequence_index == 1) {
             if (sequence_time % 30 == 0) {
-                float p[3] = {0.0f, 1.0f, 4.0f}; spawn_offset(UdongeStoryObjectBluffBarrageB, 50, 110.0, p, 3);
-                p[1] = -1.0f; p[2] = 4.0f; spawn_offset(UdongeStoryObjectBluffBarrageB, 50, 110.0, p, 3);
+                float packet[3] = {0.0f, 1.0f, 4.0f}; spawn_offset(UdongeStoryObjectBluffBarrageB, 50, 110.0, packet, 3);
+                packet[1] = -1.0f; packet[2] = 4.0f; spawn_offset(UdongeStoryObjectBluffBarrageB, 50, 110.0, packet, 3);
             }
             if (peer_in_cone()) illusion_shot_ticks = 3;
             if (sequence_time >= 180) { next_sequence_block(); flag_0 = 0; return; }
         }
         if (flag_0 == 1) { if (count_1 % 60 == 0) dispatch_character_wave_handle(13); ++count_1; }
         if (entry(2)) {
-            float p[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
+            float packet[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(360))),
                           0.0f, 3.0f};
-            spawn_at_peer(UdongeStoryObjectBluffBarrageB, p);
+            spawn_at_peer(UdongeStoryObjectBluffBarrageB, packet);
             dispatch_character_wave_handle(14);
         }
         if (advance_frame_and_dispatch()) set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8) {
-            flag_0 = 1; float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(UdongeStoryObjectBluffBarrageB, 50, 110.0, p, 3);
-            p[1] = 1.0f; p[2] = 0.0f; spawn_offset(UdongeStoryObjectBluffBarrageB, 50, 110.0, p, 3); cone_half_angle = 0.0f;
+            flag_0 = 1; float packet[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(UdongeStoryObjectBluffBarrageB, 50, 110.0, packet, 3);
+            packet[1] = 1.0f; packet[2] = 0.0f; spawn_offset(UdongeStoryObjectBluffBarrageB, 50, 110.0, packet, 3); cone_half_angle = 0.0f;
             switch (g_battle_difficulty) {
             case DifficultyLunatic: growth_0 = 1.5f; return;
             case DifficultyHard: growth_0 = 1.2f; return;
@@ -2606,19 +2606,19 @@ void Udonge::update_action() {
             }
             if (sequence_time % 15 == 0 && count_0 < limit_3) {
                 dispatch_character_wave_handle(19);
-                float p[4]; p[0] = static_cast<float>(-45.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
-                p[1] = static_cast<float>(
+                float packet[4]; packet[0] = static_cast<float>(-45.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
+                packet[1] = static_cast<float>(
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(5))) + 20.0);
-                p[2] = 1.0f;
-                p[3] = 0.0f;
-                if (random_1 == count_0) p[3] = 1.0f;
+                packet[2] = 1.0f;
+                packet[3] = 0.0f;
+                if (random_1 == count_0) packet[3] = 1.0f;
                 if (count_0 % 2 == 0)
                     spawn_owned_object_via_manager(UdongeStoryObjectParallelCross, position_x, position_y, facing, 1,
-                                                   p, 4);
+                                                   packet, 4);
                 else
                     spawn_owned_object_via_manager(UdongeStoryObjectParallelCross, position_x, position_y,
                                                    static_cast<unsigned char>(-facing), 1,
-                                                   p, 4);
+                                                   packet, 4);
                 ++count_0;
             }
         }

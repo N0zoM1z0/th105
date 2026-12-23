@@ -48,15 +48,15 @@ public:
     __forceinline void ground_face();
     __forceinline void ground_fan_tick(int xoff,double height);
     __forceinline void idle_motion();
-    __forceinline void orbit_autumn_edge(float *p);
-    __forceinline void orbit_elemental_harvester(float *p,double radius);
-    __forceinline void orbit_story_akiba_summer(float *p,float &angle);
+    __forceinline void orbit_autumn_edge(float *packet);
+    __forceinline void orbit_elemental_harvester(float *packet,double radius);
+    __forceinline void orbit_story_akiba_summer(float *packet,float &angle);
     __forceinline void pair_shot_c_emit(int bound,double center,int xoff,double height);
     __forceinline void pair_shot_c_tick(int xoff,double height);
     __forceinline void release_flight(int sequence);
-    __forceinline void ring_spring_wind_ground(float *p,int xoff);
-    __forceinline void ring_spring_wind_surface(float *p);
-    __forceinline void spawn_offset(int object,int xoff,double yoff,float *p,int count);
+    __forceinline void ring_spring_wind_ground(float *packet,int xoff);
+    __forceinline void ring_spring_wind_surface(float *packet);
+    __forceinline void spawn_offset(int object,int xoff,double yoff,float *packet,int count);
     __forceinline void spell_flash(int xoff,double height,int outcome);
 };
 

@@ -24,7 +24,7 @@ public:
     int self_buff_ticks;
     __forceinline void aim_short(short lo, short hi);
     __forceinline void aim_to_peer();
-    __forceinline void beam_pair_disorder_eye(float *p);
+    __forceinline void beam_pair_disorder_eye(float *packet);
     __forceinline void begin_beams_disorder_eye(bool diagonal);
     __forceinline void dash_dust(bool reverse);
     __forceinline void dash_effects(bool reverse, double height, bool ahead);
@@ -34,11 +34,11 @@ public:
     __forceinline void fan_shot_b(int xoff, double height, bool aimed);
     __forceinline void fan_shot_c(int xoff, double height, bool charged, bool air = false);
     __forceinline void idle_motion();
-    __forceinline void orbit_mind_starmine(float *p);
-    __forceinline void orbit_story_obsessioner(float *p);
+    __forceinline void orbit_mind_starmine(float *packet);
+    __forceinline void orbit_story_obsessioner(float *packet);
     __forceinline bool peer_in_cone();
-    __forceinline void spawn_at_peer(int object, float *p);
-    __forceinline void spawn_offset(int object, int xoff, double height, float *p, int count, int layer = 1);
+    __forceinline void spawn_at_peer(int object, float *packet);
+    __forceinline void spawn_offset(int object, int xoff, double height, float *packet, int count, int layer = 1);
     __forceinline void spell_flash(int xoff, double height, int window);
     int reset_action_visual_state();
 };

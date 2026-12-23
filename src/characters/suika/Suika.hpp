@@ -31,8 +31,8 @@ public:
     __forceinline void ending_fragments_jirei_mitsu();
     __forceinline void ending_smoke_story_carrier();
     __forceinline bool entry(short seq);
-    __forceinline void giant_ring_story_missing_purple_power_a(float *p, float count, double spacing, float speed, int xoff);
-    __forceinline void giant_ring_story_missing_purple_power_b(int object, float *p, float count, double spacing, float speed, int xoff);
+    __forceinline void giant_ring_story_missing_purple_power_a(float *packet, float count, double spacing, float speed, int xoff);
+    __forceinline void giant_ring_story_missing_purple_power_b(int object, float *packet, float count, double spacing, float speed, int xoff);
     __forceinline void grab_impact_effect(int object, int xoff);
     __forceinline void ground_face();
     __forceinline void idle_motion();
@@ -45,7 +45,7 @@ public:
     __forceinline void release_fragments_jirei_mitsu();
     __forceinline void suiki_a_burst(bool air, bool phase);
     __forceinline void shot_particle_story_mou_mou_mei_mu();
-    __forceinline void spawn_offset(int object, int xoff, double height, float *p, int count, int layer = 1);
+    __forceinline void spawn_offset(int object, int xoff, double height, float *packet, int count, int layer = 1);
     __forceinline void spell_flash(int xoff, double height, int window);
     __forceinline void steer_cloud(double rate);
     __forceinline void sync_grab_peer();

@@ -17,11 +17,11 @@ namespace th105 {
 #define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed])
 #define STEP() do {position_x+=facing*velocity_x;position_y+=velocity_y;} while(0)
 #define SCALE(v) scale_y=scale_x=static_cast<float>(v)
-#define ENTRY(p) (sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==p)
+#define ENTRY(packet) (sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==packet)
 #define SPAWN(a, l, p)                                                                             \
     spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
                                     l, p, 3)
-#define PACKET(p,a,b,c) do {p[0]=a;p[1]=b;p[2]=c;} while(0)
+#define PACKET(packet,a,b,c) do {packet[0]=a;packet[1]=b;packet[2]=c;} while(0)
 #define FADE(t,d) do {if(color_alpha>=t)color_alpha-=d;else{retire();return;}} while(0)
 #define FADEGT(t,d) do {if(color_alpha>t)color_alpha-=d;else{retire();return;}} while(0)
 #define COLORFADE(d) do {if(color_alpha>=d){color_red-=d;color_green-=d;color_alpha-=d;}else{retire();return;}} while(0)

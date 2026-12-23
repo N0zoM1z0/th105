@@ -26,7 +26,7 @@ namespace th105 {
 #define FADEGT(t, d) do { if (color_alpha > (t)) color_alpha -= (d); else { retire(); return; } } while (0)
 #define ENTRY(n) (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == (n))
 #define OUTSIDE(xh, xl, yh, yl) (position_x > (xh) || position_x < (xl) || position_y > (yh) || position_y < (yl))
-#define PACKET(p, a, b, c) do { (p)[0] = (a); (p)[1] = (b); (p)[2] = (c); } while (0)
+#define PACKET(packet, a, b, c) do { (packet)[0] = (a); (packet)[1] = (b); (packet)[2] = (c); } while (0)
 #define SPAWN(a, l, p)                                                       \
     spawn_unparented_related_object((a), position_x, position_y,             \
                                     static_cast<unsigned char>(facing), (l), \
@@ -228,8 +228,8 @@ void TenshiObject::update_action()
                     for (float n = 0; n < 10.0f; n += 1.0) {
                         shot_c_params_2[3] = n*36.0+18.0;
                         shot_c_params_2[0] = lookup_orientation_sine_quantized_abs(shot_c_params_2[3])*10.0;
-                        double c = lookup_orientation_cosine_quantized_abs(shot_c_params_2[3]);
-                        shot_c_params_2[1] = c+c+20.0;
+                        double cosine = lookup_orientation_cosine_quantized_abs(shot_c_params_2[3]);
+                        shot_c_params_2[1] = cosine+cosine+20.0;
                         shot_c_params_2[2] = 0;
                         if (!(shot_c_params_2[3] <= 90.0f) && !(shot_c_params_2[3] >= 270.0f)) {
                             spawn_unparented_related_object(
@@ -923,7 +923,7 @@ void TenshiObject::update_action()
                 else color_alpha = 255;
                 if (owner_character->sequence_index <= 1) {
                     position_x = owner_character->position_x;
-                    { double t = height_0; height_0 = static_cast<float>(t + spin_1); }
+                    { double previous_height = height_0; height_0 = static_cast<float>(previous_height + spin_1); }
                     spin_1 *= AS_DOUBLE(0.85f);
                     if (spin_1 < 2.0f) spin_1 = 2;
                     position_y = (height_0+100.0)*spawn_params[SpawnParamSpeed]+(owner_character->position_y+100.0);

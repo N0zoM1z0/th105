@@ -13,37 +13,37 @@ namespace th105 {
 extern int g_battle_difficulty;
 
 #define RANDOM_FLOAT(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
-#define JITTER_ANGLE(p, opposite)                                                               \
+#define JITTER_ANGLE(packet, opposite)                                                               \
     do {                                                                                        \
         if (opposite)                                                                           \
-            (p)[0] = static_cast<float>(RANDOM_FLOAT(40) * static_cast<double>(0.1f) +                 \
+            (packet)[0] = static_cast<float>(RANDOM_FLOAT(40) * static_cast<double>(0.1f) +                 \
                                         (counter_1 + 180.0) - 2.0);                             \
         else                                                                                    \
-            (p)[0] =                                                                            \
+            (packet)[0] =                                                                            \
                 static_cast<float>(RANDOM_FLOAT(40) * static_cast<double>(0.1f) + counter_1 - 2.0);    \
     } while (0)
-#define WIDE_ANGLE(p, opposite)                                                     \
+#define WIDE_ANGLE(packet, opposite)                                                     \
     do {                                                                            \
         if (opposite)                                                               \
-            (p)[0] = static_cast<float>(RANDOM_FLOAT(30) + (counter_1 + 180.0) - 15.0);    \
+            (packet)[0] = static_cast<float>(RANDOM_FLOAT(30) + (counter_1 + 180.0) - 15.0);    \
         else                                                                        \
-            (p)[0] = static_cast<float>(RANDOM_FLOAT(30) + counter_1 - 15.0);              \
+            (packet)[0] = static_cast<float>(RANDOM_FLOAT(30) + counter_1 - 15.0);              \
     } while (0)
-#define ORBIT_SPAWN(p, radius, range, offset)                                             \
+#define ORBIT_SPAWN(packet, radius, range, offset)                                             \
     do {                                                                                  \
         spawn_owned_object_via_manager(                                                   \
             903,                                                                          \
             static_cast<float>((RANDOM_FLOAT(range) + (lookup_orientation_cosine_quantized_abs(  \
-                                                    static_cast<float>(180.0 - (p)[0])) * \
+                                                    static_cast<float>(180.0 - (packet)[0])) * \
                                                     (radius) * facing +                   \
                                                 position_x)) -                            \
                                (offset)),                                                 \
             static_cast<float>((RANDOM_FLOAT(range) + (lookup_orientation_sine_quantized_abs(    \
-                                                    static_cast<float>(180.0 - (p)[0])) * \
+                                                    static_cast<float>(180.0 - (packet)[0])) * \
                                                     (radius) +                            \
                                                 (position_y + 100.0))) -                  \
                                (offset)),                                                 \
-            facing, 1, p, 3);                         \
+            facing, 1, packet, 3);                         \
     } while (0)
 #define ENTRY(n) (sequence_time==0&&frame_timer==0&&frame_index==0&&sequence_index==(n))
 #define FRAME(n,f) (sequence_index==(n)&&frame_timer==0&&frame_index==(f))

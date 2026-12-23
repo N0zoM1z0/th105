@@ -15,7 +15,7 @@ public:
     short placed_doll_slot;
     unsigned char update_from_owner_and_target(short expected_state);
     unsigned char update_owner_tracking_and_proximity();
-    __forceinline bool emit_or_retire(int mode, int c1, int c2);
+    __forceinline bool emit_or_retire(int mode, int big_orb_count, int small_orb_count);
     __forceinline bool is_oob() const;
     __forceinline bool is_vx_over5() const;
     __forceinline bool retire_on_collision5();

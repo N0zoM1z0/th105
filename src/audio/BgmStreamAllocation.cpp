@@ -5,7 +5,7 @@
 namespace th105 {
 
 struct BgmAllocationLock {
-    explicit BgmAllocationLock(CCriticalSection *p) : lock(p)
+    explicit BgmAllocationLock(CCriticalSection *section) : lock(section)
     {
         EnterCriticalSection(&lock->native);
     }

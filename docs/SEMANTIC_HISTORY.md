@@ -8596,7 +8596,12 @@ Checked against TH08's closures and the
   Where a durable name's class prefix differs from the symbol's class, the
   receiver is a template instance or a derived class.
 - **Weak names, overlays, raw layouts:** every `report-semantic-debt.py`
-  category is zero apart from its listed justifications.
+  category is zero apart from its listed justifications. A separate census of
+  identifiers, macro bodies, literal call arguments and short locals led to the
+  spawn-parameter names, the macro slot aliases, the remaining effect ids, and
+  names for single-letter spawn packets, distances and parameters. The short
+  names left are geometry terms (`a`-`f`, `q0`-`q3`), comparator operands, SDK
+  interface arguments and the generic script command members.
 - **Native build:** the game links, and five recorded battles played silently
   in the original and the rebuilt EXE differ on no captured frame. This covers
   those replays only; the limits under "Boundaries to retain" in the

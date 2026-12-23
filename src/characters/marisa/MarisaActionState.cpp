@@ -63,7 +63,7 @@ __forceinline void Marisa::decelerate(double step,bool clear)
             }
         }
 
-__forceinline void Marisa::spawn_offset(int object,int xoff,double height,float *p,int count)
+__forceinline void Marisa::spawn_offset(int object,int xoff,double height,float *packet,int count)
 {
     spawn_owned_object_via_manager(
         object,
@@ -73,21 +73,21 @@ __forceinline void Marisa::spawn_offset(int object,int xoff,double height,float 
         height == 0.0  ? position_y
         : height < 0.0 ? static_cast<float>(position_y - (-height))
                        : static_cast<float>(position_y + height),
-        facing, 1, p, count);
+        facing, 1, packet, count);
         }
 
 __forceinline void Marisa::aimed_story_polaris_unique(int xoff,double height)
 {
             face_opponent_and_flip_horizontal_velocity();
             float dx=static_cast<float>((peer()->position_x-position_x)*signed_facing());
-            float p[3];
+            float packet[3];
             angle_2=-atan2_degrees(peer()->position_y-position_y,dx);
-            p[0]=angle_2;
-            p[1]=15.0f;
-            p[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
-            spawn_offset(MarisaStoryObjectPolarisUnique,xoff,height,p,3);
-            p[2]=4.0f;
-            spawn_offset(MarisaStoryObjectPolarisUnique,xoff,height,p,3);
+            packet[0]=angle_2;
+            packet[1]=15.0f;
+            packet[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
+            spawn_offset(MarisaStoryObjectPolarisUnique,xoff,height,packet,3);
+            packet[2]=4.0f;
+            spawn_offset(MarisaStoryObjectPolarisUnique,xoff,height,packet,3);
             dispatch_character_wave_handle(0);
         }
 
@@ -116,19 +116,19 @@ __forceinline void Marisa::meteonic_debris_burst(bool air,bool phase)
                     if(!air)emit_effect(CommonEffectSmokeD,position_x,position_y,static_cast<unsigned char>(facing),-1);
                     if(air?flag_4==1:work_flag_0==1){
                         double base=tilt_2+30.0;
-                        float p[3];
-                        p[0]=static_cast<float>(base-static_cast<float>(mt19937_next_u32()%60u));
-                        p[1]=15.0f;
-                        p[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
-                        spawn_offset(MarisaObjectMeteonicDebris,44,85.0,p,3);
+                        float packet[3];
+                        packet[0]=static_cast<float>(base-static_cast<float>(mt19937_next_u32()%60u));
+                        packet[1]=15.0f;
+                        packet[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
+                        spawn_offset(MarisaObjectMeteonicDebris,44,85.0,packet,3);
                     }
                     else{
                         double base=tilt_2+30.0;
-                        float p[3];
-                        p[0]=static_cast<float>(base-static_cast<float>(mt19937_next_u32()%60u));
-                        p[1]=15.0f;
-                        p[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
-                        spawn_offset(MarisaObjectMeteonicDebris,44,85.0,p,3);
+                        float packet[3];
+                        packet[0]=static_cast<float>(base-static_cast<float>(mt19937_next_u32()%60u));
+                        packet[1]=15.0f;
+                        packet[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
+                        spawn_offset(MarisaObjectMeteonicDebris,44,85.0,packet,3);
                     }
                 }
                 ++count_0;
@@ -137,15 +137,15 @@ __forceinline void Marisa::meteonic_debris_burst(bool air,bool phase)
 
 __forceinline void Marisa::rising_trail()
 {
-            float p[3];
-            p[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%60u)+95.0-30.0);
+            float packet[3];
+            packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%60u)+95.0-30.0);
             float speed =
                 static_cast<float>(static_cast<double>(static_cast<float>(
                                        static_cast<unsigned>(selector_random_roll(100)))) *
                                    static_cast<double>(0.1f));
-            p[1]=static_cast<float>(speed+10.0);
-            p[2]=static_cast<float>(mt19937_next_u32()&3u);
-            spawn_offset(MarisaObjectWitchLeyLineA,40,51.0,p,3);
+            packet[1]=static_cast<float>(speed+10.0);
+            packet[2]=static_cast<float>(mt19937_next_u32()&3u);
+            spawn_offset(MarisaObjectWitchLeyLineA,40,51.0,packet,3);
         }
 
 __forceinline void Marisa::aim_short(short low,short high)
@@ -164,10 +164,10 @@ __forceinline void Marisa::shot_b_fan(int xoff,double height,int angle_step)
                     if(count_0%3==1 && count_1<3){
                         attack_state.collision_result=th105::CollisionHitConfirm;
                         charge_card_gauge(10);
-                        float p[3]={
+                        float packet[3]={
                             static_cast<float>(tilt_2+angle_step*count_1),2.0f,0.0f
                         };
-                        spawn_offset(MarisaObjectShotB,xoff,height,p,3);
+                        spawn_offset(MarisaObjectShotB,xoff,height,packet,3);
                         dispatch_character_wave_handle(0);
                         ++count_1;
                     }
@@ -176,10 +176,10 @@ __forceinline void Marisa::shot_b_fan(int xoff,double height,int angle_step)
                     if(count_0%3==1 && count_1<5){
                         attack_state.collision_result=th105::CollisionHitConfirm;
                         charge_card_gauge(10);
-                        float p[3]={
+                        float packet[3]={
                             static_cast<float>(tilt_2+angle_step*count_1),2.0f,0.0f
                         };
-                        spawn_offset(MarisaObjectShotB,xoff,height,p,3);
+                        spawn_offset(MarisaObjectShotB,xoff,height,packet,3);
                         dispatch_character_wave_handle(0);
                         ++count_1;
                     }
@@ -1162,10 +1162,10 @@ namespace th105 {
                     velocity_x=-8.0f;
                     velocity_y=7.0f;
                     acceleration_y=0.5f;
-                    float p[3]={
+                    float packet[3]={
                         0.0f,0.0f,1.0f
                     };
-                    spawn_offset(MarisaObjectMeleeB,67,110.0,p,3);
+                    spawn_offset(MarisaObjectMeleeB,67,110.0,packet,3);
                 }
             }
             if(sequence_index==1){
@@ -1188,10 +1188,10 @@ namespace th105 {
                     velocity_y=7.0f;
                     acceleration_y=0.5f;
                     // The target writes only slots 0/1 while passing count 3.
-                    float p[3];
-                    p[0]=0.0f;
-                    p[1]=20.0f;
-                    spawn_offset(MarisaObjectMeleeA,67,110.0,p,3);
+                    float packet[3];
+                    packet[0]=0.0f;
+                    packet[1]=20.0f;
+                    spawn_offset(MarisaObjectMeleeA,67,110.0,packet,3);
                 }
             }
             return;
@@ -1219,10 +1219,10 @@ namespace th105 {
                     velocity_x=-4.0f;
                     velocity_y=8.0f;
                     acceleration_y=0.5f;
-                    float p[3]={
+                    float packet[3]={
                         60.0f,1.0f,1.0f
                     };
-                    spawn_offset(MarisaObjectMeleeB,30,30.0,p,3);
+                    spawn_offset(MarisaObjectMeleeB,30,30.0,packet,3);
                 }
             }
             if(sequence_index==1){
@@ -1245,10 +1245,10 @@ namespace th105 {
                     velocity_y=8.0f;
                     acceleration_y=0.5f;
                     // The target writes only slots 0/1 while passing count 3.
-                    float p[3];
-                    p[0]=60.0f;
-                    p[1]=20.0f;
-                    spawn_offset(MarisaObjectMeleeA,30,30.0,p,3);
+                    float packet[3];
+                    packet[0]=60.0f;
+                    packet[1]=20.0f;
+                    spawn_offset(MarisaObjectMeleeA,30,30.0,packet,3);
                 }
             }
             return;
@@ -1325,12 +1325,12 @@ namespace th105 {
             if(!frame_timer){
                 if(frame_index==4){
                     velocity_x=15.0f;
-                    float p[3]={
+                    float packet[3]={
                         0.0f,0.0f,0.0f
                     };
                     spawn_owned_object_via_manager(MarisaObjectMeleeB, position_x, position_y,
                                                    static_cast<unsigned char>(facing), 1,
-                                                   p, 3);
+                                                   packet, 3);
                 }
                 if(!frame_timer && frame_index==5){
                     dispatch_indexed_event_member(SystemSoundSwingHeavy);
@@ -1389,11 +1389,11 @@ namespace th105 {
                     attack_state.collision_result=th105::CollisionHitConfirm;
                     dispatch_character_wave_handle(0);
                     charge_card_gauge(5);
-                    float p[3];
-                    p[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%30u)-15.0);
-                    p[1]=static_cast<float>(15+2*count_1);
-                    p[2]=static_cast<float>(static_cast<float>(mt19937_next_u32()&3u)+2.0);
-                    spawn_offset(MarisaObjectShotB,87,67.0,p,3);
+                    float packet[3];
+                    packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%30u)-15.0);
+                    packet[1]=static_cast<float>(15+2*count_1);
+                    packet[2]=static_cast<float>(static_cast<float>(mt19937_next_u32()&3u)+2.0);
+                    spawn_offset(MarisaObjectShotB,87,67.0,packet,3);
                     count_0=4;
                     ++count_1;
                 }
@@ -1483,10 +1483,10 @@ namespace th105 {
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(!sequence_index && !frame_timer && frame_index==6){
                 dispatch_character_wave_handle(1);
-                float p[3]={
+                float packet[3]={
                     0.0f,2.0f,1.0f
                 };
-                spawn_offset(MarisaObjectMeleeB,106,103.0,p,3);
+                spawn_offset(MarisaObjectMeleeB,106,103.0,packet,3);
             }
             return;
         case FighterAirShot4B:
@@ -1509,16 +1509,16 @@ namespace th105 {
                 attack_state.collision_result=th105::CollisionHitConfirm;
                 charge_card_gauge(50);
                 if(flag_4){
-                    float p[3]={
+                    float packet[3]={
                         static_cast<float>(tilt_2),5.0f,1.0f
                     };
-                    spawn_offset(MarisaObjectShotC,44,85.0,p,3);
+                    spawn_offset(MarisaObjectShotC,44,85.0,packet,3);
                 }
                 else{
-                    float p[3]={
+                    float packet[3]={
                         static_cast<float>(tilt_2),5.0f,0.0f
                     };
-                    spawn_offset(MarisaObjectShotC,44,85.0,p,3);
+                    spawn_offset(MarisaObjectShotC,44,85.0,packet,3);
                 }
             }
             if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -1561,14 +1561,14 @@ namespace th105 {
             if(sequence_index<2 && !input_c)flag_4=1;
             if(sequence_index==2 && frame_index==1 && !frame_timer){
                 dispatch_character_wave_handle(7);
-                float p[3]={
+                float packet[3]={
                     0.0f,0.0f,0.0f
                 };
                 attack_state.collision_result=th105::CollisionHitConfirm;
                 consume_spirit(200,60);
                 charge_card_gauge(50);
-                if(flag_4==1)spawn_offset(MarisaObjectShot2C,70,162.0,p,3);
-                else spawn_offset(MarisaObjectShot2C,70,162.0,p,3);
+                if(flag_4==1)spawn_offset(MarisaObjectShot2C,70,162.0,packet,3);
+                else spawn_offset(MarisaObjectShot2C,70,162.0,packet,3);
             }
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(sequence_index==1 && sequence_time>4)next_sequence_block();
@@ -1591,16 +1591,16 @@ namespace th105 {
                 aim_short(-40,40);
                 dispatch_character_wave_handle(2);
                 if(flag_4){
-                    float p[3]={
+                    float packet[3]={
                         static_cast<float>(tilt_2),0.0f,1.0f
                     };
-                    spawn_offset(MarisaObjectShotC,48,104.0,p,3);
+                    spawn_offset(MarisaObjectShotC,48,104.0,packet,3);
                 }
                 else{
-                    float p[3]={
+                    float packet[3]={
                         static_cast<float>(tilt_2),0.0f,0.0f
                     };
-                    spawn_offset(MarisaObjectShotC,48,104.0,p,3);
+                    spawn_offset(MarisaObjectShotC,48,104.0,packet,3);
                 }
             }
             if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -1647,16 +1647,16 @@ namespace th105 {
                 consume_spirit(200,60);
                 charge_card_gauge(50);
                 if(flag_4==1){
-                    float p[3]={
+                    float packet[3]={
                         static_cast<float>(tilt_2),2.0f,0.0f
                     };
-                    spawn_offset(MarisaObjectShot6C,48,104.0,p,3);
+                    spawn_offset(MarisaObjectShot6C,48,104.0,packet,3);
                 }
                 else{
-                    float p[3]={
+                    float packet[3]={
                         static_cast<float>(tilt_2),2.0f,0.0f
                     };
-                    spawn_offset(MarisaObjectShot6C,48,104.0,p,3);
+                    spawn_offset(MarisaObjectShot6C,48,104.0,packet,3);
                 }
             }
             if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -1691,13 +1691,13 @@ namespace th105 {
                 velocity_x=-4.0f;
                 velocity_y=8.0f;
                 acceleration_y=0.5f;
-                float p[3]={
+                float packet[3]={
                     60.0f,0.0f,0.0f
                 };
                 attack_state.collision_result=th105::CollisionHitConfirm;
                 consume_spirit(200,60);
                 charge_card_gauge(50);
-                spawn_offset(MarisaObjectShotC,30,30.0,p,3);
+                spawn_offset(MarisaObjectShotC,30,30.0,packet,3);
             }
             return;
         case FighterDashShotC:
@@ -1706,10 +1706,10 @@ namespace th105 {
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(!frame_timer){
                 if(frame_index==4){
-                    float p[3]={
+                    float packet[3]={
                         0.0f,0.0f,0.0f
                     };
-                    spawn_offset(MarisaObjectMeleeB,0,0.0,p,3);
+                    spawn_offset(MarisaObjectMeleeB,0,0.0,packet,3);
                 }
                 if(!frame_timer && frame_index==5){
                     dispatch_indexed_event_member(SystemSoundSwingHeavy);
@@ -1839,11 +1839,11 @@ namespace th105 {
                     return;
                 }
                 if(sequence_time%3==0){
-                    float p[3];
-                    p[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%60u)+180.0-30.0);
-                    p[1]=15.0f;
-                    p[2]=static_cast<float>(mt19937_next_u32()&3u);
-                    spawn_offset(MarisaObjectWitchLeyLineA,-95,100.0,p,3);
+                    float packet[3];
+                    packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%60u)+180.0-30.0);
+                    packet[1]=15.0f;
+                    packet[2]=static_cast<float>(mt19937_next_u32()&3u);
+                    spawn_offset(MarisaObjectWitchLeyLineA,-95,100.0,packet,3);
                 }
                 if (attack_state.collision_result != 0 &&
                     attack_state.collision_result != th105::CollisionHitConfirm &&
@@ -1867,10 +1867,10 @@ namespace th105 {
             }
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(entry(1)){
-                float p[3]={
+                float packet[3]={
                     0.0f,0.0f,0.0f
                 };
-                spawn_offset(MarisaObjectWitchLeyLineB,109,84.0,p,3);
+                spawn_offset(MarisaObjectWitchLeyLineB,109,84.0,packet,3);
                 double y=position_y;
                 if (stage_surface_height_at_x(this) == y)
                     emit_effect(
@@ -1911,10 +1911,10 @@ namespace th105 {
             if(entry(1)){
                 charge_card_gauge(50);
                 // Four native stores at 4AA153/169/175/17C, while the request count is three.
-                float p[4]={
+                float packet[4]={
                     0.0f,27.5f,0.0f,0.0f
                 };
-                spawn_offset(MarisaObjectRadialStrike,109,84.0,p,3);
+                spawn_offset(MarisaObjectRadialStrike,109,84.0,packet,3);
                 emit_effect(
                     CommonEffectSmokeB,
                     static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
@@ -1940,10 +1940,10 @@ namespace th105 {
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(entry(1)){
                 charge_card_gauge(50);
-                float p[4]={
+                float packet[4]={
                     -30.0f,27.5f,0.0f,0.0f
                 };
-                spawn_offset(MarisaObjectRadialStrike,109,84.0,p,3);
+                spawn_offset(MarisaObjectRadialStrike,109,84.0,packet,3);
                 emit_effect(
                     CommonEffectSmokeB,
                     static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
@@ -1985,12 +1985,12 @@ namespace th105 {
             }
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(entry(1)){
-                float p[3]={
+                float packet[3]={
                     0.0f,0.0f,0.0f
                 };
-                spawn_offset(MarisaObjectUpSweep,50,50.0,p,3);
-                p[2]=1.0f;
-                spawn_offset(MarisaObjectUpSweep,50,50.0,p,3);
+                spawn_offset(MarisaObjectUpSweep,50,50.0,packet,3);
+                packet[2]=1.0f;
+                spawn_offset(MarisaObjectUpSweep,50,50.0,packet,3);
                 velocity_x=17.5f;
                 velocity_y=12.5f;
                 acceleration_y=0.45f;
@@ -2019,10 +2019,10 @@ namespace th105 {
             }
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(entry(1)){
-                float p[3]={
+                float packet[3]={
                     -85.0f,0.0f,1.0f
                 };
-                spawn_offset(MarisaObjectWitchLeyLineB,61,232.0,p,3);
+                spawn_offset(MarisaObjectWitchLeyLineB,61,232.0,packet,3);
                 emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
                 dispatch_character_wave_handle(5);
                 consume_spirit(200,120);
@@ -2050,10 +2050,10 @@ namespace th105 {
             }
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(entry(1)){
-                float p[3]={
+                float packet[3]={
                     -85.0f,0.0f,1.0f
                 };
-                spawn_offset(MarisaObjectWitchLeyLineB,61,232.0,p,3);
+                spawn_offset(MarisaObjectWitchLeyLineB,61,232.0,packet,3);
                 emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
                 dispatch_character_wave_handle(5);
                 consume_spirit(200,120);
@@ -2084,13 +2084,13 @@ namespace th105 {
             }
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(entry(1)){
-                float p[3];
-                p[0]=-85.0f;
-                p[1]=0.0f;
-                if(skill_levels[MarisaLevelBaskySweeper]>=4)p[2]=5.0f;
-                if(skill_levels[MarisaLevelBaskySweeper]<=3)p[2]=4.0f;
-                if(skill_levels[MarisaLevelBaskySweeper]<=1)p[2]=3.0f;
-                spawn_offset(MarisaObjectWitchLeyLineB,61,232.0,p,3);
+                float packet[3];
+                packet[0]=-85.0f;
+                packet[1]=0.0f;
+                if(skill_levels[MarisaLevelBaskySweeper]>=4)packet[2]=5.0f;
+                if(skill_levels[MarisaLevelBaskySweeper]<=3)packet[2]=4.0f;
+                if(skill_levels[MarisaLevelBaskySweeper]<=1)packet[2]=3.0f;
+                spawn_offset(MarisaObjectWitchLeyLineB,61,232.0,packet,3);
                 emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
                 dispatch_character_wave_handle(28);
                 consume_spirit(200,120);
@@ -2120,10 +2120,10 @@ namespace th105 {
             }
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(entry(1)){
-                float p[3]={
+                float packet[3]={
                     -85.0f,0.0f,3.0f
                 };
-                spawn_offset(MarisaObjectWitchLeyLineB,61,232.0,p,3);
+                spawn_offset(MarisaObjectWitchLeyLineB,61,232.0,packet,3);
                 emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
                 dispatch_character_wave_handle(28);
                 consume_spirit(200,120);
@@ -2140,10 +2140,10 @@ namespace th105 {
             attack_state.skill_index=9;
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(!sequence_index && !frame_timer && frame_index==5){
-                float p[3]={
+                float packet[3]={
                     -70.0f,30.0f,0.0f
                 };
-                spawn_offset(MarisaObjectStellarMissile,18,164.0,p,3);
+                spawn_offset(MarisaObjectStellarMissile,18,164.0,packet,3);
                 emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
                 dispatch_character_wave_handle(30);
                 consume_spirit(200,120);
@@ -2156,10 +2156,10 @@ namespace th105 {
             attack_state.skill_index=9;
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(!sequence_index && !frame_timer && frame_index==5){
-                float p[3]={
+                float packet[3]={
                     -70.0f,50.0f,0.0f
                 };
-                spawn_offset(MarisaObjectStellarMissile,18,164.0,p,3);
+                spawn_offset(MarisaObjectStellarMissile,18,164.0,packet,3);
                 emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
                 dispatch_character_wave_handle(30);
                 consume_spirit(200,120);
@@ -2180,10 +2180,10 @@ namespace th105 {
                 charge_card_gauge(50);
                 consume_spirit(200,120);
                 attack_state.collision_result=th105::CollisionHitConfirm;
-                float p[3]={
+                float packet[3]={
                     4.0f,0.0f,0.0f
                 };
-                spawn_offset(MarisaObjectGroundStardust,70,165.0,p,3);
+                spawn_offset(MarisaObjectGroundStardust,70,165.0,packet,3);
                 dispatch_character_wave_handle(7);
             }
             if(sequence_index==1 && !frame_index && !work_flag_0){
@@ -2204,10 +2204,10 @@ namespace th105 {
                 charge_card_gauge(50);
                 consume_spirit(200,120);
                 attack_state.collision_result=th105::CollisionHitConfirm;
-                float p[3]={
+                float packet[3]={
                     10.0f,0.0f,0.0f
                 };
-                spawn_offset(MarisaObjectGroundStardust,70,165.0,p,3);
+                spawn_offset(MarisaObjectGroundStardust,70,165.0,packet,3);
                 dispatch_character_wave_handle(7);
             }
             if(sequence_index==1 && !frame_index && !work_flag_0){
@@ -2239,10 +2239,10 @@ namespace th105 {
                 velocity_y=8.0f;
                 acceleration_y=0.5f;
                 attack_state.collision_result=th105::CollisionHitConfirm;
-                float p[3]={
+                float packet[3]={
                     0.0f,0.0f,1.0f
                 };
-                spawn_offset(MarisaObjectGroundStardust,30,62.0,p,3);
+                spawn_offset(MarisaObjectGroundStardust,30,62.0,packet,3);
                 consume_spirit(200,120);
                 charge_card_gauge(50);
             }
@@ -2260,8 +2260,8 @@ namespace th105 {
                 charge_card_gauge(50);
                 consume_spirit(200,120);
                 attack_state.collision_result=th105::CollisionHitConfirm;
-                float p=0.0f;
-                spawn_offset(MarisaObjectDevildomTorchB,70,165.0,&p,1);
+                float packet=0.0f;
+                spawn_offset(MarisaObjectDevildomTorchB,70,165.0,&packet,1);
                 dispatch_character_wave_handle(7);
             }
             if(sequence_index==1 && !frame_index && !work_flag_0){
@@ -2309,11 +2309,11 @@ namespace th105 {
             attack_state.skill_index=10;
             if(advance_frame_and_dispatch())set_action(FighterFall);
             if(!frame_timer && frame_index==5){
-                float p[3];
-                p[0]=-90.0f;
-                p[1]=20.0f;
-                p[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(6)));
-                spawn_offset(MarisaObjectUnlistedSkillSlot3,53,124.0,p,3);
+                float packet[3];
+                packet[0]=-90.0f;
+                packet[1]=20.0f;
+                packet[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(6)));
+                spawn_offset(MarisaObjectUnlistedSkillSlot3,53,124.0,packet,3);
             }
             return;
         case FighterSkillSlot3First + 11:
@@ -2321,11 +2321,11 @@ namespace th105 {
             attack_state.skill_index=10;
             if(advance_frame_and_dispatch())set_action(FighterFall);
             if(!frame_timer && frame_index==5){
-                float p[3];
-                p[0]=180.0f;
-                p[1]=20.0f;
-                p[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(6)));
-                spawn_offset(MarisaObjectUnlistedSkillSlot3,53,124.0,p,3);
+                float packet[3];
+                packet[0]=180.0f;
+                packet[1]=20.0f;
+                packet[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(6)));
+                spawn_offset(MarisaObjectUnlistedSkillSlot3,53,124.0,packet,3);
             }
             return;
         case MarisaSkillMeteonicDebris:
@@ -2354,10 +2354,10 @@ namespace th105 {
                     }
                 }
                 if(entry(1)){
-                    float p[3]={
+                    float packet[3]={
                         0.0f,0.0f,4.0f
                     };
-                    spawn_offset(MarisaObjectMeteonicDebris,-24,95.0,p,3);
+                    spawn_offset(MarisaObjectMeteonicDebris,-24,95.0,packet,3);
                 }
                 if(sequence_index==2 && frame_index==2 && !frame_timer){
                     flag_0=1;
@@ -2396,10 +2396,10 @@ namespace th105 {
                     }
                 }
                 if(entry(1)){
-                    float p[3]={
+                    float packet[3]={
                         0.0f,0.0f,4.0f
                     };
-                    spawn_offset(MarisaObjectMeteonicDebris,-24,95.0,p,3);
+                    spawn_offset(MarisaObjectMeteonicDebris,-24,95.0,packet,3);
                 }
                 if(sequence_index==2 && frame_index==2 && !frame_timer){
                     flag_0=1;
@@ -2451,10 +2451,10 @@ namespace th105 {
                     }
                 }
                 if(entry(1)){
-                    float p[3]={
+                    float packet[3]={
                         0.0f,0.0f,4.0f
                     };
-                    spawn_offset(MarisaObjectMeteonicDebris,-23,107.0,p,3);
+                    spawn_offset(MarisaObjectMeteonicDebris,-23,107.0,packet,3);
                 }
                 if(sequence_index==2 && frame_index==2 && !frame_timer){
                     flag_0=1;
@@ -2506,10 +2506,10 @@ namespace th105 {
                     }
                 }
                 if(entry(1)){
-                    float p[3]={
+                    float packet[3]={
                         0.0f,0.0f,4.0f
                     };
-                    spawn_offset(MarisaObjectMeteonicDebris,-23,107.0,p,3);
+                    spawn_offset(MarisaObjectMeteonicDebris,-23,107.0,packet,3);
                 }
                 if(sequence_index==2 && frame_index==2 && !frame_timer){
                     flag_0=1;
@@ -2535,11 +2535,11 @@ namespace th105 {
                     aim_short(-10,10);
                     dispatch_character_wave_handle(4);
                     consume_spirit(200,60);
-                    float p[3];
-                    p[0]=0.0f;
-                    p[1]=0.0f;
-                    if(skill_levels[MarisaLevelNarrowSpark]<=3)p[2]=0.0f;
-                    else p[2]=6.0f;
+                    float packet[3];
+                    packet[0]=0.0f;
+                    packet[1]=0.0f;
+                    if(skill_levels[MarisaLevelNarrowSpark]<=3)packet[2]=0.0f;
+                    else packet[2]=6.0f;
                     // Native 4AD134..4AD1D7 captures direction/Y before either request.
                     int direction=static_cast<unsigned char>(facing);
                     double y=position_y+(85.0);
@@ -2548,20 +2548,20 @@ namespace th105 {
                             MarisaObjectNarrowSpark,
                             static_cast<float>((44) * static_cast<signed char>(direction) +
                                                position_x),
-                            y, direction, 1, p, 3);
+                            y, direction, 1, packet, 3);
                     else
                         spawn_owned_object_via_manager(
                             MarisaObjectNarrowSpark,
                             static_cast<float>((44) * static_cast<signed char>(direction) +
                                                position_x),
-                            y, direction, 1, p, 3);
+                            y, direction, 1, packet, 3);
                 }
                 if(advance_frame_and_dispatch())set_action(FighterStand);
                 if(entry(1)){
-                    float p[3]={
+                    float packet[3]={
                         0.0f,0.0f,4.0f
                     };
-                    spawn_offset(MarisaObjectNarrowSpark,-24,95.0,p,3);
+                    spawn_offset(MarisaObjectNarrowSpark,-24,95.0,packet,3);
                 }
                 if(sequence_index==1 && sequence_time>10 && (!work_flag_0 || sequence_time>25))next_sequence_block();
                 if(sequence_index==3 && sequence_time>40)next_sequence_block();
@@ -2581,11 +2581,11 @@ namespace th105 {
                     aim_short(-10,10);
                     dispatch_character_wave_handle(4);
                     consume_spirit(200,60);
-                    float p[3];
-                    p[0]=0.0f;
-                    p[1]=0.0f;
-                    if(skill_levels[MarisaLevelNarrowSpark]<=3)p[2]=0.0f;
-                    else p[2]=6.0f;
+                    float packet[3];
+                    packet[0]=0.0f;
+                    packet[1]=0.0f;
+                    if(skill_levels[MarisaLevelNarrowSpark]<=3)packet[2]=0.0f;
+                    else packet[2]=6.0f;
                     // Native 4AD134..4AD1D7 captures direction/Y before either request.
                     int direction=static_cast<unsigned char>(facing);
                     double y=position_y+(85.0);
@@ -2594,20 +2594,20 @@ namespace th105 {
                             MarisaObjectNarrowSpark,
                             static_cast<float>((44) * static_cast<signed char>(direction) +
                                                position_x),
-                            y, direction, 1, p, 3);
+                            y, direction, 1, packet, 3);
                     else
                         spawn_owned_object_via_manager(
                             MarisaObjectNarrowSpark,
                             static_cast<float>((44) * static_cast<signed char>(direction) +
                                                position_x),
-                            y, direction, 1, p, 3);
+                            y, direction, 1, packet, 3);
                 }
                 if(advance_frame_and_dispatch())set_action(FighterStand);
                 if(entry(1)){
-                    float p[3]={
+                    float packet[3]={
                         0.0f,0.0f,4.0f
                     };
-                    spawn_offset(MarisaObjectNarrowSpark,-24,95.0,p,3);
+                    spawn_offset(MarisaObjectNarrowSpark,-24,95.0,packet,3);
                 }
                 if(sequence_index==1 && sequence_time>10 && (!work_flag_0 || sequence_time>25))next_sequence_block();
                 if(sequence_index==3 && sequence_time>40)next_sequence_block();
@@ -2636,11 +2636,11 @@ namespace th105 {
                     }
                     consume_spirit(200,60);
                     charge_card_gauge(50);
-                    float p[3];
-                    p[0]=0.0f;
-                    p[1]=0.0f;
-                    if(skill_levels[MarisaLevelNarrowSpark]<=3)p[2]=0.0f;
-                    else p[2]=6.0f;
+                    float packet[3];
+                    packet[0]=0.0f;
+                    packet[1]=0.0f;
+                    if(skill_levels[MarisaLevelNarrowSpark]<=3)packet[2]=0.0f;
+                    else packet[2]=6.0f;
                     // Native 4AD134..4AD1D7 captures direction/Y before either request.
                     int direction=static_cast<unsigned char>(facing);
                     double y=position_y+(104.0);
@@ -2649,20 +2649,20 @@ namespace th105 {
                             MarisaObjectNarrowSpark,
                             static_cast<float>((48) * static_cast<signed char>(direction) +
                                                position_x),
-                            y, direction, 1, p, 3);
+                            y, direction, 1, packet, 3);
                     else
                         spawn_owned_object_via_manager(
                             MarisaObjectNarrowSpark,
                             static_cast<float>((48) * static_cast<signed char>(direction) +
                                                position_x),
-                            y, direction, 1, p, 3);
+                            y, direction, 1, packet, 3);
                 }
                 if(advance_frame_and_dispatch())set_action(FighterStand);
                 if(entry(1)){
-                    float p[3]={
+                    float packet[3]={
                         0.0f,0.0f,4.0f
                     };
-                    spawn_offset(MarisaObjectNarrowSpark,-48,104.0,p,3);
+                    spawn_offset(MarisaObjectNarrowSpark,-48,104.0,packet,3);
                 }
                 if(entry(5)){
                     set_action(FighterFall);
@@ -2696,11 +2696,11 @@ namespace th105 {
                     }
                     consume_spirit(200,60);
                     charge_card_gauge(50);
-                    float p[3];
-                    p[0]=0.0f;
-                    p[1]=0.0f;
-                    if(skill_levels[MarisaLevelNarrowSpark]<=3)p[2]=0.0f;
-                    else p[2]=6.0f;
+                    float packet[3];
+                    packet[0]=0.0f;
+                    packet[1]=0.0f;
+                    if(skill_levels[MarisaLevelNarrowSpark]<=3)packet[2]=0.0f;
+                    else packet[2]=6.0f;
                     // Native 4AD134..4AD1D7 captures direction/Y before either request.
                     int direction=static_cast<unsigned char>(facing);
                     double y=position_y+(104.0);
@@ -2709,20 +2709,20 @@ namespace th105 {
                             MarisaObjectNarrowSpark,
                             static_cast<float>((48) * static_cast<signed char>(direction) +
                                                position_x),
-                            y, direction, 1, p, 3);
+                            y, direction, 1, packet, 3);
                     else
                         spawn_owned_object_via_manager(
                             MarisaObjectNarrowSpark,
                             static_cast<float>((48) * static_cast<signed char>(direction) +
                                                position_x),
-                            y, direction, 1, p, 3);
+                            y, direction, 1, packet, 3);
                 }
                 if(advance_frame_and_dispatch())set_action(FighterStand);
                 if(entry(1)){
-                    float p[3]={
+                    float packet[3]={
                         0.0f,0.0f,4.0f
                     };
-                    spawn_offset(MarisaObjectNarrowSpark,-48,104.0,p,3);
+                    spawn_offset(MarisaObjectNarrowSpark,-48,104.0,packet,3);
                 }
                 if(entry(5)){
                     set_action(FighterFall);
@@ -2743,18 +2743,18 @@ namespace th105 {
                     attack_state.collision_result=th105::CollisionHitConfirm;
                     dispatch_character_wave_handle(34);
                     consume_spirit(200,60);
-                    float p[3]={
+                    float packet[3]={
                         30.0f,0.0f,4.0f
                     };
                     if(flag_4==1){
-                        spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
+                        spawn_offset(MarisaObjectGreenSpread,44,85.0,packet,3);
                         {
                             float n=0.0f;
                             do{
-                                p[1]=static_cast<float>(n*5.0+10.0);
-                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
-                                else p[2]=6.0f;
-                                spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
+                                packet[1]=static_cast<float>(n*5.0+10.0);
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)packet[2]=0.0f;
+                                else packet[2]=6.0f;
+                                spawn_offset(MarisaObjectGreenSpread,44,85.0,packet,3);
                                 n=static_cast<float>(n+1.0);
                             }
                             while(n<3.0f);
@@ -2762,24 +2762,24 @@ namespace th105 {
                         {
                             float n=0.0f;
                             do{
-                                p[1]=static_cast<float>(-n*5.0-10.0);
-                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
-                                else p[2]=6.0f;
-                                spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
+                                packet[1]=static_cast<float>(-n*5.0-10.0);
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)packet[2]=0.0f;
+                                else packet[2]=6.0f;
+                                spawn_offset(MarisaObjectGreenSpread,44,85.0,packet,3);
                                 n=static_cast<float>(n+1.0);
                             }
                             while(n<3.0f);
                         }
                     }
                     else {
-                        spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
+                        spawn_offset(MarisaObjectGreenSpread,44,85.0,packet,3);
                         {
                             float n=0.0f;
                             do{
-                                p[1]=static_cast<float>(n*5.0+10.0);
-                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
-                                else p[2]=6.0f;
-                                spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
+                                packet[1]=static_cast<float>(n*5.0+10.0);
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)packet[2]=0.0f;
+                                else packet[2]=6.0f;
+                                spawn_offset(MarisaObjectGreenSpread,44,85.0,packet,3);
                                 n=static_cast<float>(n+1.0);
                             }
                             while(n<3.0f);
@@ -2787,10 +2787,10 @@ namespace th105 {
                         {
                             float n=0.0f;
                             do{
-                                p[1]=static_cast<float>(-n*5.0-10.0);
-                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
-                                else p[2]=6.0f;
-                                spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
+                                packet[1]=static_cast<float>(-n*5.0-10.0);
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)packet[2]=0.0f;
+                                else packet[2]=6.0f;
+                                spawn_offset(MarisaObjectGreenSpread,44,85.0,packet,3);
                                 n=static_cast<float>(n+1.0);
                             }
                             while(n<3.0f);
@@ -2812,18 +2812,18 @@ namespace th105 {
                     attack_state.collision_result=th105::CollisionHitConfirm;
                     dispatch_character_wave_handle(34);
                     consume_spirit(200,60);
-                    float p[3]={
+                    float packet[3]={
                         45.0f,0.0f,4.0f
                     };
                     if(flag_4==1){
-                        spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
+                        spawn_offset(MarisaObjectGreenSpread,44,85.0,packet,3);
                         {
                             float n=0.0f;
                             do{
-                                p[1]=static_cast<float>(n*5.0+20.0);
-                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
-                                else p[2]=6.0f;
-                                spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
+                                packet[1]=static_cast<float>(n*5.0+20.0);
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)packet[2]=0.0f;
+                                else packet[2]=6.0f;
+                                spawn_offset(MarisaObjectGreenSpread,44,85.0,packet,3);
                                 n=static_cast<float>(n+1.0);
                             }
                             while(n<3.0f);
@@ -2831,24 +2831,24 @@ namespace th105 {
                         {
                             float n=0.0f;
                             do{
-                                p[1]=static_cast<float>(-n*5.0-20.0);
-                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
-                                else p[2]=6.0f;
-                                spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
+                                packet[1]=static_cast<float>(-n*5.0-20.0);
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)packet[2]=0.0f;
+                                else packet[2]=6.0f;
+                                spawn_offset(MarisaObjectGreenSpread,44,85.0,packet,3);
                                 n=static_cast<float>(n+1.0);
                             }
                             while(n<3.0f);
                         }
                     }
                     else {
-                        spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
+                        spawn_offset(MarisaObjectGreenSpread,44,85.0,packet,3);
                         {
                             float n=0.0f;
                             do{
-                                p[1]=static_cast<float>(n*5.0+20.0);
-                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
-                                else p[2]=6.0f;
-                                spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
+                                packet[1]=static_cast<float>(n*5.0+20.0);
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)packet[2]=0.0f;
+                                else packet[2]=6.0f;
+                                spawn_offset(MarisaObjectGreenSpread,44,85.0,packet,3);
                                 n=static_cast<float>(n+1.0);
                             }
                             while(n<3.0f);
@@ -2856,10 +2856,10 @@ namespace th105 {
                         {
                             float n=0.0f;
                             do{
-                                p[1]=static_cast<float>(-n*5.0-20.0);
-                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
-                                else p[2]=6.0f;
-                                spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
+                                packet[1]=static_cast<float>(-n*5.0-20.0);
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)packet[2]=0.0f;
+                                else packet[2]=6.0f;
+                                spawn_offset(MarisaObjectGreenSpread,44,85.0,packet,3);
                                 n=static_cast<float>(n+1.0);
                             }
                             while(n<3.0f);
@@ -2891,18 +2891,18 @@ namespace th105 {
                     attack_state.collision_result=th105::CollisionHitConfirm;
                     dispatch_character_wave_handle(34);
                     consume_spirit(200,60);
-                    float p[3]={
+                    float packet[3]={
                         30.0f,0.0f,4.0f
                     };
                     if(flag_4==1){
-                        spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
+                        spawn_offset(MarisaObjectGreenSpread,44,85.0,packet,3);
                         {
                             float n=0.0f;
                             do{
-                                p[1]=static_cast<float>(n*5.0+10.0);
-                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
-                                else p[2]=6.0f;
-                                spawn_offset(MarisaObjectGreenSpread,48,104.0,p,3);
+                                packet[1]=static_cast<float>(n*5.0+10.0);
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)packet[2]=0.0f;
+                                else packet[2]=6.0f;
+                                spawn_offset(MarisaObjectGreenSpread,48,104.0,packet,3);
                                 n=static_cast<float>(n+1.0);
                             }
                             while(n<3.0f);
@@ -2910,24 +2910,24 @@ namespace th105 {
                         {
                             float n=0.0f;
                             do{
-                                p[1]=static_cast<float>(-n*5.0-10.0);
-                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
-                                else p[2]=6.0f;
-                                spawn_offset(MarisaObjectGreenSpread,48,104.0,p,3);
+                                packet[1]=static_cast<float>(-n*5.0-10.0);
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)packet[2]=0.0f;
+                                else packet[2]=6.0f;
+                                spawn_offset(MarisaObjectGreenSpread,48,104.0,packet,3);
                                 n=static_cast<float>(n+1.0);
                             }
                             while(n<3.0f);
                         }
                     }
                     else {
-                        spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
+                        spawn_offset(MarisaObjectGreenSpread,44,85.0,packet,3);
                         {
                             float n=0.0f;
                             do{
-                                p[1]=static_cast<float>(n*5.0+10.0);
-                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
-                                else p[2]=6.0f;
-                                spawn_offset(MarisaObjectGreenSpread,48,104.0,p,3);
+                                packet[1]=static_cast<float>(n*5.0+10.0);
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)packet[2]=0.0f;
+                                else packet[2]=6.0f;
+                                spawn_offset(MarisaObjectGreenSpread,48,104.0,packet,3);
                                 n=static_cast<float>(n+1.0);
                             }
                             while(n<3.0f);
@@ -2935,10 +2935,10 @@ namespace th105 {
                         {
                             float n=0.0f;
                             do{
-                                p[1]=static_cast<float>(-n*5.0-10.0);
-                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
-                                else p[2]=6.0f;
-                                spawn_offset(MarisaObjectGreenSpread,48,104.0,p,3);
+                                packet[1]=static_cast<float>(-n*5.0-10.0);
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)packet[2]=0.0f;
+                                else packet[2]=6.0f;
+                                spawn_offset(MarisaObjectGreenSpread,48,104.0,packet,3);
                                 n=static_cast<float>(n+1.0);
                             }
                             while(n<3.0f);
@@ -2975,18 +2975,18 @@ namespace th105 {
                     attack_state.collision_result=th105::CollisionHitConfirm;
                     dispatch_character_wave_handle(34);
                     consume_spirit(200,60);
-                    float p[3]={
+                    float packet[3]={
                         45.0f,0.0f,4.0f
                     };
                     if(flag_4==1){
-                        spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
+                        spawn_offset(MarisaObjectGreenSpread,44,85.0,packet,3);
                         {
                             float n=0.0f;
                             do{
-                                p[1]=static_cast<float>(n*5.0+20.0);
-                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
-                                else p[2]=6.0f;
-                                spawn_offset(MarisaObjectGreenSpread,48,104.0,p,3);
+                                packet[1]=static_cast<float>(n*5.0+20.0);
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)packet[2]=0.0f;
+                                else packet[2]=6.0f;
+                                spawn_offset(MarisaObjectGreenSpread,48,104.0,packet,3);
                                 n=static_cast<float>(n+1.0);
                             }
                             while(n<3.0f);
@@ -2994,24 +2994,24 @@ namespace th105 {
                         {
                             float n=0.0f;
                             do{
-                                p[1]=static_cast<float>(-n*5.0-20.0);
-                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
-                                else p[2]=6.0f;
-                                spawn_offset(MarisaObjectGreenSpread,48,104.0,p,3);
+                                packet[1]=static_cast<float>(-n*5.0-20.0);
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)packet[2]=0.0f;
+                                else packet[2]=6.0f;
+                                spawn_offset(MarisaObjectGreenSpread,48,104.0,packet,3);
                                 n=static_cast<float>(n+1.0);
                             }
                             while(n<3.0f);
                         }
                     }
                     else {
-                        spawn_offset(MarisaObjectGreenSpread,44,85.0,p,3);
+                        spawn_offset(MarisaObjectGreenSpread,44,85.0,packet,3);
                         {
                             float n=0.0f;
                             do{
-                                p[1]=static_cast<float>(n*5.0+20.0);
-                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
-                                else p[2]=6.0f;
-                                spawn_offset(MarisaObjectGreenSpread,48,104.0,p,3);
+                                packet[1]=static_cast<float>(n*5.0+20.0);
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)packet[2]=0.0f;
+                                else packet[2]=6.0f;
+                                spawn_offset(MarisaObjectGreenSpread,48,104.0,packet,3);
                                 n=static_cast<float>(n+1.0);
                             }
                             while(n<3.0f);
@@ -3019,10 +3019,10 @@ namespace th105 {
                         {
                             float n=0.0f;
                             do{
-                                p[1]=static_cast<float>(-n*5.0-20.0);
-                                if(skill_levels[MarisaLevelGreenSpread]<=3)p[2]=0.0f;
-                                else p[2]=6.0f;
-                                spawn_offset(MarisaObjectGreenSpread,48,104.0,p,3);
+                                packet[1]=static_cast<float>(-n*5.0-20.0);
+                                if(skill_levels[MarisaLevelGreenSpread]<=3)packet[2]=0.0f;
+                                else packet[2]=6.0f;
+                                spawn_offset(MarisaObjectGreenSpread,48,104.0,packet,3);
                                 n=static_cast<float>(n+1.0);
                             }
                             while(n<3.0f);
@@ -3042,25 +3042,25 @@ namespace th105 {
         case FighterSkillActionLast:
             if(count_0>0 && frame_index<7 && count_0<12){
                 random_2=static_cast<short>(mt19937_next_u32()%35u);
-                float p[3];
-                p[0]=static_cast<float>(-20-random_2);
-                p[1]=static_cast<float>(static_cast<short>(static_cast<short>(mt19937_next_u32()%5u)+10));
-                p[2]=0.0f;
+                float packet[3];
+                packet[0]=static_cast<float>(-20-random_2);
+                packet[1]=static_cast<float>(static_cast<short>(static_cast<short>(mt19937_next_u32()%5u)+10));
+                packet[2]=0.0f;
                 spawn_owned_object_via_manager(
                     MarisaObjectUnlistedSkill,
                     static_cast<float>((count_0 + 1) * signed_facing() * 20 +
                                        static_cast<double>(position_x)),
                     position_y, static_cast<unsigned char>(facing), 1,
-                    p, 3);
-                p[0]=static_cast<float>(mt19937_next_u32()%360u);
-                p[1]=0.0f;
-                p[2]=1.0f;
+                    packet, 3);
+                packet[0]=static_cast<float>(mt19937_next_u32()%360u);
+                packet[1]=0.0f;
+                packet[2]=1.0f;
                 spawn_owned_object_via_manager(
                     MarisaObjectShotC,
                     static_cast<float>((count_0 + 1) * signed_facing() * 20 +
                                        static_cast<double>(position_x)),
                     position_y, static_cast<unsigned char>(facing), 1,
-                    p, 3);
+                    packet, 3);
                 if(count_0==1){
                     dispatch_character_wave_handle(0);
                     consume_spirit(200,120);
@@ -3089,14 +3089,14 @@ namespace th105 {
             if(entry(1)){
                 spawn_offset(MarisaObjectSparkCharge,-80,130.0,0,0);
                 dispatch_character_wave_handle(10);
-                float p[3]={
+                float packet[3]={
                     0.0f,0.0f,0.0f
                 };
-                spawn_offset(MarisaObjectMasterSpark,25,87.0,p,3);
-                p[2]=2.0f;
-                spawn_offset(MarisaObjectMasterSpark,25,87.0,p,3);
-                p[2]=4.0f;
-                spawn_offset(MarisaObjectMasterSpark,25,87.0,p,3);
+                spawn_offset(MarisaObjectMasterSpark,25,87.0,packet,3);
+                packet[2]=2.0f;
+                spawn_offset(MarisaObjectMasterSpark,25,87.0,packet,3);
+                packet[2]=4.0f;
+                spawn_offset(MarisaObjectMasterSpark,25,87.0,packet,3);
             }
             return;
         case FighterSpellActionFirst + 1:
@@ -3118,15 +3118,15 @@ namespace th105 {
             if(entry(1)){
                 spawn_offset(MarisaObjectSparkCharge,-80,130.0,0,0);
                 dispatch_character_wave_handle(10);
-                float p[3]={
+                float packet[3]={
                     0.0f,2.0f,0.0f
                 };
-                spawn_offset(MarisaObjectUnlistedSpell201,25,87.0,p,3);
-                p[1]=-2.0f;
-                spawn_offset(MarisaObjectUnlistedSpell201,25,87.0,p,3);
-                p[1]=0.0f;
-                p[2]=2.0f;
-                spawn_offset(MarisaObjectUnlistedSpell201,25,87.0,p,3);
+                spawn_offset(MarisaObjectUnlistedSpell201,25,87.0,packet,3);
+                packet[1]=-2.0f;
+                spawn_offset(MarisaObjectUnlistedSpell201,25,87.0,packet,3);
+                packet[1]=0.0f;
+                packet[2]=2.0f;
+                spawn_offset(MarisaObjectUnlistedSpell201,25,87.0,packet,3);
             }
             return;
         case MarisaSpellFinalSpark:
@@ -3134,10 +3134,10 @@ namespace th105 {
             publish_texture_state(5,2);
             if(sequence_index==1){
                 if(sequence_time%10==0 && sequence_time<=90){
-                    float p[3]={
+                    float packet[3]={
                         0.0f,0.0f,5.0f
                     };
-                    spawn_offset(MarisaObjectFinalSpark,25,150.0,p,3);
+                    spawn_offset(MarisaObjectFinalSpark,25,150.0,packet,3);
                     emit_effect(
                         CommonEffectSmokeB,
                         static_cast<float>(position_x - static_cast<float>(100 * signed_facing())),
@@ -3153,14 +3153,14 @@ namespace th105 {
             if(entry(1)){
                 spawn_offset(MarisaObjectSparkCharge,-80,130.0,0,0);
                 dispatch_character_wave_handle(11);
-                float p[3]={
+                float packet[3]={
                     0.0f,0.0f,0.0f
                 };
-                spawn_offset(MarisaObjectFinalSpark,25,150.0,p,3);
-                p[2]=2.0f;
-                spawn_offset(MarisaObjectFinalSpark,25,150.0,p,3);
-                p[2]=4.0f;
-                spawn_offset(MarisaObjectFinalSpark,25,150.0,p,3);
+                spawn_offset(MarisaObjectFinalSpark,25,150.0,packet,3);
+                packet[2]=2.0f;
+                spawn_offset(MarisaObjectFinalSpark,25,150.0,packet,3);
+                packet[2]=4.0f;
+                spawn_offset(MarisaObjectFinalSpark,25,150.0,packet,3);
             }
             return;
         case MarisaSpellDragonMeteor:
@@ -3169,10 +3169,10 @@ namespace th105 {
             if(sequence_index==1)velocity_y-=acceleration_y;
             if(sequence_index==3){
                 if(sequence_time%10==0 && sequence_time<=90){
-                    float p[3]={
+                    float packet[3]={
                         aim_0,0.0f,5.0f
                     };
-                    spawn_offset(MarisaObjectDragonMeteor,30,53.0,p,3);
+                    spawn_offset(MarisaObjectDragonMeteor,30,53.0,packet,3);
                 }
                 if (signed_facing() * input_horizontal > 0 || input_vertical < 0)
                     aim_0 = static_cast<float>(aim_0 - static_cast<double>(0.2f));
@@ -3211,16 +3211,16 @@ namespace th105 {
             }
             if(sequence_index==2 && !frame_timer && frame_index==2){
                 dispatch_character_wave_handle(11);
-                float p[3];
+                float packet[3];
                 aim_0=60.0f;
-                p[0]=aim_0;
-                p[1]=0.0f;
-                p[2]=0.0f;
-                spawn_offset(MarisaObjectDragonMeteor,30,53.0,p,3);
-                p[2]=2.0f;
-                spawn_offset(MarisaObjectDragonMeteor,30,53.0,p,3);
-                p[2]=4.0f;
-                spawn_offset(MarisaObjectDragonMeteor,30,53.0,p,3);
+                packet[0]=aim_0;
+                packet[1]=0.0f;
+                packet[2]=0.0f;
+                spawn_offset(MarisaObjectDragonMeteor,30,53.0,packet,3);
+                packet[2]=2.0f;
+                spawn_offset(MarisaObjectDragonMeteor,30,53.0,packet,3);
+                packet[2]=4.0f;
+                spawn_offset(MarisaObjectDragonMeteor,30,53.0,packet,3);
             }
             if(sequence_index==4 && !frame_timer && frame_index==1)acceleration_y=0.5f;
             return;
@@ -3233,14 +3233,14 @@ namespace th105 {
             }
             if(entry(1)){
                 dispatch_character_wave_handle(10);
-                float p=0.0f;
-                spawn_offset(MarisaObjectDragonMeteor,-25,150.0,&p,1);
-                p=90.0f;
-                spawn_offset(MarisaObjectDragonMeteor,-25,150.0,&p,1);
-                p=180.0f;
-                spawn_offset(MarisaObjectDragonMeteor,-25,150.0,&p,1);
-                p=270.0f;
-                spawn_offset(MarisaObjectDragonMeteor,-25,150.0,&p,1);
+                float packet=0.0f;
+                spawn_offset(MarisaObjectDragonMeteor,-25,150.0,&packet,1);
+                packet=90.0f;
+                spawn_offset(MarisaObjectDragonMeteor,-25,150.0,&packet,1);
+                packet=180.0f;
+                spawn_offset(MarisaObjectDragonMeteor,-25,150.0,&packet,1);
+                packet=270.0f;
+                spawn_offset(MarisaObjectDragonMeteor,-25,150.0,&packet,1);
             }
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(!sequence_index && frame_index==3 && !frame_timer)spell_flash(-2,120.0,3);
@@ -3264,14 +3264,14 @@ namespace th105 {
                     velocity_y=15.0f;
                     acceleration_y=0.5f;
                 }
-                float p[3];
-                p[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%60u)-30.0);
-                p[1]=static_cast<float>(mt19937_next_u32()%10u+15u);
-                p[2]=2.0f;
+                float packet[3];
+                packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%60u)-30.0);
+                packet[1]=static_cast<float>(mt19937_next_u32()%10u+15u);
+                packet[2]=2.0f;
                 spawn_owned_object_via_manager(
                     MarisaObjectWitchLeyLineA, static_cast<float>(position_x - static_cast<float>(90 * signed_facing())),
                     static_cast<float>(position_y + 95.0), static_cast<unsigned char>(-facing), 1,
-                    p, 3);
+                    packet, 3);
             }
             if(sequence_index==2 || sequence_index==3){
                 velocity_y-=acceleration_y;
@@ -3296,10 +3296,10 @@ namespace th105 {
                 attack_state.remaining_hits=20;
                 velocity_x=30.0f;
                 dispatch_character_wave_handle(13);
-                float p[3]={
+                float packet[3]={
                     0.0f,0.0f,0.0f
                 };
-                spawn_offset(MarisaObjectStardustReverie,0,0.0,p,3);
+                spawn_offset(MarisaObjectStardustReverie,0,0.0,packet,3);
                 if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))
                     emit_effect(CommonEffectSmokeB, position_x, 0.0f, static_cast<unsigned char>(facing), 1);
             }
@@ -3320,11 +3320,11 @@ namespace th105 {
             if(sequence_index==1){
                 if(sequence_time>40)next_sequence_block();
                 if(sequence_time%3==0){
-                    float p[3];
-                    p[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%60u)+95.0-30.0);
-                    p[1]=15.0f;
-                    p[2]=static_cast<float>(mt19937_next_u32()&3u);
-                    spawn_offset(MarisaObjectWitchLeyLineA,40,51.0,p,3);
+                    float packet[3];
+                    packet[0]=static_cast<float>(static_cast<float>(mt19937_next_u32()%60u)+95.0-30.0);
+                    packet[1]=15.0f;
+                    packet[2]=static_cast<float>(mt19937_next_u32()&3u);
+                    spawn_offset(MarisaObjectWitchLeyLineA,40,51.0,packet,3);
                 }
                 if(attack_state.collision_result){
                     ++count_0;
@@ -3354,10 +3354,10 @@ namespace th105 {
                     static_cast<float>(position_y + 81.0), static_cast<unsigned char>(facing), 1);
             }
             if(entry(1)){
-                float p[3]={
+                float packet[3]={
                     -80.0f,0.0f,2.0f
                 };
-                spawn_offset(MarisaObjectWitchLeyLineB,61,232.0,p,3);
+                spawn_offset(MarisaObjectWitchLeyLineB,61,232.0,packet,3);
                 emit_effect(CommonEffectSmokeB,position_x,position_y,static_cast<unsigned char>(facing),-1);
                 dispatch_character_wave_handle(15);
                 velocity_x=15.0f;
@@ -3371,12 +3371,12 @@ namespace th105 {
             if(sequence_index==1 && sequence_time>60){
                 next_sequence_block();
                 dispatch_character_wave_handle(16);
-                float p[3]={
+                float packet[3]={
                     0.0f,0.0f,3.0f
                 };
-                spawn_offset(MarisaObjectBlazingStar,-200,275.0,p,3);
-                p[2]=4.0f;
-                spawn_offset(MarisaObjectBlazingStar,-200,275.0,p,3);
+                spawn_offset(MarisaObjectBlazingStar,-200,275.0,packet,3);
+                packet[2]=4.0f;
+                spawn_offset(MarisaObjectBlazingStar,-200,275.0,packet,3);
             }
             if(sequence_index==2 && flag_0==1){
                 next_sequence_block();
@@ -3394,10 +3394,10 @@ namespace th105 {
             }
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(entry(1)){
-                float p[3]={
+                float packet[3]={
                     0.0f,0.0f,1.0f
                 };
-                spawn_offset(MarisaObjectBlazingStar,0,0.0,p,3);
+                spawn_offset(MarisaObjectBlazingStar,0,0.0,packet,3);
                 pending_time_stop=40;
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 dispatch_indexed_sequence_window(0,5,60);
@@ -3414,12 +3414,12 @@ namespace th105 {
             if(sequence_index<5 && count_0>0){
                 if(sequence_index<=3 && count_0%4==1){
                     dispatch_character_wave_handle(19);
-                    float p[4];
-                    p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40))))-20.0);
-                    p[1]=10.0f;
-                    p[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
-                    p[3]=0.0f;
-                    spawn_offset(MarisaObjectMeteonicShower,25,87.0,p,4);
+                    float packet[4];
+                    packet[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40))))-20.0);
+                    packet[1]=10.0f;
+                    packet[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
+                    packet[3]=0.0f;
+                    spawn_offset(MarisaObjectMeteonicShower,25,87.0,packet,4);
                 }
                 ++count_0;
             }
@@ -3447,12 +3447,12 @@ namespace th105 {
             if(count_0>0){
                 if(sequence_index<=3 && count_0%4==1){
                     dispatch_character_wave_handle(19);
-                    float p[4];
-                    p[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40))))-20.0);
-                    p[1]=10.0f;
-                    p[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
-                    p[3]=0.0f;
-                    spawn_offset(MarisaObjectMeteonicShower,25,107.0,p,4);
+                    float packet[4];
+                    packet[0]=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(40))))-20.0);
+                    packet[1]=10.0f;
+                    packet[2]=static_cast<float>(static_cast<unsigned>(selector_random_roll(4)));
+                    packet[3]=0.0f;
+                    spawn_offset(MarisaObjectMeteonicShower,25,107.0,packet,4);
                 }
                 ++count_0;
             }
@@ -3500,13 +3500,13 @@ namespace th105 {
             if(!sequence_index && !frame_timer && frame_index==9)spell_flash(-23,94.0,2);
             if(entry(1)){
                 dispatch_character_wave_handle(20);
-                float p[4]={
+                float packet[4]={
                     0.0f,25.0f,0.0f,0.0f
                 };
                 velocity_x=-25.0f;
                 velocity_y=10.0f;
                 acceleration_y=0.5f;
-                spawn_offset(MarisaObjectLuminousStrike,73,95.0,p,4);
+                spawn_offset(MarisaObjectLuminousStrike,73,95.0,packet,4);
                 emit_effect(
                     CommonEffectSmokeB,
                     static_cast<float>(200 * signed_facing() + static_cast<double>(position_x)),
@@ -3516,10 +3516,10 @@ namespace th105 {
         case FighterSpellActionFirst + 10:
             resolve_stage_surface_landing_transition();
             if(sequence_index==1){
-                float p[4]={
+                float packet[4]={
                     static_cast<float>((15*count_1+count_0)*6),10.0f,static_cast<float>(count_1%4),0.0f
                 };
-                spawn_offset(MarisaObjectUnlistedSpell210,28,185.0,p,4);
+                spawn_offset(MarisaObjectUnlistedSpell210,28,185.0,packet,4);
                 ++count_1;
                 ++count_0;
                 if(sequence_index==1 && sequence_time>60){
@@ -3543,13 +3543,13 @@ namespace th105 {
             if(entry(6))spell_flash(-25,106.0,4);
             if(!sequence_index && frame_index==5 && !frame_timer){
                 count_0=1;
-                float p[4]={
+                float packet[4]={
                     0.0f,0.0f,4.0f,0.0f
                 };
-                spawn_offset(MarisaObjectUnlistedSpell210,28,185.0,p,4);
-                p[2]=5.0f;
-                p[3]=0.0f;
-                spawn_offset(MarisaObjectUnlistedSpell210,28,185.0,p,4);
+                spawn_offset(MarisaObjectUnlistedSpell210,28,185.0,packet,4);
+                packet[2]=5.0f;
+                packet[3]=0.0f;
+                spawn_offset(MarisaObjectUnlistedSpell210,28,185.0,packet,4);
             }
             if(sequence_index==7 && frame_index==2 && !frame_timer)count_0=1;
             return;
@@ -3558,10 +3558,10 @@ namespace th105 {
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(!sequence_index){
                 if(!frame_timer && frame_index==5){
-                    float p[4]={
+                    float packet[4]={
                         0.0f,0.0f,0.0f,0.0f
                     };
-                    spawn_offset(MarisaObjectUnlistedSpell212,70,165.0,p,4);
+                    spawn_offset(MarisaObjectUnlistedSpell212,70,165.0,packet,4);
                     dispatch_character_wave_handle(7);
                 }
                 if(!sequence_index && frame_index==3 && !frame_timer){
@@ -3602,10 +3602,10 @@ namespace th105 {
                     velocity_x=-4.0f;
                     velocity_y=8.0f;
                     acceleration_y=0.5f;
-                    float p[4]={
+                    float packet[4]={
                         0.0f,0.0f,1.0f,0.0f
                     };
-                    spawn_offset(MarisaObjectUnlistedSpell212,30,62.0,p,4);
+                    spawn_offset(MarisaObjectUnlistedSpell212,30,62.0,packet,4);
                 }
             }
             return;
@@ -3618,31 +3618,31 @@ namespace th105 {
                     dispatch_character_wave_handle(24);
                     orbit_lifetime_ticks=600;
                     orbit_command=ORBIT_IDLE;
-                    float p[3];
+                    float packet[3];
                     float n=0.0f;
                     do{
-                        p[0]=static_cast<float>(90.0*n);
-                        p[1]=0.0f;
-                        p[2]=static_cast<float>(n+0.0);
+                        packet[0]=static_cast<float>(90.0*n);
+                        packet[1]=0.0f;
+                        packet[2]=static_cast<float>(n+0.0);
                         spawn_owned_object_via_manager(ORBITER_OBJECT, position_x,
                                                        static_cast<float>(position_y + 100.0),
                                                        static_cast<unsigned char>(facing), -1,
-                                                       p, 3);
+                                                       packet, 3);
                         n=static_cast<float>(n+1.0);
                     }
                     while(n<4.0f);
                     for(int angle=0;angle<360;angle+=45){
-                        p[0] = static_cast<float>(
+                        packet[0] = static_cast<float>(
                             static_cast<double>(angle) + 30.0 +
                             static_cast<double>(static_cast<float>(
                                 static_cast<unsigned>(selector_random_roll(40)))));
-                        p[1]=13.0f;
-                        p[2]=2.0f;
-                        if (p[0] >= 0.0f && p[0] <= 180.0f)
+                        packet[1]=13.0f;
+                        packet[2]=2.0f;
+                        if (packet[0] >= 0.0f && packet[0] <= 180.0f)
                             spawn_owned_object_via_manager(MarisaObjectMeleeB, position_x, position_y, facing, 1,
-                                                           p,
+                                                           packet,
                                                            3);
-                        else spawn_owned_object_via_manager(MarisaObjectMeleeB,position_x,position_y,facing,-1,p,3);
+                        else spawn_owned_object_via_manager(MarisaObjectMeleeB,position_x,position_y,facing,-1,packet,3);
                     }
                 }
                 if(!sequence_index && frame_index==3 && !frame_timer)spell_flash(-36,83.0,2);
@@ -3662,10 +3662,10 @@ namespace th105 {
             if(!sequence_index && !frame_timer){
                 if(frame_index==3)spell_flash(-16,100.0,5);
                 if(!frame_timer && frame_index==5){
-                    float p[3]={
+                    float packet[3]={
                         0.0f,0.0f,11.0f
                     };
-                    spawn_offset(MarisaObjectFruitfulMasterSpark,100,105.0,p,3);
+                    spawn_offset(MarisaObjectFruitfulMasterSpark,100,105.0,packet,3);
                     dispatch_character_wave_handle(10);
                     ++count_1;
                 }
@@ -3698,10 +3698,10 @@ namespace th105 {
             if(!frame_timer){
                 if(frame_index==4){
                     velocity_x=15.0f;
-                    float p[3]={
+                    float packet[3]={
                         0.0f,0.0f,0.0f
                     };
-                    spawn_offset(MarisaObjectMeleeB,0,0.0,p,3);
+                    spawn_offset(MarisaObjectMeleeB,0,0.0,packet,3);
                 }
                 if(!frame_timer && frame_index==5){
                     dispatch_indexed_event_member(SystemSoundSwingHeavy);
@@ -3848,45 +3848,45 @@ namespace th105 {
                 acceleration_y=0.3f;
             }
             if(entry(1)){
-                float p[3];
+                float packet[3];
                 switch(g_battle_difficulty){
                 case DifficultyLunatic:
                     {
                         for(float n=0.0f;n<6.0f;n=static_cast<float>(n+1.0)){
-                            p[0]=static_cast<float>(60.0*n);
-                            p[1]=0.0f;
-                            p[2]=n;
-                            spawn_offset(MarisaStoryObjectOrrerysUniverse,0,100.0,p,3);
+                            packet[0]=static_cast<float>(60.0*n);
+                            packet[1]=0.0f;
+                            packet[2]=n;
+                            spawn_offset(MarisaStoryObjectOrrerysUniverse,0,100.0,packet,3);
                         }
                     }
                     break;
                 case DifficultyHard:
                     {
                         for(float n=0.0f;n<5.0f;n=static_cast<float>(n+1.0)){
-                            p[0]=static_cast<float>(72.0*n);
-                            p[1]=0.0f;
-                            p[2]=n;
-                            spawn_offset(MarisaStoryObjectOrrerysUniverse,0,100.0,p,3);
+                            packet[0]=static_cast<float>(72.0*n);
+                            packet[1]=0.0f;
+                            packet[2]=n;
+                            spawn_offset(MarisaStoryObjectOrrerysUniverse,0,100.0,packet,3);
                         }
                     }
                     break;
                 case DifficultyNormal:
                     {
                         for(float n=0.0f;n<4.0f;n=static_cast<float>(n+1.0)){
-                            p[0]=static_cast<float>(90.0*n);
-                            p[1]=0.0f;
-                            p[2]=n;
-                            spawn_offset(MarisaStoryObjectOrrerysUniverse,0,100.0,p,3);
+                            packet[0]=static_cast<float>(90.0*n);
+                            packet[1]=0.0f;
+                            packet[2]=n;
+                            spawn_offset(MarisaStoryObjectOrrerysUniverse,0,100.0,packet,3);
                         }
                     }
                     break;
                 case DifficultyEasy:
                     {
                         for(float n=0.0f;n<3.0f;n=static_cast<float>(n+1.0)){
-                            p[0]=static_cast<float>(120.0*n);
-                            p[1]=0.0f;
-                            p[2]=n;
-                            spawn_offset(MarisaStoryObjectOrrerysUniverse,0,100.0,p,3);
+                            packet[0]=static_cast<float>(120.0*n);
+                            packet[1]=0.0f;
+                            packet[2]=n;
+                            spawn_offset(MarisaStoryObjectOrrerysUniverse,0,100.0,packet,3);
                         }
                     }
                     break;
@@ -3906,10 +3906,10 @@ namespace th105 {
             }
             if(advance_frame_and_dispatch())set_action(MarisaFruitfulMasterSparkFollowUpA);
             if(!sequence_index && !frame_timer && frame_index==5){
-                float p[3]={
+                float packet[3]={
                     0.0f,0.0f,11.0f
                 };
-                spawn_offset(MarisaStoryObjectFruitfulMasterSpark,100,105.0,p,3);
+                spawn_offset(MarisaStoryObjectFruitfulMasterSpark,100,105.0,packet,3);
                 dispatch_character_wave_handle(10);
                 ++count_1;
             }
@@ -3977,10 +3977,10 @@ namespace th105 {
             }
             if(advance_frame_and_dispatch())set_action(MarisaFruitfulMasterSparkFollowUpB);
             if(!sequence_index && !frame_timer && frame_index==5){
-                float p[3]={
+                float packet[3]={
                     -35.0f,0.0f,11.0f
                 };
-                spawn_offset(MarisaStoryObjectFruitfulMasterSpark,90,130.0,p,3);
+                spawn_offset(MarisaStoryObjectFruitfulMasterSpark,90,130.0,packet,3);
                 dispatch_character_wave_handle(10);
                 ++count_1;
             }

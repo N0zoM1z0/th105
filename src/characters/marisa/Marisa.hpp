@@ -42,7 +42,7 @@ public:
     __forceinline void shot_b_fan(int xoff,double height,int angle_step=-10);
     __forceinline void meteonic_debris_burst(bool air,bool phase);
     __forceinline int signed_facing();
-    __forceinline void spawn_offset(int object,int xoff,double height,float *p,int count);
+    __forceinline void spawn_offset(int object,int xoff,double height,float *packet,int count);
     __forceinline void spell_flash(int xoff,double height,int window);
 };
 
