@@ -8795,6 +8795,11 @@ and replaced the literal blend mode `2` in the secondary animation calls with
 `RenderBlendAdditive`. Three declarations without a definition or caller are
 gone.
 
+Macros, enumerators and labels were read the same way. `CONTACT2468` and
+`CONTACT24768` now list their contacts (`BLOCKED_GRAZED_OR_CLASHED`, the second
+adding a weak hit), `PREPARE200` and `PREPARE_TIMER` say they roll the CPU combo
+choice, and the `group6fc` label of the input policies is `c_button_inputs`.
+
 A rename touches more than `src/`: `match-units.toml` spells some symbols as
 `Class_function` or `_function@N`, moved files can be included by bare name, and
 type names appear inside decorated symbols after a type code.
