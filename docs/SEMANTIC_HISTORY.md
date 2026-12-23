@@ -8828,7 +8828,8 @@ The six closures of TH08's semantic playbook, for this tree:
    the three rename batches. The parameter and file renames that followed
    replayed their 565 affected units. The scanner then showed three numeric
    spawn-parameter indices, left by an earlier removal of pointer aliases; the
-   one affected unit matched after naming them. Five recorded battles ran
+   one affected unit matched after naming them, and the 15 units touched by the macro
+   and label names matched. Five recorded battles ran
    silently: four differed on no captured frame, and Youmu against Marisa showed
    three single-frame differences at machine load 30 that did not recur when
    that battle was run again.
