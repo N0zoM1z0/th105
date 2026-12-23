@@ -48,8 +48,8 @@ void KomachiObject::finalize_action() {
         SELECT();
         if (sequence_index == 0) {
             replace_secondary_animation(991, 20, 30, 2, 2);
-            saved_x_0 = position_x;
-            saved_y_1 = position_y;
+            anchor_x_0 = position_x;
+            anchor_y_1 = position_y;
             MOVE();
         }
         if (sequence_index == 1) {
@@ -199,8 +199,8 @@ void KomachiObject::finalize_action() {
         SELECT();
         if (sequence_index == 0) {
             replace_secondary_animation(994, 20, 30, 2, 2);
-            saved_x_0 = position_x;
-            saved_y_1 = position_y;
+            anchor_x_0 = position_x;
+            anchor_y_1 = position_y;
             MOVE();
         }
         work_short_0 = 0;
@@ -251,8 +251,8 @@ void KomachiObject::finalize_action() {
         SELECT();
         if (sequence_index == 0) {
             replace_secondary_animation(991, 20, 30, 2, 2);
-            saved_x_0 = position_x;
-            saved_y_1 = position_y;
+            anchor_x_0 = position_x;
+            anchor_y_1 = position_y;
             MOVE();
         }
         if (sequence_index == 1) {
@@ -347,9 +347,9 @@ void KomachiObject::finalize_action() {
         SELECT();
         if (sequence_index == 0) {
             color_alpha = 0;
-            amplitude_0 = static_cast<float>(random_float(20) * static_cast<double>(0.1f) + 2.0);
+            factor_0 = static_cast<float>(random_float(20) * static_cast<double>(0.1f) + 2.0);
             if (static_cast<unsigned>(selector_random_roll(100)) < 50)
-                amplitude_0 = -amplitude_0;
+                factor_0 = -factor_0;
         }
         if (sequence_index == 1)
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
@@ -359,7 +359,7 @@ void KomachiObject::finalize_action() {
             rotation_z = spawn_params[SpawnParamHeading];
         if (sequence_index == 4) {
             attack_state.remaining_hits = 1;
-            amplitude_0 = 1;
+            factor_0 = 1;
         }
         if (sequence_index == 5)
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);

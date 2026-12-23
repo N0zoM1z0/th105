@@ -1213,7 +1213,7 @@ void KomachiObject::update_action() {
             }
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            velocity_y = lookup_orientation_sine_quantized_abs(sequence_time * 4.0) * amplitude_0;
+            velocity_y = lookup_orientation_sine_quantized_abs(sequence_time * 4.0) * factor_0;
             SCALE(lookup_orientation_sine_quantized_abs(sequence_time * 6.0) * AS_DOUBLE(0.2f) + 1.0);
             {
                 double facing_value = facing;
@@ -1266,10 +1266,10 @@ void KomachiObject::update_action() {
             FADE_GE(20);
             break;
         case 4:
-            amplitude_0 *= AS_DOUBLE(0.7f);
-            if (amplitude_0 <= 0.25f) amplitude_0 = 0.25f;
+            factor_0 *= AS_DOUBLE(0.7f);
+            if (factor_0 <= 0.25f) factor_0 = 0.25f;
             turn_heading_toward_related(0, 0.5f, 100);
-            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed] * amplitude_0);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed] * factor_0);
             count_projectile_graze(2);
             if (attack_state.remaining_hits <= 0 || owner_character->attack_state.health <= 0 || sequence_time >= 180) flag_0 = 1;
             if (flag_0 == 1) {
@@ -1598,7 +1598,7 @@ void KomachiObject::update_action() {
         update_ping_pong_motion_and_periodic_spawn();
         FRAME_EXIT();
 
-    case 990:
+    case KomachiObjectRiverFlowCastEffect:
         position_x = owner_character->position_x - facing * 82;
         position_y = owner_character->position_y + 132.0;
         if (owner_character->current_action != KomachiSpellRiverFlow || owner_character->sequence_index != 1) RETIRE();

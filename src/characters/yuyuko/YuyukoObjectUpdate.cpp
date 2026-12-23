@@ -1360,7 +1360,7 @@ void YuyukoObject::update_action()
                     velocity_x += AS_DOUBLE(0.05f);
                     velocity_y = lookup_orientation_sine_quantized_abs(
                                      static_cast<float>(sequence_time * 3)) *
-                                     AS_DOUBLE(roll_1) +
+                                     AS_DOUBLE(amplitude_1) +
                                  lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * 5.0;
                 }
                 count_projectile_graze(10);
@@ -1464,7 +1464,7 @@ void YuyukoObject::update_action()
                 position_x = lookup_orientation_cosine_quantized_abs(-angle_0) *
                                  spawn_params[SpawnParamHeading] * facing +
                              attack_state.opponent->position_x;
-                position_y = (lookup_orientation_sine_quantized_abs(-rate_0) *
+                position_y = (lookup_orientation_sine_quantized_abs(-angle_0) *
                                   spawn_params[SpawnParamHeading] * AS_DOUBLE(0.2f) +
                               attack_state.opponent->position_y) +
                              spawn_params[SpawnParamSpeed];
@@ -1592,7 +1592,7 @@ void YuyukoObject::update_action()
                 velocity_x =
                     facing *
                     (lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) *
-                         AS_DOUBLE(spin_1) +
+                         AS_DOUBLE(amplitude_1) +
                      lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * 5.0);
             }
             count_projectile_graze(10);
@@ -1782,8 +1782,8 @@ void YuyukoObject::update_action()
             }
             break;
         case 5:
-            rotation_z += rate_0;
-            rate_0 *= AS_DOUBLE(0.95f);
+            rotation_z += spin_0;
+            spin_0 *= AS_DOUBLE(0.95f);
             velocity_x *= AS_DOUBLE(0.97f);
             velocity_y -= AS_DOUBLE(0.15f);
             if (sequence_time >= 15) FADE(10, 10);
@@ -1806,8 +1806,8 @@ void YuyukoObject::update_action()
             FADE(15, 15);
             break;
         case 9:
-            rotation_z += rate_0;
-            rate_0 *= AS_DOUBLE(0.95f);
+            rotation_z += spin_0;
+            spin_0 *= AS_DOUBLE(0.95f);
             spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.8f);
             velocity_y += velocity_1;
             if (sequence_time >= 60) {
@@ -1994,8 +1994,8 @@ void YuyukoObject::update_action()
                     }
                 }
                 if (state_0 == 1) {
-                    scale_x = (1.0-spin_0)*AS_DOUBLE(0.9f)+AS_DOUBLE(0.1f);
-                    spin_0 *= AS_DOUBLE(0.9f);
+                    scale_x = (1.0-ease_0)*AS_DOUBLE(0.9f)+AS_DOUBLE(0.1f);
+                    ease_0 *= AS_DOUBLE(0.9f);
                 }
                 position_relative_to_owner_offsets(-20, 0);
             } else

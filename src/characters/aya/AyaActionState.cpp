@@ -17,17 +17,17 @@ extern int g_battle_difficulty;
     do {                                                                                        \
         if (opposite)                                                                           \
             (packet)[0] = static_cast<float>(RANDOM_FLOAT(40) * static_cast<double>(0.1f) +                 \
-                                        (counter_1 + 180.0) - 2.0);                             \
+                                        (angle_1 + 180.0) - 2.0);                             \
         else                                                                                    \
             (packet)[0] =                                                                            \
-                static_cast<float>(RANDOM_FLOAT(40) * static_cast<double>(0.1f) + counter_1 - 2.0);    \
+                static_cast<float>(RANDOM_FLOAT(40) * static_cast<double>(0.1f) + angle_1 - 2.0);    \
     } while (0)
 #define WIDE_ANGLE(packet, opposite)                                                     \
     do {                                                                            \
         if (opposite)                                                               \
-            (packet)[0] = static_cast<float>(RANDOM_FLOAT(30) + (counter_1 + 180.0) - 15.0);    \
+            (packet)[0] = static_cast<float>(RANDOM_FLOAT(30) + (angle_1 + 180.0) - 15.0);    \
         else                                                                        \
-            (packet)[0] = static_cast<float>(RANDOM_FLOAT(30) + counter_1 - 15.0);              \
+            (packet)[0] = static_cast<float>(RANDOM_FLOAT(30) + angle_1 - 15.0);              \
     } while (0)
 #define ORBIT_SPAWN(packet, radius, range, offset)                                             \
     do {                                                                                  \
@@ -3970,7 +3970,7 @@ case AyaGensouFuubiPattern:{
       attack_state.opponent->position_y - position_y,
       static_cast<float>((static_cast<double>(attack_state.opponent->position_x) - position_x) *
                          facing));
-  counter_1 += 1.0;
+  angle_1 += 1.0;
   switch (g_battle_difficulty) {
   case DifficultyLunatic:
       set_velocity_polar(angle_0, 1.5f);
@@ -4056,7 +4056,7 @@ case AyaGensouFuubiPattern:{
      delay_2 = 60;
      delay_3 = 60;
      interval_4 = 60;
-     counter_1 = 0.0;
+     angle_1 = 0.0;
      float packet[3] = {0.0f, 0.0f, 0.0f};
      spawn_owned_object_via_manager(AyaStoryObjectGensouFuubi, position_x, position_y, facing, 1,
                                     packet, 3);

@@ -1236,7 +1236,7 @@ void YukariObject::update_action()
                     if (scale_x != 1.0) {
                         SCALE(lookup_orientation_sine(sequence_time*18));
                         if (scale_x == 1.0) {
-                            flag_0 = 1;
+                            unread_short_0 = 1;
                             attack_state.remaining_hits = 1;
                         }
                     }

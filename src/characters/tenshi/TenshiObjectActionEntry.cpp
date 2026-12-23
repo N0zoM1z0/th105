@@ -85,7 +85,7 @@ void TenshiObject::finalize_action() {
         if (sequence_index == 4) {
             offset_0 = position_x - owner_character->position_x;
             offset_1 = position_y - owner_character->position_y;
-            flag_4 = static_cast<unsigned>(selector_random_roll(100)) <= 50;
+            unread_short_4 = static_cast<unsigned>(selector_random_roll(100)) <= 50;
         }
         return;
     case TenshiObjectKongiNoKen:
@@ -171,7 +171,7 @@ void TenshiObject::finalize_action() {
             color_alpha = 0;
             factor_0 = 0.25f;
             attack_state.remaining_hits = 1;
-            spin_1 = 100;
+            offset_1 = 100;
         }
         if (sequence_index == 3 || sequence_index == 4) {
             float scale = random_float(20) * static_cast<double>(0.01f);
@@ -211,7 +211,7 @@ void TenshiObject::finalize_action() {
         if (sequence_index == 3) {
             offset_0 = position_x - owner_character->position_x;
             offset_1 = position_y - owner_character->position_y;
-            factor_2 = 5;
+            angle_2 = 5;
         }
         if (sequence_index == 5) {
             scale_x = 32;
@@ -235,7 +235,7 @@ void TenshiObject::finalize_action() {
         SELECT();
         if (sequence_index == 1) {
             attack_state.remaining_hits = 1;
-            spin_1 = 15;
+            speed_1 = 15;
             color_alpha = 0;
         }
         if (sequence_index == 4 || sequence_index == 5 || sequence_index == 6) {
@@ -501,7 +501,7 @@ void TenshiObject::finalize_action() {
         if (sequence_index == 8) {
             offset_0 = position_x - owner_character->position_x;
             offset_1 = position_y - owner_character->position_y;
-            flag_4 = static_cast<unsigned>(selector_random_roll(100)) <= 50;
+            unread_short_4 = static_cast<unsigned>(selector_random_roll(100)) <= 50;
         }
         if (sequence_index == 9) {
             MOVE();

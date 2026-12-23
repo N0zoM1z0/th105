@@ -415,7 +415,7 @@ void IkuObject::finalize_action()
             saved_x_0 = position_x;
             saved_y_1 = position_y;
             unread_float_2 = 45;
-            heading_3 = spawn_params[SpawnParamHeading];
+            unread_float_3 = spawn_params[SpawnParamHeading];
             MOVE();
         }
         if (sequence_index == 2)

@@ -109,6 +109,8 @@ enum MarisaObjectAction {
     MarisaObjectUnlistedSpell201 = 851,
     MarisaObjectFinalSpark = 852,
     MarisaObjectDragonMeteor = 853,
+    MarisaObjectDragonMeteorCastEffect = 854,
+    MarisaObjectMasterSparkCastEffect = 855,
     MarisaObjectStardustReverie = 857,
     MarisaObjectBlazingStar = 858,
     MarisaObjectMeteonicShower = 859,

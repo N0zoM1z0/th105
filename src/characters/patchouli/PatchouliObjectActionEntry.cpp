@@ -567,8 +567,8 @@ void PatchouliObject::finalize_action() {
     case Patchouli::ELEMENT_ORB:
         SELECT();
         if (sequence_index <= 4) {
-            saved_x_0 = position_x;
-            saved_y_1 = position_y;
+            unread_float_0 = position_x;
+            unread_float_1 = position_y;
             ease_2 = 1;
         }
         if (sequence_index >= 5 && sequence_index <= 9) {

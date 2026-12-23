@@ -8657,10 +8657,49 @@ Checked against TH08's closures and the
   sampling differences; the one in the final run vanished when that replay was
   run again. This covers those replays only; the limits under "Boundaries to retain" in the
   [handoff](RE_HANDOFF.md) still apply. The repository has no portable target.
-- **Left neutral on purpose:** `work_*` where a whole set of slots is cleared,
-  the values under
-  [What stays numeric](#what-stays-numeric), and cards or objects with no
-  established name (`Unlisted...`, `...Form2`). Slots with no role carry
-  lifecycle names ([Work slots](#work-slots-and-spawn-parameters)). Aliases are
-  read from how the code uses a value; the consistency checks found wrong ones
-  in this audit, and a name that is wrong in every handler would pass them.
+- **Left neutral on purpose:** see
+  [Neutral items](#neutral-items-and-why-they-stay).
+
+### Alias meaning verification
+
+The earlier checks compared a slot's names with each other. This pass compared
+each name with the code, for every character, action and alias (about 2300
+groups): an angle should reach a direction, a trigonometric function or a
+rotation; a speed a magnitude; a position a coordinate; a count an increment or
+an integer test. Helper functions and macro bodies were expanded first. The
+groups without a fitting use, the statements that contradict a name, one slot
+spelled two ways within a sequence, and slots written but never read were then
+read by hand.
+
+It found names that were wrong, mostly where one object gives a slot another
+role in another sequence:
+
+- a fall speed, an orbit radius, a height offset, an ease value and a spray
+  angle called `spin_1` in Tenshi objects, and similar cases in Yuyuko, Reimu,
+  Suika and Patchouli objects;
+- a sweep angle called `counter_1` (Aya), an angle called `factor_2` (Tenshi),
+  a ring shot count called `speed_1` (Remilia), a speed called `distance_1`
+  (Patchouli), one orbit angle spelled two ways in one statement block (Yuyuko);
+- anchor positions spelled `saved_x_0` where the entry stores them and
+  `anchor_x_0` where a macro advances them (Komachi, Suika);
+- written-only values that still had role names (now `unread_*`), and Suika's
+  Gan Ki Dama latch called `reset_only_short_1` although the fighter writes it.
+
+A name can still be wrong where every use of it is consistent with the wrong
+reading. Nothing short of watching the move in the game would show that.
+
+### Neutral items and why they stay
+
+TH08 accepts a physical or lifecycle name when the target proves no more, and a
+number for indices, quantities and per-file resource ids.
+
+| Kept | Check | Reason |
+| --- | --- | --- |
+| `work_float_N`, `work_short_N` | every use outside the union declarations clears to zero (about 1160) | the statement clears a set of slots, whatever their roles |
+| `unread_*` | no statement reads one | lifecycle name |
+| `reset_only_short_1` (Patchouli Doyou Spear) | only the entry writes it; the action reads the zero | lifecycle name |
+| `arg0`-`arg4` | members of the `TCommandN` templates | one instantiation serves several commands; each reader's command id is named |
+| sequence, frame and level indices, timers, quantities, sound numbers | [What stays numeric](#what-stays-numeric) | quantities and per-file resource numbers |
+| object ids listed in [ACTION_IDS.md](ACTION_IDS.md) | no spawn call and no move named by their code | per-file ids with no established identity |
+| `Unlisted...`, `...Form2` | no card-table row in any archive | no source for a name |
+| geometry terms, comparator operands, SDK parameters | | conventional or fixed by the interface |

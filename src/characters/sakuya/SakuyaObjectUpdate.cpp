@@ -1351,7 +1351,7 @@ void SakuyaObject::update_action()
            velocity_y = -velocity_y;
            attack_state.collision_result = 0;
            attack_state.remaining_hits = 1;
-           ++count_0;
+           ++unread_short_0;
            rotation_z = -atan2_degrees(velocity_y, velocity_x);
        }
     if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();

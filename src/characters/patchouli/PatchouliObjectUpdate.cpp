@@ -103,8 +103,8 @@ void PatchouliObject::update_action()
                     spawn_params[SpawnParamSpeed] -= 0.75;
                     if (spawn_params[SpawnParamSpeed] <= 2.0f) spawn_params[SpawnParamSpeed] = 2.0f;
                     set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                    if (attack_state.collision_result != 0 && ++pace_0 >= 5) {
-                        pace_0 = 0;
+                    if (attack_state.collision_result != 0 && ++count_0 >= 5) {
+                        count_0 = 0;
                         attack_state.collision_result = 0;
                     }
                     if (attack_state.remaining_hits <= 0) {
@@ -1625,8 +1625,8 @@ void PatchouliObject::update_action()
             case 5:
                 if (frame_index == 0) rotation_z += 35.0;
                 else {
-                    set_velocity_polar(angle_2, distance_1);
-                    distance_1 += 2.0;
+                    set_velocity_polar(angle_2, speed_1);
+                    speed_1 += 2.0;
                     float packet[3] = {
                         angle_2, 0.0f, 4.0f
                     }
@@ -1650,7 +1650,7 @@ void PatchouliObject::update_action()
                 float dx = static_cast<float>((attack_state.opponent->position_x-static_cast<double>(position_x))*facing);
                 angle_2 = -atan2_degrees(static_cast<float>(attack_state.opponent->position_y+100.0-position_y), dx);
                 rotation_z = angle_2;
-                distance_1 = 20.0f;
+                speed_1 = 20.0f;
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
             }
@@ -3888,7 +3888,7 @@ void PatchouliObject::update_action()
                     }
                 }
                 if (state_0 == 1) {
-                    counter_1 += 1.0;
+                    unread_float_1 += 1.0;
                     scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(angle_0)*static_cast<double>(0.1f)+1.0);
                     ++count_1;
                     if (attack_state.opponent->attack_state.health <= 0) {

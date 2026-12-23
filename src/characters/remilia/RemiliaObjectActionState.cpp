@@ -1505,7 +1505,7 @@ void RemiliaObject::update_action() {
         if (advance_frame_and_dispatch()) retire();
         return;
 
-    case 990:
+    case RemiliaObjectRedNightlessCastleCastEffect:
         position_x = owner_character->position_x - facing * 82;
         position_y = owner_character->position_y + 132.0;
         if (owner_character->current_action != RemiliaSpellRedNightlessCastle || owner_character->sequence_index != 1) { retire(); return; }

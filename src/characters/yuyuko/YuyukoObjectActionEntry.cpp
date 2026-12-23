@@ -348,7 +348,7 @@ void YuyukoObject::finalize_action() {
             attack_state.remaining_hits = 1;
             sequence_time = static_cast<short>(selector_random_roll(360));
             ROUND_SCALE(50, 0.01f, 1.0);
-            roll_1 = random_float(5) + 3.0;
+            amplitude_1 = random_float(5) + 3.0;
         }
         if (sequence_index == 2) {
             rotation_z = random_float(360);
@@ -415,7 +415,7 @@ void YuyukoObject::finalize_action() {
             attack_state.remaining_hits = 1;
             sequence_time = static_cast<short>(selector_random_roll(360));
             ROUND_SCALE(100, 0.01f, 1.0);
-            spin_1 = random_float(5) + 3.0;
+            amplitude_1 = random_float(5) + 3.0;
         }
         if (sequence_index == 2) {
             rotation_z = random_float(360);
@@ -458,7 +458,7 @@ void YuyukoObject::finalize_action() {
             ROUND_SCALE(50, 0.01f, 1.0);
         }
         if (sequence_index == 3) {
-            rate_0 = random_float(360);
+            unread_float_0 = random_float(360);
             float const product = random_float(20) * static_cast<double>(0.1f);
             velocity_1 = product + 1.0;
             ease_2 = 200;
@@ -543,7 +543,7 @@ void YuyukoObject::finalize_action() {
         if (sequence_index == 14) {
             scale_y = scale_x = 0.1f;
             ignores_time_stop = 1;
-            spin_0 = 1;
+            ease_0 = 1;
             center_y = 200;
         }
         return;

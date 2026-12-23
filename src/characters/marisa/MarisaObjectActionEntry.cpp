@@ -158,7 +158,7 @@ void MarisaObject::finalize_action() {
             rotation_z = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(100) * static_cast<double>(0.04f) + 1.0);
             growth_0 = static_cast<float>(random_float(20) - 10.0);
-            roll_1 = static_cast<float>(random_float(20) + 5.0);
+            unread_float_1 = static_cast<float>(random_float(20) + 5.0);
         }
         if (sequence_index == 4)
             growth_0 = 1;
@@ -384,13 +384,13 @@ void MarisaObject::finalize_action() {
             rotation_x = 75;
         }
         return;
-    case 854:
+    case MarisaObjectDragonMeteorCastEffect:
         scale_x = 10;
         attack_state.remaining_hits = 1;
         scale_y = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         return;
-    case 855:
+    case MarisaObjectMasterSparkCastEffect:
         scale_x = 2;
         attack_state.remaining_hits = 1;
         scale_y = 1;
@@ -464,7 +464,7 @@ void MarisaObject::finalize_action() {
             unsigned const magnitude = selector_random_roll(30) + 10;
             spawn_params[SpawnParamSpeed] = static_cast<float>(magnitude);
             rate_0 = static_cast<float>(random_float(20) - 10.0);
-            roll_1 = static_cast<float>(random_float(20) + 5.0);
+            unread_float_1 = static_cast<float>(random_float(20) + 5.0);
         }
         if (sequence_index == 4)
             rate_0 = 5;
@@ -699,7 +699,7 @@ void MarisaObject::finalize_action() {
         if (sequence_index <= 3) {
             scale_x = 0.5f;
             scale_y = 0.5f;
-            roll_0 = static_cast<float>(random_float(1) * 16.0 - 8.0);
+            unread_float_0 = static_cast<float>(random_float(1) * 16.0 - 8.0);
             MOVE();
         }
         return;

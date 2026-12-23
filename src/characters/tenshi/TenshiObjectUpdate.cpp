@@ -570,15 +570,15 @@ void TenshiObject::update_action()
                 position_y = ((lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                                    spawn_params[SpawnParamSpeed] * factor_0 +
                                100.0) -
-                              spin_1) +
+                              offset_1) +
                              owner_character->position_y;
                 if (static_cast<int>(spawn_params[SpawnParamHeading]) % 360 >= -180)
                     draw_layer = -1;
                 else
                     draw_layer = 1;
-                spin_1 *= AS_DOUBLE(0.95f);
-                if (spin_1 <= 0.01f)
-                    spin_1 = 0;
+                offset_1 *= AS_DOUBLE(0.95f);
+                if (offset_1 <= 0.01f)
+                    offset_1 = 0;
                 if (owner_character->orbiter_release_command == Tenshi::ORBITER_RELEASE_AIMED) {
                     facing = static_cast<unsigned char>(owner_character->facing);
                     owner_character->orbiter_release_command = Tenshi::ORBITER_HOLD;
@@ -604,7 +604,7 @@ void TenshiObject::update_action()
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                     select_sequence(Tenshi::ORBITER_TRAVELING_ORBIT);
-                    spin_1 = 1;
+                    ease_1 = 1;
                     anchor_x_2 = owner_character->position_x;
                     anchor_y_3 = owner_character->position_y + 100.0;
                     color_alpha = 255;
@@ -681,8 +681,8 @@ void TenshiObject::update_action()
                 set_velocity_polar(0, 5);
                 anchor_x_2 += facing*velocity_x;
                 anchor_y_3 += velocity_y;
-                spin_1 *= AS_DOUBLE(0.9f);
-                factor_0 = (1.0-spin_1)*0.75+0.25;
+                ease_1 *= AS_DOUBLE(0.9f);
+                factor_0 = (1.0-ease_1)*0.75+0.25;
                 position_x = (lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamSpeed])*facing+anchor_x_2;
                 position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamSpeed]*factor_0+anchor_y_3;
                 if (OUTSIDE(1580.0f, -300.0f, 1200.0f, -300.0f)) {
@@ -830,39 +830,39 @@ void TenshiObject::update_action()
                 }
                 position_x = owner_character->position_x+offset_0;
                 position_y = owner_character->position_y+offset_1;
-                if (sequence_time%2 == 0 && factor_2 < 180.0f) {
-                    PACKET(hisou_no_ikou_params_2, lookup_orientation_sine_quantized_abs(factor_2)*(-3.0), 0, 1);
+                if (sequence_time%2 == 0 && angle_2 < 180.0f) {
+                    PACKET(hisou_no_ikou_params_2, lookup_orientation_sine_quantized_abs(angle_2)*(-3.0), 0, 1);
                     if (owner_character->skill_levels[TenshiLevelHisouNoIkou] >= 4) hisou_no_ikou_params_2[2] = 5;
-                    if (factor_2 <= 90.0f) {
+                    if (angle_2 <= 90.0f) {
                         spawn_parented_related_object(
                             TenshiObjectHisouNoIkou,
-                            (lookup_orientation_cosine_quantized_abs(factor_2) * 20.0) *
+                            (lookup_orientation_cosine_quantized_abs(angle_2) * 20.0) *
                                     facing +
                                 position_x,
-                            lookup_orientation_sine_quantized_abs(factor_2) * 60.0 + position_y,
+                            lookup_orientation_sine_quantized_abs(angle_2) * 60.0 + position_y,
                             static_cast<unsigned char>(facing), -1,
                             hisou_no_ikou_params_2,
                             3);
                     } else {
                         spawn_parented_related_object(
                             TenshiObjectHisouNoIkou,
-                            (lookup_orientation_cosine_quantized_abs(factor_2) * 20.0) *
+                            (lookup_orientation_cosine_quantized_abs(angle_2) * 20.0) *
                                     facing +
                                 position_x,
-                            lookup_orientation_sine_quantized_abs(factor_2) * 60.0 + position_y,
+                            lookup_orientation_sine_quantized_abs(angle_2) * 60.0 + position_y,
                             static_cast<unsigned char>(facing), 1,
                             hisou_no_ikou_params_2,
                             3);
                     }
-                    PACKET(hisou_no_ikou_params_2, lookup_orientation_sine_quantized_abs(factor_2+180.0)*(-3.0), 0, 1);
+                    PACKET(hisou_no_ikou_params_2, lookup_orientation_sine_quantized_abs(angle_2+180.0)*(-3.0), 0, 1);
                     if (owner_character->skill_levels[TenshiLevelHisouNoIkou] >= 4) hisou_no_ikou_params_2[2] = 5;
-                    if (factor_2 <= -90.0f || factor_2 >= 90.0f) {
+                    if (angle_2 <= -90.0f || angle_2 >= 90.0f) {
                         spawn_parented_related_object(
                             TenshiObjectHisouNoIkou,
-                            (lookup_orientation_cosine_quantized_abs(factor_2 + 180.0) * 20.0) *
+                            (lookup_orientation_cosine_quantized_abs(angle_2 + 180.0) * 20.0) *
                                     facing +
                                 position_x,
-                            lookup_orientation_sine_quantized_abs(factor_2 + 180.0) * 60.0 +
+                            lookup_orientation_sine_quantized_abs(angle_2 + 180.0) * 60.0 +
                                 position_y,
                             static_cast<unsigned char>(facing), -1,
                             hisou_no_ikou_params_2,
@@ -870,16 +870,16 @@ void TenshiObject::update_action()
                     } else {
                         spawn_parented_related_object(
                             TenshiObjectHisouNoIkou,
-                            (lookup_orientation_cosine_quantized_abs(factor_2 + 180.0) * 20.0) *
+                            (lookup_orientation_cosine_quantized_abs(angle_2 + 180.0) * 20.0) *
                                     facing +
                                 position_x,
-                            lookup_orientation_sine_quantized_abs(factor_2 + 180.0) * 60.0 +
+                            lookup_orientation_sine_quantized_abs(angle_2 + 180.0) * 60.0 +
                                 position_y,
                             static_cast<unsigned char>(facing), 1,
                             hisou_no_ikou_params_2,
                             3);
                     }
-                    factor_2 += 12.0;
+                    angle_2 += 12.0;
                     owner_character->dispatch_character_wave_handle(13);
                 }
             }
@@ -923,15 +923,15 @@ void TenshiObject::update_action()
                 else color_alpha = 255;
                 if (owner_character->sequence_index <= 1) {
                     position_x = owner_character->position_x;
-                    { double previous_height = height_0; height_0 = static_cast<float>(previous_height + spin_1); }
-                    spin_1 *= AS_DOUBLE(0.85f);
-                    if (spin_1 < 2.0f) spin_1 = 2;
+                    { double previous_height = height_0; height_0 = static_cast<float>(previous_height + speed_1); }
+                    speed_1 *= AS_DOUBLE(0.85f);
+                    if (speed_1 < 2.0f) speed_1 = 2;
                     position_y = (height_0+100.0)*spawn_params[SpawnParamSpeed]+(owner_character->position_y+100.0);
                 }
                 if (owner_character->sequence_index == 2) {
-                    anchor_x_0 = owner_character->position_x;
+                    unread_float_0 = owner_character->position_x;
                     float delta = position_y-(owner_character->position_y+100.0);
-                    spin_1 = static_cast<float>(fabs(delta));
+                    distance_1 = static_cast<float>(fabs(delta));
                     color_alpha = 255;
                     if (spawn_params[SpawnParamSpeed] == 1.0) {
                         select_sequence(2);
@@ -965,8 +965,8 @@ void TenshiObject::update_action()
                         return;
                     }
                 }
-                position_x = (lookup_orientation_cosine_quantized_abs(-angle_2)*spin_1)*facing+owner_character->position_x;
-                position_y = lookup_orientation_sine_quantized_abs(-angle_2)*spin_1+(owner_character->position_y+100.0);
+                position_x = (lookup_orientation_cosine_quantized_abs(-angle_2)*distance_1)*facing+owner_character->position_x;
+                position_y = lookup_orientation_sine_quantized_abs(-angle_2)*distance_1+(owner_character->position_y+100.0);
                 float delta = (owner_character->position_y+100.0)-position_y;
                 if (fabs(delta) <= 50.0) {
                     for (int count = 0; count < 4; ++count) {
@@ -2590,15 +2590,15 @@ void TenshiObject::update_action()
                 }
                 owner_character->dispatch_character_wave_handle(1);
                 for (float n = 0; n < 16.0f; n += 1.0) {
-                    spin_1 = n*22.5-counter_0*3.0;
-                    story_scarlet_weather_rhapsody_params_3[0] = spin_1+45.0;
+                    angle_1 = n*22.5-counter_0*3.0;
+                    story_scarlet_weather_rhapsody_params_3[0] = angle_1+45.0;
                     story_scarlet_weather_rhapsody_params_3[1] = 6.0-counter_0;
                     story_scarlet_weather_rhapsody_params_3[2] = 2;
                     spawn_unparented_related_object(
                         TenshiStoryObjectScarletWeatherRhapsody,
-                        (lookup_orientation_cosine_quantized_abs(-spin_1) * 100.0) * facing +
+                        (lookup_orientation_cosine_quantized_abs(-angle_1) * 100.0) * facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(-spin_1) * 100.0 + position_y,
+                        lookup_orientation_sine_quantized_abs(-angle_1) * 100.0 + position_y,
                         static_cast<unsigned char>(facing), 1,
                         story_scarlet_weather_rhapsody_params_3,
                         3);

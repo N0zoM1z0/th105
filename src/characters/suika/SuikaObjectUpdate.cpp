@@ -997,7 +997,7 @@ void SuikaObject::update_action()
                         next_sequence_block();
                         return;
                     }
-                    if (owner_character->reset_only_short_1 != 1) break;
+                    if (owner_character->flag_1 != 1) break;
                     float packet[3];
                     packet[1] = 30.0f;
                     packet[2] = 0.0f;
@@ -1063,7 +1063,7 @@ void SuikaObject::update_action()
                         next_sequence_block();
                         return;
                     }
-                    if (owner_character->reset_only_short_1 != 1) break;
+                    if (owner_character->flag_1 != 1) break;
                     float packet[3];
                     packet[1] = 30.0f;
                     packet[2] = 1.0f;
@@ -1118,7 +1118,7 @@ void SuikaObject::update_action()
                             SuikaObjectGanKiDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             packet, 3);
                     }
-                    if (owner_character->reset_only_short_1 != 1) break;
+                    if (owner_character->flag_1 != 1) break;
                     float packet[3];
                     packet[1] = 30.0f;
                     packet[2] = 2.0f;
@@ -2650,14 +2650,14 @@ void SuikaObject::update_action()
                     float speed = static_cast<float>(RANDOM_FLOAT(60)*static_cast<double>(0.1f));
                     packet[1] = static_cast<float>(speed+0.5);
                     packet[2] = 2.0f;
-                    roll_0 = static_cast<float>(static_cast<double>(RANDOM_FLOAT(50))+25.0);
+                    radius_0 = static_cast<float>(static_cast<double>(RANDOM_FLOAT(50))+25.0);
                     spawn_unparented_related_object(
                         SuikaObjectUnshuuMusan,
                         static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0]) *
-                                               roll_0 * static_cast<double>(facing) +
+                                               radius_0 * static_cast<double>(facing) +
                                            position_x),
                         static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) *
-                                               roll_0 +
+                                               radius_0 +
                                            position_y),
                         static_cast<unsigned char>(facing), 1,
                         packet, 3);
@@ -4507,7 +4507,7 @@ void SuikaObject::update_action()
                             if (sequence_time%4 == 0) {
                                 float packet[3];
                                 for (float index = 0.0f;index < 3.0f;index += 1.0) {
-                                    packet[0] = static_cast<float>(index*120.0+spin_0);
+                                    packet[0] = static_cast<float>(index*120.0+angle_0);
                                     packet[1] = 30.0f;
                                     packet[2] = 17.0f;
                                     spawn_parented_related_object(
@@ -4525,14 +4525,14 @@ void SuikaObject::update_action()
                                         static_cast<unsigned char>(facing), 1,
                                         packet, 3);
                                 }
-                                spin_0 += 3.0;
+                                angle_0 += 3.0;
                             }
                             break;
                         case DifficultyNormal:
                             if (sequence_time%4 == 0) {
                                 float packet[3];
                                 for (float index = 0.0f;index < 4.0f;index += 1.0) {
-                                    packet[0] = static_cast<float>(index*90.0+spin_0);
+                                    packet[0] = static_cast<float>(index*90.0+angle_0);
                                     packet[1] = 30.0f;
                                     packet[2] = 17.0f;
                                     spawn_parented_related_object(
@@ -4550,7 +4550,7 @@ void SuikaObject::update_action()
                                         static_cast<unsigned char>(facing), 1,
                                         packet, 3);
                                 }
-                                spin_0 += 3.0;
+                                angle_0 += 3.0;
                             }
                             break;
                         }
@@ -4600,7 +4600,7 @@ void SuikaObject::update_action()
                         if (sequence_time%4 == 0) {
                             float packet[3];
                             for (float index = 0.0f;index < 5.0f;index += 1.0) {
-                                packet[0] = static_cast<float>(index*72.0+spin_0);
+                                packet[0] = static_cast<float>(index*72.0+angle_0);
                                 packet[1] = 30.0f;
                                 packet[2] = 17.0f;
                                 spawn_parented_related_object(
@@ -4617,7 +4617,7 @@ void SuikaObject::update_action()
                                     static_cast<unsigned char>(facing), 1,
                                     packet, 3);
                             }
-                            spin_0 += 3.0;
+                            angle_0 += 3.0;
                         }
                         if (sequence_time%8 == 0) {
                             float packet[3] = {
@@ -4665,7 +4665,7 @@ void SuikaObject::update_action()
                         if (sequence_time%4 == 0) {
                             float packet[3];
                             for (float index = 0.0f;index < 6.0f;index += 1.0) {
-                                packet[0] = static_cast<float>(index*60.0+spin_0);
+                                packet[0] = static_cast<float>(index*60.0+angle_0);
                                 packet[1] = 30.0f;
                                 packet[2] = 17.0f;
                                 spawn_parented_related_object(
@@ -4682,7 +4682,7 @@ void SuikaObject::update_action()
                                     static_cast<unsigned char>(facing), 1,
                                     packet, 3);
                             }
-                            spin_0 += 3.0;
+                            angle_0 += 3.0;
                         }
                         if (sequence_time%8 == 0) {
                             float packet[3] = {

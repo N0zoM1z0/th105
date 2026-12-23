@@ -243,20 +243,20 @@ __forceinline void Remilia::ring_servant_flier(float speed, bool charged)
     charge_card_gauge(50);
     switch (skill_levels[RemiliaLevelServantFlier]) {
     case 0:
-        speed_1 = charged ? 5.0f : 3.0f;
+        shot_count_1 = charged ? 5.0f : 3.0f;
         break;
     case 1:
     case 2:
     case 3:
-        speed_1 = charged ? 6.0f : 4.0f;
+        shot_count_1 = charged ? 6.0f : 4.0f;
         break;
     case 4:
-        speed_1 = charged ? 7.0f : 5.0f;
+        shot_count_1 = charged ? 7.0f : 5.0f;
         break;
     }
     float packet[4];
-    for (float n = 0.0f; static_cast<double>(n) < speed_1; n = static_cast<float>(n + 1.0)) {
-        packet[0] = static_cast<float>(360.0 * n / speed_1);
+    for (float n = 0.0f; static_cast<double>(n) < shot_count_1; n = static_cast<float>(n + 1.0)) {
+        packet[0] = static_cast<float>(360.0 * n / shot_count_1);
         packet[1] = speed;
         packet[2] = 0.0f;
         packet[3] = static_cast<float>(n * 5.0 + 60.0);

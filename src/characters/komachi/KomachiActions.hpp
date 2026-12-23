@@ -105,7 +105,8 @@ enum KomachiObjectAction {
     KomachiStoryObjectAwakenedJibakurei = 900,
     KomachiStoryObjectSenbetsuScythe = 901,
     KomachiStoryObjectSoulGameA = 902,
-    KomachiStoryObjectSoulGameB = 930
+    KomachiStoryObjectSoulGameB = 930,
+    KomachiObjectRiverFlowCastEffect = 990,
 };
 
 } // namespace th105

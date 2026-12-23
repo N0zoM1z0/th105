@@ -404,7 +404,7 @@ case MarisaObjectMeleeA: {
         }
     }
     if(sequence_index==1) {
-        ++count_0;
+        ++unread_short_0;
         scale_x*=0.85f;scale_y=scale_x;
         if(color_alpha<10) RETIRE();
         color_alpha-=10;
@@ -1765,7 +1765,7 @@ case MarisaObjectDragonMeteor: {
     FINISH();
 
 }
-case 854: {
+case MarisaObjectDragonMeteorCastEffect: {
 
     if(sequence_index==0) {
         if(sequence_time%2==0) {attack_state.remaining_hits=1;attack_state.collision_result=0;}
@@ -1782,7 +1782,7 @@ case 854: {
     FINISH();
 
 }
-case 855: {
+case MarisaObjectMasterSparkCastEffect: {
 
     if(sequence_index==0) {
         if(sequence_time%5==0) {attack_state.remaining_hits=1;attack_state.collision_result=0;}

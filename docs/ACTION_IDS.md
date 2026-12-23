@@ -14,10 +14,11 @@ Object actions (800 and up) take the name of the move whose action spawns them
 (`<Name>Object...`), with `Child` for an object spawned by another object and a
 letter when one move owns several. `Unlisted` marks an object of a skill or
 spell slot that no card teaches. Every object set shares 980, 998 and 999
-(`FighterCommonObjectAction`). A few ids keep their number because nothing outside the object itself spawns
-them: Aya 803; Komachi 990; Marisa 809, 854-856, 902, 910, 912, 913 and 989;
-Patchouli 822, 823 and 861; Reimu 804; Remilia 803 and 990; Sakuya 804; Tenshi
-899.
+(`FighterCommonObjectAction`). A few ids keep their number because nothing
+outside the object itself spawns them and their code names no move: Aya 803;
+Marisa 809, 856, 902, 910, 912, 913 and 989; Patchouli 822, 823 and 861; Reimu
+804; Remilia 803; Sakuya 804; Tenshi 899. `CastEffect` marks an object with no
+spawn call that retires when its owner leaves one spell action.
 
 Fighter actions with no card are named by what selects them:
 `<Name>FollowUpAction` and `<Name>StoryStageAction` in the same headers, and

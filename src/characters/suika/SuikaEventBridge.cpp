@@ -126,7 +126,7 @@ unsigned char Suika::handle_character_event(int event_code)
     case StoryCommandAppearBehindOpponent: {
         Character *const other = attack_state.opponent;
         position_y = 960.0f;
-        target_x_1 = other->position_x +
+        anchor_x_1 = other->position_x +
             250 * static_cast<signed char>(other->facing);
         facing = static_cast<signed char>(-other->facing);
         set_action(FighterStoryEntranceLeap);

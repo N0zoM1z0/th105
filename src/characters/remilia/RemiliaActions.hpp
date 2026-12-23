@@ -106,7 +106,8 @@ enum RemiliaObjectAction {
     RemiliaStoryObjectMiserableFate = 900,
     RemiliaStoryObjectBombardNight = 901,
     RemiliaStoryObjectVampireSwoop = 902,
-    RemiliaStoryObjectRemiliaStalker = 903
+    RemiliaStoryObjectRemiliaStalker = 903,
+    RemiliaObjectRedNightlessCastleCastEffect = 990,
 };
 
 // Reached from another move or a special input; no card table names them.

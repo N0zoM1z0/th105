@@ -440,12 +440,12 @@ void Aya::finalize_action()
     case AyaGensouFuubiPattern:
         angle_0 = 0;
         flag_0 = 0;
-        counter_1 = 0;
+        angle_1 = 0;
         count_1 = 0;
         work_float_2 = 0;
         delay_2 = 0;
         work_float_3 = 0;
-        phase_3 = 0;
+        count_3 = 0;
         interval_4 = 0;
         work_float_4 = 0;
         zero_velocity_acceleration();
