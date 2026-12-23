@@ -9,7 +9,10 @@
 
 namespace th105 {
 
-Ending::~Ending() { cluster.clear_timeline_content(); }
+Ending::~Ending()
+{
+    cluster.clear_timeline_content();
+}
 CLoadingWatch::~CLoadingWatch()
 {
     g_title_resource_manager.release_title_resource_handle(texture.value);

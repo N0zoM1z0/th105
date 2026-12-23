@@ -1,25 +1,18 @@
-// JP1.06a AliceObject slot+3C @ 0x0050C1C0. Numeric states and offset views
-// precede naming; complete callable and emitted metadata are compared together.
+// 0x0050C1C0: initial state of each AliceObject action.
 #include "characters/FighterCommandBits.hpp"
-#include "AliceObjectActionEntry.hpp"
+#include <stddef.h>
+#include "battle/collision/OutcomeRandom.hpp"
 #include "engine/AngleAtan2.hpp"
 #include <math.h>
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/alice/AliceActions.hpp"
+#include "characters/ObjectScriptMacros.hpp"
 
 using namespace th105;
 
 namespace th105 {
-#define SELECT() select_sequence(spawn_params[SpawnParamVariant])
-#define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed])
-#define SPAWN(a, l, c)                                                                           \
-    spawn_parented_related_object(a, position_x, position_y, facing, \
-                                  l, payload, c)
-#define UNSPAWN(a, l, c)                                                                           \
-    spawn_unparented_related_object(a, position_x, position_y, facing, \
-                                    l, payload, c)
-#define AIM()                                                                                    \
+#define AIM_AT_OPPONENT()                                                                                    \
     {                                                                                            \
         rotation_z = -atan2_degrees(                                                             \
             attack_state.opponent->position_y + 100.0 - position_y,          \
@@ -32,7 +25,10 @@ namespace th105 {
         distance_2 = distance;                                                                   \
         scale_x = distance_2 * 0.00390625;                                                       \
     }
-__forceinline static float random_float(int n) { return static_cast<unsigned>(selector_random_roll(n)); }
+__forceinline static float random_float(int n)
+{
+    return static_cast<unsigned>(selector_random_roll(n));
+}
 } // namespace th105
 
 void AliceObject::finalize_action()
@@ -56,13 +52,13 @@ void AliceObject::finalize_action()
     case AliceObjectShotBChild:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         return;
 
     case AliceObjectShotBA: {
         float payload[3];
         if (spawn_params[SpawnParamVariant] >= 2)
-            SELECT();
+            select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             velocity_x = 40;
             velocity_y = 10;
@@ -71,19 +67,19 @@ void AliceObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 6;
-            SPAWN(AliceObjectShot6B, 1, 3);
+            SPAWN_PARENTED(AliceObjectShot6B, 1, 3);
         }
         if (sequence_index == 10) {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 12;
             attack_state.remaining_hits = 8;
-            SPAWN(AliceObjectShotBA, 1, 3);
+            SPAWN_PARENTED(AliceObjectShotBA, 1, 3);
             for (float n = 0; n <= 3; n += 1.0) {
                 payload[0] = 0;
                 payload[1] = n * 90.0;
                 payload[2] = 11;
-                SPAWN(AliceObjectShotBA, 1, 3);
+                SPAWN_PARENTED(AliceObjectShotBA, 1, 3);
             }
         }
         if (sequence_index == 11) {
@@ -105,23 +101,23 @@ void AliceObject::finalize_action()
 
     case AliceObjectShot6B: {
         float payload[3];
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             velocity_x = 40;
             velocity_y = 0;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 6;
-            SPAWN(AliceObjectShot6B, 1, 3);
+            SPAWN_PARENTED(AliceObjectShot6B, 1, 3);
         }
         if (sequence_index == 6 && parent_object)
-            AIM();
+            AIM_AT_OPPONENT();
         return;
     }
 
     case AliceObjectShot6BChild:
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index >= 7) {
             random_0 = selector_random_roll(15) + 5;
             float product = random_float(15)*0.1f;
@@ -132,38 +128,38 @@ void AliceObject::finalize_action()
     case Alice::DEPLOYABLE_DOLL: {
         float payload[3];
         if (spawn_params[SpawnParamVariant] >= 2)
-            SELECT();
+            select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             velocity_x = 40;
             velocity_y = 0;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 7;
-            SPAWN(Alice::DEPLOYABLE_DOLL, 1, 3);
+            SPAWN_PARENTED(Alice::DEPLOYABLE_DOLL, 1, 3);
         }
         if (sequence_index == 7 && parent_object)
-            AIM();
+            AIM_AT_OPPONENT();
         return;
     }
 
     case AliceObjectDeployableDollChild:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         return;
 
     case AliceObjectShot6BChildB:
         scale_x = 4;
         scale_y = 0.1f;
         rotation_z = spawn_params[SpawnParamHeading];
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         count_0 = 0;
         return;
 
     case AliceObjectNingyouSousou: {
         float payload[3];
         attack_state.skill_index = 0;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 4;
             if (owner_character->skill_levels[AliceLevelNingyouSousou] >= 2)
@@ -173,10 +169,10 @@ void AliceObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 4;
-            SPAWN(AliceObjectNingyouSousou, 1, 3);
+            SPAWN_PARENTED(AliceObjectNingyouSousou, 1, 3);
         }
         if (sequence_index == 4 && parent_object)
-            AIM();
+            AIM_AT_OPPONENT();
         if (sequence_index == 5) {
             scale_y = scale_x = 2.5f;
             rotation_x = random_float(5) + 70.0;
@@ -190,15 +186,15 @@ void AliceObject::finalize_action()
         float payload[3];
         attack_state.remaining_hits = 1;
         attack_state.skill_index = 4;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 2;
-            SPAWN(AliceObjectNingyouKisou, 1, 3);
+            SPAWN_PARENTED(AliceObjectNingyouKisou, 1, 3);
         }
         if (sequence_index == 2 && parent_object)
-            AIM();
+            AIM_AT_OPPONENT();
         if (sequence_index == 3) {
             scale_y = scale_x = 2;
             rotation_x = random_float(5) + 70.0;
@@ -212,16 +208,16 @@ void AliceObject::finalize_action()
         float payload[3];
         attack_state.skill_index = 1;
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
         if (sequence_index == 2) {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 3;
-            UNSPAWN(AliceObjectNingyouMusou, 1, 3);
+            SPAWN_UNPARENTED(AliceObjectNingyouMusou, 1, 3);
             payload[2] = 4;
-            UNSPAWN(AliceObjectNingyouMusou, 1, 3);
+            SPAWN_UNPARENTED(AliceObjectNingyouMusou, 1, 3);
         }
         if (sequence_index == 4)
             rotation_z = random_float(360);
@@ -232,7 +228,7 @@ void AliceObject::finalize_action()
         float payload[3];
         attack_state.skill_index = 5;
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             velocity_x = spawn_params[SpawnParamVelocityX0];
             velocity_y = spawn_params[SpawnParamVelocityY1];
@@ -242,9 +238,9 @@ void AliceObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 3;
-            UNSPAWN(AliceObjectNingyouKasou, 1, 3);
+            SPAWN_UNPARENTED(AliceObjectNingyouKasou, 1, 3);
             payload[2] = 4;
-            UNSPAWN(AliceObjectNingyouKasou, 1, 3);
+            SPAWN_UNPARENTED(AliceObjectNingyouKasou, 1, 3);
         }
         if (sequence_index == 4)
             rotation_z = random_float(360);
@@ -255,7 +251,7 @@ void AliceObject::finalize_action()
         float payload[3];
         attack_state.skill_index = 9;
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 9) {
             stage_projection_enabled = 1;
             velocity_x = spawn_params[SpawnParamVelocityX0];
@@ -265,9 +261,9 @@ void AliceObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 3;
-            UNSPAWN(AliceObjectOoedoKarakuriDoll, 1, 3);
+            SPAWN_UNPARENTED(AliceObjectOoedoKarakuriDoll, 1, 3);
             payload[2] = 4;
-            UNSPAWN(AliceObjectOoedoKarakuriDoll, 1, 3);
+            SPAWN_UNPARENTED(AliceObjectOoedoKarakuriDoll, 1, 3);
         }
         if (sequence_index == 4)
             rotation_z = random_float(360);
@@ -277,7 +273,7 @@ void AliceObject::finalize_action()
     case AliceObjectNingyouOkisou: {
         float payload[4];
         attack_state.skill_index = 2;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
             velocity_x = spawn_params[SpawnParamVelocityX0];
@@ -286,10 +282,10 @@ void AliceObject::finalize_action()
             payload[1] = 0;
             payload[2] = 6;
             payload[3] = 0;
-            SPAWN(AliceObjectNingyouOkisou, 1, 4);
+            SPAWN_PARENTED(AliceObjectNingyouOkisou, 1, 4);
         }
         if (sequence_index == 6 && parent_object)
-            AIM();
+            AIM_AT_OPPONENT();
         return;
     }
 
@@ -297,7 +293,7 @@ void AliceObject::finalize_action()
         float payload[3];
         attack_state.skill_index = 6;
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             velocity_x = -2;
             velocity_y = 0;
@@ -317,7 +313,7 @@ void AliceObject::finalize_action()
     case Alice::COMMANDED_DOLL: {
         float payload[3];
         attack_state.skill_index = 3;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 4;
             if (owner_character->skill_levels[AliceLevelNingyouShinki] >= 2)
@@ -327,10 +323,10 @@ void AliceObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 4;
-            SPAWN(AliceObjectNingyouSousou, 1, 3);
+            SPAWN_PARENTED(AliceObjectNingyouSousou, 1, 3);
         }
         if (sequence_index == 4 && parent_object)
-            AIM();
+            AIM_AT_OPPONENT();
         if (sequence_index == 5) {
             scale_y = scale_x = 2.5f;
             rotation_x = random_float(5) + 70.0;
@@ -342,7 +338,7 @@ void AliceObject::finalize_action()
 
     case Alice::DOLL_CHAIN_PROJECTILE:
         attack_state.skill_index = 11;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 3 || sequence_index == 5 || sequence_index == 6)
             attack_state.remaining_hits = 1;
         if (sequence_index == 2 || sequence_index == 4)
@@ -359,12 +355,12 @@ void AliceObject::finalize_action()
         attack_state.skill_index = 7;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 5) {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 6;
-            SPAWN(AliceObjectOrbitDollActivation, 1, 3);
+            SPAWN_PARENTED(AliceObjectOrbitDollActivation, 1, 3);
         }
         if (sequence_index == 6) {
             attack_state.remaining_hits = 0;
@@ -378,12 +374,12 @@ void AliceObject::finalize_action()
         float payload[3];
         attack_state.remaining_hits = 1;
         attack_state.skill_index = 7;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 5) {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 6;
-            SPAWN(AliceObjectOrbitDollAllActivation, 1, 3);
+            SPAWN_PARENTED(AliceObjectOrbitDollAllActivation, 1, 3);
         }
         if (sequence_index == 6) {
             attack_state.remaining_hits = 0;
@@ -395,12 +391,12 @@ void AliceObject::finalize_action()
 
     case AliceObjectMelee: {
         float payload[3];
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 10;
-            SPAWN(AliceObjectMelee, 1, 3);
+            SPAWN_PARENTED(AliceObjectMelee, 1, 3);
         }
         if (sequence_index == 5 || sequence_index == 13)
             rotation_z = spawn_params[SpawnParamHeading];
@@ -408,7 +404,7 @@ void AliceObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 10;
-            SPAWN(AliceObjectMelee, 1, 3);
+            SPAWN_PARENTED(AliceObjectMelee, 1, 3);
         }
         if (sequence_index == 8) {
             for (int n = 0; n < 6; ++n) {
@@ -416,18 +412,18 @@ void AliceObject::finalize_action()
                 payload[1] = 0;
                 payload[2] = 6;
                 if (!(payload[0] <= 90.0) && !(payload[0] >= 270.0))
-                    SPAWN(AliceObjectMelee, 1, 3);
+                    SPAWN_PARENTED(AliceObjectMelee, 1, 3);
                 else
-                    SPAWN(AliceObjectMelee, -1, 3);
+                    SPAWN_PARENTED(AliceObjectMelee, -1, 3);
             }
         }
         if (sequence_index == 10 && parent_object)
-            AIM();
+            AIM_AT_OPPONENT();
         if (sequence_index == 11) {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 10;
-            SPAWN(AliceObjectMelee, 1, 3);
+            SPAWN_PARENTED(AliceObjectMelee, 1, 3);
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
             rotation_z = spawn_params[SpawnParamHeading];
@@ -436,7 +432,7 @@ void AliceObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 10;
-            SPAWN(AliceObjectMelee, 1, 3);
+            SPAWN_PARENTED(AliceObjectMelee, 1, 3);
         }
         if (sequence_index == 16) {
             for (int n = 0; n < 6; ++n) {
@@ -444,16 +440,16 @@ void AliceObject::finalize_action()
                 payload[1] = 0;
                 payload[2] = 14;
                 if (!(payload[0] <= 90.0) && !(payload[0] >= 270.0))
-                    SPAWN(AliceObjectMelee, 1, 3);
+                    SPAWN_PARENTED(AliceObjectMelee, 1, 3);
                 else
-                    SPAWN(AliceObjectMelee, -1, 3);
+                    SPAWN_PARENTED(AliceObjectMelee, -1, 3);
             }
         }
         if (sequence_index == 19) {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 10;
-            SPAWN(AliceObjectMelee, 1, 3);
+            SPAWN_PARENTED(AliceObjectMelee, 1, 3);
         }
         if (sequence_index == 22) {
             scale_y = scale_x = 2;
@@ -467,7 +463,7 @@ void AliceObject::finalize_action()
     case AliceObjectArtfulSacrifice: {
         float payload[3];
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             float const dx = attack_state.opponent->position_x-position_x;
             float const magnitude = fabs(static_cast<double>(dx));
@@ -480,14 +476,14 @@ void AliceObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 3;
-            UNSPAWN(AliceObjectArtfulSacrifice, -1, 3);
+            SPAWN_UNPARENTED(AliceObjectArtfulSacrifice, -1, 3);
             payload[2] = 4;
-            UNSPAWN(AliceObjectArtfulSacrifice, 1, 3);
+            SPAWN_UNPARENTED(AliceObjectArtfulSacrifice, 1, 3);
             for (int angle = 0; angle < 360; angle += 45) {
                 payload[0] = angle;
                 payload[1] = 30;
                 payload[2] = 5;
-                UNSPAWN(AliceObjectArtfulSacrifice, 1, 3);
+                SPAWN_UNPARENTED(AliceObjectArtfulSacrifice, 1, 3);
             }
         }
         if (sequence_index == 5)
@@ -499,7 +495,7 @@ void AliceObject::finalize_action()
         float payload[4];
         speed_2 = 20;
         radius_3 = 100;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             anchor_x_0 = position_x;
             saved_y_1 = position_y;
@@ -507,10 +503,10 @@ void AliceObject::finalize_action()
             payload[1] = 0;
             payload[2] = 4;
             payload[3] = 0;
-            SPAWN(AliceObjectLittleLegion, 1, 4);
+            SPAWN_PARENTED(AliceObjectLittleLegion, 1, 4);
         }
         if (sequence_index == 4 && parent_object)
-            AIM();
+            AIM_AT_OPPONENT();
         if (sequence_index == 5) {
             scale_y = scale_x = 2;
             rotation_x = 70;
@@ -521,12 +517,12 @@ void AliceObject::finalize_action()
     case AliceObjectShanghaiDoll: {
         float payload[3];
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 5) {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 6;
-            SPAWN(AliceObjectShanghaiDoll, 1, 3);
+            SPAWN_PARENTED(AliceObjectShanghaiDoll, 1, 3);
         }
         if (sequence_index == 6) {
             owner_character->dispatch_character_wave_handle(23);
@@ -542,7 +538,7 @@ void AliceObject::finalize_action()
     case AliceObjectReturnInanimateness: {
         float payload[3];
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             float const dx = attack_state.opponent->position_x-position_x;
             float const magnitude = fabs(static_cast<double>(dx));
@@ -555,14 +551,14 @@ void AliceObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 3;
-            UNSPAWN(AliceObjectReturnInanimateness, -1, 3);
+            SPAWN_UNPARENTED(AliceObjectReturnInanimateness, -1, 3);
             payload[2] = 4;
-            UNSPAWN(AliceObjectReturnInanimateness, 1, 3);
+            SPAWN_UNPARENTED(AliceObjectReturnInanimateness, 1, 3);
             for (int angle = 0; angle < 360; angle += 30) {
                 payload[0] = angle;
                 payload[1] = 40;
                 payload[2] = 5;
-                UNSPAWN(AliceObjectReturnInanimateness, 1, 3);
+                SPAWN_UNPARENTED(AliceObjectReturnInanimateness, 1, 3);
             }
         }
         if (sequence_index == 5)
@@ -573,7 +569,7 @@ void AliceObject::finalize_action()
     case AliceObjectDollsWar: {
         float payload[4];
         speed_2 = 30;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             anchor_x_0 = position_x;
             saved_y_1 = position_y;
@@ -581,10 +577,10 @@ void AliceObject::finalize_action()
             payload[1] = 0;
             payload[2] = 4;
             payload[3] = 0;
-            SPAWN(AliceObjectLittleLegion, 1, 4);
+            SPAWN_PARENTED(AliceObjectLittleLegion, 1, 4);
         }
         if (sequence_index == 4 && parent_object)
-            AIM();
+            AIM_AT_OPPONENT();
         if (sequence_index == 5) {
             scale_y = scale_x = 2;
             rotation_x = 70;
@@ -601,12 +597,12 @@ void AliceObject::finalize_action()
     case AliceObjectHouraiDoll: {
         float payload[3];
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 5) {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 6;
-            SPAWN(AliceObjectHouraiDoll, 1, 3);
+            SPAWN_PARENTED(AliceObjectHouraiDoll, 1, 3);
         }
         if (sequence_index == 6) {
             owner_character->dispatch_character_wave_handle(27);
@@ -618,15 +614,15 @@ void AliceObject::finalize_action()
 
     case AliceObjectSeekerDolls: {
         float payload[4];
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 7;
-            SPAWN(AliceObjectSeekerDolls, 1, 3);
+            SPAWN_PARENTED(AliceObjectSeekerDolls, 1, 3);
         }
         if (sequence_index == 7 && parent_object)
-            AIM();
+            AIM_AT_OPPONENT();
         if (sequence_index == 8) {
             spin_0 = (static_cast<int>(spawn_params[SpawnParamOrdinal3])%2) * 4 - 2.0;
             attack_state.collision_result = 0;
@@ -638,19 +634,19 @@ void AliceObject::finalize_action()
             payload[1] = 0;
             payload[2] = 9;
             payload[3] = 0;
-            SPAWN(AliceObjectSeekerDolls, 1, 4);
+            SPAWN_PARENTED(AliceObjectSeekerDolls, 1, 4);
         }
         return;
     }
 
     case AliceObjectHollandDoll: {
         float payload[3];
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 7;
-            SPAWN(AliceObjectHollandDoll, -1, 3);
+            SPAWN_PARENTED(AliceObjectHollandDoll, -1, 3);
         }
         if (sequence_index == 3) {
             ease_0 = 1;
@@ -666,19 +662,19 @@ void AliceObject::finalize_action()
 
     case AliceObjectFutureBunraku: {
         float payload[3];
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             velocity_x = 10;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 20;
-            SPAWN(AliceObjectFutureBunraku, -1, 3);
+            SPAWN_PARENTED(AliceObjectFutureBunraku, -1, 3);
             payload[2] = 24;
-            SPAWN(AliceObjectFutureBunraku, -1, 3);
+            SPAWN_PARENTED(AliceObjectFutureBunraku, -1, 3);
         }
         if (sequence_index == 21 || sequence_index == 22) {
             rotation_z = spawn_params[SpawnParamHeading];
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 23) {
             scale_y = scale_x = 2.5f;
@@ -694,7 +690,7 @@ void AliceObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 34;
-            SPAWN(AliceObjectFutureBunraku, 1, 3);
+            SPAWN_PARENTED(AliceObjectFutureBunraku, 1, 3);
         }
         if (sequence_index == 34) {
             owner_character->dispatch_character_wave_handle(23);
@@ -706,7 +702,7 @@ void AliceObject::finalize_action()
     }
 
     case Alice::SPELL_COMMANDED_DOLL:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 6)
             scale_y = scale_x = random_float(10)*0.1f + 0.5;
         return;
@@ -715,16 +711,16 @@ void AliceObject::finalize_action()
         float payload[3];
         attack_state.skill_index = 1;
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
         if (sequence_index == 3) {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 4;
-            UNSPAWN(AliceStoryObjectSuicideSquad, 1, 3);
+            SPAWN_UNPARENTED(AliceStoryObjectSuicideSquad, 1, 3);
             payload[2] = 5;
-            UNSPAWN(AliceStoryObjectSuicideSquad, 1, 3);
+            SPAWN_UNPARENTED(AliceStoryObjectSuicideSquad, 1, 3);
         }
         if (sequence_index == 5)
             rotation_z = random_float(360);
@@ -734,15 +730,15 @@ void AliceObject::finalize_action()
     case AliceStoryObjectSoldierOfCross: {
         float payload[3];
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 2;
-            SPAWN(AliceStoryObjectSoldierOfCross, 1, 3);
+            SPAWN_PARENTED(AliceStoryObjectSoldierOfCross, 1, 3);
         }
         if (sequence_index == 2 && parent_object)
-            AIM();
+            AIM_AT_OPPONENT();
         if (sequence_index == 3 || sequence_index == 4) {
             scale_y = scale_x = 2;
             rotation_x = random_float(5) + 70.0;
@@ -753,7 +749,7 @@ void AliceObject::finalize_action()
     }
 
     case AliceStoryObjectSoullessFolkDance:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
             rotation_z = spawn_params[SpawnParamHeading];
@@ -769,12 +765,12 @@ void AliceObject::finalize_action()
         float payload[3];
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index <= 6) {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = sequence_index + 7.0;
-            UNSPAWN(AliceStoryObjectSoullessFolkDanceChild, 1, 3);
+            SPAWN_UNPARENTED(AliceStoryObjectSoullessFolkDanceChild, 1, 3);
             scale_y = 0.5f;
             scale_x = 3;
         }
@@ -784,13 +780,13 @@ void AliceObject::finalize_action()
     case FighterObjectParticle:
         start_common_particle();
         return;
-        // Explicit no-op state has its own observed switch-table entry.
+        // The no-op state has its own switch entry.
 
     case FighterObjectGuardBarrier:
         return;
 
     case FighterObjectStoryCarrier:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             velocity_x = spawn_params[SpawnParamVelocityX0];
             velocity_y = spawn_params[SpawnParamVelocityY1];
@@ -800,9 +796,5 @@ void AliceObject::finalize_action()
 }
 
 namespace th105 {
-#undef AIM
-#undef UNSPAWN
-#undef SPAWN
-#undef MOVE
-#undef SELECT
+#undef AIM_AT_OPPONENT
 }

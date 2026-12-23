@@ -1,10 +1,11 @@
 #pragma once
 
-// Shared native RTTI tag. ScenarioData places it at +4 over its first member,
-// while AnimationObject places it at +0x130 over its own state. It carries no
-// instance storage. Its methods announce the weather and move the stage
+// RTTI tag without instance storage: at +4 of ScenarioData and at +0x130 of
+// AnimationObject. Its methods announce the weather and move the stage
 // background.
-namespace th105 { struct BattleObjectManager; }
+namespace th105 {
+struct BattleObjectManager;
+}
 
 class Environment {
 public:

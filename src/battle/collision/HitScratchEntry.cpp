@@ -1,5 +1,5 @@
 #include "Collision.hpp"
-#include "battle/info/InfoComboRuntime.hpp"
+#include "battle/info/InfoCombo.hpp"
 
 template __declspec(noinline) void std::deque<th105::ComboLabel>::clear();
 

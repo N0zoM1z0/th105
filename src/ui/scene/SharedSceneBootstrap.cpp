@@ -1,8 +1,8 @@
 #define WIN32_LEAN_AND_MEAN
-#include "battle/BattleObjectManagerRuntime.hpp"
+#include "battle/BattleObjectManager.hpp"
 #include "battle/effects/EventEffectStateData.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
-#include "battle/SharedBattleRuntime.hpp"
+#include "battle/SharedBattle.hpp"
 #include "battle/info/InfoManagerResources.hpp"
 
 #include <string.h>

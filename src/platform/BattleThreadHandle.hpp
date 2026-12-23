@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-// Shared nonvirtual handle/id pair used by the native thread owners.
+// A thread handle and ID, shared by the thread owners.
 class BattleThreadHandle {
 public:
     BattleThreadHandle();

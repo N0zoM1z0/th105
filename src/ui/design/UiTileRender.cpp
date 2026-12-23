@@ -8,12 +8,13 @@
 
 using namespace th105;
 
-// The target materializes shared geometry/UV values as float before reuse.
-// The exact comparison uses the gpt-web-design-number-render link.
+// Geometry and UV values are rounded to float before they are reused.
 #pragma float_control(except, off, push)
 void CTile::render(float x, float y, int column, int row)
 {
-    struct TileSamples { float first, second; } samples;
+    struct TileSamples {
+        float first, second;
+    } samples;
     const float left = x - pivot_x * scale_x - 0.5f;
     vertices[0].x = left;
     const float top = y - pivot_y * scale_y - 0.5f;

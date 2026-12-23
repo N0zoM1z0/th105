@@ -1,8 +1,8 @@
-// JP1.06a CTile texture options4098E0; complete canonical266-byte match.
-#include "CNumberRuntime.hpp"
+// 0x004098E0: CTile texture options.
+#include "CNumber.hpp"
 #include "ui/scene/Title.hpp"
 using namespace th105;
-// Preserve each observed unsigned conversion and division under the FP environment.
+// Each value is converted as unsigned and divided under this FP environment.
 #pragma fenv_access(on)
 void CTile::set_texture_options(
     unsigned int handle,

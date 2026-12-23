@@ -1,25 +1,12 @@
 #include "network/transport/NetworkWinsockConnection.hpp"
-#include "network/transport/NetworkReceiveLock.hpp"
+#include "engine/ScopedCriticalSection.hpp"
 #include <string.h>
 #include <new>
-#include "platform/Win32Constants.hpp"
+#include <windows.h>
+// Winsock 1 declarations: these calls go through the import thunks.
+#include <winsock.h>
 
 namespace th105 {
-
-extern "C" __declspec(dllimport) int __stdcall GetExitCodeThread(
-    void *thread, unsigned long *exit_code);
-extern "C" unsigned short __stdcall htons(unsigned short port);
-extern "C" unsigned long __stdcall inet_addr(const char *address);
-struct NetworkReceiveHostEntry {
-    char *name;
-    char **aliases;
-    short address_type;
-    short address_size;
-    char **addresses;
-};
-extern "C" NetworkReceiveHostEntry *__stdcall gethostbyname(const char *name);
-extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
-    void *handle, unsigned long milliseconds);
 
 static void __stdcall clear_connection_endpoints(
     std::vector<NetworkSocketAddress> &endpoints)
@@ -32,7 +19,7 @@ static __forceinline bool connection_worker_active(const BattleThreadHandle &wor
     if (worker.native_handle() != 0) {
         unsigned long exit_code;
         GetExitCodeThread(worker.native_handle(), &exit_code);
-        return exit_code == th105::Win32StillActive;
+        return exit_code == STILL_ACTIVE;
     }
     return false;
 }
@@ -42,7 +29,7 @@ char CNetworkUDP::start_connection(const char *endpoint,
 {
     if (connection_worker_active(connection_worker))
         return 0;
-    NetworkReceiveLock lock(&endpoint_lock);
+    ScopedCriticalSection lock(&endpoint_lock);
     if (connection_state == TransportContacting || connection_state == TransportJoinPending)
         return 0;
     if (size < 0xffff) {
@@ -66,10 +53,10 @@ char CNetworkUDP::start_connection(const char *endpoint,
         connection_endpoint.port = htons(port);
         connection_endpoint.address = inet_addr(endpoint);
         if (connection_endpoint.address == 0xffffffffU) {
-            NetworkReceiveHostEntry *host = gethostbyname(endpoint);
+            hostent *host = gethostbyname(endpoint);
             if (!host)
                 return 0;
-            const char *const &address = host->addresses[0];
+            const char *const &address = host->h_addr_list[0];
             if (!address)
                 return 0;
             connection_endpoint.address =

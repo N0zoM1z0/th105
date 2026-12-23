@@ -2,9 +2,12 @@
 #include "ui/scene/Title.hpp"
 #include "engine/D3DRenderStates.hpp"
 namespace th105 {
-struct LineVertex { float x, y, z, rhw; unsigned color; };
+struct LineVertex {
+    float x, y, z, rhw;
+    unsigned color;
+};
 typedef char LineVertexSize[sizeof(LineVertex) == 20 ? 1 : -1];
-// Preserve the observed single-precision subtraction/store graph.
+// Single-precision subtraction before each store.
 #pragma fenv_access(on)
 int CRenderer::draw_line(float x1, float y1, float x2, float y2, unsigned color)
 {

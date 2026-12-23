@@ -1,42 +1,20 @@
 #include "SceneTransitionState.hpp"
 #include "battle/GameMode.hpp"
-#include "battle/scenario/StoryLoadRuntime.hpp"
+#include "battle/scenario/StoryLoad.hpp"
 #include "ui/IndexedEventWaveResources.hpp"
 #include "ui/scene/AsyncSceneLoad.hpp"
 #include "ui/scene/SceneManagerBootstrap.hpp"
+#include "engine/ScopedEvent.hpp"
+#include <windows.h>
+#include <objbase.h>
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) void *__stdcall CreateEventA(
-    void *, int, int, const char *);
-extern "C" __declspec(dllimport) unsigned __stdcall WaitForSingleObject(
-    void *, unsigned);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
 
-struct SceneLoadEventWait {
-    void *handle;
-    unsigned wait_ms;
-
-    SceneLoadEventWait()
-        : handle(CreateEventA(0, 0, 0, 0)), wait_ms(0x10)
-    {
-    }
-    ~SceneLoadEventWait()
-    {
-        CloseHandle(handle);
-    }
-    void wait()
-    {
-        WaitForSingleObject(handle, wait_ms);
-    }
-};
-
-extern "C" __declspec(dllimport) long __stdcall CoInitialize(void *);
-extern "C" __declspec(dllimport) void __stdcall CoUninitialize();
 
 unsigned char __cdecl start_async_engine_scene_load(int scene)
 {
-    SceneLoadEventWait event;
+    ScopedEventWait event;
     while (g_async_scene_thread.is_running())
         event.wait();
 

@@ -1,5 +1,4 @@
-// Complete caller/private-helper island; keep these definitions in one TU.
-// Target ABI and nonexact residuals: docs/APPLICATION_BOOTSTRAP_2026_10_16.md.
+// Application bootstrap and its private helpers.
 #include "platform/ApplicationState.hpp"
 #include "platform/SystemUtilities.hpp"
 #include "engine/D3DBackend.hpp"
@@ -21,28 +20,15 @@
 // A link with ApplicationLifecycle.cpp uses its real thread-handle methods.
 #ifndef TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE
 #define TH105_SEPARATE_BATTLE_THREAD_WAIT
-#include "platform/BattleThreadHandleRuntime.cpp"
+#include "platform/BattleThreadHandle.cpp"
+#include <windows.h>
+#include <mmsystem.h>
+#include <objbase.h>
 #undef TH105_SEPARATE_BATTLE_THREAD_WAIT
 #endif
 
 namespace th105 {
-extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void *, char *, unsigned long);
-extern "C" __declspec(dllimport) long __stdcall GetWindowLongA(void *, int);
-extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void *, const char *, const char *, unsigned);
-extern "C" __declspec(dllimport) int __stdcall GetWindowInfo(void *, void *);
-extern "C" __declspec(dllimport) unsigned __stdcall timeBeginPeriod(unsigned);
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
-extern "C" __declspec(dllimport) long __stdcall CoInitialize(void *);
-extern "C" __declspec(dllimport) int __stdcall ShowCursor(int);
-extern "C" __declspec(dllimport) long __stdcall CoCreateInstance(const Guid &, void *, unsigned long, const Guid &, void **);
 
-struct BootstrapRect { long left, top, right, bottom; };
-struct BootstrapWindowInfo {
-    unsigned size;
-    BootstrapRect window, client;
-    unsigned style, extended_style, status, border_x, border_y;
-    unsigned short window_type, creator_version;
-};
 struct BootstrapDirect3D9 : D3DUnknown {
     virtual D3DHResult __stdcall RegisterSoftwareDevice(void *) = 0;
     virtual unsigned __stdcall GetAdapterCount() = 0;
@@ -62,7 +48,10 @@ struct BootstrapDirect3D9 : D3DUnknown {
 };
 extern "C" BootstrapDirect3D9 *__stdcall Direct3DCreate9(unsigned);
 
-struct BootstrapSoundCaps { unsigned size; unsigned fields[23]; };
+struct BootstrapSoundCaps {
+    unsigned size;
+    unsigned fields[23];
+};
 struct BootstrapDirectSound8 : DirectSound8 {
     virtual HResult __stdcall get_caps(BootstrapSoundCaps *) = 0;
     virtual HResult __stdcall duplicate_buffer(DirectSoundBuffer *, DirectSoundBuffer **) = 0;
@@ -70,7 +59,7 @@ struct BootstrapDirectSound8 : DirectSound8 {
     virtual HResult __stdcall compact() = 0;
     virtual HResult __stdcall get_speaker_config(ULong *) = 0;
     virtual HResult __stdcall set_speaker_config(ULong) = 0;
-    virtual HResult __stdcall initialize(const Guid *) = 0;
+    virtual HResult __stdcall initialize(const GUID *) = 0;
     virtual HResult __stdcall verify_certification(ULong *) = 0;
 };
 
@@ -170,14 +159,14 @@ static bool __stdcall initialize_graphics(HWND__ *window, int width, int height,
     } else {
         struct __declspec(align(16)) ClientAreaQuery {
             long width;
-            BootstrapWindowInfo info;
+            WINDOWINFO info;
         } client;
-        BootstrapWindowInfo &info = client.info;
+        WINDOWINFO &info = client.info;
         memset(&info, 0, sizeof(info));
         GetWindowInfo(window, &info);
-        client.width = info.client.right - info.client.left;
+        client.width = info.rcClient.right - info.rcClient.left;
         parameters.back_buffer_width = client.width;
-        buffer_height = info.client.bottom - info.client.top;
+        buffer_height = info.rcClient.bottom - info.rcClient.top;
     }
     parameters.back_buffer_format = g_d3d_backend.adapter_display_mode.format;
     parameters.back_buffer_height = buffer_height;
@@ -254,7 +243,6 @@ static bool __stdcall initialize_audio(HWND__ *window, BootstrapAudioOptions fla
     return true;
 }
 
-typedef char BootstrapWindowInfoSize[sizeof(BootstrapWindowInfo) == 60 ? 1 : -1];
 typedef char BootstrapSoundCapsSize[sizeof(BootstrapSoundCaps) == 96 ? 1 : -1];
 typedef char BootstrapRunningOffset[offsetof(ApplicationState, running) == 0x4c ? 1 : -1];
 typedef char BootstrapManagerOffset[offsetof(ApplicationState, manager) == 0x74 ? 1 : -1];

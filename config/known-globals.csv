@@ -29,7 +29,7 @@ address,name,module,confidence,evidence
 0x006FBD38,g_selected_input_sources,input,observed,Current invalidate/read-source helpers share this indexed signed-byte source table
 0x006FBD3C,g_selected_inputs,input,observed,Current invalidate/get-selected-input helpers share this indexed pointer table
 0x006FCF80,g_combined_menu_input,input,observed,Current combined-menu-input accessor returns this base and current callers consume counter fields at +0x38/+0x3C
-0x006FBDD0,g_player2_input,input,observed,Current get_player2_input returns this storage and accepted battle/input callers resolve the helper
+0x006FBDD0,g_player2_input,input,observed,Current get_replay_storage returns this storage and accepted battle/input callers resolve the helper
 0x006FBD44,g_session_setup_option,input,observed,Current getter/setter at 0x0043B070/0x0043B080 share this option dword
 0x006FBD5C,g_network_session,network,observed,Current 0x0043B090 returns this session pointer and accepted control/setup callers resolve it
 0x006FA1FC,g_mt19937_index,engine,observed,Exact 0x004066B0 reads/writes this MT19937 index; target initial dword is 625

@@ -2,18 +2,19 @@
 #include <stddef.h>
 #include "assets/ReplayCodec.hpp"
 
-// Shared game-memory codec for score files and network replay packets.
-// Provider headers/sources are independently pinned by png-source-lock.json.
+// Codec shared by score files and network replay packets.
 namespace th105 {
 typedef char ReplayZStreamSize[sizeof(z_stream) == 56 ? 1 : -1];
 typedef char ReplayZStreamAlignment[__alignof(z_stream) == 4 ? 1 : -1];
 typedef char ReplayZStreamOutput[offsetof(z_stream, avail_out) == 16 ? 1 : -1];
-// Native early failures do not call End. Preserve this ownership policy.
+// An early failure does not call End.
 
 unsigned __cdecl encode_score_payload(const unsigned char *input,unsigned length,unsigned char *output,unsigned capacity)
 {
  z_stream stream;
- stream.zalloc=0;stream.zfree=0;stream.opaque=0;
+ stream.zalloc = 0;
+ stream.zfree = 0;
+ stream.opaque = 0;
  if(deflateInit(&stream,Z_DEFAULT_COMPRESSION)!=Z_OK)return 0;
  stream.next_in=const_cast<unsigned char *>(input);
  stream.avail_in=length;
@@ -27,7 +28,9 @@ unsigned __cdecl encode_score_payload(const unsigned char *input,unsigned length
 unsigned __cdecl decode_score_payload(const unsigned char *input,unsigned length,unsigned char *output,unsigned capacity)
 {
  z_stream stream;
- stream.zalloc=0;stream.zfree=0;stream.opaque=0;
+ stream.zalloc = 0;
+ stream.zfree = 0;
+ stream.opaque = 0;
  if(inflateInit(&stream)!=Z_OK)return 0;
  stream.next_in=const_cast<unsigned char *>(input);
  stream.avail_in=length;

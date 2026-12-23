@@ -2,9 +2,6 @@
 
 #include "characters/CharacterEx.hpp"
 
-namespace th105 {
-}
-
 // The Tenshi fighter (RTTI .?AVTenshi@@); its own state follows CharacterEx at +0x7A4.
 class Tenshi : public th105::CharacterEx {
 public:

@@ -4,8 +4,8 @@
 #include "battle/WeatherIds.hpp"
 #include <deque>
 #include "battle/collision/Collision.hpp"
-#include "battle/spell/SpellRuntime.hpp"
-#include "battle/PairEmbeddedMode.hpp"
+#include "battle/spell/Spell.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
 #include "characters/CharacterEx.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/BattleState.hpp"
@@ -14,7 +14,7 @@
 
 namespace th105 {
 
-// Target4399C0 is the checked VC8 deque member (94 canonical bytes).
+// 0x004399C0 is a member of the checked VC8 deque.
 typedef std::deque<FighterSequenceSlot> CommonNativeSequenceDeque;
 typedef char CommonNativeSequenceDeque_size[(sizeof(CommonNativeSequenceDeque)==0x14)?1:-1];
 
@@ -458,7 +458,8 @@ finish_common_action:
         {
           momentum_x_0 = 100 * (int)velocity_x;
           momentum_y_1 = 100 * (int)velocity_y;
-          zero_velocity_acceleration();position_y = 0.0;
+          zero_velocity_acceleration();
+          position_y = 0.0;
           set_action(FighterGroundImpact);
           rotation_z = 0.0;
           publish_battle_layout_scalar(2.0);
@@ -906,7 +907,7 @@ finish_common_action:
         advance_frame_and_dispatch();
         return;
       case FIGHTER_USE_SKILL_CARD:
-        // VC8 merges this landing path into case 54.
+        // Case 54 shares this landing path.
         resolve_stage_surface_landing_transition();
         if (advance_frame_and_dispatch())
           set_action(FighterStand);
@@ -1147,7 +1148,8 @@ advance_spirit_repair:
           && (velocity_y = velocity_y - acceleration_y, (unsigned char)has_crossed_stage_surface_while_descending()))
         {
           dispatch_indexed_event_member(SystemSoundLand);
-          position_x = 800.0;facing = -1;
+          position_x = 800.0;
+          facing = -1;
           select_sequence(4);
           position_y = stage_surface_height_at_x(this);
           zero_velocity_acceleration();
@@ -1171,7 +1173,8 @@ advance_spirit_repair:
           && (velocity_y = velocity_y - acceleration_y, (unsigned char)has_crossed_stage_surface_while_descending()))
         {
           dispatch_indexed_event_member(SystemSoundLand);
-          position_x = 480.0;facing = 1;
+          position_x = 480.0;
+          facing = 1;
           select_sequence(4);
           position_y = stage_surface_height_at_x(this);
           zero_velocity_acceleration();

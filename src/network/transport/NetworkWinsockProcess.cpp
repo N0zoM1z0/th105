@@ -1,7 +1,6 @@
 #include "NetworkWinsockStorage.hpp"
 #include <winsock2.h>
 #include <windows.h>
-#include "platform/Win32Constants.hpp"
 #include "network/transport/NetworkWinsockStorage.hpp"
 
 namespace th105 {
@@ -17,15 +16,25 @@ extern "C" bool network_winsock_acquire()
 {
     EnterCriticalSection(&g_winsock_runtime_lock.native);
     if (g_winsock_refcount == 0) {
-        WSAStartup(WinsockVersion2, &g_winsock_data);
-        int error = WSAStartup(WinsockVersion2, &g_winsock_data);
+        WSAStartup(MAKEWORD(2, 0), &g_winsock_data);
+        int error = WSAStartup(MAKEWORD(2, 0), &g_winsock_data);
         if (error != 0) {
             switch (error) {
-            case WSASYSNOTREADY: show_winsock_error("WSASYSNOTREADY"); break;
-            case WSAVERNOTSUPPORTED: show_winsock_error("WSAVERNOTSUPPORTED"); break;
-            case WSAEINPROGRESS: show_winsock_error("WSAEINPROGRESS"); break;
-            case WSAEPROCLIM: show_winsock_error("WSAEPROCLIM"); break;
-            case WSAEFAULT: show_winsock_error("WSAEFAULT"); break;
+            case WSASYSNOTREADY:
+                show_winsock_error("WSASYSNOTREADY");
+                break;
+            case WSAVERNOTSUPPORTED:
+                show_winsock_error("WSAVERNOTSUPPORTED");
+                break;
+            case WSAEINPROGRESS:
+                show_winsock_error("WSAEINPROGRESS");
+                break;
+            case WSAEPROCLIM:
+                show_winsock_error("WSAEPROCLIM");
+                break;
+            case WSAEFAULT:
+                show_winsock_error("WSAEFAULT");
+                break;
             }
             LeaveCriticalSection(&g_winsock_runtime_lock.native);
             return false;

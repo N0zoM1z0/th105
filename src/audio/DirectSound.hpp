@@ -1,7 +1,9 @@
 #pragma once
 
+#include <guiddef.h>
+
 #include <stddef.h>
-#include "audio/BgmServiceRuntime.hpp"
+#include "audio/BgmPlaybackControl.hpp"
 #include "audio/DirectSoundDevice.hpp"
 
 namespace th105 {
@@ -9,15 +11,8 @@ namespace th105 {
 typedef long HResult;
 typedef unsigned long ULong;
 
-struct Guid {
-    unsigned long data1;
-    unsigned short data2;
-    unsigned short data3;
-    unsigned char data4[8];
-};
-
 struct UnknownInterface {
-    virtual HResult __stdcall query_interface(const Guid *interface_id, void **object) = 0;
+    virtual HResult __stdcall query_interface(const GUID *interface_id, void **object) = 0;
     virtual ULong __stdcall add_ref() = 0;
     virtual ULong __stdcall release() = 0;
 };
@@ -30,7 +25,7 @@ struct DirectSoundBufferDescription {
     ULong buffer_bytes;
     ULong reserved;
     const WaveFormatEx *format;
-    Guid algorithm;
+    GUID algorithm;
 };
 
 typedef char DirectSoundBufferDescriptionLayout[

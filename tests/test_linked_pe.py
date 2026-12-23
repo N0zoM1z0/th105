@@ -829,7 +829,7 @@ class LinkedPeTests(unittest.TestCase):
     def cross_cil_path_fixture(self):
         f = self.path_fixture()
         main = "src/audio/BgmPlaybackWorker.cpp"
-        caller = "src/audio/BgmStreamRuntime.cpp"
+        caller = "src/audio/BgmStream.cpp"
         leaf = "src/audio/BgmBufferVolume.cpp"
         member, child = "?update@Stream@@QAE_NXZ", "?set_volume@Buffer@@QAEXJ@Z"
         f["unit"].update(source=main, profile=linked.PROFILE, object="build/path.dll",
@@ -861,7 +861,7 @@ class LinkedPeTests(unittest.TestCase):
     def test_cross_cil_path_requires_three_reachable_calls_and_actual_module_ownership(self):
         f = self.cross_cil_path_fixture()
         linked.validate_contract(f["unit"], set())
-        dependencies = {linked.ROOT / f["unit"]["source"], linked.ROOT / "src/audio/BgmStreamRuntime.cpp"}
+        dependencies = {linked.ROOT / f["unit"]["source"], linked.ROOT / "src/audio/BgmStream.cpp"}
         with patch("workflow_manifest.source_dependencies", return_value=dependencies):
             report = linked.private_caller_witness(**f)
         self.assertEqual(report["cross_cil_leaf"]["map_owner"], "root.cil0.obj")
@@ -1273,7 +1273,7 @@ class LinkedPeTests(unittest.TestCase):
         from linked_design_vtables import LOADER, validate
 
         unit = dict(source="src/battle/scenario/ScriptFileLoading.cpp", link_runtime="static",
-                    linked_coff_sources=["other.cpp"] * 7 + ["src/ui/design/DesignRenderNativeProviders.cpp"])
+                    linked_coff_sources=["other.cpp"] * 7 + ["src/ui/design/DesignRenderLinked.cpp"])
         function = dict(symbol_base=LOADER, address="0x0040B000", design_object_vtables=True,
                         eh_cleanup=dict(handler="0x006BE6A6", info="0x006E4E68"), switch_payload={})
         validate(unit, function)

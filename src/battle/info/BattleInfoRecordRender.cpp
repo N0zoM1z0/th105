@@ -1,7 +1,7 @@
 #include "InfoManagerResources.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "battle/collision/Collision.hpp"
-#include "battle/spell/SpellRuntime.hpp"
+#include "battle/spell/Spell.hpp"
 #include "engine/CRenderer.hpp"
 
 #include <deque>

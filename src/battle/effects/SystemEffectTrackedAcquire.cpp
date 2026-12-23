@@ -1,4 +1,4 @@
-// JP1.06a 0x00457110. Typed handle publication and checked-list ownership.
+// 0x00457110: takes a tracked system effect and returns its handle.
 #include "battle/effects/SystemEffectManager.hpp"
 #include <list>
 namespace {

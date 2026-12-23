@@ -4,8 +4,7 @@
 #include "engine/AngleLookup.hpp"
 #include "engine/AngleRatio.hpp"
 
-// Preserve strict single-precision rounding without exception-sensitive
-// scheduling. See docs/ANGLE_RATIO_EVIDENCE_2026_09_12.md.
+// Strict single-precision rounding without exception-sensitive scheduling.
 #pragma float_control(except, off, push)
 
 namespace th105 {

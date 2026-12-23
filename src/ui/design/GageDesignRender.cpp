@@ -1,5 +1,4 @@
-// JP1.06a CDesignGage rendering and CDesignSprite scale entry40AEE0.
-// Complete canonical matches.
+// CDesignGage rendering and CDesignSprite's scale (0x0040AEE0).
 #include <stddef.h>
 #include "DesignObjects.hpp"
 void CDesignSprite::set_render_parameters(unsigned, unsigned, float scale)

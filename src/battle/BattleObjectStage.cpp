@@ -1,4 +1,4 @@
-#include "battle/BattleObjectManagerRuntime.hpp"
+#include "battle/BattleObjectManager.hpp"
 #include "battle/BattleState.hpp"
 
 namespace th105 {

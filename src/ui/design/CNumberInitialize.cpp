@@ -1,4 +1,4 @@
-#include "CNumberRuntime.hpp"
+#include "CNumber.hpp"
 
 void CNumber::initialize(
     th105::DesignTextureHandle texture,

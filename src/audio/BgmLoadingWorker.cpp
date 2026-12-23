@@ -1,4 +1,3 @@
-#include "platform/Win32Constants.hpp"
 #include "audio/BgmLoadingWorker.hpp"
 #ifdef TH105_WAVE_MERGED
 #include "audio/BgmService.hpp"
@@ -11,9 +10,8 @@
 #undef TH105_BGM_PLAY_LOCAL_OPTIMIZATION
 #undef TH105_BGM_SEPARATE_BUFFER_VOLUME
 #include "audio/BgmStreamRelease.cpp"
+#include <windows.h>
 #endif
-extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
-    void *, unsigned long);
 
 namespace th105 {
 
@@ -23,10 +21,10 @@ void run_bgm_loading_worker()
     std::list<BgmHandleResult> &active = g_bgm_service.active_handles;
     std::list<BgmHandleResult> &pending = g_bgm_service.pending_load_handles;
     while (g_bgm_service.running) {
-        WaitForSingleObject(g_bgm_service.loading_event, Win32Infinite);
+        WaitForSingleObject(g_bgm_service.loading_event, INFINITE);
         while (!pending.empty()) {
             WaitForSingleObject(g_bgm_service.loading_event, 1);
-            BgmStreamRuntime *stream = g_bgm_service.manager.lookup(
+            BgmStream *stream = g_bgm_service.manager.lookup(
                 pending.front().value);
             if (stream) {
                 if (stream->start()) {

@@ -2,9 +2,8 @@
 #include "SelectScenario.hpp"
 #include "battle/scenario/ScenarioEventNameResolver.hpp"
 #include "ui/menu/MenuSceneData.hpp"
+#include <windows.h>
 
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(
-    char *buffer, const char *format, ...);
 namespace th105 {
 
 void CSelectScenario::apply_scenario(int scenario_id)

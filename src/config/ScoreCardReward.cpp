@@ -1,5 +1,5 @@
 #include "ScoreData.hpp"
-#include "ui/profile/ProfileDeckResourceLifetime.hpp"
+#include "battle/spell/SpellData.hpp"
 #include <deque>
 #include <string>
 #include "battle/collision/OutcomeRandom.hpp"

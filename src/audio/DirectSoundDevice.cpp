@@ -1,18 +1,14 @@
 #include "DirectSound.hpp"
 #include "audio/DirectSound.hpp"
 #include "audio/DirectSoundDevice.hpp"
+#include <windows.h>
 
-extern "C" __declspec(dllimport) int __stdcall MessageBoxA(
-    void *window,
-    const char *text,
-    const char *caption,
-    unsigned type);
 
 namespace th105 {
 
 DirectSoundGlobals g_direct_sound_globals;
 
-static const Guid iid_direct_sound_buffer8 = {
+static const GUID iid_direct_sound_buffer8 = {
     0x6825a449,
     0x7524,
     0x4d82,

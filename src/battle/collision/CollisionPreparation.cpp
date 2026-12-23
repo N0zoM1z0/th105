@@ -10,8 +10,8 @@ namespace th105 {
 
 namespace {
 
-// Flat view of the AttackObject fields used here. Accessing the composed
-// owner directly changes the VC8 encoding in the mirrored descriptor path.
+// Flat view of the AttackObject fields used here; the mirrored descriptor
+// path addresses them this way.
 struct CollisionGeometryObject {
     unsigned char unaccessed_head[0xec];
     float position_x;

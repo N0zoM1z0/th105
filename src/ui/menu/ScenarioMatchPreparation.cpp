@@ -2,7 +2,7 @@
 #include "battle/GameMode.hpp"
 #include <stddef.h>
 #include "engine/Mt19937.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "ui/menu/ScenarioMatchPreparation.hpp"
 
 namespace th105 {

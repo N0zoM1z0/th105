@@ -32,8 +32,8 @@ void CBattleManager::begin_win_quote()
             break;
         }
     }
-    // The phase-5 caller is expected to supply a terminal fighter. Native code
-    // also lacks a fallback key when neither of the two flags is set.
+    // The phase-5 caller passes a finishing fighter; there is no fallback key
+    // when neither flag is set.
     wsprintfA(formats[0], "%sR%%d", character_key_to_name(loser_key));
     wsprintfA(formats[1], "%sU%%d", character_key_to_name(loser_key));
     wsprintfA(formats[2], "%s%%d", character_key_to_name(loser_key));

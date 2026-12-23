@@ -1,5 +1,4 @@
-// JP1.06a selected-card refresh, exact.
-// Actual global nine-slot CSprite; no manually loaded vtable.
+// Refreshes the selected card in the global nine-slot sprite.
 #include "ui/scene/Title.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "battle/spell/SpellData.hpp"

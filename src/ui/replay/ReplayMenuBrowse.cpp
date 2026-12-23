@@ -1,4 +1,4 @@
-// JP1.06a 0x446860: replay browse policy.
+// 0x00446860: browsing the replay list.
 #include "input/InputButtonIndex.hpp"
 #include "engine/SceneIds.hpp"
 #include "ui/replay/ReplayMenu.hpp"
@@ -7,8 +7,8 @@
 #include "input/ReplayStorage.hpp"
 #include "input/Input.hpp"
 #include "input/InputManager.hpp"
-#include "input/MenuInputRuntime.hpp"
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
+#include "input/MenuInput.hpp"
+#include <windows.h>
 namespace th105 {
 bool CMenuReplay::update_browse_state()
 {
@@ -31,7 +31,7 @@ bool CMenuReplay::update_browse_state()
             const char *directory=replay_list.current_directory()->c_str();
             char path[260];
             wsprintfA(path,"%s/%s",directory,name);
-            if(get_player2_input()->load(path)) g_scene_mode=SceneLoading;
+            if(get_replay_storage()->load(path)) g_scene_mode=SceneLoading;
         }
         return 1;
     } else if(input->buttons[InputButtonB]==1) {

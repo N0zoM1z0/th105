@@ -26,7 +26,7 @@ class CsvDequeCopyTests(unittest.TestCase):
             s=copy.deepcopy(self.spec);s['anchors'][0][k]=v
             with self.assertRaises(ValueError):self.check(spec=s)
     def test_wrong_context_rejected(self):
-        for k,v in [('source','src/ui/scene/SceneRenderClusterRuntime.cpp'),('enable_gs',False),('link_runtime','import'),('link_png_sdk',False)]:
+        for k,v in [('source','src/ui/scene/SceneRenderCluster.cpp'),('enable_gs',False),('link_runtime','import'),('link_png_sdk',False)]:
             u=copy.deepcopy(self.unit);u[k]=v
             with self.assertRaises(ValueError):self.check(unit=u)
     def test_source_parent_checks_order_not_offsets(self):

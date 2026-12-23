@@ -4,10 +4,6 @@
 
 #include <map>
 
-namespace th105 {
-
-} // namespace th105
-
 using namespace th105;
 
 void CharacterObject::replace_secondary_animation(
@@ -20,8 +16,7 @@ void CharacterObject::replace_secondary_animation(
         secondary_renderer = new SecondaryAnimation;
     }
 
-    // A real temporary checked iterator lets VC8 reuse the completed new
-    // expression's cleanup slot. An explicit out-parameter facade does not.
+    // A temporary checked iterator.
     PatGroup *const block =
         attack_state.action_tree->find(key)->second;
     CharacterFrameData &frame = block->records[0];

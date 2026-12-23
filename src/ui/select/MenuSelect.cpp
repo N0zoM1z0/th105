@@ -2,7 +2,7 @@
 #include "MenuSelect.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "input/InputManager.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "ui/menu/MenuSceneData.hpp"
 #include "ui/profile/ProfileUiMenuPresentation.hpp"
 

@@ -1,7 +1,7 @@
 #include "battle/BattlePhaseBlock.hpp"
 #include "battle/scenario/ScenarioEventNameResolver.hpp"
 
-// Keep the same checked-deque calls used by the target's Side payload.
+// The same checked deque calls as the Side payload.
 template __declspec(noinline) void std::deque<short>::clear();
 template __declspec(noinline) void std::deque<short>::push_back(const short &);
 

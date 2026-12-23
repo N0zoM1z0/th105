@@ -5,14 +5,15 @@
 #include <list>
 #include <stddef.h>
 
+struct HWND__;
+
 namespace th105 {
 
 typedef long D3DHResult;
-typedef void *D3DWindowHandle;
+typedef ::HWND__ *D3DWindowHandle;
 
-// Minimal source-level COM contract for the current Direct3D9 backend.  The
-// target's indirect call offsets close these method positions independently;
-// ordinary virtual dispatch keeps the ABI explicit without manual vtable math.
+// The Direct3D9 COM methods the game calls, declared in vtable order so that
+// ordinary virtual calls reach them.
 struct D3DUnknown {
     virtual D3DHResult __stdcall QueryInterface(const void *, void **) = 0;
     virtual unsigned long __stdcall AddRef() = 0;
@@ -216,9 +217,6 @@ struct D3DBackend {
 };
 
 extern D3DBackend g_d3d_backend;
-
-extern "C" __declspec(dllimport) int __stdcall TryEnterCriticalSection(
-    Win32CriticalSection *critical_section);
 
 typedef char D3DPresentParameters_layout[
     sizeof(D3DPresentParameters) == 0x38 &&

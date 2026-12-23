@@ -1,5 +1,4 @@
 #include "ui/profile/PlayerSlotRecord.hpp"
-#include "ui/profile/ProfileDeckResourceLifetime.hpp"
 #include "battle/spell/SpellData.hpp"
 #include "assets/CsvContext.hpp"
 #include <map>
@@ -10,7 +9,7 @@
 #include "ScoreData.hpp"
 #include "characters/CharacterIds.hpp"
 #include "characters/FighterCommandBits.hpp"
-#include "battle/spell/SpellRuntime.hpp"
+#include "battle/spell/Spell.hpp"
 #include "battle/scenario/ScenarioEventNameResolver.hpp"
 namespace th105 {
 void ScoreData::initialize_defaults()

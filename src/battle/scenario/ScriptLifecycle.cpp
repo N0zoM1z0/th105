@@ -34,7 +34,7 @@ void CScript::clear_pending_commands()
 {
     while (!pending.empty()) {
         CCommandBase *command = pending.back();
-        // Native405770 destroys the live command before removing its queue slot.
+        // 0x00405770 destroys the live command before removing its queue slot.
         delete command;
         pending.pop_back();
     }

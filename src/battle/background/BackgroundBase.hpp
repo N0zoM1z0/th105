@@ -8,9 +8,8 @@
 
 namespace th105 {
 
-// Current RTTI/vtable and exact lifetime code close this as the common
-// polymorphic background/render entry.  The base vtable owns the scalar
-// deleting destructor followed by five pure-virtual phase/render slots.
+// The polymorphic base of background rendering: a scalar deleting destructor
+// and five pure phase and render slots.
 struct BackgroundBase {
     virtual ~BackgroundBase();
     virtual void update() = 0;

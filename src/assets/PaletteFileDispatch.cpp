@@ -1,4 +1,4 @@
-#include "PaletteDataRuntime.cpp"
+#include "PaletteData.cpp"
 #include <cstring>
 
 namespace th105 {

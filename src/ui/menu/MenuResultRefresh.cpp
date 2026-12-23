@@ -2,11 +2,10 @@
 
 #include "input/InputManager.hpp"
 #include "battle/scenario/ScenarioEventNameResolver.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "ui/menu/MenuSceneData.hpp"
+#include <windows.h>
 
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(
-    char *buffer, const char *format, ...);
 
 namespace th105 {
 

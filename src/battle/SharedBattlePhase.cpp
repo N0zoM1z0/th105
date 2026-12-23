@@ -1,9 +1,9 @@
 #include "battle/collision/Collision.hpp"
-#include "battle/SharedBattleRuntime.hpp"
+#include "battle/SharedBattle.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "BattleManagerBase.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
-#include "BattleObjectManagerRuntime.hpp"
+#include "BattleObjectManager.hpp"
 
 namespace th105 {
 

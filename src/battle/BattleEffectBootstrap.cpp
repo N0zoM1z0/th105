@@ -4,7 +4,7 @@
 namespace th105 {
 
 CBaseEffect g_battle_effect;
-// D3DX effect data recovered from the original executable by the game build.
+// D3DX effect data, extracted from the original executable by the game build.
 
 void __cdecl initialize_scene_auxiliary()
 {

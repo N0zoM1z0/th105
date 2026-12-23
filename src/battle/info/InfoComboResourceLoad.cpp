@@ -1,4 +1,4 @@
-#include "InfoComboRuntime.hpp"
+#include "InfoCombo.hpp"
 
 namespace th105 {
 void ComboDisplay::load_combo()

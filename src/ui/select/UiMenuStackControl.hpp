@@ -1,11 +1,11 @@
 #pragma once
 
 #include <list>
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "ui/profile/ProfileUiPop.hpp"
 #include "ui/profile/ProfileUiTrim.hpp"
 #include "ui/profile/UiMenuStackUpdate.hpp"
-#include "ui/scene/UiSceneStateFacades.hpp"
+#include "ui/scene/SceneMenus.hpp"
 #include "ui/select/UiMenuStack.hpp"
 
 class CInputManager;

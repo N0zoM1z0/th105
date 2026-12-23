@@ -1,12 +1,12 @@
-// Native application thread callbacks.
+// Application thread entry points.
 #include "platform/ApplicationState.hpp"
 #include "engine/SceneManager.hpp"
 #include "platform/ApplicationControlWorker.hpp"
 #include "platform/ApplicationGraphicsWorker.hpp"
 #include "platform/ApplicationThreadEntries.hpp"
+#include <windows.h>
+#include <objbase.h>
 
-extern "C" __declspec(dllimport) long __stdcall CoInitialize(void *);
-extern "C" __declspec(dllimport) void __stdcall CoUninitialize();
 
 namespace th105 {
 

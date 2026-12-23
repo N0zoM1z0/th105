@@ -42,9 +42,8 @@ void ReplayStorage::save_setup_slot(signed char slot, MatchSetup *setup)
 }
 
 // Restores a slot's setup for playback; linked sides read the replay's own
-// injected inputs. The body reads the storage through one alias of `this`
-// taken before the bounds check; VC8 then addresses the deck from its
-// offset register, as the target does.
+// injected inputs. The storage is read through an alias of `this` taken
+// before the bounds check, which fixes how the deck is addressed.
 void ReplayStorage::load_setup_slot(signed char slot, MatchSetup *setup)
 {
     if (slot < 0)

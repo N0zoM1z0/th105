@@ -20,10 +20,6 @@ path = "src/engine/ColorInterface.hpp"
 normalized_sha256 = "197a615d44b5242cba6ee945583797dfecd0b1823f44e1b4dcfc2362d6e08478"
 
 [[sources]]
-path = "src/ui/select/SelectSetupState.hpp"
-normalized_sha256 = "f2ea05f30cc7182752a5f2439af391b959200c0df7bb7d5dccf7b6999e96d5e6"
-
-[[sources]]
 path = "src/ui/design/Tile.hpp"
 normalized_sha256 = "f3f7392eb24ea4a9cdd924fa749e6e37ff42d1a7e47b6fe6178040d46924e5e5"
 

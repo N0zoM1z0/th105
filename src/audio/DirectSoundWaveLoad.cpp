@@ -1,12 +1,11 @@
-#include "audio/BgmBufferRuntime.hpp"
+#include "audio/BgmBuffer.hpp"
 #include "audio/WaveData.hpp"
 #include <string.h>
-#include "audio/BgmRuntimeData.hpp"
+#include "audio/BgmData.hpp"
 #include "audio/WaveResourceDispatch.hpp"
+#include <windows.h>
 
 namespace th105 {
-extern "C" __declspec(dllimport) int __stdcall MessageBoxA(
-    void *, const char *, const char *, unsigned);
 }
 
 bool CDSBuffer::load_wave_file(const char *path)
@@ -25,7 +24,7 @@ bool CDSBuffer::load_wave_file(const char *path)
     void *audio1, *audio2;
     ULong bytes1, bytes2;
     if (sound_buffer->lock(0, buffer_byte_count, &audio1, &bytes1, &audio2, &bytes2, DsLockEntireBuffer) < 0) {
-        th105::MessageBoxA(0, wave_lock_error, wave_error_title, 0);
+        MessageBoxA(0, wave_lock_error, wave_error_title, 0);
         return false;
     }
     memcpy(audio1, wave.pcm_bytes, buffer_byte_count);

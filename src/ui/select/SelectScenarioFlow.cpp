@@ -4,7 +4,7 @@
 #include "SelectScenario.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "UiMenuStackControl.hpp"
 #include "MenuSelect.hpp"
 #include "audio/BgmTransition.hpp"

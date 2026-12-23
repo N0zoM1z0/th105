@@ -1,11 +1,9 @@
-// Included after the real reader/bitmap providers in ScriptFileLoading.cpp.
 #include "ui/scene/TitleResourceLoad.cpp"
 #include "DesignTextureRectangle.hpp"
 #include "engine/TextureHandleValue.hpp"
 #include <vector>
 
-// The allocator remains in native COFF. The fill is visible to LTCG,
-// and the linked unit preserves its public cdecl entry.
+// The fill is inlined; the allocator is not.
 extern template th105::DesignTextureRectangle *std::_Allocate(
     unsigned int, th105::DesignTextureRectangle *);
 

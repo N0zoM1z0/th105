@@ -1,7 +1,7 @@
-#include "ui/design/CNumberRuntime.hpp"
+#include "ui/design/CNumber.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "MenuConnect.hpp"
-#include "ui/connect/MenuConnectStateRuntime.hpp"
+#include "ui/connect/MenuConnectState.hpp"
 #include "ui/scene/Title.hpp"
 #include "config/GameConfig.hpp"
 #include <deque>
@@ -44,8 +44,9 @@ void CMenuConnect::render()
             float y = g_profile_message_main->position_y + 40.0;
             list_tile.render(x, y, 0, list_cursor.selection);
         } break;
-        default: break;
-    }
+        default:
+            break;
+        }
     for (int i = 0; i < 8; ++i)
         guides[i].render();
 }

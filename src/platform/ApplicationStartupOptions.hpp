@@ -4,7 +4,9 @@
 
 namespace th105 {
 // Passed by value to the native DirectSound initializer.
-struct BootstrapAudioOptions { unsigned value; };
+struct BootstrapAudioOptions {
+    unsigned value;
+};
 typedef char BootstrapAudioOptionsSize[sizeof(BootstrapAudioOptions) == 4 ? 1 : -1];
 
 // 0x28-byte application startup value copied by 0x00407DA0. The WinMain

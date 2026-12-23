@@ -1,5 +1,5 @@
 #include "PlayerSlotRecord.hpp"
-// JP1.06a CProfileDeckEdit constructor, using CSprite/CTile and signed number bindings.
+// CProfileDeckEdit's constructor.
 #include "ui/menu/Menu.hpp"
 #include "ui/scene/Title.hpp"
 #include "ui/design/GuideOverlay.hpp"
@@ -10,7 +10,7 @@
 #ifndef TH105_DESIGN_LOOKUP_ELSEWHERE
 #include "ui/design/DesignObjectLookup.cpp"
 #endif
-#include "ui/profile/ProfileDeckResourceLifetime.hpp"
+#include "battle/spell/SpellData.hpp"
 #include "ui/CommonSpellResources.hpp"
 #include "battle/animation/EffectSprite.hpp"
 #include "ui/design/Tile.hpp"
@@ -19,10 +19,10 @@
 #include <string>
 #include <string.h>
 #include "battle/scenario/ScenarioEventNameResolver.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "ui/profile/PlayerSlotStorage.hpp"
+#include <windows.h>
 
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
 extern "C" const char deck_name_path_format[] = "data/profile/deck2/name/%s.bmp";
 extern "C" const char deck_digit_text_format[] = "%d  <color FF8080>%d</color>  /%d <color FF8080>/%d</color><br>";
 extern "C" const char deck_design_path[] = "data/profile/deck2/deck2.dat";
@@ -100,7 +100,7 @@ CProfileDeckEdit::CProfileDeckEdit(
     FIND_DECK_DESIGN(19, 1001);
     static_cast<CDesignNumber *>(objects[19])->number.bind_value(&draft_card_count);
 
-    ProfileDeckRefreshFacade refresh;
+    CommonSpellResources refresh;
     refresh.clear_common_resources();
     refresh.reload_common_resources(96, 96, 255);
     resources.load_character_card_resources(character_id, 0, 1);

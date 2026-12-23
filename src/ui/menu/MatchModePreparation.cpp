@@ -1,7 +1,7 @@
 #include "characters/CharacterIds.hpp"
 #include "battle/GameMode.hpp"
 #include "input/InputSelection.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "input/ReplayStorage.hpp"
 #include "network/NetworkOwners.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"

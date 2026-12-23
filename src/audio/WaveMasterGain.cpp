@@ -1,8 +1,8 @@
 #include "audio/WaveService.hpp"
-#include "audio/BgmRuntimeData.hpp"
+#include "audio/BgmData.hpp"
 
 #ifndef TH105_WAVE_MERGED
-#include "audio/BgmStreamRuntime.cpp"
+#include "audio/BgmStream.cpp"
 #endif
 
 namespace th105 {

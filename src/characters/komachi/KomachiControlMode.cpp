@@ -1,7 +1,7 @@
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/collision/Collision.hpp"
-#include "battle/spell/SpellRuntime.hpp"
+#include "battle/spell/Spell.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/komachi/KomachiActions.hpp"
 #include "battle/collision/OutcomeRandom.hpp"

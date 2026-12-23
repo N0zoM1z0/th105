@@ -1,32 +1,12 @@
 #include "battle/effects/SystemEffectManager.hpp"
 #include "characters/ObjectPoolHandle.hpp"
 #include <new>
-
-namespace {
-
-class PoolLockGuard {
-public:
-    PoolLockGuard(th105::CCriticalSection *lock)
-        : lock_(lock)
-    {
-        lock_->enter();
-    }
-
-    ~PoolLockGuard()
-    {
-        lock_->leave();
-    }
-
-private:
-    th105::CCriticalSection *lock_;
-};
-
-} // namespace
+#include "engine/ScopedLock.hpp"
 
 template <>
 SystemEffectObject *CHandleManagerEx<SystemEffectObject>::acquire(unsigned *handle_token)
 {
-    PoolLockGuard guard(&lock);
+    th105::ScopedLock guard(&lock);
     th105::ObjectPoolHandle *handle =
         reinterpret_cast<th105::ObjectPoolHandle *>(handle_token);
     unsigned slot;

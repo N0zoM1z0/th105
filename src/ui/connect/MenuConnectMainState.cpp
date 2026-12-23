@@ -1,9 +1,8 @@
 #include "input/InputButtonIndex.hpp"
 #include <boost/regex.hpp>
 #include "audio/IndexedSoundEvents.hpp"
-#include "input/MenuInputRuntime.hpp"
-// JP1.06a444830: complete connect main-state policy and owning regex lifetimes.
-// See docs/BOOST_REGEX_REFERENCE_2026_10_31.md.
+#include "input/MenuInput.hpp"
+// 0x00444830: the connect menu's main state.
 #include "MenuConnect.hpp"
 #include "ui/menu/Menu.hpp"
 #include "ui/menu/MenuCursor.hpp"
@@ -19,7 +18,7 @@ extern "C" const char connect_main_select_prompt[] =
 extern "C" const char connect_main_join_suffix[]="\x20\x82\xd6\x90\xda\x91\xb1\x82\xb5\x82\xdc\x82\xb7";
 extern "C" const char connect_main_regex[]="(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\:(\\d{1,5})";
 namespace th105 {
-// Current4449AC prepares the existing path/text service receiver for40D160.
+// 0x004449AC passes the path/text service to 0x0040D160.
 typedef boost::regex EndpointRegex;
 typedef boost::smatch EndpointMatches;
 typedef boost::sub_match<std::string::const_iterator> RegexSubMatch;
@@ -73,8 +72,11 @@ bool CMenuConnect::update_main_menu()
             }
             break;
         }
-        case ConnectItemProfile:state=ConnectProfileSelect;break;
-        case ConnectItemBack:return false;
+        case ConnectItemProfile:
+            state = ConnectProfileSelect;
+            break;
+        case ConnectItemBack:
+            return false;
         }
     } else if(input->buttons[InputButtonB]==1) {
         dispatch_indexed_event(SystemSoundCancel);

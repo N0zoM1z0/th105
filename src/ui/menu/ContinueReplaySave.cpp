@@ -7,8 +7,8 @@
 
 namespace th105 {
 
-// This caller uses the storage directly; unlike the accessor TU, the target
-// emits a memory CMP and therefore does not see this object through volatile.
+// This caller uses the storage directly, with a memory compare; the accessor
+// file reads it through volatile.
 
 void save_recorded_replay()
 {

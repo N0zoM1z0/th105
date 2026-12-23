@@ -2,7 +2,7 @@
 #include "audio/IndexedSoundEvents.hpp"
 #include "battle/GameMode.hpp"
 #include "engine/SceneIds.hpp"
-#include "MenuConnectStateRuntime.hpp"
+#include "MenuConnectState.hpp"
 #include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {

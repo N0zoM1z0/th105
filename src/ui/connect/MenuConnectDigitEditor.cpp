@@ -1,9 +1,9 @@
 #include "input/InputButtonIndex.hpp"
-#include "MenuConnectStateRuntime.hpp"
+#include "MenuConnectState.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include <stddef.h>
 #include "input/DirectInputScanCodes.hpp"
 namespace th105 {

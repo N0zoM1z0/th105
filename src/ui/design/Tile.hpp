@@ -1,6 +1,6 @@
 #pragma once
 #include "engine/Sprite.hpp"
-// Native RTTI: CTile -> CSpriteBase -> IColor; four inherited virtual slots.
+// RTTI: CTile -> CSpriteBase -> IColor, with four inherited virtual slots.
 class CTile : public CSpriteBase {
 public:
  CTile() {}

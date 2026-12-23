@@ -1,6 +1,6 @@
 #include "battle/info/InfoManager.hpp"
 #include "battle/collision/Collision.hpp"
-#include "battle/spell/SpellRuntime.hpp"
+#include "battle/spell/Spell.hpp"
 
 #include "config/ScoreData.hpp"
 

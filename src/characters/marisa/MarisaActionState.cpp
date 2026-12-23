@@ -11,12 +11,6 @@
 
 using namespace th105;
 
-namespace th105 {
-    // Target-observed member widths and sequence vslots for this action root.
-    // Every accessed offset is checked below; the opponent uses the same view.
-
-} // namespace th105
-
 __forceinline Character * Marisa::peer()
 {
             return attack_state.opponent;
@@ -213,8 +207,7 @@ __forceinline void Marisa::ground_face()
             if(position_x<peer()->position_x)facing=1;
         }
 
-// Original Japanese v1.06a action root at 0x004A3710.
-// Canonical unit: exact-first-marisa-action-state.
+// 0x004A3710: per-frame behaviour of Marisa's current action.
     void Marisa::update_action() {
         default_center_x=0;
         default_center_y=106;
@@ -253,7 +246,7 @@ __forceinline void Marisa::ground_face()
                 }
             }
             if(orbit_command >= PICK_ORBITER_TO_FIRE && orbit_command <= FIRE_ORBITER_LAST){
-                // Native 4A38CD/38FF compares the adjusted value with 3, then stores 12.
+                // Compares the adjusted value with 3, then stores 12.
                 if(orbit_angular_step>12.0f){
                     orbit_angular_step=orbit_angular_step-0.1f;
                     if(orbit_angular_step<3.0f)orbit_angular_step=12.0f;
@@ -311,7 +304,7 @@ __forceinline void Marisa::ground_face()
                 heading_0+=speed_2;
             }
             if(sequence_index==6){
-                // Native compares against 12 before adjustment, then clamps to 11.
+                // Compares with 12 before the adjustment, then clamps to 11.
                 if(speed_2>12.0f){
                     speed_2=speed_2-0.1f;
                     if(speed_2<=11.0f)speed_2=11.0f;
@@ -710,7 +703,7 @@ __forceinline void Marisa::ground_face()
                 }
             }
             return;
-            // Flight rate, release gates and facing reloads follow the complete target CFG.
+            // Flight speed, release gates and facing reloads.
         case FighterFlight:
             {
                 if (advance_frame_and_dispatch()) {
@@ -1182,7 +1175,7 @@ __forceinline void Marisa::ground_face()
                     velocity_x=-8.0f;
                     velocity_y=7.0f;
                     acceleration_y=0.5f;
-                    // The target writes only slots 0/1 while passing count 3.
+                    // Only slots 0 and 1 are written, but the count is 3.
                     float packet[3];
                     packet[0]=0.0f;
                     packet[1]=20.0f;
@@ -1239,7 +1232,7 @@ __forceinline void Marisa::ground_face()
                     velocity_x=-4.0f;
                     velocity_y=8.0f;
                     acceleration_y=0.5f;
-                    // The target writes only slots 0/1 while passing count 3.
+                    // Only slots 0 and 1 are written, but the count is 3.
                     float packet[3];
                     packet[0]=60.0f;
                     packet[1]=20.0f;
@@ -1905,7 +1898,7 @@ __forceinline void Marisa::ground_face()
             if(advance_frame_and_dispatch())set_action(FighterStand);
             if(entry(1)){
                 charge_card_gauge(50);
-                // Four native stores at 4AA153/169/175/17C, while the request count is three.
+                // Four stores, while the requested count is three.
                 float packet[4]={
                     0.0f,27.5f,0.0f,0.0f
                 };
@@ -2531,7 +2524,7 @@ __forceinline void Marisa::ground_face()
                     packet[1]=0.0f;
                     if(skill_levels[MarisaLevelNarrowSpark]<=3)packet[2]=0.0f;
                     else packet[2]=6.0f;
-                    // Native 4AD134..4AD1D7 captures direction/Y before either request.
+                    // Direction and Y are captured before either request.
                     int direction=static_cast<unsigned char>(facing);
                     double y=position_y+(85.0);
                     if (flag_4 == 1)
@@ -2577,7 +2570,7 @@ __forceinline void Marisa::ground_face()
                     packet[1]=0.0f;
                     if(skill_levels[MarisaLevelNarrowSpark]<=3)packet[2]=0.0f;
                     else packet[2]=6.0f;
-                    // Native 4AD134..4AD1D7 captures direction/Y before either request.
+                    // Direction and Y are captured before either request.
                     int direction=static_cast<unsigned char>(facing);
                     double y=position_y+(85.0);
                     if (flag_4 == 1)
@@ -2632,7 +2625,7 @@ __forceinline void Marisa::ground_face()
                     packet[1]=0.0f;
                     if(skill_levels[MarisaLevelNarrowSpark]<=3)packet[2]=0.0f;
                     else packet[2]=6.0f;
-                    // Native 4AD134..4AD1D7 captures direction/Y before either request.
+                    // Direction and Y are captured before either request.
                     int direction=static_cast<unsigned char>(facing);
                     double y=position_y+(104.0);
                     if (flag_4 == 1)
@@ -2692,7 +2685,7 @@ __forceinline void Marisa::ground_face()
                     packet[1]=0.0f;
                     if(skill_levels[MarisaLevelNarrowSpark]<=3)packet[2]=0.0f;
                     else packet[2]=6.0f;
-                    // Native 4AD134..4AD1D7 captures direction/Y before either request.
+                    // Direction and Y are captured before either request.
                     int direction=static_cast<unsigned char>(facing);
                     double y=position_y+(104.0);
                     if (flag_4 == 1)
@@ -4130,8 +4123,9 @@ __forceinline void Marisa::ground_face()
                 if(advance_frame_and_dispatch())set_action((700));
             }
             return;
-        default:update_common_action_state();
-            return;
-        }
+            default:
+                update_common_action_state();
+                return;
+            }
         advance_frame_and_dispatch();
     }

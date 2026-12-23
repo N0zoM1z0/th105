@@ -1,8 +1,7 @@
 #include <deque>
 #include <string>
 
-// The CSV parser calls these checked VC8 SDK members through the ordinary
-// thiscall ABI. Compile them outside CIL to preserve that call boundary.
+// The checked members the CSV parser calls.
 template __declspec(noinline) void std::deque<std::deque<std::string> >::_Tidy();
 
 // Keep both constructor layers inline so end() owns the range check.

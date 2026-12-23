@@ -2,21 +2,38 @@
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/RosterObjectPools.hpp"
 // SakuyaObject::update_action (0x004E0D30).
-#include "SakuyaObjectUpdate.hpp"
+#include <stddef.h>
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/AngleAtan2.hpp"
+#include "engine/AngleLookup.hpp"
+#include "engine/SqrtFloat.hpp"
+#include "engine/StrictFpMathPrimitives.hpp"
 #include "battle/BattleCamera.hpp"
 #include "battle/collision/Collision.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/sakuya/SakuyaActions.hpp"
+#include "characters/ObjectScriptMacros.hpp"
 
 using namespace th105;
 
 namespace th105 {
-#define AS_DOUBLE(x) x
-#define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed])
-#define STEP() { position_x+=facing*velocity_x;position_y+=velocity_y; }
-#define RETIRE() {--active;return;}
-#define FRAME_EXIT() {if(advance_frame_and_dispatch())--active;return;}
-#define OUTSIDE(xh,xl,yh,yl) (position_x>xh || position_x<xl || position_y>yh || position_y<yl)
+#define STEP_POSITION()                    \
+    {                                      \
+        position_x += facing * velocity_x; \
+        position_y += velocity_y;          \
+    }
+#define RETIRE()  \
+    {             \
+        --active; \
+        return;   \
+    }
+#define FRAME_EXIT()                      \
+    {                                     \
+        if (advance_frame_and_dispatch()) \
+            --active;                     \
+        return;                           \
+    }
 #define CONTACT2468                                                       \
     (attack_state.collision_result == th105::CollisionGuardContact ||     \
      attack_state.collision_result == th105::CollisionClashInterrupted || \
@@ -28,1892 +45,2259 @@ namespace th105 {
      attack_state.collision_result == th105::CollisionHitBelowReactionThreshold || \
      attack_state.collision_result == th105::CollisionGrazed ||                    \
      attack_state.collision_result == th105::CollisionClashResisted)
-#define PARENTED(a, l, c)                                                                        \
-    spawn_parented_related_object(a, position_x, position_y, facing, \
-                                  l, payload, c)
-#define random_float(limit) static_cast<float>(static_cast<unsigned>(selector_random_roll(limit)))
+#define PARENTED(a, l, c) \
+    spawn_parented_related_object(a, position_x, position_y, facing, l, payload, c)
 
 typedef char CheckSakuyaOwnerHealth[offsetof(Character, attack_state.health) == 0x174 ? 1 : -1];
 typedef char CheckSakuyaOwnerGate[offsetof(Character, time_stop) == 0x48c ? 1 : -1];
-typedef char CheckSakuyaOwnerScalarModifiers[
-    offsetof(Character, skill_levels) == 0x604 ? 1 : -1];
+typedef char CheckSakuyaOwnerScalarModifiers[offsetof(Character, skill_levels) == 0x604 ? 1 : -1];
 
 } // namespace th105
 
 __forceinline void SakuyaObject::advance_orbit()
 {
- spawn_params[SpawnParamHeading] += 10.0;
- if (spawn_params[SpawnParamHeading] > 360.0f) spawn_params[SpawnParamHeading] -= 360.0;
+    spawn_params[SpawnParamHeading] += 10.0;
+    if (spawn_params[SpawnParamHeading] > 360.0f)
+        spawn_params[SpawnParamHeading] -= 360.0;
 
- double facing_value = facing;
- position_x = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) * radius_0 * facing_value +
-     (facing_value * owner_character->velocity_x + owner_character->position_x);
+    double facing_value = facing;
+    position_x = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) *
+                     radius_0 * facing_value +
+                 (facing_value * owner_character->velocity_x + owner_character->position_x);
 
- position_y = lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) * radius_0 * 0.25 +
-     (owner_character->position_y + 125.0 + owner_character->velocity_y);
+    position_y =
+        lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) * radius_0 * 0.25 +
+        (owner_character->position_y + 125.0 + owner_character->velocity_y);
 
- if (spawn_params[SpawnParamHeading] >= 0.0f && spawn_params[SpawnParamHeading] <= 180.0f) {
-  draw_layer = -1;
- } else {
-  draw_layer = 1;
- }
+    if (spawn_params[SpawnParamHeading] >= 0.0f && spawn_params[SpawnParamHeading] <= 180.0f) {
+        draw_layer = -1;
+    } else {
+        draw_layer = 1;
+    }
 }
 
 namespace th105 {
 
-static __forceinline void spawn_close_up_magic_child(
-    SakuyaObject &object, const float (&parameters)[3])
+static __forceinline void spawn_close_up_magic_child(SakuyaObject &object,
+                                                     const float (&parameters)[3])
 {
- object.owner_character->spawn_owned_object_via_manager(
-     SakuyaObjectCloseUpMagicChild, object.position_x, object.position_y, object.facing,
-     -1, parameters, 3);
+    object.owner_character->spawn_owned_object_via_manager(SakuyaObjectCloseUpMagicChild,
+                                                           object.position_x, object.position_y,
+                                                           object.facing, -1, parameters, 3);
 }
 
-static __forceinline void spawn_night_mist_murderer_child(
-    SakuyaObject &object, const float (&parameters)[4])
+static __forceinline void spawn_night_mist_murderer_child(SakuyaObject &object,
+                                                          const float (&parameters)[4])
 {
- object.spawn_unparented_related_object(SakuyaObjectNightMistMurderer, object.position_x, object.position_y,
-                         object.facing, 1,
-                         parameters, 4);
+    object.spawn_unparented_related_object(SakuyaObjectNightMistMurderer, object.position_x,
+                                           object.position_y, object.facing, 1, parameters, 4);
 }
 
 static __forceinline void advance_fade_scale(SakuyaObject &object)
 {
- double const delta = object.growth_0;
- object.scale_x = delta + object.scale_x;
- object.growth_0 -= 0.1f;
- if (object.growth_0 <= 0.02f) object.growth_0 = 0.02f;
+    double const delta = object.growth_0;
+    object.scale_x = delta + object.scale_x;
+    object.growth_0 -= 0.1f;
+    if (object.growth_0 <= 0.02f)
+        object.growth_0 = 0.02f;
 }
 
 } // namespace th105
 
 void SakuyaObject::update_action()
 {
- float *params;
- switch(current_action) {
- case SakuyaObjectShot6B:
-  if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
-  if(sequence_index<=2) {
-   if(frame_index<2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,0,2))RETIRE();
-   if(frame_index==0)MOVE();else velocity_y-=0.5;
-   spawn_params[SpawnParamSpeed]+=0.5;
-   if (frame_index < 2 && (attack_state.collision_result == th105::CollisionGrazed ||
-                           attack_state.collision_result == th105::CollisionGuardContact ||
-                           attack_state.collision_result == th105::CollisionClashInterrupted ||
-                           attack_state.collision_result == th105::CollisionClashResisted)) {
-       owner_character->dispatch_character_wave_handle(3);
-       set_sequence_frame(2);
-       const double scale = 0.5 - random_float(30) * AS_DOUBLE(0.01f);
-       velocity_x = -velocity_x * scale;
-       velocity_y = static_cast<float>(random_float(30) * AS_DOUBLE(0.1f)) + 5.0;
-   }
-   if (frame_index == 2) {
-    rotation_z -= 30.0;
-    velocity_y -= 0.5;
-    if (color_alpha <= 10) RETIRE();
-    color_alpha -= 10;
-   }
-  }
-  if(sequence_index==3 || sequence_index==7) {
-   if(!parent_object)RETIRE();facing=parent_object->facing;if(parent_object->frame_index!=0)RETIRE();
-   position_x=parent_object->position_x;position_y=parent_object->position_y;facing=parent_object->facing;
-  }
-  if(sequence_index>=4 && sequence_index<=6) {
-   if(frame_index<2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,0,4))RETIRE();
-   if(frame_timer==0 && frame_index==0)replace_secondary_animation(994,4.0f,5,2,2);
-   if (frame_index < 2 && (attack_state.collision_result == th105::CollisionGuardContact ||
-                           attack_state.collision_result == th105::CollisionClashInterrupted ||
-                           attack_state.collision_result == th105::CollisionClashResisted)) {
-       owner_character->dispatch_character_wave_handle(3);
-       set_sequence_frame(2);
-       release_secondary_animation_renderer();
-       velocity_x = -velocity_x * (0.5 - random_float(30) * AS_DOUBLE(0.01f));
-       velocity_y = static_cast<float>(random_float(30) * AS_DOUBLE(0.1f)) + 5.0;
-   }
-   if (frame_index == 2) {
-    rotation_z -= 30.0;
-    velocity_y -= 0.5;
-    if (color_alpha <= 10) RETIRE();
-    color_alpha -= 10;
-   }
-  }
-  STEP();if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();
-  if(advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==2)--active;return;
- case SakuyaObjectShotCA:
-  if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
-  switch(sequence_index){case 0:case 1:case 2: {
-   if(frame_index<2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,0,4))RETIRE();
-   if(frame_timer==0 && frame_index==0)replace_secondary_animation(994,4.0f,10,2,2);
-   if(frame_index<2) {
-    count_projectile_graze(10);
-    if (CONTACT2468) {
-        attack_state.remaining_hits = 0;
-        set_sequence_frame(2);
-        owner_character->dispatch_character_wave_handle(3);
-        sequence_time = 0;
-        release_secondary_animation_renderer();
-        velocity_x = -velocity_x * 0.5;
-        velocity_y = static_cast<float>(random_float(30) * AS_DOUBLE(0.1f)) + 5.0;
+    float *params;
+    switch (current_action) {
+    case SakuyaObjectShot6B:
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+            RETIRE();
+        if (sequence_index <= 2) {
+            if (frame_index < 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 2))
+                RETIRE();
+            if (frame_index == 0)
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            else
+                velocity_y -= 0.5;
+            spawn_params[SpawnParamSpeed] += 0.5;
+            if (frame_index < 2 &&
+                (attack_state.collision_result == th105::CollisionGrazed ||
+                 attack_state.collision_result == th105::CollisionGuardContact ||
+                 attack_state.collision_result == th105::CollisionClashInterrupted ||
+                 attack_state.collision_result == th105::CollisionClashResisted)) {
+                owner_character->dispatch_character_wave_handle(3);
+                set_sequence_frame(2);
+                const double scale = 0.5 - RANDOM_FLOAT(30) * 0.01f;
+                velocity_x = -velocity_x * scale;
+                velocity_y = static_cast<float>(RANDOM_FLOAT(30) * 0.1f) + 5.0;
+            }
+            if (frame_index == 2) {
+                rotation_z -= 30.0;
+                velocity_y -= 0.5;
+                if (color_alpha <= 10)
+                    RETIRE();
+                color_alpha -= 10;
+            }
+        }
+        if (sequence_index == 3 || sequence_index == 7) {
+            if (!parent_object)
+                RETIRE();
+            facing = parent_object->facing;
+            if (parent_object->frame_index != 0)
+                RETIRE();
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
+            facing = parent_object->facing;
+        }
+        if (sequence_index >= 4 && sequence_index <= 6) {
+            if (frame_index < 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4))
+                RETIRE();
+            if (frame_timer == 0 && frame_index == 0)
+                replace_secondary_animation(994, 4.0f, 5, 2, 2);
+            if (frame_index < 2 &&
+                (attack_state.collision_result == th105::CollisionGuardContact ||
+                 attack_state.collision_result == th105::CollisionClashInterrupted ||
+                 attack_state.collision_result == th105::CollisionClashResisted)) {
+                owner_character->dispatch_character_wave_handle(3);
+                set_sequence_frame(2);
+                release_secondary_animation_renderer();
+                velocity_x = -velocity_x * (0.5 - RANDOM_FLOAT(30) * 0.01f);
+                velocity_y = static_cast<float>(RANDOM_FLOAT(30) * 0.1f) + 5.0;
+            }
+            if (frame_index == 2) {
+                rotation_z -= 30.0;
+                velocity_y -= 0.5;
+                if (color_alpha <= 10)
+                    RETIRE();
+                color_alpha -= 10;
+            }
+        }
+        STEP_POSITION();
+        if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1000.0, -160.0f))
+            RETIRE();
+        if (advance_frame_and_dispatch())
+            --active;
+        if (frame_timer == 0 && frame_index == 2)
+            --active;
         return;
-    }
-   }
-   if (frame_index == 2) {
-    rotation_z -= 30.0;
-    velocity_y -= 0.5;
-    if (color_alpha <= 10) RETIRE();
-    color_alpha -= 10;
-   }
-  } break; case 3: {
-      if (!parent_object)
-          RETIRE();
-      facing = parent_object->facing;
-      if (parent_object->frame_index != 0)
-          RETIRE();
-      position_x = parent_object->position_x;
-      position_y = parent_object->position_y;
-      facing = parent_object->facing;
-  }
-  break;}
-  STEP();if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();
-  if(advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==2)--active;return;
- case SakuyaObjectShot2C:
-  if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
-  switch(sequence_index){case 0:case 1:case 2: {
-   if(frame_timer==0 && frame_index==0)replace_secondary_animation(994,4.0f,10,2,2);
-   if(frame_index<=2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,2,5))RETIRE();
-   if(frame_index<3) {
-    count_projectile_graze(5);
-    if (CONTACT2468) {
-        attack_state.remaining_hits = 0;
-        set_sequence_frame(4);
-        owner_character->dispatch_character_wave_handle(3);
-        release_secondary_animation_renderer();
-        velocity_x = -velocity_x * (0.5 - random_float(30) * AS_DOUBLE(0.01f));
-        velocity_y = static_cast<float>(random_float(30) * AS_DOUBLE(0.05f)) + 5.0;
-    }
-    if(frame_index==0 || frame_index==2)MOVE();
-    if(frame_index==1)set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]*AS_DOUBLE(0.05f));
-   }
-   if(frame_index==4) {rotation_z-=30.0;velocity_y-=0.5;if (color_alpha <= 10) RETIRE();color_alpha-=10;}
-  } break; case 3: {
-      if (!parent_object)
-          RETIRE();
-      facing = parent_object->facing;
-      if (parent_object->frame_index != 2)
-          RETIRE();
-      position_x = parent_object->position_x;
-      position_y = parent_object->position_y;
-      facing = parent_object->facing;
-  }
-  break;}
-  STEP();if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();
-  if(advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;
-  if (sequence_index <= 2 && frame_timer == 0 && frame_index == 2) {
-      replace_secondary_animation(994, 4.0f, 10, 2, 2);
-      float payload[3] = {spawn_params[SpawnParamHeading], 0, 3};
-      PARENTED(SakuyaObjectShot2C, -1, 3);
-  }
-  return;
- case SakuyaObjectShotCB:
-  if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
-  // VC8 shares the frame-index-1 update while retaining both alpha calls.
-  switch(sequence_index) {
-  case 0:case 1:
-   if(frame_index==0 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,0,3))RETIRE();
-   if(frame_timer==0 && frame_index==0)replace_secondary_animation(994,4.0f,10,2,2);
-   if(frame_index==0) {
-       if (CONTACT24768) {
-           release_secondary_animation_renderer();
-           set_sequence_frame(1);
-           owner_character->dispatch_character_wave_handle(3);
-           sequence_time = 0;
-           velocity_x = -velocity_x;
-           velocity_y = random_float(40) * AS_DOUBLE(0.1f) + 6.0;
-           return;
-       }
-    if (attack_state.remaining_hits <= 0) {
-     alpha_1 -= 20.0;
-     color_alpha = alpha_1;
-     if (alpha_1 < 0) RETIRE();
-     set_secondary_animation_alpha(alpha_1);
-    } else if (sequence_index == 0 && velocity_y < 0 &&
-               position_y <= stage_surface_height_at_x(this)) {
-        owner_character->dispatch_character_wave_handle(3);
-        velocity_y = -velocity_y;
-        attack_state.collision_result = 0;
-        next_sequence_block();
-        rotation_z = -atan2_degrees(velocity_y, velocity_x);
-    }
-   }
-   if (frame_index == 1) {
-    rotation_z += 30.0;
-    velocity_y -= 0.5;
-    if (position_y + velocity_y <= 0 && velocity_y < 0)
-     velocity_y = -velocity_y * 0.5;
-    if (sequence_time >= 30) {
-     if (color_alpha <= 20) RETIRE();
-     color_alpha -= 20;
-    }
-   }
-   goto step_shot_cb;
-  case 2:
-      if (!parent_object)
-          RETIRE();
-      facing = parent_object->facing;
-      position_x = parent_object->position_x;
-      position_y = parent_object->position_y;
-      rotation_z = parent_object->rotation_z;
-      if (!(parent_object->frame_index <= 0 && parent_object->attack_state.remaining_hits > 0)) {
-          if (color_alpha < 20)
-              goto retire_inline;
-          color_alpha -= 20;
-      }
-   goto step_shot_cb;
-  case 3:case 4:
-   if(frame_index==0 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,0,3))RETIRE();
-   if(frame_timer==0 && frame_index==0)replace_secondary_animation(994,4.0f,10,2,2);
-   if(frame_index==0) {
-       if (CONTACT24768) {
-           release_secondary_animation_renderer();
-           next_sequence_frame();
-           owner_character->dispatch_character_wave_handle(3);
-           sequence_time = 0;
-           velocity_x = -velocity_x;
-           velocity_y = random_float(40) * AS_DOUBLE(0.1f) + 6.0;
-           return;
-       }
-    if (attack_state.remaining_hits <= 0) {
-     alpha_1 -= 20.0;
-     color_alpha = alpha_1;
-     if (alpha_1 < 0) RETIRE();
-     set_secondary_animation_alpha(alpha_1);
-    }
-    else if(sequence_index==3) {
-        if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
-            owner_character->dispatch_character_wave_handle(3);
-            velocity_x = -velocity_x;
-            attack_state.collision_result = 0;
-            next_sequence_block();
-            rotation_z = -atan2_degrees(velocity_y, velocity_x);
+    case SakuyaObjectShotCA:
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+            RETIRE();
+        switch (sequence_index) {
+        case 0:
+        case 1:
+        case 2: {
+            if (frame_index < 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4))
+                RETIRE();
+            if (frame_timer == 0 && frame_index == 0)
+                replace_secondary_animation(994, 4.0f, 10, 2, 2);
+            if (frame_index < 2) {
+                count_projectile_graze(10);
+                if (CONTACT2468) {
+                    attack_state.remaining_hits = 0;
+                    set_sequence_frame(2);
+                    owner_character->dispatch_character_wave_handle(3);
+                    sequence_time = 0;
+                    release_secondary_animation_renderer();
+                    velocity_x = -velocity_x * 0.5;
+                    velocity_y = static_cast<float>(RANDOM_FLOAT(30) * 0.1f) + 5.0;
+                    return;
+                }
+            }
+            if (frame_index == 2) {
+                rotation_z -= 30.0;
+                velocity_y -= 0.5;
+                if (color_alpha <= 10)
+                    RETIRE();
+                color_alpha -= 10;
+            }
+        } break;
+        case 3: {
+            if (!parent_object)
+                RETIRE();
+            facing = parent_object->facing;
+            if (parent_object->frame_index != 0)
+                RETIRE();
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
+            facing = parent_object->facing;
+        } break;
         }
-        if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left) {
-            owner_character->dispatch_character_wave_handle(3);
-            velocity_x = -velocity_x;
-            attack_state.collision_result = 0;
-            next_sequence_block();
-            rotation_z = -atan2_degrees(velocity_y, velocity_x);
+        STEP_POSITION();
+        if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1000.0, -160.0f))
+            RETIRE();
+        if (advance_frame_and_dispatch())
+            --active;
+        if (frame_timer == 0 && frame_index == 2)
+            --active;
+        return;
+    case SakuyaObjectShot2C:
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+            RETIRE();
+        switch (sequence_index) {
+        case 0:
+        case 1:
+        case 2: {
+            if (frame_timer == 0 && frame_index == 0)
+                replace_secondary_animation(994, 4.0f, 10, 2, 2);
+            if (frame_index <= 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5))
+                RETIRE();
+            if (frame_index < 3) {
+                count_projectile_graze(5);
+                if (CONTACT2468) {
+                    attack_state.remaining_hits = 0;
+                    set_sequence_frame(4);
+                    owner_character->dispatch_character_wave_handle(3);
+                    release_secondary_animation_renderer();
+                    velocity_x = -velocity_x * (0.5 - RANDOM_FLOAT(30) * 0.01f);
+                    velocity_y = static_cast<float>(RANDOM_FLOAT(30) * 0.05f) + 5.0;
+                }
+                if (frame_index == 0 || frame_index == 2)
+                    set_velocity_polar(spawn_params[SpawnParamHeading],
+                                       spawn_params[SpawnParamSpeed]);
+                if (frame_index == 1)
+                    set_velocity_polar(spawn_params[SpawnParamHeading],
+                                       spawn_params[SpawnParamSpeed] * 0.05f);
+            }
+            if (frame_index == 4) {
+                rotation_z -= 30.0;
+                velocity_y -= 0.5;
+                if (color_alpha <= 10)
+                    RETIRE();
+                color_alpha -= 10;
+            }
+        } break;
+        case 3: {
+            if (!parent_object)
+                RETIRE();
+            facing = parent_object->facing;
+            if (parent_object->frame_index != 2)
+                RETIRE();
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
+            facing = parent_object->facing;
+        } break;
         }
-    }
-   }
-   if (frame_index == 1) {
-    rotation_z += 30.0;
-    velocity_y -= 0.5;
-    if (position_y + velocity_y <= 0 && velocity_y < 0)
-     velocity_y = -velocity_y * 0.5;
-    if (sequence_time >= 30) {
-     if (color_alpha <= 20) RETIRE();
-     color_alpha -= 20;
-    }
-   }
-   goto step_shot_cb;
-  default:goto step_shot_cb;
-  }
- step_shot_cb:
-  STEP();
-  if (advance_frame_and_dispatch()) {
-  retire_inline:
-   --active;
-   return;
-  }
-  return;
- case 804: {
-  if (attack_state.collision_result == th105::CollisionClashOverpowered ||
-      (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst &&
-       sequence_index == 0)) {
-   --active;
-   return;
-  }
-
-  if (sequence_time == 0 && frame_timer == 0 &&
-      frame_index == 0 && sequence_index == 0) {
-   attack_state.remaining_hits = 1;
-   work_short_0 = 0;
-  }
-
-  if (sequence_index == 0) {
-   if (frame_index == 0) {
-    rotation_z -= 30.0;
-    spawn_params[SpawnParamSpeed] -= 2.5;
-    if (spawn_params[SpawnParamSpeed] < 0) spawn_params[SpawnParamSpeed] = 0;
-   }
-   if (frame_index == 1) {
-    if (frame_timer == 0) {
-     replace_secondary_animation(994, 6.0f, 20, 1, 2);
-     turn_heading_toward_related(0, 180.0f, 100.0f);
-    }
-    spawn_params[SpawnParamSpeed] += 2.5;
-    rotation_z = spawn_params[SpawnParamHeading];
-    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-    if (attack_state.collision_result == th105::CollisionGrazed) {
-     ++attack_state.remaining_hits;
-     attack_state.collision_result = 0;
-    }
-    if (attack_state.collision_result != 0) {
-     if (attack_state.remaining_hits > 0) {
-      attack_state.collision_result = 0;
-     } else {
-      next_sequence_block();
-      scale_y = scale_x = 2.0f;
-     }
-    }
-   }
-   set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-   position_x += facing * velocity_x;
-   position_y += velocity_y;
-   if (frame_index == 1) {
-    float payload[3] = {spawn_params[SpawnParamHeading], 0, 2};
-    owner_character->spawn_owned_object_via_manager(804, position_x, position_y, facing,
-                           -1, payload, 3);
-   }
-  }
-
-  if (sequence_index == 1) {
-   scale_x += AS_DOUBLE(0.1f);
-   scale_y *= AS_DOUBLE(0.65f);
-   set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-   position_x += facing * velocity_x;
-   position_y += velocity_y;
-  }
-  if (position_x > 1680.0 || position_x < -400.0 || position_y > 960.0 || position_y < -120.0) {
-   --active;
-   return;
-  }
-  if (advance_frame_and_dispatch()) --active;
-  if (sequence_time == 0 && frame_timer == 0 &&
-      frame_index == 0 && sequence_index == 1) {
-   --active;
-  }
-  if (sequence_time == 0 && frame_timer == 0 &&
-      frame_index == 0 && sequence_index == 2) {
-   --active;
-  }
-  return;
- }
- case SakuyaObjectCloseUpMagicChild: {
-  if (attack_state.collision_result == th105::CollisionClashOverpowered ||
-      (owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst &&
-       frame_index < 2)) {
-   --active;
-   return;
-  }
-  if (sequence_time == 0 && frame_timer == 0 &&
-      frame_index == 0 && sequence_index == 0) {
-   attack_state.remaining_hits = 1;
-   pace_0 = 25;
-   radius_1 = 0;
-  }
-
-  if (sequence_index == 0) {
-   radius_1 += pace_0;
-   pace_0 -= 5;
-   if (pace_0 < 0) pace_0 = 0;
-
-   th105::Character *owner = owner_character;
-   double cosine = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]);
-   position_x = cosine * radius_1 * facing + owner->position_x;
-   double owner_y = owner->position_y;
-   position_y = owner_y - lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) * radius_1 + 130.0;
-
-   if (owner_character->current_action == SakuyaSkillMagicStarSword && owner_character->sequence_index == 2) {
-    next_sequence_block();
-    replace_secondary_animation(994, 6.0f, 10, 1, 2);
-   }
-   if (owner_character->current_action != SakuyaSkillMagicStarSword) select_sequence(2);
-
-   float payload[3] = {spawn_params[SpawnParamHeading], 0, 3};
-   spawn_close_up_magic_child(*this, payload);
-  }
-
-  if (sequence_index == 1) {
-   set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-   spawn_params[SpawnParamSpeed] += 1.0;
-   position_x += facing * velocity_x;
-   position_y += velocity_y;
-
-   float payload[3] = {spawn_params[SpawnParamHeading], 0, 3};
-   spawn_close_up_magic_child(*this, payload);
-   if (attack_state.collision_result == th105::CollisionGrazed) {
-    ++attack_state.remaining_hits;
-    attack_state.collision_result = 0;
-   }
-   if (attack_state.collision_result != 0) {
-    if (attack_state.remaining_hits > 0) {
-     attack_state.collision_result = 0;
-    } else {
-     next_sequence_block();
-    }
-   }
-  }
-
-  if (sequence_index == 2) {
-   release_secondary_animation_renderer();
-   if (color_alpha <= 10) {
-    --active;
-    return;
-   }
-   color_alpha -= 10;
-  }
-  if (position_x > 1380.0f || position_x < -100.0 || position_y > 960.0 || position_y < -120.0) {
-   --active;
-   return;
-  }
-  if (advance_frame_and_dispatch()) --active;
-  if (sequence_time == 0 && frame_timer == 0 &&
-      frame_index == 0 && sequence_index == 3) {
-   --active;
-  }
-  return;
- }
- case SakuyaObjectCloseUpMagic:
-  if(sequence_index<=1) {
-      if (owner_character->current_action < FighterSkillActionFirst ||
-          owner_character->current_action > SakuyaSkillCloseUpMagic + SkillAirborneStrong ||
-          sequence_index > 2) {
-          if (color_alpha > 20)
-              color_alpha -= 20;
-          else
-              RETIRE();
-      } else {
-          position_x = facing * owner_character->velocity_x + owner_character->position_x;
-          position_y = owner_character->velocity_y + owner_character->position_y;
-      }
-   rotation_z+=10.0;
-  }
-  if(sequence_index==2){rotation_z-=40.0;radius_0+=15.0;if(radius_0>spawn_params[SpawnParamRadius1])radius_0=spawn_params[SpawnParamRadius1];
-      if (owner_character->current_action < FighterSkillActionFirst ||
-          owner_character->current_action > SakuyaSkillCloseUpMagic + SkillAirborneStrong ||
-          owner_character->sequence_index > 2) {
-          advance_orbit();
-          if (color_alpha <= 20)
-              RETIRE();
-          color_alpha -= 20;
-      } else {
-          advance_orbit();
-      }
-  }
-  if(sequence_index==3){rotation_z-=20.0;radius_0+=15.0;if(radius_0>spawn_params[SpawnParamRadius1])radius_0=spawn_params[SpawnParamRadius1];
-      if (owner_character->current_action < FighterSkillActionFirst ||
-          owner_character->current_action > SakuyaSkillCloseUpMagic + SkillAirborneStrong ||
-          owner_character->sequence_index > 2) {
-          advance_orbit();
-          if (color_alpha <= 20)
-              RETIRE();
-          color_alpha -= 20;
-      } else {
-          advance_orbit();
-      }
-  }
-  if(advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
- case SakuyaObjectBounceNoBounce:
-  if(attack_state.collision_result==th105::CollisionClashOverpowered || is_outside_wide())RETIRE();
-  if(sequence_index<=2 && frame_index<2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,0,3))RETIRE();
-  if(sequence_index==0 || sequence_index==1 || sequence_index==2) {
-   if(frame_index==0) {
-       if (CONTACT24768) {
-           next_sequence_frame();
-           owner_character->dispatch_character_wave_handle(3);
-           sequence_time = 0;
-           velocity_x = -velocity_x * 0.5;
-           velocity_y = random_float(40) * AS_DOUBLE(0.1f) + 6.0;
-           return;
-       }
-    if(attack_state.remaining_hits<=0){alpha_1-=20.0;color_alpha=alpha_1;if(alpha_1<0)RETIRE();}
-    else if(sequence_index<2) {
-        if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
-            velocity_x = -velocity_x;
-            owner_character->dispatch_character_wave_handle(3);
-            attack_state.collision_result = 0;
-            next_sequence_block();
-            rotation_z = -atan2_degrees(velocity_y, velocity_x);
+        STEP_POSITION();
+        if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1000.0, -160.0f))
+            RETIRE();
+        if (advance_frame_and_dispatch())
+            --active;
+        if (frame_timer == 0 && frame_index == 3)
+            --active;
+        if (sequence_index <= 2 && frame_timer == 0 && frame_index == 2) {
+            replace_secondary_animation(994, 4.0f, 10, 2, 2);
+            float payload[3] = {spawn_params[SpawnParamHeading], 0, 3};
+            PARENTED(SakuyaObjectShot2C, -1, 3);
         }
-        if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left) {
-            velocity_x = -velocity_x;
-            owner_character->dispatch_character_wave_handle(3);
-            attack_state.collision_result = 0;
-            next_sequence_block();
-            rotation_z = -atan2_degrees(velocity_y, velocity_x);
+        return;
+    case SakuyaObjectShotCB:
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+            RETIRE();
+        // The frame-index-1 update is shared; both alpha calls remain.
+        switch (sequence_index) {
+        case 0:
+        case 1:
+            if (frame_index == 0 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))
+                RETIRE();
+            if (frame_timer == 0 && frame_index == 0)
+                replace_secondary_animation(994, 4.0f, 10, 2, 2);
+            if (frame_index == 0) {
+                if (CONTACT24768) {
+                    release_secondary_animation_renderer();
+                    set_sequence_frame(1);
+                    owner_character->dispatch_character_wave_handle(3);
+                    sequence_time = 0;
+                    velocity_x = -velocity_x;
+                    velocity_y = RANDOM_FLOAT(40) * 0.1f + 6.0;
+                    return;
+                }
+                if (attack_state.remaining_hits <= 0) {
+                    alpha_1 -= 20.0;
+                    color_alpha = alpha_1;
+                    if (alpha_1 < 0)
+                        RETIRE();
+                    set_secondary_animation_alpha(alpha_1);
+                } else if (sequence_index == 0 && velocity_y < 0 &&
+                           position_y <= stage_surface_height_at_x(this)) {
+                    owner_character->dispatch_character_wave_handle(3);
+                    velocity_y = -velocity_y;
+                    attack_state.collision_result = 0;
+                    next_sequence_block();
+                    rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                }
+            }
+            if (frame_index == 1) {
+                rotation_z += 30.0;
+                velocity_y -= 0.5;
+                if (position_y + velocity_y <= 0 && velocity_y < 0)
+                    velocity_y = -velocity_y * 0.5;
+                if (sequence_time >= 30) {
+                    if (color_alpha <= 20)
+                        RETIRE();
+                    color_alpha -= 20;
+                }
+            }
+            goto step_shot_cb;
+        case 2:
+            if (!parent_object)
+                RETIRE();
+            facing = parent_object->facing;
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
+            rotation_z = parent_object->rotation_z;
+            if (!(parent_object->frame_index <= 0 &&
+                  parent_object->attack_state.remaining_hits > 0)) {
+                if (color_alpha < 20)
+                    goto retire_inline;
+                color_alpha -= 20;
+            }
+            goto step_shot_cb;
+        case 3:
+        case 4:
+            if (frame_index == 0 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))
+                RETIRE();
+            if (frame_timer == 0 && frame_index == 0)
+                replace_secondary_animation(994, 4.0f, 10, 2, 2);
+            if (frame_index == 0) {
+                if (CONTACT24768) {
+                    release_secondary_animation_renderer();
+                    next_sequence_frame();
+                    owner_character->dispatch_character_wave_handle(3);
+                    sequence_time = 0;
+                    velocity_x = -velocity_x;
+                    velocity_y = RANDOM_FLOAT(40) * 0.1f + 6.0;
+                    return;
+                }
+                if (attack_state.remaining_hits <= 0) {
+                    alpha_1 -= 20.0;
+                    color_alpha = alpha_1;
+                    if (alpha_1 < 0)
+                        RETIRE();
+                    set_secondary_animation_alpha(alpha_1);
+                } else if (sequence_index == 3) {
+                    if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
+                        owner_character->dispatch_character_wave_handle(3);
+                        velocity_x = -velocity_x;
+                        attack_state.collision_result = 0;
+                        next_sequence_block();
+                        rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                    }
+                    if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left) {
+                        owner_character->dispatch_character_wave_handle(3);
+                        velocity_x = -velocity_x;
+                        attack_state.collision_result = 0;
+                        next_sequence_block();
+                        rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                    }
+                }
+            }
+            if (frame_index == 1) {
+                rotation_z += 30.0;
+                velocity_y -= 0.5;
+                if (position_y + velocity_y <= 0 && velocity_y < 0)
+                    velocity_y = -velocity_y * 0.5;
+                if (sequence_time >= 30) {
+                    if (color_alpha <= 20)
+                        RETIRE();
+                    color_alpha -= 20;
+                }
+            }
+            goto step_shot_cb;
+        default:
+            goto step_shot_cb;
         }
-        if (velocity_y > 0 && position_y >= g_battle_camera.viewport_top) {
-            velocity_y = -velocity_y;
-            owner_character->dispatch_character_wave_handle(3);
-            attack_state.collision_result = 0;
-            next_sequence_block();
-            rotation_z = -atan2_degrees(velocity_y, velocity_x);
-        }
-    }
-   }
-   if (frame_index == 1) {
-       rotation_z += 30.0;
-       velocity_y -= 0.5;
-       if (position_y + velocity_y <= 0 && velocity_y < 0)
-           velocity_y = -velocity_y * 0.5;
-       if (sequence_time >= 30) {
-           if (color_alpha <= 20)
-               RETIRE();
-           color_alpha -= 20;
-       }
-   }
-  }
-  if (sequence_index == 3) {
-      if (!parent_object)
-          RETIRE();
-      facing = parent_object->facing;
-      position_x = parent_object->position_x;
-      position_y = parent_object->position_y;
-      rotation_z = parent_object->rotation_z;
-      if (parent_object->attack_state.remaining_hits <= 0) {
-          if (color_alpha < 20)
-              RETIRE();
-          color_alpha -= 20;
-      }
-      if (parent_object->frame_index > 0)
-          RETIRE();
-  }
-  STEP();FRAME_EXIT();
- case SakuyaObjectMagicStarSword:
-  if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
-  if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==0)replace_secondary_animation(994,6.0f,30,2,2);
-  if (sequence_index == 0) {
-      if (frame_index == 0) {
-          if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 2))
-              RETIRE();
-          MOVE();
-          count_projectile_graze(10);
-          if (attack_state.collision_result == th105::CollisionGuardContact ||
-              attack_state.collision_result == th105::CollisionClashInterrupted ||
-              attack_state.collision_result == th105::CollisionHitBelowReactionThreshold ||
-              attack_state.collision_result == th105::CollisionClashResisted) {
-              release_secondary_animation_renderer();
-              next_sequence_frame();
-              owner_character->dispatch_character_wave_handle(3);
-              sequence_time = 0;
-              velocity_x = -velocity_x * 0.25;
-              velocity_y = random_float(40) * AS_DOUBLE(0.1f) + 6.0;
-              return;
-          }
-      } else {
-          velocity_y -= AS_DOUBLE(0.35f);
-          rotation_z -= 30.0;
-          if (color_alpha <= 10)
-              RETIRE();
-          color_alpha -= 10;
-      }
-  }
-  if (sequence_index == 1) {
-      if (!parent_object)
-          RETIRE();
-      facing = parent_object->facing;
-      position_x = parent_object->position_x;
-      position_y = parent_object->position_y;
-      rotation_z = parent_object->rotation_z;
-      if (parent_object->frame_index > 0)
-          RETIRE();
-  }
-  STEP();if(OUTSIDE(1680.0,-400.0,1000.0,-160.0f))RETIRE();
-  if(advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
- case SakuyaObjectVanishingEverythingB:
-  if (sequence_index <= 5) {
-   velocity_y -= AS_DOUBLE(0.1f);
-   position_y += velocity_y;
-   position_x += facing * velocity_x;
-   if (random_0 < 5) rotation_z += step_3;
-   if (random_0 > 4) rotation_z -= step_3;
-   if (random_1 < 5) rotation_x += step_4;
-   if (random_1 > 4) rotation_x -= step_4;
-   if (random_2 < 5) rotation_y += step_4;
-   if (random_2 > 4) rotation_y -= step_4;
-   if (color_alpha <= 8) RETIRE();
-   color_alpha -= 8;
-  }
-  if (sequence_index == 6 || sequence_index == 7) {
-      velocity_x *= AS_DOUBLE(0.9f);
-      position_y += velocity_y;
-      position_x += facing * velocity_x;
-      if (frame_index > 0) {
-          if (color_alpha <= 10)
-              RETIRE();
-          color_alpha -= 10;
-      }
-  }
-  if (sequence_index == 8) {
-      fade_0 -= AS_DOUBLE(0.2f);
-      if (fade_0 < 0.001f)
-          fade_0 = 0.01f;
-      double const delta = fade_0;
-      scale_y = scale_x = delta + scale_x;
-      if (sequence_time >= 5) {
-          if (color_alpha <= 10)
-              RETIRE();
-          color_alpha -= 10;
-      }
-  }
-  if (sequence_index == 9 || sequence_index == 10) {
-      velocity_x *= AS_DOUBLE(0.9f);
-      position_y += velocity_y;
-      position_x += facing * velocity_x;
-      if (color_alpha <= 20)
-          RETIRE();
-      color_alpha -= 20;
-  }
-  FRAME_EXIT();
- case SakuyaObjectPropellingSilver:
-  switch(sequence_index) {
-  case 0:
-   if(emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,1,2))RETIRE();rotation_z+=20.0;
-   if (frame_index <= 1) {
-       params = spawn_params;
-       radius_0 += params[1];
-       params[1] -= 0.5;
-       if (params[1] <= AS_DOUBLE(0.1f))
-           params[1] = 0.1f;
-       angle_1 += facing * 6;
-       position_x =
-           origin_x_0 +
-           lookup_orientation_cosine_quantized_abs(angle_1 + spawn_params[SpawnParamHeading]) * radius_0;
-       position_y =
-           origin_y_1 +
-           lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading] + angle_1) * radius_0;
-       if (frame_index == 1) {
-           if (frame_timer == 0) {
-               float child[3] = {0, 0, 1};
-               spawn_parented_related_object(SakuyaObjectPropellingSilver, position_x, position_y,
-                                             facing, 1,
-                                             child, 3);
-               child[1] = -15;
-               child[2] = 4;
-               spawn_unparented_related_object(SakuyaObjectPropellingSilver, position_x, position_y,
-                                               facing, 1,
-                                               child, 3);
-           }
-           if (CONTACT24768) {
-               set_sequence_frame(3);
-               owner_character->dispatch_character_wave_handle(3);
-               sequence_time = 0;
-               velocity_x = static_cast<unsigned>(selector_random_roll(16) - 8);
-               velocity_y = random_float(40) * AS_DOUBLE(0.1f) + 6.0;
-               return;
-           }
-           if (attack_state.remaining_hits <= 0) {
-               set_sequence_frame(2);
-               return;
-           }
-       }
-   }
-   if (frame_index == 2 || frame_index == 3) {
-       if (frame_timer == 0 && frame_index == 2) {
-           velocity_x = static_cast<unsigned>(selector_random_roll(16) - 8);
-           velocity_y = random_float(40) * AS_DOUBLE(0.1f) + 6.0;
-       }
-       velocity_y -= AS_DOUBLE(0.35f);
-       rotation_z += 10.0;
-       position_x += facing * velocity_x;
-       position_y += velocity_y;
-       if (color_alpha > 10)
-           color_alpha -= 10;
-       else
-           RETIRE();
-   }
-   break;
-  case 1:
-      rotation_z -= 20.0;
-      radius_0 += 15.0;
-      if (!parent_object)
-          RETIRE();
-      facing = parent_object->facing;
-      position_x = facing * parent_object->velocity_x + parent_object->position_x;
-      position_y = parent_object->velocity_y + parent_object->position_y;
-      if (parent_object->frame_index != 1)
-          RETIRE();
-      break;
-  case 2:
-   advance_fade_scale(*this);
-   if(sequence_time<=3)scale_y+=0.5;else scale_y*=AS_DOUBLE(0.9f);
-   if (sequence_time >= 5) {
-    if (color_green >= 10) {
-     color_green -= 10;
-     color_blue -= 10;
-    } else {
-     color_green = 0;
-     color_blue = 0;
-     if (color_alpha >= 10) color_alpha -= 10;
-     else RETIRE();
-    }
-   }
-   break;
-  case 3:
-  case 4:
-   advance_fade_scale(*this);
-   scale_y = scale_x;
-   rotation_z += spawn_params[SpawnParamSpin1];
-   spawn_params[SpawnParamSpin1] *= AS_DOUBLE(0.95f);
-   if (sequence_time >= 5) {
-    if (color_green >= 10) {
-     color_green -= 10;
-     color_blue -= 10;
-    } else {
-     color_green = 0;
-     color_blue = 0;
-     if (color_alpha >= 10) color_alpha -= 10;
-     else RETIRE();
-    }
-   }
-   break;
-  }
-  if(advance_frame_and_dispatch())--active;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;return;
- case SakuyaObjectSquareRicochet:
-  if (attack_state.collision_result == th105::CollisionClashOverpowered ||
-      (sequence_index <= 2 && frame_index < 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 3, 5))) RETIRE();
-  if (sequence_index == 0 || sequence_index == 1 || sequence_index == 2) {
-   if (frame_timer == 0 && frame_index == 0)
-    replace_secondary_animation(994, 6.0f, 40, 2, 2);
-
-   if (frame_index == 0) {
-    if (count_projectile_graze(15)) attack_state.remaining_hits = 0;
-    if (owner_character->skill_levels[SakuyaLevelSquareRicochet] <= 1 &&
-        attack_state.collision_result != 0) {
-     attack_state.remaining_hits = 0;
-    }
-
-    if (CONTACT24768 && attack_state.remaining_hits <= 0) {
-     next_sequence_frame();
-     owner_character->dispatch_character_wave_handle(3);
-     release_secondary_animation_renderer();
-     sequence_time = 0;
-     velocity_x = -velocity_x;
-     velocity_y = random_float(40) * AS_DOUBLE(0.1f) + 6.0;
-     return;
-    }
-
-    if (attack_state.remaining_hits <= 0 || OUTSIDE(1380.0f, -100.0, 900.0, -200.0)) {
-     alpha_1 -= 20.0;
-     color_alpha = alpha_1;
-     if (alpha_1 < 0) RETIRE();
-     set_secondary_animation_alpha(alpha_1);
-    } else if (sequence_index <= 2 && attack_state.remaining_hits > 1) {
-     if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
-      owner_character->dispatch_character_wave_handle(3);
-      velocity_x = -velocity_x;
-      if (attack_state.collision_result == 0) --attack_state.remaining_hits;
-      attack_state.collision_result = 0;
-      rotation_z = -atan2_degrees(velocity_y, velocity_x);
-     }
-     if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left) {
-      owner_character->dispatch_character_wave_handle(3);
-      velocity_x = -velocity_x;
-      if (attack_state.collision_result == 0) --attack_state.remaining_hits;
-      attack_state.collision_result = 0;
-      rotation_z = -atan2_degrees(velocity_y, velocity_x);
-     }
-     if (velocity_y > 0 && position_y >= g_battle_camera.viewport_top) {
-      owner_character->dispatch_character_wave_handle(3);
-      velocity_y = -velocity_y;
-      if (attack_state.collision_result == 0) --attack_state.remaining_hits;
-      attack_state.collision_result = 0;
-      rotation_z = -atan2_degrees(velocity_y, velocity_x);
-     }
-     if (velocity_y < 0 && position_y <= g_battle_camera.viewport_bottom) {
-      owner_character->dispatch_character_wave_handle(3);
-      velocity_y = -velocity_y;
-      if (attack_state.collision_result == 0) --attack_state.remaining_hits;
-      attack_state.collision_result = 0;
-      rotation_z = -atan2_degrees(velocity_y, velocity_x);
-     }
-    }
-   }
-
-   if (frame_index == 1) {
-    rotation_z += 30.0;
-    velocity_y -= 0.5;
-    if (position_y + velocity_y <= 0 && velocity_y < 0) velocity_y = -velocity_y * 0.5;
-    if (sequence_time >= 30) {
-     if (color_alpha <= 20) RETIRE();
-     color_alpha -= 20;
-    }
-   }
-  }
-
-  if (sequence_index == 3) {
-   if (parent_object) {
-    facing = parent_object->facing;
-    position_x = facing * parent_object->velocity_x + parent_object->position_x;
-    position_y = parent_object->velocity_y + parent_object->position_y;
-    rotation_z = parent_object->rotation_z;
-    if (parent_object->attack_state.remaining_hits <= 0) {
-     if (color_alpha < 20) RETIRE();
-     color_alpha -= 20;
-    }
-    if (parent_object->frame_index > 0) RETIRE();
-   } else {
-    RETIRE();
-   }
-  }
-  STEP();
-  FRAME_EXIT();
- case SakuyaObjectRikenNoKen:
-  if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
-  switch(sequence_index){case 0:case 1:case 2:{
-   if(frame_index<2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,2,5))RETIRE();
-   if (frame_timer == 0 && frame_index == 2) {
-       replace_secondary_animation(994, 4.0f, 10, 2, 2);
-       float payload[3] = {spawn_params[SpawnParamHeading], 0, 3};
-       PARENTED(SakuyaObjectRikenNoKen, -1, 3);
-   }
-   if(frame_index<3){
-       if (CONTACT2468) {
-           attack_state.remaining_hits = 0;
-           owner_character->dispatch_character_wave_handle(3);
-           set_sequence_frame(4);
-           release_secondary_animation_renderer();
-           velocity_x = -velocity_x * (0.5 - random_float(30) * AS_DOUBLE(0.01f));
-           velocity_y = static_cast<float>(random_float(30) * AS_DOUBLE(0.05f)) + 5.0;
-       }
-    if(frame_index==0 || frame_index==2)MOVE();
-    if(frame_index==1){velocity_x=0;velocity_y=0;
-        if ((owner_character->current_action == SakuyaSkillRikenNoKen && owner_character->sequence_index == 0 &&
-             owner_character->frame_index == 8) ||
-            (owner_character->current_action == SakuyaSkillRikenNoKen + SkillStrong && owner_character->sequence_index == 0 &&
-             owner_character->frame_index == 8) ||
-            (owner_character->current_action == SakuyaSkillRikenNoKen + SkillAirborne && owner_character->sequence_index == 0 &&
-             owner_character->frame_index == 8) ||
-            (owner_character->current_action == SakuyaSkillRikenNoKen + SkillAirborneStrong && owner_character->sequence_index == 0 &&
-             owner_character->frame_index == 8)) {
-            next_sequence_frame();
+    step_shot_cb:
+        STEP_POSITION();
+        if (advance_frame_and_dispatch()) {
+        retire_inline:
+            --active;
             return;
         }
-    }
-   }
-   if(frame_index==4){rotation_z-=30.0;velocity_y-=0.5;if (color_alpha <= 10) RETIRE();color_alpha-=10;}
-  } break;
-  case 3: {
-      if (!parent_object)
-          RETIRE();
-      facing = parent_object->facing;
-      if (parent_object->frame_index != 2)
-          RETIRE();
-      position_x = facing * parent_object->velocity_x + parent_object->position_x;
-      position_y = parent_object->velocity_y + parent_object->position_y;
-      facing = parent_object->facing;
-  } break;
-  }
-  STEP();
-  if (OUTSIDE(1380.0f, -100.0, 1000.0, -160.0f))
-      RETIRE();
-  if (advance_frame_and_dispatch())
-      --active;
-  if (frame_timer == 0 && frame_index == 3)
-      --active;
-  return;
- case SakuyaObjectPerfectMaidA:
-  if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
-  switch(sequence_index){case 0:{
-   if(frame_index<2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit,0,3))RETIRE();
-   if(frame_index==0)MOVE();
-   if (frame_index == 1) {
-    if (owner_character->time_stop <= 0) {
-     next_sequence_frame();
-     ignores_time_stop = 0;
-     replace_secondary_animation(994, 4.0f, 10, 2, 2);
-     float payload[3] = {spawn_params[SpawnParamHeading], 0, 1};
-     PARENTED(SakuyaObjectPerfectMaidA, -1, 3);
-     return;
-    }
-    set_velocity_polar(spawn_params[SpawnParamHeading], 0);
-   }
-   if (frame_index == 2) {
-       if (CONTACT2468) {
-           attack_state.remaining_hits = 0;
-           set_sequence_frame(4);
-           owner_character->dispatch_character_wave_handle(3);
-           release_secondary_animation_renderer();
-           velocity_x = -velocity_x * (0.5 - random_float(30) * AS_DOUBLE(0.01f));
-           velocity_y = static_cast<float>(random_float(30) * AS_DOUBLE(0.05f)) + 5.0;
-           return;
-       }
-       if (attack_state.collision_result != 0) {
-           next_sequence_frame();
-           release_secondary_animation_renderer();
-           return;
-       }
-       MOVE();
-   }
-   if(frame_index==3){velocity_x=0;velocity_y=0;if(sequence_time>=20)RETIRE();}
-   if (frame_index == 4) {
-    rotation_z -= 5.0;
-    velocity_y -= 0.5;
-    if (color_alpha <= 10) RETIRE();
-    color_alpha -= 10;
-   }
-  } break;
-  case 1: {
-      if (!parent_object)
-          RETIRE();
-      facing = parent_object->facing;
-      if (parent_object->frame_index != 2)
-          RETIRE();
-      position_x = facing * parent_object->velocity_x + parent_object->position_x;
-      position_y = parent_object->velocity_y + parent_object->position_y;
-      facing = parent_object->facing;
-  } break;
-  case 2: {
-      scale_x -= AS_DOUBLE(0.15f);
-      if (scale_x < 1)
-          scale_x = 1;
-      scale_y = scale_x;
-      if (sequence_time >= 20)
-          RETIRE();
-  } break;
-  }
-  STEP();if(OUTSIDE(1580.0f,-300.0f,1200.0f,-300.0f))RETIRE();if(advance_frame_and_dispatch())RETIRE();
-  if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)RETIRE();if(frame_timer==0 && frame_index==3)RETIRE();return;
- case SakuyaObjectMelee:
-     switch (sequence_index) {
-     case 0: {
-         position_x = owner_character->position_x;
-         position_y = owner_character->position_y;
-         if (owner_character->current_action != FighterAirAttack2A)
-             RETIRE();
-     } break;
-     case 1: {
-         position_x = owner_character->position_x;
-         position_y = owner_character->position_y;
-         if (owner_character->current_action != FighterAttack3A && owner_character->current_action != FighterAirAttack8A)
-             RETIRE();
-     } break;
-     case 2: {
-         MOVE();
-         params = spawn_params;
-         params[1] -= 0.5;
-         if (params[1] < 0.5f)
-             params[1] = 0.5f;
-         position_x += facing * velocity_x;
-         position_y += velocity_y * 0.25;
-         rotation_z += spin_1;
-         scale_y = scale_x = scale_x + AS_DOUBLE(0.02f);
-         if (sequence_time >= 0) {
-             if (color_alpha <= 5)
-                 RETIRE();
-             color_alpha -= 5;
-         }
-         position_x += facing * velocity_x;
-         position_y += velocity_y * 0.25;
-     } break;
-     }
-  if(owner_character->attack_state.hit_stop!=0)return;if(advance_frame_and_dispatch())--active;
-  if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--active;
-  if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==2)--active;return;
- case SakuyaObjectKillingDoll:
-  if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
-  if(sequence_index==0){spawn_params[SpawnParamSpeed]-=2.0;if(spawn_params[SpawnParamSpeed]<1){spawn_params[SpawnParamSpeed]=1;next_sequence_block();}MOVE();}
-  if (sequence_index == 1) {
-   rotation_z += 40.0;
-   MOVE();
-   if (sequence_time >= spawn_params[SpawnParamDuration3]) {
-    next_sequence_block();
-    const float heading = -atan2_degrees(
-        attack_state.opponent->position_y + 100.0 - position_y,
-        facing * (attack_state.opponent->position_x - position_x));
-    spawn_params[SpawnParamHeading] = heading;
-    rotation_z = heading;
-
-    float children[4] = {spawn_params[SpawnParamHeading], 0, 4, 0};
-    spawn_parented_related_object(SakuyaObjectKillingDoll, position_x, position_y, facing,
-                                  -1, children, 4);
-    children[2] = 5;
-    spawn_parented_related_object(SakuyaObjectKillingDoll, position_x, position_y, facing,
-                                  -1, children, 4);
-    spawn_params[SpawnParamSpeed] = 35.0f;
-    return;
-   }
-  }
-  if(sequence_index==2){spawn_params[SpawnParamSpeed]+=AS_DOUBLE(0.2f);MOVE();if(OUTSIDE(1680.0,-400.0,1300.0f,-360.0f))RETIRE();}
-  if (sequence_index == 4) {
-      if (!parent_object)
-          RETIRE();
-      position_x = facing * parent_object->velocity_x + parent_object->position_x;
-      position_y = parent_object->velocity_y + parent_object->position_y;
-      rotation_z = parent_object->rotation_z;
-      if (parent_object->frame_index > 0)
-          RETIRE();
-  }
-  if (sequence_index == 5) {
-      if (!parent_object)
-          RETIRE();
-      position_x = facing * parent_object->velocity_x + parent_object->position_x;
-      position_y = parent_object->velocity_y + parent_object->position_y;
-      rotation_z = parent_object->rotation_z;
-      scale_x += AS_DOUBLE(0.1f);
-      scale_y *= AS_DOUBLE(0.95f);
-      if (parent_object->frame_index > 0)
-          RETIRE();
-  }
-  STEP();FRAME_EXIT();
- case Sakuya::ALTERNATING_STOP_SCREEN_EFFECT:
-  rotation_z += 0.25;
-  if (owner_character->alternating_time_stop_ticks <= 0 || flag_0 != 0)
-   flag_0 = 1;
-  else if (color_alpha < 220)
-   color_alpha += 25;
-  else
-   color_alpha = 255;
-  if (flag_0 == 1) {
-   if (color_alpha > 10)
-    color_alpha -= 10;
-   else
-    RETIRE();
-  }
-  return;
- case SakuyaObjectInscribeRedSoul:
-  if(sequence_index==0){scale_x+=AS_DOUBLE(0.1f);scale_y+=AS_DOUBLE(0.02f);}
-  if (sequence_index == 1 &&
-      ((owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) ||
-       owner_character->current_action != SakuyaSpellInscribeRedSoul || sequence_time >= 15))
-      RETIRE();
-  STEP();FRAME_EXIT();
- case SakuyaObjectNightMistMurderer:
-  if (attack_state.collision_result == th105::CollisionClashOverpowered) {
-   --active;
-   return;
-  }
-  if (sequence_index == 0) {
-   rotation_z += 40.0;
-   spawn_params[SpawnParamSpeed] -= 1.0;
-   if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
-   set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-   if (sequence_time >= spawn_params[SpawnParamDuration3]) {
-    --active;
-    float child_parameters[4];
-    child_parameters[1] = 30;
-    child_parameters[2] = 1;
-    child_parameters[3] = 90;
-    owner_character->dispatch_character_wave_handle(13);
-
-    float child_index = 0;
-    do {
-     child_parameters[0] = (spawn_params[SpawnParamHeading] + 15.0) - child_index * 15.0;
-     spawn_night_mist_murderer_child(*this, child_parameters);
-     child_index += 1.0;
-    } while (child_index < 3.0f);
-
-    child_parameters[2] = 6;
-    spawn_night_mist_murderer_child(*this, child_parameters);
-    child_parameters[2] = 7;
-    spawn_night_mist_murderer_child(*this, child_parameters);
-   }
-  }
-  if (sequence_index == 1) {
-   set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-   if (sequence_time >= spawn_params[SpawnParamDuration3]) {
-    next_sequence_block();
-    float *parameters = spawn_params;
-    parameters[0] = -atan2_degrees(
-        attack_state.opponent->position_y + 100.0 - position_y,
-        facing * (attack_state.opponent->position_x - position_x));
-    parameters[1] = 80.0f;
-    rotation_z = parameters[0];
-    return;
-   }
-  }
-  if (sequence_index == 2) {
-   MOVE();
-   if (sequence_time >= 180) RETIRE();
-  }
-  if (sequence_index == 4) {
-   if (!parent_object) RETIRE();
-   position_x = facing * parent_object->velocity_x + parent_object->position_x;
-   position_y = parent_object->velocity_y + parent_object->position_y;
-   rotation_z = parent_object->rotation_z;
-   if (parent_object->frame_index > 0) RETIRE();
-  }
-  if (sequence_index == 5) {
-   if (!parent_object) RETIRE();
-   position_x = facing * parent_object->velocity_x + parent_object->position_x;
-   position_y = parent_object->velocity_y + parent_object->position_y;
-   rotation_z = parent_object->rotation_z;
-   scale_x += AS_DOUBLE(0.1f);
-   scale_y *= AS_DOUBLE(0.95f);
-   if (parent_object->frame_index > 0) RETIRE();
-  }
-  if (sequence_index == 6) {
-   scale_y = scale_x = scale_x - AS_DOUBLE(0.01f);
-   if (color_alpha <= 20) {
-    --active;
-    return;
-   }
-   color_alpha -= 20;
-   color_blue -= 20;
-   color_green -= 20;
-  }
-  if (sequence_index == 7) {
-   scale_y = scale_x = scale_x + AS_DOUBLE(0.2f);
-   if (color_alpha <= 30) RETIRE();
-   color_alpha -= 30;
-   color_blue -= 30;
-   color_green -= 30;
-  }
-  STEP();
-  if (advance_frame_and_dispatch()) {
-   --active;
-   return;
-  }
-  return;
- case Sakuya::CONTINUOUS_STOP_SCREEN_EFFECT:
-  if (owner_character->continuous_time_stop_ticks <= 0 || flag_0 != 0) {
-   flag_0 = 1;
-  } else if (color_alpha < 220) {
-   color_alpha += 25;
-  } else {
-   color_alpha = 255;
-  }
-  if (flag_0 == 1) {
-   if (color_alpha > 10) color_alpha -= 10;
-   else RETIRE();
-  }
-  return;
- case SakuyaObjectSoulSculpture:
-  if(sequence_index==0){scale_x+=0.5;scale_y+=AS_DOUBLE(0.02f);}
-  if(sequence_index==1){scale_x+=0.5;scale_y*=AS_DOUBLE(0.98f);spawn_params[SpawnParamSpeed]+=1.0;MOVE();if(sequence_time>=120 || scale_y<=AS_DOUBLE(0.1f))RETIRE();}
-  if (sequence_index == 2 &&
-      ((owner_character->current_action > FighterLastBeforeHitReaction && owner_character->current_action < FighterStandingGuardFirst) ||
-       owner_character->current_action != SakuyaSpellSoulSculpture || sequence_time >= 40))
-      RETIRE();
-  STEP();
-  if (advance_frame_and_dispatch())
-      --active;
-  if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
-      --active;
-  return;
- case SakuyaObjectSilverBound:
-  if(attack_state.collision_result==th105::CollisionClashOverpowered || is_outside_wide())RETIRE();
-  if(sequence_index<=2){
-   if(frame_index==0){
-       if (CONTACT24768) {
-           next_sequence_frame();
-           owner_character->dispatch_character_wave_handle(3);
-           sequence_time = 0;
-           velocity_x = -velocity_x * 0.5;
-           velocity_y = random_float(40) * AS_DOUBLE(0.1f) + 6.0;
-           return;
-       }
-    if(attack_state.remaining_hits<=0){alpha_1-=20.0;color_alpha=alpha_1;if(alpha_1<0)RETIRE();}
-    else if(sequence_index<1){
-        if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
-            velocity_x = -velocity_x;
-            owner_character->dispatch_character_wave_handle(3);
-            attack_state.collision_result = 0;
-            next_sequence_block();
-            rotation_z = -atan2_degrees(velocity_y, velocity_x);
-        }
-        if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left) {
-            velocity_x = -velocity_x;
-            owner_character->dispatch_character_wave_handle(3);
-            attack_state.collision_result = 0;
-            next_sequence_block();
-            rotation_z = -atan2_degrees(velocity_y, velocity_x);
-        }
-        if (velocity_y > 0 && position_y >= g_battle_camera.viewport_top) {
-            velocity_y = -velocity_y;
-            owner_character->dispatch_character_wave_handle(3);
-            attack_state.collision_result = 0;
-            next_sequence_block();
-            rotation_z = -atan2_degrees(velocity_y, velocity_x);
-        }
-        if (velocity_y < 0 && position_y <= 0) {
-            velocity_y = -velocity_y;
-            owner_character->dispatch_character_wave_handle(3);
-            attack_state.collision_result = 0;
-            next_sequence_block();
-            rotation_z = -atan2_degrees(velocity_y, velocity_x);
-        }
-    }
-   }
-   if (frame_index == 1) {
-       rotation_z += 30.0;
-       velocity_y -= 0.5;
-       if (position_y + velocity_y <= 0 && velocity_y < 0)
-           velocity_y = -velocity_y * 0.5;
-       if (sequence_time >= 30) {
-           if (color_alpha <= 20)
-               RETIRE();
-           color_alpha -= 20;
-       }
-   }
-  }
-  if (sequence_index == 3) {
-      if (!parent_object)
-          RETIRE();
-      facing = parent_object->facing;
-      position_x = parent_object->position_x;
-      position_y = parent_object->position_y;
-      rotation_z = parent_object->rotation_z;
-      if (parent_object->attack_state.remaining_hits <= 0) {
-          if (color_alpha < 20)
-              RETIRE();
-          color_alpha -= 20;
-      }
-      if (parent_object->frame_index > 0)
-          RETIRE();
-  }
-  STEP();FRAME_EXIT();
- case SakuyaObjectEternalMeek:
-  if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
-  if(sequence_index==0){if(frame_index==0)MOVE();else velocity_y-=0.5;spawn_params[SpawnParamSpeed]+=0.5;
-      if (frame_index < 2 &&
-          (attack_state.collision_result == th105::CollisionGrazed ||
-           attack_state.collision_result == th105::CollisionGuardContact ||
-           attack_state.collision_result == th105::CollisionClashInterrupted ||
-           attack_state.collision_result == th105::CollisionHitBelowReactionThreshold)) {
-          set_sequence_frame(2);
-          velocity_x = -velocity_x * (0.5 - random_float(30) * AS_DOUBLE(0.01f));
-          velocity_y = static_cast<float>(random_float(30) * AS_DOUBLE(0.1f)) + 5.0;
-      }
-   if(frame_index==2){rotation_z-=30.0;velocity_y-=0.5;if(color_alpha <= 10)RETIRE();color_alpha-=10;}
-  }
-  if(sequence_index==1){if(frame_index==0)MOVE();else velocity_y-=0.5;spawn_params[SpawnParamSpeed]+=0.5;
-      if (frame_index < 2) {
-          count_projectile_graze(0);
-          if (attack_state.collision_result == th105::CollisionGuardContact ||
-              attack_state.collision_result == th105::CollisionClashInterrupted ||
-              attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) {
-              set_sequence_frame(2);
-              velocity_x = -velocity_x * (0.5 - random_float(30) * AS_DOUBLE(0.01f));
-              velocity_y = static_cast<float>(random_float(30) * AS_DOUBLE(0.1f)) + 5.0;
-          }
-      }
-   if(frame_index==2){rotation_z-=30.0;velocity_y-=0.5;if(color_alpha <= 10)RETIRE();color_alpha-=10;}
-  }
-  if (sequence_index == 2 || sequence_index == 3) {
-      if (!parent_object)
-          RETIRE();
-      facing = parent_object->facing;
-      if (parent_object->frame_index != 0)
-          RETIRE();
-      position_x = facing * parent_object->velocity_x + parent_object->position_x;
-      position_y = parent_object->velocity_y + parent_object->position_y;
-      facing = parent_object->facing;
-  }
-  STEP();if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();FRAME_EXIT();
- case SakuyaObjectLuminesRicochet:
-  if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
-  if(sequence_index==0){if(sequence_time==0 && frame_timer==0 && frame_index==0)replace_secondary_animation(994,4.0f,10,2,2);
-   if(frame_index==0){
-       if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right &&
-           sequence_time <= 150) {
-           float child[4] = {0, 0, 2, 0};
-           spawn_unparented_related_object(SakuyaObjectLuminesRicochet, 1280.0f, position_y,
-                                           facing, 1,
-                                           child, 4);
-           owner_character->dispatch_character_wave_handle(7);
-           velocity_x = -velocity_x;
-           attack_state.collision_result = 0;
-           attack_state.remaining_hits = 1;
-           rotation_z = -atan2_degrees(velocity_y, velocity_x);
-       }
-       if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left &&
-           sequence_time <= 150) {
-           float child[4] = {0, 0, 2, 0};
-           spawn_unparented_related_object(SakuyaObjectLuminesRicochet, 0, position_y, facing,
-                                           1, child, 4);
-           owner_character->dispatch_character_wave_handle(7);
-           velocity_x = -velocity_x;
-           attack_state.collision_result = 0;
-           attack_state.remaining_hits = 1;
-           rotation_z = -atan2_degrees(velocity_y, velocity_x);
-       }
-       if (velocity_y > 0 && position_y >= g_battle_camera.viewport_top && sequence_time <= 150) {
-           float child[4] = {0, 0, 2, 0};
-           spawn_unparented_related_object(SakuyaObjectLuminesRicochet, position_x, position_y,
-                                           facing, 1,
-                                           child, 4);
-           owner_character->dispatch_character_wave_handle(7);
-           velocity_y = -velocity_y;
-           attack_state.collision_result = 0;
-           attack_state.remaining_hits = 1;
-           rotation_z = -atan2_degrees(velocity_y, velocity_x);
-       }
-       if (velocity_y < 0 && position_y <= 0 && sequence_time <= 150) {
-           float child[4] = {0, 0, 2, 0};
-           spawn_unparented_related_object(SakuyaObjectLuminesRicochet, position_x, position_y,
-                                           facing, 1,
-                                           child, 4);
-           owner_character->dispatch_character_wave_handle(7);
-           velocity_y = -velocity_y;
-           attack_state.collision_result = 0;
-           attack_state.remaining_hits = 1;
-           ++unread_short_0;
-           rotation_z = -atan2_degrees(velocity_y, velocity_x);
-       }
-    if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();
-   }
-   if (frame_index == 1) {
-       rotation_z += 30.0;
-       velocity_y -= 0.5;
-       if (position_y + velocity_y <= 0 && velocity_y < 0)
-           velocity_y = -velocity_y * 0.5;
-       if (sequence_time >= 30) {
-           if (color_alpha <= 20)
-               RETIRE();
-           color_alpha -= 20;
-       }
-   }
-  }
-  if (sequence_index == 1) {
-      if (!parent_object)
-          RETIRE();
-      facing = parent_object->facing;
-      position_x = facing * parent_object->velocity_x + parent_object->position_x;
-      position_y = parent_object->velocity_y + parent_object->position_y;
-      rotation_z = parent_object->rotation_z;
-      if (parent_object->frame_index > 0)
-          RETIRE();
-  }
-  if(sequence_index==2){scale_y=scale_x=scale_x-AS_DOUBLE(0.01f);if(color_alpha<=20)RETIRE();color_alpha-=20;}
-  if(sequence_index==3){scale_y=scale_x=scale_x+AS_DOUBLE(0.1f);if(color_alpha<=30)RETIRE();color_alpha-=30;}
-  STEP();FRAME_EXIT();
- case SakuyaObjectStopwatch:
-  if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
-  switch(sequence_index){
-  case 0:{
-   rotation_z+=1.0;
-   if(state_0==0){scale_x+=AS_DOUBLE(0.05f);if(scale_x>=1.0f){scale_x=1;scale_y=1;state_0=1;}scale_y=scale_x;}
-   if (state_0 == 1) {
-       ++count_1;
-       if (count_1 >= 300)
-           state_0 = 2;
-       float radius = scale_x * 90.0;
-       double y_square = square_float_value(
-           attack_state.opponent->position_y + 100.0 - position_y);
-       if (sqrt_float_value(square_float_value(attack_state.opponent->position_x - position_x) + y_square) <
-           radius)
-           attack_state.opponent->attack_state.hit_stop = 2;
-   }
-   if(state_0==2){scale_y=scale_x=scale_x-AS_DOUBLE(0.025f);if(color_alpha <= 10)RETIRE();color_alpha-=10;}
-   MOVE();spawn_params[SpawnParamSpeed]*=AS_DOUBLE(0.9f);if(spawn_params[SpawnParamSpeed]<1)spawn_params[SpawnParamSpeed]=1;STEP();if(OUTSIDE(1480.0f,-200.0,1000.0,-260.0f))RETIRE();break;
-  }
-  case 1:
-      rotation_z -= 2.0;
-      if (!parent_object)
-          RETIRE();
-      position_x = parent_object->position_x;
-      position_y = parent_object->position_y;
-      scale_x = parent_object->scale_x;
-      scale_y = parent_object->scale_y;
-      color_alpha = parent_object->color_alpha;
-      break;
-  case 2:
-      rotation_z += 6.0;
-      if (!parent_object)
-          RETIRE();
-      position_x = parent_object->position_x;
-      position_y = parent_object->position_y;
-      scale_x = parent_object->scale_x;
-      scale_y = parent_object->scale_y;
-      color_alpha = parent_object->color_alpha;
-      break;
-  case 3:
-   rotation_z += 1.0;
-   if (parent_object) {
-    position_x = parent_object->position_x;
-    position_y = parent_object->position_y;
-    scale_x = parent_object->scale_x;
-    scale_y = parent_object->scale_y;
-    color_alpha = parent_object->color_alpha;
-   } else RETIRE();
-   break;
-  case 4:
-   advance_fade_scale(*this);
-   if (sequence_time <= 3) scale_y += 0.5; else scale_y *= AS_DOUBLE(0.9f);
-   if (sequence_time >= 5) {
-    if (color_green >= 10) {
-     color_green -= 10;
-     color_blue -= 10;
-    } else {
-     color_green = 0;
-     color_blue = 0;
-     if (color_alpha >= 10) color_alpha -= 10;
-     else RETIRE();
-    }
-   }
-   break;
-  case 5:case 6:
-   advance_fade_scale(*this);
-   scale_y = scale_x;
-   rotation_z += spawn_params[SpawnParamSpeed];
-   spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
-   if (sequence_time >= 5) {
-    if (color_green >= 10) {
-     color_green -= 10;
-     color_blue -= 10;
-    } else {
-     color_green = 0;
-     color_blue = 0;
-     if (color_alpha >= 10) color_alpha -= 10;
-     else RETIRE();
-    }
-   }
-   break;
-  }
-  FRAME_EXIT();
- case SakuyaStoryObjectSilverBound:
-  if(attack_state.collision_result==th105::CollisionClashOverpowered || is_outside_wide())RETIRE();
-  if(sequence_index<=2){
-   if(frame_index==0){count_projectile_graze(3);
-    if (owner_character->attack_state.health <= 0 || CONTACT24768) {
-     next_sequence_frame();
-     owner_character->dispatch_character_wave_handle(3);
-     sequence_time = 0;
-     velocity_x = -velocity_x * 0.5;
-     velocity_y = random_float(40) * AS_DOUBLE(0.1f) + 6.0;
-     return;
-    }
-    if(attack_state.remaining_hits<=0){alpha_1-=20.0;color_alpha=alpha_1;if(alpha_1<0)RETIRE();}
-    else if(sequence_index==0 || (sequence_index==1 && (g_battle_difficulty==DifficultyLunatic || g_battle_difficulty==DifficultyHard))){
-        if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
-            velocity_x = -velocity_x;
-            if (sequence_index == 0) {
-                velocity_x *= 0.5;
-                velocity_y *= 0.5;
-            }
-            owner_character->dispatch_character_wave_handle(3);
-            attack_state.collision_result = 0;
-            next_sequence_block();
-            rotation_z = -atan2_degrees(velocity_y, velocity_x);
-        }
-        if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left) {
-            velocity_x = -velocity_x;
-            if (sequence_index == 0) {
-                velocity_x *= 0.5;
-                velocity_y *= 0.5;
-            }
-            owner_character->dispatch_character_wave_handle(3);
-            attack_state.collision_result = 0;
-            next_sequence_block();
-            rotation_z = -atan2_degrees(velocity_y, velocity_x);
-        }
-        if (velocity_y > 0 && position_y >= g_battle_camera.viewport_top) {
-            velocity_y = -velocity_y;
-            if (sequence_index == 0) {
-                velocity_x *= 0.5;
-                velocity_y *= 0.5;
-            }
-            owner_character->dispatch_character_wave_handle(3);
-            attack_state.collision_result = 0;
-            next_sequence_block();
-            rotation_z = -atan2_degrees(velocity_y, velocity_x);
-        }
-        if (velocity_y < 0 && position_y <= 0) {
-            velocity_y = -velocity_y;
-            if (sequence_index == 0) {
-                velocity_x *= 0.5;
-                velocity_y *= 0.5;
-            }
-            owner_character->dispatch_character_wave_handle(3);
-            attack_state.collision_result = 0;
-            next_sequence_block();
-            rotation_z = -atan2_degrees(velocity_y, velocity_x);
-        }
-    }
-   }
-   if (frame_index == 1) {
-       rotation_z += 30.0;
-       velocity_y -= 0.5;
-       if (position_y + velocity_y <= 0 && velocity_y < 0)
-           velocity_y = -velocity_y * 0.5;
-       if (sequence_time >= 30) {
-           if (color_alpha <= 20)
-               RETIRE();
-           color_alpha -= 20;
-       }
-   }
-  }
-  if (sequence_index == 3) {
-      if (!parent_object)
-          RETIRE();
-      facing = parent_object->facing;
-      position_x = parent_object->position_x;
-      position_y = parent_object->position_y;
-      rotation_z = parent_object->rotation_z;
-      if (parent_object->attack_state.remaining_hits <= 0) {
-          if (color_alpha < 20)
-              RETIRE();
-          color_alpha -= 20;
-      }
-      if (parent_object->frame_index > 0)
-          RETIRE();
-  }
-  STEP();FRAME_EXIT();
- case SakuyaStoryObjectStopwatch:
-  if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
-  switch(sequence_index){
-  case 0:{
-   rotation_z+=1.0;
-   if(state_0==0){scale_x+=AS_DOUBLE(0.05f);if(scale_x>=1){scale_x=1;scale_y=1;state_0=1;}scale_y=scale_x;}
-   if (state_0 == 1) {
-       ++count_1;
-       if (count_1 >= 600 || count_2 > 180)
-           state_0 = 2;
-       float radius = scale_x * 90.0;
-       double y_square = square_float_value(
-           attack_state.opponent->position_y + 100.0 - position_y);
-       if (sqrt_float_value(square_float_value(attack_state.opponent->position_x - position_x) + y_square) <
-           radius) {
-           ++count_2;
-           attack_state.opponent->attack_state.hit_stop = 2;
-       }
-   }
-   if(state_0==2){scale_y=scale_x=scale_x-AS_DOUBLE(0.025f);if(color_alpha <= 10)RETIRE();color_alpha-=10;}
-   MOVE();
-   spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
-   if (spawn_params[SpawnParamSpeed] < 1.5f)
-       spawn_params[SpawnParamSpeed] = 1.5f;
-   STEP();
-   if (OUTSIDE(1480.0f, -200.0, 1000.0, -260.0f))
-       RETIRE();
-   break;
-  }
-  case 1:
-   rotation_z -= 2.0;
-   if (parent_object) {
-    position_x = parent_object->position_x;
-    position_y = parent_object->position_y;
-    scale_x = parent_object->scale_x;
-    scale_y = parent_object->scale_y;
-    color_alpha = parent_object->color_alpha;
-   } else RETIRE();
-   break;
-  case 2:
-      rotation_z += 6.0;
-      if (!parent_object)
-          RETIRE();
-      position_x = parent_object->position_x;
-      position_y = parent_object->position_y;
-      scale_x = parent_object->scale_x;
-      scale_y = parent_object->scale_y;
-      color_alpha = parent_object->color_alpha;
-      break;
-  case 3:
-      rotation_z += 1.0;
-      if (!parent_object)
-          RETIRE();
-      position_x = parent_object->position_x;
-      position_y = parent_object->position_y;
-      scale_x = parent_object->scale_x;
-      scale_y = parent_object->scale_y;
-      color_alpha = parent_object->color_alpha;
-      break;
-  case 4:
-   advance_fade_scale(*this);
-   scale_y = sequence_time <= 3 ? scale_y + 0.5 : scale_y * AS_DOUBLE(0.9f);
-   if (sequence_time >= 5) {
-    if (color_green >= 10) {
-     color_green -= 10;
-     color_blue -= 10;
-    } else {
-     color_green = 0;
-     color_blue = 0;
-     if (color_alpha >= 10) color_alpha -= 10;
-     else RETIRE();
-    }
-   }
-   break;
-  case 5:case 6:
-   advance_fade_scale(*this);
-   scale_y = scale_x;
-   rotation_z += spawn_params[SpawnParamSpeed];
-   spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
-   if (sequence_time >= 5) {
-    if (color_green >= 10) {
-     color_green -= 10;
-     color_blue -= 10;
-    } else {
-     color_green = 0;
-     color_blue = 0;
-     if (color_alpha >= 10) color_alpha -= 10;
-     else RETIRE();
-    }
-   }
-   break;
-  case 7:
-   if (frame_index < 2) {
-    count_projectile_graze(10);
-    if (owner_character->attack_state.health <= 0 || CONTACT2468) {
-     attack_state.remaining_hits = 0;
-     set_sequence_frame(2);
-     owner_character->dispatch_character_wave_handle(3);
-     sequence_time = 0;
-     velocity_x = -velocity_x * (0.5 - random_float(30) * AS_DOUBLE(0.01f));
-     velocity_y = static_cast<float>(random_float(30) * AS_DOUBLE(0.1f)) + 5.0;
-     return;
-    }
-   }
-   if (frame_index == 2) {
-    rotation_z -= 30.0;
-    velocity_y -= 0.5;
-    if (color_alpha <= 10) RETIRE();
-    color_alpha -= 10;
-   }
-   STEP();
-   if (OUTSIDE(1480.0f, -200.0, 1000.0, -260.0f)) RETIRE();
-   break;
-  case 8:
-      if (!parent_object)
-          RETIRE();
-      facing = parent_object->facing;
-      if (parent_object->frame_index != 0)
-          RETIRE();
-      position_x = parent_object->position_x;
-      position_y = parent_object->position_y;
-      facing = parent_object->facing;
-      break;
-  }
-  break;
- case Sakuya::TIME_STOP_KNIFE_VOLLEY:
-  if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
-  switch(sequence_index){case 0:case 1:case 2:{
-   if (frame_index < 2) {
-    switch (g_battle_difficulty) {
-    case DifficultyHard:
-    case DifficultyLunatic:
-     count_projectile_graze(0);
-     break;
-    case DifficultyNormal:
-     count_projectile_graze(10);
-     break;
-    case DifficultyEasy:
-     count_projectile_graze(1);
-     break;
-    }
-    if (owner_character->attack_state.health <= 0 || CONTACT2468) {
-     attack_state.remaining_hits = 0;
-     owner_character->dispatch_character_wave_handle(3);
-     set_sequence_frame(2);
-     release_secondary_animation_renderer();
-     velocity_x = -velocity_x * (0.5 - random_float(30) * AS_DOUBLE(0.01f));
-     velocity_y = static_cast<float>(random_float(30) * AS_DOUBLE(0.05f)) + 5.0;
-    }
-    if (sequence_index == 0 || sequence_index == 1) {
-     if (frame_index == 0) {
-      if (owner_character->continuous_time_stop_ticks > 0) {
-       velocity_x = 0;
-       velocity_y = 0;
-       if (owner_character->continuous_time_stop_ticks > 30) {
-        rotation_z += spin_0;
-        attack_state.remaining_hits = 0;
-       }
-       if (owner_character->continuous_time_stop_ticks == 30) {
-        attack_state.remaining_hits = 1;
-        attack_state.collision_result = 0;
-        next_sequence_block();
-        turn_heading_toward_related(0, 360.0f, 100.0f);
-        spawn_params[SpawnParamHeading] = (random_float(30) - 15.0) + spawn_params[SpawnParamHeading];
-        rotation_z = spawn_params[SpawnParamHeading];
-        spawn_params[SpawnParamSpeed] = random_float(30) * AS_DOUBLE(0.1f) + 3.0;
         return;
-       }
-      } else {
-       set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed] + boost_1);
-       boost_1 *= AS_DOUBLE(0.85f);
-       rotation_z = spawn_params[SpawnParamHeading];
-      }
-     } else {
-      ignores_time_stop = 0;
-     }
-    }
-    if(sequence_index==2){ignores_time_stop=0;MOVE();rotation_z=spawn_params[SpawnParamHeading];}
-   }
-   if (frame_index == 2) {
-    ignores_time_stop = 0;
-    rotation_z -= 30.0;
-    velocity_y -= 0.5;
-    if (color_alpha <= 10) RETIRE();
-    color_alpha -= 10;
-   }
-  } break;
-  case 3: {
-      if (!parent_object)
-          RETIRE();
-      facing = parent_object->facing;
-      rotation_z = parent_object->rotation_z;
-      if (parent_object->frame_index > 1)
-          RETIRE();
-      position_x = facing * parent_object->velocity_x + parent_object->position_x;
-      position_y = parent_object->velocity_y + parent_object->position_y;
-      facing = parent_object->facing;
-  } break;
-  }
-  STEP();if(position_x>1780.0 || position_x<-500.0 || position_y>1400.0f || position_y<-560.0f)RETIRE();
-  if(advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;return;
- case Sakuya::TIME_STOP_KNIFE_RING:
-  if(attack_state.collision_result==th105::CollisionClashOverpowered)RETIRE();
-  switch(sequence_index){case 0:case 1:case 2:{
-   if (frame_index < 2) {
-    switch (sequence_index) {
-    case 0:
-     count_projectile_graze(0);
-     break;
-    case 1:
-     count_projectile_graze(0);
-     break;
-    case 2:
-     count_projectile_graze(1);
-     break;
-    }
-    if (owner_character->attack_state.health <= 0 || CONTACT2468) {
-     attack_state.remaining_hits = 0;
-     owner_character->dispatch_character_wave_handle(3);
-     set_sequence_frame(2);
-     release_secondary_animation_renderer();
-     velocity_x = -velocity_x * (0.5 - random_float(30) * AS_DOUBLE(0.01f));
-     velocity_y = static_cast<float>(random_float(30) * AS_DOUBLE(0.05f)) + 5.0;
-    }
-    if (sequence_index == 0 || sequence_index == 1) {
-     if (frame_index == 0) {
-      if (owner_character->continuous_time_stop_ticks > 0) {
-       attack_state.remaining_hits = 0;
-       // The ring enters its held sequence at the start of the stop.
-       if (owner_character->continuous_time_stop_ticks == 60) {
-        next_sequence_block();
+    case 804: {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+            (owner_character->current_action > FighterLastBeforeHitReaction &&
+             owner_character->current_action < FighterStandingGuardFirst && sequence_index == 0)) {
+            --active;
+            return;
+        }
+
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
+            attack_state.remaining_hits = 1;
+            work_short_0 = 0;
+        }
+
+        if (sequence_index == 0) {
+            if (frame_index == 0) {
+                rotation_z -= 30.0;
+                spawn_params[SpawnParamSpeed] -= 2.5;
+                if (spawn_params[SpawnParamSpeed] < 0)
+                    spawn_params[SpawnParamSpeed] = 0;
+            }
+            if (frame_index == 1) {
+                if (frame_timer == 0) {
+                    replace_secondary_animation(994, 6.0f, 20, 1, 2);
+                    turn_heading_toward_related(0, 180.0f, 100.0f);
+                }
+                spawn_params[SpawnParamSpeed] += 2.5;
+                rotation_z = spawn_params[SpawnParamHeading];
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+                if (attack_state.collision_result == th105::CollisionGrazed) {
+                    ++attack_state.remaining_hits;
+                    attack_state.collision_result = 0;
+                }
+                if (attack_state.collision_result != 0) {
+                    if (attack_state.remaining_hits > 0) {
+                        attack_state.collision_result = 0;
+                    } else {
+                        next_sequence_block();
+                        scale_y = scale_x = 2.0f;
+                    }
+                }
+            }
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            position_x += facing * velocity_x;
+            position_y += velocity_y;
+            if (frame_index == 1) {
+                float payload[3] = {spawn_params[SpawnParamHeading], 0, 2};
+                owner_character->spawn_owned_object_via_manager(804, position_x, position_y, facing,
+                                                                -1, payload, 3);
+            }
+        }
+
+        if (sequence_index == 1) {
+            scale_x += 0.1f;
+            scale_y *= 0.65f;
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            position_x += facing * velocity_x;
+            position_y += velocity_y;
+        }
+        if (position_x > 1680.0 || position_x < -400.0 || position_y > 960.0 ||
+            position_y < -120.0) {
+            --active;
+            return;
+        }
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+            --active;
+        }
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
+            --active;
+        }
         return;
-       }
-       if (owner_character->continuous_time_stop_ticks == 1) {
-        attack_state.remaining_hits = 1;
-        attack_state.collision_result = 0;
-       }
-      }
-     } else {
-      ignores_time_stop = 0;
-     }
     }
-    if (sequence_index == 2) {
-     ignores_time_stop = 0;
-     MOVE();
-     rotation_z = spawn_params[SpawnParamHeading];
+    case SakuyaObjectCloseUpMagicChild: {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+            (owner_character->current_action > FighterLastBeforeHitReaction &&
+             owner_character->current_action < FighterStandingGuardFirst && frame_index < 2)) {
+            --active;
+            return;
+        }
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
+            attack_state.remaining_hits = 1;
+            pace_0 = 25;
+            radius_1 = 0;
+        }
+
+        if (sequence_index == 0) {
+            radius_1 += pace_0;
+            pace_0 -= 5;
+            if (pace_0 < 0)
+                pace_0 = 0;
+
+            th105::Character *owner = owner_character;
+            double cosine =
+                lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]);
+            position_x = cosine * radius_1 * facing + owner->position_x;
+            double owner_y = owner->position_y;
+            position_y =
+                owner_y -
+                lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) * radius_1 +
+                130.0;
+
+            if (owner_character->current_action == SakuyaSkillMagicStarSword &&
+                owner_character->sequence_index == 2) {
+                next_sequence_block();
+                replace_secondary_animation(994, 6.0f, 10, 1, 2);
+            }
+            if (owner_character->current_action != SakuyaSkillMagicStarSword)
+                select_sequence(2);
+
+            float payload[3] = {spawn_params[SpawnParamHeading], 0, 3};
+            spawn_close_up_magic_child(*this, payload);
+        }
+
+        if (sequence_index == 1) {
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            spawn_params[SpawnParamSpeed] += 1.0;
+            position_x += facing * velocity_x;
+            position_y += velocity_y;
+
+            float payload[3] = {spawn_params[SpawnParamHeading], 0, 3};
+            spawn_close_up_magic_child(*this, payload);
+            if (attack_state.collision_result == th105::CollisionGrazed) {
+                ++attack_state.remaining_hits;
+                attack_state.collision_result = 0;
+            }
+            if (attack_state.collision_result != 0) {
+                if (attack_state.remaining_hits > 0) {
+                    attack_state.collision_result = 0;
+                } else {
+                    next_sequence_block();
+                }
+            }
+        }
+
+        if (sequence_index == 2) {
+            release_secondary_animation_renderer();
+            if (color_alpha <= 10) {
+                --active;
+                return;
+            }
+            color_alpha -= 10;
+        }
+        if (position_x > 1380.0f || position_x < -100.0 || position_y > 960.0 ||
+            position_y < -120.0) {
+            --active;
+            return;
+        }
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
+            --active;
+        }
+        return;
     }
-   }
-   if (frame_index == 2) {
-    ignores_time_stop = 0;
-    rotation_z -= 30.0;
-    velocity_y -= 0.5;
-    if (color_alpha <= 10) RETIRE();
-    color_alpha -= 10;
-   }
-  } break;
-  case 3: {
-      if (!parent_object)
-          RETIRE();
-      facing = parent_object->facing;
-      rotation_z = parent_object->rotation_z;
-      if (parent_object->frame_index > 1)
-          RETIRE();
-      position_x = facing * parent_object->velocity_x + parent_object->position_x;
-      position_y = parent_object->velocity_y + parent_object->position_y;
-      facing = parent_object->facing;
-  } break;
-  }
-  if(owner_character->continuous_time_stop_ticks==0)STEP();
-  if((position_x>1780.0 || position_x<-500.0 || position_y>1400.0f || position_y<-560.0f))RETIRE();
-  if(advance_frame_and_dispatch())--active;if(frame_timer==0 && frame_index==3)--active;return;
- case FighterObjectParticle:update_ping_pong_motion_and_periodic_spawn();FRAME_EXIT();
- case FighterObjectGuardBarrier:
-     if (sequence_index == 0) {
-         if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) {
-             position_x = facing * 57 + owner_character->position_x;
-             position_y = owner_character->position_y + 60.0;
-         }
-         if (owner_character->current_action > FighterHitReactionLast && owner_character->current_action < FighterCrouchingGuardFirst) {
-             position_x = facing * 57 + owner_character->position_x;
-             position_y = owner_character->position_y + 94.0;
-         }
-         if (owner_character->current_action == FighterAirGuard) {
-             position_x = facing * 57 + owner_character->position_x;
-             position_y = owner_character->position_y + 100.0;
-         }
-         if (owner_character->current_action < FighterStandingGuardFirst || owner_character->current_action > FighterAirGuard) {
-             next_sequence_block();
-             owner_character->guard_barrier_spawned = 0;
-         }
-     }
-  if (sequence_index == 1) {
-   if (color_alpha >= 10) {
-    color_alpha -= 10;
+    case SakuyaObjectCloseUpMagic:
+        if (sequence_index <= 1) {
+            if (owner_character->current_action < FighterSkillActionFirst ||
+                owner_character->current_action > SakuyaSkillCloseUpMagic + SkillAirborneStrong ||
+                sequence_index > 2) {
+                if (color_alpha > 20)
+                    color_alpha -= 20;
+                else
+                    RETIRE();
+            } else {
+                position_x = facing * owner_character->velocity_x + owner_character->position_x;
+                position_y = owner_character->velocity_y + owner_character->position_y;
+            }
+            rotation_z += 10.0;
+        }
+        if (sequence_index == 2) {
+            rotation_z -= 40.0;
+            radius_0 += 15.0;
+            if (radius_0 > spawn_params[SpawnParamRadius1])
+                radius_0 = spawn_params[SpawnParamRadius1];
+            if (owner_character->current_action < FighterSkillActionFirst ||
+                owner_character->current_action > SakuyaSkillCloseUpMagic + SkillAirborneStrong ||
+                owner_character->sequence_index > 2) {
+                advance_orbit();
+                if (color_alpha <= 20)
+                    RETIRE();
+                color_alpha -= 20;
+            } else {
+                advance_orbit();
+            }
+        }
+        if (sequence_index == 3) {
+            rotation_z -= 20.0;
+            radius_0 += 15.0;
+            if (radius_0 > spawn_params[SpawnParamRadius1])
+                radius_0 = spawn_params[SpawnParamRadius1];
+            if (owner_character->current_action < FighterSkillActionFirst ||
+                owner_character->current_action > SakuyaSkillCloseUpMagic + SkillAirborneStrong ||
+                owner_character->sequence_index > 2) {
+                advance_orbit();
+                if (color_alpha <= 20)
+                    RETIRE();
+                color_alpha -= 20;
+            } else {
+                advance_orbit();
+            }
+        }
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+            --active;
+        return;
+    case SakuyaObjectBounceNoBounce:
+        if (attack_state.collision_result == th105::CollisionClashOverpowered || is_outside_wide())
+            RETIRE();
+        if (sequence_index <= 2 && frame_index < 2 &&
+            emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))
+            RETIRE();
+        if (sequence_index == 0 || sequence_index == 1 || sequence_index == 2) {
+            if (frame_index == 0) {
+                if (CONTACT24768) {
+                    next_sequence_frame();
+                    owner_character->dispatch_character_wave_handle(3);
+                    sequence_time = 0;
+                    velocity_x = -velocity_x * 0.5;
+                    velocity_y = RANDOM_FLOAT(40) * 0.1f + 6.0;
+                    return;
+                }
+                if (attack_state.remaining_hits <= 0) {
+                    alpha_1 -= 20.0;
+                    color_alpha = alpha_1;
+                    if (alpha_1 < 0)
+                        RETIRE();
+                } else if (sequence_index < 2) {
+                    if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
+                        velocity_x = -velocity_x;
+                        owner_character->dispatch_character_wave_handle(3);
+                        attack_state.collision_result = 0;
+                        next_sequence_block();
+                        rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                    }
+                    if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left) {
+                        velocity_x = -velocity_x;
+                        owner_character->dispatch_character_wave_handle(3);
+                        attack_state.collision_result = 0;
+                        next_sequence_block();
+                        rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                    }
+                    if (velocity_y > 0 && position_y >= g_battle_camera.viewport_top) {
+                        velocity_y = -velocity_y;
+                        owner_character->dispatch_character_wave_handle(3);
+                        attack_state.collision_result = 0;
+                        next_sequence_block();
+                        rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                    }
+                }
+            }
+            if (frame_index == 1) {
+                rotation_z += 30.0;
+                velocity_y -= 0.5;
+                if (position_y + velocity_y <= 0 && velocity_y < 0)
+                    velocity_y = -velocity_y * 0.5;
+                if (sequence_time >= 30) {
+                    if (color_alpha <= 20)
+                        RETIRE();
+                    color_alpha -= 20;
+                }
+            }
+        }
+        if (sequence_index == 3) {
+            if (!parent_object)
+                RETIRE();
+            facing = parent_object->facing;
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
+            rotation_z = parent_object->rotation_z;
+            if (parent_object->attack_state.remaining_hits <= 0) {
+                if (color_alpha < 20)
+                    RETIRE();
+                color_alpha -= 20;
+            }
+            if (parent_object->frame_index > 0)
+                RETIRE();
+        }
+        STEP_POSITION();
+        FRAME_EXIT();
+    case SakuyaObjectMagicStarSword:
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+            RETIRE();
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0)
+            replace_secondary_animation(994, 6.0f, 30, 2, 2);
+        if (sequence_index == 0) {
+            if (frame_index == 0) {
+                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 2))
+                    RETIRE();
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+                count_projectile_graze(10);
+                if (attack_state.collision_result == th105::CollisionGuardContact ||
+                    attack_state.collision_result == th105::CollisionClashInterrupted ||
+                    attack_state.collision_result == th105::CollisionHitBelowReactionThreshold ||
+                    attack_state.collision_result == th105::CollisionClashResisted) {
+                    release_secondary_animation_renderer();
+                    next_sequence_frame();
+                    owner_character->dispatch_character_wave_handle(3);
+                    sequence_time = 0;
+                    velocity_x = -velocity_x * 0.25;
+                    velocity_y = RANDOM_FLOAT(40) * 0.1f + 6.0;
+                    return;
+                }
+            } else {
+                velocity_y -= 0.35f;
+                rotation_z -= 30.0;
+                if (color_alpha <= 10)
+                    RETIRE();
+                color_alpha -= 10;
+            }
+        }
+        if (sequence_index == 1) {
+            if (!parent_object)
+                RETIRE();
+            facing = parent_object->facing;
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
+            rotation_z = parent_object->rotation_z;
+            if (parent_object->frame_index > 0)
+                RETIRE();
+        }
+        STEP_POSITION();
+        if (OUTSIDE_BOUNDS(1680.0, -400.0, 1000.0, -160.0f))
+            RETIRE();
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+            --active;
+        return;
+    case SakuyaObjectVanishingEverythingB:
+        if (sequence_index <= 5) {
+            velocity_y -= 0.1f;
+            position_y += velocity_y;
+            position_x += facing * velocity_x;
+            if (random_0 < 5)
+                rotation_z += step_3;
+            if (random_0 > 4)
+                rotation_z -= step_3;
+            if (random_1 < 5)
+                rotation_x += step_4;
+            if (random_1 > 4)
+                rotation_x -= step_4;
+            if (random_2 < 5)
+                rotation_y += step_4;
+            if (random_2 > 4)
+                rotation_y -= step_4;
+            if (color_alpha <= 8)
+                RETIRE();
+            color_alpha -= 8;
+        }
+        if (sequence_index == 6 || sequence_index == 7) {
+            velocity_x *= 0.9f;
+            position_y += velocity_y;
+            position_x += facing * velocity_x;
+            if (frame_index > 0) {
+                if (color_alpha <= 10)
+                    RETIRE();
+                color_alpha -= 10;
+            }
+        }
+        if (sequence_index == 8) {
+            fade_0 -= 0.2f;
+            if (fade_0 < 0.001f)
+                fade_0 = 0.01f;
+            double const delta = fade_0;
+            scale_y = scale_x = delta + scale_x;
+            if (sequence_time >= 5) {
+                if (color_alpha <= 10)
+                    RETIRE();
+                color_alpha -= 10;
+            }
+        }
+        if (sequence_index == 9 || sequence_index == 10) {
+            velocity_x *= 0.9f;
+            position_y += velocity_y;
+            position_x += facing * velocity_x;
+            if (color_alpha <= 20)
+                RETIRE();
+            color_alpha -= 20;
+        }
+        FRAME_EXIT();
+    case SakuyaObjectPropellingSilver:
+        switch (sequence_index) {
+        case 0:
+            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 2))
+                RETIRE();
+            rotation_z += 20.0;
+            if (frame_index <= 1) {
+                params = spawn_params;
+                radius_0 += params[1];
+                params[1] -= 0.5;
+                if (params[1] <= 0.1f)
+                    params[1] = 0.1f;
+                angle_1 += facing * 6;
+                position_x = origin_x_0 + lookup_orientation_cosine_quantized_abs(
+                                              angle_1 + spawn_params[SpawnParamHeading]) *
+                                              radius_0;
+                position_y = origin_y_1 + lookup_orientation_sine_quantized_abs(
+                                              spawn_params[SpawnParamHeading] + angle_1) *
+                                              radius_0;
+                if (frame_index == 1) {
+                    if (frame_timer == 0) {
+                        float child[3] = {0, 0, 1};
+                        spawn_parented_related_object(SakuyaObjectPropellingSilver, position_x,
+                                                      position_y, facing, 1, child, 3);
+                        child[1] = -15;
+                        child[2] = 4;
+                        spawn_unparented_related_object(SakuyaObjectPropellingSilver, position_x,
+                                                        position_y, facing, 1, child, 3);
+                    }
+                    if (CONTACT24768) {
+                        set_sequence_frame(3);
+                        owner_character->dispatch_character_wave_handle(3);
+                        sequence_time = 0;
+                        velocity_x = static_cast<unsigned>(selector_random_roll(16) - 8);
+                        velocity_y = RANDOM_FLOAT(40) * 0.1f + 6.0;
+                        return;
+                    }
+                    if (attack_state.remaining_hits <= 0) {
+                        set_sequence_frame(2);
+                        return;
+                    }
+                }
+            }
+            if (frame_index == 2 || frame_index == 3) {
+                if (frame_timer == 0 && frame_index == 2) {
+                    velocity_x = static_cast<unsigned>(selector_random_roll(16) - 8);
+                    velocity_y = RANDOM_FLOAT(40) * 0.1f + 6.0;
+                }
+                velocity_y -= 0.35f;
+                rotation_z += 10.0;
+                position_x += facing * velocity_x;
+                position_y += velocity_y;
+                if (color_alpha > 10)
+                    color_alpha -= 10;
+                else
+                    RETIRE();
+            }
+            break;
+        case 1:
+            rotation_z -= 20.0;
+            radius_0 += 15.0;
+            if (!parent_object)
+                RETIRE();
+            facing = parent_object->facing;
+            position_x = facing * parent_object->velocity_x + parent_object->position_x;
+            position_y = parent_object->velocity_y + parent_object->position_y;
+            if (parent_object->frame_index != 1)
+                RETIRE();
+            break;
+        case 2:
+            advance_fade_scale(*this);
+            if (sequence_time <= 3)
+                scale_y += 0.5;
+            else
+                scale_y *= 0.9f;
+            if (sequence_time >= 5) {
+                if (color_green >= 10) {
+                    color_green -= 10;
+                    color_blue -= 10;
+                } else {
+                    color_green = 0;
+                    color_blue = 0;
+                    if (color_alpha >= 10)
+                        color_alpha -= 10;
+                    else
+                        RETIRE();
+                }
+            }
+            break;
+        case 3:
+        case 4:
+            advance_fade_scale(*this);
+            scale_y = scale_x;
+            rotation_z += spawn_params[SpawnParamSpin1];
+            spawn_params[SpawnParamSpin1] *= 0.95f;
+            if (sequence_time >= 5) {
+                if (color_green >= 10) {
+                    color_green -= 10;
+                    color_blue -= 10;
+                } else {
+                    color_green = 0;
+                    color_blue = 0;
+                    if (color_alpha >= 10)
+                        color_alpha -= 10;
+                    else
+                        RETIRE();
+                }
+            }
+            break;
+        }
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+            --active;
+        return;
+    case SakuyaObjectSquareRicochet:
+        if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+            (sequence_index <= 2 && frame_index < 2 &&
+             emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 3, 5)))
+            RETIRE();
+        if (sequence_index == 0 || sequence_index == 1 || sequence_index == 2) {
+            if (frame_timer == 0 && frame_index == 0)
+                replace_secondary_animation(994, 6.0f, 40, 2, 2);
+
+            if (frame_index == 0) {
+                if (count_projectile_graze(15))
+                    attack_state.remaining_hits = 0;
+                if (owner_character->skill_levels[SakuyaLevelSquareRicochet] <= 1 &&
+                    attack_state.collision_result != 0) {
+                    attack_state.remaining_hits = 0;
+                }
+
+                if (CONTACT24768 && attack_state.remaining_hits <= 0) {
+                    next_sequence_frame();
+                    owner_character->dispatch_character_wave_handle(3);
+                    release_secondary_animation_renderer();
+                    sequence_time = 0;
+                    velocity_x = -velocity_x;
+                    velocity_y = RANDOM_FLOAT(40) * 0.1f + 6.0;
+                    return;
+                }
+
+                if (attack_state.remaining_hits <= 0 ||
+                    OUTSIDE_BOUNDS(1380.0f, -100.0, 900.0, -200.0)) {
+                    alpha_1 -= 20.0;
+                    color_alpha = alpha_1;
+                    if (alpha_1 < 0)
+                        RETIRE();
+                    set_secondary_animation_alpha(alpha_1);
+                } else if (sequence_index <= 2 && attack_state.remaining_hits > 1) {
+                    if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
+                        owner_character->dispatch_character_wave_handle(3);
+                        velocity_x = -velocity_x;
+                        if (attack_state.collision_result == 0)
+                            --attack_state.remaining_hits;
+                        attack_state.collision_result = 0;
+                        rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                    }
+                    if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left) {
+                        owner_character->dispatch_character_wave_handle(3);
+                        velocity_x = -velocity_x;
+                        if (attack_state.collision_result == 0)
+                            --attack_state.remaining_hits;
+                        attack_state.collision_result = 0;
+                        rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                    }
+                    if (velocity_y > 0 && position_y >= g_battle_camera.viewport_top) {
+                        owner_character->dispatch_character_wave_handle(3);
+                        velocity_y = -velocity_y;
+                        if (attack_state.collision_result == 0)
+                            --attack_state.remaining_hits;
+                        attack_state.collision_result = 0;
+                        rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                    }
+                    if (velocity_y < 0 && position_y <= g_battle_camera.viewport_bottom) {
+                        owner_character->dispatch_character_wave_handle(3);
+                        velocity_y = -velocity_y;
+                        if (attack_state.collision_result == 0)
+                            --attack_state.remaining_hits;
+                        attack_state.collision_result = 0;
+                        rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                    }
+                }
+            }
+
+            if (frame_index == 1) {
+                rotation_z += 30.0;
+                velocity_y -= 0.5;
+                if (position_y + velocity_y <= 0 && velocity_y < 0)
+                    velocity_y = -velocity_y * 0.5;
+                if (sequence_time >= 30) {
+                    if (color_alpha <= 20)
+                        RETIRE();
+                    color_alpha -= 20;
+                }
+            }
+        }
+
+        if (sequence_index == 3) {
+            if (parent_object) {
+                facing = parent_object->facing;
+                position_x = facing * parent_object->velocity_x + parent_object->position_x;
+                position_y = parent_object->velocity_y + parent_object->position_y;
+                rotation_z = parent_object->rotation_z;
+                if (parent_object->attack_state.remaining_hits <= 0) {
+                    if (color_alpha < 20)
+                        RETIRE();
+                    color_alpha -= 20;
+                }
+                if (parent_object->frame_index > 0)
+                    RETIRE();
+            } else {
+                RETIRE();
+            }
+        }
+        STEP_POSITION();
+        FRAME_EXIT();
+    case SakuyaObjectRikenNoKen:
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+            RETIRE();
+        switch (sequence_index) {
+        case 0:
+        case 1:
+        case 2: {
+            if (frame_index < 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5))
+                RETIRE();
+            if (frame_timer == 0 && frame_index == 2) {
+                replace_secondary_animation(994, 4.0f, 10, 2, 2);
+                float payload[3] = {spawn_params[SpawnParamHeading], 0, 3};
+                PARENTED(SakuyaObjectRikenNoKen, -1, 3);
+            }
+            if (frame_index < 3) {
+                if (CONTACT2468) {
+                    attack_state.remaining_hits = 0;
+                    owner_character->dispatch_character_wave_handle(3);
+                    set_sequence_frame(4);
+                    release_secondary_animation_renderer();
+                    velocity_x = -velocity_x * (0.5 - RANDOM_FLOAT(30) * 0.01f);
+                    velocity_y = static_cast<float>(RANDOM_FLOAT(30) * 0.05f) + 5.0;
+                }
+                if (frame_index == 0 || frame_index == 2)
+                    set_velocity_polar(spawn_params[SpawnParamHeading],
+                                       spawn_params[SpawnParamSpeed]);
+                if (frame_index == 1) {
+                    velocity_x = 0;
+                    velocity_y = 0;
+                    if ((owner_character->current_action == SakuyaSkillRikenNoKen &&
+                         owner_character->sequence_index == 0 &&
+                         owner_character->frame_index == 8) ||
+                        (owner_character->current_action == SakuyaSkillRikenNoKen + SkillStrong &&
+                         owner_character->sequence_index == 0 &&
+                         owner_character->frame_index == 8) ||
+                        (owner_character->current_action == SakuyaSkillRikenNoKen + SkillAirborne &&
+                         owner_character->sequence_index == 0 &&
+                         owner_character->frame_index == 8) ||
+                        (owner_character->current_action ==
+                             SakuyaSkillRikenNoKen + SkillAirborneStrong &&
+                         owner_character->sequence_index == 0 &&
+                         owner_character->frame_index == 8)) {
+                        next_sequence_frame();
+                        return;
+                    }
+                }
+            }
+            if (frame_index == 4) {
+                rotation_z -= 30.0;
+                velocity_y -= 0.5;
+                if (color_alpha <= 10)
+                    RETIRE();
+                color_alpha -= 10;
+            }
+        } break;
+        case 3: {
+            if (!parent_object)
+                RETIRE();
+            facing = parent_object->facing;
+            if (parent_object->frame_index != 2)
+                RETIRE();
+            position_x = facing * parent_object->velocity_x + parent_object->position_x;
+            position_y = parent_object->velocity_y + parent_object->position_y;
+            facing = parent_object->facing;
+        } break;
+        }
+        STEP_POSITION();
+        if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1000.0, -160.0f))
+            RETIRE();
+        if (advance_frame_and_dispatch())
+            --active;
+        if (frame_timer == 0 && frame_index == 3)
+            --active;
+        return;
+    case SakuyaObjectPerfectMaidA:
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+            RETIRE();
+        switch (sequence_index) {
+        case 0: {
+            if (frame_index < 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))
+                RETIRE();
+            if (frame_index == 0)
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            if (frame_index == 1) {
+                if (owner_character->time_stop <= 0) {
+                    next_sequence_frame();
+                    ignores_time_stop = 0;
+                    replace_secondary_animation(994, 4.0f, 10, 2, 2);
+                    float payload[3] = {spawn_params[SpawnParamHeading], 0, 1};
+                    PARENTED(SakuyaObjectPerfectMaidA, -1, 3);
+                    return;
+                }
+                set_velocity_polar(spawn_params[SpawnParamHeading], 0);
+            }
+            if (frame_index == 2) {
+                if (CONTACT2468) {
+                    attack_state.remaining_hits = 0;
+                    set_sequence_frame(4);
+                    owner_character->dispatch_character_wave_handle(3);
+                    release_secondary_animation_renderer();
+                    velocity_x = -velocity_x * (0.5 - RANDOM_FLOAT(30) * 0.01f);
+                    velocity_y = static_cast<float>(RANDOM_FLOAT(30) * 0.05f) + 5.0;
+                    return;
+                }
+                if (attack_state.collision_result != 0) {
+                    next_sequence_frame();
+                    release_secondary_animation_renderer();
+                    return;
+                }
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            }
+            if (frame_index == 3) {
+                velocity_x = 0;
+                velocity_y = 0;
+                if (sequence_time >= 20)
+                    RETIRE();
+            }
+            if (frame_index == 4) {
+                rotation_z -= 5.0;
+                velocity_y -= 0.5;
+                if (color_alpha <= 10)
+                    RETIRE();
+                color_alpha -= 10;
+            }
+        } break;
+        case 1: {
+            if (!parent_object)
+                RETIRE();
+            facing = parent_object->facing;
+            if (parent_object->frame_index != 2)
+                RETIRE();
+            position_x = facing * parent_object->velocity_x + parent_object->position_x;
+            position_y = parent_object->velocity_y + parent_object->position_y;
+            facing = parent_object->facing;
+        } break;
+        case 2: {
+            scale_x -= 0.15f;
+            if (scale_x < 1)
+                scale_x = 1;
+            scale_y = scale_x;
+            if (sequence_time >= 20)
+                RETIRE();
+        } break;
+        }
+        STEP_POSITION();
+        if (OUTSIDE_BOUNDS(1580.0f, -300.0f, 1200.0f, -300.0f))
+            RETIRE();
+        if (advance_frame_and_dispatch())
+            RETIRE();
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+            RETIRE();
+        if (frame_timer == 0 && frame_index == 3)
+            RETIRE();
+        return;
+    case SakuyaObjectMelee:
+        switch (sequence_index) {
+        case 0: {
+            position_x = owner_character->position_x;
+            position_y = owner_character->position_y;
+            if (owner_character->current_action != FighterAirAttack2A)
+                RETIRE();
+        } break;
+        case 1: {
+            position_x = owner_character->position_x;
+            position_y = owner_character->position_y;
+            if (owner_character->current_action != FighterAttack3A &&
+                owner_character->current_action != FighterAirAttack8A)
+                RETIRE();
+        } break;
+        case 2: {
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            params = spawn_params;
+            params[1] -= 0.5;
+            if (params[1] < 0.5f)
+                params[1] = 0.5f;
+            position_x += facing * velocity_x;
+            position_y += velocity_y * 0.25;
+            rotation_z += spin_1;
+            scale_y = scale_x = scale_x + 0.02f;
+            if (sequence_time >= 0) {
+                if (color_alpha <= 5)
+                    RETIRE();
+                color_alpha -= 5;
+            }
+            position_x += facing * velocity_x;
+            position_y += velocity_y * 0.25;
+        } break;
+        }
+        if (owner_character->attack_state.hit_stop != 0)
+            return;
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+            --active;
+        return;
+    case SakuyaObjectKillingDoll:
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+            RETIRE();
+        if (sequence_index == 0) {
+            spawn_params[SpawnParamSpeed] -= 2.0;
+            if (spawn_params[SpawnParamSpeed] < 1) {
+                spawn_params[SpawnParamSpeed] = 1;
+                next_sequence_block();
+            }
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+        }
+        if (sequence_index == 1) {
+            rotation_z += 40.0;
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            if (sequence_time >= spawn_params[SpawnParamDuration3]) {
+                next_sequence_block();
+                const float heading =
+                    -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y,
+                                   facing * (attack_state.opponent->position_x - position_x));
+                spawn_params[SpawnParamHeading] = heading;
+                rotation_z = heading;
+
+                float children[4] = {spawn_params[SpawnParamHeading], 0, 4, 0};
+                spawn_parented_related_object(SakuyaObjectKillingDoll, position_x, position_y,
+                                              facing, -1, children, 4);
+                children[2] = 5;
+                spawn_parented_related_object(SakuyaObjectKillingDoll, position_x, position_y,
+                                              facing, -1, children, 4);
+                spawn_params[SpawnParamSpeed] = 35.0f;
+                return;
+            }
+        }
+        if (sequence_index == 2) {
+            spawn_params[SpawnParamSpeed] += 0.2f;
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            if (OUTSIDE_BOUNDS(1680.0, -400.0, 1300.0f, -360.0f))
+                RETIRE();
+        }
+        if (sequence_index == 4) {
+            if (!parent_object)
+                RETIRE();
+            position_x = facing * parent_object->velocity_x + parent_object->position_x;
+            position_y = parent_object->velocity_y + parent_object->position_y;
+            rotation_z = parent_object->rotation_z;
+            if (parent_object->frame_index > 0)
+                RETIRE();
+        }
+        if (sequence_index == 5) {
+            if (!parent_object)
+                RETIRE();
+            position_x = facing * parent_object->velocity_x + parent_object->position_x;
+            position_y = parent_object->velocity_y + parent_object->position_y;
+            rotation_z = parent_object->rotation_z;
+            scale_x += 0.1f;
+            scale_y *= 0.95f;
+            if (parent_object->frame_index > 0)
+                RETIRE();
+        }
+        STEP_POSITION();
+        FRAME_EXIT();
+    case Sakuya::ALTERNATING_STOP_SCREEN_EFFECT:
+        rotation_z += 0.25;
+        if (owner_character->alternating_time_stop_ticks <= 0 || flag_0 != 0)
+            flag_0 = 1;
+        else if (color_alpha < 220)
+            color_alpha += 25;
+        else
+            color_alpha = 255;
+        if (flag_0 == 1) {
+            if (color_alpha > 10)
+                color_alpha -= 10;
+            else
+                RETIRE();
+        }
+        return;
+    case SakuyaObjectInscribeRedSoul:
+        if (sequence_index == 0) {
+            scale_x += 0.1f;
+            scale_y += 0.02f;
+        }
+        if (sequence_index == 1 &&
+            ((owner_character->current_action > FighterLastBeforeHitReaction &&
+              owner_character->current_action < FighterStandingGuardFirst) ||
+             owner_character->current_action != SakuyaSpellInscribeRedSoul || sequence_time >= 15))
+            RETIRE();
+        STEP_POSITION();
+        FRAME_EXIT();
+    case SakuyaObjectNightMistMurderer:
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+            --active;
+            return;
+        }
+        if (sequence_index == 0) {
+            rotation_z += 40.0;
+            spawn_params[SpawnParamSpeed] -= 1.0;
+            if (spawn_params[SpawnParamSpeed] < 0.5f)
+                spawn_params[SpawnParamSpeed] = 0.5f;
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            if (sequence_time >= spawn_params[SpawnParamDuration3]) {
+                --active;
+                float child_parameters[4];
+                child_parameters[1] = 30;
+                child_parameters[2] = 1;
+                child_parameters[3] = 90;
+                owner_character->dispatch_character_wave_handle(13);
+
+                float child_index = 0;
+                do {
+                    child_parameters[0] =
+                        (spawn_params[SpawnParamHeading] + 15.0) - child_index * 15.0;
+                    spawn_night_mist_murderer_child(*this, child_parameters);
+                    child_index += 1.0;
+                } while (child_index < 3.0f);
+
+                child_parameters[2] = 6;
+                spawn_night_mist_murderer_child(*this, child_parameters);
+                child_parameters[2] = 7;
+                spawn_night_mist_murderer_child(*this, child_parameters);
+            }
+        }
+        if (sequence_index == 1) {
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            if (sequence_time >= spawn_params[SpawnParamDuration3]) {
+                next_sequence_block();
+                float *parameters = spawn_params;
+                parameters[0] =
+                    -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y,
+                                   facing * (attack_state.opponent->position_x - position_x));
+                parameters[1] = 80.0f;
+                rotation_z = parameters[0];
+                return;
+            }
+        }
+        if (sequence_index == 2) {
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            if (sequence_time >= 180)
+                RETIRE();
+        }
+        if (sequence_index == 4) {
+            if (!parent_object)
+                RETIRE();
+            position_x = facing * parent_object->velocity_x + parent_object->position_x;
+            position_y = parent_object->velocity_y + parent_object->position_y;
+            rotation_z = parent_object->rotation_z;
+            if (parent_object->frame_index > 0)
+                RETIRE();
+        }
+        if (sequence_index == 5) {
+            if (!parent_object)
+                RETIRE();
+            position_x = facing * parent_object->velocity_x + parent_object->position_x;
+            position_y = parent_object->velocity_y + parent_object->position_y;
+            rotation_z = parent_object->rotation_z;
+            scale_x += 0.1f;
+            scale_y *= 0.95f;
+            if (parent_object->frame_index > 0)
+                RETIRE();
+        }
+        if (sequence_index == 6) {
+            scale_y = scale_x = scale_x - 0.01f;
+            if (color_alpha <= 20) {
+                --active;
+                return;
+            }
+            color_alpha -= 20;
+            color_blue -= 20;
+            color_green -= 20;
+        }
+        if (sequence_index == 7) {
+            scale_y = scale_x = scale_x + 0.2f;
+            if (color_alpha <= 30)
+                RETIRE();
+            color_alpha -= 30;
+            color_blue -= 30;
+            color_green -= 30;
+        }
+        STEP_POSITION();
+        if (advance_frame_and_dispatch()) {
+            --active;
+            return;
+        }
+        return;
+    case Sakuya::CONTINUOUS_STOP_SCREEN_EFFECT:
+        if (owner_character->continuous_time_stop_ticks <= 0 || flag_0 != 0) {
+            flag_0 = 1;
+        } else if (color_alpha < 220) {
+            color_alpha += 25;
+        } else {
+            color_alpha = 255;
+        }
+        if (flag_0 == 1) {
+            if (color_alpha > 10)
+                color_alpha -= 10;
+            else
+                RETIRE();
+        }
+        return;
+    case SakuyaObjectSoulSculpture:
+        if (sequence_index == 0) {
+            scale_x += 0.5;
+            scale_y += 0.02f;
+        }
+        if (sequence_index == 1) {
+            scale_x += 0.5;
+            scale_y *= 0.98f;
+            spawn_params[SpawnParamSpeed] += 1.0;
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            if (sequence_time >= 120 || scale_y <= 0.1f)
+                RETIRE();
+        }
+        if (sequence_index == 2 &&
+            ((owner_character->current_action > FighterLastBeforeHitReaction &&
+              owner_character->current_action < FighterStandingGuardFirst) ||
+             owner_character->current_action != SakuyaSpellSoulSculpture || sequence_time >= 40))
+            RETIRE();
+        STEP_POSITION();
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+            --active;
+        return;
+    case SakuyaObjectSilverBound:
+        if (attack_state.collision_result == th105::CollisionClashOverpowered || is_outside_wide())
+            RETIRE();
+        if (sequence_index <= 2) {
+            if (frame_index == 0) {
+                if (CONTACT24768) {
+                    next_sequence_frame();
+                    owner_character->dispatch_character_wave_handle(3);
+                    sequence_time = 0;
+                    velocity_x = -velocity_x * 0.5;
+                    velocity_y = RANDOM_FLOAT(40) * 0.1f + 6.0;
+                    return;
+                }
+                if (attack_state.remaining_hits <= 0) {
+                    alpha_1 -= 20.0;
+                    color_alpha = alpha_1;
+                    if (alpha_1 < 0)
+                        RETIRE();
+                } else if (sequence_index < 1) {
+                    if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
+                        velocity_x = -velocity_x;
+                        owner_character->dispatch_character_wave_handle(3);
+                        attack_state.collision_result = 0;
+                        next_sequence_block();
+                        rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                    }
+                    if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left) {
+                        velocity_x = -velocity_x;
+                        owner_character->dispatch_character_wave_handle(3);
+                        attack_state.collision_result = 0;
+                        next_sequence_block();
+                        rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                    }
+                    if (velocity_y > 0 && position_y >= g_battle_camera.viewport_top) {
+                        velocity_y = -velocity_y;
+                        owner_character->dispatch_character_wave_handle(3);
+                        attack_state.collision_result = 0;
+                        next_sequence_block();
+                        rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                    }
+                    if (velocity_y < 0 && position_y <= 0) {
+                        velocity_y = -velocity_y;
+                        owner_character->dispatch_character_wave_handle(3);
+                        attack_state.collision_result = 0;
+                        next_sequence_block();
+                        rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                    }
+                }
+            }
+            if (frame_index == 1) {
+                rotation_z += 30.0;
+                velocity_y -= 0.5;
+                if (position_y + velocity_y <= 0 && velocity_y < 0)
+                    velocity_y = -velocity_y * 0.5;
+                if (sequence_time >= 30) {
+                    if (color_alpha <= 20)
+                        RETIRE();
+                    color_alpha -= 20;
+                }
+            }
+        }
+        if (sequence_index == 3) {
+            if (!parent_object)
+                RETIRE();
+            facing = parent_object->facing;
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
+            rotation_z = parent_object->rotation_z;
+            if (parent_object->attack_state.remaining_hits <= 0) {
+                if (color_alpha < 20)
+                    RETIRE();
+                color_alpha -= 20;
+            }
+            if (parent_object->frame_index > 0)
+                RETIRE();
+        }
+        STEP_POSITION();
+        FRAME_EXIT();
+    case SakuyaObjectEternalMeek:
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+            RETIRE();
+        if (sequence_index == 0) {
+            if (frame_index == 0)
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            else
+                velocity_y -= 0.5;
+            spawn_params[SpawnParamSpeed] += 0.5;
+            if (frame_index < 2 &&
+                (attack_state.collision_result == th105::CollisionGrazed ||
+                 attack_state.collision_result == th105::CollisionGuardContact ||
+                 attack_state.collision_result == th105::CollisionClashInterrupted ||
+                 attack_state.collision_result == th105::CollisionHitBelowReactionThreshold)) {
+                set_sequence_frame(2);
+                velocity_x = -velocity_x * (0.5 - RANDOM_FLOAT(30) * 0.01f);
+                velocity_y = static_cast<float>(RANDOM_FLOAT(30) * 0.1f) + 5.0;
+            }
+            if (frame_index == 2) {
+                rotation_z -= 30.0;
+                velocity_y -= 0.5;
+                if (color_alpha <= 10)
+                    RETIRE();
+                color_alpha -= 10;
+            }
+        }
+        if (sequence_index == 1) {
+            if (frame_index == 0)
+                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            else
+                velocity_y -= 0.5;
+            spawn_params[SpawnParamSpeed] += 0.5;
+            if (frame_index < 2) {
+                count_projectile_graze(0);
+                if (attack_state.collision_result == th105::CollisionGuardContact ||
+                    attack_state.collision_result == th105::CollisionClashInterrupted ||
+                    attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) {
+                    set_sequence_frame(2);
+                    velocity_x = -velocity_x * (0.5 - RANDOM_FLOAT(30) * 0.01f);
+                    velocity_y = static_cast<float>(RANDOM_FLOAT(30) * 0.1f) + 5.0;
+                }
+            }
+            if (frame_index == 2) {
+                rotation_z -= 30.0;
+                velocity_y -= 0.5;
+                if (color_alpha <= 10)
+                    RETIRE();
+                color_alpha -= 10;
+            }
+        }
+        if (sequence_index == 2 || sequence_index == 3) {
+            if (!parent_object)
+                RETIRE();
+            facing = parent_object->facing;
+            if (parent_object->frame_index != 0)
+                RETIRE();
+            position_x = facing * parent_object->velocity_x + parent_object->position_x;
+            position_y = parent_object->velocity_y + parent_object->position_y;
+            facing = parent_object->facing;
+        }
+        STEP_POSITION();
+        if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1000.0, -160.0f))
+            RETIRE();
+        FRAME_EXIT();
+    case SakuyaObjectLuminesRicochet:
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+            RETIRE();
+        if (sequence_index == 0) {
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0)
+                replace_secondary_animation(994, 4.0f, 10, 2, 2);
+            if (frame_index == 0) {
+                if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right &&
+                    sequence_time <= 150) {
+                    float child[4] = {0, 0, 2, 0};
+                    spawn_unparented_related_object(SakuyaObjectLuminesRicochet, 1280.0f,
+                                                    position_y, facing, 1, child, 4);
+                    owner_character->dispatch_character_wave_handle(7);
+                    velocity_x = -velocity_x;
+                    attack_state.collision_result = 0;
+                    attack_state.remaining_hits = 1;
+                    rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                }
+                if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left &&
+                    sequence_time <= 150) {
+                    float child[4] = {0, 0, 2, 0};
+                    spawn_unparented_related_object(SakuyaObjectLuminesRicochet, 0, position_y,
+                                                    facing, 1, child, 4);
+                    owner_character->dispatch_character_wave_handle(7);
+                    velocity_x = -velocity_x;
+                    attack_state.collision_result = 0;
+                    attack_state.remaining_hits = 1;
+                    rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                }
+                if (velocity_y > 0 && position_y >= g_battle_camera.viewport_top &&
+                    sequence_time <= 150) {
+                    float child[4] = {0, 0, 2, 0};
+                    spawn_unparented_related_object(SakuyaObjectLuminesRicochet, position_x,
+                                                    position_y, facing, 1, child, 4);
+                    owner_character->dispatch_character_wave_handle(7);
+                    velocity_y = -velocity_y;
+                    attack_state.collision_result = 0;
+                    attack_state.remaining_hits = 1;
+                    rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                }
+                if (velocity_y < 0 && position_y <= 0 && sequence_time <= 150) {
+                    float child[4] = {0, 0, 2, 0};
+                    spawn_unparented_related_object(SakuyaObjectLuminesRicochet, position_x,
+                                                    position_y, facing, 1, child, 4);
+                    owner_character->dispatch_character_wave_handle(7);
+                    velocity_y = -velocity_y;
+                    attack_state.collision_result = 0;
+                    attack_state.remaining_hits = 1;
+                    ++unread_short_0;
+                    rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                }
+                if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1000.0, -160.0f))
+                    RETIRE();
+            }
+            if (frame_index == 1) {
+                rotation_z += 30.0;
+                velocity_y -= 0.5;
+                if (position_y + velocity_y <= 0 && velocity_y < 0)
+                    velocity_y = -velocity_y * 0.5;
+                if (sequence_time >= 30) {
+                    if (color_alpha <= 20)
+                        RETIRE();
+                    color_alpha -= 20;
+                }
+            }
+        }
+        if (sequence_index == 1) {
+            if (!parent_object)
+                RETIRE();
+            facing = parent_object->facing;
+            position_x = facing * parent_object->velocity_x + parent_object->position_x;
+            position_y = parent_object->velocity_y + parent_object->position_y;
+            rotation_z = parent_object->rotation_z;
+            if (parent_object->frame_index > 0)
+                RETIRE();
+        }
+        if (sequence_index == 2) {
+            scale_y = scale_x = scale_x - 0.01f;
+            if (color_alpha <= 20)
+                RETIRE();
+            color_alpha -= 20;
+        }
+        if (sequence_index == 3) {
+            scale_y = scale_x = scale_x + 0.1f;
+            if (color_alpha <= 30)
+                RETIRE();
+            color_alpha -= 30;
+        }
+        STEP_POSITION();
+        FRAME_EXIT();
+    case SakuyaObjectStopwatch:
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+            RETIRE();
+        switch (sequence_index) {
+        case 0: {
+            rotation_z += 1.0;
+            if (state_0 == 0) {
+                scale_x += 0.05f;
+                if (scale_x >= 1.0f) {
+                    scale_x = 1;
+                    scale_y = 1;
+                    state_0 = 1;
+                }
+                scale_y = scale_x;
+            }
+            if (state_0 == 1) {
+                ++count_1;
+                if (count_1 >= 300)
+                    state_0 = 2;
+                float radius = scale_x * 90.0;
+                double y_square =
+                    square_float_value(attack_state.opponent->position_y + 100.0 - position_y);
+                if (sqrt_float_value(
+                        square_float_value(attack_state.opponent->position_x - position_x) +
+                        y_square) < radius)
+                    attack_state.opponent->attack_state.hit_stop = 2;
+            }
+            if (state_0 == 2) {
+                scale_y = scale_x = scale_x - 0.025f;
+                if (color_alpha <= 10)
+                    RETIRE();
+                color_alpha -= 10;
+            }
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            spawn_params[SpawnParamSpeed] *= 0.9f;
+            if (spawn_params[SpawnParamSpeed] < 1)
+                spawn_params[SpawnParamSpeed] = 1;
+            STEP_POSITION();
+            if (OUTSIDE_BOUNDS(1480.0f, -200.0, 1000.0, -260.0f))
+                RETIRE();
+            break;
+        }
+        case 1:
+            rotation_z -= 2.0;
+            if (!parent_object)
+                RETIRE();
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
+            scale_x = parent_object->scale_x;
+            scale_y = parent_object->scale_y;
+            color_alpha = parent_object->color_alpha;
+            break;
+        case 2:
+            rotation_z += 6.0;
+            if (!parent_object)
+                RETIRE();
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
+            scale_x = parent_object->scale_x;
+            scale_y = parent_object->scale_y;
+            color_alpha = parent_object->color_alpha;
+            break;
+        case 3:
+            rotation_z += 1.0;
+            if (parent_object) {
+                position_x = parent_object->position_x;
+                position_y = parent_object->position_y;
+                scale_x = parent_object->scale_x;
+                scale_y = parent_object->scale_y;
+                color_alpha = parent_object->color_alpha;
+            } else
+                RETIRE();
+            break;
+        case 4:
+            advance_fade_scale(*this);
+            if (sequence_time <= 3)
+                scale_y += 0.5;
+            else
+                scale_y *= 0.9f;
+            if (sequence_time >= 5) {
+                if (color_green >= 10) {
+                    color_green -= 10;
+                    color_blue -= 10;
+                } else {
+                    color_green = 0;
+                    color_blue = 0;
+                    if (color_alpha >= 10)
+                        color_alpha -= 10;
+                    else
+                        RETIRE();
+                }
+            }
+            break;
+        case 5:
+        case 6:
+            advance_fade_scale(*this);
+            scale_y = scale_x;
+            rotation_z += spawn_params[SpawnParamSpeed];
+            spawn_params[SpawnParamSpeed] *= 0.95f;
+            if (sequence_time >= 5) {
+                if (color_green >= 10) {
+                    color_green -= 10;
+                    color_blue -= 10;
+                } else {
+                    color_green = 0;
+                    color_blue = 0;
+                    if (color_alpha >= 10)
+                        color_alpha -= 10;
+                    else
+                        RETIRE();
+                }
+            }
+            break;
+        }
+        FRAME_EXIT();
+    case SakuyaStoryObjectSilverBound:
+        if (attack_state.collision_result == th105::CollisionClashOverpowered || is_outside_wide())
+            RETIRE();
+        if (sequence_index <= 2) {
+            if (frame_index == 0) {
+                count_projectile_graze(3);
+                if (owner_character->attack_state.health <= 0 || CONTACT24768) {
+                    next_sequence_frame();
+                    owner_character->dispatch_character_wave_handle(3);
+                    sequence_time = 0;
+                    velocity_x = -velocity_x * 0.5;
+                    velocity_y = RANDOM_FLOAT(40) * 0.1f + 6.0;
+                    return;
+                }
+                if (attack_state.remaining_hits <= 0) {
+                    alpha_1 -= 20.0;
+                    color_alpha = alpha_1;
+                    if (alpha_1 < 0)
+                        RETIRE();
+                } else if (sequence_index == 0 ||
+                           (sequence_index == 1 && (g_battle_difficulty == DifficultyLunatic ||
+                                                    g_battle_difficulty == DifficultyHard))) {
+                    if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
+                        velocity_x = -velocity_x;
+                        if (sequence_index == 0) {
+                            velocity_x *= 0.5;
+                            velocity_y *= 0.5;
+                        }
+                        owner_character->dispatch_character_wave_handle(3);
+                        attack_state.collision_result = 0;
+                        next_sequence_block();
+                        rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                    }
+                    if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left) {
+                        velocity_x = -velocity_x;
+                        if (sequence_index == 0) {
+                            velocity_x *= 0.5;
+                            velocity_y *= 0.5;
+                        }
+                        owner_character->dispatch_character_wave_handle(3);
+                        attack_state.collision_result = 0;
+                        next_sequence_block();
+                        rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                    }
+                    if (velocity_y > 0 && position_y >= g_battle_camera.viewport_top) {
+                        velocity_y = -velocity_y;
+                        if (sequence_index == 0) {
+                            velocity_x *= 0.5;
+                            velocity_y *= 0.5;
+                        }
+                        owner_character->dispatch_character_wave_handle(3);
+                        attack_state.collision_result = 0;
+                        next_sequence_block();
+                        rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                    }
+                    if (velocity_y < 0 && position_y <= 0) {
+                        velocity_y = -velocity_y;
+                        if (sequence_index == 0) {
+                            velocity_x *= 0.5;
+                            velocity_y *= 0.5;
+                        }
+                        owner_character->dispatch_character_wave_handle(3);
+                        attack_state.collision_result = 0;
+                        next_sequence_block();
+                        rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                    }
+                }
+            }
+            if (frame_index == 1) {
+                rotation_z += 30.0;
+                velocity_y -= 0.5;
+                if (position_y + velocity_y <= 0 && velocity_y < 0)
+                    velocity_y = -velocity_y * 0.5;
+                if (sequence_time >= 30) {
+                    if (color_alpha <= 20)
+                        RETIRE();
+                    color_alpha -= 20;
+                }
+            }
+        }
+        if (sequence_index == 3) {
+            if (!parent_object)
+                RETIRE();
+            facing = parent_object->facing;
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
+            rotation_z = parent_object->rotation_z;
+            if (parent_object->attack_state.remaining_hits <= 0) {
+                if (color_alpha < 20)
+                    RETIRE();
+                color_alpha -= 20;
+            }
+            if (parent_object->frame_index > 0)
+                RETIRE();
+        }
+        STEP_POSITION();
+        FRAME_EXIT();
+    case SakuyaStoryObjectStopwatch:
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+            RETIRE();
+        switch (sequence_index) {
+        case 0: {
+            rotation_z += 1.0;
+            if (state_0 == 0) {
+                scale_x += 0.05f;
+                if (scale_x >= 1) {
+                    scale_x = 1;
+                    scale_y = 1;
+                    state_0 = 1;
+                }
+                scale_y = scale_x;
+            }
+            if (state_0 == 1) {
+                ++count_1;
+                if (count_1 >= 600 || count_2 > 180)
+                    state_0 = 2;
+                float radius = scale_x * 90.0;
+                double y_square =
+                    square_float_value(attack_state.opponent->position_y + 100.0 - position_y);
+                if (sqrt_float_value(
+                        square_float_value(attack_state.opponent->position_x - position_x) +
+                        y_square) < radius) {
+                    ++count_2;
+                    attack_state.opponent->attack_state.hit_stop = 2;
+                }
+            }
+            if (state_0 == 2) {
+                scale_y = scale_x = scale_x - 0.025f;
+                if (color_alpha <= 10)
+                    RETIRE();
+                color_alpha -= 10;
+            }
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            spawn_params[SpawnParamSpeed] *= 0.9f;
+            if (spawn_params[SpawnParamSpeed] < 1.5f)
+                spawn_params[SpawnParamSpeed] = 1.5f;
+            STEP_POSITION();
+            if (OUTSIDE_BOUNDS(1480.0f, -200.0, 1000.0, -260.0f))
+                RETIRE();
+            break;
+        }
+        case 1:
+            rotation_z -= 2.0;
+            if (parent_object) {
+                position_x = parent_object->position_x;
+                position_y = parent_object->position_y;
+                scale_x = parent_object->scale_x;
+                scale_y = parent_object->scale_y;
+                color_alpha = parent_object->color_alpha;
+            } else
+                RETIRE();
+            break;
+        case 2:
+            rotation_z += 6.0;
+            if (!parent_object)
+                RETIRE();
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
+            scale_x = parent_object->scale_x;
+            scale_y = parent_object->scale_y;
+            color_alpha = parent_object->color_alpha;
+            break;
+        case 3:
+            rotation_z += 1.0;
+            if (!parent_object)
+                RETIRE();
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
+            scale_x = parent_object->scale_x;
+            scale_y = parent_object->scale_y;
+            color_alpha = parent_object->color_alpha;
+            break;
+        case 4:
+            advance_fade_scale(*this);
+            scale_y = sequence_time <= 3 ? scale_y + 0.5 : scale_y * 0.9f;
+            if (sequence_time >= 5) {
+                if (color_green >= 10) {
+                    color_green -= 10;
+                    color_blue -= 10;
+                } else {
+                    color_green = 0;
+                    color_blue = 0;
+                    if (color_alpha >= 10)
+                        color_alpha -= 10;
+                    else
+                        RETIRE();
+                }
+            }
+            break;
+        case 5:
+        case 6:
+            advance_fade_scale(*this);
+            scale_y = scale_x;
+            rotation_z += spawn_params[SpawnParamSpeed];
+            spawn_params[SpawnParamSpeed] *= 0.95f;
+            if (sequence_time >= 5) {
+                if (color_green >= 10) {
+                    color_green -= 10;
+                    color_blue -= 10;
+                } else {
+                    color_green = 0;
+                    color_blue = 0;
+                    if (color_alpha >= 10)
+                        color_alpha -= 10;
+                    else
+                        RETIRE();
+                }
+            }
+            break;
+        case 7:
+            if (frame_index < 2) {
+                count_projectile_graze(10);
+                if (owner_character->attack_state.health <= 0 || CONTACT2468) {
+                    attack_state.remaining_hits = 0;
+                    set_sequence_frame(2);
+                    owner_character->dispatch_character_wave_handle(3);
+                    sequence_time = 0;
+                    velocity_x = -velocity_x * (0.5 - RANDOM_FLOAT(30) * 0.01f);
+                    velocity_y = static_cast<float>(RANDOM_FLOAT(30) * 0.1f) + 5.0;
+                    return;
+                }
+            }
+            if (frame_index == 2) {
+                rotation_z -= 30.0;
+                velocity_y -= 0.5;
+                if (color_alpha <= 10)
+                    RETIRE();
+                color_alpha -= 10;
+            }
+            STEP_POSITION();
+            if (OUTSIDE_BOUNDS(1480.0f, -200.0, 1000.0, -260.0f))
+                RETIRE();
+            break;
+        case 8:
+            if (!parent_object)
+                RETIRE();
+            facing = parent_object->facing;
+            if (parent_object->frame_index != 0)
+                RETIRE();
+            position_x = parent_object->position_x;
+            position_y = parent_object->position_y;
+            facing = parent_object->facing;
+            break;
+        }
+        break;
+    case Sakuya::TIME_STOP_KNIFE_VOLLEY:
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+            RETIRE();
+        switch (sequence_index) {
+        case 0:
+        case 1:
+        case 2: {
+            if (frame_index < 2) {
+                switch (g_battle_difficulty) {
+                case DifficultyHard:
+                case DifficultyLunatic:
+                    count_projectile_graze(0);
+                    break;
+                case DifficultyNormal:
+                    count_projectile_graze(10);
+                    break;
+                case DifficultyEasy:
+                    count_projectile_graze(1);
+                    break;
+                }
+                if (owner_character->attack_state.health <= 0 || CONTACT2468) {
+                    attack_state.remaining_hits = 0;
+                    owner_character->dispatch_character_wave_handle(3);
+                    set_sequence_frame(2);
+                    release_secondary_animation_renderer();
+                    velocity_x = -velocity_x * (0.5 - RANDOM_FLOAT(30) * 0.01f);
+                    velocity_y = static_cast<float>(RANDOM_FLOAT(30) * 0.05f) + 5.0;
+                }
+                if (sequence_index == 0 || sequence_index == 1) {
+                    if (frame_index == 0) {
+                        if (owner_character->continuous_time_stop_ticks > 0) {
+                            velocity_x = 0;
+                            velocity_y = 0;
+                            if (owner_character->continuous_time_stop_ticks > 30) {
+                                rotation_z += spin_0;
+                                attack_state.remaining_hits = 0;
+                            }
+                            if (owner_character->continuous_time_stop_ticks == 30) {
+                                attack_state.remaining_hits = 1;
+                                attack_state.collision_result = 0;
+                                next_sequence_block();
+                                turn_heading_toward_related(0, 360.0f, 100.0f);
+                                spawn_params[SpawnParamHeading] =
+                                    (RANDOM_FLOAT(30) - 15.0) + spawn_params[SpawnParamHeading];
+                                rotation_z = spawn_params[SpawnParamHeading];
+                                spawn_params[SpawnParamSpeed] = RANDOM_FLOAT(30) * 0.1f + 3.0;
+                                return;
+                            }
+                        } else {
+                            set_velocity_polar(spawn_params[SpawnParamHeading],
+                                               spawn_params[SpawnParamSpeed] + boost_1);
+                            boost_1 *= 0.85f;
+                            rotation_z = spawn_params[SpawnParamHeading];
+                        }
+                    } else {
+                        ignores_time_stop = 0;
+                    }
+                }
+                if (sequence_index == 2) {
+                    ignores_time_stop = 0;
+                    set_velocity_polar(spawn_params[SpawnParamHeading],
+                                       spawn_params[SpawnParamSpeed]);
+                    rotation_z = spawn_params[SpawnParamHeading];
+                }
+            }
+            if (frame_index == 2) {
+                ignores_time_stop = 0;
+                rotation_z -= 30.0;
+                velocity_y -= 0.5;
+                if (color_alpha <= 10)
+                    RETIRE();
+                color_alpha -= 10;
+            }
+        } break;
+        case 3: {
+            if (!parent_object)
+                RETIRE();
+            facing = parent_object->facing;
+            rotation_z = parent_object->rotation_z;
+            if (parent_object->frame_index > 1)
+                RETIRE();
+            position_x = facing * parent_object->velocity_x + parent_object->position_x;
+            position_y = parent_object->velocity_y + parent_object->position_y;
+            facing = parent_object->facing;
+        } break;
+        }
+        STEP_POSITION();
+        if (position_x > 1780.0 || position_x < -500.0 || position_y > 1400.0f ||
+            position_y < -560.0f)
+            RETIRE();
+        if (advance_frame_and_dispatch())
+            --active;
+        if (frame_timer == 0 && frame_index == 3)
+            --active;
+        return;
+    case Sakuya::TIME_STOP_KNIFE_RING:
+        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+            RETIRE();
+        switch (sequence_index) {
+        case 0:
+        case 1:
+        case 2: {
+            if (frame_index < 2) {
+                switch (sequence_index) {
+                case 0:
+                    count_projectile_graze(0);
+                    break;
+                case 1:
+                    count_projectile_graze(0);
+                    break;
+                case 2:
+                    count_projectile_graze(1);
+                    break;
+                }
+                if (owner_character->attack_state.health <= 0 || CONTACT2468) {
+                    attack_state.remaining_hits = 0;
+                    owner_character->dispatch_character_wave_handle(3);
+                    set_sequence_frame(2);
+                    release_secondary_animation_renderer();
+                    velocity_x = -velocity_x * (0.5 - RANDOM_FLOAT(30) * 0.01f);
+                    velocity_y = static_cast<float>(RANDOM_FLOAT(30) * 0.05f) + 5.0;
+                }
+                if (sequence_index == 0 || sequence_index == 1) {
+                    if (frame_index == 0) {
+                        if (owner_character->continuous_time_stop_ticks > 0) {
+                            attack_state.remaining_hits = 0;
+                            // The ring enters its held sequence at the start of the stop.
+                            if (owner_character->continuous_time_stop_ticks == 60) {
+                                next_sequence_block();
+                                return;
+                            }
+                            if (owner_character->continuous_time_stop_ticks == 1) {
+                                attack_state.remaining_hits = 1;
+                                attack_state.collision_result = 0;
+                            }
+                        }
+                    } else {
+                        ignores_time_stop = 0;
+                    }
+                }
+                if (sequence_index == 2) {
+                    ignores_time_stop = 0;
+                    set_velocity_polar(spawn_params[SpawnParamHeading],
+                                       spawn_params[SpawnParamSpeed]);
+                    rotation_z = spawn_params[SpawnParamHeading];
+                }
+            }
+            if (frame_index == 2) {
+                ignores_time_stop = 0;
+                rotation_z -= 30.0;
+                velocity_y -= 0.5;
+                if (color_alpha <= 10)
+                    RETIRE();
+                color_alpha -= 10;
+            }
+        } break;
+        case 3: {
+            if (!parent_object)
+                RETIRE();
+            facing = parent_object->facing;
+            rotation_z = parent_object->rotation_z;
+            if (parent_object->frame_index > 1)
+                RETIRE();
+            position_x = facing * parent_object->velocity_x + parent_object->position_x;
+            position_y = parent_object->velocity_y + parent_object->position_y;
+            facing = parent_object->facing;
+        } break;
+        }
+        if (owner_character->continuous_time_stop_ticks == 0)
+            STEP_POSITION();
+        if ((position_x > 1780.0 || position_x < -500.0 || position_y > 1400.0f ||
+             position_y < -560.0f))
+            RETIRE();
+        if (advance_frame_and_dispatch())
+            --active;
+        if (frame_timer == 0 && frame_index == 3)
+            --active;
+        return;
+    case FighterObjectParticle:
+        update_ping_pong_motion_and_periodic_spawn();
+        FRAME_EXIT();
+    case FighterObjectGuardBarrier:
+        if (sequence_index == 0) {
+            if (owner_character->current_action > FighterCrouchingGuardFirst - 1 &&
+                owner_character->current_action < FighterAirGuard) {
+                position_x = facing * 57 + owner_character->position_x;
+                position_y = owner_character->position_y + 60.0;
+            }
+            if (owner_character->current_action > FighterHitReactionLast &&
+                owner_character->current_action < FighterCrouchingGuardFirst) {
+                position_x = facing * 57 + owner_character->position_x;
+                position_y = owner_character->position_y + 94.0;
+            }
+            if (owner_character->current_action == FighterAirGuard) {
+                position_x = facing * 57 + owner_character->position_x;
+                position_y = owner_character->position_y + 100.0;
+            }
+            if (owner_character->current_action < FighterStandingGuardFirst ||
+                owner_character->current_action > FighterAirGuard) {
+                next_sequence_block();
+                owner_character->guard_barrier_spawned = 0;
+            }
+        }
+        if (sequence_index == 1) {
+            if (color_alpha >= 10) {
+                color_alpha -= 10;
+                FRAME_EXIT();
+            }
+            RETIRE();
+        }
+        break;
+    case FighterObjectStoryCarrier:
+        switch (sequence_index) {
+        case 0:
+        case 1:
+        case 2:
+            owner_character->position_x = position_x;
+            if (position_x > 1480.0f || position_x < -200.0)
+                RETIRE();
+            if (sequence_index >= 1)
+                velocity_y -= acceleration_y;
+            break;
+        case 4: {
+            velocity_y -= 0.35f;
+            const double next_y = velocity_y + position_y;
+            if (next_y <= stage_surface_height_at_x(this)) {
+                owner_character->story_effect_phase_done = 1;
+                position_y = stage_surface_height_at_x(this);
+                velocity_x = 0;
+                velocity_y = 0;
+                acceleration_y = 0;
+                select_sequence(5);
+                return;
+            }
+            break;
+        }
+        case 6:
+            if (owner_character->story_effect_resume_requested == 1) {
+                next_sequence_block();
+                facing = 1;
+                return;
+            }
+            break;
+        case 7:
+        case 8:
+            if (sequence_index >= 8)
+                velocity_y -= acceleration_y;
+            break;
+        }
+        position_x += facing * velocity_x;
+        position_y += velocity_y;
+        if (advance_frame_and_dispatch())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+            velocity_x = 15.0f;
+            velocity_y = 15.0f;
+            acceleration_y = 0.2f;
+        }
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 8) {
+            velocity_x = 15.0f;
+            velocity_y = 15.0f;
+            acceleration_y = 0.2f;
+        }
+        return;
+    default:
+        advance_frame_and_dispatch();
+        return;
+    }
     FRAME_EXIT();
-   }
-   RETIRE();
-  }
-  break;
- case FighterObjectStoryCarrier:
-  switch (sequence_index) {
-  case 0:
-  case 1:
-  case 2:
-   owner_character->position_x = position_x;
-   if (position_x > 1480.0f || position_x < -200.0) RETIRE();
-   if (sequence_index >= 1) velocity_y -= acceleration_y;
-   break;
-  case 4: {
-   velocity_y -= AS_DOUBLE(0.35f);
-   const double next_y = velocity_y + position_y;
-   if (next_y <= stage_surface_height_at_x(this)) {
-    owner_character->story_effect_phase_done = 1;
-    position_y = stage_surface_height_at_x(this);
-    velocity_x = 0;
-    velocity_y = 0;
-    acceleration_y = 0;
-    select_sequence(5);
-    return;
-   }
-   break;
-  }
-  case 6:
-   if (owner_character->story_effect_resume_requested == 1) {
-    next_sequence_block();
-    facing = 1;
-    return;
-   }
-   break;
-  case 7:
-  case 8:
-   if (sequence_index >= 8) velocity_y -= acceleration_y;
-   break;
-  }
-  position_x += facing * velocity_x;
-  position_y += velocity_y;
-  if (advance_frame_and_dispatch()) --active;
-  if (sequence_time == 0 && frame_timer == 0 &&
-      frame_index == 0 && sequence_index == 1) {
-   velocity_x = 15.0f;
-   velocity_y = 15.0f;
-   acceleration_y = 0.2f;
-  }
-  if (sequence_time == 0 && frame_timer == 0 &&
-      frame_index == 0 && sequence_index == 8) {
-   velocity_x = 15.0f;
-   velocity_y = 15.0f;
-   acceleration_y = 0.2f;
-  }
-  return;
- default:advance_frame_and_dispatch();return;
- }
- FRAME_EXIT();
 }
 
 namespace th105 {
-#undef random_float
-#undef AS_DOUBLE
-#undef MOVE
-#undef STEP
+#undef STEP_POSITION
 #undef RETIRE
 #undef FRAME_EXIT
-#undef OUTSIDE
 #undef CONTACT2468
 #undef CONTACT24768
 #undef PARENTED

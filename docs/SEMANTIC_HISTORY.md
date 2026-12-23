@@ -1995,7 +1995,7 @@ linkage, `int` or `unsigned char`/`bool` parameters, and one alias named
 `is_menu_control_pressed` returning `unsigned char`; three bindings tied
 them to the definition. `dispatch_indexed_event` (0x0043B1A0) had a dozen,
 half of them `extern "C"`. Each now has its one declaration
-(`input/MenuInputRuntime.hpp` with the definition's
+(`input/MenuInput.hpp` with the definition's
 `(unsigned char, bool, bool, bool)`, and `audio/IndexedSoundEvents.hpp`),
 which the headers that used to declare them include.
 

@@ -1,4 +1,4 @@
-#include "battle/BattleObjectManagerRuntime.hpp"
+#include "battle/BattleObjectManager.hpp"
 #include "battle/background/BackgroundDerived.hpp"
 
 namespace th105 {
@@ -7,23 +7,57 @@ void BattleObjectManager::dispatch_request(unsigned background_id, float fade_in
 {
     BackgroundBase *created;
     switch (background_id) {
-    case 0:  created = new BGCommon(0, 0); break;
-    case 1:  created = new BGCommon(1, 0); break;
-    case 2:  created = new BG02(); break;
-    case 3:  created = new BGCommon(3, 0); break;
-    case 4:  created = new BG04(); break;
-    case 5:  created = new BGCommon(5, 0); break;
-    case 6:  created = new BGCommon(6, 0); break;
-    case 10: created = new BGCommon(10, 86); break;
-    case 11: created = new BGCommon(11, 86); break;
-    case 12: created = new BGCommon(12, 86); break;
-    case 13: created = new BGCommon(13, 86); break;
-    case 14: created = new BGCommon(14, 0); break;
-    case 15: created = new BGCommon(15, 86); break;
-    case 16: created = new BG16(); break;
-    case 17: created = new BGCommon(17, 86); break;
-    case 18: created = new BGCommon(18, 0); break;
-    default: created = new BGCommon(0, 0); break;
+    case 0:
+        created = new BGCommon(0, 0);
+        break;
+    case 1:
+        created = new BGCommon(1, 0);
+        break;
+    case 2:
+        created = new BG02();
+        break;
+    case 3:
+        created = new BGCommon(3, 0);
+        break;
+    case 4:
+        created = new BG04();
+        break;
+    case 5:
+        created = new BGCommon(5, 0);
+        break;
+    case 6:
+        created = new BGCommon(6, 0);
+        break;
+    case 10:
+        created = new BGCommon(10, 86);
+        break;
+    case 11:
+        created = new BGCommon(11, 86);
+        break;
+    case 12:
+        created = new BGCommon(12, 86);
+        break;
+    case 13:
+        created = new BGCommon(13, 86);
+        break;
+    case 14:
+        created = new BGCommon(14, 0);
+        break;
+    case 15:
+        created = new BGCommon(15, 86);
+        break;
+    case 16:
+        created = new BG16();
+        break;
+    case 17:
+        created = new BGCommon(17, 86);
+        break;
+    case 18:
+        created = new BGCommon(18, 0);
+        break;
+    default:
+        created = new BGCommon(0, 0);
+        break;
     }
 
     if (!active_backgrounds.empty()) {

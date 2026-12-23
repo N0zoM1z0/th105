@@ -7,7 +7,7 @@
 #include "ui/scene/Title.hpp"
 #include "ui/select/UiMenuStackControl.hpp"
 #include "audio/IndexedSoundEvents.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {

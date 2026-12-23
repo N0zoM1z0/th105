@@ -1,19 +1,19 @@
 #include "platform/ApplicationState.hpp"
-#include "engine/D3DBackendListenerRuntime.hpp"
+#include "engine/D3DBackendListener.hpp"
 #include "engine/CRenderer.hpp"
 #include "engine/SceneBase.hpp"
 #include "engine/SceneManager.hpp"
 #include "ui/scene/Fade.hpp"
-#include "ui/profile/ProfileMenuControllerRuntime.hpp"
+#include "ui/profile/ProfileMenuController.hpp"
 #include "audio/DirectSoundDevice.hpp"
 #include "input/DirectInputShutdown.hpp"
 #include "platform/ApplicationStartupData.hpp"
+#include <windows.h>
+#include <objbase.h>
+#include <imm.h>
 
 struct HWND__;
 namespace th105 {
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void *handle);
-extern "C" __declspec(dllimport) void __stdcall CoUninitialize();
-extern "C" int __stdcall ImmReleaseContext(HWND__ *window, void *context);
 
 void ApplicationState::shutdown()
 {

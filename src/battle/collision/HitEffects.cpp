@@ -1,5 +1,5 @@
 #include "Collision.hpp"
-#include "battle/SharedBattleRuntime.hpp"
+#include "battle/SharedBattle.hpp"
 
 namespace th105 {
 

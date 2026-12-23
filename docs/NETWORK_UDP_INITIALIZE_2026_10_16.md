@@ -165,7 +165,7 @@ shared header is left for a complete consumer/return review.
 
 ## Complete recovered behavior
 
-`src/network/transport/NetworkWinsockRuntime.cpp` contains the full initializer and its
+`src/network/transport/NetworkWinsock.cpp` contains the full initializer and its
 real socket-bind helper alongside the already exact Winsock lifetime/error
 functions. The method-focused owner view names only supported fields, with
 native vector/deque/thread storage and compile-time offset/element assertions.

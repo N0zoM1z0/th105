@@ -2,12 +2,12 @@
 #include "assets/CsvContext.hpp"
 #include "assets/TextFontOwner.hpp"
 #include "ui/scene/Title.hpp"
+#include <windows.h>
 
 extern template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
 
 void SpellCardCsvLoader::parse_spell_csv_and_build_card_resources(
     const char *character_name,

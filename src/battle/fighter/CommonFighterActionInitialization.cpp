@@ -1,14 +1,13 @@
-// JP1.06a 0x477830, exact.
+// 0x00477830: initial state of the actions shared by all fighters.
 #include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
-#include "battle/spell/SpellRuntime.hpp"
+#include "battle/spell/Spell.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <deque>
 #include "characters/CharacterEx.hpp"
 
 namespace th105 {
-#define FACING_BYTE facing
 void CharacterEx::initialize_common_action_entry()
 {
     switch (current_action) {
@@ -175,13 +174,13 @@ void CharacterEx::initialize_common_action_entry()
     case FighterWallSlam:
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i)
-            emit_effect(CommonEffectSmallOrb, position_x, position_y + 100.0, FACING_BYTE, 1);
+            emit_effect(CommonEffectSmallOrb, position_x, position_y + 100.0, facing, 1);
         ++recoil_0;
         center_x = default_center_x;
         center_y = default_center_y;
         attack_state.hit_stop = 5;
-        emit_effect(CommonEffectWallImpact, position_x-facing * 50, position_y + 100.0, FACING_BYTE, 1);
-        emit_effect(CommonEffectWallBound, position_x-facing * 50, position_y + 100.0, FACING_BYTE, 1);
+        emit_effect(CommonEffectWallImpact, position_x-facing * 50, position_y + 100.0, facing, 1);
+        emit_effect(CommonEffectWallBound, position_x-facing * 50, position_y + 100.0, facing, 1);
         velocity_x = 0;
         velocity_y = 0;
         acceleration_y = 0;
@@ -202,31 +201,31 @@ void CharacterEx::initialize_common_action_entry()
     case FighterWallBounce:
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i)
-            emit_effect(CommonEffectSmallOrb, position_x, position_y, FACING_BYTE, 1);
+            emit_effect(CommonEffectSmallOrb, position_x, position_y, facing, 1);
         ++recoil_0;
         velocity_x = 0;
         velocity_y = 0;
         acceleration_y = 0;
         publish_battle_layout_scalar(4.0f);
         dispatch_indexed_event_member(SystemSoundImpact);
-        emit_effect(CommonEffectWallImpact, position_x-facing * 50, position_y + 100.0, FACING_BYTE, 1);
-        emit_effect(CommonEffectWallBound, position_x-facing * 50, position_y + 100.0, FACING_BYTE, 1);
+        emit_effect(CommonEffectWallImpact, position_x-facing * 50, position_y + 100.0, facing, 1);
+        emit_effect(CommonEffectWallBound, position_x-facing * 50, position_y + 100.0, facing, 1);
         rotation_z = 0;
         return;
 
     case FighterGroundBounce:
         advance_secondary_event_effect_cycle();
-        emit_effect(CommonEffectGroundBound, position_x, position_y, FACING_BYTE, -1);
+        emit_effect(CommonEffectGroundBound, position_x, position_y, facing, -1);
         for (int i = 0; i < 5; ++i)
-            emit_effect(CommonEffectSmallOrb, position_x, position_y + 100.0, FACING_BYTE, 1);
+            emit_effect(CommonEffectSmallOrb, position_x, position_y + 100.0, facing, 1);
         rotation_z = 0;
         return;
 
     case FighterGroundImpact:
         advance_secondary_event_effect_cycle();
-        emit_effect(CommonEffectGroundBound, position_x, position_y, FACING_BYTE, -1);
+        emit_effect(CommonEffectGroundBound, position_x, position_y, facing, -1);
         for (int i = 0; i < 5; ++i)
-            emit_effect(CommonEffectSmallOrb, position_x, position_y, FACING_BYTE, 1);
+            emit_effect(CommonEffectSmallOrb, position_x, position_y, facing, 1);
         rotation_z = 0;
         return;
 
@@ -363,7 +362,7 @@ void CharacterEx::initialize_common_action_entry()
         velocity_x = 8.0f;
         velocity_y = 12.5f;
         acceleration_y = 0.75f;
-        emit_effect(CommonEffectRecover, position_x, position_y + 100.0, FACING_BYTE, 1);
+        emit_effect(CommonEffectRecover, position_x, position_y + 100.0, facing, 1);
         rotation_z = 0;
         return;
 
@@ -372,7 +371,7 @@ void CharacterEx::initialize_common_action_entry()
         velocity_x = -8.0f;
         velocity_y = 12.5f;
         acceleration_y = 0.75f;
-        emit_effect(CommonEffectRecover, position_x, position_y + 100.0, FACING_BYTE, 1);
+        emit_effect(CommonEffectRecover, position_x, position_y + 100.0, facing, 1);
         rotation_z = 0;
         return;
 
@@ -384,7 +383,6 @@ void CharacterEx::initialize_common_action_entry()
 
     case FighterGroundDashForward:
         carry_dash_momentum = 1;
-        // The target case200 prefix joins the201..203 actual clear/reset tail.
 
     case FighterGroundDashBack:
     case FighterAirDashForward:
@@ -409,13 +407,13 @@ void CharacterEx::initialize_common_action_entry()
     case FighterBorderEscapeJumpForward:
     case FighterBorderEscapeJumpBack:
         zero_velocity_acceleration();
-        emit_effect(CommonEffectGuardCancel, position_x, position_y + 100.0, FACING_BYTE, 1);
+        emit_effect(CommonEffectGuardCancel, position_x, position_y + 100.0, facing, 1);
         return;
 
     case FighterGroundBorderEscapeForward:
         carry_dash_momentum = 1;
         zero_velocity_acceleration();
-        emit_effect(CommonEffectGuardCancel, position_x, position_y + 100.0, FACING_BYTE, 1);
+        emit_effect(CommonEffectGuardCancel, position_x, position_y + 100.0, facing, 1);
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
@@ -423,7 +421,7 @@ void CharacterEx::initialize_common_action_entry()
 
     case FighterGroundBorderEscapeBack:
         zero_velocity_acceleration();
-        emit_effect(CommonEffectGuardCancel, position_x, position_y + 100.0, FACING_BYTE, 1);
+        emit_effect(CommonEffectGuardCancel, position_x, position_y + 100.0, facing, 1);
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
@@ -432,14 +430,14 @@ void CharacterEx::initialize_common_action_entry()
     case FighterAirBorderEscapeBack:
     case FighterAirBorderEscapeForward:
         zero_velocity_acceleration();
-        emit_effect(CommonEffectGuardCancel, position_x, position_y + 100.0, FACING_BYTE, 1);
+        emit_effect(CommonEffectGuardCancel, position_x, position_y + 100.0, facing, 1);
         work_short_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
         return;
 
     case FIGHTER_USE_SKILL_CARD: {
-        emit_effect(CommonEffectCardUse, position_x, position_y + 100.0, FACING_BYTE, 1);
+        emit_effect(CommonEffectCardUse, position_x, position_y + 100.0, facing, 1);
         work_short_0 = 0;
         work_short_1 = 0;
         if (hand_count>0) {
@@ -623,7 +621,7 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case FIGHTER_USE_GAUGE_CARD:
-        emit_effect(CommonEffectCardUse, position_x, position_y + 100.0, FACING_BYTE, 1);
+        emit_effect(CommonEffectCardUse, position_x, position_y + 100.0, facing, 1);
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = CollisionHitConfirm;
@@ -632,7 +630,7 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case FIGHTER_USE_HEALING_CARD:
-        emit_effect(CommonEffectCardUse, position_x, position_y + 100.0, FACING_BYTE, 1);
+        emit_effect(CommonEffectCardUse, position_x, position_y + 100.0, facing, 1);
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = CollisionHitConfirm;
@@ -641,7 +639,7 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case FIGHTER_USE_SPIRIT_REPAIR_CARD:
-        emit_effect(CommonEffectCardUse, position_x, position_y + 100.0, FACING_BYTE, 1);
+        emit_effect(CommonEffectCardUse, position_x, position_y + 100.0, facing, 1);
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = CollisionHitConfirm;
@@ -661,7 +659,7 @@ void CharacterEx::initialize_common_action_entry()
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
         zero_velocity_acceleration();
-        emit_effect(CommonEffectGuardCancel, position_x, position_y + 100.0, FACING_BYTE, 1);
+        emit_effect(CommonEffectGuardCancel, position_x, position_y + 100.0, facing, 1);
         pending_time_stop = 15;
         dispatch_indexed_sequence_window(0, 1, 60);
         return;
@@ -723,5 +721,4 @@ void CharacterEx::initialize_common_action_entry()
         return;
     }
 }
-#undef FACING_BYTE
 }

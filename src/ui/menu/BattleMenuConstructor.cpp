@@ -1,4 +1,4 @@
-// Original JP1.06a CMenuBattle constructor at 0x00440B50.
+// 0x00440B50: CMenuBattle's constructor.
 #include "ui/menu/BattleMenu.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "ui/menu/MenuCursor.hpp"
@@ -9,7 +9,7 @@
 #include "battle/GameMode.hpp"
 #include <stddef.h>
 #include <vector>
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "ui/menu/MenuSceneData.hpp"
 namespace th105 {
 CMenuBattle::CMenuBattle(CBattleManagerBase *owner)

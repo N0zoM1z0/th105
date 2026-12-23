@@ -1,9 +1,9 @@
-#include "ProfileMenuControllerRuntime.hpp"
+#include "ProfileMenuController.hpp"
 
 namespace th105 {
 
 extern "C" {
-ProfileMenuControllerRuntime g_profile_menu_controller;
+ProfileMenuController g_profile_menu_controller;
 }
 
 namespace {

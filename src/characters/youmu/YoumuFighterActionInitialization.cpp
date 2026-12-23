@@ -1,4 +1,4 @@
-// JP1.06a53A1D0: complete independently reviewed Character initializer.
+// 0x0053A1D0: starting state of each action (velocity, hit state, timers).
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
@@ -277,7 +277,7 @@ void Youmu::finalize_action()
         count_0 = 0;
         return;
 
-    // Keep the reset-only cases after both hit reloads for VC8 tail merging.
+    // The reset-only cases follow both hit reloads so their tails merge.
     case YoumuSpellYuumeiNoKurin:
     case YoumuSpellYuumeiGumonji:
     case YoumuSpellOukaSenSen:

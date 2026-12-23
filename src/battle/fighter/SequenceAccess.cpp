@@ -1,5 +1,5 @@
 #include "battle/collision/Collision.hpp"
-#include "battle/spell/SpellRuntime.hpp"
+#include "battle/spell/Spell.hpp"
 
 #include <deque>
 

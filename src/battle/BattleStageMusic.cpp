@@ -1,6 +1,6 @@
 #include "battle/effects/BattleEnvironment.hpp"
 
-#include "battle/BattleObjectManagerRuntime.hpp"
+#include "battle/BattleObjectManager.hpp"
 #include "battle/effects/EventEffectState.hpp"
 #include "battle/effects/EventEffectStateData.hpp"
 #include "battle/BattleStageMusic.hpp"

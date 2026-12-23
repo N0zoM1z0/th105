@@ -5,7 +5,7 @@
 
 #include <new>
 #include "battle/fighter/FighterRoundTransition.hpp"
-#include "ui/scene/UiSceneStateFacades.hpp"
+#include "ui/scene/SceneMenus.hpp"
 
 namespace th105 {
 

@@ -5,14 +5,12 @@
 #include <string>
 #include <stddef.h>
 
-// Current CScenarioData construction embeds this script registry at +0x35C and
-// registers the command family below through one shared VC8 template body.
-// Current CScript lifetime now closes the complete 0x34 layout: the command
-// map, default factory, an owned command deque and its12-byte checked iterator.
-// The +0x10 cell remains deliberately unnamed/uninitialized. Factory creation
-// and command parsing are distinct native virtual calls; pending values are
+// CScenarioData embeds this command registry at +0x35C. CScript is 0x34
+// bytes: the command map, the default factory, an owned command deque and
+// its 12-byte checked iterator; +0x10 is never initialized. Creating a
+// command and parsing it are separate virtual calls, and pending values are
 // CCommandBase objects, not factories.
-#include "ScriptCommandRuntime.hpp"
+#include "ScriptCommand.hpp"
 
 class CScript {
 public:

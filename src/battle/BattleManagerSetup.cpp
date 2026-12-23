@@ -1,7 +1,7 @@
 #include "BattleManagerVirtuals.hpp"
 #include "battle/CardRewards.hpp"
 #include "BattleController.hpp"
-#include "BattleObjectManagerRuntime.hpp"
+#include "BattleObjectManager.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "GameMode.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
@@ -11,22 +11,21 @@
 #include "battle/BattleState.hpp"
 #include "battle/collision/OutcomeRandom.hpp"
 #include "engine/Mt19937.hpp"
+#include <windows.h>
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(
-    char *buffer, const char *format, ...);
 
 void CBattleManager::prepare_battle_setup(MatchSetup *setup)
 {
     char path[260];
 
     if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
-        get_player2_input()->load_setup_slot(0, setup);
+        get_replay_storage()->load_setup_slot(0, setup);
     } else if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
-        get_player2_input()->reset_slots(
+        get_replay_storage()->reset_slots(
             1, get_game_mode());
-        get_player2_input()->save_setup_slot(0, setup);
+        get_replay_storage()->save_setup_slot(0, setup);
     }
 
     g_battle_difficulty = setup->difficulty;

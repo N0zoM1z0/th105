@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ui/design/CNumberRuntime.hpp"
+#include "ui/design/CNumber.hpp"
 #include "ui/design/GuideOverlay.hpp"
 #include "ui/menu/Menu.hpp"
 #include "ui/menu/MenuCursor.hpp"

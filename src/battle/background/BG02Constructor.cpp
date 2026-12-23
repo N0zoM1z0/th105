@@ -1,14 +1,17 @@
 #include "battle/background/BackgroundDerived.hpp"
-#include "battle/animation/SpriteTextureSetup.hpp"
+#include "battle/animation/EffectSprite.hpp"
 #include "ui/design/DesignBaseLifetime.hpp"
 #include "ui/scene/Title.hpp"
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
+#include <windows.h>
 namespace th105 {
 BG02::BG02() : BackgroundBase()
 {
     initialize_common(2,0);
     detail_texture_handles.assign(48,0);
-    { CEffectSprite fill; detail_sprites.assign(48,fill); }
+    {
+        CEffectSprite fill;
+        detail_sprites.assign(48, fill);
+    }
     unsigned width,height;
     for(int i=0;i<16;++i) {
         char path[260];

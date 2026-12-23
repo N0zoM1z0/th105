@@ -10,11 +10,9 @@ class SystemEffectObject;
 
 namespace th105 {
 
-// Current ScenarioData and manager callers prove the SystemEffect manager is a
-// bare TObjectManagerBase specialization: its tracked-object list remains at
-// +0x54 and the complete object is exactly 0x60 bytes.  The render-each member
-// takes MSVC's multiple-inheritance pointer-to-member representation; current
-// callers materialize the virtual thunk plus a zero this-adjustor naturally.
+// The SystemEffect manager is a TObjectManagerBase specialization of 0x60
+// bytes, with its tracked objects at +0x54. Its render-each member is a
+// multiple-inheritance pointer to member.
 template <typename ObjectType>
 class SystemEffectManager
     : public TObjectManagerBase<ObjectType, ::SystemEffectObjectBase> {

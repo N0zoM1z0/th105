@@ -1,5 +1,5 @@
-// JP1.06a 0x004540F0. Complete timeline command loader; full code and switch payload replay.
-#include "ui/scene/SceneRenderClusterRuntime.hpp"
+// 0x004540F0: loads the timeline commands.
+#include "ui/scene/SceneRenderCluster.hpp"
 #include "ui/scene/SceneTimelineCommands.hpp"
 #include "engine/D3DRenderStates.hpp"
 #include "ui/scene/Title.hpp"
@@ -12,8 +12,7 @@ bool SceneRenderCluster::load_script(const char *path)
     bpm=120;
     tempo_anchor_beat=0;
     tempo_anchor_ms=0;
-    // A notify event initializes only time/type. Native ignores its other
-    // fields, so do not invent zero initialization for the reusable record.
+    // A notify event sets only its time and type.
     SceneInterpolationEntry event;
     CCommandBase *command=script->next_command();
     while(command!=0) {

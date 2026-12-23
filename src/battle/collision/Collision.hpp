@@ -8,7 +8,7 @@
 #include "battle/animation/PatResourceContracts.hpp"
 #include "battle/fighter/FighterInputSnapshot.hpp"
 #include "battle/spell/SpellData.hpp"
-#include "battle/spell/SpellRuntime.hpp"
+#include "battle/spell/Spell.hpp"
 #include "battle/animation/AttackObject.hpp"
 #include "characters/Character.hpp"
 #include "battle/BattleState.hpp"

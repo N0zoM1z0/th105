@@ -3,7 +3,7 @@
 #include "ui/scene/LoadingWatch.hpp"
 #include "network/NetworkOwners.hpp"
 #include "input/ReplayStorage.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 
 #include "GameMode.hpp"
 #include "input/Input.hpp"
@@ -28,9 +28,9 @@ int CLoadingWatch::update()
             return SceneTitle;
 
         if (session->export_setup(get_match_setup())) {
-            get_player2_input()->reset_slots(
+            get_replay_storage()->reset_slots(
                 1, get_game_mode());
-            get_player2_input()->configure_watch_player(0, get_match_setup());
+            get_replay_storage()->configure_watch_player(0, get_match_setup());
             start_async_engine_scene_load(SceneLoadMatch);
             load_started = 1;
         }

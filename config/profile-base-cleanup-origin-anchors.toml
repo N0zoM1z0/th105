@@ -15,10 +15,6 @@ path = "src/ui/profile/PlayerSlotRecord.hpp"
 sha256 = "3b15f1054f1e42744d4ee85635a8e6969cc9570b1aa043fcb197f7abd7543277"
 
 [[sources]]
-path = "src/ui/profile/ProfileDeckResourceLifetime.hpp"
-sha256 = "219a01f5035ba61eb0ed675ac468bebf86bb5561239304299a0ed3d03de8e5a8"
-
-[[sources]]
 path = "src/battle/spell/SpellData.hpp"
 sha256 = "cd761d66c34cdad74151bd458688cb46251139c8add6fb9a725f3b1e1aa8ba52"
 

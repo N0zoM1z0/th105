@@ -53,13 +53,13 @@ void CTitle::on_scene_enter(int previous_scene)
         play_bgm(title_bgm_path);
 
     clear_network_session();
-    set_menu_stack_suspended_facade(0);
+    set_scene_menus_suspended(0);
 }
 
 void CTitle::on_scene_exit(int)
 {
     if (has_menu_above_suspended())
-        set_menu_stack_suspended_facade(1);
+        set_scene_menus_suspended(1);
 }
 
 void CLoadingWatch::on_scene_enter(int previous_scene)

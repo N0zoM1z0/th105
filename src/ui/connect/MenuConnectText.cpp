@@ -1,4 +1,4 @@
-#include "MenuConnectStateRuntime.hpp"
+#include "MenuConnectState.hpp"
 #include "ui/connect/MenuConnectText.hpp"
 
 namespace th105 {
@@ -8,7 +8,7 @@ extern const NetworkProtocolKey g_connect_key = {{
 }};
 }
 
-// Japanese 1.06a Connect menu literals; messages use the original Shift-JIS bytes.
+// Connect menu strings, in the original Shift-JIS bytes.
 extern "C" const char connect_address_list_path[] =
     "address.txt";
 extern "C" const char connect_endpoint_edit_prompt[] =

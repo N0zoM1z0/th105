@@ -1,4 +1,3 @@
-// Genuine effect/listener/lock context; the private receiver ABI is selected by LTCG.
 #include "CBaseEffectInitialize.cpp"
-#include "engine/D3DBackendListenerRuntime.cpp"
+#include "engine/D3DBackendListener.cpp"
 #include "engine/CCriticalSection.cpp"

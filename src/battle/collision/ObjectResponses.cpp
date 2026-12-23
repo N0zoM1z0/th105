@@ -81,7 +81,7 @@ void CBattleManagerBase::resolve_object_clash(
             right->attack_state.collision_result = CollisionClashInterrupted;
             right->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
         } else if (left_clash_rank < right->attack_state.prepared_sequence->command_gate_or_clash_value) {
-            // Observed 1.06a cross-source slot; this branch is asymmetric.
+            // The cross-source slot makes this branch asymmetric.
             left->attack_state.collision_result = CollisionClashInterrupted;
             left->attack_state.remaining_hits = right->attack_state.prepared_remaining_hits - 1;
         } else {

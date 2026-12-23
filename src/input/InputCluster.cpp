@@ -2,7 +2,7 @@
 #include "InputCluster.hpp"
 
 #include <cstring>
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 
 signed char CInputManagerCluster::get_active_source() const
 {

@@ -1,7 +1,7 @@
 #include "battle/collision/Collision.hpp"
-#include "battle/SharedBattleRuntime.hpp"
+#include "battle/SharedBattle.hpp"
 #include "battle/BattleManagerBase.hpp"
-#include "battle/BattleObjectManagerRuntime.hpp"
+#include "battle/BattleObjectManager.hpp"
 #include "battle/GameMode.hpp"
 #include <stddef.h>
 #include "battle/BattleState.hpp"

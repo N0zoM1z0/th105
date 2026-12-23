@@ -54,10 +54,6 @@ unsigned char KomachiObject::spawn_burst_if_ordered()
     return 0;
 }
 
-namespace th105 {
-
-} // namespace th105
-
 using namespace th105;
 
 void CharacterObject::turn_heading_toward_related(

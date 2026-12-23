@@ -15,5 +15,5 @@ int AttackObject::calculate_scaled_chip_damage()
 }
 
 
-// Native 0x45C090 is the PAT record vector provider, not a game method.
+// 0x0045C090 is the vector of PAT records.
 template std::vector<th105::CharacterFrameData>::size_type std::vector<th105::CharacterFrameData>::size() const;

@@ -1,5 +1,5 @@
 #include "battle/background/BackgroundDerived.hpp"
-#include "battle/animation/SpriteTextureSetup.hpp"
+#include "battle/animation/EffectSprite.hpp"
 #include "ui/design/DesignBaseLifetime.hpp"
 #include "ui/scene/Title.hpp"
 

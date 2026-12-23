@@ -8,7 +8,7 @@
 
 #include <cstring>
 #include <vector>
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 
 template __declspec(noinline) void std::vector<long>::push_back(const long &);
 

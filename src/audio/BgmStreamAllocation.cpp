@@ -1,24 +1,13 @@
 #include "audio/BgmService.hpp"
 #include "assets/ResourceHandleManager.hpp"
 #include <new>
+#include "engine/ScopedCriticalSection.hpp"
 
 namespace th105 {
 
-struct BgmAllocationLock {
-    explicit BgmAllocationLock(CCriticalSection *section) : lock(section)
-    {
-        EnterCriticalSection(&lock->native);
-    }
-    ~BgmAllocationLock()
-    {
-        LeaveCriticalSection(&lock->native);
-    }
-    CCriticalSection *lock;
-};
-
-BgmStreamRuntime *BgmStreamManager::acquire(BgmHandleResult &result)
+BgmStream *BgmStreamManager::acquire(BgmHandleResult &result)
 {
-    BgmAllocationLock lock(&lock);
+    ScopedCriticalSection guard(&lock);
     ResourceHandleToken &token = *reinterpret_cast<ResourceHandleToken *>(&result.value);
     unsigned slot;
     if (free.empty()) {
@@ -27,7 +16,7 @@ BgmStreamRuntime *BgmStreamManager::acquire(BgmHandleResult &result)
             last_generation = 1;
         token.slot = slot;
         token.generation = last_generation;
-        streams.push_back(new BgmStreamRuntime);
+        streams.push_back(new BgmStream);
         generations.push_back(token.generation);
     } else {
         slot = free.back();
@@ -38,9 +27,9 @@ BgmStreamRuntime *BgmStreamManager::acquire(BgmHandleResult &result)
         free.pop_back();
         const unsigned generation = token.generation;
         generations[slot] = generation;
-        BgmStreamRuntime *stream = streams.at(slot);
+        BgmStream *stream = streams.at(slot);
         if (stream)
-            new (stream) BgmStreamRuntime;
+            new (stream) BgmStream;
     }
     return streams.at(slot);
 }

@@ -6,7 +6,7 @@
 #include "audio/IndexedSoundEvents.hpp"
 #include "config/GameConfig.hpp"
 #include "engine/D3DBackend.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 
 #include <windows.h>
 #include "input/DirectInputScanCodes.hpp"

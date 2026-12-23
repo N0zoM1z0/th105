@@ -7,7 +7,7 @@ path = "src/battle/animation/EffectSprite.hpp"
 sha256 = "d5ae37906f406ecd3960aeb870715e78ba900449b84b778fb107b1436099775d"
 
 [[sources]]
-path = "src/network/NetworkBaseConstructorRuntime.cpp"
+path = "src/network/NetworkBaseConstructor.cpp"
 sha256 = "ac5d3ea4c7c09b6c42c446f83120a8da7ca23d6047901ead074febd861bde29e"
 
 [[sources]]

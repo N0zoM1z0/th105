@@ -1,7 +1,9 @@
-// Keep the renderer and parser together so VC8 can inherit stack alignment.
 #include <stddef.h>
 #define __PLACEMENT_NEW_INLINE
-inline void *__cdecl operator new(size_t, void *where) throw() { return where; }
+inline void *__cdecl operator new(size_t, void *where) throw()
+{
+    return where;
+}
 void __cdecl operator delete(void *, void *) throw();
 
 #include <string>

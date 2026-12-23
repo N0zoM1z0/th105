@@ -12,8 +12,8 @@ using th105::g_renderer;
 using th105::lookup_orientation_cosine_quantized_abs;
 using th105::lookup_orientation_sine_quantized_abs;
 
-// The two target vslots differ only in the submitted FVF. Their geometry
-// shares rounded float edges; preserve the observed sum association.
+// The two virtual slots differ only in the vertex format. Their edges share
+// rounded floats, so the order of the sums matters.
 #pragma float_control(except, off, push)
 static __forceinline void submit_sprite(CSprite &sprite, float x, float y, unsigned fvf)
 {

@@ -3,8 +3,7 @@
 #ifndef TH105_USE_SOURCE_PNG_LIBRARIES
 #include "library/ZlibCrcTable.cpp"
 #endif
-// Real file-buffer/reader/package/CRC source context. Original TU unknown;
-// no code stubs or source-level private register declarations.
+// CSV loading is compiled with the reader, package and CRC code it inlines.
 #include "assets/PackageFileIndexNode.cpp"
 #include "assets/PackageFileEntry.cpp"
 #include "assets/FileReader.cpp"
@@ -18,7 +17,11 @@ public:
  unsigned char *data;
  unsigned size;
  FileBufferContext():data(0),size(0){}
- ~FileBufferContext(){if(data)delete[] data;}
+ ~FileBufferContext()
+ {
+     if (data)
+         delete[] data;
+ }
  bool load_plain(const char *);
  bool load_encoded(const char *);
  bool load_text(const char *);
@@ -52,7 +55,9 @@ bool FileBufferContext::load_encoded(const char *path)
   unsigned char key=0x8b,delta=0x71;
   unsigned char *cursor=data;
   for(unsigned i=0;i<size;++i,++cursor){
-   *cursor^=key;key=key+delta;delta=delta-107;
+      *cursor ^= key;
+      key = key + delta;
+      delta = delta - 107;
   }
  }
  return true;
@@ -60,18 +65,22 @@ bool FileBufferContext::load_encoded(const char *path)
 bool FileBufferContext::load_text(const char *path)
 {
  if(g_bootstrap_mode.encoded){
-  char encoded[260];unsigned length=std::strlen(path);
-  strcpy_s(encoded,260,path);std::memcpy(encoded+length-4,".cv0",4);
-  return load_encoded(encoded);
+     char encoded[260];
+     unsigned length = std::strlen(path);
+     strcpy_s(encoded, 260, path);
+     std::memcpy(encoded + length - 4, ".cv0", 4);
+     return load_encoded(encoded);
  }
  return load_plain(path);
 }
 bool FileBufferContext::load_csv(const char *path)
 {
  if(g_bootstrap_mode.encoded){
-  char encoded[260];unsigned length=std::strlen(path);
-  strcpy_s(encoded,260,path);std::memcpy(encoded+length-4,".cv1",4);
-  return load_encoded(encoded);
+     char encoded[260];
+     unsigned length = std::strlen(path);
+     strcpy_s(encoded, 260, path);
+     std::memcpy(encoded + length - 4, ".cv1", 4);
+     return load_encoded(encoded);
  }
  return load_plain(path);
 }
@@ -80,7 +89,10 @@ bool FileBufferContext::load_csv(const char *path)
 #include "assets/CsvContext.hpp"
 
 namespace th105 {
-void CsvContext::clear_rows() throw(){ rows.clear(); }
+void CsvContext::clear_rows() throw()
+{
+    rows.clear();
+}
 bool CsvContext::load(const char *path)
 {
  FileBufferContext file;

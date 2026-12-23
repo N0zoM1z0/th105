@@ -1,7 +1,7 @@
 #pragma once
 #include "engine/Sprite.hpp"
 #include "Gage.hpp"
-#include "CNumberRuntime.hpp"
+#include "CNumber.hpp"
 #include <stddef.h>
 
 class CDesignObjectBase : public IColor {

@@ -1,4 +1,4 @@
-#include "battle/BattleObjectManagerRuntime.hpp"
+#include "battle/BattleObjectManager.hpp"
 #include "engine/CRenderer.hpp"
 #include "ui/scene/Title.hpp"
 #include "battle/animation/D3DXEffectInterface.hpp"

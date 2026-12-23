@@ -1,6 +1,6 @@
 #pragma once
 
-#include "audio/BgmBufferRuntime.hpp"
+#include "audio/BgmBuffer.hpp"
 #include "assets/ResourceHandleManagerLifetime.hpp"
 #include "assets/ResourceHandleManager.hpp"
 #include <stddef.h>

@@ -6,14 +6,13 @@
 
 #include <stddef.h>
 
-namespace th105 { class Character; }
+namespace th105 {
+class Character;
+}
 
-// Current 1.06a RTTI for CSelectObject and InfoEffectObject proves a shared
-// completed-object hierarchy: polymorphic AnimationObject is the primary base
-// at +0, while the non-polymorphic CObjectBase handle state is laid out at
-// +0x158.  Keeping the source declaration order CObjectBase, AnimationObject
-// preserves the observed base-construction order while VC8 still makes the
-// polymorphic base primary in the physical object.
+// CSelectObject and InfoEffectObject: AnimationObject is the primary base at
+// +0 and CObjectBase's handle state is at +0x158. CObjectBase is declared
+// first, which gives the construction order.
 class EffectObjectBase : public CObjectBase, public AnimationObject {
 public:
     EffectObjectBase() {}
@@ -117,8 +116,17 @@ public:
     virtual void update_action();
     virtual void initialize_effect_action();
     // Per-action scratch: a growth rate, a fade phase, an alpha decay or a spin.
-    union { float work_float_0; float fade_0; float growth_0; float phase_0; float unread_float_0; };
-    union { float work_float_1; float spin_1; };
+    union {
+        float work_float_0;
+        float fade_0;
+        float growth_0;
+        float phase_0;
+        float unread_float_0;
+    };
+    union {
+        float work_float_1;
+        float spin_1;
+    };
 };
 
 typedef char EffectObjectBase_size_must_be_0x170[

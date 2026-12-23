@@ -1,8 +1,8 @@
 #include "audio/WaveService.hpp"
-#include "audio/BgmRuntimeData.hpp"
+#include "audio/BgmData.hpp"
 
 #ifndef TH105_BGM_RUNTIME_ELSEWHERE
-#include "audio/BgmStreamRuntime.cpp"
+#include "audio/BgmStream.cpp"
 #endif
 #ifndef TH105_RESOURCE_TOKEN_MANAGER_EXTERNAL
 #include "audio/WaveHandlePool.cpp"

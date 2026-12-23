@@ -1,4 +1,4 @@
-// JP1.06a617000: complete action initializer, independently reviewed.
+// 0x00617000: starting state of each action (velocity, hit state, timers).
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"

@@ -2,8 +2,10 @@
 #include "engine/Sprite.hpp"
 #include <new>
 // The source returns an unclipped fraction. CGage handles the draw bounds.
-struct IGageValue { virtual float value() = 0; };
-// Native RTTI: CGage -> CSprite -> CSpriteBase -> IColor.
+struct IGageValue {
+    virtual float value() = 0;
+};
+// RTTI: CGage -> CSprite -> CSpriteBase -> IColor.
 class CGage : public CSprite {
 public:
     enum FillMode {
@@ -13,7 +15,11 @@ public:
     };
 
     CGage();
-    virtual ~CGage() { if (value_source != 0) ::operator delete(value_source); }
+    virtual ~CGage()
+    {
+        if (value_source != 0)
+            ::operator delete(value_source);
+    }
     virtual void render(float x, float y);
     virtual void render_fvf4142(float x, float y);
     float u_span, v_span;

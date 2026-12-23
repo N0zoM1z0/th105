@@ -3,7 +3,7 @@
 #include "ui/replay/FileList.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
-#include "ProfileMenuControllerRuntime.hpp"
+#include "ProfileMenuController.hpp"
 
 #include <string.h>
 #include "ui/profile/PlayerSlotStorage.hpp"

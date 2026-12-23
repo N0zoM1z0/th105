@@ -343,7 +343,7 @@ dir32_targets = [
 
 [units.cross-v106a-character-object-runtime]
 kind = "probe"
-source = "src/characters/CharacterObjectRuntime.cpp"
+source = "src/characters/AnimationObjectMotion.cpp"
 object = "build/match-units/CrossV106a_CharacterObjectRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -582,7 +582,7 @@ rel32_targets = [
 
 [units.cross-v106a-spell-data-runtime]
 kind = "probe"
-source = "src/battle/spell/SpellDataRuntime.cpp"
+source = "src/battle/spell/SpellData.cpp"
 object = "build/match-units/CrossV106a_SpellDataRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -831,13 +831,13 @@ rel32_targets = [
   "operator_new=0x00689DCB",
   "??0CMenuBattle@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00440B50",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
-  "?get_player2_input@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
+  "?get_replay_storage@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
   "?playback_finished@ReplayStorage@th105@@QAEEXZ=0x004712B0",
 ]
 
 [units.cross-v106a-battle-active-simulation]
 kind = "probe"
-source = "src/battle/BattleControllerRuntime.cpp"
+source = "src/battle/BattleController.cpp"
 object = "build/match-units/CrossV106a_BattleControllerRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -885,7 +885,7 @@ address = "0x00470BC0"
 symbol_base = "?update_battle_input@CBattleManagerStory@th105@@UAEXXZ"
 rel32_targets = [
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
-  "?get_player2_input@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
+  "?get_replay_storage@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
   "?publish_control_words@ReplayStorage@th105@@QAEXXZ=0x004289A0",
   "?update_scripted_input_state@Character@th105@@QAEXXZ=0x00463E40",
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
@@ -1110,7 +1110,7 @@ rel32_targets = [
   "get_game_mode=0x0043AC40",
   "get_session_setup_option=0x0043B070",
   "set_session_setup_option=0x0043B080",
-  "get_player2_input=0x0043B060",
+  "get_replay_storage=0x0043B060",
   "ReplayStorage_load_setup_slot=0x0042BAF0",
   "get_selected_input=0x0043B010",
   "BattlePhaseBlock_initialize_story=0x0045A4E0",
@@ -1147,7 +1147,7 @@ symbol_base = "?prepare_match_roster@CBattleManagerStory@th105@@QAEXXZ"
 rel32_targets = [
   "get_session_setup_option=0x0043B070",
   "get_match_setup=0x0043AC50",
-  "get_player2_input=0x0043B060",
+  "get_replay_storage=0x0043B060",
   "ReplayStorage_load_setup_slot=0x0042BAF0",
   "ReplayStorage_save_setup_slot=0x0042B9B0",
   "?retire_slot@FighterPhaseContext@th105@@QAEXI@Z=0x004650B0",
@@ -2152,7 +2152,7 @@ rel32_targets = [
 
 [units.cross-v106a-front-sequence-ready]
 kind = "probe"
-source = "src/battle/spell/SpellRuntime.cpp"
+source = "src/battle/spell/Spell.cpp"
 object = "build/match-units/CrossV106a_FrontSequenceReady.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2189,7 +2189,7 @@ dir32_targets = [
 
 [units.cross-v106a-character-runtime-oriented]
 kind = "probe"
-source = "src/characters/CharacterObjectRuntime.cpp"
+source = "src/characters/AnimationObjectMotion.cpp"
 object = "build/match-units/CrossV106a_CharacterObjectRuntimeOriented.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2328,8 +2328,8 @@ symbol_base = "CProfileMenu_update_rename"
 switch_payload = { size = 716, sha256 = "63f8e99924756cf45349dfd3eaf4a3a3cdd7c9888ce7444857464819db05460e", alignment_hex = "", table_offset = 696, table_entries = 5, jump_offset = 56 }
 rel32_targets = [
   "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
-  "?set_editing@ProfileMenuControllerRuntime@th105@@QAEXE@Z=0x0040E7F0",
-  "?set_edit_text@ProfileMenuControllerRuntime@th105@@QAEXPBD@Z=0x0040EB90",
+  "?set_editing@ProfileMenuController@th105@@QAEXE@Z=0x0040E7F0",
+  "?set_edit_text@ProfileMenuController@th105@@QAEXPBD@Z=0x0040EB90",
   "?update_selection@ProfileEditor@th105@@QAECXZ=0x00427C60",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "?read_profile_name@ProfileEditor@th105@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0044C0E0",
@@ -2741,7 +2741,7 @@ address = "0x00425720"
 symbol_base = "?on_scene_exit@CTitle@th105@@UAEXH@Z"
 rel32_targets = [
   "_has_menu_above_suspended=0x0043B6E0",
-  "?set_menu_stack_suspended_facade@th105@@YAXD@Z=0x0043B110",
+  "?set_scene_menus_suspended@th105@@YAXD@Z=0x0043B110",
 ]
 
 [units.cross-v106a-select-scenario-scene-exit]
@@ -2950,7 +2950,7 @@ symbol_base = "CTitle_on_scene_enter"
 rel32_targets = [
   "_play_bgm=0x0043CF80",
   "_clear_network_session=0x0043B0A0",
-  "?set_menu_stack_suspended_facade@th105@@YAXD@Z=0x0043B110",
+  "?set_scene_menus_suspended@th105@@YAXD@Z=0x0043B110",
 ]
 dir32_targets = ["_title_bgm_path=_title_bgm_path"]
 
@@ -3086,7 +3086,7 @@ dir32_targets = ["?g_combined_menu_input@th105@@3VCInputManagerCluster@@A=?g_com
 
 [[units.cross-v106a-input-direct-accessors.functions]]
 address = "0x0043B060"
-symbol_base = "get_player2_input"
+symbol_base = "get_replay_storage"
 dir32_targets = ["?g_replay_storage@th105@@3UReplayStorage@1@A=?g_replay_storage@th105@@3UReplayStorage@1@A"]
 
 [units.cross-v106a-battle-post-update-wrapper]
@@ -4494,7 +4494,7 @@ dir32_targets = [
 
 [units.cross-v106a-alice-event-bridge]
 kind = "probe"
-source = "src/characters/alice/AliceEventBridge.cpp"
+source = "src/characters/alice/AliceStoryCommands.cpp"
 object = "build/match-units/CrossV106a_AliceEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4675,7 +4675,7 @@ dir32_targets = [
 
 [units.cross-v106a-sakuya-event-bridge]
 kind = "probe"
-source = "src/characters/sakuya/SakuyaEventBridge.cpp"
+source = "src/characters/sakuya/SakuyaStoryCommands.cpp"
 object = "build/match-units/CrossV106a_SakuyaEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4699,7 +4699,7 @@ dir32_targets = [
 
 [units.cross-v106a-reimu-event-bridge]
 kind = "probe"
-source = "src/characters/reimu/ReimuEventBridge.cpp"
+source = "src/characters/reimu/ReimuStoryCommands.cpp"
 object = "build/match-units/CrossV106a_ReimuEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4724,7 +4724,7 @@ dir32_targets = [
 
 [units.cross-v106a-marisa-event-bridge]
 kind = "probe"
-source = "src/characters/marisa/MarisaEventBridge.cpp"
+source = "src/characters/marisa/MarisaStoryCommands.cpp"
 object = "build/match-units/CrossV106a_MarisaEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4748,7 +4748,7 @@ dir32_targets = [
 
 [units.cross-v106a-patchouli-event-bridge]
 kind = "probe"
-source = "src/characters/patchouli/PatchouliEventBridge.cpp"
+source = "src/characters/patchouli/PatchouliStoryCommands.cpp"
 object = "build/match-units/CrossV106a_PatchouliEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4772,7 +4772,7 @@ dir32_targets = [
 
 [units.cross-v106a-yuyuko-event-bridge]
 kind = "probe"
-source = "src/characters/yuyuko/YuyukoEventBridge.cpp"
+source = "src/characters/yuyuko/YuyukoStoryCommands.cpp"
 object = "build/match-units/CrossV106a_YuyukoEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4796,7 +4796,7 @@ dir32_targets = [
 
 [units.cross-v106a-komachi-event-bridge]
 kind = "probe"
-source = "src/characters/komachi/KomachiEventBridge.cpp"
+source = "src/characters/komachi/KomachiStoryCommands.cpp"
 object = "build/match-units/CrossV106a_KomachiEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4821,7 +4821,7 @@ dir32_targets = [
 
 [units.cross-v106a-remilia-event-bridge]
 kind = "probe"
-source = "src/characters/remilia/RemiliaEventBridge.cpp"
+source = "src/characters/remilia/RemiliaStoryCommands.cpp"
 object = "build/match-units/CrossV106a_RemiliaEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4846,7 +4846,7 @@ dir32_targets = [
 
 [units.cross-v106a-youmu-event-bridge]
 kind = "probe"
-source = "src/characters/youmu/YoumuEventBridge.cpp"
+source = "src/characters/youmu/YoumuStoryCommands.cpp"
 object = "build/match-units/CrossV106a_YoumuEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4870,7 +4870,7 @@ dir32_targets = [
 
 [units.cross-v106a-udonge-event-bridge]
 kind = "probe"
-source = "src/characters/udonge/UdongeEventBridge.cpp"
+source = "src/characters/udonge/UdongeStoryCommands.cpp"
 object = "build/match-units/CrossV106a_UdongeEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4894,7 +4894,7 @@ dir32_targets = [
 
 [units.cross-v106a-suika-event-bridge]
 kind = "probe"
-source = "src/characters/suika/SuikaEventBridge.cpp"
+source = "src/characters/suika/SuikaStoryCommands.cpp"
 object = "build/match-units/CrossV106a_SuikaEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4919,7 +4919,7 @@ dir32_targets = [
 
 [units.cross-v106a-aya-event-bridge]
 kind = "probe"
-source = "src/characters/aya/AyaEventBridge.cpp"
+source = "src/characters/aya/AyaStoryCommands.cpp"
 object = "build/match-units/CrossV106a_AyaEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4944,7 +4944,7 @@ dir32_targets = [
 
 [units.cross-v106a-tenshi-event-bridge]
 kind = "probe"
-source = "src/characters/tenshi/TenshiEventBridge.cpp"
+source = "src/characters/tenshi/TenshiStoryCommands.cpp"
 object = "build/match-units/CrossV106a_TenshiEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -4971,7 +4971,7 @@ dir32_targets = [
 
 [units.cross-v106a-iku-event-bridge]
 kind = "probe"
-source = "src/characters/iku/IkuEventBridge.cpp"
+source = "src/characters/iku/IkuStoryCommands.cpp"
 object = "build/match-units/CrossV106a_IkuEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -5026,7 +5026,7 @@ dir32_targets = [
 
 [units.cross-v106a-shared-event-forwarder]
 kind = "probe"
-source = "src/battle/BattleCameraForwarders.cpp"
+source = "src/battle/BattleCameraCharacterControl.cpp"
 object = "build/match-units/CrossV106a_SharedEventStateForwarder.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -5111,7 +5111,7 @@ dir32_targets = [
 
 [units.cross-v106a-global-input-state-facade]
 kind = "probe"
-source = "src/input/GlobalInputStateFacade.cpp"
+source = "src/input/MenuKeyState.cpp"
 object = "build/match-units/CrossV106a_GlobalInputStateFacade.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -7201,7 +7201,7 @@ address = "0x00426770"
 symbol_base = "?on_scene_enter@CBattleWatch@th105@@UAEXH@Z"
 rel32_targets = [
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
-  "?get_player2_input@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
+  "?get_replay_storage@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
   "?enter@CCriticalSection@th105@@QAEXXZ=0x0040AC30",
   "?leave@CCriticalSection@th105@@QAEXXZ=0x0040AC40",
   "?pump_replay_request@CNetworkClient@th105@@QAEXXZ=0x0044D880",
@@ -7243,7 +7243,7 @@ rel32_targets = [
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
   "?get_combined_menu_hold_counters@th105@@YAPAUHoldCounters@1@XZ=0x0043B030",
   "?get_match_setup@th105@@YAPAUMatchSetup@1@XZ=0x0043AC50",
-  "?get_player2_input@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
+  "?get_replay_storage@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
   "?reset_slots@ReplayStorage@th105@@QAEXCC@Z=0x0042C4D0",
   "?configure_watch_player@ReplayStorage@th105@@QAEXCPAUMatchSetup@2@@Z=0x0042BC40",
@@ -7823,8 +7823,8 @@ symbol_base = "CProfileDeckEdit_dtor"
 rel32_targets = [
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
   "?clear_spell_entries@SpellCardResources@th105@@QAEXXZ=0x00433A80",
-  "?clear_common_resources@ProfileDeckRefreshFacade@th105@@QAEXXZ=0x00433990",
-  "?reload_common_resources@ProfileDeckRefreshFacade@th105@@QAEEEEE@Z=0x00434AC0",
+  "?clear_common_resources@CommonSpellResources@th105@@QAEXXZ=0x00433990",
+  "?reload_common_resources@CommonSpellResources@th105@@QAEEEEE@Z=0x00434AC0",
   "eh_vector_destructor_iterator=0x0068A2A9",
   "??1SpellCardResources@th105@@QAE@XZ=0x0042E900",
   "??1CDesignBase@@UAE@XZ=0x00421890",
@@ -8319,7 +8319,7 @@ rel32_targets = [
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
   "??A?$deque@EV?$allocator@E@std@@@std@@QAEAAEI@Z=0x00428F20",
   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x00408A50",
-  "?get_player2_input@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
+  "?get_replay_storage@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
   "?read_header_code@ReplayStorage@th105@@QAEHPBD@Z=0x00429A30",
   "?get_current_replay_header_code@th105@@YAHXZ=0x0043AA40",
   "?trim_item_text@CFileList@th105@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00439910",
@@ -8857,7 +8857,7 @@ address = "0x00472110"
 symbol_base = "?prepare_battle_setup@CBattleManager@th105@@UAEXPAUMatchSetup@2@@Z"
 rel32_targets = [
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
-  "?get_player2_input@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
+  "?get_replay_storage@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
   "?load_setup_slot@ReplayStorage@th105@@QAEXCPAUMatchSetup@2@@Z=0x0042BAF0",
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
   "?reset_slots@ReplayStorage@th105@@QAEXCC@Z=0x0042C4D0",
@@ -8977,7 +8977,7 @@ rel32_targets = [
   "??0CMenuPractice@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00446170",
   "??0CMenuBattle@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00440B50",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
-  "?get_player2_input@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
+  "?get_replay_storage@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
   "?playback_finished@ReplayStorage@th105@@QAEEXZ=0x004712B0",
 ]
 dir32_targets = [
@@ -9736,7 +9736,7 @@ rel32_targets = [
 
 [units.cross-v106a-info-manager-runtime-core]
 kind = "probe"
-source = "src/battle/info/InfoManagerRuntime.cpp"
+source = "src/battle/info/InfoManager.cpp"
 object = "build/match-units/CrossV106a_InfoManagerRuntimeCore.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -10608,7 +10608,7 @@ rel32_targets = [
 
 [units.cross-v106a-scenario-runtime]
 kind = "probe"
-source = "src/battle/scenario/ScenarioRuntime.cpp"
+source = "src/battle/scenario/Scenario.cpp"
 object = "build/match-units/CrossV106a_ScenarioRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -10647,7 +10647,7 @@ rel32_targets = ["?configure@TextFontOwner@th105@@QAEXPBUTextFontConfig@2@@Z=0x0
 
 [units.cross-v106a-scenario-result-runtime]
 kind = "probe"
-source = "src/battle/scenario/ScenarioResultRuntime.cpp"
+source = "src/battle/scenario/ScenarioResult.cpp"
 object = "build/match-units/CrossV106a_ScenarioResultRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -10761,7 +10761,7 @@ rel32_targets = [
 
 [units.cross-v106a-script-command-runtime]
 kind = "probe"
-source = "src/battle/scenario/ScriptCommandRuntime.cpp"
+source = "src/battle/scenario/ScriptCommand.cpp"
 object = "build/match-units/CrossV106a_ScriptCommandRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11272,7 +11272,7 @@ notes = "Current ProfileDeck common-spell resource facade. Exact destructor call
 
 [[units.cross-v106a-profile-deck-common-spell-resources.functions]]
 address = "0x00433990"
-symbol_base = "?clear_common_resources@ProfileDeckRefreshFacade@th105@@QAEXXZ"
+symbol_base = "?clear_common_resources@CommonSpellResources@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
@@ -11288,7 +11288,7 @@ dir32_targets = [
 
 [[units.cross-v106a-profile-deck-common-spell-resources.functions]]
 address = "0x00434AC0"
-symbol_base = "?reload_common_resources@ProfileDeckRefreshFacade@th105@@QAEEEEE@Z"
+symbol_base = "?reload_common_resources@CommonSpellResources@th105@@QAEEEEE@Z"
 rel32_targets = [
   "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
   "_strcpy_s=0x0068AD95",
@@ -11327,7 +11327,7 @@ rel32_targets = [
 
 [units.cross-v106a-story-load-runtime]
 kind = "probe"
-source = "src/battle/scenario/StoryLoadRuntime.cpp"
+source = "src/battle/scenario/StoryLoad.cpp"
 object = "build/match-units/CrossV106a_StoryLoadRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -11673,7 +11673,7 @@ rel32_targets = [
 
 [units.cross-v106a-info-combo-runtime]
 kind = "probe"
-source = "src/battle/info/InfoComboRuntime.cpp"
+source = "src/battle/info/InfoCombo.cpp"
 object = "build/match-units/CrossV106a_InfoComboRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11686,7 +11686,7 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.cross-v106a-info-short-record-runtime]
 kind = "probe"
-source = "src/battle/info/InfoShortRecordRuntime.cpp"
+source = "src/battle/info/InfoShortRecord.cpp"
 object = "build/match-units/CrossV106a_InfoShortRecordRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12147,7 +12147,7 @@ dir32_targets = [
 
 [units.cross-v106a-bgm-service-leaves]
 kind = "probe"
-source = "src/audio/BgmServiceLeaves.cpp"
+source = "src/audio/BgmHandleLinks.cpp"
 object = "build/match-units/CrossV106a_BgmServiceLeaves.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12157,8 +12157,8 @@ notes = "Current BGM service leaves. link_handles uses the target-backed +0x20 c
 address = "0x004039E0"
 symbol_base = "?link_handles@BgmService@th105@@QAEXII@Z"
 rel32_targets = [
-  "?lookup@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@I@Z=0x00404330",
-  "?handoff@BgmStreamRuntime@th105@@QAEXPAU12@@Z=0x00402FC0",
+  "?lookup@BgmStreamManager@th105@@QAEPAUBgmStream@2@I@Z=0x00404330",
+  "?handoff@BgmStream@th105@@QAEXPAU12@@Z=0x00402FC0",
 ]
 
 [[units.cross-v106a-bgm-service-leaves.functions]]
@@ -12219,7 +12219,7 @@ dir32_targets = ["?g_renderer@th105@@3UCRenderer@1@A=?g_renderer@th105@@3UCRende
 
 [units.cross-v106a-story-script-runtime]
 kind = "probe"
-source = "src/battle/scenario/StoryScriptRuntime.cpp"
+source = "src/battle/scenario/StoryScript.cpp"
 object = "build/match-units/CrossV106a_StoryScriptRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -12262,7 +12262,7 @@ dir32_targets = [
 
 [units.cross-v106a-fighter-phase-context-runtime]
 kind = "probe"
-source = "src/battle/fighter/FighterPhaseContextRuntime.cpp"
+source = "src/battle/fighter/FighterPhaseContext.cpp"
 object = "build/match-units/CrossV106a_FighterPhaseContextRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12434,7 +12434,7 @@ rel32_targets = [
 
 [units.cross-v106a-battle-object-manager-runtime]
 kind = "probe"
-source = "src/battle/BattleObjectManagerRuntime.cpp"
+source = "src/battle/BattleObjectManager.cpp"
 object = "build/match-units/CrossV106a_BattleObjectManagerRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -12604,7 +12604,7 @@ dir32_targets = [
 
 [units.cross-v106a-background-runtime]
 kind = "probe"
-source = "src/battle/background/BackgroundRuntime.cpp"
+source = "src/battle/background/Background.cpp"
 object = "build/match-units/CrossV106a_BackgroundRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12629,7 +12629,7 @@ dir32_targets = [
 
 [units.gpt-web-background-transition-step-runtime]
 kind = "probe"
-source = "src/battle/background/BackgroundTransitionRuntime.cpp"
+source = "src/battle/background/BackgroundTransition.cpp"
 object = "build/match-units/GptWeb_BackgroundTransitionRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12643,7 +12643,7 @@ dir32_targets = ["__real@406fe00000000000=__real@406fe00000000000"]
 
 [units.cross-v106a-background-derived-runtime]
 kind = "probe"
-source = "src/battle/background/BackgroundDerivedRuntime.cpp"
+source = "src/battle/background/BackgroundDerived.cpp"
 object = "build/match-units/CrossV106a_BackgroundDerivedRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -12980,7 +12980,7 @@ rel32_targets = [
 
 [units.gpt-web-menu-music-runtime]
 kind = "probe"
-source = "src/ui/menu/MenuMusicRuntime.cpp"
+source = "src/ui/menu/MenuMusic.cpp"
 object = "build/match-units/GptWeb_MenuMusicRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -13081,7 +13081,7 @@ rel32_targets = [
 
 [units.gpt-web-menu-continue-end-runtime]
 kind = "probe"
-source = "src/ui/menu/MenuContinueEndRuntime.cpp"
+source = "src/ui/menu/MenuContinueEnd.cpp"
 object = "build/match-units/GptWeb_MenuContinueEndRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -13199,7 +13199,7 @@ dir32_targets = [
 
 [units.gpt-web-menu-practice-runtime]
 kind = "probe"
-source = "src/ui/menu/MenuPracticeRuntime.cpp"
+source = "src/ui/menu/MenuPractice.cpp"
 object = "build/match-units/GptWeb_MenuPracticeRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -13251,7 +13251,7 @@ address = "0x00446770"
 symbol_base = "?refresh_file_list@CMenuReplay@th105@@AAEXXZ"
 rel32_targets = [
   "?item_count@CFileList@th105@@QBEHXZ=0x004395E0",
-  "?get_player2_input@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
+  "?get_replay_storage@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
   "?find_row@CFileList@th105@@QBEHPBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00439750",
 ]
 dir32_targets = ["_g_active_menu_input=_g_active_menu_input"]
@@ -13278,7 +13278,7 @@ rel32_targets = [
 
 [units.gpt-web-match-runtime-by-mode]
 kind = "probe"
-source = "src/ui/menu/MatchRuntimeByMode.cpp"
+source = "src/ui/menu/MatchPreparation.cpp"
 object = "build/match-units/GptWeb_MatchRuntimeByMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -13286,7 +13286,7 @@ notes = "Current 521-byte match-runtime mode dispatcher. The contiguous 0x006FCA
 
 [[units.gpt-web-match-runtime-by-mode.functions]]
 address = "0x0043AC60"
-symbol_base = "?prepare_match_runtime_by_mode@th105@@YAIH@Z"
+symbol_base = "?prepare_match_by_mode@th105@@YAIH@Z"
 rel32_targets = [
   "?saved_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z=0x00431E50",
   "?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z=0x00431E80",
@@ -13665,7 +13665,7 @@ dir32_targets = [
 
 [units.gpt-web-event-effect-state-runtime]
 kind = "probe"
-source = "src/battle/effects/EventEffectStateRuntime.cpp"
+source = "src/battle/effects/EventEffectStateReset.cpp"
 object = "build/match-units/GptWeb_EventEffectStateRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -13880,7 +13880,7 @@ dir32_targets = [
 
 [units.gpt-web-profile-editor-runtime]
 kind = "probe"
-source = "src/ui/profile/ProfileEditorRuntime.cpp"
+source = "src/ui/profile/ProfileEditor.cpp"
 object = "build/match-units/GptWeb_ProfileEditorRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -13895,7 +13895,7 @@ dir32_targets = [
 
 [units.gpt-web-profile-key-config-runtime]
 kind = "probe"
-source = "src/ui/profile/ProfileKeyConfigRuntime.cpp"
+source = "src/ui/profile/ProfileKeyConfig.cpp"
 object = "build/match-units/GptWeb_ProfileKeyConfigRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -13964,7 +13964,7 @@ dir32_targets = [
 
 [units.gpt-web-fighter-embedded-state-runtime]
 kind = "probe"
-source = "src/battle/fighter/FighterEmbeddedStateRuntime.cpp"
+source = "src/battle/fighter/FighterEmbeddedState.cpp"
 object = "build/match-units/GptWeb_FighterEmbeddedStateRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14006,7 +14006,7 @@ rel32_targets = [
 
 [units.gpt-web-profile-menu-controller-runtime]
 kind = "probe"
-source = "src/ui/profile/ProfileMenuControllerRuntime.cpp"
+source = "src/ui/profile/ProfileMenuController.cpp"
 object = "build/match-units/GptWeb_ProfileMenuControllerRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14014,13 +14014,13 @@ notes = "Current 0xA14 ProfileMenuController runtime owner. Exact ProfileMenu ca
 
 [[units.gpt-web-profile-menu-controller-runtime.functions]]
 address = "0x0040E720"
-symbol_base = "?initialize_profile_menu_controller@th105@@YAPAUProfileMenuControllerRuntime@1@XZ"
+symbol_base = "?initialize_profile_menu_controller@th105@@YAPAUProfileMenuController@1@XZ"
 rel32_targets = ["_memset=0x0068A440"]
 dir32_targets = ["_g_profile_menu_controller=_g_profile_menu_controller"]
 
 [[units.gpt-web-profile-menu-controller-runtime.functions]]
 address = "0x0040E7F0"
-symbol_base = "?set_editing@ProfileMenuControllerRuntime@th105@@QAEXE@Z"
+symbol_base = "?set_editing@ProfileMenuController@th105@@QAEXE@Z"
 rel32_targets = ["_memset=0x0068A440"]
 
 [[units.gpt-web-profile-menu-controller-runtime.functions]]
@@ -14047,15 +14047,15 @@ dir32_targets = [
 
 [[units.gpt-web-profile-menu-controller-runtime.functions]]
 address = "0x0040EB60"
-symbol_base = "?read_edit_text@ProfileMenuControllerRuntime@th105@@QAEPADXZ"
+symbol_base = "?read_edit_text@ProfileMenuController@th105@@QAEPADXZ"
 
 [[units.gpt-web-profile-menu-controller-runtime.functions]]
 address = "0x0040EB70"
-symbol_base = "?take_composition_update@ProfileMenuControllerRuntime@th105@@QAEPADXZ"
+symbol_base = "?take_composition_update@ProfileMenuController@th105@@QAEPADXZ"
 
 [[units.gpt-web-profile-menu-controller-runtime.functions]]
 address = "0x0040EB90"
-symbol_base = "?set_edit_text@ProfileMenuControllerRuntime@th105@@QAEXPBD@Z"
+symbol_base = "?set_edit_text@ProfileMenuController@th105@@QAEXPBD@Z"
 rel32_targets = ["_strcpy_s=0x0068AD95"]
 
 [[units.gpt-web-profile-menu-controller-runtime.functions]]
@@ -14079,7 +14079,7 @@ dir32_targets = ["_g_profile_menu_controller=_g_profile_menu_controller"]
 
 [[units.gpt-web-profile-menu-controller-runtime.functions]]
 address = "0x0040EDC0"
-symbol_base = "?consume_submit_request@ProfileMenuControllerRuntime@th105@@QAEEXZ"
+symbol_base = "?consume_submit_request@ProfileMenuController@th105@@QAEEXZ"
 
 [units.gpt-web-create-default-profile-for-list]
 kind = "probe"
@@ -14128,7 +14128,7 @@ dir32_targets = [
 
 [units.gpt-web-event-effect-background-runtime]
 kind = "probe"
-source = "src/battle/effects/EventEffectBackgroundRuntime.cpp"
+source = "src/battle/effects/EventEffectBackground.cpp"
 object = "build/match-units/GptWeb_EventEffectBackgroundRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -14372,7 +14372,7 @@ dir32_targets = [
 
 [units.gpt-web-scene-factory-runtime]
 kind = "probe"
-source = "src/engine/SceneFactoryRuntime.cpp"
+source = "src/engine/SceneFactory.cpp"
 object = "build/match-units/GptWeb_SceneFactoryRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14408,7 +14408,7 @@ dir32_targets = [
 
 [units.gpt-web-ending-update-runtime]
 kind = "probe"
-source = "src/ui/scene/EndingUpdateRuntime.cpp"
+source = "src/ui/scene/EndingUpdate.cpp"
 object = "build/match-units/GptWeb_EndingUpdateRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14437,7 +14437,7 @@ dir32_targets = [
 
 [units.gpt-web-loading-watch-render-runtime]
 kind = "probe"
-source = "src/ui/scene/LoadingWatchRenderRuntime.cpp"
+source = "src/ui/scene/LoadingWatchRender.cpp"
 object = "build/match-units/GptWeb_LoadingWatchRenderRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -14508,7 +14508,7 @@ rel32_targets = ["?update@CLoading@@UAEHXZ=0x0041F3F0"]
 
 [units.gpt-web-title-constructor-runtime]
 kind = "probe"
-source = "src/ui/scene/TitleConstructorRuntime.cpp"
+source = "src/ui/scene/TitleConstructor.cpp"
 object = "build/match-units/GptWeb_TitleConstructorRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14541,7 +14541,7 @@ dir32_targets = [
 
 [units.gpt-web-title-update-runtime]
 kind = "probe"
-source = "src/ui/scene/TitleUpdateRuntime.cpp"
+source = "src/ui/scene/TitleUpdate.cpp"
 object = "build/match-units/GptWeb_TitleUpdateRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14554,7 +14554,7 @@ switch_payload = { size = 940, sha256 = "a7d95c2ba334497a189db033ac0ec536da25ca2
 rel32_targets = [
   "?advance_menu_item_wave@CTitle@th105@@QAEXXZ=0x004258F0",
   "?prepare_title_match_mode@th105@@YAXHH@Z=0x0043B8F0",
-  "?get_player2_input@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
+  "?get_replay_storage@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
   "?fade_bgm@th105@@YAXHH@Z=0x0043B140",
   "_has_menu_above_suspended=0x0043B6E0",
   "?get_combined_menu_hold_counters@th105@@YAPAUHoldCounters@1@XZ=0x0043B030",
@@ -14742,7 +14742,7 @@ dir32_targets = [
 
 [units.gpt-web-cnumber-runtime]
 kind = "probe"
-source = "src/ui/design/CNumberRuntime.cpp"
+source = "src/ui/design/CNumber.cpp"
 object = "build/match-units/GptWeb_CNumberRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -14768,7 +14768,7 @@ linked_cil_sources = [
   { source = "src/ui/design/CNumberTileTextureOptions.cpp", inline_mode = "disabled" },
   { source = "src/library/PackageIndexTreeRotation.cpp", inline_mode = "default" },
 ]
-linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/battle/background/BackgroundInitializeCommon.cpp", "src/ui/design/CNumberIntegerRender.cpp", "src/battle/scenario/ScenarioResultLifetime.cpp", "src/library/DesignRectangleVector.cpp", "src/library/ScriptStringCompare.cpp", "src/library/CsvParserContainers.cpp", "src/ui/design/DesignRenderNativeProviders.cpp"]
+linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/battle/background/BackgroundInitializeCommon.cpp", "src/ui/design/CNumberIntegerRender.cpp", "src/battle/scenario/ScenarioResultLifetime.cpp", "src/library/DesignRectangleVector.cpp", "src/library/ScriptStringCompare.cpp", "src/library/CsvParserContainers.cpp", "src/ui/design/DesignRenderLinked.cpp"]
 link_png_sdk = true
 link_png_read_callback = true
 link_named_import_targets = ["_D3DXCreateTexture@32=0x0068989C"]
@@ -14805,7 +14805,7 @@ rel32_targets = ["?set_texture_options@CTile@@QAEXIHHHHHH@Z=0x004098E0"]
 
 [units.gpt-web-menu-connect-constructor-runtime]
 kind = "probe"
-source = "src/ui/connect/MenuConnectConstructorRuntime.cpp"
+source = "src/ui/connect/MenuConnectConstructor.cpp"
 object = "build/match-units/GptWeb_MenuConnectConstructorRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14845,7 +14845,7 @@ symbol_base = "?get_floating@?$TNumberValue@PAH@th105@@UAEMXZ"
 
 [units.gpt-web-menu-connect-history-runtime]
 kind = "probe"
-source = "src/ui/connect/MenuConnectHistoryRuntime.cpp"
+source = "src/ui/connect/MenuConnectHistory.cpp"
 object = "build/match-units/GptWeb_MenuConnectHistoryRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14873,7 +14873,7 @@ dir32_targets = [
 
 [units.gpt-web-menu-connect-endpoint-runtime]
 kind = "probe"
-source = "src/ui/connect/MenuConnectEndpointRuntime.cpp"
+source = "src/ui/connect/MenuConnectEndpoint.cpp"
 object = "build/match-units/GptWeb_MenuConnectEndpointRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14895,7 +14895,7 @@ dir32_targets = [
 
 [units.gpt-web-network-winsock-scalar-dtor]
 kind = "probe"
-source = "src/network/transport/NetworkWinsockConstructorRuntime.cpp"
+source = "src/network/transport/NetworkWinsockConstructor.cpp"
 object = "build/match-units/GptWeb_NetworkWinsockScalarDtor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14908,7 +14908,7 @@ rel32_targets = ["??1CNetworkUDP@th105@@UAE@XZ=0x00412CC0", "??3@YAXPAX@Z=0x0068
 
 [units.gpt-web-network-base-runtime]
 kind = "probe"
-source = "src/network/NetworkBaseRuntime.cpp"
+source = "src/network/NetworkBase.cpp"
 object = "build/match-units/GptWeb_NetworkBaseRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14956,7 +14956,7 @@ rel32_targets = [
 
 [units.gpt-web-network-base-constructor-runtime]
 kind = "probe"
-source = "src/network/NetworkBaseConstructorRuntime.cpp"
+source = "src/network/NetworkBaseConstructor.cpp"
 object = "build/match-units/GptWeb_NetworkBaseConstructorRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14992,7 +14992,7 @@ dir32_targets = [
 
 [units.gpt-web-network-server-state-runtime]
 kind = "probe"
-source = "src/network/NetworkServerStateRuntime.cpp"
+source = "src/network/NetworkServerState.cpp"
 object = "build/match-units/GptWeb_NetworkServerStateRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15032,7 +15032,7 @@ rel32_targets = [
 
 [units.gpt-web-network-server-continuation-runtime]
 kind = "probe"
-source = "src/network/NetworkServerContinuationRuntime.cpp"
+source = "src/network/NetworkServerContinuation.cpp"
 object = "build/match-units/GptWeb_NetworkServerContinuationRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15080,7 +15080,7 @@ rel32_targets = [
 
 [units.gpt-web-network-client-replay-runtime]
 kind = "probe"
-source = "src/network/NetworkClientReplayRuntime.cpp"
+source = "src/network/NetworkClientReplay.cpp"
 object = "build/match-units/GptWeb_NetworkClientReplayRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15100,7 +15100,7 @@ rel32_targets = [
 
 [units.gpt-web-network-request-info-runtime]
 kind = "probe"
-source = "src/network/NetworkRequestInfoRuntime.cpp"
+source = "src/network/NetworkRequestInfo.cpp"
 object = "build/match-units/GptWeb_NetworkRequestInfoRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15120,7 +15120,7 @@ dir32_targets = ["??_7CDPP_REQ_INFO@th105@@6B@=??_7CDPP_REQ_INFO@th105@@6B@"]
 
 [units.gpt-web-network-client-secondary-runtime]
 kind = "probe"
-source = "src/network/NetworkClientSecondaryRuntime.cpp"
+source = "src/network/NetworkClientSecondary.cpp"
 object = "build/match-units/GptWeb_NetworkClientSecondaryRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15208,7 +15208,7 @@ rel32_targets = ["?front@?$deque@FV?$allocator@F@std@@@std@@QAEAAFXZ=0x004321B0"
 
 [units.gpt-web-network-secondary-route-runtime]
 kind = "probe"
-source = "src/network/NetworkSecondaryRouteRuntime.cpp"
+source = "src/network/NetworkSecondaryRoute.cpp"
 object = "build/match-units/GptWeb_NetworkSecondaryRouteRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15256,7 +15256,7 @@ dir32_targets = ["??_7CDPP_TERMINATE@th105@@6B@=??_7CDPP_TERMINATE@th105@@6B@"]
 
 [units.gpt-web-network-primary-state-runtime]
 kind = "probe"
-source = "src/network/NetworkPrimaryStateRuntime.cpp"
+source = "src/network/NetworkPrimaryState.cpp"
 object = "build/match-units/GptWeb_NetworkPrimaryStateRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15295,7 +15295,7 @@ rel32_targets = [
 
 [units.gpt-web-network-client-secondary-dispatch-runtime]
 kind = "probe"
-source = "src/network/NetworkClientSecondaryDispatchRuntime.cpp"
+source = "src/network/NetworkClientSecondaryDispatch.cpp"
 object = "build/match-units/GptWeb_NetworkClientSecondaryDispatchRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -15331,7 +15331,7 @@ rel32_targets = [
 
 [units.gpt-web-network-ack-info-senders-runtime]
 kind = "probe"
-source = "src/network/packets/NetworkAckInfoSendersRuntime.cpp"
+source = "src/network/packets/NetworkAckInfoSenders.cpp"
 object = "build/match-units/GptWeb_NetworkAckInfoSendersRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -15395,7 +15395,7 @@ rel32_targets = [
 
 [units.gpt-web-network-server-secondary-dispatch-runtime]
 kind = "probe"
-source = "src/network/NetworkServerSecondaryDispatchRuntime.cpp"
+source = "src/network/NetworkServerSecondaryDispatch.cpp"
 object = "build/match-units/GptWeb_NetworkServerSecondaryDispatchRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -15445,7 +15445,7 @@ dir32_targets = ["__real@4056800000000000=__real@4056800000000000"]
 
 [units.gpt-web-scene-render-cluster-runtime]
 kind = "probe"
-source = "src/ui/scene/SceneRenderClusterRuntime.cpp"
+source = "src/ui/scene/SceneRenderCluster.cpp"
 object = "build/match-units/GptWeb_SceneRenderClusterRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15494,7 +15494,7 @@ rel32_targets = [
 
 [units.gpt-web-fighter-command-flags-runtime]
 kind = "probe"
-source = "src/characters/FighterCommandFlagsRuntime.cpp"
+source = "src/characters/FighterCommandFlags.cpp"
 object = "build/match-units/GptWeb_FighterCommandFlagsRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -15537,7 +15537,7 @@ dir32_targets = [
 
 [units.gpt-web-fighter-system-command-runtime]
 kind = "probe"
-source = "src/characters/FighterSystemCommandRuntime.cpp"
+source = "src/characters/FighterSystemCommand.cpp"
 object = "build/match-units/GptWeb_FighterSystemCommandRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15578,7 +15578,7 @@ map_size = 103
 
 [units.gpt-web-fighter-sparse-reset-runtime]
 kind = "probe"
-source = "src/characters/FighterSparseResetRuntime.cpp"
+source = "src/characters/FighterSparseReset.cpp"
 object = "build/match-units/GptWeb_FighterSparseResetRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15591,7 +15591,7 @@ rel32_targets = ["?initialize_battle_state@Character@th105@@UAEXXZ=0x00460200"]
 
 [units.gpt-web-fighter-input-runtime]
 kind = "probe"
-source = "src/battle/fighter/FighterInputRuntime.cpp"
+source = "src/battle/fighter/FighterInput.cpp"
 object = "build/match-units/GptWeb_FighterInputRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15603,7 +15603,7 @@ symbol_base = "?update_input@Character@th105@@QAEXXZ"
 
 [units.gpt-web-fighter-input-snapshot-reset]
 kind = "probe"
-source = "src/battle/fighter/FighterInputSnapshotResetRuntime.cpp"
+source = "src/battle/fighter/FighterInputSnapshotReset.cpp"
 object = "build/match-units/GptWeb_FighterInputSnapshotResetRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15615,7 +15615,7 @@ symbol_base = "?reset_input_snapshot@Character@th105@@QAEHXZ"
 
 [units.gpt-web-fighter-cpu-input-runtime]
 kind = "probe"
-source = "src/battle/fighter/FighterCpuInputRuntime.cpp"
+source = "src/battle/fighter/FighterCpuInput.cpp"
 object = "build/match-units/GptWeb_FighterCpuInputRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15641,7 +15641,7 @@ jump_offset = 67
 
 [units.gpt-web-network-ack-info-packet-runtime]
 kind = "probe"
-source = "src/network/packets/NetworkAckInfoPacketRuntime.cpp"
+source = "src/network/packets/NetworkAckInfoPacket.cpp"
 object = "build/match-units/GptWeb_NetworkAckInfoPacketRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15667,7 +15667,7 @@ rel32_targets = [
 
 [units.gpt-web-network-packet-leaf-runtime]
 kind = "probe"
-source = "src/network/packets/NetworkPacketLeafRuntime.cpp"
+source = "src/network/packets/NetworkPacketLeaf.cpp"
 object = "build/match-units/GptWeb_NetworkPacketLeafRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -15790,7 +15790,7 @@ dir32_targets = [
 
 [units.gpt-web-network-primary-packet-continuation]
 kind = "probe"
-source = "src/network/NetworkPrimaryPacketContinuationRuntime.cpp"
+source = "src/network/NetworkPrimaryPacketContinuation.cpp"
 object = "build/match-units/GptWeb_NetworkPrimaryPacketContinuationRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15809,7 +15809,7 @@ symbol_base = "?update_delay@CNetworkServer@th105@@UAEXH@Z"
 
 [units.gpt-web-network-replay-request-pump]
 kind = "probe"
-source = "src/network/packets/NetworkPacketLeafRuntime.cpp"
+source = "src/network/packets/NetworkPacketLeaf.cpp"
 object = "build/match-units/GptWeb_NetworkReplayRequestPump.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -16112,7 +16112,7 @@ rel32_targets = [
 
 [units.gpt-web-battle-phase-block-runtime]
 kind = "probe"
-source = "src/battle/BattlePhaseBlockRuntime.cpp"
+source = "src/battle/BattlePhaseBlock.cpp"
 object = "build/match-units/GptWeb_BattlePhaseBlockRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -16445,7 +16445,7 @@ rel32_targets = [
 
 [units.gpt-web-story-ending-runtime]
 kind = "probe"
-source = "src/battle/scenario/StoryEndingRuntime.cpp"
+source = "src/battle/scenario/StoryEnding.cpp"
 object = "build/match-units/GptWeb_StoryEndingRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -16496,7 +16496,7 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.gpt-web-csv-reader-next-int]
 kind = "probe"
-source = "src/assets/CsvReaderRuntime.cpp"
+source = "src/assets/CsvReader.cpp"
 object = "build/match-units/GptWeb_CsvReaderNextInt.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -16553,7 +16553,7 @@ dir32_targets = [
 
 [units.gpt-web-battle-thread-handle-runtime]
 kind = "probe"
-source = "src/platform/BattleThreadHandleRuntime.cpp"
+source = "src/platform/BattleThreadHandle.cpp"
 object = "build/match-units/GptWeb_BattleThreadHandleRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -16595,7 +16595,7 @@ dir32_targets = ["__imp__GetExitCodeThread@8=__imp__GetExitCodeThread@8"]
 
 [units.gpt-web-profile-block-assign]
 kind = "probe"
-source = "src/input/InputProfileRuntime.cpp"
+source = "src/input/InputProfile.cpp"
 object = "build/match-units/GptWeb_ProfileBlockAssign.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -16639,7 +16639,7 @@ symbol_base = "??0ProfileEditor@th105@@QAE@XZ"
 
 [units.gpt-web-profile-editor-leaves]
 kind = "probe"
-source = "src/ui/profile/ProfileEditorLeaves.cpp"
+source = "src/ui/profile/ProfileEditorShutdown.cpp"
 object = "build/match-units/GptWeb_ProfileEditorLeaves.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -16649,7 +16649,7 @@ notes = "Two exact ProfileEditor leaves on the exact-backed 0x168 layout: read_p
 address = "0x0044C0E0"
 symbol_base = "?read_profile_name@ProfileEditor@th105@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
 rel32_targets = [
-  "?read_edit_text@ProfileMenuControllerRuntime@th105@@QAEPADXZ=0x0040EB60",
+  "?read_edit_text@ProfileMenuController@th105@@QAEPADXZ=0x0040EB60",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
 ]
 dir32_targets = ["_g_profile_menu_controller=_g_profile_menu_controller"]
@@ -16788,7 +16788,7 @@ symbol_base = "??0CTile@@QAE@ABV0@@Z"
 
 [units.gpt-web-ui-sprite-lifetime]
 kind = "probe"
-source = "src/network/NetworkBaseConstructorRuntime.cpp"
+source = "src/network/NetworkBaseConstructor.cpp"
 object = "build/match-units/GptWeb_UiSpriteLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -16875,7 +16875,7 @@ dir32_targets = [
   "__imp__MessageBoxA@16=__imp__MessageBoxA@16",
   "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error",
   "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error",
-  "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B",
+  "?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B=?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B",
   "??_C@_0N@DIEPJNLL@DSound?9Error?$AA@=_direct_sound_error_title",
   "__real@40400000=__real@40400000",
 ]
@@ -16922,7 +16922,7 @@ dir32_targets = [
 
 [units.gpt-web-character-round-reset-runtime]
 kind = "probe"
-source = "src/characters/CharacterRoundResetRuntime.cpp"
+source = "src/characters/CharacterRoundReset.cpp"
 object = "build/match-units/GptWeb_CharacterRoundResetRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -17000,7 +17000,7 @@ rel32_targets = ["?initialize_battle_state@CharacterEx@th105@@UAEXXZ=0x004776D0"
 
 [units.gpt-web-character-object-manager-runtime]
 kind = "probe"
-source = "src/characters/CharacterObjectManagerRuntime.cpp"
+source = "src/characters/CharacterObjectManager.cpp"
 object = "build/match-units/GptWeb_CharacterObjectManagerRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18238,7 +18238,7 @@ additional_tables = [
 
 [units.gpt-web-yukari-event-bridge]
 kind = "probe"
-source = "src/characters/yukari/YukariEventBridge.cpp"
+source = "src/characters/yukari/YukariStoryCommands.cpp"
 object = "build/match-units/GptWeb_YukariEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18322,7 +18322,7 @@ symbol_base = "?release_combo@ComboDisplay@th105@@QAEXXZ"
 
 [units.gpt-web-ui-scene-state-facades]
 kind = "probe"
-source = "src/ui/scene/UiSceneStateFacades.cpp"
+source = "src/ui/scene/SceneMenus.cpp"
 object = "build/match-units/GptWeb_UiSceneStateFacades.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18340,7 +18340,7 @@ rel32_targets = ["?trim_profile_ui_menu_stack@th105@@YAXXZ=0x00440010"]
 
 [[units.gpt-web-ui-scene-state-facades.functions]]
 address = "0x0043B110"
-symbol_base = "?set_menu_stack_suspended_facade@th105@@YAXD@Z"
+symbol_base = "?set_scene_menus_suspended@th105@@YAXD@Z"
 rel32_targets = ["_set_menu_stack_suspended=0x0043FFB0"]
 
 [units.gpt-web-network-small-accessors]
@@ -18362,7 +18362,7 @@ rel32_targets = ["?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80", 
 
 [units.gpt-web-input-active-source-facade]
 kind = "probe"
-source = "src/input/InputActiveSourceFacade.cpp"
+source = "src/input/ActiveInputSource.cpp"
 object = "build/match-units/GptWeb_InputActiveSourceFacade.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18453,7 +18453,7 @@ rel32_targets = [
 
 [units.gpt-web-scene-manager-initialize]
 kind = "probe"
-source = "src/engine/SceneManagerRuntime.cpp"
+source = "src/engine/SceneManager.cpp"
 object = "build/match-units/GptWeb_SceneManagerRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18495,7 +18495,7 @@ dir32_targets = [
 
 [units.gpt-web-ogg-data-source-callbacks]
 kind = "probe"
-source = "src/audio/BgmStreamRuntime.cpp"
+source = "src/audio/BgmStream.cpp"
 object = "build/match-units/GptWeb_OggDataSourceCallbacks.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18582,7 +18582,7 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "??3@YAXPAX@Z=0x006898
 
 [units.gpt-web-cbitmap-data-runtime]
 kind = "probe"
-source = "src/assets/CBitmapDataRuntime.cpp"
+source = "src/assets/CBitmapData.cpp"
 object = "build/match-units/GptWeb_CBitmapDataRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -18660,7 +18660,7 @@ rel32_targets = [
 
 [units.gpt-web-package-file-index-runtime]
 kind = "probe"
-source = "src/assets/PackageFileIndexRuntime.cpp"
+source = "src/assets/PackageFileIndex.cpp"
 object = "build/match-units/GptWeb_PackageFileIndexRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -18711,7 +18711,7 @@ dir32_targets = ["??_7InfoEffectObject@@6B@=??_7InfoEffectObject@@6B@"]
 
 [units.gpt-web-bgm-service-runtime]
 kind = "linked_candidate"
-source = "src/audio/BgmServiceRuntime.cpp"
+source = "src/audio/BgmPlaybackControl.cpp"
 object = "build/match-units/GptWeb_BgmServiceRuntime.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
@@ -18730,47 +18730,47 @@ link_data_targets = [
   "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale",
   "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units",
 ]
-preserve_public_members = ["?lookup@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@I@Z"]
+preserve_public_members = ["?lookup@BgmStreamManager@th105@@QAEPAUBgmStream@2@I@Z"]
 
 [[units.gpt-web-bgm-service-runtime.functions]]
 address = "0x00403840"
 symbol_base = "?schedule_or_start@BgmService@th105@@QAEXIH@Z"
 rel32_targets = [
-  "?lookup@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@I@Z=0x00404330",
+  "?lookup@BgmStreamManager@th105@@QAEPAUBgmStream@2@I@Z=0x00404330",
 ]
 
 [[units.gpt-web-bgm-service-runtime.functions]]
 address = "0x004038D0"
 symbol_base = "?stop@BgmService@th105@@QAEXI@Z"
 rel32_targets = [
-  "?lookup@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@I@Z=0x00404330",
+  "?lookup@BgmStreamManager@th105@@QAEPAUBgmStream@2@I@Z=0x00404330",
 ]
 
 [[units.gpt-web-bgm-service-runtime.functions]]
 address = "0x00403940"
 symbol_base = "?fade@BgmService@th105@@QAEXIHHH@Z"
 rel32_targets = [
-  "?lookup@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@I@Z=0x00404330",
-  "?transition@BgmStreamRuntime@th105@@QAEXHMHH@Z=0x00402B70",
+  "?lookup@BgmStreamManager@th105@@QAEPAUBgmStream@2@I@Z=0x00404330",
+  "?transition@BgmStream@th105@@QAEXHMHH@Z=0x00402B70",
 ]
 
 [[units.gpt-web-bgm-service-runtime.functions]]
 address = "0x00403990"
 symbol_base = "?set_level@BgmService@th105@@QAEXIHHM@Z"
 rel32_targets = [
-  "?lookup@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@I@Z=0x00404330",
-  "?transition@BgmStreamRuntime@th105@@QAEXHMHH@Z=0x00402B70",
+  "?lookup@BgmStreamManager@th105@@QAEPAUBgmStream@2@I@Z=0x00404330",
+  "?transition@BgmStream@th105@@QAEXHMHH@Z=0x00402B70",
 ]
 
 [[units.gpt-web-bgm-service-runtime.functions]]
 address = "0x00402B70"
-symbol_base = "?transition@BgmStreamRuntime@th105@@QAEXHMHH@Z"
+symbol_base = "?transition@BgmStream@th105@@QAEXHMHH@Z"
 private_from = { caller = "0x00403940", site = "0x00403974", through_exact_caller = true }
 rel32_targets = ["?linear_gain_to_ds_volume@th105@@YGHM@Z=0x00418990"]
 
 [units.gpt-web-battle-info-record-effect-runtime]
 kind = "probe"
-source = "src/battle/info/BattleInfoRecordEffectRuntime.cpp"
+source = "src/battle/info/BattleInfoRecordEffect.cpp"
 object = "build/match-units/GptWeb_BattleInfoRecordEffectRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18783,7 +18783,7 @@ symbol_base = "?emit_spirit_effect@PlayerInfoPanel@th105@@QAEXHH@Z"
 
 [units.gpt-web-profile-render-list-color-runtime]
 kind = "linked_candidate"
-source = "src/ui/profile/ProfileRenderListColorRuntime.cpp"
+source = "src/ui/profile/ProfileRenderListColor.cpp"
 object = "build/match-units/GptWeb_ProfileRenderListColorRuntime.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
@@ -18844,7 +18844,7 @@ rel32_targets = [
 
 [units.gpt-web-battle-info-gauge-runtime]
 kind = "probe"
-source = "src/battle/info/BattleInfoGaugeRuntime.cpp"
+source = "src/battle/info/BattleInfoGauge.cpp"
 object = "build/match-units/GptWeb_BattleInfoGaugeRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -19101,14 +19101,14 @@ link_data_targets = [
   "?graphics_display_error@th105@@3QBDB=?graphics_display_error@th105@@3QBDB",
   "?graphics_error_title@th105@@3QBDB=?graphics_error_title@th105@@3QBDB",
   "?sound_buffer_error@th105@@3QBDB=?sound_buffer_error@th105@@3QBDB",
-  "?sound_class_id@th105@@3UGuid@1@B=?sound_class_id@th105@@3UGuid@1@B",
+  "?sound_class_id@th105@@3U_GUID@@B=?sound_class_id@th105@@3U_GUID@@B",
   "?sound_cooperative_error@th105@@3QBDB=?sound_cooperative_error@th105@@3QBDB",
   "?sound_create_error@th105@@3QBDB=?sound_create_error@th105@@3QBDB",
   "?sound_error_title@th105@@3QBDB=?sound_error_title@th105@@3QBDB",
   "?sound_initialize_error@th105@@3QBDB=?sound_initialize_error@th105@@3QBDB",
-  "?sound_interface_id@th105@@3UGuid@1@B=?sound_interface_id@th105@@3UGuid@1@B",
+  "?sound_interface_id@th105@@3U_GUID@@B=?sound_interface_id@th105@@3U_GUID@@B",
   "?sound_listener_error@th105@@3QBDB=?sound_listener_error@th105@@3QBDB",
-  "?sound_listener_id@th105@@3UGuid@1@B=?sound_listener_id@th105@@3UGuid@1@B",
+  "?sound_listener_id@th105@@3U_GUID@@B=?sound_listener_id@th105@@3U_GUID@@B",
   "_g_profile_menu_controller=_g_profile_menu_controller",
   "__imp__CoCreateInstance@20=__imp__CoCreateInstance@20",
   "__imp__CreateThread@24=__imp__CreateThread@24",
@@ -19204,14 +19204,14 @@ link_data_targets = [
   "?graphics_display_error@th105@@3QBDB=?graphics_display_error@th105@@3QBDB",
   "?graphics_error_title@th105@@3QBDB=?graphics_error_title@th105@@3QBDB",
   "?sound_buffer_error@th105@@3QBDB=?sound_buffer_error@th105@@3QBDB",
-  "?sound_class_id@th105@@3UGuid@1@B=?sound_class_id@th105@@3UGuid@1@B",
+  "?sound_class_id@th105@@3U_GUID@@B=?sound_class_id@th105@@3U_GUID@@B",
   "?sound_cooperative_error@th105@@3QBDB=?sound_cooperative_error@th105@@3QBDB",
   "?sound_create_error@th105@@3QBDB=?sound_create_error@th105@@3QBDB",
   "?sound_error_title@th105@@3QBDB=?sound_error_title@th105@@3QBDB",
   "?sound_initialize_error@th105@@3QBDB=?sound_initialize_error@th105@@3QBDB",
-  "?sound_interface_id@th105@@3UGuid@1@B=?sound_interface_id@th105@@3UGuid@1@B",
+  "?sound_interface_id@th105@@3U_GUID@@B=?sound_interface_id@th105@@3U_GUID@@B",
   "?sound_listener_error@th105@@3QBDB=?sound_listener_error@th105@@3QBDB",
-  "?sound_listener_id@th105@@3UGuid@1@B=?sound_listener_id@th105@@3UGuid@1@B",
+  "?sound_listener_id@th105@@3U_GUID@@B=?sound_listener_id@th105@@3U_GUID@@B",
   "_g_profile_menu_controller=_g_profile_menu_controller",
   "__imp__CoCreateInstance@20=__imp__CoCreateInstance@20",
   "__imp__CreateThread@24=__imp__CreateThread@24",
@@ -19276,12 +19276,12 @@ enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 linked_coff_sources = [
-  "src/network/transport/NetworkReceiveLock.cpp",
+  "src/engine/ScopedCriticalSection.cpp",
   "src/network/transport/NetworkWinsockConnectionWorker.cpp",
 ]
 linked_cil_sources = [
   { source = "src/network/transport/NetworkWinsockPeerRemoval.cpp", inline_mode = "default" },
-  { source = "src/platform/BattleThreadHandleRuntime.cpp", inline_mode = "default" },
+  { source = "src/platform/BattleThreadHandle.cpp", inline_mode = "default" },
   { source = "src/network/transport/NetworkWinsockConnectionStartLinked.cpp", inline_mode = "default" },
 ]
 preserve_public_members = ["?start_connection@CNetworkUDP@th105@@QAEDPBDGPBXG@Z", "?remove_peer@CNetworkUDP@th105@@QAEXI@Z"]
@@ -19307,7 +19307,7 @@ notes = "Exact Winsock receive loop with all fourteen switch destinations and co
 address = "0x0041D7C0"
 symbol_base = "?receive_loop@CNetworkUDP@th105@@QAEXXZ"
 rel32_targets = [
-  "??0NetworkReceiveLock@th105@@QAE@AAUCCriticalSection@1@@Z=0x00401850",
+  "??0ScopedCriticalSection@th105@@QAE@AAUCCriticalSection@1@@Z=0x00401850",
   "?start_connection@CNetworkUDP@th105@@QAEDPBDGPBXG@Z=0x00415340",
   "?network_udp_accept@th105@@YGXPAVCNetworkUDP@1@PBUNetworkSocketAddress@1@PBUNetworkAcceptPacketHeader@1@@Z=0x00415AB0",
   "?receive_rejection@th105@@YGXPAVCNetworkUDP@1@PBUNetworkReceiveReject@1@@Z=0x00415B90",
@@ -19316,7 +19316,7 @@ rel32_targets = [
   "?remove_peer@CNetworkUDP@th105@@QAEXI@Z=0x00413170",
   "?find_receive_peer@th105@@YG?AViterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord@th105@@@std@@@4@$00@std@@@std@@PAVCNetworkUDP@1@ABUNetworkSocketAddress@1@@Z=0x00412A60",
   "??Citerator@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord@th105@@@std@@@4@$00@std@@@std@@QBEPAU?$pair@$$CBIPAUNetworkPeerRecord@th105@@@2@XZ=0x00413890",
-  "??1NetworkReceiveLock@th105@@QAE@XZ=0x00401870",
+  "??1ScopedCriticalSection@th105@@QAE@XZ=0x00401870",
   "@__security_check_cookie@4=0x00689D25",
   "___CxxFrameHandler3=0x006899E7",
   "__invalid_parameter_noinfo=0x0068A143",
@@ -19342,7 +19342,7 @@ rel32_targets = [
   "_sendto@24=0x006898CC",
   "?insert@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord@th105@@@std@@@4@$00@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord@th105@@@std@@@4@$00@std@@@std@@_N@2@ABU?$pair@$$CBIPAUNetworkPeerRecord@th105@@@2@@Z=0x00416220",
   "_memcpy=0x0068AA30",
-  "??1NetworkReceiveLock@th105@@QAE@XZ=0x00401870",
+  "??1ScopedCriticalSection@th105@@QAE@XZ=0x00401870",
   "@__security_check_cookie@4=0x00689D25",
   "___CxxFrameHandler3=0x006899E7",
 ]
@@ -19352,14 +19352,14 @@ address = "0x00415AB0"
 symbol_base = "?network_udp_accept@th105@@YGXPAVCNetworkUDP@1@PBUNetworkSocketAddress@1@PBUNetworkAcceptPacketHeader@1@@Z"
 private_from = { caller = "0x0041D7C0", site = "0x0041DAC3", source_only_caller = true }
 eh_cleanup = { handler = "0x006BD6C0", info = "0x006E3C90" }
-rel32_targets = ["??1NetworkReceiveLock@th105@@QAE@XZ=0x00401870", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
+rel32_targets = ["??1ScopedCriticalSection@th105@@QAE@XZ=0x00401870", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
 
 [[units.exact-first-network-rejection.functions]]
 address = "0x00415B90"
 symbol_base = "?receive_rejection@th105@@YGXPAVCNetworkUDP@1@PBUNetworkReceiveReject@1@@Z"
 private_from = { caller = "0x0041D7C0", site = "0x0041DAEA", source_only_caller = true }
 eh_cleanup = { handler = "0x006BD688", info = "0x006E3C5C" }
-rel32_targets = ["??1NetworkReceiveLock@th105@@QAE@XZ=0x00401870", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
+rel32_targets = ["??1ScopedCriticalSection@th105@@QAE@XZ=0x00401870", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
 
 [[units.exact-first-network-rejection.functions]]
 address = "0x00415C10"
@@ -19367,11 +19367,11 @@ symbol_base = "?receive_endpoint_list@th105@@YGXPAVCNetworkUDP@1@PBUNetworkRecei
 private_from = { caller = "0x0041D7C0", site = "0x0041DB02", source_only_caller = true }
 eh_cleanup = { handler = "0x006BE128", info = "0x006E4860" }
 alignment_sites = ["0x00415C6D"]
-rel32_targets = ["??1NetworkReceiveLock@th105@@QAE@XZ=0x00401870", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "__invalid_parameter_noinfo=0x0068A143", "?push_back@?$vector@UNetworkSocketAddress@th105@@V?$allocator@UNetworkSocketAddress@th105@@@std@@@std@@QAEXABUNetworkSocketAddress@th105@@@Z=0x00416160", "?erase@?$vector@UNetworkSocketAddress@th105@@V?$allocator@UNetworkSocketAddress@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UNetworkSocketAddress@th105@@V?$allocator@UNetworkSocketAddress@th105@@@std@@@2@V32@0@Z=0x00416320"]
+rel32_targets = ["??1ScopedCriticalSection@th105@@QAE@XZ=0x00401870", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "__invalid_parameter_noinfo=0x0068A143", "?push_back@?$vector@UNetworkSocketAddress@th105@@V?$allocator@UNetworkSocketAddress@th105@@@std@@@std@@QAEXABUNetworkSocketAddress@th105@@@Z=0x00416160", "?erase@?$vector@UNetworkSocketAddress@th105@@V?$allocator@UNetworkSocketAddress@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UNetworkSocketAddress@th105@@V?$allocator@UNetworkSocketAddress@th105@@@std@@@2@V32@0@Z=0x00416320"]
 
 [[units.exact-first-network-rejection.functions]]
 address = "0x00401870"
-symbol_base = "??1NetworkReceiveLock@th105@@QAE@XZ"
+symbol_base = "??1ScopedCriticalSection@th105@@QAE@XZ"
 
 [units.cross-v106a-network-winsock-receive-thread]
 kind = "probe"
@@ -19405,7 +19405,7 @@ enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 linked_cil_sources = [
-  { source = "src/platform/BattleThreadHandleRuntime.cpp", inline_mode = "default" },
+  { source = "src/platform/BattleThreadHandle.cpp", inline_mode = "default" },
   { source = "src/network/transport/NetworkWinsockConnectionStart.cpp", inline_mode = "default" },
 ]
 preserve_public_members = ["?start_connection@CNetworkUDP@th105@@QAEDPBDGPBXG@Z"]
@@ -19431,9 +19431,9 @@ profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
-linked_coff_sources = ["src/platform/BattleThreadHandleRuntime.cpp"]
+linked_coff_sources = ["src/platform/BattleThreadHandle.cpp"]
 linked_cil_sources = [{ source = "src/network/transport/NetworkWinsockConnectionWorker.cpp", inline_mode = "default" }]
-preserve_public_members = ["??1NetworkReceiveLock@th105@@QAE@XZ"]
+preserve_public_members = ["??1ScopedCriticalSection@th105@@QAE@XZ"]
 link_code_addresses = ["_network_winsock_connection_thread@4=0x00415D60"]
 link_import_targets = ["_inet_addr@4=0x006898AE", "_htons@4=0x006898D8", "_gethostbyname@4=0x006898E4"]
 link_data_targets = [
@@ -19449,19 +19449,19 @@ notes = "Native connection starter with its real handshake worker. The COFF star
 address = "0x00415340"
 symbol_base = "?start_connection@CNetworkUDP@th105@@QAEDPBDGPBXG@Z"
 eh_cleanup = { handler = "0x006BE158", info = "0x006E488C" }
-rel32_targets = ["??_V@YAXPAX@Z=0x0068AA26", "??_U@YAPAXI@Z=0x00665B8A", "_memcpy=0x0068AA30", "_htons@4=0x006898D8", "_inet_addr@4=0x006898AE", "_gethostbyname@4=0x006898E4", "?clear_connection_endpoints@th105@@YGXAAV?$vector@UNetworkSocketAddress@th105@@V?$allocator@UNetworkSocketAddress@th105@@@std@@@std@@@Z=0x004161E0", "?push_back@?$vector@UNetworkSocketAddress@th105@@V?$allocator@UNetworkSocketAddress@th105@@@std@@@std@@QAEXABUNetworkSocketAddress@th105@@@Z=0x00416160", "?start@BattleThreadHandle@th105@@QAE_NP6GKPAX@Z0@Z=0x00414600", "??1NetworkReceiveLock@th105@@QAE@XZ=0x00401870", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
+rel32_targets = ["??_V@YAXPAX@Z=0x0068AA26", "??_U@YAPAXI@Z=0x00665B8A", "_memcpy=0x0068AA30", "_htons@4=0x006898D8", "_inet_addr@4=0x006898AE", "_gethostbyname@4=0x006898E4", "?clear_connection_endpoints@th105@@YGXAAV?$vector@UNetworkSocketAddress@th105@@V?$allocator@UNetworkSocketAddress@th105@@@std@@@std@@@Z=0x004161E0", "?push_back@?$vector@UNetworkSocketAddress@th105@@V?$allocator@UNetworkSocketAddress@th105@@@std@@@std@@QAEXABUNetworkSocketAddress@th105@@@Z=0x00416160", "?start@BattleThreadHandle@th105@@QAE_NP6GKPAX@Z0@Z=0x00414600", "??1ScopedCriticalSection@th105@@QAE@XZ=0x00401870", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
 
-[units.exact-first-network-receive-lock]
+[units.exact-first-scoped-critical-section]
 kind = "probe"
-source = "src/network/transport/NetworkReceiveLock.cpp"
-object = "build/match-units/ExactFirst_NetworkReceiveLock.obj"
+source = "src/engine/ScopedCriticalSection.cpp"
+object = "build/match-units/ExactFirst_ScopedCriticalSection.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
 notes = "Native receive-loop guard constructor. The linked receive unit uses this COFF provider to preserve its thiscall boundary."
 
-[[units.exact-first-network-receive-lock.functions]]
+[[units.exact-first-scoped-critical-section.functions]]
 address = "0x00401850"
-symbol_base = "??0NetworkReceiveLock@th105@@QAE@AAUCCriticalSection@1@@Z"
+symbol_base = "??0ScopedCriticalSection@th105@@QAE@AAUCCriticalSection@1@@Z"
 
 [units.cross-v106a-network-winsock-send-client]
 kind = "linked_candidate"
@@ -19470,8 +19470,8 @@ object = "build/match-units/CrossV106a_NetworkWinsockSendClient.dll"
 profile = "vc8-sp1-ltcg-o2"
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
-linked_cil_sources = [{ source = "src/engine/AngleLookup.cpp", inline_mode = "default" }, { source = "src/network/transport/NetworkWinsockRuntime.cpp", inline_mode = "default" }, { source = "src/platform/BattleThreadStart.cpp", inline_mode = "default" }]
-preserve_public_members = ["?initialize@CNetworkUDP@th105@@QAE_NPBUNetworkProtocolKey@2@H@Z", "?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z", "??1NetworkUdpPacketPoolLock@th105@@QAE@XZ"]
+linked_cil_sources = [{ source = "src/engine/AngleLookup.cpp", inline_mode = "default" }, { source = "src/network/transport/NetworkWinsock.cpp", inline_mode = "default" }, { source = "src/platform/BattleThreadStart.cpp", inline_mode = "default" }]
+preserve_public_members = ["?initialize@CNetworkUDP@th105@@QAE_NPBUNetworkProtocolKey@2@H@Z", "?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z", "??1ScopedCriticalSection@th105@@QAE@XZ"]
 link_code_targets = ["?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640", "_network_udp_service_thread@4=0x00416F40", "_network_winsock_receive_thread@4=0x0041D7B0"]
 enable_gs = true
 linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/library/UnsignedIntDeque.cpp"]
@@ -19563,7 +19563,7 @@ rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "@__security_check_cookie@4=0x00689D25",
   "___CxxFrameHandler3=0x006899E7",
-  "??1NetworkUdpPacketPoolLock@th105@@QAE@XZ=0x00401870",
+  "??1ScopedCriticalSection@th105@@QAE@XZ=0x00401870",
   "?push_back@?$deque@UNET_PACKET_UDP_BUFFER@th105@@V?$allocator@UNET_PACKET_UDP_BUFFER@th105@@@std@@@std@@QAEXABUNET_PACKET_UDP_BUFFER@th105@@@Z=0x00417A30",
   "?back@?$deque@UNET_PACKET_UDP_BUFFER@th105@@V?$allocator@UNET_PACKET_UDP_BUFFER@th105@@@std@@@std@@QAEAAUNET_PACKET_UDP_BUFFER@th105@@XZ=0x004179D0",
   "?push_back@?$vector@PAUNET_PACKET_UDP_BUFFER@th105@@V?$allocator@PAUNET_PACKET_UDP_BUFFER@th105@@@std@@@std@@QAEXABQAUNET_PACKET_UDP_BUFFER@th105@@@Z=0x00404400",
@@ -19574,7 +19574,7 @@ rel32_targets = [
 
 [units.cross-v106a-network-winsock-runtime]
 kind = "probe"
-source = "src/network/transport/NetworkWinsockRuntime.cpp"
+source = "src/network/transport/NetworkWinsock.cpp"
 object = "build/match-units/CrossV106a_NetworkWinsockRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -20378,7 +20378,7 @@ object = "build/match-units/ExactFirst_TextureStageBindingLinked.dll"
 profile = "vc8-sp1-ltcg-o2"
 link_runtime = "static"
 enable_gs = true
-linked_cil_sources = [{ source = "src/ui/design/TextureHandleRuntime.cpp", inline_mode = "default" }, { source = "src/engine/LinePrimitive.cpp", inline_mode = "default" }, { source = "src/engine/RectanglePrimitive.cpp", inline_mode = "default" }, { source = "src/battle/scenario/ScenarioRender.cpp", inline_mode = "default" }]
+linked_cil_sources = [{ source = "src/ui/design/TextureHandle.cpp", inline_mode = "default" }, { source = "src/engine/LinePrimitive.cpp", inline_mode = "default" }, { source = "src/engine/RectanglePrimitive.cpp", inline_mode = "default" }, { source = "src/battle/scenario/ScenarioRender.cpp", inline_mode = "default" }]
 preserve_public_members = ["?render@CScenarioData@th105@@UAEXXZ", "?draw_rect@CRenderer@th105@@QAEHMMMMIE@Z", "?draw_line@CRenderer@th105@@QAEHMMMMI@Z"]
 link_code_targets = ["?set_blend_mode@CRenderer@th105@@QAEXH@Z=0x004047E0", "?render@ScenarioResultResource@th105@@QAEXXZ=0x00454890", "?render_dynamic@ScenarioTextEntryDC@th105@@QAEXXZ=0x00454DA0", "?render_each@?$SystemEffectManager@VSystemEffectObject@@@th105@@QAEXP8SystemEffectObjectBase@@AEXXZ@Z=0x0058BEE0"]
 link_data_targets = [
@@ -20552,7 +20552,7 @@ rel32_targets = [
 
 [units.gpt-web-text-texture-runtime]
 kind = "linked_candidate"
-source = "src/ui/design/TextTextureRuntime.cpp"
+source = "src/ui/design/TextTexture.cpp"
 object = "build/match-units/GptWeb_TextTextureRuntime.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
@@ -20570,8 +20570,8 @@ link_data_targets = [
   "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4",
   "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0",
   "?g_main_window@th105@@3PAUHWND__@@A=?g_main_window@th105@@3PAUHWND__@@A",
-  "?g_text_glyph_transform@th105@@3UGlyphTransform@1@A=?g_text_glyph_transform@th105@@3UGlyphTransform@1@A",
-  "?g_text_accent_transform@th105@@3UGlyphTransform@1@A=?g_text_accent_transform@th105@@3UGlyphTransform@1@A",
+  "?g_text_glyph_transform@th105@@3U_MAT2@@A=?g_text_glyph_transform@th105@@3U_MAT2@@A",
+  "?g_text_accent_transform@th105@@3U_MAT2@@A=?g_text_accent_transform@th105@@3U_MAT2@@A",
   "__imp__CreateFontA@56=__imp__CreateFontA@56",
   "__imp__GetDC@4=__imp__GetDC@4",
   "__imp__SelectObject@8=__imp__SelectObject@8",
@@ -20621,7 +20621,7 @@ rel32_targets = [
   "??_V@YAXPAX@Z=0x0068AA26",
   "?draw_text_accent_dot@th105@@YGXPAUTextFontOwner@1@HH@Z=0x00411DF0",
 ]
-dir32_targets = ["?g_text_glyph_transform@th105@@3UGlyphTransform@1@A=?g_text_glyph_transform@th105@@3UGlyphTransform@1@A"]
+dir32_targets = ["?g_text_glyph_transform@th105@@3U_MAT2@@A=?g_text_glyph_transform@th105@@3U_MAT2@@A"]
 
 [[units.gpt-web-text-font-render.functions]]
 address = "0x00411DF0"
@@ -20630,7 +20630,7 @@ rel32_targets = [
   "??_U@YAPAXI@Z=0x00665B8A",
   "??_V@YAXPAX@Z=0x0068AA26",
 ]
-dir32_targets = ["?g_text_accent_transform@th105@@3UGlyphTransform@1@A=?g_text_accent_transform@th105@@3UGlyphTransform@1@A"]
+dir32_targets = ["?g_text_accent_transform@th105@@3U_MAT2@@A=?g_text_accent_transform@th105@@3U_MAT2@@A"]
 
 [[units.gpt-web-text-font-render.functions]]
 address = "0x00412920"
@@ -20707,7 +20707,7 @@ symbol_base = "??0TextFontConfig@th105@@QAE@XZ"
 
 [units.gpt-web-texture-size-query]
 kind = "linked_candidate"
-source = "src/assets/TextureSizeQueryUnit.cpp"
+source = "src/assets/TextureSizeQueryLinked.cpp"
 object = "build/match-units/GptWeb_TextureSizeQuery.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
@@ -20748,8 +20748,8 @@ link_data_targets = [
   "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4",
   "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0",
   "?g_main_window@th105@@3PAUHWND__@@A=?g_main_window@th105@@3PAUHWND__@@A",
-  "?g_text_glyph_transform@th105@@3UGlyphTransform@1@A=?g_text_glyph_transform@th105@@3UGlyphTransform@1@A",
-  "?g_text_accent_transform@th105@@3UGlyphTransform@1@A=?g_text_accent_transform@th105@@3UGlyphTransform@1@A",
+  "?g_text_glyph_transform@th105@@3U_MAT2@@A=?g_text_glyph_transform@th105@@3U_MAT2@@A",
+  "?g_text_accent_transform@th105@@3U_MAT2@@A=?g_text_accent_transform@th105@@3U_MAT2@@A",
   "__imp__CreateFontA@56=__imp__CreateFontA@56",
   "__imp__GetDC@4=__imp__GetDC@4",
   "__imp__SelectObject@8=__imp__SelectObject@8",
@@ -20827,7 +20827,7 @@ profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
-linked_coff_sources = ["src/library/ScriptStringCompare.cpp", "src/library/FontMarkupStringGrowthProviders.cpp", "src/library/FontMarkupPlacementDelete.cpp", "src/assets/TextFontOwner.cpp", "src/library/StringDequeMapAllocation.cpp"]
+linked_coff_sources = ["src/library/ScriptStringCompare.cpp", "src/library/FontMarkupStringAllocate.cpp", "src/library/FontMarkupPlacementDelete.cpp", "src/assets/TextFontOwner.cpp", "src/library/StringDequeMapAllocation.cpp"]
 notes = "Exact 326-byte renderer through the private aligned CIL parser. Native COFF supplies the font owner and the SDK cdecl map allocator; LTCG sees the color helpers. The parser comparison follows the renderer call and includes complete cleanup EH and readonly tag literals."
 link_literals = [
   { symbol = "??_C@_04PGDNEJP@?5?$DN?7?6?$AA@", target = "??_C@_04PGDNEJP@?5?$DN?7?6?$AA@", read_offsets = [0, 4] },
@@ -20849,8 +20849,8 @@ link_data_targets = [
   "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4",
   "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0",
   "?g_main_window@th105@@3PAUHWND__@@A=?g_main_window@th105@@3PAUHWND__@@A",
-  "?g_text_glyph_transform@th105@@3UGlyphTransform@1@A=?g_text_glyph_transform@th105@@3UGlyphTransform@1@A",
-  "?g_text_accent_transform@th105@@3UGlyphTransform@1@A=?g_text_accent_transform@th105@@3UGlyphTransform@1@A",
+  "?g_text_glyph_transform@th105@@3U_MAT2@@A=?g_text_glyph_transform@th105@@3U_MAT2@@A",
+  "?g_text_accent_transform@th105@@3U_MAT2@@A=?g_text_accent_transform@th105@@3U_MAT2@@A",
   "__imp__CreateFontA@56=__imp__CreateFontA@56",
   "__imp__GetDC@4=__imp__GetDC@4",
   "__imp__SelectObject@8=__imp__SelectObject@8",
@@ -24265,7 +24265,7 @@ rel32_targets = [
   "?begin_dismissal@ScenarioResultResource@th105@@QAEXXZ=0x00454840",
   "?find@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z=0x00455A00",
   "?finish_fighter_slot_setup@FighterPhaseContext@th105@@QAEEH@Z=0x00465100",
-  "?get_player2_input@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
+  "?get_replay_storage@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
   "?get_slot_character@FighterPhaseContext@th105@@QBEPAVCharacter@2@I@Z=0x00464290",
   "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@@2@$0A@@std@@@std@@QAEXXZ=0x00435C00",
@@ -24434,7 +24434,7 @@ rel32_targets = [
   "?insert@?$_Tree@V?$_Tmap_traits@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@Z=0x0043DD10",
   "?load@ScoreData@th105@@QAE_NXZ=0x0042F6F0",
   "?push_back@?$deque@PAVCInputManager@@V?$allocator@PAVCInputManager@@@std@@@std@@QAEXABQAVCInputManager@@@Z=0x006183F0",
-  "?reload_common_resources@ProfileDeckRefreshFacade@th105@@QAEEEEE@Z=0x00434AC0",
+  "?reload_common_resources@CommonSpellResources@th105@@QAEEEEE@Z=0x00434AC0",
   "?reset_input_state_table@InputStateTableStorage@th105@@QAEXXZ=0x0040A510",
   "?set_master_gain@BgmService@th105@@QAEXM@Z=0x00403A30",
   "@__security_check_cookie@4=0x00689D25",
@@ -25038,7 +25038,7 @@ rel32_targets = [
   "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
-  "?prepare_match_runtime_by_mode@th105@@YAIH@Z=0x0043AC60",
+  "?prepare_match_by_mode@th105@@YAIH@Z=0x0043AC60",
   "?fade_bgm@th105@@YAXHH@Z=0x0043B140",
 ]
 
@@ -25998,7 +25998,7 @@ table_entries = 5
 
 [units.exact-first-sequence-prepare]
 kind = "probe"
-source = "src/battle/spell/SpellRuntime.cpp"
+source = "src/battle/spell/Spell.cpp"
 object = "build/match-units/ExactFirst_SequencePrepare.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -26032,7 +26032,7 @@ address = "0x00472230"
 symbol_base = "?update_battle_input@CBattleManager@th105@@UAEXXZ"
 rel32_targets = [
  "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
- "?get_player2_input@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
+ "?get_replay_storage@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
  "?publish_control_words@ReplayStorage@th105@@QAEXXZ=0x004289A0",
  "?update_scripted_input_state@Character@th105@@QAEXXZ=0x00463E40",
  "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
@@ -26101,7 +26101,7 @@ dir32_targets = [
 
 [units.exact-first-select-network-runtime]
 kind = "probe"
-source = "src/ui/select/SelectNetworkRuntime.cpp"
+source = "src/ui/select/SelectNetwork.cpp"
 object = "build/match-units/ExactFirst_SelectNetworkRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -26510,7 +26510,7 @@ jump_offset = 0x60
 
 [units.exact-first-effect-global-forwarders]
 kind = "probe"
-source = "src/battle/effects/EffectGlobalForwarders.cpp"
+source = "src/battle/effects/EffectGlobalCalls.cpp"
 object = "build/match-units/ExactFirst_EffectGlobalForwarders.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -26645,7 +26645,7 @@ rel32_targets = [
  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
  "?destroy_shared_battle_runtime@th105@@YAXXZ=0x004394E0",
  "?shutdown_profile_ui@th105@@YAEXZ=0x004402E0",
- "?clear_common_resources@ProfileDeckRefreshFacade@th105@@QAEXXZ=0x00433990",
+ "?clear_common_resources@CommonSpellResources@th105@@QAEXXZ=0x00433990",
  "?shutdown_scene_auxiliary@th105@@YAXXZ=0x006654C0",
  "?release_name_texture@PlayerSlotRecord@th105@@QAEXXZ=0x00431390",
  "?release_handle@WaveServiceLifetime@th105@@QAEEI@Z=0x00401BD0",
@@ -28388,8 +28388,8 @@ rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "??3@YAXPAX@Z=0x006898EA",
   "??2@YAPAXI@Z=0x00689DCB",
-  "?clear_common_resources@ProfileDeckRefreshFacade@th105@@QAEXXZ=0x00433990",
-  "?reload_common_resources@ProfileDeckRefreshFacade@th105@@QAEEEEE@Z=0x00434AC0",
+  "?clear_common_resources@CommonSpellResources@th105@@QAEXXZ=0x00433990",
+  "?reload_common_resources@CommonSpellResources@th105@@QAEEEEE@Z=0x00434AC0",
   "?load_character_card_resources@SpellCardResources@th105@@QAEEHCE@Z=0x00434A10",
   "?select_filter@CProfileDeckEdit@th105@@AAEXC@Z=0x00449E90",
   "?saved_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z=0x00431E50",
@@ -29153,7 +29153,7 @@ rel32_targets = [
 
 [units.exact-first-scene-interpolation]
 kind = "probe"
-source = "src/ui/scene/SceneInterpolationRuntime.cpp"
+source = "src/ui/scene/SceneInterpolation.cpp"
 object = "build/match-units/ExactFirst_SceneInterpolation.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -29324,11 +29324,11 @@ link_png_sdk = true
 link_png_read_callback = true
 link_named_import_targets = ["_D3DXCreateTexture@32=0x0068989C"]
 link_runtime_data = ["___security_cookie"]
-linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/battle/background/BackgroundInitializeCommon.cpp", "src/ui/design/CNumberNativeProviders.cpp", "src/battle/scenario/ScenarioResultLifetime.cpp", "src/library/DesignRectangleVector.cpp", "src/library/ScriptStringCompare.cpp", "src/library/CsvParserContainers.cpp", "src/ui/design/DesignRenderNativeProviders.cpp"]
+linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/battle/background/BackgroundInitializeCommon.cpp", "src/ui/design/CNumberTileLinked.cpp", "src/battle/scenario/ScenarioResultLifetime.cpp", "src/library/DesignRectangleVector.cpp", "src/library/ScriptStringCompare.cpp", "src/library/CsvParserContainers.cpp", "src/ui/design/DesignRenderLinked.cpp"]
 include_dirs = ["src/ui"]
 notes = "Real reader/bitmap/design context with native background, number, scenario-owner and rectangle allocator/cleanup providers. The rectangle fill is visible to LTCG with a public cdecl entry. The CSV loader witnesses the private parser entry, including its switch payload and cleanup EH. The exact bitmap loader witnesses the private uploader and both of its switch tables and index maps."
 link_data_targets = ["?g_d3d_backend@th105@@3UD3DBackend@1@A=dds_texture_backend_object", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__wsprintfA=__imp__wsprintfA", "?g_bitmap_texture_levels@th105@@3HA=?g_bitmap_texture_levels@th105@@3HA", "?g_bitmap_texture_base_level@th105@@3HA=?g_bitmap_texture_base_level@th105@@3HA", "?g_texture_palette@th105@@3VPaletteData@1@A=?g_texture_palette@th105@@3VPaletteData@1@A", "__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__SetFilePointer@16=__imp__SetFilePointer@16", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A", "?g_title_texture_cache_host@th105@@3PAXA=?g_title_texture_cache_host@th105@@3PAXA", "?g_renderer@th105@@3UCRenderer@1@A=g_render_mode_manager_device_base", "__imp__ReadFile@20=__imp__ReadFile@20", "__imp__CloseHandle@4=__imp__CloseHandle@4"]
-preserve_public_members = ["?clear_commands@CScript@@QAEXXZ", "?case_insensitive_crc32@th105@@YAIPBEH@Z", "?mt19937_seed_u32@th105@@YAXI@Z", "??1ScopedTextureManagerLock@th105@@QAE@XZ", "?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z"]
+preserve_public_members = ["?clear_commands@CScript@@QAEXXZ", "?case_insensitive_crc32@th105@@YAIPBEH@Z", "?mt19937_seed_u32@th105@@YAXI@Z", "??1ScopedCriticalSection@th105@@QAE@XZ", "?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z"]
 
 link_literals = [
   { symbol = "??_C@_05OHLMCMDJ@1?45?42?$AA@", target = "??_C@_05OHLMCMDJ@1?45?42?$AA@", read_offsets = [0], allow_pointer_push = true },
@@ -29600,8 +29600,8 @@ link_runtime_data = ["___security_cookie"]
 link_xiph_sdk = true
 link_ogg_callbacks = true
 link_numeric_literals = [{ symbol = "__real@41f0000000000000", target = "__real@41f0000000000000" }, { symbol = "__real@40e0000000000000", target = "__real@40e0000000000000" }, { symbol = "__real@4f800000", target = "__real@4f800000" }]
-preserve_public_members = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z", "??1FileReaderOwner@th105@@QAE@XZ", "?update@BgmStreamRuntime@th105@@QAE_NXZ", "?start@BgmStreamRuntime@th105@@QAE_NXZ"]
-link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB"]
+preserve_public_members = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z", "??1FileReaderOwner@th105@@QAE@XZ", "?update@BgmStream@th105@@QAE_NXZ", "?start@BgmStream@th105@@QAE_NXZ"]
+link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B=?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB"]
 notes = "Silent-buffer initializer with the real sound buffer class. The BGM start is load_raw's third caller (inlined, source zero) and realigns its own frame, so LTCG neither specializes the size nor passes it in EBX."
 
 [[units.exact-first-wave-buffer-initialize-linked.functions]]
@@ -29623,7 +29623,7 @@ rel32_targets = ["_memset=0x0068A440"]
 
 [units.exact-first-bgm-stream-runtime]
 kind = "linked_candidate"
-source = "src/audio/BgmStreamRuntime.cpp"
+source = "src/audio/BgmStream.cpp"
 object = "build/match-units/ExactFirst_BgmStreamRuntime.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
@@ -29632,13 +29632,13 @@ link_runtime_data = ["___security_cookie"]
 link_xiph_sdk = true
 link_ogg_callbacks = true
 link_numeric_literals = [{ symbol = "__real@41f0000000000000", target = "__real@41f0000000000000" }, { symbol = "__real@40e0000000000000", target = "__real@40e0000000000000" }, { symbol = "__real@4f800000", target = "__real@4f800000" }]
-preserve_public_members = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z", "??1FileReaderOwner@th105@@QAE@XZ", "?update@BgmStreamRuntime@th105@@QAE_NXZ", "?start@BgmStreamRuntime@th105@@QAE_NXZ"]
-link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB"]
+preserve_public_members = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z", "??1FileReaderOwner@th105@@QAE@XZ", "?update@BgmStream@th105@@QAE_NXZ", "?start@BgmStream@th105@@QAE_NXZ"]
+link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B=?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB"]
 notes = "Exact stream handoff and DirectSound gain conversion. Start and update stay exported to preserve this link context; their private entries are compared in the loading- and playback-worker units respectively."
 
 [[units.exact-first-bgm-stream-runtime.functions]]
 address = "0x00402FC0"
-symbol_base = "?handoff@BgmStreamRuntime@th105@@QAEXPAU12@@Z"
+symbol_base = "?handoff@BgmStream@th105@@QAEXPAU12@@Z"
 rel32_targets = ["?clear@CDSBuffer@@QAEXXZ=0x00418610", "__chkstk=0x0068D880", "_ov_time_tell=0x0067C6C0", "_ov_time_seek=0x0067C5C0", "_memcpy=0x0068AA30", "@__security_check_cookie@4=0x00689D25", "?fill_ogg_pcm_block@th105@@YGIPAUOggStreamSource@1@PAX@Z=0x00418B70"]
 
 [[units.exact-first-bgm-stream-runtime.functions]]
@@ -29656,14 +29656,14 @@ link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 link_xiph_sdk = true
 linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/library/UnsignedIntVector.cpp"]
-preserve_public_members = ["?lookup@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@I@Z", "?allocate_handle@BgmService@th105@@QAE?AUBgmHandleResult@2@XZ"]
+preserve_public_members = ["?lookup@BgmStreamManager@th105@@QAEPAUBgmStream@2@I@Z", "?allocate_handle@BgmService@th105@@QAE?AUBgmHandleResult@2@XZ"]
 notes = "Real BGM manager/stream lifetime graph. Owning manager destructor403F60 exact279 plus complete four-state cleanup EH; stream220/spatial buffer139/reader15 remain exact. Genuine unsigned-list/vector COFF preserves observed cleanup ABI. Other allocation/token roots remain unaccepted."
-link_data_targets = ["__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__InitializeCriticalSection@4=__imp__InitializeCriticalSection@4", "__imp__DeleteCriticalSection@4=__imp__DeleteCriticalSection@4"]
+link_data_targets = ["__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B=?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__InitializeCriticalSection@4=__imp__InitializeCriticalSection@4", "__imp__DeleteCriticalSection@4=__imp__DeleteCriticalSection@4"]
 link_vtables = [{ symbol = "??_7CDSBuffer@@6B@", target = "??_7DirectSoundResourceBase@th105@@6B@", initializer = "?initialize@CDSBuffer@@UAE_NPBXI@Z=0x00418310", entry = "??_GCDSBuffer@@UAEPAXI@Z=0x004182A0", target_type_name = ".?AVCDSBuffer@@" }, { symbol = "??_7CDS3DBuffer@@6B@", target = "??_7DirectSoundResourceDerived@th105@@6B@", initializer = "?initialize@CDS3DBuffer@@UAE_NPBXI@Z=0x00418180", entry = "??_GCDS3DBuffer@@UAEPAXI@Z=0x004180D0", target_type_name = ".?AVCDS3DBuffer@@" }, { symbol = "??_7BgmStreamManager@th105@@6B@", target = "??_7BgmStreamManager@th105@@6B@", entry = "??_GBgmStreamManager@th105@@UAEPAXI@Z=0x00404090", target_type_name = ".?AV?$CHandleManagerEx@VBgmBuffer@@@@" }, { symbol = "??_7CCriticalSection@th105@@6B@", target = "??_7CCriticalSection@th105@@6B@", entry = "??_GCCriticalSection@th105@@UAEPAXI@Z=0x0040ABE0", target_type_name = ".?AVCCriticalSection@@" }]
 
 [[units.exact-first-bgm-stream-lifetime.functions]]
 address = "0x00402880"
-symbol_base = "??1BgmStreamRuntime@th105@@QAE@XZ"
+symbol_base = "??1BgmStream@th105@@QAE@XZ"
 private_from = { caller = "0x00403F60", site = "0x00403FD3", through_exact_caller = true }
 eh_cleanup = { handler = "0x006BD8DE", info = "0x006E3ED4" }
 rel32_targets = ["_ov_clear=0x0067A890", "??3@YAXPAX@Z=0x006898EA", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "??1CDSBuffer@@UAE@XZ=0x004182E0", "??1OggStreamSource@th105@@QAE@XZ=0x00418A00", "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ=0x00401E00"]
@@ -29683,7 +29683,7 @@ private_from = { caller = "0x00402880", site = "0x006BD8D9", cleanup = 2, throug
 address = "0x00403F60"
 symbol_base = "??1BgmStreamManager@th105@@UAE@XZ"
 eh_cleanup = { handler = "0x006BDA2C", info = "0x006E4054" }
-rel32_targets = ["??1BgmStreamRuntime@th105@@QAE@XZ=0x00402880", "??3@YAXPAX@Z=0x006898EA", "__invalid_parameter_noinfo=0x0068A143", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "??1?$vector@PAUBgmStreamRuntime@th105@@V?$allocator@PAUBgmStreamRuntime@th105@@@std@@@std@@QAE@XZ=0x00405060", "??1?$vector@IV?$allocator@I@std@@@std@@QAE@XZ=0x0040C240", "??1?$list@IV?$allocator@I@std@@@std@@QAE@XZ=0x004021B0", "??1CCriticalSection@th105@@UAE@XZ=0x0040AC10"]
+rel32_targets = ["??1BgmStream@th105@@QAE@XZ=0x00402880", "??3@YAXPAX@Z=0x006898EA", "__invalid_parameter_noinfo=0x0068A143", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "??1?$vector@PAUBgmStream@th105@@V?$allocator@PAUBgmStream@th105@@@std@@@std@@QAE@XZ=0x00405060", "??1?$vector@IV?$allocator@I@std@@@std@@QAE@XZ=0x0040C240", "??1?$list@IV?$allocator@I@std@@@std@@QAE@XZ=0x004021B0", "??1CCriticalSection@th105@@UAE@XZ=0x0040AC10"]
 
 [[units.exact-first-bgm-stream-lifetime.functions]]
 address = "0x00404090"
@@ -29703,7 +29703,7 @@ link_xiph_sdk = true
 link_ogg_callbacks = true
 link_numeric_literals = [{ symbol = "__real@41f0000000000000", target = "__real@41f0000000000000" }]
 linked_cil_sources = [{ source = "src/audio/BgmBufferVolume.cpp", inline_mode = "explicit" }]
-preserve_public_members = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z", "??1FileReaderOwner@th105@@QAE@XZ", "?lookup@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@I@Z", "?play@BgmService@th105@@QAE_NUBgmHandleResult@2@PBD_NM@Z", "?handoff@BgmStreamRuntime@th105@@QAEXPAU12@@Z"]
+preserve_public_members = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z", "??1FileReaderOwner@th105@@QAE@XZ", "?lookup@BgmStreamManager@th105@@QAEPAUBgmStream@2@I@Z", "?play@BgmService@th105@@QAE_NUBgmHandleResult@2@PBD_NM@Z", "?handoff@BgmStream@th105@@QAEXPAU12@@Z"]
 link_data_targets = [
   "__imp__CreateFileA@28=__imp__CreateFileA@28",
   "__imp__TerminateProcess@8=__imp__TerminateProcess@8",
@@ -29718,7 +29718,7 @@ link_data_targets = [
   "__imp__MessageBoxA@16=__imp__MessageBoxA@16",
   "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error",
   "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error",
-  "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B",
+  "?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B=?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B",
   "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A",
   "_create_sound_buffer_error=_create_sound_buffer_error",
   "_direct_sound_error_title=_direct_sound_error_title",
@@ -29739,8 +29739,8 @@ address = "0x00403CE0"
 symbol_base = "?run_bgm_loading_worker@th105@@YAXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?lookup@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@I@Z=0x00404330",
-  "?start@BgmStreamRuntime@th105@@QAE_NXZ=0x00402A00",
+  "?lookup@BgmStreamManager@th105@@QAEPAUBgmStream@2@I@Z=0x00404330",
+  "?start@BgmStream@th105@@QAE_NXZ=0x00402A00",
   "?_Buynode@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@2@PAU342@0ABUBgmHandleResult@th105@@@Z=0x004129E0",
   "?_Incsize@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEXI@Z=0x0040C6D0",
   "??3@YAXPAX@Z=0x006898EA",
@@ -29749,9 +29749,9 @@ rel32_targets = [
 
 [[units.exact-first-bgm-loading-worker.functions]]
 address = "0x00402A00"
-symbol_base = "?start@BgmStreamRuntime@th105@@QAE_NXZ"
+symbol_base = "?start@BgmStream@th105@@QAE_NXZ"
 private_from = { caller = "0x00403CE0", site = "0x00403D4B" }
-rel32_targets = ["?open@OggStreamSource@th105@@QAE_NPBD@Z=0x00418A10", "?update@BgmStreamRuntime@th105@@QAE_NXZ=0x00402C10", "?handoff@BgmStreamRuntime@th105@@QAEXPAU12@@Z=0x00402FC0", "?clear@CDSBuffer@@QAEXXZ=0x00418610", "?linear_gain_to_ds_volume@th105@@YGHM@Z=0x00418990"]
+rel32_targets = ["?open@OggStreamSource@th105@@QAE_NPBD@Z=0x00418A10", "?update@BgmStream@th105@@QAE_NXZ=0x00402C10", "?handoff@BgmStream@th105@@QAEXPAU12@@Z=0x00402FC0", "?clear@CDSBuffer@@QAEXXZ=0x00418610", "?linear_gain_to_ds_volume@th105@@YGHM@Z=0x00418990"]
 
 [[units.exact-first-bgm-loading-worker.functions]]
 address = "0x00418A10"
@@ -29768,7 +29768,7 @@ rel32_targets = ["_strcpy_s=0x0068AD95", "?open@FileReaderOwner@th105@@QAE_NPBD@
 
 [units.network-winsock-base-destructor]
 kind = "probe"
-source = "src/network/transport/NetworkWinsockConstructorRuntime.cpp"
+source = "src/network/transport/NetworkWinsockConstructor.cpp"
 object = "build/match-units/NetworkWinsockBaseDestructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -29785,7 +29785,7 @@ object = "build/match-units/ExactFirst_NetworkUdpLifetime.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
 linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/library/UnsignedIntVector.cpp"]
-linked_cil_sources = [{ source = "src/platform/BattleThreadHandleRuntime.cpp", inline_mode = "default" }, { source = "src/library/NetworkWinsockTreeCleanup.cpp", inline_mode = "disabled" }, { source = "src/library/UnsignedDequeCleanup.cpp", inline_mode = "default" }]
+linked_cil_sources = [{ source = "src/platform/BattleThreadHandle.cpp", inline_mode = "default" }, { source = "src/library/NetworkWinsockTreeCleanup.cpp", inline_mode = "disabled" }, { source = "src/library/UnsignedDequeCleanup.cpp", inline_mode = "default" }]
 notes = "Use real CIL token-deque cleanup with the ordinary ECX _Tidy entry. This keeps 13 unwind states in the owner constructor and 11 in the owner destructor."
 link_data_targets = ["__imp__InitializeCriticalSection@4=__imp__InitializeCriticalSection@4", "__imp__DeleteCriticalSection@4=__imp__DeleteCriticalSection@4", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "__imp__SetThreadPriority@8=__imp__SetThreadPriority@8", "__imp__GetExitCodeThread@8=__imp__GetExitCodeThread@8", "__imp__CloseHandle@4=__imp__CloseHandle@4"]
 link_runtime = "static"
@@ -30230,13 +30230,13 @@ link_data_targets = [
   "?graphics_display_error@th105@@3QBDB=?graphics_display_error@th105@@3QBDB",
   "?graphics_error_title@th105@@3QBDB=?graphics_error_title@th105@@3QBDB",
   "?sound_buffer_error@th105@@3QBDB=?sound_buffer_error@th105@@3QBDB",
-  "?sound_class_id@th105@@3UGuid@1@B=?sound_class_id@th105@@3UGuid@1@B",
+  "?sound_class_id@th105@@3U_GUID@@B=?sound_class_id@th105@@3U_GUID@@B",
   "?sound_cooperative_error@th105@@3QBDB=?sound_cooperative_error@th105@@3QBDB",
   "?sound_create_error@th105@@3QBDB=?sound_create_error@th105@@3QBDB",
   "?sound_initialize_error@th105@@3QBDB=?sound_initialize_error@th105@@3QBDB",
-  "?sound_interface_id@th105@@3UGuid@1@B=?sound_interface_id@th105@@3UGuid@1@B",
+  "?sound_interface_id@th105@@3U_GUID@@B=?sound_interface_id@th105@@3U_GUID@@B",
   "?sound_listener_error@th105@@3QBDB=?sound_listener_error@th105@@3QBDB",
-  "?sound_listener_id@th105@@3UGuid@1@B=?sound_listener_id@th105@@3UGuid@1@B",
+  "?sound_listener_id@th105@@3U_GUID@@B=?sound_listener_id@th105@@3U_GUID@@B",
   "__imp__CoCreateInstance@20=__imp__CoCreateInstance@20",
   "__imp__CoInitialize@4=__imp__CoInitialize@4",
   "__imp__CreateThread@24=__imp__CreateThread@24",
@@ -30269,7 +30269,7 @@ private_from = { caller = "0x0040D810", site = "0x0040D90C" }
 
 [units.exact-first-tile-texture-options]
 kind = "linked_candidate"
-source = "src/ui/design/CNumberTileTextureOptionsUnit.cpp"
+source = "src/ui/design/CNumberTileTextureOptionsLinked.cpp"
 object = "build/match-units/ExactFirst_TileTextureOptions.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
@@ -30460,7 +30460,7 @@ notes = "Browse policy, exact at 511 bytes: the confirm branch ends with its own
 [[units.exact-first-replay-menu-browse.functions]]
 address = "0x00446860"
 symbol_base = "?update_browse_state@CMenuReplay@th105@@AAE_NXZ"
-rel32_targets = ["?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "?move_page_forward@MenuCursorState@th105@@QAEXXZ=0x0043F5D0", "?move_page_backward@MenuCursorState@th105@@QAEXXZ=0x0043F560", "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20", "?row_is_directory@CFileList@th105@@QAEEI@Z=0x00439A60", "?enter_directory@CFileList@th105@@QAEXI@Z=0x00439A80", "?refresh_file_list@CMenuReplay@th105@@AAEXXZ=0x00446770", "?row_at@CFileList@th105@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@Z=0x004399A0", "?current_directory@CFileList@th105@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ=0x00439570", "?get_player2_input@th105@@YAPAUReplayStorage@1@XZ=0x0043B060", "?load@ReplayStorage@th105@@QAE_NPBD@Z=0x0042C5C0", "?go_parent_directory@CFileList@th105@@QAEEXZ=0x004398B0", "__invalid_parameter_noinfo=0x0068A143", "@__security_check_cookie@4=0x00689D25", "?push_back@?$list@HV?$allocator@H@std@@@std@@QAEXABH@Z=0x004229A0", "?back@?$list@HV?$allocator@H@std@@@std@@QAEAAHXZ=0x004509A0", "?pop_back@?$list@HV?$allocator@H@std@@@std@@QAEXXZ=0x004220D0", "?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@PAU342@0ABH@Z=0x00421F30", "?_Incsize@?$list@HV?$allocator@H@std@@@std@@IAEXI@Z=0x00440370", "?pop_back@?$list@HV?$allocator@H@std@@@std@@QAEXXZ=0x004220D0"]
+rel32_targets = ["?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "?move_page_forward@MenuCursorState@th105@@QAEXXZ=0x0043F5D0", "?move_page_backward@MenuCursorState@th105@@QAEXXZ=0x0043F560", "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20", "?row_is_directory@CFileList@th105@@QAEEI@Z=0x00439A60", "?enter_directory@CFileList@th105@@QAEXI@Z=0x00439A80", "?refresh_file_list@CMenuReplay@th105@@AAEXXZ=0x00446770", "?row_at@CFileList@th105@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@Z=0x004399A0", "?current_directory@CFileList@th105@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ=0x00439570", "?get_replay_storage@th105@@YAPAUReplayStorage@1@XZ=0x0043B060", "?load@ReplayStorage@th105@@QAE_NPBD@Z=0x0042C5C0", "?go_parent_directory@CFileList@th105@@QAEEXZ=0x004398B0", "__invalid_parameter_noinfo=0x0068A143", "@__security_check_cookie@4=0x00689D25", "?push_back@?$list@HV?$allocator@H@std@@@std@@QAEXABH@Z=0x004229A0", "?back@?$list@HV?$allocator@H@std@@@std@@QAEAAHXZ=0x004509A0", "?pop_back@?$list@HV?$allocator@H@std@@@std@@QAEXXZ=0x004220D0", "?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@PAU342@0ABH@Z=0x00421F30", "?_Incsize@?$list@HV?$allocator@H@std@@@std@@IAEXI@Z=0x00440370", "?pop_back@?$list@HV?$allocator@H@std@@@std@@QAEXXZ=0x004220D0"]
 
 [units.vc8-string-count-append-origin]
 kind = "probe"
@@ -30515,19 +30515,19 @@ link_runtime_data = ["___security_cookie"]
 link_xiph_sdk = true
 link_ogg_callbacks = true
 link_numeric_literals = [{ symbol = "__real@41f0000000000000", target = "__real@41f0000000000000" }, { symbol = "__real@40e0000000000000", target = "__real@40e0000000000000" }, { symbol = "__real@4f800000", target = "__real@4f800000" }]
-preserve_public_members = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z", "??1FileReaderOwner@th105@@QAE@XZ", "?lookup@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@I@Z", "?play@BgmService@th105@@QAE_NUBgmHandleResult@2@PBD_NM@Z", "?handoff@BgmStreamRuntime@th105@@QAEXPAU12@@Z"]
-link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB", "__imp__SetEvent@4=__imp__SetEvent@4", "__imp__WaitForSingleObject@8=__imp__WaitForSingleObject@8", "?g_bgm_service@th105@@3UBgmService@1@A=?g_bgm_playback_worker_service@th105@@3UBgmPlaybackWorkerView@1@A"]
+preserve_public_members = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z", "??1FileReaderOwner@th105@@QAE@XZ", "?lookup@BgmStreamManager@th105@@QAEPAUBgmStream@2@I@Z", "?play@BgmService@th105@@QAE_NUBgmHandleResult@2@PBD_NM@Z", "?handoff@BgmStream@th105@@QAEXPAU12@@Z"]
+link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B=?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB", "__imp__SetEvent@4=__imp__SetEvent@4", "__imp__WaitForSingleObject@8=__imp__WaitForSingleObject@8", "?g_bgm_service@th105@@3UBgmService@1@A=?g_bgm_playback_worker_service@th105@@3UBgmPlaybackWorkerView@1@A"]
 notes = "Canonical playback worker and stream update through the real BGM service, handle and stream graph. The separate /Ob1 volume CIL preserves the private EDI update receiver. Local optimization around start makes update align its own frame. The volume helper is compared via all three update call sites."
 linked_cil_sources = [{ source = "src/audio/BgmBufferVolume.cpp", inline_mode = "explicit" }]
 
 [[units.exact-first-bgm-playback-worker.functions]]
 address = "0x00403B90"
 symbol_base = "?run_bgm_playback_worker@th105@@YAXXZ"
-rel32_targets = ["?lookup@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@I@Z=0x00404330", "?update@BgmStreamRuntime@th105@@QAE_NXZ=0x00402C10", "__invalid_parameter_noinfo=0x0068A143", "??3@YAXPAX@Z=0x006898EA", "?_Buynode@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@2@PAU342@0ABUBgmHandleResult@th105@@@Z=0x004129E0", "?_Incsize@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEXI@Z=0x0040C6D0"]
+rel32_targets = ["?lookup@BgmStreamManager@th105@@QAEPAUBgmStream@2@I@Z=0x00404330", "?update@BgmStream@th105@@QAE_NXZ=0x00402C10", "__invalid_parameter_noinfo=0x0068A143", "??3@YAXPAX@Z=0x006898EA", "?_Buynode@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@2@PAU342@0ABUBgmHandleResult@th105@@@Z=0x004129E0", "?_Incsize@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEXI@Z=0x0040C6D0"]
 
 [[units.exact-first-bgm-playback-worker.functions]]
 address = "0x00402C10"
-symbol_base = "?update@BgmStreamRuntime@th105@@QAE_NXZ"
+symbol_base = "?update@BgmStream@th105@@QAE_NXZ"
 private_from = { caller = "0x00403B90", site = "0x00403C20" }
 rel32_targets = ["?stop_if_playing@CDSBuffer@@QAEJXZ=0x004185E0", "__chkstk=0x0068D880", "_memcpy=0x0068AA30", "@__security_check_cookie@4=0x00689D25", "?fill_ogg_pcm_block@th105@@YGIPAUOggStreamSource@1@PAX@Z=0x00418B70", "?linear_gain_to_ds_volume@th105@@YGHM@Z=0x00418990", "?set_volume@CDSBuffer@@QAEXJ@Z=0x00401830"]
 
@@ -30546,7 +30546,7 @@ site = "0x00403C20"
 source_file = "src/audio/BgmPlaybackWorker.cpp"
 leaf_source = "src/audio/BgmBufferVolume.cpp"
 via = [
- { address = "0x00402C10", symbol_base = "?update@BgmStreamRuntime@th105@@QAE_NXZ", source_file = "src/audio/BgmStreamRuntime.cpp", sites = ["0x00402EDD", "0x00402F66", "0x00402F8E"] },
+ { address = "0x00402C10", symbol_base = "?update@BgmStream@th105@@QAE_NXZ", source_file = "src/audio/BgmStream.cpp", sites = ["0x00402EDD", "0x00402F66", "0x00402F8E"] },
 ]
 
 [[units.exact-first-csv-file-loading.functions]]
@@ -30761,7 +30761,7 @@ link_runtime_data = ["___security_cookie"]
 link_xiph_sdk = true
 linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/library/UnsignedIntVector.cpp"]
 notes = "Actual0x458 global wave service. Complete143/128 owner lifetimes and193/145 typed member constructors pass full EH and real startup/table/atexit proofs. Each member entry requires a freshly exact global constructor and actual single call; no synthetic ABI or helper credit."
-link_data_targets = ["__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__InitializeCriticalSection@4=__imp__InitializeCriticalSection@4", "__imp__DeleteCriticalSection@4=__imp__DeleteCriticalSection@4", "__imp__SetThreadPriority@8=__imp__SetThreadPriority@8", "__imp__GetExitCodeThread@8=__imp__GetExitCodeThread@8", "__imp__CloseHandle@4=__imp__CloseHandle@4"]
+link_data_targets = ["__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B=?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__InitializeCriticalSection@4=__imp__InitializeCriticalSection@4", "__imp__DeleteCriticalSection@4=__imp__DeleteCriticalSection@4", "__imp__SetThreadPriority@8=__imp__SetThreadPriority@8", "__imp__GetExitCodeThread@8=__imp__GetExitCodeThread@8", "__imp__CloseHandle@4=__imp__CloseHandle@4"]
 link_vtables = [{ symbol = "??_7CDSBuffer@@6B@", target = "??_7DirectSoundResourceBase@th105@@6B@", initializer = "?initialize@CDSBuffer@@UAE_NPBXI@Z=0x00418310", entry = "??_GCDSBuffer@@UAEPAXI@Z=0x004182A0", target_type_name = ".?AVCDSBuffer@@" }, { symbol = "??_7CDS3DBuffer@@6B@", target = "??_7DirectSoundResourceDerived@th105@@6B@", initializer = "?initialize@CDS3DBuffer@@UAE_NPBXI@Z=0x00418180", entry = "??_GCDS3DBuffer@@UAEPAXI@Z=0x004180D0", target_type_name = ".?AVCDS3DBuffer@@" }, { symbol = "??_7CCriticalSection@th105@@6B@", target = "??_7CCriticalSection@th105@@6B@", entry = "??_GCCriticalSection@th105@@UAEPAXI@Z=0x0040ABE0", target_type_name = ".?AVCCriticalSection@@" }, { symbol = "??_7?$CHandleManager@PAVCWaveBuffer@@@@6B@", target = "??_7?$CHandleManager@PAVCWaveBuffer@@@@6B@", entry = "??_G?$CHandleManager@PAVCWaveBuffer@@@@UAEPAXI@Z=0x00402090", target_type_name = ".?AV?$CHandleManager@PAVCWaveBuffer@@@@" }, { symbol = "??_7?$CHandleManager@PAVCDSBuffer@@@@6B@", target = "??_7?$CHandleManager@PAVCDSBuffer@@@@6B@", entry = "??_G?$CHandleManager@PAVCDSBuffer@@@@UAEPAXI@Z=0x004020B0", target_type_name = ".?AV?$CHandleManager@PAVCDSBuffer@@@@" }]
 link_objects = [{ symbol = "?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A", target = "wave_service_lifetime_object", size = 1112, layout_source = "src/audio/WaveServiceLifetime.cpp", initializer = "0x006BE6F0", initializer_table = "0x006C035C", atexit = "0x0068AF1E", destructor_callback = "0x006BEDC0" }]
 link_wave_lifetime_callbacks = true
@@ -30806,9 +30806,9 @@ link_xiph_sdk = true
 linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/library/UnsignedIntVector.cpp"]
 linked_cil_sources = [{ source = "src/library/BgmPointerAccessor.cpp", inline_mode = "disabled" }, { source = "src/library/WaveFreeSlotErase.cpp", inline_mode = "disabled" }]
 notes = "BGM service and stream lifetime roots, shutdown 449, allocation wrapper 28, acquisition 401 and release 184 match. Genuine checked SDK accessor and erase boundaries recover the native private allocator and constructor calls."
-link_data_targets = ["__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__InitializeCriticalSection@4=__imp__InitializeCriticalSection@4", "__imp__DeleteCriticalSection@4=__imp__DeleteCriticalSection@4", "__imp__SetThreadPriority@8=__imp__SetThreadPriority@8", "__imp__GetExitCodeThread@8=__imp__GetExitCodeThread@8", "__imp__CloseHandle@4=__imp__CloseHandle@4", "__imp__CreateThread@24=__imp__CreateThread@24", "__imp__SetEvent@4=__imp__SetEvent@4"]
+link_data_targets = ["__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B=?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__InitializeCriticalSection@4=__imp__InitializeCriticalSection@4", "__imp__DeleteCriticalSection@4=__imp__DeleteCriticalSection@4", "__imp__SetThreadPriority@8=__imp__SetThreadPriority@8", "__imp__GetExitCodeThread@8=__imp__GetExitCodeThread@8", "__imp__CloseHandle@4=__imp__CloseHandle@4", "__imp__CreateThread@24=__imp__CreateThread@24", "__imp__SetEvent@4=__imp__SetEvent@4"]
 link_vtables = [{ symbol = "??_7BgmStreamManager@th105@@6B@", target = "??_7BgmStreamManager@th105@@6B@", entry = "??_GBgmStreamManager@th105@@UAEPAXI@Z=0x00404090", target_type_name = ".?AV?$CHandleManagerEx@VBgmBuffer@@@@" }, { symbol = "??_7CCriticalSection@th105@@6B@", target = "??_7CCriticalSection@th105@@6B@", entry = "??_GCCriticalSection@th105@@UAEPAXI@Z=0x0040ABE0", target_type_name = ".?AVCCriticalSection@@" }, { symbol = "??_7CDSBuffer@@6B@", target = "??_7DirectSoundResourceBase@th105@@6B@", initializer = "?initialize@CDSBuffer@@UAE_NPBXI@Z=0x00418310", entry = "??_GCDSBuffer@@UAEPAXI@Z=0x004182A0", target_type_name = ".?AVCDSBuffer@@" }]
-preserve_public_members = ["?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ", "??1BgmAllocationLock@th105@@QAE@XZ"]
+preserve_public_members = ["?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ", "??1ScopedCriticalSection@th105@@QAE@XZ"]
 link_objects = [{ symbol = "?g_bgm_service@th105@@3UBgmService@1@A", target = "bgm_service_lifetime_object", size = 180, layout_source = "src/audio/BgmServiceLifetime.cpp", initializer = "0x006BE710", initializer_table = "0x006C0360", atexit = "0x0068AF1E", destructor_callback = "0x006BEDD0" }]
 
 [[units.exact-first-bgm-service-lifetime.functions]]
@@ -30829,7 +30829,7 @@ rel32_targets = ["??0BgmStreamManager@th105@@QAE@XZ=0x00403ED0", "??1BgmStreamMa
 address = "0x00403ED0"
 symbol_base = "??0BgmStreamManager@th105@@QAE@XZ"
 eh_cleanup = { handler = "0x006BE496", info = "0x006E4CC8" }
-rel32_targets = ["@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "??1?$vector@PAUBgmStreamRuntime@th105@@V?$allocator@PAUBgmStreamRuntime@th105@@@std@@@std@@QAE@XZ=0x00405060", "??1?$vector@IV?$allocator@I@std@@@std@@QAE@XZ=0x0040C240", "?_Buynode@?$list@IV?$allocator@I@std@@@std@@IAEPAU_Node@?$_List_nod@IV?$allocator@I@std@@@2@XZ=0x004040B0"]
+rel32_targets = ["@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "??1?$vector@PAUBgmStream@th105@@V?$allocator@PAUBgmStream@th105@@@std@@@std@@QAE@XZ=0x00405060", "??1?$vector@IV?$allocator@I@std@@@std@@QAE@XZ=0x0040C240", "?_Buynode@?$list@IV?$allocator@I@std@@@std@@IAEPAU_Node@?$_List_nod@IV?$allocator@I@std@@@2@XZ=0x004040B0"]
 private_from = { caller = "0x004032F0", site = "0x0040334B", through_exact_caller = true }
 
 [[units.exact-first-bgm-service-lifetime.functions]]
@@ -30840,29 +30840,29 @@ rel32_targets = ["?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640", "
 [[units.exact-first-bgm-service-lifetime.functions]]
 address = "0x004036C0"
 symbol_base = "?allocate_handle@BgmService@th105@@QAE?AUBgmHandleResult@2@XZ"
-rel32_targets = ["?acquire@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@AAUBgmHandleResult@2@@Z=0x004040D0"]
+rel32_targets = ["?acquire@BgmStreamManager@th105@@QAEPAUBgmStream@2@AAUBgmHandleResult@2@@Z=0x004040D0"]
 
 [[units.exact-first-bgm-service-lifetime.functions]]
 address = "0x004040D0"
-symbol_base = "?acquire@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@AAUBgmHandleResult@2@@Z"
+symbol_base = "?acquire@BgmStreamManager@th105@@QAEPAUBgmStream@2@AAUBgmHandleResult@2@@Z"
 private_from = { caller = "0x004036C0", site = "0x004036D0" }
 eh_cleanup = { handler = "0x006BE668", info = "0x006E4E34" }
 rel32_targets = [
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0BgmStreamRuntime@th105@@QAE@XZ=0x00402820",
-  "?push_back@?$vector@PAUBgmStreamRuntime@th105@@V?$allocator@PAUBgmStreamRuntime@th105@@@std@@@std@@QAEXABQAUBgmStreamRuntime@th105@@@Z=0x00404400",
+  "??0BgmStream@th105@@QAE@XZ=0x00402820",
+  "?push_back@?$vector@PAUBgmStream@th105@@V?$allocator@PAUBgmStream@th105@@@std@@@std@@QAEXABQAUBgmStream@th105@@@Z=0x00404400",
   "?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z=0x0040DCF0",
   "?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z=0x004026A0",
-  "?at@?$vector@PAUBgmStreamRuntime@th105@@V?$allocator@PAUBgmStreamRuntime@th105@@@std@@@std@@QAEAAPAUBgmStreamRuntime@th105@@I@Z=0x00417A90",
+  "?at@?$vector@PAUBgmStream@th105@@V?$allocator@PAUBgmStream@th105@@@std@@@std@@QAEAAPAUBgmStream@th105@@I@Z=0x00417A90",
   "__invalid_parameter_noinfo=0x0068A143",
-  "??1BgmAllocationLock@th105@@QAE@XZ=0x00401870",
+  "??1ScopedCriticalSection@th105@@QAE@XZ=0x00401870",
   "@__security_check_cookie@4=0x00689D25",
   "___CxxFrameHandler3=0x006899E7",
 ]
 
 [[units.exact-first-bgm-service-lifetime.functions]]
 address = "0x00402820"
-symbol_base = "??0BgmStreamRuntime@th105@@QAE@XZ"
+symbol_base = "??0BgmStream@th105@@QAE@XZ"
 private_from = { caller = "0x004040D0", sites = ["0x00404160", "0x00404231"], through_exact_caller = true }
 
 [[units.exact-first-bgm-service-lifetime.functions]]
@@ -30870,8 +30870,8 @@ address = "0x00404270"
 symbol_base = "?release@BgmStreamManager@th105@@QAEXI@Z"
 private_from = { caller = "0x004034F0", sites = ["0x00403571", "0x004035B9", "0x0040360D"], through_exact_caller = true }
 rel32_targets = [
-  "??1BgmStreamRuntime@th105@@QAE@XZ=0x00402880",
-  "?at@?$vector@PAUBgmStreamRuntime@th105@@V?$allocator@PAUBgmStreamRuntime@th105@@@std@@@std@@QAEAAPAUBgmStreamRuntime@th105@@I@Z=0x00417A90",
+  "??1BgmStream@th105@@QAE@XZ=0x00402880",
+  "?at@?$vector@PAUBgmStream@th105@@V?$allocator@PAUBgmStream@th105@@@std@@@std@@QAEAAPAUBgmStream@th105@@I@Z=0x00417A90",
   "?_Buynode@?$list@IV?$allocator@I@std@@@std@@IAEPAU_Node@?$_List_nod@IV?$allocator@I@std@@@2@PAU342@0ABI@Z=0x004129E0",
   "?_Incsize@?$list@IV?$allocator@I@std@@@std@@IAEXI@Z=0x00402700",
   "__invalid_parameter_noinfo=0x0068A143",
@@ -30888,18 +30888,18 @@ link_runtime_data = ["___security_cookie"]
 link_xiph_sdk = true
 link_ogg_callbacks = true
 link_numeric_literals = [{ symbol = "__real@41f0000000000000", target = "__real@41f0000000000000" }]
-preserve_public_members = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z", "??1FileReaderOwner@th105@@QAE@XZ", "?lookup@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@I@Z"]
-link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB", "__imp__SetEvent@4=__imp__SetEvent@4"]
+preserve_public_members = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z", "??1FileReaderOwner@th105@@QAE@XZ", "?lookup@BgmStreamManager@th105@@QAEPAUBgmStream@2@I@Z"]
+link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B=?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB", "__imp__SetEvent@4=__imp__SetEvent@4"]
 notes = "Complete BGM play351 through actual stream/Ogg/DirectSound providers and real BgmHandleResult queues. Queued loads push_front; immediate success pushes active_back under the service lock; failure retires and signals. Native true return preserved. Whole private prepare159 has independent caller/EH follow-up. PCM418B70 is now canonical252 as an unexported ordinary stdcall through the bounded exact-rooted real caller graph; no intermediate stream exactness or new source/FP change."
 
 [[units.exact-first-bgm-load-service.functions]]
 address = "0x004036E0"
 symbol_base = "?play@BgmService@th105@@QAE_NUBgmHandleResult@2@PBD_NM@Z"
-rel32_targets = ["?lookup@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@I@Z=0x00404330", "?prepare@BgmStreamRuntime@th105@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@MM@Z=0x00402960", "?start@BgmStreamRuntime@th105@@QAE_NXZ=0x00402A00", "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0", "?_Buynode@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@2@PAU342@0ABUBgmHandleResult@th105@@@Z=0x004129E0", "?_Incsize@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEXI@Z=0x0040C6D0"]
+rel32_targets = ["?lookup@BgmStreamManager@th105@@QAEPAUBgmStream@2@I@Z=0x00404330", "?prepare@BgmStream@th105@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@MM@Z=0x00402960", "?start@BgmStream@th105@@QAE_NXZ=0x00402A00", "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0", "?_Buynode@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@2@PAU342@0ABUBgmHandleResult@th105@@@Z=0x004129E0", "?_Incsize@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEXI@Z=0x0040C6D0"]
 
 [[units.exact-first-bgm-load-service.functions]]
 address = "0x00402960"
-symbol_base = "?prepare@BgmStreamRuntime@th105@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@MM@Z"
+symbol_base = "?prepare@BgmStream@th105@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@MM@Z"
 private_from = { caller = "0x004036E0", site = "0x0040375E", through_exact_caller = true }
 eh_cleanup = { handler = "0x006BDA98", info = "0x006E40BC" }
 rel32_targets = [
@@ -31123,11 +31123,11 @@ enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 link_xiph_sdk = true
-link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB"]
+link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B=?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB"]
 notes = "Wave load 224/224 and private token acquisition 364/364 with its full cleanup EH. The checked slot accessor and list erase retain separate SDK CIL boundaries."
 linked_cil_sources = [{ source = "src/library/SoundBufferSlotAccessor.cpp", inline_mode = "disabled" }, { source = "src/library/WaveFreeSlotErase.cpp", inline_mode = "disabled" }]
 linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/library/UnsignedIntVector.cpp"]
-preserve_public_members = ["??1ScopedTextureManagerLock@th105@@QAE@XZ"]
+preserve_public_members = ["??1ScopedCriticalSection@th105@@QAE@XZ"]
 link_vtables = [{ symbol = "??_7CDSBuffer@@6B@", target = "??_7DirectSoundResourceBase@th105@@6B@", initializer = "?initialize@CDSBuffer@@UAE_NPBXI@Z=0x00418310", entry = "??_GCDSBuffer@@UAEPAXI@Z=0x004182A0", target_type_name = ".?AVCDSBuffer@@" }]
 
 [[units.exact-first-wave-service-load.functions]]
@@ -31150,7 +31150,7 @@ rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "@__security_check_cookie@4=0x00689D25",
   "___CxxFrameHandler3=0x006899E7",
-  "??1ScopedTextureManagerLock@th105@@QAE@XZ=0x00401870",
+  "??1ScopedCriticalSection@th105@@QAE@XZ=0x00401870",
 ]
 
 [[units.exact-first-character-destructor.functions]]
@@ -31315,9 +31315,9 @@ through_exact_caller = true
 [units.exact-first-bgm-load-service.functions.private_from.stdcall_graph]
 stack_bytes = 8
 nodes = [
- { address = "0x00402A00", symbol_base = "?start@BgmStreamRuntime@th105@@QAE_NXZ" },
- { address = "0x00402C10", symbol_base = "?update@BgmStreamRuntime@th105@@QAE_NXZ" },
- { address = "0x00402FC0", symbol_base = "?handoff@BgmStreamRuntime@th105@@QAEXPAU12@@Z" },
+ { address = "0x00402A00", symbol_base = "?start@BgmStream@th105@@QAE_NXZ" },
+ { address = "0x00402C10", symbol_base = "?update@BgmStream@th105@@QAE_NXZ" },
+ { address = "0x00402FC0", symbol_base = "?handoff@BgmStream@th105@@QAEXPAU12@@Z" },
 ]
 edges = [
  { caller = "0x004036E0", callee = "0x00402A00", sites = ["0x004037AB"] },
@@ -31426,7 +31426,7 @@ dir32_targets = ["__ehhandler$??1ReplayStorage@th105@@QAE@XZ=_replay_storage_dto
 
 [units.vc8-result-input-table-lifetime]
 kind = "probe"
-source = "src/input/MenuInputRuntime.cpp"
+source = "src/input/MenuInput.cpp"
 object = "build/match-units/Vc8_ResultInputTableLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -32867,7 +32867,7 @@ notes = "Canonical exact 619/619 character-selection policy. Grouping each playe
 [[units.exact-first-select-character-update.functions]]
 address = "0x0041FC90"
 symbol_base = "?update_characters@CSelect@th105@@QAEHXZ"
-rel32_targets = ["?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20", "?bind_character@CSelect@th105@@QAEXHH@Z=0x0041FB80", "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40", "?prepare_scenario_match@th105@@YAXH@Z=0x0043AE90", "?fade_bgm@th105@@YAXHH@Z=0x0043B140", "?selector_random_roll@th105@@YAHH@Z=0x004067D0", "?prepare_match_runtime_by_mode@th105@@YAIH@Z=0x0043AC60"]
+rel32_targets = ["?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20", "?bind_character@CSelect@th105@@QAEXHH@Z=0x0041FB80", "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40", "?prepare_scenario_match@th105@@YAXH@Z=0x0043AE90", "?fade_bgm@th105@@YAXHH@Z=0x0043B140", "?selector_random_roll@th105@@YAHH@Z=0x004067D0", "?prepare_match_by_mode@th105@@YAIH@Z=0x0043AC60"]
 
 [[units.gpt-web-network-primary-packet-continuation.functions]]
 address = "0x0044E6D0"
@@ -32920,9 +32920,9 @@ enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 link_xiph_sdk = true
-link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB"]
+link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B=?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB"]
 notes = "Wave handle gain 109/109 and checked shared handle lookup 196/196 with complete cleanup EH. The ordinary ECX lock destructor preserves the native unwind call."
-preserve_public_members = ["??1ScopedTextureManagerLock@th105@@QAE@XZ"]
+preserve_public_members = ["??1ScopedCriticalSection@th105@@QAE@XZ"]
 
 [[units.exact-first-wave-handle-gain.functions]]
 address = "0x00401CE0"
@@ -32936,7 +32936,7 @@ eh_cleanup = { handler = "0x006BDD98", info = "0x006E43E8" }
 rel32_targets = [
   "?at@?$vector@PAPAVCDSBuffer@@V?$allocator@PAPAVCDSBuffer@@@std@@@std@@QAEAAPAPAVCDSBuffer@@I@Z=0x00417A90",
   "__invalid_parameter_noinfo=0x0068A143",
-  "??1ScopedTextureManagerLock@th105@@QAE@XZ=0x00401870",
+  "??1ScopedCriticalSection@th105@@QAE@XZ=0x00401870",
   "@__security_check_cookie@4=0x00689D25",
   "___CxxFrameHandler3=0x006899E7",
 ]
@@ -32950,7 +32950,7 @@ enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 link_xiph_sdk = true
-link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB"]
+link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B=?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB"]
 notes = "Exact 192-byte wave master gain. The aligned input, scoped x87 controls and direct clamped field assignment preserve the native store and conversion call."
 
 [[units.exact-first-wave-master-gain.functions]]
@@ -32967,23 +32967,23 @@ enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 link_xiph_sdk = true
-preserve_public_members = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z", "??1FileReaderOwner@th105@@QAE@XZ", "??1BgmLoadLookupLock@th105@@QAE@XZ"]
-link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB", "__imp__SetEvent@4=__imp__SetEvent@4"]
+preserve_public_members = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z", "??1FileReaderOwner@th105@@QAE@XZ", "??1ScopedCriticalSection@th105@@QAE@XZ"]
+link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B=?iid_direct_sound_3d_buffer@th105@@3U_GUID@@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB", "__imp__SetEvent@4=__imp__SetEvent@4"]
 notes = "BGM master gain 284/284 and its checked lookup 196/196 with the complete cleanup surface. Decoding the two token words directly from the argument recovers the lookup frame."
 
 [[units.exact-first-bgm-master-gain.functions]]
 address = "0x00403A30"
 symbol_base = "?set_master_gain@BgmService@th105@@QAEXM@Z"
-rel32_targets = ["?lookup@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@I@Z=0x00404330", "?linear_gain_to_ds_volume@th105@@YGHM@Z=0x00418990", "__invalid_parameter_noinfo=0x0068A143"]
+rel32_targets = ["?lookup@BgmStreamManager@th105@@QAEPAUBgmStream@2@I@Z=0x00404330", "?linear_gain_to_ds_volume@th105@@YGHM@Z=0x00418990", "__invalid_parameter_noinfo=0x0068A143"]
 
 [[units.exact-first-bgm-master-gain.functions]]
 address = "0x00404330"
-symbol_base = "?lookup@BgmStreamManager@th105@@QAEPAUBgmStreamRuntime@2@I@Z"
+symbol_base = "?lookup@BgmStreamManager@th105@@QAEPAUBgmStream@2@I@Z"
 eh_cleanup = { handler = "0x006BDD98", info = "0x006E43E8" }
 rel32_targets = [
-  "?at@?$vector@PAUBgmStreamRuntime@th105@@V?$allocator@PAUBgmStreamRuntime@th105@@@std@@@std@@QAEAAPAUBgmStreamRuntime@th105@@I@Z=0x00417A90",
+  "?at@?$vector@PAUBgmStream@th105@@V?$allocator@PAUBgmStream@th105@@@std@@@std@@QAEAAPAUBgmStream@th105@@I@Z=0x00417A90",
   "__invalid_parameter_noinfo=0x0068A143",
-  "??1BgmLoadLookupLock@th105@@QAE@XZ=0x00401870",
+  "??1ScopedCriticalSection@th105@@QAE@XZ=0x00401870",
   "@__security_check_cookie@4=0x00689D25",
   "___CxxFrameHandler3=0x006899E7",
 ]
@@ -33155,7 +33155,7 @@ dir32_targets = [
 
 [units.exact-first-fighter-scripted-input]
 kind = "probe"
-source = "src/battle/fighter/FighterScriptedInputRuntime.cpp"
+source = "src/battle/fighter/FighterScriptedInput.cpp"
 object = "build/match-units/ExactFirst_FighterScriptedInput.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33252,7 +33252,7 @@ rel32_targets = ["?update@GuideOverlay@th105@@QAEXXZ=0x0043F450", "?update@MenuC
 
 [units.exact-first-background-set-transition]
 kind = "probe"
-source = "src/battle/background/BackgroundTransitionRuntime.cpp"
+source = "src/battle/background/BackgroundTransition.cpp"
 object = "build/match-units/ExactFirst_BackgroundSetTransition.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33280,7 +33280,7 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "?find_local_then_comm
 
 [units.exact-first-scenario-runtime-reset]
 kind = "probe"
-source = "src/battle/scenario/ScenarioRuntime.cpp"
+source = "src/battle/scenario/Scenario.cpp"
 object = "build/match-units/ExactFirst_ScenarioRuntimeReset.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33329,10 +33329,10 @@ notes = "Exact 333-byte ProfileEditor selection update. DesignTextureHandle rele
 address = "0x00427C60"
 symbol_base = "?update_selection@ProfileEditor@th105@@QAECXZ"
 rel32_targets = [
-  "?consume_submit_request@ProfileMenuControllerRuntime@th105@@QAEEXZ=0x0040EDC0",
-  "?set_editing@ProfileMenuControllerRuntime@th105@@QAEXE@Z=0x0040E7F0",
-  "?read_edit_text@ProfileMenuControllerRuntime@th105@@QAEPADXZ=0x0040EB60",
-  "?take_composition_update@ProfileMenuControllerRuntime@th105@@QAEPADXZ=0x0040EB70",
+  "?consume_submit_request@ProfileMenuController@th105@@QAEEXZ=0x0040EDC0",
+  "?set_editing@ProfileMenuController@th105@@QAEXE@Z=0x0040E7F0",
+  "?read_edit_text@ProfileMenuController@th105@@QAEPADXZ=0x0040EB60",
+  "?take_composition_update@ProfileMenuController@th105@@QAEPADXZ=0x0040EB70",
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
   "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner@2@IIPAI2@Z=0x00404D00",
   "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0",
@@ -33354,7 +33354,7 @@ rel32_targets = [
   "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
-  "?set_editing@ProfileMenuControllerRuntime@th105@@QAEXE@Z=0x0040E7F0",
+  "?set_editing@ProfileMenuController@th105@@QAEXE@Z=0x0040E7F0",
 ]
 
 [units.exact-first-profile-menu-state-one]
@@ -33599,7 +33599,7 @@ rel32_targets = [
 
 [units.gpt-web-package-index-node-constructor]
 kind = "linked_candidate"
-source = "src/assets/PackageFileIndexRuntime.cpp"
+source = "src/assets/PackageFileIndex.cpp"
 object = "build/match-units/GptWeb_PackageIndexNodeConstructor.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
@@ -33966,7 +33966,7 @@ dir32_targets = [
 
 [units.neon-reimu-action-state-root]
 kind = "probe"
-source = "src/characters/reimu/ReimuActionStateRoot.cpp"
+source = "src/characters/reimu/ReimuActionState.cpp"
 object = "build/match-units/Neon_ReimuActionStateRoot.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -34170,7 +34170,7 @@ profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
 link_runtime = "static"
 link_data_targets = []
-linked_coff_sources = ["src/library/UnsignedVectorGrowthProvider.cpp"]
+linked_coff_sources = ["src/library/UnsignedVectorInsert.cpp"]
 notes = "Pinned VC8 checked vector<unsigned>: public push_back and insert ABI, with the ordinary COFF _Insert_n boundary preserved. The complete 110- and 143-byte bodies match; both are compiler-generated."
 
 [[units.vc8-unsigned-vector-append-origin.functions]]
@@ -34221,7 +34221,7 @@ link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 linked_coff_sources = [
   "src/network/transport/NetworkWinsockPeerRemoval.cpp",
-  "src/platform/BattleThreadHandleRuntime.cpp",
+  "src/platform/BattleThreadHandle.cpp",
 ]
 link_data_targets = [
   "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
@@ -34270,7 +34270,7 @@ link_data_targets = [
 linked_cil_sources = [
   { source = "src/library/NetworkPeerTreeIncrement.cpp", inline_mode = "disabled" },
 ]
-preserve_public_members = ["??1NetworkReceiveLock@th105@@QAE@XZ"]
+preserve_public_members = ["??1ScopedCriticalSection@th105@@QAE@XZ"]
 notes = "Peer removal and filtered multimap lookup under LTCG. The removal notification uses the shared eight-byte-aligned UDP packet storage."
 
 [[units.exact-first-network-peer-removal-linked.functions]]
@@ -34283,7 +34283,7 @@ rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "@__security_check_cookie@4=0x00689D25",
   "___CxxFrameHandler3=0x006899E7",
-  "??1NetworkReceiveLock@th105@@QAE@XZ=0x00401870",
+  "??1ScopedCriticalSection@th105@@QAE@XZ=0x00401870",
 ]
 
 [units.exact-first-network-probe-thread-linked]
@@ -34434,7 +34434,7 @@ source = "src/platform/ApplicationBootstrapGrowthLinked.cpp"
 object = "build/match-units/ExactFirst_ApplicationBootstrapLinked.dll"
 profile = "vc8-sp1-ltcg-o2"
 linked_cil_sources = [{ source = "src/engine/AngleLookup.cpp", inline_mode = "default" }]
-linked_coff_sources = ["src/library/GamepadVectorGrowthProviders.cpp"]
+linked_coff_sources = ["src/library/GamepadVectorGrowth.cpp"]
 enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
@@ -34455,14 +34455,14 @@ link_data_targets = [
   "?graphics_display_error@th105@@3QBDB=?graphics_display_error@th105@@3QBDB",
   "?graphics_error_title@th105@@3QBDB=?graphics_error_title@th105@@3QBDB",
   "?sound_buffer_error@th105@@3QBDB=?sound_buffer_error@th105@@3QBDB",
-  "?sound_class_id@th105@@3UGuid@1@B=?sound_class_id@th105@@3UGuid@1@B",
+  "?sound_class_id@th105@@3U_GUID@@B=?sound_class_id@th105@@3U_GUID@@B",
   "?sound_cooperative_error@th105@@3QBDB=?sound_cooperative_error@th105@@3QBDB",
   "?sound_create_error@th105@@3QBDB=?sound_create_error@th105@@3QBDB",
   "?sound_error_title@th105@@3QBDB=?sound_error_title@th105@@3QBDB",
   "?sound_initialize_error@th105@@3QBDB=?sound_initialize_error@th105@@3QBDB",
-  "?sound_interface_id@th105@@3UGuid@1@B=?sound_interface_id@th105@@3UGuid@1@B",
+  "?sound_interface_id@th105@@3U_GUID@@B=?sound_interface_id@th105@@3U_GUID@@B",
   "?sound_listener_error@th105@@3QBDB=?sound_listener_error@th105@@3QBDB",
-  "?sound_listener_id@th105@@3UGuid@1@B=?sound_listener_id@th105@@3UGuid@1@B",
+  "?sound_listener_id@th105@@3U_GUID@@B=?sound_listener_id@th105@@3U_GUID@@B",
   "_g_profile_menu_controller=_g_profile_menu_controller",
   "__imp__CoCreateInstance@20=__imp__CoCreateInstance@20",
   "__imp__CoInitialize@4=__imp__CoInitialize@4",

@@ -1,6 +1,6 @@
 #include "ui/profile/ProfileMenu.hpp"
 #include "ui/scene/Title.hpp"
-#include "ui/profile/ProfileMenuControllerRuntime.hpp"
+#include "ui/profile/ProfileMenuController.hpp"
 
 namespace th105 {
 

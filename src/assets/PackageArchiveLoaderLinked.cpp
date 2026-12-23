@@ -2,10 +2,12 @@
 // The public wrapper keeps the loader's compiler-private entry observable.
 #include <stddef.h>
 
-// Keep placement delete callable in the vector's construction rollback.
-// The matching SDK definition is compiled as COFF outside this CIL input.
+// The vector's construction rollback calls placement delete.
 #define __PLACEMENT_NEW_INLINE
-inline void *__cdecl operator new(size_t, void *where) throw() { return where; }
+inline void *__cdecl operator new(size_t, void *where) throw()
+{
+    return where;
+}
 void __cdecl operator delete(void *, void *) throw();
 
 #include <string>
@@ -16,7 +18,7 @@ extern template std::string *std::_Allocate(unsigned int, std::string *);
 #include "library/PackageIndexTreeInsert.hpp"
 
 #include "PackageArchiveStore.cpp"
-#include "PackageFileIndexRuntime.cpp"
+#include "PackageFileIndex.cpp"
 #include "engine/CCriticalSection.cpp"
 #include "engine/Mt19937.cpp"
 #include "PackageArchiveLoader.cpp"

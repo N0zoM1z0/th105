@@ -2,7 +2,7 @@
 #include "engine/SceneIds.hpp"
 #include "ui/select/UiMenuStackControl.hpp"
 #include "ui/menu/Menu.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "input/DirectInputScanCodes.hpp"
 #include "ui/profile/UiMenuStackUpdate.hpp"
 

@@ -1,7 +1,6 @@
 #pragma once
 
-// Native4519E0 compares unsigned start_ms, retaining equivalent timestamps.
-// The old map<int,20-byte-value> view reproduced layout but not ordering.
+// 0x004519E0 orders by unsigned start_ms and keeps equal timestamps.
 #include <set>
 
 namespace th105 {
@@ -22,7 +21,9 @@ struct SceneInterpolationEntry {
 struct SceneTimelineStartLess {
     bool operator()(const SceneInterpolationEntry &a,
                     const SceneInterpolationEntry &b) const
-    { return a.start_ms < b.start_ms; }
+    {
+        return a.start_ms < b.start_ms;
+    }
 };
 typedef std::multiset<SceneInterpolationEntry,SceneTimelineStartLess> SceneTimelineEntries;
 

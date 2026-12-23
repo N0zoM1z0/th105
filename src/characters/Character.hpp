@@ -6,7 +6,7 @@
 #include "battle/GameMode.hpp"
 #include "battle/ComboModifiers.hpp"
 #include "battle/animation/PatResourceContracts.hpp"
-#include "battle/spell/SpellRuntime.hpp"
+#include "battle/spell/Spell.hpp"
 #include "battle/fighter/FighterInputSnapshot.hpp"
 #include "battle/spell/SpellData.hpp"
 #include "characters/FighterCommandBits.hpp"

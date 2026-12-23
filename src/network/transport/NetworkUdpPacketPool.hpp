@@ -19,9 +19,8 @@ struct NET_PACKET_UDP_BUFFER {
     unsigned char payload[1024];
 };
 
-// UDP code keeps its stack packets on eight-byte boundaries: the shutdown,
-// probe and peer-removal frames place this 0x420-byte object below the GS
-// cookie, and the handshake worker spaces its two packets 0x420 apart.
+// UDP code keeps its stack packets on eight-byte boundaries; the handshake
+// worker spaces its two packets 0x420 apart.
 struct __declspec(align(8)) NetworkUdpPacketStorage {
     NET_PACKET_UDP_BUFFER packet;
 };

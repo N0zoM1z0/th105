@@ -2,14 +2,14 @@
 
 #include "assets/TextureTokenManager.hpp"
 #include <string.h>
+#include "engine/ScopedCriticalSection.hpp"
 
 using th105::ResourceHandleToken;
-using th105::ScopedTextureManagerLock;
 
 template<>
 IDirect3DTexture9 **CHandleManager<IDirect3DTexture9 *>::acquire(ResourceHandleToken &token)
 {
-    ScopedTextureManagerLock scope(&critical);
+    th105::ScopedCriticalSection scope(&critical);
     unsigned slot;
     if (free_slots.empty()) {
         slot = resources.size();

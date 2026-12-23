@@ -10,14 +10,12 @@
 
 class CDesignObjectBase;
 
-// The native RTTI names this class at global scope. The IColor vptr precedes
-// the texture vector at +4; the loader passes that member to vector operations.
+// CDesignBase at global scope. The IColor vptr precedes the texture vector
+// at +4.
 class CDesignBase : public IColor {
 public:
-    // Default construction and virtual destruction are both implicit.
-    // Deliberately implicit virtual destructor.  The current target does not
-    // republish the derived vptr at normal-destruction entry; VC8's implicit
-    // special member reproduces that lifetime exactly.
+    // Construction and destruction are implicit; the destructor does not store
+    // the derived vptr again.
 
     virtual void set_color(unsigned int);
     virtual void set_vertex_colors(const unsigned int *);
@@ -29,7 +27,7 @@ public:
     virtual void render_through(unsigned int object_id);
     virtual void render();
     void find_object(::CDesignObjectBase **object, int object_id);
-    // find_object as LTCG inlines it into the scenario select constructor.
+    // find_object as inlined into the scenario select constructor.
     __forceinline void find_object_inlined(::CDesignObjectBase **object, int object_id)
     {
         std::map<unsigned int, ::CDesignObjectBase *>::iterator it = objects_by_id.find(object_id);

@@ -6,7 +6,7 @@
 
 namespace th105 {
 
-// The observed effect service uses the D3DX-compatible COM call surface.
+// The effect service is used through a D3DX-compatible COM interface.
 typedef D3DXEffectInterface RenderEffectService;
 
 } // namespace th105

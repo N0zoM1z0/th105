@@ -1,3 +1,3 @@
-// Keep the concrete reader's lifetime and ReadFile calls visible to VC8.
+// The reader is used with its concrete type.
 #include "assets/FileReader.cpp"
 #include "GameConfigLoad.cpp"

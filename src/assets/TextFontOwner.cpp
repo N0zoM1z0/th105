@@ -1,4 +1,4 @@
-// Native JP1.06a font owner: canonical lifecycle/configuration source.
+// Font owner: construction, configuration and teardown.
 #include "TextFontOwner.hpp"
 
 namespace th105 {

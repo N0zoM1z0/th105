@@ -63,6 +63,15 @@ attest it with `scripts/check-ida-mcp.py` before using its xrefs.
   addressing is their true representation.
 - Do not trade an exact unit for a nicer spelling; when two spellings emit the
   same bytes, prefer the one that states the meaning.
+- Declare a shared function or global in the header of the source that
+  defines it; sources do not repeat the prototype.
+- Comments say what the code does and where it lives in the original
+  (`0x004BBE00: ...`). Matching history, unit names and byte counts belong to
+  the ledgers. A code shape that only exists for the compiler keeps a short
+  note saying what breaks without it.
+- Call functions directly. A macro is for control flow a function cannot
+  express (`return`, `break`); the ones several sources use live in
+  `characters/*Macros.hpp` and are not redefined locally.
 
 ## Tools
 
@@ -100,6 +109,10 @@ attest it with `scripts/check-ida-mcp.py` before using its xrefs.
 - `scripts/semantic/name_field_macros.py OWNER FILE...` replaces offset
   macros on `this` (`S(0x13C)`, `FIELD(int, 0x6B4)`) with the owner's member
   at that offset when its declared type matches the macro's exactly.
+- `scripts/semantic/simplify_exact.py --pass {cast,compound,paren} FILE...`
+  drops redundant casts and parentheses or folds `x = x + y` and keeps only
+  the rewrites whose objects stay identical. Run a source that `#include`s
+  another source in a separate invocation from the included one.
 - `scripts/semantic/class_layout.sh SOURCE CLASS` prints VC8's layout report
   of a class as one source sees it.
 - `python3 scripts/ci.py` is the ordinary local commit gate. The separate

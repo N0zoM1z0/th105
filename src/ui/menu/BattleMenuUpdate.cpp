@@ -4,7 +4,7 @@
 #include "battle/BattleManagerBase.hpp"
 #include "battle/GameMode.hpp"
 #include "audio/IndexedSoundEvents.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "ui/profile/ProfileSubmenus.hpp"
 #include "input/InputManager.hpp"
@@ -13,7 +13,7 @@
 #include <vector>
 #include "input/DirectInputScanCodes.hpp"
 #include "ui/menu/MenuSceneData.hpp"
-#include "ui/scene/UiSceneStateFacades.hpp"
+#include "ui/scene/SceneMenus.hpp"
 
 namespace th105 {
 

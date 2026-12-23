@@ -1,10 +1,9 @@
-// JP1.06a texture-stage binder404DF0; canonical equality remains pending.
-// docs/TEXTURE_STAGE_BINDING_2026_10_21.md.
+// 0x00404DF0: binds a texture to a device stage.
 #include "engine/D3DBackend.hpp"
 #include "ui/scene/Title.hpp"
 
 namespace th105 {
-// Device is the +0x20 member of the exact-backed D3D backend aggregate.
+// The device is the +0x20 member of the D3D backend.
 void TitleResourceManager::bind_texture(DesignTextureHandle handle, int stage)
 {
     if (handle == 0) {

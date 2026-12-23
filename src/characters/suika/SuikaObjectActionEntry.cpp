@@ -1,18 +1,17 @@
 #include "characters/FighterCommandBits.hpp"
-#include "characters/suika/SuikaObjectActionEntry.hpp"
+#include <stddef.h>
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/AngleLookup.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/suika/SuikaActions.hpp"
 
 using namespace th105;
 
-// JP1.06a 0x005BD380: SuikaObject primary slot +0x3C action entry initializer.
-// See docs/SUIKA_OBJECT_ENTRY_2026_10_24.md.
+// 0x005BD380: initial state of each SuikaObject action.
 namespace th105 {
 
-#define SELECT() select_sequence(spawn_params[SpawnParamVariant])
-#define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed])
-#define SPAWN(a, l)                                                                                \
+#define SPAWN_CHILD(a, l)                                                                                \
     spawn_unparented_related_object(a, position_x, position_y, facing, \
                                     l, payload, 3)
 
@@ -41,13 +40,13 @@ void SuikaObject::finalize_action() {
     switch (current_action) {
     case SuikaObjectShotB:
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             velocity_x = spawn_params[SpawnParamHeading];
             velocity_y = spawn_params[SpawnParamSpeed];
         }
         if (sequence_index == 3)
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         if (sequence_index == 5) {
             scale_y = scale_x = random_float(10) * 0.1f + 1.0;
             rotation_z = random_float(360);
@@ -56,29 +55,29 @@ void SuikaObject::finalize_action() {
         return;
     case SuikaObjectShotC:
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             velocity_x = spawn_params[SpawnParamHeading];
             velocity_y = spawn_params[SpawnParamSpeed];
         }
         if (sequence_index == 1)
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         if (sequence_index == 4)
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         return;
     case SuikaObjectYoukiMitsu: {
         float payload[3];
         attack_state.skill_index = 0;
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
-        MOVE();
-        SELECT();
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1 || sequence_index == 5) {
             payload[2] = 3;
             for (float n = 0; n < 4; n += 1.0) {
                 payload[0] = random_float(360);
                 payload[1] = random_float(8) + 4.0;
-                SPAWN(SuikaObjectYoukiMitsu, 1);
+                SPAWN_CHILD(SuikaObjectYoukiMitsu, 1);
             }
         }
         if (sequence_index == 2) {
@@ -96,9 +95,9 @@ void SuikaObject::finalize_action() {
     case SuikaObjectJireiMitsu:
         attack_state.skill_index = 1;
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (velocity_x > 0)
                 unread_float_0 = -0.15f;
             else
@@ -111,14 +110,14 @@ void SuikaObject::finalize_action() {
         if (sequence_index == 2)
             rotation_x = 80;
         if (sequence_index == 3) {
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (velocity_x > 0)
                 unread_float_0 = -0.15f;
             else
                 unread_float_0 = 0.15f;
         }
         if (sequence_index == 4) {
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (velocity_x > 0)
                 unread_float_0 = -0.15f;
             else
@@ -128,7 +127,7 @@ void SuikaObject::finalize_action() {
     case SuikaObjectYoukiSo:
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             velocity_x = spawn_params[SpawnParamHeading];
             velocity_y = spawn_params[SpawnParamSpeed];
@@ -138,12 +137,12 @@ void SuikaObject::finalize_action() {
                 rate_0 = 0.1f;
         }
         if (sequence_index == 2)
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         return;
     case SuikaObjectSuikiB:
         attack_state.skill_index = 3;
         attack_state.remaining_hits = 5;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 3) {
             velocity_x = spawn_params[SpawnParamVelocityX0];
             velocity_y = spawn_params[SpawnParamVelocityY1];
@@ -155,8 +154,8 @@ void SuikaObject::finalize_action() {
         attack_state.skill_index = 4;
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
-        MOVE();
-        SELECT();
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 3)
             scale_y = scale_x = spawn_params[SpawnParamScale3];
         if (sequence_index == 4) {
@@ -177,18 +176,24 @@ void SuikaObject::finalize_action() {
             velocity_x = 0;
             velocity_y = 0;
             if (parent_object) {
-                position_x = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] + parent_object->position_x;
-                position_y = lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] + parent_object->position_y;
+                position_x =
+                    lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) *
+                        spawn_params[SpawnParamSpeed] +
+                    parent_object->position_x;
+                position_y =
+                    lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) *
+                        spawn_params[SpawnParamSpeed] +
+                    parent_object->position_y;
             }
         }
         return;
     case SuikaObjectJireiSo:
         attack_state.skill_index = 5;
         rotation_z = spawn_params[SpawnParamHeading];
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (velocity_x > 0)
                 unread_float_0 = -0.15f;
             else
@@ -206,7 +211,7 @@ void SuikaObject::finalize_action() {
     case SuikaObjectEnmu:
         attack_state.skill_index = 6;
         rotation_z = spawn_params[SpawnParamHeading];
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1 || sequence_index == 2 || sequence_index == 4 || sequence_index == 5) {
             if (sequence_index == 5)
                 color_alpha = 0;
@@ -219,7 +224,7 @@ void SuikaObject::finalize_action() {
         return;
     case SuikaObjectSoki:
         attack_state.skill_index = 7;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 3) {
             velocity_x = spawn_params[SpawnParamHeading];
             velocity_y = spawn_params[SpawnParamSpeed];
@@ -228,21 +233,21 @@ void SuikaObject::finalize_action() {
             rotation_z = random_float(360);
         if (sequence_index == 7) {
             attack_state.remaining_hits = 1;
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             scale_y = scale_x = random_float(40) * 0.01f + 0.9f;
         }
         return;
     case SuikaObjectHiOni: {
         float payload[3];
         attack_state.skill_index = 9;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 1;
-            SPAWN(SuikaObjectHiOni, -1);
+            SPAWN_CHILD(SuikaObjectHiOni, -1);
         }
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 8) {
             rotation_z = spawn_params[SpawnParamHeading];
@@ -262,29 +267,29 @@ void SuikaObject::finalize_action() {
         }
         if (sequence_index == 6) {
             attack_state.remaining_hits = 1;
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         return;
     }
     case SuikaObjectMelee:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 2)
             rotation_z = spawn_params[SpawnParamHeading];
         return;
     case SuikaObjectTogakushiyamaNage:
         ignores_time_stop = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             attack_state.remaining_hits = 1;
         if (sequence_index == 1) {
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             float product = random_float(10) * 0.1f;
             scale_y = scale_x = product + 1.0;
             rotation_z = random_float(360);
         }
         return;
     case SuikaObjectKibakuNoJutsu:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             color_alpha = 0;
             color_red = 0;
@@ -292,19 +297,19 @@ void SuikaObject::finalize_action() {
         }
         return;
     case SuikaObjectMissingPower:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case SuikaObjectTajikaraNage:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             float product = random_float(10) * 0.1f;
             scale_y = scale_x = product + 1.0;
             rotation_z = random_float(360);
         }
         return;
     case SuikaObjectSpiritDrainGrab:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             color_alpha = 0;
         if (sequence_index == 1) {
@@ -314,7 +319,7 @@ void SuikaObject::finalize_action() {
         return;
     case SuikaStoryObjectMissingPurplePowerA: {
         float payload[3];
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             rotation_z = random_float(360);
             scale_y = scale_x = random_float(15) * 0.1f + 1.0;
@@ -322,7 +327,7 @@ void SuikaObject::finalize_action() {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
                 rate_0 = rate_0 * -1.0;
             delay_0 = selector_random_roll(35) + 45;
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 2) {
             rotation_z = random_float(360);
@@ -330,17 +335,17 @@ void SuikaObject::finalize_action() {
         }
         if (sequence_index == 3) {
             attack_state.remaining_hits = 1;
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 5)
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         if (sequence_index == 6) {
             attack_state.remaining_hits = 1;
             payload[2] = 8;
             for (float n = 0; n < 4; n += 1.0) {
                 payload[0] = random_float(360);
                 payload[1] = random_float(8) + 4.0;
-                SPAWN(SuikaStoryObjectMissingPurplePowerA, 1);
+                SPAWN_CHILD(SuikaStoryObjectMissingPurplePowerA, 1);
             }
         }
         if (sequence_index == 7) {
@@ -356,7 +361,7 @@ void SuikaObject::finalize_action() {
         return;
     }
     case SuikaObjectUnshuuMusan:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             attack_state.remaining_hits = 1;
         if (sequence_index == 1)
@@ -371,19 +376,19 @@ void SuikaObject::finalize_action() {
             float product = random_float(20) * 0.01f;
             scale_y = scale_x = product + 0.8f;
             rotation_z = random_float(360);
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         return;
     case SuikaObjectRinkaJutsu: {
         float payload[3];
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 9) {
             attack_state.remaining_hits = 1;
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 1;
-            SPAWN(SuikaObjectRinkaJutsu, -1);
+            SPAWN_CHILD(SuikaObjectRinkaJutsu, -1);
         }
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 8) {
             rotation_z = spawn_params[SpawnParamHeading];
@@ -403,12 +408,12 @@ void SuikaObject::finalize_action() {
         }
         if (sequence_index == 6) {
             attack_state.remaining_hits = 1;
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         return;
     }
     case SuikaObjectOoeyamaMinagoroshi:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             rotation_z = random_float(360);
             scale_y = scale_x = random_float(75) * 0.01f + 0.75;
@@ -418,7 +423,7 @@ void SuikaObject::finalize_action() {
             rotation_z = spawn_params[SpawnParamHeading];
         return;
     case SuikaStoryObjectOniDeepBreathA:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             scale_x = 0;
             scale_y = 0;
@@ -428,11 +433,11 @@ void SuikaObject::finalize_action() {
             rotation_z = random_float(360);
         if (sequence_index == 2) {
             attack_state.remaining_hits = 1;
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         return;
     case SuikaStoryObjectOniDeepBreathB:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             scale_x = 0;
             scale_y = 0;
@@ -442,19 +447,19 @@ void SuikaObject::finalize_action() {
             rotation_z = random_float(360);
         if (sequence_index == 2) {
             attack_state.remaining_hits = 1;
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         return;
     case SuikaStoryObjectActiveJirei: {
         float payload[3];
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 1;
-            SPAWN(SuikaStoryObjectActiveJirei, -1);
+            SPAWN_CHILD(SuikaStoryObjectActiveJirei, -1);
         }
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 8) {
             rotation_z = spawn_params[SpawnParamHeading];
@@ -474,12 +479,12 @@ void SuikaObject::finalize_action() {
         }
         if (sequence_index == 6) {
             attack_state.remaining_hits = 1;
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         return;
     }
     case SuikaStoryObjectMissingPurplePowerB:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 2) {
             rotation_z = random_float(360);
             spin_0 = random_float(10) - 5.0;
@@ -489,14 +494,14 @@ void SuikaObject::finalize_action() {
         float payload[3];
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
-        MOVE();
-        SELECT();
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             payload[2] = 3;
             for (float n = 0; n < 4; n += 1.0) {
                 payload[0] = random_float(360);
                 payload[1] = random_float(8) + 4.0;
-                SPAWN(SuikaStoryObjectMissingPurplePowerC, 1);
+                SPAWN_CHILD(SuikaStoryObjectMissingPurplePowerC, 1);
             }
         }
         if (sequence_index == 2) {
@@ -516,7 +521,7 @@ void SuikaObject::finalize_action() {
         return;
     }
     case SuikaStoryObjectMouMouMeiMu:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             spin_0 = random_float(60) * 0.1f - 3.0;
             scale_y = scale_x = random_float(75) * 0.01f + 1.0;
@@ -535,8 +540,8 @@ void SuikaObject::finalize_action() {
         return;
     case SuikaStoryObjectMillionOni:
         rotation_z = spawn_params[SpawnParamHeading];
-        MOVE();
-        SELECT();
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index <= 2)
             attack_state.remaining_hits = 1;
         if (sequence_index == 4) {
@@ -558,8 +563,14 @@ void SuikaObject::finalize_action() {
             velocity_y = 0;
             scale_y = scale_x = random_float(15) * 0.1f + 0.5;
             if (parent_object) {
-                position_x = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] + parent_object->position_x;
-                position_y = lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamSpeed] + parent_object->position_y;
+                position_x =
+                    lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) *
+                        spawn_params[SpawnParamSpeed] +
+                    parent_object->position_x;
+                position_y =
+                    lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) *
+                        spawn_params[SpawnParamSpeed] +
+                    parent_object->position_y;
             }
         }
         if (sequence_index == 14) {
@@ -591,7 +602,7 @@ void SuikaObject::finalize_action() {
         rotation_y = 60;
         return;
     case FighterObjectStoryCarrier:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             rotation_z = random_float(360);
             float product = random_float(50) * 0.01f;
@@ -610,8 +621,6 @@ void SuikaObject::finalize_action() {
 
 namespace th105 {
 
-#undef SPAWN
-#undef MOVE
-#undef SELECT
+#undef SPAWN_CHILD
 
 } // namespace th105

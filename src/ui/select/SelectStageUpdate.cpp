@@ -74,7 +74,7 @@ int CSelect::update_stage()
             }
         }
         dispatch_indexed_event(SystemSoundConfirm);
-        prepare_match_runtime_by_mode(0);
+        prepare_match_by_mode(0);
         fade_bgm(1000, 0);
         return SceneLoading;
     }

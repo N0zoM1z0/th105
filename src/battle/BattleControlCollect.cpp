@@ -1,7 +1,7 @@
 #include "input/BattleControlWord.hpp"
 #include "input/InputSelection.hpp"
 #include "input/ReplayStorage.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {

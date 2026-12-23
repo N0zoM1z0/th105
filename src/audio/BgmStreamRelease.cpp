@@ -12,7 +12,7 @@ void BgmStreamManager::release(unsigned handle)
     unsigned short slot = token.slot;
     if (generations[slot] == token.generation) {
         generations[slot] = 0;
-        streams.at(slot)->~BgmStreamRuntime();
+        streams.at(slot)->~BgmStream();
         free.push_back(slot);
     }
     LeaveCriticalSection(&lock.native);

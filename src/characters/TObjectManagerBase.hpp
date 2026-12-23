@@ -10,7 +10,9 @@
 
 class SakuyaObject;
 class CharacterObject;
-namespace th105 { class Character; }
+namespace th105 {
+class Character;
+}
 class ReimuObject;
 class MarisaObject;
 class AliceObject;

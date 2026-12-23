@@ -1,7 +1,7 @@
 #include "battle/collision/Collision.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
 #include "BattleCamera.hpp"
-#include "SharedBattleRuntime.hpp"
+#include "SharedBattle.hpp"
 
 #include <math.h>
 #include "engine/AngleLookup.hpp"

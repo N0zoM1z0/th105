@@ -1,4 +1,4 @@
-// Attack-box against hurt-box traversal with native per-call descriptor reloads.
+// Attack boxes against hurt boxes.
 #include "battle/collision/Collision.hpp"
 #include <stddef.h>
 namespace th105 {

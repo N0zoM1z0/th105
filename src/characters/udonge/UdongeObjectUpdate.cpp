@@ -1,22 +1,21 @@
-// JP1.06a UdongeObject primary-vtable +0x28 action-state update (0x005D46C0).
+// 0x005D46C0: per-frame behaviour of each UdongeObject action.
 #include "battle/effects/EffectIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
-#include "characters/udonge/UdongeObjectUpdate.hpp"
+#include <stddef.h>
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/AngleAtan2.hpp"
+#include "engine/AngleLookup.hpp"
+#include "engine/StrictFpMathPrimitives.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/udonge/UdongeActions.hpp"
+#include "characters/ScriptRandom.hpp"
 
 using namespace th105;
-
-namespace th105 {
-
-#define RANDOM_BELOW(n) static_cast<unsigned>(selector_random_roll(n))
-#define RANDOM_FLOAT(n) static_cast<float>(RANDOM_BELOW(n))
-
-} // namespace th105
 
 void UdongeObject::update_action()
 {
@@ -754,7 +753,7 @@ void UdongeObject::update_action()
                         position_x = facing*velocity_x+position_x;
                         position_y = velocity_y+position_y;
                     }
-                    // Both writes are present at5D68A2/5D68AE; do not silently repair the target's overwrite.
+                    // Both writes exist in the original (0x005D68A2, 0x005D68AE).
                     scale_x += 0.05f;
                     scale_x = scale_y;
                     if (color_alpha > 10) {
@@ -1716,7 +1715,11 @@ void UdongeObject::update_action()
                         return;
                     }
                 }
-                { if (advance_frame_and_dispatch()) retire(); return; }
+                {
+                    if (advance_frame_and_dispatch())
+                        retire();
+                    return;
+                }
             }
         }
     case UdongeObjectFieldUltraViolet:
@@ -1785,7 +1788,11 @@ void UdongeObject::update_action()
                         return;
                     }
                 }
-                { if (advance_frame_and_dispatch()) retire(); return; }
+                {
+                    if (advance_frame_and_dispatch())
+                        retire();
+                    return;
+                }
             }
         }
     case UdongeObjectUnderSenseBreak:
@@ -1864,7 +1871,11 @@ void UdongeObject::update_action()
                     return;
                 }
             }
-            { if (advance_frame_and_dispatch()) retire(); return; }
+            {
+                if (advance_frame_and_dispatch())
+                    retire();
+                return;
+            }
         }
     case UdongeObjectDisbeliefAspect:
         {
@@ -2295,7 +2306,11 @@ void UdongeObject::update_action()
                         return;
                     }
                 }
-                { if (advance_frame_and_dispatch()) retire(); return; }
+                {
+                    if (advance_frame_and_dispatch())
+                        retire();
+                    return;
+                }
             }
         }
     case UdongeObjectMeleeA:
@@ -2524,7 +2539,11 @@ void UdongeObject::update_action()
                 position_x = facing*velocity_x+position_x;
                 position_y = velocity_y+position_y;
             }
-            { if (advance_frame_and_dispatch()) retire(); return; }
+            {
+                if (advance_frame_and_dispatch())
+                    retire();
+                return;
+            }
         }
     case UdongeObjectMindStarmine:
         {
@@ -2778,7 +2797,11 @@ void UdongeObject::update_action()
                 position_x = facing*velocity_x+position_x;
                 position_y = velocity_y+position_y;
             }
-            { if (advance_frame_and_dispatch()) retire(); return; }
+            {
+                if (advance_frame_and_dispatch())
+                    retire();
+                return;
+            }
         }
     case UdongeObjectLunaticRedEyes:
         {
@@ -3215,7 +3238,11 @@ void UdongeObject::update_action()
                                        3.0;
                 break;
             }
-            { if (advance_frame_and_dispatch()) retire(); return; }
+            {
+                if (advance_frame_and_dispatch())
+                    retire();
+                return;
+            }
         }
     case UdongeObjectKokushiMusouPill:
         {
@@ -3358,7 +3385,11 @@ void UdongeObject::update_action()
                     break;
                 }
             }
-            { if (advance_frame_and_dispatch()) retire(); return; }
+            {
+                if (advance_frame_and_dispatch())
+                    retire();
+                return;
+            }
         }
     case UdongeStoryObjectObsessioner:
         {
@@ -3514,7 +3545,7 @@ void UdongeObject::update_action()
                         position_x = facing*velocity_x+position_x;
                         position_y = velocity_y+position_y;
                     }
-                    // Both writes are present at5D68A2/5D68AE; do not silently repair the target's overwrite.
+                    // Both writes exist in the original (0x005D68A2, 0x005D68AE).
                     scale_x += 0.05f;
                     scale_x = scale_y;
                     if (color_alpha > 15) {
@@ -3593,7 +3624,11 @@ void UdongeObject::update_action()
                     break;
                 }
             }
-            { if (advance_frame_and_dispatch()) retire(); return; }
+            {
+                if (advance_frame_and_dispatch())
+                    retire();
+                return;
+            }
         }
     case UdongeStoryObjectBluffBarrage:
         {
@@ -3770,7 +3805,11 @@ void UdongeObject::update_action()
                         return;
                     }
                 }
-                { if (advance_frame_and_dispatch()) retire(); return; }
+                {
+                    if (advance_frame_and_dispatch())
+                        retire();
+                    return;
+                }
             }
         }
     case UdongeStoryObjectBluffBarrageB:
@@ -4072,7 +4111,8 @@ void UdongeObject::update_action()
                     velocity_x = -velocity_x;
                 }
             }
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 11 && spawn_params[SpawnParamSelector3] == 1.0f) {
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 &&
+                sequence_index == 11 && spawn_params[SpawnParamSelector3] == 1.0f) {
                 owner_character->position_x = position_x;
                 owner_character->position_y = position_y;
                 owner_character->set_action(FighterStoryIdle);
@@ -4091,7 +4131,11 @@ void UdongeObject::update_action()
     case FighterObjectParticle:
         {
             update_ping_pong_motion_and_periodic_spawn();
-            { if (advance_frame_and_dispatch()) retire(); return; }
+            {
+                if (advance_frame_and_dispatch())
+                    retire();
+                return;
+            }
         }
     case FighterObjectGuardBarrier:
         {
@@ -4128,14 +4172,15 @@ void UdongeObject::update_action()
                         return;
                     }
                 }
-                { if (advance_frame_and_dispatch()) retire(); return; }
+                {
+                    if (advance_frame_and_dispatch())
+                        retire();
+                    return;
+                }
             }
         }
     default:
         advance_frame_and_dispatch();
         return;
     }
-}
-
-namespace th105 {
 }

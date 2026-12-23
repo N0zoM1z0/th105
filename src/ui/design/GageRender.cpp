@@ -1,4 +1,4 @@
-// JP1.06a CGage render, vslot +0x1C at 0x0041B3F0.
+// 0x0041B3F0: CGage::render (slot +0x1C).
 #include "engine/CRenderer.hpp"
 #include "ui/scene/Title.hpp"
 #include <stddef.h>
@@ -8,7 +8,7 @@
 
 using namespace th105;
 
-// Target float assignment homes require the selected strict-FP profile.
+// The float assignments need strict floating point.
 #pragma float_control(except, off, push)
 void CGage::render(float x, float y)
 {
@@ -39,7 +39,6 @@ void CGage::render(float x, float y)
         break;
     }
     case FILL_FROM_BOTTOM: {
-        // Live field binding; docs/GAGE_RENDER_CONTEXT_2026_10_21.md.
         const float &height = texture_height;
         float left = x - pivot_x * scale_x - 0.5f;
         vertices[2].x = left;

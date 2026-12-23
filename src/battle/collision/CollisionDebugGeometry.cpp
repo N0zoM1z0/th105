@@ -3,10 +3,6 @@
 #include "battle/BattleCamera.hpp"
 #include "engine/CRenderer.hpp"
 
-namespace th105 {
-
-} // namespace th105
-
 using namespace th105;
 
 #define DX(value) (((value) + g_battle_camera.offset_x) * g_battle_camera.scale)

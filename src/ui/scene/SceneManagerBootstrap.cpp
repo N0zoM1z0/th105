@@ -3,7 +3,7 @@
 #include "battle/BattleManagerStory.hpp"
 #include "battle/BattlePhaseBlock.hpp"
 #include "battle/info/InfoManager.hpp"
-#include "battle/scenario/StoryLoadRuntime.hpp"
+#include "battle/scenario/StoryLoad.hpp"
 #include "ui/scene/SceneManagerBootstrap.hpp"
 
 namespace th105 {

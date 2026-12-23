@@ -5,8 +5,7 @@
 
 typedef std::vector<th105::NetworkSocketAddress> ReceiveAddresses;
 
-// Shared by the receive-list and connection-start translation units. Preserve
-// the checked SDK member's out-of-line move for edits to the existing buffer.
+// Shared by the receive list and connection start.
 template<>
 template<>
 inline __declspec(noinline) th105::NetworkSocketAddress *ReceiveAddresses::_Umove<th105::NetworkSocketAddress *>(

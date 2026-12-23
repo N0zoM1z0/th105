@@ -9,7 +9,7 @@
 #include "config/ScoreData.hpp"
 
 #include <stddef.h>
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "ui/menu/MenuSceneData.hpp"
 
 namespace th105 {

@@ -1,4 +1,4 @@
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "ui/scene/SceneTransitionState.hpp"
 #include "ui/profile/UiMenuStackUpdate.hpp"
 #include "engine/SceneFrameUpdate.hpp"

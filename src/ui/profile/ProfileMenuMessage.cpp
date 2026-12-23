@@ -3,7 +3,7 @@
 #include "ui/design/DesignObjects.hpp"
 #include "ui/select/UiMenuStackControl.hpp"
 #include "audio/IndexedSoundEvents.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "ui/menu/Menu.hpp"
 #include "input/DirectInputScanCodes.hpp"
 

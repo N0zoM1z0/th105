@@ -58,8 +58,7 @@ int CBattleManagerBase::test_aabb_against_descriptor_shape(
     const ShapeWords *descriptor,
     const LocalAabb *second)
 {
-    // The native broad phase ANDs four 32-bit wrapped endpoint differences.
-    // Unsigned arithmetic makes that wrapping explicit in C++.
+    // The broad phase ANDs four wrapping 32-bit endpoint differences.
     unsigned overlap = descriptor->y0 -
                        second->bottom + first->top;
     overlap &= second->top - descriptor->y1 - first->top;

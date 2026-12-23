@@ -1,10 +1,9 @@
-#include "SpriteTextureSetup.hpp"
+#include "battle/animation/EffectSprite.hpp"
 #include "ui/scene/Title.hpp"
 
 namespace th105 {
-// This helper and every call to it belong to this TU. VC8 privately passes
-// self in EAX and pops only the six float arguments; do not expose that
-// generated ABI as an external stdcall/fastcall/member declaration.
+// Private to this file: VC8 passes self in EAX and pops only the six float
+// arguments.
 static void __stdcall initialize_texture_rectangle(CSpriteEx *self, float x, float y,
     float width, float height, float pivot_x, float pivot_y);
 }

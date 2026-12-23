@@ -8,7 +8,7 @@
 namespace th105 {
 
 struct RenderTimelineEntry {
-    // Native loader pushes four-byte texture tokens; these are not sprites.
+    // The loader pushes four-byte texture tokens, not sprites.
     std::deque<unsigned> texture_handles;
     std::deque<CSpriteEx> sprites;
     float translate_x;

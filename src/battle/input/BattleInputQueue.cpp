@@ -1,7 +1,7 @@
 #include "input/ReplayStorage.hpp"
 #include "input/BattleControlWord.hpp"
 #include "input/DirectInputScanCodes.hpp"
-#include "input/GlobalInputStateFacade.hpp"
+#include "input/MenuKeyState.hpp"
 
 template __declspec(noinline) unsigned short &std::deque<unsigned short>::front();
 

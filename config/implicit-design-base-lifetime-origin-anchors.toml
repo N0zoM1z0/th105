@@ -19,10 +19,6 @@ path = "src/ui/select/SelectConstructor.hpp"
 sha256 = "2a802354bf7163de941d5f1a68951a72cc96889fc27582f03bb999ba22b98062"
 
 [[sources]]
-path = "src/ui/select/SelectSetupState.hpp"
-sha256 = "7035a226c07ef08fc11342c4dee85aea4ef547b3ee4f00a6869921463053ae6b"
-
-[[sources]]
 path = "src/ui/design/Tile.hpp"
 sha256 = "8539250fb22377018429cbd006dec8f66259ab78b74e9819634a76115fce560f"
 

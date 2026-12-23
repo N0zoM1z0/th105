@@ -13,17 +13,23 @@ CLoadingCL::CLoadingCL() {}
 int CLoadingSV::update()
 {
     switch (CLoading::update()) {
-    case th105::SceneBattle: return th105::SceneBattleSV;
-    case th105::SceneLoading: return th105::SceneLoadingSV;
-    default: return th105::SceneBattleSV;
+    case th105::SceneBattle:
+        return th105::SceneBattleSV;
+    case th105::SceneLoading:
+        return th105::SceneLoadingSV;
+    default:
+        return th105::SceneBattleSV;
     }
 }
 
 int CLoadingCL::update()
 {
     switch (CLoading::update()) {
-    case th105::SceneBattle: return th105::SceneBattleCL;
-    case th105::SceneLoading: return th105::SceneLoadingCL;
-    default: return th105::SceneBattleCL;
+    case th105::SceneBattle:
+        return th105::SceneBattleCL;
+    case th105::SceneLoading:
+        return th105::SceneLoadingCL;
+    default:
+        return th105::SceneBattleCL;
     }
 }

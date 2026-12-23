@@ -1,4 +1,4 @@
-// JP1.06a58A4F0: complete target-reviewed action initialization.
+// 0x0058A4F0: starting state of each action (velocity, hit state, timers).
 #include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"

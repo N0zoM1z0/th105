@@ -1,8 +1,8 @@
-#include "D3DBackendListenerRuntime.hpp"
+#include "D3DBackendListener.hpp"
 #include <algorithm>
 
 namespace th105 {
-// Both native shutdown paths call this shared stack-argument entry.
+// Both shutdown paths call this.
 extern "C" __declspec(noinline) void __stdcall remove_reset_listener(IRestore *listener)
 {
     D3DBackend *backend = &g_d3d_backend;

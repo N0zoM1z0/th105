@@ -36,7 +36,7 @@ void __cdecl shutdown_scene_resources()
     }
     destroy_shared_battle_runtime();
     shutdown_profile_ui();
-    g_bootstrap_deck_refresh.clear_common_resources();
+    g_common_spell_resources.clear_common_resources();
     shutdown_scene_auxiliary();
     g_player_slot_records[0].release_name_texture();
     g_player_slot_records[1].release_name_texture();

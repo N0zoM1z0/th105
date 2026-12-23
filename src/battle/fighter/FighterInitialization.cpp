@@ -1,6 +1,6 @@
 #include "battle/collision/Collision.hpp"
 #include "battle/spell/SpellData.hpp"
-#include "battle/spell/SpellRuntime.hpp"
+#include "battle/spell/Spell.hpp"
 
 #include "input/InputManager.hpp"
 #include "characters/CharacterObjectManager.hpp"
@@ -13,7 +13,7 @@
 #include "battle/BattleState.hpp"
 #include "battle/fighter/FighterInitialization.hpp"
 
-// The target outlines these two checked deque operations.
+// The two checked deque operations stay out of line.
 extern template th105::FighterSequenceSlot &
     std::deque<th105::FighterSequenceSlot>::operator[](unsigned int);
 extern template void std::deque<th105::FighterSequenceSlot>::_Tidy();
@@ -39,9 +39,8 @@ __forceinline FighterSequenceSlot *checked_front_sequence_slot(
 
 } // namespace
 
-// The native deque assign is semantically void.  Linked callers in the target
-// may observe its incidental EAX, so the ledger retains that ABI uncertainty;
-// return types do not participate in the x86 decorated symbol.
+// deque::assign returns nothing; callers may still read the EAX it leaves
+// behind.
 void __fastcall reset_input_history(Character *fighter)
 {
     // A refill seeds held buttons and absolute directions. Live samples

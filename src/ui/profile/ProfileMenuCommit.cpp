@@ -2,14 +2,10 @@
 #include "ui/profile/PlayerSlotStorage.hpp"
 #include "ui/replay/ReplayMenuDelete.hpp"
 #include "ui/profile/ProfileMenuCommit.hpp"
+#include <windows.h>
 
 extern "C" unsigned char *__cdecl _mbschr(
     const unsigned char *text, unsigned int ch);
-extern "C" __declspec(dllimport) int __stdcall CopyFileA(
-    const char *existing_path, const char *new_path, int fail_if_exists);
-extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char *path);
-extern "C" __declspec(dllimport) int __stdcall MoveFileA(
-    const char *old_path, const char *new_path);
 
 extern "C" const char profile_copy_stem_suffix[] = "_";
 extern "C" const char profile_file_extension[] = ".dat";

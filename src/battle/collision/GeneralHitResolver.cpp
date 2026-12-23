@@ -2,7 +2,7 @@
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/Collision.hpp"
 #include "battle/collision/CollisionResults.hpp"
-#include "battle/SharedBattleRuntime.hpp"
+#include "battle/SharedBattle.hpp"
 #include "battle/GameMode.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
 
@@ -12,7 +12,7 @@ namespace {
 const int HitReactionThreshold = 100;
 }
 
-// JP1.06a general hit resolver; see docs/GENERAL_HIT_RESOLVER_2026_10_27.md.
+// Resolves a general hit between a source and a target.
 
 void CBattleManagerBase::resolve_general_attack_hit(
     ::AttackObject *candidate,

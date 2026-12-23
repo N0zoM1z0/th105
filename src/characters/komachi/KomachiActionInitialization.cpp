@@ -1,4 +1,4 @@
-// JP1.06a5F6700: complete action initializer, independently reviewed.
+// 0x005F6700: starting state of each action (velocity, hit state, timers).
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"

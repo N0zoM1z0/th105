@@ -1,16 +1,12 @@
-// Complete graphics singleton worker, including the target-pinned catch(int).
-// Native EH layout: docs/APPLICATION_GRAPHICS_WORKER_2026_10_16.md.
+// The graphics thread's loop, including its catch (int).
 #include "platform/ApplicationState.hpp"
 #include "engine/CRenderer.hpp"
 #include "engine/SceneBase.hpp"
 #include "ui/scene/Fade.hpp"
-#include "platform/Win32Constants.hpp"
 #include "platform/ApplicationGraphicsWorker.hpp"
+#include <windows.h>
 
 namespace th105 {
-extern "C" __declspec(dllimport) void *__stdcall CreateEventA(void *, int, int, const char *);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
-extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void *, unsigned long);
 
 extern "C" void __cdecl application_graphics_worker()
 {
@@ -43,7 +39,7 @@ extern "C" void __cdecl application_graphics_worker()
             }
         } else {
             void *pause_event = CreateEventA(0, 0, 0, 0);
-            WaitForSingleObject(self.graphics_wake_event, Win32Infinite);
+            WaitForSingleObject(self.graphics_wake_event, INFINITE);
             while (self.running) {
                 for (int attempt = 0; attempt < 16; ++attempt) {
                     if (g_renderer.frame_pending_present
@@ -60,7 +56,7 @@ extern "C" void __cdecl application_graphics_worker()
                     unsigned long (__stdcall &wait)(void *, unsigned long) = WaitForSingleObject;
                     wait(pause_event, 1);
                 }
-                WaitForSingleObject(self.graphics_wake_event, Win32Infinite);
+                WaitForSingleObject(self.graphics_wake_event, INFINITE);
             }
             CloseHandle(pause_event);
         }

@@ -1,7 +1,7 @@
 #include "battle/collision/Collision.hpp"
 #include "battle/WeatherIds.hpp"
 #include "ui/design/DesignObjects.hpp"
-#include "battle/spell/SpellRuntime.hpp"
+#include "battle/spell/Spell.hpp"
 #include "battle/info/InfoManagerResources.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
 #include <deque>
@@ -100,7 +100,7 @@ void PlayerInfoPanel::update_runtime()
     int cost_cutoff = 0;
     const Character *const hand_owner = fighter;
     if (hand_owner->hand_count != 0) {
-        // Indexed iterator access retains the native offset-range validation.
+        // Indexed iterator access keeps the range check.
         cost_cutoff = (hand_owner->hand.begin() + 0)->card_cost;
         if (fighter->weather == WEATHER_CLOUDY && cost_cutoff > 1)
             --cost_cutoff;

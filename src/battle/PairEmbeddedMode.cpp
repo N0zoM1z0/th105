@@ -1,4 +1,3 @@
-#include "PairEmbeddedMode.hpp"
 #include "battle/WeatherIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "battle/info/InfoManager.hpp"

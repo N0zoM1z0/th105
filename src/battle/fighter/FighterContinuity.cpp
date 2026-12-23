@@ -49,8 +49,7 @@ void __fastcall process_fighter_transient_status(Character *fighter)
         fighter->weather = g_weather;
     }
 
-    // Walk the owning character's byte representation once. Independent
-    // pointers to the two tables introduce a second address in VC8.
+    // One byte pointer walks both tables of the character.
     const size_t levels_offset = offsetof(Character, skill_levels);
     const size_t learned_delta = offsetof(Character, learned_skill_levels) - levels_offset;
     unsigned char *entry = reinterpret_cast<unsigned char *>(fighter) + levels_offset;

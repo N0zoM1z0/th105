@@ -186,7 +186,7 @@ save-placement recovery remains open.
 The binder is canonical exact in the linked unit
 `exact-first-texture-stage-binding-linked`. The source is unchanged; the unit
 gives LTCG the call graph that makes the target's frame. Its CIL context is the
-handle lookup (`src/ui/design/TextureHandleRuntime.cpp`), the line and rectangle
+handle lookup (`src/ui/design/TextureHandle.cpp`), the line and rectangle
 primitives and `CScenarioData::render`, exported as a public virtual member
 because its vtable lives outside the link. `render` aligns its own frame and
 calls `draw_rect`, which inherits double alignment and passes it to the binder.

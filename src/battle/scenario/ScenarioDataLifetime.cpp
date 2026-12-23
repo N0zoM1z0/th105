@@ -1,12 +1,13 @@
-// Canonical JP1.06a CScenarioData member destruction. The destructor is
-// implicit: no redundant vptr publication or hand-authored cleanup sequence.
+// CScenarioData's destructor is implicit.
 #include "battle/scenario/ScenarioData.hpp"
 #include "ScenarioCommandIds.hpp"
 #include "ui/profile/PlayerSlotStorage.hpp"
 namespace th105 {
-// Unmapped emission helper only. It instantiates the implicit C++ destructor;
-// no target address, authored bytes or runtime call is assigned to this helper.
-void destroy_scenario_lifetime_probe(CScenarioData *value) { delete value; }
+// Instantiates the implicit destructor.
+void destroy_scenario_data(CScenarioData *value)
+{
+    delete value;
+}
 
 // Register the scenario commands before configuring the font for script text.
 CScenarioData::CScenarioData()

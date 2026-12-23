@@ -10,7 +10,7 @@ struct PackagePath {
 };
 typedef char PackagePathSize[sizeof(PackagePath) == 4 ? 1 : -1];
 
-// Current 1.06a package lookup @41BFA0 fixes the three scalar roles.
+// The lookup at 0x0041BFA0 fixes the roles of the three values.
 struct PackageFileIndexNode {
     char *path;
     unsigned int archive_index;

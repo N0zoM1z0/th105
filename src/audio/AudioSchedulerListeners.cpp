@@ -1,21 +1,9 @@
-#include "AudioSchedulerRuntime.hpp"
-#include "platform/Win32Constants.hpp"
+#include "AudioScheduler.hpp"
 #include "audio/AudioSchedulerListeners.hpp"
+#include <windows.h>
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) void *__stdcall CreateEventA(
-    void *attributes,
-    int manual_reset,
-    int initial_state,
-    const char *name);
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void *event_handle);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *handle);
-extern "C" __declspec(dllimport) int __stdcall TryEnterCriticalSection(
-    Win32CriticalSection *critical_section);
-extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
-    void *handle,
-    unsigned long milliseconds);
 
 void *__cdecl create_audio_scheduler_listener_event()
 {
@@ -62,7 +50,7 @@ int __stdcall wait_audio_scheduler_listener_event(void *handle)
         }
         LeaveCriticalSection(&g_audio_scheduler_state.listener_lock.native);
         if (it != end)
-            WaitForSingleObject(*it, Win32Infinite);
+            WaitForSingleObject(*it, INFINITE);
     }
     return 0;
 }

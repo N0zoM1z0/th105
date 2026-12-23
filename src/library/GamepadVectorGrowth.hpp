@@ -1,8 +1,6 @@
 #pragma once
 
-// VC8 vector growth for the 80-byte DirectInput state. The two small COFF
-// entries keep the capacity fallback and throwing length check out of LTCG.
-// See docs/DIRECT_INPUT_SHUTDOWN_SOURCE_2026_10_31.md.
+// VC8 vector growth for the 80-byte DirectInput state.
 #include "input/InputManager.hpp"
 
 typedef std::vector<th105::RawGamepadState> RawGamepadStates;

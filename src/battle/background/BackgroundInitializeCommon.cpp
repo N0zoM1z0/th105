@@ -1,7 +1,7 @@
 #include "battle/background/BackgroundBase.hpp"
 #include "ui/scene/Title.hpp"
 #include <vector>
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
+#include <windows.h>
 namespace th105 {
 void BackgroundBase::initialize_common(int background_id, int variant)
 {

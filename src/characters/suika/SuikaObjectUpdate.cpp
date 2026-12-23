@@ -1,20 +1,26 @@
-// Complete JP1.06a SuikaObject update candidate, 005b0460.
+// 0x005B0460: per-frame behaviour of each SuikaObject action.
 #include "battle/effects/EffectIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
-#include "characters/suika/SuikaObjectUpdate.hpp"
+#include <stddef.h>
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/AbsoluteScalarFloat.hpp"
+#include "engine/AngleAtan2.hpp"
+#include "engine/AngleLookup.hpp"
+#include "engine/AngleRatio.hpp"
+#include "engine/StrictFpMathPrimitives.hpp"
 #include "battle/WeatherIds.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/suika/SuikaActions.hpp"
+#include "characters/ScriptRandom.hpp"
 
 using namespace th105;
 
 namespace th105 {
 
-#define RANDOM_BELOW(n) static_cast<unsigned>(selector_random_roll(n))
-#define RANDOM_FLOAT(n) static_cast<float>(RANDOM_BELOW(n))
-#define MOVE() do { position_x = facing * velocity_x + position_x; position_y = velocity_y + position_y; } while (0)
+#define STEP_POSITION() do { position_x = facing * velocity_x + position_x; position_y = velocity_y + position_y; } while (0)
 
 } // namespace th105
 
@@ -166,7 +172,7 @@ void SuikaObject::update_action()
                 retire();
                 return;
             }
-            MOVE();
+            STEP_POSITION();
             if (advance_frame_and_dispatch()) {
                 retire();
                 return;
@@ -256,7 +262,7 @@ void SuikaObject::update_action()
                 color_blue -= 20;
                 color_green -= 20;
             }
-            MOVE();
+            STEP_POSITION();
             if (advance_frame_and_dispatch()) {
                 retire();
                 return;
@@ -368,7 +374,7 @@ void SuikaObject::update_action()
                 retire();
                 return;
             }
-            MOVE();
+            STEP_POSITION();
             if (advance_frame_and_dispatch()) {
                 retire();
                 return;
@@ -568,7 +574,7 @@ void SuikaObject::update_action()
                     color_blue -= 30;
                     color_green -= 30;
                 }
-                MOVE();
+                STEP_POSITION();
                 if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0 || position_y < -100.0) {
                     retire();
                     return;
@@ -727,7 +733,7 @@ void SuikaObject::update_action()
                 }
                 color_alpha -= 20;
             }
-            MOVE();
+            STEP_POSITION();
             if (advance_frame_and_dispatch()) {
                 retire();
                 return;
@@ -1222,7 +1228,7 @@ void SuikaObject::update_action()
                 retire();
                 return;
             }
-            MOVE();
+            STEP_POSITION();
             if (advance_frame_and_dispatch()) {
                 retire();
                 return;
@@ -1280,7 +1286,7 @@ void SuikaObject::update_action()
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 spawn_params[SpawnParamSpeed] *= 0.96f;
                 if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
-                MOVE();
+                STEP_POSITION();
             }
             if (sequence_index == 1) {
                 if (color_alpha < 13) {
@@ -1404,7 +1410,7 @@ void SuikaObject::update_action()
                                                     facing, 1,
                                                     packet, 3);
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             case 4:
                 {
@@ -1422,7 +1428,7 @@ void SuikaObject::update_action()
                         }
                         color_alpha -= 8;
                     }
-                    MOVE();
+                    STEP_POSITION();
                     break;
                 }
             case 5:
@@ -1444,7 +1450,7 @@ void SuikaObject::update_action()
                         }
                         color_alpha -= 5;
                     }
-                    MOVE();
+                    STEP_POSITION();
                     break;
                 }
             }
@@ -1652,7 +1658,7 @@ void SuikaObject::update_action()
                 color_red -= 20;
                 color_green -= 20;
             }
-            MOVE();
+            STEP_POSITION();
             if (advance_frame_and_dispatch()) {
                 retire();
                 return;
@@ -2116,7 +2122,7 @@ void SuikaObject::update_action()
                     }
                     if (state_0 == 1) {
                         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                        MOVE();
+                        STEP_POSITION();
                         double currentY = position_y;
                         if (stage_surface_height_at_x(this) >= currentY || attack_state.remaining_hits <= 0) {
                             owner_character->publish_battle_layout_scalar(10.0f);
@@ -2155,7 +2161,7 @@ void SuikaObject::update_action()
                                 }
                                 color_alpha -= 10;
                             }
-                            MOVE();
+                            STEP_POSITION();
                         }
                         if (state_0 == 1) {
                             position_x = parent_object->position_x+offset_0;
@@ -2361,7 +2367,7 @@ void SuikaObject::update_action()
                                 }
                                 color_alpha -= 10;
                             }
-                            MOVE();
+                            STEP_POSITION();
                         }
                         if (state_0 == 1) {
                             position_x = parent_object->position_x+offset_0;
@@ -2497,7 +2503,10 @@ void SuikaObject::update_action()
                         packet[0] = RANDOM_FLOAT(60)+(index*60.0-30.0);
                         packet[1] = 30.0f;
                         packet[2] = 2.0f;
-                        if (packet[0] < 0.0f || packet[0] > 180.0f) side_0 = -1; else side_0 = 1;
+                        if (packet[0] < 0.0f || packet[0] > 180.0f)
+                            side_0 = -1;
+                        else
+                            side_0 = 1;
                         spawn_unparented_related_object(
                             SuikaStoryObjectMissingPurplePowerA, position_x, position_y, facing,
                             side_0,
@@ -2527,7 +2536,7 @@ void SuikaObject::update_action()
                         return;
                     }
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             case 4:
                 scale_x += 0.025f;
@@ -2561,7 +2570,7 @@ void SuikaObject::update_action()
                     retire();
                     return;
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             case 6:
                 scale_x -= 0.05f;
@@ -2651,7 +2660,7 @@ void SuikaObject::update_action()
                         facing, 1,
                         packet, 3);
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             case 2:
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -2673,7 +2682,7 @@ void SuikaObject::update_action()
                     }
                     color_alpha -= 5;
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             case 3:
                 {
@@ -3110,7 +3119,7 @@ void SuikaObject::update_action()
                     spawn_params[SpawnParamSpeed] *= 0.9f;
                     set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             case 4:
                 if (color_alpha < 20) {
@@ -3121,7 +3130,7 @@ void SuikaObject::update_action()
                 color_green -= 20;
                 color_blue -= 20;
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                MOVE();
+                STEP_POSITION();
                 break;
             }
             if (advance_frame_and_dispatch()) {
@@ -3316,7 +3325,7 @@ void SuikaObject::update_action()
                     color_alpha -= 10;
                     break;
                 }
-                MOVE();
+                STEP_POSITION();
                 if (advance_frame_and_dispatch()) {
                     retire();
                     return;
@@ -3467,7 +3476,7 @@ void SuikaObject::update_action()
                     color_alpha -= 10;
                     break;
                 }
-                MOVE();
+                STEP_POSITION();
                 if (advance_frame_and_dispatch()) {
                     retire();
                     return;
@@ -3959,7 +3968,7 @@ void SuikaObject::update_action()
                 retire();
                 return;
             }
-            MOVE();
+            STEP_POSITION();
             if (advance_frame_and_dispatch()) {
                 retire();
                 return;
@@ -4062,7 +4071,7 @@ void SuikaObject::update_action()
                     retire();
                     return;
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             case 4:
                 if (state_0 <= 1 && owner_character->attack_state.health <= 0) {
@@ -4136,7 +4145,7 @@ void SuikaObject::update_action()
                     }
                     color_alpha -= 10;
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             }
             if (advance_frame_and_dispatch()) {
@@ -4886,7 +4895,7 @@ void SuikaObject::update_action()
                     }
                     break;
                 }
-                MOVE();
+                STEP_POSITION();
                 if (advance_frame_and_dispatch()) {
                     retire();
                     return;
@@ -5001,7 +5010,4 @@ void SuikaObject::update_action()
         advance_frame_and_dispatch();
         return;
     }
-}
-
-namespace th105 {
 }

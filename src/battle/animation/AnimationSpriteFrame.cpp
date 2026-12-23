@@ -1,5 +1,5 @@
 #include "AttackObject.hpp"
-#include "SpriteTextureSetup.hpp"
+#include "battle/animation/EffectSprite.hpp"
 
 using namespace th105;
 

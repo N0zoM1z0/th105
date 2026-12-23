@@ -1,5 +1,4 @@
-// JP1.06a deck category selection. Native callable1375 bytes; full owned
-// COFF1396 including alignment and five-way table is independently equal.
+// Selects the deck's card category.
 #include <map>
 #include "ui/design/DesignObjects.hpp"
 #include <deque>
@@ -7,7 +6,7 @@
 #include "ui/menu/MenuCursor.hpp"
 #include "input/InputManager.hpp"
 #include "ProfileDeckEdit.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #ifndef TH105_MENU_CURSOR_BINDINGS_ELSEWHERE
 #include "ui/menu/MenuCursorBindings.cpp"
 #endif

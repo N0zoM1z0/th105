@@ -1,7 +1,7 @@
 #include "BattleEnvironment.hpp"
 #include "battle/WeatherIds.hpp"
 #include "battle/info/InfoManager.hpp"
-#include "battle/BattleObjectManagerRuntime.hpp"
+#include "battle/BattleObjectManager.hpp"
 #include "EventEffectState.hpp"
 #include "EventEffectStateData.hpp"
 #include "battle/info/InfoManager.hpp"

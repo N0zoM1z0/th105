@@ -1,14 +1,13 @@
-// Actual stream providers and checked handle lookup used by service4036E0.
 #include "assets/ResourceHandleManager.hpp"
 #include <string.h>
 #ifndef TH105_WAVE_MERGED
-#include "audio/BgmStreamRuntime.cpp"
+#include "audio/BgmStream.cpp"
 #endif
 #include "audio/BgmServiceLookup.cpp"
+#include <windows.h>
 
 namespace th105 {
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
-void BgmStreamRuntime::prepare(std::string path, float master, float gain)
+void BgmStream::prepare(std::string path, float master, float gain)
 {
     initialized = false;
     source_path = path;
@@ -28,7 +27,7 @@ void BgmStreamRuntime::prepare(std::string path, float master, float gain)
 #endif
 bool BgmService::play(BgmHandleResult handle, const char *path, bool queued, float gain)
 {
-    BgmStreamRuntime *stream = manager.lookup(handle.value);
+    BgmStream *stream = manager.lookup(handle.value);
     if (stream) {
         stream->prepare(path, master_gain * master_gain_scale, gain);
         if (queued) {
@@ -64,7 +63,7 @@ void BgmService::set_master_gain(float requested_gain)
     else master_gain = gain;
     EnterCriticalSection(&lock.native);
     for (std::list<BgmHandleResult>::iterator it = active_handles.begin(); it != active_handles.end(); ++it) {
-        BgmStreamRuntime *stream = manager.lookup(it->value);
+        BgmStream *stream = manager.lookup(it->value);
         if (stream) {
             float master = master_gain * master_gain_scale;
             stream->master_gain_scale = master;

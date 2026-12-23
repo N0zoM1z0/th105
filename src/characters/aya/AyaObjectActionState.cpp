@@ -15,16 +15,14 @@ namespace th105 {
 // byte parameters there reverses the rotation/spin loads in action 817.
 class AyaObjectSpawnWordCallView {
 public:
-    void *spawn_unparented_related_object(
-        int action_id, float x, float y, int facing,
-        int draw_layer, const float *copied_words,
-        int copied_word_count);
+    void *spawn_unparented_related_object(int action_id, float x, float y, int facing,
+                                          int draw_layer, const float *copied_words,
+                                          int copied_word_count);
 };
-
-// AyaObject::update_action (0x0061A290).
 
 } // namespace th105
 
+// 0x0061A290: per-frame behaviour of each AyaObject action.
 void AyaObject::update_action()
 {
     float payload[3];
@@ -45,10 +43,8 @@ void AyaObject::update_action()
                 next_sequence_block();
                 return;
             }
-            if ((position_x > 1380.0f
-                || position_x < -100.0f
-                || position_y > 1000.0f
-                || position_y < -160.0f)) {
+            if ((position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
+                 position_y < -160.0f)) {
                 retire();
                 return;
             }
@@ -62,8 +58,7 @@ void AyaObject::update_action()
                 spawn_params[SpawnParamSpeed] = 1.0f;
         }
         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-        position_x +=
-            facing * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         if (advance_frame_and_dispatch())
             retire();
@@ -80,11 +75,11 @@ void AyaObject::update_action()
                 return;
             }
             if (!(sequence_time % 2)) {
-                payload[0] = spawn_params[SpawnParamHeading]; payload[1] = 0.0f; payload[2] = 2.0f;
-                spawn_unparented_related_object(
-                    AyaObjectShotC, position_x, position_y,
-                    facing, 1,
-                    payload, 3);
+                payload[0] = spawn_params[SpawnParamHeading];
+                payload[1] = 0.0f;
+                payload[2] = 2.0f;
+                spawn_unparented_related_object(AyaObjectShotC, position_x, position_y, facing, 1,
+                                                payload, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 5) {
                 ++attack_state.remaining_hits;
@@ -94,11 +89,11 @@ void AyaObject::update_action()
                 next_sequence_block();
                 return;
             }
-            spawn_params[SpawnParamHeading] = spawn_params[SpawnParamHeading] + spawn_params[SpawnParamTurn1];
+            spawn_params[SpawnParamHeading] =
+                spawn_params[SpawnParamHeading] + spawn_params[SpawnParamTurn1];
             set_velocity_polar(spawn_params[SpawnParamHeading], 40.0f);
             rotation_z = spawn_params[SpawnParamHeading];
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
         }
         if (sequence_index == 1) {
@@ -119,8 +114,7 @@ void AyaObject::update_action()
         }
         if (advance_frame_and_dispatch())
             retire();
-        if (!sequence_time && !frame_timer && !frame_index
-            && sequence_index == 2) {
+        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2) {
             retire();
         }
         return;
@@ -146,10 +140,8 @@ void AyaObject::update_action()
                 next_sequence_block();
                 return;
             }
-            if ((position_x > 1380.0f
-                || position_x < -100.0f
-                || position_y > 1000.0f
-                || position_y < -160.0f)) {
+            if ((position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
+                 position_y < -160.0f)) {
                 retire();
                 return;
             }
@@ -162,17 +154,15 @@ void AyaObject::update_action()
         spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 1.0;
         if (spawn_params[SpawnParamSpeed] < 1.0f)
             spawn_params[SpawnParamSpeed] = 1.0f;
-        position_x +=
-            facing * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         if (advance_frame_and_dispatch())
             retire();
         return;
 
     case AyaObjectShot2B: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered
-            || (!sequence_index
-                && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 10))) {
+        if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+            (!sequence_index && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 10))) {
             retire();
             return;
         }
@@ -186,12 +176,12 @@ void AyaObject::update_action()
                 return;
             }
             if (!(sequence_time % 5)) {
-                payload[0] = 0.0f; payload[1] = 0.0f; payload[2] = 1.0f;
+                payload[0] = 0.0f;
+                payload[1] = 0.0f;
+                payload[2] = 1.0f;
                 reinterpret_cast<Character *>(owner_character)
-                    ->spawn_owned_object_via_manager(
-                        AyaObjectShot2B, position_x, position_y,
-                        facing, 1,
-                        payload, 3);
+                    ->spawn_owned_object_via_manager(AyaObjectShot2B, position_x, position_y,
+                                                     facing, 1, payload, 3);
             }
         }
         if (sequence_index == 1) {
@@ -206,22 +196,17 @@ void AyaObject::update_action()
             scale_y = scale_y + 0.05000000074505806;
         }
         if (sequence_index == 0) {
-            velocity_x =
-                velocity_x - 0.6000000238418579;
-            rotation_z =
-                rotation_z + 40.0;
+            velocity_x = velocity_x - 0.6000000238418579;
+            rotation_z = rotation_z + 40.0;
         }
         if (sequence_index == 2) {
-            velocity_x =
-                velocity_x * 0.8999999761581421;
+            velocity_x = velocity_x * 0.8999999761581421;
         }
-        position_x +=
-            facing * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         if (advance_frame_and_dispatch())
             retire();
-        if (!sequence_time && !frame_timer && !frame_index
-            && sequence_index == 2) {
+        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2) {
             retire();
         }
         return;
@@ -232,8 +217,7 @@ void AyaObject::update_action()
             retire();
             return;
         }
-        if (sequence_index < 3
-            && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 5, 10)) {
+        if (sequence_index < 3 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 5, 10)) {
             retire();
             return;
         }
@@ -247,19 +231,16 @@ void AyaObject::update_action()
                 select_sequence(3);
                 return;
             }
-            if ((position_x > 1380.0f
-                || position_x < -100.0
-                || position_y > 1000.0
-                || position_y < -160.0f)) {
+            if ((position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
+                 position_y < -160.0f)) {
                 retire();
                 return;
             }
             double object_y;
-            if (frame_timer > 60
-                || (sequence == 2
-                    && (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))
-                        || (object_y = position_y,
-                            stage_surface_height_at_x(this) > object_y)))) {
+            if (frame_timer > 60 ||
+                (sequence == 2 &&
+                 (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) ||
+                  (object_y = position_y, stage_surface_height_at_x(this) > object_y)))) {
                 select_sequence(3);
                 return;
             }
@@ -279,15 +260,13 @@ void AyaObject::update_action()
                 spawn_params[SpawnParamHeading] = 0.0f;
                 spawn_params[SpawnParamSpeed] = 6.0f;
                 rotation_z = spawn_params[SpawnParamHeading];
-                payload[0] = spawn_params[SpawnParamHeading]; payload[1] = 0.0f; payload[2] = 3.0f;
-                spawn_unparented_related_object(
-                    AyaObjectShippuusen, position_x, position_y,
-                    facing, 1,
-                    payload, 3);
+                payload[0] = spawn_params[SpawnParamHeading];
+                payload[1] = 0.0f;
+                payload[2] = 3.0f;
+                spawn_unparented_related_object(AyaObjectShippuusen, position_x, position_y, facing,
+                                                1, payload, 3);
             }
-            if (position_x > 1380.0f
-                || position_x < -100.0f
-                || position_y > 1000.0f) {
+            if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f) {
                 retire();
                 return;
             }
@@ -303,8 +282,7 @@ void AyaObject::update_action()
                 spawn_params[SpawnParamSpeed] = 1.0f;
         }
         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-        position_x +=
-            facing * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         if (advance_frame_and_dispatch())
             retire();
@@ -322,11 +300,13 @@ void AyaObject::update_action()
                 return;
             }
             if (!(sequence_time % 3)) {
-                payload[0] = spawn_params[SpawnParamHeading]; payload[1] = 0.0f; payload[2] = 2.0f;
-                reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(
-                    AyaObjectReppuusen, position_x, position_y,
-                    static_cast<unsigned char>(facing), 1,
-                    payload, 3);
+                payload[0] = spawn_params[SpawnParamHeading];
+                payload[1] = 0.0f;
+                payload[2] = 2.0f;
+                reinterpret_cast<AyaObjectSpawnWordCallView *>(this)
+                    ->spawn_unparented_related_object(AyaObjectReppuusen, position_x, position_y,
+                                                      static_cast<unsigned char>(facing), 1,
+                                                      payload, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 15) {
                 ++attack_state.remaining_hits;
@@ -340,8 +320,7 @@ void AyaObject::update_action()
                 spawn_params[SpawnParamSpeed] = 15.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = spawn_params[SpawnParamHeading];
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
         }
         if (sequence_index == 1) {
@@ -362,8 +341,7 @@ void AyaObject::update_action()
         }
         if (advance_frame_and_dispatch())
             retire();
-        if (!sequence_time && !frame_timer && !frame_index
-            && sequence_index == 2) {
+        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2) {
             retire();
         }
         return;
@@ -374,26 +352,26 @@ void AyaObject::update_action()
             retire();
             return;
         }
-        switch (sequence_index) { case 1: {
+        switch (sequence_index) {
+        case 1: {
             if (color_alpha < 20) {
                 retire();
                 return;
             }
             color_alpha -= 20;
-            position_x = static_cast<double>(position_x)
-                + 8 * facing;
+            position_x = static_cast<double>(position_x) + 8 * facing;
             rotation_z = rotation_z + 10.0;
             scale = scale_x + 0.1f;
             scale_x = scale;
             scale_y = scale;
-        } break; case 2: {
+        } break;
+        case 2: {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 0.5;
             if (spawn_params[SpawnParamSpeed] < 0.5f)
                 spawn_params[SpawnParamSpeed] = 0.5f;
             bool const negative_counter = sequence_time < 0;
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y = position_y + velocity_y * 0.25;
             rotation_z = rotation_z + spin_1;
             scale = scale_x + 0.02f;
@@ -406,9 +384,9 @@ void AyaObject::update_action()
                 }
                 color_alpha -= 5;
             }
-        } break; case 0: {
-            if (!frame_index
-                && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) {
+        } break;
+        case 0: {
+            if (!frame_index && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) {
                 retire();
                 return;
             }
@@ -420,23 +398,22 @@ void AyaObject::update_action()
             if (degrees_0 > 90)
                 degrees_0 = 90;
             spawn_params[SpawnParamHeading] = spawn_params[SpawnParamHeading] + 5.0;
-            radius_2 = lookup_orientation_sine_quantized_abs(degrees_0)
-                * spawn_params[SpawnParamSpeed];
-            position_x = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]
-                    * facing)
-                * radius_2 + anchor_x_0;
-            position_y = lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]
-                    * facing)
-                * radius_2 + anchor_y_1;
-            rotation_z = -spawn_params[SpawnParamHeading]
-                - 90 * facing;
-            anchor_x_0 = anchor_x_0
-                + 8 * facing;
-        } break; }
-        if (position_x > 1580.0f
-            || position_x < -300.0f
-            || position_y > 1200.0f
-            || position_y < -300.0f) {
+            radius_2 =
+                lookup_orientation_sine_quantized_abs(degrees_0) * spawn_params[SpawnParamSpeed];
+            position_x =
+                lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading] * facing) *
+                    radius_2 +
+                anchor_x_0;
+            position_y =
+                lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading] * facing) *
+                    radius_2 +
+                anchor_y_1;
+            rotation_z = -spawn_params[SpawnParamHeading] - 90 * facing;
+            anchor_x_0 = anchor_x_0 + 8 * facing;
+        } break;
+        }
+        if (position_x > 1580.0f || position_x < -300.0f || position_y > 1200.0f ||
+            position_y < -300.0f) {
             retire();
             return;
         }
@@ -451,14 +428,13 @@ void AyaObject::update_action()
             return;
         }
         ::Aya *const owner = owner_character;
-        if (owner->current_action < AyaSkillShissoufuubi
-            || owner->current_action > AyaSkillShissoufuubi + 4) {
+        if (owner->current_action < AyaSkillShissoufuubi ||
+            owner->current_action > AyaSkillShissoufuubi + 4) {
             if (sequence_index <= 1) {
                 select_sequence(2);
                 return;
             }
-        } else if (owner->sequence_index > 1
-            && sequence_index <= 1) {
+        } else if (owner->sequence_index > 1 && sequence_index <= 1) {
             select_sequence(2);
             return;
         }
@@ -491,8 +467,8 @@ void AyaObject::update_action()
             return;
         }
         ::Aya *const owner = owner_character;
-        if (owner->current_action >= AyaSkillShissouYuubi
-            && owner->current_action <= AyaSkillShissouYuubi + 4) {
+        if (owner->current_action >= AyaSkillShissouYuubi &&
+            owner->current_action <= AyaSkillShissouYuubi + 4) {
             if (sequence_index < 2) {
                 if (owner->current_action == AyaSkillShissouYuubi + 4) {
                     short const owner_sequence = owner->sequence_index;
@@ -510,8 +486,8 @@ void AyaObject::update_action()
             return;
         }
         if (sequence_index < 2) {
-            if (owner->current_action >= AyaSkillShissouYuubi
-                && owner->current_action <= AyaSkillShissouYuubi + SkillAirborneStrong) {
+            if (owner->current_action >= AyaSkillShissouYuubi &&
+                owner->current_action <= AyaSkillShissouYuubi + SkillAirborneStrong) {
                 position_x = owner->position_x;
                 position_y = owner->position_y + 90.0;
             }
@@ -530,17 +506,18 @@ void AyaObject::update_action()
             retire();
             return;
         }
-        switch (sequence_index) { case 0: {
+        switch (sequence_index) {
+        case 0: {
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 4, 3)) {
                 retire();
                 return;
             }
             if (!(sequence_time % 2)) {
-                payload[0] = spawn_params[SpawnParamHeading]; payload[1] = 0.0f; payload[2] = 2.0f;
-                spawn_unparented_related_object(
-                    AyaObjectTenguNameshi, position_x, position_y,
-                    facing, 1,
-                    payload, 3);
+                payload[0] = spawn_params[SpawnParamHeading];
+                payload[1] = 0.0f;
+                payload[2] = 2.0f;
+                spawn_unparented_related_object(AyaObjectTenguNameshi, position_x, position_y,
+                                                facing, 1, payload, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 10) {
                 ++attack_state.remaining_hits;
@@ -558,10 +535,10 @@ void AyaObject::update_action()
                 color_alpha -= 10;
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
-        } break; case 1: {
+        } break;
+        case 1: {
             unsigned char const current_alpha = color_alpha;
             scale = scale_x + 0.1f;
             scale_x = scale;
@@ -572,7 +549,8 @@ void AyaObject::update_action()
                 return;
             }
             color_alpha = current_alpha - 15;
-        } break; case 2: {
+        } break;
+        case 2: {
             unsigned char const current_alpha = color_alpha;
             rotation_z += spin_0;
             spin_0 = spin_0 * 0.949999988079071;
@@ -584,12 +562,12 @@ void AyaObject::update_action()
                 return;
             }
             color_alpha = current_alpha - 20;
-        } break; }
+        } break;
+        }
     }
         if (advance_frame_and_dispatch())
             retire();
-        if (!sequence_time && !frame_timer && !frame_index
-            && sequence_index == 2) {
+        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2) {
             retire();
         }
         return;
@@ -611,15 +589,15 @@ void AyaObject::update_action()
             position_x = owner->position_x;
             position_y = owner->position_y;
             if (!(sequence_time % 5)) {
-                payload[0] = 0.0f; payload[1] = 0.0f; payload[2] = (mt19937_next_u32() & 1u) + 2.0f;
-                spawn_unparented_related_object(
-                    AyaObjectTenguTachiTsumuji, position_x, position_y,
-                    facing, 1,
-                    payload, 3);
+                payload[0] = 0.0f;
+                payload[1] = 0.0f;
+                payload[2] = (mt19937_next_u32() & 1u) + 2.0f;
+                spawn_unparented_related_object(AyaObjectTenguTachiTsumuji, position_x, position_y,
+                                                facing, 1, payload, 3);
             }
             ::Aya *const current_owner = owner_character;
-            if (current_owner->current_action != AyaSkillTenguTachiTsumuji
-                || current_owner->sequence_index > 1)
+            if (current_owner->current_action != AyaSkillTenguTachiTsumuji ||
+                current_owner->sequence_index > 1)
                 next_sequence_block();
         }
 
@@ -656,22 +634,17 @@ void AyaObject::update_action()
                 attack_state.collision_result = 0;
             }
             double object_y;
-            if (frame_timer > 30
-                || attack_state.collision_result
-                || (object_y = position_y,
-                    stage_surface_height_at_x(this) >= object_y)) {
+            if (frame_timer > 30 || attack_state.collision_result ||
+                (object_y = position_y, stage_surface_height_at_x(this) >= object_y)) {
                 select_sequence(5);
                 return;
             }
-            if (position_x > 1380.0f
-                || position_x < -100.0f
-                || position_y > 1000.0f) {
+            if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f) {
                 retire();
                 return;
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
         }
         if (sequence_index == 5) {
@@ -682,24 +655,26 @@ void AyaObject::update_action()
             if (spawn_params[SpawnParamSpeed] < 1.0f)
                 spawn_params[SpawnParamSpeed] = 1.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
         }
         if (advance_frame_and_dispatch())
             retire();
-        if (!sequence_time && !frame_timer && !frame_index
-            && sequence_index == 6) {
+        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 6) {
             retire();
         }
         return;
     }
 
     case AyaObjectTenguDownburst: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+            retire();
+            return;
+        }
         if (sequence_index == 0) {
             degrees_0 += 6;
-            if (degrees_0 >= 90) degrees_0 = 90;
+            if (degrees_0 >= 90)
+                degrees_0 = 90;
             growth_0 = growth_0 + 0.05000000074505806;
             scale = lookup_orientation_sine(degrees_0) + 1.0 + growth_0;
             scale_x = scale;
@@ -708,27 +683,38 @@ void AyaObject::update_action()
         if (sequence_index == 1) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 0.5;
-            if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
+            if (spawn_params[SpawnParamSpeed] < 0.5f)
+                spawn_params[SpawnParamSpeed] = 0.5f;
             bool const negative_counter = sequence_time < 0;
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y = position_y + velocity_y * 0.25;
             rotation_z = rotation_z + rate_1;
             scale = scale_x + 0.02f;
-            scale_x = scale; scale_y = scale;
-            if (!negative_counter) { if (color_alpha <= 5) { retire(); return; } color_alpha -= 5; }
+            scale_x = scale;
+            scale_y = scale;
+            if (!negative_counter) {
+                if (color_alpha <= 5) {
+                    retire();
+                    return;
+                }
+                color_alpha -= 5;
+            }
         }
         if (sequence_index == 2) {
             ::Aya *const owner = owner_character;
             short const owner_action = owner->current_action;
             short const owner_sequence = owner->sequence_index;
-            if (owner_action != AyaSkillTenguDownburst || owner_sequence == 2) { retire(); return; }
+            if (owner_action != AyaSkillTenguDownburst || owner_sequence == 2) {
+                retire();
+                return;
+            }
             position_x = owner->position_x + 20 * facing;
             position_y = owner->position_y;
         }
         if (sequence_index == 3) {
             velocity_x = velocity_x - 0.5;
-            if (velocity_x < 10.0f) velocity_x = 10.0f;
+            if (velocity_x < 10.0f)
+                velocity_x = 10.0f;
             if (attack_state.collision_result == th105::CollisionClashOverpowered ||
                 position_x > 1480.0f || position_x < -200.0f ||
                 emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
@@ -740,42 +726,51 @@ void AyaObject::update_action()
                 attack_state.collision_result = 0;
             }
             double object_y;
-            if (attack_state.collision_result
-                || sequence_time >= 90
-                || !static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))
-                || (object_y = position_y,
-                    stage_surface_height_at_x(this) > object_y)) {
-                attack_state.remaining_hits = 0; next_sequence_block(); return;
+            if (attack_state.collision_result || sequence_time >= 90 ||
+                !static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) ||
+                (object_y = position_y, stage_surface_height_at_x(this) > object_y)) {
+                attack_state.remaining_hits = 0;
+                next_sequence_block();
+                return;
             } else {
-                position_x +=
-                facing * velocity_x;
-            position_y += velocity_y;
+                position_x += facing * velocity_x;
+                position_y += velocity_y;
             }
         }
         if (sequence_index == 4) {
-            position_x +=
-            facing * velocity_x;
-        position_y += velocity_y;
+            position_x += facing * velocity_x;
+            position_y += velocity_y;
         }
         if (sequence_index == 5) {
             unsigned char const current_alpha = color_alpha;
             scale = scale_x + 0.2f;
-            scale_x = scale; scale_y = scale;
+            scale_x = scale;
+            scale_y = scale;
             rotation_z = rotation_z + 15.0;
-            if (current_alpha <= 20) { retire(); return; }
+            if (current_alpha <= 20) {
+                retire();
+                return;
+            }
             color_alpha = current_alpha - 20;
         }
         if (sequence_index == 6) {
             unsigned char const current_alpha = color_alpha;
             scale = scale_x + 0.15f;
-            scale_x = scale; scale_y = scale;
+            scale_x = scale;
+            scale_y = scale;
             rotation_z = rotation_z + 25.0;
-            if (current_alpha <= 10) { retire(); return; }
+            if (current_alpha <= 10) {
+                retire();
+                return;
+            }
             color_alpha = current_alpha - 10;
         }
-        if (advance_frame_and_dispatch()) retire();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) retire();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 5) retire();
+        if (advance_frame_and_dispatch())
+            retire();
+        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1)
+            retire();
+        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 5)
+            retire();
         return;
     }
 
@@ -784,17 +779,18 @@ void AyaObject::update_action()
             retire();
             return;
         }
-        switch (sequence_index) { case 0: {
+        switch (sequence_index) {
+        case 0: {
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 4, 3)) {
                 retire();
                 return;
             }
             if (!(sequence_time % 2)) {
-                payload[0] = spawn_params[SpawnParamHeading]; payload[1] = 0.0f; payload[2] = 2.0f;
-                spawn_unparented_related_object(
-                    AyaObjectTenguDrum, position_x, position_y,
-                    facing, 1,
-                    payload, 3);
+                payload[0] = spawn_params[SpawnParamHeading];
+                payload[1] = 0.0f;
+                payload[2] = 2.0f;
+                spawn_unparented_related_object(AyaObjectTenguDrum, position_x, position_y, facing,
+                                                1, payload, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 ++graze_count;
@@ -810,17 +806,15 @@ void AyaObject::update_action()
                 color_alpha -= 10;
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
-            if (position_x > 1480.0f
-                || position_x < -200.0f
-                || position_y > 1480.0f
-                || position_y < -400.0f) {
+            if (position_x > 1480.0f || position_x < -200.0f || position_y > 1480.0f ||
+                position_y < -400.0f) {
                 retire();
                 return;
             }
-        } break; case 1: {
+        } break;
+        case 1: {
             unsigned char const current_alpha = color_alpha;
             scale = scale_x + 0.1f;
             scale_x = scale;
@@ -831,7 +825,8 @@ void AyaObject::update_action()
                 return;
             }
             color_alpha = current_alpha - 15;
-        } break; case 2: {
+        } break;
+        case 2: {
             unsigned char const current_alpha = color_alpha;
             rotation_z += spin_0;
             spin_0 = spin_0 * 0.949999988079071;
@@ -843,11 +838,11 @@ void AyaObject::update_action()
                 return;
             }
             color_alpha = current_alpha - 20;
-        } break; }
+        } break;
+        }
         if (advance_frame_and_dispatch())
             retire();
-        if (!sequence_time && !frame_timer && !frame_index
-            && sequence_index == 2) {
+        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2) {
             retire();
         }
         return;
@@ -860,8 +855,7 @@ void AyaObject::update_action()
         }
         switch (sequence_index) {
         case 0:
-            velocity_x = ((spawn_params[SpawnParamTargetX0] - position_x) / 1280.0)
-                * 40.0 * facing;
+            velocity_x = ((spawn_params[SpawnParamTargetX0] - position_x) / 1280.0) * 40.0 * facing;
             velocity_y = ((spawn_params[SpawnParamTargetY1] - position_y) / 1280.0) * 40.0;
             if (attack_state.health < 0) {
                 select_sequence(2);
@@ -877,25 +871,19 @@ void AyaObject::update_action()
             }
             break;
         case 1:
-            if (attack_state.health < 0 || sequence_time >= 15
-                || attack_state.remaining_hits <= 0) {
+            if (attack_state.health < 0 || sequence_time >= 15 ||
+                attack_state.remaining_hits <= 0) {
                 select_sequence(2);
-                velocity_x =
-                    velocity_x * 0.1f;
-                velocity_y =
-                    velocity_y * 0.1f;
+                velocity_x = velocity_x * 0.1f;
+                velocity_y = velocity_y * 0.1f;
                 return;
             }
             break;
         case 2:
-            velocity_y =
-                velocity_y + 0.5;
-            velocity_x =
-                velocity_x + 0.25;
-            if (position_x > 1380.0f
-                || position_x < -100.0f
-                || position_y > 1000.0f
-                || position_y < -200.0f) {
+            velocity_y = velocity_y + 0.5;
+            velocity_x = velocity_x + 0.25;
+            if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
+                position_y < -200.0f) {
                 retire();
                 return;
             }
@@ -903,8 +891,7 @@ void AyaObject::update_action()
         default:
             break;
         }
-        position_x +=
-            facing * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         if (advance_frame_and_dispatch())
             retire();
@@ -914,24 +901,42 @@ void AyaObject::update_action()
         short const sequence = sequence_index;
         if (sequence == 0) {
             ::Aya *const owner = owner_character;
-            if (owner->current_action != AyaSkillKamaitachiVeiling
-                && owner->current_action != AyaSkillKamaitachiVeiling + SkillAirborne) {
-                if (owner->current_action >= FighterHitReactionFirst
-                    && owner->current_action <= FighterHitReactionLast) { retire(); return; }
-                if (owner->current_action >= FighterSkillActionFirst
-                    && owner->current_action <= FighterStoryIdle) { retire(); return; }
+            if (owner->current_action != AyaSkillKamaitachiVeiling &&
+                owner->current_action != AyaSkillKamaitachiVeiling + SkillAirborne) {
+                if (owner->current_action >= FighterHitReactionFirst &&
+                    owner->current_action <= FighterHitReactionLast) {
+                    retire();
+                    return;
+                }
+                if (owner->current_action >= FighterSkillActionFirst &&
+                    owner->current_action <= FighterStoryIdle) {
+                    retire();
+                    return;
+                }
             } else {
                 short const owner_frame = owner->frame_index;
                 short const owner_sequence = owner->sequence_index;
-                if (!owner_frame && !owner_sequence) { retire(); return; }
+                if (!owner_frame && !owner_sequence) {
+                    retire();
+                    return;
+                }
             }
-            if (!attack_state.remaining_hits) { retire(); return; }
+            if (!attack_state.remaining_hits) {
+                retire();
+                return;
+            }
             double owner_y = owner->position_y;
-            if (stage_surface_height_at_x(this) >= owner_y
-                && spawn_params[SpawnParamSelector0] == 1.0f) { retire(); return; }
+            if (stage_surface_height_at_x(this) >= owner_y &&
+                spawn_params[SpawnParamSelector0] == 1.0f) {
+                retire();
+                return;
+            }
             owner_y = owner_character->position_y;
-            if (stage_surface_height_at_x(this) < owner_y
-                && spawn_params[SpawnParamSelector0] == 0.0f) { retire(); return; }
+            if (stage_surface_height_at_x(this) < owner_y &&
+                spawn_params[SpawnParamSelector0] == 0.0f) {
+                retire();
+                return;
+            }
             ::Aya *const position_owner = owner_character;
             position_x = position_owner->position_x;
             position_y = position_owner->position_y + 100.0;
@@ -939,18 +944,22 @@ void AyaObject::update_action()
             payload[1] = static_cast<unsigned>(selector_random_roll(100)) - 50.0f;
             payload[2] = 1.0f;
             if (!(sequence_time % 20)) {
-                spawn_unparented_related_object(
-                    AyaObjectKamaitachiBailing, position_x, position_y,
-                    facing, 1,
-                    payload, 3);
+                spawn_unparented_related_object(AyaObjectKamaitachiBailing, position_x, position_y,
+                                                facing, 1, payload, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed) {
-                if (++graze_count >= 5) { retire(); return; }
+                if (++graze_count >= 5) {
+                    retire();
+                    return;
+                }
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
             if (attack_state.collision_result) {
-                if (++count_0 >= 6) { count_0 = 0; attack_state.collision_result = 0; }
+                if (++count_0 >= 6) {
+                    count_0 = 0;
+                    attack_state.collision_result = 0;
+                }
             }
         }
         if (sequence_index == 1) {
@@ -963,7 +972,8 @@ void AyaObject::update_action()
             scale_y = scale_x;
             rotation_z = rotation_z + 20.0;
             rate_0 = rate_0 - 0.03f;
-            if (rate_0 < 0.0099999998f) rate_0 = 0.0099999998f;
+            if (rate_0 < 0.0099999998f)
+                rate_0 = 0.0099999998f;
         }
         if (advance_frame_and_dispatch())
             retire();
@@ -976,14 +986,10 @@ void AyaObject::update_action()
             if (velocity_x < 1.0f)
                 velocity_x = 1.0f;
             if (!(sequence_time % 10)) {
-                emit_effect(
-                    CommonEffectSmokeD, position_x, position_y,
-                    facing, 1);
+                emit_effect(CommonEffectSmokeD, position_x, position_y, facing, 1);
             }
             if (sequence_time % 10 == 5) {
-                emit_effect(
-                    CommonEffectSmokeD, position_x, position_y,
-                    -facing, 1);
+                emit_effect(CommonEffectSmokeD, position_x, position_y, -facing, 1);
             }
         } else {
             velocity_x = velocity_x - 0.2f;
@@ -1006,8 +1012,7 @@ void AyaObject::update_action()
             if (sequence_time > 90)
                 next_sequence_block();
         }
-        position_x +=
-            facing * velocity_x;
+        position_x += facing * velocity_x;
         if (advance_frame_and_dispatch())
             retire();
         return;
@@ -1019,20 +1024,10 @@ void AyaObject::update_action()
             position_x = owner->position_x;
             position_y = owner->position_y;
             if (!(sequence_time % 10)) {
-                emit_effect(
-                    CommonEffectSmokeD,
-                    position_x
-                        - 100 * facing,
-                    position_y,
-                    facing, 1);
+                emit_effect(CommonEffectSmokeD, position_x - 100 * facing, position_y, facing, 1);
             }
             if (sequence_time % 10 == 5) {
-                emit_effect(
-                    CommonEffectSmokeD,
-                    position_x
-                        + 100 * facing,
-                    position_y,
-                    -facing, 1);
+                emit_effect(CommonEffectSmokeD, position_x + 100 * facing, position_y, -facing, 1);
             }
         }
         if (sequence_index == 1) {
@@ -1070,14 +1065,11 @@ void AyaObject::update_action()
                 if (facing == 1) {
                     spawn_unparented_related_object(
                         AyaObjectNingenKinsei, -100.0f,
-                        static_cast<unsigned>(selector_random_roll(640)),
-                        1, 1, payload, 3);
+                        static_cast<unsigned>(selector_random_roll(640)), 1, 1, payload, 3);
                 } else {
                     spawn_unparented_related_object(
                         AyaObjectNingenKinsei, 1380.0f,
-                        static_cast<unsigned>(selector_random_roll(640)),
-                        facing,
-                        1, payload, 3);
+                        static_cast<unsigned>(selector_random_roll(640)), facing, 1, payload, 3);
                 }
             }
             if (!(sequence_time % 40)) {
@@ -1087,14 +1079,11 @@ void AyaObject::update_action()
                 if (facing == 1) {
                     spawn_unparented_related_object(
                         AyaObjectNingenKinsei, -100.0f,
-                        static_cast<unsigned>(selector_random_roll(640)),
-                        1, 1, payload, 3);
+                        static_cast<unsigned>(selector_random_roll(640)), 1, 1, payload, 3);
                 } else {
                     spawn_unparented_related_object(
                         AyaObjectNingenKinsei, 1380.0f,
-                        static_cast<unsigned>(selector_random_roll(640)),
-                        facing,
-                        1, payload, 3);
+                        static_cast<unsigned>(selector_random_roll(640)), facing, 1, payload, 3);
                 }
             }
             if (!(sequence_time % 15)) {
@@ -1103,87 +1092,119 @@ void AyaObject::update_action()
                 payload[2] = 1.0f;
                 if (facing == 1) {
                     spawn_unparented_related_object(
-                        AyaObjectNingenKinsei, -400.0f - static_cast<unsigned>(selector_random_roll(128)),
-                        selector_random_roll(640) - 180u,
-                        1, 1, payload, 3);
+                        AyaObjectNingenKinsei,
+                        -400.0f - static_cast<unsigned>(selector_random_roll(128)),
+                        selector_random_roll(640) - 180u, 1, 1, payload, 3);
                 } else {
                     spawn_unparented_related_object(
-                        AyaObjectNingenKinsei, static_cast<unsigned>(selector_random_roll(128)) + 1680.0f,
-                        selector_random_roll(640) - 180u,
-                        facing,
-                        1, payload, 3);
+                        AyaObjectNingenKinsei,
+                        static_cast<unsigned>(selector_random_roll(128)) + 1680.0f,
+                        selector_random_roll(640) - 180u, facing, 1, payload, 3);
                 }
             }
             if (sequence_time < 240) {
                 ramp_1 = ramp_1 + 0.5;
-                if (ramp_1 > 7.0f) ramp_1 = 7.0f;
+                if (ramp_1 > 7.0f)
+                    ramp_1 = 7.0f;
             } else {
                 ramp_1 = ramp_1 - 0.5;
-                if (ramp_1 < 0.0f) ramp_1 = 0.0f;
+                if (ramp_1 < 0.0f)
+                    ramp_1 = 0.0f;
             }
-            if (sequence_time == 240) { retire(); return; }
-            if (attack_state.opponent->attack_state.health <= 0) { retire(); return; }
+            if (sequence_time == 240) {
+                retire();
+                return;
+            }
+            if (attack_state.opponent->attack_state.health <= 0) {
+                retire();
+                return;
+            }
             ::Aya *const owner = owner_character;
-            if (owner->attack_state.health <= 0) { retire(); return; }
+            if (owner->attack_state.health <= 0) {
+                retire();
+                return;
+            }
             if (facing == -1) {
-                owner->outgoing_push_x =
-                    owner->attack_state.opponent->facing * (-ramp_1);
+                owner->outgoing_push_x = owner->attack_state.opponent->facing * (-ramp_1);
             } else {
-                owner->outgoing_push_x =
-                    owner->attack_state.opponent->facing * ramp_1;
+                owner->outgoing_push_x = owner->attack_state.opponent->facing * ramp_1;
             }
         }
         if (sequence_index == 1) {
             set_velocity_polar(-10.0f, 100.0f);
             rotation_z = -10.0f;
-            if ((facing == 1 && position_x > 1880.0f) || (facing == -1 && position_x < -600.0f)) { retire(); return; }
+            if ((facing == 1 && position_x > 1880.0f) || (facing == -1 && position_x < -600.0f)) {
+                retire();
+                return;
+            }
         }
         if (sequence_index == 2) {
             rotation_z = rotation_z + rate_0;
-            if (sequence_time == 120) { retire(); return; }
+            if (sequence_time == 120) {
+                retire();
+                return;
+            }
         }
         if (sequence_index == 3) {
             rotation_z = rotation_z + rate_0;
-            if (sequence_time == 120) { retire(); return; }
+            if (sequence_time == 120) {
+                retire();
+                return;
+            }
         }
-        position_x +=
-            facing * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
-        if (advance_frame_and_dispatch()) retire();
+        if (advance_frame_and_dispatch())
+            retire();
         return;
     }
 
     case AyaObjectTenguMacroburst: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+            retire();
+            return;
+        }
         if (sequence_index == 0) {
             ::Aya *const owner = owner_character;
             rotation_z = rotation_z + 10.0;
             position_x = owner->position_x;
             position_y = owner->position_y;
             if (!(sequence_time % 5)) {
-                payload[0] = 0.0f; payload[1] = 0.0f; payload[2] = (mt19937_next_u32() & 1u) + 2.0f;
-                spawn_unparented_related_object(AyaObjectTenguMacroburst, position_x, position_y, facing, 1, payload, 3);
+                payload[0] = 0.0f;
+                payload[1] = 0.0f;
+                payload[2] = (mt19937_next_u32() & 1u) + 2.0f;
+                spawn_unparented_related_object(AyaObjectTenguMacroburst, position_x, position_y,
+                                                facing, 1, payload, 3);
             }
             ::Aya *const current_owner = owner_character;
-            if (current_owner->current_action != AyaSpellTenguMacroburst
-                || current_owner->sequence_index > 1)
+            if (current_owner->current_action != AyaSpellTenguMacroburst ||
+                current_owner->sequence_index > 1)
                 next_sequence_block();
         }
         if (sequence_index == 1) {
             unsigned char const current_alpha = color_alpha;
             rotation_z = rotation_z + 10.0;
             scale = scale_x + 0.3f;
-            scale_x = scale; scale_y = scale;
-            if (current_alpha <= 15) { retire(); return; } color_alpha = current_alpha - 15;
+            scale_x = scale;
+            scale_y = scale;
+            if (current_alpha <= 15) {
+                retire();
+                return;
+            }
+            color_alpha = current_alpha - 15;
         }
         if (sequence_index == 2 || sequence_index == 3) {
             rotation_z = rotation_z + 30.0;
             scale_x = scale_x + rate_0;
             rate_0 = rate_0 - 0.05000000074505806;
-            if (rate_0 < 0.0099999998f) rate_0 = 0.0099999998f;
+            if (rate_0 < 0.0099999998f)
+                rate_0 = 0.0099999998f;
             unsigned char const current_alpha = color_alpha;
             scale_y = scale_x;
-            if (current_alpha <= 15) { retire(); return; }
+            if (current_alpha <= 15) {
+                retire();
+                return;
+            }
             color_alpha = current_alpha - 15;
         }
         if (sequence_index == 4) {
@@ -1193,22 +1214,27 @@ void AyaObject::update_action()
             }
             count_recoverable_clash(3);
             double object_y;
-            if (sequence_time > 60
-                || attack_state.collision_result
-                || (object_y = position_y,
-                    stage_surface_height_at_x(this) >= object_y)) { select_sequence(5); return; }
-            if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f) { retire(); return; }
-            position_x +=
-                facing * velocity_x;
+            if (sequence_time > 60 || attack_state.collision_result ||
+                (object_y = position_y, stage_surface_height_at_x(this) >= object_y)) {
+                select_sequence(5);
+                return;
+            }
+            if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f) {
+                retire();
+                return;
+            }
+            position_x += facing * velocity_x;
             position_y += velocity_y;
         }
         if (sequence_index == 5) {
             scale = scale_x + 0.05000000074505806;
-            scale_x = scale; scale_y = scale;
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 3.0; if (spawn_params[SpawnParamSpeed] < 1.0f) spawn_params[SpawnParamSpeed] = 1.0f;
+            scale_x = scale;
+            scale_y = scale;
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 3.0;
+            if (spawn_params[SpawnParamSpeed] < 1.0f)
+                spawn_params[SpawnParamSpeed] = 1.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
         }
         if (sequence_index == 6) {
@@ -1217,51 +1243,58 @@ void AyaObject::update_action()
                 attack_state.collision_result = 0;
             }
             double object_y;
-            if (sequence_time > 60
-                || attack_state.collision_result
-                || (object_y = position_y,
-                    stage_surface_height_at_x(this) >= object_y)) {
+            if (sequence_time > 60 || attack_state.collision_result ||
+                (object_y = position_y, stage_surface_height_at_x(this) >= object_y)) {
                 select_sequence(7);
                 return;
             } else {
-                if (position_x > 1380.0f
-                    || position_x < -100.0f
-                    || position_y > 1000.0f
-                    || (object_y = position_y,
-                        stage_surface_height_at_x(this) >= object_y)) { retire(); return; }
-                position_x +=
-                    facing * velocity_x;
+                if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
+                    (object_y = position_y, stage_surface_height_at_x(this) >= object_y)) {
+                    retire();
+                    return;
+                }
+                position_x += facing * velocity_x;
                 position_y += velocity_y;
             }
         }
         if (sequence_index == 7) {
             scale = scale_x + 0.05000000074505806;
-            scale_x = scale; scale_y = scale;
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 3.0; if (spawn_params[SpawnParamSpeed] < 1.0f) spawn_params[SpawnParamSpeed] = 1.0f;
+            scale_x = scale;
+            scale_y = scale;
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 3.0;
+            if (spawn_params[SpawnParamSpeed] < 1.0f)
+                spawn_params[SpawnParamSpeed] = 1.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
         }
         if (sequence_index == 8) {
             scale_x = scale_x + 0.2f;
             scale_y = scale_y + 0.1f;
         }
-        if (advance_frame_and_dispatch()) retire();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 6) { retire(); return; }
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 7) { retire(); return; }
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 8) retire();
+        if (advance_frame_and_dispatch())
+            retire();
+        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 6) {
+            retire();
+            return;
+        }
+        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 7) {
+            retire();
+            return;
+        }
+        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 8)
+            retire();
         return;
     }
 
     case AyaObjectUnlistedSpell204: {
         if (sequence_index == 0) {
             if (!(sequence_time % 2)) {
-                payload[0] = spawn_params[SpawnParamHeading]; payload[1] = 0.0f; payload[2] = 2.0f;
-                spawn_unparented_related_object(
-                    AyaObjectUnlistedSpell204, position_x, position_y,
-                    facing, 1,
-                    payload, 3);
+                payload[0] = spawn_params[SpawnParamHeading];
+                payload[1] = 0.0f;
+                payload[2] = 2.0f;
+                spawn_unparented_related_object(AyaObjectUnlistedSpell204, position_x, position_y,
+                                                facing, 1, payload, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 ++attack_state.remaining_hits;
@@ -1269,11 +1302,11 @@ void AyaObject::update_action()
             }
             if (attack_state.collision_result)
                 next_sequence_block();
-            spawn_params[SpawnParamHeading] = spawn_params[SpawnParamHeading] + spawn_params[SpawnParamTurn1];
+            spawn_params[SpawnParamHeading] =
+                spawn_params[SpawnParamHeading] + spawn_params[SpawnParamTurn1];
             set_velocity_polar(spawn_params[SpawnParamHeading], 40.0f);
             rotation_z = spawn_params[SpawnParamHeading];
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
         }
         if (sequence_index == 1) {
@@ -1295,8 +1328,7 @@ void AyaObject::update_action()
         }
         if (advance_frame_and_dispatch())
             retire();
-        if (!sequence_time && !frame_timer && !frame_index
-            && sequence_index == 2) {
+        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2) {
             retire();
         }
         return;
@@ -1305,9 +1337,7 @@ void AyaObject::update_action()
     case AyaObjectTenguDouKaifuu:
         if (sequence_index == 1) {
             if (!(sequence_time % 5)) {
-                emit_effect(
-                    CommonEffectSmokeB, position_x, 0.0f,
-                    facing, -1);
+                emit_effect(CommonEffectSmokeB, position_x, 0.0f, facing, -1);
             }
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 ++graze_count;
@@ -1330,18 +1360,14 @@ void AyaObject::update_action()
         }
         if (sequence_index == 2) {
             attack_state.remaining_hits = 0;
-            scale_y =
-                scale_y * 0.8999999761581421;
-            scale_x =
-                scale_x + 0.2f;
+            scale_y = scale_y * 0.8999999761581421;
+            scale_x = scale_x + 0.2f;
         }
-        if (position_x < -300.0f
-            || position_x >= 1680.0f) {
+        if (position_x < -300.0f || position_x >= 1680.0f) {
             retire();
             return;
         }
-        position_x +=
-            facing * velocity_x;
+        position_x += facing * velocity_x;
         if (advance_frame_and_dispatch())
             retire();
         return;
@@ -1351,25 +1377,19 @@ void AyaObject::update_action()
         case 0:
             velocity_x = 60.0f;
             velocity_y = 16.0f;
-            position_x = facing * 60.0
-                + position_x;
+            position_x = facing * 60.0 + position_x;
             position_y = position_y + 16.0;
-            if (position_x > 1380.0f
-                || position_x < -100.0f) {
+            if (position_x > 1380.0f || position_x < -100.0f) {
                 retire();
                 return;
             }
             break;
 
         case 1:
-            set_velocity_polar(
-                spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            position_x = facing
-                    * velocity_x
-                + position_x;
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            position_x = facing * velocity_x + position_x;
             position_y = position_y + velocity_y;
-            if (position_x > 1480.0f
-                || position_x < -200.0f) {
+            if (position_x > 1480.0f || position_x < -200.0f) {
                 retire();
                 return;
             }
@@ -1377,14 +1397,10 @@ void AyaObject::update_action()
 
         case 2:
         case 3:
-            set_velocity_polar(
-                spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            position_x = facing
-                    * velocity_x
-                + position_x;
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            position_x = facing * velocity_x + position_x;
             position_y = position_y + velocity_y;
-            if (position_x > 2080.0f
-                || position_x < -800.0f) {
+            if (position_x > 2080.0f || position_x < -800.0f) {
                 retire();
                 return;
             }
@@ -1398,8 +1414,7 @@ void AyaObject::update_action()
             break;
 
         case 5: {
-            set_velocity_polar(
-                spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] * 0.8999999761581421;
             unsigned char const alpha = color_alpha;
             scale_x = scale_x - 0.004999999888241291;
@@ -1408,9 +1423,7 @@ void AyaObject::update_action()
                 return;
             }
             color_alpha = color_alpha - 5;
-            position_x = facing
-                    * velocity_x
-                + position_x;
+            position_x = facing * velocity_x + position_x;
             position_y = position_y + velocity_y;
             break;
         }
@@ -1426,8 +1439,8 @@ void AyaObject::update_action()
         short const sequence = sequence_index;
         if (sequence == 0) {
             ::Aya *const owner = owner_character;
-            if (owner->current_action >= FighterHitReactionFirst
-                && owner->current_action <= FighterHitReactionLast) {
+            if (owner->current_action >= FighterHitReactionFirst &&
+                owner->current_action <= FighterHitReactionLast) {
                 retire();
                 return;
             }
@@ -1436,14 +1449,14 @@ void AyaObject::update_action()
                 return;
             }
             double owner_y = owner->position_y;
-            if (stage_surface_height_at_x(this) >= owner_y
-                && spawn_params[SpawnParamSelector0] == 1.0f) {
+            if (stage_surface_height_at_x(this) >= owner_y &&
+                spawn_params[SpawnParamSelector0] == 1.0f) {
                 retire();
                 return;
             }
             owner_y = owner_character->position_y;
-            if (stage_surface_height_at_x(this) < owner_y
-                && spawn_params[SpawnParamSelector0] == 0.0f) {
+            if (stage_surface_height_at_x(this) < owner_y &&
+                spawn_params[SpawnParamSelector0] == 0.0f) {
                 retire();
                 return;
             }
@@ -1454,10 +1467,8 @@ void AyaObject::update_action()
             payload[1] = static_cast<unsigned>(selector_random_roll(100)) - 50.0f;
             payload[2] = 1.0f;
             if (!(sequence_time % 15)) {
-                spawn_unparented_related_object(
-                    AyaObjectKamaitachiBailing, position_x, position_y,
-                    facing, 1,
-                    payload, 3);
+                spawn_unparented_related_object(AyaObjectKamaitachiBailing, position_x, position_y,
+                                                facing, 1, payload, 3);
             }
             if (attack_state.collision_result) {
                 if (++count_0 >= 6) {
@@ -1487,13 +1498,13 @@ void AyaObject::update_action()
     case AyaObjectSarutahikoGuidance: {
         ::Aya *const owner = owner_character;
         short const owner_action = owner->current_action;
-        if (owner_action != AyaSpellSarutahikoGuidance && owner_action != AyaSpellSarutahikoGuidance + SpellAirborne) {
+        if (owner_action != AyaSpellSarutahikoGuidance &&
+            owner_action != AyaSpellSarutahikoGuidance + SpellAirborne) {
             if (sequence_index <= 1) {
                 select_sequence(2);
                 return;
             }
-        } else if (owner->sequence_index > 1
-            && sequence_index <= 1) {
+        } else if (owner->sequence_index > 1 && sequence_index <= 1) {
             select_sequence(2);
             return;
         }
@@ -1509,8 +1520,7 @@ void AyaObject::update_action()
         }
         if (advance_frame_and_dispatch())
             retire();
-        if (!sequence_time && !frame_timer && !frame_index
-            && sequence_index == 3) {
+        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 3) {
             retire();
         }
         return;
@@ -1521,95 +1531,111 @@ void AyaObject::update_action()
         case 0: {
             ::Aya *const owner = owner_character;
             short const owner_action = owner->current_action;
-            if (owner_action != AyaSarutahikoGuidancePattern) { retire(); return; }
+            if (owner_action != AyaSarutahikoGuidancePattern) {
+                retire();
+                return;
+            }
             short const owner_sequence = owner->sequence_index;
-            if (owner_sequence != 1 && owner_sequence != 2) { retire(); return; }
+            if (owner_sequence != 1 && owner_sequence != 2) {
+                retire();
+                return;
+            }
             if (!owner->attack_state.hit_stop)
                 position_x = spawn_params[SpawnParamSpeed] * facing + position_x;
             owner->position_x = position_x;
             owner_character->position_y = position_y;
             if (position_x > 0.0f && position_x < 1280.0f && owner_character->sequence_index == 2)
                 reinterpret_cast<::AyaObject *>(owner_character)->select_sequence(1);
-            if (((position_x >= 1280.0f && facing == 1) || (position_x <= 0.0f && facing == -1)) && !flag_0) {
-            switch (g_battle_difficulty) {
-            case DifficultyLunatic: {
-                float i = 0.0f;
-                do {
-                    payload[0] = i * 20.0f + 120.0f;
-                    payload[1] = 6.0f;
-                    payload[2] = 3.0f;
-                    spawn_unparented_related_object(
-                        AyaStoryObjectSarutahikoGuidance, position_x, position_y + 100.0, facing, 1,
-                        payload, 3);
-                    i += 1.0f;
-                } while (i < 6.0f);
-                break;
-            }
-            case DifficultyHard: {
-                float i = 0.0f;
-                do {
-                    payload[0] = i * 20.0f + 140.0f;
-                    payload[1] = 6.0f;
-                    payload[2] = 3.0f;
-                    spawn_unparented_related_object(
-                        AyaStoryObjectSarutahikoGuidance, position_x, position_y + 100.0, facing, 1,
-                        payload, 3);
-                    i += 1.0f;
-                } while (i < 5.0f);
-                break;
-            }
-            case DifficultyNormal: {
-                float i = 0.0f;
-                do {
-                    payload[0] = i * 20.0f + 150.0f;
-                    payload[1] = 6.0f;
-                    payload[2] = 3.0f;
-                    spawn_unparented_related_object(
-                        AyaStoryObjectSarutahikoGuidance, position_x, position_y + 100.0, facing, 1,
-                        payload, 3);
-                    i += 1.0f;
-                } while (i < 4.0f);
-                break;
-            }
-            case DifficultyEasy: {
-                float i = 0.0f;
-                do {
-                    payload[0] = i * 20.0f + 170.0f;
-                    payload[1] = 6.0f;
-                    payload[2] = 3.0f;
-                    spawn_unparented_related_object(
-                        AyaStoryObjectSarutahikoGuidance, position_x, position_y + 100.0, facing, 1,
-                        payload, 3);
-                    i += 1.0f;
-                } while (i < 2.0f);
-                break;
-            }
-            default: break;
-            }
+            if (((position_x >= 1280.0f && facing == 1) || (position_x <= 0.0f && facing == -1)) &&
+                !flag_0) {
+                switch (g_battle_difficulty) {
+                case DifficultyLunatic: {
+                    float i = 0.0f;
+                    do {
+                        payload[0] = i * 20.0f + 120.0f;
+                        payload[1] = 6.0f;
+                        payload[2] = 3.0f;
+                        spawn_unparented_related_object(AyaStoryObjectSarutahikoGuidance,
+                                                        position_x, position_y + 100.0, facing, 1,
+                                                        payload, 3);
+                        i += 1.0f;
+                    } while (i < 6.0f);
+                    break;
+                }
+                case DifficultyHard: {
+                    float i = 0.0f;
+                    do {
+                        payload[0] = i * 20.0f + 140.0f;
+                        payload[1] = 6.0f;
+                        payload[2] = 3.0f;
+                        spawn_unparented_related_object(AyaStoryObjectSarutahikoGuidance,
+                                                        position_x, position_y + 100.0, facing, 1,
+                                                        payload, 3);
+                        i += 1.0f;
+                    } while (i < 5.0f);
+                    break;
+                }
+                case DifficultyNormal: {
+                    float i = 0.0f;
+                    do {
+                        payload[0] = i * 20.0f + 150.0f;
+                        payload[1] = 6.0f;
+                        payload[2] = 3.0f;
+                        spawn_unparented_related_object(AyaStoryObjectSarutahikoGuidance,
+                                                        position_x, position_y + 100.0, facing, 1,
+                                                        payload, 3);
+                        i += 1.0f;
+                    } while (i < 4.0f);
+                    break;
+                }
+                case DifficultyEasy: {
+                    float i = 0.0f;
+                    do {
+                        payload[0] = i * 20.0f + 170.0f;
+                        payload[1] = 6.0f;
+                        payload[2] = 3.0f;
+                        spawn_unparented_related_object(AyaStoryObjectSarutahikoGuidance,
+                                                        position_x, position_y + 100.0, facing, 1,
+                                                        payload, 3);
+                        i += 1.0f;
+                    } while (i < 2.0f);
+                    break;
+                }
+                default:
+                    break;
+                }
                 if (owner_character->sequence_index == 1)
                     reinterpret_cast<::AyaObject *>(owner_character)->next_sequence_block();
                 flag_0 = 1;
             }
-            if (!(position_x >= 2000.0f || position_x <= -720.0f)) goto aya_story_sarutahiko_guidance_advance;
-            // 61DC18..61DC64 reloads owner after each state publication.
+            if (!(position_x >= 2000.0f || position_x <= -720.0f))
+                goto aya_story_sarutahiko_guidance_advance;
+            // The owner is re-read after each state store.
             if (!owner_character->state_0) {
                 owner_character->state_0 = 1;
-                if (g_battle_difficulty == DifficultyEasy || g_battle_difficulty == DifficultyNormal)
+                if (g_battle_difficulty == DifficultyEasy ||
+                    g_battle_difficulty == DifficultyNormal)
                     owner_character->state_0 = 3;
             }
             if (owner_character->state_0 == 2)
                 owner_character->state_0 = 3;
-            retire(); return;
+            retire();
+            return;
         }
         case 1:
         case 2:
-            if (!parent_object) { retire(); return; }
+            if (!parent_object) {
+                retire();
+                return;
+            }
             position_x = parent_object->position_x;
             position_y = parent_object->position_y + 100.0;
-        // Target 61DC9E shares this tail from the other sequence paths.
-aya_story_sarutahiko_guidance_advance:
-            if (advance_frame_and_dispatch()) retire();
-            if (!sequence_time && !frame_timer && !frame_index && sequence_index == 5) retire();
+            // Other sequence paths share this tail.
+        aya_story_sarutahiko_guidance_advance:
+            if (advance_frame_and_dispatch())
+                retire();
+            if (!sequence_time && !frame_timer && !frame_index && sequence_index == 5)
+                retire();
             return;
         case 3:
             count_recoverable_clash(2);
@@ -1617,123 +1643,178 @@ aya_story_sarutahiko_guidance_advance:
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
-            if (attack_state.collision_result || owner_character->attack_state.health <= 0) { next_sequence_block(); return; }
-            if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f || position_y < -160.0f) { retire(); return; }
+            if (attack_state.collision_result || owner_character->attack_state.health <= 0) {
+                next_sequence_block();
+                return;
+            }
+            if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
+                position_y < -160.0f) {
+                retire();
+                return;
+            }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
             goto aya_story_sarutahiko_guidance_advance;
         case 4: {
             scale = scale_x + 0.05000000074505806;
             scale_x = scale;
             scale_y = scale;
-            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 1.0; if (spawn_params[SpawnParamSpeed] < 1.0f) spawn_params[SpawnParamSpeed] = 1.0f;
+            spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 1.0;
+            if (spawn_params[SpawnParamSpeed] < 1.0f)
+                spawn_params[SpawnParamSpeed] = 1.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
             goto aya_story_sarutahiko_guidance_advance;
         }
         case 5: {
-            owner_character->position_x = position_x; owner_character->position_y = position_y;
+            owner_character->position_x = position_x;
+            owner_character->position_y = position_y;
             position_x = facing * velocity_x + position_x;
             position_y = position_y - velocity_y;
-            velocity_x = velocity_x - 0.75; if (velocity_x < 10.0f) velocity_x = 10.0f;
-            if (sequence_time >= 20) { owner_character->state_0 = 1; retire(); return; }
+            velocity_x = velocity_x - 0.75;
+            if (velocity_x < 10.0f)
+                velocity_x = 10.0f;
+            if (sequence_time >= 20) {
+                owner_character->state_0 = 1;
+                retire();
+                return;
+            }
             goto aya_story_sarutahiko_guidance_advance;
         }
-        default: goto aya_story_sarutahiko_guidance_advance;
+        default:
+            goto aya_story_sarutahiko_guidance_advance;
         }
     }
 
     case AyaStoryObjectHyouyouSen: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) { retire(); return; }
+        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+            retire();
+            return;
+        }
         switch (sequence_index) {
         case 0:
             if (!(sequence_time % 10)) {
-                payload[0] = spawn_params[SpawnParamHeading]; payload[1] = 0.0f; payload[2] = 1.0f;
-                spawn_unparented_related_object(AyaStoryObjectHyouyouSen, position_x, position_y, facing, 1, payload, 3);
+                payload[0] = spawn_params[SpawnParamHeading];
+                payload[1] = 0.0f;
+                payload[2] = 1.0f;
+                spawn_unparented_related_object(AyaStoryObjectHyouyouSen, position_x, position_y,
+                                                facing, 1, payload, 3);
             }
             spawn_params[SpawnParamHeading] = heading_0 + bend_1 - 90.0;
             bend_1 = bend_1 - 2.0;
-            if (bend_1 < 0.0f) bend_1 = 0.0f;
+            if (bend_1 < 0.0f)
+                bend_1 = 0.0f;
             if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 5) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
             count_recoverable_clash(5);
-            if (attack_state.collision_result || owner_character->attack_state.health <= 0) { next_sequence_block(); return; }
+            if (attack_state.collision_result || owner_character->attack_state.health <= 0) {
+                next_sequence_block();
+                return;
+            }
             spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 0.5;
-            if (spawn_params[SpawnParamSpeed] < 5.0f) spawn_params[SpawnParamSpeed] = 5.0f;
+            if (spawn_params[SpawnParamSpeed] < 5.0f)
+                spawn_params[SpawnParamSpeed] = 5.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = spawn_params[SpawnParamHeading];
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
             if (bend_1 == 0.0f && ++count_0 >= 300) {
-                if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f || position_y < -160.0f) { retire(); return; }
+                if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
+                    position_y < -160.0f) {
+                    retire();
+                    return;
+                }
             }
             break;
         case 1:
-            if (color_alpha < 20) { retire(); return; }
+            if (color_alpha < 20) {
+                retire();
+                return;
+            }
             color_alpha -= 20;
             break;
         case 2: {
             unsigned char const previous_alpha = color_alpha;
             scale_x = scale_x + 0.1f;
             scale_y = scale_y + 0.1f;
-            if (previous_alpha < 5) { retire(); return; }
+            if (previous_alpha < 5) {
+                retire();
+                return;
+            }
             color_alpha = previous_alpha - 5;
             break;
         }
         case 3:
             if (!(sequence_time % 10)) {
-                payload[0] = spawn_params[SpawnParamHeading]; payload[1] = 0.0f; payload[2] = 1.0f;
-                spawn_unparented_related_object(AyaStoryObjectHyouyouSen, position_x, position_y, facing, 1, payload, 3);
+                payload[0] = spawn_params[SpawnParamHeading];
+                payload[1] = 0.0f;
+                payload[2] = 1.0f;
+                spawn_unparented_related_object(AyaStoryObjectHyouyouSen, position_x, position_y,
+                                                facing, 1, payload, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 20) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
             count_recoverable_clash(5);
-            if (attack_state.collision_result || owner_character->attack_state.health <= 0) { next_sequence_block(); return; }
+            if (attack_state.collision_result || owner_character->attack_state.health <= 0) {
+                next_sequence_block();
+                return;
+            }
             spawn_params[SpawnParamSpeed] = spawn_params[SpawnParamSpeed] - 0.5;
-            if (spawn_params[SpawnParamSpeed] < 5.0f) spawn_params[SpawnParamSpeed] = 5.0f;
+            if (spawn_params[SpawnParamSpeed] < 5.0f)
+                spawn_params[SpawnParamSpeed] = 5.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = spawn_params[SpawnParamHeading];
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
-            if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f || position_y < -160.0f) { retire(); return; }
+            if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
+                position_y < -160.0f) {
+                retire();
+                return;
+            }
             break;
         default:
             break;
         }
-        if (advance_frame_and_dispatch()) retire();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 3) retire();
+        if (advance_frame_and_dispatch())
+            retire();
+        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 3)
+            retire();
         return;
     }
 
     case AyaStoryObjectToriiTsumuji: {
         if (sequence_index < 2) {
             velocity_x = velocity_x - 0.4000000059604645;
-            if (velocity_x < 3.0f) velocity_x = 3.0f;
-            if (facing == 1 && position_x >= 1240.0f) facing = -1;
-            if (facing == -1 && position_x <= 40.0f) facing = 1;
+            if (velocity_x < 3.0f)
+                velocity_x = 3.0f;
+            if (facing == 1 && position_x >= 1240.0f)
+                facing = -1;
+            if (facing == -1 && position_x <= 40.0f)
+                facing = 1;
             if (!(sequence_time % 3)) {
                 angle_0 = angle_0 - 16.0;
-                if (angle_0 <= -180.0f) angle_0 = angle_0 + 360.0;
-                payload[0] = angle_0; payload[1] = 15.0f; payload[2] = 1.0f;
+                if (angle_0 <= -180.0f)
+                    angle_0 = angle_0 + 360.0;
+                payload[0] = angle_0;
+                payload[1] = 15.0f;
+                payload[2] = 1.0f;
                 if (payload[0] >= 0.0f && payload[0] <= 180.0f)
-                    spawn_unparented_related_object(AyaObjectTenguDownburst, position_x, position_y, facing, 1, payload, 3);
+                    spawn_unparented_related_object(AyaObjectTenguDownburst, position_x, position_y,
+                                                    facing, 1, payload, 3);
                 else
-                    spawn_unparented_related_object(AyaObjectTenguDownburst, position_x, position_y, facing, -1,
-                                                    payload, 3);
+                    spawn_unparented_related_object(AyaObjectTenguDownburst, position_x, position_y,
+                                                    facing, -1, payload, 3);
             }
         } else {
             velocity_x = velocity_x - 0.2f;
-            if (velocity_x < 0.0f) velocity_x = 0.0f;
+            if (velocity_x < 0.0f)
+                velocity_x = 0.0f;
         }
         if (sequence_index == 1) {
             if (attack_state.collision_result == th105::CollisionGrazed) {
@@ -1754,8 +1835,10 @@ aya_story_sarutahiko_guidance_advance:
                 }
                 break;
             case DifficultyHard:
-                if (sequence_time <= 500 && owner_character->attack_state.health > 0) break;
-                attack_state.remaining_hits = 0; next_sequence_block();
+                if (sequence_time <= 500 && owner_character->attack_state.health > 0)
+                    break;
+                attack_state.remaining_hits = 0;
+                next_sequence_block();
                 break;
             case DifficultyNormal:
                 if (sequence_time > 320 || owner_character->attack_state.health <= 0) {
@@ -1764,8 +1847,10 @@ aya_story_sarutahiko_guidance_advance:
                 }
                 break;
             case DifficultyEasy:
-                if (sequence_time <= 180 && owner_character->attack_state.health > 0) break;
-                attack_state.remaining_hits = 0; next_sequence_block();
+                if (sequence_time <= 180 && owner_character->attack_state.health > 0)
+                    break;
+                attack_state.remaining_hits = 0;
+                next_sequence_block();
                 break;
             default:
                 break;
@@ -1782,36 +1867,47 @@ aya_story_sarutahiko_guidance_advance:
         case 0:
             position_x = position_x + 40 * facing;
             position_y = position_y + 8.0;
-            if (position_x > 1380.0f || position_x < -100.0f) { retire(); return; }
+            if (position_x > 1380.0f || position_x < -100.0f) {
+                retire();
+                return;
+            }
             break;
         case 1:
-            if (owner_character->attack_state.health <= 0) { retire(); return; }
+            if (owner_character->attack_state.health <= 0) {
+                retire();
+                return;
+            }
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
-            if (sequence_time >= 180) { retire(); return; }
+            if (sequence_time >= 180) {
+                retire();
+                return;
+            }
             break;
         case 2: {
-            if (owner_character->attack_state.health <= 0) { retire(); return; }
+            if (owner_character->attack_state.health <= 0) {
+                retire();
+                return;
+            }
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
             scale_x = scale_x + 0.02500000037252903;
             scale_y = scale_y * 0.949999988079071;
             if (flag_0 == 0) {
-                if (sequence_time >= 180) flag_0 = 1;
+                if (sequence_time >= 180)
+                    flag_0 = 1;
             } else {
                 scale_y = scale_y * 0.949999988079071;
                 if (color_alpha >= 20) {
@@ -1826,20 +1922,23 @@ aya_story_sarutahiko_guidance_advance:
             break;
         }
         case 3: {
-            if (owner_character->attack_state.health <= 0) { retire(); return; }
+            if (owner_character->attack_state.health <= 0) {
+                retire();
+                return;
+            }
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
             scale_x = scale_x + 0.05000000074505806;
             scale_y = scale_y * 0.9800000190734863;
             if (flag_0 == 0) {
-                if (sequence_time >= 180) flag_0 = 1;
+                if (sequence_time >= 180)
+                    flag_0 = 1;
             } else {
                 scale_y = scale_y * 0.949999988079071;
                 if (color_alpha >= 20) {
@@ -1856,57 +1955,88 @@ aya_story_sarutahiko_guidance_advance:
         case 4: {
             ::Aya *const owner = owner_character;
             short const owner_action = owner->current_action;
-            if (owner_action != AyaGensouFuubiPattern) { retire(); return; }
+            if (owner_action != AyaGensouFuubiPattern) {
+                retire();
+                return;
+            }
             short const owner_sequence = owner->sequence_index;
-            if (owner_sequence != 1 && owner_sequence != 2) { retire(); return; }
+            if (owner_sequence != 1 && owner_sequence != 2) {
+                retire();
+                return;
+            }
             position_x = owner->position_x;
             position_y = owner->position_y + 100.0;
             unsigned char const prior_alpha = color_alpha;
             rotation_z = rotation_z + 1.0;
-            if (prior_alpha <= 245) color_alpha = prior_alpha + 10;
-            else color_alpha = 255;
+            if (prior_alpha <= 245)
+                color_alpha = prior_alpha + 10;
+            else
+                color_alpha = 255;
             break;
         }
         case 5: {
             ::Aya *const owner = owner_character;
             short const owner_action = owner->current_action;
-            if (owner_action != AyaGensouFuubiPattern) { retire(); return; }
+            if (owner_action != AyaGensouFuubiPattern) {
+                retire();
+                return;
+            }
             short const owner_sequence = owner->sequence_index;
-            if (owner_sequence != 1 && owner_sequence != 2) { retire(); return; }
+            if (owner_sequence != 1 && owner_sequence != 2) {
+                retire();
+                return;
+            }
             position_x = owner->position_x;
             position_y = owner->position_y + 100.0;
             unsigned char const prior_alpha = color_alpha;
             rotation_z = rotation_z + -1.0;
-            if (prior_alpha <= 245) color_alpha = prior_alpha + 10;
-            else color_alpha = 255;
+            if (prior_alpha <= 245)
+                color_alpha = prior_alpha + 10;
+            else
+                color_alpha = 255;
             break;
         }
         case 6:
-            if (owner_character->attack_state.health <= 0) { retire(); return; }
+            if (owner_character->attack_state.health <= 0) {
+                retire();
+                return;
+            }
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
-            if (sequence_time >= 180) { retire(); return; }
+            if (sequence_time >= 180) {
+                retire();
+                return;
+            }
             break;
         case 7:
-            if (attack_state.collision_result) { next_sequence_block(); return; }
+            if (attack_state.collision_result) {
+                next_sequence_block();
+                return;
+            }
             velocity_y = velocity_y - 0.2f;
-            if (velocity_0 > velocity_y) velocity_y = velocity_0;
-            position_x +=
-                facing * velocity_x;
+            if (velocity_0 > velocity_y)
+                velocity_y = velocity_0;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
-            if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f || position_y < -160.0f) { retire(); return; }
+            if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
+                position_y < -160.0f) {
+                retire();
+                return;
+            }
             break;
         case 8: {
             scale_x = scale_x * 0.9200000166893005;
             scale_y = scale_x;
-            if (color_alpha < 20 || sequence_time < 5) { retire(); return; }
+            if (color_alpha < 20 || sequence_time < 5) {
+                retire();
+                return;
+            }
             color_alpha -= 20;
             color_green -= 20;
             color_blue -= 20;
@@ -1914,15 +2044,14 @@ aya_story_sarutahiko_guidance_advance:
         }
         case 9:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            position_x +=
-                facing * velocity_x;
+            position_x += facing * velocity_x;
             position_y += velocity_y;
             if (!(sequence_time % 3)) {
-                payload[0] =
-                    -70.0f - static_cast<unsigned>(selector_random_roll(40));
+                payload[0] = -70.0f - static_cast<unsigned>(selector_random_roll(40));
                 payload[1] = static_cast<unsigned>(selector_random_roll(60)) * 0.1f + 4.0;
                 payload[2] = 7.0f;
-                spawn_unparented_related_object(AyaStoryObjectGensouFuubi, position_x, position_y, facing, 1, payload, 3);
+                spawn_unparented_related_object(AyaStoryObjectGensouFuubi, position_x, position_y,
+                                                facing, 1, payload, 3);
             }
             if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
                 position_y < -160.0f || sequence_time >= 60) {
@@ -1952,29 +2081,25 @@ aya_story_sarutahiko_guidance_advance:
     }
 
     case FighterObjectGuardBarrier: {
-        rotation_z =
-            rotation_z + 15.0;
+        rotation_z = rotation_z + 15.0;
         if (sequence_index == 0) {
             ::Aya *const owner = owner_character;
-            if (owner->current_action > FighterCrouchingGuardFirst - 1
-                && owner->current_action < FighterAirGuard) {
-                position_x = (57 * facing)
-                    + owner->position_x;
+            if (owner->current_action > FighterCrouchingGuardFirst - 1 &&
+                owner->current_action < FighterAirGuard) {
+                position_x = (57 * facing) + owner->position_x;
                 position_y = owner->position_y + 60.0;
             }
-            if (owner->current_action > FighterHitReactionLast
-                && owner->current_action < FighterCrouchingGuardFirst) {
-                position_x = (57 * facing)
-                    + owner->position_x;
+            if (owner->current_action > FighterHitReactionLast &&
+                owner->current_action < FighterCrouchingGuardFirst) {
+                position_x = (57 * facing) + owner->position_x;
                 position_y = owner->position_y + 94.0;
             }
             if (owner->current_action == FighterAirGuard) {
-                position_x = (57 * facing)
-                    + owner->position_x;
+                position_x = (57 * facing) + owner->position_x;
                 position_y = owner->position_y + 100.0;
             }
-            if (owner->current_action < FighterStandingGuardFirst
-                || owner->current_action > FighterAirGuard) {
+            if (owner->current_action < FighterStandingGuardFirst ||
+                owner->current_action > FighterAirGuard) {
                 next_sequence_block();
                 owner_character->guard_barrier_spawned = 0;
             }
@@ -1993,14 +2118,11 @@ aya_story_sarutahiko_guidance_advance:
     }
 
     case AyaStoryObjectDownburst:
-        if (sequence_index == 0
-            && (position_x > 1480.0f
-                || position_x < -200.0f)) {
+        if (sequence_index == 0 && (position_x > 1480.0f || position_x < -200.0f)) {
             retire();
             return;
         }
-        position_x +=
-            facing * velocity_x;
+        position_x += facing * velocity_x;
         position_y += velocity_y;
         if (advance_frame_and_dispatch())
             retire();

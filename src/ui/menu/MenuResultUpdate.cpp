@@ -3,7 +3,7 @@
 #include "ResultMenu.hpp"
 #include "battle/GameMode.hpp"
 #include "audio/IndexedSoundEvents.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "ui/profile/ProfileMenu.hpp"
 
 #include <deque>
@@ -14,7 +14,7 @@
 #include "ui/menu/MatchModePreparation.hpp"
 #include "ui/menu/MenuSceneData.hpp"
 #include "ui/menu/ScenarioMatchPreparation.hpp"
-#include "ui/scene/UiSceneStateFacades.hpp"
+#include "ui/scene/SceneMenus.hpp"
 
 namespace th105 {
 

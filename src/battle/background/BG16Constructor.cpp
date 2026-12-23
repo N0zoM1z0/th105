@@ -1,5 +1,5 @@
 #include "battle/background/BackgroundDerived.hpp"
-#include "battle/animation/SpriteTextureSetup.hpp"
+#include "battle/animation/EffectSprite.hpp"
 #include "ui/scene/Title.hpp"
 #include "ui/design/DesignBaseLifetime.hpp"
 namespace th105 {
@@ -7,7 +7,10 @@ BG16::BG16() : BackgroundBase()
 {
     initialize_common(16,0);
     detail_texture_handles.assign(4,0);
-    { CEffectSprite fill; detail_sprites.assign(4,fill); }
+    {
+        CEffectSprite fill;
+        detail_sprites.assign(4, fill);
+    }
     unsigned width,height;
     detail_texture_handles[0] = g_title_resource_manager.load_texture(
         "data/background/BG16/0001.bmp", &width, &height);

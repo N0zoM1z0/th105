@@ -3,14 +3,14 @@
 #include "MenuSelect.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "ui/profile/ProfileSubmenus.hpp"
 
 #include "battle/GameMode.hpp"
 #include "input/InputManager.hpp"
 #include "input/InputSelection.hpp"
 #include "input/DirectInputScanCodes.hpp"
-#include "ui/scene/UiSceneStateFacades.hpp"
+#include "ui/scene/SceneMenus.hpp"
 
 namespace th105 {
 

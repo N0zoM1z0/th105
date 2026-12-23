@@ -2,7 +2,7 @@
 #include "BattleController.hpp"
 #include "battle/GameMode.hpp"
 #include "ui/menu/BattleMenu.hpp"
-#include "battle/SharedBattleRuntime.hpp"
+#include "battle/SharedBattle.hpp"
 #include "BattleManagerStory.hpp"
 
 #include "battle/collision/Collision.hpp"
@@ -18,7 +18,7 @@ struct CNetworkBase;
 void CBattleManagerStory::update_battle_input()
 {
     if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
-        get_player2_input()->publish_control_words();
+        get_replay_storage()->publish_control_words();
     }
 
     fighters[0]->update_scripted_input_state();
@@ -41,7 +41,7 @@ void CBattleManagerStory::update_battle_input()
     g_practice_settings->handle_function_keys();
 
     if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
-        get_player2_input()->collect_control_words();
+        get_replay_storage()->collect_control_words();
     }
 
     if (battle_phase == BattlePhaseFight || battle_phase == BattlePhaseKnockout) {

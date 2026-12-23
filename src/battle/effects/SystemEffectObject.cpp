@@ -12,7 +12,7 @@ SystemEffectObjectBase::~SystemEffectObjectBase()
 
 void SystemEffectObject::reset_state()
 {
-    // Separate arms keep the target's VC8 reset dispatch.
+    // Separate arms give the reset dispatch.
     switch (display_profile) {
     case DISPLAY_STILL:
         post_fade_in_tick = 0;

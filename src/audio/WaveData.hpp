@@ -11,7 +11,11 @@ struct WaveData {
     unsigned int pcm_byte_count;
 
     WaveData() : pcm_bytes(0), pcm_byte_count(0) {}
-    ~WaveData() { if (pcm_bytes != 0) delete[] pcm_bytes; }
+    ~WaveData()
+    {
+        if (pcm_bytes != 0)
+            delete[] pcm_bytes;
+    }
 };
 
 } // namespace th105

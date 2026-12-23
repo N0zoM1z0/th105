@@ -1,7 +1,6 @@
 #include "battle/BattleManagerVirtuals.hpp"
 #include "battle/WeatherIds.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
-#include "battle/PairEmbeddedMode.hpp"
 #include "battle/BattleState.hpp"
 #include "battle/collision/OutcomeRandom.hpp"
 

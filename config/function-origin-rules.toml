@@ -3955,7 +3955,7 @@ origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Pinned VC8 SP1 regenerates original checked STL or compiler lifetime COMDATs from src/assets/PackageFileIndexRuntime.cpp. Full-inventory complete hit sets, exact non-relocation bytes, strict section extent and unchanged0.70/24 coverage gates prove compiler origin; original nominal template type is not uniquely inferred for equivalent shapes. No authored exact credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md follow-up."
+evidence = "Pinned VC8 SP1 regenerates original checked STL or compiler lifetime COMDATs from src/assets/PackageFileIndex.cpp. Full-inventory complete hit sets, exact non-relocation bytes, strict section extent and unchanged0.70/24 coverage gates prove compiler origin; original nominal template type is not uniquely inferred for equivalent shapes. No authored exact credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md follow-up."
 required_body_hashes = [
  { address = "0x00451200", size = 509, sha256 = "17b358f0e39a0b8c1798e61159bcd161556b9cf061015c78b162726cb5146b41" },
 ]

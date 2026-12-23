@@ -4,8 +4,7 @@
 
 namespace th105 {
 
-// Capture the real destination/length arguments before virtual reader dispatch.
-// This ordinary forwarding helper is inlined naturally, without a forced ABI.
+// Takes the destination and length before the virtual reader call.
 inline bool read_file_buffer(CFileReader *file, void *destination, FileSize size)
 {
  return file->read(destination,size);

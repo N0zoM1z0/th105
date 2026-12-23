@@ -1,14 +1,14 @@
 #include "BattleController.hpp"
 #include "battle/WeatherIds.hpp"
-#include "battle/SharedBattleRuntime.hpp"
+#include "battle/SharedBattle.hpp"
 #include "BattleManagerStory.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "battle/collision/Collision.hpp"
 #include "BattleCamera.hpp"
-#include "PairEmbeddedMode.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
 #include "battle/effects/EventEffectStateData.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
-#include "SharedBattleRuntime.hpp"
+#include "SharedBattle.hpp"
 
 #include <cstring>
 #include "battle/BattleState.hpp"

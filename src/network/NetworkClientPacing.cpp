@@ -4,13 +4,18 @@
 
 namespace th105 {
 
-extern "C" { unsigned int g_network_frame_tick; }
+extern "C" {
+unsigned int g_network_frame_tick;
+}
 
 // Paces the client's frames against the buffered server input. A watcher
 // instead follows the replay frames it has received.
 bool CNetworkClient::advance_frame()
 {
-    if (wait_frames) { --wait_frames; return false; }
+    if (wait_frames) {
+        --wait_frames;
+        return false;
+    }
     if (watching == 1) {
         input_lock.enter();
         unsigned int local_frame = replay_values.size();
@@ -29,12 +34,28 @@ bool CNetworkClient::advance_frame()
         peer->control_queue_lock.leave();
         if (remote_count > 2) {
             if (pacing) {
-                if (remote_count > 64) { recovery_frames = 30; return true; }
-                if (remote_count < 4) { ++wait_frames; recovery_frames = 0; pacing = 0; return false; }
-                if (recovery_frames) { --recovery_frames; return true; }
-            } else { pacing = 1; return true; }
+                if (remote_count > 64) {
+                    recovery_frames = 30;
+                    return true;
+                }
+                if (remote_count < 4) {
+                    ++wait_frames;
+                    recovery_frames = 0;
+                    pacing = 0;
+                    return false;
+                }
+                if (recovery_frames) {
+                    --recovery_frames;
+                    return true;
+                }
+            } else {
+                pacing = 1;
+                return true;
+            }
         } else if (!pacing) {
-            wait_frames = 4; pacing = 0; return false;
+            wait_frames = 4;
+            pacing = 0;
+            return false;
         }
         pacing = 0;
         return false;
@@ -46,10 +67,16 @@ bool CNetworkClient::advance_frame()
         if (pacing) {
             if (queued >= delay + 1) {
                 ++frame_counters.ahead;
-                if (pacing > 1) { pacing = 0; return false; }
+                if (pacing > 1) {
+                    pacing = 0;
+                    return false;
+                }
             } else {
                 pacing = 0;
-                if (queued < delay) { ++frame_counters.behind; ++wait_frames; }
+                if (queued < delay) {
+                    ++frame_counters.behind;
+                    ++wait_frames;
+                }
                 return false;
             }
         }
@@ -68,7 +95,10 @@ bool CNetworkClient::advance_frame()
         }
         return true;
     }
-    if (!pacing) { ++frame_counters.behind; wait_frames = delay; }
+    if (!pacing) {
+        ++frame_counters.behind;
+        wait_frames = delay;
+    }
     pacing = 0;
     return false;
 }

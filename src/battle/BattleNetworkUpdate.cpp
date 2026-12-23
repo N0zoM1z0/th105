@@ -32,7 +32,8 @@ int CBattleSV::update()
     } else {
         if(!session->replay_end)session->replay_end=session->replay_values.size();
         switch(g_scene_renderer->update_frame()) {
-        case BattleFrameLeave:return SceneSelectSV;
+        case BattleFrameLeave:
+            return SceneSelectSV;
         }
     }
     return SceneBattleSV;

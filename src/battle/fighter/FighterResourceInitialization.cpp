@@ -9,15 +9,12 @@
 
 #include <deque>
 #include "battle/scenario/ScenarioEventNameResolver.hpp"
+#include <windows.h>
 
 template __declspec(noinline) void std::deque<unsigned>::push_back(const unsigned &);
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(
-    char *destination,
-    const char *format,
-    ...);
 
 void Character::load_indexed_character_wave_resources()
 {

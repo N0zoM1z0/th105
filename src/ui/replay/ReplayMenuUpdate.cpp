@@ -1,5 +1,5 @@
 #include "ReplayMenu.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "input/DirectInputScanCodes.hpp"
 
 namespace th105 {

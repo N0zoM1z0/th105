@@ -8,10 +8,8 @@
 
 namespace th105 {
 
-//45CD70 allocates108h, constructs this CSpriteEx member at zero, and writes
-// the frame offsets/scales/angle below. Youmu entry code accesses x/y/facing.
-// Composition reproduces the observed CSpriteEx RTTI and ordinary lifetime;
-// it does not claim recovery of the original wrapper's source declaration.
+// A CSpriteEx at offset 0 of a 0x108-byte object (allocated by 0x0045CD70),
+// followed by the frame offsets, scales and angle.
 struct AuxiliarySprite {
     void render_auxiliary();
     // 0x004350F0: close the render pass (restores mode 1, advances the pass).

@@ -1,12 +1,9 @@
+#include <windows.h>
 #include "SpellData.hpp"
 #include "battle/scenario/ScenarioEventNameResolver.hpp"
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(
-    char *destination,
-    const char *format,
-    ...);
 
 unsigned char SpellDeck::load_spell_csv(
     int character_key,

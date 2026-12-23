@@ -27,8 +27,8 @@ int CBattleManagerStory::update_frame()
     }
 
     if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
-        ReplayStorage *input = get_player2_input();
-        if (!input->playback_finished()) {
+        ReplayStorage *replay = get_replay_storage();
+        if (!replay->playback_finished()) {
             do {
                 if (battle_phase == BattlePhaseEntrance) {
                     ++frame_counter;
@@ -39,8 +39,8 @@ int CBattleManagerStory::update_frame()
                 } else {
                     goto dispatch_once;
                 }
-                input = get_player2_input();
-            } while (!input->playback_finished());
+                replay = get_replay_storage();
+            } while (!replay->playback_finished());
         }
         return BattleFrameQuit;
     }
@@ -50,14 +50,22 @@ dispatch_once:
     do {
         ++frame_counter;
         switch (battle_phase) {
-        case BattlePhaseEntrance: return run_pipeline_and_transition();
-        case BattlePhaseRoundIntro: return run_reset_pipeline();
-        case BattlePhaseFight: return run_full_pipeline();
-        case BattlePhaseKnockout: return run_120_frame_pipeline();
-        case BattlePhaseMatchEnd: return run_180_frame_pipeline();
-        case BattlePhaseResult: return run_info_phase_pipeline();
-        case BattlePhaseEndMenu: return constant_one();
-        default: break;
+        case BattlePhaseEntrance:
+            return run_pipeline_and_transition();
+        case BattlePhaseRoundIntro:
+            return run_reset_pipeline();
+        case BattlePhaseFight:
+            return run_full_pipeline();
+        case BattlePhaseKnockout:
+            return run_120_frame_pipeline();
+        case BattlePhaseMatchEnd:
+            return run_180_frame_pipeline();
+        case BattlePhaseResult:
+            return run_info_phase_pipeline();
+        case BattlePhaseEndMenu:
+            return constant_one();
+        default:
+            break;
         }
     } while (++retries < 1);
     return BattleFrameContinue;

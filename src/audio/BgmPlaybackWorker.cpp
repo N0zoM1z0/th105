@@ -1,17 +1,15 @@
 #ifdef TH105_WAVE_MERGED
 #include "audio/BgmService.hpp"
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
 #else
-// JP1.06a 403B90: actual service, stream and token-queue call graph.
+// 0x00403B90: the playback worker.
 #define TH105_BGM_SEPARATE_BUFFER_VOLUME
 #include "audio/BgmPlaybackWorker.hpp"
 #define TH105_BGM_START_LOCAL_OPTIMIZATION
 #include "audio/BgmServiceLoad.cpp"
+#include <windows.h>
 #undef TH105_BGM_START_LOCAL_OPTIMIZATION
 #undef TH105_BGM_SEPARATE_BUFFER_VOLUME
 #endif
-extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
-    void *, unsigned long);
 
 namespace th105 {
 
@@ -23,7 +21,7 @@ void run_bgm_playback_worker()
         std::list<BgmHandleResult>::iterator current =
             g_bgm_service.active_handles.begin();
         while (current != g_bgm_service.active_handles.end()) {
-            BgmStreamRuntime *stream =
+            BgmStream *stream =
                 g_bgm_service.manager.lookup(current->value);
             if (stream && stream->update()) {
                 g_bgm_service.retired_handles.push_back(*current);

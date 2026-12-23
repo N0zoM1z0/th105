@@ -9,8 +9,8 @@ namespace th105 {
 struct GameConfig {
     GameConfig();
 
-    // VC8's anonymous-struct extension initializes both views and generates
-    // cleanup for both. The pair and array share the same two string records.
+    // An anonymous struct gives two views of the same two strings: a pair and an
+    // array.
     union {
         struct {
             std::string player1_profile_filename;

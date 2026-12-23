@@ -3,22 +3,15 @@
 #include "ui/profile/PlayerSlotRecord.hpp"
 #include "input/InputSelection.hpp"
 #include "network/packets/NetworkAckInfoPacket.hpp"
+#include "engine/ScopedLock.hpp"
 
 namespace th105 {
-
-class ScopedClientStateLock {
-public:
-    explicit ScopedClientStateLock(CCriticalSection *lock) : lock_(lock) { lock_->enter(); }
-    ~ScopedClientStateLock() { lock_->leave(); }
-private:
-    CCriticalSection *lock_;
-};
 
 // A watcher takes both sides from each new ACK info; a player takes the
 // server's side and loads its own deck from the local profile.
 void CNetworkClient::consume_ack_info(const CDPP_ACK_INFO *packet)
 {
-    ScopedClientStateLock scope(&setup_lock);
+    ScopedLock scope(&setup_lock);
     if (watching == 1) {
         if (match_serial != packet->match_serial) {
             set_peer_scene(SceneSelect);

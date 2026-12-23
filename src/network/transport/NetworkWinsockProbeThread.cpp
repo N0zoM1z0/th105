@@ -4,17 +4,12 @@
 #include "network/transport/NetworkWinsockOwner.hpp"
 #include <vector>
 #include <string.h>
-#include "platform/Win32Constants.hpp"
 #include "network/transport/NetworkWinsockProbeThread.hpp"
+#include <windows.h>
+// Winsock 1 declarations: these calls go through the import thunks.
+#include <winsock.h>
 
 namespace th105 {
-extern "C" __declspec(dllimport) void *__stdcall CreateEventA(
-    void *attributes, int manual_reset, int initial_state, const char *name);
-extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
-    void *handle, unsigned long milliseconds);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *handle);
-extern "C" int __stdcall sendto(unsigned int socket, const char *buffer,
-    int size, int flags, const void *endpoint, int endpoint_size);
 
 #pragma pack(push, 1)
 struct NetworkProbeReport {
@@ -30,7 +25,7 @@ static __forceinline void probe_peer(CNetworkUDP &state, unsigned int slot,
     EnterCriticalSection(&owner->peer_lock.native);
     if (owner->records[slot].slot != -1) {
         sendto(owner->socket, reinterpret_cast<const char *>(&report), sizeof(NetworkProbeReport), 0,
-               &owner->records[slot].endpoint, sizeof(NetworkSocketAddress));
+               reinterpret_cast<const sockaddr *>(&owner->records[slot].endpoint), sizeof(NetworkSocketAddress));
         if (owner->records[slot].missed_probes++ >= 10)
             owner->remove_peer(slot);
         LeaveCriticalSection(&owner->peer_lock.native);
@@ -68,7 +63,7 @@ extern "C" unsigned long __stdcall network_udp_service_thread(void *parameter)
         EnterCriticalSection(&owner->endpoint_lock.native);
         if (owner->connection_state == TransportConnected) {
             sendto(owner->socket, reinterpret_cast<const char *>(&report), sizeof(NetworkProbeReport), 0,
-                   &owner->primary_endpoint, sizeof(NetworkSocketAddress));
+                   reinterpret_cast<const sockaddr *>(&owner->primary_endpoint), sizeof(NetworkSocketAddress));
             if (owner->primary_missed_probes++ >= 10)
                 owner->connection_state = TransportFailed;
         }

@@ -3,7 +3,7 @@
 #include "input/Input.hpp"
 
 #include "input/InputManager.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 
 namespace th105 {
 
@@ -32,7 +32,7 @@ void CMenuReplay::refresh_file_list()
         bind_replay_vertical_cursor(
             &file_cursor, g_active_menu_input, item_count);
 
-        const std::string *current = &get_player2_input()->filename;
+        const std::string *current = &get_replay_storage()->filename;
         int found = list->find_row(current);
         if (found >= 0) {
             file_cursor.selection = found;

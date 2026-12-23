@@ -1,16 +1,12 @@
-#include "AudioSchedulerRuntime.hpp"
+#include "AudioScheduler.hpp"
 #include "audio/AudioSchedulerThread.hpp"
-// Preserve the native repeated drift evaluation and single-precision rounding
-// even when this callback is included in a whole-owner LTCG translation unit.
+#include <windows.h>
+#include <mmsystem.h>
+// Each comparison evaluates the drift again and rounds it to float.
 #pragma float_control(precise, on, push)
 #pragma fenv_access(on)
 #pragma float_control(except, off)
 namespace th105 {
-extern "C" __declspec(dllimport) void *__stdcall CreateEventA(void *,int,int,const char *);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
-extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void *,unsigned long);
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
 unsigned long __stdcall AudioScheduler_thread_main(void *)
 {
     void *wait_event = CreateEventA(0, 0, 0, 0);
@@ -28,7 +24,6 @@ unsigned long __stdcall AudioScheduler_thread_main(void *)
             if (used_wait_adjustment) {
                 used_wait_adjustment = false;
             } else {
-                // The target repeats the calculation and rounds each comparison to float.
                 float selected_drift_ms;
                 if (window_correction_ms > static_cast<float>(
                         scheduled_wait_ms - g_audio_scheduler_state.tick_wait_ms * 60.0f - past_window_ms))

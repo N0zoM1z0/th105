@@ -1,5 +1,4 @@
-// The loader needs the real reader/bitmap and token-manager CIL providers.
-#include "ui/design/TextureHandleRuntime.cpp"
+#include "ui/design/TextureHandle.cpp"
 #include <string.h>
 
 namespace th105 {

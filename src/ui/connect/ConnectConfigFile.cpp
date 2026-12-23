@@ -1,18 +1,10 @@
 #include <string.h>
 #include "ConnectConfigFile.hpp"
 #include "ui/connect/ConnectConfigFile.hpp"
+#include <windows.h>
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentDirectoryA(
-    unsigned long size, char *buffer);
-extern "C" __declspec(dllimport) unsigned long __stdcall GetFileAttributesA(
-    const char *path);
-extern "C" __declspec(dllimport) unsigned int __stdcall GetPrivateProfileIntA(
-    const char *section, const char *key, int default_value, const char *path);
-extern "C" __declspec(dllimport) unsigned long __stdcall GetPrivateProfileStringA(
-    const char *section, const char *key, const char *default_value,
-    char *output, unsigned long output_size, const char *path);
 
 extern "C" const char connect_config_file[] = "configex.ini";
 extern "C" const char connect_config_section[] = "network";

@@ -43,9 +43,18 @@ void BG16::render_middle()
     float x_positions[4];
     float y_positions[4];
     float base_scales[4];
-    x_positions[0]=190.0f; x_positions[1]=546.0f; x_positions[2]=852.0f; x_positions[3]=1209.0f;
-    y_positions[0]=511.0f; y_positions[1]=582.0f; y_positions[2]=582.0f; y_positions[3]=511.0f;
-    base_scales[0]=1.2f; base_scales[1]=0.80000001f; base_scales[2]=0.80000001f; base_scales[3]=1.2f;
+    x_positions[0] = 190.0f;
+    x_positions[1] = 546.0f;
+    x_positions[2] = 852.0f;
+    x_positions[3] = 1209.0f;
+    y_positions[0] = 511.0f;
+    y_positions[1] = 582.0f;
+    y_positions[2] = 582.0f;
+    y_positions[3] = 511.0f;
+    base_scales[0] = 1.2f;
+    base_scales[1] = 0.80000001f;
+    base_scales[2] = 0.80000001f;
+    base_scales[3] = 1.2f;
 
     for (int i = 0; i < 4; ++i) {
         detail_sprites[3].reset_transform();

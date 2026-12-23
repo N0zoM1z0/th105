@@ -2,7 +2,7 @@
 
 struct IScene;
 
-// The WinMain allocation uses the global types recorded in native RTTI.
+// WinMain allocates the global types named by RTTI.
 struct ISceneManager {
     virtual void initialize() = 0;
     virtual void shutdown() = 0;

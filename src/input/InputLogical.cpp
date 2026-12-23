@@ -42,8 +42,8 @@ void CInputManagerEx::update_player_input_counters_from_raw()
                 hold.buttons[th105::InputButtonA] = zero;
         }
 
-        // The native injection path reloads B, C and D from the low byte,
-        // then tests AB through button 7 as full words.
+        // Injected input reloads B, C and D from the low byte, then tests AB through
+        // button 7 as words.
         unsigned char *mask_bytes = reinterpret_cast<unsigned char *>(
             &injected_mask);
         if (mask_bytes[0] & PLAYER_INPUT_B)

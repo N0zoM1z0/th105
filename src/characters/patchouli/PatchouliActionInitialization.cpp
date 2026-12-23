@@ -1,10 +1,10 @@
-// JP1.06a51D650: complete target-reviewed action initialization.
+// 0x0051D650: starting state of each action (velocity, hit state, timers).
 #include "battle/effects/EffectIds.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "PatchouliActionInitialization.hpp"
 #include "battle/collision/CollisionResults.hpp"
-#include "battle/spell/SpellRuntime.hpp"
+#include "battle/spell/Spell.hpp"
 #include <deque>
 #include "characters/RosterFighters.hpp"
 #include "characters/patchouli/PatchouliActions.hpp"

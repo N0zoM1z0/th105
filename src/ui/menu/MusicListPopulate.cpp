@@ -1,4 +1,4 @@
-// JP1.06a MusicList population: real CSV/string/deque lifetimes and locked label.
+// Fills the music list from its CSV.
 #include "ui/menu/MenuMusic.hpp"
 #include "assets/CsvContext.hpp"
 #include "config/ScoreData.hpp"

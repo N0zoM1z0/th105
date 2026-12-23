@@ -1,26 +1,7 @@
 #pragma once
 
 #include "PackageExtentValues.hpp"
-#include "platform/Win32Constants.hpp"
-
-struct _SECURITY_ATTRIBUTES;
-struct _OVERLAPPED;
-
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *handle);
-extern "C" __declspec(dllimport) int __stdcall ReadFile(
-    void *file, void *buffer, unsigned long bytes_to_read,
-    unsigned long *bytes_read, _OVERLAPPED *overlapped);
-extern "C" __declspec(dllimport) int __stdcall WriteFile(
-    void *file, const void *buffer, unsigned long bytes_to_write,
-    unsigned long *bytes_written, _OVERLAPPED *overlapped);
-extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(
-    void *file, long distance, long *distance_high, unsigned long origin);
-extern "C" __declspec(dllimport) unsigned long __stdcall GetFileSize(
-    void *file, unsigned long *size_high);
-extern "C" __declspec(dllimport) void *__stdcall CreateFileA(
-    const char *path, unsigned long access, unsigned long share_mode,
-    _SECURITY_ATTRIBUTES *security_attributes, unsigned long creation_disposition,
-    unsigned long flags, void *template_file);
+#include <windows.h>
 
 namespace th105 {
 
@@ -43,7 +24,8 @@ public:
     CFileReader() : file(0) {}
     explicit CFileReader(const char *path)
     {
-        file = CreateFileA(path, th105::Win32FileReadData, th105::Win32FileShareRead, 0, th105::Win32OpenExisting, th105::Win32FileAttributeNormal, 0);
+        file = CreateFileA(path, FILE_READ_DATA, FILE_SHARE_READ, 0,
+                           OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
         if (file == reinterpret_cast<th105::FileHandle>(-1))
             file = 0;
     }
@@ -73,7 +55,7 @@ class CFileWriter {
 public:
     explicit CFileWriter(const char *path)
     {
-        file = CreateFileA(path, th105::Win32GenericWrite, 0, 0, th105::Win32CreateAlways, th105::Win32FileAttributeNormal, 0);
+        file = CreateFileA(path, GENERIC_WRITE, 0, 0, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
         if (file == reinterpret_cast<th105::FileHandle>(-1))
             file = 0;
     }

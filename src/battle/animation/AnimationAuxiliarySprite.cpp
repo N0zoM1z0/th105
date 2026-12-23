@@ -1,13 +1,9 @@
 #include "AnimationAuxiliarySprite.hpp"
 #include "AttackObject.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
-#include "SpriteTextureSetup.hpp"
+#include "battle/animation/EffectSprite.hpp"
 
 #include <map>
-
-namespace th105 {
-
-} // namespace th105
 
 using namespace th105;
 
@@ -17,8 +13,7 @@ void AttackObject::replace_auxiliary_sprite(short resource_id)
         delete aux_sprite;
     aux_sprite = new AuxiliarySprite;
 
-    // The checked iterator remains alive through the frame access. Splitting
-    // off a sequence pointer changes its lifetime and the target stack reuse.
+    // The checked iterator lives through the frame access.
     CharacterFrameData &frame =
         attack_state.action_tree->find(resource_id)->second->records[0];
     int const height = static_cast<short>(frame.texture_height_bits);

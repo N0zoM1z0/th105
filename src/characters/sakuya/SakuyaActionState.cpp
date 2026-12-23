@@ -8,14 +8,9 @@
 #include "characters/RosterFighters.hpp"
 #include "characters/sakuya/SakuyaActions.hpp"
 #include "battle/BattleState.hpp"
+#include "characters/ObjectScriptMacros.hpp"
 
 using namespace th105;
-
-namespace th105 {
-
-    // Target-observed members for this root; opponent uses the same partial view.
-
-} // namespace th105
 
 __forceinline void Sakuya::idle_motion()
 {
@@ -39,7 +34,6 @@ __forceinline void Sakuya::idle_motion()
         }
 
 namespace th105 {
-#define RANDOM_FLOAT(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
 #define KNIFE(packet, r, yoff, xoff)                                                                    \
     do {                                                                                           \
         if ((xoff) == 0.0)                                                                         \
@@ -114,8 +108,7 @@ namespace th105 {
     dispatch_indexed_sequence_window(0,cost,60); \
     advance_secondary_event_effect_cycle(); \
 } while (0)
-#define ENTRY(n) (sequence_time==0&&frame_timer==0&&frame_index==0&&sequence_index==(n))
-#define FRAME(n,f) (sequence_index==(n)&&frame_timer==0&&frame_index==(f))
+#define AT_SEQUENCE_FRAME(n,f) (sequence_index==(n)&&frame_timer==0&&frame_index==(f))
 #define ADVANCE_TO(n) do {if(advance_frame_and_dispatch())set_action(n);}while(0)
 #define SMOKE(dir)                                                                          \
     do {                                                                                    \
@@ -135,7 +128,7 @@ namespace th105 {
 } // namespace th105
 
     void Sakuya::update_action() {
-        // Out-of-range difficulty retains the target's uninitialized stack read.
+        // An out-of-range difficulty reads an uninitialized stack value.
         int threshold;
         default_center_x=0;
         default_center_y=94;
@@ -232,7 +225,7 @@ namespace th105 {
                     FALL_LAND();
                 }
                 advance_frame_and_dispatch();
-                if(!ENTRY(1))return;
+                if(!AT_SEQUENCE_START(1))return;
                 velocity_x=0.0;
                 velocity_y=15.0;
                 acceleration_y=0.7f;
@@ -249,7 +242,7 @@ namespace th105 {
                     FALL_LAND();
                 }
                 advance_frame_and_dispatch();
-                if(!ENTRY(1))return;
+                if(!AT_SEQUENCE_START(1))return;
                 velocity_x=5.0;
                 velocity_y=15.0;
                 acceleration_y=0.7f;
@@ -266,7 +259,7 @@ namespace th105 {
                     FALL_LAND();
                 }
                 advance_frame_and_dispatch();
-                if(!ENTRY(1))return;
+                if(!AT_SEQUENCE_START(1))return;
                 velocity_x=-5.0;
                 velocity_y=15.0;
                 acceleration_y=0.7f;
@@ -437,7 +430,7 @@ namespace th105 {
                     return;
                 }
                 if((sequence_index==0&&frame_timer==0&&frame_index==2))velocity_x=-50.0;
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     velocity_y=4.0;
                     acceleration_y=0.6f;
                     velocity_x=-30.0;
@@ -471,7 +464,7 @@ namespace th105 {
                     emit_effect(CommonEffectDashBurst,position_x,position_y+110.0,facing,1);
                     dispatch_indexed_event_member(SystemSoundDash);
                 }
-                if(ENTRY(2))face_opponent_and_flip_horizontal_velocity();
+                if(AT_SEQUENCE_START(2))face_opponent_and_flip_horizontal_velocity();
                 return;
             }
             case FighterAirDashBack:
@@ -488,7 +481,7 @@ namespace th105 {
                 }
                 advance_frame_and_dispatch();
                 if(!sequence_time) {
-                    if(ENTRY(1)) {
+                    if(AT_SEQUENCE_START(1)) {
                         velocity_x=-11.0;
                         velocity_y=5.0;
                         acceleration_y=0.6f;
@@ -500,7 +493,7 @@ namespace th105 {
                                     1);
                         dispatch_indexed_event_member(SystemSoundDash);
                     }
-                    if(ENTRY(2))face_opponent_and_flip_horizontal_velocity();
+                    if(AT_SEQUENCE_START(2))face_opponent_and_flip_horizontal_velocity();
                 }
                 return;
             }
@@ -534,7 +527,7 @@ namespace th105 {
                 }
                 if(sequence_index==1&&velocity_y<4.0)select_sequence(2);
                 advance_frame_and_dispatch();
-                if(!ENTRY(1))return;
+                if(!AT_SEQUENCE_START(1))return;
                 velocity_x=0.0;
                 velocity_y=20.0;
                 acceleration_y=0.7f;
@@ -558,7 +551,7 @@ namespace th105 {
                 }
                 if(sequence_index==1&&velocity_y<4.0)select_sequence(2);
                 advance_frame_and_dispatch();
-                if(!ENTRY(1))return;
+                if(!AT_SEQUENCE_START(1))return;
                 velocity_x=10.0;
                 velocity_y=15.0;
                 acceleration_y=0.7f;
@@ -582,7 +575,7 @@ namespace th105 {
                 }
                 if(sequence_index==1&&velocity_y<4.0)select_sequence(2);
                 advance_frame_and_dispatch();
-                if(!ENTRY(1))return;
+                if(!AT_SEQUENCE_START(1))return;
                 velocity_x=2.5;
                 velocity_y=20.0;
                 acceleration_y=0.7f;
@@ -606,7 +599,7 @@ namespace th105 {
                 }
                 if(sequence_index==1&&velocity_y<4.0)select_sequence(2);
                 advance_frame_and_dispatch();
-                if(!ENTRY(1))return;
+                if(!AT_SEQUENCE_START(1))return;
                 velocity_x=10.0;
                 velocity_y=15.0;
                 acceleration_y=0.7f;
@@ -620,8 +613,8 @@ namespace th105 {
                     set_action(FighterFall);
                     return;
                 }
-                if(ENTRY(1))dispatch_indexed_event_member(SystemSoundDash);
-                if(ENTRY(6)) {
+                if(AT_SEQUENCE_START(1))dispatch_indexed_event_member(SystemSoundDash);
+                if(AT_SEQUENCE_START(6)) {
                     set_action(FighterFall);
                     return;
                 }
@@ -762,7 +755,7 @@ namespace th105 {
                 }
                 if(sequence_index==1&&velocity_y<4.0)select_sequence(2);
                 advance_frame_and_dispatch();
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     velocity_x=0.0;
                     velocity_y=20.0;
                     acceleration_y=0.7f;
@@ -787,7 +780,7 @@ namespace th105 {
                 }
                 if(sequence_index==1&&velocity_y<4.0)select_sequence(2);
                 advance_frame_and_dispatch();
-                if(!ENTRY(1))return;
+                if(!AT_SEQUENCE_START(1))return;
                 velocity_x=10.0;
                 velocity_y=15.0;
                 acceleration_y=0.7f;
@@ -812,7 +805,7 @@ namespace th105 {
                 }
                 if(sequence_index==1&&velocity_y<4.0)select_sequence(2);
                 advance_frame_and_dispatch();
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     velocity_x=-10.0;
                     velocity_y=15.0;
                     acceleration_y=0.7f;
@@ -875,7 +868,7 @@ namespace th105 {
                     return;
                 }
                 if((sequence_index==0&&frame_timer==0&&frame_index==2))velocity_x=-50.0;
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     velocity_y=4.0;
                     acceleration_y=0.6f;
                     velocity_x=-30.0;
@@ -901,7 +894,7 @@ namespace th105 {
                 }
                 if(advance_frame_and_dispatch())set_action(FighterFall);
                 if(!sequence_time) {
-                    if(ENTRY(1)) {
+                    if(AT_SEQUENCE_START(1)) {
                         velocity_x=-11.0;
                         velocity_y=5.0;
                         acceleration_y=0.6f;
@@ -913,7 +906,7 @@ namespace th105 {
                                     1);
                         dispatch_indexed_event_member(SystemSoundDash);
                     }
-                    if(ENTRY(2))face_opponent_and_flip_horizontal_velocity();
+                    if(AT_SEQUENCE_START(2))face_opponent_and_flip_horizontal_velocity();
                 }
                 return;
             }
@@ -939,7 +932,7 @@ namespace th105 {
                     emit_effect(CommonEffectDashBurst,position_x,position_y+110.0,facing,1);
                     dispatch_indexed_event_member(SystemSoundDash);
                 }
-                if(ENTRY(2))face_opponent_and_flip_horizontal_velocity();
+                if(AT_SEQUENCE_START(2))face_opponent_and_flip_horizontal_velocity();
                 return;
             }
             case FighterAttackA:
@@ -1000,7 +993,7 @@ namespace th105 {
                 ADVANCE_TO(FighterStand);
                 if(sequence_time)return;
                 if(!frame_timer&&!frame_index&&sequence_index==3)set_action(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     velocity_x=15.0;
                     velocity_y=4.0;
                     acceleration_y=0.85f;
@@ -1052,14 +1045,14 @@ namespace th105 {
                 }
                 if(!input_a)button_held=0;
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     velocity_x=13.5;
                     velocity_y=12.5;
                     acceleration_y=1.0;
                 }
                 if(!sequence_time) {
-                    if(ENTRY(4))set_action(FighterStand);
-                    if(ENTRY(5)) {
+                    if(AT_SEQUENCE_START(4))set_action(FighterStand);
+                    if(AT_SEQUENCE_START(5)) {
                         velocity_x=15.5;
                         velocity_y=13.5;
                         acceleration_y=1.0;
@@ -1122,7 +1115,7 @@ namespace th105 {
                 if(!input_a)button_held=0;
                 FALL_LAND();
                 ADVANCE_TO(FighterFall);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterFall);
                     return;
                 }
@@ -1134,7 +1127,7 @@ namespace th105 {
                 if(!input_a)button_held=0;
                 FALL_LAND();
                 ADVANCE_TO(FighterFall);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterFall);
                     return;
                 }
@@ -1156,7 +1149,7 @@ namespace th105 {
                 if(!input_a)button_held=0;
                 FALL_LAND();
                 ADVANCE_TO(FighterFall);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterFall);
                     return;
                 }
@@ -1299,7 +1292,7 @@ namespace th105 {
                     ++count_1;
                 }
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterStand);
                     return;
                 }
@@ -1312,7 +1305,7 @@ namespace th105 {
                         AIM_KNIVES();
                     }
                 }
-                if(FRAME(1,3)) {
+                if(AT_SEQUENCE_FRAME(1,3)) {
                     AIM_KNIVES();
                 }
                 return;
@@ -1322,7 +1315,7 @@ namespace th105 {
                 resolve_stage_surface_landing_transition();
                 if(!input_b)button_held=0;
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterStand);
                     return;
                 }
@@ -1348,7 +1341,7 @@ namespace th105 {
                         }
                     }
                 }
-                if(FRAME(1,7)) {
+                if(AT_SEQUENCE_FRAME(1,7)) {
                     dispatch_character_wave_handle(0);
                     consume_spirit(200,60);
                     attack_state.collision_result=th105::CollisionHitConfirm;
@@ -1402,11 +1395,11 @@ namespace th105 {
                     ++count_1;
                 }
                 ADVANCE_TO(FighterCrouch);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterCrouch);
                     return;
                 }
-                if(FRAME(0,5)) {
+                if(AT_SEQUENCE_FRAME(0,5)) {
                     flag_0=1;
                     consume_spirit(200,45);
                 }
@@ -1456,11 +1449,11 @@ namespace th105 {
                     ++count_1;
                 }
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterFall);
                     return;
                 }
-                if(ENTRY(2)) {
+                if(AT_SEQUENCE_START(2)) {
                     set_action(FighterFall);
                     return;
                 }
@@ -1476,7 +1469,7 @@ namespace th105 {
                         AIM_KNIVES();
                     }
                 }
-                if(FRAME(1,2)) {
+                if(AT_SEQUENCE_FRAME(1,2)) {
                     velocity_x=-6.0;
                     velocity_y=9.0;
                     acceleration_y=0.7f;
@@ -1528,11 +1521,11 @@ namespace th105 {
                     ++count_1;
                 }
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterFall);
                     return;
                 }
-                if(ENTRY(2)) {
+                if(AT_SEQUENCE_START(2)) {
                     set_action(FighterFall);
                     return;
                 }
@@ -1548,7 +1541,7 @@ namespace th105 {
                         AIM_KNIVES();
                     }
                 }
-                if(FRAME(1,2)) {
+                if(AT_SEQUENCE_FRAME(1,2)) {
                     velocity_x=-6.0;
                     velocity_y=9.0;
                     acceleration_y=0.7f;
@@ -1600,11 +1593,11 @@ namespace th105 {
                     ++count_1;
                 }
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterFall);
                     return;
                 }
-                if(ENTRY(2)) {
+                if(AT_SEQUENCE_START(2)) {
                     set_action(FighterFall);
                     return;
                 }
@@ -1620,7 +1613,7 @@ namespace th105 {
                         AIM_KNIVES_HIGH();
                     }
                 }
-                if(FRAME(1,2)) {
+                if(AT_SEQUENCE_FRAME(1,2)) {
                     velocity_x=-4.0;
                     velocity_y=12.0;
                     acceleration_y=0.7f;
@@ -1681,17 +1674,17 @@ namespace th105 {
                     ++count_0;
                 }
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterStand);
                     return;
                 }
-                if(FRAME(0,4)) {
+                if(AT_SEQUENCE_FRAME(0,4)) {
                     count_0=1;
                     consume_spirit(200,60);
                     attack_state.collision_result=th105::CollisionHitConfirm;
                     charge_card_gauge(50);
                 }
-                if(FRAME(1,7)) {
+                if(AT_SEQUENCE_FRAME(1,7)) {
                     dispatch_character_wave_handle(1);
                     consume_spirit(200,60);
                     attack_state.collision_result=th105::CollisionHitConfirm;
@@ -1715,7 +1708,7 @@ namespace th105 {
                 resolve_stage_surface_landing_transition();
                 if(!input_c)button_held=0;
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterStand);
                     return;
                 }
@@ -1741,7 +1734,7 @@ namespace th105 {
                         }
                     }
                 }
-                if(FRAME(1,7)) {
+                if(AT_SEQUENCE_FRAME(1,7)) {
                     dispatch_character_wave_handle(2);
                     consume_spirit(200,60);
                     attack_state.collision_result=th105::CollisionHitConfirm;
@@ -1765,8 +1758,8 @@ namespace th105 {
                 resolve_stage_surface_landing_transition();
                 if(sequence_index<2&&!input_c)flag_4=1;
                 ADVANCE_TO(FighterCrouch);
-                if(ENTRY(1))set_action(FighterCrouch);
-                if(!FRAME(0,5))return;
+                if(AT_SEQUENCE_START(1))set_action(FighterCrouch);
+                if(!AT_SEQUENCE_FRAME(0,5))return;
                 dispatch_character_wave_handle(2);
                 attack_state.collision_result=th105::CollisionHitConfirm;
                 consume_spirit(200,60);
@@ -1816,11 +1809,11 @@ namespace th105 {
                     ++count_0;
                 }
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterFall);
                     return;
                 }
-                if(ENTRY(2)) {
+                if(AT_SEQUENCE_START(2)) {
                     set_action(FighterFall);
                     return;
                 }
@@ -1856,11 +1849,11 @@ namespace th105 {
                 }
                 if(!input_c)button_held=0;
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterFall);
                     return;
                 }
-                if(ENTRY(2)) {
+                if(AT_SEQUENCE_START(2)) {
                     set_action(FighterFall);
                     return;
                 }
@@ -1923,11 +1916,11 @@ namespace th105 {
                 }
                 if(!input_c)button_held=0;
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterFall);
                     return;
                 }
-                if(ENTRY(2)) {
+                if(AT_SEQUENCE_START(2)) {
                     set_action(FighterFall);
                     return;
                 }
@@ -1956,7 +1949,7 @@ namespace th105 {
                         acceleration_y=0.5f;
                     }
                 }
-                if(FRAME(1,2)) {
+                if(AT_SEQUENCE_FRAME(1,2)) {
                     dispatch_character_wave_handle(2);
                     consume_spirit(200,60);
                     attack_state.collision_result=th105::CollisionHitConfirm;
@@ -2018,7 +2011,7 @@ namespace th105 {
                     }
                 }
                 ADVANCE_TO(FighterStand);
-                if(!ENTRY(1))return;
+                if(!AT_SEQUENCE_START(1))return;
                 for(float i=0.0f;i<6.0f;i+=1.0) {
                     float request[3];
                     request[0]=i*60.0;
@@ -2068,7 +2061,7 @@ namespace th105 {
                     }
                 }
                 ADVANCE_TO(FighterStand);
-                if(!ENTRY(1))return;
+                if(!AT_SEQUENCE_START(1))return;
                 for(float i=0.0f;i<6.0f;i+=1.0) {
                     float request[3];
                     request[0]=i*60.0;
@@ -2119,7 +2112,7 @@ namespace th105 {
                     }
                 }
                 ADVANCE_TO(FighterStand);
-                if(!ENTRY(1))return;
+                if(!AT_SEQUENCE_START(1))return;
                 for(float i=0.0f;i<6.0f;i+=1.0) {
                     float request[3];
                     request[0]=i*60.0;
@@ -2170,7 +2163,7 @@ namespace th105 {
                     }
                 }
                 ADVANCE_TO(FighterStand);
-                if(!ENTRY(1))return;
+                if(!AT_SEQUENCE_START(1))return;
                 for(float i=0.0f;i<6.0f;i+=1.0) {
                     float request[3];
                     request[0]=i*60.0;
@@ -2198,7 +2191,7 @@ namespace th105 {
                 resolve_stage_surface_landing_transition();
                 attack_state.skill_index=4;
                 ADVANCE_TO(FighterStand);
-                if(!ENTRY(1))return;
+                if(!AT_SEQUENCE_START(1))return;
                 float request[3];
                 for(float i=0.0f;i<3.0f;i+=1.0) {
                     request[0]=i*120.0;
@@ -2244,7 +2237,7 @@ namespace th105 {
                 resolve_stage_surface_landing_transition();
                 attack_state.skill_index=4;
                 ADVANCE_TO(FighterStand);
-                if(!ENTRY(1))return;
+                if(!AT_SEQUENCE_START(1))return;
                 float request[3];
                 for(float i=0.0f;i<4.0f;i+=1.0) {
                     request[0]=i*90.0;
@@ -2341,7 +2334,7 @@ namespace th105 {
                     ++count_1;
                 }
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterStand);
                     return;
                 }
@@ -2358,7 +2351,7 @@ namespace th105 {
                         charge_card_gauge(50);
                     }
                 }
-                if(FRAME(1,2)) {
+                if(AT_SEQUENCE_FRAME(1,2)) {
                     state_0=2;
                     dispatch_character_wave_handle(11);
                     consume_spirit(200,120);
@@ -2422,7 +2415,7 @@ namespace th105 {
                     ++count_1;
                 }
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterStand);
                     return;
                 }
@@ -2439,7 +2432,7 @@ namespace th105 {
                         charge_card_gauge(50);
                     }
                 }
-                if(FRAME(1,2)) {
+                if(AT_SEQUENCE_FRAME(1,2)) {
                     state_0=2;
                     dispatch_character_wave_handle(11);
                     consume_spirit(200,120);
@@ -2453,7 +2446,7 @@ namespace th105 {
                 attack_state.skill_index=5;
                 if(!input_b)button_held=0;
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterStand);
                     return;
                 }
@@ -2481,7 +2474,7 @@ namespace th105 {
                         charge_card_gauge(50);
                     }
                 }
-                if(FRAME(1,2)) {
+                if(AT_SEQUENCE_FRAME(1,2)) {
                     float request[4]= {
                         -45.0f,15.0f,0.0f,1.0f
                     };
@@ -2505,7 +2498,7 @@ namespace th105 {
                 attack_state.skill_index=5;
                 if(!input_c)button_held=0;
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterStand);
                     return;
                 }
@@ -2533,7 +2526,7 @@ namespace th105 {
                         charge_card_gauge(50);
                     }
                 }
-                if(FRAME(1,2)) {
+                if(AT_SEQUENCE_FRAME(1,2)) {
                     float request[4]= {
                         -135.0f,15.0f,0.0f,1.0f
                     };
@@ -2557,11 +2550,11 @@ namespace th105 {
                 attack_state.skill_index=2;
                 if(!input_b)button_held=0;
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterStand);
                     return;
                 }
-                if(FRAME(0,7)) {
+                if(AT_SEQUENCE_FRAME(0,7)) {
                     charge_card_gauge(50);
                     consume_spirit(200,120);
                     attack_state.collision_result=th105::CollisionHitConfirm;
@@ -2687,11 +2680,11 @@ namespace th105 {
                 attack_state.skill_index=2;
                 if(!input_b)button_held=0;
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterStand);
                     return;
                 }
-                if(FRAME(0,7)) {
+                if(AT_SEQUENCE_FRAME(0,7)) {
                     charge_card_gauge(50);
                     consume_spirit(200,120);
                     attack_state.collision_result=th105::CollisionHitConfirm;
@@ -2824,7 +2817,7 @@ namespace th105 {
                 }
                 if(!input_c)button_held=0;
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterFall);
                     return;
                 }
@@ -2959,7 +2952,7 @@ namespace th105 {
                 }
                 if(!input_c)button_held=0;
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterFall);
                     return;
                 }
@@ -3087,7 +3080,7 @@ namespace th105 {
                 attack_state.skill_index=6;
                 if(!input_b)button_held=0;
                 ADVANCE_TO(FighterStand);
-                if(!ENTRY(1))return;
+                if(!AT_SEQUENCE_START(1))return;
                 charge_card_gauge(50);
                 consume_spirit(200,120);
                 attack_state.collision_result=th105::CollisionHitConfirm;
@@ -3181,7 +3174,7 @@ namespace th105 {
                 attack_state.skill_index=6;
                 if(!input_b)button_held=0;
                 ADVANCE_TO(FighterStand);
-                if(!ENTRY(1))return;
+                if(!AT_SEQUENCE_START(1))return;
                 charge_card_gauge(50);
                 consume_spirit(200,120);
                 attack_state.collision_result=th105::CollisionHitConfirm;
@@ -3303,11 +3296,11 @@ namespace th105 {
                     return;
                 }
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(4)) {
+                if(AT_SEQUENCE_START(4)) {
                     set_action(FighterFall);
                     return;
                 }
-                if(!ENTRY(1))return;
+                if(!AT_SEQUENCE_START(1))return;
                 velocity_x=-10.0;
                 velocity_y=5.0;
                 acceleration_y=0.5f;
@@ -3412,11 +3405,11 @@ namespace th105 {
                     return;
                 }
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(4)) {
+                if(AT_SEQUENCE_START(4)) {
                     set_action(FighterFall);
                     return;
                 }
-                if(!ENTRY(1))return;
+                if(!AT_SEQUENCE_START(1))return;
                 velocity_x=-10.0;
                 velocity_y=5.0;
                 acceleration_y=0.5f;
@@ -3531,7 +3524,7 @@ namespace th105 {
             {
                 if(!sequence_index||sequence_index==4)resolve_stage_surface_landing_transition();
                 attack_state.skill_index=3;
-                if(ENTRY(2)) {
+                if(AT_SEQUENCE_START(2)) {
                     velocity_x=0.0;
                     velocity_y=0.0;
                 }
@@ -3566,7 +3559,7 @@ namespace th105 {
                 }
                 ADVANCE_TO(FighterStand);
                 if(!sequence_time) {
-                    if(ENTRY(3)) {
+                    if(AT_SEQUENCE_START(3)) {
                         float request[3]= {
                             0.0f,0.0f,8.0f
                         };
@@ -3584,7 +3577,7 @@ namespace th105 {
                             SakuyaObjectVanishingEverythingB, position_x, position_y, facing, 1,
                             request, 3);
                     }
-                    if(ENTRY(1)) {
+                    if(AT_SEQUENCE_START(1)) {
                         charge_card_gauge(50);
                         consume_spirit(200,120);
                         for(float i=0.0f;i<6.0f;i+=1.0) {
@@ -3605,7 +3598,7 @@ namespace th105 {
             {
                 if(!sequence_index||sequence_index==4)resolve_stage_surface_landing_transition();
                 attack_state.skill_index=3;
-                if(ENTRY(2)) {
+                if(AT_SEQUENCE_START(2)) {
                     velocity_x=0.0;
                     velocity_y=0.0;
                 }
@@ -3640,7 +3633,7 @@ namespace th105 {
                 }
                 ADVANCE_TO(FighterStand);
                 if(!sequence_time) {
-                    if(ENTRY(3)) {
+                    if(AT_SEQUENCE_START(3)) {
                         float request[3]= {
                             0.0f,0.0f,8.0f
                         };
@@ -3658,7 +3651,7 @@ namespace th105 {
                             SakuyaObjectVanishingEverythingB, position_x, position_y, facing, 1,
                             request, 3);
                     }
-                    if(ENTRY(1)) {
+                    if(AT_SEQUENCE_START(1)) {
                         charge_card_gauge(50);
                         consume_spirit(200,120);
                         for(float i=0.0f;i<6.0f;i+=1.0) {
@@ -3727,12 +3720,12 @@ namespace th105 {
                     ++count_0;
                 }
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(5)) {
+                if(AT_SEQUENCE_START(5)) {
                     set_action(FighterFall);
                     return;
                 }
                 if(sequence_index==1&&sequence_time>4&&(!button_held||sequence_time>25))next_sequence_block();
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     if (button_held == 1)
                         emit_effect(CommonEffectShockwave, position_x - 23 * facing,
                                     position_y + 107.0, facing, 1);
@@ -3749,7 +3742,7 @@ namespace th105 {
                     consume_spirit(200,120);
                 }
                 if(sequence_index==3&&((sequence_time>10&&!button_held)||sequence_time>25))next_sequence_block();
-                if(FRAME(4,5))acceleration_y=0.6f;
+                if(AT_SEQUENCE_FRAME(4,5))acceleration_y=0.6f;
                 return;
             }
             case SakuyaSkillPerfectMaid:
@@ -3766,11 +3759,11 @@ namespace th105 {
                     dispatch_character_wave_handle(16);
                 }
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterStand);
                     return;
                 }
-                if(ENTRY(2)) {
+                if(AT_SEQUENCE_START(2)) {
                     float request[3];
                     request[1]=20.0f;
                     request[2]=0.0f;
@@ -3822,11 +3815,11 @@ namespace th105 {
                     dispatch_character_wave_handle(16);
                 }
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     set_action(FighterStand);
                     return;
                 }
-                if(ENTRY(2)) {
+                if(AT_SEQUENCE_START(2)) {
                     float request[3];
                     request[1]=20.0f;
                     request[2]=0.0f;
@@ -3904,7 +3897,7 @@ namespace th105 {
                             request, 3);
                 }
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     float request[3]= {
                         0.0f,0.0f,4.0f
                     };
@@ -3913,7 +3906,7 @@ namespace th105 {
                                                    facing, 1,
                                                    request, 3);
                 }
-                if(ENTRY(5)) {
+                if(AT_SEQUENCE_START(5)) {
                     set_action(FighterFall);
                     return;
                 }
@@ -3992,8 +3985,8 @@ namespace th105 {
                     }
                 }
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1))dispatch_character_wave_handle(50);
-                if(FRAME(0,3)) {
+                if(AT_SEQUENCE_START(1))dispatch_character_wave_handle(50);
+                if(AT_SEQUENCE_FRAME(0,3)) {
                     SPELL_FLASH(position_x-23*facing,position_y+158.0,2);
                 }
                 return;
@@ -4004,10 +3997,10 @@ namespace th105 {
                 publish_texture_state(5,2);
                 if(sequence_index==4&&sequence_time>=45)next_sequence_block();
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(2)) {
+                if(AT_SEQUENCE_START(2)) {
                     SPELL_FLASH(26*facing+position_x,position_y+88.0,3);
                 }
-                if(ENTRY(4)) {
+                if(AT_SEQUENCE_START(4)) {
                     float request[3]= {
                         0.0f,0.0f,0.0f
                     };
@@ -4057,7 +4050,7 @@ namespace th105 {
                 if((sequence_index==0&&frame_timer==0&&frame_index==4)) {
                     SPELL_FLASH(30*facing+position_x,position_y+85.0,3);
                 }
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     velocity_x=0.5f;
                     velocity_y=1.0f;
                     acceleration_y=0.5f;
@@ -4073,11 +4066,11 @@ namespace th105 {
                     return;
                 }
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(1))dispatch_character_wave_handle(51);
+                if(AT_SEQUENCE_START(1))dispatch_character_wave_handle(51);
                 if((sequence_index==0&&frame_timer==0&&frame_index==3)) {
                     SPELL_FLASH(position_x-23*facing,position_y+158.0,4);
                 }
-                if(!ENTRY(1))return;
+                if(!AT_SEQUENCE_START(1))return;
                 float request[4];
                 request[1]=15.0f;
                 request[2]=0.0f;
@@ -4106,7 +4099,7 @@ namespace th105 {
                 }
                 if(sequence_index==4&&sequence_time>=45)next_sequence_block();
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(4)) {
+                if(AT_SEQUENCE_START(4)) {
                     float request[3]= {
                         0.0f,0.0f,0.0f
                     };
@@ -4162,7 +4155,7 @@ namespace th105 {
                 if((sequence_index==0&&frame_timer==0&&frame_index==4)) {
                     SPELL_FLASH(30*facing+position_x,position_y+85.0,3);
                 }
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     velocity_x=0.5f;
                     velocity_y=0.9f;
                     acceleration_y=0.5f;
@@ -4246,7 +4239,7 @@ namespace th105 {
                 if((sequence_index==0&&frame_timer==0&&frame_index==4)) {
                     SPELL_FLASH(30*facing+position_x,position_y+85.0,3);
                 }
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     velocity_x=0.5f;
                     velocity_y=0.9f;
                     acceleration_y=0.5f;
@@ -4292,7 +4285,7 @@ namespace th105 {
                     alternating_time_stop_ticks = 0;
                     advance_secondary_event_effect_cycle();
                 }
-                if(!ENTRY(4))return;
+                if(!AT_SEQUENCE_START(4))return;
                 float request[3]= {
                     0.0f,25.0f,0.0f
                 };
@@ -4358,7 +4351,7 @@ namespace th105 {
                     }
                 }
                 ADVANCE_TO(FighterStand);
-                if(ENTRY(3)) {
+                if(AT_SEQUENCE_START(3)) {
                     set_action(FighterFall);
                     return;
                 }
@@ -4422,7 +4415,7 @@ namespace th105 {
                     set_action(FighterStoryIdle);
                     return;
                 }
-                if(FRAME(0,3)) {
+                if(AT_SEQUENCE_FRAME(0,3)) {
                     velocity_x=15.0;
                     emit_effect(CommonEffectDashRing,80*facing+position_x,position_y+80.0,facing,1);
                     emit_effect(CommonEffectDashBurst,position_x,position_y+80.0,facing,1);
@@ -4467,7 +4460,7 @@ namespace th105 {
                     set_action(FighterStoryIdle);
                     return;
                 }
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     velocity_x=-14.0;
                     velocity_y=4.0;
                     emit_effect(CommonEffectDashRing, position_x, position_y + 80.0,
@@ -4487,7 +4480,7 @@ namespace th105 {
                     return;
                 }
                 ADVANCE_TO(FighterStoryIdle);
-                if(!FRAME(0,7))return;
+                if(!AT_SEQUENCE_FRAME(0,7))return;
                 dispatch_character_wave_handle(15);
                 switch(g_battle_difficulty) {
                     case DifficultyLunatic:
@@ -4608,12 +4601,12 @@ namespace th105 {
                     acceleration_y=0.25f;
                     return;
                 }
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     velocity_x=policy_x;
                     velocity_y=policy_y;
                     acceleration_y=policy_scale;
                 }
-                if(FRAME(3,7)) {
+                if(AT_SEQUENCE_FRAME(3,7)) {
                     acceleration_y=0.0;
                     dispatch_character_wave_handle(15);
                     switch(g_battle_difficulty) {
@@ -4710,7 +4703,7 @@ namespace th105 {
                         }
                     }
                 }
-                if(FRAME(5,1))acceleration_y=0.25f;
+                if(AT_SEQUENCE_FRAME(5,1))acceleration_y=0.25f;
                 return;
             }
             case SakuyaStopwatchPatternA:
@@ -4719,7 +4712,7 @@ namespace th105 {
                 if(sequence_index==1&&sequence_time>=40)next_sequence_block();
                 if(sequence_index==3&&sequence_time>=45)next_sequence_block();
                 ADVANCE_TO(FighterStoryIdle);
-                if(!ENTRY(3))return;
+                if(!AT_SEQUENCE_START(3))return;
                 dispatch_character_wave_handle(53);
                 float request[3]= {
                     RANDOM_FLOAT(360),15.0f,4.0f
@@ -4908,23 +4901,23 @@ namespace th105 {
                     acceleration_y=0.25f;
                     return;
                 }
-                if(ENTRY(1)) {
+                if(AT_SEQUENCE_START(1)) {
                     velocity_x=policy_x;
                     velocity_y=policy_y;
                     acceleration_y=policy_scale;
                 }
-                if(FRAME(3,7)) {
+                if(AT_SEQUENCE_FRAME(3,7)) {
                     acceleration_y=0.0;
                     dispatch_character_wave_handle(1);
                     flag_0=1;
                 }
-                if(FRAME(5,1))acceleration_y=0.25f;
+                if(AT_SEQUENCE_FRAME(5,1))acceleration_y=0.25f;
                 return;
             }
             case SakuyaStopwatchPatternC:
             {
                 if(!sequence_index||sequence_index==4)resolve_stage_surface_landing_transition();
-                if(ENTRY(2)) {
+                if(AT_SEQUENCE_START(2)) {
                     velocity_x=0.0;
                     velocity_y=0.0;
                 }
@@ -4965,7 +4958,7 @@ namespace th105 {
                 }
                 ADVANCE_TO(FighterStoryIdle);
                 if(!sequence_time) {
-                    if(ENTRY(3)) {
+                    if(AT_SEQUENCE_START(3)) {
                         float request[3]= {
                             0.0f,0.0f,8.0f
                         };
@@ -4983,7 +4976,7 @@ namespace th105 {
                             SakuyaObjectVanishingEverythingB, position_x, position_y, facing, 1,
                             request, 3);
                     }
-                    if(ENTRY(1)) {
+                    if(AT_SEQUENCE_START(1)) {
                         for(float i=0.0f;i<6.0f;i+=1.0) {
                             float request[3]= {
                                 0.0f,0.0f,i
@@ -5019,7 +5012,7 @@ namespace th105 {
                 }
                 if(sequence_index==4&&sequence_time>=75)next_sequence_block();
                 ADVANCE_TO(FighterStoryIdle);
-                if(!ENTRY(3))return;
+                if(!AT_SEQUENCE_START(3))return;
                 float request[3];
                 request[0]=0.0f;
                 switch(g_battle_difficulty) {
@@ -5209,7 +5202,7 @@ namespace th105 {
             case FighterStorySpellDeclare:
             {
                 ADVANCE_TO(FighterStoryIdle);
-                if(!FRAME(0,7))return;
+                if(!AT_SEQUENCE_FRAME(0,7))return;
                 story_spell_result_eligible=1;
                 set_story_card_banner(-1);
                 publish_texture_state(2,-1);

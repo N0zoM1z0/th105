@@ -1,7 +1,6 @@
 #pragma once
 
-// Concrete pointer-resource CHandleManager lifetimes.
-// Shared genuine critical-section member and original VC8 containers.
+// CHandleManager lifetimes of the concrete pointer resources.
 #include "assets/ResourceHandleManager.hpp"
 #include "engine/CCriticalSection.hpp"
 #include <deque>
@@ -26,8 +25,10 @@ public:
     unsigned last_generation;
     th105::CCriticalSection critical;
 };
-template<class T>
-CHandleManager<T>::CHandleManager() { last_generation = 0; }
+template <class T> CHandleManager<T>::CHandleManager()
+{
+    last_generation = 0;
+}
 template<class T>
 CHandleManager<T>::~CHandleManager() {}
 

@@ -1,4 +1,4 @@
-#include "battle/BattleObjectManagerRuntime.hpp"
+#include "battle/BattleObjectManager.hpp"
 #include "characters/Character.hpp"
 #include <deque>
 #include <stddef.h>

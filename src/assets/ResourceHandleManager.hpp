@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-// Target ABI token: the 16-bit slot is valid only with its 16-bit generation.
+// Handle token: a 16-bit slot, valid only with its 16-bit generation.
 struct ResourceHandleToken {
     unsigned short slot;
     unsigned short generation;

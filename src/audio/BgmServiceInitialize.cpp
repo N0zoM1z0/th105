@@ -1,13 +1,9 @@
 #include "audio/BgmService.hpp"
-#include "audio/BgmServiceLeaves.hpp"
+#include "audio/BgmHandleLinks.hpp"
+#include <windows.h>
 namespace th105 {
-extern "C" __declspec(dllimport) void *__stdcall CreateEventA(void *,int,int,const char *);
-extern "C" __declspec(dllimport) void *__stdcall CreateThread(void *,unsigned long,
-    unsigned long (__stdcall *)(void *),void *,unsigned long,unsigned long *);
-extern "C" __declspec(dllimport) int __stdcall SetThreadPriority(void *,int);
 
-// These are the same observed thread methods as BattleThreadHandleRuntime.cpp.
-// Keeping their bodies visible models the native inlined starts, not a new ABI.
+// These thread methods are the ones of BattleThreadHandle, inlined here.
 #ifndef TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE
 bool BattleThreadHandle::start(unsigned long (__stdcall *entry)(void *),void *parameter)
 {

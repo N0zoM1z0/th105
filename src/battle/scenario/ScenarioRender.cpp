@@ -1,8 +1,6 @@
 #include "engine/Sprite.hpp"
 #include "battle/scenario/ScenarioData.hpp"
-// CScenarioData primary vtable slot 0x0c, JP1.06a 0x00457F90.
-// Uses the shared scenario, text, list-entry and result owners.
-// See SCENARIO_RENDER_2026_10_29.md.
+// 0x00457F90: CScenarioData::render (primary vtable slot +0x0C).
 #include "engine/CRenderer.hpp"
 #include "battle/effects/SystemEffectManager.hpp"
 #include "assets/TextFontOwner.hpp"

@@ -2,7 +2,7 @@
 #include "SceneTransitionState.hpp"
 #include "Title.hpp"
 #include "engine/CRenderer.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 
 using th105::g_renderer;
 using th105::g_title_resource_manager;

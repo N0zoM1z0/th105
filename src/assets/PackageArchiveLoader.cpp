@@ -5,18 +5,17 @@
 #include <stdlib.h>
 #include <string>
 #include <vector>
-#include "platform/Win32Constants.hpp"
-#include "assets/PackageFileIndexRuntime.hpp"
+#include <windows.h>
+#include "assets/PackageFileIndex.hpp"
 #include "engine/Mt19937.hpp"
 #include "assets/PackageArchiveLoader.hpp"
 
 namespace th105 {
 
-// Observed private ECX entry; the ordinary typed helper and real wrapper
-// let VC8 generate this boundary without a custom register convention.
+// The original takes its argument in ECX; VC8 derives that from this helper.
 static bool load_package_archive_impl(const char *path)
 {
-    FileHandle file = CreateFileA(path, Win32GenericRead, Win32FileShareRead, 0, Win32OpenExisting, Win32FileAttributeNormal, 0);
+    FileHandle file = CreateFileA(path, GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
     if (file == reinterpret_cast<FileHandle>(-1))
         return false;
 
@@ -25,7 +24,7 @@ static bool load_package_archive_impl(const char *path)
     const unsigned int archive_count = g_package_archive_store.names.size();
     g_package_archive_store.archive_count = archive_count;
 
-    // The target ignores read statuses/counts and trusts the index metadata.
+    // Read statuses and counts are ignored; the index metadata is trusted.
     unsigned short entry_count;
     unsigned int index_size;
     unsigned long bytes_read;
@@ -48,8 +47,8 @@ static bool load_package_archive_impl(const char *path)
     }
 
     unsigned char *cursor = index;
-    // Use the VC8 path extent for the filename passed to registration.
-    // The loaded byte length still controls the copy and terminator.
+    // Registration uses the VC8 path length of the file name; the loaded byte
+    // length still controls the copy and the terminator.
     char entry_path[_MAX_PATH];
     for (unsigned int i = 0; i < entry_count; ++i) {
         // Entries follow variable-length names, so DWORD fields may be unaligned.

@@ -32,7 +32,9 @@ public:
     __forceinline void ending_smoke_story_carrier();
     __forceinline bool entry(short seq);
     __forceinline void giant_ring_story_missing_purple_power_a(float *packet, float count, double spacing, float speed, int xoff);
-    __forceinline void giant_ring_story_missing_purple_power_b(int object, float *packet, float count, double spacing, float speed, int xoff);
+    __forceinline void giant_ring_story_missing_purple_power_b(int object, float *packet,
+                                                               float count, double spacing,
+                                                               float speed, int xoff);
     __forceinline void grab_impact_effect(int object, int xoff);
     __forceinline void ground_face();
     __forceinline void idle_motion();

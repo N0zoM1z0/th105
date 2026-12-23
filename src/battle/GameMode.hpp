@@ -2,7 +2,7 @@
 
 #include <deque>
 #include <stddef.h>
-#include "ui/menu/MatchRuntimeByMode.hpp"
+#include "ui/menu/MatchPreparation.hpp"
 
 namespace th105 {
 
@@ -37,8 +37,8 @@ enum FighterCategory {
     FighterCategoryPracticeDummy = 3,
 };
 
-// Live session setup shared by Select and the battle loader. The native CRT
-// builds two Side records at g_match_setup + 8 before WinMain.
+// Live session setup shared by Select and the battle loader. The CRT builds
+// the two Side records at g_match_setup + 8 before WinMain.
 struct MatchSetup {
     struct Side {
         int character_key;

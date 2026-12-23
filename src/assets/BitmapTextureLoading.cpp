@@ -2,9 +2,9 @@
 #include "assets/CBitmapData.hpp"
 #include "assets/PaletteData.hpp"
 #include <string.h>
-#include "assets/TextureLoaderRuntime.hpp"
+#include "assets/TextureLoader.hpp"
+#include <windows.h>
 namespace th105 {
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
 struct TextureFileLoading {
     static void __stdcall upload(const CBitmapData *bitmap, void *bits, unsigned pitch, unsigned char pixel_format);
     static long __stdcall load(DdsTexture9 **output,const char *path,unsigned *width_out,unsigned *height_out);
@@ -18,7 +18,7 @@ static __forceinline Field bitmap_buffer_field(const unsigned char *source, int 
     return field;
 }
 
-// The private call from load lets VC8 pass the pitch and format in registers.
+// load passes the pitch and format to this in registers.
 void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits, unsigned pitch, unsigned char pixel_format)
 {
     struct RlePosition {

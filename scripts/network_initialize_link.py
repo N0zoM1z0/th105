@@ -12,14 +12,14 @@ OUTPUT=ROOT/'build/origin-anchors/network-initialize-link'
 SOURCES={
  'peer':'src/network/transport/NetworkWinsockPeerRemoval.cpp',
  'accept':'src/network/transport/NetworkWinsockAccept.cpp',
- 'thread':'src/platform/BattleThreadHandleRuntime.cpp',
+ 'thread':'src/platform/BattleThreadHandle.cpp',
  'main':'src/network/transport/NetworkWinsockReceiveThread.cpp',
- 'initialize':'src/network/transport/NetworkWinsockRuntime.cpp',
+ 'initialize':'src/network/transport/NetworkWinsock.cpp',
  'send':'src/network/transport/NetworkWinsockSendClient.cpp',
  'service':'src/network/transport/NetworkWinsockProbeThread.cpp',
  'start':'src/network/transport/NetworkWinsockConnectionStart.cpp',
  'worker':'src/network/transport/NetworkWinsockConnectionWorker.cpp',
- 'lock':'src/network/transport/NetworkReceiveLock.cpp',
+ 'lock':'src/engine/ScopedCriticalSection.cpp',
  'queue':'src/library/UnsignedIntDeque.cpp',
 }
 GROWTH='src/library/NetworkInitializePeerGrowth.hpp'

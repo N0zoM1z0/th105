@@ -1,4 +1,4 @@
-#include "AudioSchedulerRuntime.hpp"
+#include "AudioScheduler.hpp"
 
 template __forceinline std::list<void *>::iterator
 std::list<void *>::erase(std::list<void *>::iterator);

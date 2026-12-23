@@ -6,9 +6,9 @@
 
 namespace th105 {
 
-ProfileDeckRefreshFacade g_bootstrap_deck_refresh;
+CommonSpellResources g_common_spell_resources;
 
-void ProfileDeckRefreshFacade::clear_common_resources()
+void CommonSpellResources::clear_common_resources()
 {
     SpellTextureHandles &handles = g_common_spell_image_handles;
     for (SpellTextureHandles::iterator it = handles.begin(); it != handles.end(); ++it)
@@ -18,7 +18,7 @@ void ProfileDeckRefreshFacade::clear_common_resources()
     g_common_spell_tree.clear();
 }
 
-unsigned char ProfileDeckRefreshFacade::reload_common_resources(
+unsigned char CommonSpellResources::reload_common_resources(
     unsigned char red, unsigned char green, unsigned char blue)
 {
     g_common_spell_extra_handle = g_title_resource_manager.load_texture(common_spell_bar_path, 0, 0);

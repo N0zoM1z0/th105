@@ -4,23 +4,15 @@
 #include "battle/fighter/FighterActionScratch.cpp"
 #include <new>
 #include <string.h>
-
-namespace {
-class PoolLockGuard {
-public:
-    PoolLockGuard(th105::CCriticalSection *lock): lock_(lock) { lock_->enter(); }
-    ~PoolLockGuard() { lock_->leave(); }
-private: th105::CCriticalSection *lock_;
-};
-}
+#include "engine/ScopedLock.hpp"
 
 
-// Native x86 tokens store the slot in the low word and generation in the high
-// word. Byte copies preserve those writes without aliasing the unsigned token.
+// A token holds the slot in its low word and the generation in its high
+// word, written as bytes.
 template <>
 WeatherEffectObject *CHandleManagerEx<WeatherEffectObject>::acquire(unsigned *handle_token)
 {
-    PoolLockGuard guard(&lock);
+    th105::ScopedLock guard(&lock);
     unsigned char *handle_bytes = reinterpret_cast<unsigned char *>(handle_token);
     unsigned slot;
     if (free_slots.empty()) {
@@ -46,7 +38,7 @@ WeatherEffectObject *CHandleManagerEx<WeatherEffectObject>::acquire(unsigned *ha
 template <>
 EffectObject *CHandleManagerEx<EffectObject>::acquire(unsigned *handle_token)
 {
-    PoolLockGuard guard(&lock);
+    th105::ScopedLock guard(&lock);
     unsigned char *handle_bytes = reinterpret_cast<unsigned char *>(handle_token);
     unsigned slot;
     if (free_slots.empty()) {

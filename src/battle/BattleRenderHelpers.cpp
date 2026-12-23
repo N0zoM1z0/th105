@@ -1,6 +1,6 @@
 #include "BattleRenderHelpers.hpp"
 #include "battle/animation/EffectSprite.hpp"
-#include "battle/BattleObjectManagerRuntime.hpp"
+#include "battle/BattleObjectManager.hpp"
 
 #include <list>
 

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "engine/SceneBase.hpp"
-#include "ui/scene/SceneRenderClusterRuntime.hpp"
+#include "ui/scene/SceneRenderCluster.hpp"
 
 namespace th105 {
 
@@ -12,7 +12,7 @@ public:
     virtual int update();
     virtual bool render();
     virtual void on_scene_enter(int previous_scene);
-    // 1.06a shares CSelectScenario's slot +0x14 body at 0x0041FB70.
+    // CSelectScenario's slot +0x14 body (0x0041FB70) is shared.
     virtual void on_scene_exit(int next_scene);
 
     SceneRenderCluster cluster;

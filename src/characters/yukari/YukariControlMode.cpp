@@ -1,18 +1,12 @@
 #include "characters/FighterCommandBits.hpp"
 #include "YukariControlMode.hpp"
-#include "battle/spell/SpellRuntime.hpp"
+#include "battle/spell/Spell.hpp"
 #include <deque>
 #include "characters/RosterFighters.hpp"
 #include "characters/yukari/YukariActions.hpp"
+#include "characters/CpuPolicyMacros.hpp"
 
 using namespace th105;
-
-namespace th105 {
-
-#define RANDOM_BELOW(n) static_cast<unsigned>(selector_random_roll(n))
-#define READY (current_action == FighterStoryIdle || current_action == FighterStand)
-
-} // namespace th105
 
 void Yukari::update_control_mode()
 {
@@ -29,7 +23,8 @@ void Yukari::update_control_mode()
     input_ab = 0;
     input_bc = 0;
 
-    if (current_action > FighterLastBeforeHitReaction && current_action < FighterStandingGuardFirst) {
+    if (current_action > FighterLastBeforeHitReaction &&
+        current_action < FighterStandingGuardFirst) {
         control_step = 0;
         control_phase = 0;
         cpu_input_plan = CPU_PLAN_UNSELECTED;
@@ -44,16 +39,18 @@ void Yukari::update_control_mode()
         return;
 
     switch (hand[0].record_id) {
-    case YukariStoryDopplerEffect + DifficultyEasy: case YukariStoryDopplerEffect + DifficultyNormal:
-    case YukariStoryDopplerEffect + DifficultyHard: case YukariStoryDopplerEffect + DifficultyLunatic:
-        if (control_phase == 0 && READY) {
+    case YukariStoryDopplerEffect + DifficultyEasy:
+    case YukariStoryDopplerEffect + DifficultyNormal:
+    case YukariStoryDopplerEffect + DifficultyHard:
+    case YukariStoryDopplerEffect + DifficultyLunatic:
+        if (control_phase == 0 && IDLE_OR_STANDING) {
             set_action(FighterStorySpellDeclare);
             control_phase = 1;
             return;
         }
         if (control_phase == 1) {
             if (attack_state.opponent->attack_state.health > 0) {
-                if (READY) {
+                if (IDLE_OR_STANDING) {
                     face_opponent_and_flip_horizontal_velocity();
                     set_action(YukariDopplerEffectPattern);
                     control_phase = 1;
@@ -65,20 +62,22 @@ void Yukari::update_control_mode()
         }
         return;
 
-    case YukariStorySplitEverything + DifficultyEasy: case YukariStorySplitEverything + DifficultyNormal:
-    case YukariStorySplitEverything + DifficultyHard: case YukariStorySplitEverything + DifficultyLunatic:
-        if (control_phase == 0 && READY) {
+    case YukariStorySplitEverything + DifficultyEasy:
+    case YukariStorySplitEverything + DifficultyNormal:
+    case YukariStorySplitEverything + DifficultyHard:
+    case YukariStorySplitEverything + DifficultyLunatic:
+        if (control_phase == 0 && IDLE_OR_STANDING) {
             set_action(FighterStorySpellDeclare);
             control_phase = 1;
             return;
         }
-        if (control_phase == 1 && READY) {
+        if (control_phase == 1 && IDLE_OR_STANDING) {
             face_opponent_and_flip_horizontal_velocity();
             set_action(YukariSplitEverythingPatternA);
             control_phase = 2;
             return;
         }
-        if (control_phase == 2 && READY) {
+        if (control_phase == 2 && IDLE_OR_STANDING) {
             face_opponent_and_flip_horizontal_velocity();
             set_action(YukariSplitEverythingPatternB);
             control_phase = 1;
@@ -86,8 +85,10 @@ void Yukari::update_control_mode()
         }
         return;
 
-    case YukariStoryHikouchuuNest + DifficultyEasy: case YukariStoryHikouchuuNest + DifficultyNormal:
-    case YukariStoryHikouchuuNest + DifficultyHard: case YukariStoryHikouchuuNest + DifficultyLunatic:
+    case YukariStoryHikouchuuNest + DifficultyEasy:
+    case YukariStoryHikouchuuNest + DifficultyNormal:
+    case YukariStoryHikouchuuNest + DifficultyHard:
+    case YukariStoryHikouchuuNest + DifficultyLunatic:
         if (control_phase >= 1) {
             --story_ambush_recast_ticks;
             if (story_ambush_recast_ticks <= 0 &&
@@ -106,10 +107,18 @@ void Yukari::update_control_mode()
                 story_ambush_ticks = 0;
             int period;
             switch (g_battle_difficulty) {
-            case DifficultyLunatic: period = 6; break;
-            case DifficultyHard: period = 8; break;
-            case DifficultyNormal: period = 9; break;
-            case DifficultyEasy: period = 10; break;
+            case DifficultyLunatic:
+                period = 6;
+                break;
+            case DifficultyHard:
+                period = 8;
+                break;
+            case DifficultyNormal:
+                period = 9;
+                break;
+            case DifficultyEasy:
+                period = 10;
+                break;
             }
             if (story_ambush_ticks % period == 0) {
                 params[0] = 0.0f;
@@ -118,21 +127,18 @@ void Yukari::update_control_mode()
                 spawn_owned_object_via_manager(
                     STORY_AMBUSH_GAP,
                     position_x + (100.0 - static_cast<float>(RANDOM_BELOW(300))) * facing,
-                    (position_y + 300.0) - static_cast<float>(RANDOM_BELOW(400)),
-                    facing,
-                    -1,
-                    params,
-                    3);
+                    (position_y + 300.0) - static_cast<float>(RANDOM_BELOW(400)), facing, -1,
+                    params, 3);
             }
             --story_ambush_ticks;
         }
-        if (control_phase == 0 && READY) {
+        if (control_phase == 0 && IDLE_OR_STANDING) {
             set_action(FighterStorySpellDeclare);
             control_phase = 1;
             return;
         }
         if (control_phase == 1) {
-            if (attack_state.opponent->attack_state.health > 0 && READY) {
+            if (attack_state.opponent->attack_state.health > 0 && IDLE_OR_STANDING) {
                 face_opponent_and_flip_horizontal_velocity();
                 if (facing == 1) {
                     if (position_x < 180.0f) {
@@ -174,18 +180,21 @@ void Yukari::update_control_mode()
                     }
                 }
             } else {
-                if ((current_action == FighterStoryWalkForward || current_action == FighterStoryWalkBackward) && control_delay <= 0) {
+                if ((current_action == FighterStoryWalkForward ||
+                     current_action == FighterStoryWalkBackward) &&
+                    control_delay <= 0) {
                     control_phase = 2;
                     set_action(FighterStoryIdle);
                     return;
                 }
             }
         }
-        if (control_phase == 2 && READY) {
+        if (control_phase == 2 && IDLE_OR_STANDING) {
             face_opponent_and_flip_horizontal_velocity();
             control_step = selector_random_roll(3);
             if (control_step == 0) {
-                if ((position_x >= 640.0f && facing == 1) || (position_x <= 640.0f && facing == -1)) {
+                if ((position_x >= 640.0f && facing == 1) ||
+                    (position_x <= 640.0f && facing == -1)) {
                     policy_x = -static_cast<float>(RANDOM_BELOW(3)) - 6.0;
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                     policy_scale = 0.2f;
@@ -231,27 +240,30 @@ void Yukari::update_control_mode()
         }
         return;
 
-    case YukariStoryFrenziedFlyer + DifficultyEasy: case YukariStoryFrenziedFlyer + DifficultyNormal:
-    case YukariStoryFrenziedFlyer + DifficultyHard: case YukariStoryFrenziedFlyer + DifficultyLunatic:
+    case YukariStoryFrenziedFlyer + DifficultyEasy:
+    case YukariStoryFrenziedFlyer + DifficultyNormal:
+    case YukariStoryFrenziedFlyer + DifficultyHard:
+    case YukariStoryFrenziedFlyer + DifficultyLunatic:
         if (attack_state.health <= attack_state.max_health * 0.33f) {
             if (story_crossfire_cooldown <= 0) {
                 switch (g_battle_difficulty) {
-                case DifficultyLunatic: story_crossfire_cooldown = 60; break;
-                case DifficultyHard: story_crossfire_cooldown = 65; break;
+                case DifficultyLunatic:
+                    story_crossfire_cooldown = 60;
+                    break;
+                case DifficultyHard:
+                    story_crossfire_cooldown = 65;
+                    break;
                 case DifficultyNormal:
-                case DifficultyEasy: story_crossfire_cooldown = 70; break;
+                case DifficultyEasy:
+                    story_crossfire_cooldown = 70;
+                    break;
                 }
                 params[0] = 0.0f;
                 params[1] = 0.0f;
                 params[2] = 0.0f;
-                spawn_owned_object_via_manager(
-                    STORY_CROSSFIRE,
-                    attack_state.opponent->position_x,
-                    attack_state.opponent->position_y + 100.0,
-                    facing,
-                    1,
-                    params,
-                    3);
+                spawn_owned_object_via_manager(STORY_CROSSFIRE, attack_state.opponent->position_x,
+                                               attack_state.opponent->position_y + 100.0, facing, 1,
+                                               params, 3);
             }
             --story_crossfire_cooldown;
         }
@@ -263,43 +275,26 @@ void Yukari::update_control_mode()
                 burst[1] = 40.0f;
                 burst[2] = 1.0f;
                 if (story_edge_barrage_row == 0) {
-                    spawn_owned_object_via_manager(
-                        STORY_CROSSFIRE,
-                        (facing == -1) * 1280.0,
-                        position_y + 100.0,
-                        facing,
-                        1,
-                        burst,
-                        3);
+                    spawn_owned_object_via_manager(STORY_CROSSFIRE, (facing == -1) * 1280.0,
+                                                   position_y + 100.0, facing, 1, burst, 3);
                 } else {
                     double off = story_edge_barrage_row * 75.0;
+                    spawn_owned_object_via_manager(STORY_CROSSFIRE, (facing == -1) * 1280.0,
+                                                   off + (position_y + 100.0), facing, 1, burst, 3);
                     spawn_owned_object_via_manager(
-                        STORY_CROSSFIRE,
-                        (facing == -1) * 1280.0,
-                        off + (position_y + 100.0),
-                        facing,
-                        1,
-                        burst,
-                        3);
-                    spawn_owned_object_via_manager(
-                        STORY_CROSSFIRE,
-                        (facing == -1) * 1280.0,
-                        (position_y + 100.0) - story_edge_barrage_row * 75.0,
-                        facing,
-                        1,
-                        burst,
-                        3);
+                        STORY_CROSSFIRE, (facing == -1) * 1280.0,
+                        (position_y + 100.0) - story_edge_barrage_row * 75.0, facing, 1, burst, 3);
                 }
                 ++story_edge_barrage_row;
             }
             --story_edge_barrage_ticks;
         }
-        if (control_phase == 0 && READY) {
+        if (control_phase == 0 && IDLE_OR_STANDING) {
             set_action(FighterStorySpellDeclare);
             control_phase = 1;
             return;
         }
-        if (control_phase == 1 && READY) {
+        if (control_phase == 1 && IDLE_OR_STANDING) {
             face_opponent_and_flip_horizontal_velocity();
             if (attack_state.health <= attack_state.max_health * 0.33f) {
                 ++control_count;
@@ -318,11 +313,12 @@ void Yukari::update_control_mode()
             set_action(CAST_STORY_EDGE_BARRAGE);
             return;
         }
-        if (control_phase == 2 && READY) {
+        if (control_phase == 2 && IDLE_OR_STANDING) {
             face_opponent_and_flip_horizontal_velocity();
             control_step = selector_random_roll(3);
             if (control_step == 0) {
-                if ((position_x >= 640.0f && facing == 1) || (position_x <= 640.0f && facing == -1)) {
+                if ((position_x >= 640.0f && facing == 1) ||
+                    (position_x <= 640.0f && facing == -1)) {
                     policy_x = -static_cast<float>(RANDOM_BELOW(3)) - 6.0;
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                     policy_scale = 0.3f;
@@ -378,45 +374,43 @@ void Yukari::update_control_mode()
         update_cpu_action_policy();
         return;
 
-    case YukariStoryYakumoNest + DifficultyEasy: case YukariStoryYakumoNest + DifficultyNormal:
-    case YukariStoryYakumoNest + DifficultyHard: case YukariStoryYakumoNest + DifficultyLunatic:
+    case YukariStoryYakumoNest + DifficultyEasy:
+    case YukariStoryYakumoNest + DifficultyNormal:
+    case YukariStoryYakumoNest + DifficultyHard:
+    case YukariStoryYakumoNest + DifficultyLunatic:
         if (current_action == STORY_FINALE && sequence_index == 2) {
             if (finale_ring_tick % 300 == 0) {
                 float count;
                 switch (g_battle_difficulty) {
-                case DifficultyLunatic: count = 10.0f; break;
-                case DifficultyHard: count = 8.0f; break;
-                case DifficultyNormal: count = 6.0f; break;
-                case DifficultyEasy: count = 6.0f; break;
+                case DifficultyLunatic:
+                    count = 10.0f;
+                    break;
+                case DifficultyHard:
+                    count = 8.0f;
+                    break;
+                case DifficultyNormal:
+                    count = 6.0f;
+                    break;
+                case DifficultyEasy:
+                    count = 6.0f;
+                    break;
                 }
                 float const phase = RANDOM_BELOW(360);
                 for (float n = 0.0f; n < count; n += 1.0) {
                     params[0] = n * (360.0 / count) + phase;
                     params[1] = 360.0 / count;
                     params[2] = 1.0f;
-                    spawn_owned_object_via_manager(
-                        STORY_FINALE_RING,
-                        position_x,
-                        position_y + 100.0,
-                        facing,
-                        1,
-                        params,
-                        3);
+                    spawn_owned_object_via_manager(STORY_FINALE_RING, position_x,
+                                                   position_y + 100.0, facing, 1, params, 3);
                 }
                 params[2] = 5.0f;
-                spawn_owned_object_via_manager(
-                    STORY_FINALE_RING,
-                    position_x,
-                    position_y + 100.0,
-                    facing,
-                    1,
-                    params,
-                    3);
+                spawn_owned_object_via_manager(STORY_FINALE_RING, position_x, position_y + 100.0,
+                                               facing, 1, params, 3);
                 dispatch_character_wave_handle(53);
             }
             ++finale_ring_tick;
         }
-        if (control_phase == 0 && READY) {
+        if (control_phase == 0 && IDLE_OR_STANDING) {
             set_action(YukariYakumoNestPattern);
             control_phase = 1;
             return;
@@ -424,10 +418,3 @@ void Yukari::update_control_mode()
         return;
     }
 }
-
-namespace th105 {
-
-#undef READY
-#undef RANDOM_BELOW
-
-} // namespace th105

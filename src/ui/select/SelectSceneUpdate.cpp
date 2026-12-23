@@ -5,7 +5,7 @@
 #include "ui/menu/MenuCursor.hpp"
 #include "ui/select/MenuSelect.hpp"
 #include "ui/select/UiMenuStackControl.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "battle/GameMode.hpp"
 #include "input/DirectInputScanCodes.hpp"
 #include "input/InputSelection.hpp"

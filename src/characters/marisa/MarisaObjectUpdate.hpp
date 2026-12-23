@@ -12,6 +12,4 @@ namespace th105 {
 
 class Character;
 
-// Matches CharacterObject's primary AttackObject base at +0x000..+0x330.
-
 }  // namespace th105

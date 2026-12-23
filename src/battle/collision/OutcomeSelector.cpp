@@ -1,6 +1,6 @@
 #include "characters/FighterCommandBits.hpp"
 #include "Collision.hpp"
-#include "battle/SharedBattleRuntime.hpp"
+#include "battle/SharedBattle.hpp"
 #include "battle/BattleState.hpp"
 #include "battle/collision/OutcomeRandom.hpp"
 

@@ -1,7 +1,7 @@
 #pragma once
 
-// VC8 checked-vector growth of the 32-byte UDP initialization records.
-// Reallocation copies from the old buffer; in-place moves keep the SDK entry.
+// VC8 checked vector growth of the 32-byte UDP initialization records.
+// Reallocation copies from the old buffer.
 #include "network/transport/NetworkWinsockTrees.hpp"
 #include <vector>
 

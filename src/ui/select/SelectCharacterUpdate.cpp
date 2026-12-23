@@ -1,4 +1,4 @@
-// Complete native character-selection policy; canonical exact 619/619.
+// Character selection.
 #include "input/InputButtonIndex.hpp"
 #include "engine/SceneIds.hpp"
 #include "ui/select/SelectConstructor.hpp"
@@ -73,7 +73,7 @@ int CSelect::update_characters()
             } else {
                 setup->character_was_random[0] = 0;
             }
-            prepare_match_runtime_by_mode(0);
+            prepare_match_by_mode(0);
             fade_bgm(1000, 0);
             return SceneLoading;
         }

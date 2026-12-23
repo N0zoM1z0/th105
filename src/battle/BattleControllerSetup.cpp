@@ -1,14 +1,14 @@
 #include "characters/CharacterIds.hpp"
 #include "BattleController.hpp"
 #include "battle/CardRewards.hpp"
-#include "battle/SharedBattleRuntime.hpp"
+#include "battle/SharedBattle.hpp"
 #include "BattleManagerStory.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "battle/BattlePhaseBlock.hpp"
 #include "input/InputSelection.hpp"
 
 #include "battle/effects/BattleEnvironment.hpp"
-#include "BattleObjectManagerRuntime.hpp"
+#include "BattleObjectManager.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
 #include "battle/collision/Collision.hpp"
 #include "BattleCamera.hpp"
@@ -20,13 +20,10 @@
 #include "battle/GameMode.hpp"
 #include "battle/fighter/CharacterStageBgmLookup.hpp"
 #include "engine/Mt19937.hpp"
+#include <windows.h>
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(
-    char *buffer,
-    const char *format,
-    ...);
 
 inline signed char current_phase_setup_slot()
 {
@@ -36,10 +33,10 @@ inline signed char current_phase_setup_slot()
 void CBattleManagerStory::prepare_match_roster()
 {
     if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
-        get_player2_input()->load_setup_slot(
+        get_replay_storage()->load_setup_slot(
             current_phase_setup_slot(), get_match_setup());
     } else if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
-        get_player2_input()->save_setup_slot(
+        get_replay_storage()->save_setup_slot(
             current_phase_setup_slot(), get_match_setup());
     }
 
@@ -79,7 +76,7 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
     }
 
     if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
-        get_player2_input()->load_setup_slot(0, setup);
+        get_replay_storage()->load_setup_slot(0, setup);
     }
 
     info_manager = static_cast<CInfoManagerStory *>(g_info_manager);
@@ -94,9 +91,9 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
 
     if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
         signed char slot_count = g_battle_phase_block->page_count;
-        get_player2_input()->reset_slots(
+        get_replay_storage()->reset_slots(
             slot_count, get_game_mode());
-        get_player2_input()->save_setup_slot(0, setup);
+        get_replay_storage()->save_setup_slot(0, setup);
     }
 
     mt19937_seed_u32(setup->seed);

@@ -1,4 +1,4 @@
-// Hurt-box pair traversal with native per-call descriptor reloads.
+// Hurt boxes against hurt boxes.
 #include "Collision.hpp"
 #include <stddef.h>
 namespace th105 {

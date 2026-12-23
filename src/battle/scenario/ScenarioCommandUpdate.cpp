@@ -17,6 +17,7 @@
 #include <windows.h>
 #include "input/ReplayStorage.hpp"
 #include "battle/BattleState.hpp"
+#include "engine/ScopedEvent.hpp"
 
 // The inlined peeks and pops use the SDK's checked iterator dereference.
 template __forceinline const unsigned short &
@@ -39,14 +40,6 @@ extern template std::string::const_iterator &
 namespace th105 {
 
 typedef std::map<std::string, ScenarioTextEntryDC> ScenarioTextMap;
-struct ScenarioEventHandle {
-    HANDLE handle;
-    unsigned wait_ms;
-    ScenarioEventHandle() : handle(CreateEventA(0, FALSE, FALSE, 0)), wait_ms(16) {}
-    ~ScenarioEventHandle() { CloseHandle(handle); }
-    void wait() { WaitForSingleObject(handle, wait_ms); }
-};
-
 static __forceinline Character *scenario_character(int slot)
 {
     return g_fighter_phase_context->get_slot_character(slot);
@@ -60,16 +53,16 @@ static __forceinline void scenario_prepare_fighter(Character *fighter)
 
 typedef std::deque<unsigned short> ScenarioControlDeque;
 
-// LTCG inlined the storage's peek and pop into this function. Reading the
-// deque's length field reproduces that inlined code; size() does not.
+// The storage's peek and pop are inlined here, reading the deque's length
+// field; size() compiles differently.
 #define SCENARIO_CONTROL_COUNT(slot) \
     (reinterpret_cast<const ShortDequeLayout &>((slot).controls).live_count)
 
 static __forceinline unsigned short scenario_peek_inline()
 {
-    ReplayStorage *input = get_player2_input();
-    input->control_queue_lock.enter();
-    const ReplayStorageSlot &state = *input->selected_slot;
+    ReplayStorage *replay = get_replay_storage();
+    replay->control_queue_lock.enter();
+    const ReplayStorageSlot &state = *replay->selected_slot;
     const ScenarioControlDeque &queue = state.controls;
     unsigned short word;
     if (SCENARIO_CONTROL_COUNT(state) != 0) {
@@ -78,15 +71,15 @@ static __forceinline unsigned short scenario_peek_inline()
     } else {
         word = 0;
     }
-    input->control_queue_lock.leave();
+    replay->control_queue_lock.leave();
     return word;
 }
 
 static __forceinline void scenario_pop_inline()
 {
-    ReplayStorage *input = get_player2_input();
-    input->control_queue_lock.enter();
-    ReplayStorageSlot &state = *input->selected_slot;
+    ReplayStorage *replay = get_replay_storage();
+    replay->control_queue_lock.enter();
+    ReplayStorageSlot &state = *replay->selected_slot;
     ScenarioControlDeque &queue = state.controls;
     if (SCENARIO_CONTROL_COUNT(state) != 0) {
         const ScenarioControlDeque &read_queue = queue;
@@ -95,7 +88,7 @@ static __forceinline void scenario_pop_inline()
         *first;
         queue.pop_front();
     }
-    input->control_queue_lock.leave();
+    replay->control_queue_lock.leave();
 }
 
 typedef char ScenarioStringIterator_size[sizeof(std::string::iterator) == 8 ? 1 : -1];
@@ -122,7 +115,7 @@ static __forceinline void scenario_begin_entry_fade(
     entry->delta = -5;
 }
 
-// Keep these checked operations inline at the observed interpreter sites.
+// These checked operations are inlined in the interpreter.
 static __forceinline ScenarioRenderEntry &scenario_last_render_entry(
     std::list<ScenarioRenderEntry> &entries)
 {
@@ -265,7 +258,7 @@ signed char CScenarioData::update()
                     scenario_pop_inline();
                     if (!g_fighter_phase_context->is_slot_active(
                             scenario_text_entry(it).fighter_slot)) {
-                        ScenarioEventHandle event;
+                        ScopedEventWait event;
                         while (!g_fighter_phase_context->finish_fighter_slot_setup(
                                    scenario_text_entry(it).fighter_slot))
                             event.wait();
@@ -285,7 +278,7 @@ signed char CScenarioData::update()
             character_slot_ready:
                 if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
                     const unsigned short word = g_pair_state;
-                    get_player2_input()->queue_control_word(word);
+                    get_replay_storage()->queue_control_word(word);
                 }
                 const signed char command_slot = scenario_text_entry(it).fighter_slot;
                 scenario_text_entry(it).system_command_pending = scenario_character(command_slot)
@@ -310,7 +303,7 @@ signed char CScenarioData::update()
             if (input->hold.buttons[InputButtonA] == 1 || input->hold.buttons[InputButtonC] != 0) {
                 if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
                     const unsigned short word = g_pair_state;
-                    get_player2_input()->queue_control_word(word);
+                    get_replay_storage()->queue_control_word(word);
                 }
                 scenario.story_result.begin_dismissal();
             }
@@ -345,19 +338,19 @@ signed char CScenarioData::update()
         if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
             unsigned short word;
             if (static_cast<unsigned short>(g_pair_state) !=
-                get_player2_input()->peek_control_word(&word))
+                get_replay_storage()->peek_control_word(&word))
                 goto keep_running;
-            ReplayStorage *input = get_player2_input();
-            input->control_queue_lock.enter();
-            input->selected_slot->pop_control_word(&word);
-            input->control_queue_lock.leave();
+            ReplayStorage *replay = get_replay_storage();
+            replay->control_queue_lock.enter();
+            replay->selected_slot->pop_control_word(&word);
+            replay->control_queue_lock.leave();
         } else {
             CInputManager *input = scenario.input;
             if (input->hold.buttons[InputButtonA] != 1 && input->hold.buttons[InputButtonC] == 0)
                 goto keep_running;
             if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
                 const unsigned short word = g_pair_state;
-                get_player2_input()->queue_control_word(word);
+                get_replay_storage()->queue_control_word(word);
             }
         }
         scenario.advance_delay_frames = 0;
@@ -579,7 +572,7 @@ signed char CScenarioData::update()
             scenario.advance_without_input = 1;
             break;
         case ScenarioLabel: {
-            // Bind the C-string overload here to keep the native outlined call.
+            // Calls the C-string overload out of line.
             int (std::string::*const compare)(const char *) const = &std::string::compare;
             const std::string &name = static_cast<TCommand1<std::string> *>(command)->arg0;
             if ((name.*compare)("Start") == 0)

@@ -1,6 +1,6 @@
 #include "input/InputButtonIndex.hpp"
 #include "audio/IndexedSoundEvents.hpp"
-#include "ui/connect/MenuConnectStateRuntime.hpp"
+#include "ui/connect/MenuConnectState.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "input/Input.hpp"
 #include "input/InputCluster.hpp"

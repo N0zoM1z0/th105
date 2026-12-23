@@ -18,8 +18,8 @@ class EffectObjectBase;
 
 class IEffectManager {
 public:
-    // Current CEffectManager<T> destructors inline this trivial primary-base
-    // lifetime as a direct IEffectManager-vptr restore.
+    // CEffectManager<T> destructors inline this as a store of the IEffectManager
+    // vptr.
     virtual ~IEffectManager() {}
 };
 
@@ -52,7 +52,7 @@ public:
     virtual void on_effect_manager_idle();
     virtual void forget_effect_emitter(AnimationObject *released);
 
-    // VC8 checked containers observed at +0x64, +0x74, and +0x88.
+    // Checked VC8 containers at +0x64, +0x74 and +0x88.
     std::vector<th105::DesignTextureHandle> texture_handles;
     EffectResourceDeque owned;
     EffectResourceMap lookup;

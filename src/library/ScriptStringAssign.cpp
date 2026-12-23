@@ -1,6 +1,6 @@
 #include <string>
 
-// Command parsers and menu views share the checked VC8 string operations.
+// The checked string operations used by command parsers and menus.
 template std::string &std::string::assign(const char *, std::size_t);
 template std::string &std::string::assign(const std::string &, std::size_t, std::size_t);
 template std::string &std::string::append(const char *, std::size_t);

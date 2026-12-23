@@ -141,7 +141,7 @@ flag was changed.
 ## December 9: exact through the initializer's alignment (2026-12-09)
 
 Both functions are now canonical exact in `cross-v106a-network-winsock-send-client`
-after adding `src/network/transport/NetworkWinsockRuntime.cpp` as CIL context, exporting the
+after adding `src/network/transport/NetworkWinsock.cpp` as CIL context, exporting the
 initializer (`preserve_public_members`) and binding its out-of-link callees, data
 and imports. Nothing in the send sources changed.
 

@@ -147,7 +147,7 @@ def witnesses(pe, game, functions, symbols, exports, owner, imports, sdk_imports
     for symbol, (target, size) in CALLBACKS.items():
         row = ledger.get(f"0x{target:08X}", {})
         if (row.get("status"), row.get("size"), row.get("source_file")) != (
-                "matching", str(size), "src/assets/CBitmapDataRuntime.cpp"):
+                "matching", str(size), "src/assets/CBitmapData.cpp"):
             raise ValueError("bitmap callback lacks its exact source record")
         start = private_entry(functions, exports, symbol, owner)
         raw = core.linked_body(pe, functions, start)

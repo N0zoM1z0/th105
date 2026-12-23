@@ -2,11 +2,10 @@
 #include "audio/WaveService.hpp"
 #include "ui/scene/SharedSceneBootstrap.hpp"
 #include "ui/IndexedEventWaveResources.hpp"
+#include <windows.h>
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(
-    char *destination, const char *format, ...);
 
 void __cdecl load_indexed_event_wave_resources()
 {

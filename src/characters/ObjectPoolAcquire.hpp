@@ -4,33 +4,14 @@
 #include "TObjectManagerBase.hpp"
 
 #include <new>
-
-namespace th105 {
-
-class ObjectPoolLock {
-public:
-    __forceinline ObjectPoolLock(CCriticalSection *lock) : lock_(lock)
-    {
-        lock_->enter();
-    }
-
-    __forceinline ~ObjectPoolLock()
-    {
-        lock_->leave();
-    }
-
-private:
-    CCriticalSection *lock_;
-};
-
-} // namespace th105
+#include "engine/ScopedLock.hpp"
 
 // Hand out a free slot (reconstructing the object in place) or grow the
 // pool, and return the slot and a fresh generation through handle_token.
 template <typename ObjectType>
 ObjectType *CHandleManagerEx<ObjectType>::acquire(unsigned *handle_token)
 {
-    th105::ObjectPoolLock guard(&lock);
+    th105::ScopedLock guard(&lock);
     th105::ObjectPoolHandle *handle =
         reinterpret_cast<th105::ObjectPoolHandle *>(handle_token);
     unsigned slot;

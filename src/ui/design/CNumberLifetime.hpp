@@ -1,5 +1,5 @@
 #pragma once
-#include "CNumberRuntime.hpp"
+#include "CNumber.hpp"
 
 namespace th105 {
 // Compatibility spellings for existing owner sources, not separate types.

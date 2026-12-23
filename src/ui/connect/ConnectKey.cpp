@@ -1,4 +1,4 @@
-#include "MenuConnectStateRuntime.hpp"
+#include "MenuConnectState.hpp"
 #include "ui/connect/MenuConnectText.hpp"
 #include "ui/connect/ConnectKey.hpp"
 

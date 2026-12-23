@@ -76,8 +76,8 @@ int CBattleManagerBase::test_and_accumulate_float_aabb_overlap(
     differences[1] = second->top - first->bottom;
     differences[3] = first->top - second->bottom;
 
-    // The target tests sign bits after float subtraction, including signed
-    // zero and NaN representations; this is not a generic <= overlap test.
+    // Sign bits are tested after a float subtraction, so signed zero and NaN
+    // behave differently from a <= overlap test.
     typedef char FloatBitsHaveSameSize[sizeof(float) == sizeof(unsigned) ? 1 : -1];
     unsigned second_left_gap_bits, first_left_gap_bits;
     unsigned second_top_gap_bits, first_top_gap_bits;

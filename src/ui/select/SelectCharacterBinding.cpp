@@ -1,7 +1,7 @@
 #include "ui/select/SelectConstructor.hpp"
 #include "battle/fighter/CharacterPolicyMaps.hpp"
 #include "ui/menu/MenuSceneData.hpp"
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
+#include <windows.h>
 namespace th105 {
 void CSelect::bind_character(int side,int character)
 {

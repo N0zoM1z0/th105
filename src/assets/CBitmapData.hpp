@@ -23,7 +23,7 @@ struct TextureFileLoading;
 
 } // namespace th105
 
-// The native primary vtable names this class at global scope.
+// RTTI names this class at global scope.
 class CBitmapData {
 public:
     CBitmapData();

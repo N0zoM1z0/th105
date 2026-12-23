@@ -49,7 +49,7 @@ nonexact comparisons before that fix.
   tables, 200-byte primary remap). See
   [ReimuObject switch and remote ownership](REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md).
 - Commit `23b34e8b` restored `CharacterObjectRuntime::advance_state_six_counter_conditional`
-  (`0x004963A0`, 66/66 exact) back into `src/characters/CharacterObjectRuntime.cpp`
+  (`0x004963A0`, 66/66 exact) back into `src/characters/AnimationObjectMotion.cpp`
   (`cross-v106a-character-object-runtime`) and reduced `0x00496540` from 501
   hunks down to **6 hunks (42/43 cases exact)**:
   - `case 848`: splitting the combined `||` owner check into three separate

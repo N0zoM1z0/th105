@@ -66,7 +66,7 @@ void CProfileDeckEdit::render()
             sprite.set_texture(digit_atlas_texture, 0, 160, 160, 16);
         }
         sprite.render(x, y);
-        // The native clear is at ESP+0x20 while an index argument is pushed.
+        // The clear happens while an index argument is pushed.
         int copies_in_draft = 0;
         count = draft_counts.find(
             filtered_cards[card_list_cursor.window_start + row]->first);

@@ -2,7 +2,7 @@
 #include "ui/design/DesignTextureRectangle.hpp"
 #include <vector>
 
-// Native COFF providers for the loader's std::vector construction and cleanup.
+// Vector construction and cleanup of the design loader.
 template th105::DesignTextureRectangle *std::_Allocate(
     unsigned int, th105::DesignTextureRectangle *);
 template std::vector<th105::DesignTextureRectangle>::~vector();

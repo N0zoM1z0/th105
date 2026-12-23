@@ -6,23 +6,10 @@
 #include "GameMode.hpp"
 #include "../ui/scene/SceneTransitionState.hpp"
 #include "battle/BattleState.hpp"
+#include "engine/ScopedEvent.hpp"
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) void *__stdcall CreateEventA(
-    void *, int, int, const char *);
-extern "C" __declspec(dllimport) unsigned __stdcall WaitForSingleObject(
-    void *, unsigned);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
-
-struct StoryEventWait {
-    void *handle;
-    unsigned wait_ms;
-
-    StoryEventWait() : handle(CreateEventA(0, 0, 0, 0)), wait_ms(0x10) {}
-    ~StoryEventWait() { CloseHandle(handle); }
-    void wait() { WaitForSingleObject(handle, wait_ms); }
-};
 
 void CBattleManagerStory::update_presentation()
 {
@@ -145,7 +132,7 @@ int CBattleManagerStory::run_info_phase_pipeline()
         if (g_battle_phase_block->page_index >= g_battle_phase_block->page_count)
             return BattleFrameEnding;
 
-        StoryEventWait event;
+        ScopedEventWait event;
         while (get_async_scene_load_request() != 0)
             event.wait();
         prepare_match_roster();

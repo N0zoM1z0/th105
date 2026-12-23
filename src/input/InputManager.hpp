@@ -56,7 +56,7 @@ public:
     unsigned short resolved_mask;
     bool use_injected_input;
 
-    // Native slot +4 overrides the base update; there is no third slot.
+    // Slot +4 overrides the base update.
     virtual void update_player_input_counters_from_raw();
 };
 

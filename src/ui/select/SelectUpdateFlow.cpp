@@ -33,9 +33,12 @@ int CSelect::update_selection()
     back_images[0].set_uv_size(0.0f, backdrop_scroll_phase * 0.5);
     back_images[1].set_uv_size(0.0f, -static_cast<float>(backdrop_scroll_phase) * 0.5);
     switch (selection_page) {
-    case SELECT_CHARACTERS: return update_characters();
-    case SELECT_STAGE: return update_stage();
-    default: return SceneSelect;
+    case SELECT_CHARACTERS:
+        return update_characters();
+    case SELECT_STAGE:
+        return update_stage();
+    default:
+        return SceneSelect;
     }
 }
 } // namespace th105

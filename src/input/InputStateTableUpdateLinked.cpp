@@ -3,7 +3,7 @@
 typedef std::vector<unsigned char> TrackedKeys;
 extern template void TrackedKeys::_Xlen();
 
-// Keep the checked insert and bulk fill in the growth CIL input.
+// The checked insert and the bulk fill.
 template<> __declspec(noinline) unsigned char *TrackedKeys::_Ufill(pointer, size_type, const value_type &);
 extern template TrackedKeys::iterator TrackedKeys::insert(iterator, const unsigned char &);
 

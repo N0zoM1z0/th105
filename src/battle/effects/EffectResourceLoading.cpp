@@ -11,8 +11,8 @@
 #include <list>
 #include <map>
 #include <cstring>
+#include <windows.h>
 
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
 namespace th105 {
 typedef char effect_frame_size[sizeof(FrameData) == 0x1c ? 1 : -1];
 } // namespace th105
@@ -103,9 +103,15 @@ void CEffectManager<ObjectType>::load_effect_resource(const char *path)
                 short mode;
                 read_file_buffer(file.reader, &mode, 2);
                 switch (mode) {
-                case PAT_BLEND_ALPHA: frame.render_options->blend_mode = RenderBlendAlpha; break;
-                case PAT_BLEND_ADDITIVE: frame.render_options->blend_mode = RenderBlendAdditive; break;
-                case PAT_BLEND_REVERSE_SUBTRACT: frame.render_options->blend_mode = RenderBlendReverseSubtract; break;
+                case PAT_BLEND_ALPHA:
+                    frame.render_options->blend_mode = RenderBlendAlpha;
+                    break;
+                case PAT_BLEND_ADDITIVE:
+                    frame.render_options->blend_mode = RenderBlendAdditive;
+                    break;
+                case PAT_BLEND_REVERSE_SUBTRACT:
+                    frame.render_options->blend_mode = RenderBlendReverseSubtract;
+                    break;
                 }
                 read_file_buffer(file.reader, &frame.render_options->tint_alpha, 1);
                 read_file_buffer(file.reader, &frame.render_options->tint_red, 1);

@@ -1,12 +1,11 @@
-// JP1.06a binary design loader and source-visible gauge initialization.
-// See docs/DESIGN_BASE_LOADER_SOURCE_2026_10_21.md.
+// Loads a binary design and initializes its gauges.
 #define TH105_FILE_READER_OWNER_DTOR_VISIBLE
 #include "DesignBaseLifetime.hpp"
 #include "DesignTextureRectangle.hpp"
 #include "assets/FileReader.hpp"
 #include "ui/scene/Title.hpp"
 #include "ui/design/Tile.hpp"
-#include "ui/design/CNumberRuntime.hpp"
+#include "ui/design/CNumber.hpp"
 #include "ui/design/GageConstructor.cpp"
 #include "ui/design/DesignObjects.hpp"
 #include "ui/design/DesignGageConstructor.cpp"
@@ -14,7 +13,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
 
 #pragma float_control(except, off, push)
 
@@ -69,6 +67,7 @@ static void __stdcall initialize_design_gage(CGage *gage,
 } // namespace th105
 
 #include "CNumberInitialize.cpp"
+#include <windows.h>
 
 namespace th105 {
 

@@ -1,9 +1,9 @@
-// JP1.06a practice menu construction; ordinary ownership and temporary result.
+// CMenuPractice's constructor.
 #include "engine/SceneIds.hpp"
 #include "ui/menu/MenuPractice.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "input/InputManager.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #ifndef TH105_MENU_CURSOR_BINDINGS_ELSEWHERE
 #include "ui/menu/MenuCursorBindings.cpp"
 #endif

@@ -1,5 +1,5 @@
 #include "battle/collision/Collision.hpp"
-#include "battle/SharedBattleRuntime.hpp"
+#include "battle/SharedBattle.hpp"
 #include "battle/collision/OutcomeRandom.hpp"
 #include "battle/fighter/FighterCommonUpdateHelpers.hpp"
 

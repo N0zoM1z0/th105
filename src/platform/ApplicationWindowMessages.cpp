@@ -1,11 +1,11 @@
-// The profile input provider supplies its own IMM declarations.
+// The profile input code declares its own IMM imports.
 #define NOIME
 #include <windows.h>
 #undef NOIME
 
 #include "platform/ApplicationState.hpp"
 #include "engine/D3DBackend.hpp"
-#include "ui/profile/ProfileImeRuntime.cpp"
+#include "ui/profile/ProfileIme.cpp"
 #include "engine/D3DBackendReset.hpp"
 #include "platform/ApplicationWindowMessages.hpp"
 
@@ -24,10 +24,12 @@ static bool __stdcall change_application_window_mode(
     if (owner->options.cursor_visible) {
         if (!was_fullscreen) {
             if (!g_d3d_backend.presentation.windowed) {
-                ShowCursor(0); return false;
+                ShowCursor(0);
+                return false;
             }
         } else if (g_d3d_backend.presentation.windowed) {
-            ShowCursor(1); return true;
+            ShowCursor(1);
+            return true;
         }
     }
     // This fallback reports the inverse of the old mode even if Reset failed.

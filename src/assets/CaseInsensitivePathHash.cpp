@@ -1,6 +1,6 @@
 #include "library/ZlibCrcTable.hpp"
 #include "assets/CaseInsensitivePathHash.hpp"
-// Shared game path hash. The table is the real zlib get_crc_table provider.
+// Path hash of the package index, built on zlib's CRC table.
 namespace th105 {
 unsigned __cdecl case_insensitive_crc32(
     const unsigned char *bytes,

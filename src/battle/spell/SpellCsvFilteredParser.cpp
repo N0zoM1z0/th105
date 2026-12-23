@@ -5,13 +5,12 @@
 #include <set>
 #include <map>
 #include <deque>
+#include <windows.h>
 
 extern template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(
-    char *, const char *, ...);
 
 extern "C" void __cdecl _invalid_parameter_noinfo(void);
 

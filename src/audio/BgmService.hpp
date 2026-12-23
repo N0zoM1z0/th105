@@ -1,7 +1,7 @@
 #pragma once
 
 #include "audio/BgmHandleResult.hpp"
-#include "audio/BgmStreamRuntime.hpp"
+#include "audio/BgmStream.hpp"
 #include "engine/CCriticalSection.hpp"
 #include "platform/BattleThreadHandle.hpp"
 #include <list>
@@ -9,7 +9,7 @@
 #include <vector>
 #include "audio/BgmLoadingWorker.hpp"
 #include "audio/BgmPlaybackWorker.hpp"
-#include "audio/BgmRuntimeData.hpp"
+#include "audio/BgmData.hpp"
 
 namespace th105 {
 
@@ -17,14 +17,14 @@ struct BgmStreamManager {
     BgmStreamManager();
     virtual ~BgmStreamManager();
 
-    std::vector<BgmStreamRuntime *> streams;
+    std::vector<BgmStream *> streams;
     std::vector<unsigned> generations;
     std::list<unsigned> free;
     unsigned last_generation;
     CCriticalSection lock;
 
-    BgmStreamRuntime *acquire(BgmHandleResult &result);
-    BgmStreamRuntime *lookup(unsigned handle);
+    BgmStream *acquire(BgmHandleResult &result);
+    BgmStream *lookup(unsigned handle);
     void release(unsigned handle);
 };
 

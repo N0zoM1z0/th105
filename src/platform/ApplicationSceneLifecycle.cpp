@@ -1,17 +1,11 @@
-// Scene handoff and retirement use a real native checked list.
-// Reproduce with cross-v106a-application-scene-lifecycle (VC8 LTCG).
+// Scene hand-off and retirement through a checked list.
 #include "engine/SceneBase.hpp"
 #include "platform/ApplicationState.hpp"
-#include "platform/Win32Constants.hpp"
 #include "platform/ApplicationSceneLifecycle.hpp"
+#include <windows.h>
+#include <objbase.h>
 
 namespace th105 {
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
-extern "C" __declspec(dllimport) long __stdcall CoInitialize(void *);
-extern "C" __declspec(dllimport) void __stdcall CoUninitialize();
-extern "C" __declspec(dllimport) void *__stdcall CreateEventA(void *, int, int, const char *);
-extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void *, unsigned long);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
 
 extern "C" void __cdecl application_commit_pending_scene()
 {
@@ -40,7 +34,7 @@ extern "C" unsigned long __stdcall bootstrap_scene_thread(void *)
     if (CoInitialize(0) >= 0) {
         self.scene_disposal_event = CreateEventA(0, 0, 0, 0);
         while (self.running) {
-            WaitForSingleObject(self.scene_disposal_event, Win32Infinite);
+            WaitForSingleObject(self.scene_disposal_event, INFINITE);
             while (!self.retired_scenes.empty()) {
                 if (self.retired_scenes.front()) {
                     delete self.retired_scenes.front();

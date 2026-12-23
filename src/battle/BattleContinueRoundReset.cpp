@@ -1,7 +1,7 @@
 #include "battle/BattleManagerStory.hpp"
 #include "battle/CardRewards.hpp"
 #include "battle/GameMode.hpp"
-#include "battle/SharedBattleRuntime.hpp"
+#include "battle/SharedBattle.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "characters/Character.hpp"
 #include "battle/BattlePhaseBlock.hpp"

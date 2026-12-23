@@ -14,8 +14,8 @@ namespace th105 {
 using ::IScene;
 using ::CSceneManager;
 
-// Native application singleton at 702820. Its shutdown method is separate
-// from the automatic member destruction registered with the CRT.
+// The application object at 0x00702820. Its shutdown method is separate from
+// the member destruction the CRT registers.
 struct ApplicationState {
     ApplicationState();
     bool initialize(const ApplicationStartupOptions *startup);

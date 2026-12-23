@@ -4,8 +4,7 @@
 
 typedef th105::NetworkPeerIndex::_Mybase ReceiveAdmissionTree;
 
-// Keep the SDK right rotation callable for an inside child. The outside
-// right rotation stays in the fixup, as do both left rotations.
+// The right rotation of an inside child stays a call.
 template __declspec(noinline) void ReceiveAdmissionTree::_Rrotate(ReceiveAdmissionTree::_Nodeptr);
 
 template<>

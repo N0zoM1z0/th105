@@ -3,6 +3,7 @@
 #include "battle/effects/EffectObjectHierarchy.hpp"
 
 #include <new>
+#include "engine/ScopedLock.hpp"
 
 
 void EffectObjectBase::update_action()
@@ -17,33 +18,12 @@ void CSelectObject::initialize_effect_action()
 }
 
 
-namespace {
-
-class PoolLockGuard {
-public:
-    __forceinline PoolLockGuard(th105::CCriticalSection *lock)
-        : lock_(lock)
-    {
-        lock_->enter();
-    }
-
-    __forceinline ~PoolLockGuard()
-    {
-        lock_->leave();
-    }
-
-private:
-    th105::CCriticalSection *lock_;
-};
-
-} // namespace
-
 
 #define TH105_DEFINE_EFFECT_POOL_ACQUIRE(ObjectType)                         \
 template <>                                                                  \
 ObjectType *CHandleManagerEx<ObjectType>::acquire(unsigned *handle_token)    \
 {                                                                            \
-    PoolLockGuard guard(&lock);                                            \
+    th105::ScopedLock guard(&lock);                                            \
     th105::ObjectPoolHandle *handle =                                         \
         reinterpret_cast<th105::ObjectPoolHandle *>(handle_token);             \
     unsigned slot;                                                           \

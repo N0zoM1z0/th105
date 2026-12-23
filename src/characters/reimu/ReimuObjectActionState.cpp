@@ -6,7 +6,6 @@
 #include "characters/CharacterObject.hpp"
 #include "ReimuObject.hpp"
 #include "Reimu.hpp"
-// ReimuObject update root at 0x00496540 in the original Japanese v1.06a.
 #include <math.h>
 #include "characters/reimu/ReimuActions.hpp"
 #include "audio/IndexedSoundEvents.hpp"
@@ -21,13 +20,7 @@ typedef char ReimuTimedObjectSkillOffset[offsetof(Reimu, skill_levels) + 9 == 0x
 
 namespace th105 {
 
-// Match-mode switches retain target-observed 3,2,1,0 physical block order.
-
-// This caller-side float view follows869/901 consumers; the original lookup
-// C++ return types remain unproved.
-
-// Eight calls retain the observed full-width slots of 0x00465190. The
-// shared typed Character call reschedules action 869's x87 heading update.
+// View of 0x00465190 that passes full-width argument slots.
 class ReimuObjectOwnerSpawnView {
 public:
     int spawn_owned_object_via_manager(
@@ -42,10 +35,9 @@ static __forceinline void retire_sequence_effect(ReimuObject &object)
     --object.active;
 }
 
-// Ordinary local exits preserve observed state330 write-before-x87-pop paths.
-
 } // namespace th105
 using namespace th105;
+// 0x00496540: per-frame behaviour of each ReimuObject action.
 void ReimuObject::update_action()
 {
     switch (current_action) {
@@ -849,7 +841,10 @@ advance_and_retire_on_completion:
                 }
                 if (velocity_x > -1.0f)
                     velocity_x = -1.0f;
-                if (color_alpha <= 235) color_alpha = color_alpha + 20; else color_alpha = 255;
+                if (color_alpha <= 235)
+                    color_alpha = color_alpha + 20;
+                else
+                    color_alpha = 255;
                 if (color_alpha == 255) {
                     attack_state.remaining_hits = 1;
                     count_0 = 1;
@@ -910,7 +905,10 @@ advance_and_retire_on_completion:
                         ReimuObjectKeibakujin, position_x, position_y, facing, 1,
                         copied, 3);
                 }
-                if (color_alpha <= 235) color_alpha = color_alpha + 20; else color_alpha = 255;
+                if (color_alpha <= 235)
+                    color_alpha = color_alpha + 20;
+                else
+                    color_alpha = 255;
                 if (color_alpha == 255) {
                     attack_state.remaining_hits = 1;
                     count_0 = 1;
@@ -1123,7 +1121,10 @@ advance_and_retire_on_completion:
                 this->growth_0 = this->growth_0 - 0.1f;
                 if (this->growth_0 < 0.0f)
                     this->growth_0 = 0.0f;
-                if (color_alpha >= 10) color_alpha = color_alpha - 10; else color_alpha = 0;
+                if (color_alpha >= 10)
+                    color_alpha = color_alpha - 10;
+                else
+                    color_alpha = 0;
             }
             break;
         case 6: case 7: {
@@ -1326,8 +1327,8 @@ advance_and_retire_on_completion:
             rotation_z = rotation_z - 35.0;
             position_x = owner_character->position_x;
             position_y = owner_character->position_y + 100.0;
-            // Target821 keeps these owner exits separate. The first two
-            // retire through the shared812/821/822 tail; the last is private.
+            // 821 has separate exits: two retire through the tail shared with 812 and
+            // 822, the last is its own.
             if (owner_character->current_action != ReimuSkillJoochijin &&
                     owner_character->current_action != ReimuSkillJoochijin + SkillStrong) {
                 --active;
@@ -1486,7 +1487,7 @@ advance_and_retire_on_completion:
             scale_y = scale_x;
             rotation_z += this->spin_0;
             if (frame_timer == 0) {
-                // Target publishes the last packet word after the first RNG call.
+                // The last packet word is stored after the first RNG call.
                 float copied[4];
                 copied[0] = 0.0f;
                 copied[1] = 0.0f;
@@ -1494,7 +1495,7 @@ advance_and_retire_on_completion:
                 copied[3] = 0.0f;
                 const double origin_y = position_y + 100.0;
                 const double origin_x = position_x + 100.0;
-                // Actual arguments retain VC8's metadata/direction/Y/X preparation order.
+                // The arguments are prepared as metadata, direction, Y, X.
                 spawn_unparented_related_object(
                     ReimuObjectSetsunaAkuuketsu,
                     origin_x - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200))),

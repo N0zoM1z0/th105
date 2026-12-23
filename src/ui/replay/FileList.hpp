@@ -6,9 +6,9 @@
 
 namespace th105 {
 
-// Current RTTI names this 0xB4 polymorphic base CFileList. CMenuReplay places
-// its next owned member at +0xBC after a CReplayList at +0x08, independently
-// closing the base extent. Retained ResultList adds its character id at +0xB4.
+// CFileList (RTTI) is a polymorphic base of 0xB4 bytes. CMenuReplay places
+// its next member at +0xBC after a CReplayList at +0x08, which fixes the size.
+// ResultList adds its character ID at +0xB4.
 class CFileList {
 public:
     CFileList();

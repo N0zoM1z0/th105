@@ -1,5 +1,4 @@
-// Complete singleton control loop; target/EH facts and residuals in
-// docs/APPLICATION_CONTROL_WORKER_2026_10_16.md.
+// The control thread's loop.
 #include "platform/ApplicationState.hpp"
 #include "engine/CRenderer.hpp"
 #include "engine/SceneBase.hpp"
@@ -16,22 +15,19 @@
 #include "platform/ApplicationThreadEntries.hpp"
 #include "platform/ApplicationControlWorker.hpp"
 
-// The worker inlines start(), but calls the separate wait_for_exit entry.
-// A combined LTCG context that already compiles the thread-handle methods
-// in another translation unit defines TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE.
+// The worker inlines start() but calls wait_for_exit. A link that already
+// compiles these methods defines TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE.
 #ifndef TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE
 #define TH105_SEPARATE_BATTLE_THREAD_WAIT
-#include "platform/BattleThreadHandleRuntime.cpp"
+#include "platform/BattleThreadHandle.cpp"
 #undef TH105_SEPARATE_BATTLE_THREAD_WAIT
 #else
 #include "platform/BattleThreadHandle.hpp"
+#include <windows.h>
+#include <mmsystem.h>
 #endif
 
 namespace th105 {
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
-extern "C" __declspec(dllimport) int __stdcall SetWindowTextA(void *, const char *);
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
 int __stdcall remove_audio_scheduler_listener_event(void *);
 
 extern "C" void __cdecl application_control_worker()
@@ -60,7 +56,7 @@ extern "C" void __cdecl application_control_worker()
                 if (self.options.show_fps_in_title) {
                     wsprintfA(title, control_fps_format, control_fps_prefix,
                         self.control_fps, self.render_fps, self.present_fps);
-                    SetWindowTextA(self.window, title);
+                    SetWindowTextA(static_cast<HWND>(self.window), title);
                 }
             }
             if (self.options.input_enabled) {

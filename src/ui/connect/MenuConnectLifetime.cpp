@@ -1,7 +1,7 @@
-// Actual member destruction uses the independently exact-backed IColor/CNumber lifetimes.
+// Destroys the IColor and CNumber members.
 #include "MenuConnect.hpp"
 #include "ui/design/CNumberLifetime.hpp"
-#include "ui/connect/MenuConnectStateRuntime.hpp"
+#include "ui/connect/MenuConnectState.hpp"
 #include "ui/scene/Title.hpp"
 #include "ui/profile/ProfileUiInfrastructure.hpp"
 #include "ui/replay/FileList.hpp"

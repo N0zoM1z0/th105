@@ -17,7 +17,7 @@ class CProfileList;
 
 extern CProfileList g_profile_ui_files;
 
-// Each native global has a CDesignBase constructor and registered cleanup.
+// Each global is a CDesignBase with a registered destructor.
 extern CDesignBase g_profile_player_list;
 extern CDesignBase g_profile_overlay_list;
 extern CDesignBase g_profile_menu_background;

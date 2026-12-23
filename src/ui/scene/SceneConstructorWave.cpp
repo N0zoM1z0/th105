@@ -8,7 +8,7 @@
 #include "ui/scene/LoadingWatch.hpp"
 #include "ui/scene/Title.hpp"
 #include "ui/design/Tile.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "network/NetworkOwners.hpp"
 
 #include <deque>

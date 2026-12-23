@@ -1,7 +1,7 @@
 #include "input/InputButtonIndex.hpp"
 #include "ProfileSubmenus.hpp"
 #include "audio/IndexedSoundEvents.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "ProfileDeckEdit.hpp"
 #include "ui/design/GuideOverlay.hpp"
 #include "ui/menu/MenuCursor.hpp"
@@ -10,7 +10,7 @@
 
 #include <stddef.h>
 #include "input/DirectInputScanCodes.hpp"
-#include "ui/scene/UiSceneStateFacades.hpp"
+#include "ui/scene/SceneMenus.hpp"
 
 namespace th105 {
 

@@ -35,9 +35,8 @@ enum TitleMenuItem {
 // Texture loaders return the same four-byte handle class the binder takes.
 typedef DesignTextureHandle TextureHandleResult;
 
-// In the pinned 1.06a target, 0x00702798 is the concrete
-// CHandleManager<IDirect3DTexture9 *> instance.
-// In particular, its eight cache cells begin at +0x64.
+// 0x00702798 is the CHandleManager<IDirect3DTexture9 *>; its eight cache
+// cells start at +0x64.
 struct TitleResourceManager : TextureHandleManager {
     // 0x00404C90: load a texture file; a zero handle when it fails.
     TextureHandleResult load_texture(

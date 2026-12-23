@@ -1,4 +1,4 @@
 #include <list>
 
-// Keep the SDK listener-list teardown as a separate CIL provider.
+// Teardown of the listener list.
 template void std::list<void *>::_Tidy();

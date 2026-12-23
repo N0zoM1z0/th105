@@ -18,7 +18,7 @@ CTOR='??0CSpriteEx@@QAE@XZ'
 DTOR='??1CSpriteEx@@UAE@XZ'
 OWNER='??0CSelect@th105@@QAE@XZ'
 ARRAY='??_L@YGXPAXIHP6EX0@Z1@Z'
-SOURCES=['src/battle/animation/EffectSprite.hpp','src/ui/select/SelectConstructor.hpp','src/ui/select/SelectConstructor.cpp','src/engine/ColorInterface.hpp','src/ui/select/SelectSetupState.hpp','src/ui/design/Tile.hpp','src/engine/TextureHandleValue.hpp','src/engine/Sprite.hpp','src/ui/design/GuideOverlay.hpp']
+SOURCES=['src/battle/animation/EffectSprite.hpp','src/ui/select/SelectConstructor.hpp','src/ui/select/SelectConstructor.cpp','src/engine/ColorInterface.hpp','src/ui/design/Tile.hpp','src/engine/TextureHandleValue.hpp','src/engine/Sprite.hpp','src/ui/design/GuideOverlay.hpp']
 COMPILER='71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e8603621324c'
 def source_digest(path):return digest(path.read_text().encode('utf-8'))
 def validate_spec(spec,selected,units,target_sha):

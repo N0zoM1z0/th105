@@ -6,14 +6,13 @@
 #include "battle/effects/EventEffectState.hpp"
 #include "ui/scene/Title.hpp"
 #include "ui/design/DesignBaseLifetime.hpp"
-#include "battle/animation/SpriteTextureSetup.hpp"
 
 #include <deque>
 #include <map>
 #include <vector>
 #include "battle/BattleState.hpp"
+#include <windows.h>
 
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
 
 namespace th105 {
 
@@ -37,7 +36,7 @@ void EventEffectStateData::initialize_effect_runtime()
 
     CsvContext reader;
     reader.load("data/csv/background/sky.csv");
-    // Advance while the row remains alive; native cleanup follows that call.
+    // Advance while the row stays alive.
     for (;;) {
         signed char key = reader.next_int();
         std::vector<unsigned char> row;

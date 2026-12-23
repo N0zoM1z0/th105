@@ -1,6 +1,7 @@
-// JP1.06a Suika primary action initialization 0x5AD4A0; exact callable and complete 3171-byte payload.
+// 0x005AD4A0: starting state of each action (velocity, hit state, timers).
 #include "characters/FighterCommandBits.hpp"
-#include "SuikaActionInitialization.hpp"
+#include <stddef.h>
+#include "battle/collision/OutcomeRandom.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/suika/SuikaActions.hpp"

@@ -1,0 +1,23 @@
+#include "battle/BattlePhaseBlock.hpp"
+#include "config/ScoreData.hpp"
+#include "battle/scenario/ScenarioEventNameResolver.hpp"
+#include <windows.h>
+
+extern "C" const char scenario_ending_path_format[] = "data/scenario/%s/ed.txt";
+
+namespace th105 {
+
+void BattlePhaseBlock::load_story_ending_page()
+{
+    get_score_data()->record_story_clear(
+        resolve_scenario_event_name(
+            std::string(character_name, 0, -1)),
+        difficulty);
+
+    char path[260];
+    wsprintfA(path, scenario_ending_path_format, character_name.c_str());
+    script.load_story_page(path);
+    script.advance_until_ready();
+}
+
+} // namespace th105

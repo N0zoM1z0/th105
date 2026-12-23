@@ -101,8 +101,8 @@ public:
     float texcoord_height;
 };
 
-// Native background vector assignment4663E0 copies0xE8 elements and publishes
-// this RTTI vtable. Animation position/action state belongs to its outer owner.
+// Vector assignment copies 0xE8-byte elements and stores this vtable;
+// position and action state belong to the outer object.
 class CEffectSprite : public CSpriteEx {
 public:
     virtual ~CEffectSprite() {}
@@ -113,7 +113,7 @@ typedef char SpriteVertex_size_must_be_0x1c[sizeof(SpriteVertex) == 0x1c ? 1 : -
 typedef char CSpriteBase_size_must_be_0x80[sizeof(CSpriteBase) == 0x80 ? 1 : -1];
 typedef char CSpriteBase_first_color_offset_must_be_0x18[offsetof(CSpriteBase, vertices) + offsetof(SpriteVertex, color) == 0x18 ? 1 : -1];
 typedef char CSprite_size_must_be_0x94[sizeof(CSprite) == 0x94 ? 1 : -1];
-// Fields are read/written by the complete native texture and rendering methods.
+// Used by the texture and rendering methods.
 typedef char CSprite_pivot_x_offset[offsetof(CSprite, pivot_x) == 0x80 ? 1 : -1];
 typedef char CSprite_pivot_y_offset[offsetof(CSprite, pivot_y) == 0x84 ? 1 : -1];
 typedef char CSprite_scale_x_offset[offsetof(CSprite, scale_x) == 0x88 ? 1 : -1];

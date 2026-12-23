@@ -1,12 +1,10 @@
 #include <deque>
 #include <string>
 
-// Keep the parser's observed SDK call interfaces in native COFF.
 extern template void std::deque<std::deque<std::string> >::_Tidy();
 extern template std::string::iterator std::string::end();
 extern template void std::deque<std::string>::push_back(const std::string &);
 extern template std::string::iterator std::string::insert(std::string::iterator, char);
-// Keep the string deque's map allocator at the native cdecl boundary.
 extern template std::string **std::_Allocate(unsigned int, std::string **);
 
 #include "library/PackageIndexTree.hpp"
@@ -65,18 +63,17 @@ bool CScript::load(const char *path, int option)
 }
 
 #ifndef TH105_TEXTURE_LOADER_ELSEWHERE
-#include "assets/CBitmapDataRuntime.cpp"
+#include "assets/CBitmapData.cpp"
 
 #include "assets/PaletteFileDispatch.cpp"
 
 #include "assets/BitmapTextureLoading.cpp"
 
-// Loader and texture roots share these real reader/bitmap providers.
 #include "ui/design/DesignBaseLoadLinked.cpp"
 #endif
 
 // The real loader and opener share the private package-index lookup.
-#include "assets/PackageFileIndexRuntime.cpp"
+#include "assets/PackageFileIndex.cpp"
 #undef TH105_PACKAGE_INDEX_CSV_LINK
 #include "engine/Mt19937.cpp"
 #include "assets/PackageArchiveLoader.cpp"

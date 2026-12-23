@@ -1,6 +1,6 @@
 #include "battle/animation/AttackObject.hpp"
 #include "battle/BattleRenderHelpers.hpp"
-#include "battle/BattleObjectManagerRuntime.hpp"
+#include "battle/BattleObjectManager.hpp"
 
 using namespace th105;
 

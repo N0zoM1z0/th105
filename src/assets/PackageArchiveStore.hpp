@@ -12,8 +12,7 @@ namespace th105 {
 typedef std::map<unsigned int, PackageFileIndexNode> PackageEntryMap;
 typedef std::vector<std::string> PackageArchiveNames;
 
-// Observed global object at 0x7028DC. The original class name is unknown.
-// Construction/destruction establish the critical-section and container owners.
+// The global at 0x007028DC: the package store, its lock and its containers.
 struct PackageArchiveStore {
     PackageArchiveStore();
     ~PackageArchiveStore();

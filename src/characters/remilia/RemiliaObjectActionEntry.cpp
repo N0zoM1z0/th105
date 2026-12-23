@@ -1,5 +1,6 @@
 #include "characters/FighterCommandBits.hpp"
-#include "characters/remilia/RemiliaObjectActionEntry.hpp"
+#include <stddef.h>
+#include "battle/collision/OutcomeRandom.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/remilia/RemiliaActions.hpp"

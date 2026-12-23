@@ -1,5 +1,5 @@
 #include "ui/profile/ProfileMenu.hpp"
-#include "ui/profile/ProfileMenuControllerRuntime.hpp"
+#include "ui/profile/ProfileMenuController.hpp"
 #include "engine/CRenderer.hpp"
 #include <cstring>
 #include <windows.h>
@@ -8,7 +8,7 @@ namespace th105 {
 
 void ProfileEditor::render(float x, float y)
 {
-    ProfileMenuControllerRuntime &controller = g_profile_menu_controller;
+    ProfileMenuController &controller = g_profile_menu_controller;
     if (!controller.editing)
         return;
 

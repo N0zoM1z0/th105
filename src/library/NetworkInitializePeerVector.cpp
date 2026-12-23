@@ -2,7 +2,7 @@
 #include <vector>
 
 typedef std::vector<th105::NetworkPeerRecord> InitializePeerVector;
-// The linked UDP initializer uses these separate CIL instantiations.
+// Instantiations used by the UDP initializer.
 template InitializePeerVector::iterator
     std::vector<th105::NetworkPeerRecord>::erase(
         InitializePeerVector::iterator, InitializePeerVector::iterator);

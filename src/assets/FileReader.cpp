@@ -1,6 +1,6 @@
 #include "FileReader.hpp"
 #include "PackageArchiveStore.hpp"
-#include "platform/Win32Constants.hpp"
+#include <windows.h>
 
 CFileReader::~CFileReader()
 {
@@ -51,7 +51,7 @@ long CPackageFileReader::seek(long offset, int origin)
             SetFilePointer(file, entry_offset.value + offset, 0, 0) - entry_offset.value;
         return position;
     case th105::StreamSeekCurrent:
-        position = SetFilePointer(file, offset, 0, th105::Win32FileCurrent) - entry_offset.value;
+        position = SetFilePointer(file, offset, 0, FILE_CURRENT) - entry_offset.value;
         return position;
     case th105::StreamSeekEnd:
         position = SetFilePointer(

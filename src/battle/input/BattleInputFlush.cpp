@@ -1,21 +1,12 @@
 #include "input/ReplayStorage.hpp"
+#include "engine/ScopedLock.hpp"
 
 namespace th105 {
-
-namespace {
-class CriticalSectionScopeFlush {
-public:
-    explicit CriticalSectionScopeFlush(CCriticalSection *lock) : lock_(lock) { lock_->enter(); }
-    ~CriticalSectionScopeFlush() { lock_->leave(); }
-private:
-    CCriticalSection *lock_;
-};
-}
 
 // Appends the control words recorded since the destination's last copy.
 void ReplayStorage::copy_controls_to(std::deque<unsigned short> *destination)
 {
-    CriticalSectionScopeFlush scope(&control_queue_lock);
+    ScopedLock scope(&control_queue_lock);
 
     unsigned int index = destination->size();
     while (index < selected_slot->controls.size()) {

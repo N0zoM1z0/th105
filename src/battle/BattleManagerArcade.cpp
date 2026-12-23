@@ -3,19 +3,18 @@
 #include "../ui/scene/SceneTransitionState.hpp"
 #include "../audio/BgmTransition.hpp"
 #include "BattleController.hpp"
-#include "BattleObjectManagerRuntime.hpp"
+#include "BattleObjectManager.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "GameMode.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
 #include "audio/BgmPlayback.hpp"
 #include "battle/BattleStageMusic.hpp"
+#include <windows.h>
 
 template __declspec(noinline) std::list<int>::iterator std::list<int>::erase(std::list<int>::iterator);
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(
-    char *buffer, const char *format, ...);
 
 void CBattleManagerArcade::start_next_opponent()
 {

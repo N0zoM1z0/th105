@@ -1,18 +1,17 @@
-// Wave load and handle acquisition share a CIL input for strict comparison.
 #ifndef TH105_BGM_RUNTIME_ELSEWHERE
 #ifdef TH105_WAVE_MERGED
 #define TH105_DS_BUFFER_ELSEWHERE
 #endif
-#include "audio/BgmStreamRuntime.cpp"
+#include "audio/BgmStream.cpp"
 #else
 #include "assets/FileReader.hpp"
 #endif
-#include "audio/WaveDataRuntime.cpp"
+#include "audio/WaveData.cpp"
 #include "assets/PaletteData.hpp"
 #include "audio/DirectSoundWaveLoad.cpp"
 #include "audio/WaveService.hpp"
 #include <cstring>
-#include "audio/BgmRuntimeData.hpp"
+#include "audio/BgmData.hpp"
 #include "audio/WaveResourceDispatch.hpp"
 
 #ifndef TH105_RESOURCE_TOKEN_MANAGER_EXTERNAL

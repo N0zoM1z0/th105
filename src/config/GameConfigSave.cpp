@@ -1,5 +1,4 @@
-// Original JP1.06a configuration save at 0x00427390.
-// See docs/GAME_CONFIG_SAVE_SOURCE_2026_11_01.md.
+// 0x00427390: saves the configuration.
 #include "assets/FileReader.hpp"
 #include "GameConfig.hpp"
 #include <string>

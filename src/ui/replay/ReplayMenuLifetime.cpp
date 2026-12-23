@@ -5,7 +5,7 @@
 
 #include "input/InputManager.hpp"
 #include <stddef.h>
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "ui/menu/MenuSceneData.hpp"
 
 extern "C" const char menu_replay_design_path[] = "data/menu/replay/replay.dat";

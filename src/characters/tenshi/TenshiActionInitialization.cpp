@@ -1,4 +1,4 @@
-// JP1.06a64A0A0: complete target-reviewed action initializer.
+// 0x0064A0A0: starting state of each action (velocity, hit state, timers).
 #include "characters/FighterCommandBits.hpp"
 #include <cmath>
 #include "battle/collision/CollisionResults.hpp"

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "InfoComboRuntime.hpp"
+#include "InfoCombo.hpp"
 #include "SpellCardBanner.hpp"
 #include "InfoManagerResources.hpp"
 #include "battle/effects/BattleEnvironment.hpp"

@@ -4,7 +4,7 @@
 #include "network/NetworkOwners.hpp"
 #include "input/ReplayStorage.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "battle/BattleManagerBase.hpp"
 
 #include "GameMode.hpp"
@@ -13,29 +13,19 @@
 #include "input/InputSelection.hpp"
 #include "ui/scene/SceneTransitionState.hpp"
 #include "input/DirectInputScanCodes.hpp"
-#include "ui/scene/UiSceneStateFacades.hpp"
+#include "ui/scene/SceneMenus.hpp"
+#include "engine/ScopedEvent.hpp"
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) void *__stdcall CreateEventA(void *, int, int, const char *);
-extern "C" __declspec(dllimport) unsigned __stdcall WaitForSingleObject(void *, unsigned);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
-
-struct SceneEventWait {
-    void *handle;
-    unsigned wait_ms;
-    SceneEventWait() : handle(CreateEventA(0, 0, 0, 0)), wait_ms(0x10) {}
-    ~SceneEventWait() { CloseHandle(handle); }
-    void wait() { WaitForSingleObject(handle, wait_ms); }
-};
 
 // The control words a watcher has buffered.
 static unsigned watch_buffered_control_count()
 {
-    ReplayStorage *input = get_player2_input();
-    CCriticalSection *lock = &input->control_queue_lock;
+    ReplayStorage *replay = get_replay_storage();
+    CCriticalSection *lock = &replay->control_queue_lock;
     lock->enter();
-    unsigned value = input->selected_slot->controls.size();
+    unsigned value = replay->selected_slot->controls.size();
     lock->leave();
     return value;
 }
@@ -65,7 +55,7 @@ void CBattle::on_scene_exit(int)
 void CBattleSV::on_scene_enter(int)
 {
     CNetworkBase *session = get_network_session();
-    SceneEventWait event;
+    ScopedEventWait event;
     while (!session->enter_scene(SceneBattle)) {
         if (session->disconnected())
             break;
@@ -77,7 +67,7 @@ void CBattleSV::on_scene_enter(int)
 void CBattleCL::on_scene_enter(int)
 {
     CNetworkBase *session = get_network_session();
-    SceneEventWait event;
+    ScopedEventWait event;
     while (!session->enter_scene(SceneBattle)) {
         if (session->disconnected())
             break;
@@ -89,7 +79,7 @@ void CBattleCL::on_scene_enter(int)
 void CBattleWatch::on_scene_enter(int)
 {
     CNetworkClient *session = static_cast<CNetworkClient *>(get_network_session());
-    SceneEventWait event;
+    ScopedEventWait event;
     unsigned buffered_controls = watch_buffered_control_count();
     if (buffered_controls < 5) {
         do {

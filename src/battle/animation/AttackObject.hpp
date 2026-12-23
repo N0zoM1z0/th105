@@ -140,14 +140,14 @@ public:
     short frame_duration;
     // The frame on screen: a pattern record of the current block.
     th105::FrameData *render_frame;
-    // Owned by replace_auxiliary_sprite45CD70:0x108, with CSpriteEx at zero.
+    // Owned by replace_auxiliary_sprite (0x0045CD70): 0x108 bytes with a
+    // CSpriteEx at offset 0.
     th105::AuxiliarySprite *aux_sprite;
 };
 
 
-// Constructor-owned AttackObject tail. Keeping the recovered assignment block
-// as one inlined subobject preserves the target boundary: base initialization,
-// derived vptr installation, then the tail's exact observed store order.
+// Tail of AttackObject, assigned by its constructor after the base and the
+// derived vptr.
 class AttackObjectState {
 public:
     __forceinline AttackObjectState()

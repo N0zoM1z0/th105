@@ -1,21 +1,14 @@
 #include "engine/CRenderer.hpp"
-#include "ui/design/TextureHandleRuntime.cpp"
+#include "ui/design/TextureHandle.cpp"
 #pragma float_control(precise, on)
 #pragma fenv_access(on)
-// JP1.06a CDesignNumber render callers and CNumber value dispatch.
-// Complete source visibility is needed for the private EAX/ESI entries.
-// Four complete exact bodies in the genuine linked provider context.
+// CDesignNumber rendering and CNumber value dispatch.
 #include "DesignObjects.hpp"
 #include <math.h>
 #include <stddef.h>
 #include "ui/design/DesignNumberRender.hpp"
 
 #pragma float_control(except, off, push)
-
-namespace th105 {
-// Ordinary unexported definitions let VC8 choose the private calling protocol.
-
-} // namespace th105
 
 void CDesignNumber::render()
 {
@@ -41,9 +34,7 @@ void __stdcall render_bound(CNumber *number, float x, float y)
             number->integer_digit_count, number->positive_sign_mode);
 }
 
-// The target retains EBP. Keeping a real frame here also keeps both digit
-// counts on the stack, matching the independently observed caller ABI.
-// The real linked provider/CRT context naturally supplies its 64-byte alignment.
+// The frame keeps EBP, with both digit counts on the stack.
 #pragma optimize("y", off)
 void __stdcall render_floating(CNumber *number, float value,
     float x, float y, int integer_digits, int fractional_digits, char show_positive_sign)
@@ -117,7 +108,7 @@ typedef char NumberMemberOffset[offsetof(CDesignNumber, number) == 0x18 ? 1 : -1
 
 #pragma float_control(pop)
 
-#include "DesignNumberRenderProviders.cpp"
+#include "DesignNumberInputsLinked.cpp"
 
 #ifndef TH105_ANGLE_LOOKUPS_COFF
 #include "engine/AngleLookup.cpp"

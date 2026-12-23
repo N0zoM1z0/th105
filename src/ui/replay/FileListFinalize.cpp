@@ -1,5 +1,4 @@
-// Complete CFileList::finalize page/render preparation; canonical exact 1106/1106.
-// Actual CTile copy lifetime is implicit over the corrected four-byte color base.
+// CFileList::finalize: prepares the pages for rendering.
 #include "ui/replay/FileList.hpp"
 #include "ui/scene/Title.hpp"
 #include "assets/TextFontOwner.hpp"

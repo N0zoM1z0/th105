@@ -1,9 +1,8 @@
 #include "ui/select/SelectScenario.hpp"
 #include "engine/CRenderer.hpp"
 #include "ui/menu/MenuSceneData.hpp"
+#include <windows.h>
 
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(
-    char *buffer, const char *format, ...);
 
 namespace th105 {
 

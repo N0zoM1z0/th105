@@ -7,7 +7,7 @@
 #include <map>
 #include <string>
 #include <vector>
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "config/GameConfig.hpp"
 #include "battle/effects/EventEffectRecords.hpp"
 #include "battle/CBaseEffectLifetime.hpp"
@@ -23,7 +23,7 @@
 #include "ui/profile/GameConfigProfileStartup.hpp"
 #include "engine/SceneResourceBootstrap.hpp"
 
-// Keep the deque body visible to VC8's alias analysis, but retain both calls.
+// The deque body is visible, but both calls remain.
 template __declspec(noinline) void std::deque<CInputManager *>::push_back(
     CInputManager *const &);
 
@@ -148,7 +148,7 @@ void __cdecl initialize_scene_resources()
     initialize_profile_ui(&g_combined_menu_input);
     initialize_scene_auxiliary();
     initialize_player_profiles_from_game_config();
-    g_bootstrap_deck_refresh.reload_common_resources(255, 96, 96);
+    g_common_spell_resources.reload_common_resources(255, 96, 96);
     g_score_data.load();
     if (g_game_config.fullscreen)
         SendMessageA(g_main_window, WM_SYSKEYDOWN, VK_RETURN, 0);

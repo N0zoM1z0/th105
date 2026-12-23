@@ -2,8 +2,7 @@
 #include "engine/AngleLookup.hpp"
 #include "engine/AngleTangent.hpp"
 
-// Strict rounding with exception-sensitive scheduling disabled, as in the
-// separately accepted integer-angle ratio.
+// Strict single-precision rounding without exception-sensitive scheduling.
 #pragma float_control(except, off, push)
 
 namespace th105 {

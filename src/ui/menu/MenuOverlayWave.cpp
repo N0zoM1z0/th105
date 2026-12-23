@@ -12,7 +12,7 @@
 #include "input/InputManager.hpp"
 
 #include <vector>
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "ui/profile/ProfileUiStorage.hpp"
 
 namespace th105 {

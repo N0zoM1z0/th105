@@ -2,21 +2,16 @@
 #include "NetworkWinsockOwner.hpp"
 #include "assets/ResourceHandleManager.hpp"
 #include <string.h>
-#include "platform/Win32Constants.hpp"
 #include "network/transport/NetworkWinsockSendClient.hpp"
+#include "engine/ScopedCriticalSection.hpp"
+#include <windows.h>
+// Winsock 1 declarations: these calls go through the import thunks.
+#include <winsock.h>
+#include <mmsystem.h>
 
 extern template void std::deque<unsigned int>::push_back(const unsigned int &);
 
 namespace th105 {
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void *event);
-extern "C" __declspec(dllimport) void *__stdcall CreateEventA(
-    void *attributes, int manual_reset, int initial_state, const char *name);
-extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
-    void *handle, unsigned long milliseconds);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *handle);
-extern "C" int __stdcall sendto(unsigned int socket, const char *buffer,
-    int size, int flags, const void *endpoint, int endpoint_size);
 
 int CNetworkUDP::send_client(
     const void *payload, unsigned int size,
@@ -92,7 +87,7 @@ void CNetworkUDP::send_loop()
 {
     send_ready_event = CreateEventA(0, 0, 0, 0);
     while (running) {
-        WaitForSingleObject(send_ready_event, Win32Infinite);
+        WaitForSingleObject(send_ready_event, INFINITE);
         while (running) {
             unsigned int token;
             EnterCriticalSection(&send_queue_lock.native);
@@ -111,10 +106,10 @@ void CNetworkUDP::send_loop()
                 if (packet->timeout_ms != 0) {
                     if (timeGetTime() - packet->timestamp < packet->timeout_ms)
                         sendto(socket, reinterpret_cast<const char *>(packet->payload),
-                            packet->size, 0, packet->endpoint, sizeof(NetworkSocketAddress));
+                            packet->size, 0, reinterpret_cast<const sockaddr *>(packet->endpoint), sizeof(NetworkSocketAddress));
                 } else {
                     sendto(socket, reinterpret_cast<const char *>(packet->payload),
-                        packet->size, 0, packet->endpoint, sizeof(NetworkSocketAddress));
+                        packet->size, 0, reinterpret_cast<const sockaddr *>(packet->endpoint), sizeof(NetworkSocketAddress));
                 }
                 pool->release(token);
             }
@@ -130,7 +125,7 @@ extern "C" unsigned long __stdcall network_winsock_send_thread(void *parameter)
     return 0;
 }
 
-// Token recycling is shared by the manager's payload specializations.
+// Token recycling is shared by the payload specializations.
 void NetworkUdpPacketHandleManager::release(unsigned int packed_token)
 {
     const ResourceHandleToken &token =
@@ -145,18 +140,9 @@ void NetworkUdpPacketHandleManager::release(unsigned int packed_token)
 } // namespace th105
 
 namespace th105 {
-class NetworkUdpPacketPoolLock {
-public:
-    explicit NetworkUdpPacketPoolLock(CCriticalSection *lock)
-        : lock_(lock) { EnterCriticalSection(&lock_->native); }
-    ~NetworkUdpPacketPoolLock() { LeaveCriticalSection(&lock_->native); }
-private:
-    CCriticalSection *lock_;
-};
-
 NET_PACKET_UDP_BUFFER *NetworkUdpPacketHandleManager::acquire(ResourceHandleToken &token)
 {
-    NetworkUdpPacketPoolLock scope(&critical);
+    ScopedCriticalSection scope(&critical);
     unsigned int slot;
     if (free_slots.empty()) {
         slot = packets.size();
@@ -181,10 +167,10 @@ NET_PACKET_UDP_BUFFER *NetworkUdpPacketHandleManager::acquire(ResourceHandleToke
     return slots.at(slot);
 }
 
-// The generation-checked lookup body is shared across payload specializations.
+// The generation-checked lookup is shared by the payload specializations.
 NET_PACKET_UDP_BUFFER *NetworkUdpPacketHandleManager::lookup(unsigned int packed_token)
 {
-    NetworkUdpPacketPoolLock scope(&critical);
+    ScopedCriticalSection scope(&critical);
     const ResourceHandleToken &token =
         *reinterpret_cast<const ResourceHandleToken *>(&packed_token);
     if (generations.size() <= token.slot

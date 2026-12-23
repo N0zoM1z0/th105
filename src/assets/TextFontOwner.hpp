@@ -1,7 +1,6 @@
 #pragma once
 
-// One native font/configuration class for observed lifecycle and rendering.
-// Original nominal spelling and TU partition remain unknown.
+// The font and its configuration.
 #include <list>
 #include <string>
 #include <string.h>
@@ -68,7 +67,9 @@ struct TextFontConfig {
         spacing_y = y;
     }
 };
-struct TextFontPosition { int x, y; };
+struct TextFontPosition {
+    int x, y;
+};
 
 struct TextFontOwner {
     HDC__ *render_dc;

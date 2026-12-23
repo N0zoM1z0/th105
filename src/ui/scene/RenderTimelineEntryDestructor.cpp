@@ -1,4 +1,4 @@
-// JP1.06a 0x0041EC10. Release owned texture handles before deque cleanup.
+// 0x0041EC10: releases the owned texture handles before the deque.
 #include "RenderTimeline.hpp"
 #include "ui/scene/Title.hpp"
 namespace th105 {

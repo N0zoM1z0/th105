@@ -1,19 +1,24 @@
-// JP1.06a 0x00520890; see exact-first-patchouli-object-update.
+// 0x00520890: per-frame behaviour of each PatchouliObject action.
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
-#include "characters/patchouli/PatchouliObjectUpdate.hpp"
+#include <stddef.h>
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/AbsoluteScalarFloat.hpp"
+#include "engine/AngleAtan2.hpp"
+#include "engine/AngleLookup.hpp"
+#include "engine/AngleRatio.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/patchouli/PatchouliActions.hpp"
+#include "characters/ScriptRandom.hpp"
 
 using namespace th105;
 
 namespace th105 {
 
-#define RANDOM_BELOW(n) static_cast<unsigned>(selector_random_roll(n))
-#define RANDOM_FLOAT(n) static_cast<float>(RANDOM_BELOW(n))
-#define MOVE() do { position_x = facing * velocity_x + position_x; position_y = velocity_y + position_y; } while (0)
-#define STEP() do { if (advance_frame_and_dispatch()) { retire(); return; } } while (0)
+#define STEP_POSITION() do { position_x = facing * velocity_x + position_x; position_y = velocity_y + position_y; } while (0)
+#define ADVANCE_OR_RETIRE() do { if (advance_frame_and_dispatch()) { retire(); return; } } while (0)
 
 } // namespace th105
 
@@ -77,7 +82,7 @@ void PatchouliObject::update_action()
                     }
                 }
                 pace_0 += 2;
-                MOVE();
+                STEP_POSITION();
                 break;
             case 1:
                 {
@@ -93,7 +98,7 @@ void PatchouliObject::update_action()
                         retire();
                         return;
                     }
-                    MOVE();
+                    STEP_POSITION();
                     break;
                 }
             case 2:
@@ -133,7 +138,7 @@ void PatchouliObject::update_action()
                                 packet, 3);
                         }
                     }
-                    MOVE();
+                    STEP_POSITION();
                     break;
                 }
             case 3:
@@ -147,7 +152,7 @@ void PatchouliObject::update_action()
                     retire();
                     return;
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             }
             if (advance_frame_and_dispatch()) {
@@ -367,8 +372,8 @@ void PatchouliObject::update_action()
                     break;
                 }
             }
-            MOVE();
-            STEP();
+            STEP_POSITION();
+            ADVANCE_OR_RETIRE();
             return;
         }
     case PatchouliObjectSummerRed:
@@ -578,7 +583,7 @@ void PatchouliObject::update_action()
                 retire();
                 return;
             }
-            MOVE();
+            STEP_POSITION();
             if (advance_frame_and_dispatch()) {
                 retire();
                 return;
@@ -621,9 +626,9 @@ void PatchouliObject::update_action()
                         color_alpha -= 10;
                     }
                 }
-                MOVE();
+                STEP_POSITION();
             }
-            STEP();
+            ADVANCE_OR_RETIRE();
             return;
         }
     case PatchouliObjectWinterElement:
@@ -755,7 +760,7 @@ void PatchouliObject::update_action()
                     return;
                 }
             }
-            MOVE();
+            STEP_POSITION();
             if (advance_frame_and_dispatch()) retire();
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) retire();
             return;
@@ -1091,7 +1096,7 @@ void PatchouliObject::update_action()
                 retire();
                 return;
             }
-            MOVE();
+            STEP_POSITION();
             if (advance_frame_and_dispatch()) {
                 retire();
                 return;
@@ -1233,7 +1238,7 @@ void PatchouliObject::update_action()
                     retire();
                     return;
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             case 3:
                 {
@@ -1343,7 +1348,7 @@ void PatchouliObject::update_action()
                         retire();
                         return;
                     }
-                    MOVE();
+                    STEP_POSITION();
                     break;
                 }
             case 5:
@@ -1355,7 +1360,7 @@ void PatchouliObject::update_action()
                     retire();
                     return;
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             case 6:
                 {
@@ -1369,7 +1374,7 @@ void PatchouliObject::update_action()
                         retire();
                         return;
                     }
-                    MOVE();
+                    STEP_POSITION();
                     break;
                 }
             case 7:
@@ -1593,7 +1598,7 @@ void PatchouliObject::update_action()
                             return;
                         }
                     }
-                    MOVE();
+                    STEP_POSITION();
                     break;
                 }
             case 4:
@@ -1619,7 +1624,7 @@ void PatchouliObject::update_action()
                                                     facing, -1,
                                                     packet, 3);
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             }
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0 || position_y < -100.0) {
@@ -1670,7 +1675,7 @@ void PatchouliObject::update_action()
                         return;
                     }
                     if (attack_state.collision_result != 0) attack_state.collision_result = 0;
-                    MOVE();
+                    STEP_POSITION();
                 }
                 break;
             case 1:
@@ -1791,8 +1796,8 @@ void PatchouliObject::update_action()
                 retire();
                 return;
             }
-            MOVE();
-            STEP();
+            STEP_POSITION();
+            ADVANCE_OR_RETIRE();
             return;
         }
     case PatchouliObjectDoyouSpear:
@@ -1915,7 +1920,7 @@ void PatchouliObject::update_action()
                     return;
                 }
             }
-            MOVE();
+            STEP_POSITION();
             if (advance_frame_and_dispatch()) {
                 retire();
                 return;
@@ -1961,7 +1966,7 @@ void PatchouliObject::update_action()
                             return;
                         }
                     } else set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                    MOVE();
+                    STEP_POSITION();
                     break;
                 }
             case 1:
@@ -1987,7 +1992,7 @@ void PatchouliObject::update_action()
             case 2:
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 spawn_params[SpawnParamSpeed] *= 0.995f;
-                MOVE();
+                STEP_POSITION();
                 rotation_z = rate_0+rotation_z;
                 scale_x += 0.001f;
                 scale_y = scale_x;
@@ -2031,11 +2036,11 @@ void PatchouliObject::update_action()
                             return;
                         }
                     } else set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                    MOVE();
+                    STEP_POSITION();
                     break;
                 }
             }
-            STEP();
+            ADVANCE_OR_RETIRE();
             return;
         }
     case PatchouliObjectMelee:
@@ -2365,7 +2370,7 @@ void PatchouliObject::update_action()
                 }
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 spawn_params[SpawnParamSpeed] *= 0.95f;
-                MOVE();
+                STEP_POSITION();
                 break;
             case 5:
                 if (color_alpha >= 8) {
@@ -2484,8 +2489,8 @@ void PatchouliObject::update_action()
                     }
                     break;
                 }
-                MOVE();
-                STEP();
+                STEP_POSITION();
+                ADVANCE_OR_RETIRE();
                 return;
             }
         }
@@ -2581,7 +2586,7 @@ void PatchouliObject::update_action()
                 }
                 break;
             }
-            STEP();
+            ADVANCE_OR_RETIRE();
             return;
         }
     case PatchouliObjectRoyalFlare:
@@ -2726,7 +2731,7 @@ void PatchouliObject::update_action()
                         return;
                     }
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             case 3:
                 scale_x += 1.0;
@@ -2777,7 +2782,7 @@ void PatchouliObject::update_action()
                         return;
                     }
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             case 6:
                 {
@@ -2828,10 +2833,10 @@ void PatchouliObject::update_action()
                         return;
                     }
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             }
-            STEP();
+            ADVANCE_OR_RETIRE();
             return;
         }
     case PatchouliObjectSilentSelene:
@@ -3091,7 +3096,7 @@ void PatchouliObject::update_action()
             case 7:
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 spawn_params[SpawnParamSpeed] *= 0.9f;
-                MOVE();
+                STEP_POSITION();
                 if (sequence_time >= 20) {
                     if (color_alpha >= 10) {
                         color_alpha -= 10;
@@ -3145,7 +3150,7 @@ void PatchouliObject::update_action()
                 position_y += 12.0;
                 break;
             }
-            STEP();
+            ADVANCE_OR_RETIRE();
             return;
         }
     case Patchouli::ELEMENT_ORB:
@@ -3320,7 +3325,7 @@ void PatchouliObject::update_action()
                         return;
                     }
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             case 10:
             case 11:
@@ -3391,7 +3396,7 @@ void PatchouliObject::update_action()
                     return;
                 } else {
                     set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                    MOVE();
+                    STEP_POSITION();
                 }
                 break;
             }
@@ -3669,7 +3674,7 @@ void PatchouliObject::update_action()
                 }
                 break;
             }
-            MOVE();
+            STEP_POSITION();
             if (advance_frame_and_dispatch()) {
                 retire();
                 return;
@@ -3825,10 +3830,10 @@ void PatchouliObject::update_action()
                     retire();
                     return;
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             }
-            STEP();
+            ADVANCE_OR_RETIRE();
             return;
         }
     case PatchouliObjectPhotosynthesis:
@@ -3871,7 +3876,7 @@ void PatchouliObject::update_action()
                     }
                 }
             }
-            STEP();
+            ADVANCE_OR_RETIRE();
             return;
         }
     case 861:
@@ -3920,7 +3925,7 @@ void PatchouliObject::update_action()
                 retire();
                 return;
             }
-            STEP();
+            ADVANCE_OR_RETIRE();
             return;
         }
     case PatchouliStoryObjectAkibaSummer:
@@ -3993,7 +3998,7 @@ void PatchouliObject::update_action()
                         }
                     }
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             case 1:
                 {
@@ -4078,7 +4083,7 @@ void PatchouliObject::update_action()
                         }
                     }
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             case 3:
                 {
@@ -4112,10 +4117,10 @@ void PatchouliObject::update_action()
                     retire();
                     return;
                 }
-                MOVE();
+                STEP_POSITION();
                 break;
             }
-            STEP();
+            ADVANCE_OR_RETIRE();
             return;
         }
     case PatchouliObjectJellyfishPrincessChild:
@@ -4398,7 +4403,7 @@ void PatchouliObject::update_action()
                 }
                 break;
             }
-            MOVE();
+            STEP_POSITION();
             if (advance_frame_and_dispatch()) {
                 retire();
                 return;
@@ -4696,14 +4701,14 @@ void PatchouliObject::update_action()
                     break;
                 }
             }
-            MOVE();
-            STEP();
+            STEP_POSITION();
+            ADVANCE_OR_RETIRE();
             return;
         }
     case FighterObjectParticle:
         {
             update_ping_pong_motion_and_periodic_spawn();
-            STEP();
+            ADVANCE_OR_RETIRE();
             return;
         }
     case FighterObjectGuardBarrier:
@@ -4739,14 +4744,11 @@ void PatchouliObject::update_action()
                     return;
                 }
             }
-            STEP();
+            ADVANCE_OR_RETIRE();
             return;
         }
     default:
         advance_frame_and_dispatch();
         return;
     }
-}
-
-namespace th105 {
 }

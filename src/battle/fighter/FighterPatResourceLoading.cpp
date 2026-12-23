@@ -1,3 +1,4 @@
+#include <windows.h>
 #include "battle/collision/Collision.hpp"
 #include "battle/animation/PatResourceContracts.hpp"
 #include "assets/FileReaderOperations.hpp"
@@ -13,7 +14,6 @@
 #include "battle/animation/PatGroup.cpp"
 #include "battle/scenario/ScenarioEventNameResolver.hpp"
 
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
 
 namespace th105 {
 
@@ -154,9 +154,15 @@ void Character::load_pat_data_and_palette_resources()
                 short mode;
                 read_file_buffer(file.reader, &mode, 2);
                 switch (mode) {
-                case PAT_BLEND_ALPHA: frame.render_options->blend_mode = RenderBlendAlpha; break;
-                case PAT_BLEND_ADDITIVE: frame.render_options->blend_mode = RenderBlendAdditive; break;
-                case PAT_BLEND_REVERSE_SUBTRACT: frame.render_options->blend_mode = RenderBlendReverseSubtract; break;
+                case PAT_BLEND_ALPHA:
+                    frame.render_options->blend_mode = RenderBlendAlpha;
+                    break;
+                case PAT_BLEND_ADDITIVE:
+                    frame.render_options->blend_mode = RenderBlendAdditive;
+                    break;
+                case PAT_BLEND_REVERSE_SUBTRACT:
+                    frame.render_options->blend_mode = RenderBlendReverseSubtract;
+                    break;
                 }
                 read_file_buffer(file.reader, &frame.render_options->tint_alpha, 1);
                 read_file_buffer(file.reader, &frame.render_options->tint_red, 1);
@@ -211,7 +217,7 @@ void Character::load_pat_data_and_palette_resources()
             frame.local_hurt_boxes.assign(count, LocalAabb());
             for (int index = 0; index < count; ++index) {
                 read_file_buffer(file.reader, &frame.local_hurt_boxes[index], 16);
-                // Preserve the observed second checked access after the reader callback.
+                // The second checked access happens after the reader callback.
                 frame.local_hurt_boxes[index];
             }
             read_file_buffer(file.reader, &count, 1);

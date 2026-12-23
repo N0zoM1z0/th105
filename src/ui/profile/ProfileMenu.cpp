@@ -3,7 +3,7 @@
 #include "ProfileUiFont.hpp"
 
 #include "input/InputManager.hpp"
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "ui/profile/DefaultPlayerProfiles.hpp"
 #include "ui/profile/ProfileUiMenuPresentation.hpp"
 

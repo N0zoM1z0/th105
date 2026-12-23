@@ -1,18 +1,18 @@
 #include "characters/FighterCommandBits.hpp"
-#include "characters/komachi/KomachiObjectActionEntry.hpp"
+#include <stddef.h>
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/Mt19937.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/komachi/KomachiActions.hpp"
 
 using namespace th105;
 
-// JP1.06a 0x00600390: KomachiObject primary slot +0x3C action entry initializer.
-// Evidence: docs/KOMACHI_OBJECT_ENTRY_2026_10_24.md.
+// 0x00600390: initial state of each KomachiObject action.
 namespace th105 {
 
-#define SELECT() select_sequence(spawn_params[SpawnParamVariant])
-#define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed])
-#define SPAWN(a)                                                                                   \
+#define SPAWN_CHILD(a)                                                                                   \
     spawn_unparented_related_object(a, position_x, position_y, facing, \
                                     1, payload, 3)
 
@@ -41,19 +41,19 @@ void KomachiObject::finalize_action() {
     switch (current_action) {
     case KomachiObjectShotB:
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case KomachiObjectShotC:
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             replace_secondary_animation(991, 20, 30, 2, 2);
             anchor_x_0 = position_x;
             anchor_y_1 = position_y;
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 1) {
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = random_float(360);
             scale_x = 1.25f;
             scale_y = 1.25f;
@@ -67,7 +67,7 @@ void KomachiObject::finalize_action() {
         return;
     case KomachiObjectMayowazuIkitaHitodama:
         attack_state.skill_index = 0;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             attack_state.remaining_hits = 1;
         if (sequence_index == 1 || sequence_index == 4 || sequence_index == 5) {
@@ -89,11 +89,11 @@ void KomachiObject::finalize_action() {
     case KomachiObjectReaperScythe:
         attack_state.skill_index = 4;
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case KomachiObjectPassingHitodama:
         attack_state.skill_index = 8;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
             position_y = stage_surface_height_at_x(this);
@@ -120,12 +120,12 @@ void KomachiObject::finalize_action() {
         attack_state.remaining_hits = 1;
         scale_y = scale_x = random_float(40) * 0.01f + 0.8f;
         rotation_z = mt19937_next_u32() % 360;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         work_short_0 = 0;
         if (sequence_index == 0)
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         if (sequence_index == 2) {
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = random_float(360);
             scale_x = 1.25f;
             scale_y = 1.25f;
@@ -133,7 +133,7 @@ void KomachiObject::finalize_action() {
         return;
     case KomachiObjectDakkonNoGiA:
         attack_state.skill_index = 5;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             double scale = static_cast<float>(random_float(50) * 0.01f);
             scale_y = scale_x = scale + spawn_params[SpawnParamHeading];
@@ -152,7 +152,7 @@ void KomachiObject::finalize_action() {
     case KomachiObjectDakkonNoGiB: {
         float payload[3];
         attack_state.skill_index = 2;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             color_alpha = 0;
         if (sequence_index == 1) {
@@ -160,7 +160,7 @@ void KomachiObject::finalize_action() {
                 payload[0] = random_float(360);
                 payload[1] = random_float(30) + 10.0;
                 payload[2] = 3;
-                SPAWN(KomachiObjectDakkonNoGiB);
+                SPAWN_CHILD(KomachiObjectDakkonNoGiB);
             }
         }
         if (sequence_index == 3)
@@ -173,7 +173,7 @@ void KomachiObject::finalize_action() {
     }
     case KomachiObjectMugenNoMichi:
         attack_state.skill_index = 6;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             attack_state.remaining_hits = 1;
             ease_0 = 1;
@@ -185,7 +185,7 @@ void KomachiObject::finalize_action() {
         return;
     case KomachiObjectTrialWelcome:
         attack_state.skill_index = 10;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             roll_0 = 10.0 - random_float(20);
             rotation_z = random_float(360);
@@ -196,16 +196,16 @@ void KomachiObject::finalize_action() {
     case KomachiObjectLazyFuyuureiB:
         attack_state.remaining_hits = 1;
         attack_state.skill_index = 3;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             replace_secondary_animation(994, 20, 30, 2, 2);
             anchor_x_0 = position_x;
             anchor_y_1 = position_y;
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         work_short_0 = 0;
         if (sequence_index == 1) {
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = random_float(360);
             scale_x = 1.25f;
             scale_y = 1.25f;
@@ -215,55 +215,55 @@ void KomachiObject::finalize_action() {
         return;
     case Komachi::BURSTABLE_ORB:
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == Komachi::ORB_BURST) {
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = random_float(360);
         }
         if (sequence_index == 3)
             rotation_z = spawn_params[SpawnParamHeading];
         return;
     case KomachiObjectLonelyJibakureiB:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             replace_secondary_animation(993, 20, 30, 2, 2);
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 1) {
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = random_float(360);
             scale_x = 1.25f;
             scale_y = 1.25f;
         }
         return;
     case KomachiObjectRiverFlow:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             rotation_z = random_float(360);
             growth_0 = 0.5f;
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             float scale = random_float(10) * 0.1f;
             scale_y = scale_x = scale + 1.0;
         }
         return;
     case KomachiObjectWanderingFuyuurei:
         attack_state.remaining_hits = 1;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             replace_secondary_animation(991, 20, 30, 2, 2);
             anchor_x_0 = position_x;
             anchor_y_1 = position_y;
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 1) {
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = random_float(360);
             scale_x = 1.25f;
             scale_y = 1.25f;
         }
         return;
     case KomachiObjectYaegiriFerry:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             velocity_x = spawn_params[SpawnParamHeading];
             attack_state.remaining_hits = 1;
@@ -274,13 +274,13 @@ void KomachiObject::finalize_action() {
         if (sequence_index == 3) {
             rotation_z = random_float(360);
             growth_0 = 0.5f;
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             float scale = random_float(10) * 0.1f;
             scale_y = scale_x = scale + 1.0;
         }
         return;
     case KomachiObjectFushakuShinmyou:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 1) {
             speed_1 = 10;
             velocity_y = 10;
@@ -288,7 +288,7 @@ void KomachiObject::finalize_action() {
         if (sequence_index == 2 || sequence_index == 3) {
             rotation_z = random_float(360);
             offset_0 = 0.5f;
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             float scale = random_float(10) * 0.1f;
             scale_y = scale_x = scale + 1.0;
         }
@@ -298,20 +298,20 @@ void KomachiObject::finalize_action() {
         }
         return;
     case KomachiObjectGrudgeJibakurei:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             replace_secondary_animation(993, 20, 30, 2, 2);
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 1) {
-            MOVE();
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = random_float(360);
             scale_x = 1.25f;
             scale_y = 1.25f;
         }
         return;
     case KomachiObjectSenbetsuScythe:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
             velocity_y = spawn_params[SpawnParamVelocityY1];
@@ -335,7 +335,7 @@ void KomachiObject::finalize_action() {
             growth_0 = 0.6f;
         return;
     case KomachiObjectMugenNoHazama:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             attack_state.remaining_hits = 1;
             ease_0 = 1;
@@ -344,7 +344,7 @@ void KomachiObject::finalize_action() {
             growth_0 = 0.5f;
         return;
     case KomachiStoryObjectAwakenedJibakurei:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             color_alpha = 0;
             amplitude_0 = random_float(20) * 0.1f + 2.0;
@@ -365,7 +365,7 @@ void KomachiObject::finalize_action() {
             scale_y = scale_x = random_float(10) * 0.1f + 0.5;
         return;
     case KomachiStoryObjectSenbetsuScythe:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1)
             ease_0 = 1;
         if (sequence_index == 2 || sequence_index == 3)
@@ -392,20 +392,27 @@ void KomachiObject::finalize_action() {
         return;
     case KomachiStoryObjectSoulGameA: {
         float payload[3];
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
             rotation_z = spawn_params[SpawnParamHeading];
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 2;
-            SPAWN(KomachiStoryObjectSoulGameA);
+            SPAWN_CHILD(KomachiStoryObjectSoulGameA);
             payload[2] = 3;
-            SPAWN(KomachiStoryObjectSoulGameA);
+            SPAWN_CHILD(KomachiStoryObjectSoulGameA);
             switch (g_battle_difficulty) {
-            case DifficultyHard: case DifficultyLunatic: delay_0 = 480; break;
-            case DifficultyNormal: delay_0 = 300; break;
-            case DifficultyEasy: delay_0 = 240; break;
+            case DifficultyHard:
+            case DifficultyLunatic:
+                delay_0 = 480;
+                break;
+            case DifficultyNormal:
+                delay_0 = 300;
+                break;
+            case DifficultyEasy:
+                delay_0 = 240;
+                break;
             }
         }
         if (sequence_index == 1) {
@@ -419,7 +426,7 @@ void KomachiObject::finalize_action() {
     case KomachiStoryObjectSoulGameB: {
         float payload[3];
         attack_state.skill_index = 2;
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             color_alpha = 0;
         if (sequence_index == 1) {
@@ -427,7 +434,7 @@ void KomachiObject::finalize_action() {
                 payload[0] = random_float(360);
                 payload[1] = random_float(30) + 10.0;
                 payload[2] = 3;
-                SPAWN(KomachiStoryObjectSoulGameB);
+                SPAWN_CHILD(KomachiStoryObjectSoulGameB);
             }
         }
         if (sequence_index == 3)
@@ -438,7 +445,7 @@ void KomachiObject::finalize_action() {
         start_common_particle();
         return;
     case FighterObjectStoryCarrier:
-        SELECT();
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 2) {
             velocity_x = spawn_params[SpawnParamVelocityX0];
             velocity_y = spawn_params[SpawnParamVelocityY1];
@@ -449,8 +456,6 @@ void KomachiObject::finalize_action() {
 
 namespace th105 {
 
-#undef SPAWN
-#undef MOVE
-#undef SELECT
+#undef SPAWN_CHILD
 
 } // namespace th105

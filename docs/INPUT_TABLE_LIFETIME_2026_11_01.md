@@ -1,7 +1,7 @@
 # Global input-table compiler lifetime
 
 The current lifetime unit, `vc8-result-input-table-lifetime`, compiles
-`src/input/MenuInputRuntime.cpp`, the production owner of
+`src/input/MenuInput.cpp`, the production owner of
 `g_frame_result_inputs` (`std::vector<CInputManagerEx>`). It reproduces the
 same 73-byte destructor helper described below. The old comparison-only
 `ResultInputTableLifetime.cpp` has been removed.

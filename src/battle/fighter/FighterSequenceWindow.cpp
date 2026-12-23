@@ -1,7 +1,7 @@
 #include "battle/info/InfoManager.hpp"
 #include "battle/WeatherIds.hpp"
 #include <deque>
-#include "battle/spell/SpellRuntime.hpp"
+#include "battle/spell/Spell.hpp"
 #include "battle/collision/Collision.hpp"
 
 namespace th105 {

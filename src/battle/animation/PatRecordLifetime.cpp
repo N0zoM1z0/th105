@@ -6,8 +6,7 @@ namespace th105 {
 
 FrameData::FrameData()
 {
-    // The real temporary clears the complete object. In the derived PAT
-    // construction context VC8 removes overwritten base/vptr stores.
+    // The temporary clears the whole object.
     std::memset(this, 0, sizeof(*this));
     render_style = PAT_FRAME_DOUBLE_SCALE;
     render_options = 0;
@@ -21,8 +20,7 @@ FrameData::~FrameData()
 
 CharacterFrameData::CharacterFrameData()
 {
-    // This destructive zeroing looks unusual, but it is the current target's
-    // observed constructor body after base/member construction.
+    // The constructor body zeroes the object again after its members are built.
     std::memset(this, 0, sizeof(*this));
     primary_collision_box = 0;
     local_hurt_boxes.clear();

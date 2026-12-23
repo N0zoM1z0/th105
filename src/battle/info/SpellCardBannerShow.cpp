@@ -1,4 +1,4 @@
-#include "battle/spell/SpellRuntime.hpp"
+#include "battle/spell/Spell.hpp"
 #include "battle/info/SpellCardBanner.hpp"
 
 namespace th105 {

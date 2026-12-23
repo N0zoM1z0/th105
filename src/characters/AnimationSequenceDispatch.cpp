@@ -4,13 +4,6 @@
 
 #include "battle/collision/Collision.hpp"
 
-namespace th105 {
-
-
-
-
-} // namespace th105
-
 void AttackObject::dispatch_character_wave_handle(unsigned index)
 {
     if (index <= 63)

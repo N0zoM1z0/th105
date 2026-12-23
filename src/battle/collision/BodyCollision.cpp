@@ -1,7 +1,6 @@
 #include "Collision.hpp"
 
-// TH105 1.06a body-collision phase at 0x0046CCA0. The CBattleManagerBase
-// name is an ABI view; original class and TU spelling remain unknown.
+// 0x0046CCA0: the body-collision phase.
 
 namespace th105 {
 
@@ -35,8 +34,8 @@ void CBattleManagerBase::resolve_fighter_body_collision()
         (fighters[0]->outgoing_push_x + fighters[1]->velocity_x) *
         fighters[1]->horizontal_movement_scale;
 
-    // Target +0x08 is a boundary byte until edge resolution finishes, then
-    // a float separation. Only the member written in the active phase is read.
+    // +0x08 is a boundary byte until the edges are resolved, then the float
+    // separation.
     union BoundarySeparationScratch {
         signed char boundary;
         float separation;

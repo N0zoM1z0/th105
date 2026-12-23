@@ -1,6 +1,5 @@
 #include "battle/scenario/ScenarioData.hpp"
-// JP1.06a 0x00455850: scenario render-entry fade update.
-// Uses the shared scenario and list-entry owners. See docs/SCENARIO_LIST_FADE_2026_10_29.md.
+// 0x00455850: fade update of a scenario render entry.
 #include <list>
 #include <stddef.h>
 namespace th105 {

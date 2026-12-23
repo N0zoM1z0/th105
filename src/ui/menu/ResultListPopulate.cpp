@@ -1,5 +1,5 @@
 #include "ui/menu/ResultMenu.hpp"
-#include "ui/profile/ProfileDeckResourceLifetime.hpp"
+#include "battle/spell/SpellData.hpp"
 #include "config/ScoreData.hpp"
 #include <deque>
 #include <string>

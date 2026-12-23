@@ -1,8 +1,8 @@
 #include "ui/profile/ProfileSubmenus.hpp"
 #include "battle/scenario/ScenarioEventNameResolver.hpp"
 #include "ui/menu/MenuSceneData.hpp"
+#include <windows.h>
 
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
 
 namespace th105 {
 

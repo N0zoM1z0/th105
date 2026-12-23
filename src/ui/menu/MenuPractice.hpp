@@ -7,16 +7,14 @@
 #include "ui/scene/Title.hpp"
 #include "ui/design/Tile.hpp"
 
-#include "battle/SharedBattleRuntime.hpp"
+#include "battle/SharedBattle.hpp"
 #include <vector>
 
 namespace th105 {
 
 struct CBattleManagerBase;
 
-// Current RTTI owns a 0x288 CMenuPractice.  Constructor/destructor xrefs and
-// the already exact render close every member boundary below.  Keep this as
-// the shared source layout instead of reintroducing offset-only facades.
+// CMenuPractice, 0x288 bytes.
 class CMenuPractice : public Menu {
 public:
     explicit CMenuPractice(CBattleManagerBase *owner);

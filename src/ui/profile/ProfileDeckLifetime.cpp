@@ -10,7 +10,7 @@ CProfileDeckEdit::~CProfileDeckEdit()
     design.virtual_cleanup();
     resources.clear_spell_entries();
 
-    ProfileDeckRefreshFacade refresh;
+    CommonSpellResources refresh;
     refresh.clear_common_resources();
     refresh.reload_common_resources(255, 96, 96);
 }

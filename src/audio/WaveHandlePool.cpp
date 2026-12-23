@@ -1,13 +1,13 @@
 #include "assets/TextureTokenManager.hpp"
 #include <string.h>
+#include "engine/ScopedCriticalSection.hpp"
 
 using th105::ResourceHandleToken;
-using th105::ScopedTextureManagerLock;
 
 template<>
 CDSBuffer **CHandleManager<CDSBuffer *>::acquire(ResourceHandleToken &token)
 {
-    ScopedTextureManagerLock scope(&critical);
+    th105::ScopedCriticalSection scope(&critical);
     unsigned slot;
     if (free_slots.empty()) {
         slot = resources.size();
@@ -35,7 +35,7 @@ CDSBuffer **CHandleManager<CDSBuffer *>::acquire(ResourceHandleToken &token)
 template<>
 CDSBuffer **CHandleManager<CDSBuffer *>::lookup_token(unsigned packed_token)
 {
-    ScopedTextureManagerLock scope(&critical);
+    th105::ScopedCriticalSection scope(&critical);
     ResourceHandleToken token;
     memcpy(&token, &packed_token, sizeof token);
     if (generations.size() <= token.slot ||

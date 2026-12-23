@@ -1,11 +1,8 @@
 #include "platform/BattleThreadHandle.hpp"
+#include <windows.h>
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) void *__stdcall CreateThread(
-    void *attributes, unsigned long stack_size,
-    unsigned long (__stdcall *start)(void *), void *parameter,
-    unsigned long creation_flags, unsigned long *thread_id);
 
 bool BattleThreadHandle::start(
     unsigned long (__stdcall *entry)(void *), void *parameter)

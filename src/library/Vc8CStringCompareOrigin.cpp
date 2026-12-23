@@ -1,4 +1,4 @@
 #include <string>
 
-// Emit the VC8 SDK comparison and its helpers for the origin anchors.
+// The VC8 SDK string comparison.
 template int std::string::compare(const char *) const;

@@ -1,11 +1,10 @@
-#include "BgmBufferRuntime.hpp"
+#include "BgmBuffer.hpp"
 #include <string.h>
-#include "audio/BgmRuntimeData.hpp"
+#include "audio/BgmData.hpp"
+#include <windows.h>
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) int __stdcall MessageBoxA(
-    void *, const char *, const char *, unsigned);
 
 } // namespace th105
 
@@ -22,7 +21,7 @@ bool CDSBuffer::initialize(
     description.buffer_bytes = buffer_bytes;
     description.format = static_cast<const WaveFormatEx *>(format);
     if (create_secondary_buffer8(&description, &sound_buffer) < 0) {
-        th105::MessageBoxA(0, direct_sound_buffer8_acquire_error,
+        MessageBoxA(0, direct_sound_buffer8_acquire_error,
                            "DSound-Error", 0);
         return false;
     }
@@ -40,14 +39,14 @@ bool CDS3DBuffer::initialize(
     description.buffer_bytes = buffer_bytes;
     description.format = static_cast<const WaveFormatEx *>(format);
     if (create_secondary_buffer8(&description, &sound_buffer) < 0) {
-        th105::MessageBoxA(0, direct_sound_buffer8_acquire_error,
+        MessageBoxA(0, direct_sound_buffer8_acquire_error,
                            "DSound-Error", 0);
         return false;
     }
     if (sound_buffer->query_interface(
             &iid_direct_sound_3d_buffer,
             reinterpret_cast<void **>(&spatial_buffer)) < 0) {
-        th105::MessageBoxA(0, direct_sound_3d_buffer8_acquire_error,
+        MessageBoxA(0, direct_sound_3d_buffer8_acquire_error,
                            "DSound-Error", 0);
         return false;
     }

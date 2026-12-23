@@ -1,9 +1,7 @@
 #include "engine/CRenderer.hpp"
-#include "platform/Win32Constants.hpp"
 #include "engine/D3DBackendReset.hpp"
+#include <windows.h>
 namespace th105 {
-extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int index);
-extern "C" __declspec(dllimport) int __stdcall SetWindowPos(void *,void *,int,int,int,int,unsigned);
 
 bool reset_application_d3d_device()
 {
@@ -41,23 +39,33 @@ void toggle_application_window_mode()
     }
     if (g_d3d_backend.presentation.windowed) {
         int width = g_d3d_backend.presentation.back_buffer_width
-            + GetSystemMetrics(Win32BorderWidth) + GetSystemMetrics(Win32DialogFrameWidth) + GetSystemMetrics(Win32EdgeWidth);
-        int height = g_d3d_backend.presentation.back_buffer_height
-            + GetSystemMetrics(Win32CaptionHeight) + GetSystemMetrics(Win32BorderHeight) + GetSystemMetrics(Win32DialogFrameHeight) + GetSystemMetrics(Win32EdgeHeight);
-        int x = (GetSystemMetrics(Win32ScreenWidth) - width) / 2;
-        int y = (GetSystemMetrics(Win32ScreenHeight) - height) / 2;
+            + GetSystemMetrics(SM_CXBORDER) + GetSystemMetrics(SM_CXDLGFRAME) + GetSystemMetrics(SM_CXEDGE);
+        int height = g_d3d_backend.presentation.back_buffer_height +
+                     GetSystemMetrics(SM_CYCAPTION) + GetSystemMetrics(SM_CYBORDER) +
+                     GetSystemMetrics(SM_CYDLGFRAME) + GetSystemMetrics(SM_CYEDGE);
+        int x = (GetSystemMetrics(SM_CXSCREEN) - width) / 2;
+        int y = (GetSystemMetrics(SM_CYSCREEN) - height) / 2;
         SetWindowPos(g_d3d_backend.presentation.device_window,
-            reinterpret_cast<void *>(Win32InsertNotTopmost),
-            x,y,width,height,Win32SetPosFrameChanged);
+            HWND_NOTOPMOST,
+            x,y,width,height,SWP_FRAMECHANGED);
     } else {
-        // The native fullscreen branch performs these seven API calls before
-        // recomputing its offsets; their return values are discarded.
-        GetSystemMetrics(Win32EdgeWidth); GetSystemMetrics(Win32DialogFrameWidth); GetSystemMetrics(Win32BorderWidth);
-        GetSystemMetrics(Win32EdgeHeight); GetSystemMetrics(Win32DialogFrameHeight); GetSystemMetrics(Win32BorderHeight); GetSystemMetrics(Win32CaptionHeight);
-        int x = -(GetSystemMetrics(Win32BorderWidth) + GetSystemMetrics(Win32DialogFrameWidth) + GetSystemMetrics(Win32EdgeWidth)) / 2;
-        int y = -(GetSystemMetrics(Win32BorderHeight) + GetSystemMetrics(Win32DialogFrameHeight) + GetSystemMetrics(Win32EdgeHeight)) / 2 - GetSystemMetrics(Win32CaptionHeight);
+        // Fullscreen makes these seven calls and ignores their results.
+        GetSystemMetrics(SM_CXEDGE);
+        GetSystemMetrics(SM_CXDLGFRAME);
+        GetSystemMetrics(SM_CXBORDER);
+        GetSystemMetrics(SM_CYEDGE);
+        GetSystemMetrics(SM_CYDLGFRAME);
+        GetSystemMetrics(SM_CYBORDER);
+        GetSystemMetrics(SM_CYCAPTION);
+        int x = -(GetSystemMetrics(SM_CXBORDER) + GetSystemMetrics(SM_CXDLGFRAME) +
+                  GetSystemMetrics(SM_CXEDGE)) /
+                2;
+        int y = -(GetSystemMetrics(SM_CYBORDER) + GetSystemMetrics(SM_CYDLGFRAME) +
+                  GetSystemMetrics(SM_CYEDGE)) /
+                    2 -
+                GetSystemMetrics(SM_CYCAPTION);
         SetWindowPos(g_d3d_backend.presentation.device_window,0,x,y,0,0,
-            Win32SetPosNoSize | Win32SetPosFrameChanged);
+            SWP_NOSIZE | SWP_FRAMECHANGED);
     }
 }
 }

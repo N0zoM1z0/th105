@@ -1,9 +1,9 @@
+#include <windows.h>
 #include "battle/spell/SpellData.hpp"
 #include "battle/scenario/ScenarioEventNameResolver.hpp"
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
 
 unsigned char SpellCardResources::load_character_card_resources(
     int character_key,

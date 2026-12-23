@@ -1,5 +1,5 @@
 #pragma once
-#include "input/MenuInputRuntime.hpp"
+#include "input/MenuInput.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 
 #include "ui/select/UiMenuStackControl.hpp"
@@ -9,7 +9,7 @@
 #include "battle/effects/BattleEnvironment.hpp"
 #include "battle/GameMode.hpp"
 #include "input/Input.hpp"
-#include "ui/scene/UiSceneStateFacades.hpp"
+#include "ui/scene/SceneMenus.hpp"
 
 namespace th105 {
 

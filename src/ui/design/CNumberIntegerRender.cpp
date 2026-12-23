@@ -1,6 +1,6 @@
 #pragma once
 
-#include "CNumberRuntime.hpp"
+#include "CNumber.hpp"
 
 void CNumber::render(
     int value,
@@ -18,8 +18,7 @@ void CNumber::render(
         sign_code = show_positive_sign != 0;
     }
 
-    // Keeping this as a source local (rather than mutating x) lets VC8 reuse
-    // the dead value-argument slot exactly as the shipped body does.
+    // A local rather than x, so the dead argument slot is reused.
     float current_x = x - horizontal_scale * glyph_width;
     if (digits > 0) {
         do {

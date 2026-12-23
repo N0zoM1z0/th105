@@ -1,4 +1,4 @@
-#include "ProfileDeckResourceLifetime.hpp"
+#include "battle/spell/SpellData.hpp"
 
 namespace th105 {
 

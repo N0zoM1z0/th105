@@ -17,7 +17,7 @@ struct SpellRecordCopyShort {
     SpellRecordCopyShort(const SpellRecordCopyShort &source)
         : value(source.value)
     {
-        // The target record special member retains this second load/store.
+        // The record's special member loads and stores this a second time.
         value = source.value;
     }
     SpellRecordCopyShort &operator=(short source)

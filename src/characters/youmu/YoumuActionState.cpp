@@ -13,13 +13,6 @@
 
 using namespace th105;
 
-namespace th105 {
-
-// Target-pinned Character prefix and sequence slots +8/+0C/+14/+1C.
-// The opponent uses the same accessed layout; offsets below are checked by VC8.
-
-} // namespace th105
-
 __forceinline void Youmu::opening_brake(double amount, bool clear_motion)
 {
         if (velocity_x > 0.0f) {
@@ -701,12 +694,16 @@ void Youmu::update_action()
             return;
         }
     case FighterFlight: {
-            if (advance_frame_and_dispatch()) { set_action(FighterFall); return; }
+        if (advance_frame_and_dispatch()) {
+            set_action(FighterFall);
+            return;
+        }
             if (!sequence_time) {
                 if (!frame_timer && !frame_index && sequence_index == 1)
                     dispatch_indexed_event_member(SystemSoundDash);
                 if (sequence_entry(6)) {
-                    set_action(FighterFall); return;
+                    set_action(FighterFall);
+                    return;
                 }
             }
             if (input_vertical > 0) {
@@ -1120,8 +1117,14 @@ void Youmu::update_action()
                 carry_dash_momentum = 0;
             }
         }
-        if (advance_frame_and_dispatch()) { set_action(FighterStand); return; }
-        if (sequence_entry(1)) { set_action(FighterStand); return; }
+        if (advance_frame_and_dispatch()) {
+            set_action(FighterStand);
+            return;
+        }
+        if (sequence_entry(1)) {
+            set_action(FighterStand);
+            return;
+        }
         if ( !sequence_index )
         {
             if ( !frame_timer && frame_index == 4 )
@@ -1825,8 +1828,10 @@ void Youmu::update_action()
         return;
     case FighterShotC:
         resolve_stage_surface_landing_transition();
-        if ( sequence_index == 2 && sequence_time >= 24 )
-        { next_sequence_block(); return; }
+        if (sequence_index == 2 && sequence_time >= 24) {
+            next_sequence_block();
+            return;
+        }
         if ( advance_frame_and_dispatch() )
             set_action(FighterStand);
         if ( sequence_entry(1) )
@@ -1839,8 +1844,10 @@ void Youmu::update_action()
         return;
     case FighterShot6C:
         resolve_stage_surface_landing_transition();
-        if ( sequence_index == 1 && sequence_time >= 15 )
-        { next_sequence_block(); return; }
+        if (sequence_index == 1 && sequence_time >= 15) {
+            next_sequence_block();
+            return;
+        }
         if ( advance_frame_and_dispatch() )
             set_action(FighterStand);
         if ( !sequence_index && !frame_timer && frame_index == 5 )
@@ -1909,7 +1916,10 @@ void Youmu::update_action()
         if ( sequence_index == 1 && sequence_time >= 15 )
         {
             acceleration_y = 0.60000002;
-            { next_sequence_block(); return; }
+            {
+                next_sequence_block();
+                return;
+            }
         }
         if ( sequence_index < 3 )
         {
@@ -2104,8 +2114,11 @@ void Youmu::update_action()
             }
             ++count_0;
         }
-        if ( sequence_index == 1 && sequence_time >= 16 || sequence_index == 2 && sequence_time >= 16 )
-        { next_sequence_block(); return; }
+        if (sequence_index == 1 && sequence_time >= 16 ||
+            sequence_index == 2 && sequence_time >= 16) {
+            next_sequence_block();
+            return;
+        }
         if ( advance_frame_and_dispatch() )
             set_action(FighterStand);
         if ( sequence_entry(4) )
@@ -2382,8 +2395,14 @@ void Youmu::update_action()
             set_action(FighterStand);
             return;
         }
-        if (sequence_entry(3)) { set_action(FighterStand); return; }
-        if (sequence_entry(4)) { set_action(FighterStand); return; }
+        if (sequence_entry(3)) {
+            set_action(FighterStand);
+            return;
+        }
+        if (sequence_entry(4)) {
+            set_action(FighterStand);
+            return;
+        }
         if ( !sequence_index || sequence_index == 2 || sequence_index == 3 || sequence_index == 4 )
         {
             if ( !frame_timer && frame_index == 2 )
@@ -2426,7 +2445,7 @@ void Youmu::update_action()
                     {
                         if ( frame_index == 4 )
                         {
-                            // Target keeps the signed facing_value product as an integer FISUB operand.
+                            // The signed facing_value product stays an integer operand of FISUB.
                             attack_state.opponent->position_x = (position_x - (5 * facing));
                             attack_state.opponent->facing = facing;
                         }
@@ -2478,7 +2497,10 @@ void Youmu::update_action()
                 position_y = stage_surface_height_at_x(this);
                 velocity_x = velocity_x * 0.5;
                 velocity_y = 0.0;
-                { next_sequence_block(); return; }
+                {
+                    next_sequence_block();
+                    return;
+                }
             }
         }
         if ( advance_frame_and_dispatch() )
@@ -2576,7 +2598,8 @@ void Youmu::update_action()
             if (!input_b) button_held = 0;
             if (advance_frame_and_dispatch()) set_action(FighterStand);
             if (sequence_entry(1) || sequence_entry(2) || sequence_entry(5)) {
-                set_action(FighterStand); return;
+                set_action(FighterStand);
+                return;
             }
             if (sequence_index == 0) {
                 if (frame_index >= 6) velocity_x -= 0.5;
@@ -2584,7 +2607,9 @@ void Youmu::update_action()
                 if (!frame_timer && frame_index == 4) {
                     consume_spirit(200, 120);
                     charge_card_gauge(25);
-                    params[0] = 0.0f; params[1] = 0.0f; params[2] = 0.0f;
+                    params[0] = 0.0f;
+                    params[1] = 0.0f;
+                    params[2] = 0.0f;
                     spawn_owned_object_via_manager(YoumuObjectShoujiRutenZan, position_x, position_y, facing, 1, params, 3);
                     velocity_x = 12.5f;
                     emit_effect(CommonEffectSmokeA,
@@ -2596,8 +2621,12 @@ void Youmu::update_action()
                 if (frame_index >= 3) velocity_x -= 1.0;
                 if (velocity_x < 0.0f) velocity_x = 0.0f;
                 if (!frame_timer && frame_index == 3) {
-                    shouji_ruten_zan_params[0] = 0.0f; shouji_ruten_zan_params[1] = 0.0f; shouji_ruten_zan_params[2] = 1.0f;
-                    spawn_owned_object_via_manager(YoumuObjectShoujiRutenZan, position_x, position_y, facing, 1, shouji_ruten_zan_params, 3);
+                    shouji_ruten_zan_params[0] = 0.0f;
+                    shouji_ruten_zan_params[1] = 0.0f;
+                    shouji_ruten_zan_params[2] = 1.0f;
+                    spawn_owned_object_via_manager(YoumuObjectShoujiRutenZan, position_x,
+                                                   position_y, facing, 1, shouji_ruten_zan_params,
+                                                   3);
                     velocity_x = 12.5f;
                     emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
                     charge_card_gauge(25);
@@ -2614,13 +2643,17 @@ void Youmu::update_action()
                 }
                 if (sequence_index == 2 && !frame_timer) {
                     if (frame_index == 3) {
-                        velocity_x = 12.5f; velocity_y = 10.0f; acceleration_y = 0.75f;
+                        velocity_x = 12.5f;
+                        velocity_y = 10.0f;
+                        acceleration_y = 0.75f;
                         emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
                     }
                     if (!frame_timer && frame_index == 7) {
                         dispatch_character_wave_handle(6);
                         charge_card_gauge(25);
-                        second_shouji_ruten_zan_params[0] = 0.0f; second_shouji_ruten_zan_params[1] = 0.0f; second_shouji_ruten_zan_params[2] = 2.0f;
+                        second_shouji_ruten_zan_params[0] = 0.0f;
+                        second_shouji_ruten_zan_params[1] = 0.0f;
+                        second_shouji_ruten_zan_params[2] = 2.0f;
                         spawn_owned_object_via_manager(YoumuObjectShoujiRutenZan, position_x,
                                                        position_y, facing, 1,
                                                        second_shouji_ruten_zan_params, 3);
@@ -2638,13 +2671,17 @@ void Youmu::update_action()
                 }
                 if (sequence_index == 6 && !frame_timer) {
                     if (frame_index == 3) {
-                        velocity_x = 5.0f; velocity_y = 21.0f; acceleration_y = 1.5f;
+                        velocity_x = 5.0f;
+                        velocity_y = 21.0f;
+                        acceleration_y = 1.5f;
                         emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
                     }
                     if (!frame_timer && frame_index == 7) {
                         dispatch_character_wave_handle(6);
                         charge_card_gauge(25);
-                        third_shouji_ruten_zan_params[0] = 0.0f; third_shouji_ruten_zan_params[1] = 0.0f; third_shouji_ruten_zan_params[2] = 2.0f;
+                        third_shouji_ruten_zan_params[0] = 0.0f;
+                        third_shouji_ruten_zan_params[1] = 0.0f;
+                        third_shouji_ruten_zan_params[2] = 2.0f;
                         spawn_owned_object_via_manager(YoumuObjectShoujiRutenZan, position_x,
                                                        position_y, facing, 1,
                                                        third_shouji_ruten_zan_params, 3);
@@ -2785,8 +2822,10 @@ void Youmu::update_action()
     case YoumuSkillAshikiTama:
     case YoumuSkillAshikiTama + SkillStrong:
         resolve_stage_surface_landing_transition();
-        if ( sequence_index == 2 && sequence_time >= 24 )
-        { next_sequence_block(); return; }
+        if (sequence_index == 2 && sequence_time >= 24) {
+            next_sequence_block();
+            return;
+        }
         if ( advance_frame_and_dispatch() )
             set_action(FighterStand);
         if ( sequence_entry(1) )
@@ -2801,8 +2840,10 @@ void Youmu::update_action()
     case YoumuSkillKushibiHanshin:
     case YoumuSkillKushibiHanshin + SkillStrong:
         resolve_stage_surface_landing_transition();
-        if ( sequence_index == 2 && sequence_time >= 24 )
-        { next_sequence_block(); return; }
+        if (sequence_index == 2 && sequence_time >= 24) {
+            next_sequence_block();
+            return;
+        }
         if ( advance_frame_and_dispatch() )
             set_action(FighterStand);
         if ( sequence_entry(1) )
@@ -2949,11 +2990,11 @@ void Youmu::update_action()
                         ray = 0.0;
                         do
                         {
-                            // Target adds 22.5 to index*45 before adding the unsigned random roll.
+                            // Adds 22.5 to index * 45 before adding the unsigned random roll.
                             keigan_ken_params[0] = (float)(unsigned int)selector_random_roll(18) + (ray * 45.0 + 22.5);
                             keigan_ken_params[1] = 20.0;
                             keigan_ken_params[2] = 2.0;
-                            // The target sends unordered angles to the outside path as well.
+                            // Unordered angles take the outside path too.
                             if ( !(keigan_ken_params[0] >= 0.0 && keigan_ken_params[0] <= 180.0) )
                             {
                                 spawn_owned_object_via_manager(YoumuObjectKeiganKen,
@@ -2978,12 +3019,15 @@ void Youmu::update_action()
         return;
     case YoumuSpellYuumeiNoKurin:
         float params[3];
-        // Target action602 shares the sequence-advance return with action415.
+        // 602 shares the sequence-advance return with 415.
         resolve_stage_surface_landing_transition();
         publish_texture_state(3, 2);
         if ( sequence_index == 1 && sequence_time >= 40 )
         {
-            { next_sequence_block(); return; }
+            {
+                next_sequence_block();
+                return;
+            }
         }
         if ( advance_frame_and_dispatch() )
             set_action(FighterStand);
@@ -3013,7 +3057,7 @@ void Youmu::update_action()
                     1,
                     params,
                     3);
-                // Target converts each roll as unsigned before the float payload store.
+                // Each roll is converted as unsigned before the float store.
                 params[0] = (float)(unsigned int)selector_random_roll(360);
                 params[2] = 1.0;
                 spawn_owned_object_via_manager(YoumuObjectYuumeiNoKurin,
@@ -3031,14 +3075,14 @@ void Youmu::update_action()
                     1,
                     params,
                     3);
-                // Target keeps one rounded float counter through this six-step loop.
+                // One rounded float counter runs through the six steps.
                 sweep = 0.0;
                 do
                 {
                     params[0] = sweep * 60.0 + 30.0;
                     params[1] = 15.0;
                     params[2] = 2.0;
-                    // The target sends unordered angles to the outside path as well.
+                    // Unordered angles take the outside path too.
                     if ( !(params[0] >= 0.0 && params[0] <= 180.0) )
                         spawn_owned_object_via_manager(YoumuObjectKeiganKen,
                         position_x,
@@ -3068,8 +3112,14 @@ void Youmu::update_action()
             publish_texture_state(3, 2);
             if ( sequence_index == 5 || !sequence_index && ((current_frame = frame_index, current_frame <= 6) || current_frame >= 10) )
                 resolve_stage_surface_landing_transition();
-            if (advance_frame_and_dispatch()) { set_action(FighterStand); return; }
-            if (sequence_entry(1)) { set_action(FighterStand); return; }
+            if (advance_frame_and_dispatch()) {
+                set_action(FighterStand);
+                return;
+            }
+            if (sequence_entry(1)) {
+                set_action(FighterStand);
+                return;
+            }
             if (sequence_index == 0) {
 
                 if ( attack_state.collision_result == th105::CollisionHitConfirm )
@@ -3194,19 +3244,19 @@ void Youmu::update_action()
                         heading_step = count_0;
                         if ( heading_step == 7 || heading_step == 15 )
                             params[0] = 315.0;
-                        // Target adds peerY+100 before adding the sine contribution.
+                        // Adds peerY + 100 before the sine term.
                         double orbit_y =
                             lookup_orientation_sine_quantized_abs((90.0 - params[0])) * 200.0 +
                             (attack_state.opponent->position_y + 100.0);
                         double orbit_x = lookup_orientation_cosine_quantized_abs((90.0 - params[0])) * 200.0;
-                        // Target prepares trailing spawn arguments before the remaining sine-Y/cosine-X calls.
+                        // The trailing spawn arguments are prepared before the sine and cosine calls.
                         spawn_owned_object_via_manager(YoumuObjectMiraiEigouZan,
                             (orbit_x - lookup_orientation_cosine_quantized_abs(-params[0]) * 150.0) * facing
                             + attack_state.opponent->position_x,
                             orbit_y - lookup_orientation_sine_quantized_abs(-params[0]) * 150.0,
                             facing, 1, params, 3);
                         params[2] = 3.0;
-                        // Target computes these coordinates within the spawn argument schedule.
+                        // The coordinates are computed among the spawn arguments.
                         spawn_owned_object_via_manager(YoumuObjectMiraiEigouZan,
                             lookup_orientation_cosine_quantized_abs((float)(90.0 - params[0])) * 250.0 * facing
                             + attack_state.opponent->position_x,
@@ -3303,11 +3353,11 @@ void Youmu::update_action()
                         second_ray = 0.0;
                         do
                         {
-                            // Target adds 22.5 to index*45 before adding the unsigned random roll.
+                            // Adds 22.5 to index * 45 before adding the unsigned random roll.
                             second_keigan_ken_params[0] = (float)(unsigned int)selector_random_roll(18) + (second_ray * 45.0 + 22.5);
                             second_keigan_ken_params[1] = 20.0;
                             second_keigan_ken_params[2] = 2.0;
-                            // The target sends unordered angles to the outside path as well.
+                            // Unordered angles take the outside path too.
                             if ( !(second_keigan_ken_params[0] >= 0.0 && second_keigan_ken_params[0] <= 180.0) )
                             {
                                 spawn_owned_object_via_manager(YoumuObjectKeiganKen,
@@ -3565,7 +3615,7 @@ void Youmu::update_action()
             dispatch_indexed_event_member(SystemSoundSwingHeavy);
         if ( frame_index >= 5 )
         {
-            // Target rounds the decrement to a dword before the sign comparison.
+            // The decrement is rounded to a dword before the sign comparison.
             velocity_x = velocity_x - 2.0;
             if ( velocity_x < 0.0 )
                 velocity_x = 0.0;
@@ -3593,7 +3643,9 @@ void Youmu::update_action()
                 }
                 dispatch_character_wave_handle(12);
                 for (float ray = 0.0f; ray < 8.0f; ray += 1.0f) {
-                    story_tennyo_gaeshi_params[0] = (static_cast<float>(static_cast<unsigned>(selector_random_roll(18))) + (ray * 45.0 + 22.5));
+                    story_tennyo_gaeshi_params[0] =
+                        (static_cast<float>(static_cast<unsigned>(selector_random_roll(18))) +
+                         (ray * 45.0 + 22.5));
                     story_tennyo_gaeshi_params[1] = 20.0f;
                     story_tennyo_gaeshi_params[2] = 5.0f;
                     if (story_tennyo_gaeshi_params[0] >= 0.0f && story_tennyo_gaeshi_params[0] <= 180.0f) {
@@ -3662,7 +3714,7 @@ void Youmu::update_action()
         if ( sequence_index == 2 )
         {
             charge_time = sequence_time;
-            // The target consumes +0x730/+0x734 as signed words (JGE at 0x538AD1).
+            // +0x730 and +0x734 are read as signed words.
             if ( charge_time >= 60
                 && !(charge_time % interval_1)
                 && count_0 < limit_2 )
@@ -3699,7 +3751,7 @@ void Youmu::update_action()
             && sequence_index == 1
             && (unsigned int)selector_random_roll(100) <= 0x32u )
         {
-            // Target physical branch order is 3, 2, 1, 0.
+            // The branches are laid out as 3, 2, 1, 0.
             switch ( g_battle_difficulty )
             {
             case DifficultyLunatic:
@@ -3864,8 +3916,10 @@ void Youmu::update_action()
                 velocity_y = 30.0;
             if ( velocity_y < -30.0 )
                 velocity_y = -30.0;
-            if ( sequence_time >= 120 )
-            { next_sequence_block(); return; }
+            if (sequence_time >= 120) {
+                next_sequence_block();
+                return;
+            }
         }
         if ( sequence_index == 2 )
         {

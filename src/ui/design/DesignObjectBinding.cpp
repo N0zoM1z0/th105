@@ -1,7 +1,6 @@
 #include "DesignBaseLifetime.hpp"
 
-// The distinct 420B90 body uses the same native map and checked iterator ABI.
-// Original method spelling and source partition remain unknown.
+// 0x00420B90: the same map and checked iterator.
 void CDesignBase::bind_object_alt(::CDesignObjectBase **object, int object_id)
 {
     std::map<unsigned int, ::CDesignObjectBase *>::iterator it =

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "FighterPhaseContextRuntime.hpp"
+#include "FighterPhaseRequest.hpp"
 #include "platform/BattleThreadHandle.hpp"
 
 #include <list>

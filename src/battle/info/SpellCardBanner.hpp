@@ -2,7 +2,9 @@
 
 #include "engine/Sprite.hpp"
 
-namespace th105 { struct SpellDeck; }
+namespace th105 {
+struct SpellDeck;
+}
 
 namespace th105 {
 

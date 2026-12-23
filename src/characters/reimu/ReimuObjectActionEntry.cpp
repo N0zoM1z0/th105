@@ -1,7 +1,7 @@
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/CharacterObject.hpp"
-// Original Japanese 1.06a ReimuObject vslot+3C, 0x004A1CE0 (canonical exact).
+// 0x004A1CE0: initial state of each ReimuObject action.
 #include "battle/animation/AnimationSpriteState.hpp"
 #include "engine/AngleAtan2.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
@@ -336,7 +336,7 @@ zero_scales_angle_and_positive_sequence:
             break;
         case 5:
             spin_0 = 10.0f - unsigned_random_as_float(20);
-            // The target writes +120 twice, with an RNG call between them.
+            // +0x120 is written twice, around an RNG call.
             scale_y = unsigned_random_as_float(10) * 0.1f + 0.5f;
             scale_y = unsigned_random_as_float(10) * 0.1f + 0.5f;
             break;

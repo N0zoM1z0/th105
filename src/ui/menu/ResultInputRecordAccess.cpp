@@ -1,6 +1,6 @@
-// The input table at 0x6FCA2C owns actual CInputManagerEx records.
-// Its 0x43B300 accessor is VC8 vector::operator[], not authored range policy.
-#include "input/MenuInputRuntime.hpp"
+// The table at 0x006FCA2C holds the CInputManagerEx records; 0x0043B300 is
+// its vector's operator[].
+#include "input/MenuInput.hpp"
 
 template __declspec(noinline) std::vector<CInputManagerEx>::reference
 std::vector<CInputManagerEx>::operator[](size_type);

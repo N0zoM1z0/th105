@@ -2,8 +2,8 @@
 #include "ProfileMenu.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "audio/IndexedSoundEvents.hpp"
-#include "input/MenuInputRuntime.hpp"
-#include "ProfileMenuControllerRuntime.hpp"
+#include "input/MenuInput.hpp"
+#include "ProfileMenuController.hpp"
 
 #include "input/InputManager.hpp"
 #include "input/DirectInputScanCodes.hpp"

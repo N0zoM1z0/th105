@@ -1,7 +1,6 @@
 #include "audio/BgmService.hpp"
+#include <windows.h>
 
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
 
 namespace th105 {
 

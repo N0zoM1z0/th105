@@ -9,9 +9,7 @@
 
 namespace th105 {
 
-// Current score/profile runtime prefix used by the music-selection menus.  The
-// checked std::set at +0x44 is independently fixed by the current 105-byte
-// std::_Tree::find COMDAT and its caller at 0x0042D880.
+// The score and profile fields the music menus read; a std::set is at +0x44.
 
 bool ScoreData::contains_bgm_path(const char *path)
 {
