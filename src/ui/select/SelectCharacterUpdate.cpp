@@ -2,7 +2,7 @@
 #include "input/InputButtonIndex.hpp"
 #include "engine/SceneIds.hpp"
 #include "ui/select/SelectConstructor.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "audio/BgmTransition.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "battle/GameMode.hpp"
@@ -20,7 +20,7 @@ int CSelect::update_characters()
         if (inputs[i]) {
             if (character_confirmed[i] == 1) {
                 if (inputs[i]->hold.buttons[InputButtonB] == 1) {
-                    dispatch_indexed_event(SystemSoundCancel);
+                    play_system_sound(SystemSoundCancel);
                     character_confirmed[i] = 0;
                 }
             } else {
@@ -33,7 +33,7 @@ int CSelect::update_characters()
                             character_cursors[i].advance();
                         }
                     }
-                    dispatch_indexed_event(SystemSoundCursor);
+                    play_system_sound(SystemSoundCursor);
                     signed char selected = character_cursors[i].horizontal.selection +
                                            4 * character_cursors[i].vertical.selection;
                     if (selected >= FULL_ROSTER_SIZE)
@@ -42,11 +42,11 @@ int CSelect::update_characters()
                         setup->sides[i].character_key = select_character_grid_ids[selected];
                     bind_character(i, setup->sides[i].character_key);
                 } else if (inputs[i]->hold.buttons[InputButtonA] == 1) {
-                    dispatch_indexed_event(SystemSoundConfirm);
+                    play_system_sound(SystemSoundConfirm);
                     setup->sides[i].palette = inputs[i]->hold.buttons[InputButtonD] > 0u;
                     character_confirmed[i] = 1;
                 } else if (inputs[i]->hold.buttons[InputButtonB] == 1) {
-                    dispatch_indexed_event(SystemSoundCancel);
+                    play_system_sound(SystemSoundCancel);
                     cancelled[i] = true;
                 }
             }

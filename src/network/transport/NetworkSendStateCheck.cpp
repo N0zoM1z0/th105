@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-void CNetworkUDP::publish_callback(INetworkUDPEventProc *listener)
+void CNetworkUDP::set_event_listener(INetworkUDPEventProc *listener)
 {
     EnterCriticalSection(&callback_lock.native);
     callback = listener;

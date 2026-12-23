@@ -1,7 +1,7 @@
 #include "battle/effects/EffectIds.hpp"
 #include "characters/Character.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "battle/collision/OutcomeRandom.hpp"
 #include "engine/AngleLookup.hpp"
 #include "engine/Mt19937.hpp"
@@ -131,7 +131,7 @@ void EffectObject::initialize_effect_action()
                     static_cast<unsigned char>(facing), 1);
         emit_effect(CommonEffectCardLevelUp, position_x, position_y,
                     static_cast<unsigned char>(facing), 1);
-        dispatch_indexed_event_member(th105::SystemSoundCardCrash);
+        play_shared_sound(th105::SystemSoundCardCrash);
         break;
     case CommonEffectCardCrash2:
         rotation_z = RANDOM_FLOAT(360);

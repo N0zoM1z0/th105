@@ -16,7 +16,7 @@ bool CDSBuffer::load_wave_file(const char *path)
         sound_buffer = 0;
     }
     WaveData wave;
-    if (!dispatch_wave_resource(&wave, path))
+    if (!load_wave_resource(&wave, path))
         return false;
     buffer_byte_count = wave.pcm_byte_count;
     if (!initialize(&wave.format_header.format, wave.pcm_byte_count))

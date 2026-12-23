@@ -7,7 +7,7 @@
 
 void EffectObjectBase::update_action()
 {
-    reinterpret_cast<AnimationObject *>(this)->advance_frame_and_dispatch();
+    reinterpret_cast<AnimationObject *>(this)->advance_animation();
 }
 
 // The Select vtable uses the shared empty action-entry slot at 0x0041F890.

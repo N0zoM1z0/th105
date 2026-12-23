@@ -3,7 +3,7 @@
 #include "engine/SceneIds.hpp"
 #include "battle/BattleManagerStory.hpp"
 #include "battle/GameMode.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "input/MenuInput.hpp"
 #include "MenuContinueEnd.hpp"
 #include "ContinueReplaySave.hpp"
@@ -60,7 +60,7 @@ bool CMenuContinue::update()
         switch (update_profile_message()) {
         case MESSAGE_CANCELLED:
         case MESSAGE_SECOND_CHOICE:
-            set_session_setup_option(SESSION_REPLAY_NONE);
+            set_session_replay_option(SESSION_REPLAY_NONE);
             install_menu_object(new CMenuEnd(owner));
             break;
         case MESSAGE_FIRST_CHOICE:
@@ -102,8 +102,8 @@ bool CMenuEnd::update()
             get_combined_menu_hold_counters()->buttons[InputButtonB] != 1 &&
             !is_menu_initial_press(ScanEscape, 0, 0, 0))
             return true;
-        dispatch_indexed_event(SystemSoundConfirm);
-        if (get_session_setup_option() != SESSION_REPLAY_RECORD)
+        play_system_sound(SystemSoundConfirm);
+        if (get_session_replay_option() != SESSION_REPLAY_RECORD)
             goto complete;
         if (get_game_config()->auto_save_replay != 0) {
             save_recorded_replay();

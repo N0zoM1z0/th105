@@ -1,5 +1,5 @@
 // 0x005F6700: starting state of each action (velocity, hit state, timers).
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -422,7 +422,7 @@ void Komachi::finalize_action()
 
     case FighterStoryEntrance:
         zero_velocity_acceleration();
-        dispatch_indexed_event_member(SystemSoundDash);
+        play_shared_sound(SystemSoundDash);
         velocity_x = 12.0f;
         work_short_0 = 0;
         velocity_y = 0;
@@ -431,7 +431,7 @@ void Komachi::finalize_action()
 
     case FighterStoryAltEntrance:
         zero_velocity_acceleration();
-        dispatch_indexed_event_member(SystemSoundDash);
+        play_shared_sound(SystemSoundDash);
         velocity_x = 12.0f;
         work_short_0 = 0;
         velocity_y = 0;

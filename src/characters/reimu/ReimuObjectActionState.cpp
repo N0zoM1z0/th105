@@ -8,7 +8,7 @@
 #include "Reimu.hpp"
 #include <math.h>
 #include "characters/reimu/ReimuActions.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "battle/BattleState.hpp"
 #include "battle/StageGeometry.hpp"
 #include "battle/collision/OutcomeRandom.hpp"
@@ -45,7 +45,7 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-        if (sequence_index == 0 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
+        if (sequence_index == 0 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 3)) {
             --active;
             return;
         }
@@ -104,7 +104,7 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
             --active;
@@ -114,8 +114,7 @@ void ReimuObject::update_action()
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 ||
             position_y < -240.0 ||
             attack_state.collision_result == th105::CollisionClashOverpowered ||
-            (sequence_index < 2 &&
-             emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 8))) {
+            (sequence_index < 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 3, 8))) {
             --active;
             return;
         }
@@ -195,7 +194,7 @@ void ReimuObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
             retire_sequence_effect(*this);
@@ -205,8 +204,7 @@ void ReimuObject::update_action()
 
     case 804:
         if (attack_state.collision_result == th105::CollisionClashOverpowered ||
-            (sequence_index < 2 &&
-             emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 5))) {
+            (sequence_index < 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 5))) {
             --active;
             return;
         }
@@ -286,17 +284,15 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
             --active;
         return;
 
     case ReimuObjectShot2B:
-        if ((sequence_index == 0 &&
-             emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 10)) ||
-            (sequence_index == 1 &&
-             emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0))) {
+        if ((sequence_index == 0 && scatter_if_owner_hit(ScatterOnOwnerHit, 3, 10)) ||
+            (sequence_index == 1 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 0))) {
             --active;
             return;
         }
@@ -322,7 +318,7 @@ void ReimuObject::update_action()
         position_x += facing * velocity_x;
 
     advance_and_retire_on_completion:
-        if (!advance_frame_and_dispatch())
+        if (!advance_animation())
             return;
         {
             --active;
@@ -331,7 +327,7 @@ void ReimuObject::update_action()
 
     case ReimuObjectShot2C:
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 2, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerAirHit, 2, 5)) {
                 --active;
                 return;
             }
@@ -371,7 +367,7 @@ void ReimuObject::update_action()
         }
         position_y += velocity_y;
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             return;
         }
@@ -380,8 +376,7 @@ void ReimuObject::update_action()
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 ||
             position_y < -240.0 ||
             attack_state.collision_result == th105::CollisionClashOverpowered ||
-            (sequence_index < 3 &&
-             emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 8))) {
+            (sequence_index < 3 && scatter_if_owner_hit(ScatterOnOwnerHit, 2, 8))) {
             --active;
             return;
         }
@@ -477,7 +472,7 @@ void ReimuObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
             --active;
@@ -489,7 +484,7 @@ void ReimuObject::update_action()
             return;
         }
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 4)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 4)) {
                 --active;
                 return;
             }
@@ -604,7 +599,7 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
             --active;
@@ -614,10 +609,8 @@ void ReimuObject::update_action()
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 ||
             position_y < -240.0 ||
             attack_state.collision_result == th105::CollisionClashOverpowered ||
-            (sequence_index <= 1 &&
-             emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 8)) ||
-            (sequence_index == 2 &&
-             emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4))) {
+            (sequence_index <= 1 && scatter_if_owner_hit(ScatterOnOwnerHit, 2, 8)) ||
+            (sequence_index == 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 4))) {
             --active;
             return;
         }
@@ -711,7 +704,7 @@ void ReimuObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
             --active;
@@ -728,7 +721,7 @@ void ReimuObject::update_action()
             reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)
                 ->spawn_owned_object_via_manager(ReimuObjectKeiseijin, position_x, position_y,
                                                  static_cast<unsigned char>(facing), 1, copied, 3);
-            owner_character->dispatch_character_wave_handle(5);
+            owner_character->play_character_sound(5);
             {
                 --active;
                 return;
@@ -767,7 +760,7 @@ void ReimuObject::update_action()
             color_red -= 10;
         }
         if (sequence_index == 3) {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 5, 10)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerAirHit, 5, 10)) {
                 --active;
                 return;
             }
@@ -796,7 +789,7 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
             --active;
@@ -809,7 +802,7 @@ void ReimuObject::update_action()
         }
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 5)) {
                 --active;
                 return;
             }
@@ -862,7 +855,7 @@ void ReimuObject::update_action()
             position_x += facing * velocity_x;
             break;
         case 4:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 5)) {
                 --active;
                 return;
             }
@@ -956,7 +949,7 @@ void ReimuObject::update_action()
             break;
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
                 --active;
@@ -1124,7 +1117,7 @@ void ReimuObject::update_action()
                 }
             } else {
                 if (sequence_time % 10 == 0) {
-                    owner_character->dispatch_character_wave_handle(16);
+                    owner_character->play_character_sound(16);
                     float copied[3] = {0.0f, 0.0f, 1.0f};
                     reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)
                         ->spawn_owned_object_via_manager(
@@ -1221,7 +1214,7 @@ void ReimuObject::update_action()
             color_green -= 20;
             color_red -= 20;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
             --active;
@@ -1232,8 +1225,7 @@ void ReimuObject::update_action()
 
     case ReimuObjectFuumaAkuuketsu:
         if (attack_state.collision_result == th105::CollisionClashOverpowered ||
-            (sequence_index == 0 &&
-             emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))) {
+            (sequence_index == 0 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 3))) {
             --active;
             return;
         }
@@ -1332,7 +1324,7 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
             --active;
@@ -1367,7 +1359,7 @@ void ReimuObject::update_action()
                 if (sequence_time >= 15)
                     attack_state.remaining_hits = 0;
                 if (sequence_time >= spawn_params[SpawnParamDuration3]) {
-                    owner_character->dispatch_character_wave_handle(19);
+                    owner_character->play_character_sound(19);
                     next_sequence_frame();
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
@@ -1512,7 +1504,7 @@ void ReimuObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
             --active;
@@ -1553,7 +1545,7 @@ void ReimuObject::update_action()
             scale_y *= 0.85f;
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
                 --active;
@@ -1628,7 +1620,7 @@ void ReimuObject::update_action()
         }
         if (owner_character->attack_state.hit_stop != 0)
             return;
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             --active;
             return;
         }
@@ -1652,7 +1644,7 @@ void ReimuObject::update_action()
             attack_state.remaining_hits = 1;
         }
         if (attack_state.collision_result != 0 && frame_index < 2) {
-            publish_battle_layout_scalar(2.0f);
+            shake_camera(2.0f);
             frame_timer = 0;
             frame_index = 2;
             rotation_x = 0.0f;
@@ -1712,7 +1704,7 @@ void ReimuObject::update_action()
             return;
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             return;
         }
@@ -1760,7 +1752,7 @@ void ReimuObject::update_action()
             }
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             return;
         }
@@ -1818,7 +1810,7 @@ void ReimuObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
             --active;
@@ -1837,7 +1829,7 @@ void ReimuObject::update_action()
             replace_secondary_animation(993 - sequence_index, 40.0f, 15, 1, 2);
         }
         if (attack_state.collision_result != 0 && frame_index < 2) {
-            publish_battle_layout_scalar(2.0f);
+            shake_camera(2.0f);
             frame_timer = 0;
             frame_index = 2;
             rotation_x = 0.0f;
@@ -1901,7 +1893,7 @@ void ReimuObject::update_action()
             return;
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             return;
         }
@@ -1916,7 +1908,7 @@ void ReimuObject::update_action()
             attack_state.remaining_hits = 1;
         }
         if (attack_state.collision_result != 0 && frame_index < 2) {
-            publish_battle_layout_scalar(2.0f);
+            shake_camera(2.0f);
             frame_timer = 0;
             frame_index = 2;
             rotation_x = 0.0f;
@@ -1964,7 +1956,7 @@ void ReimuObject::update_action()
             return;
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             return;
         }
@@ -2025,7 +2017,7 @@ void ReimuObject::update_action()
             return;
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             return;
         }
@@ -2076,7 +2068,7 @@ void ReimuObject::update_action()
             }
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             return;
         }
@@ -2160,7 +2152,7 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 1)
             release_secondary_animation_renderer();
@@ -2196,7 +2188,7 @@ void ReimuObject::update_action()
             return;
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             return;
         }
@@ -2211,7 +2203,7 @@ void ReimuObject::update_action()
         }
         color_alpha -= 25;
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
                 --active;
@@ -2234,7 +2226,7 @@ void ReimuObject::update_action()
         position_x = facing * velocity_x + position_x;
         position_y += velocity_y;
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
                 --active;
@@ -2323,7 +2315,7 @@ void ReimuObject::update_action()
             color_alpha -= 5;
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             return;
         }
@@ -2394,7 +2386,7 @@ void ReimuObject::update_action()
                 copied[2] = 2.0f;
                 spawn_unparented_related_object(Reimu::SEVEN_ORB_OBJECT, position_x, position_y,
                                                 facing, 1, copied, 3);
-                owner_character->dispatch_character_wave_handle(23);
+                owner_character->play_character_sound(23);
             }
             if (owner_character->orb_charge_ticks <= 0 &&
                 owner_character->current_action != Reimu::RELEASE_SEVEN_ORB_SPELL) {
@@ -2468,24 +2460,24 @@ void ReimuObject::update_action()
             break;
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             return;
         }
     }
 
     case ReimuStoryObjectYakuyokeKigan: {
-        float dead_sequence_zero[3];
-        float completed_sequence_zero[4];
-        float dead_sequence_one[3];
+        float owner_defeated_params[3];
+        float expiry_params[4];
+        float second_owner_defeated_params[3];
         switch (sequence_index) {
         case 0:
             if (owner_character->attack_state.health <= 0) {
-                dead_sequence_zero[0] = 0.0f;
-                dead_sequence_zero[1] = 0.0f;
-                dead_sequence_zero[2] = 2.0f;
+                owner_defeated_params[0] = 0.0f;
+                owner_defeated_params[1] = 0.0f;
+                owner_defeated_params[2] = 2.0f;
                 spawn_unparented_related_object(ReimuStoryObjectYakuyokeKigan, position_x,
-                                                position_y, facing, 1, dead_sequence_zero, 3);
+                                                position_y, facing, 1, owner_defeated_params, 3);
                 --active;
                 return;
             }
@@ -2493,31 +2485,32 @@ void ReimuObject::update_action()
             count_recoverable_clash(0);
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (sequence_time >= 40) {
-                completed_sequence_zero[0] = spawn_params[SpawnParamHeading];
-                completed_sequence_zero[1] = 0.0f;
-                completed_sequence_zero[2] = 3.0f;
+                expiry_params[0] = spawn_params[SpawnParamHeading];
+                expiry_params[1] = 0.0f;
+                expiry_params[2] = 3.0f;
                 const int difficulty = g_battle_difficulty;
                 if (difficulty == DifficultyLunatic)
-                    completed_sequence_zero[3] = 50.0f;
+                    expiry_params[3] = 50.0f;
                 else if (difficulty == DifficultyHard)
-                    completed_sequence_zero[3] = 25.0f;
+                    expiry_params[3] = 25.0f;
                 else if (difficulty == DifficultyNormal)
-                    completed_sequence_zero[3] = 15.0f;
+                    expiry_params[3] = 15.0f;
                 else if (difficulty == DifficultyEasy)
-                    completed_sequence_zero[3] = 8.0f;
+                    expiry_params[3] = 8.0f;
                 spawn_unparented_related_object(ReimuStoryObjectYakuyokeKigan, position_x,
-                                                position_y, facing, 1, completed_sequence_zero, 4);
+                                                position_y, facing, 1, expiry_params, 4);
                 --active;
                 return;
             }
             break;
         case 1:
             if (attack_state.collision_result != 0 || owner_character->attack_state.health <= 0) {
-                dead_sequence_one[0] = 0.0f;
-                dead_sequence_one[1] = 0.0f;
-                dead_sequence_one[2] = 2.0f;
+                second_owner_defeated_params[0] = 0.0f;
+                second_owner_defeated_params[1] = 0.0f;
+                second_owner_defeated_params[2] = 2.0f;
                 spawn_unparented_related_object(ReimuStoryObjectYakuyokeKigan, position_x,
-                                                position_y, facing, 1, dead_sequence_one, 3);
+                                                position_y, facing, 1, second_owner_defeated_params,
+                                                3);
                 --active;
                 return;
             }
@@ -2572,7 +2565,7 @@ void ReimuObject::update_action()
                         facing, 1, copied, 3);
                 }
                 this->counter_0 += 1.0;
-                owner_character->dispatch_character_wave_handle(0);
+                owner_character->play_character_sound(0);
             }
             if (this->counter_0 >= spawn_params[SpawnParamLimit3]) {
                 --active;
@@ -2583,7 +2576,7 @@ void ReimuObject::update_action()
         position_x += facing * velocity_x;
         position_y += velocity_y;
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             return;
         }
@@ -2789,7 +2782,7 @@ void ReimuObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     }
@@ -2985,7 +2978,7 @@ void ReimuObject::update_action()
         position_x += facing * velocity_x;
         position_y += velocity_y;
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             return;
         }
@@ -3121,7 +3114,7 @@ void ReimuObject::update_action()
             return;
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             return;
         }
@@ -3190,7 +3183,7 @@ void ReimuObject::update_action()
             return;
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             return;
         }
@@ -3207,7 +3200,7 @@ void ReimuObject::update_action()
                 copied[2] = 3.0f;
                 spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoA, position_x,
                                                 position_y, facing, 1, copied, 3);
-                owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
+                owner_character->play_shared_sound(th105::SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
                 this->pulse_1 =
@@ -3235,7 +3228,7 @@ void ReimuObject::update_action()
                         mode3_packet[2] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoA, position_x,
                                                         position_y, facing, 1, mode3_packet, 3);
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     break;
                 case DifficultyHard:
@@ -3248,7 +3241,7 @@ void ReimuObject::update_action()
                         mode2_packet[2] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoA, position_x,
                                                         position_y, facing, 1, mode2_packet, 3);
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     break;
                 case DifficultyNormal:
@@ -3261,7 +3254,7 @@ void ReimuObject::update_action()
                         mode1_packet[2] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoA, position_x,
                                                         position_y, facing, 1, mode1_packet, 3);
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     break;
                 case DifficultyEasy:
@@ -3274,7 +3267,7 @@ void ReimuObject::update_action()
                         mode0_packet[2] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoA, position_x,
                                                         position_y, facing, 1, mode0_packet, 3);
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     break;
                 }
@@ -3355,7 +3348,7 @@ void ReimuObject::update_action()
         position_x += facing * velocity_x;
         position_y += velocity_y;
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
                 --active;
@@ -3374,7 +3367,7 @@ void ReimuObject::update_action()
                 copied[2] = 3.0f;
                 spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoB, position_x,
                                                 position_y, facing, 1, copied, 3);
-                owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
+                owner_character->play_shared_sound(th105::SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
                 this->pulse_1 =
@@ -3404,7 +3397,7 @@ void ReimuObject::update_action()
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoB, position_x,
                                                         position_y, facing, 1, copied, 3);
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     break;
                 case DifficultyHard:
@@ -3422,7 +3415,7 @@ void ReimuObject::update_action()
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoB, position_x,
                                                         position_y, facing, 1, copied, 3);
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     break;
                 case DifficultyNormal:
@@ -3440,7 +3433,7 @@ void ReimuObject::update_action()
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoB, position_x,
                                                         position_y, facing, 1, copied, 3);
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     break;
                 case DifficultyEasy:
@@ -3458,7 +3451,7 @@ void ReimuObject::update_action()
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoB, position_x,
                                                         position_y, facing, 1, copied, 3);
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     break;
                 }
@@ -3549,7 +3542,7 @@ void ReimuObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
             --active;
@@ -3569,7 +3562,7 @@ void ReimuObject::update_action()
                 copied[2] = 3.0f;
                 spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoC, position_x,
                                                 position_y, facing, 1, copied, 3);
-                owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
+                owner_character->play_shared_sound(th105::SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
                 this->pulse_1 =
@@ -3599,7 +3592,7 @@ void ReimuObject::update_action()
                                                             position_x, position_y, facing, 1,
                                                             copied, 3);
                         }
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     break;
                 case DifficultyHard:
@@ -3617,7 +3610,7 @@ void ReimuObject::update_action()
                                                             position_x, position_y, facing, 1,
                                                             copied, 3);
                         }
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     break;
                 case DifficultyNormal:
@@ -3634,7 +3627,7 @@ void ReimuObject::update_action()
                                                             position_x, position_y, facing, 1,
                                                             copied, 3);
                         }
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     break;
                 case DifficultyEasy:
@@ -3652,7 +3645,7 @@ void ReimuObject::update_action()
                                                             position_x, position_y, facing, 1,
                                                             copied, 3);
                         }
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     break;
                 }
@@ -3780,7 +3773,7 @@ void ReimuObject::update_action()
         position_x += facing * velocity_x;
         position_y += velocity_y;
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
                 --active;
@@ -3801,7 +3794,7 @@ void ReimuObject::update_action()
                 copied[2] = 3.0f;
                 spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
                                                 position_y, facing, 1, copied, 3);
-                owner_character->dispatch_indexed_event_member(th105::SystemSoundBorderCrash);
+                owner_character->play_shared_sound(th105::SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
                 this->pulse_1 =
@@ -3820,7 +3813,7 @@ void ReimuObject::update_action()
                         float copied[3] = {this->aim_1, 4.0f, 6.0f};
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
                                                         position_y, facing, 1, copied, 3);
-                        owner_character->dispatch_character_wave_handle(1);
+                        owner_character->play_character_sound(1);
                         this->aim_1 += shake_1;
                     }
                     --shake_1;
@@ -3846,7 +3839,7 @@ void ReimuObject::update_action()
                         copied[2] = 4.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
                                                         position_y, facing, 1, copied, 3);
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     if (sequence_time % 240 == 70 || sequence_time % 240 == 90 ||
                         sequence_time % 240 == 110 || sequence_time % 240 == 130) {
@@ -3858,7 +3851,7 @@ void ReimuObject::update_action()
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
                                                         position_y, facing, 1, copied, 3);
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     if (sequence_time % 150 == 0) {
                         shake_1 = 60;
@@ -3878,7 +3871,7 @@ void ReimuObject::update_action()
                         copied[2] = 4.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
                                                         position_y, facing, 1, copied, 3);
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     if (sequence_time % 240 == 70 || sequence_time % 240 == 90 ||
                         sequence_time % 240 == 110) {
@@ -3890,7 +3883,7 @@ void ReimuObject::update_action()
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
                                                         position_y, facing, 1, copied, 3);
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     if (sequence_time % 150 == 0) {
                         shake_1 = 60;
@@ -3908,7 +3901,7 @@ void ReimuObject::update_action()
                         copied[2] = 4.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
                                                         position_y, facing, 1, copied, 3);
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     if (sequence_time % 240 == 70 || sequence_time % 240 == 90) {
                         float copied[3];
@@ -3919,7 +3912,7 @@ void ReimuObject::update_action()
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
                                                         position_y, facing, 1, copied, 3);
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     if (sequence_time % 240 == 0) {
                         shake_1 = 60;
@@ -3936,7 +3929,7 @@ void ReimuObject::update_action()
                         copied[2] = 4.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
                                                         position_y, facing, 1, copied, 3);
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     if (sequence_time % 240 == 70 || sequence_time % 240 == 90) {
                         float copied[3];
@@ -3947,7 +3940,7 @@ void ReimuObject::update_action()
                         copied[2] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
                                                         position_y, facing, 1, copied, 3);
-                        owner_character->dispatch_character_wave_handle(19);
+                        owner_character->play_character_sound(19);
                     }
                     break;
                 }
@@ -4112,7 +4105,7 @@ void ReimuObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
             --active;
@@ -4178,7 +4171,7 @@ void ReimuObject::update_action()
         if (sequence_index == Reimu::EFFECT_WAIT_ON_STAGE && frame_index == 4)
             return;
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             return;
         }
@@ -4186,7 +4179,7 @@ void ReimuObject::update_action()
     case FighterObjectParticle:
         update_ping_pong_motion_and_periodic_spawn();
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             return;
         }
@@ -4225,7 +4218,7 @@ void ReimuObject::update_action()
             }
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 --active;
             return;
         }
@@ -4273,7 +4266,7 @@ void ReimuObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = 15.0f;
@@ -4288,7 +4281,7 @@ void ReimuObject::update_action()
         return;
 
     default:
-        advance_frame_and_dispatch();
+        advance_animation();
         return;
     }
 }

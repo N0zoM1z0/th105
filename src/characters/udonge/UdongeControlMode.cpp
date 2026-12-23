@@ -111,7 +111,7 @@ void Udonge::update_control_mode()
                                 lookup_orientation_sine_quantized_abs(phase) * radius +
                                     attack_state.opponent->position_y + 100.0f,
                                 facing, 1, params, 3);
-                            dispatch_character_wave_handle(2);
+                            play_character_sound(2);
                         }
                     }
 

@@ -1,7 +1,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include "battle/BattleObjectManager.hpp"
-#include "battle/effects/EventEffectStateData.hpp"
-#include "battle/fighter/FighterPhaseContext.hpp"
+#include "battle/effects/WeatherScenery.hpp"
+#include "battle/fighter/FighterRoster.hpp"
 #include "battle/SharedBattle.hpp"
 #include "battle/info/InfoManagerResources.hpp"
 
@@ -14,14 +14,14 @@ namespace th105 {
 
 void __cdecl initialize_shared_battle_runtime()
 {
-    g_fighter_phase_context = new FighterPhaseContext;
+    g_fighter_roster = new FighterRoster;
     g_battle_object_manager = new BattleObjectManager;
-    g_event_effect_state = new EventEffectStateData;
+    g_weather_scenery = new WeatherScenery;
     g_battle_effect_pool = new CEffectManager<EffectObject>;
     g_practice_settings = new PracticeSettings;
 
     g_battle_effect_pool->load_effect_resource_and_preallocate("data/effect/effect.pat", 256);
-    g_event_effect_state->initialize_effect_runtime();
+    g_weather_scenery->load_scenery();
 
     char path[260];
     for (int track = 0; track < BgmBannerTrackCount; ++track) {

@@ -11,7 +11,7 @@ void ScoreData::record_story_card_clear(int player_character, int opponent_chara
                                         int remaining_frames)
 {
     if (get_game_mode() != GAME_MODE_STORY ||
-        get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
+        get_session_replay_option() == SESSION_REPLAY_PLAYBACK) {
         return;
     }
 

@@ -1,5 +1,5 @@
 #include "battle/effects/EffectIds.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "Aya.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -151,7 +151,7 @@ void Aya::update_action()
                 }
             }
         }
-        if (advance_frame_and_dispatch() && !frame_index)
+        if (advance_animation() && !frame_index)
             set_action(FighterCrouch);
         return;
     }
@@ -200,7 +200,7 @@ void Aya::update_action()
                 }
             }
         }
-        if (advance_frame_and_dispatch() && !frame_index)
+        if (advance_animation() && !frame_index)
             set_action(FighterStand);
         return;
     }
@@ -232,7 +232,7 @@ void Aya::update_action()
                 return;
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!(!frame_timer && !frame_index && sequence_index == 1))
             return;
         velocity_x = 0.0;
@@ -257,7 +257,7 @@ void Aya::update_action()
                 return;
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!(!frame_timer && !frame_index && sequence_index == 1))
             return;
         velocity_x = 8.0;
@@ -282,7 +282,7 @@ void Aya::update_action()
                 return;
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!(!frame_timer && !frame_index && sequence_index == 1))
             return;
         velocity_x = -8.0;
@@ -308,7 +308,7 @@ void Aya::update_action()
     case FighterLand: {
         resolve_stage_surface_landing_transition();
         zero_velocity_acceleration();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (!input_vertical)
                 set_action(FighterStand);
             else
@@ -332,7 +332,7 @@ void Aya::update_action()
             select_sequence(2);
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -372,7 +372,7 @@ void Aya::update_action()
             select_sequence(2);
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -402,7 +402,7 @@ void Aya::update_action()
         if (!frame_timer && frame_index == 5)
             spawn_owned_object_via_manager(AyaObjectTenguDrumEffect, position_x, position_y, facing,
                                            1, 0, 0);
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -430,7 +430,7 @@ void Aya::update_action()
             if (velocity_x < 10.0)
                 velocity_x = 10.0;
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (!(sequence_time % 5)) {
                 SMOKE(facing);
@@ -453,7 +453,7 @@ void Aya::update_action()
             emit_effect(CommonEffectDashRing, 80 * facing + position_x, position_y + 80.0, facing,
                         1);
             emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, facing, 1);
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         }
         return;
     }
@@ -479,7 +479,7 @@ void Aya::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             velocity_x = 0.0;
             return;
@@ -491,7 +491,7 @@ void Aya::update_action()
             acceleration_y = 0.75f;
             emit_effect(CommonEffectDashRing, position_x, position_y + 80.0, -facing, 1);
             emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, -facing, 1);
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         }
         return;
     }
@@ -507,7 +507,7 @@ void Aya::update_action()
         if (sequence_index == 1 && !(sequence_time % 5)) {
             SMOKE(facing);
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_index && frame_index == 2 && !frame_timer) {
             work_short_0 = 0;
             velocity_x = 12.0;
@@ -516,7 +516,7 @@ void Aya::update_action()
             emit_effect(CommonEffectDashRing, 80 * facing + position_x, position_y + 110.0, facing,
                         1);
             emit_effect(CommonEffectDashBurst, position_x, position_y + 110.0, facing, 1);
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         }
         if (AT_SEQUENCE_START(2))
             face_opponent_and_flip_horizontal_velocity();
@@ -534,14 +534,14 @@ void Aya::update_action()
         if (sequence_index == 1 && !(sequence_time % 5)) {
             SMOKE(-facing);
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_index && frame_index == 3 && !frame_timer) {
             velocity_x = -12.0;
             velocity_y = 4.0;
             acceleration_y = 0.45f;
             emit_effect(CommonEffectDashRing, position_x, position_y + 120.0, -facing, 1);
             emit_effect(CommonEffectDashBurst, position_x, position_y + 120.0, -facing, 1);
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         }
         if (AT_SEQUENCE_START(2))
             face_opponent_and_flip_horizontal_velocity();
@@ -555,7 +555,7 @@ void Aya::update_action()
             velocity_x = 0.0;
             carry_dash_momentum = 0;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             carry_dash_momentum = 0;
         }
@@ -580,7 +580,7 @@ void Aya::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         velocity_x = 0.0;
@@ -609,7 +609,7 @@ void Aya::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         velocity_x = 10.0;
@@ -638,7 +638,7 @@ void Aya::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         velocity_x = -10.0;
@@ -667,7 +667,7 @@ void Aya::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         velocity_x = 3.0;
@@ -696,7 +696,7 @@ void Aya::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         velocity_x = 12.0;
@@ -708,7 +708,7 @@ void Aya::update_action()
     }
 
     case FighterFlight: {
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterFall);
             return;
         }
@@ -717,7 +717,7 @@ void Aya::update_action()
             return;
         }
         if (AT_SEQUENCE_START(1))
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         if (input_vertical > 0) {
             if (input_horizontal * facing > 0)
                 heading_1 = -45;
@@ -875,7 +875,7 @@ void Aya::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         velocity_x = 0.0;
@@ -904,7 +904,7 @@ void Aya::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         velocity_x = 10.0;
@@ -933,7 +933,7 @@ void Aya::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         velocity_x = -10.0;
@@ -947,7 +947,7 @@ void Aya::update_action()
     case FighterGroundBorderEscapeForward: {
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (!(sequence_time % 5)) {
                 SMOKE(facing);
@@ -963,7 +963,7 @@ void Aya::update_action()
             emit_effect(CommonEffectDashRing, 80 * facing + position_x, position_y + 80.0, facing,
                         1);
             emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, facing, 1);
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         }
         return;
     }
@@ -989,7 +989,7 @@ void Aya::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             velocity_x = 0.0;
             return;
@@ -1001,7 +1001,7 @@ void Aya::update_action()
             acceleration_y = 0.75f;
             emit_effect(CommonEffectDashRing, position_x, position_y + 80.0, -facing, 1);
             emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, -facing, 1);
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         }
         return;
     }
@@ -1024,7 +1024,7 @@ void Aya::update_action()
             acceleration_y = 0.45f;
             emit_effect(CommonEffectDashRing, position_x, position_y + 120.0, -facing, 1);
             emit_effect(CommonEffectDashBurst, position_x, position_y + 120.0, -facing, 1);
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         }
         return;
     }
@@ -1049,7 +1049,7 @@ void Aya::update_action()
             emit_effect(CommonEffectDashRing, 80 * facing + position_x, position_y + 110.0, facing,
                         1);
             emit_effect(CommonEffectDashBurst, position_x, position_y + 110.0, facing, 1);
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         }
         if (AT_SEQUENCE_START(2))
             face_opponent_and_flip_horizontal_velocity();
@@ -1069,7 +1069,7 @@ void Aya::update_action()
         }
         ADVANCE_TO(FighterStand);
         if (!frame_timer && frame_index == 2) {
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
             carry_dash_momentum = 0;
         }
         return;
@@ -1089,7 +1089,7 @@ void Aya::update_action()
         ADVANCE_TO(FighterStand);
         if (!frame_timer && frame_index == 3) {
             velocity_x = 10.0;
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
             carry_dash_momentum = 0;
         }
         if (frame_index > 3) {
@@ -1115,7 +1115,7 @@ void Aya::update_action()
                 if (frame_index == 4)
                     velocity_x = 15.5;
                 if (!frame_timer && frame_index == 6)
-                    dispatch_indexed_event_member(SystemSoundSwingLight);
+                    play_shared_sound(SystemSoundSwingLight);
             }
         }
         if (sequence_index == 1) {
@@ -1127,7 +1127,7 @@ void Aya::update_action()
                 if (frame_index == 1)
                     velocity_x = 25.0;
                 if (!frame_timer && frame_index == 3)
-                    dispatch_indexed_event_member(SystemSoundSwingLight);
+                    play_shared_sound(SystemSoundSwingLight);
             }
         }
         ADVANCE_TO(FighterStand);
@@ -1154,7 +1154,7 @@ void Aya::update_action()
         }
         ADVANCE_TO(FighterCrouch);
         if (!frame_timer && frame_index == 2)
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
         return;
     }
 
@@ -1164,7 +1164,7 @@ void Aya::update_action()
             return;
         if (frame_index < 4 && !input_a)
             button_held = 0;
-        if (advance_frame_and_dispatch() || AT_SEQUENCE_START(1)) {
+        if (advance_animation() || AT_SEQUENCE_START(1)) {
             set_action(FighterCrouch);
             return;
         }
@@ -1177,7 +1177,7 @@ void Aya::update_action()
                     return;
                 }
                 velocity_x = 10.0;
-                dispatch_indexed_event_member(SystemSoundSwingMedium);
+                play_shared_sound(SystemSoundSwingMedium);
             }
             if (!frame_timer && frame_index == 5)
                 velocity_x = 5.0;
@@ -1191,7 +1191,7 @@ void Aya::update_action()
             if (!frame_timer) {
                 if (frame_index == 1) {
                     velocity_x = 20.0;
-                    dispatch_indexed_event_member(SystemSoundSwingMedium);
+                    play_shared_sound(SystemSoundSwingMedium);
                 }
                 if (!frame_timer && frame_index == 3)
                     velocity_x = 10.0;
@@ -1214,7 +1214,7 @@ void Aya::update_action()
             velocity_x = 0.0;
         ADVANCE_TO(FighterStand);
         if (!frame_timer && frame_index == 3)
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
         return;
     }
 
@@ -1228,7 +1228,7 @@ void Aya::update_action()
         }
         ADVANCE_TO(FighterFall);
         if (!frame_timer && frame_index == 2)
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
         return;
     }
 
@@ -1249,7 +1249,7 @@ void Aya::update_action()
         }
         if (!frame_timer) {
             if (frame_index == 3)
-                dispatch_indexed_event_member(SystemSoundSwingMedium);
+                play_shared_sound(SystemSoundSwingMedium);
             if (!frame_timer && frame_index == 8)
                 acceleration_y = 0.6f;
         }
@@ -1268,7 +1268,7 @@ void Aya::update_action()
         }
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_FRAME(0, 4)) {
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
             velocity_x = 6.0;
             velocity_y = -18.0;
         }
@@ -1290,7 +1290,7 @@ void Aya::update_action()
             set_action(FighterFall);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 3) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 velocity_y = 7.5;
                 acceleration_y = 0.75f;
             }
@@ -1309,7 +1309,7 @@ void Aya::update_action()
             if (!sequence_time)
                 velocity_x = 15.0;
             if (!(sequence_time % 8))
-                dispatch_indexed_event_member(SystemSoundSwingLight);
+                play_shared_sound(SystemSoundSwingLight);
             if (attack_state.collision_result && ++count_0 > 5) {
                 attack_state.collision_result = 0;
                 count_0 = 0;
@@ -1346,7 +1346,7 @@ void Aya::update_action()
         }
         ADVANCE_TO(FighterStand);
         if (!frame_timer && frame_index == 2) {
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
             carry_dash_momentum = 0;
         }
         return;
@@ -1366,7 +1366,7 @@ void Aya::update_action()
         ADVANCE_TO(FighterStand);
         if (!frame_timer && frame_index == 3) {
             velocity_x = 10.0;
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
             carry_dash_momentum = 0;
         }
         if (frame_index > 3) {
@@ -1390,7 +1390,7 @@ void Aya::update_action()
                 if (frame_index == 4)
                     velocity_x = 15.5;
                 if (!frame_timer && frame_index == 6)
-                    dispatch_indexed_event_member(SystemSoundSwingLight);
+                    play_shared_sound(SystemSoundSwingLight);
             }
         }
         ADVANCE_TO(FighterStand);
@@ -1425,7 +1425,7 @@ void Aya::update_action()
                 float packet[3] = {tilt_2, 20.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x,
                                                position_y + 126.0, facing, 1, packet, 3);
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
             }
         }
         if (AT_SEQUENCE_FRAME(1, 2)) {
@@ -1450,7 +1450,7 @@ void Aya::update_action()
             packet[2] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x,
                                            position_y + 126.0, facing, 1, packet, 3);
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
         }
         return;
     }
@@ -1483,7 +1483,7 @@ void Aya::update_action()
                 float packet[3] = {tilt_2, 20.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x,
                                                position_y + 126.0, facing, 1, packet, 3);
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
             }
         }
         if (AT_SEQUENCE_FRAME(1, 2)) {
@@ -1508,7 +1508,7 @@ void Aya::update_action()
             packet[2] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x,
                                            position_y + 126.0, facing, 1, packet, 3);
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
         }
         return;
     }
@@ -1517,7 +1517,7 @@ void Aya::update_action()
         resolve_stage_surface_landing_transition();
         ADVANCE_TO(FighterCrouch);
         if (!frame_timer && frame_index == 4) {
-            dispatch_character_wave_handle(1);
+            play_character_sound(1);
             charge_card_gauge(30);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 45);
@@ -1567,7 +1567,7 @@ void Aya::update_action()
                 float packet[3] = {tilt_2, 20.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x,
                                                position_y + 126.0, facing, 1, packet, 3);
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
             }
         }
         if (AT_SEQUENCE_FRAME(1, 2)) {
@@ -1592,7 +1592,7 @@ void Aya::update_action()
             packet[2] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x,
                                            position_y + 126.0, facing, 1, packet, 3);
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
         }
         return;
     }
@@ -1636,7 +1636,7 @@ void Aya::update_action()
                 float packet[3] = {tilt_2, 20.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x,
                                                position_y + 126.0, facing, 1, packet, 3);
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
             }
         }
         if (AT_SEQUENCE_FRAME(1, 2)) {
@@ -1661,7 +1661,7 @@ void Aya::update_action()
             packet[2] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x,
                                            position_y + 126.0, facing, 1, packet, 3);
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
         }
         return;
     }
@@ -1673,7 +1673,7 @@ void Aya::update_action()
             velocity_x = 0.0;
         ADVANCE_TO(FighterStand);
         if (!frame_timer && frame_index == 6)
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         return;
     }
 
@@ -1709,7 +1709,7 @@ void Aya::update_action()
                 consume_spirit(200, 60);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(50);
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 float packet[3] = {-40.0f, 4.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotC, 110 * facing + position_x,
                                                position_y + 100.0, facing, 1, packet, 3);
@@ -1724,7 +1724,7 @@ void Aya::update_action()
                 tilt_2 = -10;
             if (tilt_2 > 10)
                 tilt_2 = 10;
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
             float packet[3] = {50.0f, -4.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShotC, 116 * facing + position_x,
                                            position_y + 105.0, facing, 1, packet, 3);
@@ -1750,7 +1750,7 @@ void Aya::update_action()
             consume_spirit(200, 60);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
             float packet[3] = {0.0f, 25.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShot6C, 110 * facing + position_x, position_y,
                                            facing, 1, packet, 3);
@@ -1759,7 +1759,7 @@ void Aya::update_action()
             consume_spirit(200, 60);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
             float packet[3] = {0.0f, 25.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShot6C, 110 * facing + position_x, position_y,
                                            facing, 1, packet, 3);
@@ -1787,7 +1787,7 @@ void Aya::update_action()
                 consume_spirit(200, 60);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(50);
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 float packet[3] = {40.0f, -4.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotC, 110 * facing + position_x,
                                                position_y + 50.0, facing, 1, packet, 3);
@@ -1802,7 +1802,7 @@ void Aya::update_action()
                 tilt_2 = -10;
             if (tilt_2 > 10)
                 tilt_2 = 10;
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
             float packet[3] = {50.0f, -4.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShotC, 116 * facing + position_x,
                                            position_y + 105.0, facing, 1, packet, 3);
@@ -1850,7 +1850,7 @@ void Aya::update_action()
                 consume_spirit(200, 60);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(50);
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 float packet[3] = {-50.0f, 4.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotC, 110 * facing + position_x,
                                                position_y + 156.0, facing, 1, packet, 3);
@@ -1865,7 +1865,7 @@ void Aya::update_action()
                 tilt_2 = -10;
             if (tilt_2 > 10)
                 tilt_2 = 10;
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
             float packet[3] = {50.0f, -4.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShotC, 116 * facing + position_x,
                                            position_y + 105.0, facing, 1, packet, 3);
@@ -1902,7 +1902,7 @@ void Aya::update_action()
             consume_spirit(200, 60);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
             float packet[3] = {0.0f, 25.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShot6C, 110 * facing + position_x, position_y,
                                            facing, 1, packet, 3);
@@ -1945,7 +1945,7 @@ void Aya::update_action()
                 consume_spirit(200, 60);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(50);
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 float packet[3] = {50.0f, -4.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotC, 110 * facing + position_x,
                                                position_y + 50.0, facing, 1, packet, 3);
@@ -1960,7 +1960,7 @@ void Aya::update_action()
                 tilt_2 = -10;
             if (tilt_2 > 10)
                 tilt_2 = 10;
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
             float packet[3] = {50.0f, -4.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShotC, 116 * facing + position_x,
                                            position_y + 105.0, facing, 1, packet, 3);
@@ -1992,7 +1992,7 @@ void Aya::update_action()
                 }
                 if (!frame_timer) {
                     if (frame_index == 4)
-                        dispatch_indexed_event_member(SystemSoundSwingMedium);
+                        play_shared_sound(SystemSoundSwingMedium);
                     if (!frame_timer && frame_index == 9)
                         acceleration_y = 0.5f;
                 }
@@ -2021,7 +2021,7 @@ void Aya::update_action()
             return;
         }
         if (AT_SEQUENCE_FRAME(0, 4)) {
-            dispatch_character_wave_handle(4);
+            play_character_sound(4);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2051,7 +2051,7 @@ void Aya::update_action()
             return;
         }
         if (AT_SEQUENCE_FRAME(0, 4)) {
-            dispatch_character_wave_handle(4);
+            play_character_sound(4);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2074,7 +2074,7 @@ void Aya::update_action()
             return;
         }
         if (AT_SEQUENCE_FRAME(0, 4)) {
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -2111,7 +2111,7 @@ void Aya::update_action()
             return;
         }
         if (AT_SEQUENCE_FRAME(0, 4)) {
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -2160,7 +2160,7 @@ void Aya::update_action()
         }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 4) {
-                dispatch_character_wave_handle(14);
+                play_character_sound(14);
                 consume_spirit(200, 120);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(50);
@@ -2213,7 +2213,7 @@ void Aya::update_action()
         }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 4) {
-                dispatch_character_wave_handle(14);
+                play_character_sound(14);
                 consume_spirit(200, 120);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(50);
@@ -2254,7 +2254,7 @@ void Aya::update_action()
             return;
         }
         if (AT_SEQUENCE_FRAME(0, 4)) {
-            dispatch_character_wave_handle(16);
+            play_character_sound(16);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2327,7 +2327,7 @@ void Aya::update_action()
             set_velocity_polar(0.0f, 25.0f);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         if (sequence_index == 1 && sequence_time > 20)
             select_sequence(4);
@@ -2372,7 +2372,7 @@ void Aya::update_action()
             set_velocity_polar(-45.0f, 25.0f);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         if (sequence_index == 1 && sequence_time > 20) {
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -2419,7 +2419,7 @@ void Aya::update_action()
             set_velocity_polar(0.0f, 25.0f);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         if (sequence_index == 1 && sequence_time > 20) {
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -2472,7 +2472,7 @@ void Aya::update_action()
             set_velocity_polar(45.0f, 25.0f);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         if (sequence_index == 1 && sequence_time > 20) {
             select_sequence(4);
@@ -2528,7 +2528,7 @@ void Aya::update_action()
             set_velocity_polar(0.0f, 20.0f);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         return;
     }
@@ -2585,7 +2585,7 @@ void Aya::update_action()
             set_velocity_polar(-45.0f, 20.0f);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         return;
     }
@@ -2642,7 +2642,7 @@ void Aya::update_action()
             set_velocity_polar(0.0f, 20.0f);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         return;
     }
@@ -2716,7 +2716,7 @@ void Aya::update_action()
             set_velocity_polar(45.0f, 20.0f);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         return;
     }
@@ -2828,7 +2828,7 @@ void Aya::update_action()
                                                packet[2] + position_y, facing, 1, packet, 3);
                 if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))
                     emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
-                dispatch_character_wave_handle(5);
+                play_character_sound(5);
             }
             if (AT_SEQUENCE_START(17)) {
                 set_action(FighterStand);
@@ -2871,7 +2871,7 @@ void Aya::update_action()
             set_velocity_polar(0.0f, 25.0f);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(19);
+            play_character_sound(19);
             return;
         }
         return;
@@ -2910,7 +2910,7 @@ void Aya::update_action()
             set_velocity_polar(0.0f, 25.0f);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(19);
+            play_character_sound(19);
             return;
         }
         return;
@@ -2920,7 +2920,7 @@ void Aya::update_action()
         attack_state.skill_index = 2;
         if (AT_SEQUENCE_FRAME(0, 5)) {
             float packet[3] = {0.0f, 0.0f, 0.0f};
-            dispatch_character_wave_handle(6);
+            play_character_sound(6);
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -2936,7 +2936,7 @@ void Aya::update_action()
             if (input_vertical < 0) {
                 if (input_horizontal * facing > 0) {
                     select_sequence(2);
-                    dispatch_character_wave_handle(7);
+                    play_character_sound(7);
                     velocity_x = 8.0;
                     velocity_y = 12.0;
                     acceleration_y = 0.5f;
@@ -2958,7 +2958,7 @@ void Aya::update_action()
                     return;
                 }
                 if (input_horizontal * facing < 0) {
-                    dispatch_character_wave_handle(7);
+                    play_character_sound(7);
                     select_sequence(4);
                     velocity_x = -8.0;
                     velocity_y = 12.0;
@@ -2980,7 +2980,7 @@ void Aya::update_action()
                     }
                     return;
                 }
-                dispatch_character_wave_handle(7);
+                play_character_sound(7);
                 select_sequence(3);
                 velocity_x = 0.0;
                 velocity_y = 12.0;
@@ -3028,8 +3028,8 @@ void Aya::update_action()
         attack_state.skill_index = 6;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
             sequence_index < 2) {
-            dispatch_character_wave_handle(23);
-            publish_battle_layout_scalar(5.0f);
+            play_character_sound(23);
+            shake_camera(5.0f);
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y, facing,
                                            1, packet, 3);
@@ -3053,7 +3053,7 @@ void Aya::update_action()
         if (AT_SEQUENCE_FRAME(0, 4)) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(15);
+            play_character_sound(15);
             set_velocity_polar(70.0f, 25.0f);
             float packet[3] = {70.0f, 0.0f, 2.0f};
             spawn_owned_object_via_manager(AyaObjectTenguDownburst, 20 * facing + position_x,
@@ -3068,8 +3068,8 @@ void Aya::update_action()
         attack_state.skill_index = 6;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
             sequence_index < 2) {
-            dispatch_character_wave_handle(23);
-            publish_battle_layout_scalar(5.0f);
+            play_character_sound(23);
+            shake_camera(5.0f);
             float packet[3] = {0.0f, 0.0f, 5.0f};
             spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y, facing,
                                            -1, packet, 3);
@@ -3111,7 +3111,7 @@ void Aya::update_action()
         if (AT_SEQUENCE_FRAME(0, 4)) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(15);
+            play_character_sound(15);
             set_velocity_polar(70.0f, 25.0f);
             float packet[3] = {70.0f, 0.0f, 2.0f};
             spawn_owned_object_via_manager(AyaObjectTenguDownburst, 20 * facing + position_x,
@@ -3182,7 +3182,7 @@ void Aya::update_action()
         if (AT_SEQUENCE_START(1)) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(15);
+            play_character_sound(15);
             velocity_x = 10.0;
             velocity_y = 25.0;
             acceleration_y = 1.25f;
@@ -3260,7 +3260,7 @@ void Aya::update_action()
         if (AT_SEQUENCE_START(1)) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(15);
+            play_character_sound(15);
             velocity_x = 25.0;
             velocity_y = 25.0;
             acceleration_y = 1.0f;
@@ -3336,7 +3336,7 @@ void Aya::update_action()
         if (AT_SEQUENCE_START(1)) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(15);
+            play_character_sound(15);
             velocity_x = 10.0;
             velocity_y = 25.0;
             acceleration_y = 1.25f;
@@ -3411,7 +3411,7 @@ void Aya::update_action()
         if (AT_SEQUENCE_START(1)) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(15);
+            play_character_sound(15);
             velocity_x = 25.0;
             velocity_y = 25.0;
             acceleration_y = 1.0f;
@@ -3446,7 +3446,7 @@ void Aya::update_action()
         attack_state.skill_index = 10;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
             sequence_index < 2) {
-            publish_battle_layout_scalar(5.0f);
+            shake_camera(5.0f);
             float packet[3];
             for (int angle = 0; angle < 360; angle += 60) {
                 packet[0] = angle + 30.0;
@@ -3482,7 +3482,7 @@ void Aya::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             select_sequence(4);
             return;
         }
@@ -3491,12 +3491,12 @@ void Aya::update_action()
             return;
         }
         if (AT_SEQUENCE_FRAME(0, 4)) {
-            dispatch_character_wave_handle(15);
+            play_character_sound(15);
             set_velocity_polar(70.0f, 25.0f);
             charge_card_gauge(25);
         }
         if (AT_SEQUENCE_FRAME(3, 4)) {
-            dispatch_character_wave_handle(15);
+            play_character_sound(15);
             charge_card_gauge(25);
         }
         if (AT_SEQUENCE_FRAME(6, 3)) {
@@ -3512,7 +3512,7 @@ void Aya::update_action()
             set_velocity_polar(0.0f, 25.0f);
             consume_spirit(200, 120);
             charge_card_gauge(25);
-            dispatch_character_wave_handle(19);
+            play_character_sound(19);
             attack_state.collision_result = th105::CollisionHitConfirm;
             velocity_y = 7.5;
             velocity_x = -7.5;
@@ -3541,7 +3541,7 @@ void Aya::update_action()
         }
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_FRAME(0, 1)) {
-            dispatch_character_wave_handle(17);
+            play_character_sound(17);
             flag_0 = 1;
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
@@ -3571,7 +3571,7 @@ void Aya::update_action()
         }
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_FRAME(0, 1)) {
-            dispatch_character_wave_handle(17);
+            play_character_sound(17);
             flag_0 = 1;
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
@@ -3590,7 +3590,7 @@ void Aya::update_action()
             packet[2] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectKamaitachiVeiling, position_x + 0.0,
                                            position_y + 100.0, facing, 1, packet, 3);
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -3598,7 +3598,7 @@ void Aya::update_action()
     }
 
     case AyaSkillKamaitachiVeiling + SkillAirborne: {
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterFall);
             acceleration_y = 0.6f;
         }
@@ -3609,7 +3609,7 @@ void Aya::update_action()
             packet[2] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectKamaitachiVeiling, position_x + 0.0,
                                            position_y + 100.0, facing, 1, packet, 3);
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -3618,7 +3618,7 @@ void Aya::update_action()
 
     case AyaSpellMomijiSenpuu: {
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if (sequence_index == 1 && sequence_time > 60) {
             next_sequence_block();
             return;
@@ -3627,16 +3627,16 @@ void Aya::update_action()
         if (!sequence_index && !frame_timer) {
             if (frame_index == 3) {
                 pending_time_stop = 40;
-                dispatch_indexed_event_member(SystemSoundSpellDeclare);
+                play_shared_sound(SystemSoundSpellDeclare);
                 emit_effect(CommonEffectSpellCall, 44 * facing + position_x, position_y + 138.0,
                             facing, 1);
-                dispatch_indexed_sequence_window(0, 3, 60);
-                advance_secondary_event_effect_cycle();
+                use_hand_card(0, 3, 60);
+                advance_weather_forecast();
             }
             if (!frame_timer && frame_index == 6) {
                 spawn_owned_object_via_manager(AyaObjectMomijiSenpuu, 80 * facing + position_x,
                                                position_y, facing, 1, 0, 0);
-                dispatch_character_wave_handle(9);
+                play_character_sound(9);
             }
         }
         return;
@@ -3644,9 +3644,9 @@ void Aya::update_action()
 
     case AyaSpellTensonKourin: {
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if (sequence_index == 1) {
-            publish_battle_layout_scalar(5.0f);
+            shake_camera(5.0f);
             if (sequence_time > 90) {
                 next_sequence_block();
                 return;
@@ -3660,16 +3660,16 @@ void Aya::update_action()
         if (!sequence_index && !frame_timer) {
             if (frame_index == 3) {
                 pending_time_stop = 40;
-                dispatch_indexed_event_member(SystemSoundSpellDeclare);
+                play_shared_sound(SystemSoundSpellDeclare);
                 emit_effect(CommonEffectSpellCall, 44 * facing + position_x, position_y + 138.0,
                             facing, 1);
-                dispatch_indexed_sequence_window(0, 5, 60);
-                advance_secondary_event_effect_cycle();
+                use_hand_card(0, 5, 60);
+                advance_weather_forecast();
             }
             if (!frame_timer && frame_index == 6) {
                 spawn_owned_object_via_manager(AyaObjectTensonKourin, position_x, position_y,
                                                facing, 1, 0, 0);
-                dispatch_character_wave_handle(10);
+                play_character_sound(10);
             }
         }
         return;
@@ -3677,39 +3677,39 @@ void Aya::update_action()
 
     case AyaSpellNingenKinsei: {
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if (sequence_index == 1) {
-            publish_battle_layout_scalar(2.0f);
+            shake_camera(2.0f);
             if (sequence_time > 30) {
                 next_sequence_block();
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
-            publish_texture_state(2, 240);
+            show_spell_background(2, 240);
         }
         if (!sequence_index && !frame_timer) {
             if (frame_index == 3) {
                 pending_time_stop = 40;
-                dispatch_indexed_event_member(SystemSoundSpellDeclare);
+                play_shared_sound(SystemSoundSpellDeclare);
                 emit_effect(CommonEffectSpellCall, 44 * facing + position_x, position_y + 138.0,
                             facing, 1);
-                dispatch_indexed_sequence_window(0, 4, 60);
-                advance_secondary_event_effect_cycle();
+                use_hand_card(0, 4, 60);
+                advance_weather_forecast();
             }
             if (!frame_timer && frame_index == 6) {
                 float packet[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectNingenKinsei, position_x, position_y,
                                                facing, 1, packet, 3);
-                dispatch_character_wave_handle(11);
+                play_character_sound(11);
             }
         }
         return;
     }
 
     case AyaSpellTenguMacroburst: {
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if (sequence_index == 1 && sequence_time >= 40) {
             next_sequence_block();
             return;
@@ -3730,13 +3730,13 @@ void Aya::update_action()
         ADVANCE_TO(FighterFall);
         if (AT_SEQUENCE_START(1)) {
             pending_time_stop = 40;
-            dispatch_indexed_event_member(SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
             emit_effect(CommonEffectSpellCall, position_x, position_y + 120.0, facing, 1);
-            dispatch_indexed_sequence_window(0, 3, 60);
-            advance_secondary_event_effect_cycle();
+            use_hand_card(0, 3, 60);
+            advance_weather_forecast();
         }
         if (AT_SEQUENCE_START(3)) {
-            dispatch_character_wave_handle(24);
+            play_character_sound(24);
             float packet[3] = {0.0f, 0.0f, 8.0f};
             spawn_owned_object_via_manager(AyaObjectTenguMacroburst, position_x, position_y, facing,
                                            1, packet, 3);
@@ -3764,7 +3764,7 @@ void Aya::update_action()
         }
         if (AT_SEQUENCE_FRAME(0, 5)) {
             float packet[3] = {0.0f, 0.0f, 0.0f};
-            dispatch_character_wave_handle(6);
+            play_character_sound(6);
             spawn_owned_object_via_manager(AyaObjectTenguMacroburst, position_x, position_y, facing,
                                            1, packet, 3);
         }
@@ -3780,7 +3780,7 @@ void Aya::update_action()
         }
         if (count_0 > 0) {
             if (count_0 == 1) {
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 float packet[3] = {30.0f, -4.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectUnlistedSpell204, 116 * facing + position_x,
                                                position_y + 105.0, facing, 1, packet, 3);
@@ -3791,7 +3791,7 @@ void Aya::update_action()
                                                position_y + 105.0, facing, 1, packet, 3);
             }
             if (count_0 == 6) {
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 float packet[3] = {45.0f, -4.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectUnlistedSpell204, 116 * facing + position_x,
                                                position_y + 105.0, facing, 1, packet, 3);
@@ -3802,7 +3802,7 @@ void Aya::update_action()
                                                position_y + 105.0, facing, 1, packet, 3);
             }
             if (count_0 == 11) {
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 float packet[3] = {60.0f, -4.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectUnlistedSpell204, 116 * facing + position_x,
                                                position_y + 105.0, facing, 1, packet, 3);
@@ -3817,11 +3817,11 @@ void Aya::update_action()
         if (!sequence_index && !frame_timer) {
             if (frame_index == 2) {
                 pending_time_stop = 40;
-                dispatch_indexed_event_member(SystemSoundSpellDeclare);
+                play_shared_sound(SystemSoundSpellDeclare);
                 emit_effect(CommonEffectSpellCall, 8 * facing + position_x, position_y + 176.0,
                             facing, 1);
-                dispatch_indexed_sequence_window(0, 2, 60);
-                advance_secondary_event_effect_cycle();
+                use_hand_card(0, 2, 60);
+                advance_weather_forecast();
             }
             if (!frame_timer && frame_index == 5)
                 count_0 = 1;
@@ -3831,24 +3831,24 @@ void Aya::update_action()
 
     case AyaSpellTenguDouKaifuu: {
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
-        if (advance_frame_and_dispatch()) {
+        show_spell_background(2, 2);
+        if (advance_animation()) {
             set_action(FighterStand);
-            publish_texture_state(2, 60);
+            show_spell_background(2, 60);
         }
         if (!sequence_index && !frame_timer) {
             if (frame_index == 3) {
                 pending_time_stop = 40;
-                dispatch_indexed_event_member(SystemSoundSpellDeclare);
+                play_shared_sound(SystemSoundSpellDeclare);
                 emit_effect(CommonEffectSpellCall, 44 * facing + position_x, position_y + 138.0,
                             facing, 1);
-                dispatch_indexed_sequence_window(0, 2, 60);
-                advance_secondary_event_effect_cycle();
+                use_hand_card(0, 2, 60);
+                advance_weather_forecast();
             }
             if (!frame_timer && frame_index == 6) {
                 spawn_owned_object_via_manager(AyaObjectTenguDouKaifuu, position_x + 0.0,
                                                position_y + 100.0, facing, 1, 0, 0);
-                dispatch_character_wave_handle(12);
+                play_character_sound(12);
             }
         }
         return;
@@ -3857,7 +3857,7 @@ void Aya::update_action()
     case AyaSpellGensouFuubi: {
         if (!sequence_index || sequence_index == 4 || sequence_index == 9)
             resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if (sequence_index == 1 && attack_state.collision_result == th105::CollisionHitConfirm) {
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectGensouFuubi, position_x, position_y, facing, 1,
@@ -3879,7 +3879,7 @@ void Aya::update_action()
                 select_sequence(4);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 return;
             }
         }
@@ -3922,7 +3922,7 @@ void Aya::update_action()
                 if (!count_1 && attack_state.opponent->position_x < 640.0)
                     count_1 = 1;
                 if (position_y < 960.0) {
-                    dispatch_character_wave_handle(22);
+                    play_character_sound(22);
                     if (!(count_1 % 2)) {
                         packet[0] = 0.0f;
                         packet[1] = 120.0f;
@@ -4041,12 +4041,12 @@ void Aya::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
-            publish_texture_state(2, 60);
+            show_spell_background(2, 60);
         }
         if (AT_SEQUENCE_START(1)) {
-            dispatch_character_wave_handle(21);
+            play_character_sound(21);
             velocity_x = 60.0;
             velocity_y = 16.0;
             acceleration_y = 0.15f;
@@ -4073,36 +4073,36 @@ void Aya::update_action()
         }
         if (AT_SEQUENCE_FRAME(0, 3)) {
             pending_time_stop = 40;
-            dispatch_indexed_event_member(SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
             emit_effect(CommonEffectSpellCall, position_x - 80 * facing, position_y + 130.0, facing,
                         1);
-            dispatch_indexed_sequence_window(0, 5, 60);
-            advance_secondary_event_effect_cycle();
+            use_hand_card(0, 5, 60);
+            advance_weather_forecast();
         }
         return;
     }
 
     case AyaSpellKamaitachiBailing: {
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
-        if (advance_frame_and_dispatch()) {
+        show_spell_background(2, 2);
+        if (advance_animation()) {
             set_action(FighterStand);
-            publish_texture_state(2, 60);
+            show_spell_background(2, 60);
         }
         if (!sequence_index && !frame_timer) {
             if (frame_index == 2) {
                 pending_time_stop = 40;
-                dispatch_indexed_event_member(SystemSoundSpellDeclare);
+                play_shared_sound(SystemSoundSpellDeclare);
                 emit_effect(CommonEffectSpellCall, 32 * facing + position_x, position_y + 144.0,
                             facing, 1);
-                dispatch_indexed_sequence_window(0, 1, 60);
-                advance_secondary_event_effect_cycle();
+                use_hand_card(0, 1, 60);
+                advance_weather_forecast();
             }
             if (!frame_timer && frame_index == 8) {
                 float packet[3] = {position_y == 0.0 ? 0.0f : 1.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectKamaitachiBailing, position_x + 0.0,
                                                position_y + 100.0, facing, 1, packet, 3);
-                dispatch_character_wave_handle(13);
+                play_character_sound(13);
             }
         }
         return;
@@ -4112,7 +4112,7 @@ void Aya::update_action()
         if (!sequence_index || sequence_index == 4 || sequence_index == 5)
             resolve_stage_surface_landing_transition();
         if (sequence_index < 2)
-            publish_texture_state(2, 2);
+            show_spell_background(2, 2);
         if (sequence_index == 1) {
             if (!(sequence_time % 5))
                 emit_effect(CommonEffectSmokeB, position_x, 0.0f, facing, -1);
@@ -4145,11 +4145,11 @@ void Aya::update_action()
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_FRAME(0, 3)) {
             pending_time_stop = 40;
-            dispatch_indexed_event_member(SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
             emit_effect(CommonEffectSpellCall, position_x - 77 * facing, position_y + 144.0, facing,
                         1);
-            dispatch_indexed_sequence_window(0, 3, 60);
-            advance_secondary_event_effect_cycle();
+            use_hand_card(0, 3, 60);
+            advance_weather_forecast();
         }
         if (AT_SEQUENCE_START(1)) {
             float packet[2] = {0.0f, 0.0f};
@@ -4157,7 +4157,7 @@ void Aya::update_action()
                                            position_y + 45.0, facing, 1, packet, 1);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             set_velocity_polar(0.0f, 40.0f);
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         if (sequence_index == 1 && sequence_time > 20)
             select_sequence(4);
@@ -4167,26 +4167,26 @@ void Aya::update_action()
     }
 
     case AyaSpellKamaitachiBailing + SpellAirborne: {
-        publish_texture_state(2, 2);
-        if (advance_frame_and_dispatch()) {
+        show_spell_background(2, 2);
+        if (advance_animation()) {
             set_action(FighterFall);
-            publish_texture_state(2, 60);
+            show_spell_background(2, 60);
             acceleration_y = 0.6f;
         }
         if (!sequence_index && !frame_timer) {
             if (frame_index == 2) {
                 pending_time_stop = 40;
-                dispatch_indexed_event_member(SystemSoundSpellDeclare);
+                play_shared_sound(SystemSoundSpellDeclare);
                 emit_effect(CommonEffectSpellCall, 32 * facing + position_x, position_y + 144.0,
                             facing, 1);
-                dispatch_indexed_sequence_window(0, 1, 60);
-                advance_secondary_event_effect_cycle();
+                use_hand_card(0, 1, 60);
+                advance_weather_forecast();
             }
             if (!frame_timer && frame_index == 8) {
                 float packet[3] = {position_y == 0.0 ? 0.0f : 1.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectKamaitachiBailing, position_x + 0.0,
                                                position_y + 100.0, facing, 1, packet, 3);
-                dispatch_character_wave_handle(13);
+                play_character_sound(13);
             }
         }
         return;
@@ -4196,7 +4196,7 @@ void Aya::update_action()
         if (sequence_index == 6)
             resolve_stage_surface_landing_transition();
         if (sequence_index < 2)
-            publish_texture_state(2, 2);
+            show_spell_background(2, 2);
         if (sequence_index == 1) {
             if (!(sequence_time % 5))
                 emit_effect(CommonEffectSmokeB, position_x, 0.0f, facing, -1);
@@ -4227,11 +4227,11 @@ void Aya::update_action()
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_FRAME(0, 3)) {
             pending_time_stop = 40;
-            dispatch_indexed_event_member(SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
             emit_effect(CommonEffectSpellCall, position_x - 77 * facing, position_y + 144.0, facing,
                         1);
-            dispatch_indexed_sequence_window(0, 3, 60);
-            advance_secondary_event_effect_cycle();
+            use_hand_card(0, 3, 60);
+            advance_weather_forecast();
         }
         if (AT_SEQUENCE_START(1)) {
             float packet[2] = {0.0f, 0.0f};
@@ -4241,7 +4241,7 @@ void Aya::update_action()
                 emit_effect(CommonEffectSmokeB, position_x, stage_surface_height_at_x(this), facing,
                             -1);
             set_velocity_polar(0.0f, 40.0f);
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         if (sequence_index == 1 && sequence_time > 20) {
             select_sequence(4);
@@ -4254,7 +4254,7 @@ void Aya::update_action()
         resolve_stage_surface_landing_transition();
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_FRAME(0, 7)) {
-            dispatch_indexed_event_member(SystemSoundSpiritualStrike);
+            play_shared_sound(SystemSoundSpiritualStrike);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
@@ -4269,7 +4269,7 @@ void Aya::update_action()
         resolve_stage_surface_landing_transition();
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_FRAME(0, 3))
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         return;
     }
 
@@ -4287,7 +4287,7 @@ void Aya::update_action()
                     spawn_owned_object_via_manager(AyaStoryObjectSarutahikoGuidance,
                                                    -960 * facing + 640, position_y, facing, 1,
                                                    packet, 3);
-                    dispatch_character_wave_handle(5);
+                    play_character_sound(5);
                     state_0 = 2;
                 }
             }
@@ -4320,12 +4320,12 @@ void Aya::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryIdle);
             return;
         }
         if (AT_SEQUENCE_START(1)) {
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
             float packet[3] = {0.0f, 35.0f, 0.0f};
             spawn_owned_object_via_manager(AyaStoryObjectSarutahikoGuidance, position_x, position_y,
                                            facing, 1, packet, 3);
@@ -4354,7 +4354,7 @@ void Aya::update_action()
 
     case AyaHyouyouSenPatternA: {
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryIdle);
             return;
         }
@@ -4442,7 +4442,7 @@ void Aya::update_action()
                 break;
             }
             }
-            dispatch_character_wave_handle(20);
+            play_character_sound(20);
         }
         return;
     }
@@ -4465,7 +4465,7 @@ void Aya::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryIdle);
             return;
         }
@@ -4561,7 +4561,7 @@ void Aya::update_action()
                     break;
                 }
                 }
-                dispatch_character_wave_handle(20);
+                play_character_sound(20);
             }
             if (!frame_timer && frame_index == 15)
                 acceleration_y = 0.5f;
@@ -4593,7 +4593,7 @@ void Aya::update_action()
                 float packet[3] = {0.0f, 15.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaStoryObjectToriiTsumuji, 80 * facing + position_x,
                                                position_y, facing, 1, packet, 3);
-                dispatch_character_wave_handle(10);
+                play_character_sound(10);
             }
         }
         return;
@@ -4615,7 +4615,7 @@ void Aya::update_action()
                 if (packet[1] >= 90.0)
                     packet[1] = 90.0f;
                 packet[2] = 1.0f;
-                dispatch_character_wave_handle(22);
+                play_character_sound(22);
                 ++count_3;
                 if (!(count_3 % 2)) {
                     JITTER_ANGLE(packet, 0);
@@ -4651,7 +4651,7 @@ void Aya::update_action()
         }
         if (sequence_index == 2) {
             if (!(count_1 % 60))
-                attack_state.owner_fighter->dispatch_character_wave_handle(10);
+                attack_state.owner_fighter->play_character_sound(10);
             ++count_1;
             --delay_2;
             --delay_3;
@@ -4680,7 +4680,7 @@ void Aya::update_action()
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
                 if (!(count_1 % 180)) {
-                    dispatch_character_wave_handle(0);
+                    play_character_sound(0);
                     float packet[3];
                     WIDE_ANGLE(packet, 0);
                     packet[1] = 30.0f;
@@ -4688,7 +4688,7 @@ void Aya::update_action()
                     ORBIT_SPAWN(packet, 600.0, 100, 50.0);
                 }
                 if (count_1 % 180 == 90) {
-                    dispatch_character_wave_handle(0);
+                    play_character_sound(0);
                     float packet[3];
                     WIDE_ANGLE(packet, 1);
                     packet[1] = 30.0f;
@@ -4698,7 +4698,7 @@ void Aya::update_action()
                 break;
             case DifficultyHard:
                 if (!(count_1 % 360)) {
-                    dispatch_character_wave_handle(0);
+                    play_character_sound(0);
                     float packet[3];
                     WIDE_ANGLE(packet, 0);
                     packet[1] = 30.0f;
@@ -4706,7 +4706,7 @@ void Aya::update_action()
                     ORBIT_SPAWN(packet, 600.0, 100, 50.0);
                 }
                 if (count_1 % 360 == 180) {
-                    dispatch_character_wave_handle(0);
+                    play_character_sound(0);
                     float packet[3];
                     WIDE_ANGLE(packet, 1);
                     packet[1] = 30.0f;
@@ -4717,7 +4717,7 @@ void Aya::update_action()
             }
             if (delay_2 <= 0) {
                 delay_2 = 10;
-                dispatch_character_wave_handle(22);
+                play_character_sound(22);
                 float packet[3];
                 packet[1] = RANDOM_FLOAT(30) + 120.0;
                 packet[2] = 3.0f;
@@ -4764,7 +4764,7 @@ void Aya::update_action()
             spawn_owned_object_via_manager(AyaStoryObjectGensouFuubi, position_x,
                                            position_y + 100.0, facing, 1, packet, 3);
             facing = -1;
-            dispatch_character_wave_handle(21);
+            play_character_sound(21);
         }
         return;
     }
@@ -4774,20 +4774,20 @@ void Aya::update_action()
         if (AT_SEQUENCE_FRAME(0, 7)) {
             story_spell_result_eligible = 1;
             set_story_card_banner(-1);
-            publish_texture_state(2, -1);
+            show_spell_background(2, -1);
             restore_health_to_max();
             control_step = 0;
             control_phase = 1;
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             control_delay = 0;
             cpu_combo_roll = 0;
-            dispatch_indexed_event_member(SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
         }
         return;
     }
 
     case AyaStoryDownburst: {
-        advance_frame_and_dispatch();
+        advance_animation();
         if (AT_SEQUENCE_FRAME(0, 5))
             spawn_owned_object_via_manager(AyaObjectTenguDrumEffect, position_x, position_y, facing,
                                            1, 0, 0);
@@ -4808,7 +4808,7 @@ void Aya::update_action()
                     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y,
                                                    facing, -1, packet, 3);
             }
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         return;
     }
@@ -4817,7 +4817,7 @@ void Aya::update_action()
         if (!sequence_index) {
             velocity_y -= 0.3f;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -4832,11 +4832,11 @@ void Aya::update_action()
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
             sequence_index < 2) {
             position_x = 480.0;
-            publish_battle_layout_scalar(5.0f);
+            shake_camera(5.0f);
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y, facing,
                                            1, packet, 3);
-            dispatch_character_wave_handle(15);
+            play_character_sound(15);
             for (int angle = 0; angle < 360; angle += 60) {
                 packet[0] = angle + 30.0;
                 packet[1] = 15.0f;
@@ -4861,11 +4861,11 @@ void Aya::update_action()
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
             sequence_index < 2) {
             position_x = 800.0;
-            publish_battle_layout_scalar(5.0f);
+            shake_camera(5.0f);
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y, facing,
                                            1, packet, 3);
-            dispatch_character_wave_handle(15);
+            play_character_sound(15);
             for (int angle = 0; angle < 360; angle += 60) {
                 packet[0] = angle + 30.0;
                 packet[1] = 15.0f;
@@ -4890,5 +4890,5 @@ void Aya::update_action()
         update_common_action_state();
         return;
     }
-    advance_frame_and_dispatch();
+    advance_animation();
 }

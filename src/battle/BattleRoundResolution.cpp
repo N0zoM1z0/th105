@@ -3,7 +3,7 @@
 #include "battle/CardRewards.hpp"
 #include "BattleManagerStory.hpp"
 #include "battle/info/InfoManager.hpp"
-#include "battle/BattlePhaseBlock.hpp"
+#include "battle/StoryScenario.hpp"
 
 #include "battle/collision/Collision.hpp"
 
@@ -55,7 +55,7 @@ void CBattleManagerStory::advance_round_resolution()
         }
         player_defeated_in_segment = 0;
 
-        if (fighters[1]->consume_spell_sequence_entry() != 0) {
+        if (fighters[1]->finish_story_spell_card() != 0) {
             info_manager->bind_opponent_gauge_values();
             enter_battle_phase(BattlePhaseKnockout);
             return;
@@ -70,8 +70,8 @@ void CBattleManagerStory::advance_round_resolution()
         }
 
         fighters[1]->lost_match = 1;
-        if (g_battle_phase_block != 0) {
-            g_battle_phase_block->script.story_result.apply_rank_deltas(
+        if (g_story_scenario != 0) {
+            g_story_scenario->script.story_result.apply_rank_deltas(
                 damage_rank_delta, time_rank_delta, spell_rank_delta);
         }
         fighters[0]->defeat_state = FighterDefeatNone;

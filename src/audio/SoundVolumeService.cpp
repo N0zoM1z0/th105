@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-void WaveServiceLifetime::dispatch_wave_handle(unsigned handle)
+void WaveServiceLifetime::play_sound(unsigned handle)
 {
     if (handle == 0)
         return;

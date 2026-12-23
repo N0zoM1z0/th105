@@ -1,7 +1,7 @@
 #pragma once
 
 #include "battle/animation/AttackObject.hpp"
-#include "battle/fighter/FighterPhaseRenderState.hpp"
+#include "battle/fighter/AfterimageTrail.hpp"
 #include "battle/fighter/SpellCutIn.hpp"
 #include "battle/GameMode.hpp"
 #include "battle/ComboModifiers.hpp"
@@ -46,7 +46,7 @@ public:
     virtual void initialize_battle_state();
     virtual void update_movement_action_state();
     virtual unsigned char handle_system_command(int command) = 0;
-    virtual void dispatch_input() = 0;
+    virtual void choose_input_action() = 0;
     virtual unsigned char build_command_flags() = 0;
     virtual void update_cpu_action_policy() = 0;
     virtual void update_control_mode() = 0;
@@ -118,7 +118,7 @@ public:
     short card_gauge;
     signed char hand_count;
     signed char hand_capacity;
-    std::deque<FighterSequenceSlot> hand;
+    std::deque<HandCard> hand;
     CSprite unused_sprite;
     // Effective levels are rebuilt from the learned slots each frame.
     // Negative learned levels disable that skill variant.
@@ -135,7 +135,7 @@ public:
     std::deque<PatGroup> pat_groups;
     // Frames the render history keeps recording; at or below zero it drains.
     int render_countdown;
-    FighterPhaseRenderState render_history;
+    AfterimageTrail render_history;
     unsigned char unused_render_flag;
     std::deque<unsigned> spell_background_handles;
     short spell_overlay_ticks; // Positive values tick down; -1 stays active.
@@ -166,9 +166,8 @@ public:
     unsigned secondary_command_flags;
     signed char fighter_category; // Selected at construction, after binding this side's input.
 
-    void dispatch_indexed_sequence_window(signed char relative_index, int outcome,
-                                          int source_token);
-    unsigned char rotate_front_spell_sequence_entry_to_back();
+    void use_hand_card(signed char relative_index, int outcome, int source_token);
+    unsigned char rotate_hand();
     void zero_velocity_acceleration();
     int configure_render_history(int countdown, signed char period, int color_mask);
     // Action gain applies card_gain_multiplier before crediting the meter.
@@ -183,32 +182,32 @@ public:
                                                     const float *words, int word_count);
     void face_opponent_and_flip_horizontal_velocity();
     unsigned char resolve_stage_surface_landing_transition();
-    void publish_texture_state(signed char spell_background_index, short duration);
+    void show_spell_background(signed char spell_background_index, short duration);
     void consume_spirit(short amount, int floor_value);
     // Collision callers pass an already computed award; this caps the meter.
     void add_card_gauge(short award);
     void reduce_card_gauge(short drain);
     void apply_collision_healing(short amount);
-    void discard_front_hand_entry();
+    void discard_front_hand_card();
     void set_story_card_banner(int hold_frames);
     void set_opponent(Character *opponent);
     void restore_health_to_max();
-    void advance_secondary_event_effect_cycle();
+    void advance_weather_forecast();
     void update_scripted_input_state();
     void update_input();
-    bool can_afford_hand_entry(signed char index);
-    unsigned char consume_spell_sequence_entry();
+    bool can_afford_hand_card(signed char index);
+    unsigned char finish_story_spell_card();
     void draw_card_into_hand();
     void request_time_stop(short value);
     void update_cpu_input();
     int reset_input_snapshot();
     void load_pat_data_and_palette_resources();
-    void load_indexed_character_wave_resources();
+    void load_character_sounds();
     void initialize_fighter_spell_resources();
     void crush_spirit_orbs(char count);
     unsigned char try_high_jump_from_direction();
-    void dispatch_spell_card_action(int action_id, int window_value);
-    short lookup_command_gate_value(short command_key);
+    void start_spell_card(int action_id, int window_value);
+    short cancel_window_of(short command_key);
     unsigned char try_high_jump_cancel(int window_value, int bypass_window_gate);
     unsigned char try_ground_dash(int window_value, int bypass_back_dash_window);
     unsigned char try_air_dash_forward(int window_value, int bypass_window_gate,
@@ -268,7 +267,7 @@ enum FighterAttackActionRange {
 
 // Absolute Y above zero and no remaining untech time, in a hit reaction.
 
-typedef char CharacterPhaseSize[sizeof(FighterPhaseRenderState) == 0x14 ? 1 : -1];
+typedef char CharacterPhaseSize[sizeof(AfterimageTrail) == 0x14 ? 1 : -1];
 typedef char CharacterSpellSize[sizeof(SpellDeck) == 0x68 ? 1 : -1];
 typedef char CharacterSize[sizeof(Character) == 0x730 ? 1 : -1];
 #define TH105_CHARACTER_OFFSET(member, offset) \

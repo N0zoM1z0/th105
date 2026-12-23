@@ -31,17 +31,16 @@ enum FighterCardAction {
     FIGHTER_USE_GUARD_REVERSAL_CARD = 696
 };
 
-struct FighterSequenceSlot {
+struct HandCard {
     short record_id; // Also identifies story health records, not just playable cards.
     unsigned short card_cost;
     CSprite card_sprite; // Uses a texture kept by the card resources.
 };
 
-typedef char FighterSequenceSlotLayout[sizeof(FighterSequenceSlot) == 0x98 &&
-                                               offsetof(FighterSequenceSlot, record_id) == 0 &&
-                                               offsetof(FighterSequenceSlot, card_cost) == 2 &&
-                                               offsetof(FighterSequenceSlot, card_sprite) == 4
-                                           ? 1
-                                           : -1];
+typedef char HandCardLayout[sizeof(HandCard) == 0x98 && offsetof(HandCard, record_id) == 0 &&
+                                    offsetof(HandCard, card_cost) == 2 &&
+                                    offsetof(HandCard, card_sprite) == 4
+                                ? 1
+                                : -1];
 
 } // namespace th105

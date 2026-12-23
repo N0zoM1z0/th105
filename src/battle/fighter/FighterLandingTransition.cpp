@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 
 #include "battle/BattleCamera.hpp"
 #include "characters/Character.hpp"
@@ -59,14 +59,14 @@ unsigned char Character::resolve_stage_surface_landing_transition()
 
 } // namespace th105
 
-void AttackObject::publish_battle_layout_scalar(float value)
+void AttackObject::shake_camera(float value)
 {
     th105::g_battle_camera.start_shake(value);
 }
 
-void AnimationObject::dispatch_indexed_event_member(unsigned index)
+void AnimationObject::play_shared_sound(unsigned index)
 {
-    th105::dispatch_indexed_event(index);
+    th105::play_system_sound(index);
 }
 
 int AnimationObject::has_crossed_stage_surface_while_descending()

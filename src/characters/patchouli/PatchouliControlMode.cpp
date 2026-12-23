@@ -84,11 +84,11 @@ void Patchouli::update_control_mode()
                 story_target_respawn_ticks = -1;
                 spawn_owned_object_via_manager(PatchouliObjectJellyfishPrincessChild, position_x,
                                                position_y + 100.0, facing, 1, params, 3);
-                dispatch_character_wave_handle(12);
+                play_character_sound(12);
             }
             --story_ring_cooldown_ticks;
             if (story_ring_cooldown_ticks <= 0) {
-                dispatch_character_wave_handle(12);
+                play_character_sound(12);
                 float const phase = RANDOM_BELOW(360);
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
@@ -216,7 +216,7 @@ void Patchouli::update_control_mode()
                     anchor_y_1 = position_y + 100.0;
                 }
                 if (story_lattice_ring < rings) {
-                    dispatch_character_wave_handle(61);
+                    play_character_sound(61);
                     float const selected = RANDOM_BELOW(6);
                     float params[4];
                     for (float n = 0.0f; n < 6.0f; n += 1.0) {

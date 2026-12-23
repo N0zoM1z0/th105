@@ -1,11 +1,11 @@
 // 0x004540F0: loads the timeline commands.
-#include "ui/scene/SceneRenderCluster.hpp"
+#include "ui/scene/SceneTimelinePlayer.hpp"
 #include "ui/scene/SceneTimelineCommands.hpp"
 #include "engine/D3DRenderStates.hpp"
 #include "ui/scene/Title.hpp"
 
 namespace th105 {
-bool SceneRenderCluster::load_script(const char *path)
+bool SceneTimelinePlayer::load_script(const char *path)
 {
     CScript *script = &timeline_script;
     if (!script->load(path, 0))

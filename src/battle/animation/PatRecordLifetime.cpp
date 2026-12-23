@@ -25,20 +25,20 @@ CharacterFrameData::CharacterFrameData()
     primary_collision_box = 0;
     local_hurt_boxes.clear();
     local_attack_boxes.clear();
-    attack_box_descriptors.clear();
+    attack_box_edges.clear();
 }
 
 CharacterFrameData::~CharacterFrameData()
 {
-    for (unsigned int index = 0; index < attack_box_descriptors.size(); ++index) {
-        if (attack_box_descriptors[index] != 0)
-            delete attack_box_descriptors[index];
+    for (unsigned int index = 0; index < attack_box_edges.size(); ++index) {
+        if (attack_box_edges[index] != 0)
+            delete attack_box_edges[index];
     }
     if (primary_collision_box != 0)
         delete primary_collision_box;
     local_hurt_boxes.clear();
     local_attack_boxes.clear();
-    attack_box_descriptors.clear();
+    attack_box_edges.clear();
 }
 
 } // namespace th105

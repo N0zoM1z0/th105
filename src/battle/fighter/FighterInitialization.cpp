@@ -14,16 +14,15 @@
 #include "battle/fighter/FighterInitialization.hpp"
 
 // The two checked deque operations stay out of line.
-extern template th105::FighterSequenceSlot &
-std::deque<th105::FighterSequenceSlot>::operator[](unsigned int);
-extern template void std::deque<th105::FighterSequenceSlot>::_Tidy();
+extern template th105::HandCard &std::deque<th105::HandCard>::operator[](unsigned int);
+extern template void std::deque<th105::HandCard>::_Tidy();
 
 namespace th105 {
 
 namespace {
 
-typedef std::deque<FighterSequenceSlot> FighterSequenceDeque;
-typedef char FighterSequenceDeque_size[sizeof(FighterSequenceDeque) == 0x14 ? 1 : -1];
+typedef std::deque<HandCard> HandCardDeque;
+typedef char HandCardDeque_size[sizeof(HandCardDeque) == 0x14 ? 1 : -1];
 typedef char FighterDrawQueueCount_offset[offsetof(Character, spell_deck) +
                                                       offsetof(SpellDeck, draw_queue) +
                                                       offsetof(ShortDequeLayout, live_count) ==
@@ -31,7 +30,7 @@ typedef char FighterDrawQueueCount_offset[offsetof(Character, spell_deck) +
                                               ? 1
                                               : -1];
 
-__forceinline FighterSequenceSlot *checked_front_sequence_slot(FighterSequenceDeque *controller)
+__forceinline HandCard *front_hand_card(HandCardDeque *controller)
 {
     return &controller->begin()[0];
 }
@@ -185,15 +184,15 @@ void Character::initialize_battle_state()
             draw_card_into_hand();
         }
 
-        FighterSequenceSlot *front = checked_front_sequence_slot(&hand);
+        HandCard *front = front_hand_card(&hand);
         const int first_id = front->record_id;
         SpellCardRecord *record = lookup->find_local_then_common_spell_record(first_id);
         attack_state.health = attack_state.max_health = record->kind_payload;
         spell_background_index = 0;
 
-        front = checked_front_sequence_slot(&hand);
+        front = front_hand_card(&hand);
         if (front->record_id < FighterSpellCardFirst) {
-            const FighterSequenceSlot &selected = hand[0];
+            const HandCard &selected = hand[0];
             const int selected_id = selected.record_id;
             record = lookup->find_local_then_common_spell_record(selected_id);
             story_time_limit_frames = record->story_time_limit_frames;

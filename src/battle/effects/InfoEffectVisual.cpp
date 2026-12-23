@@ -1,6 +1,6 @@
 #include "battle/WeatherIds.hpp"
 #include "battle/effects/EffectIds.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "battle/animation/AnimationSpriteState.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
@@ -44,7 +44,7 @@ void InfoEffectObject::initialize_effect_action()
         color_alpha = 128;
         break;
     case KnockoutBurst:
-        dispatch_indexed_event_member(SystemSoundKnockoutBurst);
+        play_shared_sound(SystemSoundKnockoutBurst);
         break;
     case FirstCardReadyGlow:
         center_x = 20.0f;

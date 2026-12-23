@@ -8,7 +8,7 @@ namespace th105 {
 // A watcher asks for replay frames. One that has not seen this match's
 // setup gets the ACK info first; otherwise up to 60 frames from its
 // first frame go out, newest first.
-void CNetworkBase::dispatch_replay_request(unsigned channel, const CDPP_REQ_REPLAY *request)
+void CNetworkBase::answer_replay_request(unsigned channel, const CDPP_REQ_REPLAY *request)
 {
     if (request->match_serial != match_serial) {
         CDPP_ACK_INFO packet;

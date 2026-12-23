@@ -9,7 +9,7 @@ public:
     virtual void update_action();
     virtual void finalize_action();
     virtual void initialize_battle_state();
-    virtual void dispatch_input();
+    virtual void choose_input_action();
     virtual void update_cpu_action_policy();
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
@@ -29,7 +29,7 @@ public:
     __forceinline void dash_effects(bool reverse, double height, bool ahead);
     __forceinline void decelerate(double amount, bool clear);
     __forceinline void emit_shot_c(float *packet, double xoff, double yoff);
-    __forceinline bool entry(short seq);
+    __forceinline bool at_sequence_start(short seq);
     __forceinline void face_peer();
     __forceinline void fan_shot_c(double spread, double second, float second_speed, double xoff,
                                   double yoff, bool charged, float low, float high);
@@ -49,7 +49,7 @@ public:
     __forceinline void pair_mugen_no_michi(float mode);
     __forceinline th105::Character *peer();
     __forceinline void primary_lazy_fuyuurei_b();
-    __forceinline void publish_trial_welcome();
+    __forceinline void push_peer_away();
     __forceinline void recovery_jump(float vx);
     __forceinline void ring_dakkon_no_gi_a();
     __forceinline void ring_dakkon_no_gi_a_at(float *packet, int xoff);

@@ -1,5 +1,5 @@
 #pragma once
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 
 #include "battle/effects/BattleEnvironment.hpp"
 

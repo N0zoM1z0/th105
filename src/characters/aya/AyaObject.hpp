@@ -10,7 +10,6 @@ public:
     __forceinline AyaObject() {}
     virtual void update_action();
     virtual void finalize_action();
-    void update_action_state();
 };
 
 typedef char AyaObject_size_must_match[sizeof(AyaObject) == 0x388 ? 1 : -1];

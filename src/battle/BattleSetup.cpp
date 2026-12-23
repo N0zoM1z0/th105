@@ -1,9 +1,9 @@
-#include "battle/fighter/FighterPhaseContext.hpp"
+#include "battle/fighter/FighterRoster.hpp"
 #include "BattleSlotActivity.cpp"
 
 namespace th105 {
 
-Character *FighterPhaseContext::get_slot_character(unsigned slot) const
+Character *FighterRoster::get_slot_character(unsigned slot) const
 {
     return owned_slots[slot];
 }

@@ -1,5 +1,5 @@
 #include "BattleController.hpp"
-#include "battle/BattlePhaseBlock.hpp"
+#include "battle/StoryScenario.hpp"
 #include "BattleManagerStory.hpp"
 #include "BattleManagerBase.hpp"
 
@@ -10,7 +10,7 @@ void CBattleManagerStory::render_battle()
     CBattleManagerBase::render_battle();
     int phase = battle_phase;
     if (phase == BattlePhaseEntrance || phase == BattlePhaseResult || phase == BattlePhaseEndMenu) {
-        g_battle_phase_block->render_scenario();
+        g_story_scenario->render_scenario();
     }
 }
 

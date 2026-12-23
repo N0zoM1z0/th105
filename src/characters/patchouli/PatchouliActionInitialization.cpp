@@ -1,6 +1,6 @@
 // 0x0051D650: starting state of each action (velocity, hit state, timers).
 #include "battle/effects/EffectIds.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "PatchouliActionInitialization.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -571,7 +571,7 @@ void Patchouli::finalize_action()
             break;
         }
         emit_effect(skill_card_activation_effect(card), position_x, position_y, 1, 1);
-        dispatch_indexed_sequence_window(0, 1, 60);
+        use_hand_card(0, 1, 60);
         return;
     }
 
@@ -633,14 +633,14 @@ void Patchouli::finalize_action()
         zero_velocity_acceleration();
         story_spell_result_eligible = 1;
         set_story_card_banner(-1);
-        publish_texture_state(2, -1);
+        show_spell_background(2, -1);
         restore_health_to_max();
         control_step = 0;
         control_phase = 1;
         cpu_input_plan = CPU_PLAN_UNSELECTED;
         control_delay = 0;
         cpu_combo_roll = 0;
-        dispatch_indexed_event_member(SystemSoundSpellDeclare);
+        play_shared_sound(SystemSoundSpellDeclare);
         return;
 
     case FighterStoryEntrance:

@@ -54,7 +54,7 @@ void CNetworkServer::update_delay(int)
 // Each frame pushes the server's and the client's input in front of the
 // unacknowledged history and sends it; both inputs also enter the local
 // delay queues.
-void CNetworkServer::publish_input()
+void CNetworkServer::send_inputs()
 {
     CCriticalSection *lock = &packet_lock;
     lock->enter();

@@ -1,5 +1,5 @@
 #include "input/InputButtonIndex.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "ui/connect/MenuConnectState.hpp"
 #include "ui/design/DesignObjects.hpp"
 #include "input/Input.hpp"
@@ -36,16 +36,16 @@ void CMenuConnect::begin_address_edit()
 int CMenuConnect::select_list_entry()
 {
     if (list_cursor.update()) {
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
     } else if (get_combined_menu_hold_counters()->buttons[InputButtonA] == 1) {
         g_profile_message_main->enabled = false;
-        dispatch_indexed_event(SystemSoundConfirm);
+        play_system_sound(SystemSoundConfirm);
         parse_endpoint(list_rows[list_cursor.selection]);
         return MenuEditConfirmed;
     } else if (get_combined_menu_hold_counters()->buttons[InputButtonB] == 1 ||
                is_menu_initial_press(ScanEscape, 0, 0, 0)) {
         g_profile_message_main->enabled = false;
-        dispatch_indexed_event(SystemSoundCancel);
+        play_system_sound(SystemSoundCancel);
         return MenuEditCancelled;
     }
     return MenuEditPending;

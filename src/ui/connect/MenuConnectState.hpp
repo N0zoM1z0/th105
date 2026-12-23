@@ -1,6 +1,6 @@
 #pragma once
 #include "input/MenuInput.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 
 #include "MenuConnect.hpp"
 #include "ConnectConfigFile.hpp"

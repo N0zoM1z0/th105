@@ -45,7 +45,7 @@ int CSelectSV::update()
                 return SceneLoadingSV;
         }
     } else {
-        session->publish_input();
+        session->send_inputs();
         while (session->advance_frame()) {
             inputs[0]->update_player_input_counters_from_raw();
             inputs[1]->update_player_input_counters_from_raw();
@@ -79,7 +79,7 @@ int CSelectCL::update()
                 return SceneLoadingCL;
         }
     } else {
-        session->publish_input();
+        session->send_inputs();
         while (session->advance_frame()) {
             inputs[0]->update_player_input_counters_from_raw();
             inputs[1]->update_player_input_counters_from_raw();

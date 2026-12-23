@@ -3,7 +3,7 @@
 #include "Ending.hpp"
 #include "ui/menu/MenuContinueEnd.hpp"
 #include "audio/BgmTransition.hpp"
-#include "battle/BattlePhaseBlock.hpp"
+#include "battle/StoryScenario.hpp"
 #include "input/MenuInput.hpp"
 #include "ui/select/UiMenuStackControl.hpp"
 #include "input/DirectInputScanCodes.hpp"
@@ -20,9 +20,9 @@ int Ending::update()
         return g_scene_mode == SceneNoRequest ? SceneEnding : SceneTitle;
 
     if (cluster.ending_script_active) {
-        if (!g_battle_phase_block->run_scenario_step())
+        if (!g_story_scenario->run_scenario_step())
             cluster.ending_script_active = 0;
-        if (g_battle_phase_block->script.staff_roll_requested)
+        if (g_story_scenario->script.staff_roll_requested)
             cluster.staff_roll_active = 1;
     }
 
@@ -30,7 +30,7 @@ int Ending::update()
         if (!cluster.advance_timeline())
             cluster.staff_roll_active = 0;
         if (cluster.notify_fired && cluster.ending_script_active)
-            g_battle_phase_block->script.command_dispatch_paused = 0;
+            g_story_scenario->script.command_dispatch_paused = 0;
     }
 
     if (!cluster.ending_script_active) {

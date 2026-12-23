@@ -49,7 +49,7 @@ void UdongeObject::finalize_action()
             SPAWN_PARENTED(UdongeObjectShotB, -1, 3);
         }
         if (sequence_index == 1) {
-            owner_character->dispatch_character_wave_handle(2);
+            owner_character->play_character_sound(2);
             rotation_z = random_float(360);
             SCALE_RANDOMLY_INLINE(20, 0.1f, 0.8f);
             for (int n = 0; n < 5; ++n) {
@@ -626,7 +626,7 @@ void UdongeObject::finalize_action()
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
-            owner_character->dispatch_character_wave_handle(2);
+            owner_character->play_character_sound(2);
             rotation_z = random_float(360);
             SCALE_RANDOMLY_INLINE(20, 0.1f, 0.8f);
             for (int n = 0; n < 5; ++n) {
@@ -684,7 +684,7 @@ void UdongeObject::finalize_action()
             color_alpha = 192;
         }
         if (sequence_index == 14) {
-            owner_character->dispatch_character_wave_handle(2);
+            owner_character->play_character_sound(2);
             rotation_z = spawn_params[SpawnParamHeading];
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             payload[0] = rotation_z;

@@ -180,8 +180,9 @@ void CharacterObjectEx<FighterType, ObjectType>::update_ping_pong_motion_and_per
 }
 
 template <typename FighterType, typename ObjectType>
-unsigned char CharacterObjectEx<FighterType, ObjectType>::emit_repeated_effects_for_owner_state(
-    int mode, int big_orb_count, int small_orb_count)
+unsigned char CharacterObjectEx<FighterType, ObjectType>::scatter_if_owner_hit(int mode,
+                                                                               int big_orb_count,
+                                                                               int small_orb_count)
 {
     if (mode == ScatterOnOwnerHit) {
         short const owner_state = owner_character->current_action;
@@ -229,9 +230,8 @@ unsigned char CharacterObjectEx<FighterType, ObjectType>::emit_repeated_effects_
     CharacterObjectEx<Fighter, Fighter##Object>::position_relative_to_owner_offsets(int, int);   \
     template void                                                                                \
     CharacterObjectEx<Fighter, Fighter##Object>::update_ping_pong_motion_and_periodic_spawn();   \
-    template unsigned char                                                                       \
-    CharacterObjectEx<Fighter, Fighter##Object>::emit_repeated_effects_for_owner_state(int, int, \
-                                                                                       int);
+    template unsigned char CharacterObjectEx<Fighter, Fighter##Object>::scatter_if_owner_hit(    \
+        int, int, int);
 
 TH105_OBJECT_HELPERS(Reimu)
 TH105_OBJECT_HELPERS(Marisa)

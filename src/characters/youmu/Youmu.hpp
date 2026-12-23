@@ -12,7 +12,7 @@ public:
     virtual void update_action();
     virtual void finalize_action();
     virtual void initialize_battle_state();
-    virtual void dispatch_input();
+    virtual void choose_input_action();
     virtual void update_cpu_action_policy();
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);

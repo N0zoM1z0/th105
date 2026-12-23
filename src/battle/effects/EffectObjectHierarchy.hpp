@@ -99,7 +99,7 @@ public:
     virtual void initialize_effect_action();
     // Set once the weather has moved on; the effect then fades out.
     int retiring;
-    // The weather (g_event_runtime_state, 16 for none) the effect belongs to.
+    // The weather (g_scenery_weather, 16 for none) the effect belongs to.
     int spawn_weather;
     float drift;
     float unread_action_value;

@@ -163,11 +163,11 @@ void Aya::finalize_action()
         if (speed < 0) {
             velocity_x = 0;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
         }
         if (frame_timer == 0 && frame_index == 6) {
-            dispatch_character_wave_handle(27);
+            play_character_sound(27);
         }
         return;
     }
@@ -460,7 +460,7 @@ void Aya::finalize_action()
         velocity_x = 6.0f;
         velocity_y = -30.0f;
         work_short_0 = 0;
-        dispatch_character_wave_handle(14);
+        play_character_sound(14);
         return;
 
     case FighterStoryAltEntrance:
@@ -468,7 +468,7 @@ void Aya::finalize_action()
         velocity_x = 6.0f;
         velocity_y = -30.0f;
         work_short_0 = 0;
-        dispatch_character_wave_handle(14);
+        play_character_sound(14);
         return;
 
     default:

@@ -1,5 +1,5 @@
 #include "battle/BattleController.hpp"
-#include "battle/BattlePhaseBlock.hpp"
+#include "battle/StoryScenario.hpp"
 #include "assets/CsvContext.hpp"
 #include <string>
 #include <stddef.h>
@@ -12,7 +12,7 @@ extern "C" const char scenario_page_path_format[] = "data/scenario/%s/%03d.txt";
 extern "C" const char scenario_csv_prefix[] = "data/csv/";
 extern "C" const char scenario_story_suffix[] = "/story.csv";
 
-void BattlePhaseBlock::load_next_story_page()
+void StoryScenario::load_next_story_page()
 {
     char path[260];
     wsprintfA(path, scenario_page_path_format, character_name.c_str(), page_index);
@@ -21,8 +21,8 @@ void BattlePhaseBlock::load_next_story_page()
     ++page_index;
 }
 
-void BattlePhaseBlock::initialize_story(int character_key, CInputManager *selected_input,
-                                        int selected_difficulty)
+void StoryScenario::initialize_story(int character_key, CInputManager *selected_input,
+                                     int selected_difficulty)
 {
     const char *name = character_key_to_name(character_key);
     character_name.assign(name, strlen(name));

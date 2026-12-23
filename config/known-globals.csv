@@ -4,12 +4,12 @@ address,name,module,confidence,evidence
 0x006FA898,g_stage_surface_heights,battle,observed,Exact 0x0046AE70 passes this address to memset size 0x1400 as the retained 1280-float stage-surface array
 0x006FA88E,g_card_reward_rolls,battle,observed,Battle and scenario results add reward draws; 0x004404F0 attempts them when building the end menu
 0x006FA88F,g_battle_stage,battle,observed,Exact 0x00470F00 compares this byte with 6 in round phase 5; current PE virtual mapping defines zero initialization
-0x006FBC98,g_pair_state,battle,observed,Exact 0x0046AE70 clears this scalar immediately after collision reset in retained pair initialization semantics
+0x006FBC98,g_battle_frames,battle,observed,Exact 0x0046AE70 clears this scalar immediately after collision reset in retained pair initialization semantics
 0x006FBC9C,fighter_phase_context,battle,observed,Exact 0x0046AE70 and exact 0x00470880/0x00470A60 repeatedly use this shared fighter slot context
 0x006FBCA0,battle_object_setup_manager,battle,observed,Exact 0x00470880 loads this pointer before the current battle render-state reset helper 0x00466DF0
 0x006FBCA8,g_info_manager,battle,observed,Exact 0x0045D110 indexes player callback records from this manager and exact 0x00470880 publishes it into controller field 0x8C
 0x006FBCB0,effect_sink,battle,observed,Exact 0x0046AE70 and exact 0x00470A60 dispatch effect/roster virtual calls through this shared pointer
-0x006FBCB4,g_battle_phase_block,battle,observed,Current IDA names this Block and accepted battle transition/runtime functions repeatedly use it as the shared BattlePhaseBlock pointer
+0x006FBCB4,g_story_scenario,battle,observed,Current IDA names this Block and accepted battle transition/runtime functions repeatedly use it as the shared StoryScenario pointer
 0x006FBCC0,global_battle_setup_state,battle,observed,Exact 0x0046AE70 and exact 0x00470880/0x00470A60 call pair/setup state helpers on this object
 0x006FCF70,g_scenario_event_name_map,battle,observed,Exact 0x0043BFD0 uses this std::map base/sentinel with head pointer at addend 4; current init/destruction xrefs agree
 0x00702798,g_title_resource_manager,assets,observed,Exact 0x00433A80 loads this manager immediately before the current title-resource release helper and broad asset/UI xrefs agree
@@ -23,14 +23,14 @@ address,name,module,confidence,evidence
 0x007036C0,g_title_texture_cache_host,assets,observed,Current IDA asset/UI xrefs share this polymorphic texture cache host; exact title resource release uses its vtable slot +0x104
 0x006FA21C,g_renderer,rendering,observed,Extensive current IDA render-path xrefs share this initialized CRenderer object; exact GuideOverlay render uses it around overlay drawing
 0x00703858,g_direct_sound_globals,audio,observed,Current IDA initialization xrefs establish primary/direct_sound/listener pointers at +0/+4/+8; exact shutdown uses all three fields and exact create-buffer uses +4
-0x006FCA98,g_indexed_event_handles,battle,observed,Current 0x0043B1A9 indexes this 128-entry dword handle table under an unsigned <=0x7F guard before wave dispatch
+0x006FCA98,g_system_sound_handles,battle,observed,Current 0x0043B1A9 indexes this 128-entry dword handle table under an unsigned <=0x7F guard before wave dispatch
 0x00702288,g_wave_service_lifetime,battle,observed,Current 0x0043B1B1 loads this object into ECX before 0x00401D50 dispatches the selected event handle
 0x006FBF20,g_player_slot_records,input,observed,Current get_player_slot_record uses this base with the unique 0x33C player-record stride
 0x006FBD38,g_selected_input_sources,input,observed,Current invalidate/read-source helpers share this indexed signed-byte source table
 0x006FBD3C,g_selected_inputs,input,observed,Current invalidate/get-selected-input helpers share this indexed pointer table
 0x006FCF80,g_combined_menu_input,input,observed,Current combined-menu-input accessor returns this base and current callers consume counter fields at +0x38/+0x3C
 0x006FBDD0,g_player2_input,input,observed,Current get_replay_storage returns this storage and accepted battle/input callers resolve the helper
-0x006FBD44,g_session_setup_option,input,observed,Current getter/setter at 0x0043B070/0x0043B080 share this option dword
+0x006FBD44,g_session_replay_option,input,observed,Current getter/setter at 0x0043B070/0x0043B080 share this option dword
 0x006FBD5C,g_network_session,network,observed,Current 0x0043B090 returns this session pointer and accepted control/setup callers resolve it
 0x006FA1FC,g_mt19937_index,engine,observed,Exact 0x004066B0 reads/writes this MT19937 index; target initial dword is 625
 0x006FDEF0,g_mt19937_state,engine,observed,Exact 0x004066B0 indexes this 624-word loader-zero MT19937 state array with standard 227/623 split
@@ -46,8 +46,8 @@ address,name,module,confidence,evidence
 0x006E6958,g_menu_cursor_sprite,ui,observed,Current Menu::render_cursor loads this shared cursor sprite base into ECX; scale fields are at +0x88/+0x8C and current IDA shows twelve menu callers of the helper
 0x006FC618,g_global_input_state,input,observed,Current 0x0043ABD0 and 0x0043ABF0 both load this receiver before canonical-exact state-table member calls; canonical PE places it in loader-zero virtual .data tail beyond raw-backed bytes
 0x006FA890,g_announced_weather,battle,observed,Current Environment::announce_weather writes the requested event id here before effect lookup; canonical target bytes are zero
-0x006FBCAC,g_event_effect_state,battle,observed,Current announce_weather and adjacent battle/event paths load this shared state-controller pointer before 0x00469DF0/0x00469D50 state publication
-0x006FBF14,g_bootstrap_effect_frames,battle,observed,"Shared event-effect map: bootstrap 43E2E0 writes DWORD key/value pairs; lookup 43C150 calls the 105-byte find at 45C320, whose signed comparisons read DWORD keys. Reader and writer share map<int,int>."
+0x006FBCAC,g_weather_scenery,battle,observed,Current announce_weather and adjacent battle/event paths load this shared state-controller pointer before 0x00469DF0/0x00469D50 state publication
+0x006FBF14,g_weather_banner_effects,battle,observed,"Shared event-effect map: bootstrap 43E2E0 writes DWORD key/value pairs; lookup 43C150 calls the 105-byte find at 45C320, whose signed comparisons read DWORD keys. Reader and writer share map<int,int>."
 0x006FA884,g_weather_forecast,battle,observed,Exact 0x00434E40 writes this id before lookup and exact 0x00435CE0 mirrors selected pair mode here; current 0x00473F90 reads it across the 15-way mode dispatch
 0x006FBD48,g_async_scene_load_request,ui,observed,Current async loader 0x0043B580 switches on this request and clears it; current 0x0043B840 publishes new requests; canonical PE maps loader-zero storage
 0x006FBD50,g_scene_fade_value,ui,observed,Current frame update 0x0043B4A0 integrates/clamps this 0..1 fade scalar; exact fade setup helpers initialize it on nonpositive durations
@@ -59,7 +59,7 @@ address,name,module,confidence,evidence
 0x007036A0,g_d3d_backend,rendering,observed,Current D3D9 Reset/GetSwapChain/SetTexture/BeginScene/EndScene/Release call sites close one backend aggregate: CCriticalSection +0; IDirect3D9* +0x1C; IDirect3DDevice9* +0x20; IDirect3DSwapChain9* +0x24; D3DCAPS9 +0x28; D3DPRESENT_PARAMETERS +0x158; D3DDISPLAYMODE +0x190; listener list +0x1AC
 0x006FBCA4,g_scene_renderer,ui,observed,Current scene/UI paths publish and clear this shared polymorphic renderer pointer; exact 0x0041E040 frames its virtual slot-14 render call and canonical PE initial storage is loader-zero
 0x006FD02C,g_profile_message_main,ui,observed,Current profile confirmation/message helpers both clear this loader-zero UiDesignObject pointer's enabled byte at +0x14; exact confirmation recovery independently fixes the address
-0x006FBCB8,g_battle_render_pass,render,observed,Current auxiliary/main AnimationObject render paths reset/advance this pass byte and exact recovery reproduces those accesses
+0x006FBCB8,g_stencil_reference,render,observed,Current auxiliary/main AnimationObject render paths reset/advance this pass byte and exact recovery reproduces those accesses
 0x006FD398,g_render_effect_service,render,observed,Current sprite render-effect facade family loads this shared service pointer and dispatches v4Arg0 through stable vtable slots
 0x00702A1C,g_main_window,platform,observed,Current window/bootstrap xrefs and exact CMenuConfig update share this HWND cell; config update passes it to SendMessageA
 0x00703818,g_config_window_mode_state,platform,observed,Current startup/window paths and exact CMenuConfig update share this dword; zero means config byte +0x70 is enabled

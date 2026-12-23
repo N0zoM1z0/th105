@@ -928,11 +928,11 @@ def main() -> int:
             line = re.sub(r'\b%s(\s*\*)' % re.escape(view), r'Character\1', line)
             line = re.sub(r'^(?:virtual|static)\s+', '', line)
             if owner in ROSTER:
-                line = re.sub(r'\b(Character|CharacterEx|FighterSequenceSlot|AttackCandidate)\b', r'th105::\1', line)
+                line = re.sub(r'\b(Character|CharacterEx|HandCard|AttackCandidate)\b', r'th105::\1', line)
                 line = line.replace('th105::th105::', 'th105::')
             if f'    {line};' not in additions:
                 additions.append(f'    {line};')
-    known = {'th105', 'Character', 'CharacterEx', 'FighterSequenceSlot', 'AttackCandidate', 'void', 'int',
+    known = {'th105', 'Character', 'CharacterEx', 'HandCard', 'AttackCandidate', 'void', 'int',
              'char', 'short', 'float', 'double', 'unsigned', 'signed', 'const', 'bool', 'long'}
     forwards = []
     for k, line in enumerate(additions):

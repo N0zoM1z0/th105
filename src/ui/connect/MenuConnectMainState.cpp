@@ -1,6 +1,6 @@
 #include "input/InputButtonIndex.hpp"
 #include <boost/regex.hpp>
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "input/MenuInput.hpp"
 // 0x00444830: the connect menu's main state.
 #include "MenuConnect.hpp"
@@ -31,9 +31,9 @@ bool CMenuConnect::update_main_menu()
 {
     HoldCounters *input = &g_active_menu_input->hold;
     if (main_cursor.update())
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
     if (input->buttons[InputButtonA] == 1) {
-        dispatch_indexed_event(SystemSoundConfirm);
+        play_system_sound(SystemSoundConfirm);
         substate = JoinChooseEndpoint;
         switch (main_cursor.selection) {
         case ConnectItemHost:
@@ -82,11 +82,11 @@ bool CMenuConnect::update_main_menu()
             return false;
         }
     } else if (input->buttons[InputButtonB] == 1) {
-        dispatch_indexed_event(SystemSoundCancel);
+        play_system_sound(SystemSoundCancel);
         return false;
     }
     if (is_menu_initial_press(ScanEscape, false, false, false)) {
-        dispatch_indexed_event(SystemSoundCancel);
+        play_system_sound(SystemSoundCancel);
         return false;
     }
     return true;

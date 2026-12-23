@@ -69,7 +69,7 @@ void ScoreData::refresh_story_progress()
 
 void ScoreData::record_story_clear(int scenario_id, int difficulty)
 {
-    if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK)
+    if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK)
         return;
     if (get_network_session() != 0)
         return;

@@ -1,13 +1,13 @@
 #include "battle/animation/AnimationSpriteState.hpp"
 #include "battle/collision/Collision.hpp"
 #include "battle/BattleRenderHelpers.hpp"
-#include "FighterPhaseRenderState.hpp"
+#include "AfterimageTrail.hpp"
 #include "battle/animation/PatResourceContracts.hpp"
 #include "characters/CharacterEx.hpp"
 
 namespace th105 {
 
-typedef char HistorySize[sizeof(FighterPhaseRenderState) == 0x14 ? 1 : -1];
+typedef char HistorySize[sizeof(AfterimageTrail) == 0x14 ? 1 : -1];
 void Character::prepare_render_transform()
 {
     const float &frame_x = static_cast<short>(attack_state.collision_frame->pivot_x_bits);

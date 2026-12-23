@@ -15,7 +15,7 @@ void CBattleManagerArcade::enter_battle_phase(int phase)
 
     switch (phase) {
     case BattlePhaseMatchEnd:
-        g_info_manager->publish_transition_effect(InfoEffectObject::MatchKnockoutBanner);
+        g_info_manager->show_center_effect(InfoEffectObject::MatchKnockoutBanner);
         if (fighters[1]->lost_match != 0) {
             preload_next_opponent();
             if (fighters[1]->round_marks != 0)

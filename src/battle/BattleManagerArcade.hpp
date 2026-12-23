@@ -21,7 +21,7 @@ typedef char ArcadeOpponentProgress_extent[sizeof(ArcadeOpponentProgress) == 0x1
 struct CBattleManagerArcade : CBattleManager {
     CBattleManagerArcade();
     virtual void prepare_battle_setup(MatchSetup *setup);
-    virtual int run_info_phase_pipeline();
+    virtual int update_result();
     virtual void advance_round_resolution();
     virtual void enter_battle_phase(int value);
 

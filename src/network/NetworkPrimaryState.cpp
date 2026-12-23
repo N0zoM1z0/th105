@@ -27,13 +27,13 @@ unsigned char CNetworkClient::enter_scene(signed char scene)
     unsigned int available = endpoints[0].delayed_inputs.size();
     input_lock.leave();
     if (!available) {
-        publish_input();
+        send_inputs();
         return 0;
     }
     return 1;
 }
 
-void CNetworkClient::publish_input()
+void CNetworkClient::send_inputs()
 {
     CCriticalSection *lock = &packet_lock;
     lock->enter();
@@ -75,7 +75,7 @@ unsigned char CNetworkServer::enter_scene(signed char scene)
     unsigned int available = endpoints[0].delayed_inputs.size();
     input_lock.leave();
     if (available < adaptive_delay) {
-        publish_input();
+        send_inputs();
         return 0;
     }
     return 1;

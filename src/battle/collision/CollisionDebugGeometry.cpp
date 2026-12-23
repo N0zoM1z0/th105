@@ -23,7 +23,7 @@ void AttackObject::render_debug_geometry()
         for (int index = 0; index < attack_state.hurt_box_count; ++index) {
             const LocalAabb *box = &attack_state.hurt_boxes[index];
             if (box != 0) {
-                const ShapeWords *quad = attack_state.hurt_box_shape_ptrs[index];
+                const RotatedBoxEdges *quad = attack_state.hurt_box_shape_ptrs[index];
                 if (quad != 0) {
                     const int ux = quad->x0;
                     const int uy = quad->y0;
@@ -47,7 +47,7 @@ void AttackObject::render_debug_geometry()
         for (int index = 0; index < attack_state.attack_box_count; ++index) {
             const LocalAabb *box = &attack_state.attack_boxes[index];
             if (box != 0) {
-                const ShapeWords *quad = attack_state.attack_box_shape_ptrs[index];
+                const RotatedBoxEdges *quad = attack_state.attack_box_shape_ptrs[index];
                 if (quad != 0) {
                     const int ux = quad->x0;
                     const int uy = quad->y0;

@@ -14,15 +14,14 @@ void CommonSpellResources::clear_common_resources()
     for (SpellTextureHandles::iterator it = handles.begin(); it != handles.end(); ++it)
         g_title_resource_manager.release_title_resource_handle(*it);
     handles.clear();
-    g_title_resource_manager.release_title_resource_handle(g_common_spell_extra_handle);
+    g_title_resource_manager.release_title_resource_handle(g_common_spell_bar_texture);
     g_common_spell_tree.clear();
 }
 
 unsigned char CommonSpellResources::reload_common_resources(unsigned char red, unsigned char green,
                                                             unsigned char blue)
 {
-    g_common_spell_extra_handle =
-        g_title_resource_manager.load_texture(common_spell_bar_path, 0, 0);
+    g_common_spell_bar_texture = g_title_resource_manager.load_texture(common_spell_bar_path, 0, 0);
 
     TextFontConfig config;
     config.set_face(profile_ui_effect_label);

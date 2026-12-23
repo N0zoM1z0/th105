@@ -54,7 +54,7 @@ REACH_EXCEPTIONS = {
     ('?g_command_pattern_map_left@th105@@3QBEB', -0x30): "indexed by pattern[i] - '0'",
     ('?g_command_pattern_map_right@th105@@3QBEB', -0x30): "indexed by pattern[i] - '0'",
     ('?g_mt19937_state@th105@@3PAIA', -0x4): 'state[index - 1] with index >= 1',
-    ('?g_indexed_event_handles@th105@@3PAIA', 0x200): 'one-past-end bound of the 128-entry walk',
+    ('?g_system_sound_handles@th105@@3PAIA', 0x200): 'one-past-end bound of the 128-entry walk',
 }
 
 

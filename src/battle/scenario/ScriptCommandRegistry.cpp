@@ -1,4 +1,4 @@
-#include "ui/scene/SceneRenderCluster.hpp"
+#include "ui/scene/SceneTimelinePlayer.hpp"
 #include "ui/scene/SceneTimelineCommands.hpp"
 
 #include <utility>
@@ -38,7 +38,7 @@ CScript::register_command<TCommand4<unsigned char, unsigned char, unsigned char,
 
 namespace th105 {
 
-void SceneRenderCluster::register_builtin_commands()
+void SceneTimelinePlayer::register_builtin_commands()
 {
     timeline_script.register_command<TCommand2<int, int> >(TimelineTempo, "bpm");
     timeline_script.register_command<TCommand1<std::string> >(TimelineMusic, "bgm");

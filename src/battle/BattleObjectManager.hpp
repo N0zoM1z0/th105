@@ -80,8 +80,8 @@ struct BattleObjectManager {
 
     void render_tail();
     void apply_stage_projection(CSpriteEx *sprite);
-    void dispatch_request(unsigned background_id, float fade_in_delta);
-    void publish_stage(int stage, int fade_ticks, bool allow_queue);
+    void load_background(unsigned background_id, float fade_in_delta);
+    void set_stage(int stage, int fade_ticks, bool allow_queue);
 };
 
 typedef char BattleObjectManager_overlay_quad_offset

@@ -59,7 +59,7 @@ REVIEWED = {
         'the callee truncates the control word to unsigned short before use',
     '?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A':
         'opaque views span at most 0x68 bytes of the 0x458-byte service',
-    '?g_profile_ui_files@th105@@3VCProfileList@1@A':
+    '?g_profile_list@th105@@3VCProfileList@1@A':
         'the views declare member functions only and no storage',
     '_g_profile_ui_font':
         'both declarations name th105::TextFontOwner',

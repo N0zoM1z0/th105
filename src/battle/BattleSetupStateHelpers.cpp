@@ -1,5 +1,5 @@
 #include "battle/collision/Collision.hpp"
-#include "battle/fighter/FighterPhaseContext.hpp"
+#include "battle/fighter/FighterRoster.hpp"
 #include "BattleCamera.hpp"
 #include "SharedBattle.hpp"
 
@@ -213,7 +213,7 @@ void PracticeSettings::reset()
     air_recovery = PracticeRecoveryOff;
 }
 
-unsigned char FighterPhaseContext::finish_fighter_slot_setup(int slot)
+unsigned char FighterRoster::finish_fighter_slot_setup(int slot)
 {
     if (active_slots[slot])
         return 1;

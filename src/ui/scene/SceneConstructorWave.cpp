@@ -4,7 +4,7 @@
 #include "ui/scene/Fade.hpp"
 #include "ui/scene/Opening.hpp"
 #include "ui/scene/Ending.hpp"
-#include "battle/BattlePhaseBlock.hpp"
+#include "battle/StoryScenario.hpp"
 #include "ui/scene/LoadingWatch.hpp"
 #include "ui/scene/Title.hpp"
 #include "ui/design/Tile.hpp"
@@ -21,7 +21,7 @@ namespace th105 {
 
 void Ending::on_scene_enter(int)
 {
-    g_battle_phase_block->load_story_ending_page();
+    g_story_scenario->load_story_ending_page();
     cluster.register_builtin_commands();
     cluster.load_script(ending_staffroll_path);
 }

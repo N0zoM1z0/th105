@@ -37,8 +37,8 @@ struct ScoreData {
     enum { FINAL_STORY_ROUTE_CLEARED = 0x100 };
 
     ScoreData();
-    bool contains_bgm_path(const char *path);
-    void publish_bgm_path(const char *path);
+    bool has_played_bgm(const char *path);
+    void record_played_bgm(const char *path);
     bool load();
     void save();
     void initialize_defaults();

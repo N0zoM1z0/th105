@@ -1,6 +1,6 @@
 #include "BattleManagerStory.hpp"
 #include "battle/info/InfoManager.hpp"
-#include "battle/BattlePhaseBlock.hpp"
+#include "battle/StoryScenario.hpp"
 #include "BattleManagerBase.hpp"
 #include "BattleController.hpp"
 #include "GameMode.hpp"
@@ -16,10 +16,10 @@ void CBattleManagerStory::update_presentation()
     CBattleManagerBase::update_presentation();
 }
 
-int CBattleManagerStory::run_pipeline_and_transition()
+int CBattleManagerStory::update_entrance()
 {
     clear_fighter_input(this);
-    if (!g_battle_phase_block->run_scenario_step())
+    if (!g_story_scenario->run_scenario_step())
         enter_battle_phase(BattlePhaseRoundIntro);
     run_fighter_action_phase();
     run_fighter_physics_phase();
@@ -27,7 +27,7 @@ int CBattleManagerStory::run_pipeline_and_transition()
     return BattleFrameContinue;
 }
 
-int CBattleManagerStory::run_reset_pipeline()
+int CBattleManagerStory::update_round_intro()
 {
     if (info_manager->slide_progress != 0)
         --info_manager->slide_progress;
@@ -42,7 +42,7 @@ int CBattleManagerStory::run_reset_pipeline()
     return BattleFrameContinue;
 }
 
-int CBattleManagerStory::run_120_frame_pipeline()
+int CBattleManagerStory::update_knockout()
 {
     unsigned full_rate_from_frame;
     switch (round_transition_code) {
@@ -82,7 +82,7 @@ int CBattleManagerStory::run_120_frame_pipeline()
     return BattleFrameContinue;
 }
 
-int CBattleManagerStory::run_180_frame_pipeline()
+int CBattleManagerStory::update_match_end()
 {
     unsigned frame = frame_counter;
     if (frame > 180 || (frame & 3) == 0) {
@@ -97,9 +97,9 @@ int CBattleManagerStory::run_180_frame_pipeline()
 
     finish_frame();
     if (frame_counter > 300) {
-        if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
+        if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK) {
             if (fighters[0]->lost_match == 0) {
-                if (g_battle_phase_block->page_index < g_battle_phase_block->page_count) {
+                if (g_story_scenario->page_index < g_story_scenario->page_count) {
                     // Both Story terminal gates are still open.
                 } else {
                     return BattleFrameQuit;
@@ -115,19 +115,19 @@ int CBattleManagerStory::run_180_frame_pipeline()
     return BattleFrameContinue;
 }
 
-int CBattleManagerStory::run_info_phase_pipeline()
+int CBattleManagerStory::update_result()
 {
     clear_fighter_input(this);
 
     if (info_manager->slide_progress < 30)
         ++info_manager->slide_progress;
 
-    if (g_battle_phase_block->run_scenario_step() <= 0) {
+    if (g_story_scenario->run_scenario_step() <= 0) {
         if (fighters[0]->lost_match != 0) {
             enter_battle_phase(BattlePhaseEndMenu);
             return BattleFrameContinue;
         }
-        if (g_battle_phase_block->page_index >= g_battle_phase_block->page_count)
+        if (g_story_scenario->page_index >= g_story_scenario->page_count)
             return BattleFrameEnding;
 
         ScopedEventWait event;

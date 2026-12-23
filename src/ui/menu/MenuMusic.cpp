@@ -5,7 +5,7 @@
 #include "ui/profile/ProfileMenu.hpp"
 #include "ui/select/UiMenuStackControl.hpp"
 #include "audio/BgmPlayback.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "config/ScoreData.hpp"
 #include "input/MenuInput.hpp"
 #include "input/DirectInputScanCodes.hpp"
@@ -61,20 +61,20 @@ bool CMenuMusic::update_primary()
     if (cursor[0].update() | row_change) {
         if (cursors[1].selection == 15)
             cursors[0].selection = 0;
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
     }
 
     if (input->buttons[InputButtonA] == 1) {
         unsigned index = cursors[1].selection + 16 * cursors[0].selection;
         const std::string &path = music_list.paths[index];
-        if (get_score_data()->contains_bgm_path(path.c_str()))
+        if (get_score_data()->has_played_bgm(path.c_str()))
             play_bgm(music_list.paths[index].c_str());
     } else if (input->buttons[InputButtonC] == 1) {
-        dispatch_indexed_event(SystemSoundConfirm);
+        play_system_sound(SystemSoundConfirm);
         install_menu_object(new CProfileMenu());
     } else if (input->buttons[InputButtonB] == 1 ||
                is_menu_initial_press(ScanEscape, false, false, false)) {
-        dispatch_indexed_event(SystemSoundCancel);
+        play_system_sound(SystemSoundCancel);
         play_bgm(title_bgm_path);
         return false;
     }

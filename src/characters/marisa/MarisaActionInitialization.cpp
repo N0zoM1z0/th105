@@ -549,11 +549,11 @@ void Marisa::finalize_action()
 
     case FighterStoryEntrance:
         count_0 = 0;
-        dispatch_character_wave_handle(5);
+        play_character_sound(5);
         return;
 
     case FighterStoryAltEntrance:
-        dispatch_character_wave_handle(5);
+        play_character_sound(5);
         zero_velocity_acceleration();
         velocity_x = 15.0f;
         count_0 = 0;

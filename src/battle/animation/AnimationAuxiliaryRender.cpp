@@ -7,12 +7,12 @@ namespace th105 {
 
 void AuxiliarySprite::render_auxiliary()
 {
-    if (g_battle_render_pass > 250) {
-        g_battle_render_pass = 0;
+    if (g_stencil_reference > 250) {
+        g_stencil_reference = 0;
         g_renderer.apply_stencil_pass(StencilClear, 0);
     }
     g_renderer.apply_stencil_pass(StencilToggle, 1);
-    g_renderer.apply_stencil_pass(StencilWriteReference, g_battle_render_pass + 2);
+    g_renderer.apply_stencil_pass(StencilWriteReference, g_stencil_reference + 2);
 
     sprite.reset_transform();
     sprite.scale_x(facing);
@@ -27,7 +27,7 @@ void AuxiliarySprite::render_auxiliary()
 
     g_battle_camera.apply_to_sprite(&sprite);
     sprite.finalize_render();
-    g_renderer.apply_stencil_pass(StencilTestReference, g_battle_render_pass + 1);
+    g_renderer.apply_stencil_pass(StencilTestReference, g_stencil_reference + 1);
 }
 
 } // namespace th105

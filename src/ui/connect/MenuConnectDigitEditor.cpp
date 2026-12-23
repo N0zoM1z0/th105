@@ -2,7 +2,7 @@
 #include "MenuConnectState.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "ui/design/DesignObjects.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "input/MenuInput.hpp"
 #include <stddef.h>
 #include "input/DirectInputScanCodes.hpp"
@@ -22,7 +22,7 @@ int CMenuConnect::edit_address()
         part = 4;
     }
     if (changed & 1) {
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
         if (editing_address) {
             int power = 1;
             for (int i = 0; i < digit; ++i)
@@ -35,7 +35,7 @@ int CMenuConnect::edit_address()
             editor_cursors[1].selection = 9 - port / power % 10;
         }
     } else if (changed & 2) {
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
         if (editing_address) {
             unsigned value = address[part];
             address[part] = 0;
@@ -63,12 +63,12 @@ int CMenuConnect::edit_address()
         }
     } else if (get_combined_menu_hold_counters()->buttons[InputButtonA] == 1) {
         g_profile_message_main->enabled = false;
-        dispatch_indexed_event(SystemSoundConfirm);
+        play_system_sound(SystemSoundConfirm);
         return MenuEditConfirmed;
     } else if (get_combined_menu_hold_counters()->buttons[InputButtonB] == 1 ||
                is_menu_initial_press(ScanEscape, 0, 0, 0)) {
         g_profile_message_main->enabled = false;
-        dispatch_indexed_event(SystemSoundCancel);
+        play_system_sound(SystemSoundCancel);
         return MenuEditCancelled;
     }
     return MenuEditPending;
@@ -78,13 +78,13 @@ int CMenuConnect::edit_port()
     MenuCursorState *cursor = editor_cursors;
     unsigned char changed = cursor[0].update() | (cursor[1].update() * 2);
     if (changed & 1) {
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
         int power = 1;
         for (int i = 0; i < 4 - editor_cursors[0].selection; ++i)
             power *= 10;
         editor_cursors[1].selection = 9 - port / power % 10;
     } else if (changed & 2) {
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
         unsigned value = port;
         int digit = 4 - editor_cursors[0].selection;
         port = 0;
@@ -99,12 +99,12 @@ int CMenuConnect::edit_port()
         }
     } else if (get_combined_menu_hold_counters()->buttons[InputButtonA] == 1) {
         g_profile_message_main->enabled = false;
-        dispatch_indexed_event(SystemSoundConfirm);
+        play_system_sound(SystemSoundConfirm);
         return MenuEditConfirmed;
     } else if (get_combined_menu_hold_counters()->buttons[InputButtonB] == 1 ||
                is_menu_initial_press(ScanEscape, 0, 0, 0)) {
         g_profile_message_main->enabled = false;
-        dispatch_indexed_event(SystemSoundCancel);
+        play_system_sound(SystemSoundCancel);
         return MenuEditCancelled;
     }
     return MenuEditPending;

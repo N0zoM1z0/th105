@@ -1,5 +1,5 @@
 #include "characters/CharacterIds.hpp"
-#include "FighterPhaseContext.hpp"
+#include "FighterRoster.hpp"
 #include "battle/collision/Collision.hpp"
 #include "characters/RosterFighters.hpp"
 
@@ -7,7 +7,7 @@
 
 namespace th105 {
 
-int FighterPhaseContext::create_fighter_for_slot(int slot, const MatchSetup::Side *setup)
+int FighterRoster::create_fighter_for_slot(int slot, const MatchSetup::Side *setup)
 {
     Character *fighter = 0;
 

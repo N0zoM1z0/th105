@@ -38,7 +38,7 @@ struct PatFrameRenderOptions {
 };
 
 // A frame's collision box in frame coordinates: the body box, the hit and
-// hurt boxes, and the oriented-box descriptors all use this 16-byte shape.
+// hurt boxes, and the oriented-box edges all use this 16-byte shape.
 struct LocalAabb {
     int left;
     int top;
@@ -49,7 +49,7 @@ struct LocalAabb {
 typedef char LocalAabb_size[sizeof(LocalAabb) == 0x10 ? 1 : -1];
 
 // A rotated box's two edge vectors (x0, y0) and (x1, y1).
-struct ShapeWords {
+struct RotatedBoxEdges {
     int x0;
     int y0;
     int x1;
@@ -77,7 +77,7 @@ typedef char FrameData_last_word_offset[offsetof(FrameData, texture_height_bits)
 typedef char FrameData_render_style_offset[offsetof(FrameData, render_style) == 0x14 ? 1 : -1];
 typedef char FrameData_payload_offset[offsetof(FrameData, render_options) == 0x18 ? 1 : -1];
 
-// Geometry controls in CharacterFrameData::state_flags. A supplied attack descriptor
+// Geometry controls in CharacterFrameData::state_flags. A supplied attack edges
 // takes precedence over rotation from the object's angle and pivot.
 enum PatFrameGeometryFlags {
     PatRotateLocalAttackBoxes = 0x00400000,
@@ -174,11 +174,11 @@ public:
     // +0x4A..+0x4B are natural alignment padding and are not copy members.
     unsigned state_flags;
     unsigned attack_flags;
-    // Collision preparation interprets these raw records as boxes/descriptors.
+    // Collision preparation interprets these raw records as boxes/edges.
     LocalAabb *primary_collision_box;
     std::vector<LocalAabb> local_hurt_boxes;
     std::vector<LocalAabb> local_attack_boxes;
-    std::vector<ShapeWords *> attack_box_descriptors;
+    std::vector<RotatedBoxEdges *> attack_box_edges;
 };
 
 struct PatGroup {

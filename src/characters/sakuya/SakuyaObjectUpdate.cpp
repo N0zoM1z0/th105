@@ -96,7 +96,7 @@ void SakuyaObject::update_action()
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         if (sequence_index <= 2) {
-            if (frame_index < 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 2))
+            if (frame_index < 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 2))
                 DEACTIVATE_AND_RETURN();
             if (frame_index == 0)
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -108,7 +108,7 @@ void SakuyaObject::update_action()
                  attack_state.collision_result == th105::CollisionGuardContact ||
                  attack_state.collision_result == th105::CollisionClashInterrupted ||
                  attack_state.collision_result == th105::CollisionClashResisted)) {
-                owner_character->dispatch_character_wave_handle(3);
+                owner_character->play_character_sound(3);
                 set_sequence_frame(2);
                 const double scale = 0.5 - RANDOM_FLOAT(30) * 0.01f;
                 velocity_x = -velocity_x * scale;
@@ -133,7 +133,7 @@ void SakuyaObject::update_action()
             facing = parent_object->facing;
         }
         if (sequence_index >= 4 && sequence_index <= 6) {
-            if (frame_index < 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4))
+            if (frame_index < 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 4))
                 DEACTIVATE_AND_RETURN();
             if (frame_timer == 0 && frame_index == 0)
                 replace_secondary_animation(994, 4.0f, 5, 2, 2);
@@ -141,7 +141,7 @@ void SakuyaObject::update_action()
                 (attack_state.collision_result == th105::CollisionGuardContact ||
                  attack_state.collision_result == th105::CollisionClashInterrupted ||
                  attack_state.collision_result == th105::CollisionClashResisted)) {
-                owner_character->dispatch_character_wave_handle(3);
+                owner_character->play_character_sound(3);
                 set_sequence_frame(2);
                 release_secondary_animation_renderer();
                 velocity_x = -velocity_x * (0.5 - RANDOM_FLOAT(30) * 0.01f);
@@ -158,7 +158,7 @@ void SakuyaObject::update_action()
         STEP_POSITION();
         if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1000.0, -160.0f))
             DEACTIVATE_AND_RETURN();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (frame_timer == 0 && frame_index == 2)
             --active;
@@ -170,7 +170,7 @@ void SakuyaObject::update_action()
         case 0:
         case 1:
         case 2: {
-            if (frame_index < 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4))
+            if (frame_index < 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 4))
                 DEACTIVATE_AND_RETURN();
             if (frame_timer == 0 && frame_index == 0)
                 replace_secondary_animation(994, 4.0f, 10, 2, 2);
@@ -179,7 +179,7 @@ void SakuyaObject::update_action()
                 if (CONTACT2468) {
                     attack_state.remaining_hits = 0;
                     set_sequence_frame(2);
-                    owner_character->dispatch_character_wave_handle(3);
+                    owner_character->play_character_sound(3);
                     sequence_time = 0;
                     release_secondary_animation_renderer();
                     velocity_x = -velocity_x * 0.5;
@@ -209,7 +209,7 @@ void SakuyaObject::update_action()
         STEP_POSITION();
         if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1000.0, -160.0f))
             DEACTIVATE_AND_RETURN();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (frame_timer == 0 && frame_index == 2)
             --active;
@@ -223,14 +223,14 @@ void SakuyaObject::update_action()
         case 2: {
             if (frame_timer == 0 && frame_index == 0)
                 replace_secondary_animation(994, 4.0f, 10, 2, 2);
-            if (frame_index <= 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5))
+            if (frame_index <= 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5))
                 DEACTIVATE_AND_RETURN();
             if (frame_index < 3) {
                 count_projectile_graze(5);
                 if (CONTACT2468) {
                     attack_state.remaining_hits = 0;
                     set_sequence_frame(4);
-                    owner_character->dispatch_character_wave_handle(3);
+                    owner_character->play_character_sound(3);
                     release_secondary_animation_renderer();
                     velocity_x = -velocity_x * (0.5 - RANDOM_FLOAT(30) * 0.01f);
                     velocity_y = static_cast<float>(RANDOM_FLOAT(30) * 0.05f) + 5.0;
@@ -264,7 +264,7 @@ void SakuyaObject::update_action()
         STEP_POSITION();
         if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1000.0, -160.0f))
             DEACTIVATE_AND_RETURN();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (frame_timer == 0 && frame_index == 3)
             --active;
@@ -281,7 +281,7 @@ void SakuyaObject::update_action()
         switch (sequence_index) {
         case 0:
         case 1:
-            if (frame_index == 0 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))
+            if (frame_index == 0 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 3))
                 DEACTIVATE_AND_RETURN();
             if (frame_timer == 0 && frame_index == 0)
                 replace_secondary_animation(994, 4.0f, 10, 2, 2);
@@ -289,7 +289,7 @@ void SakuyaObject::update_action()
                 if (CONTACT24768) {
                     release_secondary_animation_renderer();
                     set_sequence_frame(1);
-                    owner_character->dispatch_character_wave_handle(3);
+                    owner_character->play_character_sound(3);
                     sequence_time = 0;
                     velocity_x = -velocity_x;
                     velocity_y = RANDOM_FLOAT(40) * 0.1f + 6.0;
@@ -303,7 +303,7 @@ void SakuyaObject::update_action()
                     set_secondary_animation_alpha(alpha_1);
                 } else if (sequence_index == 0 && velocity_y < 0 &&
                            position_y <= stage_surface_height_at_x(this)) {
-                    owner_character->dispatch_character_wave_handle(3);
+                    owner_character->play_character_sound(3);
                     velocity_y = -velocity_y;
                     attack_state.collision_result = 0;
                     next_sequence_block();
@@ -338,7 +338,7 @@ void SakuyaObject::update_action()
             goto step_shot_cb;
         case 3:
         case 4:
-            if (frame_index == 0 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))
+            if (frame_index == 0 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 3))
                 DEACTIVATE_AND_RETURN();
             if (frame_timer == 0 && frame_index == 0)
                 replace_secondary_animation(994, 4.0f, 10, 2, 2);
@@ -346,7 +346,7 @@ void SakuyaObject::update_action()
                 if (CONTACT24768) {
                     release_secondary_animation_renderer();
                     next_sequence_frame();
-                    owner_character->dispatch_character_wave_handle(3);
+                    owner_character->play_character_sound(3);
                     sequence_time = 0;
                     velocity_x = -velocity_x;
                     velocity_y = RANDOM_FLOAT(40) * 0.1f + 6.0;
@@ -360,14 +360,14 @@ void SakuyaObject::update_action()
                     set_secondary_animation_alpha(alpha_1);
                 } else if (sequence_index == 3) {
                     if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
-                        owner_character->dispatch_character_wave_handle(3);
+                        owner_character->play_character_sound(3);
                         velocity_x = -velocity_x;
                         attack_state.collision_result = 0;
                         next_sequence_block();
                         rotation_z = -atan2_degrees(velocity_y, velocity_x);
                     }
                     if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left) {
-                        owner_character->dispatch_character_wave_handle(3);
+                        owner_character->play_character_sound(3);
                         velocity_x = -velocity_x;
                         attack_state.collision_result = 0;
                         next_sequence_block();
@@ -392,7 +392,7 @@ void SakuyaObject::update_action()
         }
     step_shot_cb:
         STEP_POSITION();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
         retire_inline:
             --active;
             return;
@@ -461,7 +461,7 @@ void SakuyaObject::update_action()
             --active;
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             --active;
@@ -546,7 +546,7 @@ void SakuyaObject::update_action()
             --active;
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
             --active;
@@ -600,7 +600,7 @@ void SakuyaObject::update_action()
                 advance_orbit();
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
             --active;
@@ -608,14 +608,13 @@ void SakuyaObject::update_action()
     case SakuyaObjectBounceNoBounce:
         if (attack_state.collision_result == th105::CollisionClashOverpowered || is_outside_wide())
             DEACTIVATE_AND_RETURN();
-        if (sequence_index <= 2 && frame_index < 2 &&
-            emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))
+        if (sequence_index <= 2 && frame_index < 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 3))
             DEACTIVATE_AND_RETURN();
         if (sequence_index == 0 || sequence_index == 1 || sequence_index == 2) {
             if (frame_index == 0) {
                 if (CONTACT24768) {
                     next_sequence_frame();
-                    owner_character->dispatch_character_wave_handle(3);
+                    owner_character->play_character_sound(3);
                     sequence_time = 0;
                     velocity_x = -velocity_x * 0.5;
                     velocity_y = RANDOM_FLOAT(40) * 0.1f + 6.0;
@@ -629,21 +628,21 @@ void SakuyaObject::update_action()
                 } else if (sequence_index < 2) {
                     if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
                         velocity_x = -velocity_x;
-                        owner_character->dispatch_character_wave_handle(3);
+                        owner_character->play_character_sound(3);
                         attack_state.collision_result = 0;
                         next_sequence_block();
                         rotation_z = -atan2_degrees(velocity_y, velocity_x);
                     }
                     if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left) {
                         velocity_x = -velocity_x;
-                        owner_character->dispatch_character_wave_handle(3);
+                        owner_character->play_character_sound(3);
                         attack_state.collision_result = 0;
                         next_sequence_block();
                         rotation_z = -atan2_degrees(velocity_y, velocity_x);
                     }
                     if (velocity_y > 0 && position_y >= g_battle_camera.viewport_top) {
                         velocity_y = -velocity_y;
-                        owner_character->dispatch_character_wave_handle(3);
+                        owner_character->play_character_sound(3);
                         attack_state.collision_result = 0;
                         next_sequence_block();
                         rotation_z = -atan2_degrees(velocity_y, velocity_x);
@@ -686,7 +685,7 @@ void SakuyaObject::update_action()
             replace_secondary_animation(994, 6.0f, 30, 2, 2);
         if (sequence_index == 0) {
             if (frame_index == 0) {
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 2))
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 2))
                     DEACTIVATE_AND_RETURN();
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 count_projectile_graze(10);
@@ -696,7 +695,7 @@ void SakuyaObject::update_action()
                     attack_state.collision_result == th105::CollisionClashResisted) {
                     release_secondary_animation_renderer();
                     next_sequence_frame();
-                    owner_character->dispatch_character_wave_handle(3);
+                    owner_character->play_character_sound(3);
                     sequence_time = 0;
                     velocity_x = -velocity_x * 0.25;
                     velocity_y = RANDOM_FLOAT(40) * 0.1f + 6.0;
@@ -723,7 +722,7 @@ void SakuyaObject::update_action()
         STEP_POSITION();
         if (OUTSIDE_BOUNDS(1680.0, -400.0, 1000.0, -160.0f))
             DEACTIVATE_AND_RETURN();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
             --active;
@@ -783,7 +782,7 @@ void SakuyaObject::update_action()
     case SakuyaObjectPropellingSilver:
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 2))
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 2))
                 DEACTIVATE_AND_RETURN();
             rotation_z += 20.0;
             if (frame_index <= 1) {
@@ -811,7 +810,7 @@ void SakuyaObject::update_action()
                     }
                     if (CONTACT24768) {
                         set_sequence_frame(3);
-                        owner_character->dispatch_character_wave_handle(3);
+                        owner_character->play_character_sound(3);
                         sequence_time = 0;
                         velocity_x = static_cast<unsigned>(selector_random_roll(16) - 8);
                         velocity_y = RANDOM_FLOAT(40) * 0.1f + 6.0;
@@ -890,7 +889,7 @@ void SakuyaObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
             --active;
@@ -898,7 +897,7 @@ void SakuyaObject::update_action()
     case SakuyaObjectSquareRicochet:
         if (attack_state.collision_result == th105::CollisionClashOverpowered ||
             (sequence_index <= 2 && frame_index < 2 &&
-             emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 3, 5)))
+             scatter_if_owner_hit(ScatterOnOwnerAirHit, 3, 5)))
             DEACTIVATE_AND_RETURN();
         if (sequence_index == 0 || sequence_index == 1 || sequence_index == 2) {
             if (frame_timer == 0 && frame_index == 0)
@@ -914,7 +913,7 @@ void SakuyaObject::update_action()
 
                 if (CONTACT24768 && attack_state.remaining_hits <= 0) {
                     next_sequence_frame();
-                    owner_character->dispatch_character_wave_handle(3);
+                    owner_character->play_character_sound(3);
                     release_secondary_animation_renderer();
                     sequence_time = 0;
                     velocity_x = -velocity_x;
@@ -931,7 +930,7 @@ void SakuyaObject::update_action()
                     set_secondary_animation_alpha(alpha_1);
                 } else if (sequence_index <= 2 && attack_state.remaining_hits > 1) {
                     if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
-                        owner_character->dispatch_character_wave_handle(3);
+                        owner_character->play_character_sound(3);
                         velocity_x = -velocity_x;
                         if (attack_state.collision_result == 0)
                             --attack_state.remaining_hits;
@@ -939,7 +938,7 @@ void SakuyaObject::update_action()
                         rotation_z = -atan2_degrees(velocity_y, velocity_x);
                     }
                     if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left) {
-                        owner_character->dispatch_character_wave_handle(3);
+                        owner_character->play_character_sound(3);
                         velocity_x = -velocity_x;
                         if (attack_state.collision_result == 0)
                             --attack_state.remaining_hits;
@@ -947,7 +946,7 @@ void SakuyaObject::update_action()
                         rotation_z = -atan2_degrees(velocity_y, velocity_x);
                     }
                     if (velocity_y > 0 && position_y >= g_battle_camera.viewport_top) {
-                        owner_character->dispatch_character_wave_handle(3);
+                        owner_character->play_character_sound(3);
                         velocity_y = -velocity_y;
                         if (attack_state.collision_result == 0)
                             --attack_state.remaining_hits;
@@ -955,7 +954,7 @@ void SakuyaObject::update_action()
                         rotation_z = -atan2_degrees(velocity_y, velocity_x);
                     }
                     if (velocity_y < 0 && position_y <= g_battle_camera.viewport_bottom) {
-                        owner_character->dispatch_character_wave_handle(3);
+                        owner_character->play_character_sound(3);
                         velocity_y = -velocity_y;
                         if (attack_state.collision_result == 0)
                             --attack_state.remaining_hits;
@@ -1004,7 +1003,7 @@ void SakuyaObject::update_action()
         case 0:
         case 1:
         case 2: {
-            if (frame_index < 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5))
+            if (frame_index < 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5))
                 DEACTIVATE_AND_RETURN();
             if (frame_timer == 0 && frame_index == 2) {
                 replace_secondary_animation(994, 4.0f, 10, 2, 2);
@@ -1014,7 +1013,7 @@ void SakuyaObject::update_action()
             if (frame_index < 3) {
                 if (CONTACT2468) {
                     attack_state.remaining_hits = 0;
-                    owner_character->dispatch_character_wave_handle(3);
+                    owner_character->play_character_sound(3);
                     set_sequence_frame(4);
                     release_secondary_animation_renderer();
                     velocity_x = -velocity_x * (0.5 - RANDOM_FLOAT(30) * 0.01f);
@@ -1066,7 +1065,7 @@ void SakuyaObject::update_action()
         STEP_POSITION();
         if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1000.0, -160.0f))
             DEACTIVATE_AND_RETURN();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (frame_timer == 0 && frame_index == 3)
             --active;
@@ -1076,7 +1075,7 @@ void SakuyaObject::update_action()
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
-            if (frame_index < 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))
+            if (frame_index < 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 3))
                 DEACTIVATE_AND_RETURN();
             if (frame_index == 0)
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -1095,7 +1094,7 @@ void SakuyaObject::update_action()
                 if (CONTACT2468) {
                     attack_state.remaining_hits = 0;
                     set_sequence_frame(4);
-                    owner_character->dispatch_character_wave_handle(3);
+                    owner_character->play_character_sound(3);
                     release_secondary_animation_renderer();
                     velocity_x = -velocity_x * (0.5 - RANDOM_FLOAT(30) * 0.01f);
                     velocity_y = static_cast<float>(RANDOM_FLOAT(30) * 0.05f) + 5.0;
@@ -1144,7 +1143,7 @@ void SakuyaObject::update_action()
         STEP_POSITION();
         if (OUTSIDE_BOUNDS(1580.0f, -300.0f, 1200.0f, -300.0f))
             DEACTIVATE_AND_RETURN();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             DEACTIVATE_AND_RETURN();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
             DEACTIVATE_AND_RETURN();
@@ -1187,7 +1186,7 @@ void SakuyaObject::update_action()
         }
         if (owner_character->attack_state.hit_stop != 0)
             return;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
             --active;
@@ -1298,7 +1297,7 @@ void SakuyaObject::update_action()
                 child_parameters[1] = 30;
                 child_parameters[2] = 1;
                 child_parameters[3] = 90;
-                owner_character->dispatch_character_wave_handle(13);
+                owner_character->play_character_sound(13);
 
                 float child_index = 0;
                 do {
@@ -1370,7 +1369,7 @@ void SakuyaObject::update_action()
             color_green -= 30;
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             --active;
             return;
         }
@@ -1409,7 +1408,7 @@ void SakuyaObject::update_action()
              owner_character->current_action != SakuyaSpellSoulSculpture || sequence_time >= 40))
             DEACTIVATE_AND_RETURN();
         STEP_POSITION();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
             --active;
@@ -1421,7 +1420,7 @@ void SakuyaObject::update_action()
             if (frame_index == 0) {
                 if (CONTACT24768) {
                     next_sequence_frame();
-                    owner_character->dispatch_character_wave_handle(3);
+                    owner_character->play_character_sound(3);
                     sequence_time = 0;
                     velocity_x = -velocity_x * 0.5;
                     velocity_y = RANDOM_FLOAT(40) * 0.1f + 6.0;
@@ -1435,28 +1434,28 @@ void SakuyaObject::update_action()
                 } else if (sequence_index < 1) {
                     if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
                         velocity_x = -velocity_x;
-                        owner_character->dispatch_character_wave_handle(3);
+                        owner_character->play_character_sound(3);
                         attack_state.collision_result = 0;
                         next_sequence_block();
                         rotation_z = -atan2_degrees(velocity_y, velocity_x);
                     }
                     if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left) {
                         velocity_x = -velocity_x;
-                        owner_character->dispatch_character_wave_handle(3);
+                        owner_character->play_character_sound(3);
                         attack_state.collision_result = 0;
                         next_sequence_block();
                         rotation_z = -atan2_degrees(velocity_y, velocity_x);
                     }
                     if (velocity_y > 0 && position_y >= g_battle_camera.viewport_top) {
                         velocity_y = -velocity_y;
-                        owner_character->dispatch_character_wave_handle(3);
+                        owner_character->play_character_sound(3);
                         attack_state.collision_result = 0;
                         next_sequence_block();
                         rotation_z = -atan2_degrees(velocity_y, velocity_x);
                     }
                     if (velocity_y < 0 && position_y <= 0) {
                         velocity_y = -velocity_y;
-                        owner_character->dispatch_character_wave_handle(3);
+                        owner_character->play_character_sound(3);
                         attack_state.collision_result = 0;
                         next_sequence_block();
                         rotation_z = -atan2_degrees(velocity_y, velocity_x);
@@ -1568,7 +1567,7 @@ void SakuyaObject::update_action()
                     float child[4] = {0, 0, 2, 0};
                     spawn_unparented_related_object(SakuyaObjectLuminesRicochet, 1280.0f,
                                                     position_y, facing, 1, child, 4);
-                    owner_character->dispatch_character_wave_handle(7);
+                    owner_character->play_character_sound(7);
                     velocity_x = -velocity_x;
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
@@ -1579,7 +1578,7 @@ void SakuyaObject::update_action()
                     float child[4] = {0, 0, 2, 0};
                     spawn_unparented_related_object(SakuyaObjectLuminesRicochet, 0, position_y,
                                                     facing, 1, child, 4);
-                    owner_character->dispatch_character_wave_handle(7);
+                    owner_character->play_character_sound(7);
                     velocity_x = -velocity_x;
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
@@ -1590,7 +1589,7 @@ void SakuyaObject::update_action()
                     float child[4] = {0, 0, 2, 0};
                     spawn_unparented_related_object(SakuyaObjectLuminesRicochet, position_x,
                                                     position_y, facing, 1, child, 4);
-                    owner_character->dispatch_character_wave_handle(7);
+                    owner_character->play_character_sound(7);
                     velocity_y = -velocity_y;
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
@@ -1600,7 +1599,7 @@ void SakuyaObject::update_action()
                     float child[4] = {0, 0, 2, 0};
                     spawn_unparented_related_object(SakuyaObjectLuminesRicochet, position_x,
                                                     position_y, facing, 1, child, 4);
-                    owner_character->dispatch_character_wave_handle(7);
+                    owner_character->play_character_sound(7);
                     velocity_y = -velocity_y;
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
@@ -1769,7 +1768,7 @@ void SakuyaObject::update_action()
                 count_projectile_graze(3);
                 if (owner_character->attack_state.health <= 0 || CONTACT24768) {
                     next_sequence_frame();
-                    owner_character->dispatch_character_wave_handle(3);
+                    owner_character->play_character_sound(3);
                     sequence_time = 0;
                     velocity_x = -velocity_x * 0.5;
                     velocity_y = RANDOM_FLOAT(40) * 0.1f + 6.0;
@@ -1789,7 +1788,7 @@ void SakuyaObject::update_action()
                             velocity_x *= 0.5;
                             velocity_y *= 0.5;
                         }
-                        owner_character->dispatch_character_wave_handle(3);
+                        owner_character->play_character_sound(3);
                         attack_state.collision_result = 0;
                         next_sequence_block();
                         rotation_z = -atan2_degrees(velocity_y, velocity_x);
@@ -1800,7 +1799,7 @@ void SakuyaObject::update_action()
                             velocity_x *= 0.5;
                             velocity_y *= 0.5;
                         }
-                        owner_character->dispatch_character_wave_handle(3);
+                        owner_character->play_character_sound(3);
                         attack_state.collision_result = 0;
                         next_sequence_block();
                         rotation_z = -atan2_degrees(velocity_y, velocity_x);
@@ -1811,7 +1810,7 @@ void SakuyaObject::update_action()
                             velocity_x *= 0.5;
                             velocity_y *= 0.5;
                         }
-                        owner_character->dispatch_character_wave_handle(3);
+                        owner_character->play_character_sound(3);
                         attack_state.collision_result = 0;
                         next_sequence_block();
                         rotation_z = -atan2_degrees(velocity_y, velocity_x);
@@ -1822,7 +1821,7 @@ void SakuyaObject::update_action()
                             velocity_x *= 0.5;
                             velocity_y *= 0.5;
                         }
-                        owner_character->dispatch_character_wave_handle(3);
+                        owner_character->play_character_sound(3);
                         attack_state.collision_result = 0;
                         next_sequence_block();
                         rotation_z = -atan2_degrees(velocity_y, velocity_x);
@@ -1976,7 +1975,7 @@ void SakuyaObject::update_action()
                 if (owner_character->attack_state.health <= 0 || CONTACT2468) {
                     attack_state.remaining_hits = 0;
                     set_sequence_frame(2);
-                    owner_character->dispatch_character_wave_handle(3);
+                    owner_character->play_character_sound(3);
                     sequence_time = 0;
                     velocity_x = -velocity_x * (0.5 - RANDOM_FLOAT(30) * 0.01f);
                     velocity_y = static_cast<float>(RANDOM_FLOAT(30) * 0.1f) + 5.0;
@@ -2028,7 +2027,7 @@ void SakuyaObject::update_action()
                 }
                 if (owner_character->attack_state.health <= 0 || CONTACT2468) {
                     attack_state.remaining_hits = 0;
-                    owner_character->dispatch_character_wave_handle(3);
+                    owner_character->play_character_sound(3);
                     set_sequence_frame(2);
                     release_secondary_animation_renderer();
                     velocity_x = -velocity_x * (0.5 - RANDOM_FLOAT(30) * 0.01f);
@@ -2096,7 +2095,7 @@ void SakuyaObject::update_action()
         if (position_x > 1780.0 || position_x < -500.0 || position_y > 1400.0f ||
             position_y < -560.0f)
             DEACTIVATE_AND_RETURN();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (frame_timer == 0 && frame_index == 3)
             --active;
@@ -2122,7 +2121,7 @@ void SakuyaObject::update_action()
                 }
                 if (owner_character->attack_state.health <= 0 || CONTACT2468) {
                     attack_state.remaining_hits = 0;
-                    owner_character->dispatch_character_wave_handle(3);
+                    owner_character->play_character_sound(3);
                     set_sequence_frame(2);
                     release_secondary_animation_renderer();
                     velocity_x = -velocity_x * (0.5 - RANDOM_FLOAT(30) * 0.01f);
@@ -2179,7 +2178,7 @@ void SakuyaObject::update_action()
         if (position_x > 1780.0 || position_x < -500.0 || position_y > 1400.0f ||
             position_y < -560.0f)
             DEACTIVATE_AND_RETURN();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (frame_timer == 0 && frame_index == 3)
             --active;
@@ -2257,7 +2256,7 @@ void SakuyaObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = 15.0f;
@@ -2271,7 +2270,7 @@ void SakuyaObject::update_action()
         }
         return;
     default:
-        advance_frame_and_dispatch();
+        advance_animation();
         return;
     }
     DEACTIVATE_AFTER_LAST_FRAME();

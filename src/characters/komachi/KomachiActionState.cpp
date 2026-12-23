@@ -1,5 +1,5 @@
 #include "battle/effects/EffectIds.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include <deque>
@@ -37,7 +37,7 @@ __forceinline unsigned char Komachi::ufacing()
     return facing;
 }
 
-__forceinline bool Komachi::entry(short seq)
+__forceinline bool Komachi::at_sequence_start(short seq)
 {
     return !sequence_time && !frame_timer && !frame_index && sequence_index == seq;
 }
@@ -64,7 +64,7 @@ __forceinline void Komachi::dash_effects(bool reverse, double height, bool ahead
     emit_effect(CommonEffectDashBurst, position_x, position_y + height,
                 reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
                 1);
-    dispatch_indexed_event_member(SystemSoundDash);
+    play_shared_sound(SystemSoundDash);
 }
 
 __forceinline void Komachi::idle_motion()
@@ -105,8 +105,8 @@ __forceinline void Komachi::normal_jump(float vx)
             return;
         }
     }
-    advance_frame_and_dispatch();
-    if (entry(1)) {
+    advance_animation();
+    if (at_sequence_start(1)) {
         velocity_x = vx;
         velocity_y = 15.0f;
         acceleration_y = 0.6f;
@@ -150,7 +150,7 @@ __forceinline void Komachi::recovery_jump(float vx)
             return;
         }
     }
-    if (advance_frame_and_dispatch()) {
+    if (advance_animation()) {
         if (fighter_category == FighterCategoryStoryOpponent) {
             set_action(FighterStoryIdle);
             melee_invulnerable_time = 3;
@@ -163,7 +163,7 @@ __forceinline void Komachi::recovery_jump(float vx)
     }
     if (sequence_index == 3 && frame_index == 1 && !frame_timer)
         face_peer();
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         velocity_y = 6.0f;
         velocity_x = vx;
         acceleration_y = 0.5f;
@@ -197,9 +197,9 @@ __forceinline void Komachi::high_jump(float vx, float vy, float gravity, bool cl
 
     if (sequence_index == 1 && velocity_y < 4.0f)
         select_sequence(2);
-    advance_frame_and_dispatch();
+    advance_animation();
 
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         velocity_x = vx;
         velocity_y = vy;
         acceleration_y = gravity;
@@ -224,11 +224,11 @@ __forceinline void Komachi::attack_far_a()
         decelerate(0.5, true);
     if (velocity_x > 0.0f && frame_index >= 7)
         decelerate(0.5, false);
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
     if (!frame_timer) {
         if (frame_index == 4) {
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
             carry_dash_momentum = 0;
         }
         if (!frame_timer) {
@@ -253,7 +253,7 @@ __forceinline void Komachi::charge(int xoff, double height)
 
 __forceinline void Komachi::ring_dakkon_no_gi_a()
 {
-    dispatch_indexed_event_member(SystemSoundSwingHeavy);
+    play_shared_sound(SystemSoundSwingHeavy);
     for (int angle = 0; angle < 360; angle += 45) {
         float packet[3] = {(static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
                                (angle + 30.0),
@@ -300,7 +300,7 @@ __forceinline void Komachi::stream_shot_b(int limit, double bias, int x, double 
                                           bool narrow)
 {
     if (count_1 % 2 == 0 && count_2 < limit) {
-        dispatch_character_wave_handle(0);
+        play_character_sound(0);
         float packet[3];
         if (narrow) {
             packet[0] = angle_2 - count_2 + 6.0;
@@ -331,9 +331,9 @@ __forceinline void Komachi::ground_shot_b(bool reverse, float low, float high)
         if (sequence_index == 1)
             stream_shot_b(10, 25.0, 113, 128.0, reverse, false);
     }
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         set_action(FighterStand);
         return;
     }
@@ -372,7 +372,7 @@ __forceinline void Komachi::fan_shot_c(double spread, double second, float secon
                                        float high)
 {
     charge_card_gauge(50);
-    dispatch_character_wave_handle(2);
+    play_character_sound(2);
     attack_state.collision_result = th105::CollisionHitConfirm;
     consume_spirit(200, 60);
     aim(low, high);
@@ -394,7 +394,7 @@ __forceinline void Komachi::skill_cost(int wave)
 {
     consume_spirit(200, 120);
     charge_card_gauge(50);
-    dispatch_character_wave_handle(wave);
+    play_character_sound(wave);
 }
 
 __forceinline void Komachi::fire_reaper_scythe(float mode, float extra)
@@ -414,9 +414,9 @@ __forceinline void Komachi::ground_reaper_scythe(float mode, float extra)
 {
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 4;
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         set_action(FighterStand);
         return;
     }
@@ -451,11 +451,11 @@ __forceinline void Komachi::stream_jibakurei(double speed)
             ++count_2;
         }
     }
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
     if (!frame_timer && frame_index == 10) {
         flag_0 = 1;
-        dispatch_character_wave_handle(12);
+        play_character_sound(12);
         consume_spirit(200, 120);
         charge_card_gauge(50);
     }
@@ -468,7 +468,7 @@ __forceinline bool Komachi::sweep_dakkon_no_gi_a(float mode, double speed, int t
         count_0 = 0;
     }
     if (!(sequence_time % 5)) {
-        dispatch_character_wave_handle(29);
+        play_character_sound(29);
         float packet[3] = {
             mode, (static_cast<float>(static_cast<unsigned>(selector_random_roll(5)))) + speed,
             0.0f};
@@ -493,7 +493,7 @@ __forceinline bool Komachi::sweep_dakkon_no_gi_a(float mode, double speed, int t
 __forceinline void Komachi::sweep_entry()
 {
     emit_effect(CommonEffectSmokeB, position_x, position_y, ufacing(), -1);
-    dispatch_character_wave_handle(18);
+    play_character_sound(18);
     consume_spirit(200, 120);
     charge_card_gauge(50);
 }
@@ -515,9 +515,9 @@ __forceinline void Komachi::ground_mugen_no_michi(unsigned &control)
     attack_state.skill_index = 6;
     if (!control)
         button_held = 0;
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
-    if (entry(1))
+    if (at_sequence_start(1))
         set_action(FighterStand);
     if (!sequence_index) {
         if (!frame_timer && frame_index == 7 && button_held) {
@@ -539,7 +539,7 @@ __forceinline void Komachi::accelerate_trial_welcome()
         push_0 = limit;
 }
 
-__forceinline void Komachi::publish_trial_welcome()
+__forceinline void Komachi::push_peer_away()
 {
     Character *other = peer();
     outgoing_push_x = push_0;
@@ -557,7 +557,7 @@ __forceinline void Komachi::movement_trial_welcome(unsigned &control, unsigned &
         button_held = 0;
     if (!sequence_index && frame_index >= 4) {
         accelerate_trial_welcome();
-        publish_trial_welcome();
+        push_peer_away();
     }
     if (sequence_index == 1) {
         accelerate_trial_welcome();
@@ -569,7 +569,7 @@ __forceinline void Komachi::movement_trial_welcome(unsigned &control, unsigned &
             spawn_owned_object_via_manager(KomachiObjectTrialWelcome, position_x, position_y,
                                            facing, 1, packet, 3);
         }
-        publish_trial_welcome();
+        push_peer_away();
         if (sequence_time >= 10) {
             if (!button_held || sequence_time >= 90) {
                 if (clear_first) {
@@ -596,20 +596,20 @@ __forceinline void Komachi::movement_trial_welcome(unsigned &control, unsigned &
         if (facing == peer()->facing)
             outgoing_push_x = -push_0;
     }
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
-    if (entry(1)) {
-        dispatch_character_wave_handle(20);
+    if (at_sequence_start(1)) {
+        play_character_sound(20);
         attack_state.collision_result = th105::CollisionHitConfirm;
     }
-    if (entry(3))
+    if (at_sequence_start(3))
         set_action(FighterStand);
     if (!sequence_index && !frame_timer && frame_index == 5) {
         consume_spirit(200, 120);
         charge_card_gauge(50);
     }
     if (sequence_index == 2 && !frame_timer && frame_index == 3) {
-        dispatch_character_wave_handle(16);
+        play_character_sound(16);
         for (int angle = 0; angle < 360; angle += 60) {
             float packet[3] = {
                 (static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))) +
@@ -622,7 +622,7 @@ __forceinline void Komachi::movement_trial_welcome(unsigned &control, unsigned &
 
 __forceinline void Komachi::primary_lazy_fuyuurei_b()
 {
-    dispatch_character_wave_handle(14);
+    play_character_sound(14);
     float packet[3] = {angle_2 - count_2 * 25.0 + 25.0, 7.0f, 0.0f};
     spawn_offset(KomachiObjectLazyFuyuureiB, 90, 180.0, packet, 3);
     ++count_2;
@@ -647,7 +647,7 @@ __forceinline void Komachi::ground_lazy_fuyuurei_b(unsigned &control)
             if (shots_2 < high + 3)
                 primary_lazy_fuyuurei_b();
             else if (count_3 < high + 2) {
-                dispatch_character_wave_handle(14);
+                play_character_sound(14);
                 float packet[3] = {angle_2 - count_3 * 25.0 + 12.5, 7.0f, 0.0f};
                 spawn_offset(KomachiObjectLazyFuyuureiB, 90, 180.0, packet, 3);
                 ++count_3;
@@ -655,9 +655,9 @@ __forceinline void Komachi::ground_lazy_fuyuurei_b(unsigned &control)
         }
         ++count_1;
     }
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         set_action(FighterStand);
         return;
     }
@@ -708,7 +708,7 @@ __forceinline void Komachi::ground_lonely_jibakurei_b(unsigned &control)
     if (flag_0 == 1) {
         if (!sequence_index) {
             if (!(count_1 % 5) && count_2 < 1) {
-                dispatch_character_wave_handle(14);
+                play_character_sound(14);
                 float packet[3] = {count_2 * -60.0, 7.0f, 0.0f};
                 spawn_offset(KomachiObjectLonelyJibakureiB, 90, 180.0, packet, 3);
                 ++count_2;
@@ -717,7 +717,7 @@ __forceinline void Komachi::ground_lonely_jibakurei_b(unsigned &control)
         }
         if (sequence_index == 1) {
             if (!(count_1 % 5) && count_2 < 2) {
-                dispatch_character_wave_handle(14);
+                play_character_sound(14);
                 float packet[3] = {45.0 - count_2 * 90.0, 7.0f, 0.0f};
                 spawn_offset(KomachiObjectLonelyJibakureiB, 90, 180.0, packet, 3);
                 ++count_2;
@@ -725,9 +725,9 @@ __forceinline void Komachi::ground_lonely_jibakurei_b(unsigned &control)
             ++count_1;
         }
     }
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
-    if (entry(1))
+    if (at_sequence_start(1))
         set_action(FighterStand);
     if (!sequence_index) {
         if (!frame_timer && frame_index == 3 && button_held) {
@@ -750,7 +750,7 @@ __forceinline void Komachi::ground_lonely_jibakurei_b(unsigned &control)
 __forceinline void Komachi::spell_flash(int xoff, double height, int outcome)
 {
     pending_time_stop = 40;
-    dispatch_indexed_event_member(SystemSoundSpellDeclare);
+    play_shared_sound(SystemSoundSpellDeclare);
     int direction = ufacing();
     float y = position_y + height;
     float x =
@@ -760,8 +760,8 @@ __forceinline void Komachi::spell_flash(int xoff, double height, int outcome)
                    ? static_cast<float>(position_x - (-xoff) * static_cast<signed char>(direction))
                    : static_cast<float>(xoff * static_cast<signed char>(direction) + position_x));
     emit_effect(CommonEffectSpellCall, x, y, direction, 1);
-    dispatch_indexed_sequence_window(0, outcome, 60);
-    advance_secondary_event_effect_cycle();
+    use_hand_card(0, outcome, 60);
+    advance_weather_forecast();
 }
 
 __forceinline void Komachi::ring_dakkon_no_gi_a_at(float *packet, int xoff)
@@ -854,7 +854,7 @@ void Komachi::update_action()
     case FighterCrouchDown:
         resolve_stage_surface_landing_transition();
         idle_motion();
-        if (advance_frame_and_dispatch() && !frame_index)
+        if (advance_animation() && !frame_index)
             set_action(FighterCrouch);
         return;
 
@@ -866,7 +866,7 @@ void Komachi::update_action()
     case FighterStandUp:
         resolve_stage_surface_landing_transition();
         idle_motion();
-        if (advance_frame_and_dispatch() && !frame_index)
+        if (advance_animation() && !frame_index)
             set_action(FighterStand);
         return;
 
@@ -907,7 +907,7 @@ void Komachi::update_action()
     case FighterLand:
         resolve_stage_surface_landing_transition();
         zero_velocity_acceleration();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (!input_vertical)
                 set_action(FighterStand);
             else
@@ -923,7 +923,7 @@ void Komachi::update_action()
         return;
     case FighterGetUp:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -946,7 +946,7 @@ void Komachi::update_action()
             if (velocity_x < 10.0f)
                 velocity_x = 10.0f;
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (!(sequence_time % 5))
                 dash_dust(false);
@@ -963,7 +963,7 @@ void Komachi::update_action()
                 return;
             }
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 10.0f;
             dash_effects(false, 80.0, true);
         }
@@ -988,12 +988,12 @@ void Komachi::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             velocity_x = 0.0f;
             return;
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -12.0f;
             velocity_y = 4.0f;
             acceleration_y = 0.4f;
@@ -1010,14 +1010,14 @@ void Komachi::update_action()
         }
         if ((sequence_index == 1 || sequence_index == 2) && !(sequence_time % 5))
             dash_dust(false);
-        advance_frame_and_dispatch();
-        if (entry(1)) {
+        advance_animation();
+        if (at_sequence_start(1)) {
             velocity_x = 11.0f;
             velocity_y = -1.0f;
             acceleration_y = 0.5f;
             dash_effects(false, 110.0, true);
         }
-        if (entry(2))
+        if (at_sequence_start(2))
             face_opponent_and_flip_horizontal_velocity();
         return;
     case FighterAirDashBack:
@@ -1031,8 +1031,8 @@ void Komachi::update_action()
         }
         if (sequence_index < 3 && !(sequence_time % 5))
             dash_dust(true);
-        advance_frame_and_dispatch();
-        if (entry(1)) {
+        advance_animation();
+        if (at_sequence_start(1)) {
             velocity_x = -11.0f;
             velocity_y = 4.0f;
             acceleration_y = 0.5f;
@@ -1048,7 +1048,7 @@ void Komachi::update_action()
             velocity_x = 0.0f;
             carry_dash_momentum = 0;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             zero_velocity_acceleration();
             carry_dash_momentum = 0;
@@ -1072,8 +1072,8 @@ void Komachi::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
-        if (!entry(1))
+        advance_animation();
+        if (!at_sequence_start(1))
             return;
         velocity_x = 0.0f;
         velocity_y = 20.0f;
@@ -1097,8 +1097,8 @@ void Komachi::update_action()
             velocity_y -= acceleration_y;
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
-        if (!entry(1))
+        advance_animation();
+        if (!at_sequence_start(1))
             return;
         velocity_x = 8.0f;
         velocity_y = 16.0f;
@@ -1122,8 +1122,8 @@ void Komachi::update_action()
             velocity_y -= acceleration_y;
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
-        if (!entry(1))
+        advance_animation();
+        if (!at_sequence_start(1))
             return;
         velocity_x = -8.0f;
         velocity_y = 16.0f;
@@ -1147,8 +1147,8 @@ void Komachi::update_action()
             velocity_y -= acceleration_y;
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
-        if (!entry(1))
+        advance_animation();
+        if (!at_sequence_start(1))
             return;
         velocity_x = 2.0f;
         velocity_y = 20.0f;
@@ -1172,8 +1172,8 @@ void Komachi::update_action()
             velocity_y -= acceleration_y;
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
-        if (!entry(1))
+        advance_animation();
+        if (!at_sequence_start(1))
             return;
         velocity_x = 8.0f;
         velocity_y = 16.0f;
@@ -1184,13 +1184,13 @@ void Komachi::update_action()
     }
 
     case FighterFlight:
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterFall);
             return;
         }
-        if (entry(1))
-            dispatch_indexed_event_member(SystemSoundDash);
-        if (entry(6)) {
+        if (at_sequence_start(1))
+            play_shared_sound(SystemSoundDash);
+        if (at_sequence_start(6)) {
             set_action(FighterFall);
             return;
         }
@@ -1331,7 +1331,7 @@ void Komachi::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         return;
     case FighterBorderEscapeJump:
@@ -1346,7 +1346,7 @@ void Komachi::update_action()
     case FighterGroundBorderEscapeForward:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (!(sequence_time % 5))
                 dash_dust(false);
@@ -1356,7 +1356,7 @@ void Komachi::update_action()
                 return;
             }
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 5.0f;
             dash_effects(false, 80.0, true);
         }
@@ -1381,12 +1381,12 @@ void Komachi::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             velocity_x = 0.0f;
             return;
         }
-        if (entry(1) && !flag_0) {
+        if (at_sequence_start(1) && !flag_0) {
             flag_0 = 1;
             velocity_x = -10.0f;
             velocity_y = 4.0f;
@@ -1406,15 +1406,15 @@ void Komachi::update_action()
         }
         if (sequence_index >= 2 && !(sequence_time % 5))
             dash_dust(true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -11.0f;
             velocity_y = 4.0f;
             acceleration_y = 0.5f;
             dash_effects(true, 120.0, false);
         }
-        if (entry(3))
+        if (at_sequence_start(3))
             face_opponent_and_flip_horizontal_velocity();
         return;
     case FighterAirBorderEscapeForward:
@@ -1427,15 +1427,15 @@ void Komachi::update_action()
         }
         if (sequence_index == 1 && !(sequence_time % 5))
             dash_dust(false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 11.0f;
             velocity_y = -1.0f;
             acceleration_y = 0.5f;
             dash_effects(false, 110.0, true);
         }
-        if (entry(3))
+        if (at_sequence_start(3))
             face_opponent_and_flip_horizontal_velocity();
         return;
 
@@ -1447,10 +1447,10 @@ void Komachi::update_action()
             decelerate(0.5, true);
         if (velocity_x > 0.0f)
             decelerate(0.5, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 2) {
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
             carry_dash_momentum = 0;
         }
         return;
@@ -1465,11 +1465,11 @@ void Komachi::update_action()
             return;
         if (!input_a)
             button_held = 0;
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             return;
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1479,7 +1479,7 @@ void Komachi::update_action()
                 return;
             }
             if (!frame_timer && frame_index == 1) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 velocity_x = 20.0f;
             }
             if (frame_index >= 2)
@@ -1497,10 +1497,10 @@ void Komachi::update_action()
             return;
         if (carry_dash_momentum > 0)
             decelerate(0.6f, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (!frame_timer && frame_index == 2)
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
         return;
     case FighterAttack3A:
         resolve_stage_surface_landing_transition();
@@ -1510,9 +1510,9 @@ void Komachi::update_action()
             button_held = 0;
         if (carry_dash_momentum)
             decelerate(0.5, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1521,7 +1521,7 @@ void Komachi::update_action()
                 charge(-45, 40.0);
                 return;
             }
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 1)
             ring_dakkon_no_gi_a();
@@ -1532,10 +1532,10 @@ void Komachi::update_action()
             return;
         if (frame_index >= 2)
             decelerate(0.75, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 2)
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
         return;
     case FighterAirAttackA:
         velocity_y -= acceleration_y;
@@ -1546,10 +1546,10 @@ void Komachi::update_action()
             velocity_y = 0.0f;
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index && !frame_timer && frame_index == 4)
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
         return;
     case FighterAirAttack6A:
         velocity_y -= acceleration_y;
@@ -1560,10 +1560,10 @@ void Komachi::update_action()
             velocity_y = 0.0f;
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index && !frame_timer && frame_index == 4)
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         return;
     case FighterAirAttack2A:
         velocity_y -= acceleration_y;
@@ -1574,10 +1574,10 @@ void Komachi::update_action()
             velocity_y = 0.0f;
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index && !frame_timer && frame_index == 5)
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         return;
     case FighterAirAttack8A:
         velocity_y -= acceleration_y;
@@ -1588,7 +1588,7 @@ void Komachi::update_action()
             velocity_y = 0.0f;
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 5) {
@@ -1597,7 +1597,7 @@ void Komachi::update_action()
                 acceleration_y = 0.5f;
             }
             if (!frame_timer && frame_index == 6)
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
         }
         return;
     case FighterAirDiveAttack:
@@ -1614,14 +1614,14 @@ void Komachi::update_action()
             resolve_stage_surface_landing_transition();
             decelerate(0.5, false);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 4)
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         return;
     case FighterAttackAA:
         resolve_stage_surface_landing_transition();
@@ -1631,14 +1631,14 @@ void Komachi::update_action()
             velocity_x -= 0.5;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 3)
                 velocity_x = 10.0f;
             if (!frame_timer) {
                 if (frame_index == 5) {
-                    dispatch_indexed_event_member(SystemSoundSwingMedium);
+                    play_shared_sound(SystemSoundSwingMedium);
                     carry_dash_momentum = 0;
                 }
                 if (!frame_timer && frame_index == 7)
@@ -1650,14 +1650,14 @@ void Komachi::update_action()
         resolve_stage_surface_landing_transition();
         if (try_directional_high_jump(1))
             return;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 4)
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         return;
     case FighterAttackAAAA:
         resolve_stage_surface_landing_transition();
@@ -1665,15 +1665,15 @@ void Komachi::update_action()
             return;
         if (carry_dash_momentum)
             decelerate(0.5, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
         if (!sequence_index && !frame_timer) {
             if (frame_index == 8) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 velocity_x = 15.0f;
             }
             if (!frame_timer && frame_index == 10)
@@ -1693,9 +1693,9 @@ void Komachi::update_action()
             button_held = 0;
         if (flag_0 == 1 && !sequence_index)
             stream_shot_b(8, 20.0, -5, 160.0, false, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterCrouch);
             return;
         }
@@ -1722,13 +1722,13 @@ void Komachi::update_action()
             if (sequence_index == 1)
                 stream_shot_b(10, 25.0, 105, 162.0, false, false);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -1766,13 +1766,13 @@ void Komachi::update_action()
         }
         if (flag_0 == 1 && !sequence_index)
             stream_shot_b(10, 0.0, 100, 160.0, false, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -1808,13 +1808,13 @@ void Komachi::update_action()
             if (sequence_index == 1)
                 stream_shot_b(10, 25.0, 75, 110.0, false, false);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -1838,10 +1838,10 @@ void Komachi::update_action()
     case FighterDashShotB:
         resolve_stage_surface_landing_transition();
         decelerate(0.5, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 5)
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         return;
     case FighterAirShot4B:
         velocity_y -= acceleration_y;
@@ -1851,21 +1851,21 @@ void Komachi::update_action()
             position_y = stage_surface_height_at_x(this);
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         return;
     case FighterShotC:
         resolve_stage_surface_landing_transition();
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 5) {
             charge_card_gauge(50);
             consume_spirit(200, 60);
-            dispatch_character_wave_handle(1);
+            play_character_sound(1);
             aim(-40.0f, 40.0f);
             float params[3] = {angle_2, 3.0f, 0.0f};
             spawn_offset(KomachiObjectShotC, 87, 184.0, params, 3);
@@ -1876,9 +1876,9 @@ void Komachi::update_action()
         resolve_stage_surface_landing_transition();
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             set_action(FighterStand);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 7 && button_held) {
@@ -1895,15 +1895,15 @@ void Komachi::update_action()
         resolve_stage_surface_landing_transition();
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 13) {
             charge_card_gauge(50);
             orb_burst_ticks = 10;
             consume_spirit(200, 60);
-            dispatch_character_wave_handle(15);
+            play_character_sound(15);
             float params[3] = {0.0f, 85.0f, 4.0f};
             spawn_owned_object_via_manager(KomachiObjectShotC, 84 * signed_facing() + position_x,
                                            position_y, ufacing(), 1, params, 3);
@@ -1935,13 +1935,13 @@ void Komachi::update_action()
         }
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -1949,7 +1949,7 @@ void Komachi::update_action()
             if (frame_index == 5) {
                 charge_card_gauge(50);
                 consume_spirit(200, 60);
-                dispatch_character_wave_handle(1);
+                play_character_sound(1);
                 aim(-40.0f, 40.0f);
                 float params[3] = {angle_2, 3.0f, 0.0f};
                 spawn_offset(KomachiObjectShotC, 65, 175.0, params, 3);
@@ -1972,11 +1972,11 @@ void Komachi::update_action()
         }
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             set_action(FighterFall);
-        if (entry(2))
+        if (at_sequence_start(2))
             set_action(FighterFall);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 2 && button_held) {
@@ -2009,11 +2009,11 @@ void Komachi::update_action()
         }
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             set_action(FighterFall);
-        if (entry(2))
+        if (at_sequence_start(2))
             set_action(FighterFall);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 4 && button_held) {
@@ -2037,10 +2037,10 @@ void Komachi::update_action()
     case FighterDashShotC:
         resolve_stage_surface_landing_transition();
         decelerate(0.5, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 8) {
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
             carry_dash_momentum = 0;
         }
         return;
@@ -2048,9 +2048,9 @@ void Komachi::update_action()
     case KomachiSkillMayowazuIkitaHitodama:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 10) {
             float params[3] = {0.0f, 10.0f, 0.0f};
@@ -2063,9 +2063,9 @@ void Komachi::update_action()
     case KomachiSkillMayowazuIkitaHitodama + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 10) {
             float params[3] = {0.0f, 20.0f, 0.0f};
@@ -2094,9 +2094,9 @@ void Komachi::update_action()
             }
         }
         attack_state.skill_index = 4;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1) || entry(2)) {
+        if (at_sequence_start(1) || at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -2120,9 +2120,9 @@ void Komachi::update_action()
             }
         }
         attack_state.skill_index = 4;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1) || entry(2)) {
+        if (at_sequence_start(1) || at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -2136,9 +2136,9 @@ void Komachi::update_action()
     case KomachiSkillPassingHitodama:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 8;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 10) {
             float params[3] = {0.0f, 10.0f, 0.0f};
@@ -2158,9 +2158,9 @@ void Komachi::update_action()
     case KomachiSkillPassingHitodama + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 8;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 10) {
             float params[3] = {0.0f, 10.0f, 0.0f};
@@ -2190,13 +2190,13 @@ void Komachi::update_action()
             return;
         if (sequence_index == 3 && sweep_dakkon_no_gi_a(1.5f, 20.0, 40))
             return;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(3)) {
+        if (at_sequence_start(3)) {
             set_action(FighterStand);
             return;
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             sweep_entry();
             if (skill_levels[KomachiLevelShideNoKaze] >= 4)
                 select_sequence(3);
@@ -2210,13 +2210,13 @@ void Komachi::update_action()
             return;
         if (sequence_index == 3 && sweep_dakkon_no_gi_a(1.5f, 20.0, 65))
             return;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(3)) {
+        if (at_sequence_start(3)) {
             set_action(FighterStand);
             return;
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             sweep_entry();
             if (skill_levels[KomachiLevelShideNoKaze] >= 4) {
                 select_sequence(3);
@@ -2230,9 +2230,9 @@ void Komachi::update_action()
         attack_state.skill_index = 2;
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             if (peer()->current_action <= FighterSkillActionLast) {
                 float params[3] = {0.0f, 0.0f, 1.0f};
                 spawn_offset(KomachiObjectDakkonNoGiB, 0, 100.0, params, 3);
@@ -2288,16 +2288,17 @@ void Komachi::update_action()
                 peer()->position_x = saved_x_0;
                 peer()->position_y = saved_y_1;
             }
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
             consume_spirit(200, 120);
             charge_card_gauge(50);
             flag_4 = 1;
         }
-        if (entry(3) && !static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
+        if (at_sequence_start(3) &&
+            !static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
             select_sequence(4);
             return;
         }
-        if (entry(4)) {
+        if (at_sequence_start(4)) {
             set_action(FighterStand);
             return;
         }
@@ -2317,9 +2318,9 @@ void Komachi::update_action()
         attack_state.skill_index = 2;
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             if (peer()->current_action <= FighterSkillActionLast) {
                 float params[3] = {0.0f, 0.0f, 1.0f};
                 spawn_offset(KomachiObjectDakkonNoGiB, 0, 100.0, params, 3);
@@ -2387,16 +2388,17 @@ void Komachi::update_action()
                 peer()->position_x = saved_x_0;
                 peer()->position_y = saved_y_1;
             }
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
             consume_spirit(200, 120);
             charge_card_gauge(50);
             flag_4 = 1;
         }
-        if (entry(3) && !static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
+        if (at_sequence_start(3) &&
+            !static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
             select_sequence(4);
             return;
         }
-        if (entry(4)) {
+        if (at_sequence_start(4)) {
             set_action(FighterStand);
             return;
         }
@@ -2416,9 +2418,9 @@ void Komachi::update_action()
         attack_state.skill_index = 2;
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             if (peer()->current_action <= FighterSkillActionLast) {
                 float params[3] = {0.0f, 0.0f, 1.0f};
                 spawn_offset(KomachiObjectDakkonNoGiB, 0, 100.0, params, 3);
@@ -2474,16 +2476,17 @@ void Komachi::update_action()
                 peer()->position_x = saved_x_0;
                 peer()->position_y = saved_y_1;
             }
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
             consume_spirit(200, 120);
             charge_card_gauge(50);
             flag_4 = 1;
         }
-        if (entry(3) && !static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
+        if (at_sequence_start(3) &&
+            !static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
             select_sequence(4);
             return;
         }
-        if (entry(4)) {
+        if (at_sequence_start(4)) {
             set_action(FighterStand);
             return;
         }
@@ -2503,9 +2506,9 @@ void Komachi::update_action()
         attack_state.skill_index = 2;
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             if (peer()->current_action <= FighterSkillActionLast) {
                 float params[3] = {0.0f, 0.0f, 1.0f};
                 spawn_offset(KomachiObjectDakkonNoGiB, 0, 100.0, params, 3);
@@ -2573,16 +2576,17 @@ void Komachi::update_action()
                 peer()->position_x = saved_x_0;
                 peer()->position_y = saved_y_1;
             }
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
             consume_spirit(200, 120);
             charge_card_gauge(50);
             flag_4 = 1;
         }
-        if (entry(3) && !static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
+        if (at_sequence_start(3) &&
+            !static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
             select_sequence(4);
             return;
         }
-        if (entry(4)) {
+        if (at_sequence_start(4)) {
             set_action(FighterStand);
             return;
         }
@@ -2638,7 +2642,7 @@ void Komachi::update_action()
                 charge_card_gauge(10);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 aim_short();
-                dispatch_character_wave_handle(9);
+                play_character_sound(9);
                 if (flag_4 == 1)
                     burst_lazy_fuyuurei_a();
                 else
@@ -2646,15 +2650,15 @@ void Komachi::update_action()
             }
             ++count_0;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(5)) {
+        if (at_sequence_start(5)) {
             set_action(FighterFall);
             return;
         }
         if (sequence_index == 1 && sequence_time > 4 && (!button_held || sequence_time > 25))
             next_sequence_block();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             if (button_held == 1) {
                 int direction = ufacing();
                 emit_effect(CommonEffectShockwave,
@@ -2698,7 +2702,7 @@ void Komachi::update_action()
             button_held = 0;
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             aim_short();
-            dispatch_character_wave_handle(29);
+            play_character_sound(29);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
@@ -2708,13 +2712,13 @@ void Komachi::update_action()
             else
                 spawn_offset(KomachiObjectLonelyJibakureiA, 48, 104.0, params, 3);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {0.0f, 0.0f, 4.0f};
             spawn_offset(KomachiObjectLonelyJibakureiA, -48, 104.0, params, 3);
         }
-        if (entry(5)) {
+        if (at_sequence_start(5)) {
             set_action(FighterFall);
             return;
         }
@@ -2742,12 +2746,12 @@ void Komachi::update_action()
                                            20 * signed_facing() * (count_0 + 1) + position_x,
                                            position_y, ufacing(), 1, params, 3);
             if (count_0 == 1) {
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 consume_spirit(200, 120);
             }
             ++count_0;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 5)
             count_0 = 1;
@@ -2756,7 +2760,7 @@ void Komachi::update_action()
     case KomachiSpellRiverFlow:
         if ((!sequence_index && frame_index >= 10) || sequence_index == 1 || sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        publish_texture_state(4, 2);
+        show_spell_background(4, 2);
         if (sequence_index == 1) {
             velocity_x = acceleration_x + velocity_x;
             if (velocity_x > 25.0f)
@@ -2788,7 +2792,7 @@ void Komachi::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             zero_velocity_acceleration();
             return;
@@ -2799,25 +2803,25 @@ void Komachi::update_action()
             if (!frame_timer && frame_index == 11) {
                 velocity_x = 5.0f;
                 acceleration_x = 1.0f;
-                dispatch_character_wave_handle(50);
+                play_character_sound(50);
             }
         }
-        if (entry(3)) {
+        if (at_sequence_start(3)) {
             velocity_x = -10.0f;
             velocity_y = 8.0f;
             acceleration_y = 0.75f;
         }
         return;
     case KomachiSpellShortLife:
-        publish_texture_state(4, 2);
+        show_spell_background(4, 2);
         resolve_stage_surface_landing_transition();
         if (!sequence_index && attack_state.collision_result == th105::CollisionHitConfirm) {
             grab_peer();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 2)
@@ -2829,30 +2833,30 @@ void Komachi::update_action()
         }
         if (sequence_index == 1 && !frame_timer) {
             if (frame_index == 3)
-                dispatch_character_wave_handle(51);
+                play_character_sound(51);
             if (!frame_timer && frame_index == 14) {
                 damage_0 = peer()->attack_state.health * 0.5;
                 if (damage_0 <= 1.0f)
                     damage_0 = 0.0f;
-                forward_hit_quantity(damage_0, 850, 1, 0);
+                deal_direct_damage(damage_0, 850, 1, 0);
                 peer()->attack_state.hit_velocity_x = 24.0f;
                 peer()->attack_state.hit_velocity_y = 15.0f;
                 peer()->set_action(FighterAirHitLaunchedWallBounce);
-                dispatch_character_wave_handle(52);
-                publish_battle_layout_scalar(10.0f);
+                play_character_sound(52);
+                shake_camera(10.0f);
                 float params[3];
                 ring_dakkon_no_gi_a_at(params, 120);
             }
         }
         return;
     case KomachiSpellWanderingFuyuurei:
-        publish_texture_state(4, 2);
+        show_spell_background(4, 2);
         resolve_stage_surface_landing_transition();
         if (flag_0 == 1 && !sequence_index) {
             if (!(count_1 % 5)) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 aim(-10.0f, 10.0f);
-                dispatch_character_wave_handle(14);
+                play_character_sound(14);
                 if (count_2 < 5) {
                     float params[3] = {angle_2 - count_2 * 18.0 + 25.0, 7.0f, 0.0f};
                     spawn_offset(KomachiObjectWanderingFuyuurei, 90, 180.0, params, 3);
@@ -2861,7 +2865,7 @@ void Komachi::update_action()
             }
             ++count_1;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 2)
@@ -2873,7 +2877,7 @@ void Komachi::update_action()
     case KomachiSpellYaegiriFerry:
         if ((!sequence_index && frame_index >= 10) || sequence_index == 1 || sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        publish_texture_state(4, 2);
+        show_spell_background(4, 2);
         if (sequence_index == 1) {
             velocity_x += 0.1f;
             if (velocity_x > 4.0f)
@@ -2916,28 +2920,28 @@ void Komachi::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             zero_velocity_acceleration();
         }
         if (!sequence_index && !frame_timer && frame_index == 2)
             spell_flash(0, 100.0, 3);
-        if (entry(3)) {
+        if (at_sequence_start(3)) {
             velocity_x = -3.0f;
             velocity_y = 8.0f;
             acceleration_y = 0.75f;
         }
         return;
     case KomachiSpellFushakuShinmyou:
-        publish_texture_state(4, 2);
+        show_spell_background(4, 2);
         resolve_stage_surface_landing_transition();
         if (!sequence_index && attack_state.collision_result == th105::CollisionHitConfirm) {
             grab_peer();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 2)
@@ -2948,7 +2952,7 @@ void Komachi::update_action()
             }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3)
-            dispatch_character_wave_handle(51);
+            play_character_sound(51);
         if (sequence_index == 2) {
             if (!sequence_time && !frame_timer && !frame_index) {
                 float params[3];
@@ -2966,7 +2970,7 @@ void Komachi::update_action()
                                                    peer()->position_y + 100.0, ufacing(), 1, params,
                                                    3);
                 }
-                dispatch_character_wave_handle(55);
+                play_character_sound(55);
             }
             if (state_0 == 1) {
                 Character *other = peer();
@@ -2974,7 +2978,7 @@ void Komachi::update_action()
                 saved_health_1 = attack_state.health;
                 other->attack_state.health = saved_health_1;
                 attack_state.health = saved_health_0;
-                publish_battle_layout_scalar(3.0f);
+                shake_camera(3.0f);
                 float params[3];
                 ring_dakkon_no_gi_a_at(params, 120);
                 params[0] = 0.0f;
@@ -3007,7 +3011,7 @@ void Komachi::update_action()
                     spawn_owned_object_via_manager(KomachiObjectFushakuShinmyou, position_x,
                                                    position_y, ufacing(), 1, params, 3);
                 }
-                dispatch_character_wave_handle(56);
+                play_character_sound(56);
                 state_0 = 2;
                 count_1 = 0;
             }
@@ -3020,11 +3024,11 @@ void Komachi::update_action()
         }
         return;
     case KomachiSpellGrudgeJibakurei:
-        publish_texture_state(4, 2);
+        show_spell_background(4, 2);
         resolve_stage_surface_landing_transition();
         if (flag_0 == 1 && !sequence_index) {
             if (!(count_1 % 5)) {
-                dispatch_character_wave_handle(14);
+                play_character_sound(14);
                 if (count_2 < 6) {
                     float params[3] = {15.0 - count_2 * 60.0, 7.0f, 0.0f};
                     spawn_offset(KomachiObjectGrudgeJibakurei, 90, 180.0, params, 3);
@@ -3033,7 +3037,7 @@ void Komachi::update_action()
             }
             ++count_1;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 2)
@@ -3043,9 +3047,9 @@ void Komachi::update_action()
         }
         return;
     case KomachiSpellSenbetsuScythe:
-        publish_texture_state(4, 2);
+        show_spell_background(4, 2);
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 7)
@@ -3054,16 +3058,16 @@ void Komachi::update_action()
                 float params[3] = {0.0f, -80.0f, 0.0f};
                 spawn_owned_object_via_manager(KomachiObjectSenbetsuScythe, peer()->position_x,
                                                1000.0f, ufacing(), 1, params, 3);
-                dispatch_character_wave_handle(53);
+                play_character_sound(53);
             }
         }
         return;
     case KomachiSpellMugenNoHazama:
-        publish_texture_state(4, 2);
+        show_spell_background(4, 2);
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 5)
@@ -3077,17 +3081,17 @@ void Komachi::update_action()
                 spawn_owned_object_via_manager(KomachiObjectMugenNoHazama,
                                                200 * signed_facing() + position_x, position_y,
                                                ufacing(), -1, params, 3);
-                dispatch_character_wave_handle(10);
+                play_character_sound(10);
             }
         }
         return;
 
     case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 5) {
-            dispatch_indexed_event_member(SystemSoundSpiritualStrike);
+            play_shared_sound(SystemSoundSpiritualStrike);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, ufacing(),
                         1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, ufacing(),
@@ -3108,7 +3112,7 @@ void Komachi::update_action()
             if (sequence_time >= 120)
                 next_sequence_block();
             if (!(sequence_time % interval_3)) {
-                dispatch_character_wave_handle(1);
+                play_character_sound(1);
                 float params[3] = {0.0f, static_cast<double>(count_0) + count_0, 0.0f};
                 radius_2 =
                     (static_cast<float>(static_cast<unsigned>(selector_random_roll(150)))) + 50.0;
@@ -3129,9 +3133,9 @@ void Komachi::update_action()
                 ++count_0;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
             case DifficultyHard:
@@ -3149,10 +3153,10 @@ void Komachi::update_action()
     case KomachiAwakenedJibakureiPatternB:
         if (flag_0 > 0)
             ++count_1;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!frame_timer && frame_index == 10) {
-            dispatch_character_wave_handle(18);
+            play_character_sound(18);
             flag_0 = 1;
             float params[3];
             ring_dakkon_no_gi_a_at(params, 112);
@@ -3165,10 +3169,10 @@ void Komachi::update_action()
     case KomachiSenbetsuScythePattern:
         if (sequence_index == 1 && sequence_time >= 120)
             next_sequence_block();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
-        if (entry(1)) {
-            dispatch_character_wave_handle(19);
+        if (at_sequence_start(1)) {
+            play_character_sound(19);
             float params[3];
             for (int angle = 0; angle < 360; angle += 45) {
                 params[0] = (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
@@ -3223,16 +3227,16 @@ void Komachi::update_action()
                                                1000.0f, facing, 1, params, 3);
                 break;
             }
-            dispatch_character_wave_handle(53);
+            play_character_sound(53);
         }
         return;
     case KomachiSoulGamePatternA:
         if (sequence_index == 1 && sequence_time >= 120)
             next_sequence_block();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
-        if (entry(1)) {
-            dispatch_character_wave_handle(12);
+        if (at_sequence_start(1)) {
+            play_character_sound(12);
             float base_angle = static_cast<unsigned>(selector_random_roll(360));
             float jitter =
                 (static_cast<float>(static_cast<unsigned>(selector_random_roll(20)))) - 10.0;
@@ -3322,7 +3326,7 @@ void Komachi::update_action()
     case KomachiSoulGamePatternB:
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryFall);
         if (!sequence_index && !frame_timer && frame_index == 2) {
             float params[3] = {0.0f, 0.0f, 0.0f};
@@ -3332,7 +3336,7 @@ void Komachi::update_action()
             spawn_owned_object_via_manager(KomachiStoryObjectSoulGameB, position_x,
                                            position_y + 100.0, ufacing(), -1, params, 3);
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             if (peer()->current_action <= FighterSkillActionLast) {
                 float params[3] = {0.0f, 0.0f, 1.0f};
                 spawn_offset(KomachiStoryObjectSoulGameB, 0, 100.0, params, 3);
@@ -3384,16 +3388,16 @@ void Komachi::update_action()
                 peer()->position_x = saved_x_0;
                 peer()->position_y = saved_y_1;
             }
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
             flag_4 = 1;
         }
-        if (entry(3)) {
+        if (at_sequence_start(3)) {
             if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))
                 set_action(FighterStoryIdle);
             else
                 set_action(FighterStoryFall);
         }
-        if (entry(4)) {
+        if (at_sequence_start(4)) {
             set_action(FighterStoryIdle);
             return;
         }
@@ -3401,19 +3405,19 @@ void Komachi::update_action()
             acceleration_y = 0.5f;
         return;
     case FighterStorySpellDeclare:
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_index && !frame_timer && frame_index == 8) {
             story_spell_result_eligible = 1;
             set_story_card_banner(-1);
-            publish_texture_state(2, -1);
+            show_spell_background(2, -1);
             restore_health_to_max();
             control_step = 0;
             control_phase = 1;
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             control_delay = 0;
             cpu_combo_roll = 0;
-            dispatch_indexed_event_member(SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
         }
         return;
     case FighterStoryEntranceLeap:
@@ -3421,13 +3425,13 @@ void Komachi::update_action()
             velocity_y -= 0.3f;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 select_sequence(1);
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         return;
     case FighterStoryEntrance:
@@ -3435,7 +3439,7 @@ void Komachi::update_action()
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 select_sequence(3);
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = 0.0f;
                 return;
@@ -3450,7 +3454,7 @@ void Komachi::update_action()
             if (position_x > 480.0f)
                 position_x = 480.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         return;
     case FighterStoryAltEntrance:
@@ -3458,7 +3462,7 @@ void Komachi::update_action()
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 select_sequence(3);
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = 0.0f;
                 return;
@@ -3473,7 +3477,7 @@ void Komachi::update_action()
             if (position_x < 800.0f)
                 position_x = 800.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         return;
 
@@ -3481,5 +3485,5 @@ void Komachi::update_action()
         update_common_action_state();
         return;
     }
-    advance_frame_and_dispatch();
+    advance_animation();
 }

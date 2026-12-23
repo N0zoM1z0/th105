@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-// IDs registered by SceneRenderCluster for Opening and Ending scripts.
+// IDs registered by SceneTimelinePlayer for Opening and Ending scripts.
 enum SceneTimelineCommand {
     TimelineTempo = 0,
     TimelinePicture = 1,

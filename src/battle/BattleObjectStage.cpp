@@ -3,7 +3,7 @@
 
 namespace th105 {
 
-void BattleObjectManager::publish_stage(int stage, int fade_ticks, bool allow_queue)
+void BattleObjectManager::set_stage(int stage, int fade_ticks, bool allow_queue)
 {
     g_battle_stage = stage;
     float fade_in_delta = fade_ticks ? 1.0f / fade_ticks : 0.0f;
@@ -15,7 +15,7 @@ void BattleObjectManager::publish_stage(int stage, int fade_ticks, bool allow_qu
         return;
     }
 
-    dispatch_request(stage, fade_in_delta);
+    load_background(stage, fade_in_delta);
 }
 
 } // namespace th105

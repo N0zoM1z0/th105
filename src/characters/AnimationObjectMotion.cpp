@@ -10,7 +10,7 @@ void AnimationObjectBase::set_velocity_polar(float angle, float magnitude)
     velocity_y = -th105::lookup_orientation_sine_quantized_abs(angle) * magnitude;
 }
 
-unsigned char AnimationObject::advance_frame_and_dispatch()
+unsigned char AnimationObject::advance_animation()
 {
     ++sequence_time;
     ++frame_timer;

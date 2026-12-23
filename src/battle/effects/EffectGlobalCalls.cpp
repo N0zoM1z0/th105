@@ -1,13 +1,13 @@
 #include "battle/info/InfoManager.hpp"
 #include "battle/BattleManagerBase.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
-#include "battle/effects/EventEffectState.hpp"
-#include "battle/effects/EventEffectStateData.hpp"
+#include "battle/effects/WeatherSceneryEmitter.hpp"
+#include "battle/effects/WeatherScenery.hpp"
 #include "battle/effects/EffectGlobalCalls.hpp"
 namespace th105 {
 WeatherEffectObject *__cdecl emit_weather_effect(int id, float x, float y, int facing, int flag)
 {
-    return g_event_effect_state->emit_effect(id, x, y, facing, flag);
+    return g_weather_scenery->emit_effect(id, x, y, facing, flag);
 }
 }
 

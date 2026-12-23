@@ -13,30 +13,30 @@ namespace th105 {
 void Menu::hide_profile_message()
 {
     g_profile_message_main->enabled = false;
-    g_profile_message_choice_b->enabled = false;
-    g_profile_message_choice_c->enabled = false;
-    g_profile_message_choice_a->enabled = false;
-    g_profile_message_choice_d->enabled = false;
+    g_profile_second_choice_selected->enabled = false;
+    g_profile_first_choice_idle->enabled = false;
+    g_profile_first_choice_selected->enabled = false;
+    g_profile_second_choice_idle->enabled = false;
 }
 
 void Menu::initialize_profile_menu()
 {
-    g_profile_ui_files.CProfileList::populate();
-    int item_count = g_profile_ui_files.item_count();
+    g_profile_list.CProfileList::populate();
+    int item_count = g_profile_list.item_count();
     if (g_active_menu_input)
-        g_profile_global_cursor.input_counter = &g_active_menu_input->hold.vertical;
+        g_profile_list_cursor.input_counter = &g_active_menu_input->hold.vertical;
     else
-        g_profile_global_cursor.input_counter = 0;
-    g_profile_global_cursor.selection = 0;
-    g_profile_global_cursor.window_start = 0;
-    g_profile_global_cursor.item_count = item_count;
-    g_profile_global_cursor.page_size = 16;
+        g_profile_list_cursor.input_counter = 0;
+    g_profile_list_cursor.selection = 0;
+    g_profile_list_cursor.window_start = 0;
+    g_profile_list_cursor.item_count = item_count;
+    g_profile_list_cursor.page_size = 16;
 }
 
 void Menu::render_profile_menu_footer()
 {
     if (g_profile_message_main->enabled) {
-        g_profile_footer_background.CDesignBase::render();
+        g_profile_window_design.CDesignBase::render();
         g_profile_message_sprite.render(g_profile_message_main->position_x + 4.0,
                                         g_profile_message_main->position_y + 10.0);
     }
@@ -44,13 +44,12 @@ void Menu::render_profile_menu_footer()
 
 extern "C" void __stdcall render_menu_list(bool alternate)
 {
-    g_profile_character_background.render(352.0f, 88.0f);
+    g_profile_list_seat.render(352.0f, 88.0f);
     if (alternate) {
         g_menu_cursor_sprite.scale_x = 0.5f;
         g_menu_cursor_sprite.scale_y = 1.0f;
         float y =
-            (g_profile_global_cursor.selection - g_profile_global_cursor.window_start) * 16.0 +
-            128.0;
+            (g_profile_list_cursor.selection - g_profile_list_cursor.window_start) * 16.0 + 128.0;
         g_menu_cursor_sprite.render(388.0f, y);
     }
 
@@ -58,16 +57,16 @@ extern "C" void __stdcall render_menu_list(bool alternate)
     do {
         float row = i;
         float y = row * 16.0 + 128.0;
-        g_profile_ui_files.render_item(392.0f, y, i + g_profile_global_cursor.window_start);
+        g_profile_list.render_item(392.0f, y, i + g_profile_list_cursor.window_start);
         ++i;
     } while (i < 16);
 }
 
 void Menu::render_profile_player_slot(PlayerSlotRecord *player, float x, float y)
 {
-    g_profile_player_list.CDesignBase::render_offset(x, y);
-    player->name_sprite.render(g_profile_player_anchor->position_x + 88.0 + x,
-                               g_profile_player_anchor->position_y + 10.0 + y);
+    g_profile_edit_design.CDesignBase::render_offset(x, y);
+    player->name_sprite.render(g_profile_edit_name_anchor->position_x + 88.0 + x,
+                               g_profile_edit_name_anchor->position_y + 10.0 + y);
 }
 
 void Menu::render_profile_tiles()

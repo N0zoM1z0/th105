@@ -524,7 +524,7 @@ void AliceObject::finalize_action()
             SPAWN_PARENTED(AliceObjectShanghaiDoll, 1, 3);
         }
         if (sequence_index == 6) {
-            owner_character->dispatch_character_wave_handle(23);
+            owner_character->play_character_sound(23);
             scale_x = 50;
             attack_state.remaining_hits = 0;
             scale_y = 0.1f;
@@ -604,7 +604,7 @@ void AliceObject::finalize_action()
             SPAWN_PARENTED(AliceObjectHouraiDoll, 1, 3);
         }
         if (sequence_index == 6) {
-            owner_character->dispatch_character_wave_handle(27);
+            owner_character->play_character_sound(27);
             scale_x = 50;
             scale_y = 0.1f;
         }
@@ -692,7 +692,7 @@ void AliceObject::finalize_action()
             SPAWN_PARENTED(AliceObjectFutureBunraku, 1, 3);
         }
         if (sequence_index == 34) {
-            owner_character->dispatch_character_wave_handle(23);
+            owner_character->play_character_sound(23);
             attack_state.remaining_hits = 0;
             scale_x = 50;
             scale_y = 0.1f;

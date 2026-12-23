@@ -20,7 +20,7 @@ unsigned short ReplayStorageSlot::pop_control_word(unsigned short *output)
 
 // Each played side's next control word: the low ten bits drive its injected
 // input, the high bits of the first side's word the menu keys.
-void ReplayStorage::publish_control_words()
+void ReplayStorage::apply_replay_controls()
 {
     unsigned short control_word;
     if ((header.link_mask & 1) != 0) {

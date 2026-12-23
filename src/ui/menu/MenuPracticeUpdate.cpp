@@ -2,7 +2,7 @@
 #include "battle/BattleManagerBase.hpp"
 #include "ui/menu/MenuPractice.hpp"
 #include "ui/design/DesignObjects.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "input/MenuInput.hpp"
 #include "input/InputManager.hpp"
 #include "input/DirectInputScanCodes.hpp"
@@ -14,15 +14,15 @@ bool CMenuPractice::update()
     guide.update();
     HoldCounters *input = &g_active_menu_input->hold;
     if (cursors[RowCursor].update()) {
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
         configure_subcursor(cursors[RowCursor].selection);
     } else if (cursors[OptionCursor].update() && !input->vertical) {
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
         int row = cursors[RowCursor].selection;
         if (row >= WeatherRow && row <= RecoveryRow)
             settings->menu_options[row - WeatherRow] = cursors[OptionCursor].selection;
     } else if (input->buttons[InputButtonA] == 1) {
-        dispatch_indexed_event(SystemSoundConfirm);
+        play_system_sound(SystemSoundConfirm);
         int row = cursors[RowCursor].selection;
         if (row == ExitToSelectRow)
             battle->scene_result = BattleFrameLeave;
@@ -31,7 +31,7 @@ bool CMenuPractice::update()
         else
             return false;
     } else if (input->buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape, 0, 0, 0)) {
-        dispatch_indexed_event(SystemSoundCancel);
+        play_system_sound(SystemSoundCancel);
         return false;
     }
     for (int row = SpiritRow; row < ExitToSelectRow; ++row) {

@@ -17,7 +17,7 @@ bool CBattleManagerBase::try_damage_object(::AttackObject *source, ::AttackObjec
     source->attack_state.hit_stop = source->attack_state.prepared_frame->source_hitstop;
     // Damage the object's live health directly; do not give it a fighter hit result.
     other->attack_state.health -= source->attack_state.prepared_frame->base_hit_damage;
-    dispatch_indexed_event(source->attack_state.prepared_frame->indexed_event);
+    play_system_sound(source->attack_state.prepared_frame->indexed_event);
     emit_effect_at_collision_center(source->attack_state.prepared_frame->effect, source->facing);
     reset_collision_extents();
     return true;

@@ -16,7 +16,7 @@ int CBattleSV::update()
         return SceneTitle;
     if (!has_menu_above_suspended() && g_scene_renderer->battle_phase != BattlePhaseResult) {
         local_input->update_player_input_counters_from_raw();
-        session->publish_input();
+        session->send_inputs();
         if (session->peer_scene() != SceneSelect) {
             while (session->advance_frame()) {
                 switch (g_scene_renderer->update_frame()) {
@@ -49,7 +49,7 @@ int CBattleCL::update()
         return SceneTitle;
     if (!has_menu_above_suspended() && g_scene_renderer->battle_phase != BattlePhaseResult) {
         local_input->update_player_input_counters_from_raw();
-        session->publish_input();
+        session->send_inputs();
         if (session->peer_scene() != SceneSelect) {
             while (session->advance_frame()) {
                 switch (g_scene_renderer->update_frame()) {

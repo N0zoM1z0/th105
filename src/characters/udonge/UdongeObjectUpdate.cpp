@@ -28,7 +28,7 @@ void UdongeObject::update_action()
         }
         switch (sequence_index) {
         case 0: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 3)) {
                 retire();
                 return;
             }
@@ -112,7 +112,7 @@ void UdongeObject::update_action()
         case 4: {
             if (owner_character->illusion_shot_ticks > 0) {
                 attack_state.remaining_hits = 1;
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 3)) {
                     retire();
                     return;
                 }
@@ -122,7 +122,7 @@ void UdongeObject::update_action()
                     color_alpha = 255;
             } else {
                 attack_state.remaining_hits = 0;
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 0)) {
                     retire();
                     return;
                 }
@@ -161,7 +161,7 @@ void UdongeObject::update_action()
             break;
         }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (sequence_time == 0) {
             if (frame_timer == 0 && frame_index == 0 && sequence_index == 1)
@@ -179,7 +179,7 @@ void UdongeObject::update_action()
         if (sequence_index == 0) {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0)
                 replace_secondary_animation(991, 15.0f, 10, 1, 2);
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -196,7 +196,7 @@ void UdongeObject::update_action()
             position_y = velocity_y + position_y;
             count_projectile_graze(0);
             if (attack_state.collision_result != 0 || sequence_time >= 180) {
-                owner_character->dispatch_character_wave_handle(4);
+                owner_character->play_character_sound(4);
                 float packet[3] = {0.0f, 0.0f, 1.0f};
                 spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing,
                                                 1, packet, 3);
@@ -320,7 +320,7 @@ void UdongeObject::update_action()
             }
         }
         if (sequence_index == 7) {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -337,7 +337,7 @@ void UdongeObject::update_action()
             position_y = velocity_y + position_y;
             count_projectile_graze(0);
             if (attack_state.collision_result != 0 || sequence_time >= 180) {
-                owner_character->dispatch_character_wave_handle(2);
+                owner_character->play_character_sound(2);
                 float packet[3] = {0.0f, 0.0f, 12.0f};
                 spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing,
                                                 1, packet, 3);
@@ -363,7 +363,7 @@ void UdongeObject::update_action()
         if (sequence_index == 8) {
             if (owner_character->illusion_shot_ticks > 0) {
                 attack_state.remaining_hits = 1;
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 4)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 4)) {
                     retire();
                     return;
                 }
@@ -378,7 +378,7 @@ void UdongeObject::update_action()
                 }
             } else {
                 attack_state.remaining_hits = 0;
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 0)) {
                     retire();
                     return;
                 }
@@ -395,7 +395,7 @@ void UdongeObject::update_action()
             position_y = velocity_y + position_y;
             count_projectile_graze(0);
             if (attack_state.collision_result != 0 || sequence_time >= 180) {
-                owner_character->dispatch_character_wave_handle(4);
+                owner_character->play_character_sound(4);
                 float packet[3] = {0.0f, 0.0f, 10.0f};
                 spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing,
                                                 1, packet, 3);
@@ -418,7 +418,7 @@ void UdongeObject::update_action()
         if (sequence_index == 9) {
             if (owner_character->illusion_shot_ticks > 0) {
                 attack_state.remaining_hits = 1;
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 4)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 4)) {
                     retire();
                     return;
                 }
@@ -433,7 +433,7 @@ void UdongeObject::update_action()
                 }
             } else {
                 attack_state.remaining_hits = 0;
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 0)) {
                     retire();
                     return;
                 }
@@ -450,7 +450,7 @@ void UdongeObject::update_action()
             position_y = velocity_y + position_y;
             count_projectile_graze(0);
             if (attack_state.collision_result != 0 || sequence_time >= 180) {
-                owner_character->dispatch_character_wave_handle(2);
+                owner_character->play_character_sound(2);
                 float packet[3] = {0.0f, 0.0f, 12.0f};
                 spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing,
                                                 1, packet, 3);
@@ -569,7 +569,7 @@ void UdongeObject::update_action()
             retire();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
             retire();
@@ -606,7 +606,7 @@ void UdongeObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
             retire();
@@ -619,7 +619,7 @@ void UdongeObject::update_action()
         }
         switch (sequence_index) {
         case 0: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -651,7 +651,7 @@ void UdongeObject::update_action()
             position_y = velocity_y + position_y;
             count_projectile_graze(0);
             if (attack_state.collision_result != 0 || sequence_time >= 179) {
-                owner_character->dispatch_character_wave_handle(6);
+                owner_character->play_character_sound(6);
                 float packet[3] = {0.0f, 0.0f, 1.0f};
                 spawn_unparented_related_object(UdongeObjectMindExplosion, position_x, position_y,
                                                 facing, 1, packet, 3);
@@ -816,7 +816,7 @@ void UdongeObject::update_action()
             retire();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (sequence_time == 0) {
             if (frame_timer == 0 && frame_index == 0 && sequence_index == 1)
@@ -833,7 +833,7 @@ void UdongeObject::update_action()
         }
         switch (sequence_index) {
         case 0: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 4)) {
                 retire();
                 return;
             }
@@ -845,7 +845,7 @@ void UdongeObject::update_action()
             position_y = velocity_y + position_y;
             count_projectile_graze(0);
             if (attack_state.collision_result != 0) {
-                owner_character->dispatch_character_wave_handle(16);
+                owner_character->play_character_sound(16);
                 float packet[3] = {0.0f, 0.0f, 1.0f};
                 spawn_unparented_related_object(UdongeObjectMindBending, position_x, position_y,
                                                 facing, 1, packet, 3);
@@ -976,7 +976,7 @@ void UdongeObject::update_action()
             position_y = velocity_y + position_y;
             spawn_params[SpawnParamDelay3] -= 1.0;
             if (spawn_params[SpawnParamDelay3] <= 0.0f) {
-                owner_character->dispatch_character_wave_handle(16);
+                owner_character->play_character_sound(16);
                 float packet[3];
                 packet[0] = 0.0f;
                 packet[1] = 0.0f;
@@ -1063,7 +1063,7 @@ void UdongeObject::update_action()
             retire();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
             retire();
@@ -1076,7 +1076,7 @@ void UdongeObject::update_action()
         }
         switch (sequence_index) {
         case 0: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 8)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 8)) {
                 retire();
                 return;
             }
@@ -1111,7 +1111,7 @@ void UdongeObject::update_action()
                     ++attack_state.remaining_hits;
                 }
             } else {
-                owner_character->dispatch_character_wave_handle(2);
+                owner_character->play_character_sound(2);
                 float packet[3] = {0.0f, 0.0f, 2.0f};
                 spawn_unparented_related_object(UdongeObjectMindDropping, position_x, position_y,
                                                 facing, 1, packet, 3);
@@ -1134,7 +1134,7 @@ void UdongeObject::update_action()
             break;
         }
         case 1: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 4)) {
                 retire();
                 return;
             }
@@ -1146,7 +1146,7 @@ void UdongeObject::update_action()
                 position_x = facing * velocity_x + position_x;
                 position_y += velocity_y;
             } else {
-                owner_character->dispatch_character_wave_handle(2);
+                owner_character->play_character_sound(2);
                 float packet[3] = {0.0f, 0.0f, 3.0f};
                 spawn_unparented_related_object(UdongeObjectMindDropping, position_x, position_y,
                                                 facing, 1, packet, 3);
@@ -1266,7 +1266,7 @@ void UdongeObject::update_action()
             retire();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
             retire();
@@ -1329,7 +1329,7 @@ void UdongeObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
             retire();
@@ -1467,7 +1467,7 @@ void UdongeObject::update_action()
             return;
         }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     }
@@ -1479,12 +1479,12 @@ void UdongeObject::update_action()
         if (sequence_index == 0) {
             rotation_z += 6.0;
             if (frame_index == 0) {
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 8)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 8)) {
                     retire();
                     return;
                 }
-                publish_bounds_descriptor(-20, scale_x * 50.0, 20, scale_x * -50.0,
-                                          spawn_params[SpawnParamHeading], 0, 0);
+                set_attack_bounds(-20, scale_x * 50.0, 20, scale_x * -50.0,
+                                  spawn_params[SpawnParamHeading], 0, 0);
                 scale_x += 0.03f;
                 scale_y = scale_x;
                 if (sequence_time % 10 == 0) {
@@ -1522,12 +1522,12 @@ void UdongeObject::update_action()
         if (sequence_index == 1) {
             rotation_z += 6.0;
             if (frame_index == 0) {
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 8)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 8)) {
                     retire();
                     return;
                 }
-                publish_bounds_descriptor(scale_x * -20.0, scale_x * 50.0, scale_x * 20.0,
-                                          scale_x * -50.0, spawn_params[SpawnParamHeading], 0, 0);
+                set_attack_bounds(scale_x * -20.0, scale_x * 50.0, scale_x * 20.0, scale_x * -50.0,
+                                  spawn_params[SpawnParamHeading], 0, 0);
                 scale_x += 0.05f;
                 scale_y = scale_x;
                 if (sequence_time % 5 == 0) {
@@ -1585,12 +1585,12 @@ void UdongeObject::update_action()
         if (sequence_index == 3) {
             rotation_z += 6.0;
             if (frame_index == 0) {
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 0)) {
                     retire();
                     return;
                 }
-                publish_bounds_descriptor(-20, scale_x * 50.0, 20, scale_x * -50.0,
-                                          spawn_params[SpawnParamHeading], 0, 0);
+                set_attack_bounds(-20, scale_x * 50.0, 20, scale_x * -50.0,
+                                  spawn_params[SpawnParamHeading], 0, 0);
                 scale_x += 0.03f;
                 scale_y = scale_x;
                 count_projectile_graze(0);
@@ -1625,7 +1625,7 @@ void UdongeObject::update_action()
             position_x = facing * velocity_x + position_x;
             position_y = velocity_y + position_y;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     }
@@ -1697,7 +1697,7 @@ void UdongeObject::update_action()
                 }
             }
             {
-                if (advance_frame_and_dispatch())
+                if (advance_animation())
                     retire();
                 return;
             }
@@ -1769,7 +1769,7 @@ void UdongeObject::update_action()
                 }
             }
             {
-                if (advance_frame_and_dispatch())
+                if (advance_animation())
                     retire();
                 return;
             }
@@ -1844,7 +1844,7 @@ void UdongeObject::update_action()
             }
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 retire();
             return;
         }
@@ -1868,7 +1868,7 @@ void UdongeObject::update_action()
                     flag_0 = 1;
             }
             if (flag_0 == 0) {
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                     retire();
                     return;
                 }
@@ -1900,7 +1900,7 @@ void UdongeObject::update_action()
                     flag_0 = 1;
             }
             if (flag_0 == 0) {
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                     retire();
                     return;
                 }
@@ -1933,7 +1933,7 @@ void UdongeObject::update_action()
                     flag_0 = 1;
             }
             if (flag_0 == 0) {
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                     retire();
                     return;
                 }
@@ -1961,7 +1961,7 @@ void UdongeObject::update_action()
                     flag_0 = 1;
             }
             if (flag_0 == 0) {
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                     retire();
                     return;
                 }
@@ -1983,7 +1983,7 @@ void UdongeObject::update_action()
             break;
         }
         case 8: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 3)) {
                 retire();
                 return;
             }
@@ -2017,7 +2017,7 @@ void UdongeObject::update_action()
         case 9: {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0)
                 replace_secondary_animation(991, 15.0f, 10, 1, 2);
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -2034,7 +2034,7 @@ void UdongeObject::update_action()
             position_y = velocity_y + position_y;
             count_projectile_graze(0);
             if (attack_state.collision_result != 0 || sequence_time >= 180) {
-                owner_character->dispatch_character_wave_handle(4);
+                owner_character->play_character_sound(4);
                 float packet[3] = {0.0f, 0.0f, 10.0f};
                 spawn_unparented_related_object(UdongeObjectDisbeliefAspect, position_x, position_y,
                                                 facing, 1, packet, 3);
@@ -2093,7 +2093,7 @@ void UdongeObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -2169,7 +2169,7 @@ void UdongeObject::update_action()
             packet[2] = 4.0f;
             spawn_unparented_related_object(UdongeObjectShotC, 72 * facing + position_x,
                                             position_y + 95.0, facing, 1, packet, 3);
-            owner_character->dispatch_character_wave_handle(3);
+            owner_character->play_character_sound(3);
         }
         if (sequence_index == 5 && level_4 >= 4 && sequence_time >= 4 && count_1 == 0) {
             select_sequence(4);
@@ -2189,7 +2189,7 @@ void UdongeObject::update_action()
             packet[2] = 4.0f;
             spawn_unparented_related_object(UdongeObjectShotC, 64 * facing + position_x,
                                             position_y + 105.0, facing, 1, packet, 3);
-            owner_character->dispatch_character_wave_handle(3);
+            owner_character->play_character_sound(3);
         }
         if (sequence_index == 7 && level_4 >= 4 && sequence_time >= 4 && count_1 == 0) {
             select_sequence(6);
@@ -2204,7 +2204,7 @@ void UdongeObject::update_action()
                 return;
             }
             if (sequence_index <= 3) {
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 2)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 2)) {
                     retire();
                     return;
                 }
@@ -2247,7 +2247,7 @@ void UdongeObject::update_action()
                 }
             }
             {
-                if (advance_frame_and_dispatch())
+                if (advance_animation())
                     retire();
                 return;
             }
@@ -2297,7 +2297,7 @@ void UdongeObject::update_action()
                 color_alpha -= 10;
             else
                 retire();
-            advance_frame_and_dispatch();
+            advance_animation();
         }
         if (sequence_index >= 9 && sequence_index <= 10) {
             if (sequence_index == 10) {
@@ -2309,7 +2309,7 @@ void UdongeObject::update_action()
             velocity_x = spawn_params[SpawnParamVelocityX1];
             position_x = velocity_x * facing + position_x;
             position_y = velocity_y + position_y;
-            advance_frame_and_dispatch();
+            advance_animation();
         }
         return;
     }
@@ -2328,7 +2328,7 @@ void UdongeObject::update_action()
                 color_green -= 12;
                 color_blue -= 12;
             }
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 retire();
             return;
         case 3:
@@ -2343,7 +2343,7 @@ void UdongeObject::update_action()
                 color_green -= 12;
                 color_blue -= 12;
             }
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 retire();
             return;
         case 5:
@@ -2363,7 +2363,7 @@ void UdongeObject::update_action()
                 scale_x *= 0.98f;
                 scale_y = scale_x;
             }
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 retire();
             return;
         case 7:
@@ -2382,7 +2382,7 @@ void UdongeObject::update_action()
                 scale_y = scale_x;
             }
         default:
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 retire();
             return;
         }
@@ -2391,8 +2391,8 @@ void UdongeObject::update_action()
         switch (sequence_index) {
         case 0: {
             if (frame_index == 0) {
-                publish_bounds_descriptor(scale_x * -35.0, scale_x * 75.0, scale_x * 35.0,
-                                          scale_x * -75.0, spawn_params[SpawnParamHeading], 0, 0);
+                set_attack_bounds(scale_x * -35.0, scale_x * 75.0, scale_x * 35.0, scale_x * -75.0,
+                                  spawn_params[SpawnParamHeading], 0, 0);
                 scale_x += 0.03f;
                 scale_y = scale_x;
                 count_projectile_graze(0);
@@ -2481,7 +2481,7 @@ void UdongeObject::update_action()
             position_y = velocity_y + position_y;
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 retire();
             return;
         }
@@ -2511,7 +2511,7 @@ void UdongeObject::update_action()
             position_y = velocity_y + position_y;
             count_projectile_graze(0);
             if (sequence_time >= spawn_params[SpawnParamDuration3]) {
-                owner_character->dispatch_character_wave_handle(2);
+                owner_character->play_character_sound(2);
                 float packet[3] = {0.0f, 0.0f, 1.0f};
                 spawn_unparented_related_object(UdongeObjectMindStarmine, position_x, position_y,
                                                 facing, 1, packet, 3);
@@ -2631,7 +2631,7 @@ void UdongeObject::update_action()
             retire();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
             retire();
@@ -2641,8 +2641,8 @@ void UdongeObject::update_action()
         switch (sequence_index) {
         case 0: {
             if (frame_index == 0) {
-                publish_bounds_descriptor(scale_x * -35.0, scale_x * 75.0, scale_x * 35.0,
-                                          scale_x * -75.0, spawn_params[SpawnParamHeading], 0, 0);
+                set_attack_bounds(scale_x * -35.0, scale_x * 75.0, scale_x * 35.0, scale_x * -75.0,
+                                  spawn_params[SpawnParamHeading], 0, 0);
                 scale_x += 0.2f;
                 if (scale_x >= 4.0f)
                     scale_x = 4.0f;
@@ -2726,7 +2726,7 @@ void UdongeObject::update_action()
             position_y = velocity_y + position_y;
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 retire();
             return;
         }
@@ -2760,7 +2760,7 @@ void UdongeObject::update_action()
                 attack_state.collision_result = 0;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
             retire();
@@ -2859,7 +2859,7 @@ void UdongeObject::update_action()
             break;
         }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             float packet[3];
@@ -2999,7 +2999,7 @@ void UdongeObject::update_action()
                 float explosion[3] = {0.0f, 0.0f, 0.0f};
                 spawn_unparented_related_object(UdongeObjectDiscarder, position_x, position_y,
                                                 facing, 1, explosion, 3);
-                owner_character->dispatch_character_wave_handle(55);
+                owner_character->play_character_sound(55);
                 {
                     retire();
                     return;
@@ -3052,7 +3052,7 @@ void UdongeObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             float packet[3];
@@ -3101,7 +3101,7 @@ void UdongeObject::update_action()
                 packet[2] = 3.0f;
                 spawn_unparented_related_object(UdongeObjectGasWeaveBall, 640.0f, -200.0f, facing,
                                                 1, packet, 3);
-                owner_character->dispatch_character_wave_handle(52);
+                owner_character->play_character_sound(52);
                 {
                     retire();
                     return;
@@ -3121,7 +3121,7 @@ void UdongeObject::update_action()
                                                 facing, 1, packet, 3);
             }
             if (sequence_time % 30 == 0)
-                owner_character->dispatch_character_wave_handle(53);
+                owner_character->play_character_sound(53);
             if (attack_state.opponent->attack_state.health <= 0 || sequence_time >= 600) {
                 retire();
                 return;
@@ -3171,7 +3171,7 @@ void UdongeObject::update_action()
             break;
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 retire();
             return;
         }
@@ -3312,7 +3312,7 @@ void UdongeObject::update_action()
         }
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 retire();
             return;
         }
@@ -3370,7 +3370,7 @@ void UdongeObject::update_action()
             } else {
                 if (attack_state.collision_result == 0 && sequence_time < 300)
                     break;
-                owner_character->dispatch_character_wave_handle(6);
+                owner_character->play_character_sound(6);
                 float packet[3] = {0.0f, 0.0f, 1.0f};
                 spawn_unparented_related_object(UdongeStoryObjectObsessioner, position_x,
                                                 position_y, facing, 1, packet, 3);
@@ -3541,7 +3541,7 @@ void UdongeObject::update_action()
         }
         }
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 retire();
             return;
         }
@@ -3647,7 +3647,7 @@ void UdongeObject::update_action()
             break;
         }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (sequence_time == 0) {
             if (frame_timer == 0 && frame_index == 0 && sequence_index == 1)
@@ -3726,7 +3726,7 @@ void UdongeObject::update_action()
                 }
             }
             {
-                if (advance_frame_and_dispatch())
+                if (advance_animation())
                     retire();
                 return;
             }
@@ -3836,7 +3836,7 @@ void UdongeObject::update_action()
             return;
         }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     }
@@ -4019,7 +4019,7 @@ void UdongeObject::update_action()
             break;
         }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
             select_sequence(12);
@@ -4055,7 +4055,7 @@ void UdongeObject::update_action()
     case FighterObjectParticle: {
         update_ping_pong_motion_and_periodic_spawn();
         {
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 retire();
             return;
         }
@@ -4103,14 +4103,14 @@ void UdongeObject::update_action()
                 }
             }
             {
-                if (advance_frame_and_dispatch())
+                if (advance_animation())
                     retire();
                 return;
             }
         }
     }
     default:
-        advance_frame_and_dispatch();
+        advance_animation();
         return;
     }
 }

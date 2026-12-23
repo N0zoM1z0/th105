@@ -2,7 +2,7 @@
 #include "engine/SceneIds.hpp"
 #include "MenuSelect.hpp"
 #include "ui/design/DesignObjects.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "input/MenuInput.hpp"
 #include "ui/profile/ProfileSubmenus.hpp"
 
@@ -32,7 +32,7 @@ bool CMenuSelect::update_primary_selection()
     HoldCounters *input = &g_active_menu_input->hold;
 
     if (cursor.update())
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
 
     ::CDesignObjectBase **item = items;
     int count = 8;
@@ -43,7 +43,7 @@ bool CMenuSelect::update_primary_selection()
     } while (count != 0);
 
     if (input->buttons[InputButtonA] == 1) {
-        dispatch_indexed_event(SystemSoundConfirm);
+        play_system_sound(SystemSoundConfirm);
         unread_selection_flag = 0;
 
         switch (cursor.selection) {
@@ -88,7 +88,7 @@ bool CMenuSelect::update_primary_selection()
             return false;
         }
     } else if (input->buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape, 0, 0, 0)) {
-        dispatch_indexed_event(SystemSoundCancel);
+        play_system_sound(SystemSoundCancel);
         return false;
     }
     return true;

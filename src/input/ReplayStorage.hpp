@@ -69,7 +69,7 @@ struct ReplayStorage {
     unsigned char playback_finished();
     unsigned short peek_control_word(unsigned short *output);
     void queue_control_word(unsigned short word);
-    void publish_control_words();
+    void apply_replay_controls();
     void collect_control_words();
     void copy_controls_to(std::deque<unsigned short> *destination);
     void reset_slots(signed char slot_count, signed char game_mode);
@@ -82,7 +82,6 @@ struct ReplayStorage {
     void save_setup_slot(signed char slot, MatchSetup *setup);
     void load_setup_slot(signed char slot, MatchSetup *setup);
     void configure_watch_player(signed char slot, MatchSetup *setup);
-    void configure_session_input(signed char character_key, int game_mode);
     void reset_locked();
 };
 

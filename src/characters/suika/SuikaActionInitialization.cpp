@@ -501,7 +501,7 @@ void Suika::finalize_action()
     case FighterStoryEntranceLeap:
         amplitude_0 = 200.0f;
         flag_2 = 0;
-        dispatch_character_wave_handle(19);
+        play_character_sound(19);
         return;
 
     case FighterStoryEntrance:
@@ -510,7 +510,7 @@ void Suika::finalize_action()
         velocity_y = 3.0f;
         work_short_2 = 0;
         acceleration_y = 0.1f;
-        dispatch_character_wave_handle(19);
+        play_character_sound(19);
         for (float index = 0; index < 8.0f; index += 1.0f) {
             payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(40))) +
                          (index * 45.0 - 20.0);

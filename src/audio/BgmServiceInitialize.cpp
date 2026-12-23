@@ -22,9 +22,9 @@ void BgmService::initialize()
     running = true;
     playback_event = CreateEventA(0, 0, 0, 0);
     loading_event = CreateEventA(0, 0, 0, 0);
-    playback_thread.start(bgm_thread_one, 0);
+    playback_thread.start(bgm_playback_thread, 0);
     playback_thread.set_priority(15);
-    loading_thread.start(bgm_thread_two, 0);
+    loading_thread.start(bgm_loading_thread, 0);
     master_gain = master_gain_scale = 1.0f;
 }
 }

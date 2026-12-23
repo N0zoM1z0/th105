@@ -3,7 +3,7 @@
 #include "engine/SceneIds.hpp"
 #include "ui/replay/ReplayMenu.hpp"
 #include "ui/design/DesignObjects.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "input/ReplayStorage.hpp"
 #include "input/Input.hpp"
 #include "input/InputManager.hpp"
@@ -14,15 +14,15 @@ bool CMenuReplay::update_browse_state()
 {
     HoldCounters *input = &g_active_menu_input->hold;
     if (input->horizontal == 1) {
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
         file_cursor.move_page_forward();
     } else if (input->horizontal == -1) {
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
         file_cursor.move_page_backward();
     } else if (file_cursor.update())
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
     if (input->buttons[InputButtonA] == 1) {
-        dispatch_indexed_event(SystemSoundConfirm);
+        play_system_sound(SystemSoundConfirm);
         if (replay_list.row_is_directory(file_cursor.selection)) {
             parent_row_indices.push_back(file_cursor.selection);
             replay_list.enter_directory(file_cursor.selection);
@@ -37,7 +37,7 @@ bool CMenuReplay::update_browse_state()
         }
         return 1;
     } else if (input->buttons[InputButtonB] == 1) {
-        dispatch_indexed_event(SystemSoundCancel);
+        play_system_sound(SystemSoundCancel);
         if (replay_list.go_parent_directory()) {
             view = CHOOSE_ACTION;
             action_rows[REMOVE_REPLAY]->set_color(0xffffffffu);

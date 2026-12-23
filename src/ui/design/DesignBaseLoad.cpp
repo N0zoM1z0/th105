@@ -101,8 +101,8 @@ static __forceinline void read_design_gage_flip(CFileReader &reader, CDesignGage
     }
 }
 
-static __forceinline void publish_design_entry(std::map<unsigned int, CDesignObjectBase *> &tree,
-                                               unsigned int id, CDesignObjectBase *entry)
+static __forceinline void add_design_object(std::map<unsigned int, CDesignObjectBase *> &tree,
+                                            unsigned int id, CDesignObjectBase *entry)
 {
     if (id != 0) {
         tree.insert(std::make_pair(id, entry));
@@ -183,7 +183,7 @@ void CDesignBase::load(const char *path)
                 CDesignObjectBase *object = new CDesignObjectBase;
                 read_design_position(*reader, *object, coordinate);
                 CDesignObjectBase *const entry = object;
-                publish_design_entry(objects_by_id, object_id, entry);
+                add_design_object(objects_by_id, object_id, entry);
                 draw_order.push_back(entry);
                 break;
             }
@@ -241,7 +241,7 @@ void CDesignBase::load(const char *path)
                                           input_height, input_columns, input_spacing,
                                           input_integer_digits, input_fractional_digits, 0);
                 CDesignObjectBase *const entry = object;
-                publish_design_entry(objects_by_id, object_id, entry);
+                add_design_object(objects_by_id, object_id, entry);
                 draw_order.push_back(entry);
                 break;
             }

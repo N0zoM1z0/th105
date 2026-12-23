@@ -2,7 +2,7 @@
 #include "battle/SharedBattle.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "BattleManagerBase.hpp"
-#include "battle/fighter/FighterPhaseContext.hpp"
+#include "battle/fighter/FighterRoster.hpp"
 #include "BattleObjectManager.hpp"
 
 namespace th105 {
@@ -12,17 +12,17 @@ void CBattleManagerBase::render_world_layers()
     g_battle_object_manager->render_back_layer();
     g_renderer.set_blend_mode(RenderBlendAlpha);
     g_renderer.set_sampler_filter(D3DFilterLinear);
-    g_fighter_phase_context->render_stage_projections();
+    g_fighter_roster->render_stage_projections();
     g_renderer.set_sampler_filter(D3DFilterPoint);
     g_battle_object_manager->render_middle_layer();
-    g_fighter_phase_context->render_objects_for_layer(-2);
-    g_fighter_phase_context->render_spell_cut_ins();
-    g_fighter_phase_context->render_fighter_afterimages();
+    g_fighter_roster->render_objects_for_layer(-2);
+    g_fighter_roster->render_spell_cut_ins();
+    g_fighter_roster->render_fighter_afterimages();
     g_battle_effect_pool->render_effects_for_layer(-1);
-    g_fighter_phase_context->render_objects_for_layer(-1);
-    g_fighter_phase_context->render_fighters_with_priority();
-    g_fighter_phase_context->render_objects_for_layer(1);
-    g_fighter_phase_context->render_objects_for_layer(2);
+    g_fighter_roster->render_objects_for_layer(-1);
+    g_fighter_roster->render_fighters_with_priority();
+    g_fighter_roster->render_objects_for_layer(1);
+    g_fighter_roster->render_objects_for_layer(2);
     g_battle_effect_pool->render_effects_for_layer(1);
     g_battle_object_manager->render_front_layer();
 }

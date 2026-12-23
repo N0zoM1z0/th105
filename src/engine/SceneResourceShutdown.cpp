@@ -10,7 +10,7 @@
 #include "config/GameConfig.hpp"
 #include "config/ScoreData.hpp"
 #include "battle/CBaseEffectLifetime.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "audio/WaveService.hpp"
 #include "network/NetworkSessionShutdown.hpp"
 #include "D3DBackend.hpp"
@@ -41,7 +41,7 @@ void __cdecl shutdown_scene_resources()
     g_player_slot_records[0].release_name_texture();
     g_player_slot_records[1].release_name_texture();
     for (int i = 0; i < 128; ++i)
-        g_wave_service_lifetime.release_handle(g_indexed_event_handles[i]);
+        g_wave_service_lifetime.release_handle(g_system_sound_handles[i]);
     g_game_config.fullscreen = g_d3d_backend.presentation.windowed == 0;
     if (g_game_config.fullscreen)
         SendMessageA(g_main_window, WM_SYSKEYDOWN, VK_RETURN, 0);

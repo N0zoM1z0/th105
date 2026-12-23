@@ -1,5 +1,5 @@
 #include "battle/effects/EffectIds.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/BattleState.hpp"
@@ -79,7 +79,7 @@ __forceinline void Udonge::dash_effects(bool reverse, double height, bool ahead)
     emit_effect(CommonEffectDashBurst, position_x, position_y + height,
                 reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
                 1);
-    dispatch_indexed_event_member(SystemSoundDash);
+    play_shared_sound(SystemSoundDash);
 }
 
 __forceinline void Udonge::aim_to_peer()
@@ -143,14 +143,14 @@ __forceinline void Udonge::fan_shot_c(int xoff, double height, bool charged, boo
     packet[2] = charged ? 9.0f : 8.0f;
     spawn_offset(UdongeObjectShotC, xoff, height, packet, 3);
     if (air) {
-        dispatch_character_wave_handle(3);
+        play_character_sound(3);
         velocity_x = -6.0f;
         velocity_y = 5.0f;
         acceleration_y = 0.6f;
         charge_card_gauge(50);
     } else {
         charge_card_gauge(50);
-        dispatch_character_wave_handle(3);
+        play_character_sound(3);
     }
 }
 
@@ -208,7 +208,7 @@ __forceinline void Udonge::begin_beams_disorder_eye(bool diagonal)
     work_short_0 = 0;
     work_float_0 = 0.0f;
     speed_1 = 40.0f;
-    dispatch_character_wave_handle(19);
+    play_character_sound(19);
     consume_spirit(200, 120);
     charge_card_gauge(50);
     attack_state.collision_result = th105::CollisionHitConfirm;
@@ -254,14 +254,14 @@ __forceinline void Udonge::begin_beams_disorder_eye(bool diagonal)
 __forceinline void Udonge::spell_flash(int xoff, double height, int window)
 {
     pending_time_stop = 40;
-    dispatch_indexed_event_member(SystemSoundSpellDeclare);
+    play_shared_sound(SystemSoundSpellDeclare);
     emit_effect(CommonEffectSpellCall,
                 xoff < 0 ? static_cast<float>(position_x - (-xoff * facing))
                 : xoff   ? static_cast<float>(xoff * facing + position_x)
                          : position_x,
                 position_y + height, facing, 1);
-    dispatch_indexed_sequence_window(0, window, 60);
-    advance_secondary_event_effect_cycle();
+    use_hand_card(0, window, 60);
+    advance_weather_forecast();
 }
 
 __forceinline void Udonge::orbit_story_obsessioner(float *packet)
@@ -381,7 +381,7 @@ void Udonge::update_action()
     case FighterCrouchDown:
         resolve_stage_surface_landing_transition();
         idle_motion();
-        if (advance_frame_and_dispatch() && !frame_index)
+        if (advance_animation() && !frame_index)
             set_action(FighterCrouch);
         return;
     case FighterCrouch:
@@ -391,7 +391,7 @@ void Udonge::update_action()
     case FighterStandUp:
         resolve_stage_surface_landing_transition();
         idle_motion();
-        if (advance_frame_and_dispatch() && !frame_index)
+        if (advance_animation() && !frame_index)
             set_action(FighterStand);
         return;
     case FighterWalkForward:
@@ -416,7 +416,7 @@ void Udonge::update_action()
                 return;
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 0.0f;
             velocity_y = 15.0f;
@@ -438,7 +438,7 @@ void Udonge::update_action()
                 return;
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 5.0f;
             velocity_y = 15.0f;
@@ -460,7 +460,7 @@ void Udonge::update_action()
                 return;
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = -5.0f;
             velocity_y = 15.0f;
@@ -483,7 +483,7 @@ void Udonge::update_action()
     case FighterLand:
         resolve_stage_surface_landing_transition();
         zero_velocity_acceleration();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (!input_vertical) {
                 set_action(FighterStand);
                 return;
@@ -503,7 +503,7 @@ void Udonge::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -534,7 +534,7 @@ void Udonge::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -555,7 +555,7 @@ void Udonge::update_action()
         return;
     case FighterGetUp:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -572,7 +572,7 @@ void Udonge::update_action()
     case FighterGroundDashForward:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0)
                 dash_dust(false);
@@ -616,7 +616,7 @@ void Udonge::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             velocity_x = 0.0f;
             return;
@@ -638,7 +638,7 @@ void Udonge::update_action()
         }
         if ((sequence_index == 1 || sequence_index == 2) && sequence_time % 5 == 0)
             dash_dust(false);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_index && !frame_timer && frame_index == 3) {
             work_short_0 = 0;
             velocity_x = 9.0f;
@@ -659,7 +659,7 @@ void Udonge::update_action()
         }
         if (sequence_index < 3 && sequence_time % 5 == 0)
             dash_dust(true);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = -9.0f;
             velocity_y = 4.0f;
@@ -676,7 +676,7 @@ void Udonge::update_action()
             velocity_x = 0.0f;
             carry_dash_momentum = 0;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             carry_dash_momentum = 0;
         }
@@ -699,7 +699,7 @@ void Udonge::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 0.0f;
             velocity_y = 20.0f;
@@ -726,7 +726,7 @@ void Udonge::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 2.0f;
             velocity_y = 20.0f;
@@ -753,7 +753,7 @@ void Udonge::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 8.5f;
             velocity_y = 15.5f;
@@ -763,7 +763,7 @@ void Udonge::update_action()
         }
         return;
     case FighterFlight: {
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             face_opponent_and_flip_horizontal_velocity();
             set_action(FighterFall);
             return;
@@ -774,7 +774,7 @@ void Udonge::update_action()
             return;
         }
         if (entry(1))
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         if (input_vertical > 0) {
             if (input_horizontal * facing > 0)
                 heading_1 = -45;
@@ -914,7 +914,7 @@ void Udonge::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         return;
     case FighterBorderEscapeJump:
@@ -935,7 +935,7 @@ void Udonge::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 0.0f;
             velocity_y = 20.0f;
@@ -963,7 +963,7 @@ void Udonge::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 8.0f;
             velocity_y = 17.5f;
@@ -991,7 +991,7 @@ void Udonge::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = -8.0f;
             velocity_y = 17.5f;
@@ -1003,7 +1003,7 @@ void Udonge::update_action()
     case FighterGroundBorderEscapeForward:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0)
                 dash_dust(false);
@@ -1038,7 +1038,7 @@ void Udonge::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             velocity_x = 0.0f;
             return;
@@ -1060,7 +1060,7 @@ void Udonge::update_action()
         }
         if (sequence_index < 3 && sequence_time % 5 == 0)
             dash_dust(true);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = -9.0f;
             velocity_y = 4.0f;
@@ -1080,7 +1080,7 @@ void Udonge::update_action()
         }
         if ((sequence_index == 1 || sequence_index == 2) && sequence_time % 5 == 0)
             dash_dust(false);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_index && !frame_timer && frame_index == 3) {
             work_short_0 = 0;
             velocity_x = 9.0f;
@@ -1102,10 +1102,10 @@ void Udonge::update_action()
                 carry_dash_momentum = 0;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 4) {
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
             carry_dash_momentum = 0;
         }
         return;
@@ -1120,14 +1120,14 @@ void Udonge::update_action()
                 carry_dash_momentum = 0;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 4) {
             float packet[3] = {0.0f, 0.0f, 1.0f};
             spawn_offset(UdongeObjectMeleeB, 0, 0.0, packet, 3);
         }
         if (!frame_timer && frame_index == 5)
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
         if (!frame_timer && frame_index == 4) {
             velocity_x = 7.5f;
             carry_dash_momentum = 0;
@@ -1147,7 +1147,7 @@ void Udonge::update_action()
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             if (button_held == 1) {
@@ -1157,7 +1157,7 @@ void Udonge::update_action()
                 attack_state.remaining_hits = 1;
                 return;
             }
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
             float packet[3] = {0.0f, 0.0f, 4.0f};
             spawn_offset(UdongeObjectMeleeA, 0, 0.0, packet, 3);
             opacity = 0;
@@ -1168,7 +1168,7 @@ void Udonge::update_action()
             set_action(FighterStand);
         if (entry(4)) {
             velocity_x = 17.5f;
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         }
         if (sequence_index == 1) {
             velocity_x -= 0.05f;
@@ -1217,10 +1217,10 @@ void Udonge::update_action()
                 carry_dash_momentum = 0;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (!frame_timer && frame_index == 2)
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
         return;
     case FighterAttack3A:
         resolve_stage_surface_landing_transition();
@@ -1244,7 +1244,7 @@ void Udonge::update_action()
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(3)) {
             set_action(FighterStand);
@@ -1252,7 +1252,7 @@ void Udonge::update_action()
         }
         if (!sequence_index && !frame_timer && frame_index == 3) {
             velocity_x = 12.5f;
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
         }
         if (sequence_index == 1 && sequence_time > 16) {
             if (!button_held) {
@@ -1286,14 +1286,14 @@ void Udonge::update_action()
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 3) {
             float packet[3] = {0.0f, 0.0f, 5.0f};
             spawn_offset(UdongeObjectMeleeB, 0, 0.0, packet, 3);
         }
         if (!frame_timer && frame_index == 5)
-            dispatch_character_wave_handle(1);
+            play_character_sound(1);
         return;
     case FighterAirAttackA:
         velocity_y -= acceleration_y;
@@ -1303,10 +1303,10 @@ void Udonge::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(UdongeAirAttackLanding);
         if (!frame_timer && frame_index == 4)
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
         return;
     case FighterAirAttack6A:
         if (!input_a)
@@ -1318,7 +1318,7 @@ void Udonge::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (entry(1))
             set_action(FighterFall);
@@ -1328,14 +1328,14 @@ void Udonge::update_action()
                 spawn_offset(UdongeObjectMeleeB, 0, 0.0, packet, 3);
             }
             if (!frame_timer && frame_index == 6) {
-                dispatch_character_wave_handle(1);
+                play_character_sound(1);
                 velocity_x = -7.0f;
                 velocity_y = 6.0f;
                 acceleration_y = 0.5f;
             }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
-            dispatch_character_wave_handle(1);
+            play_character_sound(1);
             velocity_x = -7.0f;
             velocity_y = 6.0f;
             acceleration_y = 0.5f;
@@ -1356,7 +1356,7 @@ void Udonge::update_action()
         }
         if (!input_a)
             button_held = 0;
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             return;
         }
@@ -1365,7 +1365,7 @@ void Udonge::update_action()
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 9)
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
         return;
     case FighterAirAttack8A:
         if (!input_a)
@@ -1378,12 +1378,12 @@ void Udonge::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (entry(2))
             velocity_y *= 0.25;
         if (!sequence_index && !frame_timer && frame_index == 5) {
-            dispatch_character_wave_handle(1);
+            play_character_sound(1);
             velocity_x = 4.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.5f;
@@ -1411,7 +1411,7 @@ void Udonge::update_action()
             if (!sequence_time)
                 velocity_x = 15.0f;
             if (sequence_time % 8 == 0)
-                dispatch_indexed_event_member(SystemSoundSwingLight);
+                play_shared_sound(SystemSoundSwingLight);
             if (attack_state.collision_result) {
                 ++count_0;
                 if (count_0 > 5) {
@@ -1435,7 +1435,7 @@ void Udonge::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         return;
     case FighterAttackAA:
@@ -1447,10 +1447,10 @@ void Udonge::update_action()
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 2) {
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
             carry_dash_momentum = 0;
         }
         return;
@@ -1469,14 +1469,14 @@ void Udonge::update_action()
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 3) {
             float packet[3] = {0.0f, 0.0f, 1.0f};
             spawn_offset(UdongeObjectMeleeB, 0, 0.0, packet, 3);
         }
         if (!frame_timer && frame_index == 4) {
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
             velocity_x = 10.0f;
             carry_dash_momentum = 0;
         }
@@ -1498,7 +1498,7 @@ void Udonge::update_action()
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 3) {
             velocity_x = 15.0f;
@@ -1506,7 +1506,7 @@ void Udonge::update_action()
             spawn_offset(UdongeObjectMeleeB, 0, 0.0, packet, 3);
         }
         if (!frame_timer && frame_index == 5) {
-            dispatch_character_wave_handle(1);
+            play_character_sound(1);
             velocity_x = 5.0f;
             carry_dash_momentum = 0;
         }
@@ -1515,7 +1515,7 @@ void Udonge::update_action()
         resolve_stage_surface_landing_transition();
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             return;
         }
@@ -1562,7 +1562,7 @@ void Udonge::update_action()
         resolve_stage_surface_landing_transition();
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             return;
         }
@@ -1609,7 +1609,7 @@ void Udonge::update_action()
         resolve_stage_surface_landing_transition();
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (entry(1)) {
             set_action(FighterCrouch);
@@ -1655,7 +1655,7 @@ void Udonge::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             return;
         }
@@ -1722,7 +1722,7 @@ void Udonge::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             return;
         }
@@ -1791,7 +1791,7 @@ void Udonge::update_action()
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 1) {
             velocity_x = 12.0f;
@@ -1802,7 +1802,7 @@ void Udonge::update_action()
         }
         if (sequence_index == 1) {
             if (!sequence_time)
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
             if (sequence_time > 12) {
                 next_sequence_block();
                 return;
@@ -1824,7 +1824,7 @@ void Udonge::update_action()
             position_y = stage_surface_height_at_x(this);
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         return;
     case FighterShotC:
@@ -1838,7 +1838,7 @@ void Udonge::update_action()
         }
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch() || entry(1)) {
+        if (advance_animation() || entry(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1872,7 +1872,7 @@ void Udonge::update_action()
         }
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch() || entry(1)) {
+        if (advance_animation() || entry(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1897,14 +1897,14 @@ void Udonge::update_action()
         return;
     case FighterShot2C:
         if (!sequence_index && frame_index == 3 && !frame_timer) {
-            dispatch_character_wave_handle(7);
+            play_character_sound(7);
             attack_state.collision_result = th105::CollisionHitConfirm;
             spawn_owned_object_via_manager(UdongeObjectShot2C, position_x, position_y, facing, 1, 0,
                                            0);
             consume_spirit(200, 60);
             charge_card_gauge(50);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         return;
     case FighterAirShotC:
@@ -1919,7 +1919,7 @@ void Udonge::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             return;
         }
@@ -1962,7 +1962,7 @@ void Udonge::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             return;
         }
@@ -2005,7 +2005,7 @@ void Udonge::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             return;
         }
@@ -2065,7 +2065,7 @@ void Udonge::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(5)) {
             select_sequence(3);
@@ -2081,7 +2081,7 @@ void Udonge::update_action()
                     spawn_offset(UdongeObjectMeleeA, 0, 0.0, packet, 3);
                 }
                 if (!frame_timer && frame_index == 8)
-                    dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                    play_shared_sound(SystemSoundSwingHeavy);
             }
             if (frame_index >= 1 && frame_index <= 3)
                 opacity = 0;
@@ -2096,7 +2096,7 @@ void Udonge::update_action()
         resolve_stage_surface_landing_transition();
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1))
             set_action(FighterStand);
@@ -2113,18 +2113,18 @@ void Udonge::update_action()
             spawn_offset(UdongeObjectMindExplosion, 72, 95.0, packet, 3);
             packet[2] = 5.0f;
             spawn_offset(UdongeObjectMindExplosion, 72, 95.0, packet, 3);
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         return;
     case UdongeSkillMindExplosion + SkillStrong:
         resolve_stage_surface_landing_transition();
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1))
             set_action(FighterStand);
@@ -2141,18 +2141,18 @@ void Udonge::update_action()
             spawn_offset(UdongeObjectMindExplosion, 68, 127.0, packet, 3);
             packet[2] = 5.0f;
             spawn_offset(UdongeObjectMindExplosion, 68, 127.0, packet, 3);
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         return;
     case UdongeSkillMindBending:
         resolve_stage_surface_landing_transition();
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1))
             set_action(FighterStand);
@@ -2169,18 +2169,18 @@ void Udonge::update_action()
             spawn_offset(UdongeObjectMindBending, 72, 95.0, packet, 3);
             packet[2] = 4.0f;
             spawn_offset(UdongeObjectMindBending, 72, 95.0, packet, 3);
-            dispatch_character_wave_handle(15);
+            play_character_sound(15);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         return;
     case UdongeSkillMindBending + SkillStrong:
         resolve_stage_surface_landing_transition();
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1))
             set_action(FighterStand);
@@ -2196,18 +2196,18 @@ void Udonge::update_action()
             float packet[3] = {angle_2, 20.0f, 0.0f};
             spawn_offset(UdongeObjectMindBending, 68, 127.0, packet, 3);
             packet[2] = 4.0f;
-            dispatch_character_wave_handle(15);
+            play_character_sound(15);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         return;
     case UdongeSkillMindDropping:
         resolve_stage_surface_landing_transition();
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1))
             set_action(FighterStand);
@@ -2219,18 +2219,18 @@ void Udonge::update_action()
             spawn_offset(UdongeObjectMindDropping, 68, 127.0, packet, 3);
             packet[2] = 5.0f;
             spawn_offset(UdongeObjectMindDropping, 68, 127.0, packet, 3);
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         return;
     case UdongeSkillMindDropping + SkillStrong:
         resolve_stage_surface_landing_transition();
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1))
             set_action(FighterStand);
@@ -2242,23 +2242,23 @@ void Udonge::update_action()
             spawn_offset(UdongeObjectMindDropping, 68, 127.0, packet, 3);
             packet[2] = 5.0f;
             spawn_offset(UdongeObjectMindDropping, 68, 127.0, packet, 3);
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
         }
         return;
     case UdongeSkillIllusionaryBlast:
         resolve_stage_surface_landing_transition();
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(4))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8) {
-            dispatch_character_wave_handle(7);
+            play_character_sound(7);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2268,7 +2268,7 @@ void Udonge::update_action()
         if (sequence_index == 2 && sequence_time >= 20)
             next_sequence_block();
         if (sequence_index == 4 && !frame_timer && frame_index == 6) {
-            dispatch_character_wave_handle(7);
+            play_character_sound(7);
             attack_state.collision_result = th105::CollisionHitConfirm;
         }
         if (sequence_index == 6 && sequence_time >= 20)
@@ -2278,12 +2278,12 @@ void Udonge::update_action()
         resolve_stage_surface_landing_transition();
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(4))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            dispatch_character_wave_handle(7);
+            play_character_sound(7);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2293,7 +2293,7 @@ void Udonge::update_action()
         if (sequence_index == 2 && sequence_time >= 30)
             next_sequence_block();
         if (entry(5)) {
-            dispatch_character_wave_handle(7);
+            play_character_sound(7);
             attack_state.collision_result = th105::CollisionHitConfirm;
         }
         if (sequence_index == 6 && sequence_time >= 20)
@@ -2320,19 +2320,19 @@ void Udonge::update_action()
         }
         if (flag_0 == 1) {
             if (count_1 % 60 == 0)
-                dispatch_character_wave_handle(13);
+                play_character_sound(13);
             ++count_1;
         }
         if (entry(2)) {
             float packet[3] = {static_cast<unsigned>(selector_random_roll(360)), 0.0f, 3.0f};
             spawn_at_peer(UdongeObjectEyesightCleaning, packet);
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
             if (peer_in_cone()) {
                 packet[2] = 1.0f;
                 spawn_at_peer(UdongeObjectEyesightCleaning, packet);
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8) {
             flag_0 = 1;
@@ -2369,19 +2369,19 @@ void Udonge::update_action()
         }
         if (flag_0 == 1) {
             if (count_1 % 60 == 0)
-                dispatch_character_wave_handle(13);
+                play_character_sound(13);
             ++count_1;
         }
         if (entry(2)) {
             float packet[3] = {static_cast<unsigned>(selector_random_roll(360)), 0.0f, 3.0f};
             spawn_at_peer(UdongeObjectEyesightCleaning, packet);
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
             if (peer_in_cone()) {
                 packet[2] = 1.0f;
                 spawn_at_peer(UdongeObjectEyesightCleaning, packet);
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8) {
             flag_0 = 1;
@@ -2424,19 +2424,19 @@ void Udonge::update_action()
         }
         if (flag_0 == 1) {
             if (count_1 % 60 == 0)
-                dispatch_character_wave_handle(13);
+                play_character_sound(13);
             ++count_1;
         }
         if (entry(2)) {
             float packet[3] = {static_cast<unsigned>(selector_random_roll(360)), 0.0f, 3.0f};
             spawn_at_peer(UdongeObjectEyesightCleaning, packet);
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
             if (peer_in_cone()) {
                 packet[2] = 1.0f;
                 spawn_at_peer(UdongeObjectEyesightCleaning, packet);
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (entry(3))
             acceleration_y = 0.5f;
@@ -2481,19 +2481,19 @@ void Udonge::update_action()
         }
         if (flag_0 == 1) {
             if (count_1 % 60 == 0)
-                dispatch_character_wave_handle(13);
+                play_character_sound(13);
             ++count_1;
         }
         if (entry(2)) {
             float packet[3] = {static_cast<unsigned>(selector_random_roll(360)), 0.0f, 3.0f};
             spawn_at_peer(UdongeObjectEyesightCleaning, packet);
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
             if (peer_in_cone()) {
                 packet[2] = 1.0f;
                 spawn_at_peer(UdongeObjectEyesightCleaning, packet);
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (entry(3))
             acceleration_y = 0.5f;
@@ -2513,14 +2513,14 @@ void Udonge::update_action()
         return;
     case UdongeSkillEyesightCleaning + 4:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         return;
     case UdongeSkillRippleVision:
         resolve_stage_surface_landing_transition();
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2538,7 +2538,7 @@ void Udonge::update_action()
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
-                dispatch_character_wave_handle(12);
+                play_character_sound(12);
             }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) {
@@ -2547,14 +2547,14 @@ void Udonge::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(12);
+            play_character_sound(12);
         }
         return;
     case UdongeSkillRippleVision + SkillStrong:
         resolve_stage_surface_landing_transition();
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2572,7 +2572,7 @@ void Udonge::update_action()
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
-                dispatch_character_wave_handle(12);
+                play_character_sound(12);
             }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
@@ -2581,19 +2581,19 @@ void Udonge::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(12);
+            play_character_sound(12);
         }
         return;
     case UdongeSkillFieldUltraRed:
         resolve_stage_surface_landing_transition();
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(4))
             set_action(FighterStand);
         if (entry(1)) {
-            dispatch_character_wave_handle(8);
+            play_character_sound(8);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2603,7 +2603,7 @@ void Udonge::update_action()
         if (sequence_index == 2 && sequence_time >= 12)
             next_sequence_block();
         if (entry(5)) {
-            dispatch_character_wave_handle(8);
+            play_character_sound(8);
             attack_state.collision_result = th105::CollisionHitConfirm;
         }
         if (sequence_index == 6 && sequence_time >= 20)
@@ -2613,12 +2613,12 @@ void Udonge::update_action()
         resolve_stage_surface_landing_transition();
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(4))
             set_action(FighterStand);
         if (entry(1)) {
-            dispatch_character_wave_handle(8);
+            play_character_sound(8);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2630,7 +2630,7 @@ void Udonge::update_action()
         if (sequence_index == 2 && sequence_time >= 12)
             next_sequence_block();
         if (entry(5)) {
-            dispatch_character_wave_handle(8);
+            play_character_sound(8);
             attack_state.collision_result = th105::CollisionHitConfirm;
         }
         if (sequence_index == 6 && sequence_time >= 20)
@@ -2640,12 +2640,12 @@ void Udonge::update_action()
         resolve_stage_surface_landing_transition();
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(4))
             set_action(FighterStand);
         if (entry(1)) {
-            dispatch_character_wave_handle(17);
+            play_character_sound(17);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2656,7 +2656,7 @@ void Udonge::update_action()
         if (sequence_index == 2 && sequence_time >= 12)
             next_sequence_block();
         if (entry(5)) {
-            dispatch_character_wave_handle(8);
+            play_character_sound(8);
             attack_state.collision_result = th105::CollisionHitConfirm;
         }
         if (sequence_index == 6 && sequence_time >= 20)
@@ -2666,12 +2666,12 @@ void Udonge::update_action()
         resolve_stage_surface_landing_transition();
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(4))
             set_action(FighterStand);
         if (entry(1)) {
-            dispatch_character_wave_handle(8);
+            play_character_sound(8);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2683,7 +2683,7 @@ void Udonge::update_action()
         if (sequence_index == 2 && sequence_time >= 12)
             next_sequence_block();
         if (entry(5)) {
-            dispatch_character_wave_handle(8);
+            play_character_sound(8);
             attack_state.collision_result = th105::CollisionHitConfirm;
         }
         if (sequence_index == 6 && sequence_time >= 20)
@@ -2695,12 +2695,12 @@ void Udonge::update_action()
             button_held = 0;
         if (flag_3 && !sequence_index)
             graze_time = 2;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index) {
             if (sequence_index != 1)
                 return;
-            dispatch_character_wave_handle(18);
+            play_character_sound(18);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2716,12 +2716,12 @@ void Udonge::update_action()
             button_held = 0;
         if (flag_3 && !sequence_index)
             graze_time = 2;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index) {
             if (sequence_index != 1)
                 return;
-            dispatch_character_wave_handle(18);
+            play_character_sound(18);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2749,11 +2749,11 @@ void Udonge::update_action()
             else
                 color_alpha = 255;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             color_alpha = 0;
-            dispatch_character_wave_handle(9);
+            play_character_sound(9);
             attack_state.collision_result = th105::CollisionHitConfirm;
             velocity_x = -4.0f;
             velocity_y = 12.5f;
@@ -2774,10 +2774,10 @@ void Udonge::update_action()
             else
                 color_alpha = 255;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
-            dispatch_character_wave_handle(9);
+            play_character_sound(9);
             attack_state.collision_result = th105::CollisionHitConfirm;
             color_alpha = 0;
             consume_spirit(200, 120);
@@ -2816,7 +2816,7 @@ void Udonge::update_action()
                 }
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1))
             begin_beams_disorder_eye(false);
@@ -2851,7 +2851,7 @@ void Udonge::update_action()
                 }
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1))
             begin_beams_disorder_eye(true);
@@ -2894,7 +2894,7 @@ void Udonge::update_action()
                 }
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1))
             begin_beams_disorder_eye(false);
@@ -2943,7 +2943,7 @@ void Udonge::update_action()
                 }
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1))
             begin_beams_disorder_eye(true);
@@ -2956,8 +2956,8 @@ void Udonge::update_action()
         return;
     case UdongeSpellCorollaVision:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(0, 2);
-        if (advance_frame_and_dispatch())
+        show_spell_background(0, 2);
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 3)
@@ -2965,17 +2965,17 @@ void Udonge::update_action()
             if (!frame_timer && frame_index == 6) {
                 float packet[3] = {0.0f, 10.0f, 0.0f};
                 spawn_offset(UdongeObjectCorollaVision, 60, 100.0, packet, 3);
-                dispatch_character_wave_handle(12);
+                play_character_sound(12);
             }
         }
         return;
     case UdongeSpellMindStarmine:
-        publish_texture_state(0, 2);
+        show_spell_background(0, 2);
         if (sequence_index == 1 && sequence_time >= 30) {
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             {
@@ -3020,12 +3020,12 @@ void Udonge::update_action()
         return;
     case UdongeSpellCrownVision:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(0, 2);
+        show_spell_background(0, 2);
         if (sequence_index == 1) {
             if (sequence_time % 10 == 0 && count_0 < 10) {
                 float packet[3] = {0.0f, 25.0f, 0.0f};
                 spawn_offset(UdongeObjectCrownVision, 60, 100.0, packet, 3);
-                dispatch_character_wave_handle(12);
+                play_character_sound(12);
                 ++count_0;
             }
             if (sequence_time >= 120) {
@@ -3033,7 +3033,7 @@ void Udonge::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1))
             sequence_time = 0;
@@ -3042,7 +3042,7 @@ void Udonge::update_action()
         return;
     case UdongeSpellLunaticRedEyes:
         if (sequence_index > 0 || (!sequence_index && frame_index >= 7))
-            publish_texture_state(0, 2);
+            show_spell_background(0, 2);
         if (sequence_index == 1) {
             if (sequence_time >= 120) {
                 next_sequence_block();
@@ -3050,11 +3050,11 @@ void Udonge::update_action()
             }
             if (sequence_time % 5 == 0) {
                 if (!sequence_time)
-                    dispatch_character_wave_handle(50);
+                    play_character_sound(50);
                 if (count_0 <= 15) {
                     float packet[3] = {0.0f, 0.0f, 0.0f};
                     if (count_0 == 15) {
-                        dispatch_character_wave_handle(51);
+                        play_character_sound(51);
                         packet[2] = 1.0f;
                     }
                     spawn_offset(UdongeObjectLunaticRedEyes, 0, 130.0, packet, 3);
@@ -3062,15 +3062,15 @@ void Udonge::update_action()
                 }
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && frame_index == 7 && !frame_timer)
             spell_flash(0, 100.0, 5);
         return;
     case UdongeSpellDemotivation:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(0, 2);
-        if (advance_frame_and_dispatch())
+        show_spell_background(0, 2);
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 3)
@@ -3091,14 +3091,14 @@ void Udonge::update_action()
                         spawn_offset(UdongeObjectDemotivation, 150, 0.0, packet, 3, -1);
                     angle += 60;
                 } while (angle < 360);
-                dispatch_character_wave_handle(55);
+                play_character_sound(55);
             }
         }
         return;
     case UdongeSpellDiscarder:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(0, 2);
-        if (advance_frame_and_dispatch())
+        show_spell_background(0, 2);
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 2)
@@ -3121,15 +3121,15 @@ void Udonge::update_action()
                         spawn_offset(UdongeObjectDemotivation, 96, 0.0, packet, 3, -1);
                     angle += 60;
                 } while (angle < 360);
-                dispatch_character_wave_handle(5);
+                play_character_sound(5);
             }
         }
         return;
     case UdongeSpellGasWeaveBall:
         resolve_stage_surface_landing_transition();
         if (sequence_index > 0 || (!sequence_index && frame_index >= 7))
-            publish_texture_state(0, 2);
-        if (advance_frame_and_dispatch())
+            show_spell_background(0, 2);
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 3)
@@ -3151,21 +3151,21 @@ void Udonge::update_action()
                 zero_velocity_acceleration();
                 position_y = 0.0f;
                 set_action(FighterGroundImpact);
-                publish_battle_layout_scalar(5.0f);
-                dispatch_indexed_event_member(SystemSoundImpact);
+                shake_camera(5.0f);
+                play_shared_sound(SystemSoundImpact);
                 return;
             }
         }
         if (sequence_index > 0 || (!sequence_index && frame_index >= 7))
-            publish_texture_state(0, 2);
+            show_spell_background(0, 2);
         if (sequence_index == 1 && sequence_time >= 45) {
             if (flag_0 == 1) {
                 self_buff_level = 0.0f;
-                publish_battle_layout_scalar(10.0f);
+                shake_camera(10.0f);
                 float packet[3] = {0.0f, 0.0f, 6.0f};
                 spawn_offset(UdongeObjectKokushiMusouPill, 0, 100.0, packet, 3);
                 select_sequence(3);
-                dispatch_character_wave_handle(56);
+                play_character_sound(56);
                 velocity_x = -30.0f;
                 velocity_y = 15.0f;
                 acceleration_y = 0.5f;
@@ -3174,7 +3174,7 @@ void Udonge::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 3)
             spell_flash(35, 160.0, 3);
@@ -3184,7 +3184,7 @@ void Udonge::update_action()
                     self_buff_level += 1.0;
                 else
                     flag_0 = 1;
-                dispatch_character_wave_handle(54);
+                play_character_sound(54);
                 float packet[3] = {0.0f, 0.0f, 0.0f};
                 spawn_offset(UdongeObjectKokushiMusouPill, 0, 100.0, packet, 3);
             }
@@ -3195,7 +3195,7 @@ void Udonge::update_action()
         }
         return;
     case UdongeSpellCorollaVision + SpellAirborne:
-        publish_texture_state(0, 2);
+        show_spell_background(0, 2);
         velocity_y -= acceleration_y;
         if (sequence_index == 2 &&
             static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -3204,7 +3204,7 @@ void Udonge::update_action()
             set_action(FighterLand);
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 4) {
@@ -3214,7 +3214,7 @@ void Udonge::update_action()
             if (!frame_timer && frame_index == 6) {
                 float packet[3] = {0.0f, 10.0f, 0.0f};
                 spawn_offset(UdongeObjectCorollaVision, 60, 135.0, packet, 3);
-                dispatch_character_wave_handle(12);
+                play_character_sound(12);
                 velocity_x = -7.0f;
                 velocity_y = 6.0f;
                 acceleration_y = 0.35f;
@@ -3222,7 +3222,7 @@ void Udonge::update_action()
         }
         return;
     case UdongeSpellMindStarmine + SpellAirborne:
-        publish_texture_state(0, 2);
+        show_spell_background(0, 2);
         if (sequence_index == 1 && sequence_time >= 30) {
             next_sequence_block();
             acceleration_y = 0.5f;
@@ -3237,7 +3237,7 @@ void Udonge::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (entry(1)) {
             {
@@ -3282,7 +3282,7 @@ void Udonge::update_action()
         return;
     case UdongeSpellLunaticRedEyes + SpellAirborne:
         if (sequence_index > 0 || (!sequence_index && frame_index >= 7))
-            publish_texture_state(0, 2);
+            show_spell_background(0, 2);
         if (sequence_index == 1) {
             if (sequence_time >= 120) {
                 next_sequence_block();
@@ -3291,11 +3291,11 @@ void Udonge::update_action()
             }
             if (sequence_time % 5 == 0) {
                 if (!sequence_time)
-                    dispatch_character_wave_handle(50);
+                    play_character_sound(50);
                 if (count_0 <= 15) {
                     float packet[3] = {0.0f, 0.0f, 0.0f};
                     if (count_0 == 15) {
-                        dispatch_character_wave_handle(51);
+                        play_character_sound(51);
                         packet[2] = 1.0f;
                     }
                     spawn_offset(UdongeObjectLunaticRedEyes, 0, 130.0, packet, 3);
@@ -3312,17 +3312,17 @@ void Udonge::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index && frame_index == 7 && !frame_timer)
             spell_flash(0, 100.0, 5);
         return;
     case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 5) {
-            dispatch_indexed_event_member(SystemSoundSpiritualStrike);
+            play_shared_sound(SystemSoundSpiritualStrike);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
@@ -3344,13 +3344,13 @@ void Udonge::update_action()
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 3)
                 velocity_x = 15.0f;
             if (!frame_timer && frame_index == 5) {
-                dispatch_character_wave_handle(1);
+                play_character_sound(1);
                 velocity_x = 5.0f;
                 carry_dash_momentum = 0;
             }
@@ -3358,7 +3358,7 @@ void Udonge::update_action()
         return;
     case UdongeObsessionerPattern:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_time && !frame_timer && !frame_index) {
             if (sequence_index != 1)
@@ -3388,7 +3388,7 @@ void Udonge::update_action()
             packet[1] = 20.0f;
             packet[2] = 0.0f;
             orbit_story_obsessioner(packet);
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
             --count_0;
             spread_0 += 10.0;
         }
@@ -3400,12 +3400,12 @@ void Udonge::update_action()
         return;
     case UdongeBluffBarragePatternA:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index) {
             if (sequence_index != 1)
                 return;
-            dispatch_character_wave_handle(8);
+            play_character_sound(8);
             float packet[3];
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
@@ -3458,15 +3458,15 @@ void Udonge::update_action()
         }
         if (flag_0 == 1) {
             if (count_1 % 60 == 0)
-                dispatch_character_wave_handle(13);
+                play_character_sound(13);
             ++count_1;
         }
         if (entry(2)) {
             float packet[3] = {static_cast<unsigned>(selector_random_roll(360)), 0.0f, 3.0f};
             spawn_at_peer(UdongeStoryObjectBluffBarrageB, packet);
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8) {
             flag_0 = 1;
@@ -3518,7 +3518,7 @@ void Udonge::update_action()
                 opacity -= 30;
             }
             if (sequence_time % 15 == 0 && count_0 < limit_3) {
-                dispatch_character_wave_handle(19);
+                play_character_sound(19);
                 float packet[4];
                 packet[0] =
                     -45.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(40)));
@@ -3537,23 +3537,23 @@ void Udonge::update_action()
                 ++count_0;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         return;
     case FighterStorySpellDeclare:
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_index && !frame_timer && frame_index == 5) {
             story_spell_result_eligible = 1;
             set_story_card_banner(-1);
-            publish_texture_state(2, -1);
+            show_spell_background(2, -1);
             restore_health_to_max();
             control_step = 0;
             control_phase = 1;
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             control_delay = 0;
             cpu_combo_roll = 0;
-            dispatch_indexed_event_member(SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
         }
         return;
     case FighterStoryEntranceLeap:
@@ -3563,11 +3563,11 @@ void Udonge::update_action()
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         return;
     case FighterStoryEntrance:
@@ -3584,7 +3584,7 @@ void Udonge::update_action()
             set_action(FighterStand);
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         return;
     case FighterStoryAltEntrance:
@@ -3601,12 +3601,12 @@ void Udonge::update_action()
             set_action(FighterStoryIdle);
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         return;
     default:
         update_common_action_state();
         return;
     }
-    advance_frame_and_dispatch();
+    advance_animation();
 }

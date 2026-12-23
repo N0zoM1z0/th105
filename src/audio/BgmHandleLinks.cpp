@@ -15,7 +15,7 @@ void BgmService::link_handles(unsigned first, unsigned second)
     LeaveCriticalSection(&lock.native);
 }
 
-extern "C" unsigned long __stdcall bgm_thread_one(void *)
+extern "C" unsigned long __stdcall bgm_playback_thread(void *)
 {
     if (CoInitialize(0) >= 0) {
         run_bgm_playback_worker();
@@ -24,7 +24,7 @@ extern "C" unsigned long __stdcall bgm_thread_one(void *)
     return 0;
 }
 
-extern "C" unsigned long __stdcall bgm_thread_two(void *)
+extern "C" unsigned long __stdcall bgm_loading_thread(void *)
 {
     if (CoInitialize(0) >= 0) {
         run_bgm_loading_worker();

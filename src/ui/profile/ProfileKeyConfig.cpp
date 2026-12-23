@@ -1,7 +1,7 @@
 #include "input/InputButtonIndex.hpp"
 #include "ui/profile/ProfileSubmenus.hpp"
 #include "ui/design/DesignObjects.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "input/MenuInput.hpp"
 #include "ui/select/MenuSelect.hpp"
 #include "ui/scene/Title.hpp"
@@ -122,13 +122,13 @@ bool CProfileKeyConfig::update()
     guides[1].update();
 
     if (is_menu_initial_press(ScanEscape, false, false, false)) {
-        dispatch_indexed_event(SystemSoundCancel);
+        play_system_sound(SystemSoundCancel);
         return false;
     }
 
     if (!capture_binding()) {
         if (std::abs(g_active_menu_input->hold.horizontal) == 1) {
-            dispatch_indexed_event(SystemSoundCursor);
+            play_system_sound(SystemSoundCursor);
             direct_combo_buttons = 1 - direct_combo_buttons;
             if (direct_combo_buttons) {
                 objects[2]->set_color(0xff808080u);
@@ -142,7 +142,7 @@ bool CProfileKeyConfig::update()
         if (g_active_menu_input->hold.buttons[InputButtonA] == 1) {
             guides[0].visible = false;
             guides[1].visible = true;
-            dispatch_indexed_event(SystemSoundConfirm);
+            play_system_sound(SystemSoundConfirm);
 
             if (draft.source_id == -1)
                 memcpy(&edited_profile->primary, &draft, sizeof(edited_profile->primary));

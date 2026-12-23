@@ -17,7 +17,8 @@ typedef char ScoreSequenceCount_offset[offsetof(StoryCardResultRecord, story_car
 void ScoreData::record_story_card_attempt(int player_character, int opponent_character,
                                           int record_id)
 {
-    if (get_game_mode() != GAME_MODE_STORY || get_session_setup_option() == SESSION_REPLAY_PLAYBACK)
+    if (get_game_mode() != GAME_MODE_STORY ||
+        get_session_replay_option() == SESSION_REPLAY_PLAYBACK)
         return;
 
     for (std::vector<StoryCardResultRecord>::iterator record =

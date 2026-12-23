@@ -12,7 +12,7 @@ namespace th105 {
 class Character;
 struct MatchSetup;
 struct LocalAabb;
-struct ShapeWords;
+struct RotatedBoxEdges;
 struct WorldAabb;
 
 // enter_battle_phase arguments and the pipeline each one selects.
@@ -43,13 +43,13 @@ struct CBattleManagerBase : ::Environment {
     virtual void prepare_battle_setup(MatchSetup *setup) = 0;
     virtual void on_runtime_reset();
     virtual int update_frame() = 0;
-    virtual int run_pipeline_and_transition() = 0;
-    virtual int run_reset_pipeline() = 0;
-    virtual int run_full_pipeline() = 0;
-    virtual int run_120_frame_pipeline() = 0;
-    virtual int run_180_frame_pipeline() = 0;
-    virtual int run_info_phase_pipeline() = 0;
-    virtual int constant_one() = 0;
+    virtual int update_entrance() = 0;
+    virtual int update_round_intro() = 0;
+    virtual int update_fight() = 0;
+    virtual int update_knockout() = 0;
+    virtual int update_match_end() = 0;
+    virtual int update_result() = 0;
+    virtual int update_end_menu() = 0;
     virtual void on_fighter_defeated(Character *fighter) = 0;
     virtual void advance_round_resolution() = 0;
     virtual void enter_battle_phase(int value) = 0;
@@ -76,24 +76,23 @@ struct CBattleManagerBase : ::Environment {
     int test_and_accumulate_float_aabb_overlap(WorldAabb *first, WorldAabb *second);
     void transform_local_aabb_to_world(const ::AnimationObject *actor, const LocalAabb *local,
                                        WorldAabb *world);
-    void accumulate_descriptor_extents(const LocalAabb *first, const struct ShapeWords *descriptor,
-                                       const LocalAabb *second);
-    void accumulate_descriptor_pair_extents(const LocalAabb *first,
-                                            const struct ShapeWords *first_descriptor,
-                                            const LocalAabb *second,
-                                            const struct ShapeWords *second_descriptor);
+    void accumulate_rotated_extents(const LocalAabb *first, const struct RotatedBoxEdges *edges,
+                                    const LocalAabb *second);
+    void accumulate_rotated_pair_extents(const LocalAabb *first,
+                                         const struct RotatedBoxEdges *first_edges,
+                                         const LocalAabb *second,
+                                         const struct RotatedBoxEdges *second_edges);
     bool try_reversal_contact(::AttackObject *candidate, Character *fighter);
     bool try_graze_attack(::AttackObject *candidate, Character *fighter);
     void emit_effect_at_collision_center(short effect_code, unsigned char direction);
-    int test_descriptor_point_inside(const LocalAabb *aabb, const struct ShapeWords *descriptor,
-                                     int x, int y);
-    int test_aabb_against_descriptor_shape(const LocalAabb *first,
-                                           const struct ShapeWords *descriptor,
-                                           const LocalAabb *second);
-    int test_descriptor_shapes_overlap(const LocalAabb *first,
-                                       const struct ShapeWords *first_descriptor,
-                                       const LocalAabb *second,
-                                       const struct ShapeWords *second_descriptor);
+    int test_point_in_rotated_box(const LocalAabb *aabb, const struct RotatedBoxEdges *edges, int x,
+                                  int y);
+    int test_aabb_against_rotated_box(const LocalAabb *first, const struct RotatedBoxEdges *edges,
+                                      const LocalAabb *second);
+    int test_rotated_boxes_overlap(const LocalAabb *first,
+                                   const struct RotatedBoxEdges *first_edges,
+                                   const LocalAabb *second,
+                                   const struct RotatedBoxEdges *second_edges);
     // A hit in any pair contributes to the shared collision extents.
     int test_attack_against_primary_box(::AttackObject *first, ::AttackObject *second);
     int test_hurt_boxes_overlap(::AttackObject *source, ::AttackObject *other);
@@ -109,9 +108,9 @@ struct CBattleManagerBase : ::Environment {
     // Returns true when a guard outcome handled the incoming attack.
     bool resolve_guard(::AttackObject *candidate, Character *fighter);
     void resolve_general_attack_hit(::AttackObject *candidate, Character *fighter);
-    void apply_forwarded_damage(::AttackObject *candidate, Character *fighter, int base_damage,
-                                int combo_rate_per_thousand, short combo_hit_delta,
-                                signed char use_live_damage_scale);
+    void apply_direct_damage(::AttackObject *candidate, Character *fighter, int base_damage,
+                             int combo_rate_per_thousand, short combo_hit_delta,
+                             signed char use_live_damage_scale);
     void resolve_attack_candidate_against_fighter(::AttackObject *candidate, Character *fighter);
     void resolve_attacks_on_objects();
     void resolve_object_clashes();

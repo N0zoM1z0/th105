@@ -13,7 +13,7 @@ namespace th105 {
 
 CMenuConnect::~CMenuConnect()
 {
-    g_profile_ui_files.shutdown();
+    g_profile_list.shutdown();
     g_title_resource_manager.release_title_resource_handle(glyph_texture);
     g_title_resource_manager.release_title_resource_handle(list_texture);
     design.virtual_cleanup();

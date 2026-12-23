@@ -1,5 +1,5 @@
 #include "battle/effects/EffectIds.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <math.h>
 #include <stddef.h>
@@ -65,7 +65,7 @@ __forceinline void Patchouli::dash_effects(bool reverse, double height, bool ahe
     emit_effect(CommonEffectDashBurst, position_x, position_y + height,
                 reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
                 1);
-    dispatch_indexed_event_member(SystemSoundDash);
+    play_shared_sound(SystemSoundDash);
 }
 
 __forceinline void Patchouli::release_flight(int sequence)
@@ -147,7 +147,7 @@ __forceinline void Patchouli::fan_shot_4b_emit(int xoff, double height, double s
     charge_card_gauge(10);
     float packet[3] = {-15 * shots_1 + angle_2 + spread, 12.0f, 0.0f};
     spawn_offset(PatchouliObjectShot4B, xoff, height, packet, 3);
-    dispatch_character_wave_handle(0);
+    play_character_sound(0);
     ++shots_1;
 }
 
@@ -228,7 +228,7 @@ __forceinline void Patchouli::pair_shot_c_emit(int bound, double center, int xof
     spawn_offset(PatchouliObjectShotC, xoff, height, packet, 3);
     packet[2] = 7.0f;
     spawn_offset(PatchouliObjectShotC, xoff, height, packet, 3);
-    dispatch_character_wave_handle(2);
+    play_character_sound(2);
     ++shots_1;
 }
 
@@ -294,15 +294,15 @@ __forceinline void Patchouli::orbit_autumn_edge(float *packet)
 __forceinline void Patchouli::spell_flash(int xoff, double height, int outcome)
 {
     pending_time_stop = 40;
-    dispatch_indexed_event_member(SystemSoundSpellDeclare);
+    play_shared_sound(SystemSoundSpellDeclare);
     int direction = static_cast<unsigned char>(facing);
     float y = position_y + height;
     float x = xoff < 0
                   ? static_cast<float>(position_x - (-xoff * static_cast<signed char>(direction)))
                   : static_cast<float>(xoff * static_cast<signed char>(direction) + position_x);
     emit_effect(CommonEffectSpellCall, x, y, direction, 1);
-    dispatch_indexed_sequence_window(0, outcome, 60);
-    advance_secondary_event_effect_cycle();
+    use_hand_card(0, outcome, 60);
+    advance_weather_forecast();
 }
 
 __forceinline void Patchouli::orbit_elemental_harvester(float *packet, double radius)
@@ -437,7 +437,7 @@ void Patchouli::update_action()
     case FighterCrouchDown:
         resolve_stage_surface_landing_transition();
         idle_motion();
-        if (advance_frame_and_dispatch() && !frame_index)
+        if (advance_animation() && !frame_index)
             set_action(FighterCrouch);
         return;
     case FighterCrouch:
@@ -447,7 +447,7 @@ void Patchouli::update_action()
     case FighterStandUp:
         resolve_stage_surface_landing_transition();
         idle_motion();
-        if (advance_frame_and_dispatch() && !frame_index)
+        if (advance_animation() && !frame_index)
             set_action(FighterStand);
         return;
     case FighterWalkForward:
@@ -475,7 +475,7 @@ void Patchouli::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             next_sequence_block();
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 0.0f;
             velocity_y = 13.0f;
@@ -501,7 +501,7 @@ void Patchouli::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             next_sequence_block();
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 3.0f;
             velocity_y = 13.0f;
@@ -527,7 +527,7 @@ void Patchouli::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             next_sequence_block();
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = -4.0f;
             velocity_y = 13.0f;
@@ -550,7 +550,7 @@ void Patchouli::update_action()
     case FighterLand:
         resolve_stage_surface_landing_transition();
         zero_velocity_acceleration();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (!input_vertical)
                 set_action(FighterStand);
             else
@@ -559,7 +559,7 @@ void Patchouli::update_action()
         return;
     case FighterGetUpForward:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -577,7 +577,7 @@ void Patchouli::update_action()
         return;
     case FighterGetUpBack:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -595,7 +595,7 @@ void Patchouli::update_action()
         return;
     case FighterGetUp:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -612,7 +612,7 @@ void Patchouli::update_action()
     case FighterGroundDashForward:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0)
                 dash_dust(false);
@@ -654,7 +654,7 @@ void Patchouli::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             return;
         }
@@ -675,7 +675,7 @@ void Patchouli::update_action()
         }
         if ((sequence_index == 1 || sequence_index == 2) && sequence_time % 5 == 0)
             dash_dust(false);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_index && !frame_timer && frame_index == 2) {
             velocity_x = 8.0f;
             velocity_y = 3.0f;
@@ -695,7 +695,7 @@ void Patchouli::update_action()
         }
         if (sequence_index < 3 && sequence_time % 5 == 0)
             dash_dust(true);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_index && !frame_timer && frame_index == 1) {
             velocity_x = -8.0f;
             velocity_y = 3.0f;
@@ -712,7 +712,7 @@ void Patchouli::update_action()
             velocity_x = 0.0f;
             carry_dash_momentum = 0;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             carry_dash_momentum = 0;
         }
@@ -735,7 +735,7 @@ void Patchouli::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!entry(1))
             return;
         velocity_x = 0.0f;
@@ -763,7 +763,7 @@ void Patchouli::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!entry(1))
             return;
         velocity_x = 8.5f;
@@ -791,7 +791,7 @@ void Patchouli::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!entry(1))
             return;
         velocity_x = -8.5f;
@@ -819,7 +819,7 @@ void Patchouli::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!entry(1))
             return;
         velocity_x = 2.0f;
@@ -847,7 +847,7 @@ void Patchouli::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!entry(1))
             return;
         velocity_x = 8.5f;
@@ -858,12 +858,12 @@ void Patchouli::update_action()
         return;
     }
     case FighterFlight: {
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterFall);
             return;
         }
         if (entry(1)) {
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
             if (angle_1 >= 135.0f || angle_1 <= -135.0f) {
                 select_sequence(6);
                 return;
@@ -1044,7 +1044,7 @@ void Patchouli::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         return;
     case FighterBorderEscapeJump: {
@@ -1065,7 +1065,7 @@ void Patchouli::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!entry(1))
             return;
         velocity_x = 0.0f;
@@ -1093,7 +1093,7 @@ void Patchouli::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!entry(1))
             return;
         velocity_x = 8.5f;
@@ -1121,7 +1121,7 @@ void Patchouli::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!entry(1))
             return;
         velocity_x = -8.5f;
@@ -1134,7 +1134,7 @@ void Patchouli::update_action()
     case FighterGroundBorderEscapeForward:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0)
                 dash_dust(false);
@@ -1169,7 +1169,7 @@ void Patchouli::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             return;
         }
@@ -1192,7 +1192,7 @@ void Patchouli::update_action()
         }
         if (sequence_index >= 2 && sequence_time % 5 == 0)
             dash_dust(true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (entry(1)) {
             velocity_x = -11.0f;
@@ -1211,7 +1211,7 @@ void Patchouli::update_action()
         }
         if (sequence_index == 1 && sequence_time % 5 == 0)
             dash_dust(false);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_time) {
             if (entry(1)) {
                 work_short_0 = 0;
@@ -1236,10 +1236,10 @@ void Patchouli::update_action()
                 carry_dash_momentum = 0;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 3) {
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
             carry_dash_momentum = 0;
         }
         return;
@@ -1256,7 +1256,7 @@ void Patchouli::update_action()
         }
         if (!input_a)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -1276,7 +1276,7 @@ void Patchouli::update_action()
                 spawn_offset(PatchouliObjectMelee, 0, 0.0, packet, 3);
             }
             if (!frame_timer && frame_index == 5) {
-                dispatch_indexed_event_member(SystemSoundSwingLight);
+                play_shared_sound(SystemSoundSwingLight);
                 carry_dash_momentum = 0;
             }
         }
@@ -1286,7 +1286,7 @@ void Patchouli::update_action()
                 spawn_offset(PatchouliObjectMelee, 0, 0.0, packet, 3);
             }
             if (!frame_timer && frame_index == 2) {
-                dispatch_indexed_event_member(SystemSoundSwingLight);
+                play_shared_sound(SystemSoundSwingLight);
                 carry_dash_momentum = 0;
             }
         }
@@ -1300,7 +1300,7 @@ void Patchouli::update_action()
         velocity_x -= 0.5;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -1319,13 +1319,13 @@ void Patchouli::update_action()
                 velocity_x = 10.0f;
             }
             if (!frame_timer && frame_index == 6)
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
         }
         if (sequence_index == 1 && !frame_timer) {
             if (frame_index == 1)
                 velocity_x = 13.0f;
             if (!frame_timer && frame_index == 3) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 float packet[3];
                 packet[2] = 0.0f;
                 packet[1] = 12.0f;
@@ -1344,10 +1344,10 @@ void Patchouli::update_action()
                 carry_dash_momentum = 0;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (!frame_timer && frame_index == 3)
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
         return;
     case FighterAttack3A:
         resolve_stage_surface_landing_transition();
@@ -1355,7 +1355,7 @@ void Patchouli::update_action()
             return;
         if (!input_a)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (entry(1)) {
             set_action(FighterCrouch);
@@ -1374,14 +1374,14 @@ void Patchouli::update_action()
                     return;
                 }
                 velocity_x = 12.0f;
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
             }
         }
         if (sequence_index == 1) {
             if (!frame_timer) {
                 if (frame_index == 2) {
                     velocity_x = 15.0f;
-                    dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                    play_shared_sound(SystemSoundSwingHeavy);
                 }
                 if (!frame_timer && frame_index == 4)
                     velocity_x = 0.0f;
@@ -1413,10 +1413,10 @@ void Patchouli::update_action()
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 5)
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         return;
     case FighterAirAttackA:
         velocity_y -= acceleration_y;
@@ -1432,11 +1432,11 @@ void Patchouli::update_action()
                 count_0 = 0;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!frame_timer) {
             if (frame_index == 1)
-                dispatch_indexed_event_member(SystemSoundSwingLight);
+                play_shared_sound(SystemSoundSwingLight);
             if (!frame_timer && frame_index == 2) {
                 float packet[3] = {0.0f, 0.0f, 6.0f};
                 spawn_offset(PatchouliObjectMelee, 63, 53.0, packet, 3);
@@ -1456,7 +1456,7 @@ void Patchouli::update_action()
             }
             velocity_y = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (entry(1)) {
             set_action(FighterFall);
@@ -1465,7 +1465,7 @@ void Patchouli::update_action()
         if (sequence_index || frame_timer)
             return;
         if (frame_index == 5) {
-            dispatch_character_wave_handle(18);
+            play_character_sound(18);
             float packet[3] = {-10.0f, 20.0f, 5.0f};
             spawn_offset(PatchouliObjectMelee, 96, 127.0, packet, 3);
         }
@@ -1482,7 +1482,7 @@ void Patchouli::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (entry(1)) {
             set_action(FighterFall);
@@ -1498,7 +1498,7 @@ void Patchouli::update_action()
                 return;
             }
             if (!frame_timer && frame_index == 3) {
-                dispatch_indexed_event_member(SystemSoundSwingMedium);
+                play_shared_sound(SystemSoundSwingMedium);
                 velocity_x = -4.0f;
                 velocity_y = 8.0f;
                 acceleration_y = 0.5f;
@@ -1507,7 +1507,7 @@ void Patchouli::update_action()
             }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 1) {
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
             velocity_x = -4.0f;
             velocity_y = 8.0f;
             acceleration_y = 0.5f;
@@ -1525,10 +1525,10 @@ void Patchouli::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            dispatch_character_wave_handle(18);
+            play_character_sound(18);
             velocity_x *= 0.5;
             velocity_y = 3.0f;
             acceleration_y = 0.0f;
@@ -1551,7 +1551,7 @@ void Patchouli::update_action()
             if (!sequence_time)
                 velocity_x = 15.0f;
             if (sequence_time % 8 == 0)
-                dispatch_indexed_event_member(SystemSoundSwingLight);
+                play_shared_sound(SystemSoundSwingLight);
             if (attack_state.collision_result) {
                 if (++count_0 > 5) {
                     attack_state.collision_result = 0;
@@ -1573,7 +1573,7 @@ void Patchouli::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         return;
     case FighterAttackAA:
@@ -1589,11 +1589,11 @@ void Patchouli::update_action()
                 count_0 = 0;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 4) {
-                dispatch_indexed_event_member(SystemSoundSwingMedium);
+                play_shared_sound(SystemSoundSwingMedium);
                 velocity_x = 12.5f;
                 carry_dash_momentum = 0;
             }
@@ -1616,11 +1616,11 @@ void Patchouli::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 6) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 float packet[3] = {0.0f, 0.0f, 10.0f};
                 spawn_offset(PatchouliObjectMelee, 101, 111.0, packet, 3);
                 packet[2] = 0.0f;
@@ -1642,7 +1642,7 @@ void Patchouli::update_action()
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 4) {
@@ -1651,7 +1651,7 @@ void Patchouli::update_action()
                 spawn_offset(PatchouliObjectAttackAAAA, 0, 0.0, packet, 3);
             }
             if (!frame_timer && frame_index == 5) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 carry_dash_momentum = 0;
             }
         }
@@ -1661,7 +1661,7 @@ void Patchouli::update_action()
         if (!input_b)
             button_held = 0;
         ground_fan_tick(63, 117.0);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -1687,7 +1687,7 @@ void Patchouli::update_action()
         if (!input_b)
             button_held = 0;
         ground_fan_tick(100, 136.0);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -1715,7 +1715,7 @@ void Patchouli::update_action()
         if (!input_b)
             button_held = 0;
         ground_fan_tick(103, 63.0);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (entry(1)) {
             set_action(FighterCrouch);
@@ -1739,7 +1739,7 @@ void Patchouli::update_action()
     case FighterAirShotB:
         air_fan_motion();
         air_fan_tick(70, 115.0);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterFall);
@@ -1775,7 +1775,7 @@ void Patchouli::update_action()
     case FighterAirShot2B:
         air_fan_motion();
         air_fan_tick(50, 70.0);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterFall);
@@ -1836,7 +1836,7 @@ void Patchouli::update_action()
                 }
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -1849,14 +1849,14 @@ void Patchouli::update_action()
             }
             aim(-10.0f, 10.0f);
             flag_0 = 1;
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
             consume_spirit(200, 40);
             charge_card_gauge(30);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 1) {
             aim(-10.0f, 10.0f);
             flag_0 = 1;
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
             consume_spirit(200, 40);
             charge_card_gauge(30);
         }
@@ -1876,10 +1876,10 @@ void Patchouli::update_action()
                 count_0 = 0;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 4) {
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
             float packet[3] = {-30.0f, 20.0f, 8.0f};
             spawn_offset(PatchouliObjectMelee, 96, 127.0, packet, 3);
         }
@@ -1887,7 +1887,7 @@ void Patchouli::update_action()
     case FighterAirShot4B:
         air_fan_motion();
         burst_back_shot_b(70, 115.0);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterFall);
@@ -1906,7 +1906,7 @@ void Patchouli::update_action()
                 aim(-10.0f, 10.0f);
                 flag_0 = 1;
                 consume_spirit(200, 40);
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
             }
             if (!frame_timer && frame_index == 13)
                 acceleration_y = 0.6f;
@@ -1916,7 +1916,7 @@ void Patchouli::update_action()
                 aim(-10.0f, 10.0f);
                 flag_0 = 1;
                 consume_spirit(200, 40);
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
             }
             if (!frame_timer && frame_index == 10)
                 acceleration_y = 0.6f;
@@ -1926,12 +1926,12 @@ void Patchouli::update_action()
         resolve_stage_surface_landing_transition();
         if (sequence_index < 2 && !input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 5) {
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
-            dispatch_character_wave_handle(1);
+            play_character_sound(1);
             // The packets are initialized before consume_spirit.
             float packet[3];
             packet[1] = 5.0f;
@@ -1950,7 +1950,7 @@ void Patchouli::update_action()
         if (!input_c)
             button_held = 0;
         pair_shot_c_tick(63, 117.0);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -1973,10 +1973,10 @@ void Patchouli::update_action()
         resolve_stage_surface_landing_transition();
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (!sequence_index && frame_index == 5 && !frame_timer) {
-            dispatch_character_wave_handle(7);
+            play_character_sound(7);
             float packet[3] = {10.0f, 15.0f, 9.0f};
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 48);
@@ -1998,7 +1998,7 @@ void Patchouli::update_action()
         }
         if (sequence_index < 2 && !input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterFall);
@@ -2010,7 +2010,7 @@ void Patchouli::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 48);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(1);
+            play_character_sound(1);
             circle_shot_c();
         }
         if (!frame_timer && frame_index == 15)
@@ -2031,7 +2031,7 @@ void Patchouli::update_action()
         if (!input_c)
             button_held = 0;
         pair_shot_c_tick(70, 115.0);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterFall);
@@ -2074,14 +2074,14 @@ void Patchouli::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterFall);
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 3) {
-            dispatch_character_wave_handle(1);
+            play_character_sound(1);
             velocity_x = -4.0f;
             velocity_y = 8.0f;
             acceleration_y = 0.5f;
@@ -2106,7 +2106,7 @@ void Patchouli::update_action()
         velocity_x -= 0.5;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 4) {
@@ -2114,7 +2114,7 @@ void Patchouli::update_action()
                 spawn_offset(PatchouliObjectMelee, 0, 0.0, packet, 3);
             }
             if (!frame_timer && frame_index == 5) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 carry_dash_momentum = 0;
             }
         }
@@ -2129,7 +2129,7 @@ void Patchouli::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2142,7 +2142,7 @@ void Patchouli::update_action()
                 ground_summer_red_emit(15.0f, 0.0f);
             charge_card_gauge(50);
             consume_spirit(200, 60);
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
             float packet[3] = {0.0f, 15.0f, 1.0f};
@@ -2153,7 +2153,7 @@ void Patchouli::update_action()
             consume_spirit(200, 60);
             charge_card_gauge(50);
             velocity_x = -10.0f;
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
         }
         return;
     }
@@ -2167,7 +2167,7 @@ void Patchouli::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2180,7 +2180,7 @@ void Patchouli::update_action()
                 ground_summer_red_emit(25.0f, 0.0f);
             charge_card_gauge(50);
             consume_spirit(200, 60);
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
             float packet[3] = {0.0f, 25.0f, 1.0f};
@@ -2191,7 +2191,7 @@ void Patchouli::update_action()
             consume_spirit(200, 60);
             charge_card_gauge(50);
             velocity_x = -10.0f;
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
         }
         return;
     }
@@ -2210,7 +2210,7 @@ void Patchouli::update_action()
         }
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterFall);
@@ -2230,7 +2230,7 @@ void Patchouli::update_action()
             }
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
             velocity_x = -6.0f;
             velocity_y = 8.0f;
             acceleration_y = 0.45f;
@@ -2240,7 +2240,7 @@ void Patchouli::update_action()
             spawn_offset(PatchouliObjectSummerRed, 40, 45.0, packet, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
             velocity_x = -6.0f;
             velocity_y = 8.0f;
             acceleration_y = 0.45f;
@@ -2263,7 +2263,7 @@ void Patchouli::update_action()
         }
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterFall);
@@ -2283,7 +2283,7 @@ void Patchouli::update_action()
             }
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
             velocity_x = -6.0f;
             velocity_y = 8.0f;
             acceleration_y = 0.45f;
@@ -2293,7 +2293,7 @@ void Patchouli::update_action()
             spawn_offset(PatchouliObjectSummerRed, 40, 45.0, packet, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
             velocity_x = -6.0f;
             velocity_y = 8.0f;
             acceleration_y = 0.45f;
@@ -2319,13 +2319,13 @@ void Patchouli::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             consume_spirit(200, 60);
             charge_card_gauge(50);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(11);
+            play_character_sound(11);
         }
         return;
     case PatchouliSkillSummerFlame + SkillStrong:
@@ -2346,19 +2346,19 @@ void Patchouli::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             consume_spirit(200, 60);
             charge_card_gauge(50);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(11);
+            play_character_sound(11);
         }
         return;
     case PatchouliSkillWinterElement:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 1;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2392,7 +2392,7 @@ void Patchouli::update_action()
     case PatchouliSkillWinterElement + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 1;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2426,7 +2426,7 @@ void Patchouli::update_action()
     case PatchouliSkillCondensedBubble:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 6;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 5) {
             float packet[3] = {-10.0f, 5.0f, 0.0f};
@@ -2435,14 +2435,14 @@ void Patchouli::update_action()
             spawn_offset(PatchouliObjectCondensedBubble, 62, 118.0, packet, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(12);
+            play_character_sound(12);
             attack_state.collision_result = th105::CollisionHitConfirm;
         }
         return;
     case PatchouliSkillCondensedBubble + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 6;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 5) {
             float packet[3] = {-30.0f, 5.0f, 0.0f};
@@ -2451,7 +2451,7 @@ void Patchouli::update_action()
             spawn_offset(PatchouliObjectCondensedBubble, 62, 118.0, packet, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(12);
+            play_character_sound(12);
             attack_state.collision_result = th105::CollisionHitConfirm;
         }
         return;
@@ -2489,10 +2489,10 @@ void Patchouli::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
-            dispatch_character_wave_handle(6);
+            play_character_sound(6);
             charge_card_gauge(50);
             consume_spirit(200, 60);
             velocity_y = 7.0f;
@@ -2535,10 +2535,10 @@ void Patchouli::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
-            dispatch_character_wave_handle(6);
+            play_character_sound(6);
             charge_card_gauge(50);
             consume_spirit(200, 60);
             velocity_y = 12.5f;
@@ -2562,7 +2562,7 @@ void Patchouli::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(3)) {
             set_action(FighterStand);
@@ -2573,7 +2573,7 @@ void Patchouli::update_action()
             spawn_offset(PatchouliObjectFlashOfSpring, 100, 110.0, packet, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
             attack_state.collision_result = th105::CollisionHitConfirm;
         }
         return;
@@ -2592,7 +2592,7 @@ void Patchouli::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(3)) {
             set_action(FighterStand);
@@ -2603,7 +2603,7 @@ void Patchouli::update_action()
             spawn_offset(PatchouliObjectFlashOfSpring, 100, 110.0, packet, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
             attack_state.collision_result = th105::CollisionHitConfirm;
         }
         return;
@@ -2624,7 +2624,7 @@ void Patchouli::update_action()
                 if (skill_levels[PatchouliLevelAutumnEdge] >= 4)
                     limit = 5.0f;
                 if (count_1 % 7 == 0 && counter_2 <= limit) {
-                    dispatch_character_wave_handle(count_1 % 7);
+                    play_character_sound(count_1 % 7);
                     if (counter_2 == 0.0f) {
                         float packet[3] = {0.0f, 40.0f, 0.0f};
                         orbit_autumn_edge(packet);
@@ -2643,7 +2643,7 @@ void Patchouli::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 2) {
             charge_card_gauge(50);
@@ -2653,7 +2653,7 @@ void Patchouli::update_action()
         }
         if (sequence_index == 2 && !frame_timer && frame_index == 1) {
             state_0 = 2;
-            dispatch_character_wave_handle(8);
+            play_character_sound(8);
         }
         return;
 
@@ -2674,7 +2674,7 @@ void Patchouli::update_action()
                 if (skill_levels[PatchouliLevelAutumnEdge] >= 4)
                     limit = 5.0f;
                 if (count_1 % 7 == 0 && counter_2 <= limit) {
-                    dispatch_character_wave_handle(count_1 % 7);
+                    play_character_sound(count_1 % 7);
                     if (counter_2 == 0.0f) {
                         float packet[3] = {0.0f, 40.0f, 0.0f};
                         orbit_autumn_edge(packet);
@@ -2693,7 +2693,7 @@ void Patchouli::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 2) {
             charge_card_gauge(50);
@@ -2703,7 +2703,7 @@ void Patchouli::update_action()
         }
         if (sequence_index == 2 && !frame_timer && frame_index == 1) {
             state_0 = 2;
-            dispatch_character_wave_handle(8);
+            play_character_sound(8);
         }
         return;
     case PatchouliSkillAutumnBlade:
@@ -2711,14 +2711,14 @@ void Patchouli::update_action()
         attack_state.skill_index = 8;
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 5) {
-            dispatch_character_wave_handle(16);
+            play_character_sound(16);
             aim(-45.0f, 45.0f);
             float packet[3] = {angle_2, 15.0f, 0.0f};
             spawn_offset(PatchouliObjectAutumnBlade, 70, 110.0, packet, 3);
@@ -2732,14 +2732,14 @@ void Patchouli::update_action()
         attack_state.skill_index = 8;
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 5) {
-            dispatch_character_wave_handle(16);
+            play_character_sound(16);
             aim(-45.0f, 45.0f);
             float packet[3] = {angle_2 + 45.0, 15.0f, 0.0f};
             spawn_offset(PatchouliObjectAutumnBlade, 70, 110.0, packet, 3);
@@ -2767,7 +2767,7 @@ void Patchouli::update_action()
         }
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterFall);
@@ -2775,7 +2775,7 @@ void Patchouli::update_action()
         }
         if (!sequence_index && !frame_timer) {
             if (frame_index == 5) {
-                dispatch_character_wave_handle(16);
+                play_character_sound(16);
                 aim(-45.0f, 45.0f);
                 float packet[3] = {angle_2, 15.0f, 0.0f};
                 spawn_offset(PatchouliObjectAutumnBlade, 60, 110.0, packet, 3);
@@ -2802,7 +2802,7 @@ void Patchouli::update_action()
         }
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterFall);
@@ -2810,7 +2810,7 @@ void Patchouli::update_action()
         }
         if (!sequence_index && !frame_timer) {
             if (frame_index == 5) {
-                dispatch_character_wave_handle(16);
+                play_character_sound(16);
                 aim(-45.0f, 45.0f);
                 float packet[3] = {angle_2 + 45.0, 15.0f, 0.0f};
                 spawn_offset(PatchouliObjectAutumnBlade, 60, 110.0, packet, 3);
@@ -2846,7 +2846,7 @@ void Patchouli::update_action()
             }
             ++count_0;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2857,7 +2857,7 @@ void Patchouli::update_action()
             consume_spirit(200, 60);
             attack_state.collision_result = th105::CollisionHitConfirm;
             count_0 = 1;
-            dispatch_character_wave_handle(8);
+            play_character_sound(8);
         }
         return;
     case FighterSkillSlot4First + 11:
@@ -2880,7 +2880,7 @@ void Patchouli::update_action()
             }
             ++count_0;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2891,7 +2891,7 @@ void Patchouli::update_action()
             consume_spirit(200, 60);
             attack_state.collision_result = th105::CollisionHitConfirm;
             count_0 = 1;
-            dispatch_character_wave_handle(8);
+            play_character_sound(8);
         }
         return;
     case PatchouliSkillDoyouSpear:
@@ -2919,7 +2919,7 @@ void Patchouli::update_action()
                 counter_2 += 1.0;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2930,7 +2930,7 @@ void Patchouli::update_action()
             consume_spirit(200, 60);
             attack_state.collision_result = th105::CollisionHitConfirm;
             flag_0 = 1;
-            dispatch_character_wave_handle(9);
+            play_character_sound(9);
         }
         return;
     case PatchouliSkillDoyouSpear + SkillStrong:
@@ -2959,7 +2959,7 @@ void Patchouli::update_action()
                 counter_2 += 1.0;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2970,7 +2970,7 @@ void Patchouli::update_action()
             consume_spirit(200, 60);
             attack_state.collision_result = th105::CollisionHitConfirm;
             flag_0 = 1;
-            dispatch_character_wave_handle(9);
+            play_character_sound(9);
         }
         return;
     case PatchouliSkillEmeraldCity:
@@ -2983,11 +2983,11 @@ void Patchouli::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 3) {
-            publish_battle_layout_scalar(5.0f);
-            dispatch_character_wave_handle(17);
+            shake_camera(5.0f);
+            play_character_sound(17);
             float packet[3];
             packet[0] = -95.0f;
             packet[1] = 100.0f;
@@ -3032,20 +3032,20 @@ void Patchouli::update_action()
             spawn_owned_object_via_manager(PatchouliObjectShotC, x, position_y, direction, 1,
                                            packet, 3);
             if (count_0 == 1) {
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 consume_spirit(200, 60);
             }
             ++count_0;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 5)
             count_0 = 1;
         return;
     case PatchouliSpellStElmoPillar:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
-        if (advance_frame_and_dispatch())
+        show_spell_background(5, 2);
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 3)
@@ -3058,7 +3058,7 @@ void Patchouli::update_action()
                 if (!frame_timer && frame_index == 5) {
                     float packet[3] = {0.0f, 0.0f, 0.0f};
                     spawn_offset(PatchouliObjectStElmoPillarA, -55, 230.0, packet, 3);
-                    dispatch_character_wave_handle(50);
+                    play_character_sound(50);
                 }
             }
         }
@@ -3078,7 +3078,7 @@ void Patchouli::update_action()
                 spawn_offset(PatchouliObjectNoachianDeluge, 63, 117.0, packet, 3);
                 packet[2] = 2.0f;
                 spawn_offset(PatchouliObjectNoachianDeluge, 63, 117.0, packet, 3);
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 ++count_1;
             }
         }
@@ -3086,7 +3086,7 @@ void Patchouli::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1))
             sequence_time = 0;
@@ -3110,7 +3110,7 @@ void Patchouli::update_action()
                 }
             }
             if (!frame_index && !frame_timer)
-                dispatch_character_wave_handle(52);
+                play_character_sound(52);
             velocity_y -= acceleration_y;
             if (sequence_time >= 180) {
                 set_action(FighterFall);
@@ -3128,7 +3128,7 @@ void Patchouli::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             sequence_time = 0;
@@ -3160,19 +3160,19 @@ void Patchouli::update_action()
         return;
     case PatchouliSpellRoyalFlare:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if ((sequence_index == 1 && sequence_time > 120) ||
             (sequence_index == 2 && sequence_time > 60)) {
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1))
             sequence_time = 0;
         if (!sequence_index && frame_index == 6 && !frame_timer) {
             pending_time_stop = 40;
-            dispatch_indexed_event_member(SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
             int direction = static_cast<unsigned char>(facing);
             emit_effect(CommonEffectSpellCall,
                         20 * static_cast<signed char>(direction) + position_x, position_y + 240.0,
@@ -3181,20 +3181,20 @@ void Patchouli::update_action()
             // Adds 20 in world X, not 20 * facing.
             spawn_owned_object_via_manager(PatchouliObjectRoyalFlare, position_x + 20.0,
                                            position_y + 240.0, facing, 1, packet, 3);
-            dispatch_indexed_sequence_window(0, 5, 60);
-            advance_secondary_event_effect_cycle();
-            dispatch_character_wave_handle(53);
+            use_hand_card(0, 5, 60);
+            advance_weather_forecast();
+            play_character_sound(53);
         }
         return;
     case PatchouliSpellSilentSelene:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if ((sequence_index == 1 && sequence_time >= 90) ||
             (sequence_index == 2 && sequence_time >= 90)) {
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 2)
             spell_flash(-10, 85.0, 4);
@@ -3206,22 +3206,22 @@ void Patchouli::update_action()
             packet[2] = 8.0f;
             spawn_owned_object_via_manager(PatchouliObjectSilentSelene, position_x, position_y,
                                            facing, -1, packet, 3);
-            dispatch_character_wave_handle(55);
+            play_character_sound(55);
             sequence_time = 0;
         }
         return;
     case CAST_ELEMENT_ORBS:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1 && sequence_time > 40) {
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             element_orb_ticks = 1200;
-            dispatch_character_wave_handle(59);
+            play_character_sound(59);
             float packet[3];
             for (float n = 0.0f; n < 5.0f; n = n + 1.0) {
                 packet[0] = 72.0 * n;
@@ -3235,25 +3235,25 @@ void Patchouli::update_action()
         return;
     case PatchouliSpellJellyfishPrincess:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1 && sequence_time >= 32) {
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4)
             spell_flash(30, 95.0, 3);
         if (entry(1)) {
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(PatchouliObjectJellyfishPrincess, 0, 210.0, packet, 3);
-            dispatch_character_wave_handle(12);
+            play_character_sound(12);
         }
         return;
     case PatchouliSpellSatelliteHimawari:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
-        if (advance_frame_and_dispatch())
+        show_spell_background(5, 2);
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 4)
@@ -3266,24 +3266,24 @@ void Patchouli::update_action()
                 packet[2] = 1.0f;
                 spawn_owned_object_via_manager(PatchouliObjectSatelliteHimawari, position_x,
                                                position_y + 210.0, facing, -1, packet, 3);
-                dispatch_character_wave_handle(57);
+                play_character_sound(57);
             }
         }
         return;
     case PatchouliSpellPhotosynthesis:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1 && sequence_time >= 48) {
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(PatchouliObjectPhotosynthesis, position_x, 0.0f, facing,
                                            -1, packet, 3);
-            dispatch_character_wave_handle(58);
+            play_character_sound(58);
         }
         if (!sequence_index && !frame_timer && frame_index == 2)
             spell_flash(13, 86.0, 3);
@@ -3313,7 +3313,7 @@ void Patchouli::update_action()
                 spawn_offset(PatchouliObjectNoachianDeluge, 71, 115.0, packet, 3);
                 packet[2] = 2.0f;
                 spawn_offset(PatchouliObjectNoachianDeluge, 71, 115.0, packet, 3);
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 ++count_1;
             }
         }
@@ -3321,7 +3321,7 @@ void Patchouli::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time) {
             if (entry(1))
@@ -3342,10 +3342,10 @@ void Patchouli::update_action()
         return;
     case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 7) {
-            dispatch_indexed_event_member(SystemSoundSpiritualStrike);
+            play_shared_sound(SystemSoundSpiritualStrike);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
@@ -3363,7 +3363,7 @@ void Patchouli::update_action()
                 carry_dash_momentum = 0;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 3) {
@@ -3371,7 +3371,7 @@ void Patchouli::update_action()
                 spawn_offset(PatchouliObjectMelee, 0, 0.0, packet, 3);
             }
             if (!frame_timer && frame_index == 5) {
-                dispatch_indexed_event_member(SystemSoundSwingLight);
+                play_shared_sound(SystemSoundSwingLight);
                 carry_dash_momentum = 0;
             }
         }
@@ -3388,10 +3388,10 @@ void Patchouli::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (entry(1)) {
-            dispatch_character_wave_handle(11);
+            play_character_sound(11);
             angle_0 = -90.0f;
             float dx = (attack_state.opponent->position_x - position_x) * facing;
             angle_0 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx) - 90.0;
@@ -3414,7 +3414,7 @@ void Patchouli::update_action()
             velocity_x *= 0.98f;
             velocity_y = 0.98f * velocity_y;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (entry(1)) {
             velocity_x = 3.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(6)));
@@ -3458,7 +3458,7 @@ void Patchouli::update_action()
             velocity_x *= 0.98f;
             velocity_y = 0.98f * velocity_y;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(PatchouliJellyfishPrincessPatternA);
             select_sequence(3);
         }
@@ -3478,7 +3478,7 @@ void Patchouli::update_action()
             if (velocity_x < -10.0f)
                 velocity_x = -10.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             facing = -1;
@@ -3487,19 +3487,19 @@ void Patchouli::update_action()
         }
         return;
     case FighterStorySpellDeclare:
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_index && !frame_timer && frame_index == 7) {
             story_spell_result_eligible = 1;
             set_story_card_banner(-1);
-            publish_texture_state(2, -1);
+            show_spell_background(2, -1);
             restore_health_to_max();
             control_step = 0;
             control_phase = 1;
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             control_delay = 0;
             cpu_combo_roll = 0;
-            dispatch_indexed_event_member(SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
         }
         return;
     case FighterStoryEntranceLeap:
@@ -3509,18 +3509,18 @@ void Patchouli::update_action()
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         return;
     case FighterStoryEntrance:
         if (!sequence_index) {
             velocity_y -= acceleration_y;
             if (position_y <= 150.0f) {
-                dispatch_character_wave_handle(6);
+                play_character_sound(6);
                 select_sequence(1);
                 zero_velocity_acceleration();
                 acceleration_y = 0.2f;
@@ -3538,19 +3538,19 @@ void Patchouli::update_action()
                 select_sequence(3);
                 position_x = 480.0f;
                 position_y = stage_surface_height_at_x(this);
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 zero_velocity_acceleration();
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         return;
     case FighterStoryAltEntrance:
         if (!sequence_index) {
             velocity_y -= acceleration_y;
             if (position_y <= 150.0f) {
-                dispatch_character_wave_handle(6);
+                play_character_sound(6);
                 select_sequence(1);
                 zero_velocity_acceleration();
                 acceleration_y = 0.2f;
@@ -3565,7 +3565,7 @@ void Patchouli::update_action()
         if (sequence_index == 1 || sequence_index == 2) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 select_sequence(3);
                 position_x = 800.0f;
                 position_y = stage_surface_height_at_x(this);
@@ -3573,7 +3573,7 @@ void Patchouli::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         return;
 
@@ -3581,5 +3581,5 @@ void Patchouli::update_action()
         update_common_action_state();
         return;
     }
-    advance_frame_and_dispatch();
+    advance_animation();
 }

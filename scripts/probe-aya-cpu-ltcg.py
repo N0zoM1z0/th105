@@ -28,8 +28,8 @@ from workflow_manifest import load_manifest
 ROOT = Path(__file__).resolve().parents[1]
 SYMBOL = "?update_cpu_action_policy@AyaCpuActionPolicyView@th105@@QAEXXZ"
 DEPENDENCIES = ("cross-v106a-mt19937-next", "cross-v106a-outcome-random", "gpt-web-angle-atan2-natural")
-DEQUE_SYMBOL = "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z"
-DEQUE_INSTANCE = "template th105::FighterSequenceSlot & std::deque<th105::FighterSequenceSlot>::operator[](unsigned int);"
+DEQUE_SYMBOL = "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z"
+DEQUE_INSTANCE = "template th105::HandCard & std::deque<th105::HandCard>::operator[](unsigned int);"
 CONSTANTS = {15: {"860.0"}, 16: {"960.0"}, 17: {"v16", "960.0"}}
 FLOAT_VALUES = {19: {"*(float *)CPU_FIELD(236)"}, 68: {"*(float *)CPU_FIELD(236)"},
                 95: {"v118"}, 96: {"v118"}, 97: {"v96"}, 99: {"v117"}, 100: {"v117"}}

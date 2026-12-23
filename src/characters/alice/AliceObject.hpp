@@ -16,9 +16,9 @@ public:
     unsigned char update_from_owner_and_target(short expected_state);
     unsigned char update_owner_tracking_and_proximity();
     __forceinline bool emit_or_retire(int mode, int big_orb_count, int small_orb_count);
-    __forceinline bool is_oob() const;
-    __forceinline bool is_vx_over5() const;
-    __forceinline bool retire_on_collision5();
+    __forceinline bool is_outside_stage() const;
+    __forceinline bool is_moving_right_fast() const;
+    __forceinline bool retire_if_overpowered();
 };
 
 typedef char AliceObjectPlacedDollSlot[offsetof(AliceObject, placed_doll_slot) == 0x388 ? 1 : -1];

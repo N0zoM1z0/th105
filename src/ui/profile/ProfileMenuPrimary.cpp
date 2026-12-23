@@ -1,7 +1,7 @@
 #include "input/InputButtonIndex.hpp"
 #include "ProfileMenu.hpp"
 #include "ui/design/DesignObjects.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "input/MenuInput.hpp"
 #include "ProfileMenuController.hpp"
 
@@ -16,10 +16,10 @@ bool CProfileMenu::update_primary()
     guides[GUIDE_ACTION_LIST].visible = true;
 
     if (cursor.update())
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
 
     if (input->buttons[InputButtonA] == 1) {
-        dispatch_indexed_event(SystemSoundConfirm);
+        play_system_sound(SystemSoundConfirm);
         phase = PHASE_BEGIN;
         switch (cursor.selection) {
         case ROW_EDIT_DECK:
@@ -46,7 +46,7 @@ bool CProfileMenu::update_primary()
             return false;
         }
     } else if (input->buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape, 0, 0, 0)) {
-        dispatch_indexed_event(SystemSoundCancel);
+        play_system_sound(SystemSoundCancel);
         return false;
     }
     return true;

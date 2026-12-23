@@ -41,7 +41,7 @@ void AyaObject::finalize_action()
     work_short_3 = 0;
     work_short_4 = 0;
 
-    float shared_scalar;
+    float random_scale;
 
     switch (current_action) {
     case AyaObjectShotB:
@@ -444,10 +444,10 @@ void AyaObject::finalize_action()
             color_alpha = 0;
         if (sequence == 6) {
             rotation_z = spawn_params[SpawnParamHeading];
-            shared_scalar = unsigned_random_as_float(50) * 0.01f;
-            scale_x = shared_scalar + 1.0f;
-            shared_scalar = unsigned_random_as_float(50) * 0.01f;
-            scale_y = shared_scalar + 1.0f;
+            random_scale = unsigned_random_as_float(50) * 0.01f;
+            scale_x = random_scale + 1.0f;
+            random_scale = unsigned_random_as_float(50) * 0.01f;
+            scale_y = random_scale + 1.0f;
         }
         if (sequence_index == 7) {
             attack_state.remaining_hits = 1;

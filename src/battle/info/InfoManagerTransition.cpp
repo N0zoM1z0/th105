@@ -3,7 +3,7 @@
 
 namespace th105 {
 
-InfoEffectObject *CInfoManagerBase::publish_transition_effect(int effect_id)
+InfoEffectObject *CInfoManagerBase::show_center_effect(int effect_id)
 {
     return hud_effects.spawn_effect(effect_id, 320.0f, 240.0f, 1, 0, 0);
 }

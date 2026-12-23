@@ -6,7 +6,7 @@
 #include "BattleObjectManager.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "GameMode.hpp"
-#include "battle/fighter/FighterPhaseContext.hpp"
+#include "battle/fighter/FighterRoster.hpp"
 #include "audio/BgmPlayback.hpp"
 #include "battle/BattleStageMusic.hpp"
 #include <windows.h>
@@ -26,8 +26,8 @@ void CBattleManagerArcade::start_next_opponent()
     wsprintfA(path, arcade_bgm_path_format, setup->bgm_id);
     load_bgm_source(path);
 
-    g_fighter_phase_context->retire_slot(1);
-    g_fighter_phase_context->swap_slots(1, 2);
+    g_fighter_roster->retire_slot(1);
+    g_fighter_roster->swap_slots(1, 2);
     round_intro_index = 0;
     initialize_fighter_pair();
     ++arcade_progress.match_number;
@@ -36,7 +36,7 @@ void CBattleManagerArcade::start_next_opponent()
     list.erase(list.begin());
 }
 
-int CBattleManagerArcade::run_info_phase_pipeline()
+int CBattleManagerArcade::update_result()
 {
     ArcadeOpponentProgress &progress = arcade_progress;
     if (progress.opponent_swap_pending != 0) {

@@ -1,5 +1,5 @@
 #include "battle/effects/EffectIds.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/collision/CollisionResults.hpp"
@@ -45,7 +45,7 @@ __forceinline void Marisa::dash_effects(bool reverse, double height, bool ahead)
     emit_effect(CommonEffectDashBurst, position_x, position_y + height,
                 reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
                 1);
-    dispatch_indexed_event_member(SystemSoundDash);
+    play_shared_sound(SystemSoundDash);
 }
 
 __forceinline void Marisa::decelerate(double step, bool clear)
@@ -84,19 +84,19 @@ __forceinline void Marisa::aimed_story_polaris_unique(int xoff, double height)
     spawn_offset(MarisaStoryObjectPolarisUnique, xoff, height, packet, 3);
     packet[2] = 4.0f;
     spawn_offset(MarisaStoryObjectPolarisUnique, xoff, height, packet, 3);
-    dispatch_character_wave_handle(0);
+    play_character_sound(0);
 }
 
 __forceinline void Marisa::spell_flash(int xoff, double height, int window)
 {
     pending_time_stop = 40;
-    dispatch_indexed_event_member(SystemSoundSpellDeclare);
+    play_shared_sound(SystemSoundSpellDeclare);
     emit_effect(CommonEffectSpellCall,
                 xoff < 0 ? position_x - (-xoff * signed_facing())
                          : xoff * signed_facing() + position_x,
                 position_y + height, facing, 1);
-    dispatch_indexed_sequence_window(0, window, 60);
-    advance_secondary_event_effect_cycle();
+    use_hand_card(0, window, 60);
+    advance_weather_forecast();
 }
 
 __forceinline void Marisa::meteonic_debris_burst(bool air, bool phase)
@@ -107,7 +107,7 @@ __forceinline void Marisa::meteonic_debris_burst(bool air, bool phase)
                 charge_card_gauge(10);
             attack_state.collision_result = th105::CollisionHitConfirm;
             aim_short(-10, 10);
-            dispatch_character_wave_handle(9);
+            play_character_sound(9);
             if (!air)
                 emit_effect(CommonEffectSmokeD, position_x, position_y, facing, -1);
             if (air ? flag_4 == 1 : button_held == 1) {
@@ -160,7 +160,7 @@ __forceinline void Marisa::shot_b_fan(int xoff, double height, int angle_step)
                 charge_card_gauge(10);
                 float packet[3] = {tilt_2 + angle_step * count_1, 2.0f, 0.0f};
                 spawn_offset(MarisaObjectShotB, xoff, height, packet, 3);
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 ++count_1;
             }
         } else {
@@ -169,7 +169,7 @@ __forceinline void Marisa::shot_b_fan(int xoff, double height, int angle_step)
                 charge_card_gauge(10);
                 float packet[3] = {tilt_2 + angle_step * count_1, 2.0f, 0.0f};
                 spawn_offset(MarisaObjectShotB, xoff, height, packet, 3);
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 ++count_1;
             }
         }
@@ -363,7 +363,7 @@ void Marisa::update_action()
     case FighterCrouchDown:
         resolve_stage_surface_landing_transition();
         idle_motion();
-        if (advance_frame_and_dispatch() && !frame_index)
+        if (advance_animation() && !frame_index)
             set_action(FighterCrouch);
         return;
     case FighterCrouch:
@@ -373,7 +373,7 @@ void Marisa::update_action()
     case FighterStandUp:
         resolve_stage_surface_landing_transition();
         idle_motion();
-        if (advance_frame_and_dispatch() && !frame_index)
+        if (advance_animation() && !frame_index)
             set_action(FighterStand);
         return;
     case FighterWalkForward:
@@ -399,7 +399,7 @@ void Marisa::update_action()
                 return;
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 0.0f;
             velocity_y = 16.0f;
@@ -423,7 +423,7 @@ void Marisa::update_action()
                 return;
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 5.0f;
             velocity_y = 16.0f;
@@ -447,7 +447,7 @@ void Marisa::update_action()
                 return;
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = -4.0f;
             velocity_y = 16.0f;
@@ -470,7 +470,7 @@ void Marisa::update_action()
     case FighterLand:
         resolve_stage_surface_landing_transition();
         zero_velocity_acceleration();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (input_vertical)
                 set_action(FighterCrouch);
             else
@@ -489,7 +489,7 @@ void Marisa::update_action()
             select_sequence(2);
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -520,7 +520,7 @@ void Marisa::update_action()
             select_sequence(2);
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -541,7 +541,7 @@ void Marisa::update_action()
         return;
     case FighterGetUp:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -563,7 +563,7 @@ void Marisa::update_action()
             if (velocity_x < 12.0f)
                 velocity_x = 12.0f;
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0)
                 dash_dust(false);
@@ -606,7 +606,7 @@ void Marisa::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             zero_velocity_acceleration();
             return;
@@ -628,7 +628,7 @@ void Marisa::update_action()
         }
         if ((sequence_index == 1 || sequence_index == 2) && sequence_time % 5 == 0)
             dash_dust(false);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_index && !frame_timer && frame_index == 2) {
             work_short_0 = 0;
             velocity_x = 11.0f;
@@ -649,7 +649,7 @@ void Marisa::update_action()
         }
         if (sequence_index < 3 && sequence_time % 5 == 0)
             dash_dust(true);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_index && !frame_timer && frame_index == 3) {
             velocity_x = -11.0f;
             velocity_y = 4.0f;
@@ -666,7 +666,7 @@ void Marisa::update_action()
             velocity_x = 0.0f;
             carry_dash_momentum = 0;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             carry_dash_momentum = 0;
         }
@@ -689,7 +689,7 @@ void Marisa::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!entry(1))
             return;
         {
@@ -719,7 +719,7 @@ void Marisa::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!entry(1))
             return;
         {
@@ -749,7 +749,7 @@ void Marisa::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!entry(1))
             return;
         {
@@ -763,12 +763,12 @@ void Marisa::update_action()
         return;
         // Flight speed, release gates and facing reloads.
     case FighterFlight: {
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterFall);
             return;
         }
         if (entry(1))
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         if (entry(6)) {
             set_action(FighterFall);
             return;
@@ -910,7 +910,7 @@ void Marisa::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         return;
     case FighterBorderEscapeJump: {
@@ -931,7 +931,7 @@ void Marisa::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 0.0f;
             velocity_y = 22.5f;
@@ -960,7 +960,7 @@ void Marisa::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 10.0f;
             velocity_y = 18.0f;
@@ -989,7 +989,7 @@ void Marisa::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = -10.0f;
             velocity_y = 18.0f;
@@ -1002,7 +1002,7 @@ void Marisa::update_action()
     case FighterGroundBorderEscapeForward:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_time && !frame_timer && !frame_index) {
             if (sequence_index != 1)
                 return;
@@ -1042,7 +1042,7 @@ void Marisa::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             velocity_x = 0.0f;
             acceleration_y = 0.0f;
@@ -1067,7 +1067,7 @@ void Marisa::update_action()
         }
         if (sequence_index >= 2 && sequence_time % 5 == 0)
             dash_dust(true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (entry(1)) {
             velocity_x = -11.0f;
@@ -1086,7 +1086,7 @@ void Marisa::update_action()
         }
         if (sequence_index == 1 && sequence_time % 5 == 0)
             dash_dust(false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (entry(1)) {
             work_short_0 = 0;
@@ -1104,10 +1104,10 @@ void Marisa::update_action()
             return;
         if (carry_dash_momentum)
             decelerate(0.5, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 4) {
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
             carry_dash_momentum = 0;
         }
         return;
@@ -1119,14 +1119,14 @@ void Marisa::update_action()
             decelerate(0.5, true);
         if (frame_index > 4)
             decelerate(1.5, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 3)
                 velocity_x = 30.0f;
             if (!frame_timer && frame_index == 4) {
                 velocity_x = 10.0f;
-                dispatch_indexed_event_member(SystemSoundSwingLight);
+                play_shared_sound(SystemSoundSwingLight);
                 carry_dash_momentum = 0;
             }
         }
@@ -1145,18 +1145,18 @@ void Marisa::update_action()
                 velocity_x = 0.0f;
         }
         if (entry(2)) {
-            dispatch_character_wave_handle(17);
+            play_character_sound(17);
             velocity_x = 15.5f;
             velocity_y = 6.5f;
             acceleration_y = 0.55f;
         }
         if (entry(3)) {
-            dispatch_character_wave_handle(17);
+            play_character_sound(17);
             velocity_x = 18.5f;
             velocity_y = 7.5f;
             acceleration_y = 0.55f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (sequence_index == 1) {
             if (!button_held && sequence_time < 2) {
@@ -1173,7 +1173,7 @@ void Marisa::update_action()
         if (sequence_index == 3 || sequence_index == 2) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                dispatch_character_wave_handle(18);
+                play_character_sound(18);
                 select_sequence(4);
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = 0.0f;
@@ -1190,10 +1190,10 @@ void Marisa::update_action()
             return;
         if (carry_dash_momentum > 0)
             decelerate(0.6f, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (!frame_timer && frame_index == 3)
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
         return;
     case FighterAttack3A:
         resolve_stage_surface_landing_transition();
@@ -1203,7 +1203,7 @@ void Marisa::update_action()
             decelerate(2.0, false);
         if (!input_a)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -1217,12 +1217,12 @@ void Marisa::update_action()
                 return;
             }
             velocity_x = 15.0f;
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
         }
         if (sequence_index == 1 && !frame_timer) {
             if (frame_index == 1) {
                 velocity_x = 25.0f;
-                dispatch_indexed_event_member(SystemSoundSwingMedium);
+                play_shared_sound(SystemSoundSwingMedium);
             }
             if (!frame_timer && frame_index == 4)
                 velocity_x = 0.0f;
@@ -1234,10 +1234,10 @@ void Marisa::update_action()
             return;
         if (frame_index > 4)
             decelerate(1.0, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 4)
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
         return;
     case FighterAirAttackA:
         velocity_y -= acceleration_y;
@@ -1249,10 +1249,10 @@ void Marisa::update_action()
         }
         if (sequence_index == 1 && sequence_time > 12)
             next_sequence_block();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index && frame_index == 1 && !frame_timer)
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
         return;
     case FighterAirAttack6A:
         if (!input_a)
@@ -1264,7 +1264,7 @@ void Marisa::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (entry(1)) {
             set_action(FighterFall);
@@ -1276,7 +1276,7 @@ void Marisa::update_action()
                 return;
             }
             if (!frame_timer && frame_index == 5) {
-                dispatch_character_wave_handle(1);
+                play_character_sound(1);
                 velocity_x = -8.0f;
                 velocity_y = 7.0f;
                 acceleration_y = 0.5f;
@@ -1296,7 +1296,7 @@ void Marisa::update_action()
                                 position_y + 180.0, facing, 1);
             }
             if (!frame_timer && frame_index == 3) {
-                dispatch_character_wave_handle(1);
+                play_character_sound(1);
                 velocity_x = -8.0f;
                 velocity_y = 7.0f;
                 acceleration_y = 0.5f;
@@ -1318,7 +1318,7 @@ void Marisa::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (entry(1)) {
             set_action(FighterFall);
@@ -1330,7 +1330,7 @@ void Marisa::update_action()
                 return;
             }
             if (!frame_timer && frame_index == 5) {
-                dispatch_character_wave_handle(1);
+                play_character_sound(1);
                 velocity_x = -4.0f;
                 velocity_y = 8.0f;
                 acceleration_y = 0.5f;
@@ -1350,7 +1350,7 @@ void Marisa::update_action()
                                 position_y + 180.0, facing, 1);
             }
             if (!frame_timer && frame_index == 3) {
-                dispatch_character_wave_handle(1);
+                play_character_sound(1);
                 velocity_x = -4.0f;
                 velocity_y = 8.0f;
                 acceleration_y = 0.5f;
@@ -1373,10 +1373,10 @@ void Marisa::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index && frame_index == 3 && !frame_timer) {
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
             velocity_x = 10.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.85f;
@@ -1397,7 +1397,7 @@ void Marisa::update_action()
                 attack_state.collision_result = th105::CollisionHitConfirm;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (input_vertical > 0) {
                 set_action(FighterCrouch);
                 return;
@@ -1406,7 +1406,7 @@ void Marisa::update_action()
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 7)
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         return;
     case FighterAttackAA:
         resolve_stage_surface_landing_transition();
@@ -1414,10 +1414,10 @@ void Marisa::update_action()
             return;
         if (frame_index > 1)
             decelerate(2.0, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 2) {
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
             carry_dash_momentum = 0;
         }
         return;
@@ -1427,10 +1427,10 @@ void Marisa::update_action()
             return;
         if (frame_index > 3)
             decelerate(0.5, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 3) {
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
             velocity_x = 7.5f;
             carry_dash_momentum = 0;
         }
@@ -1441,7 +1441,7 @@ void Marisa::update_action()
             return;
         if (frame_index > 5)
             decelerate(3.0, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 4) {
@@ -1451,7 +1451,7 @@ void Marisa::update_action()
                                                1, packet, 3);
             }
             if (!frame_timer && frame_index == 5) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 carry_dash_momentum = 0;
             }
         }
@@ -1461,7 +1461,7 @@ void Marisa::update_action()
         if ((!sequence_index || (sequence_index == 1 && sequence_time <= 4)) && !input_b)
             button_held = 0;
         shot_b_fan(94, 102.0);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (sequence_index == 1) {
             if ((!button_held && sequence_time >= 2 && sequence_time < 5) || sequence_time > 15) {
@@ -1483,7 +1483,7 @@ void Marisa::update_action()
         if ((!sequence_index || (sequence_index == 1 && sequence_time <= 4)) && !input_b)
             button_held = 0;
         shot_b_fan(96, 130.0);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (sequence_index == 1) {
             if ((!button_held && sequence_time >= 2 && sequence_time < 5) || sequence_time > 15) {
@@ -1508,7 +1508,7 @@ void Marisa::update_action()
             --count_0;
             if (!count_0 && sequence_index < 4) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 charge_card_gauge(5);
                 float packet[3];
                 packet[0] = static_cast<float>(mt19937_next_u32() % 30u) - 15.0;
@@ -1519,7 +1519,7 @@ void Marisa::update_action()
                 ++count_1;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (sequence_index == 3 && (!button_held || sequence_time >= 30)) {
             next_sequence_block();
@@ -1547,7 +1547,7 @@ void Marisa::update_action()
             return;
         }
         shot_b_fan(80, 115.0);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (sequence_index == 1) {
             if ((!button_held && sequence_time >= 2 && sequence_time <= 4) || sequence_time > 15) {
@@ -1584,7 +1584,7 @@ void Marisa::update_action()
             return;
         }
         shot_b_fan(69, 87.0, 10);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (sequence_index == 1) {
             if ((!button_held && sequence_time >= 2 && sequence_time <= 4) || sequence_time > 15) {
@@ -1609,10 +1609,10 @@ void Marisa::update_action()
     case FighterDashShotB:
         resolve_stage_surface_landing_transition();
         decelerate(0.75, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 6) {
-            dispatch_character_wave_handle(1);
+            play_character_sound(1);
             float packet[3] = {0.0f, 2.0f, 1.0f};
             spawn_offset(MarisaObjectMeleeB, 106, 103.0, packet, 3);
         }
@@ -1625,7 +1625,7 @@ void Marisa::update_action()
             position_y = stage_surface_height_at_x(this);
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         return;
     case FighterShotC:
@@ -1634,7 +1634,7 @@ void Marisa::update_action()
             button_held = 0;
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             aim_short(-20, 20);
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
             consume_spirit(200, 60);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -1646,7 +1646,7 @@ void Marisa::update_action()
                 spawn_offset(MarisaObjectShotC, 44, 85.0, packet, 3);
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (sequence_index == 1 && sequence_time > 0) {
             if ((!button_held && sequence_time <= 9) || sequence_time >= 30) {
@@ -1669,7 +1669,7 @@ void Marisa::update_action()
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             charge_card_gauge(50);
             aim_short(-10, 10);
-            dispatch_character_wave_handle(4);
+            play_character_sound(4);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
             if (flag_4 == 1)
@@ -1677,7 +1677,7 @@ void Marisa::update_action()
             else
                 spawn_offset(MarisaObjectShot6C, 44, 85.0, 0, 0);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if ((sequence_index == 1 && sequence_time > 4 && (!button_held || sequence_time > 25)) ||
             (sequence_index == 4 && sequence_time > 8))
@@ -1688,7 +1688,7 @@ void Marisa::update_action()
         if (sequence_index < 2 && !input_c)
             flag_4 = 1;
         if (sequence_index == 2 && frame_index == 1 && !frame_timer) {
-            dispatch_character_wave_handle(7);
+            play_character_sound(7);
             float packet[3] = {0.0f, 0.0f, 0.0f};
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
@@ -1698,7 +1698,7 @@ void Marisa::update_action()
             else
                 spawn_offset(MarisaObjectShot2C, 70, 162.0, packet, 3);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (sequence_index == 1 && sequence_time > 4)
             next_sequence_block();
@@ -1722,7 +1722,7 @@ void Marisa::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             aim_short(-40, 40);
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
             if (flag_4) {
                 float packet[3] = {tilt_2, 0.0f, 1.0f};
                 spawn_offset(MarisaObjectShotC, 48, 104.0, packet, 3);
@@ -1731,7 +1731,7 @@ void Marisa::update_action()
                 spawn_offset(MarisaObjectShotC, 48, 104.0, packet, 3);
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(5)) {
             set_action(FighterFall);
@@ -1772,7 +1772,7 @@ void Marisa::update_action()
             button_held = 0;
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             aim_short(-10, 10);
-            dispatch_character_wave_handle(4);
+            play_character_sound(4);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
@@ -1784,7 +1784,7 @@ void Marisa::update_action()
                 spawn_offset(MarisaObjectShot6C, 48, 104.0, packet, 3);
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(6)) {
             set_action(FighterFall);
@@ -1810,14 +1810,14 @@ void Marisa::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterFall);
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 5) {
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
             velocity_x = -4.0f;
             velocity_y = 8.0f;
             acceleration_y = 0.5f;
@@ -1831,7 +1831,7 @@ void Marisa::update_action()
     case FighterDashShotC:
         resolve_stage_surface_landing_transition();
         decelerate(0.5, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 4) {
@@ -1839,14 +1839,14 @@ void Marisa::update_action()
                 spawn_offset(MarisaObjectMeleeB, 0, 0.0, packet, 3);
             }
             if (!frame_timer && frame_index == 5) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 carry_dash_momentum = 0;
             }
         }
         return;
     case MarisaOrbiterShotB:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (sequence_index == 1 && sequence_time >= 2) {
             next_sequence_block();
@@ -1862,7 +1862,7 @@ void Marisa::update_action()
         return;
     case MarisaOrbiterShot2B:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (sequence_index == 2 && !frame_timer && frame_index == 2) {
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1884,7 +1884,7 @@ void Marisa::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (sequence_index == 1 && sequence_time >= 2) {
             next_sequence_block();
@@ -1914,7 +1914,7 @@ void Marisa::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if ((sequence_index == 1 && sequence_time > 16) ||
             (sequence_index == 3 && sequence_time > 20))
@@ -1922,7 +1922,7 @@ void Marisa::update_action()
         return;
     case MarisaOrbiterShot2C:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (sequence_index == 2 && !frame_timer && frame_index == 2) {
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1953,7 +1953,7 @@ void Marisa::update_action()
             orbit_command = FIRE_ORBITER_BEAMS;
             charge_card_gauge(50);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(5)) {
             set_action(FighterFall);
@@ -2010,7 +2010,7 @@ void Marisa::update_action()
                 select_sequence(4);
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             float packet[3] = {0.0f, 0.0f, 0.0f};
@@ -2022,7 +2022,7 @@ void Marisa::update_action()
             velocity_x = 20.0f;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(6);
+            play_character_sound(6);
         }
         return;
     case MarisaSkillWitchLeyLine + 4:
@@ -2037,7 +2037,7 @@ void Marisa::update_action()
                 select_sequence(2);
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         return;
     case MarisaSkillRadialStrike:
@@ -2052,7 +2052,7 @@ void Marisa::update_action()
                 select_sequence(3);
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             charge_card_gauge(50);
@@ -2065,7 +2065,7 @@ void Marisa::update_action()
             velocity_y = 10.0f;
             acceleration_y = 0.55f;
             consume_spirit(200, 120);
-            dispatch_character_wave_handle(26);
+            play_character_sound(26);
         }
         return;
     case MarisaSkillRadialStrike + SkillStrong:
@@ -2080,7 +2080,7 @@ void Marisa::update_action()
                 select_sequence(3);
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             charge_card_gauge(50);
@@ -2092,7 +2092,7 @@ void Marisa::update_action()
             velocity_y = 10.0f;
             acceleration_y = 0.55f;
             consume_spirit(200, 120);
-            dispatch_character_wave_handle(26);
+            play_character_sound(26);
         }
         return;
     case MarisaSkillUpSweep:
@@ -2125,7 +2125,7 @@ void Marisa::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             float packet[3] = {0.0f, 0.0f, 0.0f};
@@ -2137,7 +2137,7 @@ void Marisa::update_action()
             acceleration_y = 0.45f;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(6);
+            play_character_sound(6);
             center_x = 0.0f;
             center_y = 100.0f;
         }
@@ -2162,13 +2162,13 @@ void Marisa::update_action()
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             float packet[3] = {-85.0f, 0.0f, 1.0f};
             spawn_offset(MarisaObjectWitchLeyLineB, 61, 232.0, packet, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
             consume_spirit(200, 120);
             charge_card_gauge(50);
             velocity_x = 12.5f;
@@ -2196,13 +2196,13 @@ void Marisa::update_action()
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             float packet[3] = {-85.0f, 0.0f, 1.0f};
             spawn_offset(MarisaObjectWitchLeyLineB, 61, 232.0, packet, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
-            dispatch_character_wave_handle(5);
+            play_character_sound(5);
             consume_spirit(200, 120);
             charge_card_gauge(50);
             velocity_x = 15.0f;
@@ -2232,7 +2232,7 @@ void Marisa::update_action()
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             float packet[3];
@@ -2246,7 +2246,7 @@ void Marisa::update_action()
                 packet[2] = 3.0f;
             spawn_offset(MarisaObjectWitchLeyLineB, 61, 232.0, packet, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
-            dispatch_character_wave_handle(28);
+            play_character_sound(28);
             consume_spirit(200, 120);
             charge_card_gauge(50);
             velocity_x = 7.0f;
@@ -2277,13 +2277,13 @@ void Marisa::update_action()
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             float packet[3] = {-85.0f, 0.0f, 3.0f};
             spawn_offset(MarisaObjectWitchLeyLineB, 61, 232.0, packet, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
-            dispatch_character_wave_handle(28);
+            play_character_sound(28);
             consume_spirit(200, 120);
             charge_card_gauge(50);
             velocity_x = 25.0f;
@@ -2297,13 +2297,13 @@ void Marisa::update_action()
     case MarisaSkillStellarMissile:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 9;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 5) {
             float packet[3] = {-70.0f, 30.0f, 0.0f};
             spawn_offset(MarisaObjectStellarMissile, 18, 164.0, packet, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
-            dispatch_character_wave_handle(30);
+            play_character_sound(30);
             consume_spirit(200, 120);
             charge_card_gauge(50);
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -2312,13 +2312,13 @@ void Marisa::update_action()
     case MarisaSkillStellarMissile + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 9;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 5) {
             float packet[3] = {-70.0f, 50.0f, 0.0f};
             spawn_offset(MarisaObjectStellarMissile, 18, 164.0, packet, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
-            dispatch_character_wave_handle(30);
+            play_character_sound(30);
             consume_spirit(200, 120);
             charge_card_gauge(50);
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -2329,7 +2329,7 @@ void Marisa::update_action()
         attack_state.skill_index = 2;
         if (sequence_index <= 1 && !input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2341,7 +2341,7 @@ void Marisa::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             float packet[3] = {4.0f, 0.0f, 0.0f};
             spawn_offset(MarisaObjectGroundStardust, 70, 165.0, packet, 3);
-            dispatch_character_wave_handle(7);
+            play_character_sound(7);
         }
         if (sequence_index == 1 && !frame_index && !button_held) {
             select_sequence(0);
@@ -2353,7 +2353,7 @@ void Marisa::update_action()
         attack_state.skill_index = 2;
         if (sequence_index <= 1 && !input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2365,7 +2365,7 @@ void Marisa::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             float packet[3] = {10.0f, 0.0f, 0.0f};
             spawn_offset(MarisaObjectGroundStardust, 70, 165.0, packet, 3);
-            dispatch_character_wave_handle(7);
+            play_character_sound(7);
         }
         if (sequence_index == 1 && !frame_index && !button_held) {
             select_sequence(0);
@@ -2387,14 +2387,14 @@ void Marisa::update_action()
         }
         if (sequence_index <= 1 && !input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (entry(1)) {
             set_action(FighterFall);
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 6) {
-            dispatch_character_wave_handle(7);
+            play_character_sound(7);
             velocity_x = -4.0f;
             velocity_y = 8.0f;
             acceleration_y = 0.5f;
@@ -2410,7 +2410,7 @@ void Marisa::update_action()
         attack_state.skill_index = 6;
         if (sequence_index <= 1 && !input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2422,7 +2422,7 @@ void Marisa::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             float packet = 0.0f;
             spawn_offset(MarisaObjectDevildomTorchB, 70, 165.0, &packet, 1);
-            dispatch_character_wave_handle(7);
+            play_character_sound(7);
         }
         if (sequence_index == 1 && !frame_index && !button_held) {
             select_sequence(0);
@@ -2444,7 +2444,7 @@ void Marisa::update_action()
         }
         if (sequence_index <= 1 && !input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (entry(1)) {
             set_action(FighterFall);
@@ -2457,7 +2457,7 @@ void Marisa::update_action()
             }
             if (!frame_timer && frame_index == 6) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(7);
+                play_character_sound(7);
                 velocity_x = -4.0f;
                 velocity_y = 8.0f;
                 acceleration_y = 0.5f;
@@ -2470,7 +2470,7 @@ void Marisa::update_action()
     case FighterSkillSlot3First + 10:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 10;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!frame_timer && frame_index == 5) {
             float packet[3];
@@ -2483,7 +2483,7 @@ void Marisa::update_action()
     case FighterSkillSlot3First + 11:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 10;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!frame_timer && frame_index == 5) {
             float packet[3];
@@ -2499,7 +2499,7 @@ void Marisa::update_action()
         if ((!sequence_index || (sequence_index == 1 && sequence_time <= 9)) && !input_b)
             button_held = 0;
         meteonic_debris_burst(false, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (sequence_index == 1) {
             if (sequence_time >= 4 && sequence_time <= 10) {
@@ -2537,7 +2537,7 @@ void Marisa::update_action()
         if ((!sequence_index || (sequence_index == 1 && sequence_time <= 9)) && !input_c)
             button_held = 0;
         meteonic_debris_burst(false, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (sequence_index == 1) {
             if (sequence_time >= 4 && sequence_time <= 10) {
@@ -2586,7 +2586,7 @@ void Marisa::update_action()
         if ((!sequence_index || (sequence_index == 1 && sequence_time <= 9)) && !input_b)
             button_held = 0;
         meteonic_debris_burst(true, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(5)) {
             set_action(FighterFall);
@@ -2640,7 +2640,7 @@ void Marisa::update_action()
         if ((!sequence_index || (sequence_index == 1 && sequence_time <= 9)) && !input_c)
             button_held = 0;
         meteonic_debris_burst(true, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(5)) {
             set_action(FighterFall);
@@ -2685,10 +2685,10 @@ void Marisa::update_action()
             {
                 charge_card_gauge(50);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(29);
+                play_character_sound(29);
             }
             aim_short(-10, 10);
-            dispatch_character_wave_handle(4);
+            play_character_sound(4);
             consume_spirit(200, 60);
             float packet[3];
             packet[0] = 0.0f;
@@ -2709,7 +2709,7 @@ void Marisa::update_action()
                     MarisaObjectNarrowSpark, 44 * static_cast<signed char>(direction) + position_x,
                     y, direction, 1, packet, 3);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             float packet[3] = {0.0f, 0.0f, 4.0f};
@@ -2730,10 +2730,10 @@ void Marisa::update_action()
             {
                 charge_card_gauge(50);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(29);
+                play_character_sound(29);
             }
             aim_short(-10, 10);
-            dispatch_character_wave_handle(4);
+            play_character_sound(4);
             consume_spirit(200, 60);
             float packet[3];
             packet[0] = 0.0f;
@@ -2754,7 +2754,7 @@ void Marisa::update_action()
                     MarisaObjectNarrowSpark, 44 * static_cast<signed char>(direction) + position_x,
                     y, direction, 1, packet, 3);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             float packet[3] = {0.0f, 0.0f, 4.0f};
@@ -2786,7 +2786,7 @@ void Marisa::update_action()
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             aim_short(-10, 10);
             {
-                dispatch_character_wave_handle(29);
+                play_character_sound(29);
                 attack_state.collision_result = th105::CollisionHitConfirm;
             }
             consume_spirit(200, 60);
@@ -2810,7 +2810,7 @@ void Marisa::update_action()
                     MarisaObjectNarrowSpark, 48 * static_cast<signed char>(direction) + position_x,
                     y, direction, 1, packet, 3);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             float packet[3] = {0.0f, 0.0f, 4.0f};
@@ -2848,7 +2848,7 @@ void Marisa::update_action()
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             aim_short(-10, 10);
             {
-                dispatch_character_wave_handle(29);
+                play_character_sound(29);
                 attack_state.collision_result = th105::CollisionHitConfirm;
             }
             consume_spirit(200, 60);
@@ -2872,7 +2872,7 @@ void Marisa::update_action()
                     MarisaObjectNarrowSpark, 48 * static_cast<signed char>(direction) + position_x,
                     y, direction, 1, packet, 3);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             float packet[3] = {0.0f, 0.0f, 4.0f};
@@ -2898,7 +2898,7 @@ void Marisa::update_action()
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             charge_card_gauge(50);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(34);
+            play_character_sound(34);
             consume_spirit(200, 60);
             float packet[3] = {30.0f, 0.0f, 4.0f};
             if (flag_4 == 1) {
@@ -2955,7 +2955,7 @@ void Marisa::update_action()
                 }
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (sequence_index == 1 && sequence_time > 2)
             next_sequence_block();
@@ -2971,7 +2971,7 @@ void Marisa::update_action()
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             charge_card_gauge(50);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(34);
+            play_character_sound(34);
             consume_spirit(200, 60);
             float packet[3] = {45.0f, 0.0f, 4.0f};
             if (flag_4 == 1) {
@@ -3028,7 +3028,7 @@ void Marisa::update_action()
                 }
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (sequence_index == 1 && sequence_time > 2)
             next_sequence_block();
@@ -3056,7 +3056,7 @@ void Marisa::update_action()
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             charge_card_gauge(50);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(34);
+            play_character_sound(34);
             consume_spirit(200, 60);
             float packet[3] = {30.0f, 0.0f, 4.0f};
             if (flag_4 == 1) {
@@ -3113,7 +3113,7 @@ void Marisa::update_action()
                 }
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(5)) {
             set_action(FighterFall);
@@ -3147,7 +3147,7 @@ void Marisa::update_action()
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             charge_card_gauge(50);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(34);
+            play_character_sound(34);
             consume_spirit(200, 60);
             float packet[3] = {45.0f, 0.0f, 4.0f};
             if (flag_4 == 1) {
@@ -3204,7 +3204,7 @@ void Marisa::update_action()
                 }
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(5)) {
             set_action(FighterFall);
@@ -3235,19 +3235,19 @@ void Marisa::update_action()
                                            (count_0 + 1) * signed_facing() * 20 + position_x,
                                            position_y, facing, 1, packet, 3);
             if (count_0 == 1) {
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 consume_spirit(200, 120);
             }
             ++count_0;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 5)
             count_0 = 1;
         return;
     case MarisaSpellMasterSpark:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1) {
             if (sequence_time > 60) {
                 next_sequence_block();
@@ -3257,13 +3257,13 @@ void Marisa::update_action()
                 emit_effect(CommonEffectSmokeB, position_x - (100 * signed_facing()), position_y,
                             facing, -1);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && frame_index == 2 && !frame_timer)
             spell_flash(-23, 94.0, 3);
         if (entry(1)) {
             spawn_offset(MarisaObjectSparkCharge, -80, 130.0, 0, 0);
-            dispatch_character_wave_handle(10);
+            play_character_sound(10);
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(MarisaObjectMasterSpark, 25, 87.0, packet, 3);
             packet[2] = 2.0f;
@@ -3274,7 +3274,7 @@ void Marisa::update_action()
         return;
     case FighterSpellActionFirst + 1:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1) {
             if (sequence_time > 90) {
                 next_sequence_block();
@@ -3284,13 +3284,13 @@ void Marisa::update_action()
                 emit_effect(CommonEffectSmokeB, position_x - (100 * signed_facing()), position_y,
                             facing, -1);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && frame_index == 2 && !frame_timer)
             spell_flash(-23, 94.0, 3);
         if (entry(1)) {
             spawn_offset(MarisaObjectSparkCharge, -80, 130.0, 0, 0);
-            dispatch_character_wave_handle(10);
+            play_character_sound(10);
             float packet[3] = {0.0f, 2.0f, 0.0f};
             spawn_offset(MarisaObjectUnlistedSpell201, 25, 87.0, packet, 3);
             packet[1] = -2.0f;
@@ -3302,7 +3302,7 @@ void Marisa::update_action()
         return;
     case MarisaSpellFinalSpark:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1) {
             if (sequence_time % 10 == 0 && sequence_time <= 90) {
                 float packet[3] = {0.0f, 0.0f, 5.0f};
@@ -3315,13 +3315,13 @@ void Marisa::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && frame_index == 3 && !frame_timer)
             spell_flash(18, 83.0, 5);
         if (entry(1)) {
             spawn_offset(MarisaObjectSparkCharge, -80, 130.0, 0, 0);
-            dispatch_character_wave_handle(11);
+            play_character_sound(11);
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(MarisaObjectFinalSpark, 25, 150.0, packet, 3);
             packet[2] = 2.0f;
@@ -3333,7 +3333,7 @@ void Marisa::update_action()
     case MarisaSpellDragonMeteor:
         if (sequence_index == 6)
             resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1)
             velocity_y -= acceleration_y;
         if (sequence_index == 3) {
@@ -3361,7 +3361,7 @@ void Marisa::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && frame_index == 3 && !frame_timer)
             spell_flash(18, 83.0, 5);
@@ -3379,7 +3379,7 @@ void Marisa::update_action()
             }
         }
         if (sequence_index == 2 && !frame_timer && frame_index == 2) {
-            dispatch_character_wave_handle(11);
+            play_character_sound(11);
             float packet[3];
             aim_0 = 60.0f;
             packet[0] = aim_0;
@@ -3396,13 +3396,13 @@ void Marisa::update_action()
         return;
     case FighterSpellActionFirst + 4:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1 && sequence_time > 120) {
             next_sequence_block();
             return;
         }
         if (entry(1)) {
-            dispatch_character_wave_handle(10);
+            play_character_sound(10);
             float packet = 0.0f;
             spawn_offset(MarisaObjectDragonMeteor, -25, 150.0, &packet, 1);
             packet = 90.0f;
@@ -3412,7 +3412,7 @@ void Marisa::update_action()
             packet = 270.0f;
             spawn_offset(MarisaObjectDragonMeteor, -25, 150.0, &packet, 1);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && frame_index == 3 && !frame_timer)
             spell_flash(-2, 120.0, 3);
@@ -3421,10 +3421,10 @@ void Marisa::update_action()
         if (sequence_index == 4)
             resolve_stage_surface_landing_transition();
         if (sequence_index < 2)
-            publish_texture_state(5, 2);
+            show_spell_background(5, 2);
         if (attack_state.collision_result == th105::CollisionHitConfirm && !flag_1) {
             flag_1 = 1;
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
         }
         if (sequence_index == 1) {
             if ((classify_fighter_x_boundary() != 0 &&
@@ -3454,19 +3454,19 @@ void Marisa::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 2) {
             pending_time_stop = 40;
-            dispatch_indexed_event_member(SystemSoundSpellDeclare);
-            dispatch_indexed_sequence_window(0, 2, 60);
-            advance_secondary_event_effect_cycle();
+            play_shared_sound(SystemSoundSpellDeclare);
+            use_hand_card(0, 2, 60);
+            advance_weather_forecast();
             emit_effect(CommonEffectSpellCall, position_x - 0.0, position_y + 70.0, facing, 1);
         }
         if (entry(1)) {
             attack_state.remaining_hits = 20;
             velocity_x = 30.0f;
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(MarisaObjectStardustReverie, 0, 0.0, packet, 3);
             if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))
@@ -3485,7 +3485,7 @@ void Marisa::update_action()
     case MarisaSpellEscapeVelocity:
         if (!sequence_index || sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1) {
             if (sequence_time > 40)
                 next_sequence_block();
@@ -3514,13 +3514,13 @@ void Marisa::update_action()
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 3) {
             pending_time_stop = 40;
-            dispatch_indexed_event_member(SystemSoundSpellDeclare);
-            dispatch_indexed_sequence_window(0, 3, 60);
-            advance_secondary_event_effect_cycle();
+            play_shared_sound(SystemSoundSpellDeclare);
+            use_hand_card(0, 3, 60);
+            advance_weather_forecast();
             emit_effect(CommonEffectSpellCall, 66 * signed_facing() + position_x, position_y + 81.0,
                         facing, 1);
         }
@@ -3528,7 +3528,7 @@ void Marisa::update_action()
             float packet[3] = {-80.0f, 0.0f, 2.0f};
             spawn_offset(MarisaObjectWitchLeyLineB, 61, 232.0, packet, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
-            dispatch_character_wave_handle(15);
+            play_character_sound(15);
             velocity_x = 15.0f;
             velocity_y = 32.5f;
             acceleration_y = 0.6f;
@@ -3538,10 +3538,10 @@ void Marisa::update_action()
         if (sequence_index == 4)
             resolve_stage_surface_landing_transition();
         if (sequence_index < 3)
-            publish_texture_state(5, 2);
+            show_spell_background(5, 2);
         if (sequence_index == 1 && sequence_time > 60) {
             next_sequence_block();
-            dispatch_character_wave_handle(16);
+            play_character_sound(16);
             float packet[3] = {0.0f, 0.0f, 3.0f};
             spawn_offset(MarisaObjectBlazingStar, -200, 275.0, packet, 3);
             packet[2] = 4.0f;
@@ -3561,15 +3561,15 @@ void Marisa::update_action()
                 zero_velocity_acceleration();
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             float packet[3] = {0.0f, 0.0f, 1.0f};
             spawn_offset(MarisaObjectBlazingStar, 0, 0.0, packet, 3);
             pending_time_stop = 40;
-            dispatch_indexed_event_member(SystemSoundSpellDeclare);
-            dispatch_indexed_sequence_window(0, 5, 60);
-            advance_secondary_event_effect_cycle();
+            play_shared_sound(SystemSoundSpellDeclare);
+            use_hand_card(0, 5, 60);
+            advance_weather_forecast();
             emit_effect(CommonEffectSpellCall, 66 * signed_facing() + position_x, position_y + 81.0,
                         facing, 1);
             velocity_x = -30.0f;
@@ -3577,10 +3577,10 @@ void Marisa::update_action()
         return;
     case MarisaSpellMeteonicShower:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index < 5 && count_0 > 0) {
             if (sequence_index <= 3 && count_0 % 4 == 1) {
-                dispatch_character_wave_handle(19);
+                play_character_sound(19);
                 float packet[4];
                 packet[0] =
                     (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) - 20.0;
@@ -3599,7 +3599,7 @@ void Marisa::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(5)) {
             set_action(FighterStand);
@@ -3618,10 +3618,10 @@ void Marisa::update_action()
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
         else
-            publish_texture_state(5, 2);
+            show_spell_background(5, 2);
         if (count_0 > 0) {
             if (sequence_index <= 3 && count_0 % 4 == 1) {
-                dispatch_character_wave_handle(19);
+                play_character_sound(19);
                 float packet[4];
                 packet[0] =
                     (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) - 20.0;
@@ -3649,7 +3649,7 @@ void Marisa::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(5)) {
             set_action(FighterFall);
@@ -3665,7 +3665,7 @@ void Marisa::update_action()
     case MarisaSpellLuminousStrike:
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1 || sequence_index == 2) {
             velocity_y -= acceleration_y;
             velocity_x += 0.75;
@@ -3679,12 +3679,12 @@ void Marisa::update_action()
                 select_sequence(3);
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 9)
             spell_flash(-23, 94.0, 2);
         if (entry(1)) {
-            dispatch_character_wave_handle(20);
+            play_character_sound(20);
             float packet[4] = {0.0f, 25.0f, 0.0f, 0.0f};
             velocity_x = -25.0f;
             velocity_y = 10.0f;
@@ -3706,7 +3706,7 @@ void Marisa::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(5)) {
             set_action(FighterStand);
@@ -3714,10 +3714,10 @@ void Marisa::update_action()
         }
         if (!sequence_index && frame_index == 2 && !frame_timer) {
             pending_time_stop = 40;
-            dispatch_indexed_event_member(SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
             emit_effect(CommonEffectSpellCall, position_x - 20 * signed_facing(), position_y + 80.0,
                         facing, 1);
-            dispatch_indexed_sequence_window(0, 1, 60);
+            use_hand_card(0, 1, 60);
         }
         if (entry(6))
             spell_flash(-25, 106.0, 4);
@@ -3734,20 +3734,20 @@ void Marisa::update_action()
         return;
     case FighterSpellActionFirst + 12:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 5) {
                 float packet[4] = {0.0f, 0.0f, 0.0f, 0.0f};
                 spawn_offset(MarisaObjectUnlistedSpell212, 70, 165.0, packet, 4);
-                dispatch_character_wave_handle(7);
+                play_character_sound(7);
             }
             if (!sequence_index && frame_index == 3 && !frame_timer) {
                 pending_time_stop = 40;
-                dispatch_indexed_event_member(SystemSoundSpellDeclare);
+                play_shared_sound(SystemSoundSpellDeclare);
                 emit_effect(CommonEffectSpellCall, position_x - 22 * signed_facing(),
                             position_y + 104.0, facing, 1);
-                dispatch_indexed_sequence_window(0, 1, 60);
+                use_hand_card(0, 1, 60);
             }
         }
         return;
@@ -3767,7 +3767,7 @@ void Marisa::update_action()
             set_action(FighterFall);
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 3) {
@@ -3777,7 +3777,7 @@ void Marisa::update_action()
                 spell_flash(-46, 150.0, 1);
             }
             if (!frame_timer && frame_index == 6) {
-                dispatch_character_wave_handle(7);
+                play_character_sound(7);
                 velocity_x = -4.0f;
                 velocity_y = 8.0f;
                 acceleration_y = 0.5f;
@@ -3788,12 +3788,12 @@ void Marisa::update_action()
         return;
     case SUMMON_ORBITERS:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
-        if (advance_frame_and_dispatch())
+        show_spell_background(5, 2);
+        if (advance_animation())
             set_action(FighterStand);
         {
             if (!sequence_index && !frame_timer && frame_index == 7) {
-                dispatch_character_wave_handle(24);
+                play_character_sound(24);
                 orbit_lifetime_ticks = 600;
                 orbit_command = ORBIT_IDLE;
                 float packet[3];
@@ -3826,14 +3826,14 @@ void Marisa::update_action()
         return;
     case MarisaSpellFruitfulMasterSpark:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if ((sequence_index == 1 && sequence_time >= 45) ||
             (sequence_index == 4 && sequence_time >= 90) ||
             (sequence_index == 5 && sequence_time >= 40)) {
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(4))
             spawn_offset(MarisaObjectSparkCharge, -80, 130.0, 0, 0);
@@ -3843,17 +3843,17 @@ void Marisa::update_action()
             if (!frame_timer && frame_index == 5) {
                 float packet[3] = {0.0f, 0.0f, 11.0f};
                 spawn_offset(MarisaObjectFruitfulMasterSpark, 100, 105.0, packet, 3);
-                dispatch_character_wave_handle(10);
+                play_character_sound(10);
                 ++count_1;
             }
         }
         return;
     case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            dispatch_indexed_event_member(SystemSoundSpiritualStrike);
+            play_shared_sound(SystemSoundSpiritualStrike);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
@@ -3866,7 +3866,7 @@ void Marisa::update_action()
         resolve_stage_surface_landing_transition();
         if (frame_index > 5)
             decelerate(3.0, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 4) {
@@ -3875,7 +3875,7 @@ void Marisa::update_action()
                 spawn_offset(MarisaObjectMeleeB, 0, 0.0, packet, 3);
             }
             if (!frame_timer && frame_index == 5) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 carry_dash_momentum = 0;
             }
         }
@@ -3887,7 +3887,7 @@ void Marisa::update_action()
             if (velocity_x < 12.0f)
                 velocity_x = 12.0f;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryIdle);
             return;
         }
@@ -3927,7 +3927,7 @@ void Marisa::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryIdle);
             return;
         }
@@ -3939,7 +3939,7 @@ void Marisa::update_action()
         return;
     case MarisaPolarisUniquePatternA:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_index && !frame_timer && frame_index == 5)
             aimed_story_polaris_unique(94, 102.0);
@@ -3958,7 +3958,7 @@ void Marisa::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (entry(1)) {
             velocity_y = 14.0f;
@@ -4026,7 +4026,7 @@ void Marisa::update_action()
             flag_4 = 1;
         if (sequence_index == 7 && sequence_time >= 60)
             flag_4 = 1;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_index && !frame_timer && frame_index == 3) {
             velocity_x = 3.0f;
@@ -4082,12 +4082,12 @@ void Marisa::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(MarisaFruitfulMasterSparkFollowUpA);
         if (!sequence_index && !frame_timer && frame_index == 5) {
             float packet[3] = {0.0f, 0.0f, 11.0f};
             spawn_offset(MarisaStoryObjectFruitfulMasterSpark, 100, 105.0, packet, 3);
-            dispatch_character_wave_handle(10);
+            play_character_sound(10);
             ++count_1;
         }
         return;
@@ -4145,7 +4145,7 @@ void Marisa::update_action()
         if ((peer()->position_x > position_x && peer()->facing == 1) ||
             (peer()->position_x < position_x && peer()->facing == -1))
             outgoing_push_x = ramp_0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (entry(1))
             spawn_offset(MarisaObjectSparkCharge, -80, 130.0, 0, 0);
@@ -4157,12 +4157,12 @@ void Marisa::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(MarisaFruitfulMasterSparkFollowUpB);
         if (!sequence_index && !frame_timer && frame_index == 5) {
             float packet[3] = {-35.0f, 0.0f, 11.0f};
             spawn_offset(MarisaStoryObjectFruitfulMasterSpark, 90, 130.0, packet, 3);
-            dispatch_character_wave_handle(10);
+            play_character_sound(10);
             ++count_1;
         }
         return;
@@ -4220,26 +4220,26 @@ void Marisa::update_action()
         if ((peer()->position_x > position_x && peer()->facing == 1) ||
             (peer()->position_x < position_x && peer()->facing == -1))
             outgoing_push_x = ramp_0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (entry(1))
             spawn_offset(MarisaObjectSparkCharge, -80, 130.0, 0, 0);
     }
         return;
     case FighterStorySpellDeclare:
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_index && !frame_timer && frame_index == 5) {
             story_spell_result_eligible = 1;
             set_story_card_banner(-1);
-            publish_texture_state(5, -1);
+            show_spell_background(5, -1);
             restore_health_to_max();
             control_step = 0;
             control_phase = 1;
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             control_delay = 0;
             cpu_combo_roll = 0;
-            dispatch_indexed_event_member(SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
         }
         return;
     case FighterStoryEntranceLeap:
@@ -4252,7 +4252,7 @@ void Marisa::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         return;
     case FighterStoryEntrance: {
@@ -4283,12 +4283,12 @@ void Marisa::update_action()
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(4);
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 position_x = 480.0f;
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(0);
     }
         return;
@@ -4320,12 +4320,12 @@ void Marisa::update_action()
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(4);
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 position_x = 800.0f;
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
     }
         return;
@@ -4333,5 +4333,5 @@ void Marisa::update_action()
         update_common_action_state();
         return;
     }
-    advance_frame_and_dispatch();
+    advance_animation();
 }

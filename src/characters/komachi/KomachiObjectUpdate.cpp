@@ -154,7 +154,7 @@ void KomachiObject::update_action()
     case KomachiObjectShotB:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
-        if (sequence_index <= 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4))
+        if (sequence_index <= 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 4))
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
@@ -167,7 +167,7 @@ void KomachiObject::update_action()
                 spawn_params[SpawnParamSpeed] = next_speed;
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 if (attack_state.collision_result != 0) {
-                    owner_character->dispatch_character_wave_handle(3);
+                    owner_character->play_character_sound(3);
                     velocity_x *= -0.5;
                     float speed = RANDOM_FLOAT(25) * 0.1f;
                     sequence_time = 0;
@@ -186,7 +186,7 @@ void KomachiObject::update_action()
         }
         if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1060.0f, -100.0))
             DEACTIVATE_AND_RETURN();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(1))
             DEACTIVATE_AND_RETURN();
@@ -199,8 +199,7 @@ void KomachiObject::update_action()
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5) ||
-                spawn_burst_if_ordered())
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5) || spawn_burst_if_ordered())
                 DEACTIVATE_AND_RETURN();
             ORBIT_WAVE_UNCAPTURED();
             count_projectile_graze(0);
@@ -214,7 +213,7 @@ void KomachiObject::update_action()
             break;
         case 2: {
             float pkt[3];
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5))
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5))
                 DEACTIVATE_AND_RETURN();
             rotation_z -= 40.0;
             count_projectile_graze(0);
@@ -256,7 +255,7 @@ void KomachiObject::update_action()
         }
         if (OUTSIDE_BOUNDS(1680.0, -400.0, 1360.0f, -400.0))
             DEACTIVATE_AND_RETURN();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(1))
             DEACTIVATE_AND_RETURN();
@@ -269,7 +268,7 @@ void KomachiObject::update_action()
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5))
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5))
                 DEACTIVATE_AND_RETURN();
             if (sequence_time % 3 == 0)
                 TRAIL(KomachiObjectMayowazuIkitaHitodama, 2);
@@ -318,8 +317,7 @@ void KomachiObject::update_action()
             break;
         }
         case 1:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5) ||
-                spawn_burst_if_ordered())
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5) || spawn_burst_if_ordered())
                 DEACTIVATE_AND_RETURN();
             count_projectile_graze(0);
             if (sequence_time % 3 == 0)
@@ -346,7 +344,7 @@ void KomachiObject::update_action()
             }
             break;
         case 4:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 5))
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 5))
                 DEACTIVATE_AND_RETURN();
             if (spawn_burst_if_ordered())
                 DEACTIVATE_AND_RETURN();
@@ -364,7 +362,7 @@ void KomachiObject::update_action()
             velocity_x *= factor_0;
             break;
         case 5:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 2))
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 2))
                 DEACTIVATE_AND_RETURN();
             if (spawn_burst_if_ordered())
                 DEACTIVATE_AND_RETURN();
@@ -407,7 +405,7 @@ void KomachiObject::update_action()
             count_projectile_graze(0);
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(1))
             DEACTIVATE_AND_RETURN();
@@ -426,7 +424,7 @@ void KomachiObject::update_action()
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5))
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5))
                 DEACTIVATE_AND_RETURN();
             if (sequence_time % 3 == 0)
                 TRAIL(KomachiObjectMayowazuIkitaHitodama, 2);
@@ -447,7 +445,7 @@ void KomachiObject::update_action()
             }
             break;
         case 2:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5))
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5))
                 DEACTIVATE_AND_RETURN();
             if (sequence_time % 2 == 0)
                 TRAIL(KomachiObjectPassingHitodama, 3);
@@ -479,7 +477,7 @@ void KomachiObject::update_action()
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5)) {
                 BURST(KomachiObjectJibakurei, 50, 5.0, 2);
                 DEACTIVATE_AND_RETURN();
             }
@@ -601,7 +599,7 @@ void KomachiObject::update_action()
                     KomachiObjectDakkonNoGiB, (RANDOM_FLOAT(50) - 25.0) + position_x,
                     (RANDOM_FLOAT(50) - 25.0) + position_y, facing, -1, pkt, 3);
             }
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 1)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 1)) {
                 BURST(KomachiObjectJibakurei, 50, 5.0, 2);
                 DEACTIVATE_AND_RETURN();
             }
@@ -739,7 +737,7 @@ void KomachiObject::update_action()
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                 BURST(KomachiObjectLazyFuyuureiB, 50, 5.0, 1);
                 DEACTIVATE_AND_RETURN();
             }
@@ -770,7 +768,7 @@ void KomachiObject::update_action()
         switch (sequence_index) {
         case Komachi::ORB_DRIFT: {
             float pkt[3];
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0))
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 0))
                 DEACTIVATE_AND_RETURN();
             if (sequence_time >= 90) {
                 FADE_GE(10);
@@ -857,7 +855,7 @@ void KomachiObject::update_action()
         }
         if (OUTSIDE_BOUNDS(1680.0, -400.0, 1360.0f, -400.0))
             DEACTIVATE_AND_RETURN();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(1))
             DEACTIVATE_AND_RETURN();
@@ -903,7 +901,7 @@ void KomachiObject::update_action()
         }
         if (OUTSIDE_BOUNDS(1680.0, -400.0, 1360.0f, -400.0))
             DEACTIVATE_AND_RETURN();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(1))
             DEACTIVATE_AND_RETURN();
@@ -1196,7 +1194,7 @@ void KomachiObject::update_action()
         }
         if (OUTSIDE_BOUNDS(1680.0, -400.0, 1360.0f, -400.0))
             DEACTIVATE_AND_RETURN();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(1))
             DEACTIVATE_AND_RETURN();
@@ -1229,8 +1227,8 @@ void KomachiObject::update_action()
                 position_y += velocity_y;
                 break;
             }
-            owner_character->publish_battle_layout_scalar(5);
-            owner_character->dispatch_character_wave_handle(54);
+            owner_character->shake_camera(5);
+            owner_character->play_character_sound(54);
             {
                 float packet[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
@@ -1557,7 +1555,7 @@ void KomachiObject::update_action()
             pkt[2] = 6;
             SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, pkt);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
-                owner_character->dispatch_character_wave_handle(54);
+                owner_character->play_character_sound(54);
                 float packet[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
                     packet[0] = -RANDOM_FLOAT(160) - 10.0;
@@ -1583,7 +1581,7 @@ void KomachiObject::update_action()
             pkt[2] = 6;
             SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, pkt);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
-                owner_character->dispatch_character_wave_handle(54);
+                owner_character->play_character_sound(54);
                 float packet[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
                     packet[0] = -RANDOM_FLOAT(160) - 10.0;
@@ -1609,7 +1607,7 @@ void KomachiObject::update_action()
             pkt[2] = 6;
             SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, pkt);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
-                owner_character->dispatch_character_wave_handle(54);
+                owner_character->play_character_sound(54);
                 float packet[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
                     packet[0] = -RANDOM_FLOAT(160) - 10.0;
@@ -1635,7 +1633,7 @@ void KomachiObject::update_action()
             pkt[2] = 6;
             SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, pkt);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
-                owner_character->dispatch_character_wave_handle(54);
+                owner_character->play_character_sound(54);
                 float packet[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
                     packet[0] = -RANDOM_FLOAT(160) - 10.0;
@@ -1804,7 +1802,7 @@ void KomachiObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y = velocity_y + position_y;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (RETURN_ON_ENTRY_PHASE(1)) {
             velocity_x = 15.0f;
@@ -1819,7 +1817,7 @@ void KomachiObject::update_action()
         return;
 
     default:
-        advance_frame_and_dispatch();
+        advance_animation();
         return;
     }
 }

@@ -3,7 +3,7 @@
 #include "ui/design/DesignObjects.hpp"
 #include "ConfigAudioHelpers.hpp"
 #include "ui/select/UiMenuStackControl.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "config/GameConfig.hpp"
 #include "engine/D3DBackend.hpp"
 #include "input/MenuInput.hpp"
@@ -20,10 +20,10 @@ bool CMenuConfig::update()
     HoldCounters *input = &g_active_menu_input->hold;
 
     if (setting_cursor.update()) {
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
         refresh_setting_value(setting_cursor.selection);
     } else if (value_cursor.update() && input->vertical == 0) {
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
         switch (setting_cursor.selection) {
         case DIFFICULTY_ROW:
             config->difficulty = value_cursor.selection;
@@ -54,13 +54,13 @@ bool CMenuConfig::update()
         }
     } else {
         if (input->buttons[InputButtonA] == 1 && setting_cursor.selection == EXIT_ROW) {
-            dispatch_indexed_event(SystemSoundConfirm);
+            play_system_sound(SystemSoundConfirm);
             close_config_menu();
             return false;
         }
         if (input->buttons[InputButtonB] == 1 ||
             is_menu_initial_press(ScanEscape, false, false, false)) {
-            dispatch_indexed_event(SystemSoundCancel);
+            play_system_sound(SystemSoundCancel);
             close_config_menu();
             return false;
         }

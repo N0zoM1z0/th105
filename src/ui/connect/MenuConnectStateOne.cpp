@@ -1,5 +1,5 @@
 #include "input/InputButtonIndex.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "battle/GameMode.hpp"
 #include "engine/SceneIds.hpp"
 #include "MenuConnectState.hpp"
@@ -53,7 +53,7 @@ bool CMenuConnect::update_host()
     case HostWaiting:
         guides[4].visible = true;
         if (network->peer_joined != 0) {
-            dispatch_indexed_event(SystemSoundPeerJoined);
+            play_system_sound(SystemSoundPeerJoined);
             g_scene_mode = SceneSelectSV;
             g_next_scene_mode = GAME_MODE_NETWORK_SERVER;
             substate = HostDone;
@@ -61,7 +61,7 @@ bool CMenuConnect::update_host()
         }
         if (g_active_menu_input->hold.buttons[InputButtonB] == 1 ||
             is_menu_initial_press(ScanEscape, 0, 0, 0)) {
-            dispatch_indexed_event(SystemSoundCancel);
+            play_system_sound(SystemSoundCancel);
             hide_profile_message();
             clear_network_session();
             network = 0;

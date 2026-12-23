@@ -1,6 +1,6 @@
 // Loads the default character decks from CSV.
 #include "assets/CsvContext.hpp"
-#include "battle/fighter/CharacterPolicyMaps.hpp"
+#include "battle/fighter/CharacterStageBgmMaps.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
 #include <deque>
 #include <string>

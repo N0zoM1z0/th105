@@ -1,7 +1,7 @@
 #pragma once
 
 #include "engine/SceneBase.hpp"
-#include "ui/scene/SceneRenderCluster.hpp"
+#include "ui/scene/SceneTimelinePlayer.hpp"
 
 // The 0x006C0798 vtable and RTTI name identify the global Opening class.
 class Opening : public th105::CSceneBase {
@@ -11,7 +11,7 @@ public:
     virtual int update();
     virtual bool render();
 
-    th105::SceneRenderCluster cluster;
+    th105::SceneTimelinePlayer cluster;
     unsigned char active;
 };
 

@@ -6,7 +6,7 @@
 #include "assets/CBitmapData.hpp"
 #include "assets/PaletteData.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
-#include "battle/fighter/CharacterPolicyMaps.hpp"
+#include "battle/fighter/CharacterStageBgmMaps.hpp"
 #include "config/ScoreData.hpp"
 #include "input/InputSelection.hpp"
 #include <windows.h>
@@ -127,7 +127,7 @@ CSelect::CSelect()
     }
     for (int i = 0; i < 15; ++i) {
         wsprintfA(name, select_ctor_palette_format, character_key_to_name(i), 0);
-        g_bootstrap_mode.load_palette(name, &g_texture_palette, BitmapArgb1555);
+        g_asset_format.load_palette(name, &g_texture_palette, BitmapArgb1555);
         wsprintfA(name, select_ctor_stand_format, character_key_to_name(i));
         SelectEffectManager &manager = effects[i][0];
         manager.load_effect_resource_and_preallocate(name, 0);

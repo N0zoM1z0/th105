@@ -1,5 +1,5 @@
 #include "battle/effects/EffectIds.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "battle/GameMode.hpp"
 #include "battle/WeatherIds.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
@@ -25,13 +25,13 @@ void InfoEffectObject::update_action()
     case SpiritOrbCrushed:
         scale_x += 0.2f;
         scale_y += 0.2f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case SpiritOrbRestored:
         if (sequence_time == 0)
-            dispatch_indexed_event_member(SystemSoundOrbRestored);
-        if (advance_frame_and_dispatch())
+            play_shared_sound(SystemSoundOrbRestored);
+        if (advance_animation())
             --active;
         return;
     case FirstRoundIntro:
@@ -52,7 +52,7 @@ void InfoEffectObject::update_action()
                 goto retire_before_advancing;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case RoundStartCue: {
@@ -74,14 +74,14 @@ void InfoEffectObject::update_action()
             }
             color_alpha -= 15;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     }
     case RoundKnockoutBanner: {
         if (sequence_time == 0) {
             emit_info_effect(KnockoutBurst, position_x, position_y, 1, 1);
-            dispatch_indexed_event_member(SystemSoundKnockoutBurst);
+            play_shared_sound(SystemSoundKnockoutBurst);
         }
         if (scale_x <= 1.5) {
             scale_x += 0.2f;
@@ -99,7 +99,7 @@ void InfoEffectObject::update_action()
             }
             color_alpha -= 15;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     }
@@ -123,7 +123,7 @@ void InfoEffectObject::update_action()
             }
             color_alpha -= 15;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     }
@@ -147,7 +147,7 @@ void InfoEffectObject::update_action()
             }
             color_alpha -= 15;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     }
@@ -158,7 +158,7 @@ void InfoEffectObject::update_action()
             --active;
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case FightBanner:
@@ -170,7 +170,7 @@ void InfoEffectObject::update_action()
             return;
         }
         color_alpha -= 15;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case CardAuraLarge:
@@ -180,7 +180,7 @@ void InfoEffectObject::update_action()
         return;
     case FirstCardReadyGlow:
     case FollowingCardReadyGlow:
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SUNNY:
@@ -211,7 +211,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_SUNNY)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
 
@@ -243,7 +243,7 @@ void InfoEffectObject::update_action()
             --active;
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SUNNY + 2:
@@ -272,7 +272,7 @@ void InfoEffectObject::update_action()
             sequence_time = 30;
         scale_x = lookup_orientation_sine_quantized_abs(3 * sequence_time) * 20.0 + 1.0;
         scale_y = scale_x;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SUNNY + 3:
@@ -295,7 +295,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_SUNNY)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SUNNY + 4:
@@ -318,7 +318,7 @@ void InfoEffectObject::update_action()
         }
         if (g_weather_forecast != WEATHER_SUNNY)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SUNNY + 5:
@@ -359,7 +359,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_DRIZZLE:
@@ -387,7 +387,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_DRIZZLE)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_DRIZZLE + 3:
@@ -410,7 +410,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_DRIZZLE)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_DRIZZLE + 4:
@@ -433,7 +433,7 @@ void InfoEffectObject::update_action()
         }
         if (g_weather_forecast != WEATHER_DRIZZLE)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_DRIZZLE + 5:
@@ -474,7 +474,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_CLOUDY:
@@ -502,7 +502,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_CLOUDY)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_CLOUDY + 3:
@@ -525,7 +525,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_CLOUDY)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_CLOUDY + 4:
@@ -548,7 +548,7 @@ void InfoEffectObject::update_action()
         }
         if (g_weather_forecast != WEATHER_CLOUDY)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_CLOUDY + 5:
@@ -589,7 +589,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_BLUE_SKY:
@@ -617,7 +617,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_BLUE_SKY)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_BLUE_SKY + 3:
@@ -640,7 +640,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_BLUE_SKY)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_BLUE_SKY + 4:
@@ -663,7 +663,7 @@ void InfoEffectObject::update_action()
         }
         if (g_weather_forecast != WEATHER_BLUE_SKY)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_BLUE_SKY + 5:
@@ -704,7 +704,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_HAIL:
@@ -732,7 +732,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_HAIL)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_HAIL + 3:
@@ -755,7 +755,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_HAIL)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_HAIL + 4:
@@ -778,7 +778,7 @@ void InfoEffectObject::update_action()
         }
         if (g_weather_forecast != WEATHER_HAIL)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_HAIL + 5:
@@ -819,7 +819,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SPRING_HAZE:
@@ -849,7 +849,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_SPRING_HAZE)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SPRING_HAZE + 3:
@@ -872,7 +872,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_SPRING_HAZE)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SPRING_HAZE + 4:
@@ -895,7 +895,7 @@ void InfoEffectObject::update_action()
         }
         if (g_weather_forecast != WEATHER_SPRING_HAZE)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SPRING_HAZE + 5:
@@ -936,7 +936,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_HEAVY_FOG:
@@ -964,7 +964,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_HEAVY_FOG)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_HEAVY_FOG + 3:
@@ -987,7 +987,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_HEAVY_FOG)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_HEAVY_FOG + 4:
@@ -1010,7 +1010,7 @@ void InfoEffectObject::update_action()
         }
         if (g_weather_forecast != WEATHER_HEAVY_FOG)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_HEAVY_FOG + 5:
@@ -1051,7 +1051,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SNOW:
@@ -1079,7 +1079,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_SNOW)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SNOW + 3:
@@ -1102,7 +1102,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_SNOW)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SNOW + 4:
@@ -1125,7 +1125,7 @@ void InfoEffectObject::update_action()
         }
         if (g_weather_forecast != WEATHER_SNOW)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SNOW + 5:
@@ -1166,7 +1166,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SUNSHOWER:
@@ -1194,7 +1194,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_SUNSHOWER)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SUNSHOWER + 3:
@@ -1217,7 +1217,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_SUNSHOWER)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SUNSHOWER + 4:
@@ -1240,7 +1240,7 @@ void InfoEffectObject::update_action()
         }
         if (g_weather_forecast != WEATHER_SUNSHOWER)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SUNSHOWER + 5:
@@ -1281,7 +1281,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SPRINKLE:
@@ -1309,7 +1309,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_SPRINKLE)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SPRINKLE + 3:
@@ -1332,7 +1332,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_SPRINKLE)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SPRINKLE + 4:
@@ -1355,7 +1355,7 @@ void InfoEffectObject::update_action()
         }
         if (g_weather_forecast != WEATHER_SPRINKLE)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_SPRINKLE + 5:
@@ -1396,7 +1396,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_WIND_AND_RAIN:
@@ -1426,7 +1426,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_FIRST_HIT_BOOST)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_WIND_AND_RAIN + 3:
@@ -1449,7 +1449,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_FIRST_HIT_BOOST)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_WIND_AND_RAIN + 4:
@@ -1472,7 +1472,7 @@ void InfoEffectObject::update_action()
         }
         if (g_weather_forecast != WEATHER_FIRST_HIT_BOOST)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_WIND_AND_RAIN + 5:
@@ -1513,7 +1513,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_MOUNTAIN_VAPOR:
@@ -1545,7 +1545,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_WIND_AND_RAIN)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_MOUNTAIN_VAPOR + 3:
@@ -1568,7 +1568,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_WIND_AND_RAIN)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_MOUNTAIN_VAPOR + 4:
@@ -1591,7 +1591,7 @@ void InfoEffectObject::update_action()
         }
         if (g_weather_forecast != WEATHER_WIND_AND_RAIN)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_MOUNTAIN_VAPOR + 5:
@@ -1632,7 +1632,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_RIVER_MIST:
@@ -1662,7 +1662,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_MOUNTAIN_VAPOR)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_RIVER_MIST + 3:
@@ -1685,7 +1685,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_MOUNTAIN_VAPOR)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_RIVER_MIST + 4:
@@ -1708,7 +1708,7 @@ void InfoEffectObject::update_action()
         }
         if (g_weather_forecast != WEATHER_MOUNTAIN_VAPOR)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_RIVER_MIST + 5:
@@ -1749,7 +1749,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_TYPHOON:
@@ -1777,7 +1777,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_RIVER_MIST)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_TYPHOON + 3:
@@ -1800,7 +1800,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_RIVER_MIST)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_TYPHOON + 4:
@@ -1823,7 +1823,7 @@ void InfoEffectObject::update_action()
         }
         if (g_weather_forecast != WEATHER_RIVER_MIST)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_TYPHOON + 5:
@@ -1864,7 +1864,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_RANDOM:
@@ -1892,7 +1892,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_TYPHOON)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_RANDOM + 3:
@@ -1915,7 +1915,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_TYPHOON)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_RANDOM + 4:
@@ -1938,7 +1938,7 @@ void InfoEffectObject::update_action()
         }
         if (g_weather_forecast != WEATHER_TYPHOON)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_RANDOM + 5:
@@ -1979,7 +1979,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_TENSHI_FINALE:
@@ -2010,7 +2010,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_RANDOM)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_TENSHI_FINALE + 3:
@@ -2033,7 +2033,7 @@ void InfoEffectObject::update_action()
         }
         if (g_announced_weather != WEATHER_RANDOM)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_TENSHI_FINALE + 4:
@@ -2056,7 +2056,7 @@ void InfoEffectObject::update_action()
         }
         if (g_weather_forecast != WEATHER_RANDOM)
             fade_timer = 1.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_TENSHI_FINALE + 5:
@@ -2097,7 +2097,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_NONE:
@@ -2119,7 +2119,7 @@ void InfoEffectObject::update_action()
             }
             color_alpha -= 10;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_NONE + 3:
@@ -2140,7 +2140,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_NONE + 4:
@@ -2161,7 +2161,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_FIRST_HIT_BOOST:
@@ -2172,7 +2172,7 @@ void InfoEffectObject::update_action()
             --active;
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_FIRST_HIT_BOOST + 3:
@@ -2189,7 +2189,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case WeatherDisplayFirst + WeatherDisplayStride *WEATHER_FIRST_HIT_BOOST + 4:
@@ -2210,7 +2210,7 @@ void InfoEffectObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     case 900:
@@ -2241,7 +2241,7 @@ void InfoEffectObject::update_action()
             const float angle = frame_timer * 3.0;
             position_x = (1.0 - lookup_orientation_sine_quantized_abs(angle)) * 480.0 + 640.0;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             --active;
         return;
     default:

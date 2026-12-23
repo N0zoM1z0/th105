@@ -1,4 +1,4 @@
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "BattleController.hpp"
 #include "battle/GameMode.hpp"
 #include "ui/menu/BattleMenu.hpp"
@@ -17,8 +17,8 @@ int CBattleManagerStory::update_frame()
     }
 
     if (is_menu_initial_press(ScanEscape, 0, 0, 0)) {
-        if (get_session_setup_option() != SESSION_REPLAY_PLAYBACK) {
-            dispatch_indexed_event(SystemSoundCancel);
+        if (get_session_replay_option() != SESSION_REPLAY_PLAYBACK) {
+            play_system_sound(SystemSoundCancel);
             CMenuBattle *transition = new CMenuBattle(this);
             install_menu_object(transition);
             return BattleFrameContinue;
@@ -26,16 +26,16 @@ int CBattleManagerStory::update_frame()
         return BattleFrameQuit;
     }
 
-    if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
+    if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK) {
         ReplayStorage *replay = get_replay_storage();
         if (!replay->playback_finished()) {
             do {
                 if (battle_phase == BattlePhaseEntrance) {
                     ++frame_counter;
-                    run_pipeline_and_transition();
+                    update_entrance();
                 } else if (battle_phase == BattlePhaseResult) {
                     ++frame_counter;
-                    run_info_phase_pipeline();
+                    update_result();
                 } else {
                     goto dispatch_once;
                 }
@@ -51,19 +51,19 @@ dispatch_once:
         ++frame_counter;
         switch (battle_phase) {
         case BattlePhaseEntrance:
-            return run_pipeline_and_transition();
+            return update_entrance();
         case BattlePhaseRoundIntro:
-            return run_reset_pipeline();
+            return update_round_intro();
         case BattlePhaseFight:
-            return run_full_pipeline();
+            return update_fight();
         case BattlePhaseKnockout:
-            return run_120_frame_pipeline();
+            return update_knockout();
         case BattlePhaseMatchEnd:
-            return run_180_frame_pipeline();
+            return update_match_end();
         case BattlePhaseResult:
-            return run_info_phase_pipeline();
+            return update_result();
         case BattlePhaseEndMenu:
-            return constant_one();
+            return update_end_menu();
         default:
             break;
         }

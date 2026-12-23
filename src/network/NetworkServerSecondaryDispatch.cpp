@@ -15,7 +15,7 @@ void CNetworkServer::on_peer_data(unsigned slot, const void *payload, int)
             CDPP_REQ_REPLAY request;
             request.first_frame = *reinterpret_cast<const unsigned int *>(packet + 1);
             request.match_serial = packet[5];
-            dispatch_replay_request(slot, &request);
+            answer_replay_request(slot, &request);
         }
         return;
     }

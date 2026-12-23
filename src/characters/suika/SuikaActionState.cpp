@@ -1,6 +1,6 @@
 #include "input/InputButtonIndex.hpp"
 #include "battle/effects/EffectIds.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/BattleState.hpp"
@@ -37,7 +37,7 @@ __forceinline void Suika::dash_effects(bool reverse, double height, bool ahead)
     emit_effect(CommonEffectDashBurst, position_x, position_y + height,
                 reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
                 1);
-    dispatch_indexed_event_member(SystemSoundDash);
+    play_shared_sound(SystemSoundDash);
 }
 
 __forceinline void Suika::decelerate(double step, bool clear)
@@ -187,7 +187,7 @@ __forceinline void Suika::suiki_a_burst(bool air, bool phase)
                 charge_card_gauge(10);
             attack_state.collision_result = th105::CollisionHitConfirm;
             aim_short(-10, 10);
-            dispatch_character_wave_handle(9);
+            play_character_sound(9);
             if (!air)
                 emit_effect(CommonEffectSmokeD, position_x, position_y, facing, -1);
             if (air ? flag_4 == 1 : button_held == 1) {
@@ -213,14 +213,14 @@ __forceinline void Suika::suiki_a_burst(bool air, bool phase)
 __forceinline void Suika::spell_flash(int xoff, double height, int window)
 {
     request_time_stop(40);
-    dispatch_indexed_event_member(SystemSoundSpellDeclare);
+    play_shared_sound(SystemSoundSpellDeclare);
     emit_effect(CommonEffectSpellCall,
                 xoff < 0 ? static_cast<float>(position_x - (-xoff * facing))
                 : xoff   ? static_cast<float>(xoff * facing + position_x)
                          : position_x,
                 position_y + height, facing, 1);
-    dispatch_indexed_sequence_window(0, window, 60);
-    advance_secondary_event_effect_cycle();
+    use_hand_card(0, window, 60);
+    advance_weather_forecast();
 }
 
 __forceinline void Suika::sync_grab_peer()
@@ -403,7 +403,7 @@ void Suika::update_action()
     case FighterCrouchDown:
         resolve_stage_surface_landing_transition();
         idle_motion();
-        if (advance_frame_and_dispatch() && !frame_index)
+        if (advance_animation() && !frame_index)
             set_action(FighterCrouch);
         return;
     case FighterCrouch:
@@ -413,7 +413,7 @@ void Suika::update_action()
     case FighterStandUp:
         resolve_stage_surface_landing_transition();
         idle_motion();
-        if (advance_frame_and_dispatch() && !frame_index)
+        if (advance_animation() && !frame_index)
             set_action(FighterStand);
         return;
     case FighterWalkForward:
@@ -438,7 +438,7 @@ void Suika::update_action()
                 return;
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 0.0f;
             velocity_y = 16.0f;
@@ -460,7 +460,7 @@ void Suika::update_action()
                 return;
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 8.0f;
             velocity_y = 16.0f;
@@ -482,7 +482,7 @@ void Suika::update_action()
                 return;
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = -8.0f;
             velocity_y = 16.0f;
@@ -504,7 +504,7 @@ void Suika::update_action()
     case FighterLand:
         resolve_stage_surface_landing_transition();
         zero_velocity_acceleration();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (!input_vertical)
                 set_action(FighterStand);
             else
@@ -513,7 +513,7 @@ void Suika::update_action()
         return;
     case FighterGetUpForward:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -536,7 +536,7 @@ void Suika::update_action()
         return;
     case FighterGetUpBack:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -559,7 +559,7 @@ void Suika::update_action()
         return;
     case FighterGetUp:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -576,7 +576,7 @@ void Suika::update_action()
     case FighterGroundDashForward:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0)
                 dash_dust(false);
@@ -601,7 +601,7 @@ void Suika::update_action()
     case FighterGroundDashBack:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0)
                 dash_dust(true);
@@ -631,7 +631,7 @@ void Suika::update_action()
             face_opponent_and_flip_horizontal_velocity();
             return;
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_index && !frame_timer && frame_index == 2) {
             work_short_0 = 0;
             velocity_x = 11.0f;
@@ -657,7 +657,7 @@ void Suika::update_action()
             face_opponent_and_flip_horizontal_velocity();
             return;
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_index && !frame_timer && frame_index == 2) {
             velocity_x = -11.0f;
             velocity_y = 4.0f;
@@ -670,7 +670,7 @@ void Suika::update_action()
     case FighterGroundDashForwardBrake:
         resolve_stage_surface_landing_transition();
         decelerate(0.5, true);
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             carry_dash_momentum = 0;
         }
@@ -682,7 +682,7 @@ void Suika::update_action()
             velocity_x = 0.0f;
             carry_dash_momentum = 0;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             carry_dash_momentum = 0;
         }
@@ -703,7 +703,7 @@ void Suika::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 0.0f;
             velocity_y = 21.0f;
@@ -728,7 +728,7 @@ void Suika::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 10.0f;
             velocity_y = 16.0f;
@@ -753,7 +753,7 @@ void Suika::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = -10.0f;
             velocity_y = 16.0f;
@@ -778,7 +778,7 @@ void Suika::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 3.0f;
             velocity_y = 19.0f;
@@ -803,7 +803,7 @@ void Suika::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 10.0f;
             velocity_y = 16.0f;
@@ -813,12 +813,12 @@ void Suika::update_action()
         }
         return;
     case FighterFlight: {
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterFall);
             return;
         }
         if (entry(1))
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         if (entry(6)) {
             set_action(FighterFall);
             return;
@@ -965,7 +965,7 @@ void Suika::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         return;
     case FighterBorderEscapeJump:
@@ -984,7 +984,7 @@ void Suika::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 0.0f;
             velocity_y = 21.0f;
@@ -1009,7 +1009,7 @@ void Suika::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = 10.0f;
             velocity_y = 16.0f;
@@ -1034,7 +1034,7 @@ void Suika::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = -10.0f;
             velocity_y = 16.0f;
@@ -1046,7 +1046,7 @@ void Suika::update_action()
     case FighterGroundBorderEscapeForward:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0)
                 dash_dust(false);
@@ -1064,7 +1064,7 @@ void Suika::update_action()
     case FighterGroundBorderEscapeBack:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0)
                 dash_dust(true);
@@ -1089,7 +1089,7 @@ void Suika::update_action()
         }
         if (sequence_index < 2 && sequence_time % 5 == 0)
             dash_dust(true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index && !frame_timer && frame_index == 2) {
             velocity_x = -11.0f;
@@ -1110,7 +1110,7 @@ void Suika::update_action()
         }
         if ((sequence_index == 1 || sequence_index == 2) && sequence_time % 5 == 0)
             dash_dust(false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index && !frame_timer && frame_index == 2) {
             work_short_0 = 0;
@@ -1127,12 +1127,12 @@ void Suika::update_action()
         if (try_directional_high_jump(0))
             return;
         decelerate(0.5, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 3)
             velocity_x = 4.0f;
         if (!frame_timer && frame_index == 4) {
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
             carry_dash_momentum = 0;
         }
         return;
@@ -1143,7 +1143,7 @@ void Suika::update_action()
         if (!input_a)
             button_held = 0;
         decelerate(0.5, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -1157,7 +1157,7 @@ void Suika::update_action()
                 return;
             }
             if (!frame_timer && frame_index == 6) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 carry_dash_momentum = 0;
             }
         }
@@ -1165,7 +1165,7 @@ void Suika::update_action()
             if (!frame_timer && frame_index == 2)
                 velocity_x = 10.0f;
             if (!frame_timer && frame_index == 4) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 carry_dash_momentum = 0;
             }
         }
@@ -1176,7 +1176,7 @@ void Suika::update_action()
             return;
         if (!input_a)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -1190,13 +1190,13 @@ void Suika::update_action()
                 return;
             }
             if (!frame_timer && frame_index == 6) {
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 float packet[3] = {0.0f, 0.0f, 0.0f};
                 spawn_offset(SuikaObjectMelee, 0, 0.0, packet, 3);
             }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 4) {
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
             float packet[3] = {0.0f, 0.0f, 3.0f};
             spawn_offset(SuikaObjectMelee, 0, 0.0, packet, 3);
         }
@@ -1209,7 +1209,7 @@ void Suika::update_action()
             button_held = 0;
         if (carry_dash_momentum > 0)
             decelerate(0.6f, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (entry(1)) {
             set_action(FighterCrouch);
@@ -1217,7 +1217,7 @@ void Suika::update_action()
         }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3) {
-                dispatch_indexed_event_member(SystemSoundSwingMedium);
+                play_shared_sound(SystemSoundSwingMedium);
                 velocity_x = 8.0f;
                 carry_dash_momentum = 0;
             }
@@ -1226,8 +1226,8 @@ void Suika::update_action()
         }
         if (sequence_index == 1) {
             if (!frame_timer && frame_index == 2) {
-                dispatch_character_wave_handle(1);
-                publish_battle_layout_scalar(5.0f);
+                play_character_sound(1);
+                shake_camera(5.0f);
                 float packet[3] = {0.0f, 0.0f, 4.0f};
                 spawn_offset(SuikaObjectMelee, 175, 85.0, packet, 3);
                 packet[0] = -10.0f;
@@ -1248,7 +1248,7 @@ void Suika::update_action()
             button_held = 0;
         if (carry_dash_momentum > 0)
             decelerate(0.6f, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (entry(1)) {
             set_action(FighterCrouch);
@@ -1266,7 +1266,7 @@ void Suika::update_action()
                 }
                 velocity_x = 15.0f;
                 carry_dash_momentum = 0;
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
             }
         }
         if (sequence_index == 1) {
@@ -1275,7 +1275,7 @@ void Suika::update_action()
             if (!frame_timer && frame_index == 1) {
                 velocity_x = 22.5f;
                 carry_dash_momentum = 0;
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
             }
         }
         return;
@@ -1285,12 +1285,12 @@ void Suika::update_action()
             return;
         if (frame_index > 16)
             decelerate(0.6f, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 5)
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
         if (!frame_timer && frame_index == 16) {
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
             attack_state.collision_result = 0;
         }
         return;
@@ -1303,10 +1303,10 @@ void Suika::update_action()
             velocity_y = 0.0f;
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!frame_timer && frame_index == 5)
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
         return;
     case FighterAirAttack6A:
         if (!input_a)
@@ -1324,11 +1324,11 @@ void Suika::update_action()
             if (velocity_x > -2.0f)
                 velocity_x = -2.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index && !frame_timer && frame_index == 3) {
-            dispatch_character_wave_handle(1);
-            publish_battle_layout_scalar(5.0f);
+            play_character_sound(1);
+            shake_camera(5.0f);
             float packet[3] = {0.0f, 0.0f, 1.0f};
             spawn_offset(SuikaObjectMelee, 154, 62.0, packet, 3);
             packet[0] = 10.0f;
@@ -1350,7 +1350,7 @@ void Suika::update_action()
             acceleration_y = 0.0f;
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_time) {
             if (frame_timer)
@@ -1364,7 +1364,7 @@ void Suika::update_action()
             velocity_x = -4.0f;
             velocity_y = 7.0f;
             acceleration_y = 0.5f;
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         }
         return;
     case FighterAirAttack8A:
@@ -1378,7 +1378,7 @@ void Suika::update_action()
             velocity_y = 0.0f;
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 5) {
@@ -1390,7 +1390,7 @@ void Suika::update_action()
                 if (frame_timer)
                     return;
                 if (frame_index == 5 || frame_index == 7 || frame_index == 9 || frame_index == 11) {
-                    dispatch_indexed_event_member(SystemSoundSwingLight);
+                    play_shared_sound(SystemSoundSwingLight);
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
                 }
@@ -1411,7 +1411,7 @@ void Suika::update_action()
             if (!sequence_time)
                 velocity_x = 15.0f;
             if (sequence_time % 8 == 0)
-                dispatch_indexed_event_member(SystemSoundSwingLight);
+                play_shared_sound(SystemSoundSwingLight);
             if (attack_state.collision_result) {
                 ++count_0;
                 if (count_0 > 5) {
@@ -1434,7 +1434,7 @@ void Suika::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         return;
     case FighterAttackAA:
@@ -1443,10 +1443,10 @@ void Suika::update_action()
             return;
         if (frame_index > 1)
             decelerate(2.0, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 5) {
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
             carry_dash_momentum = 0;
         }
         return;
@@ -1456,7 +1456,7 @@ void Suika::update_action()
             return;
         if (frame_index > 3)
             decelerate(0.5, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 3) {
             carry_dash_momentum = 0;
@@ -1465,7 +1465,7 @@ void Suika::update_action()
         if (!frame_timer && frame_index == 6)
             velocity_x = 0.0f;
         if (!frame_timer && frame_index == 6)
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         return;
     case FighterAttackAAAA:
         if (!sequence_index || sequence_index == 3)
@@ -1481,10 +1481,10 @@ void Suika::update_action()
         }
         if (sequence_index == 3)
             decelerate(0.8f, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
             velocity_x = 15.0f;
             velocity_y = 6.0f;
             acceleration_y = 0.9f;
@@ -1502,10 +1502,10 @@ void Suika::update_action()
             velocity_y = 0.0f;
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!frame_timer && frame_index == 4)
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
         return;
     case SuikaRollAttack:
         velocity_y -= acceleration_y;
@@ -1526,7 +1526,7 @@ void Suika::update_action()
                 }
             }
             if (sequence_time % 6 == 0)
-                dispatch_indexed_event_member(SystemSoundSwingMedium);
+                play_shared_sound(SystemSoundSwingMedium);
             if (sequence_time >= 25) {
                 next_sequence_block();
                 attack_state.remaining_hits = 1;
@@ -1539,7 +1539,7 @@ void Suika::update_action()
         } break;
         case 2: {
             if (!frame_timer && frame_index == 2)
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
         } break;
         case 3:
             if (sequence_time == 45) {
@@ -1548,7 +1548,7 @@ void Suika::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (entry(4))
             acceleration_y = 0.5f;
@@ -1557,7 +1557,7 @@ void Suika::update_action()
         resolve_stage_surface_landing_transition();
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -1576,7 +1576,7 @@ void Suika::update_action()
                 consume_spirit(200, 45);
                 charge_card_gauge(30);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
             }
         }
         if (sequence_index == 1 && !frame_timer &&
@@ -1588,14 +1588,14 @@ void Suika::update_action()
             float packet[3] = {15.0f, 10.0f, 0.0f};
             spawn_offset(SuikaObjectShotB, 85, 100.0, packet, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
         }
         return;
     case FighterShot6B:
         resolve_stage_surface_landing_transition();
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -1608,7 +1608,7 @@ void Suika::update_action()
             float packet[3] = {angle_2, 30.0f, 3.0f};
             spawn_offset(SuikaObjectShotB, 85, 100.0, packet, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) {
             consume_spirit(200, 45);
@@ -1621,7 +1621,7 @@ void Suika::update_action()
             packet[0] = angle_2 - 10.0;
             spawn_offset(SuikaObjectShotB, 85, 100.0, packet, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
         }
         return;
     case FighterShot2B:
@@ -1630,7 +1630,7 @@ void Suika::update_action()
             button_held = 0;
         if (carry_dash_momentum > 0)
             decelerate(0.6f, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (entry(1)) {
             set_action(FighterCrouch);
@@ -1644,31 +1644,31 @@ void Suika::update_action()
                 return;
             }
             if (!frame_timer && frame_index == 3) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 carry_dash_momentum = 0;
             }
             if (!frame_timer && frame_index == 4) {
                 consume_spirit(200, 45);
                 charge_card_gauge(30);
-                dispatch_character_wave_handle(1);
+                play_character_sound(1);
                 emit_effect(CommonEffectGroundBound, 198 * facing + position_x, 0.0f, facing, -1);
-                publish_battle_layout_scalar(4.0f);
+                shake_camera(4.0f);
             }
         }
         if (sequence_index == 1) {
             if (!frame_timer && frame_index == 1)
                 velocity_x = 10.0f;
             if (!frame_timer && frame_index == 2) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 carry_dash_momentum = 0;
             }
             if (!frame_timer && frame_index == 3) {
                 velocity_x = 0.0f;
-                dispatch_character_wave_handle(1);
+                play_character_sound(1);
                 consume_spirit(200, 45);
                 charge_card_gauge(30);
                 emit_effect(CommonEffectGroundBound, 198 * facing + position_x, 0.0f, facing, -1);
-                publish_battle_layout_scalar(7.0f);
+                shake_camera(7.0f);
                 float packet[3] = {0.0f, 0.0f, 7.0f};
                 spawn_offset(SuikaObjectShotB, 210, 0.0, packet, 3);
                 float n = 0.0f;
@@ -1703,7 +1703,7 @@ void Suika::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterFall);
@@ -1726,7 +1726,7 @@ void Suika::update_action()
                 float packet[3] = {15.0f, 10.0f, 0.0f};
                 spawn_offset(SuikaObjectShotB, 50, 100.0, packet, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
             }
             if (!frame_timer && frame_index == 9)
                 acceleration_y = 0.5f;
@@ -1740,7 +1740,7 @@ void Suika::update_action()
                 float packet[3] = {15.0f, 10.0f, 0.0f};
                 spawn_offset(SuikaObjectShotB, 50, 100.0, packet, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
             }
             if (!frame_timer && frame_index == 16)
                 acceleration_y = 0.5f;
@@ -1760,7 +1760,7 @@ void Suika::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1) || entry(2)) {
             set_action(FighterFall);
@@ -1774,7 +1774,7 @@ void Suika::update_action()
                 float packet[3] = {angle_2, 30.0f, 3.0f};
                 spawn_offset(SuikaObjectShotB, 50, 100.0, packet, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(3);
+                play_character_sound(3);
             }
             if (!frame_timer && frame_index == 9)
                 acceleration_y = 0.5f;
@@ -1791,7 +1791,7 @@ void Suika::update_action()
                 packet[0] = angle_2 - 10.0;
                 spawn_offset(SuikaObjectShotB, 50, 100.0, packet, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(3);
+                play_character_sound(3);
             }
             if (!frame_timer && frame_index == 6)
                 acceleration_y = 0.5f;
@@ -1811,7 +1811,7 @@ void Suika::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1) || entry(2)) {
             set_action(FighterFall);
@@ -1830,7 +1830,7 @@ void Suika::update_action()
                 float packet[3] = {15.0f, 10.0f, 0.0f};
                 spawn_offset(SuikaObjectShotB, 50, 100.0, packet, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
             }
             if (!frame_timer && frame_index == 9)
                 acceleration_y = 0.5f;
@@ -1844,7 +1844,7 @@ void Suika::update_action()
                 float packet[3] = {15.0f, 10.0f, 0.0f};
                 spawn_offset(SuikaObjectShotB, 50, 100.0, packet, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
             }
             if (!frame_timer && frame_index == 16)
                 acceleration_y = 0.5f;
@@ -1861,14 +1861,14 @@ void Suika::update_action()
         }
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 4)
                 velocity_x = 15.0f;
             if (!frame_timer) {
                 if (frame_index == 6)
-                    dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                    play_shared_sound(SystemSoundSwingHeavy);
                 if (!frame_timer && (frame_index == 7 || frame_index == 8 || frame_index == 9))
                     attack_state.collision_result = 0;
             }
@@ -1882,14 +1882,14 @@ void Suika::update_action()
             position_y = stage_surface_height_at_x(this);
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         return;
     case FighterShotC:
         resolve_stage_surface_landing_transition();
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -1901,7 +1901,7 @@ void Suika::update_action()
             float packet[3] = {10.0f, 8.0f, 0.0f};
             spawn_offset(SuikaObjectShotC, 85, 100.0, packet, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) {
             consume_spirit(200, 60);
@@ -1909,14 +1909,14 @@ void Suika::update_action()
             float packet[3] = {10.0f, 8.0f, 0.0f};
             spawn_offset(SuikaObjectShotC, 85, 100.0, packet, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
         }
         return;
     case FighterShot6C:
         resolve_stage_surface_landing_transition();
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -1928,7 +1928,7 @@ void Suika::update_action()
             float packet[3] = {30.0f, 8.0f, 0.0f};
             spawn_offset(SuikaObjectShotC, 85, 100.0, packet, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) {
             consume_spirit(200, 60);
@@ -1936,14 +1936,14 @@ void Suika::update_action()
             float packet[3] = {30.0f, 8.0f, 0.0f};
             spawn_offset(SuikaObjectShotC, 85, 100.0, packet, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
         }
         return;
     case FighterShot2C:
         resolve_stage_surface_landing_transition();
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (entry(1)) {
             set_action(FighterCrouch);
@@ -1955,7 +1955,7 @@ void Suika::update_action()
             float packet[3] = {10.0f, 17.5f, 0.0f};
             spawn_offset(SuikaObjectShotC, 18, 88.0, packet, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
         }
         return;
     case FighterAirShotC:
@@ -1972,7 +1972,7 @@ void Suika::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1) || entry(2)) {
             set_action(FighterFall);
@@ -1985,7 +1985,7 @@ void Suika::update_action()
                 float packet[3] = {10.0f, 8.0f, 0.0f};
                 spawn_offset(SuikaObjectShotC, 50, 100.0, packet, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
             }
             if (!frame_timer && frame_index == 9)
                 acceleration_y = 0.5f;
@@ -1997,7 +1997,7 @@ void Suika::update_action()
                 float packet[3] = {10.0f, 8.0f, 0.0f};
                 spawn_offset(SuikaObjectShotC, 50, 100.0, packet, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
             }
             if (!frame_timer && frame_index == 7)
                 acceleration_y = 0.5f;
@@ -2017,7 +2017,7 @@ void Suika::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1) || entry(2)) {
             set_action(FighterFall);
@@ -2030,7 +2030,7 @@ void Suika::update_action()
                 float packet[3] = {30.0f, 8.0f, 0.0f};
                 spawn_offset(SuikaObjectShotC, 50, 100.0, packet, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
             }
             if (!frame_timer && frame_index == 9)
                 acceleration_y = 0.5f;
@@ -2042,7 +2042,7 @@ void Suika::update_action()
                 float packet[3] = {30.0f, 8.0f, 0.0f};
                 spawn_offset(SuikaObjectShotC, 50, 100.0, packet, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
             }
             if (!frame_timer && frame_index == 7)
                 acceleration_y = 0.5f;
@@ -2062,7 +2062,7 @@ void Suika::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1) || entry(2)) {
             set_action(FighterFall);
@@ -2075,7 +2075,7 @@ void Suika::update_action()
                 float packet[3] = {10.0f, 0.0f, 0.0f};
                 spawn_offset(SuikaObjectShotC, 50, 100.0, packet, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
             }
             if (!frame_timer && frame_index == 9)
                 acceleration_y = 0.5f;
@@ -2087,7 +2087,7 @@ void Suika::update_action()
                 float packet[3] = {10.0f, 0.0f, 0.0f};
                 spawn_offset(SuikaObjectShotC, 50, 100.0, packet, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
             }
             if (!frame_timer && frame_index == 7)
                 acceleration_y = 0.5f;
@@ -2097,7 +2097,7 @@ void Suika::update_action()
         if (!sequence_index || sequence_index == 5)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 2 && sequence_time % 15 == 0)
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
         if (sequence_index < 5) {
             velocity_y -= acceleration_y;
             if ((sequence_index == 1 || sequence_index == 2) &&
@@ -2130,7 +2130,7 @@ void Suika::update_action()
                     velocity_x = 0.0f;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             velocity_x = 12.0f;
@@ -2143,7 +2143,7 @@ void Suika::update_action()
         attack_state.skill_index = 0;
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(3) || entry(4)) {
             set_action(FighterStand);
@@ -2180,8 +2180,8 @@ void Suika::update_action()
                 emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
-                dispatch_character_wave_handle(10);
-                publish_battle_layout_scalar(12.0f);
+                play_character_sound(10);
+                shake_camera(12.0f);
             } else {
                 float packet[4] = {0.0f, 8.0f, 0.0f,
                                    skill_levels[SuikaLevelYoukiMitsu] * 5.0 + 15.0};
@@ -2189,8 +2189,8 @@ void Suika::update_action()
                 emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
-                dispatch_character_wave_handle(10);
-                publish_battle_layout_scalar(8.0f);
+                play_character_sound(10);
+                shake_camera(8.0f);
             }
         }
         return;
@@ -2199,7 +2199,7 @@ void Suika::update_action()
         attack_state.skill_index = 0;
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(3)) {
             set_action(FighterStand);
@@ -2240,8 +2240,8 @@ void Suika::update_action()
                 emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
-                dispatch_character_wave_handle(10);
-                publish_battle_layout_scalar(12.0f);
+                play_character_sound(10);
+                shake_camera(12.0f);
             } else {
                 float packet[4] = {-60.0f, 8.0f, 4.0f,
                                    skill_levels[SuikaLevelYoukiMitsu] * 5.0 + 15.0};
@@ -2249,8 +2249,8 @@ void Suika::update_action()
                 emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
-                dispatch_character_wave_handle(10);
-                publish_battle_layout_scalar(8.0f);
+                play_character_sound(10);
+                shake_camera(8.0f);
             }
         }
         return;
@@ -2259,7 +2259,7 @@ void Suika::update_action()
         attack_state.skill_index = 4;
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 2) {
             float packet[3] = {0.0f, 0.0f, 7.0f};
@@ -2282,7 +2282,7 @@ void Suika::update_action()
         attack_state.skill_index = 4;
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 2) {
             float packet[3] = {0.0f, 0.0f, 7.0f};
@@ -2314,7 +2314,7 @@ void Suika::update_action()
                 select_sequence(3);
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             return;
         }
@@ -2360,7 +2360,7 @@ void Suika::update_action()
                 select_sequence(3);
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             return;
         }
@@ -2404,8 +2404,8 @@ void Suika::update_action()
         }
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             if (sequence_index == 3) {
-                dispatch_character_wave_handle(12);
-                publish_battle_layout_scalar(6.0f);
+                play_character_sound(12);
+                shake_camera(6.0f);
                 select_sequence(4);
                 position_y = stage_surface_height_at_x(this);
                 velocity_x = -12.5f;
@@ -2421,7 +2421,7 @@ void Suika::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             velocity_x = 3.0f;
@@ -2431,7 +2431,7 @@ void Suika::update_action()
         if (entry(3)) {
             velocity_x = 18.0f;
             velocity_y = -18.0f;
-            dispatch_character_wave_handle(11);
+            play_character_sound(11);
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2448,8 +2448,8 @@ void Suika::update_action()
         }
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             if (sequence_index == 3) {
-                dispatch_character_wave_handle(12);
-                publish_battle_layout_scalar(6.0f);
+                play_character_sound(12);
+                shake_camera(6.0f);
                 select_sequence(4);
                 position_y = stage_surface_height_at_x(this);
                 velocity_x = -12.5f;
@@ -2465,7 +2465,7 @@ void Suika::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             velocity_x = 8.0f;
@@ -2475,7 +2475,7 @@ void Suika::update_action()
         if (entry(3)) {
             velocity_x = 18.0f;
             velocity_y = -18.0f;
-            dispatch_character_wave_handle(11);
+            play_character_sound(11);
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2492,8 +2492,8 @@ void Suika::update_action()
         }
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             if (sequence_index == 2) {
-                dispatch_character_wave_handle(12);
-                publish_battle_layout_scalar(6.0f);
+                play_character_sound(12);
+                shake_camera(6.0f);
                 select_sequence(3);
                 position_y = stage_surface_height_at_x(this);
                 velocity_x = -12.5f;
@@ -2509,12 +2509,12 @@ void Suika::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(2)) {
             velocity_x = 18.0f;
             velocity_y = -18.0f;
-            dispatch_character_wave_handle(11);
+            play_character_sound(11);
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2531,8 +2531,8 @@ void Suika::update_action()
         }
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             if (sequence_index == 2) {
-                dispatch_character_wave_handle(12);
-                publish_battle_layout_scalar(6.0f);
+                play_character_sound(12);
+                shake_camera(6.0f);
                 select_sequence(3);
                 position_y = stage_surface_height_at_x(this);
                 velocity_x = -12.5f;
@@ -2548,12 +2548,12 @@ void Suika::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(2)) {
             velocity_x = 18.0f;
             velocity_y = -18.0f;
-            dispatch_character_wave_handle(11);
+            play_character_sound(11);
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2561,10 +2561,10 @@ void Suika::update_action()
     case SuikaSkillJireiSo:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 5;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 6) {
-            publish_battle_layout_scalar(8.0f);
+            shake_camera(8.0f);
             float packet[3];
             packet[2] = 2.0f;
             float n = 0.0f;
@@ -2601,7 +2601,7 @@ void Suika::update_action()
                 } while (fired < count);
             }
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
-            dispatch_character_wave_handle(18);
+            play_character_sound(18);
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2609,10 +2609,10 @@ void Suika::update_action()
     case SuikaSkillJireiSo + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 5;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 6) {
-            publish_battle_layout_scalar(8.0f);
+            shake_camera(8.0f);
             float packet[3];
             packet[2] = 2.0f;
             float n = 0.0f;
@@ -2649,7 +2649,7 @@ void Suika::update_action()
                 } while (fired < count);
             }
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
-            dispatch_character_wave_handle(18);
+            play_character_sound(18);
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2659,7 +2659,7 @@ void Suika::update_action()
         attack_state.skill_index = 9;
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2667,11 +2667,11 @@ void Suika::update_action()
         }
         if (!sequence_index && !frame_timer && frame_index == 7) {
             attack_state.collision_result = th105::CollisionHitConfirm;
-            publish_battle_layout_scalar(8.0f);
+            shake_camera(8.0f);
             float packet[3] = {-80.0f, 25.0f, 0.0f};
             spawn_offset(SuikaObjectHiOni, 100, 0.0, packet, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
-            dispatch_character_wave_handle(23);
+            play_character_sound(23);
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2681,7 +2681,7 @@ void Suika::update_action()
         attack_state.skill_index = 9;
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2689,11 +2689,11 @@ void Suika::update_action()
         }
         if (!sequence_index && !frame_timer && frame_index == 7) {
             attack_state.collision_result = th105::CollisionHitConfirm;
-            publish_battle_layout_scalar(8.0f);
+            shake_camera(8.0f);
             float packet[3] = {-70.0f, 35.0f, 0.0f};
             spawn_offset(SuikaObjectHiOni, 100, 0.0, packet, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
-            dispatch_character_wave_handle(23);
+            play_character_sound(23);
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2703,7 +2703,7 @@ void Suika::update_action()
         attack_state.skill_index = 2;
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2725,7 +2725,7 @@ void Suika::update_action()
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(14))) - 7.0;
                 spawn_offset(SuikaObjectYoukiSo, 43, 116.0, packet, 3);
             }
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
         }
         return;
     case SuikaSkillYoukiSo + SkillStrong:
@@ -2733,7 +2733,7 @@ void Suika::update_action()
         attack_state.skill_index = 2;
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2751,7 +2751,7 @@ void Suika::update_action()
                 packet[1] = selector_random_roll(6) + 6u;
                 spawn_offset(SuikaObjectYoukiSo, 43, 116.0, packet, 3);
             }
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
         }
         return;
     case SuikaSkillEnmu:
@@ -2767,7 +2767,7 @@ void Suika::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3) {
@@ -2777,7 +2777,7 @@ void Suika::update_action()
                 distance_0 = 10.0f;
                 speed_1 = 15.0f;
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(19);
+                play_character_sound(19);
             }
             if (frame_index >= 2) {
                 if (sequence_time % 2 == 0)
@@ -2806,7 +2806,7 @@ void Suika::update_action()
                 distance_0 -= speed_1;
                 if (distance_0 <= 0.0f) {
                     color_alpha = 255;
-                    dispatch_character_wave_handle(20);
+                    play_character_sound(20);
                     distance_0 = 0.0f;
                     next_sequence_block();
                     velocity_x *= 0.3f;
@@ -2862,7 +2862,7 @@ void Suika::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index && !frame_timer && frame_index == 3) {
             charge_card_gauge(50);
@@ -2871,7 +2871,7 @@ void Suika::update_action()
             distance_0 = 10.0f;
             speed_1 = 15.0f;
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(19);
+            play_character_sound(19);
             float n = 0.0f;
             do {
                 float packet[3] = {n * 45.0 + roll_2, 0.0f, 0.0f};
@@ -2892,7 +2892,7 @@ void Suika::update_action()
                 speed_1 += 0.1f;
                 distance_0 -= speed_1;
                 if (distance_0 <= 0.0f) {
-                    dispatch_character_wave_handle(20);
+                    play_character_sound(20);
                     distance_0 = 0.0f;
                     next_sequence_block();
                     zero_velocity_acceleration();
@@ -2926,7 +2926,7 @@ void Suika::update_action()
         }
         if (sequence_index <= 1 && !input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (entry(1)) {
             set_action(FighterFall);
@@ -2939,7 +2939,7 @@ void Suika::update_action()
             }
             if (!frame_timer && frame_index == 6) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(7);
+                play_character_sound(7);
                 velocity_x = -4.0f;
                 velocity_y = 8.0f;
                 acceleration_y = 0.5f;
@@ -2954,7 +2954,7 @@ void Suika::update_action()
         attack_state.skill_index = 3;
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2965,14 +2965,14 @@ void Suika::update_action()
             spawn_offset(SuikaObjectSuikiB, 100, 85.0, packet, 3);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) {
             float packet[3] = {7.0f, 6.0f, 3.0f};
             spawn_offset(SuikaObjectSuikiB, 100, 85.0, packet, 3);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
         }
         return;
     case SuikaSkillSuiki + SkillStrong:
@@ -2980,7 +2980,7 @@ void Suika::update_action()
         attack_state.skill_index = 3;
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2991,14 +2991,14 @@ void Suika::update_action()
             spawn_offset(SuikaObjectSuikiB, 100, 85.0, packet, 3);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) {
             float packet[3] = {15.0f, 6.0f, 3.0f};
             spawn_offset(SuikaObjectSuikiB, 100, 85.0, packet, 3);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
         }
         return;
     case SuikaSkillSuiki + SkillAirborne:
@@ -3021,7 +3021,7 @@ void Suika::update_action()
         if (sequence_index < 2 && !input_c)
             button_held = 0;
         suiki_a_burst(true, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(5)) {
             set_action(FighterFall);
@@ -3050,7 +3050,7 @@ void Suika::update_action()
         attack_state.skill_index = 7;
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -3061,14 +3061,14 @@ void Suika::update_action()
             spawn_offset(SuikaObjectSoki, 100, 85.0, packet, 3);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) {
             float packet[3] = {7.0f, 10.0f, 3.0f};
             spawn_offset(SuikaObjectSoki, 100, 85.0, packet, 3);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
         }
         return;
     case SuikaSkillSoki + SkillStrong:
@@ -3076,7 +3076,7 @@ void Suika::update_action()
         attack_state.skill_index = 7;
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -3087,14 +3087,14 @@ void Suika::update_action()
             spawn_offset(SuikaObjectSoki, 100, 85.0, packet, 3);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) {
             float packet[3] = {15.0f, 10.0f, 3.0f};
             spawn_offset(SuikaObjectSoki, 100, 85.0, packet, 3);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
         }
         return;
     case FighterSkillActionLast:
@@ -3114,12 +3114,12 @@ void Suika::update_action()
                                            (count_0 + 1) * facing * 20 + position_x, position_y,
                                            facing, 1, packet, 3);
             if (count_0 == 1) {
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 consume_spirit(200, 120);
             }
             ++count_0;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 5)
             count_0 = 1;
@@ -3127,7 +3127,7 @@ void Suika::update_action()
     case SuikaSpellTogakushiyamaNage:
         if (!sequence_index || sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 2) {
             velocity_y -= 0.4f;
             if (velocity_y < 1.0f)
@@ -3147,13 +3147,13 @@ void Suika::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             spell_flash(0, 100.0, 2);
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(SuikaObjectTogakushiyamaNage, 0, 100.0, packet, 3);
-            dispatch_character_wave_handle(50);
+            play_character_sound(50);
             velocity_y = 10.0f;
         }
         if (sequence_index == 3 && !frame_timer && frame_index == 2) {
@@ -3165,7 +3165,7 @@ void Suika::update_action()
     case SuikaSpellKibakuNoJutsu:
         if (sequence_index <= 2)
             resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 2) {
             if (attack_state.collision_result == th105::CollisionHitConfirm) {
                 if (position_x > 750.0f && facing == 1)
@@ -3185,7 +3185,7 @@ void Suika::update_action()
                 attack_state.opponent->set_action(FighterStandingHitFirst + 3);
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(3))
             set_action(FighterStand);
@@ -3193,11 +3193,11 @@ void Suika::update_action()
             spell_flash(50, 160.0, 2);
         if (sequence_index == 3 && !frame_timer) {
             if (frame_index == 2) {
-                publish_battle_layout_scalar(5.0f);
+                shake_camera(5.0f);
                 attack_state.opponent->position_x = 470 * facing + position_x;
                 float packet[3] = {0.0f, 0.0f, 0.0f};
                 spawn_offset(SuikaObjectKibakuNoJutsu, 0, 0.0, packet, 3);
-                dispatch_character_wave_handle(55);
+                play_character_sound(55);
             }
             if (!frame_timer && frame_index == 3)
                 attack_state.opponent->position_x = 450 * facing + position_x;
@@ -3222,7 +3222,7 @@ void Suika::update_action()
     case SuikaSpellMissingPower:
         if (frame_index == 19)
             resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (entry(0))
             spell_flash(20, 50.0, 2);
         if (frame_index >= 6 && frame_index <= 17) {
@@ -3238,7 +3238,7 @@ void Suika::update_action()
                 scale_x = 1.0f;
             scale_y = scale_x;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 6) {
             float packet[3] = {0.0f, 0.0f, 0.0f};
@@ -3256,10 +3256,10 @@ void Suika::update_action()
                 spawn_offset(SuikaObjectJireiMitsu, 40, 0.0, packet, 3, side_0);
                 n += 1.0;
             } while (n < 8.0f);
-            dispatch_character_wave_handle(53);
+            play_character_sound(53);
         }
         if (!frame_timer && frame_index == 18)
-            dispatch_character_wave_handle(54);
+            play_character_sound(54);
         if (!frame_timer && frame_index == 19) {
             scale_x = 1.0f;
             scale_y = 1.0f;
@@ -3268,7 +3268,7 @@ void Suika::update_action()
     case SuikaSpellTajikaraNage:
         if (!sequence_index || sequence_index == 7)
             resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1 || sequence_index == 2) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -3327,7 +3327,7 @@ void Suika::update_action()
         }
         if (sequence_index == 7)
             decelerate(0.75, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 3)
             spell_flash(0, 100.0, 5);
@@ -3372,7 +3372,7 @@ void Suika::update_action()
                     velocity_y = 6.0f;
                     velocity_x = -6.0f;
                     acceleration_y = 0.75f;
-                    dispatch_character_wave_handle(51);
+                    play_character_sound(51);
                 }
                 if (!frame_timer && frame_index == 4)
                     acceleration_y = 0.5f;
@@ -3393,7 +3393,7 @@ void Suika::update_action()
             acceleration_y = 0.6f;
         }
         if (entry(4)) {
-            dispatch_character_wave_handle(50);
+            play_character_sound(50);
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(SuikaObjectTajikaraNage, 20, 50.0, packet, 3);
         }
@@ -3401,7 +3401,7 @@ void Suika::update_action()
     case SPIRIT_DRAIN_GRAB:
         if (sequence_index <= 2)
             resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 2) {
             if (attack_state.collision_result == th105::CollisionHitConfirm) {
                 if (position_x > 750.0f && facing == 1)
@@ -3421,7 +3421,7 @@ void Suika::update_action()
                 attack_state.opponent->set_action(FighterStandingHitFirst + 3);
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(3))
             set_action(FighterStand);
@@ -3429,11 +3429,11 @@ void Suika::update_action()
             spell_flash(50, 160.0, 4);
         if (sequence_index == 3) {
             if (!frame_timer && frame_index == 2) {
-                publish_battle_layout_scalar(5.0f);
+                shake_camera(5.0f);
                 attack_state.opponent->position_x = 470 * facing + position_x;
                 float packet[3] = {0.0f, 0.0f, 0.0f};
                 spawn_offset(SuikaObjectSpiritDrainGrab, 0, 0.0, packet, 3);
-                dispatch_character_wave_handle(55);
+                play_character_sound(55);
             }
             if (frame_index == 2 && sequence_time % 4 == 0) {
                 float packet[3] = {0.0f, 0.0f, 1.0f};
@@ -3462,16 +3462,16 @@ void Suika::update_action()
         }
         return;
     case GIANT_FORM:
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         switch (sequence_index) {
         case 0:
             if (entry(0)) {
                 request_time_stop(40);
-                dispatch_indexed_event_member(SystemSoundSpellDeclare);
+                play_shared_sound(SystemSoundSpellDeclare);
                 emit_effect(CommonEffectSpellCall, 20 * facing + position_x, position_y + 50.0,
                             facing, 1);
-                advance_secondary_event_effect_cycle();
-                dispatch_indexed_sequence_window(0, 4, 60);
+                advance_weather_forecast();
+                use_hand_card(0, 4, 60);
             }
             if (frame_index >= 6 && frame_index <= 15) {
                 center_x = 0.0f;
@@ -3495,7 +3495,7 @@ void Suika::update_action()
             position_y = stage_surface_height_at_x(this);
             if (!giant_form_ticks) {
                 select_sequence(GIANT_FORM_SHRINK);
-                dispatch_character_wave_handle(54);
+                play_character_sound(54);
                 return;
             }
             if (input_vertical > 0) {
@@ -3557,7 +3557,7 @@ void Suika::update_action()
             position_y = stage_surface_height_at_x(this);
             if (!giant_form_ticks) {
                 select_sequence(GIANT_FORM_SHRINK);
-                dispatch_character_wave_handle(54);
+                play_character_sound(54);
                 return;
             }
             if (!frame_timer && frame_index == 6) {
@@ -3618,8 +3618,8 @@ void Suika::update_action()
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(6);
-                dispatch_character_wave_handle(56);
-                publish_battle_layout_scalar(4.0f);
+                play_character_sound(56);
+                shake_camera(4.0f);
                 float packet[3];
                 giant_ring_story_missing_purple_power_a(packet, 8.0f, 45.0, 30.0f, 0);
                 return;
@@ -3699,8 +3699,8 @@ void Suika::update_action()
                 position_y = stage_surface_height_at_x(this);
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
-                dispatch_character_wave_handle(58);
-                publish_battle_layout_scalar(10.0f);
+                play_character_sound(58);
+                shake_camera(10.0f);
                 select_sequence(13);
                 float packet[3];
                 giant_ring_story_missing_purple_power_a(packet, 8.0f, 45.0, 30.0f, 0);
@@ -3726,7 +3726,7 @@ void Suika::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             select_sequence(1);
             return;
         }
@@ -3782,7 +3782,7 @@ void Suika::update_action()
                 float packet[3] = {0.0f, 0.0f, 0.0f};
                 spawn_offset(SuikaStoryObjectMissingPurplePowerA, 0, 0.0, packet, 3, -1);
                 giant_ring_story_missing_purple_power_a(packet, 8.0f, 45.0, 30.0f, 40);
-                dispatch_character_wave_handle(53);
+                play_character_sound(53);
             }
             if (!frame_timer && frame_index == 16) {
                 scale_x = 1.0f;
@@ -3798,14 +3798,14 @@ void Suika::update_action()
             break;
         case 2:
             if (!frame_timer && frame_index == 3) {
-                dispatch_character_wave_handle(56);
-                publish_battle_layout_scalar(2.0f);
+                play_character_sound(56);
+                shake_camera(2.0f);
                 float packet[3];
                 giant_ring_story_missing_purple_power_a(packet, 6.0f, 60.0, 20.0f, 70);
             }
             if (!frame_timer && frame_index == 7) {
-                dispatch_character_wave_handle(56);
-                publish_battle_layout_scalar(2.0f);
+                play_character_sound(56);
+                shake_camera(2.0f);
                 float packet[3];
                 giant_ring_story_missing_purple_power_a(packet, 6.0f, 60.0, 20.0f, 70);
                 return;
@@ -3821,8 +3821,8 @@ void Suika::update_action()
             if (!frame_timer && frame_index == 10) {
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
-                dispatch_character_wave_handle(57);
-                publish_battle_layout_scalar(10.0f);
+                play_character_sound(57);
+                shake_camera(10.0f);
                 float packet[3];
                 giant_ring_story_missing_purple_power_a(packet, 8.0f, 45.0, 30.0f, 420);
             }
@@ -3831,8 +3831,8 @@ void Suika::update_action()
             if (!frame_timer && frame_index == 6) {
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
-                dispatch_character_wave_handle(58);
-                publish_battle_layout_scalar(10.0f);
+                play_character_sound(58);
+                shake_camera(10.0f);
                 float packet[3];
                 giant_ring_story_missing_purple_power_a(packet, 8.0f, 45.0, 30.0f, 310);
             }
@@ -3841,8 +3841,8 @@ void Suika::update_action()
             if (!frame_timer && frame_index == 7) {
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
-                dispatch_character_wave_handle(57);
-                publish_battle_layout_scalar(10.0f);
+                play_character_sound(57);
+                shake_camera(10.0f);
                 float packet[4];
                 giant_ring_story_missing_purple_power_a(packet, 8.0f, 45.0, 30.0f, 240);
                 packet[0] = -65.0f;
@@ -3856,13 +3856,13 @@ void Suika::update_action()
             if (!frame_timer && frame_index == 4) {
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
-                dispatch_character_wave_handle(57);
+                play_character_sound(57);
             }
             break;
         case 15:
             if (!frame_timer && frame_index == 7) {
-                dispatch_character_wave_handle(58);
-                publish_battle_layout_scalar(10.0f);
+                play_character_sound(58);
+                shake_camera(10.0f);
                 float packet[3] = {0.0f, 7.0f, 3.0f};
                 spawn_offset(SuikaStoryObjectMissingPurplePowerA, 210, 0.0, packet, 3);
             }
@@ -3876,14 +3876,14 @@ void Suika::update_action()
                 velocity_x += 4.0;
                 if (velocity_x > 5.0f)
                     velocity_x = 5.0f;
-                dispatch_character_wave_handle(57);
+                play_character_sound(57);
             }
             break;
         }
         return;
     case SuikaSpellUnshuuMusan:
-        publish_texture_state(5, 2);
-        if (advance_frame_and_dispatch())
+        show_spell_background(5, 2);
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 2)
@@ -3891,7 +3891,7 @@ void Suika::update_action()
             if (!frame_timer && frame_index == 7) {
                 float packet[3] = {0.0f, 0.0f, 0.0f};
                 spawn_offset(SuikaObjectUnshuuMusan, 140, 70.0, packet, 3);
-                dispatch_character_wave_handle(19);
+                play_character_sound(19);
                 packet[0] = 0.0f;
                 packet[1] = 2.0f;
                 packet[2] = 1.0f;
@@ -3913,18 +3913,18 @@ void Suika::update_action()
         return;
     case SuikaSpellRinkaJutsu:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
-        if (advance_frame_and_dispatch())
+        show_spell_background(5, 2);
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3)
                 spell_flash(-50, 130.0, 4);
             if (!frame_timer && frame_index == 7) {
-                publish_battle_layout_scalar(8.0f);
+                shake_camera(8.0f);
                 float packet[3] = {-82.0f, 30.0f, 0.0f};
                 spawn_offset(SuikaObjectRinkaJutsu, 100, 0.0, packet, 3);
                 emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
-                dispatch_character_wave_handle(59);
+                play_character_sound(59);
                 packet[2] = 1.0f;
                 float n = 0.0f;
                 do {
@@ -3945,7 +3945,7 @@ void Suika::update_action()
     case SuikaSpellOoeyamaMinagoroshi:
         if (!sequence_index || sequence_index == 1)
             resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index >= 3 && sequence_index <= 11) {
             force_camera_center_x(1, position_x);
             force_camera_center_y(1, position_y);
@@ -3968,7 +3968,7 @@ void Suika::update_action()
                 attack_state.opponent->facing = -facing;
                 zero_velocity_acceleration();
                 select_sequence(5);
-                publish_battle_layout_scalar(10.0f);
+                shake_camera(10.0f);
                 position_y = stage_surface_height_at_x(this);
                 moving_grab_pose(0.0f, 10.0, 120.0);
                 attack_state.opponent->set_action(FighterHeldLaidBack);
@@ -3982,7 +3982,7 @@ void Suika::update_action()
                 attack_state.opponent->facing = -facing;
                 zero_velocity_acceleration();
                 select_sequence(8);
-                publish_battle_layout_scalar(10.0f);
+                shake_camera(10.0f);
                 position_y = stage_surface_height_at_x(this);
                 moving_grab_pose(0.0f, 10.0, 120.0);
                 attack_state.opponent->set_action(FighterHeldLaidBack);
@@ -4012,7 +4012,7 @@ void Suika::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(2)) {
             set_action(FighterStand);
@@ -4082,11 +4082,11 @@ void Suika::update_action()
                 attack_state.opponent->zero_velocity_acceleration();
                 if (!frame_timer) {
                     if (!weather_seal_time && weather == WEATHER_DRIZZLE)
-                        forward_hit_quantity(625, 980, 1, 1);
+                        deal_direct_damage(625, 980, 1, 1);
                     else
-                        forward_hit_quantity(500, 980, 1, 1);
+                        deal_direct_damage(500, 980, 1, 1);
                     grab_impact_effect(CommonEffectHitA + 2, 95);
-                    dispatch_character_wave_handle(5);
+                    play_character_sound(5);
                 }
                 break;
             case 4:
@@ -4135,11 +4135,11 @@ void Suika::update_action()
                 attack_state.opponent->zero_velocity_acceleration();
                 if (!frame_timer) {
                     if (!weather_seal_time && weather == WEATHER_DRIZZLE)
-                        forward_hit_quantity(1250, 980, 1, 1);
+                        deal_direct_damage(1250, 980, 1, 1);
                     else
-                        forward_hit_quantity(1000, 980, 1, 1);
+                        deal_direct_damage(1000, 980, 1, 1);
                     grab_impact_effect(CommonEffectHitA + 2, 95);
-                    dispatch_character_wave_handle(5);
+                    play_character_sound(5);
                     float packet[3];
                     packet[2] = 1.0f;
                     float n = 0.0f;
@@ -4207,16 +4207,16 @@ void Suika::update_action()
                 attack_state.opponent->velocity_x = 0.0f;
                 attack_state.opponent->velocity_y = 0.0f;
                 attack_state.opponent->set_action(FighterGroundBounce);
-                dispatch_character_wave_handle(51);
-                publish_battle_layout_scalar(20.0f);
-                dispatch_character_wave_handle(12);
+                play_character_sound(51);
+                shake_camera(20.0f);
+                play_character_sound(12);
                 attack_state.opponent->position_x = 60 * facing + position_x;
                 attack_state.opponent->position_y =
                     stage_surface_height_at_x(attack_state.opponent);
                 if (!weather_seal_time && weather == WEATHER_DRIZZLE)
-                    forward_hit_quantity(6875, 980, 1, 1);
+                    deal_direct_damage(6875, 980, 1, 1);
                 else
-                    forward_hit_quantity(5500, 980, 1, 1);
+                    deal_direct_damage(5500, 980, 1, 1);
                 grab_impact_effect(CommonEffectHitA + 3, 37);
                 attack_state.opponent->rotation_z = 0.0f;
                 attack_state.opponent->attack_state.hit_stop = 44;
@@ -4285,8 +4285,8 @@ void Suika::update_action()
         }
         return;
     case SuikaSpellTogakushiyamaNage + SpellAirborne:
-        publish_texture_state(5, 2);
-        if (advance_frame_and_dispatch())
+        show_spell_background(5, 2);
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(SuikaSpellTogakushiyamaNage);
@@ -4294,16 +4294,16 @@ void Suika::update_action()
             spell_flash(0, 100.0, 2);
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(SuikaObjectTogakushiyamaNage, 0, 100.0, packet, 3);
-            dispatch_character_wave_handle(50);
+            play_character_sound(50);
             velocity_y = 10.0f;
         }
         return;
     case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            dispatch_indexed_event_member(SystemSoundSpiritualStrike);
+            play_shared_sound(SystemSoundSpiritualStrike);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
@@ -4315,10 +4315,10 @@ void Suika::update_action()
     case FIGHTER_USE_GUARD_REVERSAL_CARD:
         resolve_stage_surface_landing_transition();
         decelerate(0.5, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 6) {
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
             carry_dash_momentum = 0;
         }
         return;
@@ -4328,7 +4328,7 @@ void Suika::update_action()
             if (velocity_x < 12.0f)
                 velocity_x = 12.0f;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryIdle);
             return;
         }
@@ -4365,7 +4365,7 @@ void Suika::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryIdle);
             return;
         }
@@ -4376,13 +4376,13 @@ void Suika::update_action()
         }
         return;
     case SuikaOniDeepBreathPatternA:
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryIdle);
             return;
         }
         if (sequence_index == 1) {
             if (sequence_time % 10 == 0)
-                publish_battle_layout_scalar(4.0f);
+                shake_camera(4.0f);
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
             case DifficultyHard:
@@ -4406,19 +4406,19 @@ void Suika::update_action()
             }
         }
         if (entry(1)) {
-            dispatch_character_wave_handle(15);
+            play_character_sound(15);
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(SuikaStoryObjectOniDeepBreathA, 0, 100.0, packet, 3, -1);
         }
         return;
     case SuikaOniDeepBreathPatternB:
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryIdle);
             return;
         }
         if (sequence_index == 1) {
             if (sequence_time % 10 == 0)
-                publish_battle_layout_scalar(4.0f);
+                shake_camera(4.0f);
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
             case DifficultyHard:
@@ -4442,21 +4442,21 @@ void Suika::update_action()
             }
         }
         if (entry(1)) {
-            dispatch_character_wave_handle(25);
+            play_character_sound(25);
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(SuikaStoryObjectOniDeepBreathB, 0, 100.0, packet, 3, -1);
         }
         return;
     case SuikaActiveJireiPattern:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (entry(1)) {
             set_action(FighterStand);
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 7) {
-            publish_battle_layout_scalar(10.0f);
+            shake_camera(10.0f);
             float packet[3];
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
@@ -4494,7 +4494,7 @@ void Suika::update_action()
                 emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
                 break;
             }
-            dispatch_character_wave_handle(59);
+            play_character_sound(59);
         }
         return;
     case SuikaMissingPurplePowerPattern:
@@ -4575,8 +4575,8 @@ void Suika::update_action()
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(6);
-                dispatch_character_wave_handle(58);
-                publish_battle_layout_scalar(10.0f);
+                play_character_sound(58);
+                shake_camera(10.0f);
                 attack_state.collision_result = 0;
                 attack_state.remaining_hits = 1;
                 float packet[3];
@@ -4636,8 +4636,8 @@ void Suika::update_action()
                 position_y = stage_surface_height_at_x(this);
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
-                dispatch_character_wave_handle(58);
-                publish_battle_layout_scalar(10.0f);
+                play_character_sound(58);
+                shake_camera(10.0f);
                 select_sequence(13);
                 float packet[3];
                 giant_ring_story_missing_purple_power_b(SuikaStoryObjectMissingPurplePowerB, packet,
@@ -4664,7 +4664,7 @@ void Suika::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryIdle);
             scale_x = 1.0f;
             scale_y = 1.0f;
@@ -4733,7 +4733,7 @@ void Suika::update_action()
                     spawn_offset(SuikaStoryObjectMissingPurplePowerB, 0, 0.0, packet, 3, -1);
                     giant_ring_story_missing_purple_power_b(SuikaStoryObjectMissingPurplePowerB,
                                                             packet, 8.0f, 45.0, 30.0f, 40);
-                    dispatch_character_wave_handle(53);
+                    play_character_sound(53);
                 }
                 if (!frame_timer && frame_index == 16) {
                     scale_x = 1.0f;
@@ -4748,8 +4748,8 @@ void Suika::update_action()
                 attack_state.remaining_hits = 1;
             }
             if (!frame_timer && frame_index == 3) {
-                dispatch_character_wave_handle(56);
-                publish_battle_layout_scalar(2.0f);
+                play_character_sound(56);
+                shake_camera(2.0f);
                 float packet[3];
                 giant_ring_story_missing_purple_power_b(SuikaStoryObjectMissingPurplePowerB, packet,
                                                         6.0f, 60.0, 20.0f, 70);
@@ -4759,8 +4759,8 @@ void Suika::update_action()
                 attack_state.remaining_hits = 1;
             }
             if (!frame_timer && frame_index == 7) {
-                dispatch_character_wave_handle(56);
-                publish_battle_layout_scalar(2.0f);
+                play_character_sound(56);
+                shake_camera(2.0f);
                 float packet[3];
                 giant_ring_story_missing_purple_power_b(SuikaStoryObjectMissingPurplePowerB, packet,
                                                         6.0f, 60.0, 20.0f, 70);
@@ -4771,8 +4771,8 @@ void Suika::update_action()
             if (!frame_timer && frame_index == 10) {
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
-                dispatch_character_wave_handle(57);
-                publish_battle_layout_scalar(10.0f);
+                play_character_sound(57);
+                shake_camera(10.0f);
                 float packet[4];
                 giant_ring_story_missing_purple_power_b(SuikaStoryObjectMissingPurplePowerB, packet,
                                                         8.0f, 45.0, 30.0f, 420);
@@ -4834,8 +4834,8 @@ void Suika::update_action()
             if (!frame_timer && frame_index == 6) {
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
-                dispatch_character_wave_handle(58);
-                publish_battle_layout_scalar(10.0f);
+                play_character_sound(58);
+                shake_camera(10.0f);
                 float packet[3];
                 giant_ring_story_missing_purple_power_b(SuikaStoryObjectMissingPurplePowerA, packet,
                                                         8.0f, 45.0, 30.0f, 310);
@@ -4846,8 +4846,8 @@ void Suika::update_action()
             if (!frame_timer && frame_index == 7) {
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
-                dispatch_character_wave_handle(57);
-                publish_battle_layout_scalar(10.0f);
+                play_character_sound(57);
+                shake_camera(10.0f);
                 float packet[4];
                 giant_ring_story_missing_purple_power_b(SuikaStoryObjectMissingPurplePowerA, packet,
                                                         8.0f, 45.0, 30.0f, 240);
@@ -4911,7 +4911,7 @@ void Suika::update_action()
             if (!frame_timer && frame_index == 4) {
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
-                dispatch_character_wave_handle(57);
+                play_character_sound(57);
                 return;
             }
             break;
@@ -5017,7 +5017,7 @@ void Suika::update_action()
                             angle_2 += turn;
                     }
                     if (sequence_time % period == 0) {
-                        dispatch_character_wave_handle(60);
+                        play_character_sound(60);
                         shot_particle_story_mou_mou_mei_mu();
                     }
                 } else {
@@ -5049,14 +5049,14 @@ void Suika::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (entry(1))
             velocity_0 = 25.0f;
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3) {
                 burst_story_carrier();
-                dispatch_character_wave_handle(19);
+                play_character_sound(19);
             }
             if (frame_index >= 2) {
                 if (sequence_time % 2 == 0)
@@ -5080,7 +5080,7 @@ void Suika::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (entry(1)) {
             velocity_x = 0.0f;
@@ -5089,7 +5089,7 @@ void Suika::update_action()
         }
         return;
     case SuikaMillionOniFollowUp:
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_index && !frame_timer && frame_index == 2) {
             float packet[3];
@@ -5137,7 +5137,7 @@ void Suika::update_action()
             }
         }
         if (sequence_index == 1) {
-            publish_battle_layout_scalar(2.0f);
+            shake_camera(2.0f);
             ramp_0 += 0.1f;
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
@@ -5187,19 +5187,19 @@ void Suika::update_action()
         }
         return;
     case FighterStorySpellDeclare:
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_index && !frame_timer && frame_index == 4) {
             story_spell_result_eligible = 1;
             set_story_card_banner(-1);
-            publish_texture_state(2, -1);
+            show_spell_background(2, -1);
             restore_health_to_max();
             control_step = 0;
             control_phase = 1;
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             control_delay = 0;
             cpu_combo_roll = 0;
-            dispatch_indexed_event_member(SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
         }
         return;
     case FighterStoryEntranceLeap:
@@ -5237,7 +5237,7 @@ void Suika::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         return;
     case FighterStoryEntrance:
@@ -5261,7 +5261,7 @@ void Suika::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         return;
     case FighterStoryAltEntrance:
@@ -5272,7 +5272,7 @@ void Suika::update_action()
         if (sequence_index == 1) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 select_sequence(2);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -5286,12 +5286,12 @@ void Suika::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         return;
     default:
         update_common_action_state();
         return;
     }
-    advance_frame_and_dispatch();
+    advance_animation();
 }

@@ -11,7 +11,7 @@
 #include "characters/InputPolicyMacros.hpp"
 
 using namespace th105;
-void Suika::dispatch_input()
+void Suika::choose_input_action()
 {
     short const window = attack_state.sequence_block->input_window_or_clash_rank;
     unsigned const flags = attack_state.collision_frame->state_flags;
@@ -19,7 +19,7 @@ void Suika::dispatch_input()
     unsigned const movement_override = flags & PatFighterMovementInputOverride;
     if (input_ab == 1 && current_action <= FighterSkillActionLast) {
         input_ab = 4;
-        rotate_front_spell_sequence_entry_to_back();
+        rotate_hand();
         return;
     }
     if (allow_attack_input || movement_override) {
@@ -59,38 +59,38 @@ void Suika::dispatch_input()
         if (ON_SURFACE) {
             if (((input_bc > 0 && input_bc < 3) ||
                  previous_input.buttons[th105::InputButtonBC] > 0) &&
-                can_afford_hand_entry(0)) {
+                can_afford_hand_card(0)) {
                 if (try_use_skill_or_system_card(window))
                     return;
                 if (window <= 100 && hand[0].record_id >= FighterSpellCardFirst &&
                     hand[0].record_id <= FighterSpellCardLast && CANCEL_BY_HIT_ALLOWED) {
                     switch (hand[0].record_id) {
                     case SuikaCardTogakushiyamaNage:
-                        dispatch_spell_card_action(SuikaSpellTogakushiyamaNage, window);
+                        start_spell_card(SuikaSpellTogakushiyamaNage, window);
                         return;
                     case SuikaCardKibakuNoJutsu:
-                        dispatch_spell_card_action(SuikaSpellKibakuNoJutsu, window);
+                        start_spell_card(SuikaSpellKibakuNoJutsu, window);
                         return;
                     case SuikaCardMissingPower:
-                        dispatch_spell_card_action(SuikaSpellMissingPower, window);
+                        start_spell_card(SuikaSpellMissingPower, window);
                         return;
                     case SuikaCardTajikaraNage:
-                        dispatch_spell_card_action(SuikaSpellTajikaraNage, window);
+                        start_spell_card(SuikaSpellTajikaraNage, window);
                         return;
                     case SuikaCardSegakiShibari:
-                        dispatch_spell_card_action(SPIRIT_DRAIN_GRAB, window);
+                        start_spell_card(SPIRIT_DRAIN_GRAB, window);
                         return;
                     case SuikaCardMissingPurplePower:
-                        dispatch_spell_card_action(GIANT_FORM, window);
+                        start_spell_card(GIANT_FORM, window);
                         return;
                     case SuikaCardUnshuuMusan:
-                        dispatch_spell_card_action(SuikaSpellUnshuuMusan, window);
+                        start_spell_card(SuikaSpellUnshuuMusan, window);
                         return;
                     case SuikaCardRinkaJutsu:
-                        dispatch_spell_card_action(SuikaSpellRinkaJutsu, window);
+                        start_spell_card(SuikaSpellRinkaJutsu, window);
                         return;
                     case SuikaCardOoeyamaMinagoroshi:
-                        dispatch_spell_card_action(SuikaSpellOoeyamaMinagoroshi, window);
+                        start_spell_card(SuikaSpellOoeyamaMinagoroshi, window);
                         return;
                     }
                 }
@@ -162,11 +162,11 @@ void Suika::dispatch_input()
         } else {
             if (((input_bc > 0 && input_bc < 3) ||
                  previous_input.buttons[th105::InputButtonBC] > 0) &&
-                can_afford_hand_entry(0) && window <= 100 &&
+                can_afford_hand_card(0) && window <= 100 &&
                 hand[0].record_id >= FighterSpellCardFirst &&
                 hand[0].record_id <= FighterSpellCardLast && CANCEL_BY_HIT_ALLOWED &&
                 hand[0].record_id == SuikaCardTogakushiyamaNage) {
-                dispatch_spell_card_action(SuikaSpellTogakushiyamaNage + SpellAirborne, window);
+                start_spell_card(SuikaSpellTogakushiyamaNage + SpellAirborne, window);
                 return;
             }
             if (spirit >= 200 && CANCEL_BY_HIT_ALLOWED) {
@@ -195,16 +195,15 @@ void Suika::dispatch_input()
                                            previous_input.buttons[th105::InputButtonA] > 0)) {
         if (ON_SURFACE) {
             if (current_action == FighterGroundDashForward && input_vertical == 0 && FORWARD_HELD &&
-                window <= lookup_command_gate_value(FighterDashAttackA))
+                window <= cancel_window_of(FighterDashAttackA))
                 START_ACTION(FighterDashAttackA);
             if (CANCEL_BY_HIT_ALLOWED) {
-                if (DOWN_HELD && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterAttack3A))
+                if (DOWN_HELD && FORWARD_HELD && window <= cancel_window_of(FighterAttack3A))
                     START_ACTION(FighterAttack3A);
-                if (DOWN_HELD && window <= lookup_command_gate_value(FighterAttack2A))
+                if (DOWN_HELD && window <= cancel_window_of(FighterAttack2A))
                     START_ACTION(FighterAttack2A);
                 if (input_vertical == 0 && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterAttack6A))
+                    window <= cancel_window_of(FighterAttack6A))
                     START_ACTION(FighterAttack6A);
             }
             if (attack_state.collision_result != 0 &&
@@ -218,25 +217,24 @@ void Suika::dispatch_input()
             }
             float const delta = position_x - attack_state.opponent->position_x;
             float const distance = std::fabs(delta);
-            if (distance > 160.0f && window <= lookup_command_gate_value(FighterAttackFarA) &&
+            if (distance > 160.0f && window <= cancel_window_of(FighterAttackFarA) &&
                 CANCEL_BY_HIT_ALLOWED)
                 START_ACTION(FighterAttackFarA);
-            if (window <= lookup_command_gate_value(FighterAttackA) && CANCEL_BY_HIT_ALLOWED)
+            if (window <= cancel_window_of(FighterAttackA) && CANCEL_BY_HIT_ALLOWED)
                 START_ACTION(FighterAttackA);
         } else {
             if (CANCEL_BY_HIT_ALLOWED) {
                 if ((input_vertical < 0 || previous_input.vertical < 0) && input_horizontal == 0 &&
-                    window <= lookup_command_gate_value(FighterAirAttack8A))
+                    window <= cancel_window_of(FighterAirAttack8A))
                     START_ACTION(FighterAirAttack8A);
-                if (DOWN_HELD && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterAirAttack2A))
+                if (DOWN_HELD && FORWARD_HELD && window <= cancel_window_of(FighterAirAttack2A))
                     START_ACTION(FighterAirAttack2A);
-                if (DOWN_HELD && window <= lookup_command_gate_value(FighterAirAttack2A))
+                if (DOWN_HELD && window <= cancel_window_of(FighterAirAttack2A))
                     START_ACTION(FighterAirAttack2A);
                 if (input_vertical == 0 && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterAirAttack6A))
+                    window <= cancel_window_of(FighterAirAttack6A))
                     START_ACTION(FighterAirAttack6A);
-                if (window <= lookup_command_gate_value(FighterAirAttackA) && CANCEL_BY_HIT_ALLOWED)
+                if (window <= cancel_window_of(FighterAirAttackA) && CANCEL_BY_HIT_ALLOWED)
                     START_ACTION(FighterAirAttackA);
             }
         }
@@ -249,33 +247,31 @@ void Suika::dispatch_input()
                 START_ACTION(FighterDashShotB);
             if (CANCEL_BY_HIT_ALLOWED) {
                 if (DOWN_HELD && FORWARD_HELD && spirit >= 200 &&
-                    window <= lookup_command_gate_value(FighterShot2B))
+                    window <= cancel_window_of(FighterShot2B))
                     START_ACTION(FighterShot2B);
-                if (DOWN_HELD && spirit >= 200 &&
-                    window <= lookup_command_gate_value(FighterShot2B))
+                if (DOWN_HELD && spirit >= 200 && window <= cancel_window_of(FighterShot2B))
                     START_ACTION(FighterShot2B);
                 if (input_vertical == 0 && FORWARD_HELD) {
                     if (spirit < 200)
                         goto group6fc;
-                    if (window <= lookup_command_gate_value(FighterShot6B))
+                    if (window <= cancel_window_of(FighterShot6B))
                         START_ACTION(FighterShot6B);
                 }
-                if (spirit >= 200 && window <= lookup_command_gate_value(FighterShotB) &&
+                if (spirit >= 200 && window <= cancel_window_of(FighterShotB) &&
                     CANCEL_BY_HIT_ALLOWED)
                     START_ACTION(FighterShotB);
             }
         } else {
             if (CANCEL_BY_HIT_ALLOWED) {
-                if (DOWN_HELD && spirit >= 200 &&
-                    window <= lookup_command_gate_value(FighterAirShot2B))
+                if (DOWN_HELD && spirit >= 200 && window <= cancel_window_of(FighterAirShot2B))
                     START_ACTION(FighterAirShot2B);
                 if (input_vertical == 0 && FORWARD_HELD) {
                     if (spirit < 200)
                         goto group6fc;
-                    if (window <= lookup_command_gate_value(FighterAirShot6B))
+                    if (window <= cancel_window_of(FighterAirShot6B))
                         START_ACTION(FighterAirShot6B);
                 }
-                if (spirit >= 200 && window <= lookup_command_gate_value(FighterAirShotB) &&
+                if (spirit >= 200 && window <= cancel_window_of(FighterAirShotB) &&
                     CANCEL_BY_HIT_ALLOWED)
                     START_ACTION(FighterAirShotB);
             }
@@ -291,35 +287,34 @@ group6fc:
             if (!CANCEL_BY_HIT_ALLOWED)
                 return;
             if (DOWN_HELD && FORWARD_HELD && spirit >= 200 &&
-                window <= lookup_command_gate_value(FighterShot2C))
+                window <= cancel_window_of(FighterShot2C))
                 START_ACTION(FighterShot2C);
-            if (DOWN_HELD && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2C))
+            if (DOWN_HELD && spirit >= 200 && window <= cancel_window_of(FighterShot2C))
                 START_ACTION(FighterShot2C);
             if (input_vertical == 0 && FORWARD_HELD) {
                 if (spirit < 200)
                     return;
-                if (window <= lookup_command_gate_value(FighterShot6C))
+                if (window <= cancel_window_of(FighterShot6C))
                     START_ACTION(FighterShot6C);
             }
-            if (spirit >= 200 && window <= lookup_command_gate_value(FighterShotC) &&
-                CANCEL_BY_HIT_ALLOWED)
+            if (spirit >= 200 && window <= cancel_window_of(FighterShotC) && CANCEL_BY_HIT_ALLOWED)
                 START_ACTION(FighterShotC);
         } else {
             if (CANCEL_BY_HIT_ALLOWED) {
                 if (input_vertical <= 0) {
                     if (FORWARD_HELD && spirit >= 200 &&
-                        window <= lookup_command_gate_value(FighterAirShot6C))
+                        window <= cancel_window_of(FighterAirShot6C))
                         START_ACTION(FighterAirShot6C);
                     if (input_vertical <= 0)
                         goto fallback_air_shot_c;
                 }
                 if (spirit < 200)
                     return;
-                if (window <= lookup_command_gate_value(FighterAirShotC))
+                if (window <= cancel_window_of(FighterAirShotC))
                     START_ACTION(FighterAirShotC);
             }
         fallback_air_shot_c:
-            if (spirit >= 200 && window <= lookup_command_gate_value(FighterAirShotC) &&
+            if (spirit >= 200 && window <= cancel_window_of(FighterAirShotC) &&
                 CANCEL_BY_HIT_ALLOWED)
                 START_ACTION(FighterAirShotC);
         }

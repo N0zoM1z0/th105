@@ -39,7 +39,7 @@ void CharacterEx::update_shared_state()
     if (current_health <= 0 && fighter_category == FighterCategoryStoryOpponent &&
         current_action >= FighterHitReactionFirst && current_action <= FighterHitReactionLast) {
         set_story_card_banner(0);
-        publish_texture_state(0, 0);
+        show_spell_background(0, 0);
     }
 
     if (healing_card_frames > 0) {

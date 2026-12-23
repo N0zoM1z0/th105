@@ -24,7 +24,7 @@ void __cdecl prepare_title_match_mode(int mode, int option)
     g_match_setup.character_was_random[0] = 0;
     g_match_setup.character_was_random[1] = 0;
     g_game_mode = static_cast<GameMode>(mode);
-    g_session_setup_option = option;
+    g_session_replay_option = option;
     g_selected_inputs[0] = 0;
     g_selected_input_sources[0] = -2;
     g_selected_inputs[1] = 0;

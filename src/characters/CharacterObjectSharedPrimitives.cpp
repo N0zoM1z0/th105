@@ -1,8 +1,8 @@
 #include "battle/animation/AttackObject.hpp"
 #include "battle/animation/AnimationAuxiliarySprite.hpp"
 
-void AttackObject::publish_bounds_descriptor(int x1, int y1, int x2, int y2, short angle,
-                                             short pivot_x, short pivot_y)
+void AttackObject::set_attack_bounds(int x1, int y1, int x2, int y2, short angle, short pivot_x,
+                                     short pivot_y)
 {
     if (!attack_state.bounds)
         attack_state.bounds = new th105::AttackBounds;

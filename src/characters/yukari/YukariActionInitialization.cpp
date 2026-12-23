@@ -1,6 +1,6 @@
 // 0x0058A4F0: starting state of each action (velocity, hit state, timers).
 #include "battle/effects/EffectIds.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -66,7 +66,7 @@ void Yukari::finalize_action()
         return;
 
     case FighterWallSlam:
-        advance_secondary_event_effect_cycle();
+        advance_weather_forecast();
         for (int i = 0; i < 5; ++i) {
             emit_effect(CommonEffectSmallOrb, position_x, position_y + 100.0, facing, 1);
         }
@@ -82,8 +82,8 @@ void Yukari::finalize_action()
         velocity_x = 0;
         velocity_y = 0;
         acceleration_y = 0;
-        publish_battle_layout_scalar(6.0f);
-        dispatch_indexed_event_member(SystemSoundImpact);
+        shake_camera(6.0f);
+        play_shared_sound(SystemSoundImpact);
         rotation_z = 0;
         return;
 
@@ -99,7 +99,7 @@ void Yukari::finalize_action()
         return;
 
     case FighterWallBounce:
-        advance_secondary_event_effect_cycle();
+        advance_weather_forecast();
         for (int i = 0; i < 5; ++i) {
             emit_effect(CommonEffectSmallOrb, position_x, position_y + 100.0, facing, 1);
         }
@@ -107,8 +107,8 @@ void Yukari::finalize_action()
         velocity_x = 0;
         velocity_y = 0;
         acceleration_y = 0;
-        publish_battle_layout_scalar(4.0f);
-        dispatch_indexed_event_member(SystemSoundImpact);
+        shake_camera(4.0f);
+        play_shared_sound(SystemSoundImpact);
         emit_effect(CommonEffectWallImpact, position_x - facing * 50, position_y + 100.0, facing,
                     1);
         emit_effect(CommonEffectWallBound, position_x - facing * 50, position_y + 100.0, facing, 1);
@@ -116,7 +116,7 @@ void Yukari::finalize_action()
         return;
 
     case FighterGroundBounce:
-        advance_secondary_event_effect_cycle();
+        advance_weather_forecast();
         for (int i = 0; i < 5; ++i) {
             emit_effect(CommonEffectSmallOrb, position_x, position_y + 100.0, facing, 1);
         }
@@ -164,11 +164,11 @@ void Yukari::finalize_action()
                 carry_dash_momentum = 0;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
         }
         if (frame_timer == 0 && frame_index == 3) {
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
             carry_dash_momentum = 0;
         }
         return;
@@ -555,7 +555,7 @@ void Yukari::finalize_action()
         work_short_0 = 0;
         spawn_owned_object_via_manager(YukariStoryObjectEntrance, 360.0f, 100.0f, facing, -1,
                                        payload, 3);
-        dispatch_character_wave_handle(1);
+        play_character_sound(1);
         return;
     }
 
@@ -568,7 +568,7 @@ void Yukari::finalize_action()
         work_short_0 = 0;
         spawn_owned_object_via_manager(YukariStoryObjectEntrance, 920.0f, 100.0f, facing, -1,
                                        payload, 3);
-        dispatch_character_wave_handle(1);
+        play_character_sound(1);
         return;
     }
 

@@ -1,9 +1,9 @@
 #include "battle/BattleManagerBase.hpp"
-#include "battle/BattlePhaseBlock.hpp"
+#include "battle/StoryScenario.hpp"
 
 namespace th105 {
 
 CBattleManagerBase *g_scene_renderer;
-BattlePhaseBlock *g_battle_phase_block;
+StoryScenario *g_story_scenario;
 
 } // namespace th105

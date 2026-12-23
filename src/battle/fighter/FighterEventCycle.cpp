@@ -4,7 +4,7 @@
 
 namespace th105 {
 
-void Character::advance_secondary_event_effect_cycle()
+void Character::advance_weather_forecast()
 {
     if (g_weather != WEATHER_NONE)
         return;

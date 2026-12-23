@@ -74,10 +74,10 @@ extern MatchSetup g_match_setup;
 
 struct CNetworkBase;
 
-extern unsigned g_session_setup_option;
+extern unsigned g_session_replay_option;
 GameMode get_game_mode();
 MatchSetup *get_match_setup();
 CNetworkBase *get_network_session();
-unsigned __cdecl get_session_setup_option();
-void set_session_setup_option(unsigned value);
+unsigned __cdecl get_session_replay_option();
+void set_session_replay_option(unsigned value);
 } // namespace th105

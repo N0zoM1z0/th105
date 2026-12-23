@@ -1,5 +1,5 @@
 #include "battle/effects/EffectIds.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/collision/CollisionResults.hpp"
@@ -101,15 +101,15 @@ namespace th105 {
             return;                                                                 \
         }                                                                           \
     } while (0)
-#define SPELL_FLASH(x, y, cost)                                 \
-    do {                                                        \
-        pending_time_stop = 40;                                 \
-        continuous_time_stop_ticks = 0;                         \
-        alternating_time_stop_ticks = 0;                        \
-        dispatch_indexed_event_member(SystemSoundSpellDeclare); \
-        emit_effect(CommonEffectSpellCall, x, y, facing, 1);    \
-        dispatch_indexed_sequence_window(0, cost, 60);          \
-        advance_secondary_event_effect_cycle();                 \
+#define SPELL_FLASH(x, y, cost)                              \
+    do {                                                     \
+        pending_time_stop = 40;                              \
+        continuous_time_stop_ticks = 0;                      \
+        alternating_time_stop_ticks = 0;                     \
+        play_shared_sound(SystemSoundSpellDeclare);          \
+        emit_effect(CommonEffectSpellCall, x, y, facing, 1); \
+        use_hand_card(0, cost, 60);                          \
+        advance_weather_forecast();                          \
     } while (0)
 #define SMOKE(dir)                                                                     \
     do {                                                                               \
@@ -191,7 +191,7 @@ void Sakuya::update_action()
     case FighterCrouchDown: {
         resolve_stage_surface_landing_transition();
         idle_motion();
-        if (advance_frame_and_dispatch() && !frame_index)
+        if (advance_animation() && !frame_index)
             set_action(FighterCrouch);
         return;
     }
@@ -203,7 +203,7 @@ void Sakuya::update_action()
     case FighterStandUp: {
         resolve_stage_surface_landing_transition();
         idle_motion();
-        if (advance_frame_and_dispatch() && !frame_index)
+        if (advance_animation() && !frame_index)
             set_action(FighterStand);
         return;
     }
@@ -226,7 +226,7 @@ void Sakuya::update_action()
         if (sequence_index > 0) {
             FALL_LAND();
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         velocity_x = 0.0;
@@ -244,7 +244,7 @@ void Sakuya::update_action()
         if (sequence_index > 0) {
             FALL_LAND();
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         velocity_x = 5.0;
@@ -262,7 +262,7 @@ void Sakuya::update_action()
         if (sequence_index > 0) {
             FALL_LAND();
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         velocity_x = -5.0;
@@ -280,7 +280,7 @@ void Sakuya::update_action()
     case FighterLand: {
         resolve_stage_surface_landing_transition();
         zero_velocity_acceleration();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (input_vertical == 0)
                 set_action(FighterStand);
             else
@@ -300,7 +300,7 @@ void Sakuya::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -336,7 +336,7 @@ void Sakuya::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -362,7 +362,7 @@ void Sakuya::update_action()
     }
     case FighterGetUp: {
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -389,7 +389,7 @@ void Sakuya::update_action()
             if (velocity_x < 11.0)
                 velocity_x = 11.0;
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (!(sequence_time % 5)) {
                 SMOKE(facing);
@@ -412,7 +412,7 @@ void Sakuya::update_action()
             emit_effect(CommonEffectDashRing, 80 * facing + position_x, position_y + 80.0, facing,
                         1);
             emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, facing, 1);
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         }
         return;
     }
@@ -444,7 +444,7 @@ void Sakuya::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             velocity_x = 0.0;
             return;
@@ -457,7 +457,7 @@ void Sakuya::update_action()
             velocity_x = -30.0;
             emit_effect(CommonEffectDashRing, position_x, position_y + 80.0, -facing, 1);
             emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, -facing, 1);
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         }
         return;
     }
@@ -472,7 +472,7 @@ void Sakuya::update_action()
         if ((sequence_index == 1 || sequence_index == 2) && !(sequence_time % 5)) {
             SMOKE(facing);
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 2) {
             work_short_0 = 0;
             velocity_x = 11.0;
@@ -481,7 +481,7 @@ void Sakuya::update_action()
             emit_effect(CommonEffectDashRing, 80 * facing + position_x, position_y + 110.0, facing,
                         1);
             emit_effect(CommonEffectDashBurst, position_x, position_y + 110.0, facing, 1);
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         }
         if (AT_SEQUENCE_START(2))
             face_opponent_and_flip_horizontal_velocity();
@@ -498,7 +498,7 @@ void Sakuya::update_action()
         if (sequence_index < 3 && !(sequence_time % 5)) {
             SMOKE(-facing);
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_time) {
             if (AT_SEQUENCE_START(1)) {
                 velocity_x = -11.0;
@@ -506,7 +506,7 @@ void Sakuya::update_action()
                 acceleration_y = 0.6f;
                 emit_effect(CommonEffectDashRing, position_x, position_y + 120.0, -facing, 1);
                 emit_effect(CommonEffectDashBurst, position_x, position_y + 120.0, -facing, 1);
-                dispatch_indexed_event_member(SystemSoundDash);
+                play_shared_sound(SystemSoundDash);
             }
             if (AT_SEQUENCE_START(2))
                 face_opponent_and_flip_horizontal_velocity();
@@ -520,7 +520,7 @@ void Sakuya::update_action()
             velocity_x = 0.0;
             carry_dash_momentum = 0;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             carry_dash_momentum = 0;
         }
@@ -544,7 +544,7 @@ void Sakuya::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         velocity_x = 0.0;
@@ -572,7 +572,7 @@ void Sakuya::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         velocity_x = 10.0;
@@ -600,7 +600,7 @@ void Sakuya::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         velocity_x = 2.5;
@@ -628,7 +628,7 @@ void Sakuya::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         velocity_x = 10.0;
@@ -639,12 +639,12 @@ void Sakuya::update_action()
         return;
     }
     case FighterFlight: {
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterFall);
             return;
         }
         if (AT_SEQUENCE_START(1))
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         if (AT_SEQUENCE_START(6)) {
             set_action(FighterFall);
             return;
@@ -807,7 +807,7 @@ void Sakuya::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (AT_SEQUENCE_START(1)) {
             velocity_x = 0.0;
             velocity_y = 20.0;
@@ -835,7 +835,7 @@ void Sakuya::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         velocity_x = 10.0;
@@ -864,7 +864,7 @@ void Sakuya::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (AT_SEQUENCE_START(1)) {
             velocity_x = -10.0;
             velocity_y = 15.0;
@@ -877,7 +877,7 @@ void Sakuya::update_action()
     case FighterGroundBorderEscapeForward: {
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (!(sequence_time % 5)) {
                 SMOKE(facing);
@@ -893,7 +893,7 @@ void Sakuya::update_action()
             emit_effect(CommonEffectDashRing, 80 * facing + position_x, position_y + 80.0, facing,
                         1);
             emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, facing, 1);
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         }
         return;
     }
@@ -925,7 +925,7 @@ void Sakuya::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             velocity_x = 0.0;
             return;
@@ -938,7 +938,7 @@ void Sakuya::update_action()
             velocity_x = -30.0;
             emit_effect(CommonEffectDashRing, position_x, position_y + 80.0, -facing, 1);
             emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, -facing, 1);
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         }
         return;
     }
@@ -953,7 +953,7 @@ void Sakuya::update_action()
         if (sequence_index < 3 && !(sequence_time % 5)) {
             SMOKE(-facing);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_time) {
             if (AT_SEQUENCE_START(1)) {
@@ -962,7 +962,7 @@ void Sakuya::update_action()
                 acceleration_y = 0.6f;
                 emit_effect(CommonEffectDashRing, position_x, position_y + 120.0, -facing, 1);
                 emit_effect(CommonEffectDashBurst, position_x, position_y + 120.0, -facing, 1);
-                dispatch_indexed_event_member(SystemSoundDash);
+                play_shared_sound(SystemSoundDash);
             }
             if (AT_SEQUENCE_START(2))
                 face_opponent_and_flip_horizontal_velocity();
@@ -980,7 +980,7 @@ void Sakuya::update_action()
         if ((sequence_index == 1 || sequence_index == 2) && !(sequence_time % 5)) {
             SMOKE(facing);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 2) {
             work_short_0 = 0;
@@ -990,7 +990,7 @@ void Sakuya::update_action()
             emit_effect(CommonEffectDashRing, 80 * facing + position_x, position_y + 110.0, facing,
                         1);
             emit_effect(CommonEffectDashBurst, position_x, position_y + 110.0, facing, 1);
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         }
         if (AT_SEQUENCE_START(2))
             face_opponent_and_flip_horizontal_velocity();
@@ -1009,7 +1009,7 @@ void Sakuya::update_action()
         }
         ADVANCE_TO(FighterStand);
         if (!frame_timer && frame_index == 3) {
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
             carry_dash_momentum = 0;
         }
         return;
@@ -1036,7 +1036,7 @@ void Sakuya::update_action()
         }
         if (sequence_index < 2) {
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(2);
@@ -1044,12 +1044,12 @@ void Sakuya::update_action()
             }
         } else if (sequence_index == 3 &&
                    static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             select_sequence(4);
-            dispatch_indexed_event_member(SystemSoundImpact);
-            publish_battle_layout_scalar(2.0f);
+            play_shared_sound(SystemSoundImpact);
+            shake_camera(2.0f);
             emit_effect(CommonEffectGroundBound, 135 * facing + position_x, position_y, facing, -1);
             return;
         }
@@ -1080,7 +1080,7 @@ void Sakuya::update_action()
         }
         ADVANCE_TO(FighterCrouch);
         if (!frame_timer && frame_index == 4)
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
         return;
     }
     case FighterAttack3A: {
@@ -1143,7 +1143,7 @@ void Sakuya::update_action()
             }
             if (!frame_timer) {
                 if (frame_index == 2)
-                    dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                    play_shared_sound(SystemSoundSwingHeavy);
                 if (!frame_timer && frame_index == 4)
                     attack_state.collision_result = 0;
             }
@@ -1158,7 +1158,7 @@ void Sakuya::update_action()
         if (frame_timer)
             return;
         if (frame_index == 2)
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         if (!frame_timer && frame_index == 4)
             attack_state.collision_result = 0;
         return;
@@ -1174,14 +1174,14 @@ void Sakuya::update_action()
         }
         ADVANCE_TO(FighterStand);
         if (!frame_timer && frame_index == 3)
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
         return;
     }
     case FighterAirAttackA: {
         FALL_LAND();
         ADVANCE_TO(FighterFall);
         if (!frame_timer && frame_index == 5)
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
         return;
     }
     case FighterAirAttack6A: {
@@ -1194,7 +1194,7 @@ void Sakuya::update_action()
             return;
         }
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 2)
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         return;
     }
     case FighterAirAttack2A: {
@@ -1209,7 +1209,7 @@ void Sakuya::update_action()
         if (sequence_index || frame_timer)
             return;
         if (frame_index == 6) {
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
             float request[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(SakuyaObjectMelee, position_x, position_y, facing, 1,
                                            request, 3);
@@ -1241,7 +1241,7 @@ void Sakuya::update_action()
                                            request, 3);
         }
         if (!frame_timer && frame_index == 5)
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         return;
     }
     case FighterAirDiveAttack: {
@@ -1253,7 +1253,7 @@ void Sakuya::update_action()
             if (!sequence_time)
                 velocity_x = 15.0;
             if (!(sequence_time % 8))
-                dispatch_indexed_event_member(SystemSoundSwingLight);
+                play_shared_sound(SystemSoundSwingLight);
             if (attack_state.collision_result && ++count_0 > 5) {
                 attack_state.collision_result = 0;
                 count_0 = 0;
@@ -1287,7 +1287,7 @@ void Sakuya::update_action()
         }
         ADVANCE_TO(FighterStand);
         if (!frame_timer && frame_index == 2) {
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
             carry_dash_momentum = 0;
         }
         return;
@@ -1316,7 +1316,7 @@ void Sakuya::update_action()
         }
         if (!frame_timer && frame_index == 4) {
             velocity_x = 5.0;
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
         }
         return;
     }
@@ -1329,7 +1329,7 @@ void Sakuya::update_action()
             velocity_x = 0.0;
         ADVANCE_TO(FighterStand);
         if (!frame_timer && frame_index == 3) {
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
             carry_dash_momentum = 0;
         }
         return;
@@ -1350,7 +1350,7 @@ void Sakuya::update_action()
                         KNIFE(request, 40.0, 125.0, 0.0);
                     }
                     charge_card_gauge(10);
-                    dispatch_character_wave_handle(0);
+                    play_character_sound(0);
                     ++count_2;
                 }
             } else if (!(count_1 % 3) && count_2 < 7) {
@@ -1363,7 +1363,7 @@ void Sakuya::update_action()
                     KNIFE(request, 40.0, 125.0, 0.0);
                 }
                 charge_card_gauge(10);
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 ++count_2;
             }
             ++count_1;
@@ -1404,7 +1404,7 @@ void Sakuya::update_action()
                             facing, 1);
             }
             if (!frame_timer && frame_index == 7) {
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 consume_spirit(200, 60);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(50);
@@ -1419,7 +1419,7 @@ void Sakuya::update_action()
             }
         }
         if (AT_SEQUENCE_FRAME(1, 7)) {
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
             consume_spirit(200, 60);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -1450,7 +1450,7 @@ void Sakuya::update_action()
                         KNIFE(request, 70.0, 75.0, 50.0);
                     }
                     charge_card_gauge(10);
-                    dispatch_character_wave_handle(0);
+                    play_character_sound(0);
                     ++count_2;
                 }
             } else if (!(count_1 % 3) && count_2 < 5) {
@@ -1463,7 +1463,7 @@ void Sakuya::update_action()
                     KNIFE(request, 40.0, 125.0, 0.0);
                 }
                 charge_card_gauge(10);
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 ++count_2;
             }
             ++count_1;
@@ -1505,7 +1505,7 @@ void Sakuya::update_action()
                         KNIFE(request, 80.0, 100.0, 0.0);
                     }
                     charge_card_gauge(10);
-                    dispatch_character_wave_handle(0);
+                    play_character_sound(0);
                     ++count_2;
                 }
             } else if (sequence_index == 1 && !(count_1 % 3) && count_2 < 7) {
@@ -1518,7 +1518,7 @@ void Sakuya::update_action()
                     KNIFE(request, 80.0, 100.0, 0.0);
                 }
                 charge_card_gauge(10);
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 ++count_2;
             }
             ++count_1;
@@ -1579,7 +1579,7 @@ void Sakuya::update_action()
                         KNIFE(request, 80.0, 100.0, 0.0);
                     }
                     charge_card_gauge(10);
-                    dispatch_character_wave_handle(0);
+                    play_character_sound(0);
                     ++count_2;
                 }
             } else if (!(count_1 % 3) && count_2 < 5) {
@@ -1592,7 +1592,7 @@ void Sakuya::update_action()
                     KNIFE(request, 80.0, 100.0, 0.0);
                 }
                 charge_card_gauge(10);
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 ++count_2;
             }
             ++count_1;
@@ -1653,7 +1653,7 @@ void Sakuya::update_action()
                         KNIFE(request, 80.0, 100.0, 0.0);
                     }
                     charge_card_gauge(10);
-                    dispatch_character_wave_handle(0);
+                    play_character_sound(0);
                     ++count_2;
                 }
             } else if (sequence_index == 1 && !(count_1 % 3) && count_2 < 7) {
@@ -1666,7 +1666,7 @@ void Sakuya::update_action()
                     KNIFE(request, 80.0, 100.0, 0.0);
                 }
                 charge_card_gauge(10);
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 ++count_2;
             }
             ++count_1;
@@ -1713,7 +1713,7 @@ void Sakuya::update_action()
         if (sequence_index || frame_timer)
             return;
         if (frame_index == 2)
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         if (frame_timer)
             return;
         if (frame_index == 4)
@@ -1744,7 +1744,7 @@ void Sakuya::update_action()
         if (!sequence_index && count_0 > 0) {
             if (count_0 % 2 == 1 && count_0 <= 13) {
                 angle_0 += 3.0;
-                dispatch_character_wave_handle(1);
+                play_character_sound(1);
                 float request[3];
                 request[0] = 30.0 - angle_0;
                 request[1] = 20.0f;
@@ -1770,7 +1770,7 @@ void Sakuya::update_action()
             charge_card_gauge(50);
         }
         if (AT_SEQUENCE_FRAME(1, 7)) {
-            dispatch_character_wave_handle(1);
+            play_character_sound(1);
             consume_spirit(200, 60);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -1802,7 +1802,7 @@ void Sakuya::update_action()
                             facing, 1);
             }
             if (!frame_timer && frame_index == 7) {
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 consume_spirit(200, 60);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(50);
@@ -1818,7 +1818,7 @@ void Sakuya::update_action()
             }
         }
         if (AT_SEQUENCE_FRAME(1, 7)) {
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
             consume_spirit(200, 60);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -1843,7 +1843,7 @@ void Sakuya::update_action()
             set_action(FighterCrouch);
         if (!AT_SEQUENCE_FRAME(0, 5))
             return;
-        dispatch_character_wave_handle(2);
+        play_character_sound(2);
         attack_state.collision_result = th105::CollisionHitConfirm;
         consume_spirit(200, 60);
         charge_card_gauge(50);
@@ -1875,7 +1875,7 @@ void Sakuya::update_action()
         if (!sequence_index && count_0 > 0) {
             if (count_0 % 2 == 1 && count_0 <= 13) {
                 angle_0 += 3.0;
-                dispatch_character_wave_handle(1);
+                play_character_sound(1);
                 float request[3];
                 request[0] = angle_0 + 5.0;
                 request[1] = 20.0f;
@@ -1951,7 +1951,7 @@ void Sakuya::update_action()
             }
             if (!frame_timer) {
                 if (frame_index == 5) {
-                    dispatch_character_wave_handle(2);
+                    play_character_sound(2);
                     consume_spirit(200, 60);
                     attack_state.collision_result = th105::CollisionHitConfirm;
                     charge_card_gauge(50);
@@ -1972,7 +1972,7 @@ void Sakuya::update_action()
         if (sequence_index != 1 || frame_timer)
             return;
         if (frame_index == 2) {
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
             consume_spirit(200, 60);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -2020,7 +2020,7 @@ void Sakuya::update_action()
                             facing, 1);
             }
             if (!frame_timer && frame_index == 6) {
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 consume_spirit(200, 60);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(50);
@@ -2039,7 +2039,7 @@ void Sakuya::update_action()
             }
         }
         if (AT_SEQUENCE_FRAME(1, 2)) {
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
             consume_spirit(200, 60);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -2068,7 +2068,7 @@ void Sakuya::update_action()
             velocity_x = 0.0;
         ADVANCE_TO(FighterStand);
         if (!frame_timer && frame_index == 4) {
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
             velocity_x = 20.0;
             carry_dash_momentum = 0;
         }
@@ -2119,7 +2119,7 @@ void Sakuya::update_action()
         }
         emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
         consume_spirit(200, 120);
-        dispatch_character_wave_handle(10);
+        play_character_sound(10);
         charge_card_gauge(50);
         speed_0 = 22.0;
         acceleration_y = 0.6f;
@@ -2172,7 +2172,7 @@ void Sakuya::update_action()
         emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
         consume_spirit(200, 120);
         charge_card_gauge(50);
-        dispatch_character_wave_handle(10);
+        play_character_sound(10);
         speed_0 = 30.0;
         acceleration_y = 0.6f;
         set_velocity_polar(-50.0f, speed_0);
@@ -2225,7 +2225,7 @@ void Sakuya::update_action()
             emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
         consume_spirit(200, 120);
         charge_card_gauge(50);
-        dispatch_character_wave_handle(10);
+        play_character_sound(10);
         acceleration_y = 0.6f;
         return;
     }
@@ -2276,7 +2276,7 @@ void Sakuya::update_action()
             emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
         consume_spirit(200, 120);
         charge_card_gauge(50);
-        dispatch_character_wave_handle(10);
+        play_character_sound(10);
         acceleration_y = 0.6f;
         return;
     }
@@ -2317,7 +2317,7 @@ void Sakuya::update_action()
         emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
         consume_spirit(200, 120);
         charge_card_gauge(50);
-        dispatch_character_wave_handle(14);
+        play_character_sound(14);
         return;
     }
     case SakuyaSkillPropellingSilver + SkillStrong: {
@@ -2357,7 +2357,7 @@ void Sakuya::update_action()
         emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
         consume_spirit(200, 120);
         charge_card_gauge(50);
-        dispatch_character_wave_handle(14);
+        play_character_sound(14);
         return;
     }
     case SakuyaSkillBounceNoBounce: {
@@ -2433,14 +2433,14 @@ void Sakuya::update_action()
             }
             if (!frame_timer && frame_index == 5) {
                 state_0 = 1;
-                dispatch_character_wave_handle(11);
+                play_character_sound(11);
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
             }
         }
         if (AT_SEQUENCE_FRAME(1, 2)) {
             state_0 = 2;
-            dispatch_character_wave_handle(11);
+            play_character_sound(11);
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2519,14 +2519,14 @@ void Sakuya::update_action()
             }
             if (!frame_timer && frame_index == 5) {
                 state_0 = 1;
-                dispatch_character_wave_handle(11);
+                play_character_sound(11);
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
             }
         }
         if (AT_SEQUENCE_FRAME(1, 2)) {
             state_0 = 2;
-            dispatch_character_wave_handle(11);
+            play_character_sound(11);
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2557,7 +2557,7 @@ void Sakuya::update_action()
                         position_x,
                     lookup_orientation_sine_quantized_abs(45.0f) * 70.0 + position_y + 100.0,
                     facing, 1, request, 4);
-                dispatch_character_wave_handle(11);
+                play_character_sound(11);
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
             }
@@ -2570,7 +2570,7 @@ void Sakuya::update_action()
                     position_x,
                 lookup_orientation_sine_quantized_abs(45.0f) * 70.0 + position_y + 100.0, facing, 1,
                 request, 4);
-            dispatch_character_wave_handle(11);
+            play_character_sound(11);
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2601,7 +2601,7 @@ void Sakuya::update_action()
                         position_x,
                     lookup_orientation_sine_quantized_abs(135.0f) * 70.0 + position_y + 100.0,
                     facing, 1, request, 4);
-                dispatch_character_wave_handle(11);
+                play_character_sound(11);
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
             }
@@ -2614,7 +2614,7 @@ void Sakuya::update_action()
                     position_x,
                 lookup_orientation_sine_quantized_abs(135.0f) * 70.0 + position_y + 100.0, facing,
                 1, request, 4);
-            dispatch_character_wave_handle(11);
+            play_character_sound(11);
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2728,7 +2728,7 @@ void Sakuya::update_action()
                     lookup_orientation_sine_quantized_abs(4.0f) * 200.0 + position_y + 100.0,
                     facing, 1, request, 3);
             }
-            dispatch_character_wave_handle(12);
+            play_character_sound(12);
         }
         if (sequence_index == 1 && !frame_index && !button_held) {
             select_sequence(0);
@@ -2844,7 +2844,7 @@ void Sakuya::update_action()
                     lookup_orientation_sine_quantized_abs(11.0f) * 200.0 + position_y + 100.0,
                     facing, 1, request, 3);
             }
-            dispatch_character_wave_handle(12);
+            play_character_sound(12);
         }
         if (sequence_index == 1 && !frame_index && !button_held) {
             select_sequence(0);
@@ -2971,7 +2971,7 @@ void Sakuya::update_action()
                     lookup_orientation_sine_quantized_abs(4.0f) * 200.0 + position_y + 100.0,
                     facing, 1, request, 3);
             }
-            dispatch_character_wave_handle(12);
+            play_character_sound(12);
         }
         if (!frame_timer && frame_index == 7)
             acceleration_y = 0.5f;
@@ -3096,7 +3096,7 @@ void Sakuya::update_action()
                     lookup_orientation_sine_quantized_abs(11.0f) * 200.0 + position_y + 100.0,
                     facing, 1, request, 3);
             }
-            dispatch_character_wave_handle(12);
+            play_character_sound(12);
         }
         if (!frame_timer && frame_index == 7)
             acceleration_y = 0.5f;
@@ -3178,7 +3178,7 @@ void Sakuya::update_action()
             break;
         }
         }
-        dispatch_character_wave_handle(15);
+        play_character_sound(15);
         return;
     }
     case SakuyaSkillRikenNoKen + SkillStrong: {
@@ -3273,7 +3273,7 @@ void Sakuya::update_action()
             break;
         }
         }
-        dispatch_character_wave_handle(15);
+        play_character_sound(15);
         return;
     }
     case SakuyaSkillRikenNoKen + SkillAirborne: {
@@ -3369,7 +3369,7 @@ void Sakuya::update_action()
             break;
         }
         }
-        dispatch_character_wave_handle(15);
+        play_character_sound(15);
         return;
     }
     case SakuyaSkillRikenNoKen + SkillAirborneStrong: {
@@ -3481,7 +3481,7 @@ void Sakuya::update_action()
             break;
         }
         }
-        dispatch_character_wave_handle(15);
+        play_character_sound(15);
         return;
     }
     case SakuyaSkillVanishingEverything: {
@@ -3506,7 +3506,7 @@ void Sakuya::update_action()
             if (skill_levels[SakuyaLevelVanishingEverything] >= 4)
                 velocity_y = 15.0;
             acceleration_y = 0.25f;
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
             return;
         }
         if (sequence_index == 3) {
@@ -3570,7 +3570,7 @@ void Sakuya::update_action()
             if (skill_levels[SakuyaLevelVanishingEverything] >= 4)
                 velocity_y = 15.0;
             acceleration_y = 0.25f;
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
             return;
         }
         if (sequence_index == 3) {
@@ -3641,7 +3641,7 @@ void Sakuya::update_action()
                     if (tilt_2 > 10)
                         tilt_2 = 10;
                 }
-                dispatch_character_wave_handle(9);
+                play_character_sound(9);
                 if (flag_4 == 1) {
                     float request[3];
                     double angle = tilt_2 + 30.0;
@@ -3699,7 +3699,7 @@ void Sakuya::update_action()
                                            1, 1, request, 3);
             pending_time_stop = 60;
             next_sequence_block();
-            dispatch_character_wave_handle(16);
+            play_character_sound(16);
         }
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_START(1)) {
@@ -3732,7 +3732,7 @@ void Sakuya::update_action()
                         attack_state.opponent->position_y + 100.0,
                     facing, 1, request, 3);
             }
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
             position_x = 150 * facing + attack_state.opponent->position_x;
             position_y = stage_surface_height_at_x(this);
         }
@@ -3751,7 +3751,7 @@ void Sakuya::update_action()
                                            1, 1, request, 3);
             pending_time_stop = 60;
             next_sequence_block();
-            dispatch_character_wave_handle(16);
+            play_character_sound(16);
         }
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_START(1)) {
@@ -3784,7 +3784,7 @@ void Sakuya::update_action()
                         attack_state.opponent->position_y + 100.0,
                     facing, 1, request, 3);
             }
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
             position_x = 150 * facing + attack_state.opponent->position_x;
             position_y = stage_surface_height_at_x(this);
         }
@@ -3820,7 +3820,7 @@ void Sakuya::update_action()
                 if (tilt_2 > 10)
                     tilt_2 = 10;
             }
-            dispatch_character_wave_handle(29);
+            play_character_sound(29);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
@@ -3867,7 +3867,7 @@ void Sakuya::update_action()
                                            (count_0 + 1) * facing * 20 + position_x, position_y,
                                            facing, 1, request, 3);
             if (count_0 == 1) {
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 consume_spirit(200, 120);
             }
             ++count_0;
@@ -3879,7 +3879,7 @@ void Sakuya::update_action()
     }
     case SakuyaSpellKillingDoll: {
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1) {
             if (sequence_time > 35) {
                 next_sequence_block();
@@ -3914,7 +3914,7 @@ void Sakuya::update_action()
         }
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_START(1))
-            dispatch_character_wave_handle(50);
+            play_character_sound(50);
         if (AT_SEQUENCE_FRAME(0, 3)) {
             SPELL_FLASH(position_x - 23 * facing, position_y + 158.0, 2);
         }
@@ -3922,7 +3922,7 @@ void Sakuya::update_action()
     }
     case SakuyaSpellPrivateSquare: {
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 4 && sequence_time >= 45)
             next_sequence_block();
         ADVANCE_TO(FighterStand);
@@ -3933,7 +3933,7 @@ void Sakuya::update_action()
             float request[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(ALTERNATING_STOP_SCREEN_EFFECT, 640.0f, 480.0f, 1, -2,
                                            request, 3);
-            dispatch_character_wave_handle(52);
+            play_character_sound(52);
             alternating_time_stop_ticks = 300;
         }
         return;
@@ -3941,7 +3941,7 @@ void Sakuya::update_action()
     case SakuyaSpellInscribeRedSoul: {
         if (!sequence_index || sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1) {
             if (!(sequence_time % 4)) {
                 float request[3] = {0.0f, 0.0f, 0.0f};
@@ -3952,7 +3952,7 @@ void Sakuya::update_action()
                 spawn_owned_object_via_manager(SakuyaObjectInscribeRedSoul,
                                                60 * facing + position_x, position_y + 130.0, facing,
                                                1, request, 3);
-                dispatch_character_wave_handle(54);
+                play_character_sound(54);
             }
             if (sequence_time > 90) {
                 next_sequence_block();
@@ -3981,14 +3981,14 @@ void Sakuya::update_action()
     }
     case SakuyaSpellNightMistMurderer: {
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1 && sequence_time > 60) {
             next_sequence_block();
             return;
         }
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_START(1))
-            dispatch_character_wave_handle(51);
+            play_character_sound(51);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 3) {
             SPELL_FLASH(position_x - 23 * facing, position_y + 158.0, 4);
         }
@@ -4011,7 +4011,7 @@ void Sakuya::update_action()
     }
     case SakuyaSpellSakuyasWorld: {
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1 && sequence_time >= 60) {
             next_sequence_block();
             SPELL_FLASH(26 * facing + position_x, position_y + 88.0, 5);
@@ -4023,7 +4023,7 @@ void Sakuya::update_action()
             float request[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(CONTINUOUS_STOP_SCREEN_EFFECT, 640.0f, 480.0f, 1, -2,
                                            request, 3);
-            dispatch_character_wave_handle(53);
+            play_character_sound(53);
             pending_time_stop = 40;
             continuous_time_stop_ticks = 300;
         }
@@ -4032,7 +4032,7 @@ void Sakuya::update_action()
     case SakuyaSpellSoulSculpture: {
         if (!sequence_index || sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1) {
             if (!(sequence_time % 4)) {
                 float request[3] = {0.0f, 0.0f, 0.0f};
@@ -4045,7 +4045,7 @@ void Sakuya::update_action()
                 request[2] = 2.0f;
                 spawn_owned_object_via_manager(SakuyaObjectSoulSculpture, 60 * facing + position_x,
                                                position_y + 130.0, facing, 1, request, 3);
-                dispatch_character_wave_handle(54);
+                play_character_sound(54);
             }
             if (sequence_time > 90) {
                 next_sequence_block();
@@ -4074,7 +4074,7 @@ void Sakuya::update_action()
     }
     case SakuyaSpellSilverBound: {
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1 && sequence_time > 36) {
             next_sequence_block();
             return;
@@ -4087,7 +4087,7 @@ void Sakuya::update_action()
         }
         if (frame_timer || frame_index != 8)
             return;
-        dispatch_character_wave_handle(15);
+        play_character_sound(15);
         for (float i = 0.0f; i < 30.0; i += 1.0) {
             float request[4];
             request[0] = i * 12.0;
@@ -4104,7 +4104,7 @@ void Sakuya::update_action()
     case SakuyaSpellEternalMeek: {
         if (!sequence_index || sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1) {
             if (!(sequence_time % 2)) {
                 float request[3];
@@ -4113,7 +4113,7 @@ void Sakuya::update_action()
                 if (!(sequence_time % 10)) {
                     request[1] = RANDOM_FLOAT(50) * 0.1f + 15.0;
                     request[2] = 1.0f;
-                    dispatch_character_wave_handle(2);
+                    play_character_sound(2);
                 } else {
                     request[1] = RANDOM_FLOAT(50) * 0.1f + 10.0;
                     request[2] = 0.0f;
@@ -4153,7 +4153,7 @@ void Sakuya::update_action()
     }
     case SakuyaSpellLuminesRicochet: {
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         ADVANCE_TO(FighterStand);
         if (sequence_index || frame_timer)
             return;
@@ -4171,12 +4171,12 @@ void Sakuya::update_action()
         request[3] = 14.0f;
         spawn_owned_object_via_manager(SakuyaObjectLuminesRicochet, 100 * facing + position_x,
                                        position_y + 110.0, facing, 1, request, 4);
-        dispatch_character_wave_handle(15);
+        play_character_sound(15);
         return;
     }
     case SakuyaSpellStopwatch: {
         resolve_stage_surface_landing_transition();
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1 && sequence_time >= 40)
             next_sequence_block();
         if (sequence_index == 4 && sequence_time >= 45)
@@ -4186,13 +4186,13 @@ void Sakuya::update_action()
             return;
         if (!frame_timer && !frame_index && sequence_index == 2) {
             pending_time_stop = 40;
-            dispatch_indexed_event_member(SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
             emit_effect(CommonEffectSpellCall, 26 * facing + position_x, position_y + 88.0, facing,
                         1);
-            dispatch_indexed_sequence_window(0, 4, 60);
+            use_hand_card(0, 4, 60);
             continuous_time_stop_ticks = 0;
             alternating_time_stop_ticks = 0;
-            advance_secondary_event_effect_cycle();
+            advance_weather_forecast();
         }
         if (!AT_SEQUENCE_START(4))
             return;
@@ -4248,11 +4248,11 @@ void Sakuya::update_action()
         spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0,
                                        facing, 1, request, 3);
         emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
-        dispatch_character_wave_handle(53);
+        play_character_sound(53);
         return;
     }
     case SakuyaSpellSilverBound + SpellAirborne: {
-        publish_texture_state(5, 2);
+        show_spell_background(5, 2);
         if (sequence_index == 1 && sequence_time > 36) {
             next_sequence_block();
             return;
@@ -4300,7 +4300,7 @@ void Sakuya::update_action()
         ADVANCE_TO(FighterStand);
         if (!(sequence_index == 0 && frame_timer == 0 && frame_index == 8))
             return;
-        dispatch_indexed_event_member(SystemSoundSpiritualStrike);
+        play_shared_sound(SystemSoundSpiritualStrike);
         emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
         emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
         emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
@@ -4315,7 +4315,7 @@ void Sakuya::update_action()
             velocity_x = 0.0;
         ADVANCE_TO(FighterStand);
         if (!frame_timer && frame_index == 3) {
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
             carry_dash_momentum = 0;
         }
         return;
@@ -4326,7 +4326,7 @@ void Sakuya::update_action()
             if (velocity_x < 12.0)
                 velocity_x = 12.0;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryIdle);
             return;
         }
@@ -4335,7 +4335,7 @@ void Sakuya::update_action()
             emit_effect(CommonEffectDashRing, 80 * facing + position_x, position_y + 80.0, facing,
                         1);
             emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, facing, 1);
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         }
         if (sequence_index == 1) {
             if (!(sequence_time % 5)) {
@@ -4374,7 +4374,7 @@ void Sakuya::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryIdle);
             return;
         }
@@ -4383,7 +4383,7 @@ void Sakuya::update_action()
             velocity_y = 4.0;
             emit_effect(CommonEffectDashRing, position_x, position_y + 80.0, -facing, 1);
             emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, -facing, 1);
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         }
         return;
     }
@@ -4397,7 +4397,7 @@ void Sakuya::update_action()
         ADVANCE_TO(FighterStoryIdle);
         if (!AT_SEQUENCE_FRAME(0, 7))
             return;
-        dispatch_character_wave_handle(15);
+        play_character_sound(15);
         switch (g_battle_difficulty) {
         case DifficultyLunatic: {
             for (float i = 0.0f; i < 30.0; i += 1.0) {
@@ -4492,7 +4492,7 @@ void Sakuya::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryFall);
             acceleration_y = 0.25f;
             return;
@@ -4504,7 +4504,7 @@ void Sakuya::update_action()
         }
         if (AT_SEQUENCE_FRAME(3, 7)) {
             acceleration_y = 0.0;
-            dispatch_character_wave_handle(15);
+            play_character_sound(15);
             switch (g_battle_difficulty) {
             case DifficultyLunatic: {
                 for (float i = 0.0f; i < 30.0; i += 1.0) {
@@ -4598,7 +4598,7 @@ void Sakuya::update_action()
         ADVANCE_TO(FighterStoryIdle);
         if (!AT_SEQUENCE_START(3))
             return;
-        dispatch_character_wave_handle(53);
+        play_character_sound(53);
         float request[3] = {RANDOM_FLOAT(360), 15.0f, 4.0f};
         spawn_owned_object_via_manager(SakuyaStoryObjectStopwatch, position_x, position_y + 130.0,
                                        facing, 1, request, 3);
@@ -4759,7 +4759,7 @@ void Sakuya::update_action()
                 break;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryFall);
             acceleration_y = 0.25f;
             return;
@@ -4771,7 +4771,7 @@ void Sakuya::update_action()
         }
         if (AT_SEQUENCE_FRAME(3, 7)) {
             acceleration_y = 0.0;
-            dispatch_character_wave_handle(1);
+            play_character_sound(1);
             flag_0 = 1;
         }
         if (AT_SEQUENCE_FRAME(5, 1))
@@ -4807,7 +4807,7 @@ void Sakuya::update_action()
             }
             velocity_y = 30.0;
             acceleration_y = 0.25f;
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
             return;
         }
         if (sequence_index == 3) {
@@ -4849,7 +4849,7 @@ void Sakuya::update_action()
         resolve_stage_surface_landing_transition();
         if (sequence_index == 1) {
             if (sequence_time == 40) {
-                dispatch_character_wave_handle(53);
+                play_character_sound(53);
                 continuous_time_stop_ticks = 60;
                 attack_state.opponent->color_mode = ColorModeGrayscale;
                 float request[3] = {0.0f, 0.0f, 0.0f};
@@ -4942,7 +4942,7 @@ void Sakuya::update_action()
             break;
         }
         }
-        dispatch_character_wave_handle(55);
+        play_character_sound(55);
         return;
     }
     case SakuyaSilverAcute360Pattern: {
@@ -4964,7 +4964,7 @@ void Sakuya::update_action()
             }
             if (sequence_time >= threshold) {
                 next_sequence_block();
-                dispatch_character_wave_handle(53);
+                play_character_sound(53);
                 continuous_time_stop_ticks = 60;
                 attack_state.opponent->color_mode = ColorModeGrayscale;
                 float request[3] = {0.0f, 0.0f, 0.0f};
@@ -5006,7 +5006,7 @@ void Sakuya::update_action()
                             attack_state.opponent->position_y + 100.0,
                         facing, 1, request, 3);
                 }
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 switch (g_battle_difficulty) {
                 case DifficultyHard:
                 case DifficultyLunatic: {
@@ -5038,21 +5038,21 @@ void Sakuya::update_action()
             return;
         story_spell_result_eligible = 1;
         set_story_card_banner(-1);
-        publish_texture_state(2, -1);
+        show_spell_background(2, -1);
         restore_health_to_max();
         control_step = 0;
         control_phase = 1;
         cpu_input_plan = CPU_PLAN_UNSELECTED;
         control_delay = 0;
         cpu_combo_roll = 0;
-        dispatch_indexed_event_member(SystemSoundSpellDeclare);
+        play_shared_sound(SystemSoundSpellDeclare);
         return;
     }
     case FighterStoryEntranceLeap: {
         if (!sequence_index) {
             velocity_y -= 0.3f;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -5066,7 +5066,7 @@ void Sakuya::update_action()
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 select_sequence(3);
                 position_x = 480.0f;
                 position_y = stage_surface_height_at_x(this);
@@ -5082,7 +5082,7 @@ void Sakuya::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryIdle);
             return;
         }
@@ -5094,7 +5094,7 @@ void Sakuya::update_action()
             request[2] = 7.0f;
             spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x, position_y,
                                            facing, 1, request, 3);
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
         }
         return;
     }
@@ -5102,5 +5102,5 @@ void Sakuya::update_action()
         update_common_action_state();
         return;
     }
-    advance_frame_and_dispatch();
+    advance_animation();
 }

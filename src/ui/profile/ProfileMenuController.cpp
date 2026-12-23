@@ -15,7 +15,7 @@ enum {
     ImeResultString = 0x0800
 };
 
-static bool profile_non_lead(unsigned char value)
+static bool is_single_byte_character(unsigned char value)
 {
     if (value < 0x81)
         return true;
@@ -97,7 +97,7 @@ void __stdcall insert_profile_input_character(char value)
         --g_profile_menu_controller.cursor_byte;
 
     char last = g_profile_menu_controller.edit_text[g_profile_menu_controller.max_text_bytes - 1];
-    if (!profile_non_lead(last)) {
+    if (!is_single_byte_character(last)) {
         g_profile_menu_controller.edit_text[g_profile_menu_controller.max_text_bytes - 1] = 0;
         g_profile_menu_controller.edit_text[g_profile_menu_controller.max_text_bytes] = 0;
     } else {
@@ -133,7 +133,7 @@ void __cdecl delete_profile_input_character()
         return;
 
     char suffix[1024];
-    if (!profile_non_lead(current))
+    if (!is_single_byte_character(current))
         strcpy_s(suffix, sizeof(suffix),
                  &g_profile_menu_controller.edit_text[g_profile_menu_controller.cursor_byte + 2]);
     else
@@ -150,7 +150,7 @@ void __cdecl delete_profile_input_character()
               1024 - g_profile_menu_controller.cursor_byte, suffix, copy_length);
 
     char last = g_profile_menu_controller.edit_text[g_profile_menu_controller.max_text_bytes - 1];
-    if (!profile_non_lead(last)) {
+    if (!is_single_byte_character(last)) {
         g_profile_menu_controller.edit_text[g_profile_menu_controller.max_text_bytes - 1] = 0;
         g_profile_menu_controller.edit_text[g_profile_menu_controller.max_text_bytes] = 0;
     } else {

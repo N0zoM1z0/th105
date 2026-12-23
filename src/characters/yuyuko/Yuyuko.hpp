@@ -9,7 +9,7 @@ public:
     virtual void update_action();
     virtual void finalize_action();
     virtual void initialize_battle_state();
-    virtual void dispatch_input();
+    virtual void choose_input_action();
     virtual void update_cpu_action_policy();
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
@@ -40,7 +40,7 @@ public:
     __forceinline void finish_story_state();
     __forceinline void ground_face();
     __forceinline void idle_motion();
-    __forceinline void mode_melee(float mode, int xoff = 0, double height = 0.0);
+    __forceinline void spawn_melee(float mode, int xoff = 0, double height = 0.0);
     __forceinline void orbit_spell(int object, float *packet, bool reverse);
     __forceinline th105::Character *owner();
     __forceinline void pair_ageha_shisou(bool air);

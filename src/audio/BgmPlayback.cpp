@@ -30,7 +30,7 @@ extern "C" void __cdecl load_bgm_source(const char *path)
         BgmHandleResult handle;
         handle.value = g_bgm_handle;
         g_bgm_service.play(handle, path, false, 1.0f);
-        g_score_data.publish_bgm_path(path);
+        g_score_data.record_played_bgm(path);
     }
 }
 
@@ -45,7 +45,7 @@ extern "C" void __cdecl play_bgm(const char *path)
         handle.value = g_bgm_handle;
         g_bgm_service.play(handle, path, true, 1.0f);
         g_bgm_service.schedule_or_start(g_bgm_handle, 500);
-        g_score_data.publish_bgm_path(path);
+        g_score_data.record_played_bgm(path);
         return;
     }
     g_bgm_service.schedule_or_start(g_bgm_handle, 0);
@@ -62,7 +62,7 @@ void __cdecl transition_bgm(const char *path, int duration_ms, bool handoff_play
     else
         g_bgm_service.schedule_or_start(next.value, 0);
     g_bgm_service.set_level(next.value, duration_ms, 1000, 1.0f);
-    g_score_data.publish_bgm_path(path);
+    g_score_data.record_played_bgm(path);
     g_bgm_handle = next.value;
 }
 

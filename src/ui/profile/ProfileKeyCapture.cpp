@@ -1,5 +1,5 @@
 #include "ui/profile/ProfileSubmenus.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "input/InputManager.hpp"
 #include <stdlib.h>
 namespace th105 {
@@ -25,7 +25,7 @@ bool CProfileKeyConfig::capture_binding()
                 if (!duplicate) {
                     draft.codes[next_binding_row] = key;
                     ++next_binding_row;
-                    dispatch_indexed_event(SystemSoundConfirm);
+                    play_system_sound(SystemSoundConfirm);
                 }
             }
         }
@@ -42,7 +42,7 @@ bool CProfileKeyConfig::capture_binding()
                                 draft.codes[i] = -1;
                             draft.source_id = pad;
                             next_binding_row = DIRECTION_ROWS;
-                            dispatch_indexed_event(SystemSoundConfirm);
+                            play_system_sound(SystemSoundConfirm);
                             break;
                         }
                         bool duplicate = false;
@@ -52,7 +52,7 @@ bool CProfileKeyConfig::capture_binding()
                         if (!duplicate) {
                             draft.codes[next_binding_row] = button;
                             ++next_binding_row;
-                            dispatch_indexed_event(SystemSoundConfirm);
+                            play_system_sound(SystemSoundConfirm);
                             if (next_binding_row - DIRECTION_ROWS >=
                                 g_direct_input_backend.get_gamepad_button_count(pad))
                                 next_binding_row = CAPTURE_ROWS;
@@ -66,7 +66,7 @@ bool CProfileKeyConfig::capture_binding()
                 (draft.source_id < 0 || next_binding_row < DIRECTION_ROWS)) {
                 draft.source_id = pad;
                 next_binding_row = DIRECTION_ROWS;
-                dispatch_indexed_event(SystemSoundConfirm);
+                play_system_sound(SystemSoundConfirm);
                 for (int i = DIRECTION_ROWS; i < CAPTURE_ROWS; ++i)
                     draft.codes[i] = -1;
             }

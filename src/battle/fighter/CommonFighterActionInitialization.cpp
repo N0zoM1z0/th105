@@ -1,6 +1,6 @@
 // 0x00477830: initial state of the actions shared by all fighters.
 #include "battle/effects/EffectIds.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "battle/spell/Spell.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/FighterCommandBits.hpp"
@@ -53,7 +53,7 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case FighterLand:
-        dispatch_indexed_event_member(SystemSoundLand);
+        play_shared_sound(SystemSoundLand);
         zero_velocity_acceleration();
         return;
 
@@ -175,7 +175,7 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case FighterWallSlam:
-        advance_secondary_event_effect_cycle();
+        advance_weather_forecast();
         for (int i = 0; i < 5; ++i)
             emit_effect(CommonEffectSmallOrb, position_x, position_y + 100.0, facing, 1);
         ++recoil_0;
@@ -188,8 +188,8 @@ void CharacterEx::initialize_common_action_entry()
         velocity_x = 0;
         velocity_y = 0;
         acceleration_y = 0;
-        publish_battle_layout_scalar(2.0f);
-        dispatch_indexed_event_member(SystemSoundImpact);
+        shake_camera(2.0f);
+        play_shared_sound(SystemSoundImpact);
         rotation_z = 0;
         return;
 
@@ -203,15 +203,15 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case FighterWallBounce:
-        advance_secondary_event_effect_cycle();
+        advance_weather_forecast();
         for (int i = 0; i < 5; ++i)
             emit_effect(CommonEffectSmallOrb, position_x, position_y, facing, 1);
         ++recoil_0;
         velocity_x = 0;
         velocity_y = 0;
         acceleration_y = 0;
-        publish_battle_layout_scalar(4.0f);
-        dispatch_indexed_event_member(SystemSoundImpact);
+        shake_camera(4.0f);
+        play_shared_sound(SystemSoundImpact);
         emit_effect(CommonEffectWallImpact, position_x - facing * 50, position_y + 100.0, facing,
                     1);
         emit_effect(CommonEffectWallBound, position_x - facing * 50, position_y + 100.0, facing, 1);
@@ -219,7 +219,7 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case FighterGroundBounce:
-        advance_secondary_event_effect_cycle();
+        advance_weather_forecast();
         emit_effect(CommonEffectGroundBound, position_x, position_y, facing, -1);
         for (int i = 0; i < 5; ++i)
             emit_effect(CommonEffectSmallOrb, position_x, position_y + 100.0, facing, 1);
@@ -227,7 +227,7 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case FighterGroundImpact:
-        advance_secondary_event_effect_cycle();
+        advance_weather_forecast();
         emit_effect(CommonEffectGroundBound, position_x, position_y, facing, -1);
         for (int i = 0; i < 5; ++i)
             emit_effect(CommonEffectSmallOrb, position_x, position_y, facing, 1);
@@ -614,7 +614,7 @@ void CharacterEx::initialize_common_action_entry()
             }
         }
         emit_effect(skill_card_activation_effect(card_4), position_x, position_y, 1, 1);
-        dispatch_indexed_sequence_window(0, 1, 60);
+        use_hand_card(0, 1, 60);
         return;
     }
 
@@ -631,7 +631,7 @@ void CharacterEx::initialize_common_action_entry()
         work_short_1 = 0;
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
-        dispatch_indexed_sequence_window(0, 1, 60);
+        use_hand_card(0, 1, 60);
         return;
 
     case FIGHTER_USE_HEALING_CARD:
@@ -640,7 +640,7 @@ void CharacterEx::initialize_common_action_entry()
         work_short_1 = 0;
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
-        dispatch_indexed_sequence_window(0, 1, 60);
+        use_hand_card(0, 1, 60);
         return;
 
     case FIGHTER_USE_SPIRIT_REPAIR_CARD:
@@ -649,14 +649,14 @@ void CharacterEx::initialize_common_action_entry()
         work_short_1 = 0;
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
-        dispatch_indexed_sequence_window(0, 1, 60);
+        use_hand_card(0, 1, 60);
         return;
 
     case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        dispatch_indexed_sequence_window(0, 1, 60);
+        use_hand_card(0, 1, 60);
         return;
 
     case FIGHTER_USE_GUARD_REVERSAL_CARD:
@@ -666,7 +666,7 @@ void CharacterEx::initialize_common_action_entry()
         zero_velocity_acceleration();
         emit_effect(CommonEffectGuardCancel, position_x, position_y + 100.0, facing, 1);
         pending_time_stop = 15;
-        dispatch_indexed_sequence_window(0, 1, 60);
+        use_hand_card(0, 1, 60);
         return;
 
     case FighterStoryIdle:
@@ -698,7 +698,7 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case FighterStoryLand:
-        dispatch_indexed_event_member(SystemSoundLand);
+        play_shared_sound(SystemSoundLand);
         zero_velocity_acceleration();
         return;
 

@@ -77,7 +77,6 @@ public:
                           float z_pivot);
     void rotate_xyz(float x_angle, float y_angle, float z_angle, float pivot_x, float pivot_y,
                     float pivot_z);
-    void transform_six(float a, float b, float c, float d, float e, float f);
     void finalize_render();
     // Draw through the battle effect with a colour tint, an alpha and tint,
     // a luma tint or both (0x006654D0..0x006656E0); zero tints draw plainly.

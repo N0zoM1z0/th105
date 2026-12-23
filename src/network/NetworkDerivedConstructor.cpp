@@ -5,12 +5,12 @@ namespace th105 {
 
 CNetworkServer::CNetworkServer()
 {
-    transport.publish_callback(this);
+    transport.set_event_listener(this);
 }
 
 CNetworkClient::CNetworkClient()
 {
-    transport.publish_callback(this);
+    transport.set_event_listener(this);
 }
 
 CNetworkBase *__cdecl create_connect_session()

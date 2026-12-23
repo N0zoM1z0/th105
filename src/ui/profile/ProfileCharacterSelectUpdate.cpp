@@ -1,6 +1,6 @@
 #include "input/InputButtonIndex.hpp"
 #include "ProfileSubmenus.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "input/MenuInput.hpp"
 #include "ProfileDeckEdit.hpp"
 #include "ui/design/GuideOverlay.hpp"
@@ -21,7 +21,7 @@ bool CProfileCharacterSelect::update()
     guide.update();
 
     if (g_active_menu_input->hold.buttons[InputButtonA] == 1) {
-        dispatch_indexed_event(SystemSoundConfirm);
+        play_system_sound(SystemSoundConfirm);
         if (roster_cursors[ROW_CURSOR].selection < back_row) {
             CProfileDeckEdit *menu =
                 new CProfileDeckEdit(edited_profile, character_id, &character_stand);
@@ -31,7 +31,7 @@ bool CProfileCharacterSelect::update()
         return false;
     } else if (g_active_menu_input->hold.buttons[InputButtonB] == 1 ||
                is_menu_initial_press(ScanEscape, false, false, false)) {
-        dispatch_indexed_event(SystemSoundCancel);
+        play_system_sound(SystemSoundCancel);
         return false;
     }
 
@@ -39,7 +39,7 @@ bool CProfileCharacterSelect::update()
     unsigned char changed = 2 * cursor[ROW_CURSOR].update();
     changed |= cursor[COLUMN_CURSOR].update();
     if (changed != 0) {
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
         int const last_row = back_row;
         int const row = roster_cursors[ROW_CURSOR].selection;
         if (row >= last_row - 1)

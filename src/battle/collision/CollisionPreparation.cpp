@@ -10,7 +10,7 @@ namespace th105 {
 
 namespace {
 
-// Flat view of the AttackObject fields used here; the mirrored descriptor
+// Flat view of the AttackObject fields used here; the mirrored edges
 // path addresses them this way.
 struct CollisionGeometryObject {
     unsigned char unaccessed_head[0xec];
@@ -46,28 +46,28 @@ struct CollisionGeometryObject {
     signed char hurt_box_count;
     LocalAabb hurt_boxes[5];
     LocalAabb attack_boxes[5];
-    ShapeWords attack_box_shapes[5];
-    ShapeWords hurt_box_shapes[5];
+    RotatedBoxEdges attack_box_shapes[5];
+    RotatedBoxEdges hurt_box_shapes[5];
     LocalAabb collision_box;
-    ShapeWords *attack_box_shape_ptrs[5];
-    ShapeWords *hurt_box_shape_ptrs[5];
+    RotatedBoxEdges *attack_box_shape_ptrs[5];
+    RotatedBoxEdges *hurt_box_shape_ptrs[5];
     LocalAabb *collision_box_ptr;
 
     void transform_box_from_local_frame(LocalAabb *record, LocalAabb *out_box);
     void transform_box_from_local_frame_flipped_y(LocalAabb *record, LocalAabb *out_box);
-    void build_oriented_box_and_descriptor(const LocalAabb *record, short angle, short pivot_x,
-                                           short pivot_y, LocalAabb *out_box,
-                                           ShapeWords *out_descriptor);
+    void build_rotated_box(const LocalAabb *record, short angle, short pivot_x, short pivot_y,
+                           LocalAabb *out_box, RotatedBoxEdges *out_edges);
 };
 
-typedef char CollisionFrameGeometryLayout
-    [offsetof(CharacterFrameData, state_flags) == 0x4c &&
-             offsetof(CharacterFrameData, primary_collision_box) == 0x54 &&
-             offsetof(CharacterFrameData, local_hurt_boxes) == 0x58 &&
-             offsetof(CharacterFrameData, local_attack_boxes) == 0x68 &&
-             offsetof(CharacterFrameData, attack_box_descriptors) == 0x78
-         ? 1
-         : -1];
+typedef char
+    CollisionFrameGeometryLayout[offsetof(CharacterFrameData, state_flags) == 0x4c &&
+                                         offsetof(CharacterFrameData, primary_collision_box) ==
+                                             0x54 &&
+                                         offsetof(CharacterFrameData, local_hurt_boxes) == 0x58 &&
+                                         offsetof(CharacterFrameData, local_attack_boxes) == 0x68 &&
+                                         offsetof(CharacterFrameData, attack_box_edges) == 0x78
+                                     ? 1
+                                     : -1];
 typedef char CollisionBoundsGeometryLayout[offsetof(AttackBounds, box) == 0 &&
                                                    offsetof(AttackBounds, angle) == 0x10 &&
                                                    offsetof(AttackBounds, pivot_x) == 0x12 &&
@@ -128,10 +128,9 @@ void CollisionGeometryObject::transform_box_from_local_frame_flipped_y(LocalAabb
     out_box->bottom = record->top - static_cast<int>(ceil(position_y));
 }
 
-void CollisionGeometryObject::build_oriented_box_and_descriptor(const LocalAabb *record,
-                                                                short angle, short pivot_x,
-                                                                short pivot_y, LocalAabb *out_box,
-                                                                ShapeWords *out_descriptor)
+void CollisionGeometryObject::build_rotated_box(const LocalAabb *record, short angle, short pivot_x,
+                                                short pivot_y, LocalAabb *out_box,
+                                                RotatedBoxEdges *out_edges)
 {
     float cosine = lookup_orientation_cosine(angle);
     float sine = lookup_orientation_sine(angle);
@@ -146,10 +145,10 @@ void CollisionGeometryObject::build_oriented_box_and_descriptor(const LocalAabb 
                              static_cast<int>((record->top - pivot_y) * sine) + pivot_x;
             out_box->bottom = static_cast<int>((record->right - pivot_x) * sine) +
                               static_cast<int>((record->top - pivot_y) * cosine) + pivot_y;
-            out_descriptor->x0 = (record->bottom - record->top) * sine;
-            out_descriptor->y0 = -static_cast<int>((record->bottom - record->top) * cosine);
-            out_descriptor->x1 = (record->right - record->left) * cosine;
-            out_descriptor->y1 = (record->right - record->left) * sine;
+            out_edges->x0 = (record->bottom - record->top) * sine;
+            out_edges->y0 = -static_cast<int>((record->bottom - record->top) * cosine);
+            out_edges->x1 = (record->right - record->left) * cosine;
+            out_edges->y1 = (record->right - record->left) * sine;
         } else {
             out_box->left = static_cast<int>((record->right - pivot_x) * cosine) -
                             static_cast<int>((record->bottom - pivot_y) * sine) + pivot_x;
@@ -159,10 +158,10 @@ void CollisionGeometryObject::build_oriented_box_and_descriptor(const LocalAabb 
                              static_cast<int>((record->top - pivot_y) * sine) + pivot_x;
             out_box->bottom = static_cast<int>((record->left - pivot_x) * sine) +
                               static_cast<int>((record->top - pivot_y) * cosine) + pivot_y;
-            out_descriptor->x0 = -static_cast<int>((record->right - record->left) * cosine);
-            out_descriptor->y0 = -static_cast<int>((record->right - record->left) * sine);
-            out_descriptor->x1 = (record->bottom - record->top) * sine;
-            out_descriptor->y1 = -static_cast<int>((record->bottom - record->top) * cosine);
+            out_edges->x0 = -static_cast<int>((record->right - record->left) * cosine);
+            out_edges->y0 = -static_cast<int>((record->right - record->left) * sine);
+            out_edges->x1 = (record->bottom - record->top) * sine;
+            out_edges->y1 = -static_cast<int>((record->bottom - record->top) * cosine);
         }
     } else {
         if (cosine >= 0.0f) {
@@ -174,10 +173,10 @@ void CollisionGeometryObject::build_oriented_box_and_descriptor(const LocalAabb 
                              static_cast<int>((record->bottom - pivot_y) * sine) + pivot_x;
             out_box->bottom = static_cast<int>((record->right - pivot_x) * sine) +
                               static_cast<int>((record->bottom - pivot_y) * cosine) + pivot_y;
-            out_descriptor->x0 = (record->right - record->left) * cosine;
-            out_descriptor->y0 = (record->right - record->left) * sine;
-            out_descriptor->x1 = -static_cast<int>((record->bottom - record->top) * sine);
-            out_descriptor->y1 = (record->bottom - record->top) * cosine;
+            out_edges->x0 = (record->right - record->left) * cosine;
+            out_edges->y0 = (record->right - record->left) * sine;
+            out_edges->x1 = -static_cast<int>((record->bottom - record->top) * sine);
+            out_edges->y1 = (record->bottom - record->top) * cosine;
         } else {
             out_box->left = static_cast<int>((record->right - pivot_x) * cosine) -
                             static_cast<int>((record->top - pivot_y) * sine) + pivot_x;
@@ -187,10 +186,10 @@ void CollisionGeometryObject::build_oriented_box_and_descriptor(const LocalAabb 
                              static_cast<int>((record->bottom - pivot_y) * sine) + pivot_x;
             out_box->bottom = static_cast<int>((record->left - pivot_x) * sine) +
                               static_cast<int>((record->bottom - pivot_y) * cosine) + pivot_y;
-            out_descriptor->x0 = -static_cast<int>((record->bottom - record->top) * sine);
-            out_descriptor->y0 = (record->bottom - record->top) * cosine;
-            out_descriptor->x1 = -static_cast<int>((record->right - record->left) * cosine);
-            out_descriptor->y1 = -static_cast<int>((record->right - record->left) * sine);
+            out_edges->x0 = -static_cast<int>((record->bottom - record->top) * sine);
+            out_edges->y0 = (record->bottom - record->top) * cosine;
+            out_edges->x1 = -static_cast<int>((record->right - record->left) * cosine);
+            out_edges->y1 = -static_cast<int>((record->right - record->left) * sine);
         }
     }
 }
@@ -217,7 +216,7 @@ void __fastcall prepare_collision_geometry_from_frame(::AttackObject *object)
         self->hurt_box_count = self->collision_frame->local_hurt_boxes.size();
 
         for (int i = 0; i < self->attack_box_count; ++i) {
-            if (self->collision_frame->attack_box_descriptors[i] == 0 &&
+            if (self->collision_frame->attack_box_edges[i] == 0 &&
                 (self->collision_frame->state_flags & PatRotateLocalAttackBoxes) == 0) {
                 self->attack_box_shape_ptrs[i] = 0;
             } else {
@@ -234,30 +233,30 @@ void __fastcall prepare_collision_geometry_from_frame(::AttackObject *object)
     }
 
     LocalAabb local_box;
-    ShapeWords local_shape;
+    RotatedBoxEdges local_shape;
     int index;
     for (index = 0; index < static_cast<int>(self->collision_frame->local_attack_boxes.size());
          ++index) {
-        if (self->collision_frame->attack_box_descriptors[index] != 0) {
+        if (self->collision_frame->attack_box_edges[index] != 0) {
             self->transform_box_from_local_frame_flipped_y(
                 &self->collision_frame->local_attack_boxes.at(index), &self->attack_boxes[index]);
             if (self->facing > 0) {
                 *self->attack_box_shape_ptrs[index] =
-                    *self->collision_frame->attack_box_descriptors[index];
+                    *self->collision_frame->attack_box_edges[index];
             } else {
                 self->attack_box_shape_ptrs[index]->x0 =
-                    self->collision_frame->attack_box_descriptors[index]->x1;
+                    self->collision_frame->attack_box_edges[index]->x1;
                 self->attack_box_shape_ptrs[index]->y0 =
-                    -self->collision_frame->attack_box_descriptors[index]->y1;
+                    -self->collision_frame->attack_box_edges[index]->y1;
                 self->attack_box_shape_ptrs[index]->x1 =
-                    self->collision_frame->attack_box_descriptors[index]->x0;
+                    self->collision_frame->attack_box_edges[index]->x0;
                 self->attack_box_shape_ptrs[index]->y1 =
-                    -self->collision_frame->attack_box_descriptors[index]->y0;
+                    -self->collision_frame->attack_box_edges[index]->y0;
             }
         } else if ((self->collision_frame->state_flags & PatRotateLocalAttackBoxes) != 0) {
-            self->build_oriented_box_and_descriptor(
-                &self->collision_frame->local_attack_boxes.at(index), self->rotation_z,
-                self->center_x, -static_cast<short>(self->center_y), &local_box, &local_shape);
+            self->build_rotated_box(&self->collision_frame->local_attack_boxes.at(index),
+                                    self->rotation_z, self->center_x,
+                                    -static_cast<short>(self->center_y), &local_box, &local_shape);
             self->transform_box_from_local_frame_flipped_y(&local_box, &self->attack_boxes[index]);
             if (self->facing > 0) {
                 *self->attack_box_shape_ptrs[index] = local_shape;
@@ -276,9 +275,9 @@ void __fastcall prepare_collision_geometry_from_frame(::AttackObject *object)
     if ((self->collision_frame->state_flags & PatRotateLocalHurtBoxes) != 0) {
         for (index = 0; index < static_cast<int>(self->collision_frame->local_hurt_boxes.size());
              ++index) {
-            self->build_oriented_box_and_descriptor(
-                &self->collision_frame->local_hurt_boxes.at(index), self->rotation_z,
-                self->center_x, -static_cast<short>(self->center_y), &local_box, &local_shape);
+            self->build_rotated_box(&self->collision_frame->local_hurt_boxes.at(index),
+                                    self->rotation_z, self->center_x,
+                                    -static_cast<short>(self->center_y), &local_box, &local_shape);
             self->transform_box_from_local_frame_flipped_y(&local_box, &self->hurt_boxes[index]);
             if (self->facing > 0) {
                 *self->hurt_box_shape_ptrs[index] = local_shape;
@@ -302,9 +301,8 @@ void __fastcall prepare_collision_geometry_from_frame(::AttackObject *object)
         self->attack_box_count = a_count + 1;
         if (self->bounds->angle != 0) {
             self->attack_box_shape_ptrs[a_count] = &self->attack_box_shapes[a_count];
-            self->build_oriented_box_and_descriptor(&self->bounds->box, self->bounds->angle,
-                                                    self->bounds->pivot_x, self->bounds->pivot_y,
-                                                    &local_box, &local_shape);
+            self->build_rotated_box(&self->bounds->box, self->bounds->angle, self->bounds->pivot_x,
+                                    self->bounds->pivot_y, &local_box, &local_shape);
             self->transform_box_from_local_frame_flipped_y(&local_box,
                                                            &self->attack_boxes[a_count]);
             if (self->facing > 0) {

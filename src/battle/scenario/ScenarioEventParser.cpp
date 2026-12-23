@@ -1,4 +1,4 @@
-#include "battle/BattlePhaseBlock.hpp"
+#include "battle/StoryScenario.hpp"
 #include "battle/scenario/ScenarioEventNameResolver.hpp"
 
 // The same checked deque calls as the Side payload.
@@ -7,7 +7,7 @@ template __declspec(noinline) void std::deque<short>::push_back(const short &);
 
 namespace th105 {
 
-void BattlePhaseBlock::read_opponent_row(MatchSetup::Side *destination)
+void StoryScenario::read_opponent_row(MatchSetup::Side *destination)
 {
     MatchSetup::Side &output = *destination;
     reader.next_int();

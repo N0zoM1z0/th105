@@ -52,8 +52,8 @@ void PracticeSettings::handle_function_keys()
         if (is_menu_initial_press(CycleHandsKey, 0, 0, 0)) {
             int count = StandardHandCapacity;
             do {
-                g_scene_renderer->fighters[0]->discard_front_hand_entry();
-                g_scene_renderer->fighters[1]->discard_front_hand_entry();
+                g_scene_renderer->fighters[0]->discard_front_hand_card();
+                g_scene_renderer->fighters[1]->discard_front_hand_card();
             } while (--count != 0);
             g_scene_renderer->fighters[0]->spell_deck.reset_draw_queue(1);
             g_scene_renderer->fighters[1]->spell_deck.reset_draw_queue(1);

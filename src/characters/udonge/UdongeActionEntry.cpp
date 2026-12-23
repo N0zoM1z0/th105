@@ -1,5 +1,5 @@
 #include "battle/effects/EffectIds.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -134,7 +134,7 @@ void Udonge::finalize_action()
         reset_action_visual_state();
         return;
     case FighterWallSlam: {
-        advance_secondary_event_effect_cycle();
+        advance_weather_forecast();
         int n = 5;
         do {
             emit_effect(CommonEffectSmallOrb, position_x, position_y + 100.0, facing, 1);
@@ -149,8 +149,8 @@ void Udonge::finalize_action()
         velocity_x = 0.0f;
         velocity_y = 0.0f;
         acceleration_y = 0.0f;
-        publish_battle_layout_scalar(2.0f);
-        dispatch_indexed_event_member(SystemSoundImpact);
+        shake_camera(2.0f);
+        play_shared_sound(SystemSoundImpact);
         rotation_z = 0.0f;
         reset_action_visual_state();
         return;
@@ -165,7 +165,7 @@ void Udonge::finalize_action()
         reset_action_visual_state();
         return;
     case FighterWallBounce: {
-        advance_secondary_event_effect_cycle();
+        advance_weather_forecast();
         int n = 5;
         do {
             emit_effect(CommonEffectSmallOrb, position_x, position_y, facing, 1);
@@ -174,8 +174,8 @@ void Udonge::finalize_action()
         velocity_x = 0.0f;
         velocity_y = 0.0f;
         acceleration_y = 0.0f;
-        publish_battle_layout_scalar(4.0f);
-        dispatch_indexed_event_member(SystemSoundImpact);
+        shake_camera(4.0f);
+        play_shared_sound(SystemSoundImpact);
         emit_effect(CommonEffectWallImpact, position_x - facing * 50, position_y + 100.0, facing,
                     1);
         emit_effect(CommonEffectWallBound, position_x - facing * 50, position_y + 100.0, facing, 1);
@@ -184,7 +184,7 @@ void Udonge::finalize_action()
         return;
     }
     case FighterGroundBounce: {
-        advance_secondary_event_effect_cycle();
+        advance_weather_forecast();
         emit_effect(CommonEffectGroundBound, position_x, 0.0f, facing, -1);
         int n = 5;
         do {
@@ -195,7 +195,7 @@ void Udonge::finalize_action()
         return;
     }
     case FighterGroundImpact: {
-        advance_secondary_event_effect_cycle();
+        advance_weather_forecast();
         emit_effect(CommonEffectGroundBound, position_x, 0.0f, facing, -1);
         int n = 5;
         do {
@@ -642,7 +642,7 @@ void Udonge::finalize_action()
         velocity_y = 0.0f;
         opacity = 0;
         work_short_0 = 0;
-        dispatch_character_wave_handle(9);
+        play_character_sound(9);
         return;
     default:
         initialize_common_action_entry();

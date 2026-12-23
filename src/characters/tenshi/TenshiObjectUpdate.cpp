@@ -60,7 +60,7 @@ void TenshiObject::update_action()
         }
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 4)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 4)) {
                 retire();
                 return;
             }
@@ -100,7 +100,7 @@ void TenshiObject::update_action()
             color_green -= 10;
             break;
         case 4:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5)) {
                 retire();
                 return;
             }
@@ -137,7 +137,7 @@ void TenshiObject::update_action()
             STEP_POSITION();
             break;
         case 5:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5)) {
                 retire();
                 return;
             }
@@ -173,7 +173,7 @@ void TenshiObject::update_action()
             retire();
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -181,7 +181,7 @@ void TenshiObject::update_action()
     case TenshiObjectShotC:
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 5)) {
                 retire();
                 return;
             }
@@ -289,7 +289,7 @@ void TenshiObject::update_action()
                                 facing, -1, shot_c_params_2, 3);
                         }
                     }
-                    owner_character->dispatch_character_wave_handle(1);
+                    owner_character->play_character_sound(1);
                     return;
                 }
                 offset_0 += facing * velocity_x;
@@ -321,7 +321,7 @@ void TenshiObject::update_action()
             break;
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -350,7 +350,7 @@ void TenshiObject::update_action()
                 spawn_unparented_related_object(
                     TenshiObjectKongiNoKen, RANDOM_FLOAT(40) + position_x,
                     (surface - RANDOM_FLOAT(50)) - 25.0, facing, 1, kongi_no_ken_params, 3);
-                owner_character->dispatch_character_wave_handle(10);
+                owner_character->play_character_sound(10);
                 kongi_no_ken_params[2] = 6;
                 spawn_unparented_related_object(TenshiObjectKongiNoKen, position_x,
                                                 stage_surface_height_at_x(this), facing, 1,
@@ -427,7 +427,7 @@ void TenshiObject::update_action()
             retire();
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -473,7 +473,7 @@ void TenshiObject::update_action()
             retire();
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -506,8 +506,8 @@ void TenshiObject::update_action()
                                                         stage_surface_height_at_x(this), facing, -1,
                                                         punishment_pillar_params_4, 3);
                 }
-                publish_battle_layout_scalar(10);
-                owner_character->dispatch_character_wave_handle(12);
+                shake_camera(10);
+                owner_character->play_character_sound(12);
                 return;
             }
             STEP_POSITION();
@@ -560,7 +560,7 @@ void TenshiObject::update_action()
             retire();
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -574,7 +574,7 @@ void TenshiObject::update_action()
         case Tenshi::ORBITER_ATTACHED: {
             if (owner_character->orbiter_window_ticks <= 0 ||
                 attack_state.opponent->attack_state.health <= 0 ||
-                emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0))
+                scatter_if_owner_hit(ScatterOnOwnerHit, 0, 0))
                 flag_0 = 1;
             spawn_params[SpawnParamHeading] -= 3.0;
             if (flag_0 == 0) {
@@ -655,7 +655,7 @@ void TenshiObject::update_action()
             break;
         }
         case Tenshi::ORBITER_AIMED_SHOT: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5)) {
                 retire();
                 return;
             }
@@ -683,7 +683,7 @@ void TenshiObject::update_action()
             break;
         }
         case Tenshi::ORBITER_TRAVELING_ORBIT: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5)) {
                 retire();
                 return;
             }
@@ -736,7 +736,7 @@ void TenshiObject::update_action()
             STEP_POSITION();
             break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -838,7 +838,7 @@ void TenshiObject::update_action()
             if (state_0 == 0) {
                 if (owner_character->current_action != TenshiSkillHisouNoIkou &&
                     owner_character->current_action != TenshiSkillHisouNoIkou + SkillStrong) {
-                    emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5);
+                    scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5);
                     state_0 = 2;
                     return;
                 }
@@ -857,7 +857,7 @@ void TenshiObject::update_action()
             if (state_0 == 1) {
                 if (owner_character->current_action != TenshiSkillHisouNoIkou &&
                     owner_character->current_action != TenshiSkillHisouNoIkou + SkillStrong) {
-                    emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5);
+                    scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5);
                     state_0 = 2;
                     return;
                 }
@@ -908,14 +908,14 @@ void TenshiObject::update_action()
                             facing, 1, hisou_no_ikou_params_2, 3);
                     }
                     angle_2 += 12.0;
-                    owner_character->dispatch_character_wave_handle(13);
+                    owner_character->play_character_sound(13);
                 }
             }
             if (state_0 == 2)
                 FADE_OR_RETIRE(10, 10);
             break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -929,7 +929,7 @@ void TenshiObject::update_action()
         case 1: {
             if (owner_character->current_action < TenshiSkillHeavenEarthPress ||
                 owner_character->current_action > TenshiSkillHeavenEarthPress + 4) {
-                emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5);
+                scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5);
                 for (int count = 0; count < 4; ++count) {
                     SET_PAYLOAD(heaven_earth_press_params_2, RANDOM_FLOAT(360),
                                 RANDOM_FLOAT(10) + 4.0, 4);
@@ -987,7 +987,7 @@ void TenshiObject::update_action()
         }
         case 2:
         case 3: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5)) {
                 for (int count = 0; count < 4; ++count) {
                     SET_PAYLOAD(heaven_earth_press_params, RANDOM_FLOAT(360),
                                 RANDOM_FLOAT(10) + 4.0, 4);
@@ -1036,8 +1036,8 @@ void TenshiObject::update_action()
                                           heaven_earth_press_params_3);
                 }
                 if (spawn_params[SpawnParamSpeed] == 1.0) {
-                    owner_character->publish_battle_layout_scalar(10);
-                    owner_character->dispatch_character_wave_handle(15);
+                    owner_character->shake_camera(10);
+                    owner_character->play_character_sound(15);
                     for (int count = 0; count < 8; ++count) {
                         SET_PAYLOAD(heaven_earth_press_params_3, RANDOM_FLOAT(360),
                                     RANDOM_FLOAT(10) + 4.0, 8);
@@ -1083,7 +1083,7 @@ void TenshiObject::update_action()
             STEP_POSITION();
             break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -1101,7 +1101,7 @@ void TenshiObject::update_action()
             STEP_POSITION();
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -1191,7 +1191,7 @@ void TenshiObject::update_action()
         }
         if (owner_character->attack_state.hit_stop != 0)
             return;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(1))
             retire();
@@ -1214,7 +1214,7 @@ void TenshiObject::update_action()
                 spawn_unparented_related_object(
                     TenshiObjectFujouDojouNoKen, RANDOM_FLOAT(10) + position_x,
                     (surface - RANDOM_FLOAT(50)) - 25.0, facing, 1, fujou_dojou_no_ken_params, 3);
-                owner_character->dispatch_character_wave_handle(10);
+                owner_character->play_character_sound(10);
                 fujou_dojou_no_ken_params[2] = 6;
                 spawn_unparented_related_object(
                     TenshiObjectFujouDojouNoKen, (facing * 100) + position_x,
@@ -1292,7 +1292,7 @@ void TenshiObject::update_action()
             retire();
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -1380,7 +1380,7 @@ void TenshiObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -1432,7 +1432,7 @@ void TenshiObject::update_action()
             retire();
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -1450,14 +1450,14 @@ void TenshiObject::update_action()
                 return;
             }
             if (sequence_time == 120)
-                owner_character->publish_battle_layout_scalar(3);
+                owner_character->shake_camera(3);
             if (sequence_time == 240) {
-                owner_character->publish_battle_layout_scalar(7);
-                owner_character->dispatch_character_wave_handle(18);
+                owner_character->shake_camera(7);
+                owner_character->play_character_sound(18);
             }
             if (sequence_time == 420) {
-                owner_character->publish_battle_layout_scalar(10);
-                owner_character->dispatch_character_wave_handle(54);
+                owner_character->shake_camera(10);
+                owner_character->play_character_sound(54);
             }
             if (sequence_time == 420 || sequence_time == 430 || sequence_time == 440 ||
                 sequence_time == 450 || sequence_time == 460 || sequence_time == 470) {
@@ -1497,8 +1497,8 @@ void TenshiObject::update_action()
                         TenshiObjectSenyuuKourakuNoKen, n * 160.0 + RANDOM_FLOAT(120),
                         20.0 - RANDOM_FLOAT(40), facing, 1, senyuu_kouraku_no_ken_params_3, 3);
                 }
-                owner_character->dispatch_character_wave_handle(18);
-                owner_character->publish_battle_layout_scalar(10);
+                owner_character->play_character_sound(18);
+                owner_character->shake_camera(10);
             }
             if (sequence_time == 480) {
                 double y = attack_state.opponent->position_y;
@@ -1537,8 +1537,8 @@ void TenshiObject::update_action()
                         0, attack_state.credited_fighter, 853, x, y, facing, 1,
                         senyuu_kouraku_no_ken_params_4, 3);
                 }
-                owner_character->dispatch_character_wave_handle(54);
-                owner_character->publish_battle_layout_scalar(20);
+                owner_character->play_character_sound(54);
+                owner_character->shake_camera(20);
                 {
                     retire();
                     return;
@@ -1580,7 +1580,7 @@ void TenshiObject::update_action()
             retire();
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -1756,7 +1756,7 @@ void TenshiObject::update_action()
             retire();
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -1785,7 +1785,7 @@ void TenshiObject::update_action()
             }
             position_relative_to_owner_offsets(0, 0);
             if (owner_character->sequence_index == 4 && owner_character->frame_index >= 3) {
-                owner_character->publish_battle_layout_scalar(10);
+                owner_character->shake_camera(10);
                 for (int count = 0; count < 6; ++count) {
                     SET_PAYLOAD(kanameishi_press_params, RANDOM_FLOAT(360), RANDOM_FLOAT(12) + 4.0,
                                 2);
@@ -1817,7 +1817,7 @@ void TenshiObject::update_action()
             STEP_POSITION();
             break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -1861,7 +1861,7 @@ void TenshiObject::update_action()
             color_blue -= 6;
             break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -1951,7 +1951,7 @@ void TenshiObject::update_action()
             break;
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -1981,7 +1981,7 @@ void TenshiObject::update_action()
                     sequence_time = 0;
                     velocity_y = 0;
                     velocity_x = RANDOM_FLOAT(25) + 15.0;
-                    owner_character->dispatch_character_wave_handle(11);
+                    owner_character->play_character_sound(11);
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                     state_0 = 1;
@@ -2059,7 +2059,7 @@ void TenshiObject::update_action()
                     }
                     SET_PAYLOAD(story_sky_stone_params_2, 0, 0, 2);
                     SPAWN_UNPARENTED_WITH(TenshiStoryObjectSkyStone, 1, story_sky_stone_params_2);
-                    owner_character->dispatch_character_wave_handle(1);
+                    owner_character->play_character_sound(1);
                     ++count_2;
                 }
                 if (sequence_time >= lifetime)
@@ -2101,7 +2101,7 @@ void TenshiObject::update_action()
             FADE_OR_RETIRE(10, 10);
             break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -2270,7 +2270,7 @@ void TenshiObject::update_action()
                     break;
                 }
                 if (sequence_time % interval == 0) {
-                    owner_character->dispatch_character_wave_handle(1);
+                    owner_character->play_character_sound(1);
                     SET_PAYLOAD(story_earth_calming_stone_params_2, RANDOM_FLOAT(360), 5, 4);
                     spawn_unparented_related_object(TenshiStoryObjectEarthCalmingStone,
                                                     (lookup_orientation_cosine_quantized_abs(
@@ -2298,7 +2298,7 @@ void TenshiObject::update_action()
                 velocity_x *= 0.99f;
                 aux_sprite->position_x = position_x;
                 if (velocity_y + position_y <= stage_surface_height_at_x(this)) {
-                    owner_character->dispatch_character_wave_handle(2);
+                    owner_character->play_character_sound(2);
                     position_y = stage_surface_height_at_x(this);
                     state_0 = 2;
                     velocity_y = velocity_x = 0;
@@ -2346,7 +2346,7 @@ void TenshiObject::update_action()
             break;
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -2403,7 +2403,7 @@ void TenshiObject::update_action()
             break;
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -2477,7 +2477,7 @@ void TenshiObject::update_action()
                 spawn_parented_related_object(TenshiStoryObjectScarletWeatherRhapsody, position_x,
                                               position_y, facing, 1,
                                               story_scarlet_weather_rhapsody_params_9, 5);
-                owner_character->dispatch_character_wave_handle(13);
+                owner_character->play_character_sound(13);
             }
             if (owner_character->state_4 == 4) {
                 switch (g_battle_difficulty) {
@@ -2781,7 +2781,7 @@ void TenshiObject::update_action()
                     retire();
                     return;
                 }
-                owner_character->dispatch_character_wave_handle(1);
+                owner_character->play_character_sound(1);
                 for (float n = 0; n < 16.0f; n += 1.0) {
                     angle_1 = n * 22.5 - counter_0 * 3.0;
                     story_scarlet_weather_rhapsody_params_3[0] = angle_1 + 45.0;
@@ -2851,7 +2851,7 @@ void TenshiObject::update_action()
             break;
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -3008,7 +3008,7 @@ void TenshiObject::update_action()
             break;
         }
         position_y += velocity_y;
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -3145,7 +3145,7 @@ void TenshiObject::update_action()
             break;
         }
         position_y += velocity_y;
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -3202,14 +3202,14 @@ void TenshiObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
         return;
     case FighterObjectParticle:
         update_ping_pong_motion_and_periodic_spawn();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -3276,7 +3276,7 @@ void TenshiObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -3305,13 +3305,13 @@ void TenshiObject::update_action()
         }
         if (sequence_index == 1)
             FADE_OR_RETIRE(10, 10);
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
         return;
     default:
-        advance_frame_and_dispatch();
+        advance_animation();
         return;
     }
 }

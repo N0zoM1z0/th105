@@ -4181,7 +4181,7 @@ origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Pinned VC8 SP1 regenerates original checked STL or compiler lifetime COMDATs from src/battle/effects/EventEffectRuntimeInitialize.cpp. Full-inventory complete hit sets, exact non-relocation bytes, strict section extent and unchanged0.70/24 coverage gates prove compiler origin; original nominal template type is not uniquely inferred for equivalent shapes. No authored exact credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md follow-up."
+evidence = "Pinned VC8 SP1 regenerates original checked STL or compiler lifetime COMDATs from src/battle/effects/WeatherSceneryInitialize.cpp. Full-inventory complete hit sets, exact non-relocation bytes, strict section extent and unchanged0.70/24 coverage gates prove compiler origin; original nominal template type is not uniquely inferred for equivalent shapes. No authored exact credit. docs/EMITTED_CONTAINER_ORIGINS_2026_10_31.md follow-up."
 required_body_hashes = [
  { address = "0x00469E10", size = 167, sha256 = "ac674818415bb63991975d3fda25fd713763205d09c8b7df6657d1a5fb45d252" },
  { address = "0x00469FA0", size = 509, sha256 = "6ae23798063bff38427ad9b088e73186ab5900a3fe54f1ee60758841ef71d11f" },

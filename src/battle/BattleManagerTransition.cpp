@@ -16,8 +16,8 @@ void CBattleManager::enter_battle_phase(int phase)
     case BattlePhaseRoundIntro:
         reset_fighter_round_counters(fighters[0]);
         reset_fighter_round_counters(fighters[1]);
-        g_info_manager->publish_transition_effect(static_cast<signed char>(round_intro_index) +
-                                                  InfoEffectObject::FirstRoundIntro);
+        g_info_manager->show_center_effect(static_cast<signed char>(round_intro_index) +
+                                           InfoEffectObject::FirstRoundIntro);
         if (round_intro_index == 0)
             g_info_manager->show_bgm_banner(400.0f);
         fighters[0]->attack_state.health = fighters[0]->attack_state.max_health;
@@ -30,14 +30,14 @@ void CBattleManager::enter_battle_phase(int phase)
     case BattlePhaseKnockout:
         fighters[0]->phase_ready = fighters[0]->defeat_state == FighterDefeatNone;
         fighters[1]->phase_ready = fighters[1]->defeat_state == FighterDefeatNone;
-        g_info_manager->publish_transition_effect(InfoEffectObject::RoundKnockoutBanner);
+        g_info_manager->show_center_effect(InfoEffectObject::RoundKnockoutBanner);
         break;
     case BattlePhaseMatchEnd:
         if (fighters[0]->round_marks >= 2)
             fighters[0]->phase_ready = fighters[0]->defeat_state == FighterDefeatNone;
         if (fighters[1]->round_marks >= 2)
             fighters[1]->phase_ready = fighters[1]->defeat_state == FighterDefeatNone;
-        g_info_manager->publish_transition_effect(InfoEffectObject::MatchKnockoutBanner);
+        g_info_manager->show_center_effect(InfoEffectObject::MatchKnockoutBanner);
         break;
     case BattlePhaseResult:
         begin_win_quote();

@@ -11,7 +11,7 @@
 using namespace th105;
 namespace th105 {
 
-static __forceinline void publish_launch_motion(Suika &fighter, short phase)
+static __forceinline void start_jump_plan(Suika &fighter, short phase)
 {
     fighter.policy_scale = 0.5f;
     fighter.set_action(FighterStoryJump);
@@ -74,26 +74,26 @@ void Suika::update_control_mode()
                 if (facing == 1) {
                     policy_x = static_cast<float>(RANDOM_BELOW(5)) + 5.0;
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
-                    publish_launch_motion(*this, 3);
+                    start_jump_plan(*this, 3);
                 } else {
                     policy_x = -5.0 - static_cast<float>(RANDOM_BELOW(5));
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
-                    publish_launch_motion(*this, 3);
+                    start_jump_plan(*this, 3);
                 }
             } else if (position_x > 960.0) {
                 if (facing == 1) {
                     policy_x = -5.0 - static_cast<float>(RANDOM_BELOW(5));
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
-                    publish_launch_motion(*this, 3);
+                    start_jump_plan(*this, 3);
                 } else {
                     policy_x = static_cast<float>(RANDOM_BELOW(5)) + 5.0;
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
-                    publish_launch_motion(*this, 3);
+                    start_jump_plan(*this, 3);
                 }
             } else {
                 policy_x = 5.0 - static_cast<float>(RANDOM_BELOW(10));
                 policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
-                publish_launch_motion(*this, 3);
+                start_jump_plan(*this, 3);
                 return;
             }
         }
@@ -111,30 +111,30 @@ void Suika::update_control_mode()
                 if (facing == 1) {
                     policy_x = static_cast<float>(RANDOM_BELOW(5)) + 5.0;
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 12.0;
-                    publish_launch_motion(*this, 1);
+                    start_jump_plan(*this, 1);
                     return;
                 } else {
                     policy_x = -5.0 - static_cast<float>(RANDOM_BELOW(5));
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 12.0;
-                    publish_launch_motion(*this, 1);
+                    start_jump_plan(*this, 1);
                     return;
                 }
             } else if (position_x > 960.0) {
                 if (facing == 1) {
                     policy_x = -5.0 - static_cast<float>(RANDOM_BELOW(5));
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 12.0;
-                    publish_launch_motion(*this, 1);
+                    start_jump_plan(*this, 1);
                     return;
                 } else {
                     policy_x = static_cast<float>(RANDOM_BELOW(5)) + 5.0;
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 12.0;
-                    publish_launch_motion(*this, 1);
+                    start_jump_plan(*this, 1);
                     return;
                 }
             } else {
                 policy_x = 5.0 - static_cast<float>(RANDOM_BELOW(10));
                 policy_y = static_cast<float>(RANDOM_BELOW(4)) + 10.0;
-                publish_launch_motion(*this, 1);
+                start_jump_plan(*this, 1);
                 return;
             }
         }
@@ -162,30 +162,30 @@ void Suika::update_control_mode()
                 if (facing == 1) {
                     policy_x = static_cast<float>(RANDOM_BELOW(5)) + 10.0;
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 10.0;
-                    publish_launch_motion(*this, 1);
+                    start_jump_plan(*this, 1);
                     return;
                 } else {
                     policy_x = -10.0 - static_cast<float>(RANDOM_BELOW(5));
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 10.0;
-                    publish_launch_motion(*this, 1);
+                    start_jump_plan(*this, 1);
                     return;
                 }
             } else if (position_x > 960.0) {
                 if (facing == 1) {
                     policy_x = -10.0 - static_cast<float>(RANDOM_BELOW(5));
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 10.0;
-                    publish_launch_motion(*this, 1);
+                    start_jump_plan(*this, 1);
                     return;
                 } else {
                     policy_x = static_cast<float>(RANDOM_BELOW(5)) + 10.0;
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 10.0;
-                    publish_launch_motion(*this, 1);
+                    start_jump_plan(*this, 1);
                     return;
                 }
             } else {
                 policy_x = 10.0 - static_cast<float>(RANDOM_BELOW(20));
                 policy_y = static_cast<float>(RANDOM_BELOW(4)) + 12.0;
-                publish_launch_motion(*this, 1);
+                start_jump_plan(*this, 1);
                 return;
             }
         }
@@ -308,30 +308,30 @@ void Suika::update_control_mode()
                 if (facing == 1) {
                     policy_x = static_cast<float>(RANDOM_BELOW(5)) + 3.0;
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 10.0;
-                    publish_launch_motion(*this, 1);
+                    start_jump_plan(*this, 1);
                     return;
                 } else {
                     policy_x = -3.0 - static_cast<float>(RANDOM_BELOW(5));
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 10.0;
-                    publish_launch_motion(*this, 1);
+                    start_jump_plan(*this, 1);
                     return;
                 }
             } else if (position_x > 960.0) {
                 if (facing == 1) {
                     policy_x = -3.0 - static_cast<float>(RANDOM_BELOW(5));
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 10.0;
-                    publish_launch_motion(*this, 1);
+                    start_jump_plan(*this, 1);
                     return;
                 } else {
                     policy_x = static_cast<float>(RANDOM_BELOW(5)) + 3.0;
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 10.0;
-                    publish_launch_motion(*this, 1);
+                    start_jump_plan(*this, 1);
                     return;
                 }
             } else {
                 policy_x = 6.0 - static_cast<float>(RANDOM_BELOW(12));
                 policy_y = static_cast<float>(RANDOM_BELOW(4)) + 12.0;
-                publish_launch_motion(*this, 1);
+                start_jump_plan(*this, 1);
                 return;
             }
         }

@@ -17,21 +17,21 @@ struct NetworkInboundReplay {
 // it relay to watchers. The payload is the server's profile record.
 void CNetworkClient::on_accepted(unsigned code, const void *payload, unsigned)
 {
-    option_bits = code;
+    join_reply_code = code;
     if ((code & 1) != 0) {
         watching = 1;
         transport.peer_limit = 4;
     } else {
         watching = 0;
     }
-    option_flag = (code & 0x10u) > 0;
+    watchers_allowed = (code & 0x10u) > 0;
     memcpy(&profile, payload, sizeof(profile));
     score_flags = profile.score_flags;
 }
 
 void CNetworkClient::on_rejected(unsigned code)
 {
-    option_bits = code;
+    join_reply_code = code;
 }
 
 // A watcher of this client asks for replay frames.
@@ -42,7 +42,7 @@ void CNetworkClient::on_peer_data(unsigned slot, const void *payload, int)
         CDPP_REQ_REPLAY request;
         request.first_frame = packet->first_frame;
         request.match_serial = packet->match_serial;
-        dispatch_replay_request(slot, &request);
+        answer_replay_request(slot, &request);
     }
 }
 

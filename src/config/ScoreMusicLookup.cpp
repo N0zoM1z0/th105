@@ -11,16 +11,16 @@ namespace th105 {
 
 // The score and profile fields the music menus read; a std::set is at +0x44.
 
-bool ScoreData::contains_bgm_path(const char *path)
+bool ScoreData::has_played_bgm(const char *path)
 {
     unsigned key =
         case_insensitive_crc32(reinterpret_cast<const unsigned char *>(path), std::strlen(path));
     return music_paths.find(key) != music_paths.end();
 }
 
-void ScoreData::publish_bgm_path(const char *path)
+void ScoreData::record_played_bgm(const char *path)
 {
-    if (get_session_setup_option() != SESSION_REPLAY_PLAYBACK && get_network_session() == 0) {
+    if (get_session_replay_option() != SESSION_REPLAY_PLAYBACK && get_network_session() == 0) {
         unsigned key = case_insensitive_crc32(reinterpret_cast<const unsigned char *>(path),
                                               std::strlen(path));
         music_paths.insert(key);

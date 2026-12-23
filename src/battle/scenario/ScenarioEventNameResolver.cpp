@@ -1,5 +1,5 @@
 #include <string>
-#include "battle/fighter/CharacterPolicyMaps.hpp"
+#include "battle/fighter/CharacterStageBgmMaps.hpp"
 
 #include <string.h>
 #include "battle/scenario/ScenarioEventNameResolver.hpp"

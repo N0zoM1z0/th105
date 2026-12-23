@@ -476,12 +476,12 @@ void Yuyuko::finalize_action()
 
     case FighterStoryEntrance:
         work_short_0 = 0;
-        dispatch_character_wave_handle(50);
+        play_character_sound(50);
         return;
 
     case FighterStoryAltEntrance:
         work_short_0 = 0;
-        dispatch_character_wave_handle(50);
+        play_character_sound(50);
         return;
 
     default:

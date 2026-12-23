@@ -203,7 +203,7 @@ action_decided:
     }
     emit_effect_at_collision_center(frame->effect, candidate->facing);
     reset_collision_extents();
-    dispatch_indexed_event(frame->indexed_event);
+    play_system_sound(frame->indexed_event);
 }
 
 } // namespace th105

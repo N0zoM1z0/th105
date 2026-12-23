@@ -34,23 +34,23 @@ bool __cdecl initialize_profile_ui(CInputManager *input)
     config.outline = 1;
     g_profile_ui_font.configure(&config);
 
-    g_profile_overlay_list.CDesignBase::load(profile_menu_back_path);
-    g_profile_menu_background.CDesignBase::load(profile_menu_profile_path);
-    g_profile_menu_background.bind_object_alt(&g_profile_player_buttons[0], 100);
-    g_profile_menu_background.bind_object_alt(&g_profile_player_buttons[1], 101);
-    g_profile_player_buttons[0]->enabled = true;
-    g_profile_player_buttons[1]->enabled = true;
+    g_profile_back_design.CDesignBase::load(profile_menu_back_path);
+    g_profile_player_design.CDesignBase::load(profile_menu_profile_path);
+    g_profile_player_design.bind_object_alt(&g_profile_name_anchors[0], 100);
+    g_profile_player_design.bind_object_alt(&g_profile_name_anchors[1], 101);
+    g_profile_name_anchors[0]->enabled = true;
+    g_profile_name_anchors[1]->enabled = true;
 
-    g_profile_footer_background.CDesignBase::load(profile_menu_window_path);
-    g_profile_footer_background.bind_object_alt(&g_profile_message_main, 21);
-    g_profile_footer_background.bind_object_alt(&g_profile_message_choice_c, 122);
-    g_profile_footer_background.bind_object_alt(&g_profile_message_choice_d, 222);
-    g_profile_footer_background.bind_object_alt(&g_profile_message_choice_a, 123);
-    g_profile_footer_background.bind_object_alt(&g_profile_message_choice_b, 223);
+    g_profile_window_design.CDesignBase::load(profile_menu_window_path);
+    g_profile_window_design.bind_object_alt(&g_profile_message_main, 21);
+    g_profile_window_design.bind_object_alt(&g_profile_first_choice_idle, 122);
+    g_profile_window_design.bind_object_alt(&g_profile_second_choice_idle, 222);
+    g_profile_window_design.bind_object_alt(&g_profile_first_choice_selected, 123);
+    g_profile_window_design.bind_object_alt(&g_profile_second_choice_selected, 223);
 
-    g_profile_player_list.CDesignBase::load(profile_menu_profile_edit_path);
-    g_profile_player_list.bind_object_alt(&g_profile_player_anchor, 100);
-    g_profile_player_anchor->enabled = true;
+    g_profile_edit_design.CDesignBase::load(profile_menu_profile_edit_path);
+    g_profile_edit_design.bind_object_alt(&g_profile_edit_name_anchor, 100);
+    g_profile_edit_name_anchor->enabled = true;
 
     unsigned int width;
     unsigned int height;
@@ -67,7 +67,7 @@ bool __cdecl initialize_profile_ui(CInputManager *input)
 
     g_profile_list_seat_texture =
         g_title_resource_manager.load_texture(profile_list_seat_path, &width, &height);
-    g_profile_character_background.set_texture(g_profile_list_seat_texture, 0, 0, width, height);
+    g_profile_list_seat.set_texture(g_profile_list_seat_texture, 0, 0, width, height);
     return true;
 }
 

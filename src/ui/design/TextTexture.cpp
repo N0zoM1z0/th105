@@ -30,13 +30,15 @@ struct TextTextureLockedRect {
 struct TextTexture9 : D3DUnknown {
 #define TEXT_TEXTURE_SLOT(N) virtual void __stdcall slot_##N() = 0;
     TEXT_TEXTURE_SLOT(3)
-    TEXT_TEXTURE_SLOT(4) TEXT_TEXTURE_SLOT(5) TEXT_TEXTURE_SLOT(6) TEXT_TEXTURE_SLOT(7)
-        TEXT_TEXTURE_SLOT(8) TEXT_TEXTURE_SLOT(9) TEXT_TEXTURE_SLOT(10) TEXT_TEXTURE_SLOT(11)
-            TEXT_TEXTURE_SLOT(12) TEXT_TEXTURE_SLOT(13) TEXT_TEXTURE_SLOT(14) TEXT_TEXTURE_SLOT(15)
-                TEXT_TEXTURE_SLOT(16) TEXT_TEXTURE_SLOT(17) TEXT_TEXTURE_SLOT(18)
+    TEXT_TEXTURE_SLOT(4)
+    TEXT_TEXTURE_SLOT(5)
+    TEXT_TEXTURE_SLOT(6)
+    TEXT_TEXTURE_SLOT(7) TEXT_TEXTURE_SLOT(8) TEXT_TEXTURE_SLOT(9) TEXT_TEXTURE_SLOT(10)
+        TEXT_TEXTURE_SLOT(11) TEXT_TEXTURE_SLOT(12) TEXT_TEXTURE_SLOT(13) TEXT_TEXTURE_SLOT(14)
+            TEXT_TEXTURE_SLOT(15) TEXT_TEXTURE_SLOT(16) TEXT_TEXTURE_SLOT(17) TEXT_TEXTURE_SLOT(18)
 #undef TEXT_TEXTURE_SLOT
-                    virtual long __stdcall LockRect(unsigned, TextTextureLockedRect *, const void *,
-                                                    unsigned) = 0;
+                virtual long __stdcall LockRect(unsigned, TextTextureLockedRect *, const void *,
+                                                unsigned) = 0;
     virtual long __stdcall UnlockRect(unsigned) = 0;
 };
 

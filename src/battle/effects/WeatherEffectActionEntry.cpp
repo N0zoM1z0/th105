@@ -108,7 +108,7 @@ void WeatherEffectObject::initialize_effect_action()
     case WeatherEffectStage05:
         color_alpha = 0;
         scale_y = 2.0f;
-        spawn_weather = g_event_runtime_state;
+        spawn_weather = g_scenery_weather;
         break;
     case WeatherEffectStage05 + 1:
     case WeatherEffectStage05 + 2:

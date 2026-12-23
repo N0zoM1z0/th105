@@ -43,7 +43,7 @@ CTitle::CTitle()
     unread_constructor_value = 0;
     menu_item_wave_counter = 0;
 
-    if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK &&
+    if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK &&
         get_game_mode() != GAME_MODE_NETWORK_WATCH) {
         cursor.selection = TitleReplay;
     } else {

@@ -37,7 +37,7 @@ struct WaveServiceLifetime {
     unsigned char release_handle(unsigned handle);
     void set_master_gain(float gain);
     void set_handle_gain(unsigned handle, float gain);
-    void dispatch_wave_handle(unsigned handle);
+    void play_sound(unsigned handle);
 };
 
 extern WaveServiceLifetime g_wave_service_lifetime;

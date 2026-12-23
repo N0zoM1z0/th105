@@ -48,7 +48,7 @@ engine/SceneResourceBootstrap.cpp
 engine/SceneResourceShutdown.cpp
 engine/AngleLookup.cpp
 engine/AngleLookupStartup.cpp
-ui/scene/RenderSceneConsumers.cpp
+ui/scene/SceneRenderers.cpp
 ui/profile/ProfileImeWindow.cpp
 ui/profile/ProfileMenuControllerState.cpp
 ui/profile/PlayerSlotStorage.cpp
@@ -106,10 +106,10 @@ battle/scenario/ScenarioResultUpdate.cpp
 battle/scenario/ScenarioTextEntryLifetime.cpp
 battle/scenario/ScenarioTextEntryRelease.cpp
 battle/scenario/ScenarioRenderEntryFade.cpp
-ui/scene/SceneRenderClusterConstructor.cpp
-ui/scene/SceneRenderClusterLifetime.cpp
-ui/scene/SceneRenderClusterCleanup.cpp
-ui/scene/SceneRenderCluster.cpp
+ui/scene/SceneTimelinePlayerConstructor.cpp
+ui/scene/SceneTimelinePlayerLifetime.cpp
+ui/scene/SceneTimelinePlayerCleanup.cpp
+ui/scene/SceneTimelinePlayer.cpp
 ui/scene/SceneInterpolationEasing.cpp
 ui/scene/SceneInterpolation.cpp
 ui/scene/SceneTimelineLoader.cpp
@@ -156,8 +156,8 @@ battle/input/BattleInputQueue.cpp
 battle/input/BattleInputReady.cpp
 battle/input/BattleInputState.cpp
 battle/BattleControlCollect.cpp
-battle/BattlePhaseBlock.cpp
-battle/BattlePhaseBlockLifetime.cpp
+battle/StoryScenario.cpp
+battle/StoryScenarioLifetime.cpp
 battle/scenario/StoryLoad.cpp
 battle/scenario/StoryScript.cpp
 battle/scenario/ScenarioEventParser.cpp
@@ -193,7 +193,7 @@ battle/BattleObjectManagerReset.cpp
 battle/BattleWinQuote.cpp
 battle/BattlePhaseWrappers.cpp
 battle/BattlePresentationPhase.cpp
-battle/fighter/FighterPhases.cpp
+battle/fighter/FighterRosterUpdate.cpp
 battle/fighter/FighterResets.cpp
 battle/fighter/FighterPosition.cpp
 battle/fighter/FighterFacing.cpp
@@ -207,7 +207,7 @@ battle/fighter/FighterRoundTransition.cpp
 battle/fighter/FighterScriptedInput.cpp
 battle/fighter/CharacterStageBgmLookup.cpp
 battle/PairEmbeddedMode.cpp
-battle/effects/EventEffectRecordLookup.cpp
+battle/effects/WeatherBannerLookup.cpp
 battle/effects/BattleEnvironment.cpp
 battle/info/InfoManagerTransition.cpp
 battle/spell/Spell.cpp
@@ -215,8 +215,8 @@ battle/spell/SpellData.cpp
 battle/spell/SpellDataShuffle.cpp
 battle/spell/SpellDataInputSetup.cpp
 battle/info/SpellCardBannerShow.cpp
-battle/fighter/FighterSequenceFinalize.cpp
-battle/fighter/FighterSequenceEffect.cpp
+battle/fighter/StoryCardBanner.cpp
+battle/fighter/SpellCutInStart.cpp
 config/ScoreObservations.cpp
 config/ScoreSequenceResult.cpp
 battle/scenario/ScenarioStringDispatch.cpp
@@ -231,7 +231,7 @@ battle/collision/ObjectClashes.cpp
 battle/collision/ObjectAttacks.cpp
 battle/collision/CandidateFighterResolver.cpp
 battle/collision/FloatCollisionExtents.cpp
-battle/collision/ForwardedHitQuantity.cpp
+battle/collision/DirectDamage.cpp
 battle/collision/ObjectResponses.cpp
 battle/collision/GeneralHitResolver.cpp
 battle/collision/OutcomePaths.cpp
@@ -251,11 +251,11 @@ input/LocalPracticeBattleControls.cpp
 input/PracticeBattlePolicy.cpp
 characters/FighterStateHelpers.cpp
 characters/AnimationSequenceDispatch.cpp
-battle/fighter/FighterPhaseContextLifetime.cpp
-battle/fighter/FighterPhaseInitialization.cpp
-battle/fighter/FighterPhaseSlotBegin.cpp
-battle/fighter/FighterPhaseContext.cpp
-battle/fighter/FighterPhaseRenderState.cpp
+battle/fighter/FighterRosterLifetime.cpp
+battle/fighter/FighterRosterLoading.cpp
+battle/fighter/FighterSlotCreation.cpp
+battle/fighter/FighterRoster.cpp
+battle/fighter/AfterimageTrail.cpp
 battle/fighter/FighterEmbeddedState.cpp
 battle/BattleRenderHelpers.cpp
 battle/BattleCameraBackground.cpp
@@ -275,11 +275,11 @@ battle/background/BG04RenderFront.cpp
 battle/background/BG16Constructor.cpp
 battle/background/BG16RenderFront.cpp
 battle/background/BG16RenderMiddle.cpp
-battle/effects/EventEffectState.cpp
-battle/effects/EventEffectStateLifetime.cpp
-battle/effects/EventEffectStateReset.cpp
-battle/effects/EventEffectRuntimeInitialize.cpp
-battle/effects/EventEffectBackground.cpp
+battle/effects/WeatherSceneryEmitter.cpp
+battle/effects/WeatherSceneryLifetime.cpp
+battle/effects/WeatherSceneryReset.cpp
+battle/effects/WeatherSceneryInitialize.cpp
+battle/effects/WeatherSkyLayers.cpp
 battle/effects/WeatherEmission.cpp
 battle/effects/EffectGlobalCalls.cpp
 battle/effects/InfoEffectEmitter.cpp
@@ -306,7 +306,7 @@ battle/info/BattleInfoGauge.cpp
 battle/info/BattleInfoRecordRender.cpp
 battle/info/BattleInfoRecordUpdate.cpp
 battle/scenario/StoryInfoRecordUpdate.cpp
-battle/fighter/SequenceAccess.cpp
+battle/fighter/HandCardAccess.cpp
 battle/fighter/FighterLandingTransition.cpp
 battle/fighter/FighterGates.cpp
 battle/StageGeometry.cpp
@@ -388,7 +388,7 @@ network/packets/NetworkPacketLeaf.cpp
 network/NetworkSmallAccessors.cpp
 network/transport/NetworkWinsockSendClient.cpp
 battle/input/BattleInputFlush.cpp
-battle/fighter/CharacterPolicyMaps.cpp
+battle/fighter/CharacterStageBgmMaps.cpp
 battle/scenario/ScenarioEventNameResolver.cpp
 config/GameConfig.cpp
 config/GameConfigDefaults.cpp
@@ -607,8 +607,8 @@ battle/fighter/FighterCommonActionState.cpp
 battle/fighter/FighterDirectionalActionGate.cpp
 battle/fighter/FighterEventCycle.cpp
 battle/fighter/FighterRenderHistoryConfig.cpp
-battle/fighter/FighterSequenceRotate.cpp
-battle/fighter/FighterSequenceWindow.cpp
+battle/fighter/FighterHandRotate.cpp
+battle/fighter/FighterHandCardUse.cpp
 battle/collision/OutcomeRandomRange.cpp
 characters/alice/AliceObjectEffects.cpp
 characters/CharacterObjectEffects.cpp
@@ -759,7 +759,7 @@ characters/yuyuko/YuyukoObjectUpdate.cpp
 audio/SoundVolumeService.cpp
 battle/BattleEvents.cpp
 ui/menu/ConfigAudioHelpers.cpp
-ui/IndexedEventWaveResources.cpp
+ui/SystemSoundResources.cpp
 audio/BgmService.cpp
 audio/BgmStreamAllocation.cpp
 audio/BgmStreamRelease.cpp
@@ -803,10 +803,10 @@ def object_helper(name, signature, view):
 LINK_ALIASES = (
     # The Story vtable shares two Normal slots. The other entries below use
     # the established Story receiver layout in BattleController.hpp.
-    ('?run_full_pipeline@CBattleManagerStory@th105@@UAEHXZ',
-     '?run_full_pipeline@CBattleManager@th105@@UAEHXZ'),  # 0x00471630
-    ('?constant_one@CBattleManagerStory@th105@@UAEHXZ',
-     '?constant_one@CBattleManager@th105@@UAEHXZ'),  # 0x00471920
+    ('?update_fight@CBattleManagerStory@th105@@UAEHXZ',
+     '?update_fight@CBattleManager@th105@@UAEHXZ'),  # 0x00471630
+    ('?update_end_menu@CBattleManagerStory@th105@@UAEHXZ',
+     '?update_end_menu@CBattleManager@th105@@UAEHXZ'),  # 0x00471920
     # The menu and scene vtables reuse these unadjusted entries.
     ('?on_resume@CMenuResult@th105@@UAEXXZ',
      '?on_resume@CMenuReplay@th105@@UAEXXZ'),  # 0x00446F60

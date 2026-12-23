@@ -1,7 +1,7 @@
 #include "input/InputButtonIndex.hpp"
 #include "PlayerSlotRecord.hpp"
 #include "ui/design/DesignObjects.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "input/MenuInput.hpp"
 #include "ProfileDeckEdit.hpp"
 #include "input/InputManager.hpp"
@@ -49,15 +49,15 @@ bool CProfileDeckEdit::update()
         draft_counts.find(filtered_cards[card_list_cursor.selection]->first);
     if (g_active_menu_input->hold.buttons[InputButtonA] == 1) {
         if (available_count_for_index(card_list_cursor.selection)) {
-            dispatch_indexed_event(SystemSoundConfirm);
+            play_system_sound(SystemSoundConfirm);
             editing_card_count = !editing_card_count;
         } else if (count != draft_counts.end() && count->second) {
-            dispatch_indexed_event(SystemSoundConfirm);
+            play_system_sound(SystemSoundConfirm);
             editing_card_count = !editing_card_count;
         }
     } else if (g_active_menu_input->hold.buttons[InputButtonB] == 1 ||
                is_menu_initial_press(ScanEscape, 0, 0, 0)) {
-        dispatch_indexed_event(SystemSoundCancel);
+        play_system_sound(SystemSoundCancel);
         if (editing_card_count)
             editing_card_count = 0;
         else {
@@ -71,7 +71,7 @@ bool CProfileDeckEdit::update()
     if (editing_card_count) {
         guides[1].visible = true;
         if (g_active_menu_input->hold.horizontal == 1 || g_active_menu_input->hold.vertical == -1) {
-            dispatch_indexed_event(SystemSoundCursor);
+            play_system_sound(SystemSoundCursor);
             if (count == draft_counts.end()) {
                 draft_counts.insert(std::make_pair(
                     static_cast<short>(filtered_cards[card_list_cursor.selection]->first),
@@ -85,7 +85,7 @@ bool CProfileDeckEdit::update()
             }
         } else if (g_active_menu_input->hold.horizontal == -1 ||
                    g_active_menu_input->hold.vertical == 1) {
-            dispatch_indexed_event(SystemSoundCursor);
+            play_system_sound(SystemSoundCursor);
             if (count != draft_counts.end() && count->second > 0) {
                 --count->second;
                 --draft_card_count;
@@ -97,7 +97,7 @@ bool CProfileDeckEdit::update()
                  item != draft_counts.end(); ++item)
                 item->second = 0;
             draft_card_count = 0;
-            dispatch_indexed_event(SystemSoundCancel);
+            play_system_sound(SystemSoundCancel);
         }
         guides[0].visible = true;
         if (card_list_cursor.update()) {
@@ -113,12 +113,12 @@ bool CProfileDeckEdit::update()
                 objects[15]->enabled = false;
                 objects[16]->enabled = false;
             }
-            dispatch_indexed_event(SystemSoundCursor);
+            play_system_sound(SystemSoundCursor);
         }
         if (filter_cursor.update()) {
             select_filter(filter_cursor.selection);
             filter_cursor.selection = filter_page;
-            dispatch_indexed_event(SystemSoundCursor);
+            play_system_sound(SystemSoundCursor);
         }
     }
     return true;

@@ -106,7 +106,7 @@ unsigned char CharacterEx::try_air_border_escape()
     return 0;
 }
 
-void Character::dispatch_spell_card_action(int action_id, int window_value)
+void Character::start_spell_card(int action_id, int window_value)
 {
     if (window_value >= ComboCancelWindowThreshold) {
         combo_modifiers |= ComboSpellCardCancel;
@@ -116,7 +116,7 @@ void Character::dispatch_spell_card_action(int action_id, int window_value)
     rotation_z = 0.0f;
 }
 
-short Character::lookup_command_gate_value(short command_key)
+short Character::cancel_window_of(short command_key)
 {
     int const signed_command_key = command_key;
     return attack_state.action_tree->find(signed_command_key)->second->command_gate_or_clash_value;
@@ -127,8 +127,7 @@ unsigned char Character::try_high_jump_cancel(int window_value, int bypass_windo
     if (((primary_command_flags & COMMAND_HIGH_JUMP_NEUTRAL) != 0 ||
          (input_d > 0 && input_vertical < 0 && input_horizontal == 0) ||
          (input_vertical < 0 && input_horizontal == 0 && window_value >= 40)) &&
-        (window_value <= lookup_command_gate_value(FighterHighJumpNeutral) ||
-         bypass_window_gate != 0)) {
+        (window_value <= cancel_window_of(FighterHighJumpNeutral) || bypass_window_gate != 0)) {
         short const state = current_action;
         if ((state > FighterHitCancelOnlyFirst - 1 && attack_state.collision_result != 0 &&
              attack_state.collision_result != th105::CollisionReversalContact) ||
@@ -142,8 +141,7 @@ unsigned char Character::try_high_jump_cancel(int window_value, int bypass_windo
     if (((primary_command_flags & COMMAND_HIGH_JUMP_FORWARD) != 0 ||
          (input_d > 0 && input_vertical < 0 && input_horizontal * facing > 0) ||
          (input_vertical < 0 && input_horizontal * facing > 0 && window_value >= 40)) &&
-        (window_value <= lookup_command_gate_value(FighterHighJumpForward) ||
-         bypass_window_gate != 0)) {
+        (window_value <= cancel_window_of(FighterHighJumpForward) || bypass_window_gate != 0)) {
         short const state = current_action;
         if ((state > FighterHitCancelOnlyFirst - 1 && attack_state.collision_result != 0 &&
              attack_state.collision_result != th105::CollisionReversalContact) ||
@@ -157,8 +155,7 @@ unsigned char Character::try_high_jump_cancel(int window_value, int bypass_windo
     if (((primary_command_flags & COMMAND_HIGH_JUMP_BACK) != 0 ||
          (input_d > 0 && input_vertical < 0 && input_horizontal * facing < 0) ||
          (input_vertical < 0 && input_horizontal * facing < 0 && window_value >= 40)) &&
-        (window_value <= lookup_command_gate_value(FighterHighJumpBack) ||
-         bypass_window_gate != 0)) {
+        (window_value <= cancel_window_of(FighterHighJumpBack) || bypass_window_gate != 0)) {
         short const state = current_action;
         if ((state > FighterHitCancelOnlyFirst - 1 && attack_state.collision_result != 0 &&
              attack_state.collision_result != th105::CollisionReversalContact) ||
@@ -178,7 +175,7 @@ unsigned char Character::try_ground_dash(int window_value, int bypass_back_dash_
          ((first_flags & COMMAND_DOUBLE_TAP_LEFT) != 0 && facing == -1) ||
          (input_d > 0 && input_vertical == 0 && input_horizontal * facing > 0)) &&
         current_action != FighterGroundDashForwardBrake &&
-        window_value <= lookup_command_gate_value(FighterGroundDashForward)) {
+        window_value <= cancel_window_of(FighterGroundDashForward)) {
         short const state = current_action;
         if ((state > FighterHitCancelOnlyFirst - 1 && attack_state.collision_result != 0 &&
              attack_state.collision_result != th105::CollisionReversalContact) ||
@@ -193,8 +190,7 @@ unsigned char Character::try_ground_dash(int window_value, int bypass_back_dash_
     if ((((second_flags & COMMAND_DOUBLE_TAP_LEFT) != 0 && facing == 1) ||
          ((second_flags & COMMAND_DOUBLE_TAP_RIGHT) != 0 && facing == -1) ||
          (input_d > 0 && input_vertical == 0 && input_horizontal * facing < 0)) &&
-        (window_value <= lookup_command_gate_value(FighterGroundDashBack) ||
-         bypass_back_dash_window != 0)) {
+        (window_value <= cancel_window_of(FighterGroundDashBack) || bypass_back_dash_window != 0)) {
         short const state = current_action;
         if ((state > FighterHitCancelOnlyFirst - 1 && attack_state.collision_result != 0 &&
              attack_state.collision_result != th105::CollisionReversalContact) ||
@@ -218,8 +214,7 @@ unsigned char Character::try_air_dash_forward(int window_value, int bypass_windo
     int const flags = primary_command_flags;
     if ((((flags & COMMAND_DOUBLE_TAP_RIGHT) == 0 || facing != 1) &&
          ((flags & COMMAND_DOUBLE_TAP_LEFT) == 0 || facing != -1)) ||
-        (window_value > lookup_command_gate_value(FighterAirDashForward) &&
-         bypass_window_gate == 0) ||
+        (window_value > cancel_window_of(FighterAirDashForward) && bypass_window_gate == 0) ||
         (!(velocity_y <= 0.0f) && !(position_y > 100.0))) {
         return 0;
     }
@@ -248,7 +243,7 @@ unsigned char Character::try_air_dash_back(int window_value, int bypass_window_g
     int const flags = primary_command_flags;
     if ((((flags & COMMAND_DOUBLE_TAP_LEFT) == 0 || facing != 1) &&
          ((flags & COMMAND_DOUBLE_TAP_RIGHT) == 0 || facing != -1)) ||
-        (window_value > lookup_command_gate_value(FighterAirDashBack) && bypass_window_gate == 0) ||
+        (window_value > cancel_window_of(FighterAirDashBack) && bypass_window_gate == 0) ||
         (!(velocity_y <= 0.0f) && !(position_y > 100.0))) {
         return 0;
     }
@@ -272,7 +267,7 @@ unsigned char CharacterEx::try_start_flight(int window_value, int bypass_window_
     if (static_cast<signed char>(air_action_count) >= air_movement_limit || input_d < 1 ||
         (input_horizontal == 0 && input_vertical == 0) ||
         (!(velocity_y <= 0.0f) && !(position_y > 100.0)) ||
-        (window_value > lookup_command_gate_value(FighterFlight) && bypass_window_gate == 0) ||
+        (window_value > cancel_window_of(FighterFlight) && bypass_window_gate == 0) ||
         ((current_action <= FighterHitCancelOnlyFirst - 1 || attack_state.collision_result == 0 ||
           attack_state.collision_result == th105::CollisionReversalContact) &&
          current_action >= FighterHitCancelOnlyFirst)) {
@@ -368,7 +363,7 @@ unsigned char Character::try_use_skill_or_system_card(int window_value)
         }
     }
 
-    if (window_value <= lookup_command_gate_value(FIGHTER_USE_GUARD_REVERSAL_CARD) &&
+    if (window_value <= cancel_window_of(FIGHTER_USE_GUARD_REVERSAL_CARD) &&
         (&hand[0])->record_id == SYSTEM_CARD_GUARD_REVERSAL) {
         if (current_action >= FighterGuardOrRecoveryFirst &&
             current_action <= FighterGroundGuardLast &&
@@ -382,7 +377,7 @@ unsigned char Character::try_use_skill_or_system_card(int window_value)
         }
     }
 
-    if (window_value <= lookup_command_gate_value(FIGHTER_USE_GAUGE_CARD) &&
+    if (window_value <= cancel_window_of(FIGHTER_USE_GAUGE_CARD) &&
         (&hand[0])->record_id == SYSTEM_CARD_GAUGE) {
         short const state = current_action;
         if ((state > FighterHitCancelOnlyFirst - 1 && attack_state.collision_result != 0 &&
@@ -394,7 +389,7 @@ unsigned char Character::try_use_skill_or_system_card(int window_value)
         }
     }
 
-    if (window_value <= lookup_command_gate_value(FIGHTER_USE_HEALING_CARD) &&
+    if (window_value <= cancel_window_of(FIGHTER_USE_HEALING_CARD) &&
         (&hand[0])->record_id == SYSTEM_CARD_HEALING) {
         short const state = current_action;
         if ((state > FighterHitCancelOnlyFirst - 1 && attack_state.collision_result != 0 &&
@@ -406,7 +401,7 @@ unsigned char Character::try_use_skill_or_system_card(int window_value)
         }
     }
 
-    if (window_value <= lookup_command_gate_value(FIGHTER_USE_SPIRIT_REPAIR_CARD) &&
+    if (window_value <= cancel_window_of(FIGHTER_USE_SPIRIT_REPAIR_CARD) &&
         (&hand[0])->record_id == SYSTEM_CARD_SPIRIT_REPAIR) {
         short const state = current_action;
         if ((state > FighterHitCancelOnlyFirst - 1 && attack_state.collision_result != 0 &&

@@ -53,10 +53,10 @@
 
 #define AT_SEQUENCE_FRAME(n, f) (sequence_index == n && frame_timer == 0 && frame_index == f)
 
-#define ADVANCE_TO(n)                     \
-    do {                                  \
-        if (advance_frame_and_dispatch()) \
-            set_action(n);                \
+#define ADVANCE_TO(n)            \
+    do {                         \
+        if (advance_animation()) \
+            set_action(n);       \
     } while (0)
 
 #define STEP_POSITION()                    \
@@ -77,11 +77,11 @@
         }                          \
     } while (0)
 
-#define DEACTIVATE_AFTER_LAST_FRAME()     \
-    {                                     \
-        if (advance_frame_and_dispatch()) \
-            --active;                     \
-        return;                           \
+#define DEACTIVATE_AFTER_LAST_FRAME() \
+    {                                 \
+        if (advance_animation())      \
+            --active;                 \
+        return;                       \
     }
 
 #define RETIRE_AND_RETURN() \

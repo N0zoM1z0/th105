@@ -3,7 +3,7 @@
 #include "engine/SceneIds.hpp"
 #include "ui/select/SelectConstructor.hpp"
 #include "ui/design/DesignObjects.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "audio/BgmTransition.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include <vector>
@@ -18,12 +18,12 @@ int CSelect::update_stage()
     if (alternate_bgm_ids[stage_cursor.selection] >= 0) {
         stage_controls[ALTERNATE_BGM_CONTROL]->enabled = true;
         if (bgm_cursor.update())
-            dispatch_indexed_event(SystemSoundCursor);
+            play_system_sound(SystemSoundCursor);
     } else {
         stage_controls[ALTERNATE_BGM_CONTROL]->enabled = false;
     }
     if (stage_cursor.update()) {
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
         bgm_cursor.selection = 0;
         stage_scroll_ticks = 10;
         if (stage_input.hold.vertical > 0) {
@@ -73,13 +73,13 @@ int CSelect::update_stage()
                     setup->stage = 16;
             }
         }
-        dispatch_indexed_event(SystemSoundConfirm);
+        play_system_sound(SystemSoundConfirm);
         prepare_match_by_mode(0);
         fade_bgm(1000, 0);
         return SceneLoading;
     }
     if (stage_input.hold.buttons[InputButtonB] == 1) {
-        dispatch_indexed_event(SystemSoundCancel);
+        play_system_sound(SystemSoundCancel);
         selection_page = SELECT_CHARACTERS;
         character_confirmed[1] = 0;
         character_confirmed[0] = 0;

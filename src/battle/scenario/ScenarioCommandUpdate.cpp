@@ -5,7 +5,7 @@
 #include "battle/BattleController.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
 #include "battle/collision/Collision.hpp"
-#include "battle/fighter/FighterPhaseContext.hpp"
+#include "battle/fighter/FighterRoster.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
 #include "ui/scene/Title.hpp"
 #include "input/InputManager.hpp"
@@ -41,7 +41,7 @@ namespace th105 {
 typedef std::map<std::string, ScenarioTextEntryDC> ScenarioTextMap;
 static __forceinline Character *scenario_character(int slot)
 {
-    return g_fighter_phase_context->get_slot_character(slot);
+    return g_fighter_roster->get_slot_character(slot);
 }
 
 static __forceinline void scenario_prepare_fighter(Character *fighter)
@@ -247,32 +247,30 @@ signed char CScenarioData::update()
         it = scenario.actors.begin();
         while (scenario_text_available(it, scenario.actors)) {
             if (scenario_text_entry(it).system_command_pending) {
-                if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
-                    if (static_cast<unsigned short>(g_pair_state) != scenario_peek_inline())
+                if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK) {
+                    if (static_cast<unsigned short>(g_battle_frames) != scenario_peek_inline())
                         goto keep_running;
                     scenario_pop_inline();
-                    if (!g_fighter_phase_context->is_slot_active(
-                            scenario_text_entry(it).fighter_slot)) {
+                    if (!g_fighter_roster->is_slot_active(scenario_text_entry(it).fighter_slot)) {
                         ScopedEventWait event;
-                        while (!g_fighter_phase_context->finish_fighter_slot_setup(
+                        while (!g_fighter_roster->finish_fighter_slot_setup(
                             scenario_text_entry(it).fighter_slot))
                             event.wait();
                         const signed char active_slot = scenario_text_entry(it).fighter_slot;
                         scenario_prepare_fighter(scenario_character(active_slot));
                     }
                 } else {
-                    if (g_fighter_phase_context->is_slot_active(
-                            scenario_text_entry(it).fighter_slot))
+                    if (g_fighter_roster->is_slot_active(scenario_text_entry(it).fighter_slot))
                         goto character_slot_ready;
                     const signed char slot = scenario_text_entry(it).fighter_slot;
-                    if (!g_fighter_phase_context->finish_fighter_slot_setup(slot))
+                    if (!g_fighter_roster->finish_fighter_slot_setup(slot))
                         goto keep_running;
                     const signed char active_slot = scenario_text_entry(it).fighter_slot;
                     scenario_prepare_fighter(scenario_character(active_slot));
                 }
             character_slot_ready:
-                if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
-                    const unsigned short word = g_pair_state;
+                if (get_session_replay_option() == SESSION_REPLAY_RECORD) {
+                    const unsigned short word = g_battle_frames;
                     get_replay_storage()->queue_control_word(word);
                 }
                 const signed char command_slot = scenario_text_entry(it).fighter_slot;
@@ -288,16 +286,16 @@ signed char CScenarioData::update()
     }
 
     if (scenario.story_result.update()) {
-        if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
-            if (static_cast<unsigned short>(g_pair_state) == scenario_peek_inline()) {
+        if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK) {
+            if (static_cast<unsigned short>(g_battle_frames) == scenario_peek_inline()) {
                 scenario_pop_inline();
                 scenario.story_result.begin_dismissal();
             }
         } else {
             if (scenario.input->hold.buttons[InputButtonA] == 1 ||
                 scenario.input->hold.buttons[InputButtonC] != 0) {
-                if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
-                    const unsigned short word = g_pair_state;
+                if (get_session_replay_option() == SESSION_REPLAY_RECORD) {
+                    const unsigned short word = g_battle_frames;
                     get_replay_storage()->queue_control_word(word);
                 }
                 scenario.story_result.begin_dismissal();
@@ -330,9 +328,9 @@ signed char CScenarioData::update()
                 scenario.command_dispatch_paused = 0;
             goto keep_running;
         }
-        if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
+        if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK) {
             unsigned short word;
-            if (static_cast<unsigned short>(g_pair_state) !=
+            if (static_cast<unsigned short>(g_battle_frames) !=
                 get_replay_storage()->peek_control_word(&word))
                 goto keep_running;
             ReplayStorage *replay = get_replay_storage();
@@ -343,8 +341,8 @@ signed char CScenarioData::update()
             if (scenario.input->hold.buttons[InputButtonA] != 1 &&
                 scenario.input->hold.buttons[InputButtonC] == 0)
                 goto keep_running;
-            if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
-                const unsigned short word = g_pair_state;
+            if (get_session_replay_option() == SESSION_REPLAY_RECORD) {
+                const unsigned short word = g_battle_frames;
                 get_replay_storage()->queue_control_word(word);
             }
         }
@@ -495,10 +493,10 @@ signed char CScenarioData::update()
                 static_cast<TCommand2<std::string, int> *>(command);
             ScenarioTextMap::iterator it = scenario.actors.find(character_command->arg0);
             if (!scenario_text_available(it, scenario.actors))
-                dispatch_indexed_event(character_command->arg1);
+                play_system_sound(character_command->arg1);
             else {
                 const signed char slot = scenario_text_entry(it).fighter_slot;
-                scenario_character(slot)->dispatch_character_wave_handle(character_command->arg1);
+                scenario_character(slot)->play_character_sound(character_command->arg1);
             }
             break;
         }

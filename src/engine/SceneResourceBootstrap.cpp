@@ -9,9 +9,9 @@
 #include <vector>
 #include "input/MenuInput.hpp"
 #include "config/GameConfig.hpp"
-#include "battle/effects/EventEffectRecords.hpp"
+#include "battle/effects/WeatherBanners.hpp"
 #include "battle/CBaseEffectLifetime.hpp"
-#include "battle/fighter/CharacterPolicyMaps.hpp"
+#include "battle/fighter/CharacterStageBgmMaps.hpp"
 #include "config/ScoreData.hpp"
 #include "ui/menu/ConfigAudioHelpers.hpp"
 #include "ui/CommonSpellResources.hpp"
@@ -40,56 +40,56 @@ void __cdecl initialize_scene_resources()
             std::pair<int, std::string>(character, std::string(names[character])));
     }
 
-    g_bootstrap_stages.insert(std::pair<int, unsigned char>(0, 0));
-    g_bootstrap_stages.insert(std::pair<int, unsigned char>(1, 11));
-    g_bootstrap_stages.insert(std::pair<int, unsigned char>(2, 12));
-    g_bootstrap_stages.insert(std::pair<int, unsigned char>(3, 13));
-    g_bootstrap_stages.insert(std::pair<int, unsigned char>(4, 14));
-    g_bootstrap_stages.insert(std::pair<int, unsigned char>(5, 15));
-    g_bootstrap_stages.insert(std::pair<int, unsigned char>(6, 16));
-    g_bootstrap_stages.insert(std::pair<int, unsigned char>(7, 17));
-    g_bootstrap_stages.insert(std::pair<int, unsigned char>(8, 0));
-    g_bootstrap_stages.insert(std::pair<int, unsigned char>(9, 5));
-    g_bootstrap_stages.insert(std::pair<int, unsigned char>(10, 18));
-    g_bootstrap_stages.insert(std::pair<int, unsigned char>(11, 3));
-    g_bootstrap_stages.insert(std::pair<int, unsigned char>(12, 2));
-    g_bootstrap_stages.insert(std::pair<int, unsigned char>(13, 4));
-    g_bootstrap_stages.insert(std::pair<int, unsigned char>(14, 5));
+    g_character_stages.insert(std::pair<int, unsigned char>(0, 0));
+    g_character_stages.insert(std::pair<int, unsigned char>(1, 11));
+    g_character_stages.insert(std::pair<int, unsigned char>(2, 12));
+    g_character_stages.insert(std::pair<int, unsigned char>(3, 13));
+    g_character_stages.insert(std::pair<int, unsigned char>(4, 14));
+    g_character_stages.insert(std::pair<int, unsigned char>(5, 15));
+    g_character_stages.insert(std::pair<int, unsigned char>(6, 16));
+    g_character_stages.insert(std::pair<int, unsigned char>(7, 17));
+    g_character_stages.insert(std::pair<int, unsigned char>(8, 0));
+    g_character_stages.insert(std::pair<int, unsigned char>(9, 5));
+    g_character_stages.insert(std::pair<int, unsigned char>(10, 18));
+    g_character_stages.insert(std::pair<int, unsigned char>(11, 3));
+    g_character_stages.insert(std::pair<int, unsigned char>(12, 2));
+    g_character_stages.insert(std::pair<int, unsigned char>(13, 4));
+    g_character_stages.insert(std::pair<int, unsigned char>(14, 5));
 
-    g_bootstrap_bgms.insert(std::pair<int, unsigned char>(0, 10));
-    g_bootstrap_bgms.insert(std::pair<int, unsigned char>(1, 11));
-    g_bootstrap_bgms.insert(std::pair<int, unsigned char>(2, 12));
-    g_bootstrap_bgms.insert(std::pair<int, unsigned char>(3, 13));
-    g_bootstrap_bgms.insert(std::pair<int, unsigned char>(4, 15));
-    g_bootstrap_bgms.insert(std::pair<int, unsigned char>(5, 14));
-    g_bootstrap_bgms.insert(std::pair<int, unsigned char>(6, 17));
-    g_bootstrap_bgms.insert(std::pair<int, unsigned char>(7, 16));
-    g_bootstrap_bgms.insert(std::pair<int, unsigned char>(8, 18));
-    g_bootstrap_bgms.insert(std::pair<int, unsigned char>(9, 19));
-    g_bootstrap_bgms.insert(std::pair<int, unsigned char>(10, 20));
-    g_bootstrap_bgms.insert(std::pair<int, unsigned char>(11, 21));
-    g_bootstrap_bgms.insert(std::pair<int, unsigned char>(12, 22));
-    g_bootstrap_bgms.insert(std::pair<int, unsigned char>(13, 4));
-    g_bootstrap_bgms.insert(std::pair<int, unsigned char>(14, 5));
+    g_character_bgms.insert(std::pair<int, unsigned char>(0, 10));
+    g_character_bgms.insert(std::pair<int, unsigned char>(1, 11));
+    g_character_bgms.insert(std::pair<int, unsigned char>(2, 12));
+    g_character_bgms.insert(std::pair<int, unsigned char>(3, 13));
+    g_character_bgms.insert(std::pair<int, unsigned char>(4, 15));
+    g_character_bgms.insert(std::pair<int, unsigned char>(5, 14));
+    g_character_bgms.insert(std::pair<int, unsigned char>(6, 17));
+    g_character_bgms.insert(std::pair<int, unsigned char>(7, 16));
+    g_character_bgms.insert(std::pair<int, unsigned char>(8, 18));
+    g_character_bgms.insert(std::pair<int, unsigned char>(9, 19));
+    g_character_bgms.insert(std::pair<int, unsigned char>(10, 20));
+    g_character_bgms.insert(std::pair<int, unsigned char>(11, 21));
+    g_character_bgms.insert(std::pair<int, unsigned char>(12, 22));
+    g_character_bgms.insert(std::pair<int, unsigned char>(13, 4));
+    g_character_bgms.insert(std::pair<int, unsigned char>(14, 5));
 
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_SUNNY, 100));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_DRIZZLE, 110));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_CLOUDY, 120));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_BLUE_SKY, 130));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_HAIL, 140));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_SPRING_HAZE, 150));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_HEAVY_FOG, 160));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_SNOW, 170));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_SUNSHOWER, 180));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_SPRINKLE, 190));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_FIRST_HIT_BOOST, 200));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_WIND_AND_RAIN, 210));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_MOUNTAIN_VAPOR, 220));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_RIVER_MIST, 230));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_TYPHOON, 240));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_RANDOM, 250));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_TENSHI_FINALE, 260));
-    g_bootstrap_effect_frames.insert(std::pair<int, int>(WEATHER_NONE, 270));
+    g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_SUNNY, 100));
+    g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_DRIZZLE, 110));
+    g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_CLOUDY, 120));
+    g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_BLUE_SKY, 130));
+    g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_HAIL, 140));
+    g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_SPRING_HAZE, 150));
+    g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_HEAVY_FOG, 160));
+    g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_SNOW, 170));
+    g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_SUNSHOWER, 180));
+    g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_SPRINKLE, 190));
+    g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_FIRST_HIT_BOOST, 200));
+    g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_WIND_AND_RAIN, 210));
+    g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_MOUNTAIN_VAPOR, 220));
+    g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_RIVER_MIST, 230));
+    g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_TYPHOON, 240));
+    g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_RANDOM, 250));
+    g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_TENSHI_FINALE, 260));
+    g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_NONE, 270));
 
     g_frame_input_state.reset_input_state_table();
     g_frame_input_state.add_tracked_key(ScanEscape);

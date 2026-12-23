@@ -57,7 +57,7 @@ void YukariObject::update_action()
         switch (sequence_index) {
         case 0:
             if (frame_index == 0) {
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 2)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 2)) {
                     retire();
                     return;
                 }
@@ -84,7 +84,7 @@ void YukariObject::update_action()
             if (frame_index == 0) {
                 if (sequence_time == 5)
                     release_auxiliary_renderer();
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 2)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 2)) {
                     retire();
                     return;
                 }
@@ -111,7 +111,7 @@ void YukariObject::update_action()
             if (frame_index == 0) {
                 if (sequence_time == 5)
                     release_auxiliary_renderer();
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 2)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 2)) {
                     retire();
                     return;
                 }
@@ -152,13 +152,13 @@ void YukariObject::update_action()
             retire();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case YukariObjectShotC:
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 5)) {
                 retire();
                 return;
             }
@@ -174,7 +174,7 @@ void YukariObject::update_action()
         case 1:
             if (sequence_time == 0)
                 replace_secondary_animation(991, 5, 20, 1, 2);
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 5)) {
                 retire();
                 return;
             }
@@ -229,7 +229,7 @@ void YukariObject::update_action()
         case 5:
             if (sequence_time == 0)
                 replace_secondary_animation(991, 5, 20, 1, 2);
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 5)) {
                 retire();
                 return;
             }
@@ -247,7 +247,7 @@ void YukariObject::update_action()
         case 6:
             if (sequence_time == 0)
                 replace_secondary_animation(991, 5, 20, 1, 2);
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 5)) {
                 retire();
                 return;
             }
@@ -263,7 +263,7 @@ void YukariObject::update_action()
             }
             break;
         case 7:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 5)) {
                 retire();
                 return;
             }
@@ -297,7 +297,7 @@ void YukariObject::update_action()
             }
             break;
         case 8:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 5)) {
                 retire();
                 return;
             }
@@ -332,7 +332,7 @@ void YukariObject::update_action()
             break;
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case YukariObjectTamatebako:
@@ -362,8 +362,8 @@ void YukariObject::update_action()
                     velocity_y = 0;
                     position_y = stage_surface_height_at_x(this);
                     next_sequence_frame();
-                    owner_character->publish_battle_layout_scalar(5);
-                    owner_character->dispatch_character_wave_handle(11);
+                    owner_character->shake_camera(5);
+                    owner_character->play_character_sound(11);
                     tamatebako_params_2[2] = 4;
                     float n = 0;
                     do {
@@ -395,7 +395,7 @@ void YukariObject::update_action()
             retire();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(1))
             retire();
@@ -479,7 +479,7 @@ void YukariObject::update_action()
                 }
             }
             if (state_0 == 3) {
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 2)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 2)) {
                     retire();
                     return;
                 }
@@ -499,7 +499,7 @@ void YukariObject::update_action()
             STEP_POSITION();
         } break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case YukariObjectMiwakuNoEsa:
@@ -510,7 +510,7 @@ void YukariObject::update_action()
                 SET_SCALE(scale_x + 0.2f);
                 COLORFADE(25, 25);
             } else {
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5)) {
                     retire();
                     return;
                 }
@@ -532,7 +532,7 @@ void YukariObject::update_action()
                                 1280.0 +
                             position_y,
                         facing, 1, miwaku_no_esa_params_2, 3);
-                    owner_character->dispatch_character_wave_handle(22);
+                    owner_character->play_character_sound(22);
                 }
                 SET_SCALE(1.0 - ease_0);
                 ease_0 *= 0.9f;
@@ -581,7 +581,7 @@ void YukariObject::update_action()
                 SET_SCALE(scale_x + 0.2f);
                 COLORFADE(25, 25);
             } else {
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5)) {
                     retire();
                     return;
                 }
@@ -604,7 +604,7 @@ void YukariObject::update_action()
                                 1280.0 +
                             position_y,
                         facing, 1, miwaku_no_esa_params_7, 3);
-                    owner_character->dispatch_character_wave_handle(22);
+                    owner_character->play_character_sound(22);
                 }
                 SET_SCALE(1.0 - ease_0);
                 ease_0 *= 0.9f;
@@ -616,7 +616,7 @@ void YukariObject::update_action()
             COLORFADE(20, 20);
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case YukariObjectZenjiYouchouB:
@@ -656,7 +656,7 @@ void YukariObject::update_action()
             } else
                 FADE_OR_RETIRE(20, 20);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case YukariObjectGensouManjiGasa:
@@ -689,7 +689,7 @@ void YukariObject::update_action()
             }
         }
         if (sequence_index == 1 || sequence_index == 3) {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -715,7 +715,7 @@ void YukariObject::update_action()
             }
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case Yukari::SHOT_STOCKPILE_GAP:
@@ -727,8 +727,7 @@ void YukariObject::update_action()
         case Yukari::CAPTURE_GAP_OPENING:
         case Yukari::CAPTURE_GAP_ACTIVE:
         case Yukari::CAPTURE_GAP_CLOSING:
-            if (sequence_index <= 1 &&
-                emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 8)) {
+            if (sequence_index <= 1 && scatter_if_owner_hit(ScatterOnOwnerHit, 2, 8)) {
                 retire();
                 return;
             }
@@ -765,7 +764,7 @@ void YukariObject::update_action()
             }
             break;
         case Yukari::RELEASE_GAP:
-            if (state_0 <= 1 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 8)) {
+            if (state_0 <= 1 && scatter_if_owner_hit(ScatterOnOwnerHit, 2, 8)) {
                 owner_character->stored_shot_count = 0;
                 {
                     retire();
@@ -783,7 +782,7 @@ void YukariObject::update_action()
             }
             if (state_0 == 1 && sequence_time % 5 == 0) {
                 if (owner_character->stored_shot_count >= 1) {
-                    owner_character->dispatch_character_wave_handle(1);
+                    owner_character->play_character_sound(1);
                     SET_PAYLOAD(shot_stockpile_gap_params, RANDOM_FLOAT(360), 12,
                                 Yukari::RELEASED_SHOT);
                     SPAWN_UNPARENTED_WITH(Yukari::SHOT_STOCKPILE_GAP, 1, shot_stockpile_gap_params);
@@ -807,7 +806,7 @@ void YukariObject::update_action()
                 scale_x *= 0.85f;
             break;
         case Yukari::RELEASED_SHOT:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 3)) {
                 retire();
                 return;
             }
@@ -846,7 +845,7 @@ void YukariObject::update_action()
             color_red -= 30;
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(Yukari::RELEASE_GAP)) {
             retire();
@@ -873,7 +872,7 @@ void YukariObject::update_action()
                 spawn_parented_related_object(Yukari::PAIRED_ORB, position_x, position_y, facing, 1,
                                               paired_orb_params, 3);
             }
-            if (flag_4 == 1 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 4)) {
+            if (flag_4 == 1 && scatter_if_owner_hit(ScatterOnOwnerHit, 2, 4)) {
                 owner_character->paired_orb_count = 0;
                 {
                     retire();
@@ -926,7 +925,7 @@ void YukariObject::update_action()
                             (owner_character->paired_orb_y[1] + position_y) * 0.5, facing, 1,
                             paired_orb_params_2, 3);
                         owner_character->paired_orb_count = 0;
-                        owner_character->dispatch_character_wave_handle(20);
+                        owner_character->play_character_sound(20);
                         {
                             retire();
                             return;
@@ -1025,7 +1024,7 @@ void YukariObject::update_action()
             FADE_ABOVE_OR_RETIRE(10, 10);
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case YukariObjectGensouKyousouAna:
@@ -1083,7 +1082,7 @@ void YukariObject::update_action()
             }
         } break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case YukariObjectNikutaiBunkaiKi:
@@ -1218,7 +1217,7 @@ void YukariObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(4)) {
             retire();
@@ -1276,7 +1275,7 @@ void YukariObject::update_action()
             }
             break;
         }
-        if (owner_character->attack_state.hit_stop == 0 && advance_frame_and_dispatch()) {
+        if (owner_character->attack_state.hit_stop == 0 && advance_animation()) {
             retire();
             return;
         }
@@ -1305,7 +1304,7 @@ void YukariObject::update_action()
         } break;
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case YukariObjectShijuuKekkai:
@@ -1358,7 +1357,7 @@ void YukariObject::update_action()
             STEP_POSITION();
         } break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case YukariObjectRanYakumo:
@@ -1371,7 +1370,7 @@ void YukariObject::update_action()
                 select_sequence(3);
                 return;
             }
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 0)) {
                 SET_SCALE(1.0);
                 rotation_z = 0;
                 select_sequence(3);
@@ -1405,7 +1404,7 @@ void YukariObject::update_action()
                 float dx = position_x - attack_state.opponent->position_x;
                 float distance = fabs(dx);
                 if (distance <= 50.0) {
-                    owner_character->dispatch_character_wave_handle(52);
+                    owner_character->play_character_sound(52);
                     next_sequence_block();
                     attack_state.remaining_hits = 15;
                     SET_PAYLOAD(ran_yakumo_params, 0, 0, 4);
@@ -1458,7 +1457,7 @@ void YukariObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(3))
             rotation_z = 0;
@@ -1546,7 +1545,7 @@ void YukariObject::update_action()
             rotation_z = spawn_params[SpawnParamHeading];
         } break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case YukariObjectCharmingShijuuKekkai:
@@ -1644,7 +1643,7 @@ void YukariObject::update_action()
             SET_SCALE(scale_x * 0.9f);
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case YukariObjectChen:
@@ -1657,7 +1656,7 @@ void YukariObject::update_action()
                 select_sequence(3);
                 return;
             }
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 0)) {
                 SET_SCALE(1.0);
                 rotation_z = 0;
                 select_sequence(3);
@@ -1693,7 +1692,7 @@ void YukariObject::update_action()
             if ((facing * velocity_x > 0.0 && position_x >= g_battle_camera.viewport_right) ||
                 (facing * velocity_x < 0.0 && position_x <= g_battle_camera.viewport_left)) {
                 velocity_x = -velocity_x;
-                owner_character->dispatch_character_wave_handle(57);
+                owner_character->play_character_sound(57);
             }
             if (velocity_y < 0.0 && position_y <= stage_surface_height_at_x(this)) {
                 velocity_y *= -1.0;
@@ -1703,7 +1702,7 @@ void YukariObject::update_action()
                     velocity_y = 30;
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
-                owner_character->dispatch_character_wave_handle(57);
+                owner_character->play_character_sound(57);
             }
             rotation_z -= 30.0;
             velocity_y -= acceleration_y;
@@ -1739,7 +1738,7 @@ void YukariObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(2)) {
             SET_PAYLOAD(ran_yakumo_params_2, 0, 0, 4);
@@ -1933,7 +1932,7 @@ void YukariObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case YukariObjectHikouchuuNest:
@@ -1952,7 +1951,7 @@ void YukariObject::update_action()
                     SPAWN_UNPARENTED_WITH(YukariObjectHikouchuuNest, 1, hikouchuu_nest_params);
                     hikouchuu_nest_params[2] = 2;
                     SPAWN_UNPARENTED_WITH(YukariObjectHikouchuuNest, 1, hikouchuu_nest_params);
-                    owner_character->dispatch_character_wave_handle(2);
+                    owner_character->play_character_sound(2);
                     flag_0 = 1;
                 }
             } else
@@ -1993,7 +1992,7 @@ void YukariObject::update_action()
             FADE_OR_RETIRE(10, 10);
         } break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case YukariObjectAddictiveBait:
@@ -2021,7 +2020,7 @@ void YukariObject::update_action()
                                 1280.0 +
                             position_y,
                         facing, 1, addictive_bait_params_2, 3);
-                    owner_character->dispatch_character_wave_handle(22);
+                    owner_character->play_character_sound(22);
                 }
                 SET_SCALE(1.0 - ease_0);
                 ease_0 *= 0.9f;
@@ -2084,7 +2083,7 @@ void YukariObject::update_action()
             COLORFADE(20, 20);
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case YukariObjectAbandonedStation:
@@ -2099,8 +2098,8 @@ void YukariObject::update_action()
                     SET_PAYLOAD(abandoned_station_params, 0, 0, 1);
                     spawn_unparented_related_object(YukariObjectAbandonedStation, position_x, 0,
                                                     facing, -1, abandoned_station_params, 3);
-                    owner_character->dispatch_character_wave_handle(55);
-                    owner_character->dispatch_character_wave_handle(54);
+                    owner_character->play_character_sound(55);
+                    owner_character->play_character_sound(54);
                 }
                 if (sequence_time == 40) {
                     SET_PAYLOAD(abandoned_station_params_2, 0, 0, 1);
@@ -2133,7 +2132,7 @@ void YukariObject::update_action()
             velocity_x = 30;
             int mod = sequence_time % 60;
             if (mod == 0 || mod == 10)
-                owner_character->publish_battle_layout_scalar(4);
+                owner_character->shake_camera(4);
             if (position_x >= 2280.0f || position_x < -1000.0) {
                 retire();
                 return;
@@ -2141,7 +2140,7 @@ void YukariObject::update_action()
             STEP_POSITION();
         } break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case YukariStoryObjectEntrance:
@@ -2183,7 +2182,7 @@ void YukariObject::update_action()
             position_y += velocity_y;
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(4))
             retire();
@@ -2256,7 +2255,7 @@ void YukariObject::update_action()
             }
         } break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(4))
             retire();
@@ -2462,7 +2461,7 @@ void YukariObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(4)) {
             retire();
@@ -2484,7 +2483,7 @@ void YukariObject::update_action()
                     SPAWN_UNPARENTED_WITH(Yukari::STORY_AMBUSH_GAP, 1, story_ambush_gap_params);
                     story_ambush_gap_params[2] = 2;
                     SPAWN_UNPARENTED_WITH(Yukari::STORY_AMBUSH_GAP, 1, story_ambush_gap_params);
-                    owner_character->dispatch_character_wave_handle(2);
+                    owner_character->play_character_sound(2);
                 }
                 SET_SCALE(scale_x * 0.95f);
                 FADE_OR_RETIRE(6, 6);
@@ -2521,7 +2520,7 @@ void YukariObject::update_action()
             FADE_OR_RETIRE(10, 10);
         } break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case Yukari::STORY_CROSSFIRE:
@@ -2551,7 +2550,7 @@ void YukariObject::update_action()
                                                                 1280.0 +
                                                             position_y,
                                                         facing, 1, story_crossfire_params_4, 3);
-                        owner_character->dispatch_character_wave_handle(22);
+                        owner_character->play_character_sound(22);
                     }
                     break;
                 case DifficultyHard:
@@ -2568,7 +2567,7 @@ void YukariObject::update_action()
                                                                 1280.0 +
                                                             position_y,
                                                         facing, 1, story_crossfire_params_5, 3);
-                        owner_character->dispatch_character_wave_handle(22);
+                        owner_character->play_character_sound(22);
                     }
                     break;
                 case DifficultyNormal:
@@ -2585,7 +2584,7 @@ void YukariObject::update_action()
                                                                 1280.0 +
                                                             position_y,
                                                         facing, 1, story_crossfire_params_6, 3);
-                        owner_character->dispatch_character_wave_handle(22);
+                        owner_character->play_character_sound(22);
                     }
                     break;
                 case DifficultyEasy:
@@ -2602,7 +2601,7 @@ void YukariObject::update_action()
                                                                 1280.0 +
                                                             position_y,
                                                         facing, 1, story_crossfire_params_2, 3);
-                        owner_character->dispatch_character_wave_handle(22);
+                        owner_character->play_character_sound(22);
                     }
                     break;
                 }
@@ -2665,7 +2664,7 @@ void YukariObject::update_action()
                 SET_SCALE(scale_x + 0.2f);
                 COLORFADE(25, 25);
             } else {
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5)) {
                     retire();
                     return;
                 }
@@ -2686,11 +2685,11 @@ void YukariObject::update_action()
                                 1280.0 +
                             position_y,
                         facing, 1, miwaku_no_esa_params_6, 3);
-                    owner_character->dispatch_character_wave_handle(22);
+                    owner_character->play_character_sound(22);
                 }
                 SET_SCALE(1.0 - ease_0);
                 ease_0 *= 0.9f;
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5)) {
                     retire();
                     return;
                 }
@@ -2702,7 +2701,7 @@ void YukariObject::update_action()
             COLORFADE(20, 20);
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case Yukari::STORY_FINALE_RING:
@@ -2768,7 +2767,7 @@ void YukariObject::update_action()
                     if (counter % interval == 0) {
                         float radius = (counter - 20) * 10.0;
                         if (radius <= 1480.0f) {
-                            owner_character->dispatch_character_wave_handle(2);
+                            owner_character->play_character_sound(2);
                             SET_PAYLOAD(story_finale_ring_params,
                                         rotation_z + 90.0 + spawn_params[SpawnParamSpread1] * 0.5,
                                         3, 3);
@@ -2826,12 +2825,12 @@ void YukariObject::update_action()
             COLORFADE(10, 10);
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case FighterObjectParticle:
         update_ping_pong_motion_and_periodic_spawn();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case YukariObjectRecovery:
@@ -2876,7 +2875,7 @@ void YukariObject::update_action()
             spawn_params[SpawnParamGrowth1] *= 0.95f;
             FADE_OR_RETIRE(5, 5);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(3)) {
             retire();
@@ -2910,7 +2909,7 @@ void YukariObject::update_action()
         }
         if (sequence_index == 1)
             FADE_OR_RETIRE(10, 10);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case Yukari::RECOVERY_EFFECT:
@@ -2957,13 +2956,13 @@ void YukariObject::update_action()
         }
         if (sequence_index == 0)
             rotation_z -= 35.0;
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             owner_character->recovery_effect_spawned = 0;
         }
         return;
     default:
-        advance_frame_and_dispatch();
+        advance_animation();
         return;
     }
 }

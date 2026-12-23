@@ -1,6 +1,6 @@
 // The middle states of the connect menu.
 #include "input/InputButtonIndex.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "battle/GameMode.hpp"
 #include "engine/SceneIds.hpp"
 #include "ui/connect/MenuConnectState.hpp"
@@ -58,7 +58,7 @@ bool CMenuConnect::update_join()
         const int status = transport.status();
         switch (status) {
         case TransportRejected:
-            switch (network->option_bits) {
+            switch (network->join_reply_code) {
             case HostRefusesWatching:
                 substate = JoinFailed;
                 show_profile_result(connect_match_in_progress_message);
@@ -78,7 +78,7 @@ bool CMenuConnect::update_join()
             show_profile_result(connect_failed_message);
             break;
         case TransportConnected:
-            dispatch_indexed_event(SystemSoundConfirm);
+            play_system_sound(SystemSoundConfirm);
             g_scene_mode = SceneSelectCL;
             g_next_scene_mode = GAME_MODE_NETWORK_CLIENT;
             remember_endpoint();
@@ -89,7 +89,7 @@ bool CMenuConnect::update_join()
         }
         if (g_active_menu_input->hold.buttons[InputButtonB] == 1 ||
             is_menu_initial_press(ScanEscape, 0, 0, 0)) {
-            dispatch_indexed_event(SystemSoundCancel);
+            play_system_sound(SystemSoundCancel);
             state = ConnectMain;
             hide_profile_message();
             clear_network_session();
@@ -122,7 +122,7 @@ bool CMenuConnect::update_join()
         const int status = transport.status();
         switch (status) {
         case TransportRejected:
-            switch (network->option_bits) {
+            switch (network->join_reply_code) {
             default:
                 show_profile_result(connect_failed_message);
                 substate = JoinFailed;
@@ -142,7 +142,7 @@ bool CMenuConnect::update_join()
             show_profile_result(connect_failed_message);
             break;
         case TransportConnected:
-            dispatch_indexed_event(SystemSoundConfirm);
+            play_system_sound(SystemSoundConfirm);
             g_scene_mode = SceneLoadingWatch;
             g_next_scene_mode = GAME_MODE_NETWORK_WATCH;
             remember_endpoint();
@@ -153,7 +153,7 @@ bool CMenuConnect::update_join()
         }
         if (g_active_menu_input->hold.buttons[InputButtonB] == 1 ||
             is_menu_initial_press(ScanEscape, 0, 0, 0)) {
-            dispatch_indexed_event(SystemSoundCancel);
+            play_system_sound(SystemSoundCancel);
             state = ConnectMain;
             hide_profile_message();
             clear_network_session();

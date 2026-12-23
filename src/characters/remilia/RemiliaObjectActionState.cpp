@@ -17,7 +17,7 @@ namespace th105 {
 
 #define ACTIVE_DEMON_LORD_WALK_B(period)                                                    \
     {                                                                                       \
-        if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {               \
+        if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {                                \
             retire();                                                                       \
             return;                                                                         \
         }                                                                                   \
@@ -62,7 +62,7 @@ void RemiliaObject::update_action()
             return;
         }
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 3)) {
                 retire();
                 return;
             }
@@ -106,7 +106,7 @@ void RemiliaObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     }
@@ -117,7 +117,7 @@ void RemiliaObject::update_action()
             return;
         }
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 2)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 2)) {
                 retire();
                 return;
             }
@@ -178,7 +178,7 @@ void RemiliaObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     }
@@ -201,7 +201,7 @@ void RemiliaObject::update_action()
             position_x += facing * velocity_x;
             position_y += velocity_y * 0.15f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
 
@@ -225,7 +225,7 @@ void RemiliaObject::update_action()
                 position_relative_to_owner_offsets(0, 0);
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
             retire();
@@ -240,7 +240,7 @@ void RemiliaObject::update_action()
         }
         switch (sequence_index) {
         case 0: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 2)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 2)) {
                 retire();
                 return;
             }
@@ -251,7 +251,7 @@ void RemiliaObject::update_action()
             angle_1 *= 0.95f;
             angle_2 = drift_3 + angle_2;
             if (static_cast<double>(sequence_time) >= spawn_params[SpawnParamDuration3]) {
-                owner_character->dispatch_character_wave_handle(1);
+                owner_character->play_character_sound(1);
                 float payload[3];
                 payload[0] = 0;
                 payload[1] = 15;
@@ -273,7 +273,7 @@ void RemiliaObject::update_action()
             break;
         }
         case 1:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 2)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 2)) {
                 retire();
                 return;
             }
@@ -337,7 +337,7 @@ void RemiliaObject::update_action()
             retire();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     }
@@ -365,7 +365,7 @@ void RemiliaObject::update_action()
             break;
         case 1:
         case 2: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 2)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 2)) {
                 retire();
                 return;
             }
@@ -442,7 +442,7 @@ void RemiliaObject::update_action()
                                  28.0 +
                              position_y,
                          1, 4);
-                owner_character->dispatch_character_wave_handle(17);
+                owner_character->play_character_sound(17);
                 retire();
                 return;
             }
@@ -472,7 +472,7 @@ void RemiliaObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     }
@@ -484,7 +484,7 @@ void RemiliaObject::update_action()
             return;
         }
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 4)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 4)) {
                 retire();
                 return;
             }
@@ -522,7 +522,7 @@ void RemiliaObject::update_action()
             color_green -= 15;
             color_blue -= 15;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
 
@@ -566,7 +566,7 @@ void RemiliaObject::update_action()
         }
         if (owner_character->attack_state.hit_stop != 0)
             return;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
 
@@ -610,7 +610,7 @@ void RemiliaObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
 
@@ -624,7 +624,7 @@ void RemiliaObject::update_action()
             }
             position_relative_to_owner_offsets(0, 0);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
 
@@ -755,7 +755,7 @@ void RemiliaObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
             retire();
@@ -816,7 +816,7 @@ void RemiliaObject::update_action()
         }
         if (owner_character->attack_state.hit_stop != 0)
             return;
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -846,7 +846,7 @@ void RemiliaObject::update_action()
             position_x = owner_character->position_x;
         }
         position_y = stage_surface_height_at_x(this);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
 
@@ -908,7 +908,7 @@ void RemiliaObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (sequence_time != 0 || frame_timer != 0 || frame_index != 0 || sequence_index != 2)
             return;
@@ -945,7 +945,7 @@ void RemiliaObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
 
@@ -1011,7 +1011,7 @@ void RemiliaObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
 
@@ -1127,7 +1127,7 @@ void RemiliaObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (sequence_time != 0 || frame_timer != 0 || frame_index != 0 || sequence_index != 2)
             return;
@@ -1174,7 +1174,7 @@ void RemiliaObject::update_action()
             position_relative_to_owner_offsets(90, 125);
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
 
@@ -1218,7 +1218,7 @@ void RemiliaObject::update_action()
             position_relative_to_owner_offsets(90, 25);
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
 
@@ -1316,7 +1316,7 @@ void RemiliaObject::update_action()
                                  28.0 +
                              position_y,
                          1, 4);
-                owner_character->dispatch_character_wave_handle(17);
+                owner_character->play_character_sound(17);
                 retire();
                 return;
             }
@@ -1346,7 +1346,7 @@ void RemiliaObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     }
@@ -1458,7 +1458,7 @@ void RemiliaObject::update_action()
                                  28.0 +
                              position_y,
                          1, 4);
-                owner_character->dispatch_character_wave_handle(17);
+                owner_character->play_character_sound(17);
                 retire();
                 return;
             }
@@ -1488,7 +1488,7 @@ void RemiliaObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     }
@@ -1657,7 +1657,7 @@ void RemiliaObject::update_action()
             position_y = owner_character->velocity_y + owner_character->position_y;
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (sequence_time != 0 || frame_timer != 0 || frame_index != 0 || sequence_index != 6)
             return;
@@ -1777,7 +1777,7 @@ void RemiliaObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
 
@@ -1955,13 +1955,13 @@ void RemiliaObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
 
     case FighterObjectParticle:
         update_ping_pong_motion_and_periodic_spawn();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
 
@@ -1973,7 +1973,7 @@ void RemiliaObject::update_action()
             retire();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
 
@@ -1988,14 +1988,14 @@ void RemiliaObject::update_action()
             if (owner_character->current_action == FighterAirGuard)
                 position_relative_to_owner_offsets(85, 90);
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             owner_character->guard_barrier_spawned = 0;
         }
         return;
 
     default:
-        advance_frame_and_dispatch();
+        advance_animation();
         return;
     }
 }

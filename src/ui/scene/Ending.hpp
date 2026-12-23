@@ -1,7 +1,7 @@
 #pragma once
 
 #include "engine/SceneBase.hpp"
-#include "ui/scene/SceneRenderCluster.hpp"
+#include "ui/scene/SceneTimelinePlayer.hpp"
 
 namespace th105 {
 
@@ -15,7 +15,7 @@ public:
     // CSelectScenario's slot +0x14 body (0x0041FB70) is shared.
     virtual void on_scene_exit(int next_scene);
 
-    SceneRenderCluster cluster;
+    SceneTimelinePlayer cluster;
 };
 
 typedef char EndingSize[sizeof(Ending) == 0x98 ? 1 : -1];

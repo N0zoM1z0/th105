@@ -1,7 +1,7 @@
 #include "battle/BattleObjectManager.hpp"
 #include "battle/WeatherIds.hpp"
-#include "battle/effects/EventEffectState.hpp"
-#include "battle/effects/EventEffectStateData.hpp"
+#include "battle/effects/WeatherSceneryEmitter.hpp"
+#include "battle/effects/WeatherScenery.hpp"
 
 #include <objbase.h>
 #include "battle/effects/WeatherEmission.hpp"
@@ -45,8 +45,8 @@ BattleObjectManager::~BattleObjectManager()
 
 void BattleObjectManager::render_back_layer()
 {
-    g_event_effect_state->render_background_effects();
-    g_event_effect_state->dispatch_emitter_state(-2);
+    g_weather_scenery->render_background_effects();
+    g_weather_scenery->render_emitter_layer(-2);
     for (std::list<BackgroundBase *>::iterator it = active_backgrounds.begin();
          it != active_backgrounds.end(); ++it)
         (*it)->render_back();
@@ -58,7 +58,7 @@ void BattleObjectManager::render_middle_layer()
     for (std::list<BackgroundBase *>::iterator it = active_backgrounds.begin();
          it != active_backgrounds.end(); ++it)
         (*it)->render_middle();
-    g_event_effect_state->dispatch_emitter_state(-1);
+    g_weather_scenery->render_emitter_layer(-1);
 }
 
 void BattleObjectManager::render_front_layer()
@@ -66,7 +66,7 @@ void BattleObjectManager::render_front_layer()
     for (std::list<BackgroundBase *>::iterator it = active_backgrounds.begin();
          it != active_backgrounds.end(); ++it)
         (*it)->render_front();
-    g_event_effect_state->dispatch_emitter_state(1);
+    g_weather_scenery->render_emitter_layer(1);
 }
 
 void BattleObjectManager::background_release_worker_loop()
@@ -85,8 +85,8 @@ void BattleObjectManager::background_load_worker_loop()
     while (running) {
         WaitForSingleObject(background_load_event, INFINITE);
         while (!background_load_requests.empty()) {
-            dispatch_request(background_load_requests.front().background_id,
-                             background_load_requests.front().fade_in_delta);
+            load_background(background_load_requests.front().background_id,
+                            background_load_requests.front().fade_in_delta);
             background_load_requests.pop_front();
         }
     }
@@ -131,7 +131,7 @@ void BattleObjectManager::update_background_runtime()
             overlay_transparency += 10;
         else
             overlay_transparency = 255;
-        update_weather_emission(g_event_effect_state->current_event_id);
+        update_weather_emission(g_weather_scenery->sky_weather);
     }
 
     overlay_u0_scroll += 0.005f;
@@ -139,43 +139,43 @@ void BattleObjectManager::update_background_runtime()
     overlay_u1_scroll += 0.005f;
     overlay_v1_scroll += 0.005f;
 
-    if (background_red_adjustment < g_event_effect_state->target_background_red) {
+    if (background_red_adjustment < g_weather_scenery->target_background_red) {
         const double next = background_red_adjustment + 0.01f;
-        background_red_adjustment = next < g_event_effect_state->target_background_red
+        background_red_adjustment = next < g_weather_scenery->target_background_red
                                         ? next
-                                        : g_event_effect_state->target_background_red;
-    } else if (background_red_adjustment > g_event_effect_state->target_background_red) {
+                                        : g_weather_scenery->target_background_red;
+    } else if (background_red_adjustment > g_weather_scenery->target_background_red) {
         const double next = background_red_adjustment - 0.01f;
-        background_red_adjustment = next > g_event_effect_state->target_background_red
+        background_red_adjustment = next > g_weather_scenery->target_background_red
                                         ? next
-                                        : g_event_effect_state->target_background_red;
+                                        : g_weather_scenery->target_background_red;
     }
 
-    if (background_green_adjustment < g_event_effect_state->target_background_green) {
+    if (background_green_adjustment < g_weather_scenery->target_background_green) {
         const double next = background_green_adjustment + 0.01f;
-        background_green_adjustment = next < g_event_effect_state->target_background_green
+        background_green_adjustment = next < g_weather_scenery->target_background_green
                                           ? next
-                                          : g_event_effect_state->target_background_green;
-    } else if (background_green_adjustment > g_event_effect_state->target_background_green) {
+                                          : g_weather_scenery->target_background_green;
+    } else if (background_green_adjustment > g_weather_scenery->target_background_green) {
         const double next = background_green_adjustment - 0.01f;
-        background_green_adjustment = next > g_event_effect_state->target_background_green
+        background_green_adjustment = next > g_weather_scenery->target_background_green
                                           ? next
-                                          : g_event_effect_state->target_background_green;
+                                          : g_weather_scenery->target_background_green;
     }
 
-    if (background_blue_adjustment < g_event_effect_state->target_background_blue) {
+    if (background_blue_adjustment < g_weather_scenery->target_background_blue) {
         const double next = background_blue_adjustment + 0.01f;
-        background_blue_adjustment = next < g_event_effect_state->target_background_blue
+        background_blue_adjustment = next < g_weather_scenery->target_background_blue
                                          ? next
-                                         : g_event_effect_state->target_background_blue;
-    } else if (background_blue_adjustment > g_event_effect_state->target_background_blue) {
+                                         : g_weather_scenery->target_background_blue;
+    } else if (background_blue_adjustment > g_weather_scenery->target_background_blue) {
         const double next = background_blue_adjustment - 0.01f;
-        background_blue_adjustment = next > g_event_effect_state->target_background_blue
+        background_blue_adjustment = next > g_weather_scenery->target_background_blue
                                          ? next
-                                         : g_event_effect_state->target_background_blue;
+                                         : g_weather_scenery->target_background_blue;
     }
 
-    g_event_effect_state->update_background_entries();
+    g_weather_scenery->update_sky_layers();
 
     if (!active_backgrounds.empty()) {
         if (active_backgrounds.size() > 1) {

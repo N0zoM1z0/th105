@@ -1,7 +1,7 @@
 #include "input/InputButtonIndex.hpp"
 #include "ReplayMenu.hpp"
 #include "ui/design/DesignObjects.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "input/InputManager.hpp"
 #include "input/MenuInput.hpp"
 
@@ -11,10 +11,10 @@ bool CMenuReplay::update_mode_state()
 {
     HoldCounters *input = &g_active_menu_input->hold;
     if (action_cursor.update())
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
 
     if (input->buttons[InputButtonA] == 1) {
-        dispatch_indexed_event(SystemSoundConfirm);
+        play_system_sound(SystemSoundConfirm);
         switch (action_cursor.selection) {
         case PLAY_REPLAY:
             if (replay_list.item_count()) {
@@ -35,7 +35,7 @@ bool CMenuReplay::update_mode_state()
             return 0;
         }
     } else if (input->buttons[InputButtonB] == 1) {
-        dispatch_indexed_event(SystemSoundCancel);
+        play_system_sound(SystemSoundCancel);
         return 0;
     }
     return 1;

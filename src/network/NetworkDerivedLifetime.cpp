@@ -4,12 +4,12 @@ namespace th105 {
 
 CNetworkServer::~CNetworkServer()
 {
-    transport.publish_callback(0);
+    transport.set_event_listener(0);
 }
 
 CNetworkClient::~CNetworkClient()
 {
-    transport.publish_callback(this);
+    transport.set_event_listener(this);
 }
 
 } // namespace th105

@@ -47,7 +47,7 @@ public:
     virtual void send_ack_info_if_ready() = 0;
     virtual void send_request_info() = 0;
     virtual void consume_ack_info(const CDPP_ACK_INFO *packet) = 0;
-    virtual void publish_input() = 0;
+    virtual void send_inputs() = 0;
     virtual void consume_input(const CDPP_INPUT *packet) = 0;
     virtual bool advance_frame() = 0;
     // Enter a scene; true once the peer is in it too and input is buffered.
@@ -85,8 +85,8 @@ public:
     unsigned char export_pending;
     unsigned char ack_pending;
     unsigned char terminated;
-    unsigned char option_flag;
-    int option_bits;
+    unsigned char watchers_allowed;
+    int join_reply_code;
     int score_flags;
     CNetworkUDP transport;
     unsigned char packet_buffer[0x100];
@@ -98,10 +98,10 @@ public:
     unsigned int recovery_frames;
     std::deque<unsigned short> replay_values;
 
-    void apply_profile(const char *name, unsigned char option);
+    void apply_profile(const char *name, unsigned char allow_watchers);
     void bind_result_input(CInputManager *input, PlayerSlotRecord *player);
     void create_name_texture();
-    void dispatch_replay_request(unsigned channel, const CDPP_REQ_REPLAY *request);
+    void answer_replay_request(unsigned channel, const CDPP_REQ_REPLAY *request);
     void flush_replay_values();
     void mark_replay_end();
     void save_replay_if_enabled();
@@ -117,7 +117,7 @@ public:
     virtual void send_ack_info_if_ready();
     virtual void send_request_info();
     virtual void consume_ack_info(const CDPP_ACK_INFO *packet);
-    virtual void publish_input();
+    virtual void send_inputs();
     virtual void consume_input(const CDPP_INPUT *packet);
     virtual bool advance_frame();
     virtual unsigned char enter_scene(signed char scene);
@@ -147,7 +147,7 @@ public:
     virtual void send_ack_info_if_ready();
     virtual void send_request_info();
     virtual void consume_ack_info(const CDPP_ACK_INFO *packet);
-    virtual void publish_input();
+    virtual void send_inputs();
     virtual void consume_input(const CDPP_INPUT *packet);
     virtual bool advance_frame();
     virtual unsigned char enter_scene(signed char scene);
@@ -167,7 +167,7 @@ public:
     int send_packet(IPacket *packet, int option);
     int send_simple_packet(IPacket *packet, int option);
     void consume_replay(CDPP_REPLAY *packet);
-    void pump_replay_request();
+    void poll_replay_frames();
 
     // 1 when the server accepted this client as a watcher.
     int watching;
@@ -188,7 +188,7 @@ typedef char NetworkBaseLayout
              offsetof(CNetworkBase, setup_lock) == 0x25c &&
              offsetof(CNetworkBase, texture) == 0x278 &&
              offsetof(CNetworkBase, peer_joined) == 0x3a4 &&
-             offsetof(CNetworkBase, option_bits) == 0x3ac &&
+             offsetof(CNetworkBase, join_reply_code) == 0x3ac &&
              offsetof(CNetworkBase, transport) == 0x3b4 &&
              offsetof(CNetworkBase, packet_buffer) == 0x5b4 &&
              offsetof(CNetworkBase, replay_storage) == 0x6b4 &&

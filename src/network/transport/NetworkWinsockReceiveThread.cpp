@@ -23,7 +23,7 @@ struct NetworkReceiveForwardReply {
     NetworkSocketAddress sender;
 };
 struct NetworkReceiveProbe {
-    unsigned int reported_value;
+    unsigned int reported_capacity;
 };
 struct NetworkReceiveReject {
     unsigned int code;
@@ -153,7 +153,7 @@ typedef NetworkPeerIndex::value_type ReceiveAdmissionValue;
 
 // The insertion value is no longer live when the reply length is computed.
 union ReceiveAdmissionStorage {
-    unsigned int value_words[sizeof(ReceiveAdmissionValue) / sizeof(unsigned int)];
+    unsigned int storage_words[sizeof(ReceiveAdmissionValue) / sizeof(unsigned int)];
     int packet_size;
 };
 
@@ -228,7 +228,7 @@ void __stdcall network_udp_receive_request(CNetworkUDP *owner, const NetworkSock
                     request_peer(state.records, slot).missed_probes = 0;
                     request_peer(state.records, slot).admission_code = response_code;
                     // Uses .first of the insert result.
-                    ReceiveAdmissionValue *const value = new (admission.value_words)
+                    ReceiveAdmissionValue *const value = new (admission.storage_words)
                         ReceiveAdmissionValue(sender->address, &request_peer(state.records, slot));
                     it = state.peer_index.insert(*value);
                     value->~ReceiveAdmissionValue();
@@ -324,7 +324,7 @@ void CNetworkUDP::receive_loop()
                 EnterCriticalSection(&peer_lock.native);
                 NetworkPeerIndex::iterator it = find_receive_peer(this, sender);
                 if (it != peer_index.end()) {
-                    it->second->reported_capacity = probe->reported_value;
+                    it->second->reported_capacity = probe->reported_capacity;
                     it->second->missed_probes = 0;
                     LeaveCriticalSection(&peer_lock.native);
                 } else {
@@ -332,7 +332,7 @@ void CNetworkUDP::receive_loop()
                     ScopedCriticalSection endpoint_scope(endpoint_lock);
                     if (primary_endpoint.address == sender.address &&
                         primary_endpoint.port == sender.port) {
-                        primary_reported_capacity = probe->reported_value;
+                        primary_reported_capacity = probe->reported_capacity;
                         primary_missed_probes = 0;
                     }
                 }

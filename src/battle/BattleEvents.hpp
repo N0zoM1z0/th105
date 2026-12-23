@@ -1,5 +1,5 @@
 #pragma once
 
 namespace th105 {
-void __cdecl dispatch_indexed_event(unsigned index);
+void __cdecl play_system_sound(unsigned index);
 } // namespace th105

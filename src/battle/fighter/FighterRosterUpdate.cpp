@@ -1,0 +1,46 @@
+#include "FighterRoster.hpp"
+#include "characters/Character.hpp"
+#include "characters/CharacterObjectManager.hpp"
+#include <vector>
+#include "battle/fighter/FighterCommonUpdate.hpp"
+#include "battle/fighter/FighterContinuity.hpp"
+#include "battle/fighter/FighterPosition.hpp"
+#include "battle/fighter/FighterRosterUpdate.hpp"
+
+namespace th105 {
+
+void __fastcall update_shared_states(FighterRoster *context)
+{
+    unsigned index;
+    for (index = 0; index < context->active_fighters.size(); ++index) {
+        context->active_fighters[index]->update_shared_state();
+    }
+    for (index = 0; index < context->active_fighters.size(); ++index) {
+        context->active_fighters[index]->object_manager->run_manager_callbacks();
+    }
+    for (index = 0; index < context->active_fighters.size(); ++index) {
+        context->active_fighters[index]->update_action();
+    }
+    for (index = 0; index < context->active_fighters.size(); ++index) {
+        run_common_character_update(context->active_fighters[index]);
+    }
+    for (index = 0; index < context->active_fighters.size(); ++index) {
+        context->active_fighters[index]->object_manager->update_objects();
+    }
+}
+
+void __fastcall commit_fighter_physics_status_timers(FighterRoster *context)
+{
+    unsigned index;
+    for (index = 0; index < context->active_fighters.size(); ++index) {
+        integrate_and_clamp_fighter_position(context->active_fighters[index]);
+    }
+    for (index = 0; index < context->active_fighters.size(); ++index) {
+        process_fighter_transient_status(context->active_fighters[index]);
+    }
+    for (index = 0; index < context->active_fighters.size(); ++index) {
+        decrement_fighter_timers_and_cleanup(context->active_fighters[index]);
+    }
+}
+
+} // namespace th105

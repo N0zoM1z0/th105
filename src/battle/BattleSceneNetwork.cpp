@@ -33,7 +33,7 @@ int CBattle::update()
 {
     switch (g_scene_renderer->update_frame()) {
     case BattleFrameLeave:
-        if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK)
+        if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK)
             return SceneTitle;
         return get_game_mode() != GAME_MODE_STORY ? SceneSelect : SceneSelectScenario;
     case BattleFrameQuit:
@@ -82,7 +82,7 @@ void CBattleWatch::on_scene_enter(int)
     unsigned buffered_controls = watch_buffered_control_count();
     if (buffered_controls < 5) {
         do {
-            session->pump_replay_request();
+            session->poll_replay_frames();
             if (session->disconnected())
                 break;
             event.wait();
@@ -98,7 +98,7 @@ int CBattleWatch::update()
         get_combined_menu_hold_counters()->buttons[InputButtonB] == 1)
         return SceneTitle;
 
-    session->pump_replay_request();
+    session->poll_replay_frames();
     if (session->peer_scene() != SceneSelect) {
         while (session->advance_frame()) {
             int phase = g_scene_renderer->update_frame();

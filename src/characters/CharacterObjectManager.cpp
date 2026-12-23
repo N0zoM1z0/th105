@@ -33,7 +33,7 @@ void CharacterObjectManager<FighterType, ObjectType>::release_all()
 }
 
 template <typename FighterType, typename ObjectType>
-void CharacterObjectManager<FighterType, ObjectType>::invoke_slot_40_each()
+void CharacterObjectManager<FighterType, ObjectType>::run_manager_callbacks()
 {
     this->invoke_each(&CharacterObject::on_manager_callback);
 }
@@ -76,18 +76,18 @@ std::list<CharacterObject *> &CharacterObjectManager<FighterType, ObjectType>::o
     return this->linked_objects;
 }
 
-#define TH105_INSTANTIATE_MANAGER_RUNTIME(Fighter)                                         \
-    template void CharacterObjectManager<Fighter, Fighter##Object>::release_all();         \
-    template void CharacterObjectManager<Fighter, Fighter##Object>::invoke_slot_40_each(); \
-    template void CharacterObjectManager<Fighter, Fighter##Object>::update_objects();      \
-    template void CharacterObjectManager<Fighter, Fighter##Object>::render_group_each(     \
-        signed char);                                                                      \
-    template void                                                                          \
-    CharacterObjectManager<Fighter, Fighter##Object>::render_stage_projections_each();     \
-    template void CharacterObjectManager<Fighter, Fighter##Object>::render_each();         \
-    template void CharacterObjectManager<Fighter, Fighter##Object>::replace_opponent_each( \
-        th105::Character *, th105::Character *);                                           \
-    template std::list<CharacterObject *> &                                                \
+#define TH105_INSTANTIATE_MANAGER_RUNTIME(Fighter)                                           \
+    template void CharacterObjectManager<Fighter, Fighter##Object>::release_all();           \
+    template void CharacterObjectManager<Fighter, Fighter##Object>::run_manager_callbacks(); \
+    template void CharacterObjectManager<Fighter, Fighter##Object>::update_objects();        \
+    template void CharacterObjectManager<Fighter, Fighter##Object>::render_group_each(       \
+        signed char);                                                                        \
+    template void                                                                            \
+    CharacterObjectManager<Fighter, Fighter##Object>::render_stage_projections_each();       \
+    template void CharacterObjectManager<Fighter, Fighter##Object>::render_each();           \
+    template void CharacterObjectManager<Fighter, Fighter##Object>::replace_opponent_each(   \
+        th105::Character *, th105::Character *);                                             \
+    template std::list<CharacterObject *> &                                                  \
     CharacterObjectManager<Fighter, Fighter##Object>::objects()
 
 TH105_INSTANTIATE_MANAGER_RUNTIME(Reimu);

@@ -60,7 +60,7 @@ extern const GUID sound_listener_id = {
 ModulePathText g_module_path_text;
 HWND__ *g_main_window;
 HINSTANCE__ *g_bootstrap_instance;
-PaletteDecodeMode g_bootstrap_mode;
+AssetFormat g_asset_format;
 ControlMouseState g_control_mouse_state;
 
 } // namespace th105

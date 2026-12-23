@@ -2,19 +2,19 @@
 #include "battle/WeatherIds.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "battle/BattleObjectManager.hpp"
-#include "EventEffectState.hpp"
-#include "EventEffectStateData.hpp"
+#include "WeatherSceneryEmitter.hpp"
+#include "WeatherScenery.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "battle/BattleState.hpp"
-#include "battle/effects/EventEffectRecordLookup.hpp"
+#include "battle/effects/WeatherBannerLookup.hpp"
 
 using namespace th105;
 
 void Environment::announce_weather(int value)
 {
     g_announced_weather = value;
-    g_info_manager->emit_effect(lookup_event_effect_record(value), 320.0f, 42.0f, 1, 1);
-    g_event_effect_state->set_event_id(value);
+    g_info_manager->emit_effect(weather_banner_effect(value), 320.0f, 42.0f, 1, 1);
+    g_weather_scenery->set_sky_weather(value);
 }
 
 void Environment::announce_weather_forecast(int event_id)
@@ -23,7 +23,7 @@ void Environment::announce_weather_forecast(int event_id)
         return;
 
     g_weather_forecast = event_id;
-    g_info_manager->emit_effect(lookup_event_effect_record(event_id) + 4, 320.0f, 32.0f, 1, 1);
+    g_info_manager->emit_effect(weather_banner_effect(event_id) + 4, 320.0f, 32.0f, 1, 1);
 }
 
 BattleObjectManager *Environment::set_background_offset(float x, float y)

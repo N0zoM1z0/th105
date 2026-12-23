@@ -1,7 +1,7 @@
 #include "battle/GameMode.hpp"
 #include "battle/BattleManagerArcade.hpp"
 #include "battle/BattleManagerStory.hpp"
-#include "battle/BattlePhaseBlock.hpp"
+#include "battle/StoryScenario.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "battle/scenario/StoryLoad.hpp"
 #include "ui/scene/SceneManagerBootstrap.hpp"
@@ -24,7 +24,7 @@ void __cdecl initialize_story_scene_managers()
 {
     g_scene_renderer = new CBattleManagerStory;
     g_info_manager = new CInfoManagerStory;
-    g_battle_phase_block = new BattlePhaseBlock;
+    g_story_scenario = new StoryScenario;
 }
 
 void __cdecl destroy_scene_managers()
@@ -37,9 +37,9 @@ void __cdecl destroy_scene_managers()
         delete reinterpret_cast<CInfoManagerBase *>(g_info_manager);
         g_info_manager = 0;
     }
-    if (g_battle_phase_block) {
-        delete g_battle_phase_block;
-        g_battle_phase_block = 0;
+    if (g_story_scenario) {
+        delete g_story_scenario;
+        g_story_scenario = 0;
     }
 }
 

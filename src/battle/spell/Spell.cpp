@@ -9,12 +9,11 @@
 #include "config/ScoreData.hpp"
 
 // The checked subscript stays out of line.
-extern template th105::FighterSequenceSlot &
-std::deque<th105::FighterSequenceSlot>::operator[](unsigned int);
+extern template th105::HandCard &std::deque<th105::HandCard>::operator[](unsigned int);
 
 namespace th105 {
 
-bool Character::can_afford_hand_entry(signed char index)
+bool Character::can_afford_hand_card(signed char index)
 {
     if (hand_count <= index) {
         return false;
@@ -25,10 +24,10 @@ bool Character::can_afford_hand_entry(signed char index)
     return hand_count >= required;
 }
 
-void Character::discard_front_hand_entry()
+void Character::discard_front_hand_card()
 {
     if (hand.size() > 0) {
-        std::deque<FighterSequenceSlot> &controller = hand;
+        std::deque<HandCard> &controller = hand;
         controller.front();
         controller.pop_front();
         hand_count = hand.size();
@@ -48,7 +47,7 @@ void Character::discard_front_hand_entry()
     }
 }
 
-unsigned char Character::consume_spell_sequence_entry()
+unsigned char Character::finish_story_spell_card()
 {
     if (fighter_category != FighterCategoryStoryOpponent) {
         return 0;
@@ -65,7 +64,7 @@ unsigned char Character::consume_spell_sequence_entry()
                                                   story_time_remaining_frames);
     }
 
-    discard_front_hand_entry();
+    discard_front_hand_card();
     if (hand_count > 0) {
         SpellCardRecord *record = spell_deck.find_local_then_common_spell_record(hand[0].record_id);
         // The bound health temporary delays the store past the next call's setup
@@ -96,20 +95,19 @@ void Character::draw_card_into_hand()
     if (static_cast<signed char>(hand.size()) >= hand_capacity || spell_deck.draw_queue.size() == 0)
         return;
     card_gauge = 0;
-    FighterSequenceSlot sequence_record;
+    HandCard drawn_card;
     SpellDeck *lookup = &spell_deck;
-    sequence_record.record_id = lookup->draw_next_card_id();
-    SpellCardRecord *record =
-        lookup->find_local_then_common_spell_record(sequence_record.record_id);
+    drawn_card.record_id = lookup->draw_next_card_id();
+    SpellCardRecord *record = lookup->find_local_then_common_spell_record(drawn_card.record_id);
     if (!record)
         return;
-    sequence_record.card_cost = record->kind_payload.value;
+    drawn_card.card_cost = record->kind_payload.value;
     if (record->kind == SPELL_RECORD_SKILL_CARD)
-        sequence_record.card_cost = 1;
+        drawn_card.card_cost = 1;
     if (record->card_texture_handle)
-        sequence_record.card_sprite.set_texture(
-            record->card_texture_handle, 0, 0, g_spell_card_image_width, g_spell_card_image_height);
-    hand.push_back(sequence_record);
+        drawn_card.card_sprite.set_texture(record->card_texture_handle, 0, 0,
+                                           g_spell_card_image_width, g_spell_card_image_height);
+    hand.push_back(drawn_card);
     hand_count = hand.size();
 }
 

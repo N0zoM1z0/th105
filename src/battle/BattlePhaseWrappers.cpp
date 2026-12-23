@@ -2,18 +2,18 @@
 #include "battle/info/InfoManager.hpp"
 #include "battle/BattleCamera.hpp"
 #include "battle/BattleManagerBase.hpp"
-#include "battle/fighter/FighterPhaseContext.hpp"
+#include "battle/fighter/FighterRoster.hpp"
 
 namespace th105 {
 
 void CBattleManagerBase::run_fighter_action_phase()
 {
-    run_active_character_and_owned_object_callbacks(g_fighter_phase_context);
+    update_shared_states(g_fighter_roster);
 }
 
 void CBattleManagerBase::run_fighter_physics_phase()
 {
-    commit_fighter_physics_status_timers(g_fighter_phase_context);
+    commit_fighter_physics_status_timers(g_fighter_roster);
 }
 
 void CBattleManagerBase::finish_frame()

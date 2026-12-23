@@ -8,7 +8,7 @@ template __declspec(noinline) unsigned &std::deque<unsigned>::operator[](unsigne
 
 namespace th105 {
 
-void Character::publish_texture_state(signed char index, short duration)
+void Character::show_spell_background(signed char index, short duration)
 {
     spell_background_index = index;
 

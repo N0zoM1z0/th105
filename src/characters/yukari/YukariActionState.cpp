@@ -1,5 +1,5 @@
 #include "battle/effects/EffectIds.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include <deque>
@@ -49,7 +49,7 @@ __forceinline void Yukari::dash_effects(bool reverse, double height, bool ahead)
                     position_y + height, facing, 1);
         emit_effect(CommonEffectDashBurst, position_x, position_y + height, facing, 1);
     }
-    dispatch_indexed_event_member(SystemSoundDash);
+    play_shared_sound(SystemSoundDash);
 }
 
 __forceinline void Yukari::idle_motion()
@@ -98,7 +98,7 @@ __forceinline void Yukari::normal_jump(float vx)
             return;
         }
     }
-    advance_frame_and_dispatch();
+    advance_animation();
     if (entry(1)) {
         velocity_x = vx;
         velocity_y = 12.5f;
@@ -160,14 +160,14 @@ __forceinline bool Yukari::recovery_entry_sequence()
     return false;
 }
 
-__forceinline void Yukari::packet_recovery(float mode)
+__forceinline void Yukari::spawn_recovery(float mode)
 {
     float packet[3] = {0.0f, 0.0f, mode};
     spawn_owned_object_via_manager(YukariObjectRecovery, position_x, position_y, facing, -1, packet,
                                    3);
 }
 
-__forceinline void Yukari::packet_recovery_pair()
+__forceinline void Yukari::spawn_recovery_pair()
 {
     float packet[3] = {0.0f, 0.0f, 0.0f};
     spawn_owned_object_via_manager(YukariObjectRecovery, position_x, position_y, facing, -1, packet,
@@ -179,7 +179,7 @@ __forceinline void Yukari::packet_recovery_pair()
 
 __forceinline bool Yukari::recover_action()
 {
-    if (!advance_frame_and_dispatch())
+    if (!advance_animation())
         return false;
     if (fighter_category == FighterCategoryStoryOpponent) {
         set_action(FighterStoryIdle);
@@ -203,7 +203,7 @@ __forceinline void Yukari::decelerate(double amount, bool clear)
     }
 }
 
-__forceinline void Yukari::packet_melee(float mode, int layer)
+__forceinline void Yukari::spawn_melee(float mode, int layer)
 {
     float packet[3] = {0.0f, 0.0f, mode};
     spawn_owned_object_via_manager(YukariObjectMelee, position_x, position_y, facing, layer, packet,
@@ -243,7 +243,7 @@ __forceinline void Yukari::fan_shot_b(double height, bool air)
                 spawn_offset(YukariObjectShotB, 82, height, packet, 3);
             }
             charge_card_gauge(10);
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
             ++count_2;
         }
     } else {
@@ -259,7 +259,7 @@ __forceinline void Yukari::fan_shot_b(double height, bool air)
                 spawn_offset(YukariObjectShotB, 82, height, packet, 3);
             }
             charge_card_gauge(10);
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
             ++count_2;
         }
     }
@@ -272,7 +272,7 @@ __forceinline void Yukari::ground_shot_b()
     if (!input_b)
         button_held = 0;
     fan_shot_b(135.0, false);
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
     if (entry(1)) {
         set_action(FighterStand);
@@ -350,7 +350,7 @@ __forceinline void Yukari::ground_tamatebako(unsigned &control, int frame, int x
     attack_state.skill_index = 0;
     if (!control)
         button_held = 0;
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
     if (entry(1)) {
         set_action(FighterStand);
@@ -363,7 +363,7 @@ __forceinline void Yukari::ground_tamatebako(unsigned &control, int frame, int x
         float packet[3] = {0.0f, 0.0f, 0.0f};
         spawn_owned_object_via_manager(YukariObjectTamatebako, x * facing + position_x, 0.0f,
                                        facing, 1, packet, 3);
-        dispatch_character_wave_handle(10);
+        play_character_sound(10);
     }
 }
 
@@ -374,7 +374,7 @@ __forceinline void Yukari::air_tamatebako(unsigned &control, int x)
     attack_state.skill_index = 0;
     if (!control)
         button_held = 0;
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
     if (entry(1) || entry(2)) {
         set_action(FighterFall);
@@ -388,7 +388,7 @@ __forceinline void Yukari::air_tamatebako(unsigned &control, int x)
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(YukariObjectTamatebako, x * facing + position_x, 640.0f,
                                            facing, 1, packet, 3);
-            dispatch_character_wave_handle(10);
+            play_character_sound(10);
         }
         if (!frame_timer && frame_index == 7)
             acceleration_y = 0.5f;
@@ -401,7 +401,7 @@ __forceinline void Yukari::ground_itarutokoro_seizan(unsigned &control)
     attack_state.skill_index = 4;
     if (!control)
         button_held = 0;
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
     if (entry(1)) {
         set_action(FighterStand);
@@ -412,7 +412,7 @@ __forceinline void Yukari::ground_itarutokoro_seizan(unsigned &control)
         charge_card_gauge(50);
         float packet[3] = {0.0f, 0.0f, 0.0f};
         spawn_offset(YukariObjectItarutokoroSeizan, 100, 145.0, packet, 3);
-        dispatch_character_wave_handle(17);
+        play_character_sound(17);
     }
 }
 
@@ -422,7 +422,7 @@ __forceinline void Yukari::ground_miwaku_no_esa(unsigned &control, int x, double
     attack_state.skill_index = 8;
     if (!control)
         button_held = 0;
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
     if (entry(1)) {
         set_action(FighterStand);
@@ -440,7 +440,7 @@ __forceinline void Yukari::ground_miwaku_no_esa(unsigned &control, int x, double
             charge_card_gauge(50);
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(YukariObjectMiwakuNoEsa, x, y, packet, 3);
-            dispatch_character_wave_handle(21);
+            play_character_sound(21);
         }
     }
     if (sequence_index == 1 && !frame_timer && frame_index == 2) {
@@ -448,7 +448,7 @@ __forceinline void Yukari::ground_miwaku_no_esa(unsigned &control, int x, double
         charge_card_gauge(50);
         float packet[3] = {0.0f, 0.0f, 4.0f};
         spawn_offset(YukariObjectMiwakuNoEsa, x, y, packet, 3);
-        dispatch_character_wave_handle(21);
+        play_character_sound(21);
     }
 }
 
@@ -493,7 +493,7 @@ __forceinline void Yukari::air_zenji_youchou_a(float speed, float first_x, float
         packet[1] = second_speed;
         spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, packet, 3);
     }
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
     if (entry(5)) {
         set_action(FighterFall);
@@ -518,7 +518,7 @@ __forceinline void Yukari::hold_gensou_manji_gasa(unsigned &control, float angle
         }
         ++count_0;
     }
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
     if (entry(1) && !count_0) {
         consume_spirit(200, 120);
@@ -529,10 +529,10 @@ __forceinline void Yukari::hold_gensou_manji_gasa(unsigned &control, float angle
         spawn_offset(YukariObjectGensouManjiGasa, 0, 135.0, packet, 3);
         center_x = 0.0f;
         center_y = 135.0f;
-        dispatch_character_wave_handle(12);
+        play_character_sound(12);
     }
     if (sequence_index == 2 && !frame_timer && frame_index == 8) {
-        dispatch_character_wave_handle(18);
+        play_character_sound(18);
         attack_state.collision_result = th105::CollisionHitConfirm;
     }
 }
@@ -552,7 +552,7 @@ __forceinline void Yukari::open_shot_stockpile_gap(bool air, StockpileGapSequenc
             return;
         }
     }
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
     if (air && entry(1)) {
         set_action(FighterFall);
@@ -565,7 +565,7 @@ __forceinline void Yukari::open_shot_stockpile_gap(bool air, StockpileGapSequenc
             charge_card_gauge(25);
             float payload[3] = {0.0f, 0.0f, sequence};
             spawn_offset(SHOT_STOCKPILE_GAP, 65, 100.0, payload, 3);
-            dispatch_character_wave_handle(wave);
+            play_character_sound(wave);
         }
         if (air && !frame_timer && frame_index == 14)
             acceleration_y = 0.5f;
@@ -586,7 +586,7 @@ __forceinline void Yukari::cast_paired_orb(bool air)
             return;
         }
     }
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
     if (air && entry(1)) {
         set_action(FighterFall);
@@ -600,7 +600,7 @@ __forceinline void Yukari::cast_paired_orb(bool air)
             ++paired_orb_count;
             float payload[3] = {0.0f, paired_orb_count, 0.0f};
             spawn_offset(PAIRED_ORB, 65, 100.0, payload, 3);
-            dispatch_character_wave_handle(19);
+            play_character_sound(19);
         }
         if (air && !frame_timer && frame_index == 14)
             acceleration_y = 0.5f;
@@ -616,7 +616,7 @@ __forceinline void Yukari::vanish_gensou_kyousou_ana()
 
 __forceinline void Yukari::opening_gensou_kyousou_ana()
 {
-    dispatch_character_wave_handle(15);
+    play_character_sound(15);
     float packet[3] = {0.0f, 0.0f, 0.0f};
     spawn_owned_object_via_manager(YukariObjectGensouKyousouAna, position_x, position_y + 100.0,
                                    facing, -1, packet, 3);
@@ -634,7 +634,7 @@ __forceinline void Yukari::ground_gensou_kyousou_ana()
         decelerate(0.3f, false);
     if (sequence_index == 1 && sequence_time >= 36)
         next_sequence_block();
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
     if (!sequence_index) {
         if (!frame_timer && frame_index == 2)
@@ -665,7 +665,7 @@ __forceinline void Yukari::ground_gensou_kyousou_ana()
     }
     if (entry(1)) {
         if (!count_0) {
-            dispatch_character_wave_handle(16);
+            play_character_sound(16);
             float packet[3] = {0.0f, 0.0f, 1.0f};
             spawn_owned_object_via_manager(YukariObjectGensouKyousouAna, 70 * facing + position_x,
                                            position_y + 100.0, facing, -1, packet, 3);
@@ -702,7 +702,7 @@ __forceinline void Yukari::diving_gensou_kyousou_ana()
         if (absolute_scalar_float(velocity_x) < 0.01f)
             velocity_x = 0.0f;
     }
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
     if (!sequence_index) {
         if (!frame_timer && frame_index == 2)
@@ -728,7 +728,7 @@ __forceinline void Yukari::diving_gensou_kyousou_ana()
     }
     if (entry(1)) {
         if (!count_0) {
-            dispatch_character_wave_handle(16);
+            play_character_sound(16);
             float packet[3] = {0.0f, 0.0f, 2.0f};
             spawn_owned_object_via_manager(YukariObjectGensouKyousouAna, position_x, position_y,
                                            facing, -1, packet, 3);
@@ -759,12 +759,12 @@ __forceinline void Yukari::opening_nikutai_bunkai_ki()
     packet[1] = 0.25f;
     spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y, facing, -1,
                                    packet, 3);
-    dispatch_character_wave_handle(1);
+    play_character_sound(1);
     consume_spirit(200, 120);
     charge_card_gauge(50);
 }
 
-__forceinline void Yukari::packet_nikutai_bunkai_ki(float mode)
+__forceinline void Yukari::spawn_nikutai_bunkai_ki(float mode)
 {
     float packet[3] = {0.0f, 0.0f, mode};
     spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y, facing, 1,
@@ -784,10 +784,10 @@ __forceinline void Yukari::launch_nikutai_bunkai_ki(float mode)
     packet[2] = mode;
     spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y - 250.0,
                                    facing, 1, packet, 3);
-    dispatch_character_wave_handle(1);
+    play_character_sound(1);
 }
 
-__forceinline void Yukari::interval_clear()
+__forceinline void Yukari::rearm_hit_periodically()
 {
     if (attack_state.collision_result && ++count_0 >= 6) {
         attack_state.collision_result = 0;
@@ -799,9 +799,9 @@ __forceinline void Yukari::falling_nikutai_bunkai_ki()
 {
     velocity_y -= acceleration_y;
     if (sequence_time % 12 == 0)
-        dispatch_indexed_event_member(SystemSoundSwingHeavy);
+        play_shared_sound(SystemSoundSwingHeavy);
     rotation_z -= 40.0;
-    interval_clear();
+    rearm_hit_periodically();
     if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
         reset_transform();
         position_y = stage_surface_height_at_x(this);
@@ -813,14 +813,14 @@ __forceinline void Yukari::falling_nikutai_bunkai_ki()
 __forceinline void Yukari::spell_flash(int xoff, double height, int outcome)
 {
     pending_time_stop = 40;
-    dispatch_indexed_event_member(SystemSoundSpellDeclare);
+    play_shared_sound(SystemSoundSpellDeclare);
     emit_effect(CommonEffectSpellCall,
                 xoff == 0  ? position_x
                 : xoff < 0 ? static_cast<float>(position_x - (-xoff * facing))
                            : static_cast<float>(xoff * facing + position_x),
                 position_y + height, facing, 1);
-    dispatch_indexed_sequence_window(0, outcome, 60);
-    advance_secondary_event_effect_cycle();
+    use_hand_card(0, outcome, 60);
+    advance_weather_forecast();
 }
 
 __forceinline void Yukari::simple_spell(int object, int flash_frame, int flash_x, double flash_y,
@@ -828,8 +828,8 @@ __forceinline void Yukari::simple_spell(int object, int flash_frame, int flash_x
                                         int wave)
 {
     resolve_stage_surface_landing_transition();
-    publish_texture_state(2, 2);
-    if (advance_frame_and_dispatch())
+    show_spell_background(2, 2);
+    if (advance_animation())
         set_action(FighterStand);
     if (!sequence_index) {
         if (!frame_timer && frame_index == flash_frame)
@@ -837,7 +837,7 @@ __forceinline void Yukari::simple_spell(int object, int flash_frame, int flash_x
         if (!frame_timer && frame_index == shot_frame) {
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(object, shot_x, shot_y, packet, 3);
-            dispatch_character_wave_handle(wave);
+            play_character_sound(wave);
         }
     }
 }
@@ -848,7 +848,7 @@ __forceinline void Yukari::shower_hikouchuu_nest()
     if (tick <= 0)
         return;
     if (tick % 2 == 0 && tick <= 60) {
-        dispatch_character_wave_handle(21);
+        play_character_sound(21);
         float packet[3] = {0.0f, speed_0, 0.0f};
         double base_y = position_y + 350.0;
         spawn_owned_object_via_manager(
@@ -867,7 +867,7 @@ __forceinline void Yukari::difficulty_story_doppler_effect(int period, int extra
 {
     if (count_1 % period)
         return;
-    dispatch_character_wave_handle(2);
+    play_character_sound(2);
     float packet[3];
     packet[1] = 0.0f;
     packet[2] = 0.0f;
@@ -910,10 +910,10 @@ __forceinline void Yukari::opening_story_split_everything()
     packet[1] = 0.25f;
     spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y, facing,
                                    -1, packet, 3);
-    dispatch_character_wave_handle(1);
+    play_character_sound(1);
 }
 
-__forceinline void Yukari::packet_story_split_everything(float mode)
+__forceinline void Yukari::spawn_story_split_everything(float mode)
 {
     float packet[3] = {0.0f, 0.0f, mode};
     spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y, facing,
@@ -933,7 +933,7 @@ __forceinline void Yukari::launch_story_split_everything(float mode, float vx)
     packet[2] = mode;
     spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y - 250.0,
                                    facing, 1, packet, 3);
-    dispatch_character_wave_handle(1);
+    play_character_sound(1);
 }
 
 __forceinline void Yukari::burst_story_split_everything(float *packet, int count, double angle,
@@ -958,14 +958,14 @@ __forceinline void Yukari::finish_story_state()
 {
     story_spell_result_eligible = 1;
     set_story_card_banner(-1);
-    publish_texture_state(2, -1);
+    show_spell_background(2, -1);
     restore_health_to_max();
     control_step = 0;
     control_phase = 1;
     cpu_input_plan = CPU_PLAN_UNSELECTED;
     control_delay = 0;
     cpu_combo_roll = 0;
-    dispatch_indexed_event_member(SystemSoundSpellDeclare);
+    play_shared_sound(SystemSoundSpellDeclare);
 }
 
 void Yukari::update_action()
@@ -1009,7 +1009,7 @@ void Yukari::update_action()
     case FighterCrouchDown:
         resolve_stage_surface_landing_transition();
         idle_motion();
-        if (advance_frame_and_dispatch() && !frame_index)
+        if (advance_animation() && !frame_index)
             set_action(FighterCrouch);
         return;
     case FighterCrouch:
@@ -1019,7 +1019,7 @@ void Yukari::update_action()
     case FighterStandUp:
         resolve_stage_surface_landing_transition();
         idle_motion();
-        if (advance_frame_and_dispatch() && !frame_index)
+        if (advance_animation() && !frame_index)
             set_action(FighterStand);
         return;
     case FighterWalkForward:
@@ -1053,7 +1053,7 @@ void Yukari::update_action()
     case FighterLand:
         resolve_stage_surface_landing_transition();
         zero_velocity_acceleration();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (!input_vertical) {
                 set_action(FighterStand);
                 return;
@@ -1073,14 +1073,14 @@ void Yukari::update_action()
             velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             recovery_land(FighterGroundImpact);
-            publish_battle_layout_scalar(2.0f);
-            dispatch_indexed_event_member(SystemSoundImpact);
+            shake_camera(2.0f);
+            play_shared_sound(SystemSoundImpact);
             return;
         }
         if (recoil_0 > 0)
             --recoil_0;
         recovery_slide(1.0, true);
-        advance_frame_and_dispatch();
+        advance_animation();
         return;
     case FighterAirHitHeavyFall:
         if (sequence_index == 1 && velocity_y < 2.0f) {
@@ -1092,21 +1092,21 @@ void Yukari::update_action()
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             recovery_land(FighterGroundImpact);
-            publish_battle_layout_scalar(2.0f);
-            dispatch_indexed_event_member(SystemSoundImpact);
+            shake_camera(2.0f);
+            play_shared_sound(SystemSoundImpact);
             return;
         }
         recovery_slide(1.0, false);
-        advance_frame_and_dispatch();
+        advance_animation();
         return;
     case FighterAirHitBlownBack:
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             recovery_land(FighterGroundImpact);
-            publish_battle_layout_scalar(5.0f);
-            dispatch_indexed_event_member(SystemSoundImpact);
+            shake_camera(5.0f);
+            play_shared_sound(SystemSoundImpact);
             return;
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (recovery_entry_sequence())
             return;
         if (--recoil_0 < 0)
@@ -1131,17 +1131,17 @@ void Yukari::update_action()
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             recovery_land(FighterGroundImpact);
-            publish_battle_layout_scalar(2.0f);
-            dispatch_indexed_event_member(SystemSoundImpact);
+            shake_camera(2.0f);
+            play_shared_sound(SystemSoundImpact);
             return;
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         return;
     case FighterAirHitBlownBackWallBounce:
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             recovery_land(FighterGroundImpact);
-            publish_battle_layout_scalar(5.0f);
-            dispatch_indexed_event_member(SystemSoundImpact);
+            shake_camera(5.0f);
+            play_shared_sound(SystemSoundImpact);
             return;
         }
         if (classify_fighter_x_boundary() && velocity_x <= -25.0f) {
@@ -1152,7 +1152,7 @@ void Yukari::update_action()
             set_action(FighterWallBounce);
             return;
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         recovery_entry_sequence();
         return;
     case FighterWallSlam:
@@ -1160,14 +1160,14 @@ void Yukari::update_action()
             rotation_z -= 30.0;
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            dispatch_indexed_event_member(SystemSoundImpact);
+            play_shared_sound(SystemSoundImpact);
             recovery_land(FighterGroundImpact);
             rotation_z = 0.0f;
-            publish_battle_layout_scalar(4.0f);
+            shake_camera(4.0f);
             reset_transform();
             return;
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             facing = -facing;
             velocity_x = -3.0f;
@@ -1180,26 +1180,26 @@ void Yukari::update_action()
         rotation_z -= 30.0;
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            dispatch_indexed_event_member(SystemSoundImpact);
+            play_shared_sound(SystemSoundImpact);
             recovery_land(FighterGroundImpact);
             rotation_z = 0.0f;
-            publish_battle_layout_scalar(2.0f);
+            shake_camera(2.0f);
             reset_transform();
             return;
         }
         if (entry(1))
             ensure_recovery_object();
-        advance_frame_and_dispatch();
+        advance_animation();
         return;
     case FighterWallBounce:
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-            dispatch_indexed_event_member(SystemSoundImpact);
+            play_shared_sound(SystemSoundImpact);
             recovery_land(FighterGroundImpact);
-            publish_battle_layout_scalar(2.0f);
+            shake_camera(2.0f);
             return;
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             facing = -facing;
             velocity_x = -5.0f;
@@ -1211,11 +1211,11 @@ void Yukari::update_action()
     case FighterAirHitBlownBackGroundBounce:
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             recovery_land(FighterGroundBounce);
-            publish_battle_layout_scalar(5.0f);
-            dispatch_indexed_event_member(SystemSoundImpact);
+            shake_camera(5.0f);
+            play_shared_sound(SystemSoundImpact);
             return;
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (recovery_entry_sequence())
             return;
         if (--recoil_0 < 0)
@@ -1229,13 +1229,13 @@ void Yukari::update_action()
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 recovery_land(FighterGroundImpact);
                 rotation_z = 0.0f;
-                publish_battle_layout_scalar(2.0f);
+                shake_camera(2.0f);
                 reset_transform();
-                dispatch_indexed_event_member(SystemSoundImpact);
+                play_shared_sound(SystemSoundImpact);
                 return;
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (entry(1)) {
             velocity_x = momentum_x_0 * 0.0025f;
             velocity_y = -momentum_y_1 * 0.0025f;
@@ -1258,18 +1258,18 @@ void Yukari::update_action()
             velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             recovery_land(FighterGroundImpact);
-            publish_battle_layout_scalar(2.0f);
-            dispatch_indexed_event_member(SystemSoundImpact);
+            shake_camera(2.0f);
+            play_shared_sound(SystemSoundImpact);
             return;
         }
         if (recoil_0 > 0)
             --recoil_0;
         recovery_slide(1.0, true);
-        advance_frame_and_dispatch();
+        advance_animation();
         return;
     case FighterGetUpForward:
         if (!frame_timer && !frame_index)
-            packet_recovery_pair();
+            spawn_recovery_pair();
         if (!frame_index || frame_index >= 22)
             resolve_stage_surface_landing_transition();
         if (recover_action())
@@ -1278,14 +1278,14 @@ void Yukari::update_action()
             velocity_x = 30.0f;
         if (!frame_timer && frame_index == 10) {
             velocity_x = 0.0f;
-            packet_recovery(3.0f);
+            spawn_recovery(3.0f);
         }
         if (!frame_timer && frame_index == 23)
             ground_face();
         return;
     case FighterGetUpBack:
         if (!frame_timer && !frame_index)
-            packet_recovery_pair();
+            spawn_recovery_pair();
         if (!frame_index || frame_index >= 22)
             resolve_stage_surface_landing_transition();
         if (recover_action())
@@ -1294,7 +1294,7 @@ void Yukari::update_action()
             velocity_x = -30.0f;
         if (!frame_timer && frame_index == 10) {
             velocity_x = 0.0f;
-            packet_recovery(3.0f);
+            spawn_recovery(3.0f);
         }
         if (!frame_timer && frame_index == 23)
             ground_face();
@@ -1303,7 +1303,7 @@ void Yukari::update_action()
         if (!frame_index || frame_index >= 22)
             resolve_stage_surface_landing_transition();
         if (!frame_timer && !frame_index)
-            packet_recovery_pair();
+            spawn_recovery_pair();
         if (recover_action())
             return;
         if (!frame_timer && frame_index == 10 && hand_count > 0) {
@@ -1317,7 +1317,7 @@ void Yukari::update_action()
                 facing = 1;
                 return;
             }
-            packet_recovery(3.0f);
+            spawn_recovery(3.0f);
         }
         if (!frame_timer && frame_index == 23)
             ground_face();
@@ -1330,7 +1330,7 @@ void Yukari::update_action()
             if (velocity_x < 8.0f)
                 velocity_x = 8.0f;
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_index && !frame_timer && frame_index == 3) {
             velocity_x = 11.0f;
             dash_effects(false, 80.0, true);
@@ -1386,7 +1386,7 @@ void Yukari::update_action()
                                                -facing, -1, packet, 3);
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             velocity_x = 0.0f;
             return;
@@ -1404,9 +1404,9 @@ void Yukari::update_action()
         }
         if (entry(BACK_DASH_CROSS_STAGE)) {
             if (facing == 1)
-                dispatch_character_wave_handle(4);
+                play_character_sound(4);
             else
-                dispatch_character_wave_handle(5);
+                play_character_sound(5);
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(YukariObjectFightergrounddashback, position_x,
                                            position_y, facing, -1, packet, 3);
@@ -1422,7 +1422,7 @@ void Yukari::update_action()
         }
         if ((sequence_index == 1 || sequence_index == 2) && sequence_time % 5 == 0)
             dash_dust(false);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_index && !frame_timer && frame_index == 3) {
             velocity_x = 9.0f;
             velocity_y = 5.0f;
@@ -1442,7 +1442,7 @@ void Yukari::update_action()
         }
         if (sequence_index < 3 && sequence_time % 5 == 0)
             dash_dust(true);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_index) {
             if (!frame_timer && frame_index == 1) {
                 velocity_x = -9.0f;
@@ -1461,7 +1461,7 @@ void Yukari::update_action()
             velocity_x = 0.0f;
             carry_dash_momentum = 0;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             carry_dash_momentum = 0;
         }
@@ -1484,7 +1484,7 @@ void Yukari::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!entry(1))
             return;
         velocity_x = 0.0f;
@@ -1511,7 +1511,7 @@ void Yukari::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!entry(1))
             return;
         velocity_x = 9.0f;
@@ -1538,7 +1538,7 @@ void Yukari::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!entry(1))
             return;
         velocity_x = -9.0f;
@@ -1565,7 +1565,7 @@ void Yukari::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!entry(1))
             return;
         velocity_x = 1.0f;
@@ -1592,7 +1592,7 @@ void Yukari::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!entry(1))
             return;
         velocity_x = 10.0f;
@@ -1602,12 +1602,12 @@ void Yukari::update_action()
         emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
         return;
     case FighterFlight: {
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterFall);
             return;
         }
         if (entry(1))
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
         if (entry(6)) {
             set_action(FighterFall);
             return;
@@ -1753,7 +1753,7 @@ void Yukari::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         return;
     case FighterBorderEscapeJump:
@@ -1774,7 +1774,7 @@ void Yukari::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!entry(1))
             return;
         velocity_x = 0.0f;
@@ -1801,7 +1801,7 @@ void Yukari::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!entry(1))
             return;
         velocity_x = 9.0f;
@@ -1828,7 +1828,7 @@ void Yukari::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!entry(1))
             return;
         velocity_x = -9.0f;
@@ -1840,7 +1840,7 @@ void Yukari::update_action()
     case FighterGroundBorderEscapeForward:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_index && !frame_timer && frame_index == 3) {
             velocity_x = 5.5f;
             dash_effects(false, 80.0, true);
@@ -1874,7 +1874,7 @@ void Yukari::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             velocity_x = 0.0f;
             return;
@@ -1896,7 +1896,7 @@ void Yukari::update_action()
         }
         if (frame_index <= 7 && sequence_time % 5 == 0)
             dash_dust(true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index && !frame_timer && frame_index == 2) {
             velocity_x = -9.0f;
@@ -1915,7 +1915,7 @@ void Yukari::update_action()
         }
         if ((sequence_index == 1 || sequence_index == 2) && sequence_time % 5 == 0)
             dash_dust(false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index && !frame_timer && frame_index == 3) {
             velocity_x = 9.0f;
@@ -1933,10 +1933,10 @@ void Yukari::update_action()
             return;
         if (carry_dash_momentum)
             decelerate(0.5, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 2) {
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
             carry_dash_momentum = 0;
         }
         return;
@@ -1948,15 +1948,15 @@ void Yukari::update_action()
             decelerate(0.5, true);
         if (frame_index >= 5)
             decelerate(0.2f, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 3) {
             velocity_x = 2.0f;
             carry_dash_momentum = 0;
-            packet_melee(0.0f, 1);
+            spawn_melee(0.0f, 1);
         }
         if (!frame_timer && frame_index == 4) {
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
             carry_dash_momentum = 0;
         }
         return;
@@ -1968,7 +1968,7 @@ void Yukari::update_action()
             decelerate(0.5, true);
         if (!input_a)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -1986,7 +1986,7 @@ void Yukari::update_action()
                 carry_dash_momentum = 0;
             }
             if (!frame_timer && frame_index == 4) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 velocity_x = 0.0f;
             }
         }
@@ -1996,7 +1996,7 @@ void Yukari::update_action()
                 carry_dash_momentum = 0;
             }
             if (!frame_timer && frame_index == 3) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 velocity_x = 0.0f;
             }
         }
@@ -2007,10 +2007,10 @@ void Yukari::update_action()
             return;
         if (carry_dash_momentum > 0)
             decelerate(0.6f, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (!frame_timer && frame_index == 3)
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
         return;
     case FighterAttack3A:
         resolve_stage_surface_landing_transition();
@@ -2020,7 +2020,7 @@ void Yukari::update_action()
             decelerate(0.5, true);
         if (!input_a)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (entry(1)) {
             set_action(FighterCrouch);
@@ -2028,9 +2028,9 @@ void Yukari::update_action()
         }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 1)
-                packet_melee(6.0f, -1);
+                spawn_melee(6.0f, -1);
             if (!frame_timer && frame_index == 4) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 velocity_x = 0.0f;
             }
         }
@@ -2040,7 +2040,7 @@ void Yukari::update_action()
                 carry_dash_momentum = 0;
             }
             if (!frame_timer && frame_index == 3) {
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 velocity_x = 0.0f;
             }
         }
@@ -2053,12 +2053,12 @@ void Yukari::update_action()
             velocity_x -= 1.0;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 2)
-            packet_melee(2.0f, 1);
+            spawn_melee(2.0f, 1);
         if (!frame_timer && frame_index == 3)
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
         return;
     case FighterAirAttackA:
         velocity_y -= acceleration_y;
@@ -2068,12 +2068,12 @@ void Yukari::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!frame_timer && frame_index == 2)
-            packet_melee(1.0f, 1);
+            spawn_melee(1.0f, 1);
         if (!frame_timer && frame_index == 5)
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
         return;
     case FighterAirAttack6A:
         velocity_y -= acceleration_y;
@@ -2088,7 +2088,7 @@ void Yukari::update_action()
             if (velocity_x < 2.0f)
                 velocity_x = 2.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (entry(1)) {
             set_action(FighterFall);
@@ -2096,12 +2096,12 @@ void Yukari::update_action()
         }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 2)
-                packet_melee(3.0f, 1);
+                spawn_melee(3.0f, 1);
             if (!frame_timer && frame_index == 4) {
                 velocity_x = 15.0f;
                 velocity_y = 0.0f;
                 acceleration_y = 0.0f;
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 flag_0 = 1;
             }
             if (!frame_timer && frame_index == 10)
@@ -2121,11 +2121,11 @@ void Yukari::update_action()
                 return;
             }
             if (sequence_time % 20 == 0)
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
         }
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             velocity_x = 7.5f;
@@ -2140,12 +2140,12 @@ void Yukari::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!frame_timer && frame_index == 2)
-            packet_melee(2.0f, 1);
+            spawn_melee(2.0f, 1);
         if (!frame_timer && frame_index == 3)
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
         return;
     case FighterAirDiveAttack:
         if (attack_state.collision_result) {
@@ -2159,7 +2159,7 @@ void Yukari::update_action()
             rotation_z += 40.0;
             velocity_y -= acceleration_y;
             if (sequence_time % 15 == 0)
-                dispatch_indexed_event_member(SystemSoundSwingLight);
+                play_shared_sound(SystemSoundSwingLight);
             double next_y = position_y + velocity_y;
             if (stage_surface_height_at_x(this) >= next_y && velocity_y < 0.0f) {
                 velocity_y = 0.0f;
@@ -2172,7 +2172,7 @@ void Yukari::update_action()
         }
         if (sequence_index == 2)
             decelerate(1.0, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         return;
     case FighterAttackAA:
@@ -2181,10 +2181,10 @@ void Yukari::update_action()
             return;
         if (carry_dash_momentum)
             decelerate(0.5, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 2) {
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
             carry_dash_momentum = 0;
         }
         return;
@@ -2194,15 +2194,15 @@ void Yukari::update_action()
             return;
         if (frame_index > 1)
             decelerate(2.0, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 3) {
             velocity_x = 5.0f;
             carry_dash_momentum = 0;
-            packet_melee(5.0f, 1);
+            spawn_melee(5.0f, 1);
         }
         if (!frame_timer && frame_index == 4) {
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
             carry_dash_momentum = 0;
         }
         return;
@@ -2214,14 +2214,14 @@ void Yukari::update_action()
             velocity_x -= 0.75;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 2) {
             velocity_x = 10.0f;
             carry_dash_momentum = 0;
         }
         if (!frame_timer && frame_index == 3)
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         if (!frame_timer && frame_index == 4)
             velocity_x = 0.0f;
         return;
@@ -2255,12 +2255,12 @@ void Yukari::update_action()
                                                    position_y - 20.0, facing, 1, packet, 3);
                 }
                 charge_card_gauge(10);
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 counter_1 += 1.0;
             }
             ++count_1;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2293,7 +2293,7 @@ void Yukari::update_action()
         if (!input_b)
             button_held = 0;
         fan_shot_b(104.0, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterFall);
@@ -2360,12 +2360,12 @@ void Yukari::update_action()
                                                    position_y + 40.0, facing, 1, packet, 3);
                 }
                 charge_card_gauge(10);
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 counter_1 += 1.0;
             }
             ++count_1;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1) || entry(2)) {
             set_action(FighterFall);
@@ -2388,18 +2388,18 @@ void Yukari::update_action()
             velocity_x = velocity_x - 0.1f;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 2)
-            packet_melee(1.0f, 1);
+            spawn_melee(1.0f, 1);
         if (!frame_timer && frame_index == 5)
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         return;
     case FighterShotC:
         resolve_stage_surface_landing_transition();
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2409,7 +2409,7 @@ void Yukari::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
             fan_shot_c(177, 90.0, 90.0f);
         }
         return;
@@ -2417,7 +2417,7 @@ void Yukari::update_action()
         resolve_stage_surface_landing_transition();
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2427,7 +2427,7 @@ void Yukari::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
             split_shot_c(177, 90.0);
         }
         return;
@@ -2435,7 +2435,7 @@ void Yukari::update_action()
         resolve_stage_surface_landing_transition();
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(3)) {
             set_action(FighterStand);
@@ -2445,7 +2445,7 @@ void Yukari::update_action()
             consume_spirit(200, 60);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
             float packet[4];
             for (float n = 0.0f; n < 5.0f; n = n + 1.0) {
                 packet[0] = 0.0f;
@@ -2472,7 +2472,7 @@ void Yukari::update_action()
         }
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterFall);
@@ -2482,7 +2482,7 @@ void Yukari::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
             velocity_x = -5.0f;
             velocity_y = 7.5f;
             acceleration_y = 0.5f;
@@ -2503,7 +2503,7 @@ void Yukari::update_action()
         }
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterFall);
@@ -2513,7 +2513,7 @@ void Yukari::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
             velocity_x = -5.0f;
             velocity_y = 7.5f;
             acceleration_y = 0.5f;
@@ -2534,7 +2534,7 @@ void Yukari::update_action()
         }
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterFall);
@@ -2544,7 +2544,7 @@ void Yukari::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
             velocity_x = -5.0f;
             velocity_y = 7.5f;
             acceleration_y = 0.5f;
@@ -2557,7 +2557,7 @@ void Yukari::update_action()
         decelerate(0.5, false);
         if (!input_a)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (entry(1)) {
             set_action(FighterCrouch);
@@ -2565,9 +2565,9 @@ void Yukari::update_action()
         }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 1)
-                packet_melee(6.0f, -1);
+                spawn_melee(6.0f, -1);
             if (!frame_timer && frame_index == 3)
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
         }
         if (sequence_index == 1) {
             if (!frame_timer && frame_index == 1) {
@@ -2575,7 +2575,7 @@ void Yukari::update_action()
                 carry_dash_momentum = 0;
             }
             if (!frame_timer && frame_index == 3) {
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 velocity_x = 0.0f;
             }
         }
@@ -2615,7 +2615,7 @@ void Yukari::update_action()
             velocity_y -= acceleration_y;
             if (sequence_index == 1) {
                 if (sequence_time % 12 == 0)
-                    dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                    play_shared_sound(SystemSoundSwingHeavy);
                 rotation_z -= 40.0;
                 if (velocity_y < 10.0f)
                     velocity_y = 10.0f;
@@ -2633,7 +2633,7 @@ void Yukari::update_action()
                 select_sequence(4);
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             consume_spirit(200, 120);
@@ -2646,7 +2646,7 @@ void Yukari::update_action()
             spawn_offset(YukariObjectZenjiYouchouB, 0, 135.0, packet, 3);
             velocity_y = 20.0f;
             acceleration_y = 0.75f;
-            dispatch_character_wave_handle(12);
+            play_character_sound(12);
         }
         if (entry(2))
             reset_transform();
@@ -2656,7 +2656,7 @@ void Yukari::update_action()
         attack_state.skill_index = 1;
         if (sequence_index == 1 || sequence_index == 2) {
             if (sequence_time % 12 == 0)
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
             rotation_z -= 40.0;
             if (attack_state.collision_result && sequence_index == 1 && ++count_0 >= 6) {
                 attack_state.collision_result = 0;
@@ -2664,7 +2664,7 @@ void Yukari::update_action()
             }
         }
         decelerate(0.75, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             consume_spirit(200, 120);
@@ -2674,7 +2674,7 @@ void Yukari::update_action()
             center_x = 0.0f;
             center_y = 135.0f;
             velocity_x = 20.0f;
-            dispatch_character_wave_handle(12);
+            play_character_sound(12);
         }
         if (entry(3))
             reset_transform();
@@ -2733,7 +2733,7 @@ void Yukari::update_action()
             resolve_stage_surface_landing_transition();
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1))
             velocity_x = 30.0f;
@@ -2741,8 +2741,8 @@ void Yukari::update_action()
             if (!frame_timer && frame_index == 1)
                 opening_nikutai_bunkai_ki();
             if (!frame_timer && frame_index == 5) {
-                packet_nikutai_bunkai_ki(5.0f);
-                dispatch_character_wave_handle(5);
+                spawn_nikutai_bunkai_ki(5.0f);
+                play_character_sound(5);
             }
         }
         if (sequence_index == 1) {
@@ -2757,7 +2757,7 @@ void Yukari::update_action()
                     next_sequence_frame();
             }
             if (!frame_timer && !frame_index)
-                packet_nikutai_bunkai_ki(6.0f);
+                spawn_nikutai_bunkai_ki(6.0f);
             if (!frame_timer && frame_index == 1)
                 launch_nikutai_bunkai_ki(9.0f);
         }
@@ -2770,19 +2770,19 @@ void Yukari::update_action()
             resolve_stage_surface_landing_transition();
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 1)
                 opening_nikutai_bunkai_ki();
             if (!frame_timer && frame_index == 5) {
-                packet_nikutai_bunkai_ki(5.0f);
-                dispatch_character_wave_handle(5);
+                spawn_nikutai_bunkai_ki(5.0f);
+                play_character_sound(5);
             }
         }
         if (sequence_index == 1) {
             if (!frame_timer && !frame_index)
-                packet_nikutai_bunkai_ki(6.0f);
+                spawn_nikutai_bunkai_ki(6.0f);
             if (!frame_index) {
                 if (frame_timer < 75) {
                     if (input_horizontal * facing > 0)
@@ -2801,7 +2801,7 @@ void Yukari::update_action()
                 velocity_x += 0.5;
                 if (velocity_x > 15.0f)
                     velocity_x = 15.0f;
-                interval_clear();
+                rearm_hit_periodically();
             }
         }
         if (sequence_index == 2)
@@ -2816,8 +2816,8 @@ void Yukari::update_action()
         return;
     case YukariSpellDimensionBoundary:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
-        if (advance_frame_and_dispatch())
+        show_spell_background(2, 2);
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2834,14 +2834,14 @@ void Yukari::update_action()
                 float packet[3] = {0.0f, 14.0f, 0.0f};
                 spawn_owned_object_via_manager(YukariObjectDimensionBoundary, position_x, 0.0f,
                                                facing, 1, packet, 3);
-                dispatch_character_wave_handle(56);
+                play_character_sound(56);
             }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
             float packet[3] = {0.0f, 14.0f, 0.0f};
             spawn_owned_object_via_manager(YukariObjectDimensionBoundary, position_x, 0.0f, -facing,
                                            1, packet, 3);
-            dispatch_character_wave_handle(56);
+            play_character_sound(56);
         }
         return;
     case YukariSpellCharmingShijuuKekkai:
@@ -2852,8 +2852,8 @@ void Yukari::update_action()
         return;
     case YukariSpellKyakkanKekkai:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
-        if (advance_frame_and_dispatch())
+        show_spell_background(2, 2);
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2875,12 +2875,12 @@ void Yukari::update_action()
                 packet[0] = 180.0f;
                 spawn_owned_object_via_manager(YukariObjectKyakkanKekkai, 100 * facing + position_x,
                                                position_y + 115.0, 1, 1, packet, 3);
-                dispatch_character_wave_handle(56);
+                play_character_sound(56);
             }
         }
         return;
     case YukariSpellHikouchuuNest:
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if (sequence_index == 1 && sequence_time >= 40) {
             next_sequence_block();
             return;
@@ -2890,7 +2890,7 @@ void Yukari::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             return;
         }
@@ -2901,7 +2901,7 @@ void Yukari::update_action()
         return;
     case YukariSpellHikouchuuNest + SpellAirborne:
         if (sequence_index <= 3)
-            publish_texture_state(2, 2);
+            show_spell_background(2, 2);
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 3 || sequence_index == 4) {
@@ -2922,7 +2922,7 @@ void Yukari::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             return;
         }
@@ -2935,8 +2935,8 @@ void Yukari::update_action()
         return;
     case YukariSpellAddictiveBait:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
-        if (advance_frame_and_dispatch())
+        show_spell_background(2, 2);
+        if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
             set_action(FighterStand);
@@ -2945,7 +2945,7 @@ void Yukari::update_action()
         if (flag_0 == 1) {
             if (count_1 % 5 == 0) {
                 if (count_2 < 4) {
-                    dispatch_character_wave_handle(21);
+                    play_character_sound(21);
                     float packet[3] = {0.0f, 0.0f, 0.0f};
                     if (!count_2)
                         spawn_owned_object_via_manager(
@@ -2982,8 +2982,8 @@ void Yukari::update_action()
         return;
     case YukariSpellAbandonedStation:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
-        if (advance_frame_and_dispatch())
+        show_spell_background(2, 2);
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3)
@@ -2993,17 +2993,17 @@ void Yukari::update_action()
                 spawn_owned_object_via_manager(YukariObjectAbandonedStation,
                                                position_x - 150 * facing, 200.0f, facing, -2,
                                                packet, 3);
-                dispatch_character_wave_handle(53);
+                play_character_sound(53);
             }
         }
         return;
 
     case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            dispatch_indexed_event_member(SystemSoundSpiritualStrike);
+            play_shared_sound(SystemSoundSpiritualStrike);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
@@ -3016,14 +3016,14 @@ void Yukari::update_action()
         resolve_stage_surface_landing_transition();
         if (frame_index > 1)
             decelerate(2.0, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 3) {
             velocity_x = 5.0f;
             carry_dash_momentum = 0;
         }
         if (!frame_timer && frame_index == 4) {
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
             carry_dash_momentum = 0;
         }
         return;
@@ -3069,7 +3069,7 @@ void Yukari::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (entry(1)) {
             velocity_x = static_cast<float>(static_cast<unsigned>(selector_random_roll(10))) - 5.0;
@@ -3080,7 +3080,7 @@ void Yukari::update_action()
     case YukariSplitEverythingPatternA:
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (entry(1))
             velocity_x = 30.0f;
@@ -3088,8 +3088,8 @@ void Yukari::update_action()
             if (!frame_timer && frame_index == 1)
                 opening_story_split_everything();
             if (!frame_timer && frame_index == 5) {
-                packet_story_split_everything(5.0f);
-                dispatch_character_wave_handle(5);
+                spawn_story_split_everything(5.0f);
+                play_character_sound(5);
             }
         }
         if (sequence_index == 1) {
@@ -3128,7 +3128,7 @@ void Yukari::update_action()
                 }
             }
             if (!frame_timer && !frame_index)
-                packet_story_split_everything(6.0f);
+                spawn_story_split_everything(6.0f);
             if (!frame_timer && frame_index == 1)
                 launch_story_split_everything(9.0f);
         }
@@ -3153,14 +3153,14 @@ void Yukari::update_action()
     case YukariSplitEverythingPatternB:
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 1)
                 opening_story_split_everything();
             if (!frame_timer && frame_index == 5) {
-                packet_story_split_everything(5.0f);
-                dispatch_character_wave_handle(5);
+                spawn_story_split_everything(5.0f);
+                play_character_sound(5);
             }
         }
         if (sequence_index == 1) {
@@ -3173,7 +3173,7 @@ void Yukari::update_action()
                     position_y = 200.0f;
                 if (choice == 2.0f)
                     position_y = 400.0f;
-                packet_story_split_everything(6.0f);
+                spawn_story_split_everything(6.0f);
             }
             if (!frame_index) {
                 if (frame_timer < 10)
@@ -3182,7 +3182,7 @@ void Yukari::update_action()
                     launch_story_split_everything(10.0f, 7.0f);
             }
             if (frame_index == 1)
-                interval_clear();
+                rearm_hit_periodically();
         }
         if (sequence_index == 2)
             falling_nikutai_bunkai_ki();
@@ -3194,7 +3194,7 @@ void Yukari::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryFall);
             story_ambush_recast_ticks = selector_random_roll(60) + 120;
             return;
@@ -3226,7 +3226,7 @@ void Yukari::update_action()
         return;
     case YukariFrenziedFlyerPattern:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (entry(1)) {
             set_action(FighterStand);
@@ -3249,7 +3249,7 @@ void Yukari::update_action()
                 }
                 // An invalid difficulty reads an uninitialized local (0x00588718).
                 if (count_2 < static_cast<short>(limit)) {
-                    dispatch_character_wave_handle(21);
+                    play_character_sound(21);
                     float packet[3] = {0.0f, 0.0f, 0.0f};
                     if (!count_2)
                         spawn_owned_object_via_manager(
@@ -3281,7 +3281,7 @@ void Yukari::update_action()
         return;
     case CAST_STORY_EDGE_BARRAGE:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (entry(1)) {
             set_action(FighterStand);
@@ -3326,13 +3326,13 @@ void Yukari::update_action()
         }
         if (flag_0 == 1)
             ++count_1;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (sequence_index == 1 && !frame_index && !frame_timer && flag_0 == 1 && count_1 >= 60)
             next_sequence_block();
         return;
     case FighterStorySpellDeclare:
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_index && !frame_timer && frame_index == 4)
             finish_story_state();
@@ -3340,7 +3340,7 @@ void Yukari::update_action()
     case YukariYakumoNestPattern:
         if (color_alpha >= 5) {
             color_alpha -= 5;
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 set_action(FighterStoryIdle);
         } else {
             color_alpha = 0;
@@ -3351,7 +3351,7 @@ void Yukari::update_action()
         }
         return;
     case YukariStoryEventVolley:
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 4) {
@@ -3366,13 +3366,13 @@ void Yukari::update_action()
                 packet[1] = 0.25f;
                 spawn_owned_object_via_manager(YukariStoryObjectEntrance, position_x, position_y,
                                                facing, -1, packet, 3);
-                dispatch_character_wave_handle(1);
+                play_character_sound(1);
             }
             if (!frame_timer && frame_index == 6) {
                 float packet[3] = {0.0f, 0.0f, 5.0f};
                 spawn_owned_object_via_manager(YukariStoryObjectEntrance, position_x, position_y,
                                                facing, 1, packet, 3);
-                dispatch_character_wave_handle(5);
+                play_character_sound(5);
             }
         }
         return;
@@ -3383,11 +3383,11 @@ void Yukari::update_action()
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         return;
     case FighterStoryEntrance:
@@ -3396,7 +3396,7 @@ void Yukari::update_action()
             position_x = 480.0f;
             zero_velocity_acceleration();
             set_action(FighterStand);
-        } else if (advance_frame_and_dispatch())
+        } else if (advance_animation())
             set_action(FighterStand);
         return;
     case FighterStoryAltEntrance:
@@ -3405,7 +3405,7 @@ void Yukari::update_action()
             position_x = 800.0f;
             zero_velocity_acceleration();
             set_action(FighterStoryIdle);
-        } else if (advance_frame_and_dispatch())
+        } else if (advance_animation())
             set_action(FighterStoryIdle);
         return;
 
@@ -3413,5 +3413,5 @@ void Yukari::update_action()
         update_common_action_state();
         return;
     }
-    advance_frame_and_dispatch();
+    advance_animation();
 }

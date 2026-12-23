@@ -25,7 +25,7 @@ namespace th105 {
 
 void SuikaObject::update_action()
 {
-    int &ownerMode = owner_character->weather;
+    int &owner_weather = owner_character->weather;
     switch (current_action) {
     case SuikaObjectShotB: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
@@ -33,14 +33,14 @@ void SuikaObject::update_action()
             return;
         }
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 5)) {
                 retire();
                 return;
             }
             rotation_z += 5.0;
             velocity_y -= 1.5;
-            double nextY = velocity_y + position_y;
-            if (stage_surface_height_at_x(this) >= nextY && velocity_y < 0.0f) {
+            double next_y = velocity_y + position_y;
+            if (stage_surface_height_at_x(this) >= next_y && velocity_y < 0.0f) {
                 velocity_y = -velocity_y;
                 if (velocity_y > 30.0f)
                     velocity_y = 30.0f;
@@ -83,12 +83,12 @@ void SuikaObject::update_action()
             color_green -= 12;
         }
         if (sequence_index == 3) {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 3)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 3)) {
                 retire();
                 return;
             }
             if (attack_state.collision_result != 0) {
-                owner_character->dispatch_character_wave_handle(4);
+                owner_character->play_character_sound(4);
                 float packet[3] = {0.0f, 0.0f, 4.0f};
                 spawn_unparented_related_object(SuikaObjectShotB, position_x, position_y, facing, 1,
                                                 packet, 3);
@@ -163,7 +163,7 @@ void SuikaObject::update_action()
             return;
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -175,7 +175,7 @@ void SuikaObject::update_action()
             return;
         }
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 3, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerAirHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -188,7 +188,7 @@ void SuikaObject::update_action()
             spawn_unparented_related_object(SuikaObjectShotC, position_x, position_y, facing, 1,
                                             packet, 3);
             if (sequence_time >= 30) {
-                owner_character->dispatch_character_wave_handle(5);
+                owner_character->play_character_sound(5);
                 float burst[3];
                 int angle = 0;
                 do {
@@ -209,7 +209,7 @@ void SuikaObject::update_action()
             }
         }
         if (sequence_index == 1) {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 0)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 0)) {
                 retire();
                 return;
             }
@@ -249,7 +249,7 @@ void SuikaObject::update_action()
             color_green -= 20;
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -263,7 +263,7 @@ void SuikaObject::update_action()
             return;
         }
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 3, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerAirHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -318,7 +318,7 @@ void SuikaObject::update_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 4) {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 3, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerAirHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -352,7 +352,7 @@ void SuikaObject::update_action()
             return;
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -437,7 +437,7 @@ void SuikaObject::update_action()
                     ++attack_state.remaining_hits;
                 }
             }
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 retire();
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
                 retire();
@@ -462,7 +462,7 @@ void SuikaObject::update_action()
                 return;
             }
             if (sequence_index == 0 || sequence_index == 1) {
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 0)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 0)) {
                     retire();
                     return;
                 }
@@ -499,8 +499,8 @@ void SuikaObject::update_action()
                 }
                 if (phase == 2) {
                     velocity_y -= 0.3f;
-                    double nextY = velocity_y + position_y;
-                    if (stage_surface_height_at_x(this) >= nextY) {
+                    double next_y = velocity_y + position_y;
+                    if (stage_surface_height_at_x(this) >= next_y) {
                         position_y = stage_surface_height_at_x(this);
                         next_sequence_block();
                         velocity_y = 0.0f;
@@ -509,8 +509,8 @@ void SuikaObject::update_action()
                     }
                 }
                 if (sequence_index == 3) {
-                    double currentY = position_y;
-                    if (stage_surface_height_at_x(this) > currentY || attack_state.health < 0 ||
+                    double current_y = position_y;
+                    if (stage_surface_height_at_x(this) > current_y || attack_state.health < 0 ||
                         attack_state.collision_result != 0) {
                         select_sequence(4);
                         velocity_x = -4.0f;
@@ -519,8 +519,8 @@ void SuikaObject::update_action()
                         attack_state.remaining_hits = 0;
                         return;
                     }
-                    currentY = position_y;
-                    if (stage_surface_height_at_x(this) < currentY) {
+                    current_y = position_y;
+                    if (stage_surface_height_at_x(this) < current_y) {
                         select_sequence(2);
                         return;
                     }
@@ -530,8 +530,8 @@ void SuikaObject::update_action()
             if (phase == 4 || phase == 5) {
                 velocity_y -= 0.5;
                 if (velocity_y < 0.0f) {
-                    double nextY = velocity_y + position_y;
-                    if (stage_surface_height_at_x(this) >= nextY) {
+                    double next_y = velocity_y + position_y;
+                    if (stage_surface_height_at_x(this) >= next_y) {
                         position_y = stage_surface_height_at_x(this);
                         velocity_x = 0.0f;
                         velocity_y = 0.0f;
@@ -555,7 +555,7 @@ void SuikaObject::update_action()
                 retire();
                 return;
             }
-            if (advance_frame_and_dispatch()) {
+            if (advance_animation()) {
                 retire();
                 return;
             }
@@ -564,7 +564,7 @@ void SuikaObject::update_action()
     }
     case SuikaObjectSuikiB: {
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 3)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 3)) {
                 retire();
                 return;
             }
@@ -584,7 +584,7 @@ void SuikaObject::update_action()
                 velocity_y = 0.0f;
                 limit_1 = 20 * (owner_character->skill_levels[SuikaLevelSuiki] + 3);
                 next_sequence_block();
-                owner_character->dispatch_character_wave_handle(15);
+                owner_character->play_character_sound(15);
                 scale_x = 0.0f;
                 scale_y = 0.0f;
             }
@@ -645,7 +645,7 @@ void SuikaObject::update_action()
                 velocity_x = 0.0f;
                 velocity_y = 0.0f;
                 next_sequence_block();
-                owner_character->dispatch_character_wave_handle(15);
+                owner_character->play_character_sound(15);
                 scale_x = 0.0f;
                 scale_y = 0.0f;
             }
@@ -707,7 +707,7 @@ void SuikaObject::update_action()
             color_alpha -= 20;
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -721,7 +721,7 @@ void SuikaObject::update_action()
         switch (sequence_index) {
         case 0: {
             rotation_z += 40.0;
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 2, 2)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerAirHit, 2, 2)) {
                 retire();
                 return;
             }
@@ -733,12 +733,12 @@ void SuikaObject::update_action()
             }
             count_projectile_graze(5);
             if (attack_state.collision_result == 0) {
-                double currentY = position_y;
-                if (!(stage_surface_height_at_x(this) >= currentY))
+                double current_y = position_y;
+                if (!(stage_surface_height_at_x(this) >= current_y))
                     break;
             }
-            owner_character->publish_battle_layout_scalar(4.0f);
-            owner_character->dispatch_character_wave_handle(12);
+            owner_character->shake_camera(4.0f);
+            owner_character->play_character_sound(12);
             float packet[4] = {0.0f, 0.0f, 3.0f, 1.0f};
             spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing, 1,
                                             packet, 4);
@@ -756,7 +756,7 @@ void SuikaObject::update_action()
         }
         case 1: {
             rotation_z += 40.0;
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 2, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerAirHit, 2, 5)) {
                 retire();
                 return;
             }
@@ -769,12 +769,12 @@ void SuikaObject::update_action()
                     RANDOM_FLOAT(150) + position_y - 75.0, facing, 1, packet, 4);
             }
             if (attack_state.collision_result == 0) {
-                double currentY = position_y;
-                if (!(stage_surface_height_at_x(this) >= currentY))
+                double current_y = position_y;
+                if (!(stage_surface_height_at_x(this) >= current_y))
                     break;
             }
-            owner_character->publish_battle_layout_scalar(4.0f);
-            owner_character->dispatch_character_wave_handle(12);
+            owner_character->shake_camera(4.0f);
+            owner_character->play_character_sound(12);
             float packet[4] = {0.0f, 0.0f, 3.0f, 1.5f};
             spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing, 1,
                                             packet, 4);
@@ -792,7 +792,7 @@ void SuikaObject::update_action()
         }
         case 2: {
             rotation_z += 40.0;
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 3, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerAirHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -805,12 +805,12 @@ void SuikaObject::update_action()
                     RANDOM_FLOAT(200) + position_y - 100.0, facing, 1, packet, 4);
             }
             if (attack_state.collision_result == 0) {
-                double currentY = position_y;
-                if (!(stage_surface_height_at_x(this) >= currentY))
+                double current_y = position_y;
+                if (!(stage_surface_height_at_x(this) >= current_y))
                     break;
             }
-            owner_character->publish_battle_layout_scalar(4.0f);
-            owner_character->dispatch_character_wave_handle(12);
+            owner_character->shake_camera(4.0f);
+            owner_character->play_character_sound(12);
             float packet[4] = {0.0f, 0.0f, 3.0f, 2.0f};
             spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing, 1,
                                             packet, 4);
@@ -890,7 +890,7 @@ void SuikaObject::update_action()
             break;
         }
         case 7: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5)) {
                 retire();
                 return;
             }
@@ -940,14 +940,14 @@ void SuikaObject::update_action()
                 packet[0] = 60.0f;
             spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing, 1,
                                             packet, 3);
-            owner_character->dispatch_character_wave_handle(17);
+            owner_character->play_character_sound(17);
             {
                 retire();
                 return;
             }
         }
         case 8: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5)) {
                 retire();
                 return;
             }
@@ -997,14 +997,14 @@ void SuikaObject::update_action()
                 packet[0] = 60.0f;
             spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing, 1,
                                             packet, 3);
-            owner_character->dispatch_character_wave_handle(17);
+            owner_character->play_character_sound(17);
             {
                 retire();
                 return;
             }
         }
         case 9: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5)) {
                 retire();
                 return;
             }
@@ -1022,10 +1022,10 @@ void SuikaObject::update_action()
                 packet[0] = RANDOM_FLOAT(360);
                 packet[1] = RANDOM_FLOAT(200) + 100.0;
                 packet[2] = 10.0f;
-                double centerY = position_y + 200.0;
-                double centerX = position_x + 200.0;
-                spawn_parented_related_object(SuikaObjectGanKiDama, centerX - RANDOM_FLOAT(400),
-                                              centerY - RANDOM_FLOAT(400), facing, 1, packet, 3);
+                double center_y = position_y + 200.0;
+                double center_x = position_x + 200.0;
+                spawn_parented_related_object(SuikaObjectGanKiDama, center_x - RANDOM_FLOAT(400),
+                                              center_y - RANDOM_FLOAT(400), facing, 1, packet, 3);
             }
             if (sequence_time % 2 == 0) {
                 float packet[3] = {RANDOM_FLOAT(360), 19.0f, 11.0f};
@@ -1045,7 +1045,7 @@ void SuikaObject::update_action()
                 packet[0] = 60.0f;
             spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing, 1,
                                             packet, 3);
-            owner_character->dispatch_character_wave_handle(17);
+            owner_character->play_character_sound(17);
             {
                 retire();
                 return;
@@ -1143,7 +1143,7 @@ void SuikaObject::update_action()
             return;
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -1155,7 +1155,7 @@ void SuikaObject::update_action()
             return;
         }
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 3)) {
                 retire();
                 return;
             }
@@ -1235,7 +1235,7 @@ void SuikaObject::update_action()
             retire();
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -1292,7 +1292,7 @@ void SuikaObject::update_action()
             break;
         }
         case 3:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 4)) {
                 retire();
                 return;
             }
@@ -1360,7 +1360,7 @@ void SuikaObject::update_action()
             break;
         }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -1368,7 +1368,7 @@ void SuikaObject::update_action()
     }
     case SuikaObjectSoki: {
         if (sequence_index == 0) {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 3)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 3)) {
                 retire();
                 return;
             }
@@ -1388,7 +1388,7 @@ void SuikaObject::update_action()
                 velocity_y = 0.0f;
                 next_sequence_block();
                 duration_1 = 60;
-                owner_character->dispatch_character_wave_handle(25);
+                owner_character->play_character_sound(25);
                 scale_x = 0.0f;
                 scale_y = 0.0f;
             }
@@ -1403,7 +1403,7 @@ void SuikaObject::update_action()
                     sequence_time = duration + 1;
                     return;
                 }
-                if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 3)) {
+                if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 3)) {
                     retire();
                     return;
                 }
@@ -1472,7 +1472,7 @@ void SuikaObject::update_action()
                 velocity_x = 0.0f;
                 velocity_y = 0.0f;
                 next_sequence_block();
-                owner_character->dispatch_character_wave_handle(15);
+                owner_character->play_character_sound(15);
                 scale_x = 0.0f;
                 scale_y = 0.0f;
             }
@@ -1538,7 +1538,7 @@ void SuikaObject::update_action()
                 next_sequence_block();
                 return;
             }
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 3)) {
                 retire();
                 return;
             }
@@ -1558,7 +1558,7 @@ void SuikaObject::update_action()
             color_green -= 20;
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -1572,7 +1572,7 @@ void SuikaObject::update_action()
         switch (sequence_index) {
         case 0: {
             rotation_z -= 2.0;
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 4, 4)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerAirHit, 4, 4)) {
                 retire();
                 return;
             }
@@ -1580,27 +1580,27 @@ void SuikaObject::update_action()
             count_recoverable_clash(1);
             if (sequence_time % 5 == 0) {
                 float packet[3] = {RANDOM_FLOAT(360), 0.0f, 2.0f};
-                double centerY = position_y + 100.0;
-                double centerX = position_x + 100.0;
-                spawn_unparented_related_object(SuikaObjectHiOni, centerX - RANDOM_FLOAT(200),
-                                                centerY - RANDOM_FLOAT(200), facing, 1, packet, 3);
+                double center_y = position_y + 100.0;
+                double center_x = position_x + 100.0;
+                spawn_unparented_related_object(SuikaObjectHiOni, center_x - RANDOM_FLOAT(200),
+                                                center_y - RANDOM_FLOAT(200), facing, 1, packet, 3);
             }
             velocity_y -= 0.8f;
-            double nextY = velocity_y + position_y;
-            if (!(stage_surface_height_at_x(this) >= nextY) || sequence_time < 2) {
+            double next_y = velocity_y + position_y;
+            if (!(stage_surface_height_at_x(this) >= next_y) || sequence_time < 2) {
                 position_x = facing * velocity_x + position_x;
                 position_y += velocity_y;
                 break;
             }
-            owner_character->dispatch_character_wave_handle(24);
+            owner_character->play_character_sound(24);
             float packet[3];
             int count = 7;
             do {
                 packet[0] = -RANDOM_FLOAT(180);
                 packet[1] = RANDOM_FLOAT(3) + 10.0;
                 packet[2] = 3.0f;
-                double centerX = position_x + 100.0;
-                spawn_unparented_related_object(SuikaObjectHiOni, centerX - RANDOM_FLOAT(200),
+                double center_x = position_x + 100.0;
+                spawn_unparented_related_object(SuikaObjectHiOni, center_x - RANDOM_FLOAT(200),
                                                 position_y, facing, 1, packet, 3);
             } while (--count);
             do {
@@ -1618,8 +1618,8 @@ void SuikaObject::update_action()
             packet[0] = -RANDOM_FLOAT(180);
             packet[1] = RANDOM_FLOAT(3) + 10.0;
             packet[2] = 3.0f;
-            double centerX = position_x + 100.0;
-            spawn_unparented_related_object(SuikaObjectHiOni, centerX - RANDOM_FLOAT(200),
+            double center_x = position_x + 100.0;
+            spawn_unparented_related_object(SuikaObjectHiOni, center_x - RANDOM_FLOAT(200),
                                             position_y, facing, 1, packet, 3);
             packet[0] = 0.0f;
             packet[1] = 0.0f;
@@ -1747,7 +1747,7 @@ void SuikaObject::update_action()
             }
             break;
         case 6:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 4)) {
                 retire();
                 return;
             }
@@ -1759,10 +1759,10 @@ void SuikaObject::update_action()
                     packet[0] = -RANDOM_FLOAT(180);
                     packet[1] = RANDOM_FLOAT(3) + 5.0;
                     packet[2] = 3.0f;
-                    double centerY = position_y + 10.0;
-                    double centerX = position_x + 10.0;
-                    spawn_unparented_related_object(SuikaObjectHiOni, centerX - RANDOM_FLOAT(20),
-                                                    centerY - RANDOM_FLOAT(20), facing, 1, packet,
+                    double center_y = position_y + 10.0;
+                    double center_x = position_x + 10.0;
+                    spawn_unparented_related_object(SuikaObjectHiOni, center_x - RANDOM_FLOAT(20),
+                                                    center_y - RANDOM_FLOAT(20), facing, 1, packet,
                                                     3);
                 }
                 retire();
@@ -1770,19 +1770,19 @@ void SuikaObject::update_action()
             }
             if (sequence_time % 10 == 0) {
                 float packet[3] = {RANDOM_FLOAT(360), 0.0f, 7.0f};
-                double centerY = position_y + 20.0;
-                double centerX = position_x + 20.0;
-                spawn_unparented_related_object(SuikaObjectHiOni, centerX - RANDOM_FLOAT(40),
-                                                centerY - RANDOM_FLOAT(40), facing, 1, packet, 3);
+                double center_y = position_y + 20.0;
+                double center_x = position_x + 20.0;
+                spawn_unparented_related_object(SuikaObjectHiOni, center_x - RANDOM_FLOAT(40),
+                                                center_y - RANDOM_FLOAT(40), facing, 1, packet, 3);
             }
             velocity_y -= 0.5;
-            double nextY = velocity_y + position_y;
-            if (!(stage_surface_height_at_x(this) >= nextY) || sequence_time < 2) {
+            double next_y = velocity_y + position_y;
+            if (!(stage_surface_height_at_x(this) >= next_y) || sequence_time < 2) {
                 position_x = facing * velocity_x + position_x;
                 position_y += velocity_y;
                 break;
             }
-            owner_character->dispatch_character_wave_handle(24);
+            owner_character->play_character_sound(24);
             float packet[3] = {0.0f, 0.0f, 8.0f};
             spawn_unparented_related_object(SuikaObjectHiOni, position_x, position_y, facing, 1,
                                             packet, 3);
@@ -1790,15 +1790,15 @@ void SuikaObject::update_action()
                 packet[0] = -RANDOM_FLOAT(180);
                 packet[1] = RANDOM_FLOAT(3) + 5.0;
                 packet[2] = 3.0f;
-                double centerY = position_y + 10.0;
-                double centerX = position_x + 10.0;
-                spawn_unparented_related_object(SuikaObjectHiOni, centerX - RANDOM_FLOAT(20),
-                                                centerY - RANDOM_FLOAT(20), facing, 1, packet, 3);
+                double center_y = position_y + 10.0;
+                double center_x = position_x + 10.0;
+                spawn_unparented_related_object(SuikaObjectHiOni, center_x - RANDOM_FLOAT(20),
+                                                center_y - RANDOM_FLOAT(20), facing, 1, packet, 3);
             }
             retire();
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -1889,7 +1889,7 @@ void SuikaObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -1962,7 +1962,7 @@ void SuikaObject::update_action()
                         if (owner_character->frame_index == 2) {
                             ignores_time_stop = 0;
                             state_0 = 1;
-                            owner_character->dispatch_character_wave_handle(51);
+                            owner_character->play_character_sound(51);
                             float dx = (attack_state.opponent->position_x - position_x) * facing;
                             float angle = -atan2_degrees(
                                 attack_state.opponent->position_y - position_y + 100.0, dx);
@@ -1981,11 +1981,11 @@ void SuikaObject::update_action()
             if (state_0 == 1) {
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 STEP_POSITION();
-                double currentY = position_y;
-                if (stage_surface_height_at_x(this) >= currentY ||
+                double current_y = position_y;
+                if (stage_surface_height_at_x(this) >= current_y ||
                     attack_state.remaining_hits <= 0) {
-                    owner_character->publish_battle_layout_scalar(10.0f);
-                    owner_character->dispatch_character_wave_handle(52);
+                    owner_character->shake_camera(10.0f);
+                    owner_character->play_character_sound(52);
                     {
                         retire();
                         return;
@@ -1996,7 +1996,7 @@ void SuikaObject::update_action()
                 retire();
                 return;
             }
-            if (advance_frame_and_dispatch()) {
+            if (advance_animation()) {
                 retire();
                 return;
             }
@@ -2005,8 +2005,8 @@ void SuikaObject::update_action()
         case 1: {
             if (parent_object) {
                 if (state_0 == 0) {
-                    double dySquared = square_float_value(position_y - parent_object->position_y);
-                    if (square_float_value(position_x - parent_object->position_x) + dySquared <=
+                    double dy_squared = square_float_value(position_y - parent_object->position_y);
+                    if (square_float_value(position_x - parent_object->position_x) + dy_squared <=
                         5625.0) {
                         offset_0 = position_x - parent_object->position_x;
                         offset_1 = position_y - parent_object->position_y;
@@ -2044,7 +2044,7 @@ void SuikaObject::update_action()
             }
         } break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -2072,7 +2072,7 @@ void SuikaObject::update_action()
             }
             position_relative_to_owner_offsets(0, 0);
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -2093,7 +2093,7 @@ void SuikaObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -2165,7 +2165,7 @@ void SuikaObject::update_action()
                         }
                         if (owner_character->frame_index == 2) {
                             state_0 = 1;
-                            owner_character->dispatch_character_wave_handle(51);
+                            owner_character->play_character_sound(51);
                         }
                     }
                 } else
@@ -2177,12 +2177,12 @@ void SuikaObject::update_action()
                 position_x = attack_state.opponent->position_x;
                 position_y = attack_state.opponent->position_y + 100.0;
                 if (attack_state.opponent->current_action != FighterAirHitBlownBackGroundBounce) {
-                    if (ownerMode == WEATHER_DRIZZLE && owner_character->weather_seal_time == 0)
-                        forward_hit_quantity(6250, 700, 1, 1);
+                    if (owner_weather == WEATHER_DRIZZLE && owner_character->weather_seal_time == 0)
+                        deal_direct_damage(6250, 700, 1, 1);
                     else
-                        forward_hit_quantity(5000, 700, 1, 1);
-                    owner_character->publish_battle_layout_scalar(10.0f);
-                    owner_character->dispatch_character_wave_handle(52);
+                        deal_direct_damage(5000, 700, 1, 1);
+                    owner_character->shake_camera(10.0f);
+                    owner_character->play_character_sound(52);
                     {
                         retire();
                         return;
@@ -2193,7 +2193,7 @@ void SuikaObject::update_action()
                 retire();
                 return;
             }
-            if (advance_frame_and_dispatch()) {
+            if (advance_animation()) {
                 retire();
                 return;
             }
@@ -2202,8 +2202,8 @@ void SuikaObject::update_action()
         case 1: {
             if (parent_object) {
                 if (state_0 == 0) {
-                    double dySquared = square_float_value(position_y - parent_object->position_y);
-                    if (square_float_value(position_x - parent_object->position_x) + dySquared <=
+                    double dy_squared = square_float_value(position_y - parent_object->position_y);
+                    if (square_float_value(position_x - parent_object->position_x) + dy_squared <=
                         10000.0) {
                         offset_0 = position_x - parent_object->position_x;
                         offset_1 = position_y - parent_object->position_y;
@@ -2241,7 +2241,7 @@ void SuikaObject::update_action()
             }
         } break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -2274,7 +2274,7 @@ void SuikaObject::update_action()
             }
         } break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -2300,8 +2300,8 @@ void SuikaObject::update_action()
             velocity_y -= 0.5;
             rotation_z = rate_0 + rotation_z;
             if (velocity_y < 0.0f) {
-                double nextY = position_y + velocity_y;
-                if (stage_surface_height_at_x(this) >= nextY)
+                double next_y = position_y + velocity_y;
+                if (stage_surface_height_at_x(this) >= next_y)
                     velocity_y *= -0.75;
             }
             if (sequence_time >= delay_0) {
@@ -2364,8 +2364,8 @@ void SuikaObject::update_action()
                 return;
             }
             {
-                double currentY = position_y;
-                if (stage_surface_height_at_x(this) != currentY) {
+                double current_y = position_y;
+                if (stage_surface_height_at_x(this) != current_y) {
                     retire();
                     return;
                 }
@@ -2439,7 +2439,7 @@ void SuikaObject::update_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -2523,7 +2523,7 @@ void SuikaObject::update_action()
             break;
         }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -2541,27 +2541,27 @@ void SuikaObject::update_action()
             count_recoverable_clash(5);
             if (sequence_time % 5 == 0) {
                 float packet[3] = {RANDOM_FLOAT(360), 0.0f, 2.0f};
-                double centerY = position_y + 100.0;
-                double centerX = position_x + 100.0;
-                spawn_unparented_related_object(SuikaObjectRinkaJutsu, centerX - RANDOM_FLOAT(200),
-                                                centerY - RANDOM_FLOAT(200), facing, 1, packet, 3);
+                double center_y = position_y + 100.0;
+                double center_x = position_x + 100.0;
+                spawn_unparented_related_object(SuikaObjectRinkaJutsu, center_x - RANDOM_FLOAT(200),
+                                                center_y - RANDOM_FLOAT(200), facing, 1, packet, 3);
             }
             velocity_y -= 0.8f;
-            double nextY = velocity_y + position_y;
-            if (!(stage_surface_height_at_x(this) >= nextY) || sequence_time < 2) {
+            double next_y = velocity_y + position_y;
+            if (!(stage_surface_height_at_x(this) >= next_y) || sequence_time < 2) {
                 position_x = facing * velocity_x + position_x;
                 position_y += velocity_y;
                 break;
             }
-            owner_character->dispatch_character_wave_handle(24);
+            owner_character->play_character_sound(24);
             float packet[3];
             int count = 7;
             do {
                 packet[0] = -RANDOM_FLOAT(180);
                 packet[1] = RANDOM_FLOAT(3) + 10.0;
                 packet[2] = 3.0f;
-                double centerX = position_x + 100.0;
-                spawn_unparented_related_object(SuikaObjectRinkaJutsu, centerX - RANDOM_FLOAT(200),
+                double center_x = position_x + 100.0;
+                spawn_unparented_related_object(SuikaObjectRinkaJutsu, center_x - RANDOM_FLOAT(200),
                                                 position_y, facing, 1, packet, 3);
             } while (--count);
             do {
@@ -2579,8 +2579,8 @@ void SuikaObject::update_action()
             packet[0] = -RANDOM_FLOAT(180);
             packet[1] = RANDOM_FLOAT(3) + 10.0;
             packet[2] = 3.0f;
-            double centerX = position_x + 100.0;
-            spawn_unparented_related_object(SuikaObjectRinkaJutsu, centerX - RANDOM_FLOAT(200),
+            double center_x = position_x + 100.0;
+            spawn_unparented_related_object(SuikaObjectRinkaJutsu, center_x - RANDOM_FLOAT(200),
                                             position_y, facing, 1, packet, 3);
             packet[0] = 0.0f;
             packet[1] = 0.0f;
@@ -2707,30 +2707,30 @@ void SuikaObject::update_action()
                     packet[0] = -RANDOM_FLOAT(180);
                     packet[1] = RANDOM_FLOAT(3) + 5.0;
                     packet[2] = 3.0f;
-                    double centerY = position_y + 10.0;
-                    double centerX = position_x + 10.0;
+                    double center_y = position_y + 10.0;
+                    double center_x = position_x + 10.0;
                     spawn_unparented_related_object(
-                        SuikaObjectRinkaJutsu, centerX - RANDOM_FLOAT(20),
-                        centerY - RANDOM_FLOAT(20), facing, 1, packet, 3);
+                        SuikaObjectRinkaJutsu, center_x - RANDOM_FLOAT(20),
+                        center_y - RANDOM_FLOAT(20), facing, 1, packet, 3);
                 }
                 retire();
                 return;
             }
             if (sequence_time % 10 == 0) {
                 float packet[3] = {RANDOM_FLOAT(360), 0.0f, 7.0f};
-                double centerY = position_y + 20.0;
-                double centerX = position_x + 20.0;
-                spawn_unparented_related_object(SuikaObjectRinkaJutsu, centerX - RANDOM_FLOAT(40),
-                                                centerY - RANDOM_FLOAT(40), facing, 1, packet, 3);
+                double center_y = position_y + 20.0;
+                double center_x = position_x + 20.0;
+                spawn_unparented_related_object(SuikaObjectRinkaJutsu, center_x - RANDOM_FLOAT(40),
+                                                center_y - RANDOM_FLOAT(40), facing, 1, packet, 3);
             }
             velocity_y -= 0.25;
-            double nextY = velocity_y + position_y;
-            if (!(stage_surface_height_at_x(this) >= nextY) || sequence_time < 2) {
+            double next_y = velocity_y + position_y;
+            if (!(stage_surface_height_at_x(this) >= next_y) || sequence_time < 2) {
                 position_x = facing * velocity_x + position_x;
                 position_y += velocity_y;
                 break;
             }
-            owner_character->dispatch_character_wave_handle(24);
+            owner_character->play_character_sound(24);
             float packet[3] = {0.0f, 0.0f, 8.0f};
             spawn_unparented_related_object(SuikaObjectRinkaJutsu, position_x, position_y, facing,
                                             1, packet, 3);
@@ -2738,10 +2738,10 @@ void SuikaObject::update_action()
                 packet[0] = -RANDOM_FLOAT(180);
                 packet[1] = RANDOM_FLOAT(3) + 5.0;
                 packet[2] = 3.0f;
-                double centerY = position_y + 10.0;
-                double centerX = position_x + 10.0;
-                spawn_unparented_related_object(SuikaObjectRinkaJutsu, centerX - RANDOM_FLOAT(20),
-                                                centerY - RANDOM_FLOAT(20), facing, 1, packet, 3);
+                double center_y = position_y + 10.0;
+                double center_x = position_x + 10.0;
+                spawn_unparented_related_object(SuikaObjectRinkaJutsu, center_x - RANDOM_FLOAT(20),
+                                                center_y - RANDOM_FLOAT(20), facing, 1, packet, 3);
             }
             retire();
             return;
@@ -2752,27 +2752,27 @@ void SuikaObject::update_action()
             count_recoverable_clash(5);
             if (sequence_time % 5 == 0) {
                 float packet[3] = {RANDOM_FLOAT(360), 0.0f, 2.0f};
-                double centerY = position_y + 100.0;
-                double centerX = position_x + 100.0;
-                spawn_unparented_related_object(SuikaObjectRinkaJutsu, centerX - RANDOM_FLOAT(200),
-                                                centerY - RANDOM_FLOAT(200), facing, 1, packet, 3);
+                double center_y = position_y + 100.0;
+                double center_x = position_x + 100.0;
+                spawn_unparented_related_object(SuikaObjectRinkaJutsu, center_x - RANDOM_FLOAT(200),
+                                                center_y - RANDOM_FLOAT(200), facing, 1, packet, 3);
             }
             velocity_y -= 0.5;
-            double nextY = velocity_y + position_y;
-            if (!(stage_surface_height_at_x(this) >= nextY) || sequence_time < 2) {
+            double next_y = velocity_y + position_y;
+            if (!(stage_surface_height_at_x(this) >= next_y) || sequence_time < 2) {
                 position_x = facing * velocity_x + position_x;
                 position_y += velocity_y;
                 break;
             }
-            owner_character->dispatch_character_wave_handle(24);
+            owner_character->play_character_sound(24);
             float packet[3];
             int count = 7;
             do {
                 packet[0] = -RANDOM_FLOAT(180);
                 packet[1] = RANDOM_FLOAT(3) + 10.0;
                 packet[2] = 3.0f;
-                double centerX = position_x + 100.0;
-                spawn_unparented_related_object(SuikaObjectRinkaJutsu, centerX - RANDOM_FLOAT(200),
+                double center_x = position_x + 100.0;
+                spawn_unparented_related_object(SuikaObjectRinkaJutsu, center_x - RANDOM_FLOAT(200),
                                                 position_y, facing, 1, packet, 3);
             } while (--count);
             do {
@@ -2790,8 +2790,8 @@ void SuikaObject::update_action()
             packet[0] = -RANDOM_FLOAT(180);
             packet[1] = RANDOM_FLOAT(3) + 10.0;
             packet[2] = 3.0f;
-            double centerX = position_x + 100.0;
-            spawn_unparented_related_object(SuikaObjectRinkaJutsu, centerX - RANDOM_FLOAT(200),
+            double center_x = position_x + 100.0;
+            spawn_unparented_related_object(SuikaObjectRinkaJutsu, center_x - RANDOM_FLOAT(200),
                                             position_y, facing, 1, packet, 3);
             packet[0] = 0.0f;
             packet[1] = 0.0f;
@@ -2821,7 +2821,7 @@ void SuikaObject::update_action()
             }
         }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -2903,7 +2903,7 @@ void SuikaObject::update_action()
             STEP_POSITION();
             break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -2911,8 +2911,8 @@ void SuikaObject::update_action()
     }
     case SuikaStoryObjectOniDeepBreathA: {
         {
-            unsigned short entryPhase = sequence_index;
-            switch (static_cast<short>(entryPhase)) {
+            unsigned short entry_phase = sequence_index;
+            switch (static_cast<short>(entry_phase)) {
             case 0:
                 rotation_z += 40.0;
                 if (owner_character->attack_state.health <= 0 ||
@@ -3044,7 +3044,7 @@ void SuikaObject::update_action()
                 color_alpha -= 20;
                 break;
             case 2:
-                if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && entryPhase == 0)
+                if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && entry_phase == 0)
                     replace_secondary_animation(990, 15.0f, 5, 1, 2);
                 if (sequence_time >= 60 || attack_state.collision_result != 0 ||
                     owner_character->attack_state.health <= 0) {
@@ -3081,7 +3081,7 @@ void SuikaObject::update_action()
                 break;
             }
             STEP_POSITION();
-            if (advance_frame_and_dispatch()) {
+            if (advance_animation()) {
                 retire();
                 return;
             }
@@ -3090,8 +3090,8 @@ void SuikaObject::update_action()
     }
     case SuikaStoryObjectOniDeepBreathB: {
         {
-            unsigned short entryPhase = sequence_index;
-            switch (static_cast<short>(entryPhase)) {
+            unsigned short entry_phase = sequence_index;
+            switch (static_cast<short>(entry_phase)) {
             case 0:
                 rotation_z -= 40.0;
                 if (owner_character->attack_state.health <= 0 ||
@@ -3196,7 +3196,7 @@ void SuikaObject::update_action()
                 color_alpha -= 20;
                 break;
             case 2:
-                if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && entryPhase == 0)
+                if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && entry_phase == 0)
                     replace_secondary_animation(990, 15.0f, 5, 1, 2);
                 if (attack_state.collision_result != 0 ||
                     owner_character->attack_state.health <= 0) {
@@ -3222,7 +3222,7 @@ void SuikaObject::update_action()
                 break;
             }
             STEP_POSITION();
-            if (advance_frame_and_dispatch()) {
+            if (advance_animation()) {
                 retire();
                 return;
             }
@@ -3243,10 +3243,10 @@ void SuikaObject::update_action()
                     packet[0] = -RANDOM_FLOAT(180);
                     packet[1] = RANDOM_FLOAT(3) + 10.0;
                     packet[2] = 3.0f;
-                    double centerX = position_x + 100.0;
+                    double center_x = position_x + 100.0;
                     spawn_unparented_related_object(SuikaStoryObjectActiveJirei,
-                                                    centerX - RANDOM_FLOAT(200), position_y, facing,
-                                                    1, packet, 3);
+                                                    center_x - RANDOM_FLOAT(200), position_y,
+                                                    facing, 1, packet, 3);
                 }
                 {
                     retire();
@@ -3257,29 +3257,29 @@ void SuikaObject::update_action()
             count_recoverable_clash(0);
             if (sequence_time % 10 == 0) {
                 float packet[3] = {RANDOM_FLOAT(360), 0.0f, 2.0f};
-                double centerY = position_y + 100.0;
-                double centerX = position_x + 100.0;
+                double center_y = position_y + 100.0;
+                double center_x = position_x + 100.0;
                 spawn_unparented_related_object(SuikaStoryObjectActiveJirei,
-                                                centerX - RANDOM_FLOAT(200),
-                                                centerY - RANDOM_FLOAT(200), facing, 1, packet, 3);
+                                                center_x - RANDOM_FLOAT(200),
+                                                center_y - RANDOM_FLOAT(200), facing, 1, packet, 3);
             }
             velocity_y -= 0.8f;
-            double nextY = velocity_y + position_y;
-            if (!(stage_surface_height_at_x(this) >= nextY) || sequence_time < 2) {
+            double next_y = velocity_y + position_y;
+            if (!(stage_surface_height_at_x(this) >= next_y) || sequence_time < 2) {
                 position_x = facing * velocity_x + position_x;
                 position_y += velocity_y;
                 break;
             }
-            owner_character->dispatch_character_wave_handle(24);
+            owner_character->play_character_sound(24);
             float packet[3];
             int count = 4;
             do {
                 packet[0] = -RANDOM_FLOAT(180);
                 packet[1] = RANDOM_FLOAT(3) + 10.0;
                 packet[2] = 3.0f;
-                double centerX = position_x + 100.0;
+                double center_x = position_x + 100.0;
                 spawn_unparented_related_object(SuikaStoryObjectActiveJirei,
-                                                centerX - RANDOM_FLOAT(200), position_y, facing, 1,
+                                                center_x - RANDOM_FLOAT(200), position_y, facing, 1,
                                                 packet, 3);
             } while (--count);
             do {
@@ -3297,9 +3297,9 @@ void SuikaObject::update_action()
             packet[0] = -RANDOM_FLOAT(180);
             packet[1] = RANDOM_FLOAT(3) + 10.0;
             packet[2] = 3.0f;
-            double centerX = position_x + 100.0;
+            double center_x = position_x + 100.0;
             spawn_unparented_related_object(SuikaStoryObjectActiveJirei,
-                                            centerX - RANDOM_FLOAT(200), position_y, facing, 1,
+                                            center_x - RANDOM_FLOAT(200), position_y, facing, 1,
                                             packet, 3);
             packet[0] = 0.0f;
             packet[1] = 0.0f;
@@ -3428,11 +3428,11 @@ void SuikaObject::update_action()
                     packet[0] = -RANDOM_FLOAT(180);
                     packet[1] = RANDOM_FLOAT(3) + 5.0;
                     packet[2] = 3.0f;
-                    double centerY = position_y + 10.0;
-                    double centerX = position_x + 10.0;
+                    double center_y = position_y + 10.0;
+                    double center_x = position_x + 10.0;
                     spawn_unparented_related_object(
-                        SuikaStoryObjectActiveJirei, centerX - RANDOM_FLOAT(20),
-                        centerY - RANDOM_FLOAT(20), facing, 1, packet, 3);
+                        SuikaStoryObjectActiveJirei, center_x - RANDOM_FLOAT(20),
+                        center_y - RANDOM_FLOAT(20), facing, 1, packet, 3);
                 }
                 retire();
                 return;
@@ -3445,31 +3445,31 @@ void SuikaObject::update_action()
                     packet[0] = -RANDOM_FLOAT(180);
                     packet[1] = RANDOM_FLOAT(3) + 5.0;
                     packet[2] = 3.0f;
-                    double centerY = position_y + 10.0;
-                    double centerX = position_x + 10.0;
+                    double center_y = position_y + 10.0;
+                    double center_x = position_x + 10.0;
                     spawn_unparented_related_object(
-                        SuikaStoryObjectActiveJirei, centerX - RANDOM_FLOAT(20),
-                        centerY - RANDOM_FLOAT(20), facing, 1, packet, 3);
+                        SuikaStoryObjectActiveJirei, center_x - RANDOM_FLOAT(20),
+                        center_y - RANDOM_FLOAT(20), facing, 1, packet, 3);
                 }
                 retire();
                 return;
             }
             if (sequence_time % 10 == 0) {
                 float packet[3] = {RANDOM_FLOAT(360), 0.0f, 7.0f};
-                double centerY = position_y + 20.0;
-                double centerX = position_x + 20.0;
+                double center_y = position_y + 20.0;
+                double center_x = position_x + 20.0;
                 spawn_unparented_related_object(SuikaStoryObjectActiveJirei,
-                                                centerX - RANDOM_FLOAT(40),
-                                                centerY - RANDOM_FLOAT(40), facing, 1, packet, 3);
+                                                center_x - RANDOM_FLOAT(40),
+                                                center_y - RANDOM_FLOAT(40), facing, 1, packet, 3);
             }
             velocity_y -= 0.5;
-            double nextY = velocity_y + position_y;
-            if (!(stage_surface_height_at_x(this) >= nextY) || sequence_time < 2) {
+            double next_y = velocity_y + position_y;
+            if (!(stage_surface_height_at_x(this) >= next_y) || sequence_time < 2) {
                 position_x = facing * velocity_x + position_x;
                 position_y += velocity_y;
                 break;
             }
-            owner_character->dispatch_character_wave_handle(24);
+            owner_character->play_character_sound(24);
             float packet[3] = {0.0f, 0.0f, 8.0f};
             spawn_unparented_related_object(SuikaStoryObjectActiveJirei, position_x, position_y,
                                             facing, 1, packet, 3);
@@ -3477,11 +3477,11 @@ void SuikaObject::update_action()
                 packet[0] = -RANDOM_FLOAT(180);
                 packet[1] = RANDOM_FLOAT(3) + 5.0;
                 packet[2] = 3.0f;
-                double centerY = position_y + 10.0;
-                double centerX = position_x + 10.0;
+                double center_y = position_y + 10.0;
+                double center_x = position_x + 10.0;
                 spawn_unparented_related_object(SuikaStoryObjectActiveJirei,
-                                                centerX - RANDOM_FLOAT(20),
-                                                centerY - RANDOM_FLOAT(20), facing, 1, packet, 3);
+                                                center_x - RANDOM_FLOAT(20),
+                                                center_y - RANDOM_FLOAT(20), facing, 1, packet, 3);
             }
             retire();
             return;
@@ -3525,13 +3525,13 @@ void SuikaObject::update_action()
                                                     position_y, facing, 1, packet, 3);
                     break;
                 }
-                owner_character->dispatch_character_wave_handle(23);
-                publish_battle_layout_scalar(3.0f);
+                owner_character->play_character_sound(23);
+                shake_camera(3.0f);
             }
             position_x = facing * velocity_x + position_x;
             break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -3569,7 +3569,7 @@ void SuikaObject::update_action()
             position_y = velocity_y * 0.25 + position_y;
         } break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -3671,7 +3671,7 @@ void SuikaObject::update_action()
             return;
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -3848,7 +3848,7 @@ void SuikaObject::update_action()
             STEP_POSITION();
             break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -3887,12 +3887,12 @@ void SuikaObject::update_action()
                         attack_state.remaining_hits = 1;
                         attack_state.collision_result = 0;
                     }
-                    double currentY = position_y;
-                    if (!(stage_surface_height_at_x(this) >= currentY || position_x < 0.0f ||
+                    double current_y = position_y;
+                    if (!(stage_surface_height_at_x(this) >= current_y || position_x < 0.0f ||
                           position_x > 1280.0f))
                         break;
-                    owner_character->publish_battle_layout_scalar(4.0f);
-                    owner_character->dispatch_character_wave_handle(12);
+                    owner_character->shake_camera(4.0f);
+                    owner_character->play_character_sound(12);
                     float packet[4] = {0.0f, 0.0f, 14.0f, 90.0f};
                     if (g_battle_difficulty == DifficultyNormal)
                         packet[3] = 150.0f;
@@ -3957,12 +3957,12 @@ void SuikaObject::update_action()
                         attack_state.remaining_hits = 1;
                         attack_state.collision_result = 0;
                     }
-                    double currentY = position_y;
-                    if (!(stage_surface_height_at_x(this) >= currentY || position_x < 0.0f ||
+                    double current_y = position_y;
+                    if (!(stage_surface_height_at_x(this) >= current_y || position_x < 0.0f ||
                           position_x > 1280.0f))
                         break;
-                    owner_character->publish_battle_layout_scalar(4.0f);
-                    owner_character->dispatch_character_wave_handle(12);
+                    owner_character->shake_camera(4.0f);
+                    owner_character->play_character_sound(12);
                     float packet[4] = {0.0f, 0.0f, 14.0f, 180.0f};
                     spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x,
                                                     position_y, facing, 1, packet, 4);
@@ -4025,12 +4025,12 @@ void SuikaObject::update_action()
                         attack_state.remaining_hits = 1;
                         attack_state.collision_result = 0;
                     }
-                    double currentY = position_y;
-                    if (!(stage_surface_height_at_x(this) >= currentY || position_x < 0.0f ||
+                    double current_y = position_y;
+                    if (!(stage_surface_height_at_x(this) >= current_y || position_x < 0.0f ||
                           position_x > 1280.0f))
                         break;
-                    owner_character->publish_battle_layout_scalar(4.0f);
-                    owner_character->dispatch_character_wave_handle(12);
+                    owner_character->shake_camera(4.0f);
+                    owner_character->play_character_sound(12);
                     float packet[4] = {0.0f, 0.0f, 14.0f, 210.0f};
                     spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x,
                                                     position_y, facing, 1, packet, 4);
@@ -4205,7 +4205,7 @@ void SuikaObject::update_action()
                     -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y, dx);
                 spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x, position_y,
                                                 facing, 1, packet, 3);
-                owner_character->dispatch_character_wave_handle(17);
+                owner_character->play_character_sound(17);
                 {
                     retire();
                     return;
@@ -4262,7 +4262,7 @@ void SuikaObject::update_action()
                     -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y, dx);
                 spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x, position_y,
                                                 facing, 1, packet, 3);
-                owner_character->dispatch_character_wave_handle(17);
+                owner_character->play_character_sound(17);
                 {
                     retire();
                     return;
@@ -4319,7 +4319,7 @@ void SuikaObject::update_action()
                     -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y, dx);
                 spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x, position_y,
                                                 facing, 1, packet, 3);
-                owner_character->dispatch_character_wave_handle(17);
+                owner_character->play_character_sound(17);
                 {
                     retire();
                     return;
@@ -4418,8 +4418,8 @@ void SuikaObject::update_action()
                     scale_x = growth_0 + 0.005f + scale_x;
                     scale_y = scale_x;
                     growth_0 *= 0.85f;
-                    publish_bounds_descriptor(-130.0 * scale_x, 130.0 * scale_y, scale_x * 130.0,
-                                              scale_y * -130.0, 0, 0, 0);
+                    set_attack_bounds(-130.0 * scale_x, 130.0 * scale_y, scale_x * 130.0,
+                                      scale_y * -130.0, 0, 0, 0);
                     count_projectile_graze(0);
                     count_recoverable_clash(0);
                     if (attack_state.collision_result != 0 && ++count_1 >= 5) {
@@ -4535,7 +4535,7 @@ void SuikaObject::update_action()
                 break;
             }
             STEP_POSITION();
-            if (advance_frame_and_dispatch()) {
+            if (advance_animation()) {
                 retire();
                 return;
             }
@@ -4544,7 +4544,7 @@ void SuikaObject::update_action()
     }
     case FighterObjectParticle: {
         update_ping_pong_motion_and_periodic_spawn();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -4581,7 +4581,7 @@ void SuikaObject::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
@@ -4636,14 +4636,14 @@ void SuikaObject::update_action()
             position_y += velocity_y;
         } break;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             retire();
             return;
         }
         return;
     }
     default:
-        advance_frame_and_dispatch();
+        advance_animation();
         return;
     }
 }

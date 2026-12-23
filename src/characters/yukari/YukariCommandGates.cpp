@@ -14,7 +14,7 @@ unsigned char Yukari::try_ground_dash(int window_value, int bypass_back_dash_win
          ((first_flags & COMMAND_DOUBLE_TAP_LEFT) != 0 && facing == -1) ||
          (input_d > 0 && input_vertical == 0 && input_horizontal * facing > 0)) &&
         current_action != FighterGroundDashForwardBrake &&
-        window_value <= lookup_command_gate_value(FighterGroundDashForward)) {
+        window_value <= cancel_window_of(FighterGroundDashForward)) {
         short const state = current_action;
         if ((state > FighterHitCancelOnlyFirst - 1 && attack_state.collision_result != 0 &&
              attack_state.collision_result != th105::CollisionReversalContact) ||
@@ -29,8 +29,7 @@ unsigned char Yukari::try_ground_dash(int window_value, int bypass_back_dash_win
     if ((((second_flags & COMMAND_DOUBLE_TAP_LEFT) != 0 && facing == 1) ||
          ((second_flags & COMMAND_DOUBLE_TAP_RIGHT) != 0 && facing == -1) ||
          (input_d > 0 && input_vertical == 0 && input_horizontal * facing < 0)) &&
-        (window_value <= lookup_command_gate_value(FighterGroundDashBack) ||
-         bypass_back_dash_window != 0)) {
+        (window_value <= cancel_window_of(FighterGroundDashBack) || bypass_back_dash_window != 0)) {
         short const state = current_action;
         if ((state > FighterHitCancelOnlyFirst - 1 && attack_state.collision_result != 0 &&
              attack_state.collision_result != th105::CollisionReversalContact) ||

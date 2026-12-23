@@ -1,4 +1,4 @@
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "battle/BattleManagerVirtuals.hpp"
 #include "ui/menu/BattleMenu.hpp"
 #include "battle/SharedBattle.hpp"
@@ -14,18 +14,18 @@ struct CNetworkBase;
 
 void CBattleManager::update_battle_input()
 {
-    if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK)
-        get_replay_storage()->publish_control_words();
+    if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK)
+        get_replay_storage()->apply_replay_controls();
     fighters[0]->update_scripted_input_state();
     fighters[1]->update_scripted_input_state();
-    if (!get_network_session() && get_session_setup_option() != SESSION_REPLAY_PLAYBACK) {
+    if (!get_network_session() && get_session_replay_option() != SESSION_REPLAY_PLAYBACK) {
         Character **fighter = &fighters[0];
         int count = 2;
         do {
             PlayerInputLink *link = (*fighter)->input_binding;
             // Pressing start (button 6) opens the pause menu.
             if (link && link->manager->hold.buttons[InputButtonStart] == 1) {
-                dispatch_indexed_event(SystemSoundCancel);
+                play_system_sound(SystemSoundCancel);
                 void *menu;
                 if (get_game_mode() == GAME_MODE_PRACTICE)
                     menu = new CMenuPractice(this);
@@ -37,7 +37,7 @@ void CBattleManager::update_battle_input()
         } while (--count != 0);
     }
     g_practice_settings->handle_function_keys();
-    if (get_session_setup_option() == SESSION_REPLAY_RECORD)
+    if (get_session_replay_option() == SESSION_REPLAY_RECORD)
         get_replay_storage()->collect_control_words();
 }
 }

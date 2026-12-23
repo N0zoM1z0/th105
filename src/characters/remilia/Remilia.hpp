@@ -9,7 +9,7 @@ public:
     virtual void update_action();
     virtual void finalize_action();
     virtual void initialize_battle_state();
-    virtual void dispatch_input();
+    virtual void choose_input_action();
     virtual void update_cpu_action_policy();
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
@@ -35,11 +35,11 @@ public:
     __forceinline void ground_face();
     __forceinline void hover(double height);
     __forceinline void idle_motion();
-    __forceinline void interval_clear();
+    __forceinline void rearm_hit_periodically();
     __forceinline void normal_jump(float vx, float vy);
-    __forceinline void packet_shot_c(float angle, float speed, int x, double y);
-    __forceinline void packet_vampire_claw(float mode);
-    __forceinline void packet_melee(float mode);
+    __forceinline void spawn_shot_c(float angle, float speed, int x, double y);
+    __forceinline void spawn_vampire_claw(float mode);
+    __forceinline void spawn_melee(float mode);
     __forceinline void random_story_vampire_swoop(int range);
     __forceinline void recovery_jump(float vx, float vy);
     __forceinline void ring_demon_lord_walk_a();

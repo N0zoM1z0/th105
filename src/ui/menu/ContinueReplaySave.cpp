@@ -12,7 +12,7 @@ namespace th105 {
 
 void save_recorded_replay()
 {
-    if (g_session_setup_option != SESSION_REPLAY_RECORD)
+    if (g_session_replay_option != SESSION_REPLAY_RECORD)
         return;
 
     char path[260];

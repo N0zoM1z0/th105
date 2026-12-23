@@ -50,7 +50,7 @@ class CNetworkUDP : public CNetworkWinsock {
 public:
     CNetworkUDP();
     virtual ~CNetworkUDP();
-    void publish_callback(INetworkUDPEventProc *callback);
+    void set_event_listener(INetworkUDPEventProc *callback);
     bool peer_disconnected(int slot);
     void remove_peer(unsigned int slot);
     void shutdown();

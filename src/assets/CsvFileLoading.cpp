@@ -66,7 +66,7 @@ bool FileBufferContext::load_encoded(const char *path)
 }
 bool FileBufferContext::load_text(const char *path)
 {
-    if (g_bootstrap_mode.encoded) {
+    if (g_asset_format.encoded) {
         char encoded[260];
         unsigned length = std::strlen(path);
         strcpy_s(encoded, 260, path);
@@ -77,7 +77,7 @@ bool FileBufferContext::load_text(const char *path)
 }
 bool FileBufferContext::load_csv(const char *path)
 {
-    if (g_bootstrap_mode.encoded) {
+    if (g_asset_format.encoded) {
         char encoded[260];
         unsigned length = std::strlen(path);
         strcpy_s(encoded, 260, path);

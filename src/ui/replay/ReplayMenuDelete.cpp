@@ -1,7 +1,7 @@
 #include "input/InputButtonIndex.hpp"
 #include "ReplayMenu.hpp"
 #include "ui/design/DesignObjects.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "input/InputManager.hpp"
 #include "input/MenuInput.hpp"
 #include "ui/replay/ReplayMenuDelete.hpp"
@@ -22,16 +22,16 @@ bool CMenuReplay::update_delete_state()
     switch (delete_phase) {
     case SELECT_FILE_TO_DELETE:
         if (input->horizontal == 1) {
-            dispatch_indexed_event(SystemSoundCursor);
+            play_system_sound(SystemSoundCursor);
             file_cursor.move_page_forward();
         } else if (input->horizontal == -1) {
-            dispatch_indexed_event(SystemSoundCursor);
+            play_system_sound(SystemSoundCursor);
             file_cursor.move_page_backward();
         }
         if (file_cursor.update())
-            dispatch_indexed_event(SystemSoundCursor);
+            play_system_sound(SystemSoundCursor);
         if (input->buttons[InputButtonA] == 1) {
-            dispatch_indexed_event(SystemSoundConfirm);
+            play_system_sound(SystemSoundConfirm);
             if (replay_list.row_is_directory(file_cursor.selection)) {
                 parent_row_indices.push_back(file_cursor.selection);
                 replay_list.enter_directory(file_cursor.selection);
@@ -43,7 +43,7 @@ bool CMenuReplay::update_delete_state()
                 return 1;
             }
         } else if (input->buttons[InputButtonB] == 1) {
-            dispatch_indexed_event(SystemSoundCancel);
+            play_system_sound(SystemSoundCancel);
             if (replay_list.go_parent_directory()) {
                 view = CHOOSE_ACTION;
                 action_rows[PLAY_REPLAY]->set_color(0xffffffffu);

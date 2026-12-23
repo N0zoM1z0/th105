@@ -3,7 +3,7 @@
 #include "engine/SceneIds.hpp"
 #include "SelectScenario.hpp"
 #include "ui/design/DesignObjects.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "input/MenuInput.hpp"
 #include "UiMenuStackControl.hpp"
 #include "MenuSelect.hpp"
@@ -56,7 +56,7 @@ int CSelectScenario::update()
         return g_scene_mode == SceneTitle ? SceneTitle : SceneSelectScenario;
 
     if (scenario_input != 0 && scenario_input->hold.buttons[InputButtonC] == 1) {
-        dispatch_indexed_event(SystemSoundConfirm);
+        play_system_sound(SystemSoundConfirm);
         install_menu_object(new CMenuSelect);
         return SceneSelectScenario;
     }
@@ -103,7 +103,7 @@ int CSelectScenario::update_selection()
     }
 
     if (difficulty_cursor.update()) {
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
         match_setup->difficulty = difficulty_cursor.selection;
         difficulty_indicators[0]->enabled = match_setup->difficulty == DifficultyEasy;
         difficulty_indicators[1]->enabled = match_setup->difficulty == 1;
@@ -112,7 +112,7 @@ int CSelectScenario::update_selection()
     }
 
     if (scenario_cursor.update()) {
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
         unsigned int index = scenario_cursor.selection;
         match_setup->sides[0].character_key = scenario_ids[index];
         apply_scenario(match_setup->sides[0].character_key);
@@ -126,12 +126,12 @@ int CSelectScenario::update_selection()
             list_scroll_start_offset = list_row_offset;
         }
     } else if (scenario_input->hold.buttons[InputButtonA] == 1) {
-        dispatch_indexed_event(SystemSoundConfirm);
+        play_system_sound(SystemSoundConfirm);
         prepare_scenario_match(0);
         fade_bgm(1000, 0);
         return SceneLoading;
     } else if (scenario_input->hold.buttons[InputButtonB] == 1) {
-        dispatch_indexed_event(SystemSoundCancel);
+        play_system_sound(SystemSoundCancel);
         return SceneTitle;
     }
     return SceneSelectScenario;

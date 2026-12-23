@@ -56,7 +56,7 @@ void CBattleManager::advance_round_resolution()
     }
 }
 
-int CBattleManager::constant_one()
+int CBattleManager::update_end_menu()
 {
     return 1;
 }
@@ -74,7 +74,7 @@ void CBattleManager::render_battle()
         win_quote_scenario.render();
 }
 
-int CBattleManager::run_pipeline_and_transition()
+int CBattleManager::update_entrance()
 {
     run_fighter_action_phase();
     resolve_fighter_body_collision();
@@ -87,7 +87,7 @@ int CBattleManager::run_pipeline_and_transition()
     return BattleFrameContinue;
 }
 
-int CBattleManager::run_reset_pipeline()
+int CBattleManager::update_round_intro()
 {
     update_battle_input();
     clear_fighter_attack_input(this);
@@ -100,7 +100,7 @@ int CBattleManager::run_reset_pipeline()
     return BattleFrameContinue;
 }
 
-int CBattleManager::run_full_pipeline()
+int CBattleManager::update_fight()
 {
     update_battle_input();
     run_fighter_action_phase();
@@ -112,7 +112,7 @@ int CBattleManager::run_full_pipeline()
     return BattleFrameContinue;
 }
 
-int CBattleManager::run_120_frame_pipeline()
+int CBattleManager::update_knockout()
 {
     unsigned frame = frame_counter;
     if (frame > 120 || (frame & 3) == 0) {
@@ -131,7 +131,7 @@ int CBattleManager::run_120_frame_pipeline()
     return BattleFrameContinue;
 }
 
-int CBattleManager::run_180_frame_pipeline()
+int CBattleManager::update_match_end()
 {
     unsigned frame = frame_counter;
     if (frame > 180 || (frame & 3) == 0) {
@@ -145,7 +145,7 @@ int CBattleManager::run_180_frame_pipeline()
     }
     finish_frame();
     if (frame_counter > 300) {
-        unsigned option = get_session_setup_option();
+        unsigned option = get_session_replay_option();
         if (option == SESSION_REPLAY_PLAYBACK)
             return option;
         enter_battle_phase(BattlePhaseResult);
@@ -153,7 +153,7 @@ int CBattleManager::run_180_frame_pipeline()
     return BattleFrameContinue;
 }
 
-int CBattleManager::run_info_phase_pipeline()
+int CBattleManager::update_result()
 {
     update_battle_input();
     clear_fighter_input(this);

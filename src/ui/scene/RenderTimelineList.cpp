@@ -1,9 +1,9 @@
-#include "SceneRenderCluster.hpp"
+#include "SceneTimelinePlayer.hpp"
 #include "engine/CRenderer.hpp"
 
 namespace th105 {
 
-void SceneRenderCluster::render()
+void SceneTimelinePlayer::render()
 {
     g_renderer.set_sampler_filter(D3DFilterLinear);
     g_renderer.set_blend_mode(RenderBlendAlpha);

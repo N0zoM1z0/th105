@@ -1,7 +1,7 @@
 #include "SceneTransitionState.hpp"
 #include "battle/GameMode.hpp"
 #include "battle/scenario/StoryLoad.hpp"
-#include "ui/IndexedEventWaveResources.hpp"
+#include "ui/SystemSoundResources.hpp"
 #include "ui/scene/AsyncSceneLoad.hpp"
 #include "ui/scene/SceneManagerBootstrap.hpp"
 #include "engine/ScopedEvent.hpp"
@@ -27,7 +27,7 @@ unsigned long __stdcall async_scene_load_worker(void *)
         switch (g_async_scene_load_request) {
         case SceneLoadEventSounds:
             g_async_scene_thread.set_priority(0);
-            load_indexed_event_wave_resources();
+            load_system_sounds();
             break;
         case SceneLoadModeResources:
             g_async_scene_thread.set_priority(0);
@@ -39,7 +39,7 @@ unsigned long __stdcall async_scene_load_worker(void *)
             break;
         case SceneLoadStoryOpponent:
             g_async_scene_thread.set_priority(0);
-            initialize_story_slot_two();
+            load_next_story_opponent();
             break;
         case SceneLoadBattleRelease:
             g_async_scene_thread.set_priority(-15);

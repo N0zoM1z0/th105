@@ -11,7 +11,7 @@ namespace th105 {
 unsigned g_spell_card_image_height;
 unsigned g_spell_card_image_width;
 SpellTextureHandles g_common_spell_image_handles;
-DesignTextureHandle g_common_spell_extra_handle;
+DesignTextureHandle g_common_spell_bar_texture;
 SpellRecordMap g_common_spell_tree;
 TextFontOwner g_spell_name_atlas_font;
 

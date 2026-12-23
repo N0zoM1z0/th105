@@ -3,7 +3,7 @@
 #include "ContinueReplaySave.hpp"
 #include "battle/BattleManagerBase.hpp"
 #include "battle/GameMode.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "input/MenuInput.hpp"
 #include "ui/menu/MenuCursor.hpp"
 #include "ui/profile/ProfileSubmenus.hpp"
@@ -29,9 +29,9 @@ bool CMenuBattle::update()
     switch (pause_state) {
     case SELECT_ENTRY:
         if (entry_cursor.update())
-            dispatch_indexed_event(SystemSoundCursor);
+            play_system_sound(SystemSoundCursor);
         if (input->buttons[InputButtonA] == 1) {
-            dispatch_indexed_event(SystemSoundConfirm);
+            play_system_sound(SystemSoundConfirm);
             switch (menu_entries[entry_cursor.selection]) {
             case RESUME_BATTLE:
                 return false;
@@ -43,7 +43,7 @@ bool CMenuBattle::update()
                 return true;
             case EXIT_TO_SELECT:
             case EXIT_TO_TITLE:
-                if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
+                if (get_session_replay_option() == SESSION_REPLAY_RECORD) {
                     if (get_game_config()->auto_save_replay) {
                         save_recorded_replay();
                         if (menu_entries[entry_cursor.selection] == EXIT_TO_SELECT)
@@ -68,7 +68,7 @@ bool CMenuBattle::update()
             }
         } else if (input->buttons[InputButtonB] == 1 ||
                    is_menu_initial_press(ScanEscape, false, false, false)) {
-            dispatch_indexed_event(SystemSoundCancel);
+            play_system_sound(SystemSoundCancel);
             return false;
         }
         break;

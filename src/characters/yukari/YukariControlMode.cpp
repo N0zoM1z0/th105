@@ -269,7 +269,7 @@ void Yukari::update_control_mode()
         }
         if (story_edge_barrage_ticks > 0) {
             if (story_edge_barrage_ticks % 10 == 0) {
-                dispatch_character_wave_handle(22);
+                play_character_sound(22);
                 float burst[3];
                 burst[0] = 0.0f;
                 burst[1] = 40.0f;
@@ -406,7 +406,7 @@ void Yukari::update_control_mode()
                 params[2] = 5.0f;
                 spawn_owned_object_via_manager(STORY_FINALE_RING, position_x, position_y + 100.0,
                                                facing, 1, params, 3);
-                dispatch_character_wave_handle(53);
+                play_character_sound(53);
             }
             ++finale_ring_tick;
         }

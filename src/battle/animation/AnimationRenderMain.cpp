@@ -34,6 +34,6 @@ void AnimationObject::render_main()
 
     if (aux_sprite) {
         g_renderer.apply_stencil_pass(StencilToggle, 0);
-        g_battle_render_pass += 2;
+        g_stencil_reference += 2;
     }
 }

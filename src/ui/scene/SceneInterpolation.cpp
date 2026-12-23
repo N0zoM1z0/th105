@@ -1,11 +1,11 @@
 // Scene interpolation; the easing is a member call.
-#include "ui/scene/SceneRenderCluster.hpp"
+#include "ui/scene/SceneTimelinePlayer.hpp"
 
 namespace th105 {
 
-void SceneRenderCluster::interpolate_scene_byte(unsigned char *output, unsigned char *base,
-                                                const SceneInterpolationEntry *entry,
-                                                unsigned elapsed_ms)
+void SceneTimelinePlayer::interpolate_scene_byte(unsigned char *output, unsigned char *base,
+                                                 const SceneInterpolationEntry *entry,
+                                                 unsigned elapsed_ms)
 {
     if (elapsed_ms >= entry->end_ms || entry->start_ms == entry->end_ms) {
         unsigned char value = entry->target.channel_low_byte;
@@ -23,9 +23,9 @@ void SceneRenderCluster::interpolate_scene_byte(unsigned char *output, unsigned 
     }
 }
 
-void SceneRenderCluster::interpolate_scene_float(float *output, float *base,
-                                                 const SceneInterpolationEntry *entry,
-                                                 unsigned elapsed_ms)
+void SceneTimelinePlayer::interpolate_scene_float(float *output, float *base,
+                                                  const SceneInterpolationEntry *entry,
+                                                  unsigned elapsed_ms)
 {
     if (elapsed_ms >= entry->end_ms || entry->start_ms == entry->end_ms) {
         float value = entry->target.scalar;

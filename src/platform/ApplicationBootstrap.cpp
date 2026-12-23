@@ -80,7 +80,7 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *startup)
     window = startup_window;
     instance = startup_instance;
     const bool mode = options.encoded_assets != 0;
-    memcpy(&g_bootstrap_mode.encoded, &mode, sizeof(mode));
+    memcpy(&g_asset_format.encoded, &mode, sizeof(mode));
     manager = static_cast<CSceneManager *>(options.application_callbacks);
     fade = static_cast<CFade *>(options.secondary_callbacks);
     timeBeginPeriod(1);

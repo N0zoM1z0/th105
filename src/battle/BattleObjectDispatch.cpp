@@ -3,7 +3,7 @@
 
 namespace th105 {
 
-void BattleObjectManager::dispatch_request(unsigned background_id, float fade_in_delta)
+void BattleObjectManager::load_background(unsigned background_id, float fade_in_delta)
 {
     BackgroundBase *created;
     switch (background_id) {

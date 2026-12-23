@@ -9,10 +9,10 @@ int CNetworkClient::route_payload(unsigned, int *code, const unsigned char *pack
                                   void **data, unsigned short *length)
 {
     if (packet[0] != 0) {
-        *code = option_flag;
+        *code = watchers_allowed;
         return RoutePayloadRejected;
     }
-    if (option_flag == 0) {
+    if (watchers_allowed == 0) {
         *code = 0;
         return RoutePayloadRejected;
     }
@@ -32,7 +32,7 @@ int CNetworkServer::route_payload(unsigned slot, int *code, const unsigned char 
             *code = -1;
             return RoutePayloadRejected;
         }
-        if (!option_flag) {
+        if (!watchers_allowed) {
             *code = 0;
             return RoutePayloadRejected;
         }
@@ -47,13 +47,13 @@ int CNetworkServer::route_payload(unsigned slot, int *code, const unsigned char 
             return RoutePayloadRejected;
         }
         if (!packet[0]) {
-            *code = option_flag != 0;
+            *code = watchers_allowed != 0;
             return RoutePayloadRejected;
         }
         signed char count = packet[1];
         if (static_cast<unsigned char>(count) < 0x20 && count > 0) {
             strncpy_s(profile.names[1], 0x20, reinterpret_cast<const char *>(packet + 2), count);
-            const bool option = option_flag != 0;
+            const bool option = watchers_allowed != 0;
             peer_joined = 1;
             *code = option ? 0x10 : 0;
         } else {

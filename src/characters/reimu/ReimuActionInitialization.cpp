@@ -1,6 +1,6 @@
 // 0x00491C40: starting state of each action (velocity, hit state, timers).
 #include "battle/effects/EffectIds.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -57,7 +57,7 @@ void Reimu::finalize_action()
         rotation_z = 0;
         return;
     case FighterWallSlam:
-        advance_secondary_event_effect_cycle();
+        advance_weather_forecast();
         for (int i = 0; i < 5; ++i)
             emit_effect(CommonEffectSmallOrb, position_x, position_y + 100.0, facing, 1);
         ++recoil_0;
@@ -70,8 +70,8 @@ void Reimu::finalize_action()
         center_x = default_center_x;
         center_y = default_center_y;
         acceleration_y = velocity_y = velocity_x = 0;
-        publish_battle_layout_scalar(6.0f);
-        dispatch_indexed_event_member(SystemSoundImpact);
+        shake_camera(6.0f);
+        play_shared_sound(SystemSoundImpact);
         rotation_z = 0;
         return;
     case FighterAirHitSpinning:
@@ -85,20 +85,20 @@ void Reimu::finalize_action()
         rotation_z = 0;
         return;
     case FighterWallBounce:
-        advance_secondary_event_effect_cycle();
+        advance_weather_forecast();
         for (int i = 0; i < 5; ++i)
             emit_effect(CommonEffectSmallOrb, position_x, position_y + 100.0, facing, 1);
         ++recoil_0;
         acceleration_y = velocity_y = velocity_x = 0;
-        publish_battle_layout_scalar(4.0f);
-        dispatch_indexed_event_member(SystemSoundImpact);
+        shake_camera(4.0f);
+        play_shared_sound(SystemSoundImpact);
         emit_effect(CommonEffectWallImpact, position_x - facing * 50, position_y + 100.0, facing,
                     1);
         emit_effect(CommonEffectWallBound, position_x - facing * 50, position_y + 100.0, facing, 1);
         rotation_z = 0;
         return;
     case FighterGroundBounce:
-        advance_secondary_event_effect_cycle();
+        advance_weather_forecast();
         for (int i = 0; i < 5; ++i)
             emit_effect(CommonEffectSmallOrb, position_x, position_y + 100.0, facing, 1);
         if (knockdown_effect_spawned == 0) {
@@ -420,10 +420,10 @@ void Reimu::finalize_action()
         flag_4 = work_short_1 = work_short_0 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
-        dispatch_indexed_sequence_window(0, 2, 60);
-        advance_secondary_event_effect_cycle();
+        use_hand_card(0, 2, 60);
+        advance_weather_forecast();
         pending_time_stop = 40;
-        dispatch_indexed_event_member(SystemSoundSpellDeclare);
+        play_shared_sound(SystemSoundSpellDeclare);
         emit_effect(CommonEffectSpellCall, facing * 24 + position_x, position_y + 144.0, facing, 1);
         orb_charge_locked = 1;
         return;
@@ -431,10 +431,10 @@ void Reimu::finalize_action()
         work_short_1 = work_short_0 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
-        dispatch_indexed_sequence_window(0, 4, 60);
-        advance_secondary_event_effect_cycle();
+        use_hand_card(0, 4, 60);
+        advance_weather_forecast();
         pending_time_stop = 40;
-        dispatch_indexed_event_member(SystemSoundSpellDeclare);
+        play_shared_sound(SystemSoundSpellDeclare);
         emit_effect(CommonEffectSpellCall, facing * 24 + position_x, position_y + 144.0, facing, 1);
         orb_charge_locked = 1;
         return;
@@ -488,7 +488,7 @@ void Reimu::finalize_action()
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        dispatch_indexed_sequence_window(0, 1, 60);
+        use_hand_card(0, 1, 60);
         orb_charge_locked = 0;
         return;
     case FIGHTER_USE_GUARD_REVERSAL_CARD:
@@ -498,7 +498,7 @@ void Reimu::finalize_action()
         zero_velocity_acceleration();
         emit_effect(CommonEffectGuardCancel, position_x, position_y + 100.0, facing, 1);
         pending_time_stop = 15;
-        dispatch_indexed_sequence_window(0, 1, 60);
+        use_hand_card(0, 1, 60);
         orb_charge_locked = 0;
         return;
     case ReimuYakuyokeKiganPatternA:
@@ -517,9 +517,9 @@ void Reimu::finalize_action()
         work_short_0 = 0;
         set_story_card_banner(-1);
         story_spell_result_eligible = 1;
-        publish_texture_state(6, -1);
+        show_spell_background(6, -1);
         restore_health_to_max();
-        dispatch_indexed_event_member(SystemSoundSpellDeclare);
+        play_shared_sound(SystemSoundSpellDeclare);
         return;
     case FighterStoryAltEntrance:
         zero_velocity_acceleration();

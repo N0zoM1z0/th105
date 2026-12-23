@@ -162,7 +162,7 @@ void CNetworkBase::flush_replay_values()
 }
 
 // A watcher asks the server for more replay frames every fourth frame.
-void CNetworkClient::pump_replay_request()
+void CNetworkClient::poll_replay_frames()
 {
     if (++g_replay_request_poll_counter % 4 == 0) {
         CDPP_REQ_REPLAY packet;
@@ -190,10 +190,10 @@ void CNetworkBase::save_replay_if_enabled()
     }
 }
 
-void CNetworkBase::apply_profile(const char *name, unsigned char option)
+void CNetworkBase::apply_profile(const char *name, unsigned char allow_watchers)
 {
     strcpy_s(profile.names[0], sizeof(profile.names[0]), name);
-    option_flag = option;
+    watchers_allowed = allow_watchers;
 }
 
 // Drops the selected match's control words.

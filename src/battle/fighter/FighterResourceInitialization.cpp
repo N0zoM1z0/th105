@@ -15,7 +15,7 @@ template __declspec(noinline) void std::deque<unsigned>::push_back(const unsigne
 
 namespace th105 {
 
-void Character::load_indexed_character_wave_resources()
+void Character::load_character_sounds()
 {
     char path[260];
     const char *const character_name = character_key_to_name(character_key);
@@ -52,7 +52,7 @@ void Character::initialize_fighter_spell_resources()
     char path[260];
 
     load_pat_data_and_palette_resources();
-    load_indexed_character_wave_resources();
+    load_character_sounds();
 
     spell_deck.load_spell_data(character_key, fighter_category == FighterCategoryStoryOpponent, 0);
 

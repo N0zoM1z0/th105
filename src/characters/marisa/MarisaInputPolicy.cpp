@@ -22,7 +22,7 @@ namespace th105 {
     }
 } // namespace th105
 
-void Marisa::dispatch_input()
+void Marisa::choose_input_action()
 {
     short const window = attack_state.sequence_block->input_window_or_clash_rank;
     unsigned const flags = attack_state.collision_frame->state_flags;
@@ -30,7 +30,7 @@ void Marisa::dispatch_input()
     unsigned const movement_override = flags & PatFighterMovementInputOverride;
     if (input_ab == 1 && current_action <= FighterSkillActionLast) {
         input_ab = 4;
-        rotate_front_spell_sequence_entry_to_back();
+        rotate_hand();
         return;
     }
     if (allow_attack_input || movement_override) {
@@ -70,71 +70,71 @@ void Marisa::dispatch_input()
         if (ON_SURFACE) {
             if (((input_bc > 0 && input_bc < 3) ||
                  previous_input.buttons[th105::InputButtonBC] > 0) &&
-                can_afford_hand_entry(0)) {
+                can_afford_hand_card(0)) {
                 if (try_use_skill_or_system_card(window))
                     return;
                 if (window <= 100 && hand[0].record_id >= FighterSpellCardFirst &&
                     hand[0].record_id <= FighterSpellCardLast && CANCEL_BY_HIT_ALLOWED) {
                     switch (hand[0].record_id) {
                     case MarisaCardMasterSpark:
-                        dispatch_spell_card_action(MarisaSpellMasterSpark, window);
+                        start_spell_card(MarisaSpellMasterSpark, window);
                         return;
                     case FighterSpellCardFirst + 1:
-                        dispatch_spell_card_action(FighterSpellActionFirst + 1, window);
+                        start_spell_card(FighterSpellActionFirst + 1, window);
                         return;
                     case MarisaCardFinalSpark:
-                        dispatch_spell_card_action(MarisaSpellFinalSpark, window);
+                        start_spell_card(MarisaSpellFinalSpark, window);
                         return;
                     case MarisaCardDragonMeteor:
-                        dispatch_spell_card_action(MarisaSpellDragonMeteor, window);
+                        start_spell_card(MarisaSpellDragonMeteor, window);
                         return;
                     case FighterSpellCardFirst + 4:
-                        dispatch_spell_card_action(FighterSpellActionFirst + 4, window);
+                        start_spell_card(FighterSpellActionFirst + 4, window);
                         return;
                     case MarisaCardStardustReverie:
-                        dispatch_spell_card_action(MarisaSpellStardustReverie, window);
+                        start_spell_card(MarisaSpellStardustReverie, window);
                         return;
                     case MarisaCardEscapeVelocity:
-                        dispatch_spell_card_action(MarisaSpellEscapeVelocity, window);
+                        start_spell_card(MarisaSpellEscapeVelocity, window);
                         return;
                     case MarisaCardBlazingStar:
-                        dispatch_spell_card_action(MarisaSpellBlazingStar, window);
+                        start_spell_card(MarisaSpellBlazingStar, window);
                         return;
                     case MarisaCardMeteonicShower:
-                        dispatch_spell_card_action(MarisaSpellMeteonicShower, window);
+                        start_spell_card(MarisaSpellMeteonicShower, window);
                         return;
                     case FighterSpellCardFirst + 9:
-                        dispatch_spell_card_action(FighterSpellActionFirst + 9, window);
+                        start_spell_card(FighterSpellActionFirst + 9, window);
                         return;
                     case FighterSpellCardFirst + 10:
-                        dispatch_spell_card_action(FighterSpellActionFirst + 10, window);
+                        start_spell_card(FighterSpellActionFirst + 10, window);
                         return;
                     case MarisaCardLuminousStrike:
-                        dispatch_spell_card_action(MarisaSpellLuminousStrike, window);
+                        start_spell_card(MarisaSpellLuminousStrike, window);
                         return;
                     case FighterSpellCardFirst + 12:
-                        dispatch_spell_card_action(FighterSpellActionFirst + 12, window);
+                        start_spell_card(FighterSpellActionFirst + 12, window);
                         return;
                     case FighterSpellCardFirst + 13:
-                        dispatch_spell_card_action(FighterSpellActionFirst + 13, window);
+                        start_spell_card(FighterSpellActionFirst + 13, window);
                         return;
                     case FighterSpellCardFirst + 14:
-                        dispatch_spell_card_action(FighterSpellActionFirst + 14, window);
+                        start_spell_card(FighterSpellActionFirst + 14, window);
                         return;
                     case MarisaCardOrrerysSun:
-                        dispatch_spell_card_action(SUMMON_ORBITERS, window);
+                        start_spell_card(SUMMON_ORBITERS, window);
                         return;
                     case FighterSpellCardFirst + 16:
-                        dispatch_spell_card_action(FighterSpellActionFirst + 16, window);
+                        start_spell_card(FighterSpellActionFirst + 16, window);
                         return;
                     case FighterSpellCardFirst + 17:
-                        dispatch_spell_card_action(FighterSpellActionFirst + 17, window);
+                        start_spell_card(FighterSpellActionFirst + 17, window);
                         return;
                     case FighterSpellCardFirst + 18:
-                        dispatch_spell_card_action(FighterSpellActionFirst + 18, window);
+                        start_spell_card(FighterSpellActionFirst + 18, window);
                         return;
                     case MarisaCardFruitfulMasterSpark:
-                        dispatch_spell_card_action(MarisaSpellFruitfulMasterSpark, window);
+                        start_spell_card(MarisaSpellFruitfulMasterSpark, window);
                         return;
                     }
                 }
@@ -237,21 +237,21 @@ void Marisa::dispatch_input()
         } else {
             if (((input_bc > 0 && input_bc < 3) ||
                  previous_input.buttons[th105::InputButtonBC] > 0) &&
-                can_afford_hand_entry(0) && window <= 100 &&
+                can_afford_hand_card(0) && window <= 100 &&
                 hand[0].record_id >= FighterSpellCardFirst &&
                 hand[0].record_id <= FighterSpellCardLast && CANCEL_BY_HIT_ALLOWED) {
                 switch (hand[0].record_id) {
                 case MarisaCardDragonMeteor:
-                    dispatch_spell_card_action(MarisaSpellDragonMeteor, window);
+                    start_spell_card(MarisaSpellDragonMeteor, window);
                     return;
                 case MarisaCardStardustReverie:
-                    dispatch_spell_card_action(MarisaSpellStardustReverie, window);
+                    start_spell_card(MarisaSpellStardustReverie, window);
                     return;
                 case MarisaCardBlazingStar:
-                    dispatch_spell_card_action(MarisaSpellBlazingStar, window);
+                    start_spell_card(MarisaSpellBlazingStar, window);
                     return;
                 case MarisaCardMeteonicShower:
-                    dispatch_spell_card_action(MarisaSpellMeteonicShower + SpellAirborne, window);
+                    start_spell_card(MarisaSpellMeteonicShower + SpellAirborne, window);
                     return;
                 }
             }
@@ -334,16 +334,15 @@ void Marisa::dispatch_input()
                                            previous_input.buttons[th105::InputButtonA] > 0)) {
         if (ON_SURFACE) {
             if (current_action == FighterGroundDashForward && input_vertical == 0 && FORWARD_HELD &&
-                window <= lookup_command_gate_value(FighterDashAttackA))
+                window <= cancel_window_of(FighterDashAttackA))
                 START_ACTION(FighterDashAttackA);
             if (CANCEL_BY_HIT_ALLOWED) {
-                if (DOWN_HELD && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterAttack3A))
+                if (DOWN_HELD && FORWARD_HELD && window <= cancel_window_of(FighterAttack3A))
                     START_ACTION(FighterAttack3A);
-                if (DOWN_HELD && window <= lookup_command_gate_value(FighterAttack2A))
+                if (DOWN_HELD && window <= cancel_window_of(FighterAttack2A))
                     START_ACTION(FighterAttack2A);
                 if (input_vertical == 0 && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterAttack6A))
+                    window <= cancel_window_of(FighterAttack6A))
                     START_ACTION(FighterAttack6A);
             }
             if (attack_state.collision_result != 0 &&
@@ -357,25 +356,24 @@ void Marisa::dispatch_input()
             }
             float const delta = position_x - attack_state.opponent->position_x;
             float const distance = std::fabs(delta);
-            if (distance > 90.0f && window <= lookup_command_gate_value(FighterAttackFarA) &&
+            if (distance > 90.0f && window <= cancel_window_of(FighterAttackFarA) &&
                 CANCEL_BY_HIT_ALLOWED)
                 START_ACTION(FighterAttackFarA);
-            if (window <= lookup_command_gate_value(FighterAttackA) && CANCEL_BY_HIT_ALLOWED)
+            if (window <= cancel_window_of(FighterAttackA) && CANCEL_BY_HIT_ALLOWED)
                 START_ACTION(FighterAttackA);
         } else {
             if (CANCEL_BY_HIT_ALLOWED) {
                 if ((input_vertical < 0 || previous_input.vertical < 0) && input_horizontal == 0 &&
-                    window <= lookup_command_gate_value(FighterAirAttack8A))
+                    window <= cancel_window_of(FighterAirAttack8A))
                     START_ACTION(FighterAirAttack8A);
-                if (DOWN_HELD && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterAirAttack2A))
+                if (DOWN_HELD && FORWARD_HELD && window <= cancel_window_of(FighterAirAttack2A))
                     START_ACTION(FighterAirAttack2A);
-                if (DOWN_HELD && window <= lookup_command_gate_value(FighterAirAttack2A))
+                if (DOWN_HELD && window <= cancel_window_of(FighterAirAttack2A))
                     START_ACTION(FighterAirAttack2A);
                 if (input_vertical == 0 && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterAirAttack6A))
+                    window <= cancel_window_of(FighterAirAttack6A))
                     START_ACTION(FighterAirAttack6A);
-                if (window <= lookup_command_gate_value(FighterAirAttackA) && CANCEL_BY_HIT_ALLOWED)
+                if (window <= cancel_window_of(FighterAirAttackA) && CANCEL_BY_HIT_ALLOWED)
                     START_ACTION(FighterAirAttackA);
             }
         }
@@ -388,18 +386,17 @@ void Marisa::dispatch_input()
                 START_ACTION(FighterDashShotB);
             if (CANCEL_BY_HIT_ALLOWED) {
                 if (DOWN_HELD && FORWARD_HELD && spirit >= 200 &&
-                    window <= lookup_command_gate_value(FighterShot2B))
+                    window <= cancel_window_of(FighterShot2B))
                     ACTION_MODE(FighterShot2B, MarisaOrbiterShot2B);
-                if (DOWN_HELD && spirit >= 200 &&
-                    window <= lookup_command_gate_value(FighterShot2B))
+                if (DOWN_HELD && spirit >= 200 && window <= cancel_window_of(FighterShot2B))
                     ACTION_MODE(FighterShot2B, MarisaOrbiterShot2B);
                 if (input_vertical == 0 && FORWARD_HELD) {
                     if (spirit < 200)
                         goto group6fc;
-                    if (window <= lookup_command_gate_value(FighterShot6B))
+                    if (window <= cancel_window_of(FighterShot6B))
                         ACTION_MODE(FighterShot6B, MarisaOrbiterShotB);
                 }
-                if (spirit >= 200 && window <= lookup_command_gate_value(FighterShotB) &&
+                if (spirit >= 200 && window <= cancel_window_of(FighterShotB) &&
                     CANCEL_BY_HIT_ALLOWED)
                     ACTION_MODE(FighterShotB, MarisaOrbiterShotB);
             }
@@ -408,10 +405,10 @@ void Marisa::dispatch_input()
                 if (DOWN_HELD) {
                     if (spirit < 200)
                         goto group6fc;
-                    if (window <= lookup_command_gate_value(FighterAirShot2B))
+                    if (window <= cancel_window_of(FighterAirShot2B))
                         ACTION_MODE(FighterAirShot2B, MarisaOrbiterAirShotB);
                 }
-                if (spirit >= 200 && window <= lookup_command_gate_value(FighterAirShotB) &&
+                if (spirit >= 200 && window <= cancel_window_of(FighterAirShotB) &&
                     CANCEL_BY_HIT_ALLOWED)
                     ACTION_MODE(FighterAirShotB, MarisaOrbiterAirShotB);
             }
@@ -427,7 +424,7 @@ group6fc:
             if (!CANCEL_BY_HIT_ALLOWED)
                 return;
             if (DOWN_HELD && FORWARD_HELD && spirit >= 200 &&
-                window <= lookup_command_gate_value(FighterShot2C)) {
+                window <= cancel_window_of(FighterShot2C)) {
                 if (orbit_lifetime_ticks > 0)
                     set_action(MarisaOrbiterShot2C);
                 else
@@ -435,7 +432,7 @@ group6fc:
                 reset_input_snapshot();
                 return;
             }
-            if (DOWN_HELD && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2C)) {
+            if (DOWN_HELD && spirit >= 200 && window <= cancel_window_of(FighterShot2C)) {
                 if (orbit_lifetime_ticks > 0)
                     set_action(MarisaOrbiterShot2C);
                 else
@@ -446,13 +443,13 @@ group6fc:
             if (input_vertical == 0 && FORWARD_HELD) {
                 if (spirit < 200)
                     return;
-                if (window <= lookup_command_gate_value(FighterShot6C)) {
+                if (window <= cancel_window_of(FighterShot6C)) {
                     if (orbit_lifetime_ticks > 0)
                         START_ACTION(MarisaOrbiterShotC);
                     START_ACTION(FighterShot6C);
                 }
             }
-            if (spirit >= 200 && window <= lookup_command_gate_value(FighterShotC) &&
+            if (spirit >= 200 && window <= cancel_window_of(FighterShotC) &&
                 CANCEL_BY_HIT_ALLOWED) {
                 if (orbit_lifetime_ticks > 0)
                     START_ACTION(MarisaOrbiterShotC);
@@ -462,7 +459,7 @@ group6fc:
             if (CANCEL_BY_HIT_ALLOWED) {
                 if (input_vertical <= 0) {
                     if (FORWARD_HELD && spirit >= 200 &&
-                        window <= lookup_command_gate_value(FighterAirShot6C)) {
+                        window <= cancel_window_of(FighterAirShot6C)) {
                         if (orbit_lifetime_ticks > 0)
                             START_ACTION(MarisaOrbiterAirShotC);
                         START_ACTION(FighterAirShot6C);
@@ -472,14 +469,14 @@ group6fc:
                 }
                 if (spirit < 200)
                     return;
-                if (window <= lookup_command_gate_value(FighterAirShot2C)) {
+                if (window <= cancel_window_of(FighterAirShot2C)) {
                     if (orbit_lifetime_ticks > 0)
                         START_ACTION(MarisaOrbiterAirShotC);
                     START_ACTION(FighterAirShot2C);
                 }
             }
         fallback_air_shot_c:
-            if (spirit >= 200 && window <= lookup_command_gate_value(FighterAirShotC) &&
+            if (spirit >= 200 && window <= cancel_window_of(FighterAirShotC) &&
                 CANCEL_BY_HIT_ALLOWED) {
                 if (orbit_lifetime_ticks > 0)
                     START_ACTION(MarisaOrbiterAirShotC);

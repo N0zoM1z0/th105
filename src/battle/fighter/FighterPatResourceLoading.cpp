@@ -79,7 +79,7 @@ void Character::load_pat_data_and_palette_resources()
     texture_handles->assign(texture_count, DesignTextureHandle());
     wsprintfA(filename, "data/character/%s/palette%03d.bmp", character,
               static_cast<signed char>(palette));
-    g_bootstrap_mode.load_palette(filename, &g_texture_palette, BitmapArgb1555);
+    g_asset_format.load_palette(filename, &g_texture_palette, BitmapArgb1555);
     for (int index = 0; index < texture_count; ++index) {
         char resource_path[260];
         read_file_buffer(file.reader, filename, 128);
@@ -224,14 +224,14 @@ void Character::load_pat_data_and_palette_resources()
             }
             read_file_buffer(file.reader, &count, 1);
             frame.local_attack_boxes.assign(count, LocalAabb());
-            frame.attack_box_descriptors.assign(count, 0);
+            frame.attack_box_edges.assign(count, 0);
             for (int index = 0; index < count; ++index) {
                 read_file_buffer(file.reader, &frame.local_attack_boxes[index], 16);
                 signed char has_pointer;
                 read_file_buffer(file.reader, &has_pointer, 1);
                 if (has_pointer != 0) {
-                    frame.attack_box_descriptors[index] = new ShapeWords;
-                    read_file_buffer(file.reader, frame.attack_box_descriptors[index], 16);
+                    frame.attack_box_edges[index] = new RotatedBoxEdges;
+                    read_file_buffer(file.reader, frame.attack_box_edges[index], 16);
                 }
             }
             if ((frame.state_flags & PatCopyAttackBoxesToHurtBoxes) != 0)

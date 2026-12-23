@@ -191,7 +191,7 @@ void Iku::update_control_mode()
         ++story_storm_tick;
         float params[3];
         if (story_storm_tick % period == 0 && g_battle_difficulty != DifficultyEasy) {
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
             float const phase = RANDOM_BELOW(30);
             for (float n = 0.0f; n < count; n += 1.0) {
                 params[0] = n * (360.0 / count) + phase;

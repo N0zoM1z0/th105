@@ -18,13 +18,13 @@ private:
     void *owned_entries;
 };
 
-struct PaletteDecodeMode {
+struct AssetFormat {
     bool encoded;
     bool load_palette(const char *path, PaletteData *palette, unsigned char output_format);
 };
 
-typedef char PaletteDecodeModeSize[sizeof(PaletteDecodeMode) == 1 ? 1 : -1];
-extern PaletteDecodeMode g_bootstrap_mode;
+typedef char AssetFormatSize[sizeof(AssetFormat) == 1 ? 1 : -1];
+extern AssetFormat g_asset_format;
 extern PaletteData g_texture_palette;
 
 } // namespace th105

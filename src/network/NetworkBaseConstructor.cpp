@@ -6,7 +6,7 @@ namespace th105 {
 CNetworkBase::CNetworkBase() : texture(0)
 {
     peer_joined = 0;
-    option_bits = 0;
+    join_reply_code = 0;
     setup.sides[0].transition_link = &links[0];
     setup.sides[1].transition_link = &links[1];
     setup.sides[0].player_index = 0;

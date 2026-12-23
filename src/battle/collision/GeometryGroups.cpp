@@ -12,12 +12,12 @@ int CBattleManagerBase::test_attack_against_primary_box(::AttackObject *first,
     }
 
     for (signed char index = 0; index < count; ++index) {
-        ShapeWords *descriptor = first->attack_state.attack_box_shape_ptrs[index];
+        RotatedBoxEdges *edges = first->attack_state.attack_box_shape_ptrs[index];
 
-        if (descriptor != 0) {
+        if (edges != 0) {
             LocalAabb *aabb = &first->attack_state.attack_boxes[index];
-            const int shaped_hit = test_aabb_against_descriptor_shape(
-                aabb, descriptor, second->attack_state.collision_box_ptr);
+            const int shaped_hit =
+                test_aabb_against_rotated_box(aabb, edges, second->attack_state.collision_box_ptr);
             result |= shaped_hit;
         } else {
             LocalAabb *const primary = second->attack_state.collision_box_ptr;

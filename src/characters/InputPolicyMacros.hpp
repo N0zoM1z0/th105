@@ -1,6 +1,6 @@
 #pragma once
 
-// Shorthands shared by the fighters' dispatch_input functions. They read the
+// Shorthands shared by the fighters' choose_input_action functions. They read the
 // input, attack and command state of the Character they are expanded in.
 
 #define ON_SURFACE (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) != 0)
@@ -17,7 +17,7 @@
      (cancel_blocked) == 0)
 
 #define SKILL_ALLOWED(key, cancel_blocked) \
-    (window <= lookup_command_gate_value(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
+    (window <= cancel_window_of(key) || SKILL_CANCEL_AVAILABLE(cancel_blocked))
 
 #define DOWN_HELD (input_vertical > 0 || previous_input.vertical > 0)
 #define FORWARD_HELD (input_horizontal * facing > 0 || previous_input.horizontal * facing > 0)

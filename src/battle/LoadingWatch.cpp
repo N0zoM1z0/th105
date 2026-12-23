@@ -18,7 +18,7 @@ int CLoadingWatch::update()
 {
     CNetworkClient *session = static_cast<CNetworkClient *>(get_network_session());
     ++frame;
-    session->pump_replay_request();
+    session->poll_replay_frames();
 
     int state = load_started;
     if (state == 0) {

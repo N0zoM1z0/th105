@@ -31,7 +31,7 @@ namespace th105 {
     }
 } // namespace th105
 
-void Yukari::dispatch_input()
+void Yukari::choose_input_action()
 {
     short const window = attack_state.sequence_block->input_window_or_clash_rank;
     unsigned const flags = attack_state.collision_frame->state_flags;
@@ -39,7 +39,7 @@ void Yukari::dispatch_input()
     unsigned const movement_override = flags & PatFighterMovementInputOverride;
     if (input_ab == 1 && current_action <= FighterSkillActionLast) {
         input_ab = 4;
-        rotate_front_spell_sequence_entry_to_back();
+        rotate_hand();
         return;
     }
     if (allow_attack_input || movement_override) {
@@ -79,38 +79,38 @@ void Yukari::dispatch_input()
         if (ON_SURFACE) {
             if (((input_bc > 0 && input_bc < 3) ||
                  previous_input.buttons[th105::InputButtonBC] > 0) &&
-                can_afford_hand_entry(0)) {
+                can_afford_hand_card(0)) {
                 if (try_use_skill_or_system_card(window))
                     return;
                 if (window <= 100 && hand[0].record_id >= FighterSpellCardFirst &&
                     hand[0].record_id <= FighterSpellCardLast && CANCEL_BY_HIT_ALLOWED) {
                     switch (hand[0].record_id) {
                     case YukariCardShijuuKekkai:
-                        dispatch_spell_card_action(YukariSpellShijuuKekkai, window);
+                        start_spell_card(YukariSpellShijuuKekkai, window);
                         return;
                     case YukariCardRanYakumo:
-                        dispatch_spell_card_action(YukariSpellRanYakumo, window);
+                        start_spell_card(YukariSpellRanYakumo, window);
                         return;
                     case YukariCardDimensionBoundary:
-                        dispatch_spell_card_action(YukariSpellDimensionBoundary, window);
+                        start_spell_card(YukariSpellDimensionBoundary, window);
                         return;
                     case YukariCardCharmingShijuuKekkai:
-                        dispatch_spell_card_action(YukariSpellCharmingShijuuKekkai, window);
+                        start_spell_card(YukariSpellCharmingShijuuKekkai, window);
                         return;
                     case YukariCardChen:
-                        dispatch_spell_card_action(YukariSpellChen, window);
+                        start_spell_card(YukariSpellChen, window);
                         return;
                     case YukariCardKyakkanKekkai:
-                        dispatch_spell_card_action(YukariSpellKyakkanKekkai, window);
+                        start_spell_card(YukariSpellKyakkanKekkai, window);
                         return;
                     case YukariCardHikouchuuNest:
-                        dispatch_spell_card_action(YukariSpellHikouchuuNest, window);
+                        start_spell_card(YukariSpellHikouchuuNest, window);
                         return;
                     case YukariCardAddictiveBait:
-                        dispatch_spell_card_action(YukariSpellAddictiveBait, window);
+                        start_spell_card(YukariSpellAddictiveBait, window);
                         return;
                     case YukariCardAbandonedStation:
-                        dispatch_spell_card_action(YukariSpellAbandonedStation, window);
+                        start_spell_card(YukariSpellAbandonedStation, window);
                         return;
                     }
                 }
@@ -192,11 +192,11 @@ void Yukari::dispatch_input()
         } else {
             if (((input_bc > 0 && input_bc < 3) ||
                  previous_input.buttons[th105::InputButtonBC] > 0) &&
-                can_afford_hand_entry(0) && window <= 100 &&
+                can_afford_hand_card(0) && window <= 100 &&
                 hand[0].record_id >= FighterSpellCardFirst &&
                 hand[0].record_id <= FighterSpellCardLast && CANCEL_BY_HIT_ALLOWED &&
                 hand[0].record_id == YukariCardHikouchuuNest) {
-                dispatch_spell_card_action(YukariSpellHikouchuuNest + SpellAirborne, window);
+                start_spell_card(YukariSpellHikouchuuNest + SpellAirborne, window);
                 return;
             }
             if (spirit >= 200 && CANCEL_BY_HIT_ALLOWED) {
@@ -241,17 +241,16 @@ void Yukari::dispatch_input()
                                            previous_input.buttons[th105::InputButtonA] > 0)) {
         if (ON_SURFACE) {
             if (current_action == FighterGroundDashForward && input_vertical == 0 && FORWARD_HELD &&
-                window <= lookup_command_gate_value(FighterDashAttackA))
+                window <= cancel_window_of(FighterDashAttackA))
                 START_ACTION(FighterDashAttackA);
             if (CANCEL_BY_HIT_ALLOWED) {
-                if (DOWN_HELD && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterAttack3A))
+                if (DOWN_HELD && FORWARD_HELD && window <= cancel_window_of(FighterAttack3A))
                     START_ACTION_UPRIGHT(FighterAttack3A);
-                if (DOWN_HELD && (window <= lookup_command_gate_value(FighterAttack2A) ||
+                if (DOWN_HELD && (window <= cancel_window_of(FighterAttack2A) ||
                                   current_action == FighterAttack2A))
                     START_ACTION_UPRIGHT(FighterAttack2A);
                 if (input_vertical == 0 && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterAttack6A))
+                    window <= cancel_window_of(FighterAttack6A))
                     START_ACTION_UPRIGHT(FighterAttack6A);
             }
             if (current_action > FighterHitCancelOnlyFirst - 1 &&
@@ -266,23 +265,23 @@ void Yukari::dispatch_input()
             }
             float const delta = position_x - attack_state.opponent->position_x;
             float const distance = std::fabs(delta);
-            if (distance > 120.0 && window <= lookup_command_gate_value(FighterAttackFarA) &&
+            if (distance > 120.0 && window <= cancel_window_of(FighterAttackFarA) &&
                 CANCEL_BY_HIT_ALLOWED)
                 START_ACTION_UPRIGHT(FighterAttackFarA);
-            if (window <= lookup_command_gate_value(FighterAttackA) && CANCEL_BY_HIT_ALLOWED)
+            if (window <= cancel_window_of(FighterAttackA) && CANCEL_BY_HIT_ALLOWED)
                 START_ACTION_UPRIGHT(FighterAttackA);
         } else {
             if (CANCEL_BY_HIT_ALLOWED) {
                 if ((input_vertical < 0 || previous_input.vertical < 0) &&
                     facing * input_horizontal == 0 &&
-                    window <= lookup_command_gate_value(FighterAirAttack8A))
+                    window <= cancel_window_of(FighterAirAttack8A))
                     START_ACTION_UPRIGHT(FighterAirAttack8A);
-                if (DOWN_HELD && window <= lookup_command_gate_value(FighterAirAttack2A))
+                if (DOWN_HELD && window <= cancel_window_of(FighterAirAttack2A))
                     START_ACTION_UPRIGHT(FighterAirAttack2A);
                 if (input_vertical == 0 && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterAirAttack6A))
+                    window <= cancel_window_of(FighterAirAttack6A))
                     START_ACTION_UPRIGHT(FighterAirAttack6A);
-                if (window <= lookup_command_gate_value(FighterAirAttackA) && CANCEL_BY_HIT_ALLOWED)
+                if (window <= cancel_window_of(FighterAirAttackA) && CANCEL_BY_HIT_ALLOWED)
                     START_ACTION_UPRIGHT(FighterAirAttackA);
             }
         }
@@ -291,29 +290,26 @@ void Yukari::dispatch_input()
         previous_input.buttons[th105::InputButtonB] > 0) {
         if (ON_SURFACE) {
             if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE &&
-                input_vertical == 0 && FORWARD_HELD &&
-                window <= lookup_command_gate_value(FighterDashShotB))
+                input_vertical == 0 && FORWARD_HELD && window <= cancel_window_of(FighterDashShotB))
                 START_ACTION_UPRIGHT(FighterDashShotB);
             if (CANCEL_BY_HIT_ALLOWED) {
-                if (DOWN_HELD && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterShot2B) && spirit >= 200)
-                    START_ACTION_UPRIGHT(FighterShot2B);
-                if (DOWN_HELD && window <= lookup_command_gate_value(FighterShot2B) &&
+                if (DOWN_HELD && FORWARD_HELD && window <= cancel_window_of(FighterShot2B) &&
                     spirit >= 200)
                     START_ACTION_UPRIGHT(FighterShot2B);
+                if (DOWN_HELD && window <= cancel_window_of(FighterShot2B) && spirit >= 200)
+                    START_ACTION_UPRIGHT(FighterShot2B);
                 if (input_vertical == 0 && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterShotB) && spirit >= 200)
+                    window <= cancel_window_of(FighterShotB) && spirit >= 200)
                     START_ACTION_UPRIGHT(FighterShotB);
-                if (window <= lookup_command_gate_value(FighterShotB) && spirit >= 200 &&
+                if (window <= cancel_window_of(FighterShotB) && spirit >= 200 &&
                     CANCEL_BY_HIT_ALLOWED)
                     START_ACTION_UPRIGHT(FighterShotB);
             }
         } else {
             if (CANCEL_BY_HIT_ALLOWED) {
-                if (DOWN_HELD && window <= lookup_command_gate_value(FighterAirShot2B) &&
-                    spirit >= 200)
+                if (DOWN_HELD && window <= cancel_window_of(FighterAirShot2B) && spirit >= 200)
                     START_ACTION_UPRIGHT(FighterAirShot2B);
-                if (window <= lookup_command_gate_value(FighterAirShotB) && spirit >= 200 &&
+                if (window <= cancel_window_of(FighterAirShotB) && spirit >= 200 &&
                     CANCEL_BY_HIT_ALLOWED)
                     START_ACTION_UPRIGHT(FighterAirShotB);
             }
@@ -323,33 +319,30 @@ void Yukari::dispatch_input()
         previous_input.buttons[th105::InputButtonC] > 0) {
         if (ON_SURFACE) {
             if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE &&
-                input_vertical == 0 && FORWARD_HELD &&
-                window <= lookup_command_gate_value(FighterDashShotC))
+                input_vertical == 0 && FORWARD_HELD && window <= cancel_window_of(FighterDashShotC))
                 START_ACTION_UPRIGHT(FighterDashShotC);
             if (spirit < 200)
                 return;
             if (!CANCEL_BY_HIT_ALLOWED)
                 return;
-            if (DOWN_HELD && FORWARD_HELD && window <= lookup_command_gate_value(FighterShot2C))
+            if (DOWN_HELD && FORWARD_HELD && window <= cancel_window_of(FighterShot2C))
                 START_ACTION_UPRIGHT(FighterShot2C);
-            if (DOWN_HELD && window <= lookup_command_gate_value(FighterShot2C))
+            if (DOWN_HELD && window <= cancel_window_of(FighterShot2C))
                 START_ACTION_UPRIGHT(FighterShot2C);
-            if (input_vertical == 0 && FORWARD_HELD &&
-                window <= lookup_command_gate_value(FighterShot6C))
+            if (input_vertical == 0 && FORWARD_HELD && window <= cancel_window_of(FighterShot6C))
                 START_ACTION_UPRIGHT(FighterShot6C);
-            if (window <= lookup_command_gate_value(FighterShotC) && CANCEL_BY_HIT_ALLOWED)
+            if (window <= cancel_window_of(FighterShotC) && CANCEL_BY_HIT_ALLOWED)
                 START_ACTION_UPRIGHT(FighterShotC);
         } else {
             if (spirit < 200)
                 return;
             if (!CANCEL_BY_HIT_ALLOWED)
                 return;
-            if (DOWN_HELD && window <= lookup_command_gate_value(FighterAirShot2C))
+            if (DOWN_HELD && window <= cancel_window_of(FighterAirShot2C))
                 START_ACTION_UPRIGHT(FighterAirShot2C);
-            if (input_vertical == 0 && FORWARD_HELD &&
-                window <= lookup_command_gate_value(FighterAirShot6C))
+            if (input_vertical == 0 && FORWARD_HELD && window <= cancel_window_of(FighterAirShot6C))
                 START_ACTION_UPRIGHT(FighterAirShot6C);
-            if (window <= lookup_command_gate_value(FighterAirShotC) && CANCEL_BY_HIT_ALLOWED)
+            if (window <= cancel_window_of(FighterAirShotC) && CANCEL_BY_HIT_ALLOWED)
                 START_ACTION_UPRIGHT(FighterAirShotC);
         }
     }

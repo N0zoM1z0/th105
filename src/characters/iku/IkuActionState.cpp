@@ -1,5 +1,5 @@
 #include "battle/effects/EffectIds.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/collision/CollisionResults.hpp"
@@ -39,25 +39,25 @@ __forceinline bool Iku::sequence_entry(short sequence)
 
 __forceinline void Iku::advance_or_action(short action)
 {
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(action);
 }
 
 __forceinline void Iku::begin_effect()
 {
     pending_time_stop = 40;
-    dispatch_indexed_event_member(SystemSoundSpellDeclare);
+    play_shared_sound(SystemSoundSpellDeclare);
 }
 
 __forceinline void Iku::finish_effect(int outcome)
 {
-    dispatch_indexed_sequence_window(0, outcome, 60);
-    advance_secondary_event_effect_cycle();
+    use_hand_card(0, outcome, 60);
+    advance_weather_forecast();
 }
 
 __forceinline void Iku::emit_ryuuguu_messenger_swarm_triplet(bool reverse_first)
 {
-    dispatch_character_wave_handle(14);
+    play_character_sound(14);
     float payload[3];
     payload[0] = random_roll(360);
     payload[1] = 12.0f;
@@ -220,25 +220,25 @@ __forceinline void Iku::start_ryuujin_lightning_emission(bool second_variant)
     charge_card_gauge(50);
     if (!second_variant)
         attack_state.collision_result = th105::CollisionHitConfirm;
-    dispatch_character_wave_handle(18);
+    play_character_sound(18);
 }
 
 __forceinline void Iku::advance_spell_frame()
 {
-    if (advance_frame_and_dispatch())
+    if (advance_animation())
         set_action(FighterStand);
 }
 
 __forceinline void Iku::begin_spell_effect()
 {
     pending_time_stop = 40;
-    dispatch_indexed_event_member(SystemSoundSpellDeclare);
+    play_shared_sound(SystemSoundSpellDeclare);
 }
 
 __forceinline void Iku::finish_spell_effect(int outcome)
 {
-    dispatch_indexed_sequence_window(0, outcome, 60);
-    advance_secondary_event_effect_cycle();
+    use_hand_card(0, outcome, 60);
+    advance_weather_forecast();
 }
 
 __forceinline void Iku::emit_upper_object(int object, float *payload)
@@ -272,7 +272,7 @@ __forceinline void Iku::emit_static_homing_bullet_aimed(int variant)
     float payload[3] = {variant == 1 ? -45.0f : variant == 2 ? 45.0f : 0.0f, 17.5f, 0.0f};
     emit_upper_object(IkuObjectStaticHomingBullet, payload);
     attack_state.collision_result = th105::CollisionHitConfirm;
-    dispatch_character_wave_handle(14);
+    play_character_sound(14);
     consume_spirit(200, 120);
 }
 
@@ -283,10 +283,10 @@ __forceinline void Iku::emit_upper_burst(bool second, bool wave_first)
     attack_state.collision_result = th105::CollisionHitConfirm;
     // Only airborne573 publishes the wave before the scaled counter.
     if (wave_first)
-        dispatch_character_wave_handle(22);
+        play_character_sound(22);
     charge_card_gauge(50);
     if (!wave_first)
-        dispatch_character_wave_handle(22);
+        play_character_sound(22);
     consume_spirit(200, 120);
 }
 
@@ -408,7 +408,7 @@ __forceinline void Iku::opening_effect_pair(bool reverse, bool ahead, double hei
                 position_y + height, reverse ? reverse_facing() : facing, 1);
     emit_effect(CommonEffectDashBurst, position_x, position_y + height,
                 reverse ? reverse_facing() : facing, 1);
-    dispatch_indexed_event_member(SystemSoundDash);
+    play_shared_sound(SystemSoundDash);
 }
 
 __forceinline void Iku::opening_face_and_select_exit(int sequence)
@@ -506,7 +506,7 @@ void Iku::update_action()
             zero_velocity_acceleration();
         else
             opening_brake(0.5, true);
-        if (advance_frame_and_dispatch() && frame_index == 0) {
+        if (advance_animation() && frame_index == 0) {
             set_action(FighterCrouch);
         }
         return;
@@ -529,7 +529,7 @@ void Iku::update_action()
             zero_velocity_acceleration();
         else
             opening_brake(0.5, true);
-        if (advance_frame_and_dispatch() && frame_index == 0) {
+        if (advance_animation() && frame_index == 0) {
             set_action(FighterStand);
         }
         return;
@@ -563,7 +563,7 @@ void Iku::update_action()
                 }
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_entry(1)) {
             velocity_x = 0.0f;
             velocity_y = 12.0f;
@@ -589,7 +589,7 @@ void Iku::update_action()
                 }
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_entry(1)) {
             velocity_x = 3.5f;
             velocity_y = 11.0f;
@@ -615,7 +615,7 @@ void Iku::update_action()
                 }
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_entry(1)) {
             velocity_x = -3.5f;
             velocity_y = 11.0f;
@@ -640,7 +640,7 @@ void Iku::update_action()
     case FighterLand: {
         resolve_stage_surface_landing_transition();
         zero_velocity_acceleration();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (input_vertical == 0) {
                 set_action(FighterStand);
                 return;
@@ -659,7 +659,7 @@ void Iku::update_action()
             select_sequence(2);
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -689,7 +689,7 @@ void Iku::update_action()
             select_sequence(2);
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -714,7 +714,7 @@ void Iku::update_action()
     case FighterGetUp: {
         resolve_stage_surface_landing_transition();
 
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -741,7 +741,7 @@ void Iku::update_action()
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
 
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0)
                 opening_periodic_effect(false);
@@ -788,7 +788,7 @@ void Iku::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             velocity_x = 0.0f;
             return;
@@ -815,7 +815,7 @@ void Iku::update_action()
             melee_invulnerable_time = 2;
         if ((sequence_index == 1 || sequence_index == 2) && sequence_time % 5 == 0)
             opening_periodic_effect(false);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 0 && middle_frame(2)) {
             work_short_0 = 0;
             velocity_x = 9.0f;
@@ -840,7 +840,7 @@ void Iku::update_action()
             melee_invulnerable_time = 2;
         if (sequence_index < 3 && sequence_time % 5 == 0)
             opening_periodic_effect(true);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 0 && middle_frame(2)) {
             velocity_x = -9.0f;
             velocity_y = 3.0f;
@@ -859,7 +859,7 @@ void Iku::update_action()
             velocity_x = 0.0f;
             carry_dash_momentum = 0;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             carry_dash_momentum = 0;
         }
@@ -886,7 +886,7 @@ void Iku::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_entry(1)) {
             velocity_x = 0.0f;
             velocity_y = 18.5f;
@@ -917,7 +917,7 @@ void Iku::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_entry(1)) {
             velocity_x = 7.0f;
             velocity_y = 15.0f;
@@ -948,7 +948,7 @@ void Iku::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_entry(1)) {
             velocity_x = -7.0f;
             velocity_y = 15.0f;
@@ -979,7 +979,7 @@ void Iku::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_entry(1)) {
             velocity_x = 2.0f;
             velocity_y = 17.5f;
@@ -1010,7 +1010,7 @@ void Iku::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_entry(1)) {
             velocity_x = 8.0f;
             velocity_y = 15.0f;
@@ -1022,12 +1022,12 @@ void Iku::update_action()
     }
 
     case FighterFlight: {
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterFall);
             return;
         }
         if (sequence_entry(1)) {
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
             if (angle_1 >= 135.0f || angle_1 <= -135.0f) {
                 select_sequence(6);
                 return;
@@ -1213,7 +1213,7 @@ void Iku::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_entry(1)) {
             velocity_x = 0.0f;
             velocity_y = 18.5f;
@@ -1244,7 +1244,7 @@ void Iku::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_entry(1)) {
             velocity_x = 7.0f;
             velocity_y = 15.0f;
@@ -1275,7 +1275,7 @@ void Iku::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_entry(1)) {
             velocity_x = -7.0f;
             velocity_y = 15.0f;
@@ -1291,7 +1291,7 @@ void Iku::update_action()
         carry_dash_momentum = 1;
         if (melee_ward_ticks > 0)
             melee_invulnerable_time = 2;
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0)
                 opening_periodic_effect(false);
@@ -1331,7 +1331,7 @@ void Iku::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             velocity_x = 0.0f;
             return;
@@ -1358,7 +1358,7 @@ void Iku::update_action()
             melee_invulnerable_time = 2;
         if (frame_index <= 7 && sequence_time % 5 == 0)
             opening_periodic_effect(true);
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterFall);
         }
         if (sequence_entry(1)) {
@@ -1383,7 +1383,7 @@ void Iku::update_action()
             melee_invulnerable_time = 2;
         if (sequence_index == 2 && sequence_time % 5 == 0)
             opening_periodic_effect(false);
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterFall);
             return;
         }
@@ -1420,7 +1420,7 @@ void Iku::update_action()
             if (middle_frame(4)) {
                 float payload[3] = {0.0f, 0.0f, 6.0f};
                 spawn_middle(IkuObjectMelee, 96, 129.0, payload);
-                dispatch_indexed_event_member(SystemSoundSwingLight);
+                play_shared_sound(SystemSoundSwingLight);
                 carry_dash_momentum = 0;
             }
 
@@ -1454,7 +1454,7 @@ void Iku::update_action()
                     velocity_x = 10.0f;
                 if (middle_frame(4)) {
                     middle_ring(IkuObjectHagoromoWaterB, 155, 25.0f, false);
-                    dispatch_indexed_event_member(SystemSoundSwingMedium);
+                    play_shared_sound(SystemSoundSwingMedium);
                     carry_dash_momentum = 0;
                 }
             }
@@ -1505,7 +1505,7 @@ void Iku::update_action()
                         velocity_x = 11.0f;
                     }
                     if (middle_frame(6)) {
-                        dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                        play_shared_sound(SystemSoundSwingHeavy);
                         middle_ring(IkuObjectHagoromoWaterB, 125, 25.0f, false);
                     }
                 }
@@ -1513,7 +1513,7 @@ void Iku::update_action()
                     if (middle_frame(1))
                         velocity_x = 20.0f;
                     if (middle_frame(2)) {
-                        dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                        play_shared_sound(SystemSoundSwingHeavy);
                         middle_ring(IkuObjectHagoromoWaterB, 125, 25.0f, false);
                     }
                 }
@@ -1543,7 +1543,7 @@ void Iku::update_action()
             advance_or_action(FighterCrouch);
 
             if (middle_frame(5))
-                dispatch_indexed_event_member(SystemSoundSwingMedium);
+                play_shared_sound(SystemSoundSwingMedium);
 
             return;
         }
@@ -1578,7 +1578,7 @@ void Iku::update_action()
                     }
                     if (middle_frame(4)) {
                         velocity_x = 15.0f;
-                        dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                        play_shared_sound(SystemSoundSwingHeavy);
                     }
                     if (middle_frame(5))
                         velocity_x = 7.5f;
@@ -1586,7 +1586,7 @@ void Iku::update_action()
                 if (sequence_index == 1) {
                     if (middle_frame(2)) {
                         velocity_x = 25.0f;
-                        dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                        play_shared_sound(SystemSoundSwingHeavy);
                     }
                     if (middle_frame(3)) {
                         velocity_x = 10.0f;
@@ -1612,7 +1612,7 @@ void Iku::update_action()
             advance_or_action(FighterStand);
 
             if (middle_frame(4))
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
 
             return;
         }
@@ -1633,7 +1633,7 @@ void Iku::update_action()
 
             advance_or_action(FighterFall);
             if ((sequence_index == 0) && frame_index == 4 && frame_timer == 0)
-                dispatch_indexed_event_member(SystemSoundSwingMedium);
+                play_shared_sound(SystemSoundSwingMedium);
 
             return;
         }
@@ -1666,7 +1666,7 @@ void Iku::update_action()
                         acceleration_y = 0.3f;
                     }
                     if (middle_frame(4))
-                        dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                        play_shared_sound(SystemSoundSwingHeavy);
                     if (middle_frame(7))
                         acceleration_y = 0.6f;
                 }
@@ -1698,7 +1698,7 @@ void Iku::update_action()
                 }
                 if (sequence_index == 0) {
                     if (middle_frame(4))
-                        dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                        play_shared_sound(SystemSoundSwingHeavy);
                     if (middle_frame(7))
                         acceleration_y = 0.6f;
                 }
@@ -1741,7 +1741,7 @@ void Iku::update_action()
             if (sequence_entry(1)) {
                 velocity_0 = 15.0f;
                 acceleration_y = 0.0f;
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
             }
             return;
         }
@@ -1756,7 +1756,7 @@ void Iku::update_action()
             if (sequence_time == 0)
                 velocity_x = 15.0f;
             if (sequence_time % 8 == 0)
-                dispatch_indexed_event_member(SystemSoundSwingLight);
+                play_shared_sound(SystemSoundSwingLight);
             // The second increment in sequence1 is distinct and intentional.
             if (attack_state.collision_result != 0 && ++count_0 > 5) {
                 attack_state.collision_result = 0;
@@ -1796,7 +1796,7 @@ void Iku::update_action()
             advance_or_action(FighterStand);
 
             if (middle_frame(5)) {
-                dispatch_indexed_event_member(SystemSoundSwingMedium);
+                play_shared_sound(SystemSoundSwingMedium);
                 carry_dash_momentum = 0;
             }
 
@@ -1817,11 +1817,11 @@ void Iku::update_action()
             advance_or_action(FighterStand);
 
             if (middle_frame(5)) {
-                dispatch_indexed_event_member(SystemSoundSwingMedium);
+                play_shared_sound(SystemSoundSwingMedium);
                 carry_dash_momentum = 0;
             }
             if (middle_frame(10)) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 attack_state.collision_result = 0;
                 attack_state.remaining_hits = 1;
             }
@@ -1843,7 +1843,7 @@ void Iku::update_action()
 
             {
                 if (middle_frame(5)) {
-                    dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                    play_shared_sound(SystemSoundSwingHeavy);
                     velocity_x = 15.0f;
                     carry_dash_momentum = 0;
                 }
@@ -1874,7 +1874,7 @@ void Iku::update_action()
                 next_sequence_block();
             }
             if (middle_frame(7)) {
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 middle_cost(45, 30);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 middle_fan_shot_b(60, 132.0, 40.0, 20, 100);
@@ -1884,7 +1884,7 @@ void Iku::update_action()
             if (middle_frame(4)) {
                 middle_cost(45, 50);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 middle_fan_shot_b(60, 132.0, 60.0, 15, 135);
             }
         }
@@ -1909,7 +1909,7 @@ void Iku::update_action()
             if (middle_frame(7)) {
                 middle_cost(45, 30);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 middle_fan_shot_b(60, 132.0, 40.0, 20, 100);
             }
         }
@@ -1917,7 +1917,7 @@ void Iku::update_action()
             if (middle_frame(4)) {
                 middle_cost(45, 50);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 middle_fan_shot_b(60, 132.0, 60.0, 15, 135);
             }
         }
@@ -1942,7 +1942,7 @@ void Iku::update_action()
             if (middle_frame(7)) {
                 middle_cost(45, 30);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 middle_fan_shot_b(55, 85.0, 12.0, 12, 36);
             }
         }
@@ -1950,7 +1950,7 @@ void Iku::update_action()
             if (middle_frame(4)) {
                 middle_cost(45, 50);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 middle_fan_shot_b(55, 85.0, 10.0, 10, 50);
             }
         }
@@ -1987,7 +1987,7 @@ void Iku::update_action()
             if (middle_frame(7)) {
                 middle_cost(45, 30);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 middle_fan_shot_b(52, 150.0, 40.0, 20, 100);
             }
             if (frame_timer == 0) {
@@ -1999,7 +1999,7 @@ void Iku::update_action()
             if (middle_frame(4)) {
                 middle_cost(45, 50);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 middle_fan_shot_b(52, 150.0, 60.0, 15, 135);
             }
             if (middle_frame(11))
@@ -2036,7 +2036,7 @@ void Iku::update_action()
                 next_sequence_block();
             }
             if (middle_frame(7)) {
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 middle_cost(45, 30);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 middle_fan_shot_b(52, 150.0, 40.0, 20, 100);
@@ -2048,7 +2048,7 @@ void Iku::update_action()
         }
         if (sequence_index == 1) {
             if (middle_frame(4)) {
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 middle_cost(45, 50);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 middle_fan_shot_b(52, 150.0, 60.0, 15, 135);
@@ -2069,7 +2069,7 @@ void Iku::update_action()
         if (middle_frame(6)) {
             float payload[3] = {0.0f, 0.0f, 4.0f};
             spawn_middle(IkuObjectMelee, 166, 137.0, payload);
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
             carry_dash_momentum = 0;
         }
         return;
@@ -2115,7 +2115,7 @@ void Iku::update_action()
                         attack_state.collision_result = th105::CollisionHitConfirm;
                         middle_cost(60, 50);
 
-                        dispatch_character_wave_handle(1);
+                        play_character_sound(1);
                         {
                             float payload[3] = {0.0f, 15.0f, 0.0f};
                             spawn_middle(IkuObjectShotC, 130, 140.0, payload);
@@ -2127,7 +2127,7 @@ void Iku::update_action()
                 if (middle_frame(2)) {
                     middle_cost(60, 50);
                     attack_state.collision_result = th105::CollisionHitConfirm;
-                    dispatch_character_wave_handle(1);
+                    play_character_sound(1);
                     {
                         float payload[3] = {0.0f, 22.5f, 0.0f};
                         spawn_middle(IkuObjectShotC, 130, 140.0, payload);
@@ -2160,7 +2160,7 @@ void Iku::update_action()
                         attack_state.collision_result = th105::CollisionHitConfirm;
                         middle_cost(60, 50);
 
-                        dispatch_character_wave_handle(1);
+                        play_character_sound(1);
                         middle_scatter_shot_c(false);
                     }
                 }
@@ -2169,7 +2169,7 @@ void Iku::update_action()
                 if (middle_frame(2)) {
                     middle_cost(60, 50);
                     attack_state.collision_result = th105::CollisionHitConfirm;
-                    dispatch_character_wave_handle(1);
+                    play_character_sound(1);
                     middle_scatter_shot_c(true);
                 }
             }
@@ -2203,7 +2203,7 @@ void Iku::update_action()
             if (middle_frame(9)) {
                 middle_cost(60, 50);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(16);
+                play_character_sound(16);
                 float payload[3] = {-20.0f, 13.0f, 0.0f};
                 spawn_middle(IkuObjectShot2C, 75, 168.0, payload);
                 middle_ring(IkuObjectShot2C, 0, 15.0f, true, payload);
@@ -2245,7 +2245,7 @@ void Iku::update_action()
                 if (middle_frame(6)) {
                     middle_cost(60, 50);
                     attack_state.collision_result = th105::CollisionHitConfirm;
-                    dispatch_character_wave_handle(1);
+                    play_character_sound(1);
                     {
                         float payload[3] = {0.0f, 15.0f, 0.0f};
                         spawn_middle(IkuObjectShotC, 130, 145.0, payload);
@@ -2258,7 +2258,7 @@ void Iku::update_action()
                 if (middle_frame(2)) {
                     middle_cost(60, 50);
                     attack_state.collision_result = th105::CollisionHitConfirm;
-                    dispatch_character_wave_handle(1);
+                    play_character_sound(1);
                     {
                         float payload[3] = {0.0f, 22.5f, 0.0f};
                         spawn_middle(IkuObjectShotC, 130, 145.0, payload);
@@ -2305,7 +2305,7 @@ void Iku::update_action()
                     attack_state.collision_result = th105::CollisionHitConfirm;
                     middle_cost(60, 50);
 
-                    dispatch_character_wave_handle(1);
+                    play_character_sound(1);
                     middle_scatter_shot_c(false);
                 }
                 if (middle_frame(9))
@@ -2315,7 +2315,7 @@ void Iku::update_action()
                 if (middle_frame(2)) {
                     middle_cost(60, 50);
                     attack_state.collision_result = th105::CollisionHitConfirm;
-                    dispatch_character_wave_handle(1);
+                    play_character_sound(1);
                     middle_scatter_shot_c(true);
                 }
                 if (middle_frame(5))
@@ -2360,7 +2360,7 @@ void Iku::update_action()
                 if (middle_frame(4)) {
                     middle_cost(60, 50);
                     attack_state.collision_result = th105::CollisionHitConfirm;
-                    dispatch_character_wave_handle(1);
+                    play_character_sound(1);
                     {
                         float payload[3] = {30.0f, 15.0f, 5.0f};
                         spawn_middle(IkuObjectShotC, 62, 114.0, payload);
@@ -2373,7 +2373,7 @@ void Iku::update_action()
                 if (middle_frame(2)) {
                     middle_cost(60, 50);
                     attack_state.collision_result = th105::CollisionHitConfirm;
-                    dispatch_character_wave_handle(1);
+                    play_character_sound(1);
                     {
                         float payload[3] = {30.0f, 15.0f, 5.0f};
                         spawn_middle(IkuObjectShotC, 62, 114.0, payload);
@@ -2425,7 +2425,7 @@ void Iku::update_action()
                 if (middle_frame(4)) {
                     middle_cost(60, 50);
                     attack_state.collision_result = th105::CollisionHitConfirm;
-                    dispatch_character_wave_handle(1);
+                    play_character_sound(1);
                     {
                         float payload[3] = {50.0f, 15.0f, 5.0f};
                         spawn_middle(IkuObjectShotC, 46, 106.0, payload);
@@ -2438,7 +2438,7 @@ void Iku::update_action()
                 if (middle_frame(2)) {
                     middle_cost(60, 50);
                     attack_state.collision_result = th105::CollisionHitConfirm;
-                    dispatch_character_wave_handle(1);
+                    play_character_sound(1);
                     {
                         float payload[3] = {50.0f, 15.0f, 5.0f};
                         spawn_middle(IkuObjectShotC, 46, 106.0, payload);
@@ -2480,7 +2480,7 @@ void Iku::update_action()
                 acceleration_y = 0.3f;
             }
             if (middle_frame(9))
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
         }
         return;
     }
@@ -2515,7 +2515,7 @@ void Iku::update_action()
                 charge_card_gauge(50);
                 consume_spirit(200, 120);
                 velocity_x = 10.0f;
-                dispatch_character_wave_handle(10);
+                play_character_sound(10);
             }
         }
         return;
@@ -2551,7 +2551,7 @@ void Iku::update_action()
                 charge_card_gauge(50);
                 consume_spirit(200, 120);
                 velocity_x = 15.0f;
-                dispatch_character_wave_handle(10);
+                play_character_sound(10);
             }
         }
         return;
@@ -2579,7 +2579,7 @@ void Iku::update_action()
                     charge_card_gauge(50);
                     consume_spirit(200, 120);
                     middle_ring(IkuObjectHagoromoWaterB, 55, 20.0f, false, payload);
-                    dispatch_character_wave_handle(19);
+                    play_character_sound(19);
                 }
             }
             if (sequence_index == 1 && middle_frame(4)) {
@@ -2588,7 +2588,7 @@ void Iku::update_action()
                 charge_card_gauge(50);
                 consume_spirit(200, 120);
                 middle_ring(IkuObjectHagoromoWaterB, 55, 20.0f, false, payload);
-                dispatch_character_wave_handle(19);
+                play_character_sound(19);
             }
             return;
         }
@@ -2616,7 +2616,7 @@ void Iku::update_action()
                     charge_card_gauge(50);
                     consume_spirit(200, 120);
                     middle_ring(IkuObjectHagoromoWaterB, 55, 20.0f, false, payload);
-                    dispatch_character_wave_handle(19);
+                    play_character_sound(19);
                 }
             }
             if (sequence_index == 1 && middle_frame(4)) {
@@ -2625,7 +2625,7 @@ void Iku::update_action()
                 charge_card_gauge(50);
                 consume_spirit(200, 120);
                 middle_ring(IkuObjectHagoromoWaterB, 55, 20.0f, false, payload);
-                dispatch_character_wave_handle(19);
+                play_character_sound(19);
             }
             return;
         }
@@ -2646,7 +2646,7 @@ void Iku::update_action()
                 charge_card_gauge(50);
                 spawn_owned_object_via_manager(IkuObjectHagoromoWaterA, position_x, position_y,
                                                facing, -1, payload, 3);
-                dispatch_character_wave_handle(11);
+                play_character_sound(11);
             }
         }
         advance_or_action(FighterStand);
@@ -2668,7 +2668,7 @@ void Iku::update_action()
                 payload[2] = 1.0f;
                 spawn_owned_object_via_manager(IkuObjectHagoromoWaterA, position_x, position_y,
                                                facing, -1, payload, 3);
-                dispatch_character_wave_handle(11);
+                play_character_sound(11);
             }
         }
         advance_or_action(FighterStand);
@@ -2684,7 +2684,7 @@ void Iku::update_action()
             spawn_middle(IkuObjectHagoromoWind, 90, 105.0, payload);
             charge_card_gauge(50);
             consume_spirit(200, 120);
-            dispatch_character_wave_handle(16);
+            play_character_sound(16);
             attack_state.collision_result = th105::CollisionHitConfirm;
         }
         return;
@@ -2699,7 +2699,7 @@ void Iku::update_action()
             spawn_middle(IkuObjectHagoromoWind, 90, 105.0, payload);
             charge_card_gauge(50);
             consume_spirit(200, 120);
-            dispatch_character_wave_handle(16);
+            play_character_sound(16);
             attack_state.collision_result = th105::CollisionHitConfirm;
         }
         return;
@@ -2733,7 +2733,7 @@ void Iku::update_action()
                 payload[2] = 3.0f;
                 spawn_owned_object_via_manager(IkuObjectRyuugyoWrath, position_x,
                                                position_y + 320.0, reverse_facing(), 1, payload, 3);
-                dispatch_character_wave_handle(13);
+                play_character_sound(13);
                 angle_0 = random_roll(360);
                 for (int angle = 0; angle < 360; angle += 45) {
                     payload[0] = angle + 22.5 + angle_0;
@@ -2783,7 +2783,7 @@ void Iku::update_action()
                 payload[2] = 3.0f;
                 spawn_owned_object_via_manager(IkuObjectRyuugyoWrath, position_x,
                                                position_y + 320.0, reverse_facing(), 1, payload, 3);
-                dispatch_character_wave_handle(13);
+                play_character_sound(13);
                 angle_0 = random_roll(360);
                 for (int angle = 0; angle < 360; angle += 45) {
                     payload[0] = angle + 22.5 + angle_0;
@@ -2821,7 +2821,7 @@ void Iku::update_action()
             spawn_middle(IkuObjectRyuujinWrath, 0, 320.0, payload);
             payload[2] = 5.0f;
             spawn_middle(IkuObjectRyuujinWrath, 0, 320.0, payload);
-            dispatch_character_wave_handle(17);
+            play_character_sound(17);
         }
         return;
     }
@@ -2842,7 +2842,7 @@ void Iku::update_action()
             spawn_middle(IkuObjectRyuujinWrath, 0, 320.0, payload);
             payload[2] = 5.0f;
             spawn_middle(IkuObjectRyuujinWrath, 0, 320.0, payload);
-            dispatch_character_wave_handle(17);
+            play_character_sound(17);
         }
         return;
     }
@@ -2877,7 +2877,7 @@ void Iku::update_action()
             }
             if (frame_timer == 0 && frame_index == 6) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                dispatch_character_wave_handle(7);
+                play_character_sound(7);
                 velocity_x = -4.0f;
                 velocity_y = 8.0f;
                 acceleration_y = 0.5f;
@@ -3031,7 +3031,7 @@ void Iku::update_action()
                 emit_ryuujin_lightning_phase(4);
         }
 
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
 
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
@@ -3075,7 +3075,7 @@ void Iku::update_action()
                 emit_ryuujin_lightning_phase(4);
         }
 
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
 
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
@@ -3127,7 +3127,7 @@ void Iku::update_action()
                 emit_ryuujin_lightning_phase(4);
         }
 
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
 
         if (sequence_entry(1)) {
@@ -3185,7 +3185,7 @@ void Iku::update_action()
                 emit_ryuujin_lightning_phase(4);
         }
 
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
 
         if (sequence_entry(1)) {
@@ -3316,7 +3316,7 @@ void Iku::update_action()
                                            ((count_0 + 1) * signed_facing() * 20) + position_x,
                                            position_y, facing, 1, payload, 3);
             if (count_0 == 1) {
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 consume_spirit(200, 120);
             }
             ++count_0;
@@ -3330,7 +3330,7 @@ void Iku::update_action()
     case IkuSpellRaikoDan: {
         // This 600 reverses the landing/texture call order of its peers.
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         advance_spell_frame();
         if (sequence_index != 0 || frame_timer != 0)
             return;
@@ -3341,7 +3341,7 @@ void Iku::update_action()
         }
         if (frame_timer == 0 && frame_index == 6) {
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(50);
+            play_character_sound(50);
             float payload[3] = {0.0f, 25.0f, 0.0f};
             spawn_owned_object_via_manager(IkuObjectRaikoDan, (signed_facing() * 130) + position_x,
                                            position_y + 140.0, facing, 1, payload, 3);
@@ -3350,7 +3350,7 @@ void Iku::update_action()
     }
 
     case IkuSpellRyuugyoDrill: {
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && frame_index >= 7) {
             float adjusted = velocity_x - 0.75;
@@ -3384,7 +3384,7 @@ void Iku::update_action()
                                            facing, 1, 0, 0);
         if (frame_timer == 0 && frame_index == 7) {
             velocity_x = 20.0f;
-            dispatch_character_wave_handle(10);
+            play_character_sound(10);
             for (int angle = 0; angle < 360; angle += 45) {
                 unsigned roll = random_roll(30);
                 float payload[3];
@@ -3405,7 +3405,7 @@ void Iku::update_action()
     }
 
     case IkuSpellElekiRyuuguu: {
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         resolve_stage_surface_landing_transition();
         advance_spell_frame();
         if (sequence_entry(1))
@@ -3432,7 +3432,7 @@ void Iku::update_action()
                     payload[2] = 3.0f;
                     spawn_owned_object_via_manager(IkuObjectElekiRyuuguu, position_x, position_y,
                                                    reverse_facing(), 1, payload, 3);
-                    dispatch_character_wave_handle(12);
+                    play_character_sound(12);
                     angle_0 = random_roll(360);
                     for (int angle = 0; angle < 360; angle += 45) {
                         payload[0] = angle + 22.5 + angle_0;
@@ -3463,7 +3463,7 @@ void Iku::update_action()
     }
 
     case IkuSpellKouryuuBreath: {
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         resolve_stage_surface_landing_transition();
         if (sequence_index == 1 && sequence_time >= 32) {
             next_sequence_block();
@@ -3481,7 +3481,7 @@ void Iku::update_action()
             finish_spell_effect(3);
         }
         if (frame_timer == 0 && frame_index == 12) {
-            dispatch_character_wave_handle(23);
+            play_character_sound(23);
             float payload[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(IkuObjectKouryuuBreath, position_x, position_y + 360.0,
                                            facing, 1, payload, 3);
@@ -3490,7 +3490,7 @@ void Iku::update_action()
     }
 
     case IkuSpellThunderFishSwarm: {
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         resolve_stage_surface_landing_transition();
         advance_spell_frame();
         if (sequence_entry(1)) {
@@ -3510,13 +3510,13 @@ void Iku::update_action()
                                            (signed_facing() * 99) + position_x, position_y + 145.0,
                                            facing, 1, payload, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
         }
         return;
     }
 
     case CAST_MELEE_WARD: {
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         resolve_stage_surface_landing_transition();
         // These entry gates precede frame advancement.
         if (sequence_index == 0 && frame_timer == 0) {
@@ -3531,7 +3531,7 @@ void Iku::update_action()
                 spawn_owned_object_via_manager(MELEE_WARD_AURA, position_x, position_y, facing, 1,
                                                payload, 3);
                 melee_ward_ticks = 900;
-                dispatch_character_wave_handle(16);
+                play_character_sound(16);
             }
         }
         advance_spell_frame();
@@ -3539,7 +3539,7 @@ void Iku::update_action()
     }
 
     case IkuSpellThunderThornfish: {
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         resolve_stage_surface_landing_transition();
         if (sequence_index == 1 && sequence_time >= 20) {
             next_sequence_block();
@@ -3553,7 +3553,7 @@ void Iku::update_action()
             payload[2] = 2.0f;
             spawn_owned_object_via_manager(IkuObjectThunderThornfish, position_x,
                                            position_y + 100.0, facing, -1, payload, 3);
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
         }
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 3) {
             begin_spell_effect();
@@ -3565,7 +3565,7 @@ void Iku::update_action()
     }
 
     case IkuSpellRyuuguuMessengerSwarm: {
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         resolve_stage_surface_landing_transition();
         if (sequence_index == 1) {
             if (sequence_time % 20 == 0)
@@ -3609,7 +3609,7 @@ void Iku::update_action()
                 return;
             }
         }
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         advance_or_action(FighterStand);
         if (sequence_entry(1)) {
             set_action(FighterFall);
@@ -3624,7 +3624,7 @@ void Iku::update_action()
         }
         if (frame_timer == 0 && frame_index == 6) {
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(50);
+            play_character_sound(50);
             float payload[3] = {0.0f, 25.0f, 0.0f};
             spawn_owned_object_via_manager(IkuObjectRaikoDan, (signed_facing() * 130) + position_x,
                                            position_y + 145.0, facing, 1, payload, 3);
@@ -3635,7 +3635,7 @@ void Iku::update_action()
     }
 
     case IkuSpellRyuuguuMessengerSwarm + SpellAirborne: {
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if (sequence_index == 1) {
             if (sequence_time % 20 == 0)
                 emit_ryuuguu_messenger_swarm_triplet(false);
@@ -3646,7 +3646,7 @@ void Iku::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterFall);
             acceleration_y = 0.5f;
             return;
@@ -3671,7 +3671,7 @@ void Iku::update_action()
         resolve_stage_surface_landing_transition();
         advance_or_action(FighterStand);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 9) {
-            dispatch_indexed_event_member(SystemSoundSpiritualStrike);
+            play_shared_sound(SystemSoundSpiritualStrike);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
@@ -3696,12 +3696,12 @@ void Iku::update_action()
         if (frame_index == 3)
             velocity_x = 15.0f;
         if (frame_timer == 0 && frame_index == 4)
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         return;
     }
 
     case IkuDragonEyesPattern: {
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryIdle);
             face_opponent_and_flip_horizontal_velocity();
         }
@@ -3710,13 +3710,13 @@ void Iku::update_action()
             spawn_owned_object_via_manager(IkuStoryObjectDragonEyes,
                                            (signed_facing() * 99) + position_x, position_y + 145.0,
                                            facing, 1, payload, 3);
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
         }
         return;
     }
 
     case IkuKaminariHomePattern: {
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryIdle);
             face_opponent_and_flip_horizontal_velocity();
         }
@@ -3757,7 +3757,7 @@ void Iku::update_action()
             acceleration_y = 0.2f;
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryIdle);
             face_opponent_and_flip_horizontal_velocity();
         }
@@ -3796,7 +3796,7 @@ void Iku::update_action()
                 emit_story_thunder_thornfish_ring(2.0f, 20.0, payload);
                 break;
             }
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
         }
         if (sequence_entry(7))
             face_opponent_and_flip_horizontal_velocity();
@@ -3813,9 +3813,9 @@ void Iku::update_action()
                 select_sequence(4);
                 story_spell_result_eligible = 1;
                 set_story_card_banner(-1);
-                publish_texture_state(2, -1);
+                show_spell_background(2, -1);
                 restore_health_to_max();
-                dispatch_indexed_event_member(SystemSoundSpellDeclare);
+                play_shared_sound(SystemSoundSpellDeclare);
                 zero_velocity_acceleration();
                 melee_invulnerable_time = 60;
                 bullet_invulnerable_time = 60;
@@ -3854,14 +3854,14 @@ void Iku::update_action()
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 10) {
             story_spell_result_eligible = 1;
             set_story_card_banner(-1);
-            publish_texture_state(2, -1);
+            show_spell_background(2, -1);
             restore_health_to_max();
             control_step = 0;
             control_phase = 1;
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             control_delay = 0;
             cpu_combo_roll = 0;
-            dispatch_indexed_event_member(SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
         }
         return;
     }
@@ -3920,7 +3920,7 @@ void Iku::update_action()
                     payload[2] = 2.0f;
                     spawn_owned_object_via_manager(IkuStoryObjectSpiralDescent, 800.0f, -100.0f,
                                                    facing, 1, payload, 3);
-                    dispatch_character_wave_handle(23);
+                    play_character_sound(23);
                 }
                 if (color_red < 240) {
                     color_red += 15;
@@ -3957,7 +3957,7 @@ void Iku::update_action()
                     STORY_REVEAL_SCREEN_EFFECT, static_cast<unsigned>(selector_random_roll(640)),
                     -200.0f, 1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) < 50), 1,
                     payload, 3);
-                advance_frame_and_dispatch();
+                advance_animation();
                 return;
             }
             break;
@@ -4036,7 +4036,7 @@ void Iku::update_action()
                     }
                 }
             }
-            advance_frame_and_dispatch();
+            advance_animation();
             return;
         }
     }
@@ -4075,7 +4075,7 @@ void Iku::update_action()
                     }
                 }
             }
-            advance_frame_and_dispatch();
+            advance_animation();
             return;
         }
     }
@@ -4084,5 +4084,5 @@ void Iku::update_action()
         update_common_action_state();
         return;
     }
-    advance_frame_and_dispatch();
+    advance_animation();
 }

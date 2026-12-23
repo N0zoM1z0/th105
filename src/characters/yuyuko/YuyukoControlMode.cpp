@@ -179,7 +179,7 @@ void Yuyuko::update_control_mode()
                                                            facing, 1, payload, 3);
                         }
                         ++spiral_waves_emitted;
-                        dispatch_character_wave_handle(13);
+                        play_character_sound(13);
                         return;
                     } else {
                         spiral_waves_emitted = 0;

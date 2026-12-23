@@ -16,6 +16,6 @@ void CBattleManagerBase::update_presentation()
         g_practice_settings->apply_to_fighters();
     g_battle_effect_pool->update_effects();
     g_battle_object_manager->update_background_runtime();
-    ++g_pair_state;
+    ++g_battle_frames;
 }
 }

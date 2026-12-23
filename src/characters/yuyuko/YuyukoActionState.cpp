@@ -1,5 +1,5 @@
 #include "battle/effects/EffectIds.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <math.h>
 #include <stddef.h>
@@ -65,7 +65,7 @@ __forceinline void Yuyuko::dash_effects(bool reverse, double height, bool ahead)
     emit_effect(CommonEffectDashBurst, position_x, position_y + height,
                 reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
                 1);
-    dispatch_indexed_event_member(SystemSoundDash);
+    play_shared_sound(SystemSoundDash);
 }
 
 __forceinline void Yuyuko::release_flight(int sequence)
@@ -128,7 +128,7 @@ __forceinline void Yuyuko::decelerate(double amount, bool clear)
     }
 }
 
-__forceinline void Yuyuko::mode_melee(float mode, int xoff, double height)
+__forceinline void Yuyuko::spawn_melee(float mode, int xoff, double height)
 {
     float packet[3] = {0.0f, 0.0f, mode};
     spawn_offset(YuyukoObjectMelee, xoff, height, packet, 3);
@@ -191,7 +191,7 @@ __forceinline void Yuyuko::spread_yuukochou(double base)
         spread_yuukochou_loop(packet, base, 4);
     charge_card_gauge(50);
     consume_spirit(200, 120);
-    dispatch_character_wave_handle(10);
+    play_character_sound(10);
 }
 
 __forceinline void Yuyuko::fire_koushi_no_rei(float angle)
@@ -203,7 +203,7 @@ __forceinline void Yuyuko::fire_koushi_no_rei(float angle)
     spawn_offset(YuyukoObjectKoushiNoRei, 38, 177.0, packet, 3);
     charge_card_gauge(50);
     consume_spirit(200, 120);
-    dispatch_character_wave_handle(6);
+    play_character_sound(6);
 }
 
 __forceinline void Yuyuko::arc_sphere_bloom_emit(float limit, double angle_scale,
@@ -240,9 +240,9 @@ __forceinline void Yuyuko::spread_mishou_no_hikari(int step, double bias, bool g
     }
     if (ground_first) {
         charge_card_gauge(50);
-        dispatch_character_wave_handle(12);
+        play_character_sound(12);
     } else {
-        dispatch_character_wave_handle(12);
+        play_character_sound(12);
         charge_card_gauge(50);
     }
     consume_spirit(200, 120);
@@ -252,7 +252,7 @@ __forceinline void Yuyuko::ring_shikkai_houkou(float mode)
 {
     charge_card_gauge(50);
     consume_spirit(200, 120);
-    dispatch_character_wave_handle(13);
+    play_character_sound(13);
     attack_state.collision_result = th105::CollisionHitConfirm;
     float packet[3];
     int n = 0;
@@ -280,14 +280,14 @@ __forceinline void Yuyuko::petal_sakasa_byoubu(int xoff, double height)
 __forceinline void Yuyuko::spell_flash(int xoff, double height, int outcome)
 {
     pending_time_stop = 40;
-    dispatch_indexed_event_member(SystemSoundSpellDeclare);
+    play_shared_sound(SystemSoundSpellDeclare);
     emit_effect(CommonEffectSpellCall,
                 xoff == 0  ? position_x
                 : xoff < 0 ? static_cast<float>(position_x - (-xoff * facing))
                            : static_cast<float>(xoff * facing + position_x),
                 position_y + height, facing, 1);
-    dispatch_indexed_sequence_window(0, outcome, 60);
-    advance_secondary_event_effect_cycle();
+    use_hand_card(0, outcome, 60);
+    advance_weather_forecast();
 }
 
 __forceinline void Yuyuko::orbit_spell(int object, float *packet, bool reverse)
@@ -329,7 +329,7 @@ __forceinline void Yuyuko::ring_spell(int object, bool growing)
         packet[2] = 2.0f;
         orbit_spell(object, packet, true);
     }
-    dispatch_character_wave_handle(50);
+    play_character_sound(50);
 }
 
 __forceinline void Yuyuko::pair_ageha_shisou(bool air)
@@ -343,7 +343,7 @@ __forceinline void Yuyuko::pair_ageha_shisou(bool air)
     spawn_owned_object_via_manager(YuyukoObjectAgehaShisou, position_x - signed_facing() * radius,
                                    air ? static_cast<float>(position_y + height) : height, facing,
                                    1, packet, 3);
-    dispatch_character_wave_handle(16);
+    play_character_sound(16);
     ++count_0;
 }
 
@@ -351,11 +351,11 @@ __forceinline void Yuyuko::difficulty_story_meikai_mystery_spot(float *packet, b
 {
     float phase = static_cast<unsigned>(selector_random_roll(360));
     if (!every_wave)
-        dispatch_character_wave_handle(13);
+        play_character_sound(13);
     int n = 0;
     for (int angle = 0; angle < 360; ++n, angle += 40) {
         if (every_wave)
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
         packet[0] = angle + phase;
         packet[1] = 700.0f;
         packet[2] = 0.0f;
@@ -375,7 +375,7 @@ __forceinline void Yuyuko::difficulty_story_chou_no_hane(float *packet, int peri
     if (!sequence_time)
         roll_1 = static_cast<unsigned>(selector_random_roll(360));
     if (sequence_time % period == 0 && counter_0 <= 100.0f) {
-        dispatch_character_wave_handle(10);
+        play_character_sound(10);
         packet[0] = counter_0 * turn + roll_1;
         packet[1] = 6.0f;
         packet[2] = 0.0f;
@@ -406,14 +406,14 @@ __forceinline void Yuyuko::finish_story_state()
 {
     story_spell_result_eligible = 1;
     set_story_card_banner(-1);
-    publish_texture_state(2, -1);
+    show_spell_background(2, -1);
     restore_health_to_max();
     control_step = 0;
     control_phase = 1;
     cpu_input_plan = CPU_PLAN_UNSELECTED;
     control_delay = 0;
     cpu_combo_roll = 0;
-    dispatch_indexed_event_member(SystemSoundSpellDeclare);
+    play_shared_sound(SystemSoundSpellDeclare);
 }
 
 void Yuyuko::update_action()
@@ -449,7 +449,7 @@ void Yuyuko::update_action()
     case FighterCrouchDown:
         resolve_stage_surface_landing_transition();
         idle_motion();
-        if (advance_frame_and_dispatch() && !frame_index)
+        if (advance_animation() && !frame_index)
             set_action(FighterCrouch);
         return;
     case FighterCrouch:
@@ -459,7 +459,7 @@ void Yuyuko::update_action()
     case FighterStandUp:
         resolve_stage_surface_landing_transition();
         idle_motion();
-        if (advance_frame_and_dispatch() && !frame_index)
+        if (advance_animation() && !frame_index)
             set_action(FighterStand);
         return;
     case FighterWalkForward:
@@ -485,7 +485,7 @@ void Yuyuko::update_action()
                 return;
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             velocity_x = 0.0f;
             velocity_y = 12.0f;
@@ -510,7 +510,7 @@ void Yuyuko::update_action()
                 return;
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             velocity_x = 4.0f;
             velocity_y = 12.0f;
@@ -535,7 +535,7 @@ void Yuyuko::update_action()
                 return;
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             velocity_x = -4.0f;
             velocity_y = 12.0f;
@@ -559,7 +559,7 @@ void Yuyuko::update_action()
     case FighterLand:
         resolve_stage_surface_landing_transition();
         zero_velocity_acceleration();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (!input_vertical) {
                 set_action(FighterStand);
                 return;
@@ -579,7 +579,7 @@ void Yuyuko::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -611,7 +611,7 @@ void Yuyuko::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -633,7 +633,7 @@ void Yuyuko::update_action()
     }
     case FighterGetUp:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -655,7 +655,7 @@ void Yuyuko::update_action()
             if (velocity_x < 6.0f)
                 velocity_x = 6.0f;
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0)
                 dash_dust(false);
@@ -693,7 +693,7 @@ void Yuyuko::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             velocity_x = 0.0f;
             return;
@@ -715,7 +715,7 @@ void Yuyuko::update_action()
         }
         if ((sequence_index == 1 || sequence_index == 2) && sequence_time % 5 == 0)
             dash_dust(false);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             work_short_0 = 0;
             velocity_x = 7.5f;
@@ -737,7 +737,7 @@ void Yuyuko::update_action()
         }
         if (sequence_index < 2 && sequence_time % 5 == 0)
             dash_dust(true);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!sequence_index && !frame_timer && frame_index == 1) {
             velocity_x = -7.5f;
             velocity_y = 3.5f;
@@ -754,7 +754,7 @@ void Yuyuko::update_action()
             velocity_x = 0.0f;
             carry_dash_momentum = 0;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             carry_dash_momentum = 0;
         }
@@ -777,7 +777,7 @@ void Yuyuko::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!(!sequence_time && !frame_timer && !frame_index && sequence_index == 1))
             return;
         velocity_x = 0.0f;
@@ -806,7 +806,7 @@ void Yuyuko::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!(!sequence_time && !frame_timer && !frame_index && sequence_index == 1))
             return;
         velocity_x = 10.0f;
@@ -835,7 +835,7 @@ void Yuyuko::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!(!sequence_time && !frame_timer && !frame_index && sequence_index == 1))
             return;
         velocity_x = -10.0f;
@@ -864,7 +864,7 @@ void Yuyuko::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!(!sequence_time && !frame_timer && !frame_index && sequence_index == 1))
             return;
         velocity_x = 2.0f;
@@ -893,7 +893,7 @@ void Yuyuko::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!(!sequence_time && !frame_timer && !frame_index && sequence_index == 1))
             return;
         velocity_x = 10.0f;
@@ -905,12 +905,12 @@ void Yuyuko::update_action()
         return;
     }
     case FighterFlight: {
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterFall);
             return;
         }
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
-            dispatch_indexed_event_member(SystemSoundDash);
+            play_shared_sound(SystemSoundDash);
             if (angle_1 >= 135.0f || angle_1 <= -135.0f) {
                 select_sequence(6);
                 return;
@@ -1091,7 +1091,7 @@ void Yuyuko::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         return;
     case FighterBorderEscapeJump: {
@@ -1112,7 +1112,7 @@ void Yuyuko::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!(!sequence_time && !frame_timer && !frame_index && sequence_index == 1))
             return;
         velocity_x = 0.0f;
@@ -1141,7 +1141,7 @@ void Yuyuko::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!(!sequence_time && !frame_timer && !frame_index && sequence_index == 1))
             return;
         velocity_x = 10.0f;
@@ -1170,7 +1170,7 @@ void Yuyuko::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!(!sequence_time && !frame_timer && !frame_index && sequence_index == 1))
             return;
         velocity_x = -10.0f;
@@ -1189,7 +1189,7 @@ void Yuyuko::update_action()
             if (velocity_x < 6.0f)
                 velocity_x = 6.0f;
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0)
                 dash_dust(false);
@@ -1219,7 +1219,7 @@ void Yuyuko::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             velocity_x = 0.0f;
             return;
@@ -1241,7 +1241,7 @@ void Yuyuko::update_action()
         }
         if (sequence_index < 3 && sequence_time % 5 == 0)
             dash_dust(true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 1) {
@@ -1265,7 +1265,7 @@ void Yuyuko::update_action()
         }
         if ((sequence_index == 1 || sequence_index == 2) && sequence_time % 5 == 0)
             dash_dust(false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             work_short_0 = 0;
@@ -1284,13 +1284,13 @@ void Yuyuko::update_action()
             return;
         if (carry_dash_momentum)
             decelerate(0.5, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 2)
-                mode_melee(1.0f);
+                spawn_melee(1.0f);
             if (!frame_timer && frame_index == 3) {
-                dispatch_indexed_event_member(SystemSoundSwingMedium);
+                play_shared_sound(SystemSoundSwingMedium);
                 carry_dash_momentum = 0;
             }
         }
@@ -1303,16 +1303,16 @@ void Yuyuko::update_action()
             decelerate(0.5, true);
         if (frame_index >= 5)
             decelerate(0.15f, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 2) {
                 velocity_x = 4.0f;
                 carry_dash_momentum = 0;
-                mode_melee(3.0f);
+                spawn_melee(3.0f);
             }
             if (!frame_timer && frame_index == 3) {
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 carry_dash_momentum = 0;
             }
         }
@@ -1325,7 +1325,7 @@ void Yuyuko::update_action()
             decelerate(0.5, true);
         if (!input_a)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterStand);
@@ -1338,12 +1338,12 @@ void Yuyuko::update_action()
                         charge_flash(-43, 162.0);
                         return;
                     }
-                    mode_melee(4.0f);
+                    spawn_melee(4.0f);
                     velocity_x = 10.0f;
                     carry_dash_momentum = 0;
                 }
                 if (!frame_timer && frame_index == 5)
-                    dispatch_character_wave_handle(0);
+                    play_character_sound(0);
             }
             if (frame_index >= 6)
                 decelerate(1.2f, false);
@@ -1353,10 +1353,10 @@ void Yuyuko::update_action()
                 if (frame_index == 1) {
                     velocity_x = 10.0f;
                     carry_dash_momentum = 0;
-                    mode_melee(4.0f);
+                    spawn_melee(4.0f);
                 }
                 if (!frame_timer && frame_index == 2)
-                    dispatch_character_wave_handle(0);
+                    play_character_sound(0);
             }
             if (frame_index >= 3)
                 decelerate(1.2f, false);
@@ -1368,11 +1368,11 @@ void Yuyuko::update_action()
             return;
         if (carry_dash_momentum > 0)
             decelerate(0.6f, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (!frame_timer && frame_index == 1) {
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
-            mode_melee(2.0f);
+            play_shared_sound(SystemSoundSwingMedium);
+            spawn_melee(2.0f);
         }
         return;
     case FighterAttack3A:
@@ -1383,7 +1383,7 @@ void Yuyuko::update_action()
             decelerate(0.6f, true);
         if (!input_a)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterCrouch);
@@ -1392,14 +1392,14 @@ void Yuyuko::update_action()
         if (!sequence_index) {
             if (!frame_timer) {
                 if (frame_index == 3)
-                    mode_melee(5.0f);
+                    spawn_melee(5.0f);
                 if (!frame_timer && frame_index == 3) {
                     if (button_held) {
                         charge_flash(-20, 50.0);
                         return;
                     }
                     velocity_x = 2.0f;
-                    dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                    play_shared_sound(SystemSoundSwingHeavy);
                 }
             }
             if (frame_index >= 5)
@@ -1409,10 +1409,10 @@ void Yuyuko::update_action()
             if (!frame_timer) {
                 if (frame_index == 1) {
                     velocity_x = 2.0f;
-                    dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                    play_shared_sound(SystemSoundSwingHeavy);
                 }
                 if (!frame_timer && frame_index == 1)
-                    mode_melee(5.0f);
+                    spawn_melee(5.0f);
             }
             if (frame_index >= 3)
                 decelerate(0.15f, true);
@@ -1423,13 +1423,13 @@ void Yuyuko::update_action()
         if (try_directional_high_jump(1))
             return;
         decelerate(0.2f, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 1)
-                mode_melee(10.0f, -40, 120.0);
+                spawn_melee(10.0f, -40, 120.0);
             if (!frame_timer && frame_index == 2)
-                dispatch_indexed_event_member(SystemSoundSwingMedium);
+                play_shared_sound(SystemSoundSwingMedium);
         }
         return;
     case FighterAirAttackA:
@@ -1441,13 +1441,13 @@ void Yuyuko::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 2)
-                dispatch_indexed_event_member(SystemSoundSwingMedium);
+                play_shared_sound(SystemSoundSwingMedium);
             if (!frame_timer && frame_index == 2)
-                mode_melee(6.0f);
+                spawn_melee(6.0f);
         }
         return;
     case FighterAirAttack6A:
@@ -1464,7 +1464,7 @@ void Yuyuko::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 1) {
@@ -1473,9 +1473,9 @@ void Yuyuko::update_action()
                 acceleration_y = 0.5f;
             }
             if (!frame_timer && frame_index == 2)
-                mode_melee(7.0f);
+                spawn_melee(7.0f);
             if (!frame_timer && frame_index == 3)
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
             if (!frame_timer && frame_index == 8)
                 acceleration_y = 0.6f;
         }
@@ -1490,13 +1490,13 @@ void Yuyuko::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 4)
-                mode_melee(8.0f);
+                spawn_melee(8.0f);
             if (!frame_timer && frame_index == 5)
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
             if (!frame_timer && frame_index == 6)
                 attack_state.collision_result = 0;
             if (!frame_timer && frame_index == 7)
@@ -1514,14 +1514,14 @@ void Yuyuko::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 2) {
                 velocity_x *= 0.5;
                 velocity_y = 5.0f;
                 acceleration_y = 0.5f;
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
             }
             if (!frame_timer && frame_index == 7)
                 acceleration_y = 0.5f;
@@ -1536,7 +1536,7 @@ void Yuyuko::update_action()
             if (!sequence_time)
                 velocity_x = 15.0f;
             if (sequence_time % 8 == 0)
-                dispatch_indexed_event_member(SystemSoundSwingLight);
+                play_shared_sound(SystemSoundSwingLight);
             if (attack_state.collision_result && ++count_0 > 5) {
                 attack_state.collision_result = 0;
                 count_0 = 0;
@@ -1556,7 +1556,7 @@ void Yuyuko::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         return;
     case FighterAttackAA:
@@ -1567,16 +1567,16 @@ void Yuyuko::update_action()
             decelerate(0.5, true);
         if (frame_index >= 5)
             decelerate(0.15f, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 2) {
                 velocity_x = 4.0f;
                 carry_dash_momentum = 0;
-                mode_melee(3.0f);
+                spawn_melee(3.0f);
             }
             if (!frame_timer && frame_index == 3) {
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 carry_dash_momentum = 0;
             }
         }
@@ -1587,15 +1587,15 @@ void Yuyuko::update_action()
             return;
         if (frame_index > 3)
             decelerate(0.3f, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 2)
                 velocity_x = 4.5f;
             if (!frame_timer && frame_index == 3) {
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 carry_dash_momentum = 0;
-                mode_melee(12.0f);
+                spawn_melee(12.0f);
             }
         }
         return;
@@ -1605,13 +1605,13 @@ void Yuyuko::update_action()
             return;
         if (frame_index >= 4)
             decelerate(0.2f, false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 3)
                 velocity_x = 4.0f;
             if (!frame_timer && frame_index == 4)
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
         }
         return;
 
@@ -1636,7 +1636,7 @@ void Yuyuko::update_action()
                         }
                         packet[2] = count_1 + 16.0;
                         spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
-                        dispatch_character_wave_handle(1);
+                        play_character_sound(1);
                         ++count_1;
                     }
                 } else if (count_0 % 10 == 1 && count_1 < 4) {
@@ -1652,12 +1652,12 @@ void Yuyuko::update_action()
                     }
                     packet[2] = count_1 + 16.0;
                     spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
-                    dispatch_character_wave_handle(1);
+                    play_character_sound(1);
                     ++count_1;
                 }
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterStand);
@@ -1694,7 +1694,7 @@ void Yuyuko::update_action()
                             spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
                         }
 
-                        dispatch_character_wave_handle(1);
+                        play_character_sound(1);
                         ++count_1;
                     }
                 } else if (count_0 % 10 == 1 && count_1 < 3) {
@@ -1709,12 +1709,12 @@ void Yuyuko::update_action()
                         spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
                     }
 
-                    dispatch_character_wave_handle(1);
+                    play_character_sound(1);
                     ++count_1;
                 }
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterStand);
@@ -1770,7 +1770,7 @@ void Yuyuko::update_action()
             }
             ++count_1;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 2)
@@ -1780,7 +1780,7 @@ void Yuyuko::update_action()
                 consume_spirit(200, 45);
                 charge_card_gauge(50);
                 flag_0 = 1;
-                dispatch_character_wave_handle(1);
+                play_character_sound(1);
             }
         }
         return;
@@ -1816,7 +1816,7 @@ void Yuyuko::update_action()
                         }
                         packet[2] = count_1 + 16.0;
                         spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
-                        dispatch_character_wave_handle(1);
+                        play_character_sound(1);
                         ++count_1;
                     }
                 } else if (count_0 % 10 == 1 && count_1 < 4) {
@@ -1832,12 +1832,12 @@ void Yuyuko::update_action()
                     }
                     packet[2] = count_1 + 16.0;
                     spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
-                    dispatch_character_wave_handle(1);
+                    play_character_sound(1);
                     ++count_1;
                 }
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterFall);
@@ -1896,7 +1896,7 @@ void Yuyuko::update_action()
                         }
                         packet[2] = count_1 + 16.0;
                         spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
-                        dispatch_character_wave_handle(1);
+                        play_character_sound(1);
                         ++count_1;
                     }
                 } else if (count_0 % 10 == 1 && count_1 < 4) {
@@ -1912,12 +1912,12 @@ void Yuyuko::update_action()
                     }
                     packet[2] = count_1 + 16.0;
                     spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
-                    dispatch_character_wave_handle(1);
+                    play_character_sound(1);
                     ++count_1;
                 }
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterFall);
@@ -1949,17 +1949,17 @@ void Yuyuko::update_action()
         decelerate(0.5, false);
         if (!input_a)
             button_held = 0;
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             carry_dash_momentum = 0;
         }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 4) {
-                mode_melee(4.0f);
+                spawn_melee(4.0f);
                 carry_dash_momentum = 0;
             }
             if (!frame_timer && frame_index == 4)
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
             if (frame_index >= 6)
                 decelerate(1.0, false);
         }
@@ -1973,7 +1973,7 @@ void Yuyuko::update_action()
             position_y = stage_surface_height_at_x(this);
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         return;
     }
@@ -1983,7 +1983,7 @@ void Yuyuko::update_action()
             button_held = 0;
         if (!sequence_index && flag_0 == 1) {
             if (count_1 % 5 == 0 && count_2 <= 5) {
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
                 float packet[3] = {-135 - 10 * count_2, 8.0f, 1.0f};
@@ -1998,7 +1998,7 @@ void Yuyuko::update_action()
         }
         if (sequence_index == 1 && flag_0 == 1) {
             if (count_1 % 3 == 0 && count_2 <= 8) {
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
                 float packet[3] = {-120 - 7 * count_2, 8.0f, 1.0f};
@@ -2011,7 +2011,7 @@ void Yuyuko::update_action()
             }
             ++count_1;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterStand);
@@ -2036,7 +2036,7 @@ void Yuyuko::update_action()
         resolve_stage_surface_landing_transition();
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterStand);
@@ -2044,7 +2044,7 @@ void Yuyuko::update_action()
         }
         if (!sequence_index && !frame_timer && frame_index == 6) {
             charge_card_gauge(50);
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
             float packet[3] = {0.0f, 15.0f, 3.0f};
@@ -2056,7 +2056,7 @@ void Yuyuko::update_action()
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 4) {
             charge_card_gauge(50);
-            dispatch_character_wave_handle(3);
+            play_character_sound(3);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
             float packet[3] = {0.0f, 15.0f, 3.0f};
@@ -2075,7 +2075,7 @@ void Yuyuko::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time) {
             if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
@@ -2098,7 +2098,7 @@ void Yuyuko::update_action()
                     velocity_y *= 0.25;
                     consume_spirit(200, 60);
                     charge_card_gauge(30);
-                    dispatch_character_wave_handle(3);
+                    play_character_sound(3);
                     acceleration_y = 0.0f;
                     attack_state.collision_result = th105::CollisionHitConfirm;
                 }
@@ -2125,7 +2125,7 @@ void Yuyuko::update_action()
             button_held = 0;
         if (!sequence_index && flag_0 == 1) {
             if (count_1 % 5 == 0 && count_2 <= 5) {
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
                 float packet[3] = {-135 - 10 * count_2, 8.0f, 1.0f};
@@ -2140,7 +2140,7 @@ void Yuyuko::update_action()
         }
         if (sequence_index == 1 && flag_0 == 1) {
             if (count_1 % 3 == 0 && count_2 <= 10) {
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
                 float packet[3] = {-120 - 7 * count_2, 8.0f, 1.0f};
@@ -2153,7 +2153,7 @@ void Yuyuko::update_action()
             }
             ++count_1;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterFall);
@@ -2202,7 +2202,7 @@ void Yuyuko::update_action()
             return;
         }
 
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterFall);
@@ -2211,7 +2211,7 @@ void Yuyuko::update_action()
         if (!sequence_index) {
             if (!frame_timer && frame_index == 6) {
                 charge_card_gauge(50);
-                dispatch_character_wave_handle(3);
+                play_character_sound(3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 consume_spirit(200, 60);
                 float packet[3] = {0.0f, 15.0f, 3.0f};
@@ -2227,7 +2227,7 @@ void Yuyuko::update_action()
         if (sequence_index == 1) {
             if (!frame_timer && frame_index == 4) {
                 charge_card_gauge(50);
-                dispatch_character_wave_handle(3);
+                play_character_sound(3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 consume_spirit(200, 60);
                 float packet[3] = {0.0f, 15.0f, 3.0f};
@@ -2255,7 +2255,7 @@ void Yuyuko::update_action()
             button_held = 0;
         if (!sequence_index && flag_0 == 1) {
             if (count_1 % 5 == 0 && count_2 <= 5) {
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
                 float packet[3] = {10 * (count_2 + 12), 8.0f, 1.0f};
@@ -2270,7 +2270,7 @@ void Yuyuko::update_action()
         }
         if (sequence_index == 1 && flag_0 == 1) {
             if (count_1 % 3 == 0 && count_2 <= 10) {
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
                 float packet[3] = {7 * (-30 - count_2), 8.0f, 1.0f};
@@ -2283,7 +2283,7 @@ void Yuyuko::update_action()
             }
             ++count_1;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterFall);
@@ -2331,7 +2331,7 @@ void Yuyuko::update_action()
         }
         if ((!sequence_index && frame_index <= 2) || sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3) {
@@ -2340,16 +2340,16 @@ void Yuyuko::update_action()
                 acceleration_y = 0.5f;
             }
             if (!frame_timer && frame_index == 3)
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
             if (!frame_timer && frame_index == 4)
-                mode_melee(7.0f);
+                spawn_melee(7.0f);
         }
         return;
 
     case YuyukoSkillYuukochou:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterStand);
@@ -2361,7 +2361,7 @@ void Yuyuko::update_action()
     case YuyukoSkillYuukochou + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterStand);
@@ -2397,7 +2397,7 @@ void Yuyuko::update_action()
                 }
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterFall);
@@ -2442,7 +2442,7 @@ void Yuyuko::update_action()
                 }
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterFall);
@@ -2463,7 +2463,7 @@ void Yuyuko::update_action()
     case YuyukoSkillKoushiNoRei:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 4;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterStand);
@@ -2475,7 +2475,7 @@ void Yuyuko::update_action()
     case YuyukoSkillKoushiNoRei + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 4;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterStand);
@@ -2511,7 +2511,7 @@ void Yuyuko::update_action()
                 }
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterFall);
@@ -2556,7 +2556,7 @@ void Yuyuko::update_action()
                 }
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterFall);
@@ -2579,7 +2579,7 @@ void Yuyuko::update_action()
         attack_state.skill_index = 8;
         if (flag_0 == 1)
             arc_sphere_bloom_emit(16.0f, 12.0, 16.0);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterStand);
@@ -2588,7 +2588,7 @@ void Yuyuko::update_action()
         if (!sequence_index && !frame_timer && frame_index == 3) {
             charge_card_gauge(50);
             consume_spirit(200, 120);
-            dispatch_character_wave_handle(10);
+            play_character_sound(10);
             flag_0 = 1;
         }
 
@@ -2599,7 +2599,7 @@ void Yuyuko::update_action()
         attack_state.skill_index = 8;
         if (flag_0 == 1)
             arc_sphere_bloom_emit(30.0f, 10.0, 20.0);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterStand);
@@ -2608,7 +2608,7 @@ void Yuyuko::update_action()
         if (!sequence_index && !frame_timer && frame_index == 3) {
             charge_card_gauge(50);
             consume_spirit(200, 120);
-            dispatch_character_wave_handle(10);
+            play_character_sound(10);
             flag_0 = 1;
         }
 
@@ -2628,7 +2628,7 @@ void Yuyuko::update_action()
         attack_state.skill_index = 8;
         if (flag_0 == 1)
             arc_sphere_bloom_emit(16.0f, 12.0, 16.0);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterFall);
@@ -2638,7 +2638,7 @@ void Yuyuko::update_action()
             if (!frame_timer && frame_index == 3) {
                 charge_card_gauge(50);
                 consume_spirit(200, 120);
-                dispatch_character_wave_handle(10);
+                play_character_sound(10);
                 flag_0 = 1;
             }
             if (!frame_timer && frame_index == 11)
@@ -2661,7 +2661,7 @@ void Yuyuko::update_action()
         attack_state.skill_index = 8;
         if (flag_0 == 1)
             arc_sphere_bloom_emit(30.0f, 10.0, 20.0);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterFall);
@@ -2671,7 +2671,7 @@ void Yuyuko::update_action()
             if (!frame_timer && frame_index == 3) {
                 charge_card_gauge(50);
                 consume_spirit(200, 120);
-                dispatch_character_wave_handle(10);
+                play_character_sound(10);
                 flag_0 = 1;
             }
             if (!frame_timer && frame_index == 11)
@@ -2683,7 +2683,7 @@ void Yuyuko::update_action()
     case YuyukoSkillMishouNoHikari:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 1;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterStand);
@@ -2695,7 +2695,7 @@ void Yuyuko::update_action()
     case YuyukoSkillMishouNoHikari + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 1;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterStand);
@@ -2717,7 +2717,7 @@ void Yuyuko::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterFall);
@@ -2749,7 +2749,7 @@ void Yuyuko::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterFall);
@@ -2771,7 +2771,7 @@ void Yuyuko::update_action()
     case YuyukoSkillAgehaYari:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 5;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterStand);
@@ -2782,7 +2782,7 @@ void Yuyuko::update_action()
             float packet[3] = {0.0f, 20.0f, 12.0f};
             spawn_offset(YuyukoObjectAgehaYari, 95, 145.0, packet, 3);
             packet[2] = 1.0f;
-            dispatch_character_wave_handle(16);
+            play_character_sound(16);
             charge_card_gauge(50);
             consume_spirit(200, 120);
         }
@@ -2790,7 +2790,7 @@ void Yuyuko::update_action()
     case YuyukoSkillAgehaYari + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 5;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterStand);
@@ -2801,7 +2801,7 @@ void Yuyuko::update_action()
             float packet[3] = {0.0f, 20.0f, 12.0f};
             spawn_offset(YuyukoObjectAgehaYari, 95, 145.0, packet, 3);
             packet[2] = 1.0f;
-            dispatch_character_wave_handle(16);
+            play_character_sound(16);
             charge_card_gauge(50);
             consume_spirit(200, 120);
         }
@@ -2811,7 +2811,7 @@ void Yuyuko::update_action()
         attack_state.skill_index = 2;
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1)
             ring_shikkai_houkou(4.0f);
@@ -2821,7 +2821,7 @@ void Yuyuko::update_action()
         attack_state.skill_index = 2;
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1)
             ring_shikkai_houkou(0.0f);
@@ -2831,12 +2831,12 @@ void Yuyuko::update_action()
         attack_state.skill_index = 6;
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             charge_card_gauge(50);
             consume_spirit(200, 120);
-            dispatch_character_wave_handle(18);
+            play_character_sound(18);
             attack_state.collision_result = th105::CollisionHitConfirm;
             float packet[3] = {0.0f, 10.0f, 0.0f};
             spawn_offset(YuyukoObjectYuureiNoKanmitsu, 55, 180.0, packet, 3);
@@ -2855,12 +2855,12 @@ void Yuyuko::update_action()
         attack_state.skill_index = 6;
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             charge_card_gauge(50);
             consume_spirit(200, 120);
-            dispatch_character_wave_handle(18);
+            play_character_sound(18);
             attack_state.collision_result = th105::CollisionHitConfirm;
             float packet[3] = {-90.0f, 10.0f, 0.0f};
             spawn_offset(YuyukoObjectYuureiNoKanmitsu, 55, 180.0, packet, 3);
@@ -2909,17 +2909,17 @@ void Yuyuko::update_action()
                 spawn_offset(YuyukoObjectKochouYumeNoMaiB, 56, 127.0, packet, 3);
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             velocity_x = 15.0f;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
         }
         if (sequence_index == 2 && !frame_timer && frame_index == 2)
-            dispatch_character_wave_handle(11);
+            play_character_sound(11);
 
         return;
     }
@@ -2958,17 +2958,17 @@ void Yuyuko::update_action()
                 spawn_offset(YuyukoObjectKochouYumeNoMaiB, 56, 127.0, packet, 3);
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             velocity_x = 15.0f;
-            dispatch_character_wave_handle(14);
+            play_character_sound(14);
             consume_spirit(200, 120);
             charge_card_gauge(50);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
         }
         if (sequence_index == 2 && !frame_timer && frame_index == 2)
-            dispatch_character_wave_handle(11);
+            play_character_sound(11);
 
         return;
     }
@@ -2998,7 +2998,7 @@ void Yuyuko::update_action()
                     tilt_2 = -10;
                 if (tilt_2 > 10)
                     tilt_2 = 10;
-                dispatch_character_wave_handle(9);
+                play_character_sound(9);
                 if (flag_4 == 1) {
                     double base = tilt_2 + 30.0;
                     float first[3];
@@ -3017,7 +3017,7 @@ void Yuyuko::update_action()
             }
             ++count_0;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 5) {
             set_action(FighterFall);
@@ -3049,13 +3049,13 @@ void Yuyuko::update_action()
         velocity_x += 0.5;
         if (velocity_x > 0.0f)
             velocity_x = 0.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 1)
                 velocity_x = -20.0f;
             if (!frame_timer && frame_index == 2) {
-                dispatch_character_wave_handle(17);
+                play_character_sound(17);
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
                 petal_sakasa_byoubu(45, 26.0);
@@ -3079,13 +3079,13 @@ void Yuyuko::update_action()
         velocity_x += 0.5;
         if (velocity_x > 0.0f)
             velocity_x = 0.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 1)
                 velocity_x = -20.0f;
             if (!frame_timer && frame_index == 2) {
-                dispatch_character_wave_handle(17);
+                play_character_sound(17);
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
                 petal_sakasa_byoubu(45, 26.0);
@@ -3118,7 +3118,7 @@ void Yuyuko::update_action()
         velocity_x += 0.5;
         if (velocity_x > 0.0f)
             velocity_x = 0.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             set_action(FighterFall);
@@ -3129,7 +3129,7 @@ void Yuyuko::update_action()
                 velocity_x = -20.0f;
                 velocity_y = 10.0f;
                 acceleration_y = 0.35f;
-                dispatch_character_wave_handle(17);
+                play_character_sound(17);
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
                 petal_sakasa_byoubu(80, 40.0);
@@ -3161,12 +3161,12 @@ void Yuyuko::update_action()
                                            20 * signed_facing() * (count_0 + 1) + position_x,
                                            position_y, facing, 1, packet, 3);
             if (count_0 == 1) {
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 consume_spirit(200, 120);
             }
             ++count_0;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 5)
             count_0 = 1;
@@ -3174,12 +3174,12 @@ void Yuyuko::update_action()
 
     case YuyukoSpellGhastlyDream:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if (sequence_index == 2 && sequence_time >= 48) {
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2)
             sequence_time = 0;
@@ -3192,17 +3192,17 @@ void Yuyuko::update_action()
         return;
     case YuyukoSpellYomotsuHirasaka:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if (sequence_index == 1 && sequence_time >= 48) {
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             float packet[3] = {0.0f, 0.0f, 4.0f};
             spawn_offset(YuyukoObjectYomotsuHirasaka, 105, 146.0, packet, 3);
-            dispatch_character_wave_handle(51);
+            play_character_sound(51);
         }
         if (!sequence_index && !frame_timer && frame_index == 2)
             spell_flash(-40, 150.0, 1);
@@ -3211,7 +3211,7 @@ void Yuyuko::update_action()
         if (sequence_index == 4)
             resolve_stage_surface_landing_transition();
         if (sequence_index <= 2)
-            publish_texture_state(2, 2);
+            show_spell_background(2, 2);
         if (sequence_index == 2 || sequence_index == 3) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -3225,12 +3225,12 @@ void Yuyuko::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             float packet[3] = {0.0f, 0.0f, 4.0f};
             spawn_offset(YuyukoObjectYomotsuHirasaka, 105, 146.0, packet, 3);
-            dispatch_character_wave_handle(51);
+            play_character_sound(51);
         }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 2) {
@@ -3249,14 +3249,14 @@ void Yuyuko::update_action()
         return;
     case YuyukoSpellMujuNoYume:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
-        if (advance_frame_and_dispatch())
+        show_spell_background(2, 2);
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 7) {
                 float packet[3] = {0.0f, 25.0f, 0.0f};
                 spawn_offset(YuyukoObjectMujuNoYume, 85, 140.0, packet, 3);
-                dispatch_character_wave_handle(52);
+                play_character_sound(52);
             }
             if (!frame_timer && frame_index == 2)
                 spell_flash(-80, 145.0, 2);
@@ -3264,7 +3264,7 @@ void Yuyuko::update_action()
         return;
     case YuyukoSpellKashoNoEimin:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if (sequence_index == 2 && count_1 >= 60) {
             next_sequence_block();
             return;
@@ -3276,7 +3276,7 @@ void Yuyuko::update_action()
             }
             ++count_1;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2)
             sequence_time = 0;
@@ -3289,32 +3289,32 @@ void Yuyuko::update_action()
         return;
     case YuyukoSpellGensoukyouYomigaeri:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if (sequence_index == 1 && sequence_time >= 24) {
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             float packet[3] = {0.0f, 0.0f, 4.0f};
             spawn_owned_object_via_manager(YuyukoObjectGensoukyouYomigaeri, peer()->position_x,
                                            0.0f, facing, 1, packet, 3);
-            dispatch_character_wave_handle(54);
+            play_character_sound(54);
         }
         if (!sequence_index && !frame_timer && frame_index == 1)
             spell_flash(10, 130.0, 5);
         return;
     case YuyukoSpellMujuPromissoryNote:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
-        if (advance_frame_and_dispatch())
+        show_spell_background(2, 2);
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 7) {
                 float packet[3] = {0.0f, 25.0f, 0.0f};
                 spawn_offset(YuyukoObjectMujuPromissoryNote, 85, 140.0, packet, 3);
-                dispatch_character_wave_handle(52);
+                play_character_sound(52);
             }
             if (!frame_timer && frame_index == 2)
                 spell_flash(-80, 145.0, 4);
@@ -3322,12 +3322,12 @@ void Yuyuko::update_action()
         return;
     case YuyukoSpellChouNoHane:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if (sequence_index == 2 && sequence_time >= 48) {
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2)
             sequence_time = 0;
@@ -3342,13 +3342,13 @@ void Yuyuko::update_action()
                     packet[2] = 12.0f;
                     orbit_spell(YuyukoObjectChouNoHane, packet, false);
                 }
-                dispatch_character_wave_handle(10);
+                play_character_sound(10);
             }
         }
         return;
     case YuyukoSpellAgehaShisou:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if (sequence_index == 1) {
             if (sequence_time % 15 == 0 && count_0 <= 3)
                 pair_ageha_shisou(false);
@@ -3361,7 +3361,7 @@ void Yuyuko::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2)
             sequence_time = 0;
@@ -3377,7 +3377,7 @@ void Yuyuko::update_action()
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
         if (sequence_index <= 2)
-            publish_texture_state(2, 2);
+            show_spell_background(2, 2);
         if (sequence_index == 3 || sequence_index == 4) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -3399,7 +3399,7 @@ void Yuyuko::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2)
             sequence_time = 0;
@@ -3416,15 +3416,15 @@ void Yuyuko::update_action()
 
     case YuyukoSpellYuugaYuugatou:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if (sequence_index == 2 && sequence_time >= 32) {
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
-            dispatch_character_wave_handle(13);
+            play_character_sound(13);
             attack_state.collision_result = th105::CollisionHitConfirm;
             float packet[3];
             for (int angle = 0; angle < 360; angle += 40) {
@@ -3440,10 +3440,10 @@ void Yuyuko::update_action()
         return;
     case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 6) {
-            dispatch_indexed_event_member(SystemSoundSpiritualStrike);
+            play_shared_sound(SystemSoundSpiritualStrike);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
@@ -3455,17 +3455,17 @@ void Yuyuko::update_action()
     case FIGHTER_USE_GUARD_REVERSAL_CARD:
         resolve_stage_surface_landing_transition();
         decelerate(0.5, true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index) {
             if (!frame_timer) {
                 if (frame_index == 4) {
-                    mode_melee(4.0f);
+                    spawn_melee(4.0f);
                     velocity_x = 10.0f;
                     carry_dash_momentum = 0;
                 }
                 if (!frame_timer && frame_index == 5)
-                    dispatch_character_wave_handle(0);
+                    play_character_sound(0);
             }
             if (frame_index >= 6)
                 decelerate(1.2f, false);
@@ -3477,7 +3477,7 @@ void Yuyuko::update_action()
             if (velocity_x < 12.0f)
                 velocity_x = 12.0f;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryIdle);
             return;
         }
@@ -3514,7 +3514,7 @@ void Yuyuko::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryIdle);
             return;
         }
@@ -3556,7 +3556,7 @@ void Yuyuko::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         return;
     case YuyukoMeikaiMysterySpotPattern: {
@@ -3597,7 +3597,7 @@ void Yuyuko::update_action()
                 break;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             float packet[3] = {0.0f, 0.0f, 4.0f};
@@ -3646,7 +3646,7 @@ void Yuyuko::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_time) {
             if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1)
@@ -3667,17 +3667,17 @@ void Yuyuko::update_action()
     }
     case YuyukoChouNoHanePatternB:
         fade_alpha();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_time) {
             if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1)
-                dispatch_character_wave_handle(55);
+                play_character_sound(55);
             if (!sequence_time) {
                 if (!sequence_time && !frame_timer && !frame_index && sequence_index == 3) {
                     position_x =
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(300))) +
                         250.0 + position_x;
-                    dispatch_character_wave_handle(55);
+                    play_character_sound(55);
                 }
                 if (!sequence_time && !frame_timer && !frame_index && sequence_index == 4)
                     return;
@@ -3686,17 +3686,17 @@ void Yuyuko::update_action()
         // Falls through to 726 except for entry 4.
     case YuyukoChouNoHanePatternC:
         fade_alpha();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_time) {
             if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1)
-                dispatch_character_wave_handle(55);
+                play_character_sound(55);
             if (!sequence_time && !frame_timer && !frame_index && sequence_index == 3) {
                 double x = position_x;
                 position_x =
                     x -
                     (static_cast<float>(static_cast<unsigned>(selector_random_roll(300))) + 250.0);
-                dispatch_character_wave_handle(55);
+                play_character_sound(55);
             }
         }
         return;
@@ -3709,7 +3709,7 @@ void Yuyuko::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             facing = -1;
@@ -3744,7 +3744,7 @@ void Yuyuko::update_action()
             if (radius_2 >= 60.0f)
                 radius_2 = 60.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_time && !frame_timer && !frame_index &&
             sequence_index == STORY_HOVER_WINDUP) {
@@ -3754,17 +3754,17 @@ void Yuyuko::update_action()
             payload[2] = 0.0f;
             spawn_owned_object_via_manager(STORY_HOVER_AURA, position_x, position_y, facing, -1,
                                            payload, 3);
-            dispatch_character_wave_handle(17);
+            play_character_sound(17);
         }
         if (sequence_index == STORY_HOVER_APPEARANCE && !frame_timer && frame_index == 2) {
             float payload[3] = {0.0f, 0.0f, 2.0f};
             spawn_owned_object_via_manager(STORY_HOVER_AURA, position_x, position_y + 100.0, facing,
                                            -1, payload, 3);
-            dispatch_character_wave_handle(18);
+            play_character_sound(18);
         }
         return;
     case FighterStorySpellDeclare:
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_index && !frame_timer && frame_index == 7)
             finish_story_state();
@@ -3774,13 +3774,13 @@ void Yuyuko::update_action()
             velocity_y -= 0.3f;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 select_sequence(1);
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         return;
     case FighterStoryEntrance:
@@ -3788,13 +3788,13 @@ void Yuyuko::update_action()
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 select_sequence(2);
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = 0.0f;
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         return;
     case FighterStoryAltEntrance:
@@ -3802,7 +3802,7 @@ void Yuyuko::update_action()
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 select_sequence(2);
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = 0.0f;
                 return;
@@ -3817,12 +3817,12 @@ void Yuyuko::update_action()
             if (position_x < 800.0f)
                 position_x = 800.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         return;
     default:
         update_common_action_state();
         return;
     }
-    advance_frame_and_dispatch();
+    advance_animation();
 }

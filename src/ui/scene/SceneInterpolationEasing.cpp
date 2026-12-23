@@ -1,21 +1,21 @@
-#include "ui/scene/SceneRenderCluster.hpp"
+#include "ui/scene/SceneTimelinePlayer.hpp"
 #include "engine/AngleLookup.hpp"
 namespace th105 {
 
-float SceneRenderCluster::apply_easing(int mode, float value)
+float SceneTimelinePlayer::apply_easing(int mode, float value)
 {
     if (value <= 0.0f)
         return 0.0f;
     if (value >= 1.0f)
         return 1.0f;
     switch (mode) {
-    case 0:
+    case EasingLinear:
         return value;
-    case 1: {
+    case EasingSineIn: {
         float angle = value * 90.0;
         return 1.0f - lookup_orientation_cosine_quantized_abs(angle);
     }
-    case 2: {
+    case EasingSineOut: {
         float angle = value * 90.0;
         return lookup_orientation_sine_quantized_abs(angle);
     }

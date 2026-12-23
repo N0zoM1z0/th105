@@ -16,7 +16,7 @@ public:
                                           float y, signed char facing, unsigned char group,
                                           const float *words, int word_count) = 0;
     virtual void release_all() = 0;
-    virtual void invoke_slot_40_each() = 0;
+    virtual void run_manager_callbacks() = 0;
     virtual void update_objects() = 0;
     virtual void render_group_each(signed char group) = 0;
     virtual void render_stage_projections_each() = 0;
@@ -38,7 +38,7 @@ public:
                                           float y, signed char facing, unsigned char group,
                                           const float *words, int word_count);
     virtual void release_all();
-    virtual void invoke_slot_40_each();
+    virtual void run_manager_callbacks();
     virtual void update_objects();
     virtual void render_group_each(signed char group);
     virtual void render_stage_projections_each();

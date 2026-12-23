@@ -9,7 +9,7 @@
 #include "ui/replay/ReplayMenu.hpp"
 #include "ui/menu/ResultMenu.hpp"
 #include "ui/select/UiMenuStackControl.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "audio/BgmTransition.hpp"
 #include "input/MenuInput.hpp"
 #include "input/Input.hpp"
@@ -60,10 +60,10 @@ int CTitle::update()
 
     HoldCounters *input = get_combined_menu_hold_counters();
     if (cursor.update())
-        dispatch_indexed_event(SystemSoundCursor);
+        play_system_sound(SystemSoundCursor);
 
     if (input->buttons[InputButtonA] == 1) {
-        dispatch_indexed_event(SystemSoundConfirm);
+        play_system_sound(SystemSoundConfirm);
         switch (cursor.selection) {
         case TitleStory:
             prepare_title_match_mode(GAME_MODE_STORY, SESSION_REPLAY_RECORD);
@@ -106,7 +106,7 @@ int CTitle::update()
     }
 
     if (input->buttons[InputButtonB] == 1) {
-        dispatch_indexed_event(SystemSoundCancel);
+        play_system_sound(SystemSoundCancel);
         cursor.selection = TitleExit;
     }
     return SceneTitle;

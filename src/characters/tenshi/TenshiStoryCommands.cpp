@@ -138,7 +138,7 @@ unsigned char Tenshi::handle_character_event(int event_code)
         set_action(TenshiStoryCameraRise);
         return false;
     case TenshiStoryCommandQuake:
-        publish_battle_layout_scalar(6.0f);
+        shake_camera(6.0f);
         return false;
     case TenshiStoryCommandCrashLanding:
         set_action(TenshiStoryCrashLanding);
@@ -146,7 +146,7 @@ unsigned char Tenshi::handle_character_event(int event_code)
         position_y = 100.0f;
         g_battle_camera.force_center_x(1, 640.0f);
         g_battle_camera.force_center_y(1, 0.0f);
-        publish_battle_layout_scalar(25.0f);
+        shake_camera(25.0f);
         return false;
     case TenshiStoryCommandQuakeStrike:
         set_action(TenshiStoryQuakeStrike);

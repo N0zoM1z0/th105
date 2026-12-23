@@ -14,7 +14,7 @@ namespace th105 {
 #define BACKWARD (input_horizontal * facing < 0 || previous_input.horizontal * facing < 0)
 } // namespace th105
 
-void Patchouli::dispatch_input()
+void Patchouli::choose_input_action()
 {
     short const window = attack_state.sequence_block->input_window_or_clash_rank;
     unsigned const flags = attack_state.collision_frame->state_flags;
@@ -22,7 +22,7 @@ void Patchouli::dispatch_input()
     unsigned const movement_override = flags & PatFighterMovementInputOverride;
     if (input_ab == 1 && current_action <= FighterSkillActionLast) {
         input_ab = 4;
-        rotate_front_spell_sequence_entry_to_back();
+        rotate_hand();
         return;
     }
     if (allow_attack_input || movement_override) {
@@ -62,38 +62,38 @@ void Patchouli::dispatch_input()
         if (ON_SURFACE) {
             if (((input_bc > 0 && input_bc < 3) ||
                  previous_input.buttons[th105::InputButtonBC] > 0) &&
-                can_afford_hand_entry(0)) {
+                can_afford_hand_card(0)) {
                 if (try_use_skill_or_system_card(window))
                     return;
                 if (window <= 100 && hand[0].record_id >= FighterSpellCardFirst &&
                     hand[0].record_id <= FighterSpellCardLast && CANCEL_BY_HIT_ALLOWED) {
                     switch (hand[0].record_id) {
                     case PatchouliCardStElmoPillar:
-                        dispatch_spell_card_action(PatchouliSpellStElmoPillar, window);
+                        start_spell_card(PatchouliSpellStElmoPillar, window);
                         return;
                     case PatchouliCardNoachianDeluge:
-                        dispatch_spell_card_action(PatchouliSpellNoachianDeluge, window);
+                        start_spell_card(PatchouliSpellNoachianDeluge, window);
                         return;
                     case PatchouliCardElementalHarvester:
-                        dispatch_spell_card_action(PatchouliSpellElementalHarvester, window);
+                        start_spell_card(PatchouliSpellElementalHarvester, window);
                         return;
                     case PatchouliCardRoyalFlare:
-                        dispatch_spell_card_action(PatchouliSpellRoyalFlare, window);
+                        start_spell_card(PatchouliSpellRoyalFlare, window);
                         return;
                     case PatchouliCardSilentSelene:
-                        dispatch_spell_card_action(PatchouliSpellSilentSelene, window);
+                        start_spell_card(PatchouliSpellSilentSelene, window);
                         return;
                     case ELEMENT_ORB_CARD:
-                        dispatch_spell_card_action(CAST_ELEMENT_ORBS, window);
+                        start_spell_card(CAST_ELEMENT_ORBS, window);
                         return;
                     case PatchouliCardJellyfishPrincess:
-                        dispatch_spell_card_action(PatchouliSpellJellyfishPrincess, window);
+                        start_spell_card(PatchouliSpellJellyfishPrincess, window);
                         return;
                     case PatchouliCardSatelliteHimawari:
-                        dispatch_spell_card_action(PatchouliSpellSatelliteHimawari, window);
+                        start_spell_card(PatchouliSpellSatelliteHimawari, window);
                         return;
                     case PatchouliCardPhotosynthesis:
-                        dispatch_spell_card_action(PatchouliSpellPhotosynthesis, window);
+                        start_spell_card(PatchouliSpellPhotosynthesis, window);
                         return;
                     }
                 }
@@ -193,11 +193,11 @@ void Patchouli::dispatch_input()
         } else {
             if (((input_bc > 0 && input_bc < 3) ||
                  previous_input.buttons[th105::InputButtonBC] > 0) &&
-                can_afford_hand_entry(0) && window <= 100 &&
+                can_afford_hand_card(0) && window <= 100 &&
                 hand[0].record_id >= FighterSpellCardFirst &&
                 hand[0].record_id <= FighterSpellCardLast && CANCEL_BY_HIT_ALLOWED &&
                 hand[0].record_id == PatchouliCardNoachianDeluge) {
-                dispatch_spell_card_action(PatchouliSpellNoachianDeluge + SpellAirborne, window);
+                start_spell_card(PatchouliSpellNoachianDeluge + SpellAirborne, window);
                 return;
             }
             if (spirit >= 200 && CANCEL_BY_HIT_ALLOWED) {
@@ -232,16 +232,15 @@ void Patchouli::dispatch_input()
                                            previous_input.buttons[th105::InputButtonA] > 0)) {
         if (ON_SURFACE) {
             if (current_action == FighterGroundDashForward && input_vertical == 0 && FORWARD_HELD &&
-                window <= lookup_command_gate_value(FighterDashAttackA))
+                window <= cancel_window_of(FighterDashAttackA))
                 START_ACTION(FighterDashAttackA);
             if (CANCEL_BY_HIT_ALLOWED) {
-                if (DOWN_HELD && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterAttack3A))
+                if (DOWN_HELD && FORWARD_HELD && window <= cancel_window_of(FighterAttack3A))
                     START_ACTION(FighterAttack3A);
-                if (DOWN_HELD && window <= lookup_command_gate_value(FighterAttack2A))
+                if (DOWN_HELD && window <= cancel_window_of(FighterAttack2A))
                     START_ACTION(FighterAttack2A);
                 if (input_vertical == 0 && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterAttack6A))
+                    window <= cancel_window_of(FighterAttack6A))
                     START_ACTION(FighterAttack6A);
             }
             if (attack_state.collision_result != 0 &&
@@ -253,25 +252,24 @@ void Patchouli::dispatch_input()
             }
             float const delta = position_x - attack_state.opponent->position_x;
             float const distance = std::fabs(delta);
-            if (distance > 120.0 && window <= lookup_command_gate_value(FighterAttackFarA) &&
+            if (distance > 120.0 && window <= cancel_window_of(FighterAttackFarA) &&
                 CANCEL_BY_HIT_ALLOWED)
                 START_ACTION(FighterAttackFarA);
-            if (window <= lookup_command_gate_value(FighterAttackA) && CANCEL_BY_HIT_ALLOWED)
+            if (window <= cancel_window_of(FighterAttackA) && CANCEL_BY_HIT_ALLOWED)
                 START_ACTION(FighterAttackA);
         } else {
             if (CANCEL_BY_HIT_ALLOWED) {
                 if ((input_vertical < 0 || previous_input.vertical < 0) && input_horizontal == 0 &&
-                    window <= lookup_command_gate_value(FighterAirAttack8A))
+                    window <= cancel_window_of(FighterAirAttack8A))
                     START_ACTION(FighterAirAttack8A);
-                if (DOWN_HELD && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterAirAttack2A))
+                if (DOWN_HELD && FORWARD_HELD && window <= cancel_window_of(FighterAirAttack2A))
                     START_ACTION(FighterAirAttack2A);
-                if (DOWN_HELD && window <= lookup_command_gate_value(FighterAirAttack2A))
+                if (DOWN_HELD && window <= cancel_window_of(FighterAirAttack2A))
                     START_ACTION(FighterAirAttack2A);
                 if (input_vertical == 0 && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterAirAttack6A))
+                    window <= cancel_window_of(FighterAirAttack6A))
                     START_ACTION(FighterAirAttack6A);
-                if (window <= lookup_command_gate_value(FighterAirAttackA) && CANCEL_BY_HIT_ALLOWED)
+                if (window <= cancel_window_of(FighterAirAttackA) && CANCEL_BY_HIT_ALLOWED)
                     START_ACTION(FighterAirAttackA);
             }
         }
@@ -285,38 +283,35 @@ void Patchouli::dispatch_input()
                 START_ACTION(FighterDashShotB);
             if (CANCEL_BY_HIT_ALLOWED) {
                 if (DOWN_HELD && FORWARD_HELD && spirit >= 200 &&
-                    window <= lookup_command_gate_value(FighterShot2B))
+                    window <= cancel_window_of(FighterShot2B))
                     START_ACTION(FighterShot2B);
-                if (DOWN_HELD && spirit >= 200 &&
-                    window <= lookup_command_gate_value(FighterShot2B))
+                if (DOWN_HELD && spirit >= 200 && window <= cancel_window_of(FighterShot2B))
                     START_ACTION(FighterShot2B);
                 if (input_vertical == 0) {
-                    if (BACKWARD && spirit >= 200 &&
-                        window <= lookup_command_gate_value(FighterShot4B))
+                    if (BACKWARD && spirit >= 200 && window <= cancel_window_of(FighterShot4B))
                         START_ACTION(FighterShot4B);
                     if (input_vertical == 0 && FORWARD_HELD) {
                         if (spirit < 200)
                             goto shot_c_inputs;
-                        if (window <= lookup_command_gate_value(FighterShot6B))
+                        if (window <= cancel_window_of(FighterShot6B))
                             START_ACTION(FighterShot6B);
                     }
                 }
-                if (spirit >= 200 && window <= lookup_command_gate_value(FighterShotB) &&
+                if (spirit >= 200 && window <= cancel_window_of(FighterShotB) &&
                     CANCEL_BY_HIT_ALLOWED)
                     START_ACTION(FighterShotB);
             }
         } else {
             if (CANCEL_BY_HIT_ALLOWED) {
-                if (DOWN_HELD && spirit >= 200 &&
-                    window <= lookup_command_gate_value(FighterAirShot2B))
+                if (DOWN_HELD && spirit >= 200 && window <= cancel_window_of(FighterAirShot2B))
                     START_ACTION(FighterAirShot2B);
                 if (input_vertical == 0 && BACKWARD) {
                     if (spirit < 200)
                         goto shot_c_inputs;
-                    if (window <= lookup_command_gate_value(FighterAirShot4B))
+                    if (window <= cancel_window_of(FighterAirShot4B))
                         START_ACTION(FighterAirShot4B);
                 }
-                if (spirit >= 200 && window <= lookup_command_gate_value(FighterAirShotB) &&
+                if (spirit >= 200 && window <= cancel_window_of(FighterAirShotB) &&
                     CANCEL_BY_HIT_ALLOWED)
                     START_ACTION(FighterAirShotB);
             }
@@ -332,35 +327,34 @@ shot_c_inputs:
             if (!CANCEL_BY_HIT_ALLOWED)
                 return;
             if (DOWN_HELD && FORWARD_HELD && spirit >= 200 &&
-                window <= lookup_command_gate_value(FighterShot2C))
+                window <= cancel_window_of(FighterShot2C))
                 START_ACTION(FighterShot2C);
-            if (DOWN_HELD && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2C))
+            if (DOWN_HELD && spirit >= 200 && window <= cancel_window_of(FighterShot2C))
                 START_ACTION(FighterShot2C);
             if (input_vertical == 0 && FORWARD_HELD) {
                 if (spirit < 200)
                     return;
-                if (window <= lookup_command_gate_value(FighterShot6C))
+                if (window <= cancel_window_of(FighterShot6C))
                     START_ACTION(FighterShot6C);
             }
-            if (spirit >= 200 && window <= lookup_command_gate_value(FighterShotC) &&
-                CANCEL_BY_HIT_ALLOWED)
+            if (spirit >= 200 && window <= cancel_window_of(FighterShotC) && CANCEL_BY_HIT_ALLOWED)
                 START_ACTION(FighterShotC);
         } else {
             if (CANCEL_BY_HIT_ALLOWED) {
                 if (input_vertical <= 0) {
                     if (FORWARD_HELD && spirit >= 200 &&
-                        window <= lookup_command_gate_value(FighterAirShot6C))
+                        window <= cancel_window_of(FighterAirShot6C))
                         START_ACTION(FighterAirShot6C);
                     if (input_vertical <= 0)
                         goto fallback_air_shot_c;
                 }
                 if (spirit < 200)
                     return;
-                if (window <= lookup_command_gate_value(FighterAirShot2C))
+                if (window <= cancel_window_of(FighterAirShot2C))
                     START_ACTION(FighterAirShot2C);
             }
         fallback_air_shot_c:
-            if (spirit >= 200 && window <= lookup_command_gate_value(FighterAirShotC) &&
+            if (spirit >= 200 && window <= cancel_window_of(FighterAirShotC) &&
                 CANCEL_BY_HIT_ALLOWED)
                 START_ACTION(FighterAirShotC);
         }

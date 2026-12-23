@@ -597,7 +597,7 @@ void TenshiObject::finalize_action()
         if (sequence_index == 12)
             rotation_z = spawn_params[SpawnParamHeading];
         if (sequence_index == 13) {
-            owner_character->dispatch_character_wave_handle(56);
+            owner_character->play_character_sound(56);
             sequence_time = 0;
             payload[0] = spawn_params[SpawnParamHeading];
             payload[1] = 180;

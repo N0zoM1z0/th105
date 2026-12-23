@@ -191,7 +191,7 @@ void __fastcall decrement_fighter_timers_and_cleanup(Character *fighter)
         fighter->fighter_category != FighterCategoryStoryOpponent) {
         fighter->draw_card_into_hand();
         // Notify and clear the charge even if the draw queue was empty.
-        fighter->dispatch_indexed_event_member(CardChargeFullSound);
+        fighter->play_shared_sound(CardChargeFullSound);
         fighter->card_gauge = 0;
         update_spirit_recovery(fighter);
         return;

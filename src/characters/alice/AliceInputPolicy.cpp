@@ -11,7 +11,7 @@
 #include "characters/InputPolicyMacros.hpp"
 
 using namespace th105;
-void Alice::dispatch_input()
+void Alice::choose_input_action()
 {
     short const window = attack_state.sequence_block->input_window_or_clash_rank;
     unsigned const flags = attack_state.collision_frame->state_flags;
@@ -19,7 +19,7 @@ void Alice::dispatch_input()
     unsigned const movement_override = flags & PatFighterMovementInputOverride;
     if (input_ab == 1 && current_action <= FighterSkillActionLast) {
         input_ab = 4;
-        rotate_front_spell_sequence_entry_to_back();
+        rotate_hand();
         return;
     }
     if (allow_attack_input || movement_override) {
@@ -59,41 +59,41 @@ void Alice::dispatch_input()
         if (ON_SURFACE) {
             if (((input_bc > 0 && input_bc < 3) ||
                  previous_input.buttons[th105::InputButtonBC] > 0) &&
-                can_afford_hand_entry(0)) {
+                can_afford_hand_card(0)) {
                 if (try_use_skill_or_system_card(window))
                     return;
                 if (window <= 100 && hand[0].record_id >= FighterSpellCardFirst &&
                     hand[0].record_id <= FighterSpellCardLast && CANCEL_BY_HIT_ALLOWED) {
                     switch (hand[0].record_id) {
                     case AliceCardArtfulSacrifice:
-                        dispatch_spell_card_action(AliceSpellArtfulSacrifice, window);
+                        start_spell_card(AliceSpellArtfulSacrifice, window);
                         return;
                     case AliceCardLittleLegion:
-                        dispatch_spell_card_action(AliceSpellLittleLegion, window);
+                        start_spell_card(AliceSpellLittleLegion, window);
                         return;
                     case AliceCardShanghaiDoll:
-                        dispatch_spell_card_action(AliceSpellShanghaiDoll, window);
+                        start_spell_card(AliceSpellShanghaiDoll, window);
                         return;
                     case AliceCardReturnInanimateness:
-                        dispatch_spell_card_action(AliceSpellReturnInanimateness, window);
+                        start_spell_card(AliceSpellReturnInanimateness, window);
                         return;
                     case AliceCardDollsWar:
-                        dispatch_spell_card_action(AliceSpellDollsWar, window);
+                        start_spell_card(AliceSpellDollsWar, window);
                         return;
                     case AliceCardHouraiDoll:
-                        dispatch_spell_card_action(AliceSpellHouraiDoll, window);
+                        start_spell_card(AliceSpellHouraiDoll, window);
                         return;
                     case AliceCardSeekerDolls:
-                        dispatch_spell_card_action(AliceSpellSeekerDolls, window);
+                        start_spell_card(AliceSpellSeekerDolls, window);
                         return;
                     case AliceCardHollandDoll:
-                        dispatch_spell_card_action(AliceSpellHollandDoll, window);
+                        start_spell_card(AliceSpellHollandDoll, window);
                         return;
                     case AliceCardFutureBunraku:
-                        dispatch_spell_card_action(AliceSpellFutureBunraku, window);
+                        start_spell_card(AliceSpellFutureBunraku, window);
                         return;
                     case AliceCardTripWire:
-                        dispatch_spell_card_action(SPELL_COMMAND_PLACED_DOLLS, window);
+                        start_spell_card(SPELL_COMMAND_PLACED_DOLLS, window);
                         return;
                     }
                 }
@@ -192,7 +192,7 @@ void Alice::dispatch_input()
             }
         } else {
             if ((input_bc > 0 && input_bc < 3) || previous_input.buttons[th105::InputButtonBC] > 0)
-                can_afford_hand_entry(0);
+                can_afford_hand_card(0);
             if (spirit >= 200 && CANCEL_BY_HIT_ALLOWED) {
                 if ((secondary_command_flags & COMMAND_623_C) &&
                     skill_levels[AliceLevelNingyouMusou] >= 2 &&
@@ -251,16 +251,15 @@ void Alice::dispatch_input()
                                            previous_input.buttons[th105::InputButtonA] > 0)) {
         if (ON_SURFACE) {
             if (current_action == FighterGroundDashForward && input_vertical == 0 && FORWARD_HELD &&
-                window <= lookup_command_gate_value(FighterDashAttackA))
+                window <= cancel_window_of(FighterDashAttackA))
                 START_ACTION(FighterDashAttackA);
             if (CANCEL_BY_HIT_ALLOWED) {
-                if (DOWN_HELD && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterAttack3A))
+                if (DOWN_HELD && FORWARD_HELD && window <= cancel_window_of(FighterAttack3A))
                     START_ACTION(FighterAttack3A);
-                if (DOWN_HELD && window <= lookup_command_gate_value(FighterAttack2A))
+                if (DOWN_HELD && window <= cancel_window_of(FighterAttack2A))
                     START_ACTION(FighterAttack2A);
                 if (input_vertical == 0 && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterAttack6A))
+                    window <= cancel_window_of(FighterAttack6A))
                     START_ACTION(FighterAttack6A);
             }
             if (attack_state.collision_result != 0 &&
@@ -274,22 +273,22 @@ void Alice::dispatch_input()
             }
             float const delta = position_x - attack_state.opponent->position_x;
             float const distance = std::fabs(delta);
-            if (distance > 140.0f && window <= lookup_command_gate_value(FighterAttackFarA) &&
+            if (distance > 140.0f && window <= cancel_window_of(FighterAttackFarA) &&
                 CANCEL_BY_HIT_ALLOWED)
                 START_ACTION(FighterAttackFarA);
-            if (window <= lookup_command_gate_value(FighterAttackA) && CANCEL_BY_HIT_ALLOWED)
+            if (window <= cancel_window_of(FighterAttackA) && CANCEL_BY_HIT_ALLOWED)
                 START_ACTION(FighterAttackA);
         } else {
             if (CANCEL_BY_HIT_ALLOWED) {
                 if ((input_vertical < 0 || previous_input.vertical < 0) && input_horizontal == 0 &&
-                    window <= lookup_command_gate_value(FighterAirAttack8A))
+                    window <= cancel_window_of(FighterAirAttack8A))
                     START_ACTION(FighterAirAttack8A);
-                if (DOWN_HELD && window <= lookup_command_gate_value(FighterAirAttack2A))
+                if (DOWN_HELD && window <= cancel_window_of(FighterAirAttack2A))
                     START_ACTION(FighterAirAttack2A);
                 if (input_vertical == 0 && FORWARD_HELD &&
-                    window <= lookup_command_gate_value(FighterAirAttack6A))
+                    window <= cancel_window_of(FighterAirAttack6A))
                     START_ACTION(FighterAirAttack6A);
-                if (window <= lookup_command_gate_value(FighterAirAttackA) && CANCEL_BY_HIT_ALLOWED)
+                if (window <= cancel_window_of(FighterAirAttackA) && CANCEL_BY_HIT_ALLOWED)
                     START_ACTION(FighterAirAttackA);
             }
         }
@@ -302,18 +301,17 @@ void Alice::dispatch_input()
                 START_ACTION(FighterDashShotB);
             if (CANCEL_BY_HIT_ALLOWED) {
                 if (DOWN_HELD && FORWARD_HELD && spirit >= 200 &&
-                    window <= lookup_command_gate_value(FighterShot2B))
+                    window <= cancel_window_of(FighterShot2B))
                     START_ACTION(FighterShot2B);
-                if (DOWN_HELD && spirit >= 200 &&
-                    window <= lookup_command_gate_value(FighterShot2B))
+                if (DOWN_HELD && spirit >= 200 && window <= cancel_window_of(FighterShot2B))
                     START_ACTION(FighterShot2B);
                 if (input_vertical == 0 && FORWARD_HELD) {
                     if (spirit < 200)
                         goto group6fc;
-                    if (window <= lookup_command_gate_value(FighterShot6B))
+                    if (window <= cancel_window_of(FighterShot6B))
                         START_ACTION(FighterShot6B);
                 }
-                if (spirit >= 200 && window <= lookup_command_gate_value(FighterShotB) &&
+                if (spirit >= 200 && window <= cancel_window_of(FighterShotB) &&
                     CANCEL_BY_HIT_ALLOWED)
                     START_ACTION(FighterShotB);
             }
@@ -322,10 +320,10 @@ void Alice::dispatch_input()
                 if (DOWN_HELD) {
                     if (spirit < 200)
                         goto group6fc;
-                    if (window <= lookup_command_gate_value(FighterAirShot2B))
+                    if (window <= cancel_window_of(FighterAirShot2B))
                         START_ACTION(FighterAirShot2B);
                 }
-                if (spirit >= 200 && window <= lookup_command_gate_value(FighterAirShotB) &&
+                if (spirit >= 200 && window <= cancel_window_of(FighterAirShotB) &&
                     CANCEL_BY_HIT_ALLOWED)
                     START_ACTION(FighterAirShotB);
             }
@@ -341,31 +339,30 @@ group6fc:
             if (!CANCEL_BY_HIT_ALLOWED)
                 return;
             if (DOWN_HELD && FORWARD_HELD && spirit >= 200 &&
-                window <= lookup_command_gate_value(FighterShot2C))
+                window <= cancel_window_of(FighterShot2C))
                 START_ACTION(FighterShot2C);
-            if (DOWN_HELD && spirit >= 200 && window <= lookup_command_gate_value(FighterShot2C))
+            if (DOWN_HELD && spirit >= 200 && window <= cancel_window_of(FighterShot2C))
                 START_ACTION(FighterShot2C);
             if (input_vertical == 0 && FORWARD_HELD) {
                 if (spirit < 200)
                     return;
-                if (window <= lookup_command_gate_value(FighterShot6C))
+                if (window <= cancel_window_of(FighterShot6C))
                     START_ACTION(FighterShot6C);
             }
-            if (spirit >= 200 && window <= lookup_command_gate_value(FighterShotC) &&
-                CANCEL_BY_HIT_ALLOWED)
+            if (spirit >= 200 && window <= cancel_window_of(FighterShotC) && CANCEL_BY_HIT_ALLOWED)
                 START_ACTION(FighterShotC);
         } else {
             if (!CANCEL_BY_HIT_ALLOWED)
                 return;
-            if (DOWN_HELD && spirit >= 200 && window <= lookup_command_gate_value(FighterAirShot2C))
+            if (DOWN_HELD && spirit >= 200 && window <= cancel_window_of(FighterAirShot2C))
                 START_ACTION(FighterAirShot2C);
             if (input_vertical == 0 && FORWARD_HELD) {
                 if (spirit < 200)
                     return;
-                if (window <= lookup_command_gate_value(FighterAirShot6C))
+                if (window <= cancel_window_of(FighterAirShot6C))
                     START_ACTION(FighterAirShot6C);
             }
-            if (spirit >= 200 && window <= lookup_command_gate_value(FighterAirShotC) &&
+            if (spirit >= 200 && window <= cancel_window_of(FighterAirShotC) &&
                 CANCEL_BY_HIT_ALLOWED)
                 START_ACTION(FighterAirShotC);
         }

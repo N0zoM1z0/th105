@@ -34,12 +34,12 @@ CMenuEnd::CMenuEnd(CBattleManagerBase *owner) : battle_owner(owner)
     initialize_runtime();
     hide_profile_message();
     if (get_network_session() != 0)
-        g_profile_network_pair = 1;
+        g_show_session_names = 1;
 }
 
 CMenuEnd::~CMenuEnd()
 {
-    g_profile_network_pair = 0;
+    g_show_session_names = 0;
     design.virtual_cleanup();
 }
 

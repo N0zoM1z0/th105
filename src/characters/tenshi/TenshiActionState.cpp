@@ -1,5 +1,5 @@
 #include "battle/effects/EffectIds.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include <cmath>
 #include "battle/collision/CollisionResults.hpp"
@@ -66,7 +66,7 @@ __forceinline void Tenshi::dash_effects(bool reverse, double height, bool ahead)
     emit_effect(CommonEffectDashBurst, position_x, position_y + height,
                 reverse ? static_cast<unsigned char>(-facing) : static_cast<unsigned char>(facing),
                 1);
-    dispatch_indexed_event_member(SystemSoundDash);
+    play_shared_sound(SystemSoundDash);
 }
 
 __forceinline void Tenshi::ground_face()
@@ -167,13 +167,13 @@ __forceinline void Tenshi::dash_hisou_no_ken_a()
 __forceinline void Tenshi::spell_flash(int xoff, double yoff, int outcome)
 {
     pending_time_stop = 40;
-    dispatch_indexed_event_member(SystemSoundSpellDeclare);
+    play_shared_sound(SystemSoundSpellDeclare);
     emit_effect(CommonEffectSpellCall,
                 xoff == 0 ? position_x
                           : (xoff < 0 ? position_x - (-xoff * facing) : xoff * facing + position_x),
                 position_y + yoff, facing, 1);
-    dispatch_indexed_sequence_window(0, outcome, 60);
-    advance_secondary_event_effect_cycle();
+    use_hand_card(0, outcome, 60);
+    advance_weather_forecast();
 }
 
 __forceinline void Tenshi::burst_payload(float *packet, float count, double step, int xoff,
@@ -205,7 +205,7 @@ __forceinline void Tenshi::smoke_b_pair()
     emit_effect(CommonEffectSmokeB, position_x, position_y, -facing, -1);
 }
 
-__forceinline short Tenshi::card()
+__forceinline short Tenshi::current_card_id()
 {
     return hand[0].record_id;
 }
@@ -233,13 +233,13 @@ void Tenshi::update_action()
         armor_buff_frames = 0;
     if (attack_state.health <= 0 && fighter_category == FighterCategoryStoryOpponent &&
         current_action >= FighterAirHit && current_action <= FighterHitReactionLast) {
-        if (hand_count > 0 && (card() <= 15 || card() >= 248))
+        if (hand_count > 0 && (current_card_id() <= 15 || current_card_id() >= 248))
             announce_weather(WEATHER_NONE);
         terrain_targets_active = 0;
     }
     if (fighter_category == FighterCategoryStoryOpponent && hand_count == 1 &&
         finale_intro_state == FINALE_INTRO_NOT_SPAWNED && attack_state.health <= 0) {
-        if (card() >= 16 && card() <= 19) {
+        if (current_card_id() >= 16 && current_card_id() <= 19) {
             finale_intro_state = FINALE_INTRO_FALLING;
             float payload[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(FINALE_INTRO_EFFECT, position_x, position_y + 100.0,
@@ -273,7 +273,7 @@ void Tenshi::update_action()
     case FighterCrouchDown:
         resolve_stage_surface_landing_transition();
         idle_motion();
-        if (advance_frame_and_dispatch() && frame_index == 0)
+        if (advance_animation() && frame_index == 0)
             set_action(FighterCrouch);
         return;
     case FighterCrouch:
@@ -283,7 +283,7 @@ void Tenshi::update_action()
     case FighterStandUp:
         resolve_stage_surface_landing_transition();
         idle_motion();
-        if (advance_frame_and_dispatch() && frame_index == 0)
+        if (advance_animation() && frame_index == 0)
             set_action(FighterStand);
         return;
     case FighterWalkForward:
@@ -309,7 +309,7 @@ void Tenshi::update_action()
                 return;
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (AT_SEQUENCE_START(1)) {
             velocity_x = 0.0f;
             velocity_y = 16.5f;
@@ -332,7 +332,7 @@ void Tenshi::update_action()
                 return;
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (AT_SEQUENCE_START(1)) {
             velocity_x = 6.0f;
             velocity_y = 16.5f;
@@ -355,7 +355,7 @@ void Tenshi::update_action()
                 return;
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (AT_SEQUENCE_START(1)) {
             velocity_x = -6.0f;
             velocity_y = 16.5f;
@@ -377,7 +377,7 @@ void Tenshi::update_action()
     case FighterLand:
         resolve_stage_surface_landing_transition();
         zero_velocity_acceleration();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (input_vertical == 0)
                 set_action(FighterStand);
             else
@@ -395,8 +395,8 @@ void Tenshi::update_action()
         if (sequence_index == 4 && finale_intro_state == FINALE_INTRO_LANDED) {
             if (++count_0 == 300) {
                 start_scene_fade_in(0xffffffffu, 20);
-                publish_battle_layout_scalar(10.0f);
-                dispatch_character_wave_handle(54);
+                shake_camera(10.0f);
+                play_character_sound(54);
                 count_0 = 0;
                 float payload[3] = {0.0f, 0.0f, 0.0f};
                 for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
@@ -409,24 +409,24 @@ void Tenshi::update_action()
             }
             if (count_0 >= 280) {
                 state_1 = 3;
-                dispatch_character_wave_handle(56);
+                play_character_sound(56);
             } else if (count_0 >= 180) {
                 if (count_0 % 10 == 0) {
-                    dispatch_character_wave_handle(18);
-                    publish_battle_layout_scalar(4.0f);
+                    play_character_sound(18);
+                    shake_camera(4.0f);
                 }
                 state_1 = 2;
             } else if (count_0 >= 60) {
                 if (count_0 % 10 == 0) {
-                    dispatch_character_wave_handle(18);
-                    publish_battle_layout_scalar(2.0f);
+                    play_character_sound(18);
+                    shake_camera(2.0f);
                 }
                 state_1 = 1;
             }
         }
         if (sequence_index == 5) {
             if (count_0 % 10 == 0)
-                publish_battle_layout_scalar(10.0f);
+                shake_camera(10.0f);
             ++count_0;
             int i = 0;
             float *position = &terrain_segment_heights[0];
@@ -449,14 +449,14 @@ void Tenshi::update_action()
                 }
             }
         }
-        advance_frame_and_dispatch();
+        advance_animation();
         if (AT_SEQUENCE_START(2)) {
             if (fighter_category == FighterCategoryStoryOpponent && hand_count == 1 &&
-                card() >= 16 && card() <= 19)
+                current_card_id() >= 16 && current_card_id() <= 19)
                 select_sequence(4);
             else if (!lost_match) {
                 if (hand_count > 0 && fighter_category == FighterCategoryStoryOpponent &&
-                    card() >= 248)
+                    current_card_id() >= 248)
                     restore_health_to_max();
                 set_action(FighterGetUp);
                 defeat_state = FighterDefeatNone;
@@ -475,7 +475,7 @@ void Tenshi::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -504,7 +504,7 @@ void Tenshi::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -525,7 +525,7 @@ void Tenshi::update_action()
         return;
     case FighterGetUp:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
                 set_action(FighterStoryIdle);
                 melee_invulnerable_time = 3;
@@ -542,7 +542,7 @@ void Tenshi::update_action()
     case FighterGroundDashForward:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0)
                 dash_dust(false);
@@ -584,7 +584,7 @@ void Tenshi::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             velocity_x = 0.0f;
             return;
@@ -606,7 +606,7 @@ void Tenshi::update_action()
         }
         if ((sequence_index == 1 || sequence_index == 2) && sequence_time % 5 == 0)
             dash_dust(false);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 0 && !frame_timer && frame_index == 3) {
             work_short_0 = 0;
             velocity_x = 11.0f;
@@ -627,7 +627,7 @@ void Tenshi::update_action()
         }
         if (sequence_index < 3 && sequence_time % 5 == 0)
             dash_dust(true);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_time == 0) {
             if (!frame_timer && !frame_index && sequence_index == 1) {
                 velocity_x = -11.0f;
@@ -646,7 +646,7 @@ void Tenshi::update_action()
             velocity_x = 0.0f;
             carry_dash_momentum = 0;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             carry_dash_momentum = 0;
         }
@@ -669,7 +669,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         {
@@ -700,7 +700,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         {
@@ -731,7 +731,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         {
@@ -762,7 +762,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         {
@@ -793,7 +793,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
         {
@@ -807,13 +807,13 @@ void Tenshi::update_action()
         return;
     }
     case FighterFlight: {
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterFall);
             return;
         }
         if (sequence_time == 0) {
             if (frame_timer == 0 && frame_index == 0 && sequence_index == 1)
-                dispatch_indexed_event_member(SystemSoundDash);
+                play_shared_sound(SystemSoundDash);
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 6) {
                 set_action(FighterFall);
                 return;
@@ -955,7 +955,7 @@ void Tenshi::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         return;
     case FighterBorderEscapeJump: {
@@ -976,7 +976,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (AT_SEQUENCE_START(1)) {
             velocity_x = 0.0f;
             velocity_y = 22.5f;
@@ -1005,7 +1005,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (AT_SEQUENCE_START(1)) {
             velocity_x = 10.0f;
             velocity_y = 18.0f;
@@ -1034,7 +1034,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
-        advance_frame_and_dispatch();
+        advance_animation();
         if (AT_SEQUENCE_START(1)) {
             velocity_x = -10.0f;
             velocity_y = 18.0f;
@@ -1048,7 +1048,7 @@ void Tenshi::update_action()
     case FighterGroundBorderEscapeForward:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
-        advance_frame_and_dispatch();
+        advance_animation();
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0)
                 dash_dust(false);
@@ -1083,7 +1083,7 @@ void Tenshi::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStand);
             velocity_x = 0.0f;
             return;
@@ -1106,7 +1106,7 @@ void Tenshi::update_action()
         }
         if (sequence_index >= 2 && sequence_time % 5 == 0)
             dash_dust(true);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (sequence_time == 0) {
             if (!frame_timer && !frame_index && sequence_index == 1) {
@@ -1129,7 +1129,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 1 && sequence_time % 5 == 0)
             dash_dust(false);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (sequence_index == 0 && !frame_timer && frame_index == 3) {
             work_short_0 = 0;
@@ -1152,10 +1152,10 @@ void Tenshi::update_action()
                     carry_dash_momentum = 0;
                 }
             }
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 set_action(FighterStand);
             if (!frame_timer && frame_index == 3) {
-                dispatch_indexed_event_member(SystemSoundSwingMedium);
+                play_shared_sound(SystemSoundSwingMedium);
                 carry_dash_momentum = 0;
             }
         }
@@ -1171,7 +1171,7 @@ void Tenshi::update_action()
                 carry_dash_momentum = 0;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(1)) {
             set_action(FighterStand);
@@ -1185,7 +1185,7 @@ void Tenshi::update_action()
                 carry_dash_momentum = 0;
             }
             if (!frame_timer && frame_index == 5)
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
         }
         if (frame_index > 3) {
             velocity_x -= 1.0;
@@ -1207,7 +1207,7 @@ void Tenshi::update_action()
         }
         if (!input_a)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(1)) {
             set_action(FighterStand);
@@ -1233,7 +1233,7 @@ void Tenshi::update_action()
                     carry_dash_momentum = 0;
                 }
                 if (!frame_timer && frame_index == 7)
-                    dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                    play_shared_sound(SystemSoundSwingHeavy);
             }
         }
         if (sequence_index == 1) {
@@ -1245,7 +1245,7 @@ void Tenshi::update_action()
             if (!frame_timer && frame_index == 2) {
                 velocity_x = 20.0f;
                 carry_dash_momentum = 0;
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
             }
         }
         return;
@@ -1259,10 +1259,10 @@ void Tenshi::update_action()
                     carry_dash_momentum = 0;
                 }
             }
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 set_action(FighterCrouch);
             if (!frame_timer && frame_index == 2)
-                dispatch_indexed_event_member(SystemSoundSwingMedium);
+                play_shared_sound(SystemSoundSwingMedium);
         }
         return;
     case FighterAttack3A:
@@ -1276,7 +1276,7 @@ void Tenshi::update_action()
         }
         if (!input_a)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(1)) {
             set_action(FighterStand);
@@ -1285,7 +1285,7 @@ void Tenshi::update_action()
         if (sequence_index != 0)
             return;
         if (!frame_timer && frame_index == 3)
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         if (!frame_timer && frame_index == 4)
             velocity_x = 5.0f;
         if (frame_index >= 4) {
@@ -1302,10 +1302,10 @@ void Tenshi::update_action()
                 if (velocity_x < 0.0f)
                     velocity_x = 0.0f;
             }
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 set_action(FighterStand);
             if (!frame_timer && frame_index == 3)
-                dispatch_indexed_event_member(SystemSoundSwingMedium);
+                play_shared_sound(SystemSoundSwingMedium);
         }
         return;
     case FighterAirAttackA:
@@ -1316,10 +1316,10 @@ void Tenshi::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (!frame_timer && frame_index == 2)
-            dispatch_indexed_event_member(SystemSoundSwingLight);
+            play_shared_sound(SystemSoundSwingLight);
         return;
     case FighterAirAttack6A:
         if (!input_a)
@@ -1337,13 +1337,13 @@ void Tenshi::update_action()
                 velocity_x = 2.0f;
             if (frame_index <= 6 && count_0 > 0) {
                 if (count_0 % 10 == 1)
-                    dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                    play_shared_sound(SystemSoundSwingHeavy);
                 ++count_0;
             }
             if (frame_index <= 8 && velocity_y <= -3.0f)
                 velocity_y = -3.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (AT_SEQUENCE_START(1)) {
             set_action(FighterFall);
@@ -1375,7 +1375,7 @@ void Tenshi::update_action()
             next_sequence_block();
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
-            publish_battle_layout_scalar(5.0f);
+            shake_camera(5.0f);
             float payload[3] = {0.0f, 20.0f, 1.0f};
             for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
                 payload[0] =
@@ -1387,9 +1387,9 @@ void Tenshi::update_action()
                     spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
                                                    facing, -1, payload, 3);
             }
-            dispatch_character_wave_handle(2);
+            play_character_sound(2);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (AT_SEQUENCE_START(1)) {
             velocity_x = 0.0f;
@@ -1404,10 +1404,10 @@ void Tenshi::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (sequence_index == 0 && !frame_timer && frame_index == 2) {
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
             velocity_y = 8.5f;
             acceleration_y = 0.5f;
         }
@@ -1427,12 +1427,12 @@ void Tenshi::update_action()
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (sequence_index == 1 && !frame_timer && !frame_index &&
             attack_state.remaining_hits > 0) {
             attack_state.collision_result = 0;
-            dispatch_indexed_event_member(SystemSoundSwingMedium);
+            play_shared_sound(SystemSoundSwingMedium);
         }
         return;
 
@@ -1444,11 +1444,11 @@ void Tenshi::update_action()
                 if (velocity_x < 0.0f)
                     velocity_x = 0.0f;
             }
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 set_action(FighterStand);
             if (!frame_timer) {
                 if (frame_index == 1)
-                    dispatch_indexed_event_member(SystemSoundSwingMedium);
+                    play_shared_sound(SystemSoundSwingMedium);
                 if (!frame_timer && frame_index == 2) {
                     velocity_x = 15.0f;
                     carry_dash_momentum = 0;
@@ -1464,12 +1464,12 @@ void Tenshi::update_action()
                 if (velocity_x < 0.0f)
                     velocity_x = 0.0f;
             }
-            if (advance_frame_and_dispatch())
+            if (advance_animation())
                 set_action(FighterStand);
             if (!frame_timer) {
                 if (frame_index == 3) {
                     velocity_x = 15.0f;
-                    dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                    play_shared_sound(SystemSoundSwingHeavy);
                     carry_dash_momentum = 0;
                 }
                 if (!frame_timer && frame_index == 5)
@@ -1481,7 +1481,7 @@ void Tenshi::update_action()
         resolve_stage_surface_landing_transition();
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(1)) {
             set_action(FighterStand);
@@ -1497,7 +1497,7 @@ void Tenshi::update_action()
             spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, packet, 3);
             charge_card_gauge(30);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
             consume_spirit(200, 45);
         }
         return;
@@ -1505,7 +1505,7 @@ void Tenshi::update_action()
         resolve_stage_surface_landing_transition();
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(1)) {
             set_action(FighterStand);
@@ -1520,7 +1520,7 @@ void Tenshi::update_action()
             float x = 50 * static_cast<signed char>(direction) + static_cast<double>(position_x);
             spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, packet, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
             consume_spirit(200, 45);
             charge_card_gauge(30);
         }
@@ -1529,7 +1529,7 @@ void Tenshi::update_action()
         resolve_stage_surface_landing_transition();
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (!frame_timer && frame_index == 3) {
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1541,7 +1541,7 @@ void Tenshi::update_action()
             float x = 70 * static_cast<signed char>(direction) + static_cast<double>(position_x);
             spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, packet, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            dispatch_character_wave_handle(0);
+            play_character_sound(0);
             consume_spirit(200, 45);
             charge_card_gauge(30);
         }
@@ -1560,7 +1560,7 @@ void Tenshi::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(1)) {
             set_action(FighterFall);
@@ -1580,7 +1580,7 @@ void Tenshi::update_action()
                 float x =
                     70 * static_cast<signed char>(direction) + static_cast<double>(position_x);
                 spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, packet, 3);
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 consume_spirit(200, 45);
                 charge_card_gauge(30);
             }
@@ -1604,7 +1604,7 @@ void Tenshi::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(1)) {
             set_action(FighterFall);
@@ -1624,7 +1624,7 @@ void Tenshi::update_action()
                 float x =
                     70 * static_cast<signed char>(direction) + static_cast<double>(position_x);
                 spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, packet, 3);
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 consume_spirit(200, 45);
                 charge_card_gauge(30);
             }
@@ -1648,7 +1648,7 @@ void Tenshi::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(1)) {
             set_action(FighterFall);
@@ -1668,7 +1668,7 @@ void Tenshi::update_action()
                 float x =
                     70 * static_cast<signed char>(direction) + static_cast<double>(position_x);
                 spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, packet, 3);
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 consume_spirit(200, 45);
                 charge_card_gauge(30);
             }
@@ -1686,10 +1686,10 @@ void Tenshi::update_action()
             velocity_x = 0.0f;
         if (sequence_index == 1 || sequence_index == 2) {
             if (sequence_time % 14 == 0)
-                dispatch_indexed_event_member(SystemSoundSwingMedium);
+                play_shared_sound(SystemSoundSwingMedium);
             ++count_0;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if ((sequence_index == 1 || sequence_index == 2) &&
             (frame_index == 0 || frame_index == 4) && !frame_timer)
@@ -1703,7 +1703,7 @@ void Tenshi::update_action()
             position_y = stage_surface_height_at_x(this);
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         return;
     case FighterShotC:
@@ -1713,7 +1713,7 @@ void Tenshi::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8) {
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1733,7 +1733,7 @@ void Tenshi::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8) {
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1748,12 +1748,12 @@ void Tenshi::update_action()
         return;
     case FighterShot2C:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterCrouch);
         if (!sequence_index && !frame_timer && frame_index == 6) {
             attack_state.collision_result = th105::CollisionHitConfirm;
             spawn_object_ring(100.0);
-            attack_state.owner_fighter->dispatch_character_wave_handle(1);
+            attack_state.owner_fighter->play_character_sound(1);
             consume_spirit(200, 60);
             charge_card_gauge(50);
         }
@@ -1775,7 +1775,7 @@ void Tenshi::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(4)) {
             set_action(FighterFall);
@@ -1813,7 +1813,7 @@ void Tenshi::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(4)) {
             set_action(FighterFall);
@@ -1846,7 +1846,7 @@ void Tenshi::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(1)) {
             set_action(FighterFall);
@@ -1856,7 +1856,7 @@ void Tenshi::update_action()
             if (frame_index == 6) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 spawn_object_ring(120.0);
-                attack_state.owner_fighter->dispatch_character_wave_handle(1);
+                attack_state.owner_fighter->play_character_sound(1);
                 consume_spirit(200, 60);
                 charge_card_gauge(50);
             }
@@ -1870,10 +1870,10 @@ void Tenshi::update_action()
             velocity_x -= 0.4f;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 4) {
-            dispatch_indexed_event_member(SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
             carry_dash_momentum = 0;
         }
         return;
@@ -1882,7 +1882,7 @@ void Tenshi::update_action()
         attack_state.skill_index = 0;
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (sequence_index || frame_timer || frame_index != 10)
             return;
@@ -1895,7 +1895,7 @@ void Tenshi::update_action()
         emit_effect(CommonEffectSmokeB, position_x, position_y, -facing, -1);
         consume_spirit(200, 120);
         charge_card_gauge(50);
-        publish_battle_layout_scalar(10.0f);
+        shake_camera(10.0f);
         return;
     }
     case TenshiSkillKongiNoKen + SkillStrong: {
@@ -1903,7 +1903,7 @@ void Tenshi::update_action()
         attack_state.skill_index = 0;
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (sequence_index || frame_timer || frame_index != 10)
             return;
@@ -1916,7 +1916,7 @@ void Tenshi::update_action()
         emit_effect(CommonEffectSmokeB, position_x, position_y, -facing, -1);
         consume_spirit(200, 120);
         charge_card_gauge(50);
-        publish_battle_layout_scalar(10.0f);
+        shake_camera(10.0f);
         return;
     }
 
@@ -1925,7 +1925,7 @@ void Tenshi::update_action()
         attack_state.skill_index = 4;
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (sequence_index || frame_timer || frame_index != 10)
             return;
@@ -1991,9 +1991,9 @@ void Tenshi::update_action()
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             emit_effect(CommonEffectSmokeB, position_x, position_y, -facing, -1);
             consume_spirit(200, 120);
-            dispatch_character_wave_handle(18);
+            play_character_sound(18);
             charge_card_gauge(50);
-            publish_battle_layout_scalar(10.0f);
+            shake_camera(10.0f);
         }
         return;
     case TenshiSkillPunishmentPillar:
@@ -2001,7 +2001,7 @@ void Tenshi::update_action()
         attack_state.skill_index = 1;
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 6) {
             float packet[3] = {90.0f, 30.0f, 0.0f};
@@ -2017,7 +2017,7 @@ void Tenshi::update_action()
             }
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(11);
+            play_character_sound(11);
         }
         return;
     case TenshiSkillPunishmentPillar + SkillStrong:
@@ -2025,7 +2025,7 @@ void Tenshi::update_action()
         attack_state.skill_index = 1;
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 6) {
             float packet[3] = {90.0f, 30.0f, 0.0f};
@@ -2040,13 +2040,13 @@ void Tenshi::update_action()
             }
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(11);
+            play_character_sound(11);
         }
         return;
     case SUMMON_SKILL_ORBITERS:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 5;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (sequence_index != 0)
             return;
@@ -2068,7 +2068,7 @@ void Tenshi::update_action()
             orbiter_window_ticks = 60 * (skill_levels[TenshiLevelGuardianKeystone] + 2);
             consume_spirit(200, 45);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(16);
+            play_character_sound(16);
         }
         if (frame_index >= 6)
             orbiter_window_ticks = 60 * (skill_levels[TenshiLevelGuardianKeystone] + 2);
@@ -2076,27 +2076,27 @@ void Tenshi::update_action()
     case RELEASE_ONE_ORBITER:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 5;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 6) {
             attack_state.collision_result = th105::CollisionHitConfirm;
             orbiter_release_command = ORBITER_RELEASE_AIMED;
             consume_spirit(200, 45);
             charge_card_gauge(25);
-            dispatch_character_wave_handle(11);
+            play_character_sound(11);
         }
         return;
     case RELEASE_ALL_ORBITERS:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 5;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 6) {
             attack_state.collision_result = th105::CollisionHitConfirm;
             orbiter_release_command = ORBITER_RELEASE_GROUP;
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            dispatch_character_wave_handle(11);
+            play_character_sound(11);
         }
         return;
     case TenshiSkillHisouNoIkou:
@@ -2104,7 +2104,7 @@ void Tenshi::update_action()
         attack_state.skill_index = 2;
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8) {
             float packet[3] = {-10.0f, 20.0f, 3.0f};
@@ -2126,7 +2126,7 @@ void Tenshi::update_action()
         attack_state.skill_index = 2;
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8) {
             float packet[3] = {-10.0f, 20.0f, 3.0f};
@@ -2158,14 +2158,14 @@ void Tenshi::update_action()
         }
         if (sequence_index <= 1 && !input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterFall);
         if (AT_SEQUENCE_START(1)) {
             set_action(FighterFall);
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 6) {
-            dispatch_character_wave_handle(7);
+            play_character_sound(7);
             velocity_x = -4.0f;
             velocity_y = 8.0f;
             acceleration_y = 0.5f;
@@ -2183,7 +2183,7 @@ void Tenshi::update_action()
         attack_state.skill_index = 6;
         if (!input_b)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8)
             spawn_vertical_pair();
@@ -2197,7 +2197,7 @@ void Tenshi::update_action()
         attack_state.skill_index = 6;
         if (!input_c)
             button_held = 0;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8)
             spawn_vertical_pair();
@@ -2220,7 +2220,7 @@ void Tenshi::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(4))
             set_action(FighterFall);
@@ -2250,7 +2250,7 @@ void Tenshi::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(4))
             set_action(FighterFall);
@@ -2281,7 +2281,7 @@ void Tenshi::update_action()
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(3)) {
             set_action(FighterStand);
@@ -2295,7 +2295,7 @@ void Tenshi::update_action()
                 velocity_x = 11.5f;
             if (skill_levels[TenshiLevelHisouNoKen] >= 4)
                 velocity_x = 13.0f;
-            dispatch_character_wave_handle(19);
+            play_character_sound(19);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
         }
         if (sequence_index == 1) {
@@ -2316,7 +2316,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 2 && !frame_timer) {
             if (frame_index == 1)
-                dispatch_character_wave_handle(14);
+                play_character_sound(14);
             if (!frame_timer && frame_index == 2 && skill_levels[TenshiLevelHisouNoKen] >= 4) {
                 float packet[3];
                 packet[1] = 20.0f;
@@ -2359,7 +2359,7 @@ void Tenshi::update_action()
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(3)) {
             set_action(FighterStand);
@@ -2373,7 +2373,7 @@ void Tenshi::update_action()
                 velocity_x = 17.0f;
             if (skill_levels[TenshiLevelHisouNoKen] >= 4)
                 velocity_x = 19.0f;
-            dispatch_character_wave_handle(19);
+            play_character_sound(19);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
         }
         if (sequence_index == 1) {
@@ -2394,7 +2394,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 2 && !frame_timer) {
             if (frame_index == 1)
-                dispatch_character_wave_handle(14);
+                play_character_sound(14);
             if (!frame_timer && frame_index == 2 && skill_levels[TenshiLevelHisouNoKen] >= 4) {
                 float packet[3];
                 packet[1] = 20.0f;
@@ -2425,13 +2425,13 @@ void Tenshi::update_action()
     case TenshiSkillScarletThoughtSword:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 7;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 2) {
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
             }
@@ -2439,7 +2439,7 @@ void Tenshi::update_action()
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
                 burst_hisou_no_ken_b(100, 3.0f);
-                dispatch_character_wave_handle(17);
+                play_character_sound(17);
             }
         }
         return;
@@ -2451,11 +2451,11 @@ void Tenshi::update_action()
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 2) {
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
                 attack_state.remaining_hits = 1;
@@ -2463,7 +2463,7 @@ void Tenshi::update_action()
             }
             if (!frame_timer) {
                 if (frame_index == 7) {
-                    dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                    play_shared_sound(SystemSoundSwingHeavy);
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                     velocity_x = 20.0f;
@@ -2472,7 +2472,7 @@ void Tenshi::update_action()
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                     burst_hisou_no_ken_b(100, 3.0f);
-                    dispatch_character_wave_handle(17);
+                    play_character_sound(17);
                 }
             }
         }
@@ -2503,7 +2503,7 @@ void Tenshi::update_action()
                 tilt_2 = -10;
             if (tilt_2 > 10)
                 tilt_2 = 10;
-            dispatch_character_wave_handle(29);
+            play_character_sound(29);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
@@ -2517,7 +2517,7 @@ void Tenshi::update_action()
                                                position_x + 48 * facing, position_y + 104.0, facing,
                                                1, packet, 3);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(1)) {
             float packet[3] = {0.0f, 0.0f, 4.0f};
@@ -2559,20 +2559,20 @@ void Tenshi::update_action()
             spawn_owned_object_via_manager(TenshiObjectShotC, x, position_y, direction, 1, packet,
                                            3);
             if (count_0 == 1) {
-                dispatch_character_wave_handle(0);
+                play_character_sound(0);
                 consume_spirit(200, 120);
             }
             ++count_0;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 5)
             count_0 = 1;
         return;
     case TenshiSpellFujouDojouNoKen:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
-        if (advance_frame_and_dispatch())
+        show_spell_background(2, 2);
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 8)
@@ -2584,13 +2584,13 @@ void Tenshi::update_action()
                 spawn_owned_object_via_manager(TenshiObjectFujouDojouNoKen, position_x, position_y,
                                                -facing, 1, packet, 3);
                 smoke_b_pair();
-                publish_battle_layout_scalar(10.0f);
+                shake_camera(10.0f);
             }
         }
         return;
     case TenshiSpellHisouHiHisouNoKen:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if (!sequence_index && attack_state.collision_result == th105::CollisionHitConfirm) {
             attack_state.opponent->set_action(FighterHeldDoubledOver);
             attack_state.opponent->zero_velocity_acceleration();
@@ -2599,10 +2599,10 @@ void Tenshi::update_action()
             float y = attack_state.opponent->position_y + 100.0;
             spawn_owned_object_via_manager(TenshiObjectHisouHiHisouNoKen,
                                            attack_state.opponent->position_x, y, 1, 1, packet, 3);
-            dispatch_character_wave_handle(51);
+            play_character_sound(51);
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(1))
             set_action(FighterStand);
@@ -2615,17 +2615,17 @@ void Tenshi::update_action()
             }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) {
-            forward_hit_quantity(1750, 800, 1, 1);
+            deal_direct_damage(1750, 800, 1, 1);
             attack_state.opponent->attack_state.hit_velocity_x = 24.0f;
             attack_state.opponent->attack_state.hit_velocity_y = 15.0f;
             attack_state.opponent->set_action(FighterAirHitLaunchedWallBounce);
-            dispatch_character_wave_handle(52);
-            publish_battle_layout_scalar(10.0f);
+            play_character_sound(52);
+            shake_camera(10.0f);
             attack_state.opponent->weather_seal_time = 900;
         }
         return;
     case TenshiSpellTendouZehiNoKen:
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if ((!sequence_index && frame_index <= 3) || sequence_index == 4)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 1) {
@@ -2664,7 +2664,7 @@ void Tenshi::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(1))
             sequence_time = 0;
@@ -2677,7 +2677,7 @@ void Tenshi::update_action()
                 velocity_x = 15.0f;
                 velocity_y = 35.0f;
                 acceleration_y = 0.5f;
-                dispatch_character_wave_handle(50);
+                play_character_sound(50);
                 packet[2] = 4.0f;
                 spawn_owned_object_via_manager(TenshiObjectTendouZehiNoKen, position_x, position_y,
                                                facing, -1, packet, 3);
@@ -2686,8 +2686,8 @@ void Tenshi::update_action()
         return;
     case TenshiSpellSenyuuKourakuNoKen:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
-        if (advance_frame_and_dispatch())
+        show_spell_background(2, 2);
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 8)
@@ -2697,8 +2697,8 @@ void Tenshi::update_action()
                 spawn_owned_object_via_manager(TenshiObjectSenyuuKourakuNoKen, position_x,
                                                position_y, facing, 1, packet, 3);
                 smoke_b_pair();
-                publish_battle_layout_scalar(3.0f);
-                dispatch_character_wave_handle(10);
+                shake_camera(3.0f);
+                play_character_sound(10);
                 packet[1] = 20.0f;
                 packet[2] = 1.0f;
                 burst_payload(packet, 8.0f, 45.0, 0, 0.0, false, TenshiObjectHisouNoKenB);
@@ -2707,14 +2707,14 @@ void Tenshi::update_action()
         return;
     case TenshiSpellTenkeiKishouNoKen:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if (flag_0 == 1) {
             roll_0 = static_cast<unsigned>(selector_random_roll(360));
             float packet[3] = {roll_0 + 180.0, 300.0f, 3.0f};
             spawn_owned_object_via_manager(TenshiObjectTenkeiKishouNoKen, position_x,
                                            position_y + 100.0, facing, 1, packet, 3);
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(1))
             set_action(FighterStand);
@@ -2773,7 +2773,7 @@ void Tenshi::update_action()
                     packet[2] = 5.0f;
                     burst_payload(packet, 12.0f, 30.0, 120, 90.0, false,
                                   TenshiObjectTenkeiKishouNoKen);
-                    dispatch_character_wave_handle(55);
+                    play_character_sound(55);
                 }
             }
         }
@@ -2781,7 +2781,7 @@ void Tenshi::update_action()
     case TenshiSpellKanameishiPress:
         if ((!sequence_index && frame_index <= 3) || sequence_index == 6)
             resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if ((sequence_index == 0 || sequence_index == 1) && attack_state.collision_result) {
             if (++count_0 >= 6) {
                 count_0 = 0;
@@ -2798,7 +2798,7 @@ void Tenshi::update_action()
             next_sequence_block();
             velocity_y = -50.0f;
             attack_state.remaining_hits = 1;
-            dispatch_character_wave_handle(53);
+            play_character_sound(53);
             float packet[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(TenshiObjectKanameishiPress, position_x, position_y,
                                            facing, -1, packet, 3);
@@ -2809,7 +2809,7 @@ void Tenshi::update_action()
             double y = position_y;
             if (stage_surface_height_at_x(this) + 150.0 >= y) {
                 zero_velocity_acceleration();
-                publish_battle_layout_scalar(20.0f);
+                shake_camera(20.0f);
                 select_sequence(4);
                 position_y = stage_surface_height_at_x(this) + 150.0;
                 float packet[3] = {0.0f, 25.0f, 1.0f};
@@ -2826,7 +2826,7 @@ void Tenshi::update_action()
                             TenshiObjectHisouNoKenB, 100 * facing + static_cast<double>(position_x),
                             stage_surface_height_at_x(this), facing, -1, packet, 3);
                 }
-                dispatch_character_wave_handle(54);
+                play_character_sound(54);
                 return;
             }
         }
@@ -2839,7 +2839,7 @@ void Tenshi::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(1))
             sequence_time = 0;
@@ -2852,7 +2852,7 @@ void Tenshi::update_action()
                 velocity_x = 7.0f;
                 velocity_y = 35.0f;
                 acceleration_y = 0.5f;
-                dispatch_character_wave_handle(50);
+                play_character_sound(50);
             }
         }
         if (sequence_index == 4 && !frame_timer && frame_index == 5) {
@@ -2863,16 +2863,16 @@ void Tenshi::update_action()
         return;
     case TenshiSpellMunenMusou:
         resolve_stage_surface_landing_transition();
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if (sequence_index == 1 && sequence_time >= 36) {
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(1)) {
-            publish_battle_layout_scalar(10.0f);
-            dispatch_character_wave_handle(57);
+            shake_camera(10.0f);
+            play_character_sound(57);
             float packet[3];
             for (float n = 0.0f; n < 12.0f; n = n + 1.0) {
                 packet[0] = n * 30.0;
@@ -2903,7 +2903,7 @@ void Tenshi::update_action()
             armor_buff_frames = 900;
         return;
     case TenshiSpellScarletWeatherRhapsody:
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if (sequence_index == 1) {
             if (g_weather_timer >= 5)
                 g_weather_timer -= 5;
@@ -2916,11 +2916,11 @@ void Tenshi::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(1)) {
-            publish_battle_layout_scalar(10.0f);
-            dispatch_character_wave_handle(56);
+            shake_camera(10.0f);
+            play_character_sound(56);
             float packet[3] = {15.0f, 0.0f, 3.0f};
             int direction = static_cast<unsigned char>(facing);
             float y = position_y + 130.0;
@@ -2932,7 +2932,7 @@ void Tenshi::update_action()
             spell_flash(-55, 220.0, 5);
         return;
     case TenshiSpellScarletWeatherRhapsody + SpellAirborne:
-        publish_texture_state(2, 2);
+        show_spell_background(2, 2);
         if (sequence_index == 1) {
             if (g_weather_timer >= 5)
                 g_weather_timer -= 5;
@@ -2954,11 +2954,11 @@ void Tenshi::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(1)) {
-            publish_battle_layout_scalar(10.0f);
-            dispatch_character_wave_handle(56);
+            shake_camera(10.0f);
+            play_character_sound(56);
             float packet[3] = {15.0f, 0.0f, 3.0f};
             int direction = static_cast<unsigned char>(facing);
             float y = position_y + 130.0;
@@ -2973,10 +2973,10 @@ void Tenshi::update_action()
         return;
     case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 6) {
-            dispatch_indexed_event_member(SystemSoundSpiritualStrike);
+            play_shared_sound(SystemSoundSpiritualStrike);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
@@ -2992,12 +2992,12 @@ void Tenshi::update_action()
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 5) {
                 velocity_x = 15.0f;
-                dispatch_indexed_event_member(SystemSoundSwingHeavy);
+                play_shared_sound(SystemSoundSwingHeavy);
                 carry_dash_momentum = 0;
             }
             if (!frame_timer && frame_index == 7)
@@ -3009,7 +3009,7 @@ void Tenshi::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (AT_SEQUENCE_START(1)) {
             float packet[3] = {0.0f, 0.0f, 0.0f};
@@ -3048,7 +3048,7 @@ void Tenshi::update_action()
                 }
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
-                publish_battle_layout_scalar(5.0f);
+                shake_camera(5.0f);
                 float packet[3] = {0.0f, 20.0f, 1.0f};
                 burst_payload(packet, 8.0f, 45.0, 0, 0.0, false, TenshiObjectHisouNoKenB);
                 next_sequence_block();
@@ -3080,8 +3080,8 @@ void Tenshi::update_action()
                 break;
             }
             if (count_1 % 10 == 1 && count_3 <= spread) {
-                dispatch_character_wave_handle(10);
-                publish_battle_layout_scalar(4.0f);
+                play_character_sound(10);
+                shake_camera(4.0f);
                 if (count_3 == 0)
                     terrain_segment_heights[segment_2] = 0.0f;
                 else {
@@ -3096,7 +3096,7 @@ void Tenshi::update_action()
             }
             ++count_1;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             face_opponent_and_flip_horizontal_velocity();
             if (selector_random_roll(100) > 50u ||
                 attack_state.opponent->attack_state.health <= 0) {
@@ -3152,12 +3152,12 @@ void Tenshi::update_action()
             }
             ++count_0;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(TenshiEarthCalmingStonePattern);
         return;
     case TenshiEarthCalmingStonePattern:
         resolve_stage_surface_landing_transition();
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             face_opponent_and_flip_horizontal_velocity();
             set_action(FighterStoryJump);
             if (facing == 1) {
@@ -3192,14 +3192,14 @@ void Tenshi::update_action()
         return;
     case TenshiWorldOverlookPattern:
         position_y = stage_surface_height_at_x(this);
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             if (g_battle_difficulty != DifficultyEasy)
                 set_action(TenshiWorldOverlookFollowUp);
             else
                 set_action(FighterStoryIdle);
         }
         if (!sequence_index && !frame_timer && frame_index == 10) {
-            dispatch_character_wave_handle(10);
+            play_character_sound(10);
             if (!terrain_targets_active) {
                 terrain_targets_active = 1;
                 float packet[3] = {0.0f, 0.0f, 0.0f};
@@ -3278,7 +3278,7 @@ void Tenshi::update_action()
                 break;
             }
             if (sequence_time % interval == 0) {
-                dispatch_character_wave_handle(1);
+                play_character_sound(1);
                 angle_0 += 20.0;
                 float packet[3];
                 packet[0] = angle_0;
@@ -3306,7 +3306,7 @@ void Tenshi::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch()) {
+        if (advance_animation()) {
             set_action(FighterStoryIdle);
             face_opponent_and_flip_horizontal_velocity();
         }
@@ -3317,7 +3317,7 @@ void Tenshi::update_action()
         return;
     case TenshiScarletWeatherRhapsodyTerrainStage:
         if (state_4 == 5 && sequence_time % 5 == 0)
-            publish_battle_layout_scalar(5.0f);
+            shake_camera(5.0f);
         if (!sequence_index) {
             if (!sequence_time && !frame_timer && !frame_index) {
                 float *height = &terrain_segment_heights[0];
@@ -3383,7 +3383,7 @@ void Tenshi::update_action()
                 cpu_input_plan = CPU_PLAN_UNSELECTED;
                 control_delay = 120;
                 cpu_combo_roll = 0;
-                dispatch_indexed_event_member(SystemSoundSpellDeclare);
+                play_shared_sound(SystemSoundSpellDeclare);
                 flag_3 = 1;
             }
             position_y = stage_surface_height_at_x(this) + 200.0;
@@ -3403,11 +3403,11 @@ void Tenshi::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         return;
     case FighterStorySpellDeclare:
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (sequence_index || frame_timer || frame_index != 7)
             return;
@@ -3416,14 +3416,14 @@ void Tenshi::update_action()
         if (g_battle_stage == 5)
             announce_weather(WEATHER_RANDOM);
         else
-            publish_texture_state(2, -1);
+            show_spell_background(2, -1);
         restore_health_to_max();
         control_step = 0;
         control_phase = 1;
         cpu_input_plan = CPU_PLAN_UNSELECTED;
         control_delay = 0;
         cpu_combo_roll = 0;
-        dispatch_indexed_event_member(SystemSoundSpellDeclare);
+        play_shared_sound(SystemSoundSpellDeclare);
         return;
     case TenshiScarletWeatherRhapsodyPattern:
         if (sequence_index == 1) {
@@ -3436,7 +3436,7 @@ void Tenshi::update_action()
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (AT_SEQUENCE_START(1)) {
             story_spell_result_eligible = 1;
@@ -3449,16 +3449,16 @@ void Tenshi::update_action()
             cpu_input_plan = CPU_PLAN_UNSELECTED;
             control_delay = 0;
             cpu_combo_roll = 0;
-            dispatch_indexed_event_member(SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
         }
         return;
     case TenshiStoryCrashLanding:
         if (!sequence_index) {
             velocity_y = -5.0f;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                publish_battle_layout_scalar(5.0f);
+                shake_camera(5.0f);
                 float packet[3] = {0.0f, 20.0f, 1.0f};
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
                 burst_payload(packet, 8.0f, 45.0, 0, 0.0, false, TenshiObjectHisouNoKenB);
                 next_sequence_block();
                 zero_velocity_acceleration();
@@ -3466,22 +3466,22 @@ void Tenshi::update_action()
                 return;
             }
             if (!frame_timer && frame_index == 5)
-                dispatch_character_wave_handle(50);
+                play_character_sound(50);
         }
         if (sequence_index == 2 && sequence_time >= 20) {
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         return;
     case TenshiStoryQuakeStrike:
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_index && !frame_timer && frame_index == 11) {
             smoke_b_pair();
-            publish_battle_layout_scalar(10.0f);
-            dispatch_character_wave_handle(10);
+            shake_camera(10.0f);
+            play_character_sound(10);
         }
         return;
     case TenshiStoryHeldQuakeStrike:
@@ -3489,12 +3489,12 @@ void Tenshi::update_action()
             next_sequence_block();
             return;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_index && !frame_timer && frame_index == 9) {
             smoke_b_pair();
-            publish_battle_layout_scalar(10.0f);
-            dispatch_character_wave_handle(12);
+            shake_camera(10.0f);
+            play_character_sound(12);
         }
         return;
     case TenshiStoryCameraRise:
@@ -3513,10 +3513,10 @@ void Tenshi::update_action()
                 next_sequence_block();
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
-                publish_battle_layout_scalar(5.0f);
+                shake_camera(5.0f);
                 float packet[3] = {0.0f, 20.0f, 1.0f};
                 burst_payload(packet, 8.0f, 45.0, 0, 0.0, false, TenshiObjectHisouNoKenB);
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
             }
         }
         if (sequence_index == 2 || sequence_index == 3) {
@@ -3525,11 +3525,11 @@ void Tenshi::update_action()
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(4);
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (AT_SEQUENCE_START(2)) {
             velocity_y = 6.0f;
@@ -3544,10 +3544,10 @@ void Tenshi::update_action()
                 next_sequence_block();
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
-                publish_battle_layout_scalar(5.0f);
+                shake_camera(5.0f);
                 float packet[3] = {0.0f, 20.0f, 1.0f};
                 burst_payload(packet, 8.0f, 45.0, 0, 0.0, false, TenshiObjectHisouNoKenB);
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
             }
         }
         if (sequence_index == 2 || sequence_index == 3) {
@@ -3556,12 +3556,12 @@ void Tenshi::update_action()
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(4);
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 position_x = 480.0f;
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(2)) {
             velocity_y = 6.0f;
@@ -3576,10 +3576,10 @@ void Tenshi::update_action()
                 next_sequence_block();
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
-                publish_battle_layout_scalar(5.0f);
+                shake_camera(5.0f);
                 float packet[3] = {0.0f, 20.0f, 1.0f};
                 burst_payload(packet, 8.0f, 45.0, 0, 0.0, false, TenshiObjectHisouNoKenB);
-                dispatch_character_wave_handle(2);
+                play_character_sound(2);
             }
         }
         if (sequence_index == 2 || sequence_index == 3) {
@@ -3588,12 +3588,12 @@ void Tenshi::update_action()
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(4);
-                dispatch_indexed_event_member(SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 position_x = 800.0f;
                 return;
             }
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             set_action(FighterStoryIdle);
         if (AT_SEQUENCE_START(2)) {
             velocity_y = 6.0f;
@@ -3606,7 +3606,7 @@ void Tenshi::update_action()
         update_common_action_state();
         return;
     }
-    advance_frame_and_dispatch();
+    advance_animation();
 }
 
 namespace th105 {

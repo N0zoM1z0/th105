@@ -70,7 +70,7 @@ void IkuObject::update_action()
         }
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 3)) {
                 retire();
                 return;
             }
@@ -91,7 +91,7 @@ void IkuObject::update_action()
             break;
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(2))
             retire();
@@ -103,7 +103,7 @@ void IkuObject::update_action()
         }
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -127,7 +127,7 @@ void IkuObject::update_action()
                 return;
             }
             if (sequence_time >= 60) {
-                owner_character->dispatch_character_wave_handle(2);
+                owner_character->play_character_sound(2);
                 shot_c_params[1] = 15;
                 shot_c_params[2] = 1;
                 for (int angle = 0; angle < 360; angle += 90) {
@@ -141,7 +141,7 @@ void IkuObject::update_action()
             }
             break;
         case 1:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 3)) {
                 retire();
                 return;
             }
@@ -184,7 +184,7 @@ void IkuObject::update_action()
                 attack_state.collision_result = 0;
                 attack_state.remaining_hits = 0;
             }
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -213,7 +213,7 @@ void IkuObject::update_action()
             }
             break;
         case 5: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 4)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 4)) {
                 retire();
                 return;
             }
@@ -252,7 +252,7 @@ void IkuObject::update_action()
             break;
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(3))
             retire();
@@ -264,7 +264,7 @@ void IkuObject::update_action()
         }
         switch (sequence_index) {
         case 0: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5)) {
                 retire();
                 return;
             }
@@ -368,7 +368,7 @@ void IkuObject::update_action()
             position_y += velocity_y;
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case IkuObjectRyuugyoStrike:
@@ -385,7 +385,7 @@ void IkuObject::update_action()
         }
         if (owner_character->attack_state.hit_stop > 0 && sequence_index <= 1)
             return;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case IkuObjectHagoromoWaterA:
@@ -412,7 +412,7 @@ void IkuObject::update_action()
             position_relative_to_owner_offsets(0, 0);
         } break;
         }
-        if (owner_character->attack_state.hit_stop == 0 && advance_frame_and_dispatch())
+        if (owner_character->attack_state.hit_stop == 0 && advance_animation())
             retire();
         if (AT_SEQUENCE_START(2))
             retire();
@@ -508,7 +508,7 @@ void IkuObject::update_action()
                 FADE_ABOVE_OR_RETIRE(5, 5);
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case IkuObjectStaticHomingBullet:
@@ -518,7 +518,7 @@ void IkuObject::update_action()
         }
         switch (sequence_index) {
         case 0: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -562,8 +562,7 @@ void IkuObject::update_action()
                 WARMCOLOR(10);
             break;
         case 3:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5) ||
-                sequence_time >= 180) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5) || sequence_time >= 180) {
                 retire();
                 return;
             }
@@ -629,7 +628,7 @@ void IkuObject::update_action()
             STEP_POSITION();
             break;
         case 5:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 2)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 2)) {
                 retire();
                 return;
             }
@@ -654,7 +653,7 @@ void IkuObject::update_action()
             STEP_POSITION();
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(2)) {
             retire();
@@ -666,7 +665,7 @@ void IkuObject::update_action()
     case IkuObjectHagoromoWaterB:
         switch (sequence_index) {
         case 0:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -699,7 +698,7 @@ void IkuObject::update_action()
             }
             break;
         case 1:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -744,7 +743,7 @@ void IkuObject::update_action()
             position_y += velocity_y * 0.25;
             break;
         case 3:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -777,7 +776,7 @@ void IkuObject::update_action()
             }
             break;
         case 4:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -810,7 +809,7 @@ void IkuObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(2)) {
             retire();
@@ -827,7 +826,7 @@ void IkuObject::update_action()
         switch (sequence_index) {
         case 0:
         case 6: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -928,7 +927,7 @@ void IkuObject::update_action()
             position_y += velocity_y;
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case IkuObjectRyuujinWrath:
@@ -1001,7 +1000,7 @@ void IkuObject::update_action()
         case 5:
             velocity_y = 6;
             position_y += 6.0;
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0))
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 0))
                 flag_0 = 1;
             scale_x *= 0.95f;
             scale_y += 0.5;
@@ -1037,7 +1036,7 @@ void IkuObject::update_action()
                         SPAWN_UNPARENTED_WITH(IkuObjectRyuujinWrath, -1, ryuujin_wrath_params_2);
                     }
                 }
-                owner_character->dispatch_character_wave_handle(13);
+                owner_character->play_character_sound(13);
                 return;
             }
             break;
@@ -1060,7 +1059,7 @@ void IkuObject::update_action()
             }
             break;
         case 8:
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0) ||
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 0) ||
                 attack_state.opponent->attack_state.health <= 0) {
                 retire();
                 return;
@@ -1096,7 +1095,7 @@ void IkuObject::update_action()
             SET_SCALE(scale_x + 0.02f);
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case IkuObjectRyuujinLightning:
@@ -1152,7 +1151,7 @@ void IkuObject::update_action()
                 attack_state.collision_result = 0;
                 attack_state.remaining_hits = 0;
             }
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
             }
@@ -1229,7 +1228,7 @@ void IkuObject::update_action()
             break;
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(3))
             retire();
@@ -1241,7 +1240,7 @@ void IkuObject::update_action()
         }
         switch (sequence_index) {
         case 0: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 3)) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 3)) {
                 retire();
                 return;
             }
@@ -1301,7 +1300,7 @@ void IkuObject::update_action()
             }
             break;
         case 2: {
-            if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0))
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 0))
                 attack_state.remaining_hits = 0;
             if (count_projectile_graze(10) || sequence_time >= 360 ||
                 ((owner_character->current_action == IkuSkillDragonEye ||
@@ -1339,8 +1338,7 @@ void IkuObject::update_action()
                 scale_x += 0.05f;
                 if (scale_x >= 5.0f)
                     scale_x = 5;
-                publish_bounds_descriptor(scale_x * -50.0, 10, scale_x * 50.0, -10, rotation_z, 0,
-                                          0);
+                set_attack_bounds(scale_x * -50.0, 10, scale_x * 50.0, -10, rotation_z, 0, 0);
                 position_x += facing * 4;
             }
             break;
@@ -1362,7 +1360,7 @@ void IkuObject::update_action()
             STEP_POSITION();
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case IkuObjectRaikoDan:
@@ -1375,7 +1373,7 @@ void IkuObject::update_action()
             spawn_params[SpawnParamSpeed] -= 1.0;
             if (spawn_params[SpawnParamSpeed] < 1.0f) {
                 spawn_params[SpawnParamSpeed] = 1;
-                owner_character->dispatch_character_wave_handle(2);
+                owner_character->play_character_sound(2);
                 raiko_dan_params[1] = 0;
                 raiko_dan_params[2] = 1;
                 for (int angle = 0; angle < 360; angle += 45) {
@@ -1384,7 +1382,7 @@ void IkuObject::update_action()
                 }
                 raiko_dan_params[2] = 4;
                 SPAWN_UNPARENTED_WITH(IkuObjectRaikoDan, 1, raiko_dan_params);
-                owner_character->dispatch_character_wave_handle(51);
+                owner_character->play_character_sound(51);
                 {
                     retire();
                     return;
@@ -1483,7 +1481,7 @@ void IkuObject::update_action()
             break;
         }
         STEP_POSITION();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(3))
             retire();
@@ -1501,7 +1499,7 @@ void IkuObject::update_action()
         }
         if (owner_character->attack_state.hit_stop > 0 && sequence_index <= 1)
             return;
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case IkuObjectElekiRyuuguu:
@@ -1605,7 +1603,7 @@ void IkuObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case IkuObjectKouryuuBreath:
@@ -1691,8 +1689,8 @@ void IkuObject::update_action()
                 }
                 SET_SCALE((1.0 - ease_0) + 1.0);
                 ease_0 *= 0.9f;
-                publish_bounds_descriptor(scale_x * -80.0, scale_x * 80.0, scale_x * 80.0,
-                                          scale_x * -80.0, 0, 0, 0);
+                set_attack_bounds(scale_x * -80.0, scale_x * 80.0, scale_x * 80.0, scale_x * -80.0,
+                                  0, 0, 0);
                 if (parent_object) {
                     if (parent_object->state_0 == 1) {
                         count_projectile_graze(0);
@@ -1727,7 +1725,7 @@ void IkuObject::update_action()
                 FADE_ABOVE_OR_RETIRE(5, 5);
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case IkuObjectThunderFishSwarm:
@@ -1839,7 +1837,7 @@ void IkuObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(2)) {
             retire();
@@ -1907,7 +1905,7 @@ void IkuObject::update_action()
             FADE_ABOVE_OR_RETIRE(15, 15);
         } break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case IkuObjectThunderThornfish:
@@ -1974,7 +1972,7 @@ void IkuObject::update_action()
                 scale_y = scale_x;
                 attack_state.remaining_hits = 0;
                 if (++count_3 >= 40) {
-                    owner_character->dispatch_character_wave_handle(0);
+                    owner_character->play_character_sound(0);
                     count_3 = 0;
                     state_0 = 0;
                     timer_1 = 0;
@@ -2121,7 +2119,7 @@ void IkuObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(1))
             retire();
@@ -2238,7 +2236,7 @@ void IkuObject::update_action()
             COLORFADE(15);
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(2))
             retire();
@@ -2283,7 +2281,7 @@ void IkuObject::update_action()
             SET_SCALE(scale_x + 0.01f);
         } break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case IkuObjectMelee:
@@ -2346,7 +2344,7 @@ void IkuObject::update_action()
             }
         } break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case IkuStoryObjectDragonEyes:
@@ -2456,7 +2454,7 @@ void IkuObject::update_action()
             count_recoverable_clash(0);
             if (flag_0 == 1 || owner_character->attack_state.health <= 0)
                 attack_state.remaining_hits = 0;
-            publish_bounds_descriptor(scale_x * -50.0, 10, scale_x * 50.0, -10, rotation_z, 0, 0);
+            set_attack_bounds(scale_x * -50.0, 10, scale_x * 50.0, -10, rotation_z, 0, 0);
             if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 &&
                 ++count_1 >= 10) {
                 count_1 = 0;
@@ -2551,7 +2549,7 @@ void IkuObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(5))
             retire();
@@ -2763,7 +2761,7 @@ void IkuObject::update_action()
                                               story_kaminari_home_params_4);
                     }
                 }
-                owner_character->dispatch_character_wave_handle(13);
+                owner_character->play_character_sound(13);
                 return;
             }
             break;
@@ -2821,7 +2819,7 @@ void IkuObject::update_action()
             SET_SCALE(scale_x + 0.05f);
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(2))
             retire();
@@ -3027,7 +3025,7 @@ void IkuObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(1))
             retire();
@@ -3061,7 +3059,7 @@ void IkuObject::update_action()
                 if (scale_y > 0.25f)
                     scale_y = 0.25f;
                 if (sequence_time >= 60) {
-                    owner_character->dispatch_character_wave_handle(1);
+                    owner_character->play_character_sound(1);
                     next_sequence_block();
                     attack_state.remaining_hits = 1;
                     scale_y = 2;
@@ -3112,14 +3110,14 @@ void IkuObject::update_action()
             }
             break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(2))
             retire();
         return;
     case FighterObjectParticle:
         update_ping_pong_motion_and_periodic_spawn();
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case Iku::STORY_REVEAL_SCREEN_EFFECT:
@@ -3145,7 +3143,7 @@ void IkuObject::update_action()
             }
         } break;
         }
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         return;
     case FighterObjectGuardBarrier:
@@ -3167,7 +3165,7 @@ void IkuObject::update_action()
         }
         if (sequence_index == 1)
             FADE_OR_RETIRE(10, 10);
-        if (advance_frame_and_dispatch())
+        if (advance_animation())
             retire();
         if (AT_SEQUENCE_START(1))
             owner_character->guard_barrier_spawned = 0;

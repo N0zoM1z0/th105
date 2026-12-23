@@ -210,7 +210,7 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output, const char *path, 
             else
                 wsprintfA(source, "%s_%d.bmp", base, level);
             bool loaded;
-            if (g_bootstrap_mode.encoded) {
+            if (g_asset_format.encoded) {
                 unsigned length = strlen(source);
                 strcpy_s(encoded, 260, source);
                 memcpy(encoded + length - 4, ".cv2", 4);
@@ -236,7 +236,7 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output, const char *path, 
                 wsprintfA(source, "%s_%d.bmp", base, i + g_bitmap_texture_base_level);
                 mip->pixel_format = BitmapFormatAuto;
                 bool loaded;
-                if (g_bootstrap_mode.encoded) {
+                if (g_asset_format.encoded) {
                     unsigned length = strlen(source);
                     strcpy_s(encoded, 260, source);
                     memcpy(encoded + length - 4, ".cv2", 4);

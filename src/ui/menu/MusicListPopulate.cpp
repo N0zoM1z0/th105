@@ -18,7 +18,7 @@ void MusicList::populate()
         reader.next_string(path);
         paths.push_back(path);
         reader.next_string(title);
-        if (get_score_data()->contains_bgm_path(path.c_str()))
+        if (get_score_data()->has_played_bgm(path.c_str()))
             rows.push_back(title);
         else
             rows.push_back(std::string(

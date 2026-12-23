@@ -2,7 +2,7 @@
 #include "ui/profile/ProfileUiInfrastructure.hpp"
 #include "ui/replay/FileList.hpp"
 #include "ui/design/DesignObjects.hpp"
-#include "audio/IndexedSoundEvents.hpp"
+#include "audio/SystemSounds.hpp"
 #include "ui/profile/PlayerSlotStorage.hpp"
 #include "ui/profile/ProfileMenuCommit.hpp"
 #include "ui/profile/ProfileMenuCreate.hpp"
@@ -21,12 +21,12 @@ bool CProfileMenu::update_create()
         guides[GUIDE_EDIT_NAME].visible = true;
         signed char result = editor.update_selection();
         if (result > 0) {
-            dispatch_indexed_event(SystemSoundConfirm);
+            play_system_sound(SystemSoundConfirm);
             label->enabled = false;
             editor.read_profile_name(&entered_stem);
             if (!(entered_stem == profile_name_empty)) {
                 requested_filename.assign(std::operator+(entered_stem, profile_file_extension));
-                if (g_profile_ui_files.contains(&requested_filename)) {
+                if (g_profile_list.contains(&requested_filename)) {
                     message_text.assign(std::operator+(entered_stem, profile_copy_suffix));
                     show_profile_message(message_text.c_str(), 0);
                     phase = PHASE_CONFIRM;
@@ -38,7 +38,7 @@ bool CProfileMenu::update_create()
                 return true;
             }
         } else if (result < 0) {
-            dispatch_indexed_event(SystemSoundCancel);
+            play_system_sound(SystemSoundCancel);
             label->enabled = false;
             operation = OP_ACTION_LIST;
             return true;

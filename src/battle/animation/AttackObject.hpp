@@ -111,14 +111,14 @@ public:
     // its context. Fighters, their objects and effects all call it.
     void emit_effect(short effect_code, float x, float y, unsigned char direction, int layer);
     // 0x004359F0: play system sound `index`; the object is not used.
-    void dispatch_indexed_event_member(unsigned index);
+    void play_shared_sound(unsigned index);
     // True once the object is at or below the stage surface and falling.
     int has_crossed_stage_surface_while_descending();
     void set_sprite_uv_size(float width, float height);
     void release_auxiliary_renderer();
     // 0x004351C0: count a frame; at the frame's end step to the next frame
     // and, when the block ends, to the next block.
-    unsigned char advance_frame_and_dispatch();
+    unsigned char advance_animation();
 
     // The owning fighter's texture handles; objects copy the pointer.
     std::vector<th105::DesignTextureHandle> *texture_handles;
@@ -218,11 +218,11 @@ public:
     // frame carries its two edge vectors as a shape.
     th105::LocalAabb hurt_boxes[5];
     th105::LocalAabb attack_boxes[5];
-    th105::ShapeWords attack_box_shapes[5];
-    th105::ShapeWords hurt_box_shapes[5];
+    th105::RotatedBoxEdges attack_box_shapes[5];
+    th105::RotatedBoxEdges hurt_box_shapes[5];
     th105::LocalAabb collision_box;
-    th105::ShapeWords *attack_box_shape_ptrs[5];
-    th105::ShapeWords *hurt_box_shape_ptrs[5];
+    th105::RotatedBoxEdges *attack_box_shape_ptrs[5];
+    th105::RotatedBoxEdges *hurt_box_shape_ptrs[5];
     th105::LocalAabb *collision_box_ptr;
 };
 
@@ -242,11 +242,11 @@ public:
     virtual void finalize_action() = 0;
 
     // Plays the object's sound effect `index` (at most 0x3F).
-    void dispatch_character_wave_handle(unsigned index);
+    void play_character_sound(unsigned index);
     // Set the battle background layout's runtime scalar (0x004359D0).
-    void publish_battle_layout_scalar(float value);
-    void publish_bounds_descriptor(int x1, int y1, int x2, int y2, short angle, short pivot_x,
-                                   short pivot_y);
+    void shake_camera(float value);
+    void set_attack_bounds(int x1, int y1, int x2, int y2, short angle, short pivot_x,
+                           short pivot_y);
     // 0x0045E950: outline the object's boxes.
     void render_debug_geometry();
     // The damage scale of a hit from this object: the owner's attack
@@ -260,8 +260,8 @@ public:
     int calculate_scaled_chip_damage();
     void replace_auxiliary_sprite(short resource_id);
     // 0x0045C060: pass a hit quantity on to the opponent pair.
-    void forward_hit_quantity(int base_damage, int combo_rate_per_thousand, short combo_hit_delta,
-                              signed char use_live_damage_scale);
+    void deal_direct_damage(int base_damage, int combo_rate_per_thousand, short combo_hit_delta,
+                            signed char use_live_damage_scale);
 
     AttackObjectState attack_state;
     // Show frame frame_index of the current block.

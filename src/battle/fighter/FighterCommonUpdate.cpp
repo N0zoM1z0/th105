@@ -18,7 +18,7 @@ void __fastcall run_common_character_update(Character *fighter)
             update_air_recovery(fighter);
         }
 
-        fighter->dispatch_input();
+        fighter->choose_input_action();
     }
 }
 

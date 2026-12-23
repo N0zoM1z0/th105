@@ -1,0 +1,6 @@
+// VC8 deque of sequence records.
+#include "battle/spell/Spell.hpp"
+#include <deque>
+
+template void std::deque<th105::HandCard>::push_back(const value_type &);
+template void std::deque<th105::HandCard>::_Tidy();

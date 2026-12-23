@@ -4,12 +4,12 @@
 #include "battle/SharedBattle.hpp"
 #include "BattleManagerStory.hpp"
 #include "battle/info/InfoManager.hpp"
-#include "battle/BattlePhaseBlock.hpp"
+#include "battle/StoryScenario.hpp"
 #include "input/InputSelection.hpp"
 
 #include "battle/effects/BattleEnvironment.hpp"
 #include "BattleObjectManager.hpp"
-#include "battle/fighter/FighterPhaseContext.hpp"
+#include "battle/fighter/FighterRoster.hpp"
 #include "battle/collision/Collision.hpp"
 #include "BattleCamera.hpp"
 #include "GameMode.hpp"
@@ -26,27 +26,27 @@ namespace th105 {
 
 inline signed char current_phase_setup_slot()
 {
-    return g_battle_phase_block->page_index;
+    return g_story_scenario->page_index;
 }
 
 void CBattleManagerStory::prepare_match_roster()
 {
-    if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
+    if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK) {
         get_replay_storage()->load_setup_slot(current_phase_setup_slot(), get_match_setup());
-    } else if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
+    } else if (get_session_replay_option() == SESSION_REPLAY_RECORD) {
         get_replay_storage()->save_setup_slot(current_phase_setup_slot(), get_match_setup());
     }
 
     // Drop the effects the outgoing fighter spawned.
     g_battle_effect_pool->forget_effect_emitter(fighters[1]);
-    g_fighter_phase_context->retire_slot(1);
-    g_fighter_phase_context->swap_slots(1, 2);
-    fighters[1] = g_fighter_phase_context->get_slot_character(1);
+    g_fighter_roster->retire_slot(1);
+    g_fighter_roster->swap_slots(1, 2);
+    fighters[1] = g_fighter_roster->get_slot_character(1);
 
-    if (!g_fighter_phase_context->is_slot_active(1)) {
+    if (!g_fighter_roster->is_slot_active(1)) {
         fighters[1]->set_opponent(fighters[0]);
         fighters[1]->initialize_battle_state();
-        g_fighter_phase_context->finish_fighter_slot_setup(1);
+        g_fighter_roster->finish_fighter_slot_setup(1);
     }
 
     fighters[0]->set_opponent(fighters[1]);
@@ -56,7 +56,7 @@ void CBattleManagerStory::prepare_match_roster()
     round_start_request = 0;
     fighters[0]->attack_state.health = fighters[0]->attack_state.max_health;
     info_manager->bind_story_opponent();
-    g_battle_phase_block->load_next_story_page();
+    g_story_scenario->load_next_story_page();
     enter_battle_phase(BattlePhaseEntrance);
 }
 
@@ -64,23 +64,23 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
 {
     char path[260];
 
-    if (get_game_mode() == GAME_MODE_STORY && get_session_setup_option() == SESSION_REPLAY_NONE) {
-        set_session_setup_option(SESSION_REPLAY_RECORD);
+    if (get_game_mode() == GAME_MODE_STORY && get_session_replay_option() == SESSION_REPLAY_NONE) {
+        set_session_replay_option(SESSION_REPLAY_RECORD);
     }
 
-    if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
+    if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK) {
         get_replay_storage()->load_setup_slot(0, setup);
     }
 
     info_manager = static_cast<CInfoManagerStory *>(g_info_manager);
-    if (g_battle_phase_block != 0) {
-        g_battle_phase_block->initialize_story(setup->sides[0].character_key, get_selected_input(0),
-                                               setup->difficulty);
-        g_battle_phase_block->read_opponent_row(&setup->sides[1]);
+    if (g_story_scenario != 0) {
+        g_story_scenario->initialize_story(setup->sides[0].character_key, get_selected_input(0),
+                                           setup->difficulty);
+        g_story_scenario->read_opponent_row(&setup->sides[1]);
     }
 
-    if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
-        signed char slot_count = g_battle_phase_block->page_count;
+    if (get_session_replay_option() == SESSION_REPLAY_RECORD) {
+        signed char slot_count = g_story_scenario->page_count;
         get_replay_storage()->reset_slots(slot_count, get_game_mode());
         get_replay_storage()->save_setup_slot(0, setup);
     }
@@ -89,12 +89,12 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
     int match_identifier = setup->difficulty;
     g_battle_difficulty = match_identifier;
     g_battle_object_manager->reset_render_state();
-    g_fighter_phase_context->initialize_slot(0, &setup->sides[0], false);
-    g_fighter_phase_context->initialize_slot(1, &setup->sides[1], false);
+    g_fighter_roster->initialize_slot(0, &setup->sides[0], false);
+    g_fighter_roster->initialize_slot(1, &setup->sides[1], false);
     initialize_fighter_pair();
 
-    if (g_battle_phase_block != 0) {
-        g_battle_phase_block->load_next_story_page();
+    if (g_story_scenario != 0) {
+        g_story_scenario->load_next_story_page();
     } else {
         if (setup->sides[0].character_key == CharacterRemilia) {
             setup->stage = 16;

@@ -1,7 +1,7 @@
 #include "ui/scene/SceneTransitionState.hpp"
 #include <string>
 #include "battle/info/InfoManager.hpp"
-#include "battle/BattlePhaseBlock.hpp"
+#include "battle/StoryScenario.hpp"
 #include "battle/BattleController.hpp"
 #include "battle/BattleManagerStory.hpp"
 #include "battle/collision/Collision.hpp"
@@ -30,7 +30,7 @@ void CBattleManagerStory::enter_battle_phase(int phase)
     case BattlePhaseRoundIntro:
         reset_fighter_round_counters(fighters[0]);
         reset_fighter_round_counters(fighters[1]);
-        info_manager->publish_transition_effect(InfoEffectObject::StoryRoundIntro);
+        info_manager->show_center_effect(InfoEffectObject::StoryRoundIntro);
         info_manager->show_bgm_banner(480.0f);
         break;
     case BattlePhaseFight:
@@ -42,28 +42,28 @@ void CBattleManagerStory::enter_battle_phase(int phase)
         fighters[1]->phase_ready = fighters[1]->defeat_state == FighterDefeatNone;
         round_transition_code = StoryRoundTransitionFullRate;
         if (fighters[1]->defeat_state != FighterDefeatNone) {
-            round_transition_code = g_battle_phase_block->consume_transition_code();
+            round_transition_code = g_story_scenario->consume_transition_code();
             switch (round_transition_code) {
             case StoryRoundTransitionFullRate:
-                info_manager->publish_transition_effect(InfoEffectObject::KnockoutBurst);
+                info_manager->show_center_effect(InfoEffectObject::KnockoutBurst);
                 break;
             case StoryRoundTransitionQuarterRate120:
-                info_manager->publish_transition_effect(InfoEffectObject::StoryKnockoutBanner);
+                info_manager->show_center_effect(InfoEffectObject::StoryKnockoutBanner);
                 break;
             case StoryRoundTransitionQuarterRate180:
-                info_manager->publish_transition_effect(InfoEffectObject::MatchKnockoutBanner);
+                info_manager->show_center_effect(InfoEffectObject::MatchKnockoutBanner);
                 break;
             }
         } else if (fighters[0]->defeat_state != FighterDefeatNone) {
-            info_manager->publish_transition_effect(InfoEffectObject::KnockoutBurst);
+            info_manager->show_center_effect(InfoEffectObject::KnockoutBurst);
         }
         break;
     case BattlePhaseMatchEnd:
-        if (fighters[0]->lost_match == 0 && g_battle_phase_block != 0 &&
-            g_battle_phase_block->page_index < g_battle_phase_block->page_count) {
+        if (fighters[0]->lost_match == 0 && g_story_scenario != 0 &&
+            g_story_scenario->page_index < g_story_scenario->page_count) {
             start_async_engine_scene_load(SceneLoadStoryOpponent);
         }
-        info_manager->publish_transition_effect(InfoEffectObject::MatchKnockoutBanner);
+        info_manager->show_center_effect(InfoEffectObject::MatchKnockoutBanner);
         break;
     case BattlePhaseResult:
         if (fighters[0]->lost_match != 0) {
@@ -71,9 +71,9 @@ void CBattleManagerStory::enter_battle_phase(int phase)
                 enter_battle_phase(BattlePhaseEndMenu);
                 break;
             }
-            g_battle_phase_block->select_script_label(std::string("Lose"));
+            g_story_scenario->select_script_label(std::string("Lose"));
         } else {
-            g_battle_phase_block->select_script_label(std::string("Win"));
+            g_story_scenario->select_script_label(std::string("Win"));
         }
         break;
     case BattlePhaseEndMenu:

@@ -43,7 +43,7 @@ void __cdecl commit_profile_ime_composition()
         g_profile_menu_controller.cursor_byte -= length;
     char *const last =
         &g_profile_menu_controller.edit_text[g_profile_menu_controller.max_text_bytes - 1];
-    if (!profile_non_lead(*last)) {
+    if (!is_single_byte_character(*last)) {
         *last = 0;
         g_profile_menu_controller.edit_text[g_profile_menu_controller.max_text_bytes] = 0;
     } else
@@ -57,8 +57,9 @@ static void __stdcall move_profile_input_cursor(int direction)
     if (direction < 0) {
         if (g_profile_menu_controller.cursor_byte < 2)
             g_profile_menu_controller.cursor_byte = 0;
-        else if (!profile_non_lead(g_profile_menu_controller
-                                       .edit_text[g_profile_menu_controller.cursor_byte - 2]))
+        else if (!is_single_byte_character(
+                     g_profile_menu_controller
+                         .edit_text[g_profile_menu_controller.cursor_byte - 2]))
             g_profile_menu_controller.cursor_byte -= 2;
         else
             --g_profile_menu_controller.cursor_byte;
@@ -66,7 +67,7 @@ static void __stdcall move_profile_input_cursor(int direction)
                g_profile_menu_controller.edit_text[g_profile_menu_controller.cursor_byte]) {
         if (g_profile_menu_controller.cursor_byte >= 1022)
             g_profile_menu_controller.cursor_byte = 1023;
-        if (!profile_non_lead(
+        if (!is_single_byte_character(
                 g_profile_menu_controller.edit_text[g_profile_menu_controller.cursor_byte]))
             g_profile_menu_controller.cursor_byte += 2;
         else
