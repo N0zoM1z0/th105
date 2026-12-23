@@ -189,7 +189,7 @@ void RemiliaObject::finalize_action() {
         if (sequence_index == 0 || sequence_index == 1)
             ignores_time_stop = 1;
         if (sequence_index == 2 || sequence_index == 3) {
-            double const angle = spawn_params[0];
+            double const angle = spawn_params[SpawnParamHeading];
             attack_state.remaining_hits = 1;
             rotation_z = static_cast<float>(angle);
         }

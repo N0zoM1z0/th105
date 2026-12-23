@@ -288,7 +288,7 @@ void SuikaObject::update_action()
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 4);
                 }
-                if (sequence_time >= spawn_params[3]) {
+                if (sequence_time >= spawn_params[SpawnParamDuration3]) {
                     retire();
                     return;
                 }
@@ -348,7 +348,7 @@ void SuikaObject::update_action()
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 4);
                 }
-                if (sequence_time >= spawn_params[3]) {
+                if (sequence_time >= spawn_params[SpawnParamDuration3]) {
                     retire();
                     return;
                 }
@@ -2568,7 +2568,7 @@ void SuikaObject::update_action()
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 4);
                 }
-                if (sequence_time >= spawn_params[3]) {
+                if (sequence_time >= spawn_params[SpawnParamDuration3]) {
                     retire();
                     return;
                 }
@@ -3917,7 +3917,7 @@ void SuikaObject::update_action()
                                                     static_cast<unsigned char>(facing), 1,
                                                     packet, 4);
                 }
-                if (sequence_time >= spawn_params[3]) {
+                if (sequence_time >= spawn_params[SpawnParamDuration3]) {
                     retire();
                     return;
                 }
@@ -4812,7 +4812,7 @@ void SuikaObject::update_action()
                             attack_state.collision_result = 0;
                             attack_state.remaining_hits = 1;
                         }
-                        if (sequence_time >= spawn_params[3]) state_0 = 1;
+                        if (sequence_time >= spawn_params[SpawnParamDuration3]) state_0 = 1;
                     } else {
                         attack_state.remaining_hits = 0;
                         if (color_alpha >= 5) {

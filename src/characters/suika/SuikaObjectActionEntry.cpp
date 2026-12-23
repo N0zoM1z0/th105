@@ -145,8 +145,8 @@ void SuikaObject::finalize_action() {
         attack_state.remaining_hits = 5;
         SELECT();
         if (sequence_index == 0 || sequence_index == 3) {
-            velocity_x = spawn_params[0];
-            velocity_y = spawn_params[1];
+            velocity_x = spawn_params[SpawnParamVelocityX0];
+            velocity_y = spawn_params[SpawnParamVelocityY1];
         }
         if (sequence_index == 2 || sequence_index == 5)
             rotation_z = random_float(360);
@@ -158,20 +158,20 @@ void SuikaObject::finalize_action() {
         MOVE();
         SELECT();
         if (sequence_index == 3)
-            scale_y = scale_x = spawn_params[3];
+            scale_y = scale_x = spawn_params[SpawnParamScale3];
         if (sequence_index == 4) {
             float product = random_float(100) * static_cast<double>(0.1f);
             spin_0 = product - 5.0;
             rotation_z = random_float(360);
             double const delta = random_float(10) * static_cast<double>(0.1f);
-            scale_y = scale_x = static_cast<float>(delta + spawn_params[3]);
+            scale_y = scale_x = static_cast<float>(delta + spawn_params[SpawnParamScale3]);
         }
         if (sequence_index == 5) {
             float product = random_float(100) * static_cast<double>(0.1f);
             spin_0 = product - 5.0;
             rotation_z = random_float(360);
             double const delta = random_float(10) * static_cast<double>(0.1f);
-            scale_y = scale_x = static_cast<float>(delta + spawn_params[3]);
+            scale_y = scale_x = static_cast<float>(delta + spawn_params[SpawnParamScale3]);
         }
         if (sequence_index == 10) {
             velocity_x = 0;
@@ -544,14 +544,14 @@ void SuikaObject::finalize_action() {
             spin_0 = product - 5.0;
             rotation_z = random_float(360);
             double const delta = random_float(10) * static_cast<double>(0.1f);
-            scale_y = scale_x = static_cast<float>(delta + spawn_params[3]);
+            scale_y = scale_x = static_cast<float>(delta + spawn_params[SpawnParamScale3]);
         }
         if (sequence_index == 5) {
             float product = random_float(100) * static_cast<double>(0.1f);
             spin_0 = product - 5.0;
             rotation_z = random_float(360);
             double const delta = random_float(10) * static_cast<double>(0.1f);
-            scale_y = scale_x = static_cast<float>(delta + spawn_params[3]);
+            scale_y = scale_x = static_cast<float>(delta + spawn_params[SpawnParamScale3]);
         }
         if (sequence_index == 10) {
             velocity_x = 0;

@@ -11,7 +11,7 @@ using namespace th105;
 namespace th105 {
 
 #define SELECT() select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]))
-#define MAYSELECT() if (spawn_params[2] != 0.0f) SELECT()
+#define MAYSELECT() if (spawn_params[SpawnParamVariant] != 0.0f) SELECT()
 #define SPAWN(a, x, y, layer, count)                                                  \
     spawn_parented_related_object(a, x, y, static_cast<unsigned char>(facing), layer, \
                                   payload, count)
@@ -285,7 +285,7 @@ void YukariObject::finalize_action() {
             scale_y = 0.2f;
         }
         if (sequence_index == 2)
-            scale_y = scale_x = spawn_params[1];
+            scale_y = scale_x = spawn_params[SpawnParamScale1];
         return;
     case YukariObjectRanYakumo:
         MAYSELECT();
@@ -311,9 +311,9 @@ void YukariObject::finalize_action() {
             scale_y = 0.2f;
         }
         if (sequence_index == 2)
-            scale_y = scale_x = spawn_params[1];
+            scale_y = scale_x = spawn_params[SpawnParamScale1];
         if (sequence_index == 3)
-            scale_y = scale_x = spawn_params[1];
+            scale_y = scale_x = spawn_params[SpawnParamScale1];
         if (sequence_index == 4) {
             rotation_x = 75;
             rotation_z = 0;

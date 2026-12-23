@@ -3068,7 +3068,7 @@ case SuikaSpellOoeyamaMinagoroshi:
                     forward_hit_quantity(625, 980, 1, 1);
                 else
                     forward_hit_quantity(500, 980, 1, 1);
-                grab_impact_effect(3, 95);
+                grab_impact_effect(CommonEffectHitA + 2, 95);
                 dispatch_character_wave_handle(5);
             }
             break;
@@ -3110,7 +3110,7 @@ case SuikaSpellOoeyamaMinagoroshi:
                     forward_hit_quantity(1250, 980, 1, 1);
                 else
                     forward_hit_quantity(1000, 980, 1, 1);
-                grab_impact_effect(3, 95);
+                grab_impact_effect(CommonEffectHitA + 2, 95);
                 dispatch_character_wave_handle(5);
                 float p[3];p[2]=1.0f;float n=0.0f;
                 do {
@@ -3163,7 +3163,7 @@ case SuikaSpellOoeyamaMinagoroshi:
                 forward_hit_quantity(6875, 980, 1, 1);
             else
                 forward_hit_quantity(5500, 980, 1, 1);
-            grab_impact_effect(4, 37);
+            grab_impact_effect(CommonEffectHitA + 3, 37);
             attack_state.opponent->rotation_z = 0.0f;
             attack_state.opponent->attack_state.hit_stop = 44;
             float p[3];p[2]=0.0f;float n=0.0f;

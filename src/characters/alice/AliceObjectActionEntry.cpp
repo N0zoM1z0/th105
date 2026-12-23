@@ -24,13 +24,13 @@ namespace th105 {
         rotation_z = -atan2_degrees(                                                             \
             static_cast<float>(attack_state.opponent->position_y + 100.0 - position_y),          \
             static_cast<float>(attack_state.opponent->position_x - position_x));                 \
-        work_float_0 =                                                                           \
+        dx_squared_0 =                                                                           \
             (parent_object->position_x - position_x) * (parent_object->position_x - position_x); \
-        work_float_1 =                                                                           \
+        dy_squared_1 =                                                                           \
             (parent_object->position_y - position_y) * (parent_object->position_y - position_y); \
-        float const distance = static_cast<float>(sqrt(work_float_1 + work_float_0));            \
-        work_float_2 = distance;                                                                 \
-        scale_x = work_float_2 * 0.00390625;                                                     \
+        float const distance = static_cast<float>(sqrt(dy_squared_1 + dx_squared_0));            \
+        distance_2 = distance;                                                                   \
+        scale_x = distance_2 * 0.00390625;                                                       \
     }
 __forceinline static float random_float(int n) { return static_cast<float>(static_cast<unsigned>(selector_random_roll(n))); }
 } // namespace th105
@@ -87,7 +87,7 @@ void AliceObject::finalize_action()
             }
         }
         if (sequence_index == 11) {
-            rotation_z = spawn_params[1];
+            rotation_z = spawn_params[SpawnParamAngle1];
             scale_x = 1;
             scale_y = 0;
         }
@@ -234,8 +234,8 @@ void AliceObject::finalize_action()
         attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index == 0) {
-            velocity_x = spawn_params[0];
-            velocity_y = spawn_params[1];
+            velocity_x = spawn_params[SpawnParamVelocityX0];
+            velocity_y = spawn_params[SpawnParamVelocityY1];
             attack_state.remaining_hits = owner_character->skill_levels[AliceLevelNingyouKasou] >= 4;
         }
         if (sequence_index == 2) {
@@ -258,8 +258,8 @@ void AliceObject::finalize_action()
         SELECT();
         if (sequence_index == 0 || sequence_index == 9) {
             stage_projection_enabled = 1;
-            velocity_x = spawn_params[0];
-            velocity_y = spawn_params[1];
+            velocity_x = spawn_params[SpawnParamVelocityX0];
+            velocity_y = spawn_params[SpawnParamVelocityY1];
         }
         if (sequence_index == 2) {
             payload[0] = 0;
@@ -280,8 +280,8 @@ void AliceObject::finalize_action()
         SELECT();
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
-            velocity_x = spawn_params[0];
-            velocity_y = spawn_params[1];
+            velocity_x = spawn_params[SpawnParamVelocityX0];
+            velocity_y = spawn_params[SpawnParamVelocityY1];
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 6;
@@ -628,7 +628,7 @@ void AliceObject::finalize_action()
         if (sequence_index == 7 && parent_object)
             AIM();
         if (sequence_index == 8) {
-            spin_0 = (static_cast<int>(spawn_params[3])%2) * 4 - 2.0;
+            spin_0 = (static_cast<int>(spawn_params[SpawnParamOrdinal3])%2) * 4 - 2.0;
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 0;
             scale_x = 4;
@@ -792,8 +792,8 @@ void AliceObject::finalize_action()
     case FighterObjectStoryCarrier:
         SELECT();
         if (sequence_index == 0) {
-            velocity_x = spawn_params[0];
-            velocity_y = spawn_params[1];
+            velocity_x = spawn_params[SpawnParamVelocityX0];
+            velocity_y = spawn_params[SpawnParamVelocityY1];
         }
         return;
     }

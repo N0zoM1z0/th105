@@ -54,10 +54,10 @@ void YoumuObject::finalize_action()
                 static_cast<float>((attack_state.opponent->position_y - position_y) + 100.0),
                 (attack_state.opponent->position_x - position_x) *
                     static_cast<float>(facing)));
-            if (angle_2 > spawn_params[4] + 10.0f)
-                angle_2 = spawn_params[4] + 10.0f;
-            if (angle_2 < spawn_params[4] - 10.0f)
-                angle_2 = spawn_params[4] - 10.0f;
+            if (angle_2 > spawn_params[SpawnParamHeading4] + 10.0f)
+                angle_2 = spawn_params[SpawnParamHeading4] + 10.0f;
+            if (angle_2 < spawn_params[SpawnParamHeading4] - 10.0f)
+                angle_2 = spawn_params[SpawnParamHeading4] - 10.0f;
             spawn_params[SpawnParamHeading] = angle_2;
             angle_2 = 0.0f;
             rotation_z = spawn_params[SpawnParamHeading];
@@ -135,12 +135,12 @@ void YoumuObject::finalize_action()
             attack_state.remaining_hits = 1;
         if (sequence_index == 3)
             attack_state.remaining_hits = 2;
-        velocity_x = spawn_params[0];
-        velocity_y = spawn_params[1];
+        velocity_x = spawn_params[SpawnParamVelocityX0];
+        velocity_y = spawn_params[SpawnParamVelocityY1];
         return;
 
     case YoumuObjectShinshouZan: {
-        float const scale = spawn_params[3];
+        float const scale = spawn_params[SpawnParamScale3];
         scale_x = scale;
         scale_y = scale;
         center_x = 220.0f;
@@ -493,8 +493,8 @@ void YoumuObject::finalize_action()
     case FighterObjectStoryCarrier:
         select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         if (sequence_index == 0) {
-            velocity_x = spawn_params[0];
-            velocity_y = spawn_params[1];
+            velocity_x = spawn_params[SpawnParamVelocityX0];
+            velocity_y = spawn_params[SpawnParamVelocityY1];
         }
         if (sequence_index == 3)
             velocity_y = -3.0f;

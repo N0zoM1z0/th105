@@ -226,7 +226,7 @@ void CharacterObjectEx<FighterType, ObjectType>::update_ping_pong_motion_and_per
     }
 
     float time = static_cast<float>(sequence_time);
-    if (time >= spawn_params[1]) {
+    if (time >= spawn_params[SpawnParamDuration1]) {
         --active;
         return;
     }

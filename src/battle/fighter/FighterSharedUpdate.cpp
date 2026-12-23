@@ -115,7 +115,7 @@ void CharacterEx::update_shared_state()
                 25.0 - static_cast<double>(static_cast<float>(
                     static_cast<unsigned int>(selector_random_roll(50)))));
             spawn_owned_object_via_manager(
-                980,
+                FighterObjectParticle,
                 static_cast<float>(
                     static_cast<double>(static_cast<float>(
                         static_cast<unsigned int>(selector_random_roll(100))) + position_x) -

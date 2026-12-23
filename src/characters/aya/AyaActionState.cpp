@@ -17,17 +17,17 @@ extern int g_battle_difficulty;
     do {                                                                                        \
         if (opposite)                                                                           \
             (p)[0] = static_cast<float>(RANDOM_FLOAT(40) * static_cast<double>(0.1f) +                 \
-                                        (work_float_1 + 180.0) - 2.0);                          \
+                                        (counter_1 + 180.0) - 2.0);                             \
         else                                                                                    \
             (p)[0] =                                                                            \
-                static_cast<float>(RANDOM_FLOAT(40) * static_cast<double>(0.1f) + work_float_1 - 2.0); \
+                static_cast<float>(RANDOM_FLOAT(40) * static_cast<double>(0.1f) + counter_1 - 2.0);    \
     } while (0)
 #define WIDE_ANGLE(p, opposite)                                                     \
     do {                                                                            \
         if (opposite)                                                               \
-            (p)[0] = static_cast<float>(RANDOM_FLOAT(30) + (work_float_1 + 180.0) - 15.0); \
+            (p)[0] = static_cast<float>(RANDOM_FLOAT(30) + (counter_1 + 180.0) - 15.0);    \
         else                                                                        \
-            (p)[0] = static_cast<float>(RANDOM_FLOAT(30) + work_float_1 - 15.0);           \
+            (p)[0] = static_cast<float>(RANDOM_FLOAT(30) + counter_1 - 15.0);              \
     } while (0)
 #define ORBIT_SPAWN(p, radius, range, offset)                                             \
     do {                                                                                  \
@@ -52,39 +52,39 @@ extern int g_battle_difficulty;
     do {                                      \
         if (facing * input_horizontal > 0) {  \
             if (input_vertical < 0)           \
-                work_short_0 = 1;             \
+                state_0 = 1;                  \
             if (input_vertical > 0)           \
-                work_short_0 = (up) ? -1 : 0; \
+                state_0 = (up) ? -1 : 0;      \
             if (!input_vertical)              \
-                work_short_0 = 0;             \
+                state_0 = 0;                  \
         }                                     \
         if (!input_horizontal) {              \
             if (input_vertical < 0)           \
-                work_short_0 = 2;             \
+                state_0 = 2;                  \
             if (input_vertical > 0)           \
-                work_short_0 = (up) ? -2 : 0; \
+                state_0 = (up) ? -2 : 0;      \
             if (!input_vertical)              \
-                work_short_0 = 0;             \
+                state_0 = 0;                  \
         }                                     \
         if (facing * input_horizontal < 0) {  \
             facing = -facing;                 \
             if (input_vertical < 0)           \
-                work_short_0 = 1;             \
+                state_0 = 1;                  \
             if (input_vertical > 0)           \
-                work_short_0 = (up) ? -1 : 0; \
+                state_0 = (up) ? -1 : 0;      \
             if (!input_vertical)              \
-                work_short_0 = 0;             \
+                state_0 = 0;                  \
         }                                     \
     } while (0)
 #define AIM_SHORT() do { \
     const Character *const target = attack_state.opponent; \
     float dx = static_cast<float>((static_cast<double>(target->position_x) - position_x) * facing); \
-    work_short_2 = static_cast<short>(-static_cast<int>(atan2_degrees(target->position_y - position_y, dx))); \
+    tilt_2 = static_cast<short>(-static_cast<int>(atan2_degrees(target->position_y - position_y, dx)));       \
 } while (0)
 #define SMOKE(dir)                                                                                 \
     do {                                                                                           \
         emit_effect(                                                                               \
-            124,                                                                                   \
+            CommonEffectDashLineAlternate,                                                         \
             static_cast<float>((position_x + 50.0) -                                               \
                                static_cast<float>(mt19937_next_u32() % 100u)),                     \
             static_cast<float>(static_cast<float>(mt19937_next_u32() % 200u) + position_y), (dir), \

@@ -61,24 +61,24 @@ namespace th105 {
 #define AIM_KNIVES()                                                                       \
     do {                                                                                   \
         float dx = (attack_state.opponent->position_x - position_x) * facing;              \
-        work_float_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx); \
-        if (work_float_2 < -10.0)                                                          \
-            work_float_2 = -10.0;                                                          \
-        if (work_float_2 > 10.0)                                                           \
-            work_float_2 = 10.0;                                                           \
-        work_short_0 = 1;                                                                  \
+        aim_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx);        \
+        if (aim_2 < -10.0)                                                                 \
+            aim_2 = -10.0;                                                                 \
+        if (aim_2 > 10.0)                                                                  \
+            aim_2 = 10.0;                                                                  \
+        flag_0 = 1;                                                                        \
         consume_spirit(200, 45);                                                           \
     } while (0)
 #define AIM_KNIVES_TAIL()                                                                  \
     do {                                                                                   \
         float dx = (attack_state.opponent->position_x - position_x) * facing;              \
-        work_float_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx); \
-        if (work_float_2 < -10.0)                                                          \
-            work_float_2 = -10.0;                                                          \
-        if (work_float_2 > 10.0)                                                           \
-            work_float_2 = 10.0;                                                           \
+        aim_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx);        \
+        if (aim_2 < -10.0)                                                                 \
+            aim_2 = -10.0;                                                                 \
+        if (aim_2 > 10.0)                                                                  \
+            aim_2 = 10.0;                                                                  \
         {                                                                                  \
-            work_short_0 = 1;                                                              \
+            flag_0 = 1;                                                                    \
             consume_spirit(200, 45);                                                       \
             return;                                                                        \
         }                                                                                  \
@@ -86,24 +86,24 @@ namespace th105 {
 #define AIM_KNIVES_HIGH()                                                                  \
     do {                                                                                   \
         float dx = (attack_state.opponent->position_x - position_x) * facing;              \
-        work_float_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx); \
-        if (work_float_2 < 40.0)                                                           \
-            work_float_2 = 40.0;                                                           \
-        if (work_float_2 > 60.0)                                                           \
-            work_float_2 = 60.0;                                                           \
-        work_short_0 = 1;                                                                  \
+        aim_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx);        \
+        if (aim_2 < 40.0)                                                                  \
+            aim_2 = 40.0;                                                                  \
+        if (aim_2 > 60.0)                                                                  \
+            aim_2 = 60.0;                                                                  \
+        flag_0 = 1;                                                                        \
         consume_spirit(200, 45);                                                           \
     } while (0)
 #define AIM_KNIVES_HIGH_TAIL()                                                             \
     do {                                                                                   \
         float dx = (attack_state.opponent->position_x - position_x) * facing;              \
-        work_float_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx); \
-        if (work_float_2 < 40.0)                                                           \
-            work_float_2 = 40.0;                                                           \
-        if (work_float_2 > 60.0)                                                           \
-            work_float_2 = 60.0;                                                           \
+        aim_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx);        \
+        if (aim_2 < 40.0)                                                                  \
+            aim_2 = 40.0;                                                                  \
+        if (aim_2 > 60.0)                                                                  \
+            aim_2 = 60.0;                                                                  \
         {                                                                                  \
-            work_short_0 = 1;                                                              \
+            flag_0 = 1;                                                                    \
             consume_spirit(200, 45);                                                       \
             return;                                                                        \
         }                                                                                  \

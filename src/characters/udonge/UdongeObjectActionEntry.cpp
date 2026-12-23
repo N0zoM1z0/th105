@@ -230,7 +230,7 @@ void UdongeObject::finalize_action()
     case UdongeObjectRippleVision:
         rotation_y = 60;
         attack_state.skill_index = 9;
-        rotation_x = static_cast<signed char>(facing)*spawn_params[0];
+        rotation_x = static_cast<signed char>(facing)*spawn_params[SpawnParamTilt0];
         attack_state.skill_index = 9;
         SELECT();
         if (sequence_index == 0)
@@ -238,8 +238,8 @@ void UdongeObject::finalize_action()
         if (sequence_index == 1)
             attack_state.remaining_hits = 3;
         if (sequence_index == 2) {
-            scale_x = spawn_params[3];
-            scale_y = spawn_params[3];
+            scale_x = spawn_params[SpawnParamScale3];
+            scale_y = spawn_params[SpawnParamScale3];
         }
         if (sequence_index == 3) {
             attack_state.remaining_hits = 1;
@@ -256,7 +256,7 @@ void UdongeObject::finalize_action()
     select_skill_sequence:
         SELECT();
         if (sequence_index == 3) {
-            input_scale = spawn_params[0]-static_cast<double>(0.3f);
+            input_scale = spawn_params[SpawnParamScale0]-static_cast<double>(0.3f);
             goto heading_scale;
         }
         return;
@@ -324,14 +324,14 @@ void UdongeObject::finalize_action()
     case UdongeObjectMeleeA:
         SELECT();
         if (sequence_index <= 2)
-            set_sequence_frame(static_cast<short>(spawn_params[1]));
+            set_sequence_frame(static_cast<short>(spawn_params[SpawnParamFrame1]));
         if (sequence_index == 3) {
             velocity_x = 12;
             velocity_y = 7;
         }
         if (sequence_index == 5) {
-            velocity_x = spawn_params[0];
-            velocity_y = spawn_params[1];
+            velocity_x = spawn_params[SpawnParamVelocityX0];
+            velocity_y = spawn_params[SpawnParamVelocityY1];
         }
         return;
 
@@ -353,8 +353,8 @@ void UdongeObject::finalize_action()
             }
         }
         if (sequence_index == 2) {
-            scale_x = spawn_params[3];
-            scale_y = spawn_params[3];
+            scale_x = spawn_params[SpawnParamScale3];
+            scale_y = spawn_params[SpawnParamScale3];
         }
         return;
     }
@@ -397,8 +397,8 @@ void UdongeObject::finalize_action()
         }
         if (sequence_index == 2) {
         apply_spawn_scales:
-            scale_x = spawn_params[3];
-            scale_y = spawn_params[3];
+            scale_x = spawn_params[SpawnParamScale3];
+            scale_y = spawn_params[SpawnParamScale3];
         }
         return;
     }
@@ -670,7 +670,7 @@ void UdongeObject::finalize_action()
         }
         if (sequence_index == 3) {
             rotation_z = random_float(360);
-            input_scale = spawn_params[0]-static_cast<double>(0.3f);
+            input_scale = spawn_params[SpawnParamScale0]-static_cast<double>(0.3f);
         heading_scale:
             color_alpha = 0;
             scale_y = scale_x = input_scale;

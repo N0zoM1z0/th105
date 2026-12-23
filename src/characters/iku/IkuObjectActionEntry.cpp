@@ -227,7 +227,7 @@ void IkuObject::finalize_action()
         SELECT();
         if (sequence_index == 0) {
             velocity_x = spawn_params[SpawnParamHeading];
-            velocity_y = spawn_params[1];
+            velocity_y = spawn_params[SpawnParamVelocityY1];
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 1;

@@ -181,7 +181,7 @@ void KomachiObject::finalize_action() {
         if (sequence_index == 4)
             ease_0 = 0.35f;
         if (sequence_index == 2 || sequence_index == 3)
-            scale_x = spawn_params[0];
+            scale_x = spawn_params[SpawnParamScale0];
         return;
     case KomachiObjectTrialWelcome:
         attack_state.skill_index = 10;
@@ -314,7 +314,7 @@ void KomachiObject::finalize_action() {
         SELECT();
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
-            velocity_y = spawn_params[1];
+            velocity_y = spawn_params[SpawnParamVelocityY1];
         }
         if (sequence_index == 1) {
             float scale = static_cast<float>(random_float(25) * static_cast<double>(0.1f));
@@ -387,7 +387,7 @@ void KomachiObject::finalize_action() {
         }
         if (sequence_index >= 10 && sequence_index <= 13) {
             attack_state.remaining_hits = 1;
-            velocity_y = spawn_params[1];
+            velocity_y = spawn_params[SpawnParamVelocityY1];
         }
         return;
     case KomachiStoryObjectSoulGameA: {
@@ -440,8 +440,8 @@ void KomachiObject::finalize_action() {
     case FighterObjectStoryCarrier:
         SELECT();
         if (sequence_index == 2) {
-            velocity_x = spawn_params[0];
-            velocity_y = spawn_params[1];
+            velocity_x = spawn_params[SpawnParamVelocityX0];
+            velocity_y = spawn_params[SpawnParamVelocityY1];
         }
         return;
     }

@@ -984,8 +984,8 @@ void UdongeObject::update_action()
                     set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                     position_x = velocity_x*facing+position_x;
                     position_y = velocity_y+position_y;
-                    spawn_params[3] -= 1.0;
-                    if (spawn_params[3] <= 0.0f) {
+                    spawn_params[SpawnParamDelay3] -= 1.0;
+                    if (spawn_params[SpawnParamDelay3] <= 0.0f) {
                         owner_character->dispatch_character_wave_handle(16);
                         float packet[3];
                         packet[0] = 0.0f;
@@ -1320,7 +1320,7 @@ void UdongeObject::update_action()
                         return;
                     }
                 }
-                rotation_z = spawn_params[1]+rotation_z;
+                rotation_z = spawn_params[SpawnParamSpin1]+rotation_z;
                 if (owner_character->current_action != UdongeSkillIllusionaryBlast &&
                     owner_character->current_action != UdongeSkillIllusionaryBlast + SkillStrong) {
                     select_sequence(2);
@@ -1378,7 +1378,7 @@ void UdongeObject::update_action()
                             next_sequence_frame();
                             return;
                         }
-                        if (spawn_params[1] == 0.0f) rotation_z = owner_character->cone_half_angle;
+                        if (spawn_params[SpawnParamSpread1] == 0.0f) rotation_z = owner_character->cone_half_angle;
                         else rotation_z = -owner_character->cone_half_angle;
                         if (owner_character->current_action == UdongeSkillEyesightCleaning ||
                             owner_character->current_action ==
@@ -1478,7 +1478,7 @@ void UdongeObject::update_action()
                 }
                 rotation_z = static_cast<float>(
                     lookup_orientation_sine_quantized_abs(static_cast<float>(3 * sequence_time)) *
-                    (spawn_params[1] * owner_character->cone_half_angle));
+                    (spawn_params[SpawnParamSpread1] * owner_character->cone_half_angle));
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
                     color_green -= 10;
@@ -1671,7 +1671,7 @@ void UdongeObject::update_action()
                 if (sequence_index == 0) {
                     angle_0 += 5.0;
                     if (angle_0 > 90.0f) angle_0 = 90.0f;
-                    scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(angle_0)*spawn_params[0]);
+                    scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(angle_0)*spawn_params[SpawnParamScale0]);
                     scale_y = scale_x;
                     if (angle_0 >= 90.0f) {
                         next_sequence_block();
@@ -1689,7 +1689,7 @@ void UdongeObject::update_action()
                     }
                     if (sequence_time%15 == 0) {
                         float packet[3] = {
-                            spawn_params[0], 0.0f, 3.0f
+                            spawn_params[SpawnParamScale0], 0.0f, 3.0f
                         }
                         ;
                         spawn_unparented_related_object(UdongeObjectFieldUltraRed, position_x, position_y, facing, 1,
@@ -1698,7 +1698,7 @@ void UdongeObject::update_action()
                     }
                     if (color_alpha >= 10) color_alpha -= 10;
                     else color_alpha = 0;
-                    if (sequence_time >= spawn_params[1]) {
+                    if (sequence_time >= spawn_params[SpawnParamDuration1]) {
                         next_sequence_block();
                         return;
                     }
@@ -1742,7 +1742,7 @@ void UdongeObject::update_action()
                 if (sequence_index == 0) {
                     angle_0 += 5.0;
                     if (angle_0 > 90.0f) angle_0 = 90.0f;
-                    scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(angle_0)*spawn_params[0]);
+                    scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(angle_0)*spawn_params[SpawnParamScale0]);
                     scale_y = scale_x;
                     if (angle_0 >= 90.0f) {
                         next_sequence_block();
@@ -1759,7 +1759,7 @@ void UdongeObject::update_action()
                     }
                     if (sequence_time%15 == 0) {
                         float packet[3] = {
-                            spawn_params[0], 0.0f, 3.0f
+                            spawn_params[SpawnParamScale0], 0.0f, 3.0f
                         }
                         ;
                         spawn_unparented_related_object(UdongeObjectFieldUltraViolet, position_x, position_y, facing, 1,
@@ -1768,7 +1768,7 @@ void UdongeObject::update_action()
                     }
                     if (color_alpha >= 10) color_alpha -= 10;
                     else color_alpha = 0;
-                    if (sequence_time >= spawn_params[1]) {
+                    if (sequence_time >= spawn_params[SpawnParamDuration1]) {
                         next_sequence_block();
                         return;
                     }
@@ -2354,7 +2354,7 @@ void UdongeObject::update_action()
                     if (color_alpha > 10) color_alpha -= 10;
                     else retire();
                 }
-                velocity_x = spawn_params[1];
+                velocity_x = spawn_params[SpawnParamVelocityX1];
                 position_x = velocity_x*facing+position_x;
                 position_y = velocity_y+position_y;
                 advance_frame_and_dispatch();
@@ -2566,7 +2566,7 @@ void UdongeObject::update_action()
                     position_x = velocity_x*facing+position_x;
                     position_y = velocity_y+position_y;
                     count_projectile_graze(0);
-                    if (sequence_time >= spawn_params[3]) {
+                    if (sequence_time >= spawn_params[SpawnParamDuration3]) {
                         owner_character->dispatch_character_wave_handle(2);
                         float packet[3] = {
                             0.0f, 0.0f, 1.0f
@@ -3732,7 +3732,7 @@ void UdongeObject::update_action()
                 if (sequence_index == 0) {
                     angle_0 += 5.0;
                     if (angle_0 > 90.0f) angle_0 = 90.0f;
-                    scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(angle_0)*spawn_params[0]);
+                    scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(angle_0)*spawn_params[SpawnParamScale0]);
                     scale_y = scale_x;
                     if (angle_0 >= 90.0f) {
                         next_sequence_block();
@@ -3747,7 +3747,7 @@ void UdongeObject::update_action()
                     }
                     if (sequence_time%15 == 0) {
                         float packet[3] = {
-                            spawn_params[0], 0.0f, 3.0f
+                            spawn_params[SpawnParamScale0], 0.0f, 3.0f
                         }
                         ;
                         spawn_unparented_related_object(UdongeStoryObjectBluffBarrageA, position_x, position_y, facing, 1,
@@ -3756,7 +3756,7 @@ void UdongeObject::update_action()
                     }
                     if (color_alpha >= 10) color_alpha -= 10;
                     else color_alpha = 0;
-                    if (sequence_time >= spawn_params[1]) {
+                    if (sequence_time >= spawn_params[SpawnParamDuration1]) {
                         next_sequence_block();
                         return;
                     }
@@ -3804,7 +3804,7 @@ void UdongeObject::update_action()
                         if (owner_character->current_action == UdongeBluffBarragePatternB && owner_character->sequence_index <= 1) {
                             position_x = static_cast<float>(50*facing+owner_character->position_x);
                             position_y = static_cast<float>(owner_character->position_y+110.0);
-                            if (spawn_params[1] == 0.0f) rotation_z = owner_character->cone_half_angle;
+                            if (spawn_params[SpawnParamSpread1] == 0.0f) rotation_z = owner_character->cone_half_angle;
                             else rotation_z = -owner_character->cone_half_angle;
                             scale_y =
                                 static_cast<float>(lookup_orientation_sine_quantized_abs(
@@ -3889,7 +3889,7 @@ void UdongeObject::update_action()
                     rotation_z =
                         static_cast<float>(lookup_orientation_sine_quantized_abs(
                                                static_cast<float>(3 * sequence_time)) *
-                                           (spawn_params[1] * owner_character->cone_half_angle));
+                                           (spawn_params[SpawnParamSpread1] * owner_character->cone_half_angle));
                     if (color_alpha >= 10) {
                         color_alpha -= 10;
                         color_green -= 10;
@@ -4090,7 +4090,7 @@ void UdongeObject::update_action()
                     velocity_x = -velocity_x;
                 }
             }
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 11 && spawn_params[3] == 1.0f) {
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 11 && spawn_params[SpawnParamSelector3] == 1.0f) {
                 owner_character->position_x = position_x;
                 owner_character->position_y = position_y;
                 owner_character->set_action(FighterStoryIdle);
@@ -4116,16 +4116,16 @@ void UdongeObject::update_action()
             {
                 if (owner_character->current_action > FighterCrouchingGuardFirst - 1 &&
                     owner_character->current_action < FighterAirGuard) {
-                    if (spawn_params[1] == 0.0f) position_relative_to_owner_offsets(30, 80);
+                    if (spawn_params[SpawnParamSelector1] == 0.0f) position_relative_to_owner_offsets(30, 80);
                     else position_relative_to_owner_offsets(70, 80);
                 }
                 if (owner_character->current_action > FighterHitReactionLast &&
                     owner_character->current_action < FighterCrouchingGuardFirst) {
-                    if (spawn_params[1] == 0.0f) position_relative_to_owner_offsets(20, 130);
+                    if (spawn_params[SpawnParamSelector1] == 0.0f) position_relative_to_owner_offsets(20, 130);
                     else position_relative_to_owner_offsets(60, 130);
                 }
                 if (owner_character->current_action == FighterAirGuard) {
-                    if (spawn_params[1] == 0.0f) position_relative_to_owner_offsets(30, 150);
+                    if (spawn_params[SpawnParamSelector1] == 0.0f) position_relative_to_owner_offsets(30, 150);
                     else position_relative_to_owner_offsets(70, 150);
                 }
                 scale_x += 0.4f;
@@ -4135,7 +4135,7 @@ void UdongeObject::update_action()
                     if (owner_character->current_action < FighterStandingGuardFirst ||
                         owner_character->current_action > FighterAirGuard) {
                         flag_0 = 1;
-                        if (spawn_params[1] == 0.0f) owner_character->work_flag_1 = 0;
+                        if (spawn_params[SpawnParamSelector1] == 0.0f) owner_character->work_flag_1 = 0;
                     }
                 }
                 if (flag_0 == 1) {

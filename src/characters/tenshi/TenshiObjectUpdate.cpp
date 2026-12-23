@@ -1793,7 +1793,7 @@ void TenshiObject::update_action()
             break;
         case 5:
             if (parent_object != 0) {
-                spawn_params[SpawnParamHeading] = parent_object->spawn_params[0];
+                spawn_params[SpawnParamHeading] = parent_object->spawn_params[SpawnParamHeading];
                 if (parent_object->flag_0 == 0) {
                     if (sequence_time%10 == 0) {
                         PACKET(scarlet_weather_rhapsody_params_2, spawn_params[SpawnParamHeading], 0, 6);
@@ -2544,7 +2544,7 @@ void TenshiObject::update_action()
             break;
         case 11:
             if (parent_object != 0) {
-                spawn_params[SpawnParamHeading] = parent_object->spawn_params[0];
+                spawn_params[SpawnParamHeading] = parent_object->spawn_params[SpawnParamHeading];
                 if (parent_object->flag_0 == 0 && sequence_time%10 == 0) {
                     PACKET(story_scarlet_weather_rhapsody_params_4, spawn_params[SpawnParamHeading], 0, 12);
                     SPAWN(TenshiStoryObjectScarletWeatherRhapsody, 1, story_scarlet_weather_rhapsody_params_4);
@@ -2584,7 +2584,7 @@ void TenshiObject::update_action()
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             if (sequence_time%10 == 0) {
-                if (!(counter_0 <= spawn_params[3])) {
+                if (!(counter_0 <= spawn_params[SpawnParamLimit3])) {
                     retire();
                     return;
                 }
@@ -2609,7 +2609,7 @@ void TenshiObject::update_action()
         case 15:
             {
             if (owner_character->attack_state.health <= 0 ||
-                static_cast<double>(sequence_time) >= spawn_params[4] || parent_object == 0) {
+                static_cast<double>(sequence_time) >= spawn_params[SpawnParamDuration4] || parent_object == 0) {
                 retire();
                 return;
             }
@@ -2632,20 +2632,20 @@ void TenshiObject::update_action()
                 }
                 if (sequence_time%interval == 0) {
                     for (float n = 0; n < 4.0f; n += 1.0) {
-                        PACKET(story_scarlet_weather_rhapsody_params_8, n*90.0-spawn_params[SpawnParamHeading], spawn_params[3], 7);
+                        PACKET(story_scarlet_weather_rhapsody_params_8, n*90.0-spawn_params[SpawnParamHeading], spawn_params[SpawnParamLimit3], 7);
                         spawn_parented_related_object(
                             TenshiStoryObjectScarletWeatherRhapsody,
-                            (lookup_orientation_cosine_quantized_abs(-story_scarlet_weather_rhapsody_params_8[0]) * spawn_params[3]) *
+                            (lookup_orientation_cosine_quantized_abs(-story_scarlet_weather_rhapsody_params_8[0]) * spawn_params[SpawnParamLimit3]) *
                                     facing +
                                 position_x,
-                            lookup_orientation_sine_quantized_abs(-story_scarlet_weather_rhapsody_params_8[0]) * spawn_params[3] +
+                            lookup_orientation_sine_quantized_abs(-story_scarlet_weather_rhapsody_params_8[0]) * spawn_params[SpawnParamLimit3] +
                                 position_y,
                             static_cast<unsigned char>(facing), 1,
                             story_scarlet_weather_rhapsody_params_8,
                             3);
                     }
                     spawn_params[SpawnParamHeading] += spawn_params[SpawnParamSpeed];
-                    spawn_params[3] += 6.0;
+                    spawn_params[SpawnParamLimit3] += 6.0;
                 }
                 break;
             }

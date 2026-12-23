@@ -65,13 +65,13 @@ namespace th105 {
 #define RETURN_ON_ENTRY_PHASE(p) (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == (p))
 #define CURVED_FADE_VALUES() \
     { \
-        if (sequence_time >= work_short_0) FADE_GE(10); \
+        if (sequence_time >= delay_0) FADE_GE(10);      \
         SCALE(scale_x * AS_DOUBLE(0.995f)); \
-        work_float_0 += 0.25; \
-        spawn_params[0] -= AS_DOUBLE(0.2f); \
-        if (spawn_params[0] < AS_DOUBLE(0.2f)) spawn_params[0] = 0.2f; \
+        rate_0 += 0.25;       \
+        spawn_params[SpawnParamHeading] -= AS_DOUBLE(0.2f); \
+        if (spawn_params[SpawnParamHeading] < AS_DOUBLE(0.2f)) spawn_params[SpawnParamHeading] = 0.2f; \
         MOVE(); \
-        velocity_y = work_float_0 + velocity_y; \
+        velocity_y = rate_0 + velocity_y;       \
     }
 #define CURVED_FADE() { CURVED_FADE_VALUES(); STEP(); }
 #define ORBIT_WAVE_FACING()                                                                  \
@@ -81,20 +81,20 @@ namespace th105 {
               1.0);                                                                          \
         MOVE();                                                                              \
         double facing_value = facing;                                                        \
-        work_float_0 = static_cast<float>(work_float_0 + facing_value * velocity_x);         \
-        work_float_1 = velocity_y + work_float_1;                                            \
+        anchor_x_0 = static_cast<float>(anchor_x_0 + facing_value * velocity_x);             \
+        anchor_y_1 = velocity_y + anchor_y_1;                                                \
         double radius_wave =                                                                 \
             lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 4));    \
         float radius_scale = sequence_time * 0.75;                                           \
-        work_float_2 = radius_wave * radius_scale;                                           \
+        radius_2 = radius_wave * radius_scale;                                               \
         position_x = lookup_orientation_cosine_quantized_abs(                                \
-                         static_cast<float>(facing * (-spawn_params[0] - 90.0))) *           \
-                         work_float_2 * facing +                                             \
-                     work_float_0;                                                           \
+                         static_cast<float>(facing * (-spawn_params[SpawnParamHeading] - 90.0))) *           \
+                         radius_2 * facing +                                                 \
+                     anchor_x_0;                                                             \
         position_y = lookup_orientation_sine_quantized_abs(                                  \
-                         static_cast<float>(facing * (-spawn_params[0] - 90.0))) *           \
-                         work_float_2 +                                                      \
-                     work_float_1;                                                           \
+                         static_cast<float>(facing * (-spawn_params[SpawnParamHeading] - 90.0))) *           \
+                         radius_2 +                                                          \
+                     anchor_y_1;                                                             \
     }
 #define ORBIT_WAVE_UNCAPTURED()                                                              \
     {                                                                                        \
@@ -103,25 +103,25 @@ namespace th105 {
               1.0);                                                                          \
         MOVE();                                                                              \
         double facing_value = facing;                                                        \
-        work_float_0 = static_cast<float>(work_float_0 + facing_value * velocity_x);         \
-        work_float_1 = velocity_y + work_float_1;                                            \
+        anchor_x_0 = static_cast<float>(anchor_x_0 + facing_value * velocity_x);             \
+        anchor_y_1 = velocity_y + anchor_y_1;                                                \
         double radius_wave =                                                                 \
             lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 4));    \
         float radius_scale = sequence_time * 0.75;                                           \
-        work_float_2 = radius_wave * radius_scale;                                           \
+        radius_2 = radius_wave * radius_scale;                                               \
         position_x = lookup_orientation_cosine_quantized_abs(                                \
-                         static_cast<float>(facing * (-spawn_params[0] - 90.0))) *           \
-                         work_float_2 +                                                      \
-                     work_float_0;                                                           \
+                         static_cast<float>(facing * (-spawn_params[SpawnParamHeading] - 90.0))) *           \
+                         radius_2 +                                                          \
+                     anchor_x_0;                                                             \
         position_y = lookup_orientation_sine_quantized_abs(                                  \
-                         static_cast<float>(facing * (-spawn_params[0] - 90.0))) *           \
-                         work_float_2 +                                                      \
-                     work_float_1;                                                           \
+                         static_cast<float>(facing * (-spawn_params[SpawnParamHeading] - 90.0))) *           \
+                         radius_2 +                                                          \
+                     anchor_y_1;                                                             \
     }
 #define EXPANDING_TAIL() \
     { \
-        SCALE(work_float_0 + scale_x); \
-        work_float_0 *= AS_DOUBLE(0.85f); \
+        SCALE(growth_0 + scale_x);     \
+        growth_0 *= AS_DOUBLE(0.85f);     \
         if (sequence_time >= 0) FADE_GT(5); \
     }
 #define RESET_MOTION_RETURN() \
@@ -560,7 +560,7 @@ void KomachiObject::update_action() {
             SCALE(scale_x * AS_DOUBLE(0.9f));
             if (sequence_time >= 15) {
                 if (sequence_time == 15) {
-                    pkt[0] = spawn_params[0];
+                    pkt[0] = spawn_params[SpawnParamScale0];
                     pkt[1] = 0;
                     pkt[2] = 1;
                     SPAWN(KomachiObjectMugenNoMichi, 1, pkt);
@@ -574,11 +574,11 @@ void KomachiObject::update_action() {
             count_projectile_graze(0);
             if (sequence_time >= 4) attack_state.remaining_hits = 0;
             if (ease_0 != 0.0) {
-                scale_x = (1.0 - ease_0) * spawn_params[0];
+                scale_x = (1.0 - ease_0) * spawn_params[SpawnParamScale0];
                 ease_0 *= 0.75;
                 if (ease_0 <= 0.01f) {
                     ease_0 = 0;
-                    pkt[0] = spawn_params[0];
+                    pkt[0] = spawn_params[SpawnParamScale0];
                     pkt[1] = 0;
                     pkt[2] = 2;
                     SPAWN(KomachiObjectMugenNoMichi, 1, pkt);
@@ -592,7 +592,7 @@ void KomachiObject::update_action() {
         }
         case 2:
             ease_0 += 2.0;
-            ease_0 += (spawn_params[0] - scale_x) * 10.0;
+            ease_0 += (spawn_params[SpawnParamScale0] - scale_x) * 10.0;
             set_sprite_uv_size(0, ease_0);
             if (flag_0 == 0 &&
                 (sequence_time >= (owner_character->skill_levels[KomachiLevelMugenNoMichi] + 6) * 30 ||
@@ -609,7 +609,7 @@ void KomachiObject::update_action() {
             break;
         case 3:
             ease_0 += 8.0;
-            ease_0 += (spawn_params[0] - scale_x) * 30.0;
+            ease_0 += (spawn_params[SpawnParamScale0] - scale_x) * 30.0;
             set_sprite_uv_size(0, ease_0);
             if (flag_0 == 0 &&
                 (sequence_time >= (owner_character->skill_levels[KomachiLevelMugenNoMichi] + 6) * 30 ||
@@ -634,13 +634,13 @@ void KomachiObject::update_action() {
             if (lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) > 0.0) draw_layer = -1;
             else draw_layer = 1;
             spawn_params[SpawnParamHeading] += roll_0;
-            spawn_params[1] *= AS_DOUBLE(0.95f);
+            spawn_params[SpawnParamRadius1] *= AS_DOUBLE(0.95f);
             offset_1 += speed_2;
             speed_2 += AS_DOUBLE(0.1f);
             position_x = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) *
-                             (spawn_params[1] + 50.0) * facing +
+                             (spawn_params[SpawnParamRadius1] + 50.0) * facing +
                          owner_character->position_x;
-            position_y = (spawn_params[1] + 50.0) *
+            position_y = (spawn_params[SpawnParamRadius1] + 50.0) *
                              lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) * 0.25 +
                          owner_character->position_y + offset_1;
             if (flag_0 == 0) {
@@ -704,10 +704,10 @@ void KomachiObject::update_action() {
             }
             SCALE(scale_x * AS_DOUBLE(0.995f));
             velocity_y += AS_DOUBLE(0.025f);
-            spawn_params[0] *= AS_DOUBLE(0.95f);
-            spawn_params[1] *= AS_DOUBLE(0.95f);
-            position_x += facing * spawn_params[0];
-            position_y += spawn_params[1] + velocity_y;
+            spawn_params[SpawnParamVelocityX0] *= AS_DOUBLE(0.95f);
+            spawn_params[SpawnParamVelocityY1] *= AS_DOUBLE(0.95f);
+            position_x += facing * spawn_params[SpawnParamVelocityX0];
+            position_y += spawn_params[SpawnParamVelocityY1] + velocity_y;
             break;
         }
         case Komachi::ORB_BURST:
@@ -815,7 +815,7 @@ void KomachiObject::update_action() {
         case 0: {
             float pkt[3];
             velocity_x += AS_DOUBLE(0.1f);
-            velocity_y = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) * spawn_params[1];
+            velocity_y = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) * spawn_params[SpawnParamAmplitude1];
             count_projectile_graze(0);
             if (sequence_time % 3 == 0) {
                 pkt[0] = 0;

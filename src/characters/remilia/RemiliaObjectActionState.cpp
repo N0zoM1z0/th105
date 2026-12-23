@@ -33,9 +33,9 @@ namespace th105 {
         int const state = attack_state.collision_result;                            \
         if (state == 4 || state == 8)                                               \
             attack_state.remaining_hits = 0;                                        \
-        if (state != 0 && ++work_short_0 >= 3 && attack_state.remaining_hits > 0) { \
+        if (state != 0 && ++timer_0 >= 3 && attack_state.remaining_hits > 0) {      \
             attack_state.collision_result = 0;                                      \
-            work_short_0 = 0;                                                       \
+            timer_0 = 0;                                                            \
         }                                                                           \
         if (sequence_time % period == 0) {                                          \
             float payload[3];                                                       \
@@ -45,7 +45,7 @@ namespace th105 {
             SPAWN(RemiliaObjectDemonLordWalkB, 1, 3);                                                       \
         }                                                                           \
         MOVE();                                                                     \
-        rotation_z = spawn_params[0];                                               \
+        rotation_z = spawn_params[SpawnParamHeading];                                               \
     }
 
 __forceinline static float random_float(int n) {
@@ -199,7 +199,7 @@ void RemiliaObject::update_action() {
             rotation_z = angle_2 + spin_1;
             spin_1 *= AS_DOUBLE(0.95f);
             angle_2 = drift_3 + angle_2;
-            if (static_cast<double>(sequence_time) >= spawn_params[3]) {
+            if (static_cast<double>(sequence_time) >= spawn_params[SpawnParamDuration3]) {
                 owner_character->dispatch_character_wave_handle(1);
                 float payload[3];
                 payload[0] = 0;
@@ -306,7 +306,7 @@ void RemiliaObject::update_action() {
                 float payload[4];
                 payload[0] = heading_2;
                 payload[1] = 0;
-                payload[3] = spawn_params[3] + 1.0;
+                payload[3] = spawn_params[SpawnParamOrdinal3] + 1.0;
                 if (sequence_index == 1) {
                     payload[2] = 2;
                     SPAWN_AT(RemiliaObjectChainGang,
@@ -433,8 +433,8 @@ void RemiliaObject::update_action() {
             }
         }
         if (sequence_index == 2) {
-            scale_y = scale_x = static_cast<float>(spawn_params[1] + scale_x);
-            spawn_params[1] *= AS_DOUBLE(0.8f);
+            scale_y = scale_x = static_cast<float>(spawn_params[SpawnParamGrowth1] + scale_x);
+            spawn_params[SpawnParamGrowth1] *= AS_DOUBLE(0.8f);
             if (color_alpha < 10) { retire(); return; }
             color_alpha -= 10;
             color_green -= 10;
@@ -961,7 +961,7 @@ void RemiliaObject::update_action() {
         case 2: {
             if (owner_character->attack_state.health <= 0) { retire(); return; }
             if (sequence_time == 1 && owner_character->current_action == RemiliaSpellMiserableFate &&
-                owner_character->sequence_index <= 1 && spawn_params[3] <= 45.0f) {
+                owner_character->sequence_index <= 1 && spawn_params[SpawnParamOrdinal3] <= 45.0f) {
                 heading_2 = spawn_params[SpawnParamHeading];
                 float const wanted = -atan2_degrees(
                     static_cast<float>(attack_state.opponent->position_y + 100.0 - position_y),
@@ -977,7 +977,7 @@ void RemiliaObject::update_action() {
                 float payload[4];
                 payload[0] = heading_2;
                 payload[1] = 0;
-                payload[3] = spawn_params[3] + 1.0;
+                payload[3] = spawn_params[SpawnParamOrdinal3] + 1.0;
                 if (sequence_index == 1) {
                     payload[2] = 2;
                     SPAWN_AT(RemiliaObjectMiserableFate,
@@ -1069,7 +1069,7 @@ void RemiliaObject::update_action() {
                 float payload[4];
                 payload[0] = heading_2;
                 payload[1] = 0;
-                payload[3] = spawn_params[3] + 1.0;
+                payload[3] = spawn_params[SpawnParamOrdinal3] + 1.0;
                 if (sequence_index == 1) {
                     payload[2] = 2;
                     SPAWN_AT(RemiliaStoryObjectMiserableFate,

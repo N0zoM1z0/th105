@@ -183,7 +183,7 @@ zero_scales_angle_and_positive_sequence:
             rotation_z = unsigned_random_as_float(360);
         }
         if (sequence_index == 9) {
-            velocity_x = spawn_params[1];
+            velocity_x = spawn_params[SpawnParamVelocityX1];
             float payload[3] = {0.0f, 0.0f, 2.0f};
             reinterpret_cast< ::ReimuObject *>(this)->spawn_parented_related_object(
                 ReimuObjectJoochijin, position_x, position_y,
@@ -245,8 +245,8 @@ zero_scales_angle_and_positive_sequence:
         return;
     case ReimuObjectUnlistedSpell204:
         attack_state.remaining_hits = 99;
-        if (spawn_params[0] != 0.0f)
-            select_sequence(static_cast<int>(spawn_params[0]));
+        if (spawn_params[SpawnParamVariant0] != 0.0f)
+            select_sequence(static_cast<int>(spawn_params[SpawnParamVariant0]));
         return;
     case ReimuObjectOnmyouHougyoku:
         attack_state.remaining_hits = 5;
@@ -278,8 +278,8 @@ zero_scales_angle_and_positive_sequence:
         scale_y = 0.0f;
         return;
     case ReimuObjectHappouKibakujin:
-        if (spawn_params[0] != 0.0f)
-            select_sequence(static_cast<int>(spawn_params[0]));
+        if (spawn_params[SpawnParamVariant0] != 0.0f)
+            select_sequence(static_cast<int>(spawn_params[SpawnParamVariant0]));
         if (sequence_index == 0)
             attack_state.remaining_hits = 99;
         if (sequence_index == 2)
@@ -287,7 +287,7 @@ zero_scales_angle_and_positive_sequence:
         return;
     case ReimuObjectMeijuAntou:
         attack_state.remaining_hits = 2;
-        rotation_z = spawn_params[1];
+        rotation_z = spawn_params[SpawnParamAngle1];
         if (spawn_params[SpawnParamVariant] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         if (sequence_index == 0)
@@ -305,7 +305,7 @@ zero_scales_angle_and_positive_sequence:
     case ReimuObjectMusouMyoujuChild: {
         float const speed = static_cast<float>(
             static_cast<float>(mt19937_next_u32() % 20) + 40.0f);
-        spawn_params[1] = speed;
+        spawn_params[SpawnParamSpeed] = speed;
         if (spawn_params[SpawnParamVariant] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         return;
@@ -377,7 +377,7 @@ zero_scales_angle_and_positive_sequence:
             velocity_y = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * 2.0 + velocity_y);
             speed_0 = unsigned_random_as_float(40) * 0.1f - 2.0f;
-            attack_state.health = static_cast<short>(spawn_params[1]);
+            attack_state.health = static_cast<short>(spawn_params[SpawnParamHealth1]);
             break;
         }
         case 5: {
@@ -563,8 +563,8 @@ zero_scales_angle_and_positive_sequence:
     case FighterObjectStoryCarrier:
         select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
         if (sequence_index == 4) {
-            velocity_x = spawn_params[0];
-            velocity_y = spawn_params[1];
+            velocity_x = spawn_params[SpawnParamVelocityX0];
+            velocity_y = spawn_params[SpawnParamVelocityY1];
         }
         return;
     default:

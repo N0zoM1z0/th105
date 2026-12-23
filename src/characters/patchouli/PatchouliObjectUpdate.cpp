@@ -1823,7 +1823,7 @@ void PatchouliObject::update_action()
                     return;
                 }
                 if (position_y >= 1300.0f) {
-                    if (spawn_params[3] <= 0.0f) {
+                    if (spawn_params[SpawnParamDelay3] <= 0.0f) {
                         next_sequence_block();
                         position_y = 1300.0f;
                         rotation_z = 0.0f;
@@ -1831,7 +1831,7 @@ void PatchouliObject::update_action()
                         release_auxiliary_renderer();
                         return;
                     }
-                    spawn_params[3] -= 1.0;
+                    spawn_params[SpawnParamDelay3] -= 1.0;
                 }
             }
             if (sequence_index == 1) {
@@ -2570,12 +2570,12 @@ void PatchouliObject::update_action()
                         position_x = static_cast<float>(
                             lookup_orientation_cosine_quantized_abs(
                                 static_cast<float>(-spawn_params[SpawnParamHeading] - sequence_time * 9.0)) *
-                                spawn_params[1] * static_cast<double>(facing) +
+                                spawn_params[SpawnParamRadius1] * static_cast<double>(facing) +
                             owner_character->position_x);
                         position_y = static_cast<float>(
                             lookup_orientation_sine_quantized_abs(
                                 static_cast<float>(-spawn_params[SpawnParamHeading] - sequence_time * 9.0)) *
-                                spawn_params[1] +
+                                spawn_params[SpawnParamRadius1] +
                             (owner_character->position_y + 100.0));
                     } else flag_0 = 1;
                 }
@@ -3934,7 +3934,7 @@ void PatchouliObject::update_action()
             if (sequence_index == 1) {
                 scale_x += static_cast<double>(0.1f);
                 scale_y += 1.0;
-                rotation_z = static_cast<float>(spawn_params[1]*0.5+rotation_z);
+                rotation_z = static_cast<float>(spawn_params[SpawnParamSpin1]*0.5+rotation_z);
                 if (color_green > 2) {
                     color_blue -= 2;
                     color_green -= 2;
@@ -4472,7 +4472,7 @@ void PatchouliObject::update_action()
                         rotation_y = 0.0f;
                         state_0 = 1;
                         float packet[3];
-                        if (spawn_params[3] == 0.0f) {
+                        if (spawn_params[SpawnParamSelector3] == 0.0f) {
                             packet[0] = 0.0f;
                             packet[1] = 0.0f;
                             packet[2] = 1.0f;

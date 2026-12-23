@@ -74,7 +74,7 @@ void ReimuObject::update_action()
             ++count_0;
             rotation_z = spawn_params[SpawnParamHeading];
             set_velocity_polar(spawn_params[SpawnParamHeading], static_cast<float>(
-                    spawn_params[1] + count_0 * static_cast<double>(0.1f)));
+                    spawn_params[SpawnParamSpeed] + count_0 * static_cast<double>(0.1f)));
         }
         if (sequence_index < 2) {
             position_x += static_cast<float>(facing) * velocity_x;
@@ -146,7 +146,7 @@ void ReimuObject::update_action()
             break;
         case 1:
             spawn_params[SpawnParamSpeed] = static_cast<float>(spawn_params[SpawnParamSpeed] + static_cast<double>(0.35f));
-            if (spawn_params[3] == 0.0f)
+            if (spawn_params[SpawnParamSelector3] == 0.0f)
                 flag_4 = 1;
             if (flag_4 == 0) {
                 turn_heading_toward_related(0.0f, 2.5f, 100.0f);
@@ -562,7 +562,7 @@ advance_and_retire_on_completion:
             --active;
             return;
         }
-            rotation_z = parent_object->spawn_params[0];
+            rotation_z = parent_object->spawn_params[SpawnParamHeading];
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             if (parent_object->sequence_index == 2) {
@@ -712,9 +712,9 @@ advance_and_retire_on_completion:
                         copied, 3);
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(spawn_params[3]) *
+            velocity_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading3]) *
                 this->speed_0 + velocity_x);
-            velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(spawn_params[3]) *
+            velocity_y = static_cast<float>(lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading3]) *
                 this->speed_0 + velocity_y);
             this->speed_0 = static_cast<float>(this->speed_0 - 0.25);
             if (this->work_float_0 < 0.0f)
@@ -1404,7 +1404,7 @@ advance_and_retire_on_completion:
                     spawn_params[SpawnParamSpeed] = 0.5f;
                 if (sequence_time >= 15)
                     attack_state.remaining_hits = 0;
-                if (sequence_time >= spawn_params[3]) {
+                if (sequence_time >= spawn_params[SpawnParamDuration3]) {
                     owner_character->dispatch_character_wave_handle(19);
                     next_sequence_frame();
                     attack_state.remaining_hits = 1;
@@ -2419,11 +2419,11 @@ advance_and_retire_on_completion:
                     this->aspect_0 = 1.0f;
                 rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(sequence_time * 4.0)) * this->amplitude_1);
-                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[1] +
+                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamRadius1] +
                     owner_character->position_x);
                 position_y =
                     static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                           spawn_params[1] * this->aspect_0 +
+                                           spawn_params[SpawnParamRadius1] * this->aspect_0 +
                                        (owner_character->position_y + 100.0));
                 if (owner_character->sequence_index >= 2) {
                     seven_orb_sequence_packet[0] = 0.0f;
@@ -2442,22 +2442,22 @@ advance_and_retire_on_completion:
                     spawn_params[SpawnParamHeading] + this->spin_3;
                 rotation_z = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(sequence_time * 4.0)) * this->amplitude_1);
-                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[1] +
+                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamRadius1] +
                     owner_character->position_x);
                 position_y =
                     static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                           spawn_params[1] * this->aspect_0 +
+                                           spawn_params[SpawnParamRadius1] * this->aspect_0 +
                                        (owner_character->position_y + 100.0));
                 if (lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) < 0.0)
                     draw_layer = -1;
                 else
                     draw_layer = 1;
-                spawn_params[1] += this->speed_2;
+                spawn_params[SpawnParamRadius1] += this->speed_2;
                 this->speed_2 = static_cast<float>(this->speed_2 - static_cast<double>(0.4f));
                 if (this->work_float_2 < 0.0f)
                     this->work_float_2 = 0.0f;
             }
-            if (flag_0 == 0 && owner_character->orb_charges > spawn_params[3]) {
+            if (flag_0 == 0 && owner_character->orb_charges > spawn_params[SpawnParamOrdinal3]) {
                 flag_0 = 1;
                 float copied[3] = {0.0f, 0.0f, 1.0f};
                 spawn_parented_related_object(
@@ -2656,7 +2656,7 @@ advance_and_retire_on_completion:
                 this->counter_0 = static_cast<float>(this->counter_0 + 1.0);
                 owner_character->dispatch_character_wave_handle(0);
             }
-            if (this->counter_0 >= spawn_params[3])
+            if (this->counter_0 >= spawn_params[SpawnParamLimit3])
                 {
             --active;
             return;
@@ -2722,7 +2722,7 @@ advance_and_retire_on_completion:
                 copied[0] = spawn_params[SpawnParamHeading];
                 copied[1] = static_cast<float>(attack_state.health * 0.25);
                 copied[2] = 1.0f;
-                copied[3] = spawn_params[3];
+                copied[3] = spawn_params[SpawnParamLimit3];
                 spawn_unparented_related_object(
                     ReimuStoryObjectOdoruOnmyouDama, position_x, position_y, static_cast<unsigned char>(facing), 1,
                     copied, 4);
@@ -2776,7 +2776,7 @@ advance_and_retire_on_completion:
                 facing = static_cast<signed char>(-facing);
             velocity_y = static_cast<float>(velocity_y - 0.5);
             if (position_y <= 80.0f && velocity_y < 0.0f) {
-                if (count_0 < spawn_params[3]) {
+                if (count_0 < spawn_params[SpawnParamLimit3]) {
                     count_0 = static_cast<short>(count_0 + 1);
                     flag_1 = 0;
                     attack_state.health = static_cast<short>(attack_state.health - 250);
@@ -3692,7 +3692,7 @@ advance_and_retire_on_completion:
     case ReimuStoryObjectKyoukaiMikoC:
         switch (sequence_index) {
         case 0:
-            rotation_z += spawn_params[1];
+            rotation_z += spawn_params[SpawnParamSpin1];
             if (owner_character->attack_state.health <= 2500 && state_0 != 2) {
                 state_0 = 2;
                 float copied[3] = {rotation_z, 0.0f, 2.0f};

@@ -28,39 +28,39 @@ extern int g_battle_difficulty;
     {                                                                                              \
         if (owner_character->attack_state.health <= 0)                                             \
             RETIRE();                                                                              \
-        if (sequence_time % 2 == 0 && work_short_0 < 8) {                                          \
-            if (work_short_0 == 0)                                                                 \
-                work_float_0 = spawn_params[0] + 90.0;                                             \
-            if (work_short_0 == 1)                                                                 \
-                work_float_0 = spawn_params[0] - 90.0;                                             \
-            if (work_short_0 == 2)                                                                 \
-                work_float_0 = spawn_params[0];                                                    \
-            if (work_short_0 == 3)                                                                 \
-                work_float_0 = spawn_params[0] + 180.0;                                            \
-            if (work_short_0 == 4)                                                                 \
-                work_float_0 = spawn_params[0] + 45.0;                                             \
-            if (work_short_0 == 5)                                                                 \
-                work_float_0 = spawn_params[0] + 135.0;                                            \
-            if (work_short_0 == 6)                                                                 \
-                work_float_0 = spawn_params[0] - 45.0;                                             \
-            if (work_short_0 == 7)                                                                 \
-                work_float_0 = spawn_params[0] - 135.0;                                            \
-            if (work_short_0 % 2 == 0)                                                             \
+        if (sequence_time % 2 == 0 && count_0 < 8) {                                               \
+            if (count_0 == 0)                                                                      \
+                heading_0 = spawn_params[SpawnParamHeading] + 90.0;                                                \
+            if (count_0 == 1)                                                                      \
+                heading_0 = spawn_params[SpawnParamHeading] - 90.0;                                                \
+            if (count_0 == 2)                                                                      \
+                heading_0 = spawn_params[SpawnParamHeading];                                                       \
+            if (count_0 == 3)                                                                      \
+                heading_0 = spawn_params[SpawnParamHeading] + 180.0;                                               \
+            if (count_0 == 4)                                                                      \
+                heading_0 = spawn_params[SpawnParamHeading] + 45.0;                                                \
+            if (count_0 == 5)                                                                      \
+                heading_0 = spawn_params[SpawnParamHeading] + 135.0;                                               \
+            if (count_0 == 6)                                                                      \
+                heading_0 = spawn_params[SpawnParamHeading] - 45.0;                                                \
+            if (count_0 == 7)                                                                      \
+                heading_0 = spawn_params[SpawnParamHeading] - 135.0;                                               \
+            if (count_0 % 2 == 0)                                                                  \
                 owner_character->dispatch_character_wave_handle(1);                                \
-            payload[0] = 90.0 + work_float_0;                                                      \
+            payload[0] = 90.0 + heading_0;                                                         \
             payload[1] = 0.5f;                                                                     \
             payload[2] = 2;                                                                        \
             SPAWN_AT(                                                                              \
                 901,                                                                               \
-                static_cast<float>(lookup_orientation_cosine_quantized_abs(-work_float_0) *        \
+                static_cast<float>(lookup_orientation_cosine_quantized_abs(-heading_0) *           \
                                        100.0 * facing +                                            \
                                    position_x),                                                    \
-                static_cast<float>(lookup_orientation_sine_quantized_abs(-work_float_0) * 100.0 +  \
+                static_cast<float>(lookup_orientation_sine_quantized_abs(-heading_0) * 100.0 +     \
                                    position_y),                                                    \
                 1, 3);                                                                             \
-            ++work_short_0;                                                                        \
+            ++count_0;                                                                             \
         }                                                                                          \
-        if (sequence_time >= spawn_params[1]) {                                                    \
+        if (sequence_time >= spawn_params[SpawnParamDuration1]) {                                                    \
             payload[0] = 0;                                                                        \
             payload[1] = 0;                                                                        \
             payload[2] = 0;                                                                        \
@@ -113,13 +113,13 @@ void YoumuObject::update_action()
           payload[1] = 0;
           payload[2] = 2;
           payload[3] = 0;
-          payload[4] = spawn_params[4];
+          payload[4] = spawn_params[SpawnParamHeading4];
           SPAWN(YoumuObjectShotB, 1, 5);
           payload[2] = 3;
           SPAWN(YoumuObjectShotB, 1, 5);
           ++count_0;
       }
-   if(count_0>=spawn_params[3]) RETIRE();
+   if(count_0>=spawn_params[SpawnParamLimit3]) RETIRE();
   }
   if(sequence_index==1) {
    if(frame_index==0) {
@@ -144,7 +144,7 @@ void YoumuObject::update_action()
        payload[1] = 5;
        payload[2] = 1;
        payload[3] = 0;
-       payload[4] = spawn_params[4];
+       payload[4] = spawn_params[SpawnParamHeading4];
        SPAWN(YoumuObjectShotB, 1, 5);
    }
   }
@@ -521,7 +521,7 @@ void YoumuObject::update_action()
    if(color_alpha>=10) color_alpha-=10; else RETIRE(); break;
   case 5:
    if(owner_character->attack_state.health<=0) RETIRE();
-   if(sequence_time>=spawn_params[1]) {
+   if(sequence_time>=spawn_params[SpawnParamDuration1]) {
     payload[0]=0; payload[1]=0; payload[2]=4; SPAWN(YoumuObjectOukaSenSen,1,3); payload[2]=0;
     SPAWN_AT(YoumuObjectOukaSenSen, static_cast<float>(position_x + 100.0 - random_float(200)),
              static_cast<float>(random_float(400) + position_y), 1, 3);

@@ -379,8 +379,8 @@ void YuyukoObject::update_action()
             count_projectile_graze(20);
             position_x = facing*parent_object->velocity_x+parent_object->position_x;
             position_y = parent_object->velocity_y+parent_object->position_y;
-            scale_x = sqrt_float_value(square_float_value(position_y-saved_y_1)+square_float_value(position_x-spin_0))*0.03125;
-            rotation_z = -atan2_degrees(position_y-saved_y_1, facing*(position_x-spin_0));
+            scale_x = sqrt_float_value(square_float_value(position_y-saved_y_1)+square_float_value(position_x-saved_x_0))*0.03125;
+            rotation_z = -atan2_degrees(position_y-saved_y_1, facing*(position_x-saved_x_0));
             scale_y = 1;
             if (attack_state.remaining_hits <= 0) parent_object->flag_0 = 1;
             if (parent_object->flag_0 == 1) {
@@ -602,7 +602,7 @@ void YuyukoObject::update_action()
                 }
                 angle_0 += 3.0;
                 if (angle_0 > 90.0f) angle_0 = 90;
-                rotation_z = lookup_orientation_sine_quantized_abs(angle_0)*spawn_params[0];
+                rotation_z = lookup_orientation_sine_quantized_abs(angle_0)*spawn_params[SpawnParamAmplitude0];
                 if (frame_index >= 1) {
                     angle_1 += 9.0;
                     if (angle_1 > 90.0f) angle_1 = 90;
@@ -808,14 +808,14 @@ void YuyukoObject::update_action()
                 return;
             }
             ++count_4;
-            spawn_params[1] = 150.0+lookup_orientation_cosine(sequence_time*9)*150.0;
+            spawn_params[SpawnParamRadius1] = 150.0+lookup_orientation_cosine(sequence_time*9)*150.0;
             position_x = lookup_orientation_cosine_quantized_abs(
-                             static_cast<float>(count_4 * 4) + spawn_params[0]) *
-                             spawn_params[1] * facing +
+                             static_cast<float>(count_4 * 4) + spawn_params[SpawnParamAngle0]) *
+                             spawn_params[SpawnParamRadius1] * facing +
                          anchor_x_0;
             position_y = lookup_orientation_sine_quantized_abs(
-                             static_cast<float>(count_4 * 4) + spawn_params[0]) *
-                             spawn_params[1] +
+                             static_cast<float>(count_4 * 4) + spawn_params[SpawnParamAngle0]) *
+                             spawn_params[SpawnParamRadius1] +
                          anchor_y_1;
             if (sequence_time >= 10) {
                 next_sequence_block();
@@ -838,12 +838,12 @@ void YuyukoObject::update_action()
             anchor_y_1 += factor_2*15.0;
             ++count_4;
             position_x = lookup_orientation_cosine_quantized_abs(
-                             static_cast<float>(count_4 * 4) + spawn_params[0]) *
-                             spawn_params[1] * facing +
+                             static_cast<float>(count_4 * 4) + spawn_params[SpawnParamAngle0]) *
+                             spawn_params[SpawnParamRadius1] * facing +
                          anchor_x_0;
             position_y = lookup_orientation_sine_quantized_abs(
-                             static_cast<float>(count_4 * 4) + spawn_params[0]) *
-                             spawn_params[1] +
+                             static_cast<float>(count_4 * 4) + spawn_params[SpawnParamAngle0]) *
+                             spawn_params[SpawnParamRadius1] +
                          anchor_y_1;
             if (sequence_time%3 == 0) {
                 PACKET(shikkai_houkou_params_2, 0, 0, 3);
@@ -883,14 +883,14 @@ void YuyukoObject::update_action()
                 return;
             }
             ++count_4;
-            spawn_params[1] = 150.0+lookup_orientation_cosine(sequence_time*9)*150.0;
+            spawn_params[SpawnParamRadius1] = 150.0+lookup_orientation_cosine(sequence_time*9)*150.0;
             position_x = lookup_orientation_cosine_quantized_abs(
-                             static_cast<float>(count_4 * 4) + spawn_params[0]) *
-                             spawn_params[1] * facing +
+                             static_cast<float>(count_4 * 4) + spawn_params[SpawnParamAngle0]) *
+                             spawn_params[SpawnParamRadius1] * facing +
                          anchor_x_0;
             position_y = lookup_orientation_sine_quantized_abs(
-                             static_cast<float>(count_4 * 4) + spawn_params[0]) *
-                             spawn_params[1] +
+                             static_cast<float>(count_4 * 4) + spawn_params[SpawnParamAngle0]) *
+                             spawn_params[SpawnParamRadius1] +
                          anchor_y_1;
             if (sequence_time >= 10) {
                 next_sequence_block();
@@ -910,12 +910,12 @@ void YuyukoObject::update_action()
             }
             ++count_4;
             position_x = lookup_orientation_cosine_quantized_abs(
-                             static_cast<float>(count_4 * 4) + spawn_params[0]) *
-                             spawn_params[1] * facing +
+                             static_cast<float>(count_4 * 4) + spawn_params[SpawnParamAngle0]) *
+                             spawn_params[SpawnParamRadius1] * facing +
                          anchor_x_0;
             position_y = lookup_orientation_sine_quantized_abs(
-                             static_cast<float>(count_4 * 4) + spawn_params[0]) *
-                             spawn_params[1] +
+                             static_cast<float>(count_4 * 4) + spawn_params[SpawnParamAngle0]) *
+                             spawn_params[SpawnParamRadius1] +
                          anchor_y_1;
             if (sequence_time%3 == 0) {
                 PACKET(shikkai_houkou_params, 0, 0, 3);
@@ -1077,9 +1077,9 @@ void YuyukoObject::update_action()
         case 3:
             {
                 if (parent_object != 0) {
-                    position_x = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading])*spawn_params[1]+parent_object->position_x;
-                    position_y = lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading])*spawn_params[1]+parent_object->position_y;
-                    spawn_params[1] *= AS_DOUBLE(0.95f);
+                    position_x = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading])*spawn_params[SpawnParamRadius1]+parent_object->position_x;
+                    position_y = lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading])*spawn_params[SpawnParamRadius1]+parent_object->position_y;
+                    spawn_params[SpawnParamRadius1] *= AS_DOUBLE(0.95f);
                     FADE(5, 5);
                 } else FADE(35, 35);
             }
@@ -2044,21 +2044,21 @@ void YuyukoObject::update_action()
                     attack_state.remaining_hits = 1;
                 }
             }
-            spawn_params[1] -= 2.0;
+            spawn_params[SpawnParamRadius1] -= 2.0;
             if (owner_character->attack_state.health <= 0 || attack_state.opponent->attack_state.health <= 0) {
                 next_sequence_block();
                 return;
             }
             ++count_4;
             position_x = lookup_orientation_cosine_quantized_abs(
-                             static_cast<float>(count_4 * 6) + spawn_params[0]) *
-                             spawn_params[1] * facing +
+                             static_cast<float>(count_4 * 6) + spawn_params[SpawnParamAngle0]) *
+                             spawn_params[SpawnParamRadius1] * facing +
                          saved_x_0;
             position_y = lookup_orientation_sine_quantized_abs(
-                             static_cast<float>(count_4 * 6) + spawn_params[0]) *
-                             spawn_params[1] +
+                             static_cast<float>(count_4 * 6) + spawn_params[SpawnParamAngle0]) *
+                             spawn_params[SpawnParamRadius1] +
                          saved_y_1;
-            if (spawn_params[1] <= 100.0) {
+            if (spawn_params[SpawnParamRadius1] <= 100.0) {
                 next_sequence_block();
                 return;
             }
@@ -2094,14 +2094,14 @@ void YuyukoObject::update_action()
                     return;
                 }
                 spawn_params[SpawnParamHeading] -= 2.0;
-                spawn_params[1] -= 3.0;
-                if (spawn_params[1] <= 150.0f) {
+                spawn_params[SpawnParamRadius1] -= 3.0;
+                if (spawn_params[SpawnParamRadius1] <= 150.0f) {
                     if (g_battle_difficulty == DifficultyEasy) {
                         select_sequence(2);
                         count_0 = 0;
                         return;
                     }
-                    spawn_params[1] = 150;
+                    spawn_params[SpawnParamRadius1] = 150;
                     attack_state.remaining_hits = 1;
                     next_sequence_block();
                     angle_3 =
@@ -2109,8 +2109,8 @@ void YuyukoObject::update_action()
                                        facing * (attack_state.opponent->position_x - anchor_x_0));
                 }
                 {
-                    position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[1]+anchor_x_0;
-                    position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[1]+anchor_y_1;
+                    position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamRadius1]+anchor_x_0;
+                    position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamRadius1]+anchor_y_1;
                 }
                 if (sequence_time%6 == 0) {
                     PACKET(story_meikai_mystery_spot_params_2, 0, 0, 3);
@@ -2140,8 +2140,8 @@ void YuyukoObject::update_action()
                 anchor_y_1 += velocity_y;
                 {
                     spawn_params[SpawnParamHeading] -= 4.0;
-                    position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[1]+anchor_x_0;
-                    position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[1]+anchor_y_1;
+                    position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamRadius1]+anchor_x_0;
+                    position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamRadius1]+anchor_y_1;
                 }
                 if (sequence_time >= 300) {
                     select_sequence(2);
@@ -2323,10 +2323,10 @@ void YuyukoObject::update_action()
                     velocity_y = velocity_x = 0;
                     return;
                 }
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[1]*facing+saved_x_0;
-                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[1]+saved_y_1;
-                spawn_params[1] -= 3.0;
-                if (spawn_params[1] < 100.0) spawn_params[1] = 100;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamRadius1]*facing+saved_x_0;
+                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamRadius1]+saved_y_1;
+                spawn_params[SpawnParamRadius1] -= 3.0;
+                if (spawn_params[SpawnParamRadius1] < 100.0) spawn_params[SpawnParamRadius1] = 100;
                 spawn_params[SpawnParamHeading] += 4.0;
                 if (color_alpha <= 251) color_alpha += 4;
                 else {
@@ -2350,10 +2350,10 @@ void YuyukoObject::update_action()
                 }
                 count_projectile_graze(0);
                 count_recoverable_clash(0);
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[1]*facing+saved_x_0;
-                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[1]+saved_y_1;
-                spawn_params[1] -= 3.0;
-                if (spawn_params[1] < 100.0) spawn_params[1] = 100;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamRadius1]*facing+saved_x_0;
+                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamRadius1]+saved_y_1;
+                spawn_params[SpawnParamRadius1] -= 3.0;
+                if (spawn_params[SpawnParamRadius1] < 100.0) spawn_params[SpawnParamRadius1] = 100;
                 spawn_params[SpawnParamHeading] += 4.0;
                 if (sequence_time >= 120) {
                     next_sequence_block();
@@ -2417,9 +2417,9 @@ void YuyukoObject::update_action()
             break;
         case 3:
             {
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[1]*facing;
-                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[1]+100.0;
-                spawn_params[1] *= AS_DOUBLE(0.97f);
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamRadius1]*facing;
+                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamRadius1]+100.0;
+                spawn_params[SpawnParamRadius1] *= AS_DOUBLE(0.97f);
             }
             SCALE(scale_x*AS_DOUBLE(0.99f));
             if (sequence_time >= 20) FADE(10, 10);

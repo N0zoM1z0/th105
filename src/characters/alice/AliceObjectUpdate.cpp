@@ -105,16 +105,16 @@ case AliceObjectShotBA: {
             if (sequence_time >= 10)
                 select_sequence(2);
             position_x =
-                static_cast<float>((static_cast<double>(offset_0) + spawn_params[0]) * facing +
+                static_cast<float>((static_cast<double>(offset_0) + spawn_params[SpawnParamOffsetX0]) * facing +
                                    owner_character->position_x);
-            position_y = static_cast<float>(static_cast<double>(spawn_params[1]) + offset_1 +
+            position_y = static_cast<float>(static_cast<double>(spawn_params[SpawnParamOffsetY1]) + offset_1 +
                                             owner_character->position_y);
             break;
         case 2:
             position_x =
-                static_cast<float>((static_cast<double>(offset_0) + spawn_params[0]) * facing +
+                static_cast<float>((static_cast<double>(offset_0) + spawn_params[SpawnParamOffsetX0]) * facing +
                                    owner_character->position_x);
-            position_y = static_cast<float>(static_cast<double>(spawn_params[1]) + offset_1 +
+            position_y = static_cast<float>(static_cast<double>(spawn_params[SpawnParamOffsetY1]) + offset_1 +
                                             owner_character->position_y);
             break;
         case 3:
@@ -154,9 +154,9 @@ case AliceObjectShotBA: {
             }
             if(sequence_time>=30) next_sequence_block();
             position_x =
-                static_cast<float>((static_cast<double>(offset_0) + spawn_params[0]) * facing +
+                static_cast<float>((static_cast<double>(offset_0) + spawn_params[SpawnParamOffsetX0]) * facing +
                                    owner_character->position_x);
-            position_y = static_cast<float>(static_cast<double>(spawn_params[1]) + offset_1 +
+            position_y = static_cast<float>(static_cast<double>(spawn_params[SpawnParamOffsetY1]) + offset_1 +
                                             owner_character->position_y);
             break;
         case 5:if(update_owner_tracking_and_proximity()) return;position_x=velocity_x+position_x;position_y=velocity_y+position_y;break;
@@ -299,24 +299,24 @@ case AliceObjectShotBB: {
         if (sequence_time >= 10)
             select_sequence(1);
         position_x =
-            static_cast<float>((static_cast<double>(offset_0) + spawn_params[0]) * facing +
+            static_cast<float>((static_cast<double>(offset_0) + spawn_params[SpawnParamOffsetX0]) * facing +
                                owner_character->position_x);
-        position_y = static_cast<float>(static_cast<double>(spawn_params[1]) + offset_1 +
+        position_y = static_cast<float>(static_cast<double>(spawn_params[SpawnParamOffsetY1]) + offset_1 +
                                         owner_character->position_y);
         break;
     case 1:
         if(owner_character->sequence_index>=5) next_sequence_block();
         position_x =
-            static_cast<float>((static_cast<double>(offset_0) + spawn_params[0]) * facing +
+            static_cast<float>((static_cast<double>(offset_0) + spawn_params[SpawnParamOffsetX0]) * facing +
                                owner_character->position_x);
-        position_y = static_cast<float>(static_cast<double>(spawn_params[1]) + offset_1 +
+        position_y = static_cast<float>(static_cast<double>(spawn_params[SpawnParamOffsetY1]) + offset_1 +
                                         owner_character->position_y);
         break;
     case 2:
         position_x =
-            static_cast<float>((static_cast<double>(offset_0) + spawn_params[0]) * facing +
+            static_cast<float>((static_cast<double>(offset_0) + spawn_params[SpawnParamOffsetX0]) * facing +
                                owner_character->position_x);
-        position_y = static_cast<float>(static_cast<double>(spawn_params[1]) + offset_1 +
+        position_y = static_cast<float>(static_cast<double>(spawn_params[SpawnParamOffsetY1]) + offset_1 +
                                         owner_character->position_y);
         break;
     case 3:
@@ -349,9 +349,9 @@ case AliceObjectShotBB: {
         }
         if(sequence_time>=40) next_sequence_block();
         position_x =
-            static_cast<float>((static_cast<double>(offset_0) + spawn_params[0]) * facing +
+            static_cast<float>((static_cast<double>(offset_0) + spawn_params[SpawnParamOffsetX0]) * facing +
                                owner_character->position_x);
-        position_y = static_cast<float>(static_cast<double>(spawn_params[1]) + offset_1 +
+        position_y = static_cast<float>(static_cast<double>(spawn_params[SpawnParamOffsetY1]) + offset_1 +
                                         owner_character->position_y);
         break;
     case 5:if(update_owner_tracking_and_proximity()) return;position_x=velocity_x+position_x;position_y=velocity_y+position_y;break;
@@ -1423,7 +1423,7 @@ case AliceObjectNingyouOkisou: {
         if (position_y < 0.0f)
             position_y = 0.0f;
     }
-    if(sequence_index==1 && sequence_time>=static_cast<short>(static_cast<int>(spawn_params[3]+20.0))) {next_sequence_block();return;}
+    if(sequence_index==1 && sequence_time>=static_cast<short>(static_cast<int>(spawn_params[SpawnParamDelay3]+20.0))) {next_sequence_block();return;}
     if(sequence_index==2) {rotation_z+=40.0;if(sequence_time>=9) {rotation_z=0.0f;next_sequence_block();return;}}
     if (sequence_index == 3) {
         if (sequence_time == 0) {
@@ -1814,17 +1814,17 @@ case AliceObjectSummonOrbitDoll: {
         position_x =
             static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(
                                    static_cast<double>(4 * owner_character->doll_orbit_phase) +
-                                   spawn_params[2] * 120.0)) *
+                                   spawn_params[SpawnParamOrdinal2] * 120.0)) *
                                    radius_0 +
                                owner_character->position_x);
         position_y =
             static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(
                                    static_cast<double>(4 * owner_character->doll_orbit_phase) +
-                                   spawn_params[2] * 120.0)) *
+                                   spawn_params[SpawnParamOrdinal2] * 120.0)) *
                                    radius_0 * 0.25 +
                                (owner_character->position_y + 100.0));
         draw_layer = static_cast<int>(static_cast<double>(4 * owner_character->doll_orbit_phase) +
-                                      spawn_params[2] * 120.0) %
+                                      spawn_params[SpawnParamOrdinal2] * 120.0) %
                                  360 >
                              180
                          ? 1
@@ -1833,7 +1833,7 @@ case AliceObjectSummonOrbitDoll: {
         if (owner_character->current_action == Alice::COMMAND_ONE_ORBIT_DOLL &&
             owner_character->orbit_doll_command_pending == 1) {
             short count = owner_character->doll_counters[Alice::ORBIT_DOLL_COUNT];
-            if (static_cast<double>(count) == spawn_params[2]) {
+            if (static_cast<double>(count) == spawn_params[SpawnParamOrdinal2]) {
                 owner_character->doll_counters[Alice::ORBIT_DOLL_COUNT] = count - 1;
                 owner_character->orbit_doll_command_pending = 0;
                 set_action(AliceObjectOrbitDollActivation);
@@ -2030,13 +2030,13 @@ case AliceObjectOrbitDollAllActivation: {
         float desiredX = static_cast<float>(
             lookup_orientation_cosine_quantized_abs(
                 static_cast<float>(static_cast<double>(3 * owner_character->doll_orbit_phase) +
-                                   spawn_params[2] * 120.0)) *
+                                   spawn_params[SpawnParamOrdinal2] * 120.0)) *
                 20.0 +
             (static_cast<double>(75 * owner_character->facing) + owner_character->position_x));
         float desiredY =
             static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(
                                    static_cast<double>(3 * owner_character->doll_orbit_phase) +
-                                   spawn_params[2] * 120.0)) *
+                                   spawn_params[SpawnParamOrdinal2] * 120.0)) *
                                    80.0 +
                                (owner_character->position_y + 100.0));
         double dx = static_cast<double>(desiredX) - position_x;
@@ -2076,13 +2076,13 @@ case AliceObjectOrbitDollAllActivation: {
         float desiredX = static_cast<float>(
             lookup_orientation_cosine_quantized_abs(
                 static_cast<float>(static_cast<double>(3 * owner_character->doll_orbit_phase) +
-                                   spawn_params[2] * 120.0)) *
+                                   spawn_params[SpawnParamOrdinal2] * 120.0)) *
                 20.0 +
             (static_cast<double>(75 * owner_character->facing) + owner_character->position_x));
         float desiredY =
             static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(
                                    static_cast<double>(3 * owner_character->doll_orbit_phase) +
-                                   spawn_params[2] * 120.0)) *
+                                   spawn_params[SpawnParamOrdinal2] * 120.0)) *
                                    80.0 +
                                (owner_character->position_y + 100.0));
         position_x = static_cast<float>(desiredX);
@@ -2890,11 +2890,11 @@ case AliceObjectLittleLegion: {
             degrees_4 = 90;
         radius_3 += 3.0;
         double orbitX = lookup_orientation_cosine_quantized_abs(
-            static_cast<float>(spawn_params[3] + static_cast<double>(degrees_3)));
+            static_cast<float>(spawn_params[SpawnParamAngle3] + static_cast<double>(degrees_3)));
         double elevationX = lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_4));
         position_x = static_cast<float>(elevationX * radius_3 * orbitX + offset_0);
         double orbitY = lookup_orientation_sine_quantized_abs(
-            static_cast<float>(spawn_params[3] + static_cast<double>(degrees_3)));
+            static_cast<float>(spawn_params[SpawnParamAngle3] + static_cast<double>(degrees_3)));
         position_y = static_cast<float>(
             lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_4)) * radius_3 *
                 orbitY +
@@ -3236,7 +3236,7 @@ case AliceObjectReturnInanimateness: {
 case AliceObjectDollsWar: {
 
     if(sequence_index<=1) {
-        if(spawn_params[3]<=359.0f) {
+        if(spawn_params[SpawnParamAngle3]<=359.0f) {
             offset_0 = facing * speed_2 + offset_0;
             speed_2 -= 2.0;
             if (speed_2 < 2.0f)
@@ -3246,13 +3246,13 @@ case AliceObjectDollsWar: {
             if (degrees_4 >= 90)
                 degrees_4 = 90;
             double orbitX = lookup_orientation_cosine_quantized_abs(
-                static_cast<float>(spawn_params[3] + static_cast<double>(degrees_3)));
+                static_cast<float>(spawn_params[SpawnParamAngle3] + static_cast<double>(degrees_3)));
             double elevationX =
                 lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_4));
             position_x = static_cast<float>(elevationX * 100.0 * orbitX + offset_0);
             position_y = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(
-                    static_cast<float>(spawn_params[3] + static_cast<double>(degrees_3))) *
+                    static_cast<float>(spawn_params[SpawnParamAngle3] + static_cast<double>(degrees_3))) *
                     (lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_4)) *
                      100.0) +
                 saved_y_1);
@@ -3267,13 +3267,13 @@ case AliceObjectDollsWar: {
             if (degrees_4 >= 90)
                 degrees_4 = 90;
             double orbitX = lookup_orientation_cosine_quantized_abs(
-                static_cast<float>(spawn_params[3] + static_cast<double>(degrees_3)));
+                static_cast<float>(spawn_params[SpawnParamAngle3] + static_cast<double>(degrees_3)));
             double elevationX =
                 lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_4));
             position_x = static_cast<float>(elevationX * 200.0 * orbitX + offset_0);
             position_y = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(
-                    static_cast<float>(spawn_params[3] + static_cast<double>(degrees_3))) *
+                    static_cast<float>(spawn_params[SpawnParamAngle3] + static_cast<double>(degrees_3))) *
                     (lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_4)) *
                      200.0) +
                 saved_y_1);
@@ -3290,7 +3290,7 @@ case AliceObjectDollsWar: {
     }
     if(sequence_index==1) {
         if (sequence_time == 0) {
-            float packet[4] = {0.0f, 0.0f, spawn_params[3] < 360.0f ? 5.0f : 6.0f, 0.0f};
+            float packet[4] = {0.0f, 0.0f, spawn_params[SpawnParamAngle3] < 360.0f ? 5.0f : 6.0f, 0.0f};
             spawn_parented_related_object(AliceObjectDollsWar, position_x, position_y, facing, 1,
                                           packet, 4);
         }
@@ -3375,13 +3375,13 @@ case AliceObjectHouraiDoll: {
         float desiredX = static_cast<float>(
             lookup_orientation_cosine_quantized_abs(
                 static_cast<float>(static_cast<double>(4 * owner_character->doll_orbit_phase) +
-                                   spawn_params[3] * 60.0)) *
+                                   spawn_params[SpawnParamOrdinal3] * 60.0)) *
                 (radius_4 * 0.25 + 20.0) +
             (static_cast<double>(75 * owner_character->facing) + owner_character->position_x));
         float desiredY =
             static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(
                                    static_cast<double>(4 * owner_character->doll_orbit_phase) +
-                                   spawn_params[3] * 60.0)) *
+                                   spawn_params[SpawnParamOrdinal3] * 60.0)) *
                                    (radius_4 + 80.0) +
                                (owner_character->position_y + 100.0));
         double dx = static_cast<double>(desiredX) - position_x;
@@ -3421,13 +3421,13 @@ case AliceObjectHouraiDoll: {
         float desiredX = static_cast<float>(
             lookup_orientation_cosine_quantized_abs(
                 static_cast<float>(static_cast<double>(4 * owner_character->doll_orbit_phase) +
-                                   spawn_params[3] * 60.0)) *
+                                   spawn_params[SpawnParamOrdinal3] * 60.0)) *
                 (radius_4 * 0.25 + 20.0) +
             (static_cast<double>(75 * owner_character->facing) + owner_character->position_x));
         float desiredY =
             static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(
                                    static_cast<double>(4 * owner_character->doll_orbit_phase) +
-                                   spawn_params[3] * 60.0)) *
+                                   spawn_params[SpawnParamOrdinal3] * 60.0)) *
                                    (radius_4 + 80.0) +
                                (owner_character->position_y + 100.0));
         radius_4 += 2.0;
@@ -3546,8 +3546,8 @@ case AliceObjectSeekerDolls: {
             owner_character->dispatch_character_wave_handle(29);
             float packet[4] = {
                 static_cast<float>(
-                    static_cast<double>(-8 * (static_cast<int>(spawn_params[3]) % 4)) + 60.0),
-                0.0f, 8.0f, spawn_params[3]};
+                    static_cast<double>(-8 * (static_cast<int>(spawn_params[SpawnParamOrdinal3]) % 4)) + 60.0),
+                0.0f, 8.0f, spawn_params[SpawnParamOrdinal3]};
             spawn_parented_related_object(
                 AliceObjectSeekerDolls, static_cast<float>(static_cast<double>(20 * facing) + position_x),
                 static_cast<float>(position_y + 5.0), facing, 1,
@@ -4774,7 +4774,7 @@ case AliceStoryObjectSoldierOfCross: {
     if(sequence_index==0) {
         if(attack_state.health<=-500 || owner_character->attack_state.health<=0) select_sequence(1);
         if (sequence_time == 0) {
-            float packet[3] = {0.0f, 0.0f, spawn_params[3] == 0.0f ? 3.0f : 4.0f};
+            float packet[3] = {0.0f, 0.0f, spawn_params[SpawnParamSelector3] == 0.0f ? 3.0f : 4.0f};
             spawn_parented_related_object(AliceStoryObjectSoldierOfCross, position_x, position_y, facing, 1,
                                           packet, 3);
         }

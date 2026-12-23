@@ -8438,8 +8438,9 @@ The remaining literals are not protocol names waiting to be recovered:
 
 - Quantities: frame and sequence indices, timers, phase and step counters,
   skill level values, card costs, arcade match numbers and menu grid positions.
-- Resource numbers the target itself formats into paths, such as stage and BGM
-  numbers (`BG%02d`, `st%02d.ogg`), and per-character sound and animation ids.
+- Resource numbers the target itself formats into paths, such as stage, BGM and
+  guide numbers (`BG%02d`, `st%02d.ogg`), and per-character sound, animation and
+  auxiliary sprite (989-995) ids.
 - Object actions that only spawn themselves or nothing ([ACTION_IDS.md](ACTION_IDS.md)
   lists them), secondary animation ids 989 and 990, HUD effect ids 900-922,
   effect ids 301-309 and weather ids 133 and 170.
@@ -8517,6 +8518,18 @@ checks the layout, not the meaning. Two source forms were rejected because they
 change the object code: a local reference alias moves the stack frame, and an
 array instead of separate members reorders x87 operands.
 
+The earlier scans missed three forms: slots read inside `#define` action bodies
+(they skipped preprocessor lines), numeric spawn-parameter indices, and effect
+ids passed through macros or forwarders. The macro slots now carry their
+handlers' aliases. Spawn parameters have role constants in
+`CharacterObject::SpawnParam` (position offset, velocity, radius, scale, growth,
+spin, ordinal, duration, limit, selector and so on, suffixed with the word
+index), and the common effect ids use `EffectIds.hpp`. One wrong alias surfaced
+on the way: the tether petals of `YuyukoObjectKoushiNoRei` read a saved X, not a
+spin. The script command members `arg0`-`arg4` belong to the generic
+`TCommandN` templates and keep positional names; the timeline loader states each
+command's arguments beside its case.
+
 ### Skill levels
 
 `skill_levels[i]` is indexed by command slot plus the slot count times the form
@@ -8552,8 +8565,9 @@ against `FighterHitCancelOnlyFirst - 1`. Scene 4 stays numeric: the factory
 builds nothing for it.
 
 `report-semantic-debt.py` counts the forms that are easy to reintroduce under
-`domain-literal`: a numeric button or skill-level index, and a numeric fighter
-action in a comparison or `set_action`. It is an on-demand report, not a CI gate;
+`domain-literal`: a numeric button, skill-level or spawn-parameter index, a
+numeric fighter action in a comparison or `set_action`, and a numeric shared
+effect id. It is an on-demand report, not a CI gate;
 other domains still need review by domain.
 
 Array subscripts are a separate position the field scans miss.
@@ -8565,3 +8579,29 @@ counters.
 two files have their includes inside an `#ifdef`; put new includes above both.
 No exact unit compiles `MatchModePreparation.cpp`, so only the link probe
 catches an error there.
+
+### Readability completion audit — 2026-12-23
+
+Checked against TH08's closures and the
+[milestone audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit):
+
+- **Exact:** a cold replay of every unit matched (810 units, 1729 functions),
+  after shared headers had changed under most of them.
+- **Ledger join:** all 1730 implemented names join to `functions.csv` and to a
+  compiled symbol. Demangled symbols agree with the recorded calling
+  convention, and `_ctor`/`_dtor` names with constructor and destructor
+  symbols. Six rows were wrong and are fixed: `initialize_scene_auxiliary` and
+  `shutdown_scene_auxiliary` are `__cdecl`; `split_path_components` and the
+  three profile message members are `__thiscall`, their callers load `ECX`.
+  Where a durable name's class prefix differs from the symbol's class, the
+  receiver is a template instance or a derived class.
+- **Weak names, overlays, raw layouts:** every `report-semantic-debt.py`
+  category is zero apart from its listed justifications.
+- **Native build:** the game links, and five recorded battles played silently
+  in the original and the rebuilt EXE differ on no captured frame. This covers
+  those replays only; the limits under "Boundaries to retain" in the
+  [handoff](RE_HANDOFF.md) still apply. The repository has no portable target.
+- **Left neutral on purpose:** the unresolved slots in
+  [Work slots](#work-slots-and-spawn-parameters), the values under
+  [What stays numeric](#what-stays-numeric), and cards or objects with no
+  established name (`Unlisted...`, `...Form2`).

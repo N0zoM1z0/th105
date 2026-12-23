@@ -145,7 +145,7 @@ void YukariObject::update_action()
                 return;
             }
             MOVE();
-            if (sequence_time >= spawn_params[3]) {
+            if (sequence_time >= spawn_params[SpawnParamDuration3]) {
                 next_sequence_block();
                 SCALE(1.0);
                 spawn_params[SpawnParamHeading] -= 90.0;
@@ -211,7 +211,7 @@ void YukariObject::update_action()
                 return;
             }
             MOVE();
-            if (sequence_time >= spawn_params[3]) {
+            if (sequence_time >= spawn_params[SpawnParamDuration3]) {
                 select_sequence(7);
                 sequence_time = 0;
                 SCALE(1.0);
@@ -228,7 +228,7 @@ void YukariObject::update_action()
                 return;
             }
             MOVE();
-            if (sequence_time >= spawn_params[3]) {
+            if (sequence_time >= spawn_params[SpawnParamDuration3]) {
                 select_sequence(8);
                 sequence_time = 0;
                 SCALE(1.0);
@@ -259,7 +259,7 @@ void YukariObject::update_action()
                 } while (n < 8.0f);
                 return;
             }
-            if (sequence_time >= spawn_params[3] && count_0 == 0) {
+            if (sequence_time >= spawn_params[SpawnParamDuration3] && count_0 == 0) {
                 spawn_params[SpawnParamHeading] += 45.0;
                 ++count_0;
             }
@@ -292,7 +292,7 @@ void YukariObject::update_action()
                 } while (n < 8.0f);
                 return;
             }
-            if (sequence_time >= spawn_params[3] && count_0 == 0) {
+            if (sequence_time >= spawn_params[SpawnParamDuration3] && count_0 == 0) {
                 count_0 = 1;
                 spawn_params[SpawnParamHeading] -= 45.0;
             }
@@ -1060,8 +1060,8 @@ void YukariObject::update_action()
         case 4:
             rotation_z += spin_0;
             spin_0 *= AS_DOUBLE(0.95f);
-            SCALE(scale_x+spawn_params[1]);
-            spawn_params[1] *= AS_DOUBLE(0.95f);
+            SCALE(scale_x+spawn_params[SpawnParamGrowth1]);
+            spawn_params[SpawnParamGrowth1] *= AS_DOUBLE(0.95f);
             FADE(5, 5);
             break;
         case 5:
@@ -1752,15 +1752,15 @@ void YukariObject::update_action()
             }
             STEP();
             if (sequence_time%5 == 0) {
-                if (spawn_params[3] == -2.0f) kyakkan_kekkai_params_7[0] = 0;
-                if (spawn_params[3] == 2.0f) kyakkan_kekkai_params_7[0] = 180;
-                if (spawn_params[3] == -1.0f) kyakkan_kekkai_params_7[0] = 90;
-                if (spawn_params[3] == 1.0) kyakkan_kekkai_params_7[0] = -90;
+                if (spawn_params[SpawnParamSelector3] == -2.0f) kyakkan_kekkai_params_7[0] = 0;
+                if (spawn_params[SpawnParamSelector3] == 2.0f) kyakkan_kekkai_params_7[0] = 180;
+                if (spawn_params[SpawnParamSelector3] == -1.0f) kyakkan_kekkai_params_7[0] = 90;
+                if (spawn_params[SpawnParamSelector3] == 1.0) kyakkan_kekkai_params_7[0] = -90;
                 kyakkan_kekkai_params_7[1] = 0;
                 kyakkan_kekkai_params_7[2] = 4;
                 SPAWN(YukariObjectKyakkanKekkai, 1, kyakkan_kekkai_params_7);
             }
-            if (spawn_params[3] == -2.0f) {
+            if (spawn_params[SpawnParamSelector3] == -2.0f) {
                 position_y = 0;
                 if (position_x >= g_battle_camera.viewport_right && velocity_x > 0.0) {
                     position_x = g_battle_camera.viewport_right;
@@ -1775,7 +1775,7 @@ void YukariObject::update_action()
                     attack_state.collision_result = 0;
                 }
             }
-            if (spawn_params[3] == 2.0f) {
+            if (spawn_params[SpawnParamSelector3] == 2.0f) {
                 position_y = g_battle_camera.viewport_top;
                 if (position_x >= g_battle_camera.viewport_right && velocity_x > 0.0) {
                     position_x = g_battle_camera.viewport_right;
@@ -1790,7 +1790,7 @@ void YukariObject::update_action()
                     attack_state.collision_result = 0;
                 }
             }
-            if (spawn_params[3] == 1.0) {
+            if (spawn_params[SpawnParamSelector3] == 1.0) {
                 position_x = g_battle_camera.viewport_right;
                 if (position_y >= g_battle_camera.viewport_top && velocity_y > 0.0) {
                     position_y = g_battle_camera.viewport_top;
@@ -1805,7 +1805,7 @@ void YukariObject::update_action()
                     attack_state.collision_result = 0;
                 }
             }
-            if (spawn_params[3] == -1.0f) {
+            if (spawn_params[SpawnParamSelector3] == -1.0f) {
                 position_x = g_battle_camera.viewport_left;
                 if (position_y >= g_battle_camera.viewport_top && velocity_y > 0.0) {
                     position_y = g_battle_camera.viewport_top;
@@ -1846,7 +1846,7 @@ void YukariObject::update_action()
                 else
                     facing = -1;
                 if (owner_character->sequence_index == 2 && flag_0 == 0 &&
-                    ++count_1 >= spawn_params[1] * 2) {
+                    ++count_1 >= spawn_params[SpawnParamLimit1] * 2) {
                     PACKET(hikouchuu_nest_params, RANDOM_FLOAT(14) - 7.0, RANDOM_FLOAT(15) + 60.0, 1);
                     SPAWN(YukariObjectHikouchuuNest, 1, hikouchuu_nest_params);
                     hikouchuu_nest_params[2] = 2;
@@ -2073,8 +2073,8 @@ void YukariObject::update_action()
         case 4:
             rotation_z += rate_0;
             rate_0 *= AS_DOUBLE(0.95f);
-            SCALE(scale_x+spawn_params[1]);
-            spawn_params[1] *= AS_DOUBLE(0.95f);
+            SCALE(scale_x+spawn_params[SpawnParamGrowth1]);
+            spawn_params[SpawnParamGrowth1] *= AS_DOUBLE(0.95f);
             FADE(5, 5);
             break;
         case 5:
@@ -2094,19 +2094,19 @@ void YukariObject::update_action()
         switch (sequence_index) {
         case 0:
             {
-                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[1]+saved_x_0;
-                position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[1]+saved_y_1;
+                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[SpawnParamRadius1]+saved_x_0;
+                position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[SpawnParamRadius1]+saved_y_1;
                 if (flag_0 == 0) {
                     count_projectile_graze(0);
                     count_recoverable_clash(0);
-                    spawn_params[1] += speed_2;
+                    spawn_params[SpawnParamRadius1] += speed_2;
                     spawn_params[SpawnParamHeading] += facing*2;
                     if (attack_state.collision_result != 0 && ++count_1 >= 15) {
                         count_1 = 0;
                         attack_state.collision_result = 0;
                         attack_state.remaining_hits = 1;
                     }
-                    if (owner_character->attack_state.health <= 0 || spawn_params[1] >= 1280.0f) {
+                    if (owner_character->attack_state.health <= 0 || spawn_params[SpawnParamRadius1] >= 1280.0f) {
                         flag_0 = 1;
                         attack_state.remaining_hits = 0;
                         SCALE(4);
@@ -2120,13 +2120,13 @@ void YukariObject::update_action()
             break;
         case 1:
             {
-                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[1]+saved_x_0;
-                position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[1]+saved_y_1;
+                position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[SpawnParamRadius1]+saved_x_0;
+                position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]))*spawn_params[SpawnParamRadius1]+saved_y_1;
                 if (flag_0 == 0) {
                     count_projectile_graze(0);
                     count_recoverable_clash(0);
                     spawn_params[SpawnParamHeading] += facing*2;
-                    spawn_params[1] += speed_2;
+                    spawn_params[SpawnParamRadius1] += speed_2;
                     speed_2 -= AS_DOUBLE(0.2f);
                     if (speed_2 < 0.0) speed_2 = 0;
                     if (speed_2 == 0.0 && ++count_3 >= 40) {
@@ -2138,7 +2138,7 @@ void YukariObject::update_action()
                         attack_state.collision_result = 0;
                         attack_state.remaining_hits = 1;
                     }
-                    if (owner_character->attack_state.health <= 0 || spawn_params[1] >= 1280.0f) {
+                    if (owner_character->attack_state.health <= 0 || spawn_params[SpawnParamRadius1] >= 1280.0f) {
                         flag_0 = 1;
                         attack_state.remaining_hits = 0;
                         SCALE(4);
@@ -2195,8 +2195,8 @@ void YukariObject::update_action()
         case 4:
             rotation_z += spin_0;
             spin_0 *= AS_DOUBLE(0.95f);
-            SCALE(scale_x+spawn_params[1]);
-            spawn_params[1] *= AS_DOUBLE(0.95f);
+            SCALE(scale_x+spawn_params[SpawnParamGrowth1]);
+            spawn_params[SpawnParamGrowth1] *= AS_DOUBLE(0.95f);
             FADE(5, 5);
             break;
         case 5:
@@ -2594,7 +2594,7 @@ void YukariObject::update_action()
                 }
                 scale_x = (1.0-ease_0)*15.0;
                 ease_0 *= AS_DOUBLE(0.95f);
-                rotation_z = (1.0-ease_1)*360.0+spawn_params[0];
+                rotation_z = (1.0-ease_1)*360.0+spawn_params[SpawnParamAngle0];
                 ease_1 *= AS_DOUBLE(0.92f);
                 if (sequence_time >= 60) {
                     if (scale_y < 2.0f) scale_y += AS_DOUBLE(0.05f);
@@ -2647,7 +2647,7 @@ void YukariObject::update_action()
                         float radius = static_cast<float>(counter-20)*10.0;
                         if (radius <= 1480.0f) {
                             owner_character->dispatch_character_wave_handle(2);
-                            PACKET(story_finale_ring_params, rotation_z+90.0+spawn_params[1]*0.5, 3, 3);
+                            PACKET(story_finale_ring_params, rotation_z+90.0+spawn_params[SpawnParamSpread1]*0.5, 3, 3);
                             spawn_unparented_related_object(
                                 Yukari::STORY_FINALE_RING,
                                 static_cast<float>(
@@ -2661,7 +2661,7 @@ void YukariObject::update_action()
                                 static_cast<unsigned char>(facing), 1,
                                 story_finale_ring_params,
                                 3);
-                            story_finale_ring_params[0] = (rotation_z-90.0)-spawn_params[1]*0.5;
+                            story_finale_ring_params[0] = (rotation_z-90.0)-spawn_params[SpawnParamSpread1]*0.5;
                             spawn_unparented_related_object(
                                 Yukari::STORY_FINALE_RING,
                                 static_cast<float>(
@@ -2758,8 +2758,8 @@ void YukariObject::update_action()
         if (sequence_index == 6) {
             rotation_z += spin_0;
             spin_0 *= AS_DOUBLE(0.95f);
-            SCALE(scale_x+spawn_params[1]);
-            spawn_params[1] *= AS_DOUBLE(0.95f);
+            SCALE(scale_x+spawn_params[SpawnParamGrowth1]);
+            spawn_params[SpawnParamGrowth1] *= AS_DOUBLE(0.95f);
             FADE(5, 5);
         }
         if (advance_frame_and_dispatch()) retire();
@@ -2770,7 +2770,7 @@ void YukariObject::update_action()
         if (ENTRY(6)) retire();
         return;
     case FighterObjectGuardBarrier:
-        rotation_z += spawn_params[0];
+        rotation_z += spawn_params[SpawnParamSpin0];
         if (sequence_index == 0) {
             if (owner_character->current_action > FighterCrouchingGuardFirst - 1 && owner_character->current_action < FighterAirGuard) {
                 position_x = facing*60+owner_character->position_x;

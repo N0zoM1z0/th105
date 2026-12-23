@@ -1391,7 +1391,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
    if(static_cast<signed char>(work_flag_0)==1) {
     SEQUENCE(4);
-    EFFECT(62,static_cast<float>(25*facing+position_x),static_cast<float>(position_y+148.0),static_cast<unsigned char>(facing),1);
+    EFFECT(CommonEffectShockwave,static_cast<float>(25*facing+position_x),static_cast<float>(position_y+148.0),static_cast<unsigned char>(facing),1);
     float packet[3]={-74,100,0};
     SPAWN(AliceObjectShotBB, static_cast<float>(position_x - 74 * facing),
           static_cast<float>(position_y + 104.0), static_cast<unsigned char>(facing), 1, packet, 3);
@@ -1483,7 +1483,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
    if(static_cast<signed char>(work_flag_0)==1) {
        SEQUENCE(4);
-       EFFECT(62, static_cast<float>(25 * facing + position_x),
+       EFFECT(CommonEffectShockwave, static_cast<float>(25 * facing + position_x),
               static_cast<float>(position_y + 148.0), static_cast<unsigned char>(facing), 1);
        float packet[3] = {-74, 100, 0};
        SPAWN(AliceObjectShotBB, static_cast<float>(position_x - 74 * facing),
@@ -1516,7 +1516,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
    if(static_cast<signed char>(work_flag_0)==1) {
        SEQUENCE(4);
-       EFFECT(62, static_cast<float>(25 * facing + position_x),
+       EFFECT(CommonEffectShockwave, static_cast<float>(25 * facing + position_x),
               static_cast<float>(position_y + 148.0), static_cast<unsigned char>(facing), 1);
        float packet[3] = {-74, 100, 1};
        SPAWN(AliceObjectShotBB, static_cast<float>(position_x - 74 * facing),
@@ -1749,7 +1749,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
     WAVE(2); ADJUST(200,60); attack_state.collision_result=th105::CollisionHitConfirm; SCALE(30); return;
    }
    if(frame_timer==0 && frame_index==11 && static_cast<signed char>(work_flag_0)==1) {
-       EFFECT(62, static_cast<float>(position_x - 47 * facing),
+       EFFECT(CommonEffectShockwave, static_cast<float>(position_x - 47 * facing),
               static_cast<float>(position_y + 185.0), static_cast<unsigned char>(facing), 1);
        BLOCK();
        return;
@@ -1775,7 +1775,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
     WAVE(2); attack_state.collision_result=th105::CollisionHitConfirm; ADJUST(200,60); SCALE(30); return;
    }
    if(frame_timer==0 && frame_index==11 && static_cast<signed char>(work_flag_0)==1) {
-       EFFECT(62, static_cast<float>(position_x - 47 * facing),
+       EFFECT(CommonEffectShockwave, static_cast<float>(position_x - 47 * facing),
               static_cast<float>(position_y + 185.0), static_cast<unsigned char>(facing), 1);
        BLOCK();
        return;
@@ -1801,7 +1801,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
     WAVE(2); attack_state.collision_result=th105::CollisionHitConfirm; ADJUST(200,60); SCALE(30); return;
    }
    if(frame_timer==0 && frame_index==8 && static_cast<signed char>(work_flag_0)==1) {
-       EFFECT(62, static_cast<float>(position_x - 47 * facing),
+       EFFECT(CommonEffectShockwave, static_cast<float>(position_x - 47 * facing),
               static_cast<float>(position_y + 185.0), static_cast<unsigned char>(facing), 1);
        BLOCK();
        return;
@@ -2062,7 +2062,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(FRAME()) ACTION(FighterStand);
   if(sequence_index==0 && frame_timer==0 && frame_index==3 && static_cast<signed char>(work_flag_0)==1) {
       SEQUENCE(4);
-      EFFECT(62, static_cast<float>(position_x - 4 * facing),
+      EFFECT(CommonEffectShockwave, static_cast<float>(position_x - 4 * facing),
              static_cast<float>(position_y + 116.0), static_cast<unsigned char>(facing), -1);
       return;
   }
@@ -2100,7 +2100,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(FRAME()) ACTION(FighterStand);
   if(sequence_index==0 && frame_timer==0 && frame_index==3 && static_cast<signed char>(work_flag_0)==1) {
       SEQUENCE(4);
-      EFFECT(62, static_cast<float>(position_x - 4 * facing),
+      EFFECT(CommonEffectShockwave, static_cast<float>(position_x - 4 * facing),
              static_cast<float>(position_y + 116.0), static_cast<unsigned char>(facing), -1);
       return;
   }
@@ -2138,7 +2138,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(FRAME()) ACTION(FighterStand);
   if(sequence_index==0 && frame_timer==0 && frame_index==3 && static_cast<signed char>(work_flag_0)==1) {
       SEQUENCE(4);
-      EFFECT(62, static_cast<float>(position_x - 4 * facing),
+      EFFECT(CommonEffectShockwave, static_cast<float>(position_x - 4 * facing),
              static_cast<float>(position_y + 116.0), static_cast<unsigned char>(facing), -1);
       return;
   }
@@ -2176,7 +2176,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(FRAME()) ACTION(FighterStand);
   if(sequence_index==0 && frame_timer==0 && frame_index==3 && static_cast<signed char>(work_flag_0)==1) {
       SEQUENCE(4);
-      EFFECT(62, static_cast<float>(position_x - 4 * facing),
+      EFFECT(CommonEffectShockwave, static_cast<float>(position_x - 4 * facing),
              static_cast<float>(position_y + 116.0), static_cast<unsigned char>(facing), -1);
       return;
   }
@@ -2191,7 +2191,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index==0) {
       if (frame_timer == 0 && frame_index == 8 && static_cast<signed char>(work_flag_0) == 1) {
           BLOCK();
-          EFFECT(62, static_cast<float>(position_x - 33 * facing),
+          EFFECT(CommonEffectShockwave, static_cast<float>(position_x - 33 * facing),
                  static_cast<float>(position_y + 112.0), static_cast<unsigned char>(facing), -1);
           return;
       }
@@ -2223,7 +2223,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index==0) {
       if (frame_timer == 0 && frame_index == 8 && static_cast<signed char>(work_flag_0) == 1) {
           BLOCK();
-          EFFECT(62, static_cast<float>(position_x - 33 * facing),
+          EFFECT(CommonEffectShockwave, static_cast<float>(position_x - 33 * facing),
                  static_cast<float>(position_y + 112.0), static_cast<unsigned char>(facing), -1);
           return;
       }
@@ -2544,7 +2544,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(FRAME()) ACTION(FighterStand);
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
    pending_time_stop=40; EVENT(th105::SystemSoundSpellDeclare);
-   EFFECT(115,static_cast<float>(position_x-34*facing),static_cast<float>(position_y+114.0),static_cast<unsigned char>(facing),1);
+   EFFECT(CommonEffectSpellCall,static_cast<float>(position_x-34*facing),static_cast<float>(position_y+114.0),static_cast<unsigned char>(facing),1);
    dispatch_indexed_sequence_window(0,1,60); advance_secondary_event_effect_cycle();
   }
   if(sequence_index==2 && frame_index==2 && frame_timer==0) {
@@ -2560,7 +2560,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(FRAME()) ACTION(FighterStand);
   if(frame_timer==0 && frame_index==2) {
    pending_time_stop=40; EVENT(th105::SystemSoundSpellDeclare);
-   EFFECT(115,static_cast<float>(position_x-44*facing),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+   EFFECT(CommonEffectSpellCall,static_cast<float>(position_x-44*facing),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
    dispatch_indexed_sequence_window(0,2,60); advance_secondary_event_effect_cycle();
   }
   if(frame_timer==0 && frame_index==6) {
@@ -2582,7 +2582,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index!=0) return;
   if(frame_timer==0 && frame_index==3) {
    pending_time_stop=40; EVENT(th105::SystemSoundSpellDeclare);
-   EFFECT(115,static_cast<float>(position_x-60*facing),static_cast<float>(position_y+147.0),static_cast<unsigned char>(facing),1);
+   EFFECT(CommonEffectSpellCall,static_cast<float>(position_x-60*facing),static_cast<float>(position_y+147.0),static_cast<unsigned char>(facing),1);
    dispatch_indexed_sequence_window(0,2,60); advance_secondary_event_effect_cycle();
   }
   if(frame_timer==0 && frame_index==4) {
@@ -2598,7 +2598,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(FRAME()) ACTION(FighterStand);
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
    pending_time_stop=40; EVENT(th105::SystemSoundSpellDeclare);
-   EFFECT(115,static_cast<float>(position_x-34*facing),static_cast<float>(position_y+114.0),static_cast<unsigned char>(facing),1);
+   EFFECT(CommonEffectSpellCall,static_cast<float>(position_x-34*facing),static_cast<float>(position_y+114.0),static_cast<unsigned char>(facing),1);
    dispatch_indexed_sequence_window(0,3,60); advance_secondary_event_effect_cycle();
   }
   if(sequence_index==2 && frame_index==2 && frame_timer==0) {
@@ -2614,7 +2614,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(FRAME()) ACTION(FighterStand);
   if(frame_timer==0 && frame_index==2) {
    pending_time_stop=40; EVENT(th105::SystemSoundSpellDeclare);
-   EFFECT(115,static_cast<float>(position_x-44*facing),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+   EFFECT(CommonEffectSpellCall,static_cast<float>(position_x-44*facing),static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
    dispatch_indexed_sequence_window(0,4,60); advance_secondary_event_effect_cycle();
   }
   if(frame_timer==0 && frame_index==6) {
@@ -2636,7 +2636,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index!=0) return;
   if(frame_timer==0 && frame_index==3) {
    pending_time_stop=40; EVENT(th105::SystemSoundSpellDeclare);
-   EFFECT(115,static_cast<float>(position_x-60*facing),static_cast<float>(position_y+147.0),static_cast<unsigned char>(facing),1);
+   EFFECT(CommonEffectSpellCall,static_cast<float>(position_x-60*facing),static_cast<float>(position_y+147.0),static_cast<unsigned char>(facing),1);
    dispatch_indexed_sequence_window(0,4,60); advance_secondary_event_effect_cycle();
   }
   if(frame_timer==0 && frame_index==4) {
@@ -2666,7 +2666,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) WAVE(28);
   if(sequence_index==0 && frame_timer==0 && frame_index==3) {
    pending_time_stop=40; EVENT(th105::SystemSoundSpellDeclare);
-   EFFECT(115,static_cast<float>(position_x-60*facing),static_cast<float>(position_y+147.0),static_cast<unsigned char>(facing),1);
+   EFFECT(CommonEffectSpellCall,static_cast<float>(position_x-60*facing),static_cast<float>(position_y+147.0),static_cast<unsigned char>(facing),1);
    dispatch_indexed_sequence_window(0,2,60); advance_secondary_event_effect_cycle();
   }
   return;
@@ -2675,7 +2675,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   RESOLVE(); publish_texture_state(3,2); if(FRAME()) ACTION(FighterStand);
   if(frame_timer==0 && frame_index==4) {
    pending_time_stop=40; EVENT(th105::SystemSoundSpellDeclare);
-   EFFECT(115,static_cast<float>(position_x-63*facing),static_cast<float>(position_y+150.0),static_cast<unsigned char>(facing),1);
+   EFFECT(CommonEffectSpellCall,static_cast<float>(position_x-63*facing),static_cast<float>(position_y+150.0),static_cast<unsigned char>(facing),1);
    dispatch_indexed_sequence_window(0,4,60); advance_secondary_event_effect_cycle();
   }
   if(frame_timer==0 && frame_index==9) {
@@ -2691,7 +2691,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(FRAME()) ACTION(FighterStand);
   if(sequence_index==0 && frame_timer==0 && frame_index==3) {
    pending_time_stop=40; EVENT(th105::SystemSoundSpellDeclare);
-   EFFECT(115,static_cast<float>(position_x-60*facing),static_cast<float>(position_y+147.0),static_cast<unsigned char>(facing),1);
+   EFFECT(CommonEffectSpellCall,static_cast<float>(position_x-60*facing),static_cast<float>(position_y+147.0),static_cast<unsigned char>(facing),1);
    dispatch_indexed_sequence_window(0,3,60); advance_secondary_event_effect_cycle();
   }
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1) {
@@ -2706,7 +2706,7 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   if(sequence_index==0) {
    if(frame_timer==0 && frame_index==2) {
     pending_time_stop=40; EVENT(th105::SystemSoundSpellDeclare);
-    EFFECT(115,static_cast<float>(13*facing+position_x),static_cast<float>(position_y+110.0),static_cast<unsigned char>(facing),1);
+    EFFECT(CommonEffectSpellCall,static_cast<float>(13*facing+position_x),static_cast<float>(position_y+110.0),static_cast<unsigned char>(facing),1);
     dispatch_indexed_sequence_window(0,2,60); advance_secondary_event_effect_cycle();
    }
    melee_invulnerable_time=6; bullet_invulnerable_time=6;
@@ -2719,11 +2719,11 @@ case FighterWalkBackward: RESOLVE();velocity_x=-6.0;break;
   RESOLVE(); if(FRAME()) ACTION(FighterStand);
   if(sequence_index==0 && frame_timer==0 && frame_index==7) {
    EVENT(th105::SystemSoundSpiritualStrike);
-   EFFECT(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-   EFFECT(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-   EFFECT(140,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
-   EFFECT(141,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),-1);
-   EFFECT(142,position_x,position_y,static_cast<unsigned char>(facing),-1);
+   EFFECT(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+   EFFECT(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+   EFFECT(CommonEffectSpiritualStrikeRing,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),1);
+   EFFECT(CommonEffectSpiritualStrikeAura,position_x,static_cast<float>(position_y+100.0),static_cast<unsigned char>(facing),-1);
+   EFFECT(CommonEffectSpiritualStrikeBanner,position_x,position_y,static_cast<unsigned char>(facing),-1);
   }
   return;
 

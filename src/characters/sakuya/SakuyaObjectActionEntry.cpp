@@ -12,8 +12,8 @@ namespace th105 {
 
 __forceinline static void select_requested_sequence(::SakuyaObject *entry)
 {
-    if (entry->spawn_params[2] > 0.0f)
-        entry->select_sequence(static_cast<int>(entry->spawn_params[2]));
+    if (entry->spawn_params[CharacterObject::SpawnParamVariant] > 0.0f)
+        entry->select_sequence(static_cast<int>(entry->spawn_params[CharacterObject::SpawnParamVariant]));
 }
 
 __forceinline static void spawn_entry_child(::SakuyaObject *entry, int action,
@@ -110,7 +110,7 @@ void SakuyaObject::finalize_action()
             velocity_y=-random_float(10)*static_cast<double>(0.1f);
         }
         if (sequence_index==6 || sequence_index==7 || sequence_index==9 || sequence_index==10) {
-            velocity_y=spawn_params[1]; velocity_x=spawn_params[0];
+            velocity_y=spawn_params[SpawnParamVelocityY1]; velocity_x=spawn_params[SpawnParamVelocityX0];
         }
         return;
     case SakuyaObjectPropellingSilver:
@@ -126,8 +126,8 @@ void SakuyaObject::finalize_action()
         float payload[4];
         attack_state.skill_index=5;
         if (owner_character->skill_levels[SakuyaLevelSquareRicochet]==4) {
-            attack_state.remaining_hits=6; if (spawn_params[3]==1.0f) attack_state.remaining_hits=7;
-        } else { attack_state.remaining_hits=5; if (spawn_params[3]==1.0f) attack_state.remaining_hits=6; }
+            attack_state.remaining_hits=6; if (spawn_params[SpawnParamSelector3]==1.0f) attack_state.remaining_hits=7;
+        } else { attack_state.remaining_hits=5; if (spawn_params[SpawnParamSelector3]==1.0f) attack_state.remaining_hits=6; }
         alpha_1=255.0f; select_requested_sequence(this);
         if (sequence_index==0) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -189,7 +189,7 @@ void SakuyaObject::finalize_action()
         }
         if (sequence_index==1) {
             scale_y = 2.0f;
-            spawn_params[1] = 60.0f;
+            spawn_params[SpawnParamSpeed] = 60.0f;
             spawn_params[SpawnParamHeading] = static_cast<unsigned>(selector_random_roll(40)) - 20.0f;
             rotation_z = spawn_params[SpawnParamHeading];
         }
@@ -359,7 +359,7 @@ void SakuyaObject::finalize_action()
     case FighterObjectGuardBarrier: return;
     case FighterObjectStoryCarrier:
         select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]));
-        if (sequence_index==4) { velocity_x=spawn_params[0]; velocity_y=spawn_params[1]; }
+        if (sequence_index==4) { velocity_x=spawn_params[SpawnParamVelocityX0]; velocity_y=spawn_params[SpawnParamVelocityY1]; }
         return;
     }
 }

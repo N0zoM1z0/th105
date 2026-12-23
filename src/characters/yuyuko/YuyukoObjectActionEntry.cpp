@@ -26,7 +26,7 @@ namespace th105 {
         float const product = random_float(n) * static_cast<double>(factor);         \
         scale_y = scale_x = static_cast<float>(product + static_cast<double>(base)); \
     }
-#define JITTER() { float const product = random_float(100) * static_cast<double>(0.1f); work_float_0 = product - 5.0; }
+#define JITTER() { float const product = random_float(100) * static_cast<double>(0.1f); spin_0 = product - 5.0; }
 
 __forceinline static float random_float(int n) {
     return static_cast<float>(static_cast<unsigned>(selector_random_roll(n)));
@@ -344,7 +344,7 @@ void YuyukoObject::finalize_action() {
         SELECT();
         if (sequence_index == 1) {
             replace_secondary_animation(990, 20, 10, 1, 2);
-            velocity_x = spawn_params[1];
+            velocity_x = spawn_params[SpawnParamVelocityX1];
             attack_state.remaining_hits = 1;
             sequence_time = static_cast<short>(selector_random_roll(360));
             ROUND_SCALE(50, 0.01f, 1.0);
@@ -557,9 +557,9 @@ void YuyukoObject::finalize_action() {
             attack_state.remaining_hits = 1;
             position_x =
                 lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading] + count_4 * 4) *
-                    spawn_params[1] * facing +
+                    spawn_params[SpawnParamRadius1] * facing +
                 saved_x_0;
-            position_y = lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading] + count_4 * 4) * spawn_params[1] + saved_y_1;
+            position_y = lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading] + count_4 * 4) * spawn_params[SpawnParamRadius1] + saved_y_1;
         }
         if (sequence_index == 3) {
             velocity_y = 5;
@@ -615,8 +615,8 @@ void YuyukoObject::finalize_action() {
         if (sequence_index == 0) {
             saved_x_0 = position_x;
             saved_y_1 = position_y;
-            position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[1] * facing + saved_x_0;
-            position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[1] + saved_y_1;
+            position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamRadius1] * facing + saved_x_0;
+            position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamRadius1] + saved_y_1;
             color_alpha = 0;
         }
         return;

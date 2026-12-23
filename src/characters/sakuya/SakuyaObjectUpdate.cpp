@@ -491,7 +491,7 @@ void SakuyaObject::update_action()
       }
    rotation_z+=10.0;
   }
-  if(sequence_index==2){rotation_z-=40.0;radius_0+=15.0;if(radius_0>spawn_params[1])radius_0=spawn_params[1];
+  if(sequence_index==2){rotation_z-=40.0;radius_0+=15.0;if(radius_0>spawn_params[SpawnParamRadius1])radius_0=spawn_params[SpawnParamRadius1];
       if (owner_character->current_action < FighterSkillActionFirst ||
           owner_character->current_action > SakuyaSkillCloseUpMagic + SkillAirborneStrong ||
           owner_character->sequence_index > 2) {
@@ -503,7 +503,7 @@ void SakuyaObject::update_action()
           advance_orbit();
       }
   }
-  if(sequence_index==3){rotation_z-=20.0;radius_0+=15.0;if(radius_0>spawn_params[1])radius_0=spawn_params[1];
+  if(sequence_index==3){rotation_z-=20.0;radius_0+=15.0;if(radius_0>spawn_params[SpawnParamRadius1])radius_0=spawn_params[SpawnParamRadius1];
       if (owner_character->current_action < FighterSkillActionFirst ||
           owner_character->current_action > SakuyaSkillCloseUpMagic + SkillAirborneStrong ||
           owner_character->sequence_index > 2) {
@@ -756,8 +756,8 @@ void SakuyaObject::update_action()
   case 4:
    advance_fade_scale(*this);
    scale_y = scale_x;
-   rotation_z += spawn_params[1];
-   spawn_params[1] *= AS_DOUBLE(0.95f);
+   rotation_z += spawn_params[SpawnParamSpin1];
+   spawn_params[SpawnParamSpin1] *= AS_DOUBLE(0.95f);
    if (sequence_time >= 5) {
     if (color_green >= 10) {
      color_green -= 10;
@@ -1019,7 +1019,7 @@ void SakuyaObject::update_action()
   if (sequence_index == 1) {
    rotation_z += 40.0;
    MOVE();
-   if (sequence_time >= spawn_params[3]) {
+   if (sequence_time >= spawn_params[SpawnParamDuration3]) {
     next_sequence_block();
     const float heading = -atan2_degrees(
         static_cast<float>(attack_state.opponent->position_y + 100.0 - position_y),
@@ -1091,7 +1091,7 @@ void SakuyaObject::update_action()
    spawn_params[SpawnParamSpeed] -= 1.0;
    if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-   if (sequence_time >= spawn_params[3]) {
+   if (sequence_time >= spawn_params[SpawnParamDuration3]) {
     --active;
     float child_parameters[4];
     child_parameters[1] = 30;
@@ -1114,7 +1114,7 @@ void SakuyaObject::update_action()
   }
   if (sequence_index == 1) {
    set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-   if (sequence_time >= spawn_params[3]) {
+   if (sequence_time >= spawn_params[SpawnParamDuration3]) {
     next_sequence_block();
     float *parameters = spawn_params;
     parameters[0] = -atan2_degrees(

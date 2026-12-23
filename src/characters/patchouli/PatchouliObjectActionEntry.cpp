@@ -379,7 +379,7 @@ void PatchouliObject::finalize_action() {
             offset_1 = position_y - owner_character->position_y;
             attack_state.remaining_hits = 4;
         }
-        if (sequence_index == 7 && spawn_params[1] == 1)
+        if (sequence_index == 7 && spawn_params[SpawnParamSelector1] == 1)
             scale_y = scale_x = 1.5f;
         if (sequence_index == 8) {
             scale_y = scale_x = 0.2f;
@@ -470,13 +470,13 @@ void PatchouliObject::finalize_action() {
             ease_0 = 1;
         if (sequence_index == 4) {
             scale_y = 0;
-            if (spawn_params[1] == 0) {
+            if (spawn_params[SpawnParamSelector1] == 0) {
                 angle_2 = 2;
                 float product = random_float(5) * static_cast<double>(0.1f);
                 ease_0 = product + 0.5;
                 ease_1 = 1;
             }
-            if (spawn_params[1] == 1) {
+            if (spawn_params[SpawnParamSelector1] == 1) {
                 angle_2 = -4;
                 float product = random_float(2) * static_cast<double>(0.1f);
                 ease_0 = product + static_cast<double>(0.2f);
@@ -530,10 +530,10 @@ void PatchouliObject::finalize_action() {
         if (sequence_index == 4) {
             if (parent_object) {
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                 spawn_params[1] * facing +
+                                 spawn_params[SpawnParamRadius1] * facing +
                              parent_object->position_x;
                 position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                 spawn_params[1] * static_cast<double>(0.2f) +
+                                 spawn_params[SpawnParamRadius1] * static_cast<double>(0.2f) +
                              parent_object->position_y;
             }
             scale_y = 0.01f;
@@ -555,11 +555,11 @@ void PatchouliObject::finalize_action() {
             attack_state.remaining_hits = 1;
         }
         if (sequence_index == 9) {
-            color_alpha = static_cast<unsigned char>(spawn_params[1]);
-            color_red = static_cast<unsigned char>(spawn_params[1]);
-            color_green = static_cast<unsigned char>(spawn_params[1]);
-            color_blue = static_cast<unsigned char>(spawn_params[1]);
-            scale_y = scale_x = spawn_params[3];
+            color_alpha = static_cast<unsigned char>(spawn_params[SpawnParamRadius1]);
+            color_red = static_cast<unsigned char>(spawn_params[SpawnParamRadius1]);
+            color_green = static_cast<unsigned char>(spawn_params[SpawnParamRadius1]);
+            color_blue = static_cast<unsigned char>(spawn_params[SpawnParamRadius1]);
+            scale_y = scale_x = spawn_params[SpawnParamScale3];
             rotation_x = 75;
         }
         return;

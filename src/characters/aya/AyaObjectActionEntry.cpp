@@ -148,7 +148,7 @@ void AyaObject::finalize_action()
             spin_0 = unsigned_random_as_float(20) + 10.0f;
             rotation_y = unsigned_random_as_float(25) + 50.0f;
             rotation_x =
-                static_cast<float>(facing) * spawn_params[0];
+                static_cast<float>(facing) * spawn_params[SpawnParamTilt0];
             return;
         }
         case 0: {
@@ -236,7 +236,7 @@ void AyaObject::finalize_action()
             spin_0 = unsigned_random_as_float(20) + 10.0f;
             rotation_y = unsigned_random_as_float(25) + 50.0f;
             rotation_x =
-                static_cast<float>(facing) * spawn_params[0];
+                static_cast<float>(facing) * spawn_params[SpawnParamTilt0];
             return;
         }
         case 0: {
@@ -454,7 +454,7 @@ void AyaObject::finalize_action()
         attack_state.remaining_hits = 1;
         scale_x = 1.0f;
         scale_y = 2.0f;
-        velocity_x = spawn_params[1];
+        velocity_x = spawn_params[SpawnParamVelocityX1];
         return;
 
     case AyaStoryObjectGensouFuubi: {

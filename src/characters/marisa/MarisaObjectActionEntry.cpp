@@ -11,7 +11,7 @@ using namespace th105;
 namespace th105 {
 
 #define SELECT() select_sequence(static_cast<int>(spawn_params[SpawnParamVariant]))
-#define FRAME() set_sequence_frame(static_cast<int>(spawn_params[3]))
+#define FRAME() set_sequence_frame(static_cast<int>(spawn_params[SpawnParamFrame3]))
 #define MOVE() set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed])
 #define SPAWN(a, l, c)                                                                           \
     spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), \
@@ -58,7 +58,7 @@ void MarisaObject::finalize_action() {
             scale_y = scale_x = static_cast<float>(random_float(200) * static_cast<double>(0.01f) + 2.0);
             rotation_z = random_float(360);
             float const magnitude = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 10.0);
-            spawn_params[1] = magnitude;
+            spawn_params[SpawnParamSpeed] = magnitude;
         }
         return;
     case MarisaObjectShotC:
@@ -70,7 +70,7 @@ void MarisaObject::finalize_action() {
             replace_secondary_animation(989, 20, 6, 2, 2);
         if (sequence_index == 2) {
             unsigned const roll = selector_random_roll(80);
-            rotation_z = static_cast<float>(static_cast<float>(roll) + spawn_params[0] - 40.0);
+            rotation_z = static_cast<float>(static_cast<float>(roll) + spawn_params[SpawnParamHeading] - 40.0);
         }
         if (sequence_index == 3)
             attack_state.remaining_hits = 3;
@@ -80,9 +80,9 @@ void MarisaObject::finalize_action() {
             scale_y = scale_x = static_cast<float>(random_float(200) * static_cast<double>(0.01f) + 2.0);
             rotation_z = random_float(360);
             float const magnitude = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 10.0);
-            spawn_params[1] = magnitude;
+            spawn_params[SpawnParamSpeed] = magnitude;
             unsigned const heading = selector_random_roll(360);
-            spawn_params[0] = static_cast<float>(heading);
+            spawn_params[SpawnParamHeading] = static_cast<float>(heading);
         }
         return;
     case MarisaObjectShot2C:
@@ -97,18 +97,18 @@ void MarisaObject::finalize_action() {
             scale_y = scale_x = static_cast<float>(random_float(200) * static_cast<double>(0.01f) + 1.0);
             rotation_z = random_float(360);
             float const magnitude = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 15.0);
-            spawn_params[1] = magnitude;
+            spawn_params[SpawnParamSpeed] = magnitude;
             unsigned const heading = selector_random_roll(360);
-            spawn_params[0] = static_cast<float>(heading);
+            spawn_params[SpawnParamHeading] = static_cast<float>(heading);
         }
         if (sequence_index == 3) {
             angle_0 = static_cast<float>(random_float(10) - 5.0);
             scale_y = scale_x = static_cast<float>(random_float(200) * static_cast<double>(0.01f) + 1.0);
             rotation_z = random_float(360);
             float const magnitude = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 15.0);
-            spawn_params[1] = magnitude;
+            spawn_params[SpawnParamSpeed] = magnitude;
             unsigned const heading = selector_random_roll(360);
-            spawn_params[0] = static_cast<float>(heading);
+            spawn_params[SpawnParamHeading] = static_cast<float>(heading);
         }
         return;
     case MarisaObjectShot6C:
@@ -119,8 +119,8 @@ void MarisaObject::finalize_action() {
         attack_state.remaining_hits = 1;
         return;
     case 809:
-        scale_x = spawn_params[1];
-        scale_y = spawn_params[1];
+        scale_x = spawn_params[SpawnParamScale1];
+        scale_y = spawn_params[SpawnParamScale1];
         color_alpha = 128;
         SELECT();
         rotation_z = spawn_params[SpawnParamHeading];
@@ -195,7 +195,7 @@ void MarisaObject::finalize_action() {
         SELECT();
         if (sequence_index == 0) {
             velocity_y = 10;
-            velocity_x = spawn_params[0];
+            velocity_x = spawn_params[SpawnParamVelocityX0];
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 7;
@@ -219,13 +219,13 @@ void MarisaObject::finalize_action() {
         float payload[1];
         attack_state.skill_index = 6;
         attack_state.remaining_hits = 1;
-        select_sequence(static_cast<int>(spawn_params[0]));
+        select_sequence(static_cast<int>(spawn_params[SpawnParamVariant0]));
         if (sequence_index <= 2) {
             velocity_x = 6;
             velocity_y = 4.5f;
         }
         if (sequence_index == 5) {
-            velocity_y = spawn_params[1];
+            velocity_y = spawn_params[SpawnParamVelocityY1];
             payload[0] = 7;
             UNSPAWN(MarisaObjectDevildomTorchB, 1, 1);
             payload[0] = 8;
@@ -380,7 +380,7 @@ void MarisaObject::finalize_action() {
         }
         if (sequence_index == 11) {
             ignores_time_stop = 1;
-            scale_y = scale_x = spawn_params[1];
+            scale_y = scale_x = spawn_params[SpawnParamScale1];
             rotation_x = 75;
         }
         return;
@@ -460,9 +460,9 @@ void MarisaObject::finalize_action() {
             rotation_z = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(100) * static_cast<double>(0.01f) + 0.5);
             unsigned const heading = selector_random_roll(360);
-            spawn_params[0] = static_cast<float>(heading);
+            spawn_params[SpawnParamHeading] = static_cast<float>(heading);
             unsigned const magnitude = selector_random_roll(30) + 10;
-            spawn_params[1] = static_cast<float>(magnitude);
+            spawn_params[SpawnParamSpeed] = static_cast<float>(magnitude);
             rate_0 = static_cast<float>(random_float(20) - 10.0);
             roll_1 = static_cast<float>(random_float(20) + 5.0);
         }
@@ -529,7 +529,7 @@ void MarisaObject::finalize_action() {
     case Marisa::ORBITER_OBJECT:
         SELECT();
         if (sequence_index == 8) {
-            double const heading = spawn_params[0];
+            double const heading = spawn_params[SpawnParamHeading];
             attack_state.remaining_hits = 1;
             rotation_z = static_cast<float>(heading);
         }
@@ -539,7 +539,7 @@ void MarisaObject::finalize_action() {
             if (parent_object)
                 rotation_z = static_cast<float>(
                     lookup_orientation_sine_quantized_abs(static_cast<float>(
-                        -parent_object->spawn_params[0] - owner_character->orbit_angle)) *
+                        -parent_object->spawn_params[SpawnParamHeading] - owner_character->orbit_angle)) *
                     -4.0);
             scale_y = 0.1f;
         }
@@ -774,8 +774,8 @@ void MarisaObject::finalize_action() {
     case FighterObjectStoryCarrier:
         SELECT();
         if (sequence_index == 4) {
-            velocity_x = spawn_params[0];
-            velocity_y = spawn_params[1];
+            velocity_x = spawn_params[SpawnParamVelocityX0];
+            velocity_y = spawn_params[SpawnParamVelocityY1];
         }
         return;
     }

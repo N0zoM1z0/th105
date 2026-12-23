@@ -260,7 +260,7 @@ void TenshiObject::finalize_action() {
     case TenshiObjectHisouNoKenB:
         SELECT();
         if (sequence_index == 0)
-            angle_0 = spawn_params[0];
+            angle_0 = spawn_params[SpawnParamAngle0];
         if (sequence_index == 1) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
                 spin_1 = 1;
@@ -311,7 +311,7 @@ void TenshiObject::finalize_action() {
     case TenshiObjectHisouHiHisouNoKen:
         SELECT();
         if (sequence_index == 0)
-            scale_y = scale_x = static_cast<float>(spawn_params[1] + 1.0);
+            scale_y = scale_x = static_cast<float>(spawn_params[SpawnParamScale1] + 1.0);
         if (sequence_index == 5)
             scale_y = scale_x = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 0.5);
         return;
@@ -367,8 +367,8 @@ void TenshiObject::finalize_action() {
                 spin_1 = 1;
             else
                 spin_1 = -1;
-            position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[1] * facing + owner_character->position_x;
-            position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[1] + (owner_character->position_y + 100.0);
+            position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamRadius1] * facing + owner_character->position_x;
+            position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * spawn_params[SpawnParamRadius1] + (owner_character->position_y + 100.0);
         }
         if (sequence_index == 4)
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);

@@ -95,7 +95,7 @@ void AyaObject::update_action()
                 next_sequence_block();
                 return;
             }
-            spawn_params[SpawnParamHeading] = static_cast<float>(spawn_params[SpawnParamHeading] + spawn_params[1]);
+            spawn_params[SpawnParamHeading] = static_cast<float>(spawn_params[SpawnParamHeading] + spawn_params[SpawnParamTurn1]);
             set_velocity_polar(spawn_params[SpawnParamHeading], 40.0f);
             rotation_z = spawn_params[SpawnParamHeading];
             position_x +=
@@ -540,7 +540,7 @@ void AyaObject::update_action()
             }
             if (owner->current_action == AyaSkillShissouYuubi + 4) {
                 position_x = owner->position_x;
-                position_y = owner->position_y + spawn_params[1];
+                position_y = owner->position_y + spawn_params[SpawnParamOffsetY1];
             }
         }
         if (advance_frame_and_dispatch())
@@ -898,10 +898,10 @@ void AyaObject::update_action()
         switch (sequence_index) {
         case 0:
             velocity_x = static_cast<float>(
-                (static_cast<double>(spawn_params[0] - position_x) / 1280.0)
+                (static_cast<double>(spawn_params[SpawnParamTargetX0] - position_x) / 1280.0)
                 * 40.0 * static_cast<double>(facing));
             velocity_y = static_cast<float>(
-                (static_cast<double>(spawn_params[1] - position_y) / 1280.0) * 40.0);
+                (static_cast<double>(spawn_params[SpawnParamTargetY1] - position_y) / 1280.0) * 40.0);
             if (attack_state.health < 0) {
                 select_sequence(2);
                 velocity_x = 0.0f;
@@ -967,10 +967,10 @@ void AyaObject::update_action()
             if (!attack_state.remaining_hits) { retire(); return; }
             double owner_y = owner->position_y;
             if (stage_surface_height_at_x(this) >= owner_y
-                && spawn_params[0] == 1.0f) { retire(); return; }
+                && spawn_params[SpawnParamSelector0] == 1.0f) { retire(); return; }
             owner_y = owner_character->position_y;
             if (stage_surface_height_at_x(this) < owner_y
-                && spawn_params[0] == 0.0f) { retire(); return; }
+                && spawn_params[SpawnParamSelector0] == 0.0f) { retire(); return; }
             ::Aya *const position_owner = owner_character;
             position_x = position_owner->position_x;
             position_y = static_cast<float>(static_cast<double>(position_owner->position_y) + 100.0);
@@ -1308,7 +1308,7 @@ void AyaObject::update_action()
             }
             if (attack_state.collision_result)
                 next_sequence_block();
-            spawn_params[SpawnParamHeading] = static_cast<float>(spawn_params[SpawnParamHeading] + spawn_params[1]);
+            spawn_params[SpawnParamHeading] = static_cast<float>(spawn_params[SpawnParamHeading] + spawn_params[SpawnParamTurn1]);
             set_velocity_polar(spawn_params[SpawnParamHeading], 40.0f);
             rotation_z = spawn_params[SpawnParamHeading];
             position_x +=
@@ -1488,13 +1488,13 @@ void AyaObject::update_action()
             }
             double owner_y = owner->position_y;
             if (stage_surface_height_at_x(this) >= owner_y
-                && spawn_params[0] == 1.0f) {
+                && spawn_params[SpawnParamSelector0] == 1.0f) {
                 retire();
                 return;
             }
             owner_y = owner_character->position_y;
             if (stage_surface_height_at_x(this) < owner_y
-                && spawn_params[0] == 0.0f) {
+                && spawn_params[SpawnParamSelector0] == 0.0f) {
                 retire();
                 return;
             }

@@ -822,9 +822,9 @@ void Reimu::update_action()
                 velocity_x = -14.0f;
                 velocity_y = 4.0f;
                 const float effect_y = static_cast<float>(position_y + 80.0);
-                emit_fighter_effect_byte_direction(125, position_x, effect_y,
+                emit_fighter_effect_byte_direction(CommonEffectDashRing, position_x, effect_y,
                     static_cast<unsigned char>(-facing), 1);
-                emit_fighter_effect_byte_direction(126, position_x, static_cast<float>(position_y + 80.0),
+                emit_fighter_effect_byte_direction(CommonEffectDashBurst, position_x, static_cast<float>(position_y + 80.0),
                     static_cast<unsigned char>(-facing), 1);
                 dispatch_indexed_event_member(SystemSoundDash);
             }
@@ -853,9 +853,9 @@ void Reimu::update_action()
             acceleration_y = 0.45f;
             const float effect_y = static_cast<float>(position_y + 110.0);
             const float effect_x = static_cast<float>(facing * 80 + position_x);
-            emit_fighter_effect_byte_direction(125, effect_x, effect_y,
+            emit_fighter_effect_byte_direction(CommonEffectDashRing, effect_x, effect_y,
                 static_cast<unsigned char>(facing), 1);
-            emit_fighter_effect_byte_direction(126, position_x, static_cast<float>(position_y + 110.0),
+            emit_fighter_effect_byte_direction(CommonEffectDashBurst, position_x, static_cast<float>(position_y + 110.0),
                 static_cast<unsigned char>(facing), 1);
             dispatch_indexed_event_member(SystemSoundDash);
         }
@@ -870,8 +870,8 @@ void Reimu::update_action()
             velocity_y = 4.0f;
             acceleration_y = 0.45f;
             const float effect_y = static_cast<float>(position_y + 120.0);
-            emit_fighter_effect_byte_direction(125, position_x, effect_y, static_cast<unsigned char>(-facing), 1);
-            emit_fighter_effect_byte_direction(126, position_x, static_cast<float>(position_y + 120.0),
+            emit_fighter_effect_byte_direction(CommonEffectDashRing, position_x, effect_y, static_cast<unsigned char>(-facing), 1);
+            emit_fighter_effect_byte_direction(CommonEffectDashBurst, position_x, static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(-facing), 1);
             dispatch_indexed_event_member(SystemSoundDash);
         }
@@ -1387,8 +1387,8 @@ void Reimu::update_action()
             velocity_x = -14.0f;
             velocity_y = 4.0f;
             const float effect_y = static_cast<float>(position_y + 80.0);
-            emit_fighter_effect_byte_direction(125, position_x, effect_y, static_cast<unsigned char>(-facing), 1);
-            emit_fighter_effect_byte_direction(126, position_x, static_cast<float>(position_y + 80.0),
+            emit_fighter_effect_byte_direction(CommonEffectDashRing, position_x, effect_y, static_cast<unsigned char>(-facing), 1);
+            emit_fighter_effect_byte_direction(CommonEffectDashBurst, position_x, static_cast<float>(position_y + 80.0),
                 static_cast<unsigned char>(-facing), 1);
             dispatch_indexed_event_member(SystemSoundDash);
         }
@@ -1418,9 +1418,9 @@ void Reimu::update_action()
             acceleration_y = 0.45f;
             const float effect_y = static_cast<float>(position_y + 120.0);
             const float effect_x = position_x;
-            emit_fighter_effect_byte_direction(125, effect_x, effect_y,
+            emit_fighter_effect_byte_direction(CommonEffectDashRing, effect_x, effect_y,
                 static_cast<unsigned char>(-facing), 1);
-            emit_fighter_effect_byte_direction(126, position_x,
+            emit_fighter_effect_byte_direction(CommonEffectDashBurst, position_x,
                 static_cast<float>(position_y + 120.0),
                 static_cast<unsigned char>(-facing), 1);
             dispatch_indexed_event_member(SystemSoundDash);
@@ -1446,9 +1446,9 @@ void Reimu::update_action()
                 acceleration_y = 0.45f;
                 const float effect_y = static_cast<float>(position_y + 110.0);
                 const float effect_x = static_cast<float>(facing * 80 + position_x);
-                emit_fighter_effect_byte_direction(125, effect_x, effect_y,
+                emit_fighter_effect_byte_direction(CommonEffectDashRing, effect_x, effect_y,
                     static_cast<unsigned char>(facing), 1);
-                emit_fighter_effect_byte_direction(126, position_x,
+                emit_fighter_effect_byte_direction(CommonEffectDashBurst, position_x,
                     static_cast<float>(position_y + 110.0),
                     static_cast<unsigned char>(facing), 1);
                 dispatch_indexed_event_member(SystemSoundDash);

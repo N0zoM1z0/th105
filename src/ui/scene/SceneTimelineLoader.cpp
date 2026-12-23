@@ -18,6 +18,7 @@ bool SceneRenderCluster::load_script(const char *path)
     CCommandBase *command=script->next_command();
     while(command!=0) {
         switch(command->command_id) {
+        // arg0 beat, arg1 beats per minute
         case TimelineTempo: {
             TCommand2<int,int> *c=static_cast<TCommand2<int,int> *>(command);
             tempo_anchor_ms+=(static_cast<unsigned>(c->arg0)-tempo_anchor_beat)*60000u/static_cast<unsigned>(bpm);
@@ -25,9 +26,12 @@ bool SceneRenderCluster::load_script(const char *path)
             bpm=c->arg1;
             break;
         }
+        // arg0 BGM path
         case TimelineMusic:
             bgm_path=static_cast<TCommand1<std::string> *>(command)->arg0;
             break;
+        // arg0 picture id, arg1 texture path, arg2 sampling, arg3 origin,
+        // arg4 blend mode
         case TimelinePicture: {
             typedef TCommand5<int,std::string,int,int,int> Picture;
             Picture *c=static_cast<Picture *>(command);
@@ -84,6 +88,8 @@ bool SceneRenderCluster::load_script(const char *path)
             record->blend_mode=c->arg4;
             break;
         }
+        // arg0 picture id, arg1 start beat, arg2 length in beats,
+        // arg3 target value, arg4 easing
         case TimelineTranslateX: case TimelineTranslateY:
         case TimelineUvWidth: case TimelineUvHeight:
         case TimelineScaleX: case TimelineScaleY: case TimelineRotate: {
@@ -103,6 +109,8 @@ bool SceneRenderCluster::load_script(const char *path)
             pending_timeline_events.insert(event);
             break;
         }
+        // arg0 picture id, arg1 start beat, arg2 length in beats,
+        // arg3 target channel value, arg4 easing
         case TimelineRed: case TimelineGreen: case TimelineBlue: case TimelineAlpha: {
             typedef TCommand5<int,float,float,int,int> Color;
             Color *c=static_cast<Color *>(command);
@@ -120,12 +128,14 @@ bool SceneRenderCluster::load_script(const char *path)
             pending_timeline_events.insert(event);
             break;
         }
+        // arg0 picture id, arg1 milliseconds per frame
         case TimelineFrameInterval: {
             TCommand2<int,int> *c=static_cast<TCommand2<int,int> *>(command);
             std::map<int,RenderTimelineEntry *>::iterator found=pictures_by_id.find(c->arg0);
             if(found!=pictures_by_id.end()) found->second->frame_interval_ms=c->arg1;
             break;
         }
+        // arg0 beat
         case TimelineNotify: {
             unsigned time = (static_cast<unsigned>(static_cast<TCommand1<int> *>(command)->arg0) -
                              tempo_anchor_beat) *
@@ -137,6 +147,7 @@ bool SceneRenderCluster::load_script(const char *path)
             pending_timeline_events.insert(event);
             break;
         }
+        // arg0 beat
         case TimelineEnd:
             timeline_end_ms = (static_cast<unsigned>(static_cast<TCommand1<int> *>(command)->arg0) -
                                tempo_anchor_beat) *
