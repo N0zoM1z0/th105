@@ -35,7 +35,7 @@ public:
     __forceinline void dash_effects(bool reverse, double height, bool ahead);
     __forceinline bool entry(short seq);
     __forceinline void fan_shot_4b_emit(int xoff, double height, double spread);
-    __forceinline void ground_summer_red_emit(float speed, float mode);
+    __forceinline void ground_summer_red_emit(float speed, float variant);
     __forceinline void ground_face();
     __forceinline void ground_fan_tick(int xoff, double height);
     __forceinline void idle_motion();

@@ -133,9 +133,9 @@ __forceinline void Tenshi::spawn_vertical_pair()
     charge_card_gauge(50);
 }
 
-__forceinline void Tenshi::burst_hisou_no_ken_b(int offset, float mode)
+__forceinline void Tenshi::burst_hisou_no_ken_b(int offset, float variant)
 {
-    float packet[3] = {0.0f, 20.0f, mode};
+    float packet[3] = {0.0f, 20.0f, variant};
     for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
         packet[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) + n * 45.0;
         if (packet[0] >= 0.0f && packet[0] <= 180.0f) {

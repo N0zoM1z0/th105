@@ -3,7 +3,7 @@
 #include "characters/CharacterObjectManager.hpp"
 #include <vector>
 #include "battle/fighter/FighterCommonUpdate.hpp"
-#include "battle/fighter/FighterContinuity.hpp"
+#include "battle/fighter/FighterFrameUpkeep.hpp"
 #include "battle/fighter/FighterPosition.hpp"
 #include "battle/fighter/FighterRosterUpdate.hpp"
 

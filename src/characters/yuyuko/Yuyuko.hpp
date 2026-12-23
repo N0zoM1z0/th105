@@ -40,14 +40,14 @@ public:
     __forceinline void finish_story_state();
     __forceinline void ground_face();
     __forceinline void idle_motion();
-    __forceinline void spawn_melee(float mode, int xoff = 0, double height = 0.0);
+    __forceinline void spawn_melee(float variant, int xoff = 0, double height = 0.0);
     __forceinline void orbit_spell(int object, float *packet, bool reverse);
     __forceinline th105::Character *owner();
     __forceinline void pair_ageha_shisou(bool air);
     __forceinline th105::Character *peer();
     __forceinline void petal_sakasa_byoubu(int xoff, double height);
     __forceinline void release_flight(int sequence);
-    __forceinline void ring_shikkai_houkou(float mode);
+    __forceinline void ring_shikkai_houkou(float variant);
     __forceinline void ring_spell(int object, bool growing);
     __forceinline void fire_koushi_no_rei(float angle);
     __forceinline int signed_facing();

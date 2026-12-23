@@ -1709,7 +1709,7 @@ void MarisaObject::update_action()
         switch (sequence_index) {
         case 0: {
             if (sequence_time == 0)
-                replace_secondary_animation(989, 5.0f, 30, 1, 2);
+                replace_secondary_animation(989, 5.0f, 30, 1, RenderBlendAdditive);
             spawn_params[SpawnParamHeading] -= 1.5;
             velocity_x = spawn_params[SpawnParamHeading];
             double cosine = lookup_orientation_cosine_quantized_abs(angle_0);
@@ -1817,7 +1817,7 @@ void MarisaObject::update_action()
             break;
         case 6: {
             if (sequence_time == 0)
-                replace_secondary_animation(989, 5.0f, 30, 1, 2);
+                replace_secondary_animation(989, 5.0f, 30, 1, RenderBlendAdditive);
             spawn_params[SpawnParamHeading] -= 1.5;
             velocity_x = spawn_params[SpawnParamHeading];
             double cosine = lookup_orientation_cosine_quantized_abs(angle_0);

@@ -12,9 +12,9 @@ using namespace th105;
 #pragma float_control(except, off, push)
 void CGage::render(float x, float y)
 {
-    if (value_source == 0)
+    if (displayed_value == 0)
         return;
-    float fraction = value_source->value();
+    float fraction = displayed_value->value();
     if (fraction <= 0.0f)
         return;
     if (fraction >= 1.0f)
@@ -112,4 +112,4 @@ typedef char GageRenderSize[sizeof(CGage) == 0xa4 ? 1 : -1];
 typedef char GageVerticesOffset[offsetof(CGage, vertices) == 0x08 ? 1 : -1];
 typedef char GageUVSpanOffset[offsetof(CGage, u_span) == 0x94 ? 1 : -1];
 typedef char GageModeOffset[offsetof(CGage, fill_mode) == 0x9c ? 1 : -1];
-typedef char GageValueOffset[offsetof(CGage, value_source) == 0xa0 ? 1 : -1];
+typedef char GageValueOffset[offsetof(CGage, displayed_value) == 0xa0 ? 1 : -1];

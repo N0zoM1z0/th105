@@ -21,7 +21,7 @@ class LinkedGamepadAllocatorTests(unittest.TestCase):
         self.assertNotIn('preserve_public_members',context)
         self.assertTrue(all(f['symbol_base']!=linked.SYMBOL for f in context['functions']))
     def test_wrong_source_or_profile_rejected(self):
-        for k,v in [('source','src/audio/WaveResourceDispatch.cpp'),('enable_gs',False),('profile','vc8-sp1-probe-o2')]:
+        for k,v in [('source','src/audio/WaveResourceLoad.cpp'),('enable_gs',False),('profile','vc8-sp1-probe-o2')]:
             s,r,u=self.spec();u=copy.deepcopy(u);u[linked.UNIT][k]=v
             with self.assertRaises(ValueError):linked.validate_spec(s,r,u,s['target_sha256'])
     def test_wrong_family_extent_or_mask_rejected(self):

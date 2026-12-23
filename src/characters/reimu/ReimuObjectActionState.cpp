@@ -50,7 +50,7 @@ void ReimuObject::update_action()
             return;
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
-            replace_secondary_animation(993, 10.0f, 10, 1, 2);
+            replace_secondary_animation(993, 10.0f, 10, 1, RenderBlendAdditive);
             attack_state.remaining_hits = 1;
             count_0 = 0;
         }
@@ -210,7 +210,7 @@ void ReimuObject::update_action()
         }
         if (sequence_index == 0) {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
-                replace_secondary_animation(993, 4.0f, 30, 1, 2);
+                replace_secondary_animation(993, 4.0f, 30, 1, RenderBlendAdditive);
                 count_0 = 0;
             }
             rotation_z = spawn_params[SpawnParamHeading];
@@ -236,7 +236,7 @@ void ReimuObject::update_action()
         }
         if (sequence_index == 1) {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
-                replace_secondary_animation(993, 4.0f, 30, 1, 2);
+                replace_secondary_animation(993, 4.0f, 30, 1, RenderBlendAdditive);
                 count_0 = 0;
             }
             rotation_z = spawn_params[SpawnParamHeading];
@@ -489,7 +489,7 @@ void ReimuObject::update_action()
                 return;
             }
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
-                replace_secondary_animation(990, 20.0f, 10, 1, 2);
+                replace_secondary_animation(990, 20.0f, 10, 1, RenderBlendAdditive);
                 attack_state.remaining_hits = 1;
                 work_short_0 = 0;
             }
@@ -1054,7 +1054,7 @@ void ReimuObject::update_action()
         }
         case 3: {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
-                replace_secondary_animation(992, 4.0f, 60, 1, 2);
+                replace_secondary_animation(992, 4.0f, 60, 1, RenderBlendAdditive);
             spawn_params[SpawnParamHeading] += selector_random_roll(360) - 180u;
             spawn_params[SpawnParamSpeed] = selector_random_roll(60) + 40u;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -1230,7 +1230,7 @@ void ReimuObject::update_action()
             return;
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
-            replace_secondary_animation(993, 4.0f, 5, 1, 2);
+            replace_secondary_animation(993, 4.0f, 5, 1, RenderBlendAdditive);
             attack_state.remaining_hits = 1;
             work_short_0 = 0;
         }
@@ -1379,7 +1379,7 @@ void ReimuObject::update_action()
             }
             if (frame_index == 1) {
                 if (frame_timer == 0)
-                    replace_secondary_animation(992, 10.0f, 10, 1, 2);
+                    replace_secondary_animation(992, 10.0f, 10, 1, RenderBlendAdditive);
                 if (attack_state.collision_result != 0) {
                     packet_setsuna_akuuketsu_phase[0] = 0.0f;
                     packet_setsuna_akuuketsu_phase[1] = 0.0f;
@@ -1673,7 +1673,8 @@ void ReimuObject::update_action()
             if (scale_x > 1.0f) {
                 scale_x = 1.0f;
                 scale_y = 1.0f;
-                replace_secondary_animation(993 - sequence_index, 40.0f, 15, 1, 2);
+                replace_secondary_animation(993 - sequence_index, 40.0f, 15, 1,
+                                            RenderBlendAdditive);
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], pace_1 * 0.01f);
         }
@@ -1826,7 +1827,7 @@ void ReimuObject::update_action()
         count_projectile_graze(0);
         if (frame_timer == 0 && frame_index == 1) {
             attack_state.collision_result = 0;
-            replace_secondary_animation(993 - sequence_index, 40.0f, 15, 1, 2);
+            replace_secondary_animation(993 - sequence_index, 40.0f, 15, 1, RenderBlendAdditive);
         }
         if (attack_state.collision_result != 0 && frame_index < 2) {
             shake_camera(2.0f);
@@ -1926,7 +1927,8 @@ void ReimuObject::update_action()
                 scale_y = 1.0f;
                 frame_timer = 0;
                 frame_index = 1;
-                replace_secondary_animation(993 - sequence_index, 40.0f, 15, 1, 2);
+                replace_secondary_animation(993 - sequence_index, 40.0f, 15, 1,
+                                            RenderBlendAdditive);
             }
         }
         if (frame_index < 2) {
@@ -2102,7 +2104,7 @@ void ReimuObject::update_action()
                     sequence_time = 0;
                     return;
                 }
-                replace_secondary_animation(992, 60.0f, 20, 1, 2);
+                replace_secondary_animation(992, 60.0f, 20, 1, RenderBlendAdditive);
             }
             if ((position_x > 1260.0f && facing == 1) || (position_x < 20.0f && facing == -1)) {
                 facing = -facing;

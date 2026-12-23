@@ -146,9 +146,9 @@ void CDPP_REPLAY::parse(const unsigned char *input)
     }
 }
 
-int CNetworkClient::send_simple_packet(IPacket *packet, int option)
+int CNetworkClient::send_simple_packet(IPacket *packet, int timeout_ms)
 {
-    return transport.send_client(packet_buffer, packet->serialize(packet_buffer), option, 0);
+    return transport.send_client(packet_buffer, packet->serialize(packet_buffer), timeout_ms, 0);
 }
 
 void CNetworkBase::flush_replay_values()
@@ -156,7 +156,7 @@ void CNetworkBase::flush_replay_values()
     if (replay_storage != 0) {
         CCriticalSection *lock = &input_lock;
         lock->enter();
-        replay_storage->copy_controls_to(&replay_values);
+        replay_storage->copy_controls_to(&replay_inputs);
         lock->leave();
     }
 }
@@ -180,8 +180,8 @@ void CNetworkBase::save_replay_if_enabled()
         g_configex_ini.read_uint(connect_config_section, network_save_replay_key)) {
         ScopedLock scope(&input_lock);
         replay_storage->reset_locked();
-        for (std::deque<unsigned short>::iterator it = replay_values.begin();
-             it != replay_values.end(); ++it) {
+        for (std::deque<unsigned short>::iterator it = replay_inputs.begin();
+             it != replay_inputs.end(); ++it) {
             replay_storage->queue_control_word(*it);
         }
         replay_storage->build_filename(path, profile.names[0], profile.names[1]);

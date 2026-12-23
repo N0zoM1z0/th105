@@ -128,9 +128,9 @@ __forceinline void Yuyuko::decelerate(double amount, bool clear)
     }
 }
 
-__forceinline void Yuyuko::spawn_melee(float mode, int xoff, double height)
+__forceinline void Yuyuko::spawn_melee(float variant, int xoff, double height)
 {
-    float packet[3] = {0.0f, 0.0f, mode};
+    float packet[3] = {0.0f, 0.0f, variant};
     spawn_offset(YuyukoObjectMelee, xoff, height, packet, 3);
 }
 
@@ -248,7 +248,7 @@ __forceinline void Yuyuko::spread_mishou_no_hikari(int step, double bias, bool g
     consume_spirit(200, 120);
 }
 
-__forceinline void Yuyuko::ring_shikkai_houkou(float mode)
+__forceinline void Yuyuko::ring_shikkai_houkou(float variant)
 {
     charge_card_gauge(50);
     consume_spirit(200, 120);
@@ -259,7 +259,7 @@ __forceinline void Yuyuko::ring_shikkai_houkou(float mode)
     for (int angle = 0; angle < 360; ++n, angle += 60) {
         packet[0] = angle;
         packet[1] = 300.0f;
-        packet[2] = mode;
+        packet[2] = variant;
         spawn_owned_object_via_manager(
             YuyukoObjectShikkaiHoukou,
             (lookup_orientation_cosine_quantized_abs(static_cast<float>(n) * 60.0) * 300.0 + 50.0) *

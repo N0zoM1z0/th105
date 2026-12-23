@@ -59,9 +59,9 @@ unsigned char Character::resolve_stage_surface_landing_transition()
 
 } // namespace th105
 
-void AttackObject::shake_camera(float value)
+void AttackObject::shake_camera(float strength)
 {
-    th105::g_battle_camera.start_shake(value);
+    th105::g_battle_camera.start_shake(strength);
 }
 
 void AnimationObject::play_shared_sound(unsigned index)

@@ -60,7 +60,7 @@ void IkuObject::finalize_action()
         }
         if (sequence_index == 4) {
             opacity_0 = 255;
-            replace_secondary_animation(991, 32, 30, 1, 2);
+            replace_secondary_animation(991, 32, 30, 1, RenderBlendAdditive);
         }
         if (sequence_index == 5) {
             attack_state.remaining_hits = 1;
@@ -239,7 +239,7 @@ void IkuObject::finalize_action()
         }
         if (sequence_index == 1) {
             opacity_0 = 255;
-            replace_secondary_animation(990, 15, 30, 1, 2);
+            replace_secondary_animation(990, 15, 30, 1, RenderBlendAdditive);
         }
         if (sequence_index == 2) {
             float scale = random_float(5) * 0.1f;

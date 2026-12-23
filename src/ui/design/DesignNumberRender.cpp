@@ -26,11 +26,11 @@ namespace th105 {
 void __stdcall render_bound(CNumber *number, float x, float y)
 {
     if (number->fractional_digit_count != 0)
-        render_floating(number, number->value_source->get_floating(), x, y,
+        render_floating(number, number->displayed_value->get_floating(), x, y,
                         number->integer_digit_count, number->fractional_digit_count,
                         number->positive_sign_mode);
     else
-        number->render(number->value_source->get_integer(), x, y, number->integer_digit_count,
+        number->render(number->displayed_value->get_integer(), x, y, number->integer_digit_count,
                        number->positive_sign_mode);
 }
 

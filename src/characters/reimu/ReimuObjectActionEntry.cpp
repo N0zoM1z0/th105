@@ -282,8 +282,8 @@ void ReimuObject::finalize_action()
         if (spawn_params[SpawnParamVariant] != 0.0f)
             select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
-            reinterpret_cast<CharacterObject *>(this)->replace_secondary_animation(992, 60.0f, 20,
-                                                                                   1, 2);
+            reinterpret_cast<CharacterObject *>(this)->replace_secondary_animation(
+                992, 60.0f, 20, 1, RenderBlendAdditive);
         return;
     case ReimuObjectOnmyouKishinGyoku:
         scale_x = 1.5f;

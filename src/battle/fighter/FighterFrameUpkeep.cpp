@@ -4,7 +4,7 @@
 #include "battle/effects/EffectObjectHierarchy.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "battle/BattleState.hpp"
-#include "battle/fighter/FighterContinuity.hpp"
+#include "battle/fighter/FighterFrameUpkeep.hpp"
 
 namespace th105 {
 

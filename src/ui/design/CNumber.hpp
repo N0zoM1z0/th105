@@ -25,14 +25,14 @@ public:
                                            offsetof(CNumber, positive_sign_mode) == 0x20
                                        ? 1
                                        : -1];
-        typedef char ValueOffset[offsetof(CNumber, value_source) == 0x24 ? 1 : -1];
+        typedef char ValueOffset[offsetof(CNumber, displayed_value) == 0x24 ? 1 : -1];
         typedef char TileOffset[offsetof(CNumber, tile) == 0x28 ? 1 : -1];
-        value_source = 0;
+        displayed_value = 0;
     }
     virtual ~CNumber()
     {
-        if (value_source != 0)
-            operator delete(value_source);
+        if (displayed_value != 0)
+            operator delete(displayed_value);
     }
     virtual void set_color(unsigned int);
     virtual void set_vertex_colors(const unsigned int *);
@@ -59,7 +59,7 @@ private:
     int integer_digit_count;
     int fractional_digit_count;
     unsigned char positive_sign_mode;
-    th105::INumberValue *value_source; // Owns the adapter, not its sample.
+    th105::INumberValue *displayed_value; // Owns the adapter, not its sample.
     CTile tile;
 };
 
@@ -88,9 +88,9 @@ typedef char TNumberValue_intptr_size_must_be_0x08[sizeof(TNumberValue<int *>) =
 
 template <typename T> void CNumber::bind_value(T sample)
 {
-    if (value_source)
-        operator delete(value_source);
-    value_source = new th105::TNumberValue<T>(sample);
+    if (displayed_value)
+        operator delete(displayed_value);
+    displayed_value = new th105::TNumberValue<T>(sample);
 }
 
 typedef char CNumber_size_must_be_0xcc[sizeof(CNumber) == 0xCC ? 1 : -1];

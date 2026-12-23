@@ -1,5 +1,5 @@
 #include "assets/CBitmapData.cpp"
-#include "assets/PaletteFileDispatch.cpp"
+#include "assets/AssetPaletteLoad.cpp"
 #include "assets/BitmapTextureLoading.cpp"
 #define TH105_ANGLE_LOOKUPS_COFF
 #include "ui/design/DesignBaseLoadLinked.cpp"

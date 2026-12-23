@@ -2,6 +2,7 @@
 
 #include "D3DBackend.hpp"
 #include "D3DRenderStates.hpp"
+#include "RenderBlendModes.hpp"
 #include "TextureHandleValue.hpp"
 
 #include <stddef.h>
@@ -12,14 +13,6 @@ namespace th105 {
 struct IRestore {
     virtual void on_device_lost() = 0;
     virtual void on_device_reset() = 0;
-};
-
-enum RenderBlendMode {
-    RenderBlendUncached = 0,
-    RenderBlendAlpha = 1,
-    RenderBlendAdditive = 2,
-    RenderBlendReverseSubtract = 3,
-    RenderBlendMultiply = 4
 };
 
 enum StencilPass {

@@ -594,7 +594,8 @@ void PatchouliObject::finalize_action()
             saved_x_0 = position_x;
             saved_y_1 = position_y;
             speed_2 = 8;
-            replace_secondary_animation(992 + (sequence_index == 1), 20, 20, 1, 2);
+            replace_secondary_animation(992 + (sequence_index == 1), 20, 20, 1,
+                                        RenderBlendAdditive);
         }
         if (sequence_index == 2 || sequence_index == 3)
             ease_0 = 1;

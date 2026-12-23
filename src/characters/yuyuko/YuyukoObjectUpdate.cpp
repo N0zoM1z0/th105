@@ -147,7 +147,7 @@ void YuyukoObject::update_action()
                 return;
             }
             if (sequence_time == 0)
-                replace_secondary_animation(990, 20, 10, 1, 2);
+                replace_secondary_animation(990, 20, 10, 1, RenderBlendAdditive);
             SET_SCALE(lookup_orientation_sine_quantized_abs(sequence_time * 6.0) * 0.1f + 0.8f);
             velocity_x += 0.3f;
             if (position_y > owner_character->attack_state.opponent->position_y + 100.0) {
@@ -229,7 +229,7 @@ void YuyukoObject::update_action()
                 return;
             }
             if (sequence_time == 0)
-                replace_secondary_animation(990, 20, 10, 1, 2);
+                replace_secondary_animation(990, 20, 10, 1, RenderBlendAdditive);
             SET_SCALE(lookup_orientation_sine_quantized_abs(sequence_time * 6.0) * 0.1f + 0.8f);
             count_projectile_graze(5);
             if (attack_state.collision_result != 0) {
@@ -1097,7 +1097,7 @@ void YuyukoObject::update_action()
                 return;
             }
             if (sequence_time == 0)
-                replace_secondary_animation(990, 15, 60, 1, 2);
+                replace_secondary_animation(990, 15, 60, 1, RenderBlendAdditive);
             count_projectile_graze(20);
             if (attack_state.remaining_hits <= 0) {
                 velocity_x *= 0.95f;

@@ -46,7 +46,7 @@ bool CNetworkClient::export_setup(MatchSetup *destination)
     state_lock->leave();
     if (pending) {
         input_lock.enter();
-        replay_values.clear();
+        replay_inputs.clear();
         const bool player = watching == 0;
         replay_frames_received = 0;
         replay_end = 0;

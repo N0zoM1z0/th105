@@ -257,9 +257,9 @@ __forceinline void Patchouli::circle_shot_c()
     spawn_offset(PatchouliObjectShotC, 100, 140.0, packet, 3);
 }
 
-__forceinline void Patchouli::ground_summer_red_emit(float speed, float mode)
+__forceinline void Patchouli::ground_summer_red_emit(float speed, float variant)
 {
-    float packet[3] = {0.0f, speed, mode};
+    float packet[3] = {0.0f, speed, variant};
     spawn_offset(PatchouliObjectSummerRed, 60, 114.0, packet, 3);
     int direction = static_cast<unsigned char>(facing);
     emit_effect(CommonEffectSmokeA, 200 * static_cast<signed char>(direction) + position_x,

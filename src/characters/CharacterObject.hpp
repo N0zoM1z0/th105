@@ -1,6 +1,7 @@
 #pragma once
 
 #include "battle/animation/AttackObject.hpp"
+#include "engine/RenderBlendModes.hpp"
 
 #include <stddef.h>
 

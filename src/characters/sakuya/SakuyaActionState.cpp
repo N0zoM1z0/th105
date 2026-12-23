@@ -4977,25 +4977,25 @@ void Sakuya::update_action()
             if (sequence_time >= 60)
                 next_sequence_block();
             if (!(sequence_time % 2) && counter_0 < 20.0f) {
-                float mode;
+                float variant;
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
-                    mode = 0.0f;
+                    variant = 0.0f;
                     break;
                 case DifficultyHard:
-                    mode = 1.0f;
+                    variant = 1.0f;
                     break;
                 case DifficultyNormal:
-                    mode = 1.0f;
+                    variant = 1.0f;
                     break;
                 case DifficultyEasy:
-                    mode = 2.0f;
+                    variant = 2.0f;
                     break;
                 }
                 float request[3];
                 request[0] = counter_0 * 18.0;
                 request[1] = 3.0f;
-                request[2] = mode;
+                request[2] = variant;
                 {
                     spawn_owned_object_via_manager(
                         TIME_STOP_KNIFE_RING,
@@ -5012,7 +5012,7 @@ void Sakuya::update_action()
                 case DifficultyLunatic: {
                     request[0] = counter_0 * 18.0 + 9.0;
                     request[1] = 3.0f;
-                    request[2] = mode;
+                    request[2] = variant;
                     spawn_owned_object_via_manager(
                         TIME_STOP_KNIFE_RING,
                         lookup_orientation_cosine_quantized_abs(180.0 - request[0]) * 400.0 *

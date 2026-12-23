@@ -1,7 +1,7 @@
 #include "assets/CsvFileLoading.cpp"
 #include "audio/WaveData.cpp"
 #include <cstring>
-#include "audio/WaveResourceDispatch.hpp"
+#include "audio/WaveResourceLoad.hpp"
 namespace th105 {
 extern "C" bool __fastcall load_wave_resource(WaveData *output, const char *path)
 {

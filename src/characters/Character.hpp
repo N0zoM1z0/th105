@@ -172,7 +172,7 @@ public:
     int configure_render_history(int countdown, signed char period, int color_mask);
     // Action gain applies card_gain_multiplier before crediting the meter.
     int charge_card_gauge(int base_charge);
-    unsigned char try_directional_high_jump(int option);
+    unsigned char try_directional_high_jump(int hit_only);
     // These forward to g_battle_camera and do not read the fighter.
     char force_camera_center_x(char enabled, float target);
     char force_camera_center_y(char enabled, float target);

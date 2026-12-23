@@ -122,7 +122,7 @@ void RemiliaObject::update_action()
                 return;
             }
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
-                replace_secondary_animation(991, 20, 20, 1, 2);
+                replace_secondary_animation(991, 20, 20, 1, RenderBlendAdditive);
             }
             if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 10) {
                 ++attack_state.remaining_hits;
@@ -1682,7 +1682,7 @@ void RemiliaObject::update_action()
                 return;
             }
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
-                replace_secondary_animation(991, 20, 10, 1, 2);
+                replace_secondary_animation(991, 20, 10, 1, RenderBlendAdditive);
             }
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 ++graze_count;
@@ -1709,7 +1709,7 @@ void RemiliaObject::update_action()
                     color_alpha = 255;
                     attack_state.remaining_hits = 1;
                     flag_0 = 1;
-                    replace_secondary_animation(991, 20, 10, 1, 2);
+                    replace_secondary_animation(991, 20, 10, 1, RenderBlendAdditive);
                 }
             }
             if (attack_state.collision_result == th105::CollisionGrazed) {
@@ -1819,7 +1819,7 @@ void RemiliaObject::update_action()
             break;
         case 1:
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
-                replace_secondary_animation(991, 60, 10, 1, 2);
+                replace_secondary_animation(991, 60, 10, 1, RenderBlendAdditive);
             }
             if (owner_character->attack_state.health <= 0) {
                 attack_state.remaining_hits = 0;

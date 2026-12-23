@@ -18,7 +18,7 @@ bool CNetworkClient::advance_frame()
     }
     if (watching == 1) {
         input_lock.enter();
-        unsigned int local_frame = replay_values.size();
+        unsigned int local_frame = replay_inputs.size();
         input_lock.leave();
         if (replay_end > 0) {
             ReplayStorage *peer = replay_storage;

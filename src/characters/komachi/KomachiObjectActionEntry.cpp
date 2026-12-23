@@ -48,7 +48,7 @@ void KomachiObject::finalize_action()
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            replace_secondary_animation(991, 20, 30, 2, 2);
+            replace_secondary_animation(991, 20, 30, 2, RenderBlendAdditive);
             anchor_x_0 = position_x;
             anchor_y_1 = position_y;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -199,7 +199,7 @@ void KomachiObject::finalize_action()
         attack_state.skill_index = 3;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            replace_secondary_animation(994, 20, 30, 2, 2);
+            replace_secondary_animation(994, 20, 30, 2, RenderBlendAdditive);
             anchor_x_0 = position_x;
             anchor_y_1 = position_y;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -227,7 +227,7 @@ void KomachiObject::finalize_action()
     case KomachiObjectLonelyJibakureiB:
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            replace_secondary_animation(993, 20, 30, 2, 2);
+            replace_secondary_animation(993, 20, 30, 2, RenderBlendAdditive);
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 1) {
@@ -251,7 +251,7 @@ void KomachiObject::finalize_action()
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            replace_secondary_animation(991, 20, 30, 2, 2);
+            replace_secondary_animation(991, 20, 30, 2, RenderBlendAdditive);
             anchor_x_0 = position_x;
             anchor_y_1 = position_y;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -301,7 +301,7 @@ void KomachiObject::finalize_action()
     case KomachiObjectGrudgeJibakurei:
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            replace_secondary_animation(993, 20, 30, 2, 2);
+            replace_secondary_animation(993, 20, 30, 2, RenderBlendAdditive);
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 1) {

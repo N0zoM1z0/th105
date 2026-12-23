@@ -160,9 +160,9 @@ __forceinline bool Yukari::recovery_entry_sequence()
     return false;
 }
 
-__forceinline void Yukari::spawn_recovery(float mode)
+__forceinline void Yukari::spawn_recovery(float variant)
 {
-    float packet[3] = {0.0f, 0.0f, mode};
+    float packet[3] = {0.0f, 0.0f, variant};
     spawn_owned_object_via_manager(YukariObjectRecovery, position_x, position_y, facing, -1, packet,
                                    3);
 }
@@ -203,9 +203,9 @@ __forceinline void Yukari::decelerate(double amount, bool clear)
     }
 }
 
-__forceinline void Yukari::spawn_melee(float mode, int layer)
+__forceinline void Yukari::spawn_melee(float variant, int layer)
 {
-    float packet[3] = {0.0f, 0.0f, mode};
+    float packet[3] = {0.0f, 0.0f, variant};
     spawn_owned_object_via_manager(YukariObjectMelee, position_x, position_y, facing, layer, packet,
                                    3);
 }
@@ -764,14 +764,14 @@ __forceinline void Yukari::opening_nikutai_bunkai_ki()
     charge_card_gauge(50);
 }
 
-__forceinline void Yukari::spawn_nikutai_bunkai_ki(float mode)
+__forceinline void Yukari::spawn_nikutai_bunkai_ki(float variant)
 {
-    float packet[3] = {0.0f, 0.0f, mode};
+    float packet[3] = {0.0f, 0.0f, variant};
     spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y, facing, 1,
                                    packet, 3);
 }
 
-__forceinline void Yukari::launch_nikutai_bunkai_ki(float mode)
+__forceinline void Yukari::launch_nikutai_bunkai_ki(float variant)
 {
     velocity_x = 6.0f;
     float packet[3] = {0.0f, 0.5f, 4.0f};
@@ -781,7 +781,7 @@ __forceinline void Yukari::launch_nikutai_bunkai_ki(float mode)
     packet[1] = 0.25f;
     spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y, facing, -1,
                                    packet, 3);
-    packet[2] = mode;
+    packet[2] = variant;
     spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y - 250.0,
                                    facing, 1, packet, 3);
     play_character_sound(1);
@@ -913,14 +913,14 @@ __forceinline void Yukari::opening_story_split_everything()
     play_character_sound(1);
 }
 
-__forceinline void Yukari::spawn_story_split_everything(float mode)
+__forceinline void Yukari::spawn_story_split_everything(float variant)
 {
-    float packet[3] = {0.0f, 0.0f, mode};
+    float packet[3] = {0.0f, 0.0f, variant};
     spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y, facing,
                                    1, packet, 3);
 }
 
-__forceinline void Yukari::launch_story_split_everything(float mode, float vx)
+__forceinline void Yukari::launch_story_split_everything(float variant, float vx)
 {
     velocity_x = vx;
     float packet[3] = {0.0f, 0.5f, 4.0f};
@@ -930,7 +930,7 @@ __forceinline void Yukari::launch_story_split_everything(float mode, float vx)
     packet[1] = 0.25f;
     spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y, facing,
                                    -1, packet, 3);
-    packet[2] = mode;
+    packet[2] = variant;
     spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y - 250.0,
                                    facing, 1, packet, 3);
     play_character_sound(1);

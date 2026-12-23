@@ -178,7 +178,7 @@ void UdongeObject::update_action()
         }
         if (sequence_index == 0) {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0)
-                replace_secondary_animation(991, 15.0f, 10, 1, 2);
+                replace_secondary_animation(991, 15.0f, 10, 1, RenderBlendAdditive);
             if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
@@ -2016,7 +2016,7 @@ void UdongeObject::update_action()
         }
         case 9: {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0)
-                replace_secondary_animation(991, 15.0f, 10, 1, 2);
+                replace_secondary_animation(991, 15.0f, 10, 1, RenderBlendAdditive);
             if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                 retire();
                 return;
@@ -2985,7 +2985,7 @@ void UdongeObject::update_action()
         }
         case 9: {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 9)
-                replace_secondary_animation(991, 15.0f, 5, 1, 2);
+                replace_secondary_animation(991, 15.0f, 5, 1, RenderBlendAdditive);
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             spawn_params[SpawnParamSpeed] += 2.5;
             if (spawn_params[SpawnParamSpeed] >= 40.0f)

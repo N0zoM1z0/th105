@@ -180,24 +180,24 @@ void CharacterObjectEx<FighterType, ObjectType>::update_ping_pong_motion_and_per
 }
 
 template <typename FighterType, typename ObjectType>
-unsigned char CharacterObjectEx<FighterType, ObjectType>::scatter_if_owner_hit(int mode,
+unsigned char CharacterObjectEx<FighterType, ObjectType>::scatter_if_owner_hit(int scatter_on,
                                                                                int big_orb_count,
                                                                                int small_orb_count)
 {
-    if (mode == ScatterOnOwnerHit) {
+    if (scatter_on == ScatterOnOwnerHit) {
         short const owner_state = owner_character->current_action;
         if (owner_state <= FighterLastBeforeHitReaction ||
             owner_state >= FighterStandingGuardFirst) {
             return 0;
         }
     } else {
-        if (mode != ScatterOnOwnerAirHit) {
+        if (scatter_on != ScatterOnOwnerAirHit) {
             return 0;
         }
         short const owner_state = owner_character->current_action;
         if (owner_state > FighterAirHit) {
             if (owner_state < FighterStandingGuardFirst) {
-                // Accepted mode-one owner action window.
+                // Accepted scatter_on-one owner action window.
             } else {
                 return 0;
             }

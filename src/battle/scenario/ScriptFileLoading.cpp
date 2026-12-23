@@ -66,7 +66,7 @@ bool CScript::load(const char *path, int option)
 #ifndef TH105_TEXTURE_LOADER_ELSEWHERE
 #include "assets/CBitmapData.cpp"
 
-#include "assets/PaletteFileDispatch.cpp"
+#include "assets/AssetPaletteLoad.cpp"
 
 #include "assets/BitmapTextureLoading.cpp"
 

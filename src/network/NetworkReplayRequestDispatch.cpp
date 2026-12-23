@@ -33,8 +33,8 @@ void CNetworkBase::answer_replay_request(unsigned channel, const CDPP_REQ_REPLAY
         packet.replay_end = replay_end;
         input_lock.enter();
         for (unsigned i = request->first_frame;
-             i < request->first_frame + 60 && i < replay_values.size(); ++i) {
-            packet.inputs.push_front(replay_values[i]);
+             i < request->first_frame + 60 && i < replay_inputs.size(); ++i) {
+            packet.inputs.push_front(replay_inputs[i]);
             ++packet.frame_count;
         }
         input_lock.leave();

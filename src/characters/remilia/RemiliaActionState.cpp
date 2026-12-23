@@ -154,9 +154,9 @@ __forceinline void Remilia::decelerate(double amount, bool clear)
     }
 }
 
-__forceinline void Remilia::spawn_melee(float mode)
+__forceinline void Remilia::spawn_melee(float variant)
 {
-    float packet[3] = {0.0f, 0.0f, mode};
+    float packet[3] = {0.0f, 0.0f, variant};
     spawn_owned_object_via_manager(RemiliaObjectMelee, position_x, position_y, facing, 1, packet,
                                    3);
 }
@@ -281,9 +281,9 @@ __forceinline void Remilia::ring_demon_lord_walk_a()
     }
 }
 
-__forceinline void Remilia::spawn_vampire_claw(float mode)
+__forceinline void Remilia::spawn_vampire_claw(float variant)
 {
-    float packet[3] = {0.0f, 0.0f, mode};
+    float packet[3] = {0.0f, 0.0f, variant};
     spawn_owned_object_via_manager(RemiliaObjectVampireClaw, position_x, position_y, facing, 1,
                                    packet, 3);
 }

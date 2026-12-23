@@ -136,7 +136,7 @@ void SakuyaObject::update_action()
             if (frame_index < 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 4))
                 DEACTIVATE_AND_RETURN();
             if (frame_timer == 0 && frame_index == 0)
-                replace_secondary_animation(994, 4.0f, 5, 2, 2);
+                replace_secondary_animation(994, 4.0f, 5, 2, RenderBlendAdditive);
             if (frame_index < 2 &&
                 (attack_state.collision_result == th105::CollisionGuardContact ||
                  attack_state.collision_result == th105::CollisionClashInterrupted ||
@@ -173,7 +173,7 @@ void SakuyaObject::update_action()
             if (frame_index < 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 4))
                 DEACTIVATE_AND_RETURN();
             if (frame_timer == 0 && frame_index == 0)
-                replace_secondary_animation(994, 4.0f, 10, 2, 2);
+                replace_secondary_animation(994, 4.0f, 10, 2, RenderBlendAdditive);
             if (frame_index < 2) {
                 count_projectile_graze(10);
                 if (CONTACT2468) {
@@ -222,7 +222,7 @@ void SakuyaObject::update_action()
         case 1:
         case 2: {
             if (frame_timer == 0 && frame_index == 0)
-                replace_secondary_animation(994, 4.0f, 10, 2, 2);
+                replace_secondary_animation(994, 4.0f, 10, 2, RenderBlendAdditive);
             if (frame_index <= 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5))
                 DEACTIVATE_AND_RETURN();
             if (frame_index < 3) {
@@ -269,7 +269,7 @@ void SakuyaObject::update_action()
         if (frame_timer == 0 && frame_index == 3)
             --active;
         if (sequence_index <= 2 && frame_timer == 0 && frame_index == 2) {
-            replace_secondary_animation(994, 4.0f, 10, 2, 2);
+            replace_secondary_animation(994, 4.0f, 10, 2, RenderBlendAdditive);
             float payload[3] = {spawn_params[SpawnParamHeading], 0, 3};
             PARENTED(SakuyaObjectShot2C, -1, 3);
         }
@@ -284,7 +284,7 @@ void SakuyaObject::update_action()
             if (frame_index == 0 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 3))
                 DEACTIVATE_AND_RETURN();
             if (frame_timer == 0 && frame_index == 0)
-                replace_secondary_animation(994, 4.0f, 10, 2, 2);
+                replace_secondary_animation(994, 4.0f, 10, 2, RenderBlendAdditive);
             if (frame_index == 0) {
                 if (CONTACT24768) {
                     release_secondary_animation_renderer();
@@ -341,7 +341,7 @@ void SakuyaObject::update_action()
             if (frame_index == 0 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 3))
                 DEACTIVATE_AND_RETURN();
             if (frame_timer == 0 && frame_index == 0)
-                replace_secondary_animation(994, 4.0f, 10, 2, 2);
+                replace_secondary_animation(994, 4.0f, 10, 2, RenderBlendAdditive);
             if (frame_index == 0) {
                 if (CONTACT24768) {
                     release_secondary_animation_renderer();
@@ -420,7 +420,7 @@ void SakuyaObject::update_action()
             }
             if (frame_index == 1) {
                 if (frame_timer == 0) {
-                    replace_secondary_animation(994, 6.0f, 20, 1, 2);
+                    replace_secondary_animation(994, 6.0f, 20, 1, RenderBlendAdditive);
                     turn_heading_toward_related(0, 180.0f, 100.0f);
                 }
                 spawn_params[SpawnParamSpeed] += 2.5;
@@ -503,7 +503,7 @@ void SakuyaObject::update_action()
             if (owner_character->current_action == SakuyaSkillMagicStarSword &&
                 owner_character->sequence_index == 2) {
                 next_sequence_block();
-                replace_secondary_animation(994, 6.0f, 10, 1, 2);
+                replace_secondary_animation(994, 6.0f, 10, 1, RenderBlendAdditive);
             }
             if (owner_character->current_action != SakuyaSkillMagicStarSword)
                 select_sequence(2);
@@ -682,7 +682,7 @@ void SakuyaObject::update_action()
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0)
-            replace_secondary_animation(994, 6.0f, 30, 2, 2);
+            replace_secondary_animation(994, 6.0f, 30, 2, RenderBlendAdditive);
         if (sequence_index == 0) {
             if (frame_index == 0) {
                 if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 2))
@@ -901,7 +901,7 @@ void SakuyaObject::update_action()
             DEACTIVATE_AND_RETURN();
         if (sequence_index == 0 || sequence_index == 1 || sequence_index == 2) {
             if (frame_timer == 0 && frame_index == 0)
-                replace_secondary_animation(994, 6.0f, 40, 2, 2);
+                replace_secondary_animation(994, 6.0f, 40, 2, RenderBlendAdditive);
 
             if (frame_index == 0) {
                 if (count_projectile_graze(15))
@@ -1006,7 +1006,7 @@ void SakuyaObject::update_action()
             if (frame_index < 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5))
                 DEACTIVATE_AND_RETURN();
             if (frame_timer == 0 && frame_index == 2) {
-                replace_secondary_animation(994, 4.0f, 10, 2, 2);
+                replace_secondary_animation(994, 4.0f, 10, 2, RenderBlendAdditive);
                 float payload[3] = {spawn_params[SpawnParamHeading], 0, 3};
                 PARENTED(SakuyaObjectRikenNoKen, -1, 3);
             }
@@ -1083,7 +1083,7 @@ void SakuyaObject::update_action()
                 if (owner_character->time_stop <= 0) {
                     next_sequence_frame();
                     ignores_time_stop = 0;
-                    replace_secondary_animation(994, 4.0f, 10, 2, 2);
+                    replace_secondary_animation(994, 4.0f, 10, 2, RenderBlendAdditive);
                     float payload[3] = {spawn_params[SpawnParamHeading], 0, 1};
                     PARENTED(SakuyaObjectPerfectMaidA, -1, 3);
                     return;
@@ -1560,7 +1560,7 @@ void SakuyaObject::update_action()
             DEACTIVATE_AND_RETURN();
         if (sequence_index == 0) {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0)
-                replace_secondary_animation(994, 4.0f, 10, 2, 2);
+                replace_secondary_animation(994, 4.0f, 10, 2, RenderBlendAdditive);
             if (frame_index == 0) {
                 if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right &&
                     sequence_time <= 150) {

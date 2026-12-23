@@ -91,7 +91,7 @@ void RemiliaObject::finalize_action()
             accel_4 = 10.0f;
         }
         if (sequence_index == 1) {
-            replace_secondary_animation(991, 10.0f, 20, 1, 2);
+            replace_secondary_animation(991, 10.0f, 20, 1, RenderBlendAdditive);
             attack_state.remaining_hits = 2;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = spawn_params[SpawnParamHeading];

@@ -173,7 +173,7 @@ void YukariObject::update_action()
             break;
         case 1:
             if (sequence_time == 0)
-                replace_secondary_animation(991, 5, 20, 1, 2);
+                replace_secondary_animation(991, 5, 20, 1, RenderBlendAdditive);
             if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 5)) {
                 retire();
                 return;
@@ -228,7 +228,7 @@ void YukariObject::update_action()
             break;
         case 5:
             if (sequence_time == 0)
-                replace_secondary_animation(991, 5, 20, 1, 2);
+                replace_secondary_animation(991, 5, 20, 1, RenderBlendAdditive);
             if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 5)) {
                 retire();
                 return;
@@ -246,7 +246,7 @@ void YukariObject::update_action()
             break;
         case 6:
             if (sequence_time == 0)
-                replace_secondary_animation(991, 5, 20, 1, 2);
+                replace_secondary_animation(991, 5, 20, 1, RenderBlendAdditive);
             if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 5)) {
                 retire();
                 return;
@@ -811,7 +811,7 @@ void YukariObject::update_action()
                 return;
             }
             if (sequence_time == 0)
-                replace_secondary_animation(991, 20, 10, 1, 2);
+                replace_secondary_animation(991, 20, 10, 1, RenderBlendAdditive);
             if (state_0 == 0) {
                 spawn_params[SpawnParamSpeed] -= 0.5;
                 if (spawn_params[SpawnParamSpeed] < 0.0) {

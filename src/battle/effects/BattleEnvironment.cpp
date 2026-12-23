@@ -10,20 +10,20 @@
 
 using namespace th105;
 
-void Environment::announce_weather(int value)
+void Environment::announce_weather(int weather_id)
 {
-    g_announced_weather = value;
-    g_info_manager->emit_effect(weather_banner_effect(value), 320.0f, 42.0f, 1, 1);
-    g_weather_scenery->set_sky_weather(value);
+    g_announced_weather = weather_id;
+    g_info_manager->emit_effect(weather_banner_effect(weather_id), 320.0f, 42.0f, 1, 1);
+    g_weather_scenery->set_sky_weather(weather_id);
 }
 
-void Environment::announce_weather_forecast(int event_id)
+void Environment::announce_weather_forecast(int weather_id)
 {
-    if (event_id == WEATHER_NONE)
+    if (weather_id == WEATHER_NONE)
         return;
 
-    g_weather_forecast = event_id;
-    g_info_manager->emit_effect(weather_banner_effect(event_id) + 4, 320.0f, 32.0f, 1, 1);
+    g_weather_forecast = weather_id;
+    g_info_manager->emit_effect(weather_banner_effect(weather_id) + 4, 320.0f, 32.0f, 1, 1);
 }
 
 BattleObjectManager *Environment::set_background_offset(float x, float y)

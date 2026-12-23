@@ -7,18 +7,18 @@
 
 namespace th105 {
 
-void WeatherScenery::set_sky_weather(int event_id)
+void WeatherScenery::set_sky_weather(int weather_id)
 {
-    if (sky_weather != event_id) {
-        sky_weather = event_id;
+    if (sky_weather != weather_id) {
+        sky_weather = weather_id;
         refresh_stage_sky(g_battle_stage);
     }
 }
 
-WeatherEffectObject *WeatherScenery::emit_effect(int effect_id, float x, float y, int flag_a,
-                                                 int flag_b)
+WeatherEffectObject *WeatherScenery::emit_effect(int effect_id, float x, float y, int facing,
+                                                 int layer)
 {
-    return emitter.spawn_effect(effect_id, x, y, flag_a, flag_b, 0);
+    return emitter.spawn_effect(effect_id, x, y, facing, layer, 0);
 }
 
 void WeatherScenery::render_emitter_layer(signed char layer)

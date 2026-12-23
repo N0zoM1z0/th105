@@ -12,9 +12,9 @@ unsigned char CNetworkServer::disconnected()
     return false;
 }
 
-void CNetworkServer::send_packet(unsigned int channel, IPacket *packet, int option)
+void CNetworkServer::send_packet(unsigned int channel, IPacket *packet, int timeout_ms)
 {
-    transport.send_server(channel, packet_buffer, packet->serialize(packet_buffer), option,
+    transport.send_server(channel, packet_buffer, packet->serialize(packet_buffer), timeout_ms,
                           &packet->result.value);
 }
 

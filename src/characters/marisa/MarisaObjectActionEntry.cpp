@@ -62,9 +62,9 @@ void MarisaObject::finalize_action()
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
-            replace_secondary_animation(989, 20, 6, 2, 2);
+            replace_secondary_animation(989, 20, 6, 2, RenderBlendAdditive);
         if (sequence_index == 1)
-            replace_secondary_animation(989, 20, 6, 2, 2);
+            replace_secondary_animation(989, 20, 6, 2, RenderBlendAdditive);
         if (sequence_index == 2) {
             unsigned const roll = selector_random_roll(80);
             rotation_z = roll + spawn_params[SpawnParamHeading] - 40.0;
@@ -261,7 +261,7 @@ void MarisaObject::finalize_action()
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index <= 3)
-            replace_secondary_animation(sequence_index + 991, 20, 6, 2, 2);
+            replace_secondary_animation(sequence_index + 991, 20, 6, 2, RenderBlendAdditive);
         work_short_0 = 0;
         return;
     case MarisaObjectNarrowSpark:
@@ -579,7 +579,7 @@ void MarisaObject::finalize_action()
             attack_state.remaining_hits = 1;
             target_x_0 = attack_state.opponent->position_x;
             target_y_1 = attack_state.opponent->position_y + 100.0;
-            replace_secondary_animation(sequence_index + 991, 30, 10, 1, 2);
+            replace_secondary_animation(sequence_index + 991, 30, 10, 1, RenderBlendAdditive);
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = sequence_index + 4;

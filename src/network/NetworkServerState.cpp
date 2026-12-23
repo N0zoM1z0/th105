@@ -32,7 +32,7 @@ bool CNetworkServer::export_setup(MatchSetup *destination)
         ++match_serial;
         if (match_serial == 0)
             match_serial = 1;
-        replay_values.clear();
+        replay_inputs.clear();
         input_lock.leave();
 
         setup_lock.enter();

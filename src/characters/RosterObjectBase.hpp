@@ -251,7 +251,7 @@ public:
                                         int copied_word_count);
     th105::Character *position_relative_to_owner_offsets(int x_offset, int y_offset);
     void update_ping_pong_motion_and_periodic_spawn();
-    unsigned char scatter_if_owner_hit(int mode, int big_orb_count, int small_orb_count);
+    unsigned char scatter_if_owner_hit(int scatter_on, int big_orb_count, int small_orb_count);
     // Count a graze (result 6); restore the hit and clear the result
     // unless a positive limit has been reached.
     unsigned char count_projectile_graze(int limit);

@@ -12,7 +12,7 @@
 #include "audio/WaveService.hpp"
 #include <cstring>
 #include "audio/BgmData.hpp"
-#include "audio/WaveResourceDispatch.hpp"
+#include "audio/WaveResourceLoad.hpp"
 
 #ifndef TH105_RESOURCE_TOKEN_MANAGER_EXTERNAL
 // Acquisition keeps the checked slot accessor and list erase out of line.

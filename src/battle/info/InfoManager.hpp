@@ -21,7 +21,7 @@ struct CInfoManagerBase : ::Environment {
     virtual void emit_record_effect(int effect_id, int side, int index) = 0;
 
     // 0x0046E9D0: spawn a HUD effect.
-    InfoEffectObject *emit_effect(int effect_id, float x, float y, int facing, int flag);
+    InfoEffectObject *emit_effect(int effect_id, float x, float y, int facing, int layer);
     // 0x0046EA10: a HUD effect at the screen centre.
     InfoEffectObject *show_center_effect(int effect_id);
     // 0x0046EB00: the current BGM's banner, entering from the right at y.

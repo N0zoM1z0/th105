@@ -397,20 +397,20 @@ __forceinline void Komachi::skill_cost(int wave)
     play_character_sound(wave);
 }
 
-__forceinline void Komachi::fire_reaper_scythe(float mode, float extra)
+__forceinline void Komachi::fire_reaper_scythe(float variant, float upgraded_variant)
 {
-    float packet[3] = {0.0f, 0.0f, mode};
+    float packet[3] = {0.0f, 0.0f, variant};
     spawn_owned_object_via_manager(KomachiObjectReaperScythe, position_x, position_y, ufacing(), 1,
                                    packet, 3);
     if (skill_levels[KomachiLevelReaperScythe] >= 4) {
-        packet[2] = extra;
+        packet[2] = upgraded_variant;
         spawn_owned_object_via_manager(KomachiObjectReaperScythe, position_x, position_y, ufacing(),
                                        1, packet, 3);
     }
     skill_cost(16);
 }
 
-__forceinline void Komachi::ground_reaper_scythe(float mode, float extra)
+__forceinline void Komachi::ground_reaper_scythe(float variant, float upgraded_variant)
 {
     resolve_stage_surface_landing_transition();
     attack_state.skill_index = 4;
@@ -421,7 +421,7 @@ __forceinline void Komachi::ground_reaper_scythe(float mode, float extra)
         return;
     }
     if (!sequence_index && !frame_timer && frame_index == 10)
-        fire_reaper_scythe(mode, extra);
+        fire_reaper_scythe(variant, upgraded_variant);
 }
 
 __forceinline void Komachi::stream_jibakurei(double speed)
@@ -461,7 +461,7 @@ __forceinline void Komachi::stream_jibakurei(double speed)
     }
 }
 
-__forceinline bool Komachi::sweep_dakkon_no_gi_a(float mode, double speed, int timeout)
+__forceinline bool Komachi::sweep_dakkon_no_gi_a(float heading, double speed, int timeout)
 {
     if (attack_state.remaining_hits > 0 && attack_state.collision_result && ++count_0 >= 5) {
         attack_state.collision_result = 0;
@@ -470,7 +470,7 @@ __forceinline bool Komachi::sweep_dakkon_no_gi_a(float mode, double speed, int t
     if (!(sequence_time % 5)) {
         play_character_sound(29);
         float packet[3] = {
-            mode, (static_cast<float>(static_cast<unsigned>(selector_random_roll(5)))) + speed,
+            heading, (static_cast<float>(static_cast<unsigned>(selector_random_roll(5)))) + speed,
             0.0f};
         spawn_offset(KomachiObjectDakkonNoGiA, 120, 140.0, packet, 3);
     }
@@ -498,9 +498,9 @@ __forceinline void Komachi::sweep_entry()
     charge_card_gauge(50);
 }
 
-__forceinline void Komachi::pair_mugen_no_michi(float mode)
+__forceinline void Komachi::pair_mugen_no_michi(float heading)
 {
-    float packet[3] = {mode, 10.0f, 0.0f};
+    float packet[3] = {heading, 10.0f, 0.0f};
     spawn_owned_object_via_manager(KomachiObjectMugenNoMichi, 200 * signed_facing() + position_x,
                                    position_y, ufacing(), 1, packet, 3);
     packet[2] = 4.0f;
@@ -776,13 +776,13 @@ __forceinline void Komachi::ring_dakkon_no_gi_a_at(float *packet, int xoff)
 }
 
 __forceinline void Komachi::spell_ground_particles(int object, int random_range, double bias,
-                                                   double speed, float mode)
+                                                   double speed, float variant)
 {
     float packet[3];
     packet[0] =
         bias - (static_cast<float>(static_cast<unsigned>(selector_random_roll(random_range))));
     packet[1] = (static_cast<float>(static_cast<unsigned>(selector_random_roll(5)))) + speed;
-    packet[2] = mode;
+    packet[2] = variant;
     spawn_owned_object_via_manager(object, 80 * signed_facing() + position_x, position_y, ufacing(),
                                    1, packet, 3);
 }

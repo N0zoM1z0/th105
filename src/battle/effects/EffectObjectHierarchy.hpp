@@ -84,7 +84,7 @@ public:
     virtual void prepare_render_transform();
     virtual void initialize_effect_action();
     // 0x006609C0: a HUD effect; the object only provides the call.
-    InfoEffectObject *emit_info_effect(int effect_id, float x, float y, int facing, int flag);
+    InfoEffectObject *emit_info_effect(int effect_id, float x, float y, int facing, int layer);
     // 0x006609F0: send the HUD's round-start request to the active battle.
     void set_round_start_request(int value);
 

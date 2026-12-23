@@ -339,7 +339,7 @@ void YuyukoObject::finalize_action()
     case YuyukoObjectYomotsuHirasaka:
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
-            replace_secondary_animation(990, 20, 10, 1, 2);
+            replace_secondary_animation(990, 20, 10, 1, RenderBlendAdditive);
             velocity_x = spawn_params[SpawnParamVelocityX1];
             attack_state.remaining_hits = 1;
             sequence_time = static_cast<short>(selector_random_roll(360));
@@ -406,7 +406,7 @@ void YuyukoObject::finalize_action()
         if (sequence_index == 1) {
             float const width = random_float(10) + 10.0;
             int const divisions = selector_random_roll(10) + 5;
-            replace_secondary_animation(990, width, divisions, 1, 2);
+            replace_secondary_animation(990, width, divisions, 1, RenderBlendAdditive);
             velocity_y = spawn_params[SpawnParamSpeed];
             attack_state.remaining_hits = 1;
             sequence_time = static_cast<short>(selector_random_roll(360));

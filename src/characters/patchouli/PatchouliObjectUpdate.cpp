@@ -42,7 +42,7 @@ void PatchouliObject::update_action()
             return;
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0)
-            replace_secondary_animation(991, 10.0f, 10, 1, 2);
+            replace_secondary_animation(991, 10.0f, 10, 1, RenderBlendAdditive);
         switch (sequence_index) {
         case 0:
             if (frame_index <= 1) {
@@ -3202,15 +3202,15 @@ void PatchouliObject::update_action()
                     state_0 = Patchouli::ORB_ARMED;
                     turn_heading_toward_related(0.0f, 360.0f, 100.0f);
                     if (sequence_index == 15)
-                        replace_secondary_animation(994, 10.0f, 15, 1, 2);
+                        replace_secondary_animation(994, 10.0f, 15, 1, RenderBlendAdditive);
                     if (sequence_index == 16)
-                        replace_secondary_animation(991, 10.0f, 15, 1, 2);
+                        replace_secondary_animation(991, 10.0f, 15, 1, RenderBlendAdditive);
                     if (sequence_index == 17)
-                        replace_secondary_animation(993, 10.0f, 15, 1, 2);
+                        replace_secondary_animation(993, 10.0f, 15, 1, RenderBlendAdditive);
                     if (sequence_index == 18)
-                        replace_secondary_animation(992, 10.0f, 15, 1, 2);
+                        replace_secondary_animation(992, 10.0f, 15, 1, RenderBlendAdditive);
                     if (sequence_index == 19)
-                        replace_secondary_animation(995, 10.0f, 15, 1, 2);
+                        replace_secondary_animation(995, 10.0f, 15, 1, RenderBlendAdditive);
                 }
             }
             if (state_0 == Patchouli::ORB_ARMED) {

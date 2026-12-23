@@ -3,9 +3,9 @@
 
 namespace th105 {
 
-int CNetworkClient::send_packet(IPacket *packet, int option)
+int CNetworkClient::send_packet(IPacket *packet, int timeout_ms)
 {
-    return transport.send_client(packet_buffer, packet->serialize(packet_buffer), option,
+    return transport.send_client(packet_buffer, packet->serialize(packet_buffer), timeout_ms,
                                  &packet->result.value);
 }
 

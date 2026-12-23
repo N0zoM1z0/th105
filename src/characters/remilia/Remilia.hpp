@@ -38,8 +38,8 @@ public:
     __forceinline void rearm_hit_periodically();
     __forceinline void normal_jump(float vx, float vy);
     __forceinline void spawn_shot_c(float angle, float speed, int x, double y);
-    __forceinline void spawn_vampire_claw(float mode);
-    __forceinline void spawn_melee(float mode);
+    __forceinline void spawn_vampire_claw(float variant);
+    __forceinline void spawn_melee(float variant);
     __forceinline void random_story_vampire_swoop(int range);
     __forceinline void recovery_jump(float vx, float vy);
     __forceinline void ring_demon_lord_walk_a();

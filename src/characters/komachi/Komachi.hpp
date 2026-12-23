@@ -35,7 +35,7 @@ public:
                                   double yoff, bool charged, float low, float high);
     __forceinline void grab_peer();
     __forceinline void ground_shot_b(bool reverse, float low, float high);
-    __forceinline void ground_reaper_scythe(float mode, float extra);
+    __forceinline void ground_reaper_scythe(float variant, float upgraded_variant);
     __forceinline void ground_mugen_no_michi(unsigned &control);
     __forceinline void ground_lazy_fuyuurei_b(unsigned &control);
     __forceinline void ground_lonely_jibakurei_b(unsigned &control);
@@ -46,26 +46,26 @@ public:
     __forceinline void attack_far_a();
     __forceinline void normal_jump(float vx);
     __forceinline th105::Character *owner();
-    __forceinline void pair_mugen_no_michi(float mode);
+    __forceinline void pair_mugen_no_michi(float heading);
     __forceinline th105::Character *peer();
     __forceinline void primary_lazy_fuyuurei_b();
     __forceinline void push_peer_away();
     __forceinline void recovery_jump(float vx);
     __forceinline void ring_dakkon_no_gi_a();
     __forceinline void ring_dakkon_no_gi_a_at(float *packet, int xoff);
-    __forceinline void fire_reaper_scythe(float mode, float extra);
+    __forceinline void fire_reaper_scythe(float variant, float upgraded_variant);
     __forceinline int signed_facing();
     __forceinline void skill_cost(int wave);
     __forceinline void spawn_offset(int object, int xoff, double height, float *packet, int count);
     __forceinline void spawn_ring_dakkon_no_gi_a(float *packet, int xoff);
     __forceinline void spell_flash(int xoff, double height, int outcome);
     __forceinline void spell_ground_particles(int object, int random_range, double bias,
-                                              double speed, float mode);
+                                              double speed, float variant);
     __forceinline void start_shot_b(float low, float high, bool early_flag);
     __forceinline void stream_shot_b(int limit, double bias, int x, double y, bool reverse,
                                      bool narrow);
     __forceinline void stream_jibakurei(double speed);
-    __forceinline bool sweep_dakkon_no_gi_a(float mode, double speed, int timeout);
+    __forceinline bool sweep_dakkon_no_gi_a(float heading, double speed, int timeout);
     __forceinline void sweep_entry();
     __forceinline unsigned char ufacing();
 };

@@ -21,7 +21,7 @@ void CNetworkClient::consume_replay(CDPP_REPLAY *packet)
             --count;
             input_lock.enter();
             unsigned short value = packet->inputs[count];
-            replay_values.push_back(value);
+            replay_inputs.push_back(value);
             input_lock.leave();
             replay_storage->queue_control_word(value);
         }

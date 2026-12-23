@@ -2,7 +2,7 @@
 #include "audio/WaveData.hpp"
 #include <string.h>
 #include "audio/BgmData.hpp"
-#include "audio/WaveResourceDispatch.hpp"
+#include "audio/WaveResourceLoad.hpp"
 #include <windows.h>
 
 namespace th105 {

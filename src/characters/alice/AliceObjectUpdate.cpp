@@ -48,9 +48,10 @@ __forceinline bool AliceObject::retire_if_overpowered()
     return false;
 }
 
-__forceinline bool AliceObject::emit_or_retire(int mode, int big_orb_count, int small_orb_count)
+__forceinline bool AliceObject::emit_or_retire(int scatter_on, int big_orb_count,
+                                               int small_orb_count)
 {
-    if (scatter_if_owner_hit(mode, big_orb_count, small_orb_count)) {
+    if (scatter_if_owner_hit(scatter_on, big_orb_count, small_orb_count)) {
         --active;
         return true;
     }

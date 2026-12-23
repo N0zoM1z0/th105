@@ -28,12 +28,12 @@ int CBattleSV::update()
             session->flush_replay_values();
         } else {
             if (!session->replay_end)
-                session->replay_end = session->replay_values.size();
+                session->replay_end = session->replay_inputs.size();
             return SceneSelectSV;
         }
     } else {
         if (!session->replay_end)
-            session->replay_end = session->replay_values.size();
+            session->replay_end = session->replay_inputs.size();
         switch (g_scene_renderer->update_frame()) {
         case BattleFrameLeave:
             return SceneSelectSV;
@@ -61,12 +61,12 @@ int CBattleCL::update()
             session->flush_replay_values();
         } else {
             if (!session->replay_end)
-                session->replay_end = session->replay_values.size();
+                session->replay_end = session->replay_inputs.size();
             return SceneSelectCL;
         }
     } else {
         if (!session->replay_end)
-            session->replay_end = session->replay_values.size();
+            session->replay_end = session->replay_inputs.size();
         switch (g_scene_renderer->update_frame()) {
         case BattleFrameLeave:
             get_combined_menu_input()->reset_counters();

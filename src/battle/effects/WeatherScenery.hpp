@@ -25,11 +25,11 @@ struct WeatherScenery {
 
     WeatherScenery();
     ~WeatherScenery();
-    WeatherEffectObject *emit_effect(int effect_id, float x, float y, int flag_a, int flag_b);
+    WeatherEffectObject *emit_effect(int effect_id, float x, float y, int facing, int layer);
     void render_background_effects();
     void update_sky_layers();
     void render_emitter_layer(signed char layer);
-    void set_sky_weather(int event_id);
+    void set_sky_weather(int weather_id);
     void load_scenery();
     void refresh_stage_sky(signed char stage_id);
     void prepare_shutdown();

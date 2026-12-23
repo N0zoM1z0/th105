@@ -13,14 +13,14 @@ public:
     CGage();
     virtual ~CGage()
     {
-        if (value_source != 0)
-            ::operator delete(value_source);
+        if (displayed_value != 0)
+            ::operator delete(displayed_value);
     }
     virtual void render(float x, float y);
     virtual void render_fvf4142(float x, float y);
     float u_span, v_span;
-    int fill_mode;            // Raw design kind minus two; kind 5 has no fill branch.
-    IGageValue *value_source; // Owns the adapter, not the sampled value.
+    int fill_mode;               // Raw design kind minus two; kind 5 has no fill branch.
+    IGageValue *displayed_value; // Owns the adapter, not the sampled value.
 };
 typedef char CGage_size[sizeof(CGage) == 0xA4 ? 1 : -1];
-typedef char CGage_value_offset[offsetof(CGage, value_source) == 0xA0 ? 1 : -1];
+typedef char CGage_value_offset[offsetof(CGage, displayed_value) == 0xA0 ? 1 : -1];

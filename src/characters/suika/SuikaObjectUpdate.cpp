@@ -3045,7 +3045,7 @@ void SuikaObject::update_action()
                 break;
             case 2:
                 if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && entry_phase == 0)
-                    replace_secondary_animation(990, 15.0f, 5, 1, 2);
+                    replace_secondary_animation(990, 15.0f, 5, 1, RenderBlendAdditive);
                 if (sequence_time >= 60 || attack_state.collision_result != 0 ||
                     owner_character->attack_state.health <= 0) {
                     next_sequence_block();
@@ -3197,7 +3197,7 @@ void SuikaObject::update_action()
                 break;
             case 2:
                 if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && entry_phase == 0)
-                    replace_secondary_animation(990, 15.0f, 5, 1, 2);
+                    replace_secondary_animation(990, 15.0f, 5, 1, RenderBlendAdditive);
                 if (attack_state.collision_result != 0 ||
                     owner_character->attack_state.health <= 0) {
                     next_sequence_block();

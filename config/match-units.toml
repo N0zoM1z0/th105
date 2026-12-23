@@ -1048,7 +1048,7 @@ jump_offset = 57
 
 [units.cross-v106a-scenario-string-dispatch]
 kind = "probe"
-source = "src/battle/scenario/ScenarioStringDispatch.cpp"
+source = "src/battle/scenario/ScenarioScriptLabel.cpp"
 object = "build/match-units/CrossV106a_ScenarioStringDispatch.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -1812,7 +1812,7 @@ dir32_targets = [
 
 [units.cross-v106a-fighter-continuity]
 kind = "probe"
-source = "src/battle/fighter/FighterContinuity.cpp"
+source = "src/battle/fighter/FighterFrameUpkeep.cpp"
 object = "build/match-units/CrossV106a_FighterContinuity.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -3091,7 +3091,7 @@ dir32_targets = ["?g_replay_storage@th105@@3UReplayStorage@1@A=?g_replay_storage
 
 [units.cross-v106a-battle-post-update-wrapper]
 kind = "probe"
-source = "src/battle/BattlePhaseWrappers.cpp"
+source = "src/battle/BattleFrameSteps.cpp"
 object = "build/match-units/CrossV106a_BattlePostUpdateWrapper.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -5236,7 +5236,7 @@ address = "0x0046E9D0"
 symbol_base = "emit_effect"
 [units.cross-v106a-pair-embedded-mode]
 kind = "probe"
-source = "src/battle/PairEmbeddedMode.cpp"
+source = "src/battle/BattleWeatherChange.cpp"
 object = "build/match-units/CrossV106a_PairEmbeddedMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -5262,7 +5262,7 @@ dir32_targets = [
 
 [units.cross-v106a-fighter-event-cycle]
 kind = "probe"
-source = "src/battle/fighter/FighterEventCycle.cpp"
+source = "src/battle/fighter/FighterWeatherForecast.cpp"
 object = "build/match-units/CrossV106a_FighterEventCycle.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -9399,7 +9399,7 @@ rel32_targets = ["?set_action_sequence@AnimationObject@@UAEXFH@Z=0x00435220"]
 
 [units.cross-v106a-animation-sequence-dispatch]
 kind = "probe"
-source = "src/characters/AnimationSequenceDispatch.cpp"
+source = "src/characters/AttackObjectHitHelpers.cpp"
 object = "build/match-units/CrossV106a_AnimationSequenceDispatch.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12553,7 +12553,7 @@ dir32_targets = [
 
 [units.cross-v106a-battle-object-dispatch]
 kind = "probe"
-source = "src/battle/BattleObjectDispatch.cpp"
+source = "src/battle/BattleBackgroundLoad.cpp"
 object = "build/match-units/CrossV106a_BattleObjectDispatch.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -13964,7 +13964,7 @@ dir32_targets = [
 
 [units.gpt-web-fighter-embedded-state-runtime]
 kind = "probe"
-source = "src/battle/fighter/FighterEmbeddedState.cpp"
+source = "src/battle/fighter/SpellCutInUpdate.cpp"
 object = "build/match-units/GptWeb_FighterEmbeddedStateRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -17764,7 +17764,7 @@ additional_tables = [
 
 [units.gpt-web-fighter-giant-shared-primitives]
 kind = "probe"
-source = "src/battle/fighter/FighterGiantSharedPrimitives.cpp"
+source = "src/battle/fighter/FighterCardGaugeAndTurn.cpp"
 object = "build/match-units/GptWeb_FighterGiantSharedPrimitives.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18137,7 +18137,7 @@ additional_tables = [
 
 [units.gpt-web-object-action-980]
 kind = "probe"
-source = "src/characters/ObjectAction980.cpp"
+source = "src/characters/ObjectCommonParticleAction.cpp"
 object = "build/match-units/GptWeb_ObjectAction980.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -30615,7 +30615,7 @@ symbol_base = "??$_Uninit_fill_n@PAVFrameData@th105@@IV12@V?$allocator@VFrameDat
 
 [units.exact-first-wave-resource-dispatch]
 kind = "linked_candidate"
-source = "src/audio/WaveResourceDispatch.cpp"
+source = "src/audio/WaveResourceLoad.cpp"
 object = "build/match-units/ExactFirst_WaveResourceDispatch.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true

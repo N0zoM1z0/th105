@@ -96,7 +96,7 @@ public:
     // The replay length once the match has ended, 0 while it runs.
     unsigned int replay_end;
     unsigned int recovery_frames;
-    std::deque<unsigned short> replay_values;
+    std::deque<unsigned short> replay_inputs;
 
     void apply_profile(const char *name, unsigned char allow_watchers);
     void bind_result_input(CInputManager *input, PlayerSlotRecord *player);
@@ -131,7 +131,7 @@ public:
     virtual int route_payload(unsigned slot, int *code, const unsigned char *payload, int size,
                               void **reply, unsigned short *reply_size);
 
-    void send_packet(unsigned int channel, IPacket *packet, int option);
+    void send_packet(unsigned int channel, IPacket *packet, int timeout_ms);
 
     int delay_samples;
     int delay_sample_sum;
@@ -164,8 +164,8 @@ public:
     virtual int route_payload(unsigned slot, int *code, const unsigned char *payload, int size,
                               void **reply, unsigned short *reply_size);
 
-    int send_packet(IPacket *packet, int option);
-    int send_simple_packet(IPacket *packet, int option);
+    int send_packet(IPacket *packet, int timeout_ms);
+    int send_simple_packet(IPacket *packet, int timeout_ms);
     void consume_replay(CDPP_REPLAY *packet);
     void poll_replay_frames();
 
@@ -193,7 +193,7 @@ typedef char NetworkBaseLayout
              offsetof(CNetworkBase, packet_buffer) == 0x5b4 &&
              offsetof(CNetworkBase, replay_storage) == 0x6b4 &&
              offsetof(CNetworkBase, replay_end) == 0x6c0 &&
-             offsetof(CNetworkBase, replay_values) == 0x6c8 &&
+             offsetof(CNetworkBase, replay_inputs) == 0x6c8 &&
              offsetof(CNetworkServer, delay_samples) == 0x6e0 &&
              offsetof(CNetworkServer, acked_frame_count) == 0x6e8 &&
              offsetof(CNetworkClient, watching) == 0x6e0

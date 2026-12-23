@@ -6,7 +6,7 @@ namespace th105 {
 void CNetworkBase::mark_replay_end()
 {
     if (replay_end == 0)
-        replay_end = replay_values.size();
+        replay_end = replay_inputs.size();
 }
 
 } // namespace th105
