@@ -6,4 +6,3 @@
 
 #include <stddef.h>
 #include "battle/BattleState.hpp"
-

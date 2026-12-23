@@ -449,4 +449,3 @@ void WeatherEffectObject::update_action()
     }
     }
 }
-

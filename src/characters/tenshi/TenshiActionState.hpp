@@ -13,4 +13,3 @@ namespace th105 {
 struct InfoManager;
 
 }
-

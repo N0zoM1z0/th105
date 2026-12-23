@@ -3463,4 +3463,3 @@ void Iku::update_action()
     }
     advance_frame_and_dispatch();
 }
-

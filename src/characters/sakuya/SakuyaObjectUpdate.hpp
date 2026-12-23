@@ -7,4 +7,3 @@
 #include "engine/AngleLookup.hpp"
 #include "engine/SqrtFloat.hpp"
 #include "engine/StrictFpMathPrimitives.hpp"
-

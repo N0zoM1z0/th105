@@ -91,4 +91,3 @@ void WeatherEffectObject::initialize_effect_action()
     case 170: scale_x = 3.0f; scale_y = 1.5f; break;
     }
 }
-

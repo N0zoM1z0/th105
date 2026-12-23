@@ -6,4 +6,3 @@
 #include "battle/BattleState.hpp"
 #include "engine/AbsoluteScalarFloat.hpp"
 #include "engine/SqrtFloat.hpp"
-
