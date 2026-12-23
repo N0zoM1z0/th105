@@ -8586,7 +8586,8 @@ Checked against TH08's closures and the
 [milestone audit](SEMANTIC_RECONSTRUCTION.md#milestone-audit):
 
 - **Exact:** a cold replay of every unit matched (810 units, 1729 functions),
-  after shared headers had changed under most of them.
+  after shared headers had changed under most of them. The later renames of
+  this audit were replayed by affected unit (up to 236 units, 528 functions).
 - **Ledger join:** all 1730 implemented names join to `functions.csv` and to a
   compiled symbol. Demangled symbols agree with the recorded calling
   convention, and `_ctor`/`_dtor` names with constructor and destructor
@@ -8603,7 +8604,8 @@ Checked against TH08's closures and the
   names left are geometry terms (`a`-`f`, `q0`-`q3`), comparator operands, SDK
   interface arguments and the generic script command members.
 - **Native build:** the game links, and five recorded battles played silently
-  in the original and the rebuilt EXE differ on no captured frame. This covers
+  in the original and the rebuilt EXE differ on no captured frame. The final
+  image differs from the compared one only in its PE timestamp. This covers
   those replays only; the limits under "Boundaries to retain" in the
   [handoff](RE_HANDOFF.md) still apply. The repository has no portable target.
 - **Left neutral on purpose:** the unresolved slots in

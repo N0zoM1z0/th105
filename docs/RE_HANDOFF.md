@@ -12,7 +12,7 @@ are named ([ACTION_IDS.md](ACTION_IDS.md), "What stays numeric" in
 aliases; the ones still spelled `work_*` clear the slot or are listed as
 unresolved ([details](SEMANTIC_HISTORY.md#work-slots-and-spawn-parameters)).
 The latest [completion audit](SEMANTIC_HISTORY.md#readability-completion-audit--2026-12-23)
-replayed every unit and compared five battles with no differing frame.
+cold-replayed every unit and compared five battles with no differing frame.
 
 ## Checking a readability change
 
