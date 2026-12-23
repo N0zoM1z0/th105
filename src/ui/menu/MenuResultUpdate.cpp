@@ -25,8 +25,7 @@ bool CMenuResult::update_active()
 
     if (character_cursor.update()) {
         dispatch_indexed_event(SystemSoundCursor);
-        selected_character =
-            reinterpret_cast<std::vector<int> &>(available_characters)[character_cursor.selection];
+        selected_character = available_characters[character_cursor.selection];
         refresh_selected_character();
     } else if (result_cursor.update()) {
         dispatch_indexed_event(SystemSoundCursor);
