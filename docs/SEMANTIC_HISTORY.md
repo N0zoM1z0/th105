@@ -8500,23 +8500,38 @@ The slots below have no role to read. They are named for their lifecycle:
 `unread_*` is written and never read, `reset_only_*` is read and only ever
 reset. `work_*` now appears only where a whole set of slots is cleared.
 
+A slot is only unread if nothing in the whole class reaches it: the handler of
+the action, the fighter's per-frame update, the shared fighter states under
+`src/battle/fighter/` and children reading through `owner_character` or
+`parent_object`. An earlier pass looked at the action's own case and was wrong
+for five entries:
+
+- the wall-slam and wall-bounce increment is the recoil counter the shared
+  airborne hit states count down;
+- Marisa's Orrery's Universe float 2 is the orbit speed read by the per-frame
+  update, and its floats 0 and 1 are the orbit heading and radius that the
+  orbiting objects read from their owner;
+- Suika's float 0 value 2 is the size overshoot of the giant form and the
+  Missing Purple Power pattern;
+- the Komachi scythe's short 0 is written by the same sequences' entry code;
+- the Iku event bridge's float 1 is the amplitude `IkuStorySpiralDescent`
+  reads. The patrol commands preload the same float and the reach short with the
+  descent's values; whether the story reaches the descent before another action
+  clears them is not established.
+
 | Owner | Slot | What the target shows |
-|---|---|---|
+| --- | --- | --- |
 | `CommonEffectSpiritualStrikeBanner` | float 0 | set to 1.0 on entry, not read by the effect |
-| `FighterWallSlam`, `FighterWallBounce` | short 0 | incremented on entry, not read |
 | `FighterAirAttack6A`, `FighterDashShotC` | float 4 | set to 6.0, not read |
 | `AyaObjectShotB` | short 0 | set to 3, not read |
-| Iku story patrol commands | floats 1 and 2, short 4 | set to 100, 800 and 700, no reader found |
+| Iku story patrol commands | float 2 | set to 800, no reader found |
 | `IkuObjectRyuuguuMessengerSwarm` | float 2 | set to 45, not read |
 | `MarisaSkillUpSweep` | float 0 | advanced by 2.0, not read |
-| `MarisaOrrerysUniversePattern` | float 2 | set to 3.0, not read |
-| `SuikaMissingPurplePowerPattern` | float 0 | set to 2, not read |
 | `SuikaObjectJireiMitsu`, `SuikaObjectJireiSo` | float 0 | set to -0.15 or 0.15, not read |
 | `TenshiStoryObjectEarthCalmingStone` | float 2 | advanced by 4.0, not read |
 | `YuyukoObjectYuugaYuugatou`, `YuyukoStoryObjectMeikaiMysterySpot` | float 2 | set to 1, not read |
 | `PatchouliSkillDoyouSpear` | short 1 | tested with `% 5`, only ever cleared |
 | `SuikaObjectGanKiDama` | owner's short 1 | compared with 1, the skill only clears it |
-| `KomachiStoryObjectSenbetsuScythe` | short 0 | sequence 7 compares the time with it, no writer for that sequence |
 
 "Not read" means the action's handlers and their helpers have no read of the
 slot. Names are read from the code's arithmetic and branches; the exact build

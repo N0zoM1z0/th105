@@ -1374,7 +1374,7 @@ void KomachiObject::update_action() {
         case 7:
             spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
             MOVE();
-            if (sequence_time >= reset_only_short_0) {
+            if (sequence_time >= random_0) {
                 SCALE(scale_x * AS_DOUBLE(0.98f));
                 FADE_GE(5);
             }

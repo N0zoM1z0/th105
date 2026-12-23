@@ -288,8 +288,8 @@ void CharacterEx::update_common_action_state()
             select_sequence(2);
           break;
         }
-        if (--work_short_0 < 0)
-          work_short_0 = 0;
+        if (--recoil_0 < 0)
+          recoil_0 = 0;
         if (classify_fighter_x_boundary() && velocity_x < 0.0) {
           if ((velocity_x = (velocity_x + 2.5)) > 0.0f)
             velocity_x = 0.0f;
@@ -446,8 +446,8 @@ finish_common_action:
             select_sequence(2);
           break;
         }
-        if (--work_short_0 < 0)
-          work_short_0 = 0;
+        if (--recoil_0 < 0)
+          recoil_0 = 0;
         if (classify_fighter_x_boundary() && velocity_x < 0.0) {
           if ((velocity_x = (velocity_x + 2.5)) > 0.0f)
             velocity_x = 0.0f;

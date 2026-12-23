@@ -127,7 +127,7 @@ void Udonge::finalize_action()
                             static_cast<float>(position_y + 100.0),
                             static_cast<unsigned char>(facing), 1);
             } while (--n);
-            ++unread_short_0;
+            ++recoil_0;
             center_x = static_cast<float>(default_center_x);
             center_y = static_cast<float>(default_center_y);
             attack_state.hit_stop = 5;
@@ -155,7 +155,7 @@ void Udonge::finalize_action()
             advance_secondary_event_effect_cycle();
             int n=5;
             do { emit_effect(CommonEffectSmallOrb,position_x,position_y,static_cast<unsigned char>(facing),1); } while (--n);
-            ++unread_short_0; velocity_x=0.0f; velocity_y=0.0f; acceleration_y=0.0f;
+            ++recoil_0; velocity_x=0.0f; velocity_y=0.0f; acceleration_y=0.0f;
             publish_battle_layout_scalar(4.0f); dispatch_indexed_event_member(SystemSoundImpact);
             emit_effect(CommonEffectWallImpact, position_x - facing * 50,
                         static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing),

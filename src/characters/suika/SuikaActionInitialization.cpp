@@ -389,7 +389,7 @@ void Suika::finalize_action()
     case GIANT_FORM:
     case SuikaMissingPurplePowerPattern:
         work_short_0 = 0;
-        unread_float_0 = 2;
+        ease_0 = 2;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         zero_velocity_acceleration();

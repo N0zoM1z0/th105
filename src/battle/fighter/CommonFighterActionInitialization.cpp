@@ -176,7 +176,7 @@ void CharacterEx::initialize_common_action_entry()
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i)
             emit_effect(CommonEffectSmallOrb, position_x, static_cast<float>(position_y + 100.0), FACING_BYTE, 1);
-        ++work_short_0;
+        ++recoil_0;
         center_x = default_center_x;
         center_y = default_center_y;
         attack_state.hit_stop = 5;
@@ -203,7 +203,7 @@ void CharacterEx::initialize_common_action_entry()
         advance_secondary_event_effect_cycle();
         for (int i = 0; i < 5; ++i)
             emit_effect(CommonEffectSmallOrb, position_x, position_y, FACING_BYTE, 1);
-        ++work_short_0;
+        ++recoil_0;
         velocity_x = 0;
         velocity_y = 0;
         acceleration_y = 0;

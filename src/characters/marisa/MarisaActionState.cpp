@@ -292,8 +292,8 @@ namespace th105 {
         }
         if(current_action==MarisaOrrerysUniversePattern){
             if(sequence_index==1){
-                angle_1=static_cast<float>(angle_1+4.0);
-                if(angle_1>=120.0)angle_1=120.0f;
+                offset_1=static_cast<float>(offset_1+4.0);
+                if(offset_1>=120.0)offset_1=120.0f;
                 if(speed_2>3.0f){
                     speed_2=static_cast<float>(speed_2-static_cast<double>(0.1f));
                     if(speed_2<=3.0f)speed_2=3.0f;
@@ -302,7 +302,7 @@ namespace th105 {
                     speed_2=static_cast<float>(speed_2+static_cast<double>(0.1f));
                     if(speed_2>=3.0f)speed_2=3.0f;
                 }
-                distance_0+=speed_2;
+                heading_0+=speed_2;
             }
             if(sequence_index>=2 && sequence_index<=5){
                 if(speed_2>3.0f){
@@ -313,7 +313,7 @@ namespace th105 {
                     speed_2=static_cast<float>(speed_2+static_cast<double>(0.1f));
                     if(speed_2>=3.0f)speed_2=3.0f;
                 }
-                distance_0+=speed_2;
+                heading_0+=speed_2;
             }
             if(sequence_index==6){
                 // Native compares against 12 before adjustment, then clamps to 11.
@@ -325,7 +325,7 @@ namespace th105 {
                     speed_2=static_cast<float>(speed_2+static_cast<double>(0.1f));
                     if(speed_2>=11.0f)speed_2=11.0f;
                 }
-                distance_0+=speed_2;
+                heading_0+=speed_2;
             }
             if(sequence_index==7){
                 if(speed_2>0.5f){
@@ -336,7 +336,7 @@ namespace th105 {
                     speed_2=static_cast<float>(speed_2+static_cast<double>(0.1f));
                     if(speed_2>=0.5f)speed_2=0.5f;
                 }
-                distance_0+=speed_2;
+                heading_0+=speed_2;
             }
         }
         if(current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !guard_barrier_spawned){
@@ -3891,9 +3891,9 @@ namespace th105 {
                     }
                     break;
                 }
-                work_float_0=0.0f;
-                work_float_1=0.0f;
-                unread_float_2=3.0f;
+                heading_0=0.0f;
+                offset_1=0.0f;
+                speed_2=3.0f;
                 work_short_0=0;
                 work_short_1=0;
             }

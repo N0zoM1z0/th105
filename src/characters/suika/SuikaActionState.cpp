@@ -2596,9 +2596,9 @@ case GIANT_FORM:
         if (frame_index >= 6 && frame_index <= 15) {
             center_x = 0.0f;
             center_y = 0.0f;
-            scale_x = static_cast<float>(3.0 - velocity_0);
+            scale_x = static_cast<float>(3.0 - ease_0);
             scale_y = scale_x;
-            velocity_0 = static_cast<float>(velocity_0 * 0.75);
+            ease_0 = static_cast<float>(ease_0 * 0.75);
         }
         if(frame_index==3 && !frame_timer){attack_state.remaining_hits=1;attack_state.collision_result=0;}break;
     case 1:
