@@ -24,12 +24,6 @@ using namespace th105;
 
 namespace th105 {
 
-#define STEP_POSITION()                    \
-    do {                                   \
-        position_x += facing * velocity_x; \
-        position_y += velocity_y;          \
-    } while (0)
-#define SET_SCALE(v) scale_y = scale_x = v
 #define FADEGT(t, d)           \
     do {                       \
         if (color_alpha > (t)) \
@@ -3335,7 +3329,5 @@ void TenshiObject::update_action()
 namespace th105 {
 
 #undef FADEGT
-#undef SET_SCALE
-#undef STEP_POSITION
 
 } // namespace th105

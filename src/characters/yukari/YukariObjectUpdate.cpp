@@ -17,21 +17,6 @@
 using namespace th105;
 
 namespace th105 {
-#define STEP_POSITION()                    \
-    do {                                   \
-        position_x += facing * velocity_x; \
-        position_y += velocity_y;          \
-    } while (0)
-#define SET_SCALE(v) scale_y = scale_x = v
-#define FADEGT(t, d)          \
-    do {                      \
-        if (color_alpha > t)  \
-            color_alpha -= d; \
-        else {                \
-            retire();         \
-            return;           \
-        }                     \
-    } while (0)
 #define COLORFADE(t, d)         \
     do {                        \
         if (color_alpha >= t) { \
@@ -1022,7 +1007,7 @@ void YukariObject::update_action()
             }
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
-            FADEGT(2, 2);
+            FADE_ABOVE_OR_RETIRE(2, 2);
             break;
         case 5:
             if (sequence_time >= 20)
@@ -1037,7 +1022,7 @@ void YukariObject::update_action()
             SET_SCALE(growth_0 + scale_x);
             growth_0 *= 0.95f;
             rotation_z += spawn_params[SpawnParamSpeed];
-            FADEGT(10, 10);
+            FADE_ABOVE_OR_RETIRE(10, 10);
             break;
         }
         if (advance_frame_and_dispatch())
@@ -2984,9 +2969,6 @@ void YukariObject::update_action()
 }
 
 namespace th105 {
-#undef STEP_POSITION
-#undef SET_SCALE
-#undef FADEGT
 #undef COLORFADE
 
 } // namespace th105

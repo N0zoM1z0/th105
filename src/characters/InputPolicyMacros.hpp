@@ -40,3 +40,14 @@
         reset_input_snapshot(); \
         return;                 \
     }
+
+#define START_SKILL_UPRIGHT(key, cancel_blocked)  \
+    {                                             \
+        cancel_blocked = 1;                       \
+        reset_input_history(this);                \
+        if (window >= ComboCancelWindowThreshold) \
+            combo_modifiers |= ComboSkillCancel;  \
+        set_action(key);                          \
+        rotation_z = 0.0f;                        \
+        return;                                   \
+    }

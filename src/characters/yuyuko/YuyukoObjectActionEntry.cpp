@@ -12,7 +12,6 @@ using namespace th105;
 
 namespace th105 {
 
-#define SCALE_RANDOMLY_INLINE(n, factor, base) scale_y = scale_x = (random_float(n) * factor + base)
 #define JITTER()                                        \
     {                                                   \
         float const product = random_float(100) * 0.1f; \
@@ -658,6 +657,5 @@ void YuyukoObject::finalize_action()
 namespace th105 {
 
 #undef JITTER
-#undef SCALE_RANDOMLY_INLINE
 
 } // namespace th105

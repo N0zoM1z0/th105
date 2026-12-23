@@ -111,12 +111,6 @@ namespace th105 {
         dispatch_indexed_sequence_window(0, cost, 60);          \
         advance_secondary_event_effect_cycle();                 \
     } while (0)
-#define AT_SEQUENCE_FRAME(n, f) (sequence_index == n && frame_timer == 0 && frame_index == f)
-#define ADVANCE_TO(n)                     \
-    do {                                  \
-        if (advance_frame_and_dispatch()) \
-            set_action(n);                \
-    } while (0)
 #define SMOKE(dir)                                                                     \
     do {                                                                               \
         emit_effect(CommonEffectDashLineAlternate,                                     \

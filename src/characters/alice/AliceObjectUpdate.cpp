@@ -15,6 +15,7 @@
 #include "characters/RosterFighters.hpp"
 #include "characters/alice/AliceActions.hpp"
 #include "characters/ScriptRandom.hpp"
+#include "characters/ObjectScriptMacros.hpp"
 
 using namespace th105;
 
@@ -33,11 +34,6 @@ namespace th105 {
     do {          \
         --active; \
         return;   \
-    } while (0)
-#define STEP_POSITION()                                \
-    do {                                               \
-        position_x = facing * velocity_x + position_x; \
-        position_y = velocity_y + position_y;          \
     } while (0)
 #define FINISH()                          \
     do {                                  \
@@ -98,7 +94,7 @@ void AliceObject::update_action()
                 if (is_oob())
                     RETIRE();
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
             }
             if (frame_index == 1) {
                 scale_x *= 0.85f;
@@ -470,7 +466,7 @@ void AliceObject::update_action()
                         return;
                     }
                 }
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
                 break;
             case 2:
                 if (sequence_time % 3 == 0 && count_0 <= 7) {
@@ -563,14 +559,14 @@ void AliceObject::update_action()
                     position_y < -160.0)
                     RETIRE();
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
             }
             if (frame_index == 1) {
                 spawn_params[SpawnParamSpeed] -= 2.0;
                 if (spawn_params[SpawnParamSpeed] < 0.5f)
                     spawn_params[SpawnParamSpeed] = 0.5f;
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
                 scale_x *= 0.85f;
                 scale_y = scale_x;
                 if (color_alpha <= 20)
@@ -582,7 +578,7 @@ void AliceObject::update_action()
             if (spawn_params[SpawnParamSpeed] < 0.5f)
                 spawn_params[SpawnParamSpeed] = 0.5f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
             scale_x *= 0.85f;
             scale_y = scale_x;
             if (color_alpha <= random_0)
@@ -609,7 +605,7 @@ void AliceObject::update_action()
                     next_sequence_block();
                     return;
                 }
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
                 if (position_y < stage_surface_height_at_x(this))
                     position_y = stage_surface_height_at_x(this);
                 break;
@@ -806,7 +802,7 @@ void AliceObject::update_action()
                     position_y < -160.0f)
                     RETIRE();
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
             }
             if (frame_index == 1) {
                 scale_x *= 0.85f;
@@ -883,7 +879,7 @@ void AliceObject::update_action()
                 next_sequence_block();
                 return;
             }
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
             if (position_y < 0.0f)
                 position_y = 0.0f;
         }
@@ -988,7 +984,7 @@ void AliceObject::update_action()
                     state_0 = 1;
                 }
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
             }
             if (state_0 == 1 && ++count_1 >= 30) {
                 if (owner_character->skill_levels[AliceLevelNingyouKisou] >= 3) {
@@ -1603,7 +1599,7 @@ void AliceObject::update_action()
                     facing = 1;
                 return;
             }
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
         }
         if (sequence_index == 4) {
             if (update_owner_tracking_and_proximity())
@@ -1639,7 +1635,7 @@ void AliceObject::update_action()
                 owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 1)
                 select_sequence(3);
             if (sequence_index == 0) {
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
             }
             if (sequence_index >= 1 && sequence_index <= 2) {
                 velocity_x -= 2.0;
@@ -1655,7 +1651,7 @@ void AliceObject::update_action()
                     attack_state.remaining_hits = 0;
                     select_sequence(2);
                 }
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
             }
             if (sequence_index == 2) {
                 if (color_alpha < 10)
@@ -1722,7 +1718,7 @@ void AliceObject::update_action()
                 next_sequence_block();
                 return;
             }
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
             if (position_y < 0.0f)
                 position_y = 0.0f;
         }
@@ -2439,7 +2435,7 @@ void AliceObject::update_action()
                 if (scale_y <= 0.05f)
                     RETIRE();
                 set_velocity_polar(spawn_params[SpawnParamHeading], 15.0f);
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
                 break;
             case 6:
             case 7:
@@ -2601,7 +2597,7 @@ void AliceObject::update_action()
                     RETIRE();
                 color_alpha -= 15;
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
                 break;
             case 14:
             case 15:
@@ -3765,7 +3761,7 @@ void AliceObject::update_action()
                     next_sequence_block();
                     return;
                 }
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
             }
             if (sequence_index == 1 && sequence_time >= 10) {
                 next_sequence_block();
@@ -3930,7 +3926,7 @@ void AliceObject::update_action()
                 }
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
         }
         if (sequence_index == 2) {
             if (!parent_object)
@@ -4910,7 +4906,7 @@ void AliceObject::update_action()
                 color_alpha -= 6;
                 color_blue -= 6;
                 color_green -= 6;
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
                 break;
             }
             if (advance_frame_and_dispatch())
@@ -5117,7 +5113,7 @@ void AliceObject::update_action()
                     state_0 = 1;
                 }
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
             }
             if (state_0 == 1) {
                 if (++count_1 >= 30) {
@@ -5126,7 +5122,7 @@ void AliceObject::update_action()
                     state_0 = 2;
                 }
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
             }
             if (state_0 == 2) {
                 spawn_params[SpawnParamHeading] =
@@ -5353,7 +5349,7 @@ void AliceObject::update_action()
                 if (scale_y <= 0.05f)
                     RETIRE();
                 set_velocity_polar(spawn_params[SpawnParamHeading], 15.0f);
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
                 break;
             }
             FINISH();
@@ -5375,7 +5371,7 @@ void AliceObject::update_action()
                         RETIRE();
                     set_velocity_polar(spawn_params[SpawnParamHeading],
                                        spawn_params[SpawnParamSpeed]);
-                    STEP_POSITION();
+                    STEP_POSITION_VELOCITY_FIRST();
                 }
                 if (frame_index == 1) {
                     scale_x *= 0.85f;

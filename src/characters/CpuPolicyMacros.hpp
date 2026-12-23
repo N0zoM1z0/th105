@@ -65,3 +65,11 @@
     (-(int)(short)(int)atan2_degrees(                    \
          attack_state.opponent->position_y - position_y, \
          (float)facing * (attack_state.opponent->position_x - position_x)) >= (degrees))
+
+#define PRESS_VERTICAL_FIRST_AND_BREAK(button, x, y) \
+    {                                                \
+        button = 2;                                  \
+        input_vertical = y;                          \
+        input_horizontal = x;                        \
+        break;                                       \
+    }

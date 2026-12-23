@@ -41,12 +41,6 @@ namespace th105 {
                 offset,                                                                      \
             facing, 1, packet, 3);                                                           \
     } while (0)
-#define AT_SEQUENCE_FRAME(n, f) (sequence_index == n && frame_timer == 0 && frame_index == f)
-#define ADVANCE_TO(n)                     \
-    do {                                  \
-        if (advance_frame_and_dispatch()) \
-            set_action(n);                \
-    } while (0)
 #define CHOOSE_FOLLOWUP(up)                  \
     do {                                     \
         if (facing * input_horizontal > 0) { \

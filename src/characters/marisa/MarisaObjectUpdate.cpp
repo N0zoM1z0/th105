@@ -7,20 +7,11 @@
 #include "characters/RosterFighters.hpp"
 #include "characters/marisa/MarisaActions.hpp"
 #include "characters/ScriptRandom.hpp"
+#include "characters/ObjectScriptMacros.hpp"
 
 using namespace th105;
 
 namespace th105 {
-#define RETIRE()  \
-    do {          \
-        retire(); \
-        return;   \
-    } while (0)
-#define STEP_POSITION()                                \
-    do {                                               \
-        position_x = facing * velocity_x + position_x; \
-        position_y = velocity_y + position_y;          \
-    } while (0)
 #define FINISH()                          \
     do {                                  \
         if (advance_frame_and_dispatch()) \
@@ -35,7 +26,7 @@ void MarisaObject::update_action()
     switch (current_action) {
     case MarisaObjectShotB: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
             attack_state.remaining_hits = 1;
             count_0 = 0;
@@ -45,12 +36,12 @@ void MarisaObject::update_action()
                            spawn_params[SpawnParamSpeed] + count_0 * 0.2f);
         if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
             position_y < -100.0)
-            RETIRE();
+            RETIRE_AND_RETURN();
         switch (sequence_index) {
         case 0:
         case 1: {
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4))
-                RETIRE();
+                RETIRE_AND_RETURN();
             bool burst = frame_timer > 180 || attack_state.collision_result;
             if (!burst) {
                 double y_before_height = position_y;
@@ -77,7 +68,7 @@ void MarisaObject::update_action()
         case 4:
         case 5:
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))
-                RETIRE();
+                RETIRE_AND_RETURN();
             rotation_z += 30.0;
             if (sequence_time == 10) {
                 float packet[3] = {0.0f, 0.0f, 8.0f};
@@ -89,7 +80,7 @@ void MarisaObject::update_action()
                     spawn_unparented_related_object(MarisaObjectShotB, position_x, position_y,
                                                     facing, 1, packet, 3);
                 }
-                RETIRE();
+                RETIRE_AND_RETURN();
             }
             break;
         case 6: {
@@ -97,7 +88,7 @@ void MarisaObject::update_action()
                 scale_x *= 0.85f;
                 scale_y *= 0.85f;
                 if (color_alpha < 10)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 if (sequence_time > 10)
                     color_alpha -= 10;
             } else {
@@ -117,7 +108,7 @@ void MarisaObject::update_action()
             scale_x *= 0.97f;
             scale_y = scale_x;
             if (color_alpha < 5)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 5;
             color_red -= 5;
             color_green -= 5;
@@ -126,13 +117,13 @@ void MarisaObject::update_action()
             scale_x += 0.3f;
             scale_y += 0.3f;
             if (color_alpha < 20)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 20;
             color_red -= 20;
             color_green -= 20;
             break;
         }
-        STEP_POSITION();
+        STEP_POSITION_VELOCITY_FIRST();
         FINISH();
     }
     case MarisaObjectShotC: {
@@ -140,7 +131,7 @@ void MarisaObject::update_action()
         case 0: {
             if (attack_state.collision_result == th105::CollisionClashOverpowered ||
                 emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
-                RETIRE();
+                RETIRE_AND_RETURN();
             spawn_params[SpawnParamSpeed] += 0.5;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z += 10.0;
@@ -156,7 +147,7 @@ void MarisaObject::update_action()
             }
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
                 position_y < -100.0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             count_projectile_graze(0);
             bool burst = sequence_time > 180 || attack_state.collision_result;
             if (!burst) {
@@ -180,13 +171,13 @@ void MarisaObject::update_action()
                 spawn_unparented_related_object(MarisaObjectShotC, position_x, position_y, facing,
                                                 1, packet, 3);
             }
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
             break;
         }
         case 1: {
             if (attack_state.collision_result == th105::CollisionClashOverpowered ||
                 emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
-                RETIRE();
+                RETIRE_AND_RETURN();
             spawn_params[SpawnParamSpeed] += 0.5;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z += 10.0;
@@ -200,7 +191,7 @@ void MarisaObject::update_action()
             }
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
                 position_y < -100.0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             count_projectile_graze(0);
             bool burst = sequence_time > 180 || attack_state.collision_result;
             if (!burst) {
@@ -224,14 +215,14 @@ void MarisaObject::update_action()
                 spawn_unparented_related_object(MarisaObjectShotC, position_x, position_y, facing,
                                                 1, packet, 3);
             }
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
             break;
         }
         case 2:
             scale_x += 0.1f;
             scale_y += 0.1f;
             if (color_alpha <= 20)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 20;
             color_red -= 20;
             color_blue -= 20;
@@ -241,7 +232,7 @@ void MarisaObject::update_action()
                 scale_x *= 0.85f;
                 scale_y *= 0.85f;
                 if (color_alpha < 10)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 if (frame_timer > 10) {
                     color_alpha -= 10;
                     if (color_green >= 20) {
@@ -273,7 +264,7 @@ void MarisaObject::update_action()
                 scale_x *= 0.85f;
                 scale_y *= 0.85f;
                 if (color_alpha < 10)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 if (frame_timer > 10) {
                     color_alpha -= 10;
                     if (color_green >= 20) {
@@ -305,11 +296,11 @@ void MarisaObject::update_action()
             spawn_params[SpawnParamSpeed] -= 0.4f;
             if (spawn_params[SpawnParamSpeed] < 0.5)
                 spawn_params[SpawnParamSpeed] = 0.5f;
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
             scale_x *= 0.97f;
             scale_y = scale_x;
             if (color_alpha < 5)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 5;
             color_red -= 5;
             color_green -= 5;
@@ -319,7 +310,7 @@ void MarisaObject::update_action()
             scale_x += 0.3f;
             scale_y += 0.3f;
             if (color_alpha < 20)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 20;
             break;
         }
@@ -331,15 +322,15 @@ void MarisaObject::update_action()
     }
     case MarisaObjectShot2C: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 4, 5))
-                RETIRE();
+                RETIRE_AND_RETURN();
             rotation_z += 12.0;
             velocity_y -= 0.85f;
             if (position_x > 1380.0f || position_x < -100.0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             int burst = attack_state.collision_result;
             if (!burst) {
                 double y_before_height = position_y;
@@ -375,7 +366,7 @@ void MarisaObject::update_action()
                 scale_x *= 0.85f;
                 scale_y *= 0.85f;
                 if (color_alpha < 10)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 if (sequence_time > 10)
                     color_alpha -= 10;
             } else {
@@ -407,7 +398,7 @@ void MarisaObject::update_action()
             scale_x *= 1.005f;
             scale_y = scale_x;
             if (color_alpha < 5)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 5;
             if (color_red >= 10) {
                 color_red -= 10;
@@ -424,7 +415,7 @@ void MarisaObject::update_action()
             scale_x *= 0.97f;
             scale_y = scale_x;
             if (color_alpha < 5)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 5;
             if (color_red >= 10) {
                 color_red -= 10;
@@ -435,11 +426,11 @@ void MarisaObject::update_action()
             scale_x += 0.5;
             scale_y += 0.5;
             if (color_alpha < 25)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 25;
             break;
         }
-        STEP_POSITION();
+        STEP_POSITION_VELOCITY_FIRST();
         FINISH();
     }
     case MarisaObjectShot6C: {
@@ -453,7 +444,7 @@ void MarisaObject::update_action()
                     emit_effect(CommonEffectSmallOrb,
                                 RANDOM_FLOAT(15) + ((30 * count * facing) + position_x), position_y,
                                 facing, 1);
-                RETIRE();
+                RETIRE_AND_RETURN();
             }
             if (owner_character->current_action == FighterShot6C &&
                 owner_character->sequence_index < 5) {
@@ -472,7 +463,7 @@ void MarisaObject::update_action()
             scale_y *= 0.8f;
             scale_x += 0.1f;
             if (sequence_time == 40)
-                RETIRE();
+                RETIRE_AND_RETURN();
         }
         FINISH();
     }
@@ -505,12 +496,12 @@ void MarisaObject::update_action()
             scale_x *= 0.85f;
             scale_y = scale_x;
             if (color_alpha < 10)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 10;
         }
         if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
             position_y < -100.0)
-            RETIRE();
+            RETIRE_AND_RETURN();
         FINISH();
     }
     case MarisaObjectWitchLeyLineA: {
@@ -520,12 +511,12 @@ void MarisaObject::update_action()
             spawn_params[SpawnParamSpeed] = 0.0f;
         rotation_z += 8.0;
         if (color_alpha <= 10)
-            RETIRE();
+            RETIRE_AND_RETURN();
         color_alpha -= 10;
         if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
             position_y < -100.0)
-            RETIRE();
-        STEP_POSITION();
+            RETIRE_AND_RETURN();
+        STEP_POSITION_VELOCITY_FIRST();
         FINISH();
     }
     case MarisaObjectRadialStrike: {
@@ -533,7 +524,7 @@ void MarisaObject::update_action()
         case 0:
             if (attack_state.collision_result == th105::CollisionClashOverpowered ||
                 emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 3, 7))
-                RETIRE();
+                RETIRE_AND_RETURN();
             count_projectile_graze(0);
             if (sequence_time > 0 && sequence_time % 5 == 0 && sequence_time <= 10) {
                 for (count = 0; count < 6; ++count) {
@@ -551,7 +542,7 @@ void MarisaObject::update_action()
                 }
             }
             if (sequence_time <= 120 && attack_state.remaining_hits > 0) {
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
             } else {
                 next_sequence_block();
                 return;
@@ -560,7 +551,7 @@ void MarisaObject::update_action()
         case 1:
             spawn_params[SpawnParamSpeed] *= 0.9f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
             break;
         case 2:
             scale_x += growth_0;
@@ -570,7 +561,7 @@ void MarisaObject::update_action()
                 growth_0 = 0.1f;
             if (sequence_time > 10) {
                 if (color_alpha <= 8)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 color_alpha -= 8;
                 color_red -= 8;
                 color_green -= 8;
@@ -585,12 +576,12 @@ void MarisaObject::update_action()
             scale_y = scale_x;
             if (sequence_time > spawn_params[SpawnParamDuration3]) {
                 if (color_alpha <= 15)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 color_alpha -= 15;
                 color_red -= 15;
                 color_green -= 15;
             }
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
             break;
         case 4:
             scale_x += growth_0;
@@ -599,7 +590,7 @@ void MarisaObject::update_action()
             if (growth_0 <= 0.1f)
                 growth_0 = 0.1f;
             if (color_alpha <= 20)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 20;
             color_red -= 20;
             color_green -= 20;
@@ -614,7 +605,7 @@ void MarisaObject::update_action()
             scale_x += 0.01f;
             scale_y += 0.01f;
             if (color_alpha < 10)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 10;
             if (color_green >= 20) {
                 color_green -= 20;
@@ -636,7 +627,7 @@ void MarisaObject::update_action()
                 owner_action != MarisaSkillUpSweep + SkillStrong &&
                 owner_action != MarisaSkillUpSweep + SkillAirborne &&
                 owner_action != MarisaSkillUpSweep + SkillAirborneStrong)
-                RETIRE();
+                RETIRE_AND_RETURN();
             double cosine =
                 lookup_orientation_cosine_quantized_abs(-owner_character->rotation_z - 30.0);
             position_x = cosine * static_cast<float>(58 * facing) + owner_character->position_x;
@@ -645,7 +636,7 @@ void MarisaObject::update_action()
             position_y = y_offset + (owner_character->position_y + 100.0);
             rotation_z = owner_character->rotation_z;
             if (owner_character->sequence_index != 1)
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         }
         case 0: {
@@ -654,7 +645,7 @@ void MarisaObject::update_action()
                 owner_action != MarisaSkillUpSweep + SkillStrong &&
                 owner_action != MarisaSkillUpSweep + SkillAirborne &&
                 owner_action != MarisaSkillUpSweep + SkillAirborneStrong)
-                RETIRE();
+                RETIRE_AND_RETURN();
             double cosine =
                 lookup_orientation_cosine_quantized_abs(-owner_character->rotation_z - 30.0);
             position_x = cosine * static_cast<float>(58 * facing) + owner_character->position_x;
@@ -681,7 +672,7 @@ void MarisaObject::update_action()
                 }
             }
             if (owner_character->sequence_index != 1)
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         }
         }
@@ -692,7 +683,7 @@ void MarisaObject::update_action()
     }
     case MarisaObjectStellarMissile: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
             if (owner_character->current_action > FighterLastBeforeHitReaction &&
@@ -701,7 +692,7 @@ void MarisaObject::update_action()
                     emit_effect(CommonEffectSmallOrb, position_x, position_y, facing, 1);
                 for (count = 0; count < 3; ++count)
                     emit_effect(CommonEffectBigOrb, position_x, position_y, facing, 1);
-                RETIRE();
+                RETIRE_AND_RETURN();
             }
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 attack_state.collision_result = 0;
@@ -718,7 +709,7 @@ void MarisaObject::update_action()
             if (sequence_time < 15 && attack_state.remaining_hits > 0) {
                 spawn_params[SpawnParamSpeed] *= 0.9f;
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
                 break;
             }
             owner_character->dispatch_character_wave_handle(31);
@@ -742,7 +733,7 @@ void MarisaObject::update_action()
                 owner_character->spawn_owned_object_via_manager(
                     MarisaObjectGroundStardust, position_x, position_y, facing, count_0, packet, 3);
             }
-            RETIRE();
+            RETIRE_AND_RETURN();
         }
         case 1:
         case 6:
@@ -764,7 +755,7 @@ void MarisaObject::update_action()
                 scale_x += 0.02f;
                 scale_y = scale_x;
                 if (color_alpha <= 10)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 color_alpha -= 10;
                 if (color_green >= 20) {
                     color_green -= 20;
@@ -776,7 +767,7 @@ void MarisaObject::update_action()
             scale_x += 0.25;
             scale_y = scale_x;
             if (color_alpha <= 20)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 20;
             color_red -= 20;
             color_green -= 20;
@@ -794,7 +785,7 @@ void MarisaObject::update_action()
             scale_x += 0.01f;
             scale_y += 0.01f;
             if (color_alpha < 10)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 10;
             if (color_green >= 20) {
                 color_green -= 20;
@@ -811,7 +802,7 @@ void MarisaObject::update_action()
     }
     case MarisaObjectGroundStardust: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         switch (sequence_index) {
         case 0:
         case 1: {
@@ -822,13 +813,13 @@ void MarisaObject::update_action()
                     emit_effect(CommonEffectSmallOrb, position_x, position_y, facing, 1);
                 for (count = 0; count < 5; ++count)
                     emit_effect(CommonEffectBigOrb, position_x, position_y, facing, 1);
-                RETIRE();
+                RETIRE_AND_RETURN();
             }
             rotation_z += 8.0;
             if (sequence_index == 0)
                 velocity_y -= 0.5;
             if (position_x > 1380.0f || position_x < -100.0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (sequence_time % 3 == 0) {
                 float trail[3];
                 trail[0] = mt19937_next_u32() % 360u;
@@ -867,9 +858,9 @@ void MarisaObject::update_action()
                                                                     position_x, position_y, facing,
                                                                     side_0, packet, 3);
                 }
-                RETIRE();
+                RETIRE_AND_RETURN();
             }
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
             break;
         }
         case 2:
@@ -974,7 +965,7 @@ void MarisaObject::update_action()
                 }
             }
             if (sequence_time == 10)
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 3:
             if (sequence_time > 0 && sequence_time % 5 == 0 && sequence_time <= 60) {
@@ -1032,7 +1023,7 @@ void MarisaObject::update_action()
                 scale_x *= 0.9f;
                 scale_y *= 0.9f;
                 if (color_alpha < 10)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 if (frame_timer > 10) {
                     color_alpha -= 10;
                     if (color_green >= 20) {
@@ -1065,7 +1056,7 @@ void MarisaObject::update_action()
             scale_x += 0.01f;
             scale_y += 0.01f;
             if (color_alpha < 10)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 10;
             if (color_green >= 20) {
                 color_green -= 20;
@@ -1076,19 +1067,19 @@ void MarisaObject::update_action()
             scale_x += 0.4f;
             scale_y += 0.4f;
             if (color_alpha < 30)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 30;
             color_red -= 30;
             color_green -= 30;
             break;
         case 7: {
             if (!parent_object)
-                RETIRE();
+                RETIRE_AND_RETURN();
 
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             if (parent_object->sequence_index >= 2)
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         }
         case 8:
@@ -1098,7 +1089,7 @@ void MarisaObject::update_action()
                 scale_x *= 0.8f;
                 scale_y *= 0.8f;
                 if (color_alpha < 10)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 if (frame_timer > 4) {
                     color_alpha -= 10;
                     if (color_green >= 20) {
@@ -1123,7 +1114,7 @@ void MarisaObject::update_action()
     case MarisaObjectDevildomTorchB: {
         if (sequence_index == 0) {
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 7))
-                RETIRE();
+                RETIRE_AND_RETURN();
             velocity_y -= 1.0;
             double next_y = velocity_y + position_y;
             if (stage_surface_height_at_x(this) >= next_y) {
@@ -1159,7 +1150,7 @@ void MarisaObject::update_action()
                 ++count_0;
             }
             if (count_0 > limit)
-                RETIRE();
+                RETIRE_AND_RETURN();
         }
         if (sequence_index == 5) {
             velocity_y -= 0.15f;
@@ -1177,7 +1168,7 @@ void MarisaObject::update_action()
                     velocity_y = 0.5f;
                 attack_state.remaining_hits = 0;
                 if (color_alpha <= 10)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 color_alpha -= 10;
                 color_red -= 10;
                 color_green -= 10;
@@ -1194,7 +1185,7 @@ void MarisaObject::update_action()
             scale_x *= 0.98f;
             scale_y = scale_x;
             if (color_alpha <= 10)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 10;
             color_red -= 10;
             color_green -= 10;
@@ -1205,7 +1196,7 @@ void MarisaObject::update_action()
             scale_x += 0.1f;
             scale_y = 0.1f + scale_y;
             if (color_alpha <= 10)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 10;
             color_red -= 10;
             color_green -= 10;
@@ -1214,7 +1205,7 @@ void MarisaObject::update_action()
             scale_x = 0.05f + scale_x;
             scale_y = scale_x;
             if (color_alpha <= 8)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 8;
             color_red -= 8;
             color_green -= 8;
@@ -1223,7 +1214,7 @@ void MarisaObject::update_action()
     }
     case MarisaObjectUnlistedSkillSlot3: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         switch (sequence_index) {
         case 0:
         case 1:
@@ -1311,7 +1302,7 @@ void MarisaObject::update_action()
                 ++count_1;
             } else if (state == 5) {
                 if (color_alpha < 12)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 color_alpha -= 12;
             }
             break;
@@ -1323,7 +1314,7 @@ void MarisaObject::update_action()
                     emit_effect(CommonEffectSmallOrb, position_x, position_y, facing, 1);
                 for (count = 0; count < 5; ++count)
                     emit_effect(CommonEffectBigOrb, position_x, position_y, facing, 1);
-                RETIRE();
+                RETIRE_AND_RETURN();
             }
             if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count <= 5) {
                 ++attack_state.remaining_hits;
@@ -1343,12 +1334,12 @@ void MarisaObject::update_action()
                     spawn_unparented_related_object(MarisaObjectUnlistedSkillSlot3, position_x,
                                                     position_y, facing, 1, packet, 3);
                 }
-                RETIRE();
+                RETIRE_AND_RETURN();
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1280.0 ||
                 position_y < -200.0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         }
         case 7:
@@ -1359,7 +1350,7 @@ void MarisaObject::update_action()
                 color_red -= 10;
                 color_green -= 10;
             } else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 8:
         case 11:
@@ -1370,13 +1361,13 @@ void MarisaObject::update_action()
                 color_red -= 10;
                 color_green -= 10;
             } else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 9:
             scale_x *= 0.95f;
             scale_y = scale_x;
             if (color_alpha < 30)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 30;
             color_red -= 30;
             color_green -= 30;
@@ -1391,12 +1382,12 @@ void MarisaObject::update_action()
                 color_red -= 20;
                 color_green -= 20;
             } else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         }
         case 12: {
             if (!parent_object)
-                RETIRE();
+                RETIRE_AND_RETURN();
 
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
@@ -1409,7 +1400,7 @@ void MarisaObject::update_action()
             color_green = color;
             if (parent_object->state_0 == 5) {
                 if (color_alpha < 20)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 color_alpha -= 20;
             }
             break;
@@ -1422,10 +1413,10 @@ void MarisaObject::update_action()
                 color_red -= 20;
                 color_green -= 20;
             } else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         }
-        STEP_POSITION();
+        STEP_POSITION_VELOCITY_FIRST();
         FINISH();
     }
     case MarisaObjectMeteonicDebris: {
@@ -1435,12 +1426,12 @@ void MarisaObject::update_action()
         case 2:
         case 3: {
             if (attack_state.collision_result == th105::CollisionClashOverpowered)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (owner_character->current_action > FighterLastBeforeHitReaction &&
                 owner_character->current_action < FighterStandingGuardFirst) {
                 for (count = 0; count < 4; ++count)
                     emit_effect(CommonEffectSmallOrb, position_x, position_y, facing, 1);
-                RETIRE();
+                RETIRE_AND_RETURN();
             }
 
             rotation_z += 8.0;
@@ -1449,9 +1440,9 @@ void MarisaObject::update_action()
             spawn_params[SpawnParamSpeed] += 0.75;
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
                 position_y < -100.0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (frame_timer <= 45 && attack_state.collision_result == 0) {
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
                 FINISH();
             }
             float packet[3] = {0.0f, 0.0f, 7.0f};
@@ -1469,11 +1460,11 @@ void MarisaObject::update_action()
 
             if (owner_character->current_action <= FighterSkillSlot4First - 1 ||
                 owner_character->current_action >= MarisaSkillMeteonicDebris + 4)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (owner_character->current_action == MarisaSkillMeteonicDebris ||
                 owner_character->current_action == MarisaSkillMeteonicDebris + SkillStrong) {
                 if (owner_character->sequence_index >= 4)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 if (owner_character->sequence_index == 1) {
                     position_x = owner_character->position_x - 24 * facing;
                     position_y = owner_character->position_y + 95.0;
@@ -1505,7 +1496,7 @@ void MarisaObject::update_action()
                 owner_character->current_action ==
                     MarisaSkillMeteonicDebris + SkillAirborneStrong) {
                 if (owner_character->sequence_index >= 4)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 if (owner_character->sequence_index == 1) {
                     position_x = owner_character->position_x - 23 * facing;
                     position_y = owner_character->position_y + 107.0;
@@ -1547,13 +1538,13 @@ void MarisaObject::update_action()
             if (color_alpha >= 30)
                 color_alpha -= 30;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 6:
             scale_x *= 0.8f;
             scale_y = scale_x;
             if (sequence_time >= 30)
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 7:
             scale_x += 0.4f;
@@ -1561,7 +1552,7 @@ void MarisaObject::update_action()
             if (color_alpha >= 30)
                 color_alpha -= 30;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         }
         FINISH();
@@ -1583,7 +1574,7 @@ void MarisaObject::update_action()
                     emit_effect(CommonEffectSmallOrb,
                                 RANDOM_FLOAT(15) + ((30 * count * facing) + position_x), position_y,
                                 facing, 1);
-                RETIRE();
+                RETIRE_AND_RETURN();
             }
             if ((owner_character->current_action == MarisaSkillNarrowSpark ||
                  owner_character->current_action == MarisaSkillNarrowSpark + SkillStrong) &&
@@ -1610,7 +1601,7 @@ void MarisaObject::update_action()
             scale_y *= 0.8f;
             scale_x += 0.1f;
             if (sequence_time == 40)
-                RETIRE();
+                RETIRE_AND_RETURN();
         }
         if (sequence_index == 3) {
             if (parent_object) {
@@ -1620,7 +1611,7 @@ void MarisaObject::update_action()
             scale_x += 0.3f;
             scale_y = scale_x;
             if (color_alpha < 20)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 20;
         }
         if (sequence_index == 4) {
@@ -1632,11 +1623,11 @@ void MarisaObject::update_action()
 
             if (owner_character->current_action <= MarisaSkillMeteonicDebris + 4 ||
                 owner_character->current_action >= MarisaSkillNarrowSpark + 4)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (owner_character->current_action == MarisaSkillNarrowSpark ||
                 owner_character->current_action == MarisaSkillNarrowSpark + SkillStrong) {
                 if (owner_character->sequence_index >= 4)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 if (owner_character->sequence_index == 1) {
                     position_x = owner_character->position_x - 24 * facing;
                     position_y = owner_character->position_y + 95.0;
@@ -1667,7 +1658,7 @@ void MarisaObject::update_action()
             if (owner_character->current_action == MarisaSkillNarrowSpark + SkillAirborne ||
                 owner_character->current_action == MarisaSkillNarrowSpark + SkillAirborneStrong) {
                 if (owner_character->sequence_index >= 4)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 if (owner_character->sequence_index == 1) {
                     position_x = owner_character->position_x - 23 * facing;
                     position_y = owner_character->position_y + 107.0;
@@ -1708,13 +1699,13 @@ void MarisaObject::update_action()
             if (color_alpha >= 30)
                 color_alpha -= 30;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
         }
         FINISH();
     }
     case MarisaObjectGreenSpread: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
             if (sequence_time == 0)
@@ -1729,7 +1720,7 @@ void MarisaObject::update_action()
                 velocity_y = 0.0f;
                 color_alpha = 0;
                 if (!(alpha_1 >= 20.0))
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 set_secondary_animation_alpha(alpha_1);
                 alpha_1 -= 20.0;
             } else {
@@ -1737,7 +1728,7 @@ void MarisaObject::update_action()
                     owner_character->current_action < FighterStandingGuardFirst) {
                     for (count = 0; count < 4; ++count)
                         emit_effect(CommonEffectSmallOrb, position_x, position_y, facing, 1);
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 }
             }
             position_x = facing * velocity_x + position_x;
@@ -1777,7 +1768,7 @@ void MarisaObject::update_action()
             if (color_alpha >= 10)
                 color_alpha -= 10;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 2:
         case 3:
@@ -1786,7 +1777,7 @@ void MarisaObject::update_action()
             if (color_alpha >= 20)
                 color_alpha -= 20;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 4: {
             angle_0 += 10.0;
@@ -1802,27 +1793,27 @@ void MarisaObject::update_action()
                 spawn_unparented_related_object(MarisaObjectGreenSpread, position_x,
                                                 stage_surface_height_at_x(this), facing, -1, packet,
                                                 3);
-                RETIRE();
+                RETIRE_AND_RETURN();
             }
             if (owner_character->current_action > FighterLastBeforeHitReaction &&
                 owner_character->current_action < FighterStandingGuardFirst)
-                RETIRE();
+                RETIRE_AND_RETURN();
             spawn_params[SpawnParamHeading] -= 1.5;
             velocity_x = spawn_params[SpawnParamHeading];
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
             break;
         }
         case 5:
             scale_x *= 0.99f;
             scale_y = scale_x;
             if (color_alpha < 10)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 10;
             spawn_params[SpawnParamSpeed] *= 0.9f;
             if (spawn_params[SpawnParamSpeed] < 0.5)
                 spawn_params[SpawnParamSpeed] = 0.5f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
             break;
         case 6: {
             if (sequence_time == 0)
@@ -1837,7 +1828,7 @@ void MarisaObject::update_action()
                 velocity_y = 0.0f;
                 color_alpha = 0;
                 if (!(alpha_1 >= 20.0))
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 set_secondary_animation_alpha(alpha_1);
                 alpha_1 -= 20.0;
             } else {
@@ -1845,7 +1836,7 @@ void MarisaObject::update_action()
                     owner_character->current_action < FighterStandingGuardFirst) {
                     for (count = 0; count < 4; ++count)
                         emit_effect(CommonEffectSmallOrb, position_x, position_y, facing, 1);
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 }
             }
             position_x = facing * velocity_x + position_x;
@@ -1863,7 +1854,7 @@ void MarisaObject::update_action()
             short action = owner_character->current_action;
             if (action != FighterAttackAAAA && action != FighterDashShotC &&
                 action != FIGHTER_USE_GUARD_REVERSAL_CARD)
-                RETIRE();
+                RETIRE_AND_RETURN();
         } break;
         case 1: {
             if (spawn_params[SpawnParamSpeed] == 0.0) {
@@ -1900,7 +1891,7 @@ void MarisaObject::update_action()
             scale_y = scale_x;
             if (sequence_time >= 0) {
                 if (color_alpha <= 5)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 color_alpha -= 5;
             }
             position_x = facing * velocity_x + position_x;
@@ -1935,7 +1926,7 @@ void MarisaObject::update_action()
             position_y = owner_character->position_y + 84.0;
             if (owner_character->current_action != MarisaSkillWitchLeyLine ||
                 owner_character->sequence_index != 1)
-                RETIRE();
+                RETIRE_AND_RETURN();
         }
         if (sequence_index == 1) {
             position_x = 61 * facing + owner_character->position_x;
@@ -1944,14 +1935,14 @@ void MarisaObject::update_action()
             if ((action != MarisaSkillMiasmaSweep &&
                  action != MarisaSkillMiasmaSweep + SkillStrong) ||
                 owner_character->sequence_index != 1)
-                RETIRE();
+                RETIRE_AND_RETURN();
         }
         if (sequence_index == 2) {
             position_x = 61 * facing + owner_character->position_x;
             position_y = owner_character->position_y + 232.0;
             if (owner_character->current_action != MarisaSpellEscapeVelocity ||
                 owner_character->sequence_index != 1)
-                RETIRE();
+                RETIRE_AND_RETURN();
         }
         if (sequence_index == 3 || sequence_index == 4 || sequence_index == 5) {
             attack_state.skill_index = 5;
@@ -1972,7 +1963,7 @@ void MarisaObject::update_action()
                 (owner_character->current_action == MarisaSkillBaskySweeper + SkillStrong &&
                  owner_character->sequence_index == 1)) {
             } else
-                RETIRE();
+                RETIRE_AND_RETURN();
         }
         if (owner_character->attack_state.hit_stop == 0) {
             FINISH();
@@ -2002,7 +1993,7 @@ void MarisaObject::update_action()
             scale_y *= 0.8f;
             scale_x += 0.2f;
             if (sequence_time == 40)
-                RETIRE();
+                RETIRE_AND_RETURN();
             position_x = 30 * facing + position_x;
             break;
         case 2: {
@@ -2021,7 +2012,7 @@ void MarisaObject::update_action()
             if (color_alpha > 10)
                 color_alpha -= 10;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 4: {
             position_x = 25 * facing + owner_character->position_x;
@@ -2031,7 +2022,7 @@ void MarisaObject::update_action()
             if (color_alpha > 15)
                 color_alpha -= 15;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         }
         }
@@ -2078,7 +2069,7 @@ void MarisaObject::update_action()
             scale_y *= 0.8f;
             scale_x += 0.2f;
             if (sequence_time == 40)
-                RETIRE();
+                RETIRE_AND_RETURN();
             set_velocity_polar(rotation_z, 30.0f);
             break;
         }
@@ -2098,7 +2089,7 @@ void MarisaObject::update_action()
             if (color_alpha > 10)
                 color_alpha -= 10;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         }
         FINISH();
@@ -2126,9 +2117,9 @@ void MarisaObject::update_action()
             scale_y *= 0.75;
             scale_x += 0.2f;
             if (sequence_time == 40)
-                RETIRE();
+                RETIRE_AND_RETURN();
             set_velocity_polar(-30.0f, 10.0f);
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
         }
         if (sequence_index == 2) {
             position_x = 25 * facing + owner_character->position_x;
@@ -2143,7 +2134,7 @@ void MarisaObject::update_action()
             scale_y -= 0.01f;
             scale_x -= 0.01f;
             if (color_alpha <= 10)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 10;
         }
         if (sequence_index == 4) {
@@ -2152,19 +2143,19 @@ void MarisaObject::update_action()
             scale_y += 0.15f;
             scale_x += 0.15f;
             if (color_alpha <= 20)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 20;
         }
         if (sequence_index == 5) {
             set_velocity_polar(-30.0f, 60.0f);
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
             rotation_z += 30.0;
             scale_y += 0.4f;
             scale_x += 0.4f;
             if (color_alpha > 20)
                 color_alpha -= 20;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
         }
         FINISH();
     }
@@ -2192,9 +2183,9 @@ void MarisaObject::update_action()
             scale_y *= 0.75;
             scale_x += 0.2f;
             if (sequence_time == 40)
-                RETIRE();
+                RETIRE_AND_RETURN();
             set_velocity_polar(rotation_z, 10.0f);
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
         }
         if (sequence_index == 2) {
             position_x =
@@ -2211,7 +2202,7 @@ void MarisaObject::update_action()
             scale_y -= 0.01f;
             scale_x -= 0.01f;
             if (color_alpha <= 10)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 10;
         }
         if (sequence_index == 4) {
@@ -2221,7 +2212,7 @@ void MarisaObject::update_action()
             scale_y += 0.15f;
             scale_x += 0.15f;
             if (color_alpha <= 20)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 20;
         }
         if (sequence_index == 5) {
@@ -2229,13 +2220,13 @@ void MarisaObject::update_action()
             scale_y += 0.4f;
             scale_x += 0.4f;
             if (color_alpha <= 20)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 20;
         }
         if (sequence_index == 10) {
             rotation_z += 2.0;
             if (owner_character->current_action != MarisaSpellDragonMeteor)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (owner_character->sequence_index == 0) {
                 scale_x = 1.0 - ease_0;
                 scale_y = scale_x;
@@ -2245,7 +2236,7 @@ void MarisaObject::update_action()
                                                 facing, -1, packet, 3);
             } else {
                 if (color_alpha <= 5)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 color_alpha -= 5;
                 color_green -= 5;
                 color_red -= 5;
@@ -2255,7 +2246,7 @@ void MarisaObject::update_action()
             scale_x += 0.05f;
             scale_y = scale_x;
             if (color_alpha <= 50)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 50;
             color_green -= 50;
             color_red -= 50;
@@ -2280,7 +2271,7 @@ void MarisaObject::update_action()
             scale_y *= 0.9f;
             scale_x += 0.2f;
             if (sequence_time == 20)
-                RETIRE();
+                RETIRE_AND_RETURN();
         }
         rotation_z -= 1.0;
         FINISH();
@@ -2302,7 +2293,7 @@ void MarisaObject::update_action()
             scale_y *= 0.9f;
             scale_x += 0.2f;
             if (sequence_time == 40)
-                RETIRE();
+                RETIRE_AND_RETURN();
             position_x = 30 * facing + position_x;
         }
         FINISH();
@@ -2336,7 +2327,7 @@ void MarisaObject::update_action()
                 scale_x *= 0.85f;
                 scale_y = scale_x;
                 if (scale_y <= 0.05f)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             position_x = lookup_orientation_cosine_quantized_abs(3 * sequence_time +
                                                                  spawn_params[SpawnParamAngle0]) *
@@ -2359,7 +2350,7 @@ void MarisaObject::update_action()
                 attack_state.collision_result = 0;
                 scale_y *= 0.85f;
                 if (scale_y <= 0.05f)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
         }
         if (sequence_index == 8) {
@@ -2374,7 +2365,7 @@ void MarisaObject::update_action()
             if (color_alpha >= 20)
                 color_alpha -= 20;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
         }
         FINISH();
     }
@@ -2384,14 +2375,14 @@ void MarisaObject::update_action()
             position_y = owner_character->position_y;
             if (owner_character->current_action != MarisaSpellStardustReverie ||
                 owner_character->sequence_index != 1)
-                RETIRE();
+                RETIRE_AND_RETURN();
         }
         if (sequence_index == 1) {
             position_x = 61 * facing + owner_character->position_x;
             position_y = owner_character->position_y + 232.0;
             if (owner_character->current_action != MarisaSpellStardustReverie ||
                 owner_character->sequence_index != 1)
-                RETIRE();
+                RETIRE_AND_RETURN();
         }
         if (owner_character->attack_state.hit_stop == 0) {
             FINISH();
@@ -2439,7 +2430,7 @@ void MarisaObject::update_action()
             velocity_x = 80.0f;
             velocity_y = 0.0f;
             if (owner_character->sequence_index != 2)
-                RETIRE();
+                RETIRE_AND_RETURN();
         }
         if (sequence_index == 5) {
             spawn_params[SpawnParamSpeed] -= 0.5;
@@ -2450,18 +2441,18 @@ void MarisaObject::update_action()
             scale_x += 0.01f;
             scale_y = scale_x;
             if (color_alpha <= 10)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 10;
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0f ||
                 position_y < -100.0)
-                RETIRE();
+                RETIRE_AND_RETURN();
         }
-        STEP_POSITION();
+        STEP_POSITION_VELOCITY_FIRST();
         FINISH();
     }
     case MarisaObjectMeteonicShower: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         if (frame_index == 0 && sequence_index < 4) {
             rotation_z = spin_0 + rotation_z;
             spawn_params[SpawnParamSpeed] += 1.0;
@@ -2469,7 +2460,7 @@ void MarisaObject::update_action()
             turn_heading_toward_related(0.0f, 0.2f, 100.0f);
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
                 position_y < -100.0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (frame_timer % 2 == 0) {
                 float packet[4] = {rotation_z, 0.0f, sequence_index, 1.0f};
                 owner_character->spawn_owned_object_via_manager(
@@ -2485,18 +2476,18 @@ void MarisaObject::update_action()
                 owner_character->spawn_owned_object_via_manager(
                     MarisaObjectMeteonicShower, position_x, position_y, facing, 1, packet, 4);
             }
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
         }
         if (frame_index == 1 && sequence_index < 4) {
             if (color_alpha <= 30)
-                RETIRE();
+                RETIRE_AND_RETURN();
             scale_x -= 0.05f;
             scale_y -= 0.05f;
             color_alpha -= 30;
         }
         if (sequence_index == 4) {
             if (color_alpha <= 40)
-                RETIRE();
+                RETIRE_AND_RETURN();
             scale_x += 0.1f;
             scale_y += 0.1f;
             color_alpha -= 40;
@@ -2505,7 +2496,7 @@ void MarisaObject::update_action()
     }
     case MarisaObjectLuminousStrike: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         if (sequence_index == 0) {
             rotation_z += rate_0;
             rate_0 += 0.1f;
@@ -2513,7 +2504,7 @@ void MarisaObject::update_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0f ||
                 position_y < -100.0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (sequence_time % 10 == 0) {
                 float packet[4] = {0.0f, 0.0f, 1.0f, 0.0f};
                 spawn_parented_related_object(MarisaObjectLuminousStrike, position_x, position_y,
@@ -2535,7 +2526,7 @@ void MarisaObject::update_action()
             }
             if (attack_state.collision_result != 0)
                 attack_state.collision_result = 0;
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
         }
         if (sequence_index == 1) {
             if (parent_object) {
@@ -2543,13 +2534,13 @@ void MarisaObject::update_action()
                 position_y = parent_object->position_y;
                 attack_state.hit_stop = parent_object->attack_state.hit_stop;
                 if (color_alpha < 20)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 scale_x += 0.1f;
                 scale_y += 0.1f;
                 color_alpha -= 20;
             } else {
                 if (color_alpha <= 30)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 scale_x += 0.25;
                 scale_y += 0.25;
                 color_alpha -= 30;
@@ -2562,22 +2553,22 @@ void MarisaObject::update_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = rate_0 + rotation_z;
             if (color_alpha <= 10)
-                RETIRE();
+                RETIRE_AND_RETURN();
             scale_x += 0.005f;
             scale_y += 0.005f;
             color_alpha -= 10;
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
         }
         if (sequence_index == 3) {
             if (color_alpha <= 8)
-                RETIRE();
+                RETIRE_AND_RETURN();
             scale_x = lookup_orientation_cosine_quantized_abs(3 * sequence_time) * 0.25 + scale_x;
             scale_y = scale_x;
             color_alpha -= 8;
         }
         if (sequence_index == 4) {
             if (!parent_object)
-                RETIRE();
+                RETIRE_AND_RETURN();
             attack_state.hit_stop = parent_object->attack_state.hit_stop;
             rotation_z -= rate_0;
             rate_0 += 0.1f;
@@ -2594,7 +2585,7 @@ void MarisaObject::update_action()
     }
     case MarisaObjectUnlistedSpell210: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         if (frame_index == 0 && sequence_index < 4) {
             if (flag_0 == 0) {
                 rotation_z += 12.0;
@@ -2614,14 +2605,14 @@ void MarisaObject::update_action()
             }
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
                 position_y < -100.0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (frame_timer > 240 || attack_state.collision_result != 0)
                 retire();
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
         }
         if (frame_index == 1 && sequence_index < 4) {
             if (color_alpha <= 20)
-                RETIRE();
+                RETIRE_AND_RETURN();
             scale_x *= 0.98f;
             scale_y = scale_x;
             color_alpha -= 20;
@@ -2636,7 +2627,7 @@ void MarisaObject::update_action()
                 scale_y = scale_x;
             } else {
                 if (color_alpha <= 20)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 scale_x *= 0.85f;
                 scale_y = scale_x;
                 color_alpha -= 20;
@@ -2666,18 +2657,18 @@ void MarisaObject::update_action()
                 if (color_alpha > 10)
                     color_alpha -= 10;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
         }
         FINISH();
     }
     case MarisaObjectUnlistedSpell212: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         if (sequence_index <= 1) {
             rotation_z += 8.0;
             if (position_x > 1380.0 || position_x < -100.0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (sequence_time % 5 == 0) {
                 float packet[4] = {0.0f, 0.0f, 6.0f, 0.0f};
                 spawn_parented_related_object(MarisaObjectUnlistedSpell212, position_x, position_y,
@@ -2699,7 +2690,7 @@ void MarisaObject::update_action()
                 owner_character->dispatch_character_wave_handle(8);
                 return;
             }
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
         }
         if (sequence_index == 2) {
             if (sequence_time >= 0 && sequence_time % 3 == 0 && sequence_time <= 15) {
@@ -2719,7 +2710,7 @@ void MarisaObject::update_action()
                 }
             }
             if (sequence_time >= 60)
-                RETIRE();
+                RETIRE_AND_RETURN();
         }
         if (sequence_index == 3) {
             if (frame_index == 0) {
@@ -2740,7 +2731,7 @@ void MarisaObject::update_action()
                 scale_x *= 1.05f;
                 scale_y = 1.05f * scale_y;
                 if (color_alpha < 30)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 if (sequence_time > 10)
                     color_alpha -= 30;
             }
@@ -2752,7 +2743,7 @@ void MarisaObject::update_action()
             if (growth_0 <= 0.05f)
                 growth_0 = 0.05f;
             if (color_alpha < 5)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 5;
             color_red -= 5;
             color_green -= 5;
@@ -2767,7 +2758,7 @@ void MarisaObject::update_action()
             scale_x += 0.01f;
             scale_y += 0.01f;
             if (color_alpha < 10)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (sequence_time >= spawn_params[SpawnParamDuration3]) {
                 color_alpha -= 10;
                 color_red -= 10;
@@ -2784,7 +2775,7 @@ void MarisaObject::update_action()
             scale_x += 0.3f;
             scale_y += 0.3f;
             if (color_alpha < 30)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 30;
             color_red -= 30;
             color_green -= 30;
@@ -2822,7 +2813,7 @@ void MarisaObject::update_action()
                 packet[2] = 7.0f;
                 spawn_unparented_related_object(Marisa::ORBITER_OBJECT, position_x, position_y,
                                                 owner_character->facing, 1, packet, 3);
-                RETIRE();
+                RETIRE_AND_RETURN();
             }
             if (owner_character->orbit_command == sequence_index + Marisa::FIRE_ORBITER_FIRST) {
                 owner_character->orbit_command = Marisa::PICK_ORBITER_TO_FIRE;
@@ -2881,12 +2872,12 @@ void MarisaObject::update_action()
                 color_red -= 10;
                 color_green -= 10;
             } else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 8: {
             count_projectile_graze(5);
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (attack_state.remaining_hits <= 0) {
                 float packet[3] = {0.0f, 0.0f, 9.0f};
                 spawn_unparented_related_object(Marisa::ORBITER_OBJECT, position_x, position_y,
@@ -2894,14 +2885,14 @@ void MarisaObject::update_action()
                 packet[2] = 10.0f;
                 spawn_unparented_related_object(Marisa::ORBITER_OBJECT, position_x, position_y,
                                                 facing, 1, packet, 3);
-                RETIRE();
+                RETIRE_AND_RETURN();
             }
             spawn_params[SpawnParamSpeed] += 0.1f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0f ||
                 position_y < -100.0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         }
         case 6:
@@ -2913,7 +2904,7 @@ void MarisaObject::update_action()
                 color_red -= 10;
                 color_green -= 10;
             } else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 19:
         case 20:
@@ -2951,7 +2942,7 @@ void MarisaObject::update_action()
                     color_red -= 10;
                     color_green -= 10;
                 } else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         case 21:
@@ -2979,7 +2970,7 @@ void MarisaObject::update_action()
                     color_red -= 10;
                     color_green -= 10;
                 } else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         }
@@ -3019,7 +3010,7 @@ void MarisaObject::update_action()
                 if (color_alpha > 5)
                     color_alpha -= 5;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         case 2:
@@ -3030,14 +3021,14 @@ void MarisaObject::update_action()
             if (color_alpha > 5)
                 color_alpha -= 5;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 7: {
             if (state_0 != 0) {
                 if (color_alpha > 10)
                     color_alpha -= 10;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 break;
             }
             if (sequence_time % 2 == 0) {
@@ -3086,7 +3077,7 @@ void MarisaObject::update_action()
                 if (color_alpha > 5)
                     color_alpha -= 5;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             if (!parent_object) {
                 state_0 = 2;
@@ -3101,7 +3092,7 @@ void MarisaObject::update_action()
                 if (color_alpha > 10)
                     color_alpha -= 10;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         }
@@ -3160,7 +3151,7 @@ void MarisaObject::update_action()
                 if (color_alpha > 5)
                     color_alpha -= 5;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         case 11: {
@@ -3168,7 +3159,7 @@ void MarisaObject::update_action()
                 if (color_alpha > 10)
                     color_alpha -= 10;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 break;
             }
             if (sequence_time % 2 == 0) {
@@ -3202,10 +3193,10 @@ void MarisaObject::update_action()
             scale_y = scale_x;
             if (sequence_time >= 10) {
                 if (color_alpha < 10)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 color_alpha -= 10;
             }
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
             break;
         }
         FINISH();
@@ -3217,7 +3208,7 @@ void MarisaObject::update_action()
         case 2:
         case 3: {
             if (owner_character->attack_state.health <= 0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (sequence_time % 5 == 0) {
                 float packet[3];
                 packet[0] = RANDOM_FLOAT(60) + (spawn_params[SpawnParamHeading] + 150.0);
@@ -3281,7 +3272,7 @@ void MarisaObject::update_action()
                     break;
                 }
                 }
-                RETIRE();
+                RETIRE_AND_RETURN();
             }
             spawn_params[SpawnParamSpeed] -= 0.5;
             if (spawn_params[SpawnParamSpeed] < 6.0f)
@@ -3289,8 +3280,8 @@ void MarisaObject::update_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0f ||
                 position_y < -100.0)
-                RETIRE();
-            STEP_POSITION();
+                RETIRE_AND_RETURN();
+            STEP_POSITION_VELOCITY_FIRST();
             break;
         }
         case 4:
@@ -3302,14 +3293,14 @@ void MarisaObject::update_action()
             if (color_alpha > 15)
                 color_alpha -= 15;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 8:
         case 9:
         case 10:
         case 11: {
             if (!parent_object)
-                RETIRE();
+                RETIRE_AND_RETURN();
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             scale_x += 0.05f;
@@ -3317,7 +3308,7 @@ void MarisaObject::update_action()
             if (color_alpha > 10)
                 color_alpha -= 10;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         }
         case 12:
@@ -3355,7 +3346,7 @@ void MarisaObject::update_action()
                     color_red -= 5;
                     color_green -= 5;
                 } else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         case 13:
@@ -3364,24 +3355,24 @@ void MarisaObject::update_action()
             if (color_alpha > 10)
                 color_alpha -= 10;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 14:
         case 15:
         case 16:
         case 17:
             if (color_alpha <= 10)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 10;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
             break;
         case 18:
             if (owner_character->attack_state.health <= 0 || attack_state.remaining_hits <= 0) {
                 float packet[3] = {0.0f, 0.0f, 4.0f};
                 spawn_parented_related_object(MarisaStoryObjectPolarisUnique, position_x,
                                               position_y, facing, 1, packet, 3);
-                RETIRE();
+                RETIRE_AND_RETURN();
             }
             if (sequence_time % 20 == 0) {
                 float packet[3] = {0.0f, 0.0f, 10.0f};
@@ -3392,8 +3383,8 @@ void MarisaObject::update_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0f ||
                 position_y < -100.0)
-                RETIRE();
-            STEP_POSITION();
+                RETIRE_AND_RETURN();
+            STEP_POSITION_VELOCITY_FIRST();
             break;
         }
         FINISH();
@@ -3413,7 +3404,7 @@ void MarisaObject::update_action()
                 packet[2] = 7.0f;
                 spawn_unparented_related_object(MarisaStoryObjectOrrerysUniverse, position_x,
                                                 position_y, facing, 1, packet, 3);
-                RETIRE();
+                RETIRE_AND_RETURN();
             }
             if (owner_character->current_action == MarisaOrrerysUniversePattern) {
                 if (owner_character->sequence_index >= 2 && owner_character->sequence_index <= 4)
@@ -3485,7 +3476,7 @@ void MarisaObject::update_action()
                 color_red -= 10;
                 color_green -= 10;
             } else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 7:
         case 10:
@@ -3496,17 +3487,17 @@ void MarisaObject::update_action()
                 color_red -= 10;
                 color_green -= 10;
             } else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 8: {
             count_projectile_graze(5);
             if (owner_character->attack_state.health > 0 && attack_state.remaining_hits > 0) {
                 spawn_params[SpawnParamSpeed] += 0.1f;
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION();
+                STEP_POSITION_VELOCITY_FIRST();
                 if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0f ||
                     position_y < -100.0)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 break;
             }
             float packet[3] = {0.0f, 0.0f, 9.0f};
@@ -3515,7 +3506,7 @@ void MarisaObject::update_action()
             packet[2] = 10.0f;
             spawn_unparented_related_object(MarisaStoryObjectOrrerysUniverse, position_x,
                                             position_y, facing, 1, packet, 3);
-            RETIRE();
+            RETIRE_AND_RETURN();
         }
         case 11:
         case 12:
@@ -3530,13 +3521,13 @@ void MarisaObject::update_action()
                 packet[2] = sequence_index + 4.0;
                 spawn_unparented_related_object(MarisaStoryObjectOrrerysUniverse, position_x,
                                                 position_y, facing, 1, packet, 3);
-                RETIRE();
+                RETIRE_AND_RETURN();
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0f ||
                 position_y < -100.0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 15:
         case 16:
@@ -3547,7 +3538,7 @@ void MarisaObject::update_action()
             if (color_alpha > 15)
                 color_alpha -= 15;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 19:
         case 20: {
@@ -3603,7 +3594,7 @@ void MarisaObject::update_action()
                     color_red -= 10;
                     color_green -= 10;
                 } else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         }
@@ -3634,7 +3625,7 @@ void MarisaObject::update_action()
                     color_red -= 10;
                     color_green -= 10;
                 } else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         }
@@ -3669,7 +3660,7 @@ void MarisaObject::update_action()
                 if (color_alpha > 5)
                     color_alpha -= 5;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         case 2:
@@ -3680,14 +3671,14 @@ void MarisaObject::update_action()
             if (color_alpha > 5)
                 color_alpha -= 5;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 7: {
             if (state_0 != 0) {
                 if (color_alpha > 10)
                     color_alpha -= 10;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 break;
             }
             if (sequence_time % 2 == 0) {
@@ -3764,7 +3755,7 @@ void MarisaObject::update_action()
                 if (color_alpha > 5)
                     color_alpha -= 5;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             if (parent_object) {
                 double cosine =
@@ -3778,7 +3769,7 @@ void MarisaObject::update_action()
                 if (color_alpha > 10)
                     color_alpha -= 10;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         }
@@ -3861,7 +3852,7 @@ void MarisaObject::update_action()
                 if (color_alpha > 5)
                     color_alpha -= 5;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         case 11: {
@@ -3869,7 +3860,7 @@ void MarisaObject::update_action()
                 if (color_alpha > 10)
                     color_alpha -= 10;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 break;
             }
             if (sequence_time % 2 == 0) {
@@ -3913,10 +3904,10 @@ void MarisaObject::update_action()
             scale_y = scale_x;
             if (sequence_time >= 10) {
                 if (color_alpha < 10)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 color_alpha -= 10;
             }
-            STEP_POSITION();
+            STEP_POSITION_VELOCITY_FIRST();
             break;
         }
         FINISH();
@@ -3932,15 +3923,15 @@ void MarisaObject::update_action()
             }
         } else {
             if (color_alpha < 5)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 5;
             scale_x += 0.05f;
             scale_y = scale_x;
         }
-        STEP_POSITION();
+        STEP_POSITION_VELOCITY_FIRST();
         if (position_x > 1380.0f || position_x < -100.0 || position_y < -200.0 ||
             position_y > 1000.0)
-            RETIRE();
+            RETIRE_AND_RETURN();
         FINISH();
     }
     case FighterObjectParticle: {
@@ -3950,7 +3941,7 @@ void MarisaObject::update_action()
     case 989: {
         {
             if (owner_character->current_action < FighterHitCancelOnlyFirst)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (owner_character->attack_state.hit_stop > 0)
                 return;
             if (sequence_index == 0) {
@@ -3987,12 +3978,12 @@ void MarisaObject::update_action()
                     position_x = parent_object->position_x;
                     position_y = parent_object->position_y;
                     if (parent_object->sequence_index == 2)
-                        RETIRE();
+                        RETIRE_AND_RETURN();
                 }
             }
             if (sequence_index == 2) {
                 if (color_alpha < 10)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 scale_x *= 0.9f;
                 scale_y = scale_x;
                 color_alpha -= 10;
@@ -4001,7 +3992,7 @@ void MarisaObject::update_action()
             }
             if (sequence_index == 3) {
                 if (color_alpha < 5)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 scale_x += 0.1f;
                 scale_y += 0.1f;
                 color_alpha -= 5;
@@ -4034,7 +4025,7 @@ void MarisaObject::update_action()
                 (owner_character->current_action == MarisaFruitfulMasterSparkFollowUpB &&
                  owner_character->sequence_index == 2)) {
             } else
-                RETIRE();
+                RETIRE_AND_RETURN();
             FINISH();
         }
     }
@@ -4065,7 +4056,7 @@ void MarisaObject::update_action()
             if (color_alpha >= 10)
                 color_alpha -= 10;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
         }
         FINISH();
     }
@@ -4075,7 +4066,7 @@ void MarisaObject::update_action()
         case 1: {
             owner_character->position_x = position_x;
             if (position_x > 1480.0f || position_x < -200.0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (sequence_index >= 1)
                 velocity_y -= acceleration_y;
         } break;

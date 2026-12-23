@@ -13,8 +13,6 @@ using namespace th105;
 
 namespace th105 {
 
-#define SCALE_RANDOMLY_INLINE(n, factor, base) scale_y = scale_x = (random_float(n) * factor + base)
-
 __forceinline static float random_float(int n)
 {
     return static_cast<unsigned>(selector_random_roll(n));
@@ -709,7 +707,5 @@ void PatchouliObject::finalize_action()
 }
 
 namespace th105 {
-
-#undef SCALE_RANDOMLY_INLINE
 
 } // namespace th105

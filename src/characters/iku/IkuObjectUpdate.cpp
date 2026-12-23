@@ -17,21 +17,6 @@
 using namespace th105;
 
 namespace th105 {
-#define STEP_POSITION()                    \
-    do {                                   \
-        position_x += facing * velocity_x; \
-        position_y += velocity_y;          \
-    } while (0)
-#define SET_SCALE(v) scale_y = scale_x = v
-#define FADEGT(t, d)          \
-    do {                      \
-        if (color_alpha > t)  \
-            color_alpha -= d; \
-        else {                \
-            retire();         \
-            return;           \
-        }                     \
-    } while (0)
 #define COLORFADE(d)            \
     do {                        \
         if (color_alpha >= d) { \
@@ -343,7 +328,7 @@ void IkuObject::update_action()
             rotation_z += spin_1;
             SET_SCALE(scale_x + 0.02f);
             if (sequence_time >= 0)
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             position_x += facing * velocity_x;
             position_y += velocity_y * 0.25;
             break;
@@ -354,20 +339,20 @@ void IkuObject::update_action()
                 position_y = parent_object->position_y;
                 if (parent_object->sequence_index != 0) {
                     SET_SCALE(scale_x - 0.02f);
-                    FADEGT(10, 10);
+                    FADE_ABOVE_OR_RETIRE(10, 10);
                 } else if (sequence_time % 10 == 0) {
                     SET_PAYLOAD(shot_2c_params_2, rotation_x, 0, 4);
                     SPAWN_UNPARENTED_WITH(IkuObjectShot2C, 1, shot_2c_params_2);
                 }
             } else {
-                FADEGT(10, 10);
+                FADE_ABOVE_OR_RETIRE(10, 10);
             }
             break;
         case 4:
             rotation_z -= 25.0;
             SET_SCALE(scale_x + 0.05f);
             velocity_x *= 0.95f;
-            FADEGT(10, 10);
+            FADE_ABOVE_OR_RETIRE(10, 10);
             STEP_POSITION();
             break;
         case 5:
@@ -378,7 +363,7 @@ void IkuObject::update_action()
             rotation_z += spin_1;
             SET_SCALE(scale_x + 0.02f);
             if (sequence_time >= 0)
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             position_x += facing * velocity_x * 0.25;
             position_y += velocity_y;
             break;
@@ -520,7 +505,7 @@ void IkuObject::update_action()
             position_y += velocity_y * 0.2f;
             SET_SCALE(scale_x * 0.99f);
             if (sequence_time >= 12)
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             break;
         }
         if (advance_frame_and_dispatch())
@@ -754,7 +739,7 @@ void IkuObject::update_action()
             rotation_z += spin_1;
             SET_SCALE(scale_x + 0.02f);
             if (sequence_time >= 0)
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             position_x += facing * velocity_x;
             position_y += velocity_y * 0.25;
             break;
@@ -903,7 +888,7 @@ void IkuObject::update_action()
             rotation_z += spin_1;
             SET_SCALE(scale_x + 0.02f);
             if (sequence_time >= 0)
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             position_x += facing * velocity_x;
             position_y += velocity_y * 0.25;
             break;
@@ -921,13 +906,13 @@ void IkuObject::update_action()
                 }
                 SET_SCALE(scale_x - 0.02f);
             }
-            FADEGT(10, 10);
+            FADE_ABOVE_OR_RETIRE(10, 10);
             break;
         case 4:
             rotation_z -= 25.0;
             SET_SCALE(scale_x + 0.05f);
             velocity_x *= 0.95f;
-            FADEGT(10, 10);
+            FADE_ABOVE_OR_RETIRE(10, 10);
             STEP_POSITION();
             break;
         case 5:
@@ -938,7 +923,7 @@ void IkuObject::update_action()
             rotation_z += spin_1;
             SET_SCALE(scale_x + 0.02f);
             if (sequence_time >= 0)
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             position_x += facing * velocity_x * 0.25;
             position_y += velocity_y;
             break;
@@ -1011,7 +996,7 @@ void IkuObject::update_action()
             position_y += velocity_y * 0.2f;
             SET_SCALE(scale_x * 0.99f);
             if (sequence_time >= 12)
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             break;
         case 5:
             velocity_y = 6;
@@ -1593,7 +1578,7 @@ void IkuObject::update_action()
             position_y += velocity_y * 0.2f;
             SET_SCALE(scale_x * 0.99f);
             if (sequence_time >= 12)
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             break;
         case 5:
             SET_SCALE(scale_x * 0.9f);
@@ -1739,7 +1724,7 @@ void IkuObject::update_action()
             position_y += velocity_y * 0.2f;
             SET_SCALE(scale_x * 0.99f);
             if (sequence_time >= 12)
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             break;
         }
         if (advance_frame_and_dispatch())
@@ -1875,7 +1860,7 @@ void IkuObject::update_action()
             if (owner_character->melee_ward_ticks <= 0)
                 flag_0 = 1;
             if (flag_0 == 1)
-                FADEGT(10, 10);
+                FADE_ABOVE_OR_RETIRE(10, 10);
             else {
                 if (sequence_time % 10 == 0) {
                     SET_PAYLOAD(melee_ward_aura_params, RANDOM_FLOAT(360), 0, 1);
@@ -1919,7 +1904,7 @@ void IkuObject::update_action()
             position_y = owner_character->position_y + 100.0;
             rotation_z += 15.0;
             SET_SCALE(scale_x + 0.05f);
-            FADEGT(15, 15);
+            FADE_ABOVE_OR_RETIRE(15, 15);
         } break;
         }
         if (advance_frame_and_dispatch())
@@ -2268,7 +2253,7 @@ void IkuObject::update_action()
             if (frame_index == 4) {
                 scale_x *= 0.995f;
                 scale_y *= 0.9995f;
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             }
         } break;
         case 1: {
@@ -2742,7 +2727,7 @@ void IkuObject::update_action()
             position_y += velocity_y * 0.2f;
             SET_SCALE(scale_x * 0.99f);
             if (sequence_time >= 12)
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             break;
         case 4:
             position_y *= 0.85f;
@@ -3192,9 +3177,6 @@ void IkuObject::update_action()
 }
 
 namespace th105 {
-#undef STEP_POSITION
-#undef SET_SCALE
-#undef FADEGT
 #undef COLORFADE
 #undef WARMCOLOR
 

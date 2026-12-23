@@ -15,8 +15,6 @@ using namespace th105;
 
 namespace th105 {
 
-#define SPAWN_AT(a, x, y, l, c) spawn_unparented_related_object(a, x, y, facing, l, payload, c)
-
 #define ACTIVE_DEMON_LORD_WALK_B(period)                                                    \
     {                                                                                       \
         if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {               \

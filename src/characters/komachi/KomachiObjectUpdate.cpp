@@ -22,30 +22,19 @@ namespace th105 {
         position_x += facing * velocity_x;    \
         position_y = velocity_y + position_y; \
     }
-#define RETIRE()  \
-    {             \
-        --active; \
-        return;   \
+#define FADE_GE(step)                \
+    {                                \
+        if (color_alpha >= step)     \
+            color_alpha -= step;     \
+        else                         \
+            DEACTIVATE_AND_RETURN(); \
     }
-#define FRAME_EXIT()                      \
-    {                                     \
-        if (advance_frame_and_dispatch()) \
-            --active;                     \
-        return;                           \
-    }
-#define FADE_GE(step)            \
-    {                            \
-        if (color_alpha >= step) \
-            color_alpha -= step; \
-        else                     \
-            RETIRE();            \
-    }
-#define FADE_GT(step)             \
-    {                             \
-        if (color_alpha > (step)) \
-            color_alpha -= step;  \
-        else                      \
-            RETIRE();             \
+#define FADE_GT(step)                \
+    {                                \
+        if (color_alpha > (step))    \
+            color_alpha -= step;     \
+        else                         \
+            DEACTIVATE_AND_RETURN(); \
     }
 #define SET_SCALE(expr)           \
     {                             \
@@ -173,9 +162,9 @@ void KomachiObject::update_action()
     switch (current_action) {
     case KomachiObjectShotB:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (sequence_index <= 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
         case 1:
@@ -205,28 +194,28 @@ void KomachiObject::update_action()
             break;
         }
         if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1060.0f, -100.0))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (advance_frame_and_dispatch())
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(1))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(2))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         return;
 
     case KomachiObjectShotC: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5) ||
                 spawn_burst_if_ordered())
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             ORBIT_WAVE_UNCAPTURED();
             count_projectile_graze(0);
             if (attack_state.collision_result != 0) {
                 BURST_AND_VEL(KomachiObjectShotC, 50, 5.0, 1);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             break;
         case 1:
@@ -235,7 +224,7 @@ void KomachiObject::update_action()
         case 2: {
             float pkt[3];
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             rotation_z -= 40.0;
             count_projectile_graze(0);
             count_recoverable_clash(3);
@@ -275,28 +264,28 @@ void KomachiObject::update_action()
             break;
         }
         if (OUTSIDE_BOUNDS(1680.0, -400.0, 1360.0f, -400.0))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (advance_frame_and_dispatch())
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(1))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(2))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         return;
     }
     case KomachiObjectMayowazuIkitaHitodama: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (sequence_time % 3 == 0)
                 TRAIL(KomachiObjectMayowazuIkitaHitodama, 2);
             count_projectile_graze(0);
             if (attack_state.collision_result != 0) {
                 BURST(KomachiObjectMayowazuIkitaHitodama, 150, 15.0, 3);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             if ((fabsf(position_x - attack_state.opponent->position_x) < 60.0 &&
                  attack_state.opponent->position_y > position_y) ||
@@ -332,7 +321,7 @@ void KomachiObject::update_action()
                     pkt[2] = 4;
                     SPAWN_UNPARENTED_WITH(KomachiObjectMayowazuIkitaHitodama, 1, pkt);
                 }
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             break;
@@ -340,13 +329,13 @@ void KomachiObject::update_action()
         case 1:
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5) ||
                 spawn_burst_if_ordered())
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             count_projectile_graze(0);
             if (sequence_time % 3 == 0)
                 TRAIL_Y(KomachiObjectMayowazuIkitaHitodama, 2);
             if (attack_state.collision_result != 0) {
                 BURST(KomachiObjectMayowazuIkitaHitodama, 150, 15.0, 3);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             spawn_params[SpawnParamSpeed] =
                 lookup_orientation_sine_quantized_abs(sequence_time * 6) * 3.0 + 5.0;
@@ -367,15 +356,15 @@ void KomachiObject::update_action()
             break;
         case 4:
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 5))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (spawn_burst_if_ordered())
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             count_projectile_graze(0);
             if (sequence_time % 3 == 0)
                 TRAIL_Y(KomachiObjectMayowazuIkitaHitodama, 2);
             if (attack_state.collision_result != 0) {
                 BURST(KomachiObjectMayowazuIkitaHitodama, 150, 15.0, 3);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             spawn_params[SpawnParamSpeed] =
                 lookup_orientation_sine_quantized_abs(sequence_time * 6) * 3.0 + 5.0;
@@ -385,15 +374,15 @@ void KomachiObject::update_action()
             break;
         case 5:
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 2))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (spawn_burst_if_ordered())
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             count_projectile_graze(0);
             if (sequence_time % 3 == 0)
                 TRAIL_Y(KomachiObjectMayowazuIkitaHitodama, 2);
             if (attack_state.collision_result != 0) {
                 BURST(KomachiObjectMayowazuIkitaHitodama, 150, 15.0, 3);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             spawn_params[SpawnParamSpeed] =
                 lookup_orientation_sine_quantized_abs(sequence_time * 6) * 3.0 + 5.0;
@@ -403,13 +392,13 @@ void KomachiObject::update_action()
             break;
         }
         if (OUTSIDE_BOUNDS(1680.0, -400.0, 1360.0f, -400.0))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         STEP_POSITION();
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     }
     case KomachiObjectReaperScythe:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
             count_projectile_graze(0);
@@ -428,33 +417,33 @@ void KomachiObject::update_action()
             break;
         }
         if (advance_frame_and_dispatch())
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(1))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(2))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(3))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(4))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(5))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         return;
 
     case KomachiObjectPassingHitodama:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (sequence_time % 3 == 0)
                 TRAIL(KomachiObjectMayowazuIkitaHitodama, 2);
             count_projectile_graze(0);
             if (attack_state.collision_result != 0 ||
                 position_y != stage_surface_height_at_x(this)) {
                 BURST(KomachiObjectPassingHitodama, 150, 15.0, 1);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             break;
@@ -468,7 +457,7 @@ void KomachiObject::update_action()
             break;
         case 2:
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (sequence_time % 2 == 0)
                 TRAIL(KomachiObjectPassingHitodama, 3);
             count_projectile_graze(0);
@@ -476,7 +465,7 @@ void KomachiObject::update_action()
             if (attack_state.collision_result != 0 ||
                 position_y != stage_surface_height_at_x(this)) {
                 BURST(KomachiObjectPassingHitodama, 150, 15.0, 1);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             break;
@@ -485,26 +474,26 @@ void KomachiObject::update_action()
                 velocity_y += accel_0;
                 color_alpha -= 6;
             } else {
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             break;
         }
         if (OUTSIDE_BOUNDS(1680.0, -400.0, 1360.0f, -400.0))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         STEP_POSITION();
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
 
     case KomachiObjectJibakurei:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5)) {
                 BURST(KomachiObjectJibakurei, 50, 5.0, 2);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             if (spawn_burst_if_ordered())
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             velocity_y -= 0.5;
             if (velocity_y < -6.0f)
                 velocity_y = -6.0f;
@@ -512,7 +501,7 @@ void KomachiObject::update_action()
             count_recoverable_clash(4);
             if (attack_state.collision_result != 0 || sequence_time >= 120) {
                 BURST_AND_VEL(KomachiObjectJibakurei, 50, 5.0, 2);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             break;
         case 1:
@@ -523,13 +512,13 @@ void KomachiObject::update_action()
             break;
         }
         if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1360.0f, -100.0))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         STEP_POSITION();
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
 
     case KomachiObjectDakkonNoGiA:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
             SET_SCALE(scale_x + 0.015f);
@@ -554,7 +543,7 @@ void KomachiObject::update_action()
             position_y += velocity_y * 0.25;
             break;
         }
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
 
     case KomachiObjectDakkonNoGiB: {
         switch (sequence_index) {
@@ -623,14 +612,14 @@ void KomachiObject::update_action()
             }
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 1)) {
                 BURST(KomachiObjectJibakurei, 50, 5.0, 2);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             if (spawn_burst_if_ordered())
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             velocity_y += 0.05f;
             if (attack_state.collision_result != 0 || sequence_time >= 30) {
                 BURST(KomachiObjectJibakurei, 50, 5.0, 2);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             STEP_POSITION();
             break;
@@ -642,11 +631,11 @@ void KomachiObject::update_action()
             STEP_POSITION();
             break;
         }
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     }
     case KomachiObjectMugenNoMichi: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
             float pkt[3];
@@ -722,7 +711,7 @@ void KomachiObject::update_action()
             EXPANDING_TAIL();
             break;
         }
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     }
     case KomachiObjectTrialWelcome:
         if (sequence_index == 0) {
@@ -752,19 +741,19 @@ void KomachiObject::update_action()
                 FADE_GE(7);
             }
         }
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
 
     case KomachiObjectLazyFuyuureiB:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
                 BURST(KomachiObjectLazyFuyuureiB, 50, 5.0, 1);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             if (spawn_burst_if_ordered())
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             ORBIT_WAVE_FACING();
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 ++attack_state.remaining_hits;
@@ -772,7 +761,7 @@ void KomachiObject::update_action()
             }
             if (attack_state.collision_result != 0) {
                 BURST_AND_VEL(KomachiObjectLazyFuyuureiB, 50, 5.0, 1);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             break;
         case 1:
@@ -780,18 +769,18 @@ void KomachiObject::update_action()
             break;
         }
         if (OUTSIDE_BOUNDS(1480.0f, -200.0, 1860.0, -600.0f))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         STEP_POSITION();
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
 
     case Komachi::BURSTABLE_ORB: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case Komachi::ORB_DRIFT: {
             float pkt[3];
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (sequence_time >= 90) {
                 FADE_GE(10);
             } else {
@@ -826,15 +815,15 @@ void KomachiObject::update_action()
             FADE_GE(20);
             break;
         }
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     }
     case KomachiObjectLonelyJibakureiB:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
             if (spawn_burst_if_ordered())
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             SET_SCALE(lookup_orientation_sine_quantized_abs(sequence_time * 3) * 0.2f + 1.0);
             if ((position_x - attack_state.opponent->position_x) * facing < 0.0) {
                 velocity_x += 0.2f;
@@ -862,12 +851,12 @@ void KomachiObject::update_action()
                   owner_character->current_action == KomachiSkillLonelyJibakurei + SkillStrong) &&
                  owner_character->sequence_index == 0 && owner_character->frame_index == 0)) {
                 BURST_AND_VEL(KomachiObjectLonelyJibakureiB, 50, 5.0, 1);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             if (attack_state.opponent->attack_state.health <= 0 ||
                 owner_character->attack_state.health <= 0) {
                 BURST(KomachiObjectLonelyJibakureiB, 50, 5.0, 1);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             STEP_POSITION();
             break;
@@ -876,18 +865,18 @@ void KomachiObject::update_action()
             break;
         }
         if (OUTSIDE_BOUNDS(1680.0, -400.0, 1360.0f, -400.0))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (advance_frame_and_dispatch())
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(1))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(2))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         return;
 
     case KomachiObjectRiverFlow:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 1:
             SET_SCALE(scale_x + growth_0);
@@ -900,21 +889,21 @@ void KomachiObject::update_action()
             STEP_POSITION();
             break;
         }
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
 
     case KomachiObjectWanderingFuyuurei:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
             if (spawn_burst_if_ordered())
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             ORBIT_WAVE_UNCAPTURED();
             count_projectile_graze(0);
             count_recoverable_clash(2);
             if (attack_state.collision_result != 0) {
                 BURST_AND_VEL(KomachiObjectWanderingFuyuurei, 50, 5.0, 1);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             break;
         case 1:
@@ -922,13 +911,13 @@ void KomachiObject::update_action()
             break;
         }
         if (OUTSIDE_BOUNDS(1680.0, -400.0, 1360.0f, -400.0))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (advance_frame_and_dispatch())
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(1))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(2))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         return;
 
     case KomachiObjectYaegiriFerry: {
@@ -965,15 +954,15 @@ void KomachiObject::update_action()
             break;
         }
         if (OUTSIDE_BOUNDS(1480.0f, -200.0, 1860.0, -600.0f))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         STEP_POSITION();
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     }
     case KomachiObjectFushakuShinmyou:
         switch (sequence_index) {
         case 0:
             if (owner_character->current_action != KomachiSpellFushakuShinmyou)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (state_0 == 0) {
                 spawn_params[SpawnParamHeading] += 2.0;
                 position_x =
@@ -1054,14 +1043,14 @@ void KomachiObject::update_action()
                     position_y = attack_state.opponent->position_y + 100.0;
                     if (owner_character->state_0 == 0)
                         owner_character->state_0 = 1;
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 }
                 STEP_POSITION();
             }
             break;
         case 1:
             if (owner_character->current_action != KomachiSpellFushakuShinmyou)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (state_0 == 0) {
                 spawn_params[SpawnParamHeading] -= 2.0;
                 position_x =
@@ -1169,15 +1158,15 @@ void KomachiObject::update_action()
             FADE_GE(15);
             break;
         }
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
 
     case KomachiObjectGrudgeJibakurei:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
             if (spawn_burst_if_ordered())
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             SET_SCALE(lookup_orientation_sine_quantized_abs(sequence_time * 3) * 0.2f + 1.0);
             if ((position_x - attack_state.opponent->position_x) * facing < 0.0) {
                 velocity_x += 0.2f;
@@ -1201,12 +1190,12 @@ void KomachiObject::update_action()
             }
             if (sequence_time >= 900) {
                 BURST_AND_VEL(KomachiObjectGrudgeJibakurei, 50, 5.0, 1);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             if (attack_state.opponent->attack_state.health <= 0 ||
                 owner_character->attack_state.health <= 0) {
                 BURST(KomachiObjectGrudgeJibakurei, 50, 5.0, 1);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             STEP_POSITION();
             break;
@@ -1215,18 +1204,18 @@ void KomachiObject::update_action()
             break;
         }
         if (OUTSIDE_BOUNDS(1680.0, -400.0, 1360.0f, -400.0))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (advance_frame_and_dispatch())
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(1))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (RETURN_ON_ENTRY_PHASE(2))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         return;
 
     case KomachiObjectSenbetsuScythe: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
             {
@@ -1264,7 +1253,7 @@ void KomachiObject::update_action()
                 packet[2] = 2;
                 SPAWN_UNPARENTED_WITH(KomachiObjectSenbetsuScythe, -1, packet);
             }
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         }
         case 1:
             spawn_params[SpawnParamSpeed] *= 0.95f;
@@ -1289,11 +1278,11 @@ void KomachiObject::update_action()
             STEP_POSITION();
             break;
         }
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     }
     case KomachiObjectMugenNoHazama: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
             float pkt[3];
@@ -1360,11 +1349,11 @@ void KomachiObject::update_action()
             EXPANDING_TAIL();
             break;
         }
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     }
     case KomachiStoryObjectAwakenedJibakurei: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
             if (owner_character->attack_state.health <= 0) {
@@ -1375,7 +1364,7 @@ void KomachiObject::update_action()
                     pkt[2] = 1;
                     SPAWN_UNPARENTED_WITH(KomachiStoryObjectAwakenedJibakurei, 1, pkt);
                 }
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             if (color_alpha < 245)
                 color_alpha += 10;
@@ -1453,7 +1442,7 @@ void KomachiObject::update_action()
             }
             STEP_POSITION();
             if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1060.0f, -200.0))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             break;
         case 5:
             spawn_params[SpawnParamSpeed] -= 0.5;
@@ -1468,11 +1457,11 @@ void KomachiObject::update_action()
             FADE_GT(8);
             break;
         }
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     }
     case KomachiStoryObjectSenbetsuScythe: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
             float pkt[3];
@@ -1591,7 +1580,7 @@ void KomachiObject::update_action()
                 SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, packet);
                 packet[2] = 9;
                 SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, packet);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             position_y += velocity_y;
             break;
@@ -1617,7 +1606,7 @@ void KomachiObject::update_action()
                 SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, packet);
                 packet[2] = 9;
                 SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, packet);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             position_y += velocity_y;
             break;
@@ -1643,7 +1632,7 @@ void KomachiObject::update_action()
                 SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, packet);
                 packet[2] = 9;
                 SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, packet);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             position_y += velocity_y;
             break;
@@ -1669,17 +1658,17 @@ void KomachiObject::update_action()
                 SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, packet);
                 packet[2] = 9;
                 SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, packet);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             position_y += velocity_y;
             break;
         }
         }
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     }
     case KomachiStoryObjectSoulGameA: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
             count_projectile_graze(0);
@@ -1693,7 +1682,7 @@ void KomachiObject::update_action()
                     pkt[2] = 1;
                     SPAWN_UNPARENTED_WITH(KomachiStoryObjectSoulGameA, 1, pkt);
                 }
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             STEP_POSITION();
@@ -1717,7 +1706,7 @@ void KomachiObject::update_action()
             FADE_GE(5);
             break;
         }
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     }
     case KomachiStoryObjectSoulGameB:
         switch (sequence_index) {
@@ -1773,19 +1762,19 @@ void KomachiObject::update_action()
             STEP_POSITION();
             break;
         }
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
 
     case FighterObjectParticle:
         update_ping_pong_motion_and_periodic_spawn();
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
 
     case KomachiObjectRiverFlowCastEffect:
         position_x = owner_character->position_x - facing * 82;
         position_y = owner_character->position_y + 132.0;
         if (owner_character->current_action != KomachiSpellRiverFlow ||
             owner_character->sequence_index != 1)
-            RETIRE();
-        FRAME_EXIT();
+            DEACTIVATE_AND_RETURN();
+        DEACTIVATE_AFTER_LAST_FRAME();
 
     case FighterObjectStoryCarrier:
         switch (sequence_index) {
@@ -1793,7 +1782,7 @@ void KomachiObject::update_action()
         case 1:
             owner_character->position_x = position_x;
             if (position_x > 1480.0f || position_x < -200.0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (sequence_index >= 1)
                 velocity_y -= acceleration_y;
             break;

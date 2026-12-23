@@ -490,13 +490,6 @@ void Reimu::update_cpu_action_policy()
     if (condition && hand_count > 0 && RANDOM_BELOW(1000) < limit && \
         hand[0].record_id == sequence)                               \
     INPUT_DONE
-#define PRESS_VERTICAL_FIRST_AND_BREAK(button, x, y) \
-    {                                                \
-        button = 2;                                  \
-        input_vertical = y;                          \
-        input_horizontal = x;                        \
-        break;                                       \
-    }
                 if (position_y == 0.0f) {
                     if (attack_state.opponent->position_y == 0.0f) {
                         if (distance_x <= 90.0f) {
@@ -739,7 +732,6 @@ void Reimu::update_cpu_action_policy()
                         input_horizontal = 0;
                     }
                 }
-#undef PRESS_VERTICAL_FIRST_AND_BREAK
 #undef TRY_SPELL_IF_HELD
             } while (0);
     }

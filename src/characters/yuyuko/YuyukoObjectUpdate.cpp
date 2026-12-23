@@ -18,12 +18,6 @@
 using namespace th105;
 
 namespace th105 {
-#define STEP_POSITION()                    \
-    do {                                   \
-        position_x += facing * velocity_x; \
-        position_y += velocity_y;          \
-    } while (0)
-#define SET_SCALE(v) scale_y = scale_x = v
 } // namespace th105
 
 void YuyukoObject::update_action()
@@ -2667,7 +2661,5 @@ void YuyukoObject::update_action()
 }
 
 namespace th105 {
-#undef STEP_POSITION
-#undef SET_SCALE
 
 } // namespace th105

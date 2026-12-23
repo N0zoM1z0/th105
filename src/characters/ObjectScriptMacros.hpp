@@ -44,3 +44,58 @@
         float const product = RANDOM_FLOAT(bound) * factor; \
         scale_y = scale_x = product + base;                 \
     }
+
+#define DEACTIVATE_AND_RETURN() \
+    {                           \
+        --active;               \
+        return;                 \
+    }
+
+#define STEP_POSITION_VELOCITY_FIRST()                 \
+    do {                                               \
+        position_x = facing * velocity_x + position_x; \
+        position_y = velocity_y + position_y;          \
+    } while (0)
+
+#define AT_SEQUENCE_FRAME(n, f) (sequence_index == n && frame_timer == 0 && frame_index == f)
+
+#define ADVANCE_TO(n)                     \
+    do {                                  \
+        if (advance_frame_and_dispatch()) \
+            set_action(n);                \
+    } while (0)
+
+#define STEP_POSITION()                    \
+    do {                                   \
+        position_x += facing * velocity_x; \
+        position_y += velocity_y;          \
+    } while (0)
+
+#define SET_SCALE(v) scale_y = scale_x = v
+
+#define FADE_ABOVE_OR_RETIRE(t, d) \
+    do {                           \
+        if (color_alpha > t)       \
+            color_alpha -= d;      \
+        else {                     \
+            retire();              \
+            return;                \
+        }                          \
+    } while (0)
+
+#define DEACTIVATE_AFTER_LAST_FRAME()     \
+    {                                     \
+        if (advance_frame_and_dispatch()) \
+            --active;                     \
+        return;                           \
+    }
+
+#define RETIRE_AND_RETURN() \
+    do {                    \
+        retire();           \
+        return;             \
+    } while (0)
+
+#define SCALE_RANDOMLY_INLINE(n, factor, base) scale_y = scale_x = (random_float(n) * factor + base)
+
+#define SPAWN_AT(a, x, y, l, c) spawn_unparented_related_object(a, x, y, facing, l, payload, c)

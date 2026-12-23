@@ -23,17 +23,6 @@ namespace th105 {
         position_x += facing * velocity_x; \
         position_y += velocity_y;          \
     }
-#define RETIRE()  \
-    {             \
-        --active; \
-        return;   \
-    }
-#define FRAME_EXIT()                      \
-    {                                     \
-        if (advance_frame_and_dispatch()) \
-            --active;                     \
-        return;                           \
-    }
 #define CONTACT2468                                                       \
     (attack_state.collision_result == th105::CollisionGuardContact ||     \
      attack_state.collision_result == th105::CollisionClashInterrupted || \
@@ -110,10 +99,10 @@ void SakuyaObject::update_action()
     switch (current_action) {
     case SakuyaObjectShot6B:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (sequence_index <= 2) {
             if (frame_index < 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 2))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (frame_index == 0)
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             else
@@ -134,23 +123,23 @@ void SakuyaObject::update_action()
                 rotation_z -= 30.0;
                 velocity_y -= 0.5;
                 if (color_alpha <= 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
             }
         }
         if (sequence_index == 3 || sequence_index == 7) {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             facing = parent_object->facing;
             if (parent_object->frame_index != 0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             facing = parent_object->facing;
         }
         if (sequence_index >= 4 && sequence_index <= 6) {
             if (frame_index < 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (frame_timer == 0 && frame_index == 0)
                 replace_secondary_animation(994, 4.0f, 5, 2, 2);
             if (frame_index < 2 &&
@@ -167,13 +156,13 @@ void SakuyaObject::update_action()
                 rotation_z -= 30.0;
                 velocity_y -= 0.5;
                 if (color_alpha <= 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
             }
         }
         STEP_POSITION();
         if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1000.0, -160.0f))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (advance_frame_and_dispatch())
             --active;
         if (frame_timer == 0 && frame_index == 2)
@@ -181,13 +170,13 @@ void SakuyaObject::update_action()
         return;
     case SakuyaObjectShotCA:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
         case 1:
         case 2: {
             if (frame_index < 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (frame_timer == 0 && frame_index == 0)
                 replace_secondary_animation(994, 4.0f, 10, 2, 2);
             if (frame_index < 2) {
@@ -207,16 +196,16 @@ void SakuyaObject::update_action()
                 rotation_z -= 30.0;
                 velocity_y -= 0.5;
                 if (color_alpha <= 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
             }
         } break;
         case 3: {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             facing = parent_object->facing;
             if (parent_object->frame_index != 0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             facing = parent_object->facing;
@@ -224,7 +213,7 @@ void SakuyaObject::update_action()
         }
         STEP_POSITION();
         if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1000.0, -160.0f))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (advance_frame_and_dispatch())
             --active;
         if (frame_timer == 0 && frame_index == 2)
@@ -232,7 +221,7 @@ void SakuyaObject::update_action()
         return;
     case SakuyaObjectShot2C:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
         case 1:
@@ -240,7 +229,7 @@ void SakuyaObject::update_action()
             if (frame_timer == 0 && frame_index == 0)
                 replace_secondary_animation(994, 4.0f, 10, 2, 2);
             if (frame_index <= 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (frame_index < 3) {
                 count_projectile_graze(5);
                 if (CONTACT2468) {
@@ -262,16 +251,16 @@ void SakuyaObject::update_action()
                 rotation_z -= 30.0;
                 velocity_y -= 0.5;
                 if (color_alpha <= 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
             }
         } break;
         case 3: {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             facing = parent_object->facing;
             if (parent_object->frame_index != 2)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             facing = parent_object->facing;
@@ -279,7 +268,7 @@ void SakuyaObject::update_action()
         }
         STEP_POSITION();
         if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1000.0, -160.0f))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (advance_frame_and_dispatch())
             --active;
         if (frame_timer == 0 && frame_index == 3)
@@ -292,13 +281,13 @@ void SakuyaObject::update_action()
         return;
     case SakuyaObjectShotCB:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         // The frame-index-1 update is shared; both alpha calls remain.
         switch (sequence_index) {
         case 0:
         case 1:
             if (frame_index == 0 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (frame_timer == 0 && frame_index == 0)
                 replace_secondary_animation(994, 4.0f, 10, 2, 2);
             if (frame_index == 0) {
@@ -315,7 +304,7 @@ void SakuyaObject::update_action()
                     alpha_1 -= 20.0;
                     color_alpha = alpha_1;
                     if (alpha_1 < 0)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     set_secondary_animation_alpha(alpha_1);
                 } else if (sequence_index == 0 && velocity_y < 0 &&
                            position_y <= stage_surface_height_at_x(this)) {
@@ -333,14 +322,14 @@ void SakuyaObject::update_action()
                     velocity_y = -velocity_y * 0.5;
                 if (sequence_time >= 30) {
                     if (color_alpha <= 20)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     color_alpha -= 20;
                 }
             }
             goto step_shot_cb;
         case 2:
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             facing = parent_object->facing;
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
@@ -355,7 +344,7 @@ void SakuyaObject::update_action()
         case 3:
         case 4:
             if (frame_index == 0 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (frame_timer == 0 && frame_index == 0)
                 replace_secondary_animation(994, 4.0f, 10, 2, 2);
             if (frame_index == 0) {
@@ -372,7 +361,7 @@ void SakuyaObject::update_action()
                     alpha_1 -= 20.0;
                     color_alpha = alpha_1;
                     if (alpha_1 < 0)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     set_secondary_animation_alpha(alpha_1);
                 } else if (sequence_index == 3) {
                     if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
@@ -398,7 +387,7 @@ void SakuyaObject::update_action()
                     velocity_y = -velocity_y * 0.5;
                 if (sequence_time >= 30) {
                     if (color_alpha <= 20)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     color_alpha -= 20;
                 }
             }
@@ -577,7 +566,7 @@ void SakuyaObject::update_action()
                 if (color_alpha > 20)
                     color_alpha -= 20;
                 else
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
             } else {
                 position_x = facing * owner_character->velocity_x + owner_character->position_x;
                 position_y = owner_character->velocity_y + owner_character->position_y;
@@ -594,7 +583,7 @@ void SakuyaObject::update_action()
                 owner_character->sequence_index > 2) {
                 advance_orbit();
                 if (color_alpha <= 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 20;
             } else {
                 advance_orbit();
@@ -610,7 +599,7 @@ void SakuyaObject::update_action()
                 owner_character->sequence_index > 2) {
                 advance_orbit();
                 if (color_alpha <= 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 20;
             } else {
                 advance_orbit();
@@ -623,10 +612,10 @@ void SakuyaObject::update_action()
         return;
     case SakuyaObjectBounceNoBounce:
         if (attack_state.collision_result == th105::CollisionClashOverpowered || is_outside_wide())
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (sequence_index <= 2 && frame_index < 2 &&
             emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (sequence_index == 0 || sequence_index == 1 || sequence_index == 2) {
             if (frame_index == 0) {
                 if (CONTACT24768) {
@@ -641,7 +630,7 @@ void SakuyaObject::update_action()
                     alpha_1 -= 20.0;
                     color_alpha = alpha_1;
                     if (alpha_1 < 0)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 } else if (sequence_index < 2) {
                     if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
                         velocity_x = -velocity_x;
@@ -673,37 +662,37 @@ void SakuyaObject::update_action()
                     velocity_y = -velocity_y * 0.5;
                 if (sequence_time >= 30) {
                     if (color_alpha <= 20)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     color_alpha -= 20;
                 }
             }
         }
         if (sequence_index == 3) {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             facing = parent_object->facing;
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             rotation_z = parent_object->rotation_z;
             if (parent_object->attack_state.remaining_hits <= 0) {
                 if (color_alpha < 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 20;
             }
             if (parent_object->frame_index > 0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
         }
         STEP_POSITION();
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     case SakuyaObjectMagicStarSword:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0)
             replace_secondary_animation(994, 6.0f, 30, 2, 2);
         if (sequence_index == 0) {
             if (frame_index == 0) {
                 if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 2))
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 count_projectile_graze(10);
                 if (attack_state.collision_result == th105::CollisionGuardContact ||
@@ -722,23 +711,23 @@ void SakuyaObject::update_action()
                 velocity_y -= 0.35f;
                 rotation_z -= 30.0;
                 if (color_alpha <= 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
             }
         }
         if (sequence_index == 1) {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             facing = parent_object->facing;
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             rotation_z = parent_object->rotation_z;
             if (parent_object->frame_index > 0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
         }
         STEP_POSITION();
         if (OUTSIDE_BOUNDS(1680.0, -400.0, 1000.0, -160.0f))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (advance_frame_and_dispatch())
             --active;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
@@ -762,7 +751,7 @@ void SakuyaObject::update_action()
             if (random_2 > 4)
                 rotation_y -= step_4;
             if (color_alpha <= 8)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 8;
         }
         if (sequence_index == 6 || sequence_index == 7) {
@@ -771,7 +760,7 @@ void SakuyaObject::update_action()
             position_x += facing * velocity_x;
             if (frame_index > 0) {
                 if (color_alpha <= 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
             }
         }
@@ -783,7 +772,7 @@ void SakuyaObject::update_action()
             scale_y = scale_x = delta + scale_x;
             if (sequence_time >= 5) {
                 if (color_alpha <= 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
             }
         }
@@ -792,15 +781,15 @@ void SakuyaObject::update_action()
             position_y += velocity_y;
             position_x += facing * velocity_x;
             if (color_alpha <= 20)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 20;
         }
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     case SakuyaObjectPropellingSilver:
         switch (sequence_index) {
         case 0:
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 2))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             rotation_z += 20.0;
             if (frame_index <= 1) {
                 params = spawn_params;
@@ -851,19 +840,19 @@ void SakuyaObject::update_action()
                 if (color_alpha > 10)
                     color_alpha -= 10;
                 else
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
             }
             break;
         case 1:
             rotation_z -= 20.0;
             radius_0 += 15.0;
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             facing = parent_object->facing;
             position_x = facing * parent_object->velocity_x + parent_object->position_x;
             position_y = parent_object->velocity_y + parent_object->position_y;
             if (parent_object->frame_index != 1)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             break;
         case 2:
             advance_fade_scale(*this);
@@ -881,7 +870,7 @@ void SakuyaObject::update_action()
                     if (color_alpha >= 10)
                         color_alpha -= 10;
                     else
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
             }
             break;
@@ -901,7 +890,7 @@ void SakuyaObject::update_action()
                     if (color_alpha >= 10)
                         color_alpha -= 10;
                     else
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
             }
             break;
@@ -915,7 +904,7 @@ void SakuyaObject::update_action()
         if (attack_state.collision_result == th105::CollisionClashOverpowered ||
             (sequence_index <= 2 && frame_index < 2 &&
              emit_repeated_effects_for_owner_state(ScatterOnOwnerAirHit, 3, 5)))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (sequence_index == 0 || sequence_index == 1 || sequence_index == 2) {
             if (frame_timer == 0 && frame_index == 0)
                 replace_secondary_animation(994, 6.0f, 40, 2, 2);
@@ -943,7 +932,7 @@ void SakuyaObject::update_action()
                     alpha_1 -= 20.0;
                     color_alpha = alpha_1;
                     if (alpha_1 < 0)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     set_secondary_animation_alpha(alpha_1);
                 } else if (sequence_index <= 2 && attack_state.remaining_hits > 1) {
                     if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
@@ -988,7 +977,7 @@ void SakuyaObject::update_action()
                     velocity_y = -velocity_y * 0.5;
                 if (sequence_time >= 30) {
                     if (color_alpha <= 20)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     color_alpha -= 20;
                 }
             }
@@ -1002,26 +991,26 @@ void SakuyaObject::update_action()
                 rotation_z = parent_object->rotation_z;
                 if (parent_object->attack_state.remaining_hits <= 0) {
                     if (color_alpha < 20)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     color_alpha -= 20;
                 }
                 if (parent_object->frame_index > 0)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
             } else {
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
         }
         STEP_POSITION();
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     case SakuyaObjectRikenNoKen:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
         case 1:
         case 2: {
             if (frame_index < 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 2, 5))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (frame_timer == 0 && frame_index == 2) {
                 replace_secondary_animation(994, 4.0f, 10, 2, 2);
                 float payload[3] = {spawn_params[SpawnParamHeading], 0, 3};
@@ -1064,16 +1053,16 @@ void SakuyaObject::update_action()
                 rotation_z -= 30.0;
                 velocity_y -= 0.5;
                 if (color_alpha <= 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
             }
         } break;
         case 3: {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             facing = parent_object->facing;
             if (parent_object->frame_index != 2)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = facing * parent_object->velocity_x + parent_object->position_x;
             position_y = parent_object->velocity_y + parent_object->position_y;
             facing = parent_object->facing;
@@ -1081,7 +1070,7 @@ void SakuyaObject::update_action()
         }
         STEP_POSITION();
         if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1000.0, -160.0f))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (advance_frame_and_dispatch())
             --active;
         if (frame_timer == 0 && frame_index == 3)
@@ -1089,11 +1078,11 @@ void SakuyaObject::update_action()
         return;
     case SakuyaObjectPerfectMaidA:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
             if (frame_index < 2 && emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (frame_index == 0)
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (frame_index == 1) {
@@ -1128,22 +1117,22 @@ void SakuyaObject::update_action()
                 velocity_x = 0;
                 velocity_y = 0;
                 if (sequence_time >= 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
             }
             if (frame_index == 4) {
                 rotation_z -= 5.0;
                 velocity_y -= 0.5;
                 if (color_alpha <= 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
             }
         } break;
         case 1: {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             facing = parent_object->facing;
             if (parent_object->frame_index != 2)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = facing * parent_object->velocity_x + parent_object->position_x;
             position_y = parent_object->velocity_y + parent_object->position_y;
             facing = parent_object->facing;
@@ -1154,18 +1143,18 @@ void SakuyaObject::update_action()
                 scale_x = 1;
             scale_y = scale_x;
             if (sequence_time >= 20)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
         } break;
         }
         STEP_POSITION();
         if (OUTSIDE_BOUNDS(1580.0f, -300.0f, 1200.0f, -300.0f))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (advance_frame_and_dispatch())
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (frame_timer == 0 && frame_index == 3)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         return;
     case SakuyaObjectMelee:
         switch (sequence_index) {
@@ -1173,14 +1162,14 @@ void SakuyaObject::update_action()
             position_x = owner_character->position_x;
             position_y = owner_character->position_y;
             if (owner_character->current_action != FighterAirAttack2A)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
         } break;
         case 1: {
             position_x = owner_character->position_x;
             position_y = owner_character->position_y;
             if (owner_character->current_action != FighterAttack3A &&
                 owner_character->current_action != FighterAirAttack8A)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
         } break;
         case 2: {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -1194,7 +1183,7 @@ void SakuyaObject::update_action()
             scale_y = scale_x = scale_x + 0.02f;
             if (sequence_time >= 0) {
                 if (color_alpha <= 5)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 5;
             }
             position_x += facing * velocity_x;
@@ -1212,7 +1201,7 @@ void SakuyaObject::update_action()
         return;
     case SakuyaObjectKillingDoll:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (sequence_index == 0) {
             spawn_params[SpawnParamSpeed] -= 2.0;
             if (spawn_params[SpawnParamSpeed] < 1) {
@@ -1246,30 +1235,30 @@ void SakuyaObject::update_action()
             spawn_params[SpawnParamSpeed] += 0.2f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (OUTSIDE_BOUNDS(1680.0, -400.0, 1300.0f, -360.0f))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
         }
         if (sequence_index == 4) {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = facing * parent_object->velocity_x + parent_object->position_x;
             position_y = parent_object->velocity_y + parent_object->position_y;
             rotation_z = parent_object->rotation_z;
             if (parent_object->frame_index > 0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
         }
         if (sequence_index == 5) {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = facing * parent_object->velocity_x + parent_object->position_x;
             position_y = parent_object->velocity_y + parent_object->position_y;
             rotation_z = parent_object->rotation_z;
             scale_x += 0.1f;
             scale_y *= 0.95f;
             if (parent_object->frame_index > 0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
         }
         STEP_POSITION();
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     case Sakuya::ALTERNATING_STOP_SCREEN_EFFECT:
         rotation_z += 0.25;
         if (owner_character->alternating_time_stop_ticks <= 0 || flag_0 != 0)
@@ -1282,7 +1271,7 @@ void SakuyaObject::update_action()
             if (color_alpha > 10)
                 color_alpha -= 10;
             else
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
         }
         return;
     case SakuyaObjectInscribeRedSoul:
@@ -1294,9 +1283,9 @@ void SakuyaObject::update_action()
             ((owner_character->current_action > FighterLastBeforeHitReaction &&
               owner_character->current_action < FighterStandingGuardFirst) ||
              owner_character->current_action != SakuyaSpellInscribeRedSoul || sequence_time >= 15))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         STEP_POSITION();
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     case SakuyaObjectNightMistMurderer:
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             --active;
@@ -1346,27 +1335,27 @@ void SakuyaObject::update_action()
         if (sequence_index == 2) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (sequence_time >= 180)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
         }
         if (sequence_index == 4) {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = facing * parent_object->velocity_x + parent_object->position_x;
             position_y = parent_object->velocity_y + parent_object->position_y;
             rotation_z = parent_object->rotation_z;
             if (parent_object->frame_index > 0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
         }
         if (sequence_index == 5) {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = facing * parent_object->velocity_x + parent_object->position_x;
             position_y = parent_object->velocity_y + parent_object->position_y;
             rotation_z = parent_object->rotation_z;
             scale_x += 0.1f;
             scale_y *= 0.95f;
             if (parent_object->frame_index > 0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
         }
         if (sequence_index == 6) {
             scale_y = scale_x = scale_x - 0.01f;
@@ -1381,7 +1370,7 @@ void SakuyaObject::update_action()
         if (sequence_index == 7) {
             scale_y = scale_x = scale_x + 0.2f;
             if (color_alpha <= 30)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 30;
             color_blue -= 30;
             color_green -= 30;
@@ -1404,7 +1393,7 @@ void SakuyaObject::update_action()
             if (color_alpha > 10)
                 color_alpha -= 10;
             else
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
         }
         return;
     case SakuyaObjectSoulSculpture:
@@ -1418,13 +1407,13 @@ void SakuyaObject::update_action()
             spawn_params[SpawnParamSpeed] += 1.0;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (sequence_time >= 120 || scale_y <= 0.1f)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
         }
         if (sequence_index == 2 &&
             ((owner_character->current_action > FighterLastBeforeHitReaction &&
               owner_character->current_action < FighterStandingGuardFirst) ||
              owner_character->current_action != SakuyaSpellSoulSculpture || sequence_time >= 40))
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         STEP_POSITION();
         if (advance_frame_and_dispatch())
             --active;
@@ -1433,7 +1422,7 @@ void SakuyaObject::update_action()
         return;
     case SakuyaObjectSilverBound:
         if (attack_state.collision_result == th105::CollisionClashOverpowered || is_outside_wide())
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (sequence_index <= 2) {
             if (frame_index == 0) {
                 if (CONTACT24768) {
@@ -1448,7 +1437,7 @@ void SakuyaObject::update_action()
                     alpha_1 -= 20.0;
                     color_alpha = alpha_1;
                     if (alpha_1 < 0)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 } else if (sequence_index < 1) {
                     if (facing * velocity_x > 0 && position_x >= g_battle_camera.viewport_right) {
                         velocity_x = -velocity_x;
@@ -1487,31 +1476,31 @@ void SakuyaObject::update_action()
                     velocity_y = -velocity_y * 0.5;
                 if (sequence_time >= 30) {
                     if (color_alpha <= 20)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     color_alpha -= 20;
                 }
             }
         }
         if (sequence_index == 3) {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             facing = parent_object->facing;
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             rotation_z = parent_object->rotation_z;
             if (parent_object->attack_state.remaining_hits <= 0) {
                 if (color_alpha < 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 20;
             }
             if (parent_object->frame_index > 0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
         }
         STEP_POSITION();
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     case SakuyaObjectEternalMeek:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (sequence_index == 0) {
             if (frame_index == 0)
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -1531,7 +1520,7 @@ void SakuyaObject::update_action()
                 rotation_z -= 30.0;
                 velocity_y -= 0.5;
                 if (color_alpha <= 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
             }
         }
@@ -1555,27 +1544,27 @@ void SakuyaObject::update_action()
                 rotation_z -= 30.0;
                 velocity_y -= 0.5;
                 if (color_alpha <= 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
             }
         }
         if (sequence_index == 2 || sequence_index == 3) {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             facing = parent_object->facing;
             if (parent_object->frame_index != 0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = facing * parent_object->velocity_x + parent_object->position_x;
             position_y = parent_object->velocity_y + parent_object->position_y;
             facing = parent_object->facing;
         }
         STEP_POSITION();
         if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1000.0, -160.0f))
-            RETIRE();
-        FRAME_EXIT();
+            DEACTIVATE_AND_RETURN();
+        DEACTIVATE_AFTER_LAST_FRAME();
     case SakuyaObjectLuminesRicochet:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (sequence_index == 0) {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0)
                 replace_secondary_animation(994, 4.0f, 10, 2, 2);
@@ -1625,7 +1614,7 @@ void SakuyaObject::update_action()
                     rotation_z = -atan2_degrees(velocity_y, velocity_x);
                 }
                 if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1000.0, -160.0f))
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
             }
             if (frame_index == 1) {
                 rotation_z += 30.0;
@@ -1634,38 +1623,38 @@ void SakuyaObject::update_action()
                     velocity_y = -velocity_y * 0.5;
                 if (sequence_time >= 30) {
                     if (color_alpha <= 20)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     color_alpha -= 20;
                 }
             }
         }
         if (sequence_index == 1) {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             facing = parent_object->facing;
             position_x = facing * parent_object->velocity_x + parent_object->position_x;
             position_y = parent_object->velocity_y + parent_object->position_y;
             rotation_z = parent_object->rotation_z;
             if (parent_object->frame_index > 0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
         }
         if (sequence_index == 2) {
             scale_y = scale_x = scale_x - 0.01f;
             if (color_alpha <= 20)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 20;
         }
         if (sequence_index == 3) {
             scale_y = scale_x = scale_x + 0.1f;
             if (color_alpha <= 30)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 30;
         }
         STEP_POSITION();
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     case SakuyaObjectStopwatch:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
             rotation_z += 1.0;
@@ -1693,7 +1682,7 @@ void SakuyaObject::update_action()
             if (state_0 == 2) {
                 scale_y = scale_x = scale_x - 0.025f;
                 if (color_alpha <= 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -1702,13 +1691,13 @@ void SakuyaObject::update_action()
                 spawn_params[SpawnParamSpeed] = 1;
             STEP_POSITION();
             if (OUTSIDE_BOUNDS(1480.0f, -200.0, 1000.0, -260.0f))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             break;
         }
         case 1:
             rotation_z -= 2.0;
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             scale_x = parent_object->scale_x;
@@ -1718,7 +1707,7 @@ void SakuyaObject::update_action()
         case 2:
             rotation_z += 6.0;
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             scale_x = parent_object->scale_x;
@@ -1734,7 +1723,7 @@ void SakuyaObject::update_action()
                 scale_y = parent_object->scale_y;
                 color_alpha = parent_object->color_alpha;
             } else
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             break;
         case 4:
             advance_fade_scale(*this);
@@ -1752,7 +1741,7 @@ void SakuyaObject::update_action()
                     if (color_alpha >= 10)
                         color_alpha -= 10;
                     else
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
             }
             break;
@@ -1772,15 +1761,15 @@ void SakuyaObject::update_action()
                     if (color_alpha >= 10)
                         color_alpha -= 10;
                     else
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
             }
             break;
         }
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     case SakuyaStoryObjectSilverBound:
         if (attack_state.collision_result == th105::CollisionClashOverpowered || is_outside_wide())
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (sequence_index <= 2) {
             if (frame_index == 0) {
                 count_projectile_graze(3);
@@ -1796,7 +1785,7 @@ void SakuyaObject::update_action()
                     alpha_1 -= 20.0;
                     color_alpha = alpha_1;
                     if (alpha_1 < 0)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 } else if (sequence_index == 0 ||
                            (sequence_index == 1 && (g_battle_difficulty == DifficultyLunatic ||
                                                     g_battle_difficulty == DifficultyHard))) {
@@ -1853,31 +1842,31 @@ void SakuyaObject::update_action()
                     velocity_y = -velocity_y * 0.5;
                 if (sequence_time >= 30) {
                     if (color_alpha <= 20)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     color_alpha -= 20;
                 }
             }
         }
         if (sequence_index == 3) {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             facing = parent_object->facing;
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             rotation_z = parent_object->rotation_z;
             if (parent_object->attack_state.remaining_hits <= 0) {
                 if (color_alpha < 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 20;
             }
             if (parent_object->frame_index > 0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
         }
         STEP_POSITION();
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     case SakuyaStoryObjectStopwatch:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
             rotation_z += 1.0;
@@ -1907,7 +1896,7 @@ void SakuyaObject::update_action()
             if (state_0 == 2) {
                 scale_y = scale_x = scale_x - 0.025f;
                 if (color_alpha <= 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -1916,7 +1905,7 @@ void SakuyaObject::update_action()
                 spawn_params[SpawnParamSpeed] = 1.5f;
             STEP_POSITION();
             if (OUTSIDE_BOUNDS(1480.0f, -200.0, 1000.0, -260.0f))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             break;
         }
         case 1:
@@ -1928,12 +1917,12 @@ void SakuyaObject::update_action()
                 scale_y = parent_object->scale_y;
                 color_alpha = parent_object->color_alpha;
             } else
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             break;
         case 2:
             rotation_z += 6.0;
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             scale_x = parent_object->scale_x;
@@ -1943,7 +1932,7 @@ void SakuyaObject::update_action()
         case 3:
             rotation_z += 1.0;
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             scale_x = parent_object->scale_x;
@@ -1963,7 +1952,7 @@ void SakuyaObject::update_action()
                     if (color_alpha >= 10)
                         color_alpha -= 10;
                     else
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
             }
             break;
@@ -1983,7 +1972,7 @@ void SakuyaObject::update_action()
                     if (color_alpha >= 10)
                         color_alpha -= 10;
                     else
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
             }
             break;
@@ -2004,19 +1993,19 @@ void SakuyaObject::update_action()
                 rotation_z -= 30.0;
                 velocity_y -= 0.5;
                 if (color_alpha <= 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
             }
             STEP_POSITION();
             if (OUTSIDE_BOUNDS(1480.0f, -200.0, 1000.0, -260.0f))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             break;
         case 8:
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             facing = parent_object->facing;
             if (parent_object->frame_index != 0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             facing = parent_object->facing;
@@ -2025,7 +2014,7 @@ void SakuyaObject::update_action()
         break;
     case Sakuya::TIME_STOP_KNIFE_VOLLEY:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
         case 1:
@@ -2093,17 +2082,17 @@ void SakuyaObject::update_action()
                 rotation_z -= 30.0;
                 velocity_y -= 0.5;
                 if (color_alpha <= 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
             }
         } break;
         case 3: {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             facing = parent_object->facing;
             rotation_z = parent_object->rotation_z;
             if (parent_object->frame_index > 1)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = facing * parent_object->velocity_x + parent_object->position_x;
             position_y = parent_object->velocity_y + parent_object->position_y;
             facing = parent_object->facing;
@@ -2112,7 +2101,7 @@ void SakuyaObject::update_action()
         STEP_POSITION();
         if (position_x > 1780.0 || position_x < -500.0 || position_y > 1400.0f ||
             position_y < -560.0f)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (advance_frame_and_dispatch())
             --active;
         if (frame_timer == 0 && frame_index == 3)
@@ -2120,7 +2109,7 @@ void SakuyaObject::update_action()
         return;
     case Sakuya::TIME_STOP_KNIFE_RING:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
         case 1:
@@ -2175,17 +2164,17 @@ void SakuyaObject::update_action()
                 rotation_z -= 30.0;
                 velocity_y -= 0.5;
                 if (color_alpha <= 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
             }
         } break;
         case 3: {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             facing = parent_object->facing;
             rotation_z = parent_object->rotation_z;
             if (parent_object->frame_index > 1)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = facing * parent_object->velocity_x + parent_object->position_x;
             position_y = parent_object->velocity_y + parent_object->position_y;
             facing = parent_object->facing;
@@ -2195,7 +2184,7 @@ void SakuyaObject::update_action()
             STEP_POSITION();
         if (position_x > 1780.0 || position_x < -500.0 || position_y > 1400.0f ||
             position_y < -560.0f)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (advance_frame_and_dispatch())
             --active;
         if (frame_timer == 0 && frame_index == 3)
@@ -2203,7 +2192,7 @@ void SakuyaObject::update_action()
         return;
     case FighterObjectParticle:
         update_ping_pong_motion_and_periodic_spawn();
-        FRAME_EXIT();
+        DEACTIVATE_AFTER_LAST_FRAME();
     case FighterObjectGuardBarrier:
         if (sequence_index == 0) {
             if (owner_character->current_action > FighterCrouchingGuardFirst - 1 &&
@@ -2229,9 +2218,9 @@ void SakuyaObject::update_action()
         if (sequence_index == 1) {
             if (color_alpha >= 10) {
                 color_alpha -= 10;
-                FRAME_EXIT();
+                DEACTIVATE_AFTER_LAST_FRAME();
             }
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         }
         break;
     case FighterObjectStoryCarrier:
@@ -2241,7 +2230,7 @@ void SakuyaObject::update_action()
         case 2:
             owner_character->position_x = position_x;
             if (position_x > 1480.0f || position_x < -200.0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (sequence_index >= 1)
                 velocity_y -= acceleration_y;
             break;
@@ -2291,13 +2280,11 @@ void SakuyaObject::update_action()
         advance_frame_and_dispatch();
         return;
     }
-    FRAME_EXIT();
+    DEACTIVATE_AFTER_LAST_FRAME();
 }
 
 namespace th105 {
 #undef STEP_POSITION
-#undef RETIRE
-#undef FRAME_EXIT
 #undef CONTACT2468
 #undef CONTACT24768
 #undef PARENTED

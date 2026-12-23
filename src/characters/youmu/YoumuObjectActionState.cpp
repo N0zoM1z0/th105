@@ -16,27 +16,16 @@
 using namespace th105;
 
 namespace th105 {
-#define STEP_POSITION()                    \
-    do {                                   \
-        position_x += facing * velocity_x; \
-        position_y += velocity_y;          \
-    } while (0)
 #define FRAME_EXIT()                      \
     do {                                  \
         if (advance_frame_and_dispatch()) \
             retire();                     \
         return;                           \
     } while (0)
-#define RETIRE()  \
-    do {          \
-        retire(); \
-        return;   \
-    } while (0)
-#define SPAWN_AT(a, x, y, l, c) spawn_unparented_related_object(a, x, y, facing, l, payload, c)
 #define RADIAL_HANSHA_GEKAI_ZAN_B(final_kind, hard_only)                                           \
     {                                                                                              \
         if (owner_character->attack_state.health <= 0)                                             \
-            RETIRE();                                                                              \
+            RETIRE_AND_RETURN();                                                                   \
         if (sequence_time % 2 == 0 && count_0 < 8) {                                               \
             if (count_0 == 0)                                                                      \
                 heading_0 = spawn_params[SpawnParamHeading] + 90.0;                                \
@@ -93,7 +82,7 @@ namespace th105 {
                 }                                                                                  \
             }                                                                                      \
             owner_character->dispatch_character_wave_handle(4);                                    \
-            RETIRE();                                                                              \
+            RETIRE_AND_RETURN();                                                                   \
         }                                                                                          \
     }
 } // namespace th105
@@ -104,11 +93,11 @@ void YoumuObject::update_action()
     switch (current_action) {
     case YoumuObjectShotB:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         if (sequence_index == 0) {
             if (owner_character->current_action > FighterLastBeforeHitReaction &&
                 owner_character->current_action < FighterStandingGuardFirst)
-                RETIRE();
+                RETIRE_AND_RETURN();
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             STEP_POSITION();
             if (sequence_time % 2 == 0) {
@@ -124,19 +113,19 @@ void YoumuObject::update_action()
                 ++count_0;
             }
             if (count_0 >= spawn_params[SpawnParamLimit3])
-                RETIRE();
+                RETIRE_AND_RETURN();
         }
         if (sequence_index == 1) {
             if (frame_index == 0) {
                 if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 spawn_params[SpawnParamSpeed] += 0.5;
                 if (attack_state.collision_result != 0) {
                     next_sequence_frame();
                     attack_state.remaining_hits = 0;
                 }
                 if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1200.0f, -120.0))
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 STEP_POSITION();
             } else {
@@ -146,7 +135,7 @@ void YoumuObject::update_action()
                     color_alpha -= 15;
                     color_red -= 15;
                 } else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
         }
         if (sequence_index == 2) {
@@ -162,10 +151,10 @@ void YoumuObject::update_action()
                     color_alpha -= 15;
                     color_red -= 15;
                 } else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             } else {
                 if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             if (sequence_time == 18) {
                 payload[0] = 0;
@@ -181,25 +170,25 @@ void YoumuObject::update_action()
             if (color_alpha >= 20)
                 color_alpha -= 20;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_green -= 20;
             color_red -= 20;
         }
         FRAME_EXIT();
     case YoumuObjectPhantomChildA:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         if (sequence_index == 0) {
             if (frame_index == 0) {
                 if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 spawn_params[SpawnParamSpeed] += 0.5;
                 if (attack_state.collision_result != 0) {
                     next_sequence_frame();
                     attack_state.remaining_hits = 0;
                 }
                 if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1200.0f, -120.0))
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 STEP_POSITION();
             } else {
@@ -209,7 +198,7 @@ void YoumuObject::update_action()
                     color_alpha -= 15;
                     color_red -= 15;
                 } else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
         }
         if (sequence_index == 1) {
@@ -226,7 +215,7 @@ void YoumuObject::update_action()
                     color_alpha -= 15;
                     color_red -= 15;
                 } else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
         }
         if (sequence_index == 2) {
@@ -234,7 +223,7 @@ void YoumuObject::update_action()
             if (color_alpha >= 40)
                 color_alpha -= 40;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_green -= 40;
             color_red -= 40;
         }
@@ -242,7 +231,7 @@ void YoumuObject::update_action()
     case YoumuObjectHanshaGekaiZanA:
         attack_state.skill_index = 0;
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         if (sequence_index == 0) {
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 ++graze_count;
@@ -260,7 +249,7 @@ void YoumuObject::update_action()
                 }
             }
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0))
-                RETIRE();
+                RETIRE_AND_RETURN();
             rotation_z += 30.0;
         }
         if (sequence_index == 1) {
@@ -302,7 +291,7 @@ void YoumuObject::update_action()
                 }
             }
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 0))
-                RETIRE();
+                RETIRE_AND_RETURN();
             rotation_z += 30.0;
         }
         velocity_x *= 0.95f;
@@ -317,18 +306,18 @@ void YoumuObject::update_action()
     case YoumuObjectGengetsuZan:
         attack_state.skill_index = 1;
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         if (sequence_index == 0) {
             if (owner_character->current_action != YoumuSkillGengetsuZan &&
                 owner_character->current_action != YoumuSkillGengetsuZan + SkillStrong)
-                RETIRE();
+                RETIRE_AND_RETURN();
             position_x = facing * owner_character->velocity_x + owner_character->position_x;
             position_y = owner_character->velocity_y + owner_character->position_y;
         }
         if (sequence_index == 1) {
             if (owner_character->current_action != YoumuSkillGengetsuZan &&
                 owner_character->current_action != YoumuSkillGengetsuZan + SkillStrong)
-                RETIRE();
+                RETIRE_AND_RETURN();
             position_x = facing * owner_character->velocity_x + owner_character->position_x;
             position_y = owner_character->velocity_y + owner_character->position_y;
         }
@@ -340,10 +329,10 @@ void YoumuObject::update_action()
     case YoumuObjectShoujiRutenZan:
         attack_state.skill_index = 2;
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         if (sequence_index == 0) {
             if (owner_character->current_action != YoumuSkillShoujiRutenZan)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (owner_character->sequence_index == 0) {
                 position_x = facing * owner_character->velocity_x + owner_character->position_x;
                 position_y = owner_character->velocity_y + owner_character->position_y;
@@ -351,7 +340,7 @@ void YoumuObject::update_action()
         }
         if (sequence_index == 1) {
             if (owner_character->current_action != YoumuSkillShoujiRutenZan)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (owner_character->sequence_index == 1) {
                 position_x = facing * owner_character->velocity_x + owner_character->position_x;
                 position_y = owner_character->velocity_y + owner_character->position_y;
@@ -359,7 +348,7 @@ void YoumuObject::update_action()
         }
         if (sequence_index == 0) {
             if (owner_character->current_action != YoumuSkillShoujiRutenZan)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (owner_character->sequence_index == 2 || owner_character->sequence_index == 7) {
                 position_x = facing * owner_character->velocity_x + owner_character->position_x;
                 position_y = owner_character->velocity_y + owner_character->position_y;
@@ -376,14 +365,14 @@ void YoumuObject::update_action()
         switch (sequence_index) {
         case 0:
             if (color_alpha < 8)
-                RETIRE();
+                RETIRE_AND_RETURN();
             scale_y = scale_x = static_cast<float>(scale_x * 0.99f);
             velocity_y -= 0.15f;
             color_alpha -= 8;
             break;
         case 1:
             if (color_alpha < 20)
-                RETIRE();
+                RETIRE_AND_RETURN();
             rotation_z += 15.0;
             scale_y = scale_x = static_cast<float>(scale_x + 0.05f);
             color_alpha -= 20;
@@ -394,10 +383,10 @@ void YoumuObject::update_action()
     case YoumuObjectKekkaFuzaZan:
         attack_state.skill_index = 4;
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         if (sequence_index <= 1) {
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 if (++graze_count < 10) {
                     ++attack_state.remaining_hits;
@@ -428,7 +417,7 @@ void YoumuObject::update_action()
         }
         if (sequence_index <= 4 && sequence_index >= 3) {
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 if (++graze_count < 10) {
                     ++attack_state.remaining_hits;
@@ -458,7 +447,7 @@ void YoumuObject::update_action()
                 velocity_x = 0;
         }
         if (position_x > 1500.0f || position_x < -300.0f)
-            RETIRE();
+            RETIRE_AND_RETURN();
         STEP_POSITION();
         if (advance_frame_and_dispatch())
             retire();
@@ -481,7 +470,7 @@ void YoumuObject::update_action()
             velocity_x *= 0.98f;
             position_x += facing * velocity_x;
             if (color_alpha < 10)
-                RETIRE();
+                RETIRE_AND_RETURN();
             scale_y *= 0.92f;
             scale_x += 0.05f;
             color_alpha -= 10;
@@ -501,7 +490,7 @@ void YoumuObject::update_action()
             if (color_alpha >= 8)
                 color_alpha -= 8;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (color_alpha <= 64)
                 attack_state.remaining_hits = 0;
             scale_x += spawn_params[SpawnParamSpeed];
@@ -514,7 +503,7 @@ void YoumuObject::update_action()
             if (color_alpha >= 10)
                 color_alpha -= 10;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             rotation_z += spin_0;
             spin_0 *= 0.98f;
             scale_x += 0.1f;
@@ -527,7 +516,7 @@ void YoumuObject::update_action()
             if (color_alpha >= 10)
                 color_alpha -= 10;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         }
         STEP_POSITION();
@@ -535,7 +524,7 @@ void YoumuObject::update_action()
     case YoumuObjectUnlistedSkill:
         attack_state.skill_index = 8;
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         if (sequence_index == 0) {
             if (attack_state.collision_result == 0) {
                 if (owner_character->current_action > FighterLastBeforeHitReaction &&
@@ -543,10 +532,10 @@ void YoumuObject::update_action()
                     for (int n = 0; n < 3; ++n)
                         emit_effect(CommonEffectSmallOrb, position_x, position_y,
                                     static_cast<unsigned char>(facing), 1);
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 }
                 if (OUTSIDE_BOUNDS(1380.0f, -100.0, 800.0, -120.0))
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             } else {
                 scale_y = scale_x = static_cast<float>(scale_x - 0.01f);
@@ -555,7 +544,7 @@ void YoumuObject::update_action()
                     color_alpha -= 15;
                     color_red -= 15;
                 } else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
         }
         STEP_POSITION();
@@ -568,7 +557,7 @@ void YoumuObject::update_action()
         if (attack_state.collision_result == th105::CollisionClashOverpowered ||
             (owner_character->current_action != YoumuSkillAshikiTama &&
              owner_character->current_action != YoumuSkillAshikiTama + SkillStrong))
-            RETIRE();
+            RETIRE_AND_RETURN();
         position_relative_to_owner_offsets(150, 115);
         if (advance_frame_and_dispatch())
             retire();
@@ -577,14 +566,14 @@ void YoumuObject::update_action()
         return;
     case YoumuObjectPhantomChildD:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         switch (sequence_index) {
         case 0:
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 5))
-                RETIRE();
+                RETIRE_AND_RETURN();
             count_projectile_graze(4);
             if (OUTSIDE_BOUNDS(1480.0f, -200.0, 1300.0f, -200.0))
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (sequence_time % 3 == 0) {
                 payload[0] = RANDOM_FLOAT(360);
                 payload[1] = RANDOM_FLOAT(60) * 0.1f + 5.0;
@@ -602,7 +591,7 @@ void YoumuObject::update_action()
                     payload[2] = 1;
                     SPAWN_UNPARENTED(YoumuObjectPhantomChildD, 1, 3);
                 }
-                RETIRE();
+                RETIRE_AND_RETURN();
             }
             scale_y = scale_x = static_cast<float>(
                 lookup_orientation_cosine_quantized_abs(static_cast<float>(sequence_time * 6.0)) *
@@ -622,7 +611,7 @@ void YoumuObject::update_action()
                     color_alpha -= 15;
                     color_red -= 15;
                 } else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         case 2:
@@ -631,7 +620,7 @@ void YoumuObject::update_action()
             if (color_alpha >= 20)
                 color_alpha -= 20;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 3:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -639,7 +628,7 @@ void YoumuObject::update_action()
             if (color_alpha >= 10)
                 color_alpha -= 10;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             STEP_POSITION();
             break;
         case 4:
@@ -648,14 +637,14 @@ void YoumuObject::update_action()
             if (color_alpha >= 10)
                 color_alpha -= 10;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             STEP_POSITION();
             break;
         }
         FRAME_EXIT();
     case YoumuObjectGenseiZan:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         if (advance_frame_and_dispatch())
             retire();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
@@ -664,7 +653,7 @@ void YoumuObject::update_action()
     case YoumuObjectMeisouZan:
         if (attack_state.collision_result == th105::CollisionClashOverpowered ||
             owner_character->current_action != YoumuSpellMeisouZan)
-            RETIRE();
+            RETIRE_AND_RETURN();
         position_x = facing * owner_character->velocity_x + owner_character->position_x;
         position_y = owner_character->velocity_y + owner_character->position_y;
         if (owner_character->attack_state.hit_stop == 0) {
@@ -680,7 +669,7 @@ void YoumuObject::update_action()
                 if (color_alpha > 25)
                     color_alpha -= 25;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 color_green -= 25;
                 color_blue -= 25;
             }
@@ -695,19 +684,19 @@ void YoumuObject::update_action()
             if (color_alpha > 5)
                 color_alpha -= 5;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         }
         FRAME_EXIT();
     case YoumuObjectMiraiEigouZan:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            RETIRE_AND_RETURN();
         if (sequence_index == 1) {
             set_velocity_polar(spawn_params[SpawnParamHeading], 100);
             scale_x += 0.2f;
             scale_y -= 0.1f;
             if (scale_y <= 0.0f)
-                RETIRE();
+                RETIRE_AND_RETURN();
             STEP_POSITION();
         }
         if (sequence_index == 3) {
@@ -717,7 +706,7 @@ void YoumuObject::update_action()
                 if (color_alpha >= 10)
                     color_alpha -= 10;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
         }
         if (advance_frame_and_dispatch())
@@ -732,7 +721,7 @@ void YoumuObject::update_action()
     case YoumuObjectMeishinJikouZan:
         if (attack_state.collision_result == th105::CollisionClashOverpowered ||
             owner_character->current_action != YoumuSpellMeishinJikouZan)
-            RETIRE();
+            RETIRE_AND_RETURN();
         position_x = facing * owner_character->velocity_x + owner_character->position_x;
         position_y = owner_character->velocity_y + owner_character->position_y;
         if (owner_character->attack_state.hit_stop == 0) {
@@ -748,7 +737,7 @@ void YoumuObject::update_action()
                 if (color_alpha > 20)
                     color_alpha -= 20;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 color_green -= 20;
                 color_blue -= 20;
             }
@@ -763,7 +752,7 @@ void YoumuObject::update_action()
             if (color_alpha > 5)
                 color_alpha -= 5;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 2:
             set_velocity_polar(spawn_params[SpawnParamHeading], 6);
@@ -773,7 +762,7 @@ void YoumuObject::update_action()
                 if (color_alpha > 5)
                     color_alpha -= 5;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             STEP_POSITION();
             break;
@@ -787,7 +776,7 @@ void YoumuObject::update_action()
                 if (color_alpha >= 15)
                     color_alpha -= 15;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         case 1:
@@ -800,7 +789,7 @@ void YoumuObject::update_action()
                 STEP_POSITION();
                 color_alpha -= 5;
             } else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 2:
             scale_y += rate_0;
@@ -810,7 +799,7 @@ void YoumuObject::update_action()
                 if (color_alpha >= 15)
                     color_alpha -= 15;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         case 4:
@@ -819,11 +808,11 @@ void YoumuObject::update_action()
             if (color_alpha >= 10)
                 color_alpha -= 10;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 5:
             if (owner_character->attack_state.health <= 0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (sequence_time >= spawn_params[SpawnParamDuration1]) {
                 payload[0] = 0;
                 payload[1] = 0;
@@ -833,7 +822,7 @@ void YoumuObject::update_action()
                 SPAWN_AT(YoumuObjectOukaSenSen,
                          static_cast<float>(position_x + 100.0 - RANDOM_FLOAT(200)),
                          static_cast<float>(RANDOM_FLOAT(400) + position_y), 1, 3);
-                RETIRE();
+                RETIRE_AND_RETURN();
             }
             break;
         }
@@ -892,7 +881,7 @@ void YoumuObject::update_action()
             if (color_alpha >= 15)
                 color_alpha -= 15;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 4:
             velocity_y -= 0.4f;
@@ -903,7 +892,7 @@ void YoumuObject::update_action()
                 if (color_alpha >= 10)
                     color_alpha -= 10;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             STEP_POSITION();
             break;
@@ -1047,7 +1036,7 @@ void YoumuObject::update_action()
             if (color_alpha >= 13)
                 color_alpha -= 13;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             scale_y = scale_x = static_cast<float>(scale_x * 0.94f);
             velocity_y -= 0.1f;
             break;
@@ -1124,7 +1113,7 @@ void YoumuObject::update_action()
             if (color_alpha >= 20)
                 color_alpha -= 20;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             rotation_z += 15.0;
             scale_y = scale_x = static_cast<float>(scale_x + 0.05f);
             break;
@@ -1447,17 +1436,17 @@ void YoumuObject::update_action()
         switch (sequence_index) {
         case 0:
             if (owner_character->current_action != FighterAttack6A)
-                RETIRE();
+                RETIRE_AND_RETURN();
             position_relative_to_owner_offsets(0, 0);
             break;
         case 1:
             if (owner_character->current_action != FighterAttack3A)
-                RETIRE();
+                RETIRE_AND_RETURN();
             position_relative_to_owner_offsets(0, 0);
             break;
         }
         if (owner_character->attack_state.hit_stop == 0 && advance_frame_and_dispatch())
-            RETIRE();
+            RETIRE_AND_RETURN();
         if (frame_timer == 0 && frame_index == 0)
             retire();
         return;
@@ -1539,7 +1528,7 @@ void YoumuObject::update_action()
                 if (color_alpha >= 15)
                     color_alpha -= 15;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         case 1:
@@ -1577,7 +1566,7 @@ void YoumuObject::update_action()
                 if (color_alpha >= 5)
                     color_alpha -= 5;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             STEP_POSITION();
@@ -1594,7 +1583,7 @@ void YoumuObject::update_action()
                     attack_state.remaining_hits = 0;
                 }
                 if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1200.0f, -120.0))
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 STEP_POSITION();
             } else {
@@ -1604,7 +1593,7 @@ void YoumuObject::update_action()
                     color_alpha -= 15;
                     color_red -= 15;
                 } else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         case 3:
@@ -1614,7 +1603,7 @@ void YoumuObject::update_action()
                 color_alpha -= 15;
                 color_red -= 15;
             } else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 4:
             scale_x += spawn_params[SpawnParamSpeed];
@@ -1623,7 +1612,7 @@ void YoumuObject::update_action()
             if (color_alpha >= 10)
                 color_alpha -= 10;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_green -= 10;
             color_red -= 10;
             break;
@@ -1640,7 +1629,7 @@ void YoumuObject::update_action()
                 if (color_alpha > 5)
                     color_alpha -= 5;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         }
@@ -1652,7 +1641,7 @@ void YoumuObject::update_action()
             if (color_alpha >= 15)
                 color_alpha -= 15;
             else if (color_alpha < 15)
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 1:
             velocity_y -= 0.2f;
@@ -1663,7 +1652,7 @@ void YoumuObject::update_action()
             if (color_alpha >= 5)
                 color_alpha -= 5;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             STEP_POSITION();
             break;
         case 2:
@@ -1676,7 +1665,7 @@ void YoumuObject::update_action()
             if (color_alpha >= 20)
                 color_alpha -= 20;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 3:
         case 4:
@@ -1686,14 +1675,14 @@ void YoumuObject::update_action()
             if (color_alpha >= 10)
                 color_alpha -= 10;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 5:
             RADIAL_HANSHA_GEKAI_ZAN_B(3, 0);
             break;
         case 6:
             if (owner_character->attack_state.health <= 0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (sequence_time % interval_1 == 0 && count_0 < limit_2) {
                 payload[0] = RANDOM_FLOAT(360);
                 payload[1] = 20;
@@ -1701,7 +1690,7 @@ void YoumuObject::update_action()
                 SPAWN_UNPARENTED(YoumuObjectHanshaGekaiZanB, 1, 3);
                 ++count_0;
                 if (count_0 >= limit_2)
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             turn_heading_toward_related(0, 360, 100);
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -1721,7 +1710,7 @@ void YoumuObject::update_action()
                     attack_state.remaining_hits = 0;
                 }
                 if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1200.0f, -120.0))
-                    RETIRE();
+                    RETIRE_AND_RETURN();
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 STEP_POSITION();
             } else {
@@ -1731,7 +1720,7 @@ void YoumuObject::update_action()
                     color_alpha -= 15;
                     color_red -= 15;
                 } else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         case 8:
@@ -1747,7 +1736,7 @@ void YoumuObject::update_action()
                 if (color_alpha >= 15)
                     color_alpha -= 15;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         case 1:
@@ -1760,7 +1749,7 @@ void YoumuObject::update_action()
                 if (color_alpha >= 5)
                     color_alpha -= 5;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             STEP_POSITION();
             break;
@@ -1772,7 +1761,7 @@ void YoumuObject::update_action()
                 if (color_alpha >= 5)
                     color_alpha -= 5;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         case 3:
@@ -1783,7 +1772,7 @@ void YoumuObject::update_action()
                 if (color_alpha >= 10)
                     color_alpha -= 10;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         case 4:
@@ -1792,11 +1781,11 @@ void YoumuObject::update_action()
             if (color_alpha >= 10)
                 color_alpha -= 10;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 5:
             if (owner_character->attack_state.health <= 0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (sequence_time % 4 == 0) {
                 payload[0] = 10.0 - RANDOM_FLOAT(45);
                 payload[1] = 0;
@@ -1827,7 +1816,7 @@ void YoumuObject::update_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             STEP_POSITION();
             if (position_x < -100.0 || position_x > 1380.0f)
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 6:
         case 7:
@@ -1869,7 +1858,7 @@ void YoumuObject::update_action()
             if (color_alpha >= 15)
                 color_alpha -= 15;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case 10:
             velocity_y -= 0.4f;
@@ -1888,7 +1877,7 @@ void YoumuObject::update_action()
                 if (color_alpha >= 5)
                     color_alpha -= 5;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             STEP_POSITION();
             break;
@@ -1896,7 +1885,7 @@ void YoumuObject::update_action()
         if (advance_frame_and_dispatch())
             retire();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 9)
-            RETIRE();
+            RETIRE_AND_RETURN();
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 1) {
             for (int n = 0; n < 3; ++n) {
                 payload[0] = -RANDOM_FLOAT(90) - 45.0;
@@ -1932,7 +1921,7 @@ void YoumuObject::update_action()
                 if (color_alpha >= 15)
                     color_alpha -= 15;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             break;
         case SLASH_ACTIVE:
@@ -1943,7 +1932,7 @@ void YoumuObject::update_action()
                 if (color_alpha >= 15)
                     color_alpha -= 15;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             } else {
                 owner_character->story_slash_line_active = 1;
                 owner_character->story_slash_origin_x = position_x;
@@ -1967,11 +1956,11 @@ void YoumuObject::update_action()
                 if (color_alpha >= 5)
                     color_alpha -= 5;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             if (position_x < -100.0 || position_x > 1380.0f || position_y < -200.0 ||
                 position_y > 1000.0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             STEP_POSITION();
             break;
         case RING_SHOT:
@@ -2018,7 +2007,7 @@ void YoumuObject::update_action()
                                 ++n;
                             } while (n < fragment_count);
                         }
-                        RETIRE();
+                        RETIRE_AND_RETURN();
                     }
                 }
                 if (sequence_time >= 300 || attack_state.remaining_hits <= 0 ||
@@ -2039,11 +2028,11 @@ void YoumuObject::update_action()
                 if (color_alpha >= 5)
                     color_alpha -= 5;
                 else
-                    RETIRE();
+                    RETIRE_AND_RETURN();
             }
             if (position_x < -100.0 || position_x > 1380.0f || position_y < -200.0 ||
                 position_y > 1000.0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             STEP_POSITION();
             break;
         case SHOT_BURST:
@@ -2051,14 +2040,14 @@ void YoumuObject::update_action()
             if (color_alpha >= 10)
                 color_alpha -= 10;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         case SLASH_FLASH:
             scale_x += 0.5;
             scale_y += growth_0;
             growth_0 *= 0.95f;
             if (color_alpha < 5 || sequence_time < 15)
-                RETIRE();
+                RETIRE_AND_RETURN();
             color_alpha -= 5;
             break;
         case RING_FLASH:
@@ -2066,7 +2055,7 @@ void YoumuObject::update_action()
             if (color_alpha >= 15)
                 color_alpha -= 15;
             else
-                RETIRE();
+                RETIRE_AND_RETURN();
             break;
         }
         FRAME_EXIT();
@@ -2080,7 +2069,7 @@ void YoumuObject::update_action()
         case 2:
             owner_character->position_x = position_x;
             if (position_x > 1480.0f || position_x < -200.0)
-                RETIRE();
+                RETIRE_AND_RETURN();
             if (sequence_index >= 1)
                 velocity_y -= acceleration_y;
             break;
@@ -2133,8 +2122,5 @@ void YoumuObject::update_action()
 
 namespace th105 {
 #undef RADIAL_HANSHA_GEKAI_ZAN_B
-#undef STEP_POSITION
 #undef FRAME_EXIT
-#undef RETIRE
-#undef SPAWN_AT
 }

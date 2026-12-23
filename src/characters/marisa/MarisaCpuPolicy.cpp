@@ -480,13 +480,6 @@ void Marisa::update_cpu_action_policy()
              (position_x < attack_state.opponent->position_x && facing == 1)) &&
             (attack_state.opponent->current_action <= FighterLastBeforeDownReaction ||
              attack_state.opponent->current_action >= FighterFirstAfterDownReaction)) {
-#define PRESS_VERTICAL_FIRST_AND_BREAK(button, x, y) \
-    {                                                \
-        button = 2;                                  \
-        input_vertical = y;                          \
-        input_horizontal = x;                        \
-        break;                                       \
-    }
             if (position_y == 0.0f) {
                 if (attack_state.opponent->position_y == 0.0f) {
                     if (distance_x <= 90.0f) {
@@ -717,7 +710,6 @@ void Marisa::update_cpu_action_policy()
                     input_horizontal = 0;
                 }
             }
-#undef PRESS_VERTICAL_FIRST_AND_BREAK
         }
         break;
     }

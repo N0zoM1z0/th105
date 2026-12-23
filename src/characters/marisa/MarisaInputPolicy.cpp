@@ -12,16 +12,6 @@
 
 using namespace th105;
 namespace th105 {
-#define START_SKILL_UPRIGHT(key, cancel_blocked)  \
-    {                                             \
-        cancel_blocked = 1;                       \
-        reset_input_history(this);                \
-        if (window >= ComboCancelWindowThreshold) \
-            combo_modifiers |= ComboSkillCancel;  \
-        set_action(key);                          \
-        rotation_z = 0.0f;                        \
-        return;                                   \
-    }
 #define ACTION_MODE(key, extra)       \
     {                                 \
         set_action(key);              \
@@ -501,5 +491,4 @@ group6fc:
 
 namespace th105 {
 #undef ACTION_MODE
-#undef START_SKILL_UPRIGHT
 }
