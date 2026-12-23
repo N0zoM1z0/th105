@@ -8824,14 +8824,12 @@ The six closures of TH08's semantic playbook, for this tree:
    name, one older mismatched one and one moved source path needed fixing.
    Where a durable name is spelled differently from its symbol, the set is the
    same as before these renames.
-5. **Oracle.** A cold replay of all 810 units (1729 functions) matched after
-   the three rename batches. The parameter and file renames that followed
-   replayed their 565 affected units. The scanner then showed three numeric
-   spawn-parameter indices, left by an earlier removal of pointer aliases; the
-   one affected unit matched after naming them, and the 15 units touched by the macro
-   and label names matched. Five recorded battles ran
-   silently: four differed on no captured frame, and Youmu against Marisa showed
-   three single-frame differences at machine load 30 that did not recur when
-   that battle was run again.
+5. **Oracle.** At `f821c1ce`, after every source change of this census, a cold
+   replay of all 810 units (1729 functions) matched, the game built and linked
+   in both variants, and five recorded battles played silently differed on no
+   captured frame. An earlier run at machine load 30 had shown three
+   single-frame differences in Youmu against Marisa; they did not recur. The
+   scanner had also shown three numeric spawn-parameter indices left by an
+   earlier removal of pointer aliases, now named.
 6. **Memory.** This record and `report-semantic-debt.py --fail`. A scanner can
    reject a placeholder, not a plausible wrong name; that takes reading bodies.
