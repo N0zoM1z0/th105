@@ -396,7 +396,7 @@ void KomachiObject::update_action() {
             break;
         case 3:
             if (color_alpha >= 6) {
-                velocity_y += velocity_0;
+                velocity_y += accel_0;
                 color_alpha -= 6;
             } else {
                 RETIRE();
@@ -591,9 +591,9 @@ void KomachiObject::update_action() {
             break;
         }
         case 2:
-            ease_0 += 2.0;
-            ease_0 += (spawn_params[SpawnParamScale0] - scale_x) * 10.0;
-            set_sprite_uv_size(0, ease_0);
+            height_0 += 2.0;
+            height_0 += (spawn_params[SpawnParamScale0] - scale_x) * 10.0;
+            set_sprite_uv_size(0, height_0);
             if (flag_0 == 0 &&
                 (sequence_time >= (owner_character->skill_levels[KomachiLevelMugenNoMichi] + 6) * 30 ||
                  (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
@@ -608,9 +608,9 @@ void KomachiObject::update_action() {
             }
             break;
         case 3:
-            ease_0 += 8.0;
-            ease_0 += (spawn_params[SpawnParamScale0] - scale_x) * 30.0;
-            set_sprite_uv_size(0, ease_0);
+            height_0 += 8.0;
+            height_0 += (spawn_params[SpawnParamScale0] - scale_x) * 30.0;
+            set_sprite_uv_size(0, height_0);
             if (flag_0 == 0 &&
                 (sequence_time >= (owner_character->skill_levels[KomachiLevelMugenNoMichi] + 6) * 30 ||
                  (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
@@ -1167,9 +1167,9 @@ void KomachiObject::update_action() {
             break;
         }
         case 2: {
-            ease_0 += 2.0;
-            ease_0 += (1.0 - scale_x) * 10.0;
-            set_sprite_uv_size(0, ease_0);
+            height_0 += 2.0;
+            height_0 += (1.0 - scale_x) * 10.0;
+            set_sprite_uv_size(0, height_0);
             if (sequence_time >= 480 || attack_state.opponent->attack_state.health <= 0) flag_0 = 1;
             if (flag_0 == 0) {
                 if (fabsf(position_x - attack_state.opponent->position_x) <= 100.0) attack_state.opponent->horizontal_movement_scale = 0.1f;
@@ -1180,9 +1180,9 @@ void KomachiObject::update_action() {
             break;
         }
         case 3: {
-            ease_0 += 8.0;
-            ease_0 += (1.0 - scale_x) * 30.0;
-            set_sprite_uv_size(0, ease_0);
+            height_0 += 8.0;
+            height_0 += (1.0 - scale_x) * 30.0;
+            set_sprite_uv_size(0, height_0);
             if (sequence_time >= 180) {
                 FADE_GE(5);
                 scale_x *= AS_DOUBLE(0.98f);
@@ -1213,7 +1213,7 @@ void KomachiObject::update_action() {
             }
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            velocity_y = lookup_orientation_sine_quantized_abs(sequence_time * 4.0) * factor_0;
+            velocity_y = lookup_orientation_sine_quantized_abs(sequence_time * 4.0) * amplitude_0;
             SCALE(lookup_orientation_sine_quantized_abs(sequence_time * 6.0) * AS_DOUBLE(0.2f) + 1.0);
             {
                 double facing_value = facing;
@@ -1334,9 +1334,9 @@ void KomachiObject::update_action() {
             break;
         }
         case 2: {
-            ease_0 += 2.0;
-            ease_0 += (2.0 - scale_x) * 10.0;
-            set_sprite_uv_size(0, ease_0);
+            height_0 += 2.0;
+            height_0 += (2.0 - scale_x) * 10.0;
+            set_sprite_uv_size(0, height_0);
             if (owner_character->current_action != KomachiSenbetsuScythePattern) flag_0 = 1;
             if (flag_0 == 1) {
                 FADE_GE(5);
@@ -1347,9 +1347,9 @@ void KomachiObject::update_action() {
             break;
         }
         case 3: {
-            ease_0 += 8.0;
-            ease_0 += (2.0 - scale_x) * 30.0;
-            set_sprite_uv_size(0, ease_0);
+            height_0 += 8.0;
+            height_0 += (2.0 - scale_x) * 30.0;
+            set_sprite_uv_size(0, height_0);
             if (owner_character->current_action != KomachiSenbetsuScythePattern) flag_0 = 1;
             if (flag_0 == 1) {
                 FADE_GE(5);
@@ -1381,8 +1381,8 @@ void KomachiObject::update_action() {
             STEP();
             break;
         case 8:
-            SCALE(scale_x + ease_0);
-            ease_0 *= AS_DOUBLE(0.85f);
+            SCALE(scale_x + growth_0);
+            growth_0 *= AS_DOUBLE(0.85f);
             if (sequence_time >= 6) FADE_GT(5);
             break;
         case 9:

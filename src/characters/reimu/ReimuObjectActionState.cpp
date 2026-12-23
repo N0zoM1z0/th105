@@ -2529,8 +2529,8 @@ advance_and_retire_on_completion:
             }
             break;
         case 5:
-            rotation_z += this->aspect_0;
-            this->aspect_0 = static_cast<float>(this->aspect_0 * static_cast<double>(0.95f));
+            rotation_z += this->spin_0;
+            this->spin_0 = static_cast<float>(this->spin_0 * static_cast<double>(0.95f));
             scale_x = static_cast<float>(scale_x + static_cast<double>(0.15f));
             scale_y = static_cast<float>(scale_y * static_cast<double>(0.97f));
             if (sequence_time < 15 || color_alpha < 15)
@@ -2770,7 +2770,7 @@ advance_and_retire_on_completion:
                 --active;
                 return;
             }
-            rotation_z += this->speed_0;
+            rotation_z += this->spin_0;
             if ((static_cast<float>(facing) * velocity_x > 0.0 && position_x > 1240.0f) ||
                     (static_cast<float>(facing) * velocity_x < 0.0 && position_x < 40.0f))
                 facing = static_cast<signed char>(-facing);
@@ -3954,7 +3954,7 @@ advance_and_retire_on_completion:
             if (state_0 == 1 && owner_character->state_4 == 3) {
                 if (shake_1 > 0) {
                     if (shake_1 % 2 == 0) {
-                        float copied[3] = {this->pulse_1, 4.0f, 6.0f};
+                        float copied[3] = {this->aim_1, 4.0f, 6.0f};
                         spawn_unparented_related_object(
                             ReimuStoryObjectKyoukaiMikoD, position_x, position_y, static_cast<unsigned char>(facing), 1,
                             copied, 3);

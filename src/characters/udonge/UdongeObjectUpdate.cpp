@@ -2906,7 +2906,7 @@ void UdongeObject::update_action()
                     if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
                     position_x = facing*velocity_x+position_x;
                     position_y = static_cast<float>(velocity_y*0.25+position_y);
-                    rotation_z = angle_1+rotation_z;
+                    rotation_z = spin_1+rotation_z;
                     scale_x += 0.02f;
                     scale_y = scale_x;
                     if (sequence_time >= 0) {
@@ -3029,7 +3029,7 @@ void UdongeObject::update_action()
                     if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
                     position_x = facing*velocity_x+position_x;
                     position_y = static_cast<float>(velocity_y*0.25+position_y);
-                    rotation_z = angle_1+rotation_z;
+                    rotation_z = spin_1+rotation_z;
                     scale_x += 0.02f;
                     scale_y = scale_x;
                     if (sequence_time >= 0) {
@@ -3195,7 +3195,7 @@ void UdongeObject::update_action()
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 scale_x += 0.1f;
                 scale_y = scale_x;
-                rotation_z = angle_0+rotation_z;
+                rotation_z = spin_0+rotation_z;
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
                 } else {
@@ -3306,8 +3306,8 @@ void UdongeObject::update_action()
                 }
                 break;
             case 4:
-                position_relative_to_owner_offsets(0, static_cast<int>(angle_0));
-                angle_0 += 8.0;
+                position_relative_to_owner_offsets(0, static_cast<int>(offset_0));
+                offset_0 += 8.0;
                 if (color_alpha >= 6) {
                     color_alpha -= 6;
                 } else {
@@ -3354,8 +3354,8 @@ void UdongeObject::update_action()
             case 10:
                 {
                                         spawn_params[SpawnParamSpeed] *= 0.95f;
-                    rotation_z = angle_0+rotation_z;
-                    angle_0 *= 0.99f;
+                    rotation_z = spin_0+rotation_z;
+                    spin_0 *= 0.99f;
                     scale_x += 0.01f;
                     scale_y = scale_x;
                     set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);

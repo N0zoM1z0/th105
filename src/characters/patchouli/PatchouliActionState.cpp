@@ -305,21 +305,21 @@ void Patchouli::update_action()
         ++count_2;
         switch(g_battle_difficulty) {
         case DifficultyLunatic:
-            angle_1=static_cast<float>(angle_1+static_cast<double>(0.05f));
-            if(angle_1>=5.0f)angle_1=5.0f;
-            angle_0=angle_1+angle_0;angle_2-=angle_1;break;
+            speed_1=static_cast<float>(speed_1+static_cast<double>(0.05f));
+            if(speed_1>=5.0f)speed_1=5.0f;
+            angle_0=speed_1+angle_0;angle_2-=speed_1;break;
         case DifficultyHard:
-            angle_1=static_cast<float>(angle_1+static_cast<double>(0.04f));
-            if(angle_1>=4.0f)angle_1=4.0f;
-            angle_0=angle_1+angle_0;angle_2-=angle_1;break;
+            speed_1=static_cast<float>(speed_1+static_cast<double>(0.04f));
+            if(speed_1>=4.0f)speed_1=4.0f;
+            angle_0=speed_1+angle_0;angle_2-=speed_1;break;
         case DifficultyNormal:
-            angle_1=static_cast<float>(angle_1+static_cast<double>(0.03f));
-            if(angle_1>=4.0f)angle_1=4.0f;
-            angle_0=angle_1+angle_0;angle_2-=angle_1;break;
+            speed_1=static_cast<float>(speed_1+static_cast<double>(0.03f));
+            if(speed_1>=4.0f)speed_1=4.0f;
+            angle_0=speed_1+angle_0;angle_2-=speed_1;break;
         case DifficultyEasy:
-            angle_1=static_cast<float>(angle_1+static_cast<double>(0.02f));
-            if(angle_1>=2.0f)angle_1=2.0f;
-            angle_0=angle_1+angle_0;angle_2-=angle_1;break;
+            speed_1=static_cast<float>(speed_1+static_cast<double>(0.02f));
+            if(speed_1>=2.0f)speed_1=2.0f;
+            angle_0=speed_1+angle_0;angle_2-=speed_1;break;
         }
         if(count_2%2==0 && (velocity_y>0.0f || (velocity_y<0.0f && position_y>=100.0))) {
             float packet[3] = {static_cast<float>(
@@ -1800,13 +1800,13 @@ case PatchouliSkillDoyouSpear:
         if(skill_levels[PatchouliLevelDoyouSpear]<=3)limit=6.0f;
         if(skill_levels[PatchouliLevelDoyouSpear]<=2)limit=5.0f;
         if(skill_levels[PatchouliLevelDoyouSpear]<=0)limit=4.0f;
-        if(reset_only_short_1%5==0 && angle_2<=limit) {
-            float packet[4]={0.0f,0.0f,0.0f,static_cast<float>(angle_2*4.0)};
+        if(reset_only_short_1%5==0 && counter_2<=limit) {
+            float packet[4]={0.0f,0.0f,0.0f,static_cast<float>(counter_2*4.0)};
             spawn_owned_object_via_manager(PatchouliObjectDoyouSpear,
-                  (lookup_orientation_cosine_quantized_abs(static_cast<float>(-angle_2*140.0))*100.0+200.0)*facing+position_x,
-                  lookup_orientation_sine_quantized_abs(static_cast<float>(-angle_2*140.0))*25.0,
+                  (lookup_orientation_cosine_quantized_abs(static_cast<float>(-counter_2*140.0))*100.0+200.0)*facing+position_x,
+                  lookup_orientation_sine_quantized_abs(static_cast<float>(-counter_2*140.0))*25.0,
                   static_cast<unsigned char>(facing),1,packet,4);
-            angle_2=static_cast<float>(angle_2+1.0);
+            counter_2=static_cast<float>(counter_2+1.0);
         }
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);
@@ -1828,13 +1828,13 @@ case PatchouliSkillDoyouSpear + SkillStrong:
         if(skill_levels[PatchouliLevelDoyouSpear]<=3)limit=6.0f;
         if(skill_levels[PatchouliLevelDoyouSpear]<=2)limit=5.0f;
         if(skill_levels[PatchouliLevelDoyouSpear]<=0)limit=4.0f;
-        if(reset_only_short_1%5==0 && angle_2<=limit) {
-            float packet[4]={0.0f,0.0f,0.0f,static_cast<float>(angle_2*4.0)};
+        if(reset_only_short_1%5==0 && counter_2<=limit) {
+            float packet[4]={0.0f,0.0f,0.0f,static_cast<float>(counter_2*4.0)};
             spawn_owned_object_via_manager(PatchouliObjectDoyouSpear,
-                  (lookup_orientation_cosine_quantized_abs(static_cast<float>(-angle_2*140.0))*100.0+450.0)*facing+position_x,
-                  lookup_orientation_sine_quantized_abs(static_cast<float>(-angle_2*140.0))*25.0,
+                  (lookup_orientation_cosine_quantized_abs(static_cast<float>(-counter_2*140.0))*100.0+450.0)*facing+position_x,
+                  lookup_orientation_sine_quantized_abs(static_cast<float>(-counter_2*140.0))*25.0,
                   static_cast<unsigned char>(facing),1,packet,4);
-            angle_2=static_cast<float>(angle_2+1.0);
+            counter_2=static_cast<float>(counter_2+1.0);
         }
     }
     if(advance_frame_and_dispatch())set_action(FighterStand);

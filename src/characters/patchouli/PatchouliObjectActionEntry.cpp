@@ -100,7 +100,7 @@ void PatchouliObject::finalize_action() {
             MOVE();
         if (sequence_index == 5) {
             SCALE(70, 0.01f, 0.8f);
-            angle_0 = 3.0 - random_float(6);
+            spin_0 = 3.0 - random_float(6);
         }
         return;
     }
@@ -112,7 +112,7 @@ void PatchouliObject::finalize_action() {
         if (sequence_index == 0) {
             rotation_z = random_float(360);
             MOVE();
-            angle_0 = random_float(10) - 5.0;
+            spin_0 = random_float(10) - 5.0;
         }
         return;
     case PatchouliObjectWinterElement:
@@ -163,7 +163,7 @@ void PatchouliObject::finalize_action() {
         }
         return;
     case PatchouliObjectSpringWind:
-        angle_0 = random_float(10) + 5.0;
+        spin_0 = random_float(10) + 5.0;
         attack_state.skill_index = 2;
         SELECT();
         if (sequence_index == 1) {
@@ -283,7 +283,7 @@ void PatchouliObject::finalize_action() {
             }
         }
         if (sequence_index == 2) {
-            angle_0 = random_float(10) - 5.0;
+            spin_0 = random_float(10) - 5.0;
             attack_state.remaining_hits = 1;
             rotation_z = random_float(360);
             MOVE();
@@ -298,7 +298,7 @@ void PatchouliObject::finalize_action() {
             ROUND_SCALE(10, 0.1f, 0.5);
         }
         if (sequence_index == 5) {
-            angle_0 = random_float(14) - 7.0;
+            spin_0 = random_float(14) - 7.0;
             rotation_z = random_float(360);
             MOVE();
             SCALE(100, 0.01f, 0.5);
@@ -407,7 +407,7 @@ void PatchouliObject::finalize_action() {
         }
         if (sequence_index == 13) {
             flag_0 = 1;
-            offset_0 = random_float(10) + 5.0;
+            spin_0 = random_float(10) + 5.0;
             rotation_x = random_float(80) + 50.0;
             rotation_y = random_float(80) - 40.0;
             rotation_z = random_float(360);
@@ -471,13 +471,13 @@ void PatchouliObject::finalize_action() {
         if (sequence_index == 4) {
             scale_y = 0;
             if (spawn_params[SpawnParamSelector1] == 0) {
-                angle_2 = 2;
+                spin_2 = 2;
                 float product = random_float(5) * static_cast<double>(0.1f);
                 ease_0 = product + 0.5;
                 ease_1 = 1;
             }
             if (spawn_params[SpawnParamSelector1] == 1) {
-                angle_2 = -4;
+                spin_2 = -4;
                 float product = random_float(2) * static_cast<double>(0.1f);
                 ease_0 = product + static_cast<double>(0.2f);
                 ease_1 = 1;
@@ -492,7 +492,7 @@ void PatchouliObject::finalize_action() {
         float payload[3];
         SELECT();
         if (sequence_index == 0) {
-            angle_0 = 1;
+            ease_0 = 1;
             scale_y = scale_x = 0;
             ignores_time_stop = 1;
             payload[0] = 0;
@@ -505,26 +505,26 @@ void PatchouliObject::finalize_action() {
         }
         if (sequence_index == 1) {
             color_alpha = 0;
-            angle_0 = 1;
+            ease_0 = 1;
             ignores_time_stop = 1;
             scale_y = scale_x = 0;
             rotation_x = 75;
         }
         if (sequence_index == 2) {
             ignores_time_stop = 1;
-            angle_0 = 1;
+            ease_0 = 1;
             scale_y = scale_x = 0;
             rotation_x = 75;
         }
         if (sequence_index == 3) {
             color_alpha = 0;
-            angle_0 = 1;
+            spin_0 = 1;
             color_green = 0;
             color_red = 0;
             ROUND_SCALE(20, 0.1f, 1.0);
-            angle_0 = random_float(4) + 2.0;
+            spin_0 = random_float(4) + 2.0;
             if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
-                angle_0 = angle_0 * -1.0;
+                spin_0 = spin_0 * -1.0;
             rotation_x = 75;
         }
         if (sequence_index == 4) {
@@ -619,7 +619,7 @@ void PatchouliObject::finalize_action() {
         SELECT();
         if (sequence_index == 0) {
             color_alpha = 0;
-            angle_0 = 1;
+            ease_0 = 1;
         }
         return;
     case 861:
@@ -642,7 +642,7 @@ void PatchouliObject::finalize_action() {
             attack_state.remaining_hits = 1;
             rotation_z = random_float(360);
             MOVE();
-            angle_0 = random_float(10) - 5.0;
+            spin_0 = random_float(10) - 5.0;
             switch (g_battle_difficulty) {
             case DifficultyLunatic: delay_3 = 90; break;
             case DifficultyHard: delay_3 = 85; break;
@@ -653,13 +653,13 @@ void PatchouliObject::finalize_action() {
         if (sequence_index == 1 || sequence_index == 3) {
             MOVE();
             rotation_z = random_float(360);
-            angle_0 = random_float(10) - 5.0;
+            spin_0 = random_float(10) - 5.0;
             SCALE(10, 0.1f, 0.75);
         }
         if (sequence_index == 4 || sequence_index == 5) {
             MOVE();
             rotation_z = random_float(360);
-            angle_0 = random_float(10) - 5.0;
+            spin_0 = random_float(10) - 5.0;
             SCALE(10, 0.1f, 0.5);
         }
         return;

@@ -153,8 +153,8 @@ void YuyukoObject::update_action()
         case 2:
             FADE(13, 13);
             MOVE();
-            velocity_y += velocity_0;
-            velocity_0 += AS_DOUBLE(0.2f);
+            velocity_y += accel_0;
+            accel_0 += AS_DOUBLE(0.2f);
             break;
         case 3:
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5)) {
@@ -221,8 +221,8 @@ void YuyukoObject::update_action()
             }
             spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.98f);
             MOVE();
-            velocity_0 += AS_DOUBLE(0.1f);
-            velocity_y += velocity_0;
+            accel_0 += AS_DOUBLE(0.1f);
+            velocity_y += accel_0;
             break;
         }
         if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) {
@@ -329,9 +329,9 @@ void YuyukoObject::update_action()
                 retire();
                 return;
             }
-            if (count_0 == 0) {
+            if (flag_0 == 0) {
                 if (position_y <= stage_surface_height_at_x(this)) {
-                    count_0 = 1;
+                    flag_0 = 1;
                     spawn_params[SpawnParamSpeed] = 0;
                 }
                 if (sequence_time%5 == 0) {
@@ -339,7 +339,7 @@ void YuyukoObject::update_action()
                     SPAWN(YuyukoObjectKoushiNoRei, 1, koushi_no_rei_params);
                 }
                 if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) {
-                    count_0 = 1;
+                    flag_0 = 1;
                     spawn_params[SpawnParamSpeed] = 0;
                 }
                 MOVE();
@@ -527,11 +527,11 @@ void YuyukoObject::update_action()
                 owner_character->current_action == YuyukoSkillMishouNoHikari + SkillAirborne ||
                 owner_character->current_action ==
                     YuyukoSkillMishouNoHikari + SkillAirborneStrong) {
-                if (owner_character->frame_index >= 1 && owner_character->frame_index <= 16 && count_0 == 0) {
+                if (owner_character->frame_index >= 1 && owner_character->frame_index <= 16 && flag_0 == 0) {
                     position_x = facing*95+owner_character->position_x;
                     position_y = owner_character->position_y+145.0;
                 } else {
-                    count_0 = 1;
+                    flag_0 = 1;
                     if (count_1 < 10) {
                         SCALE(scale_x*AS_DOUBLE(0.9f));
                         ++count_1;
@@ -548,7 +548,7 @@ void YuyukoObject::update_action()
                     }
                 }
             } else {
-                count_0 = 1;
+                flag_0 = 1;
                 if (count_1 < 10) {
                     SCALE(scale_x*AS_DOUBLE(0.9f));
                     ++count_1;
@@ -682,14 +682,14 @@ void YuyukoObject::update_action()
                 retire();
                 return;
             }
-            if (count_0 == 0) {
+            if (flag_0 == 0) {
                 if (scale_x >= 6.0f) scale_x += AS_DOUBLE(0.02f);
                 else scale_x += 0.25;
             } else scale_x *= AS_DOUBLE(0.92f);
             scale_y = scale_x;
             count_projectile_graze(0);
             if (count_recoverable_clash(1)) {
-                count_0 = 1;
+                flag_0 = 1;
                 attack_state.remaining_hits = 0;
             }
             if (attack_state.remaining_hits < 0) {
@@ -1378,17 +1378,17 @@ void YuyukoObject::update_action()
             {
                 FADE(13, 13);
                 MOVE();
-                velocity_y += velocity_0;
-                velocity_0 += AS_DOUBLE(0.2f);
+                velocity_y += accel_0;
+                accel_0 += AS_DOUBLE(0.2f);
             }
             break;
         case 4:
             {
                 if (state_0 == 0) {
-                    SCALE(1.0-velocity_0);
-                    velocity_0 *= AS_DOUBLE(0.85f);
-                    if (velocity_0 <= 0.005f) {
-                        velocity_0 = 0;
+                    SCALE(1.0-ease_0);
+                    ease_0 *= AS_DOUBLE(0.85f);
+                    if (ease_0 <= 0.005f) {
+                        ease_0 = 0;
                         state_0 = 1;
                     }
                 }
@@ -1450,7 +1450,7 @@ void YuyukoObject::update_action()
             FADE(13, 13);
             MOVE();
             rate_0 += AS_DOUBLE(0.2f);
-            velocity_y += velocity_1;
+            velocity_y += accel_1;
             break;
         case 2:
             FADE(13, 13);
@@ -1459,7 +1459,7 @@ void YuyukoObject::update_action()
             rate_0 += AS_DOUBLE(0.2f);
             break;
         case 3:
-            angle_0 += velocity_1;
+            angle_0 += spin_1;
             if (parent_object != 0) {
                 position_x = lookup_orientation_cosine_quantized_abs(-angle_0) *
                                  spawn_params[SpawnParamHeading] * facing +
@@ -1600,8 +1600,8 @@ void YuyukoObject::update_action()
         case 2:
             FADE(13, 13);
             MOVE();
-            velocity_y += velocity_0;
-            velocity_0 += AS_DOUBLE(0.2f);
+            velocity_y += accel_0;
+            accel_0 += AS_DOUBLE(0.2f);
             break;
         case 3:
             MOVE();
@@ -1620,10 +1620,10 @@ void YuyukoObject::update_action()
             break;
         case 4:
             if (state_0 == 0) {
-                SCALE(1.0-velocity_0);
-                velocity_0 *= AS_DOUBLE(0.85f);
-                if (velocity_0 <= 0.005f) {
-                    velocity_0 = 0;
+                SCALE(1.0-ease_0);
+                ease_0 *= AS_DOUBLE(0.85f);
+                if (ease_0 <= 0.005f) {
+                    ease_0 = 0;
                     state_0 = 1;
                 }
             }
@@ -1704,7 +1704,7 @@ void YuyukoObject::update_action()
             FADE(13, 13);
             MOVE();
             rate_0 += AS_DOUBLE(0.2f);
-            velocity_y += velocity_1;
+            velocity_y += accel_1;
             break;
         case 2:
             FADE(13, 13);
@@ -1716,12 +1716,12 @@ void YuyukoObject::update_action()
             spawn_params[SpawnParamHeading] += 2.0;
             if (parent_object != 0) {
                 ease_2 *= AS_DOUBLE(0.95f);
-                velocity_1 = 200.0-ease_2;
+                distance_1 = 200.0-ease_2;
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                 velocity_1 * facing +
+                                 distance_1 * facing +
                              attack_state.opponent->position_x;
                 position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                  velocity_1 * AS_DOUBLE(0.2f) +
+                                  distance_1 * AS_DOUBLE(0.2f) +
                               attack_state.opponent->position_y) +
                              100.0;
                 if (spawn_params[SpawnParamHeading] >= 0.0) {
@@ -1809,9 +1809,9 @@ void YuyukoObject::update_action()
             rotation_z += spin_0;
             spin_0 *= AS_DOUBLE(0.95f);
             spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.8f);
-            velocity_y += velocity_1;
+            velocity_y += accel_1;
             if (sequence_time >= 60) {
-                velocity_1 -= AS_DOUBLE(0.01f);
+                accel_1 -= AS_DOUBLE(0.01f);
                 FADE(2, 2);
             }
             break;
@@ -2079,11 +2079,11 @@ void YuyukoObject::update_action()
         {
             switch (sequence_index) {
             case 0:
-                if (count_0 == 0) {
+                if (flag_0 == 0) {
                     if (color_alpha <= 245) color_alpha += 10;
                     else {
                         color_alpha = 255;
-                        count_0 = 1;
+                        flag_0 = 1;
                         attack_state.remaining_hits = 1;
                     }
                 }
@@ -2098,7 +2098,7 @@ void YuyukoObject::update_action()
                 if (spawn_params[SpawnParamRadius1] <= 150.0f) {
                     if (g_battle_difficulty == DifficultyEasy) {
                         select_sequence(2);
-                        count_0 = 0;
+                        flag_0 = 0;
                         return;
                     }
                     spawn_params[SpawnParamRadius1] = 150;
@@ -2167,18 +2167,18 @@ void YuyukoObject::update_action()
                 velocity_y += AS_DOUBLE(0.1f);
                 break;
             case 4:
-                if (count_0 == 0) {
+                if (state_0 == 0) {
                     if (color_alpha <= 245) color_alpha += 10;
                     else {
                         color_alpha = 255;
-                        count_0 = 1;
+                        state_0 = 1;
                     }
                 }
-                if (count_0 == 1 &&
+                if (state_0 == 1 &&
                     (owner_character->current_action != YuyukoMeikaiMysterySpotPattern ||
                      owner_character->sequence_index >= 2))
-                    count_0 = 2;
-                if (count_0 == 2) {
+                    state_0 = 2;
+                if (state_0 == 2) {
                     SCALE(scale_x*AS_DOUBLE(0.95f));
                     FADE(13, 13);
                 } else position_relative_to_owner_offsets(50, 170);
@@ -2403,8 +2403,8 @@ void YuyukoObject::update_action()
             }
             position_x = owner_character->position_x;
             position_y = owner_character->position_y;
-            SCALE(scale_x+ease_0);
-            ease_0 *= AS_DOUBLE(0.95f);
+            SCALE(scale_x+growth_0);
+            growth_0 *= AS_DOUBLE(0.95f);
             FADE(6, 6);
             break;
         case 2:
@@ -2425,8 +2425,8 @@ void YuyukoObject::update_action()
             if (sequence_time >= 20) FADE(10, 10);
             break;
         case 4:
-            SCALE(scale_x+ease_0);
-            ease_0 *= AS_DOUBLE(0.95f);
+            SCALE(scale_x+growth_0);
+            growth_0 *= AS_DOUBLE(0.95f);
             if (sequence_time >= 20) FADE(10, 10);
             break;
         }

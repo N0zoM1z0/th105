@@ -193,11 +193,11 @@ void RemiliaObject::update_action() {
         switch (sequence_index) {
         case 0: {
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 2)) { retire(); return; }
-            scale_x = 1.0f - scale_0;
-            scale_0 *= AS_DOUBLE(0.85f);
+            scale_x = 1.0f - ease_0;
+            ease_0 *= AS_DOUBLE(0.85f);
             scale_y = scale_x;
-            rotation_z = angle_2 + spin_1;
-            spin_1 *= AS_DOUBLE(0.95f);
+            rotation_z = angle_2 + angle_1;
+            angle_1 *= AS_DOUBLE(0.95f);
             angle_2 = drift_3 + angle_2;
             if (static_cast<double>(sequence_time) >= spawn_params[SpawnParamDuration3]) {
                 owner_character->dispatch_character_wave_handle(1);
@@ -215,8 +215,8 @@ void RemiliaObject::update_action() {
             }
             MOVE();
             spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
-            velocity_x += velocity_4;
-            velocity_4 *= AS_DOUBLE(0.95f);
+            velocity_x += accel_4;
+            accel_4 *= AS_DOUBLE(0.95f);
             position_x += facing * velocity_x * 0.25;
             position_y += velocity_y;
             break;
@@ -248,18 +248,18 @@ void RemiliaObject::update_action() {
             break;
         case 2:
             if (color_alpha < 5) { retire(); return; }
-            scale_y = scale_x = static_cast<float>(scale_0 + scale_x);
-            scale_0 *= AS_DOUBLE(0.9f);
+            scale_y = scale_x = static_cast<float>(growth_0 + scale_x);
+            growth_0 *= AS_DOUBLE(0.9f);
             color_alpha -= 5;
             color_green -= 5;
             color_blue -= 5;
             break;
         case 3:
             if (color_alpha < 5) { retire(); return; }
-            scale_y = scale_x = static_cast<float>(scale_0 + scale_x);
+            scale_y = scale_x = static_cast<float>(growth_0 + scale_x);
             rotation_z -= spin_1;
             spin_1 *= AS_DOUBLE(0.9f);
-            scale_0 = AS_DOUBLE(0.9f) * scale_0;
+            growth_0 = AS_DOUBLE(0.9f) * growth_0;
             color_alpha -= 5;
             color_green -= 5;
             color_blue -= 5;
@@ -481,7 +481,7 @@ void RemiliaObject::update_action() {
             if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
             position_x += facing * velocity_x;
             position_y += velocity_y * 0.25;
-            rotation_z = angle_1 + rotation_z;
+            rotation_z = spin_1 + rotation_z;
             scale_y = scale_x = static_cast<float>(scale_x + AS_DOUBLE(0.02f));
             if (sequence_time >= 0) {
                 if (color_alpha <= 5) { retire(); return; }
@@ -673,11 +673,11 @@ void RemiliaObject::update_action() {
             break;
         case 4:
             if (color_alpha < 5) { retire(); return; }
-            scale_y = scale_x = static_cast<float>(scale_0 + scale_x);
+            scale_y = scale_x = static_cast<float>(growth_0 + scale_x);
             color_alpha -= 5;
             color_green -= 5;
             color_blue -= 5;
-            scale_0 *= AS_DOUBLE(0.9f);
+            growth_0 *= AS_DOUBLE(0.9f);
             break;
         }
         position_x += facing * velocity_x;
@@ -694,20 +694,20 @@ void RemiliaObject::update_action() {
             color_alpha -= 10;
             color_green -= 10;
             color_blue -= 10;
-            scale_y = scale_x = static_cast<float>(scale_0 + scale_x);
+            scale_y = scale_x = static_cast<float>(growth_0 + scale_x);
             rotation_z -= spin_1;
             spin_1 *= AS_DOUBLE(0.9f);
-            scale_0 = AS_DOUBLE(0.9f) * scale_0;
+            growth_0 = AS_DOUBLE(0.9f) * growth_0;
             break;
         case 1:
             if (color_alpha >= 10) {
                 color_alpha -= 10;
                 color_green -= 10;
                 color_blue -= 10;
-                scale_y = scale_x = static_cast<float>(scale_0 + scale_x);
+                scale_y = scale_x = static_cast<float>(growth_0 + scale_x);
                 rotation_z -= spin_1;
                 spin_1 *= AS_DOUBLE(0.9f);
-                scale_0 = AS_DOUBLE(0.9f) * scale_0;
+                growth_0 = AS_DOUBLE(0.9f) * growth_0;
             } else {
                 retire();
                 return;
@@ -877,28 +877,28 @@ void RemiliaObject::update_action() {
             color_alpha -= 10;
             color_green -= 10;
             color_blue -= 10;
-            scale_y = scale_x = static_cast<float>(scale_0 + scale_x);
+            scale_y = scale_x = static_cast<float>(growth_0 + scale_x);
             rotation_z -= spin_1;
             spin_1 *= AS_DOUBLE(0.9f);
-            scale_0 = AS_DOUBLE(0.9f) * scale_0;
+            growth_0 = AS_DOUBLE(0.9f) * growth_0;
             break;
         case 1:
             if (color_alpha >= 10) {
                 color_alpha -= 10;
                 color_green -= 10;
                 color_blue -= 10;
-                scale_y = scale_x = static_cast<float>(scale_0 + scale_x);
+                scale_y = scale_x = static_cast<float>(growth_0 + scale_x);
                 rotation_z -= spin_1;
                 spin_1 *= AS_DOUBLE(0.9f);
-                scale_0 = AS_DOUBLE(0.9f) * scale_0;
+                growth_0 = AS_DOUBLE(0.9f) * growth_0;
             } else {
                 retire();
                 return;
             }
             break;
         case 2:
-            scale_y = scale_x = static_cast<float>(1.0f - scale_0);
-            scale_0 *= AS_DOUBLE(0.9f);
+            scale_y = scale_x = static_cast<float>(1.0f - ease_0);
+            ease_0 *= AS_DOUBLE(0.9f);
             if (owner_character->current_action != RemiliaSpellDraculaCradle || owner_character->sequence_index > 2) { retire(); return; }
             position_relative_to_owner_offsets(90, 125);
             break;
@@ -913,28 +913,28 @@ void RemiliaObject::update_action() {
             color_alpha -= 10;
             color_green -= 10;
             color_blue -= 10;
-            scale_y = scale_x = static_cast<float>(scale_0 + scale_x);
+            scale_y = scale_x = static_cast<float>(growth_0 + scale_x);
             rotation_z -= spin_1;
             spin_1 *= AS_DOUBLE(0.9f);
-            scale_0 = AS_DOUBLE(0.9f) * scale_0;
+            growth_0 = AS_DOUBLE(0.9f) * growth_0;
             break;
         case 1:
             if (color_alpha >= 10) {
                 color_alpha -= 10;
                 color_green -= 10;
                 color_blue -= 10;
-                scale_y = scale_x = static_cast<float>(scale_0 + scale_x);
+                scale_y = scale_x = static_cast<float>(growth_0 + scale_x);
                 rotation_z -= spin_1;
                 spin_1 *= AS_DOUBLE(0.9f);
-                scale_0 = AS_DOUBLE(0.9f) * scale_0;
+                growth_0 = AS_DOUBLE(0.9f) * growth_0;
             } else {
                 retire();
                 return;
             }
             break;
         case 2:
-            scale_y = scale_x = static_cast<float>(1.0f - scale_0);
-            scale_0 *= AS_DOUBLE(0.9f);
+            scale_y = scale_x = static_cast<float>(1.0f - ease_0);
+            ease_0 *= AS_DOUBLE(0.9f);
             if (owner_character->current_action != RemiliaSpellBadLadyScramble ||
                 owner_character->sequence_index != 4) {
                 retire();
@@ -1146,7 +1146,7 @@ void RemiliaObject::update_action() {
             if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
             position_x += facing * velocity_x;
             position_y += velocity_y * 0.25;
-            rotation_z = angle_1 + rotation_z;
+            rotation_z = spin_1 + rotation_z;
             scale_y = scale_x = static_cast<float>(scale_x + AS_DOUBLE(0.02f));
             if (sequence_time >= 0) {
                 if (color_alpha > 5) color_alpha -= 5;
@@ -1217,8 +1217,8 @@ void RemiliaObject::update_action() {
             break;
         case 6:
             rotation_z += 3.0;
-            if (owner_character->current_action != RemiliaBombardNightPatternA || owner_character->sequence_index >= 4) count_0 = 1;
-            if (count_0 == 0) {
+            if (owner_character->current_action != RemiliaBombardNightPatternA || owner_character->sequence_index >= 4) flag_0 = 1;
+            if (flag_0 == 0) {
                 if (color_alpha < 250) color_alpha += 5;
                 else color_alpha = 255;
                 scale_y = scale_x = static_cast<float>(scale_x + AS_DOUBLE(0.05f));

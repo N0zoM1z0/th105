@@ -292,8 +292,8 @@ namespace th105 {
         }
         if(current_action==MarisaOrrerysUniversePattern){
             if(sequence_index==1){
-                offset_1=static_cast<float>(offset_1+4.0);
-                if(offset_1>=120.0)offset_1=120.0f;
+                distance_1=static_cast<float>(distance_1+4.0);
+                if(distance_1>=120.0)distance_1=120.0f;
                 if(speed_2>3.0f){
                     speed_2=static_cast<float>(speed_2-static_cast<double>(0.1f));
                     if(speed_2<=3.0f)speed_2=3.0f;
@@ -3892,7 +3892,7 @@ namespace th105 {
                     break;
                 }
                 heading_0=0.0f;
-                offset_1=0.0f;
+                distance_1=0.0f;
                 speed_2=3.0f;
                 work_short_0=0;
                 work_short_1=0;

@@ -171,7 +171,7 @@ void YukariObject::finalize_action() {
             scale_y = scale_x = static_cast<float>(selector_random_range(5, 15) * static_cast<double>(0.1f));
         }
         if (sequence_index == 6) {
-            speed_0 = 0.25f;
+            growth_0 = 0.25f;
             rotation_z = spawn_params[SpawnParamHeading];
             scale_x = 0.5f;
             scale_y = 0.5f;
@@ -290,7 +290,7 @@ void YukariObject::finalize_action() {
     case YukariObjectRanYakumo:
         MAYSELECT();
         if (sequence_index == 0) {
-            scale_0 = 1;
+            ease_0 = 1;
             ignores_time_stop = 1;
             scale_x = 0;
             scale_y = 3;
@@ -324,7 +324,7 @@ void YukariObject::finalize_action() {
     case YukariObjectChen:
         MAYSELECT();
         if (sequence_index == 0) {
-            scale_0 = 1;
+            ease_0 = 1;
             attack_state.remaining_hits = 1;
             scale_x = 0;
             ignores_time_stop = 1;
@@ -367,7 +367,7 @@ void YukariObject::finalize_action() {
             scale_y = random_float(5) * static_cast<double>(0.1f) + 0.5;
         }
         if (sequence_index == 2)
-            scale_0 = 0.4f;
+            growth_0 = 0.4f;
         return;
     case YukariObjectAddictiveBait: {
         float payload[3];
@@ -551,7 +551,7 @@ void YukariObject::finalize_action() {
             scale_y = random_float(5) * static_cast<double>(0.1f) + 0.5;
         }
         if (sequence_index == 2)
-            scale_0 = 0.4f;
+            growth_0 = 0.4f;
         return;
     case Yukari::STORY_CROSSFIRE: {
         float payload[3];

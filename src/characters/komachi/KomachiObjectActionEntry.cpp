@@ -112,7 +112,7 @@ void KomachiObject::finalize_action() {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
             rotation_z = random_float(360);
-            velocity_0 = static_cast<float>(random_float(25) * static_cast<double>(0.01f) + 0.25);
+            accel_0 = static_cast<float>(random_float(25) * static_cast<double>(0.01f) + 0.25);
         }
         return;
     case KomachiObjectJibakurei:
@@ -179,7 +179,7 @@ void KomachiObject::finalize_action() {
             ease_0 = 1;
         }
         if (sequence_index == 4)
-            ease_0 = 0.35f;
+            growth_0 = 0.35f;
         if (sequence_index == 2 || sequence_index == 3)
             scale_x = spawn_params[SpawnParamScale0];
         return;
@@ -323,7 +323,7 @@ void KomachiObject::finalize_action() {
             rotation_z = random_float(360);
         }
         if (sequence_index == 2)
-            ease_0 = 1;
+            growth_0 = 1;
         if (sequence_index == 3) {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
@@ -332,7 +332,7 @@ void KomachiObject::finalize_action() {
             spin_1 = static_cast<float>(random_float(8) - 4.0);
         }
         if (sequence_index == 4)
-            ease_0 = 0.6f;
+            growth_0 = 0.6f;
         return;
     case KomachiObjectMugenNoHazama:
         SELECT();
@@ -341,15 +341,15 @@ void KomachiObject::finalize_action() {
             ease_0 = 1;
         }
         if (sequence_index == 4)
-            ease_0 = 0.5f;
+            growth_0 = 0.5f;
         return;
     case KomachiStoryObjectAwakenedJibakurei:
         SELECT();
         if (sequence_index == 0) {
             color_alpha = 0;
-            factor_0 = static_cast<float>(random_float(20) * static_cast<double>(0.1f) + 2.0);
+            amplitude_0 = static_cast<float>(random_float(20) * static_cast<double>(0.1f) + 2.0);
             if (static_cast<unsigned>(selector_random_roll(100)) < 50)
-                factor_0 = -factor_0;
+                amplitude_0 = -amplitude_0;
         }
         if (sequence_index == 1)
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
@@ -371,7 +371,7 @@ void KomachiObject::finalize_action() {
         if (sequence_index == 2 || sequence_index == 3)
             scale_x = 2;
         if (sequence_index == 4)
-            ease_0 = 0.6f;
+            growth_0 = 0.6f;
         if (sequence_index == 6) {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);

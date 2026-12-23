@@ -433,9 +433,9 @@ void UdongeObject::finalize_action()
             ROUND_SCALE(4, 0.1f, 0.8f);
             rotation_z = random_float(360);
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                angle_1 = 1;
+                spin_1 = 1;
             else
-                angle_1 = -1;
+                spin_1 = -1;
         }
         return;
     }
@@ -471,9 +471,9 @@ void UdongeObject::finalize_action()
             ROUND_SCALE(4, 0.1f, 0.8f);
             rotation_z = random_float(360);
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                angle_1 = 1;
+                spin_1 = 1;
             else
-                angle_1 = -1;
+                spin_1 = -1;
         }
         if (sequence_index == 9)
             attack_state.remaining_hits = 1;
@@ -506,7 +506,7 @@ void UdongeObject::finalize_action()
         case 2:
             rotation_z = random_float(360);
             SCALE(50, 0.01f, 1.0);
-            angle_0 = random_float(20)*static_cast<double>(0.1f) - 1.0;
+            spin_0 = random_float(20)*static_cast<double>(0.1f) - 1.0;
             return;
 
         case 3:
@@ -577,7 +577,7 @@ void UdongeObject::finalize_action()
         case 10:
             SCALE(10, 0.1f, 1.0);
             rotation_z = random_float(360);
-            angle_0 = 20.0-random_float(10);
+            spin_0 = 20.0-random_float(10);
             return;
         }
         return;

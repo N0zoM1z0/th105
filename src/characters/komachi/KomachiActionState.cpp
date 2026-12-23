@@ -2510,16 +2510,16 @@ case KomachiAwakenedJibakureiPatternA:
         if(sequence_time>=120)next_sequence_block();
         if(!(sequence_time%interval_3)){
             dispatch_character_wave_handle(1);float params[3]={0.0f,static_cast<float>(static_cast<double>(count_0)+count_0),0.0f};
-            roll_2=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(150))))+50.0);
+            radius_2=static_cast<float>(static_cast<double>(static_cast<float>(static_cast<unsigned>(selector_random_roll(150))))+50.0);
             double x_offset = lookup_orientation_cosine_quantized_abs(static_cast<float>(
                                   static_cast<unsigned>(selector_random_roll(360)))) *
-                              roll_2;
+                              radius_2;
             target_x_0=static_cast<float>(x_offset+peer()->position_x);
             if(target_x_0<-50.0f)target_x_0=-50.0f;
             if(target_y_1<-150.0f)target_y_1=-150.0f;
             double y_offset = lookup_orientation_sine_quantized_abs(static_cast<float>(
                                   static_cast<unsigned>(selector_random_roll(360)))) *
-                              roll_2;
+                              radius_2;
             target_y_1=static_cast<float>(y_offset+peer()->position_y);
             spawn_owned_object_via_manager(KomachiStoryObjectAwakenedJibakurei, target_x_0, target_y_1, ufacing(), 1,
                                            params, 3);

@@ -232,7 +232,7 @@ void YoumuObject::finalize_action()
         if (sequence_index == 1) {
             spin_0 = unsigned_random_as_float(5) + 10.0f;
             float const scaled_random = unsigned_random_as_float(10) * 0.01f;
-            scale_1 = scaled_random + 0.4f;
+            growth_1 = scaled_random + 0.4f;
         }
         return;
 
@@ -258,7 +258,7 @@ void YoumuObject::finalize_action()
         if (sequence_index == 1) {
             spin_0 = unsigned_random_as_float(5) + 10.0f;
             float const scaled_random = unsigned_random_as_float(10) * 0.01f;
-            scale_1 = scaled_random + 0.6f;
+            growth_1 = scaled_random + 0.6f;
         }
         if (sequence_index == 2) {
             float const scaled_random = unsigned_random_as_float(10) * 0.1f;
@@ -346,7 +346,7 @@ void YoumuObject::finalize_action()
             float const scale = unsigned_random_as_float(50) * 0.01f + 0.75f;
             scale_x = scale;
             scale_y = scale;
-            angle_1 = unsigned_random_as_float(50) * 0.1f - 2.5f;
+            spin_1 = unsigned_random_as_float(50) * 0.1f - 2.5f;
         }
         return;
 

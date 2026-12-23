@@ -1087,11 +1087,11 @@ void TenshiObject::update_action()
             break;
         case 2:
             if (flag_0 == 0) {
-                if (angle_0 != 0.0) {
-                    angle_0 *= AS_DOUBLE(0.85f);
-                    if (angle_0 <= 0.01f) angle_0 = 0;
+                if (ease_0 != 0.0) {
+                    ease_0 *= AS_DOUBLE(0.85f);
+                    if (ease_0 <= 0.01f) ease_0 = 0;
                 }
-                SCALE(1.0-angle_0);
+                SCALE(1.0-ease_0);
                 if (owner_character->current_action ==
                         TenshiSkillHeavenEarthPress + SkillAirborne ||
                     owner_character->current_action ==
@@ -1560,11 +1560,11 @@ void TenshiObject::update_action()
                 position_x = (lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamSpeed])*facing+owner_character->position_x;
                 position_y = (owner_character->position_y+100.0)+lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading])*spawn_params[SpawnParamSpeed];
                 spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.95f);
-                if (count_0 == 0) {
+                if (flag_0 == 0) {
                     if (color_alpha <= 245) color_alpha += 10;
                     else {
                         color_alpha = 255;
-                        count_0 = 1;
+                        flag_0 = 1;
                     }
                 } else if (spawn_params[SpawnParamSpeed] <= 75.0f) {
                     FADE(15, 15);

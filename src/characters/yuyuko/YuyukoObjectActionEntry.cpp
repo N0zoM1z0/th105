@@ -356,7 +356,7 @@ void YuyukoObject::finalize_action() {
         }
         if (sequence_index == 4) {
             scale_y = scale_x = 0;
-            velocity_0 = 1;
+            ease_0 = 1;
         }
         return;
     case YuyukoObjectMujuNoYume:
@@ -376,9 +376,9 @@ void YuyukoObject::finalize_action() {
             duration_0 = selector_random_roll(180) + 60;
             angle_0 = random_float(360);
             float const product = random_float(20) * static_cast<double>(0.1f);
-            velocity_1 = product + 1.0;
+            spin_1 = product + 1.0;
             if (static_cast<unsigned>(selector_random_roll(100)) < 50)
-                velocity_1 = velocity_1 * -1.0;
+                spin_1 = spin_1 * -1.0;
             color_alpha = 0;
         }
         if (sequence_index == 4)
@@ -430,7 +430,7 @@ void YuyukoObject::finalize_action() {
         }
         if (sequence_index == 4) {
             scale_y = scale_x = 0;
-            velocity_0 = 1;
+            ease_0 = 1;
         }
         if (sequence_index == 5) {
             JITTER();
@@ -460,10 +460,10 @@ void YuyukoObject::finalize_action() {
         if (sequence_index == 3) {
             unread_float_0 = random_float(360);
             float const product = random_float(20) * static_cast<double>(0.1f);
-            velocity_1 = product + 1.0;
+            distance_1 = product + 1.0;
             ease_2 = 200;
             if (static_cast<unsigned>(selector_random_roll(100)) < 50)
-                velocity_1 = velocity_1 * -1.0;
+                distance_1 = distance_1 * -1.0;
             color_alpha = 0;
         }
         if (sequence_index == 4)
@@ -629,7 +629,7 @@ void YuyukoObject::finalize_action() {
             ease_1 = ease_0 = 1;
         }
         if (sequence_index == 1) {
-            ease_0 = 0.4f;
+            growth_0 = 0.4f;
             center_x = 0;
             center_y = 100;
         }
@@ -637,7 +637,7 @@ void YuyukoObject::finalize_action() {
             SCALE(15, 0.1f, 0.5);
         }
         if (sequence_index == 4) {
-            ease_0 = 0.6f;
+            growth_0 = 0.6f;
             rotation_z = random_float(360);
         }
         return;

@@ -270,7 +270,7 @@ void TenshiObject::finalize_action() {
         if (sequence_index == 2) {
             scale_x = 0;
             scale_y = 0;
-            angle_0 = 1;
+            ease_0 = 1;
         }
         if (sequence_index == 3) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)

@@ -292,8 +292,8 @@ void YukariObject::update_action()
                 } while (n < 8.0f);
                 return;
             }
-            if (sequence_time >= spawn_params[SpawnParamDuration3] && count_0 == 0) {
-                count_0 = 1;
+            if (sequence_time >= spawn_params[SpawnParamDuration3] && flag_0 == 0) {
+                flag_0 = 1;
                 spawn_params[SpawnParamHeading] -= 45.0;
             }
             spawn_params[SpawnParamSpeed] += 1.0;
@@ -898,9 +898,9 @@ void YukariObject::update_action()
             break;
         case 2:
             count_projectile_graze(0);
-            if (speed_0 != 1.0) {
-                speed_0 = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*15)));
-                if (speed_0 == 1.0) {
+            if (scale_0 != 1.0) {
+                scale_0 = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*15)));
+                if (scale_0 == 1.0) {
                     attack_state.remaining_hits = 10;
                     sequence_time = 0;
                 }
@@ -925,8 +925,8 @@ void YukariObject::update_action()
                                                   3);
                 }
             }
-            scale_x = (lookup_orientation_cosine_quantized_abs(sequence_time*50.0)*0.5+1.5)*speed_0;
-            scale_y = (lookup_orientation_cosine_quantized_abs(sequence_time*50.0+135.0f)*0.5+1.5)*speed_0;
+            scale_x = (lookup_orientation_cosine_quantized_abs(sequence_time*50.0)*0.5+1.5)*scale_0;
+            scale_y = (lookup_orientation_cosine_quantized_abs(sequence_time*50.0+135.0f)*0.5+1.5)*scale_0;
             break;
         case 4:
             SCALE(scale_x+AS_DOUBLE(0.01f));
@@ -948,8 +948,8 @@ void YukariObject::update_action()
             STEP();
             break;
         case 6:
-            SCALE(speed_0+scale_x);
-            speed_0 *= AS_DOUBLE(0.95f);
+            SCALE(growth_0+scale_x);
+            growth_0 *= AS_DOUBLE(0.95f);
             rotation_z += spawn_params[SpawnParamSpeed];
             FADEGT(10, 10);
             break;
@@ -1299,11 +1299,11 @@ void YukariObject::update_action()
         }
         switch (sequence_index) {
         case 0:
-            scale_x = 1.0-scale_0;
-            scale_y = scale_0*2+1.0;
-            scale_0 *= AS_DOUBLE(0.8f);
-            if (scale_0 <= 0.005f) {
-                scale_0 = 0;
+            scale_x = 1.0-ease_0;
+            scale_y = ease_0*2+1.0;
+            ease_0 *= AS_DOUBLE(0.8f);
+            if (ease_0 <= 0.005f) {
+                ease_0 = 0;
                 ignores_time_stop = 0;
             }
             if (owner_character->current_action == YukariSpellRanYakumo && owner_character->frame_index == 6) {
@@ -1572,11 +1572,11 @@ void YukariObject::update_action()
         }
         switch (sequence_index) {
         case 0:
-            scale_x = 1.0-scale_0;
-            scale_y = scale_0*2+1.0;
-            scale_0 *= AS_DOUBLE(0.8f);
-            if (scale_0 <= 0.005f) {
-                scale_0 = 0;
+            scale_x = 1.0-ease_0;
+            scale_y = ease_0*2+1.0;
+            ease_0 *= AS_DOUBLE(0.8f);
+            if (ease_0 <= 0.005f) {
+                ease_0 = 0;
                 ignores_time_stop = 0;
             }
             if (owner_character->current_action == YukariSpellChen && owner_character->frame_index == 6) {
@@ -1889,8 +1889,8 @@ void YukariObject::update_action()
             break;
         case 2:
             {
-                SCALE(scale_0+scale_x);
-                scale_0 *= AS_DOUBLE(0.9f);
+                SCALE(growth_0+scale_x);
+                growth_0 *= AS_DOUBLE(0.9f);
                 FADE(10, 10);
             }
             break;
@@ -2400,8 +2400,8 @@ void YukariObject::update_action()
             break;
         case 2:
             {
-                SCALE(scale_0+scale_x);
-                scale_0 *= AS_DOUBLE(0.9f);
+                SCALE(growth_0+scale_x);
+                growth_0 *= AS_DOUBLE(0.9f);
                 FADE(10, 10);
             }
             break;

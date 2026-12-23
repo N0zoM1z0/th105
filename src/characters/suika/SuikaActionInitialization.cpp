@@ -481,7 +481,7 @@ void Suika::finalize_action()
         speed_1 = 0;
         work_short_1 = 0;
         count_2 = 0;
-        velocity_3 = 0;
+        accel_3 = 0;
         attack_state.remaining_hits = 0;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();

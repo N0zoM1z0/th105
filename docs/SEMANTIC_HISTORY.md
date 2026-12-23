@@ -8685,6 +8685,30 @@ role in another sequence:
 - written-only values that still had role names (now `unread_*`), and Suika's
   Gan Ki Dama latch called `reset_only_short_1` although the fighter writes it.
 
+That first reading only covered groups a pattern had flagged, and two gaps in
+the helper scripts hid the rest: `this->` accesses were treated as belonging to
+another object, and a braceless `if (sequence_index == N)` was not treated as
+its own sequence. All 1156 distinct alias groups were then read, and each
+pattern of misuse found was scanned for across the whole tree:
+
+- amounts added to a rotation each frame, named `angle_*`, `aspect_0`,
+  `offset_0` or `speed_0` (now `spin_*`);
+- values that decay from one into a scale (now `ease_0`), amounts added to the
+  scale (`growth_*`) and sprite heights (`height_0`), including entry values
+  that the shared `EXPANDING_TAIL` macro reads as `growth_0` while the entry
+  wrote `ease_0`;
+- amounts added to a velocity, named `velocity_*` (now `accel_*`);
+- 0/1 and 0/1/2 state held in `count_0` (now `flag_0`, `state_0`);
+- single cases such as a burst heading read as `pulse_1` in the state where the
+  slot is `aim_1` (Reimu's fourth Boundary Miko).
+
+The 115 accesses through `owner_character` or `parent_object` use a name the
+target class also uses for that slot.
+A last pass found three more: the airborne copy of Patchouli's Doyou Spear loop
+still used an angle name for its spear index, Yuyuko's Sphere Bloom cast index
+was `angle_1`, and Akiba Summer's `angle_1` is the angular speed added to the
+two aim angles.
+
 A name can still be wrong where every use of it is consistent with the wrong
 reading. Nothing short of watching the move in the game would show that.
 

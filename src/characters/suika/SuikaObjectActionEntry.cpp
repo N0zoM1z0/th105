@@ -51,7 +51,7 @@ void SuikaObject::finalize_action() {
         if (sequence_index == 5) {
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 1.0);
             rotation_z = random_float(360);
-            angle_0 = random_float(40) * static_cast<double>(0.1f) - 2.0;
+            spin_0 = random_float(40) * static_cast<double>(0.1f) - 2.0;
         }
         return;
     case SuikaObjectShotC:
@@ -87,7 +87,7 @@ void SuikaObject::finalize_action() {
         }
         if (sequence_index == 3) {
             float product = random_float(100) * static_cast<double>(0.1f);
-            angle_0 = product - 5.0;
+            spin_0 = product - 5.0;
             rotation_z = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 1.0);
         }
@@ -505,7 +505,7 @@ void SuikaObject::finalize_action() {
         }
         if (sequence_index == 3) {
             float product = random_float(100) * static_cast<double>(0.1f);
-            angle_0 = product - 5.0;
+            spin_0 = product - 5.0;
             rotation_z = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 1.0);
         }

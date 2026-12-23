@@ -653,7 +653,7 @@ void AliceObject::finalize_action()
             SPAWN(AliceObjectHollandDoll, -1, 3);
         }
         if (sequence_index == 3) {
-            angle_0 = 1;
+            ease_0 = 1;
             scale_y = scale_x = 0.25f;
         }
         if (sequence_index == 2) {

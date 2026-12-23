@@ -3731,12 +3731,12 @@ case SuikaMouMouMeiMuPattern:
             } else {
                 attack_state.remaining_hits = 0;
                 speed_1 = static_cast<float>(speed_1 - static_cast<double>(0.2f));
-                velocity_3 = static_cast<float>(velocity_3 + static_cast<double>(0.05f));
+                accel_3 = static_cast<float>(accel_3 + static_cast<double>(0.05f));
                 if (speed_1 < 0.0f)
                     speed_1 = 0.0f;
                 if(count_0>=690){burst_story_carrier();color_alpha=255;velocity_y=15.0f;acceleration_y=0.2f;next_sequence_block();return;}
             }
-            update_oriented_velocity();velocity_y+=velocity_3;
+            update_oriented_velocity();velocity_y+=accel_3;
         }
     }
     // Both native gravity/crossing passes are retained, with different call order.

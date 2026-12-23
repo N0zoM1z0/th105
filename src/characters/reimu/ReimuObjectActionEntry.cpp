@@ -177,9 +177,9 @@ zero_scales_angle_and_positive_sequence:
             scale_x = scale;
             scale_y = scale;
             fade_0 = unsigned_random_as_float(10) + 5.0f;
-            roll_1 = unsigned_random_as_float(5) + 4.0f;
+            spin_1 = unsigned_random_as_float(5) + 4.0f;
             if (static_cast<unsigned int>(selector_random_roll(100)) <= 50)
-                roll_1 = -roll_1;
+                spin_1 = -spin_1;
             rotation_z = unsigned_random_as_float(360);
         }
         if (sequence_index == 9) {
@@ -376,7 +376,7 @@ zero_scales_angle_and_positive_sequence:
                 lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * 5.0);
             velocity_y = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * 2.0 + velocity_y);
-            speed_0 = unsigned_random_as_float(40) * 0.1f - 2.0f;
+            spin_0 = unsigned_random_as_float(40) * 0.1f - 2.0f;
             attack_state.health = static_cast<short>(spawn_params[SpawnParamHealth1]);
             break;
         }

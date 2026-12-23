@@ -93,7 +93,7 @@ void MarisaObject::finalize_action() {
             velocity_y = 12.5f;
         }
         if (sequence_index == 2) {
-            angle_0 = static_cast<float>(random_float(10) - 5.0);
+            spin_0 = static_cast<float>(random_float(10) - 5.0);
             scale_y = scale_x = static_cast<float>(random_float(200) * static_cast<double>(0.01f) + 1.0);
             rotation_z = random_float(360);
             float const magnitude = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 15.0);
@@ -102,7 +102,7 @@ void MarisaObject::finalize_action() {
             spawn_params[SpawnParamHeading] = static_cast<float>(heading);
         }
         if (sequence_index == 3) {
-            angle_0 = static_cast<float>(random_float(10) - 5.0);
+            spin_0 = static_cast<float>(random_float(10) - 5.0);
             scale_y = scale_x = static_cast<float>(random_float(200) * static_cast<double>(0.01f) + 1.0);
             rotation_z = random_float(360);
             float const magnitude = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 15.0);
@@ -304,9 +304,9 @@ void MarisaObject::finalize_action() {
         if (sequence_index == 2) {
             rotation_z = spawn_params[SpawnParamHeading];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                angle_1 = 1;
+                spin_1 = 1;
             else
-                angle_1 = -1;
+                spin_1 = -1;
         }
         return;
     case MarisaObjectWitchLeyLineB:
@@ -419,9 +419,9 @@ void MarisaObject::finalize_action() {
     case MarisaObjectMeteonicShower: {
         float payload[4];
         if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
-            angle_0 = 8;
+            spin_0 = 8;
         else
-            angle_0 = -8;
+            spin_0 = -8;
         SELECT();
         FRAME();
         if (sequence_index < 4 && frame_index == 0) {
@@ -591,7 +591,7 @@ void MarisaObject::finalize_action() {
             payload[2] = static_cast<float>(sequence_index + 4);
             payload[3] = 0;
             UNSPAWN(MarisaStoryObjectPolarisUnique, 1, 4);
-            angle_2 = static_cast<float>(random_float(10) - 5.0);
+            spin_2 = static_cast<float>(random_float(10) - 5.0);
         }
         if (sequence_index == 12) {
             switch (g_battle_difficulty) {

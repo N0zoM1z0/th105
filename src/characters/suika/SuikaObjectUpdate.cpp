@@ -128,7 +128,7 @@ void SuikaObject::update_action()
             if (sequence_index == 5) {
                 scale_x += static_cast<double>(0.01f);
                 scale_y = scale_x;
-                rotation_z = angle_0+rotation_z;
+                rotation_z = spin_0+rotation_z;
                 spawn_params[SpawnParamSpeed] -= 0.5;
                 if (spawn_params[SpawnParamSpeed] < 1.0f) spawn_params[SpawnParamSpeed] = 1.0f;
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -317,8 +317,8 @@ void SuikaObject::update_action()
             }
             if (sequence_index == 3) {
                 spawn_params[SpawnParamSpeed] *= static_cast<double>(0.95f);
-                angle_0 *= static_cast<double>(0.995f);
-                rotation_z = angle_0+rotation_z;
+                spin_0 *= static_cast<double>(0.995f);
+                rotation_z = spin_0+rotation_z;
                 scale_x += static_cast<double>(0.01f);
                 scale_y = scale_x;
                 if (color_alpha <= 10) {
@@ -3946,8 +3946,8 @@ void SuikaObject::update_action()
             }
             if (sequence_index == 3) {
                 spawn_params[SpawnParamSpeed] *= static_cast<double>(0.95f);
-                angle_0 *= static_cast<double>(0.995f);
-                rotation_z = angle_0+rotation_z;
+                spin_0 *= static_cast<double>(0.995f);
+                rotation_z = spin_0+rotation_z;
                 scale_x += static_cast<double>(0.01f);
                 scale_y = scale_x;
                 if (color_alpha <= 10) {

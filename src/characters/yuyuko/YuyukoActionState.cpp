@@ -161,21 +161,21 @@ __forceinline void Yuyuko::fire_koushi_no_rei(float angle)
 
 __forceinline void Yuyuko::arc_sphere_bloom_emit(float limit,double angle_scale,double speed_scale)
 {
-        if(angle_1<limit) {
-            float packet[4];packet[0]=static_cast<float>(80.0-angle_1*9.0);
-            packet[1]=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(angle_1*angle_scale))*speed_scale+2.0);
-            packet[2]=0.0f;packet[3]=angle_1;
+        if(counter_1<limit) {
+            float packet[4];packet[0]=static_cast<float>(80.0-counter_1*9.0);
+            packet[1]=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(counter_1*angle_scale))*speed_scale+2.0);
+            packet[2]=0.0f;packet[3]=counter_1;
             spawn_owned_object_via_manager(
                 YuyukoObjectSphereBloom,
                 static_cast<float>((lookup_orientation_cosine_quantized_abs(-packet[0]) * 100.0 +
-                                    (angle_1 * 5.0 - 85.0)) *
+                                    (counter_1 * 5.0 - 85.0)) *
                                        facing +
                                    position_x),
                 static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0]) * 40.0 +
                                    (static_cast<double>(position_y) + 120.0)),
                 static_cast<unsigned char>(facing), 1, packet, 4);
         }
-        angle_1=static_cast<float>(angle_1+1.0);
+        counter_1=static_cast<float>(counter_1+1.0);
     }
 
 __forceinline void Yuyuko::spread_mishou_no_hikari(int step,double bias,bool ground_first)
@@ -2681,10 +2681,10 @@ case STORY_HOVER:
     }
     if (sequence_index == STORY_HOVER_BARRAGE) {
         position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3.0)) *
-                                        offset_2 + saved_y_1);
-        offset_2 = static_cast<float>(offset_2 + static_cast<double>(0.1f));
-        if (offset_2 >= 60.0f)
-            offset_2 = 60.0f;
+                                        radius_2 + saved_y_1);
+        radius_2 = static_cast<float>(radius_2 + static_cast<double>(0.1f));
+        if (radius_2 >= 60.0f)
+            radius_2 = 60.0f;
     }
     if (advance_frame_and_dispatch())
         set_action(FighterStoryIdle);

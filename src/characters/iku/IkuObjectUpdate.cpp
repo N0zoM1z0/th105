@@ -2654,8 +2654,8 @@ void IkuObject::update_action()
             SCALE(scale_x+AS_DOUBLE(0.02f));
             break;
         case 7:
-            if (owner_character->attack_state.health <= 0 && count_0 == 0) count_0 = 1;
-            if (sequence_time >= 60) count_0 = 1;
+            if (owner_character->attack_state.health <= 0 && flag_0 == 0) flag_0 = 1;
+            if (sequence_time >= 60) flag_0 = 1;
             MOVE();
             spawn_params[SpawnParamSpeed] *= AS_DOUBLE(0.9f);
             if (spawn_params[SpawnParamSpeed] < 0.5f) spawn_params[SpawnParamSpeed] = 0.5f;
@@ -2663,7 +2663,7 @@ void IkuObject::update_action()
                 retire();
                 return;
             }
-            if (attack_state.collision_result != 0 || count_0 == 1) {
+            if (attack_state.collision_result != 0 || flag_0 == 1) {
                 rotation_z = RANDOM_FLOAT(360);
                 next_sequence_block();
                 velocity_y = velocity_x = 0;

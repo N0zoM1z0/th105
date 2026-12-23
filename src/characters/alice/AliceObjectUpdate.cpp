@@ -3617,14 +3617,14 @@ case AliceObjectSeekerDolls: {
     if (sequence_index == 9) {
         if (!parent_object)
             RETIRE();
-        if (count_0 == 0) {
+        if (flag_0 == 0) {
             scale_x = static_cast<float>(
                 static_cast<double>(sequence_time % 2) * static_cast<double>(0.2f) + 1.0);
             scale_y = scale_x;
             if (parent_object->frame_index == 2)
-                count_0 = 1;
+                flag_0 = 1;
         }
-        if (count_0 == 1) {
+        if (flag_0 == 1) {
             scale_y *= static_cast<double>(0.9f);
             if (frame_timer >= 60)
                 RETIRE();
@@ -3733,8 +3733,8 @@ case AliceObjectHollandDoll: {
     }
     if(sequence_index==3) {
         if(state_0==0) {
-            scale_x=static_cast<float>((1.0-angle_0)*0.75+0.25);scale_y=scale_x;angle_0*=static_cast<double>(0.95f);
-            if (angle_0 <= 0.75f) {
+            scale_x=static_cast<float>((1.0-ease_0)*0.75+0.25);scale_y=scale_x;ease_0*=static_cast<double>(0.95f);
+            if (ease_0 <= 0.75f) {
                 if (attack_state.collision_result == 0)
                     attack_state.remaining_hits = 1;
                 count_projectile_graze(0);
@@ -4425,9 +4425,9 @@ case AliceObjectFutureBunraku: {
         if(frame_index==1) {scale_x*=static_cast<double>(0.85f);scale_y=scale_x;if(color_alpha<=20) RETIRE();color_alpha-=20;}break;
     case 33:
         if (parent_object) {
-            if (count_0 == 0) {
+            if (state_0 == 0) {
                 if (parent_object->sequence_index != 14)
-                    count_0 = 1;
+                    state_0 = 1;
                 if (sequence_time < 45) {
                     position_x = static_cast<float>(static_cast<double>(60 * facing) +
                                                     parent_object->position_x);
@@ -4436,41 +4436,41 @@ case AliceObjectFutureBunraku: {
                         static_cast<double>(sequence_time & 2) * static_cast<double>(0.2f) + 1.0);
                     scale_y = scale_x;
                 } else
-                    count_0 = 1;
+                    state_0 = 1;
                 if (owner_character->current_action > FighterLastBeforeHitReaction &&
                     owner_character->current_action < FighterStandingGuardFirst)
                     RETIRE();
             }
         } else
-            count_0 = 1;
-        if(count_0==1) {scale_x*=static_cast<double>(0.85f);scale_y=scale_x;if(scale_x<0.02f) RETIRE();}break;
+            state_0 = 1;
+        if(state_0==1) {scale_x*=static_cast<double>(0.85f);scale_y=scale_x;if(scale_x<0.02f) RETIRE();}break;
     case 34:
         if(parent_object) {
-            if(count_0<=1 && parent_object->count_0==1) count_0=2;
-            if (count_0 == 0) {
+            if(state_0<=1 && parent_object->state_0==1) state_0=2;
+            if (state_0 == 0) {
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
                 scale_y += static_cast<double>(0.1f);
                 if (scale_y > 0.75f) {
                     scale_y = 0.75f;
-                    count_0 = 1;
+                    state_0 = 1;
                     attack_state.remaining_hits = 10;
                     return;
                 }
             }
-            if (count_0 == 1) {
+            if (state_0 == 1) {
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
-                if (parent_object->count_0 == 1)
-                    count_0 = 2;
+                if (parent_object->state_0 == 1)
+                    state_0 = 2;
                 count_projectile_graze(0);
                 if (attack_state.collision_result != 0 && ++count_1 >= 3) {
                     count_1 = 0;
                     attack_state.collision_result = 0;
                 }
             }
-        }else count_0=2;
-        if(count_0==2) {attack_state.remaining_hits=0;scale_y*=static_cast<double>(0.85f);if(scale_y<=0.01f) RETIRE();}break;
+        }else state_0=2;
+        if(state_0==2) {attack_state.remaining_hits=0;scale_y*=static_cast<double>(0.85f);if(scale_y<=0.01f) RETIRE();}break;
     }
     advance_frame_and_dispatch();
     if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==3) {select_sequence(0);return;}
@@ -4497,10 +4497,10 @@ case AliceObjectFutureBunraku: {
                 return;
             attack_state.remaining_hits = 1;
             if (attack_state.collision_result != 0)
-                count_0 = 1;
+                flag_0 = 1;
             attack_state.collision_result = 0;
         }
-        if (frame_timer == 0 && frame_index == 8 && count_0 > 0)
+        if (frame_timer == 0 && frame_index == 8 && flag_0 > 0)
             attack_state.collision_result = th105::CollisionHitConfirm;
     }
     return;
