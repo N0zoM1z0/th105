@@ -7,42 +7,38 @@ selection stays separate from game state. The primary Ghidra project is
 `.analysis/iku-vslot28-20261002/project/`. Do not use `git clean -x` on this
 workspace; it would also remove ignored inputs.
 
-## Rebuild generated units as needed
+## Keep under `build/`
 
-`build/match-units/` and `build/origin-anchors/` contain reproducible
-outputs. From a fresh or cleaned workspace, build just the required unit
-before comparing or tracing it. `compare-linked-unit.py` reads an existing
-DLL and its map; it does not rebuild them. The linker-generated `.exp` and
-same-stem export `.lib` beside a configured match DLL are not needed for its
-comparison. Keep SDK and third-party import libraries used as link inputs.
-The native launcher uses `build/game-link/application/th105-game.exe`
-without reading `application/obj/`. The latest scoped relink may
-still use objects in that cache and in older `*-native/obj/` directories.
-Read its `link.rsp` before deleting any object directory. If those providers
-are unavailable, rebuild the application with
-`nice -n 12 scripts/repo-python scripts/probe-game-link.py --jobs 1`.
-Keep the map and response files with the retained EXE; the current scoped
-baseline is listed in [the handoff](RE_HANDOFF.md).
-`build/semantic/base.{exe,map}` is the earlier relocatable baseline, not a
-current image to refresh for each batch. `build/semantic/tmp/` and
-`build/semantic/layout/` are disposable folding-tool scratch. Keep useful
-traces and result captures, not duplicate screens of menu navigation.
+| Path | Why |
+| --- | --- |
+| `game-link/local-data/` | Linux-local copies of the DATs, including patch data; `/mnt/d` is very slow ([native runtime](NATIVE_RUNTIME.md)) |
+| `game-link/smoke-fixture/` | configuration, profiles and the five replays for `scripts/semantic/replay_smoke.py`; not reproducible |
+| `game-link/application/` | current native build; the vtable and binding audits in the gate read its EXE, map and objects |
+| `game-link/run/` | saves, replays and logs of launcher and playtest stages |
+| `gpt-6.2-sol-package-opener/` | probes for the one function that is not exact |
+| `tools/` and the files below | compiler diagnostics |
 
-A Wine stage under `build/semantic/` or `build/game-link/run/` may have logs,
-traces and saves but no `th105.exe`. A staged copy is expendable once its
-contents are verified identical to a retained image. Before rerunning, copy
-`resources/th105.exe` for the original role or a verified native EXE for the
-rebuilt role, or use the smoke script's staging step. The trace must use the
-map from that same link. Don't interpret a historical trace with a new map
-or symlink a writable stage executable to the pinned target.
+## Disposable
 
-Keep originals, DATs and saves. The Linux-local DATs under
-`build/game-link/local-data/` avoid the WSL archive slowdown described in
-[Native runtime](NATIVE_RUNTIME.md). Use separate game-specific Wine prefixes
-for the local host, client and, when needed, spectator. Keep initialized
-prefixes rather than recreating them for every check.
+Everything else is reproducible or superseded, including `match-units/`,
+`origin-anchors/`, `semantic/` (folding scratch), `game-link/variants/` and
+`game-link/smoke-run/`. Old native builds, traces, screenshots and exact-phase
+sweep outputs were removed on 2026-12-23, so dated notes may cite files that no
+longer exist. Use `config/match-units.toml` to rebuild a comparison; do not
+substitute an unrelated image. `compare-linked-unit.py` reads an existing DLL
+and map and does not rebuild them.
 
-Build the shared CSV image and its range proof with:
+`scripts/semantic/check_same_code.sh` needs a base image at
+`build/semantic/base.{exe,map}`. Copy a relocatable relink there before a
+change that must leave the game's code identical.
+
+Keep a traced EXE with its own map. Do not interpret an old trace with a new
+map, or symlink a writable stage executable to the pinned target. Use separate
+game-specific Wine prefixes for the local host
+(`.analysis/game-link-smoke-wine`) and client (`-peer`), and delete any extra
+prefix made for a test once it ends.
+
+The CSV image and its range proof are rebuilt with:
 
 ```sh
 scripts/repo-python scripts/compare-csv-range-insert.py --build-merged
@@ -50,41 +46,11 @@ scripts/repo-python scripts/compare-csv-range-insert.py --build-merged
 
 The origin-proof commands regenerate their own `proof.json` files.
 
-Scripts in `build/` are private diagnostics, not prerequisites for configured
-builds. Sweeps can overwrite the DLL and map on every trial; the final files
-are not necessarily from the best result. Keep the recipe, useful source
-changes and comparison results. Discard superseded binaries, orphan maps and
-unreferenced, byte-identical copies of sweep sources or outputs. Keep a
-separate source tree or image when an open question depends on inputs that
-are difficult to recreate. For the remaining opener, the useful contexts are
-listed in the [package note](PACKAGE_FILE_ENTRY_2026_10_19.md).
-
-Dated notes from the exact phase may cite scratch images no longer present.
-Use `config/match-units.toml` to rebuild the affected comparison or the
-specific recipe for a special compiler context. Do not substitute an unrelated
-image. For the matched Scenario interpreter, use the configured unit and
-checked-in EH audit.
-
-The retained Design controls are in `build/design-current/cont20-trace/` and
-`build/design-current/cont20-schedule-dag/`. After rebuilding the CSV unit,
-`cont20_trace_design.py selected` and `cont20_io_schedule_dag.py` in
-`build/design-current/` regenerate the traces. The DAG recipe uses
-`cont20-gauge-old-7095bf6c.cpp` as its earlier source control. The two live
-pointer-growth controls are under `build/pointer-growth/cont51-inherited/`:
-`stock-fill` matches growth, and `inline-assignment-stock` matches append
-but not growth. `cont51_inherited_growth.py` in the parent directory rebuilds
-those controls by name.
-
-Preserve unusual provider inputs only when they cannot be recreated
-cheaply. Preserve the Reimu closure recipe in
-`.analysis/reimu-object-owner-closure-20261022/` and the font stack context
-in `.analysis/font-markup-stack-20261021/`.
-
 `config/matches.csv` records accepted exactness and `config/match-units.toml`
-records how to rebuild it. Paths in old receipts are local historical
-evidence, not portable build inputs. A missing scratch image does not require
-a cold replay of other units. An old result does not replace comparison of
-the affected function.
+records how to rebuild it. Paths in old receipts are local historical evidence,
+not portable build inputs. A missing scratch image does not require a cold
+replay of other units, and an old result does not replace comparison of the
+affected function.
 
 ## Compiler diagnostics
 

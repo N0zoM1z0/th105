@@ -9,7 +9,7 @@ Both Title resource entries now have independent ordinary C++ acceptances:
 
 The load acceptance was recovered on December 2; release was recovered in the
 real design-cleanup context on November 1. See the
-[selected loader context](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#selected-context)
+[selected loader context](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md)
 and the canonical `matches.csv` rows for reproduction commands.
 
 The target is original Japanese 1.06a, SHA-256

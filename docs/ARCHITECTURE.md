@@ -62,10 +62,10 @@ subsystem; the original's ~42 LTCG translation units are not recovered yet
 
 1. Keep every accepted unit reproducible and exact, comparing only the
    changed bodies, owned extents and affected consumers.
-2. Replace the remaining `*View` overlays and link bindings with the real
-   owners and names ([semantic reconstruction](SEMANTIC_RECONSTRUCTION.md)),
-   with the game's code identical to the previous build after each batch.
-3. Then merge the sources towards class-sized translation units.
+2. Keep names and owners evidence-backed
+   ([semantic reconstruction](SEMANTIC_RECONSTRUCTION.md)). The remaining views
+   and link bindings are the justified ones in `report-semantic-debt.py`.
+3. Sources may still be merged towards class-sized translation units.
 4. Derive authored and excluded totals from the tracking ledgers. Authored
    function coverage does not include final PE placement or global data.
 5. Treat standalone-object failure under LTCG as a classification result, not

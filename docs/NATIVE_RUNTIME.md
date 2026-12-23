@@ -5,8 +5,10 @@ and battles, a Story run through the ending, and network play and spectating.
 The tested EXE had SHA-256
 `5813b34987aeac4005952377c36a8ad549b1d94dc65cac12d59556f4882293d8`.
 A repeat build at that checkpoint differed only in the PE timestamp. That
-observation does not apply to arbitrary later links. The
-[handoff](RE_HANDOFF.md) identifies the latest scoped native image and checks.
+observation does not apply to arbitrary later links. The screenshots and most
+traces named below were local artifacts and have since been removed. For the
+current frame-by-frame check, see the
+[runtime trace](SEMANTIC_RECONSTRUCTION.md#acceptance).
 
 ## Build and run
 

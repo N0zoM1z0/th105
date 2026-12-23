@@ -956,7 +956,7 @@ scope. Do not move symbol numbers with inert parameters or locals.
   build shrink-wraps EDI into the outline branch. The selected render/binder
   link restores both entry saves but pads the frame to `0x54` instead of
   `0x50`, leaving 22 differences over 395 bytes. See the
-  [rectangle note](RECTANGLE_PRIMITIVE_2026_10_26.md#selected-linked-comparison).
+  [rectangle note](RECTANGLE_PRIMITIVE_2026_10_26.md).
 - **`consume_spell_sequence_entry` 0x45D230 (exact, 2026-12-09).**
   The target writes `statistic_enable_655` before `statistic_candidate_64c`
   in both exits; VC8 reverses adjacent stores here, so the source assigns

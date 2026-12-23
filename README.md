@@ -14,9 +14,10 @@
 This project reconstructs the original Japanese TH10.5 version 1.06a
 executable with reproducible byte comparison as the acceptance criterion.
 
-The native rebuild reaches interactive VS Com under Wine. Function-by-function
-exact matching is still in progress. Start with the [handoff](docs/RE_HANDOFF.md)
-and [agent rules](AGENTS.md) if you are continuing the reconstruction.
+All but one of the authored functions compare exact, the source uses
+evidence-backed names and real class owners, and the native rebuild plays under
+Wine. Start with the [handoff](docs/RE_HANDOFF.md) and
+[agent rules](AGENTS.md) if you are continuing the reconstruction.
 
 ## Exact target
 
@@ -89,9 +90,8 @@ not establish exactness. VC8 LTCG also makes standalone function/TU accounting
 unsafe. Current inventory and review counts come from
 `scripts/report-reconstruction-status.py --summary`.
 
-The retained source tree came from the former 1.06 effort. Many functions have
-since been revalidated against 1.06a and accepted into the source and exact
-ledgers. Unselected retained files remain hypotheses, not 1.06a progress.
+The source tree began as a corpus retained from the former 1.06 effort. Only
+files selected by the 1.06a ledgers and build graph are reconstruction results.
 
 Start reconstruction or ledger work with:
 
@@ -111,7 +111,7 @@ test-workflow maintenance need no target/IDA preflight or native build.
 ## Documentation
 
 - [Current handoff](docs/RE_HANDOFF.md)
-- [Tenshi update resume notes](docs/TENSHI_OBJECT_UPDATE_2026_10_25.md)
+- [Semantic method](docs/SEMANTIC_RECONSTRUCTION.md), [index](docs/SEMANTIC_INDEX.md) and [history](docs/SEMANTIC_HISTORY.md)
 - [Aya root functions](docs/AYA_EVIDENCE.md)
 - [Reimu root functions](docs/REIMU_EVIDENCE.md)
 - [Local inputs and disposable outputs](docs/ARTIFACTS.md)

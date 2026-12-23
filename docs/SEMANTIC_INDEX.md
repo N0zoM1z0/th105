@@ -118,8 +118,8 @@ are current. For method and acceptance rules see
 
 ## Open structure
 
-[RE_HANDOFF.md](RE_HANDOFF.md#where-to-pick-up) lists the current work and
-known compiler boundaries. Use `scripts/repo-python scripts/report-semantic-debt.py`
+[RE_HANDOFF.md](RE_HANDOFF.md#boundaries-to-retain) lists known compiler
+boundaries and possible next work. Use `scripts/repo-python scripts/report-semantic-debt.py`
 for current counts, then confirm candidates against their actual owners.
 
 - **Remaining character call boundaries**:

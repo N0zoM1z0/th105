@@ -8709,6 +8709,11 @@ still used an angle name for its spear index, Yuyuko's Sphere Bloom cast index
 was `angle_1`, and Akiba Summer's `angle_1` is the angular speed added to the
 two aim angles.
 
+The affected units replayed exact. All 6795 functions of a relocatable link
+match those of the previous commit's link, whose five recorded battles differed
+on no captured frame. A five-battle run of the new image at machine load 30
+showed isolated one-frame differences that healed on the next frame.
+
 A name can still be wrong where every use of it is consistent with the wrong
 reading. Nothing short of watching the move in the game would show that.
 

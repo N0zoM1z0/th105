@@ -195,27 +195,15 @@ missed; success on the common frames is not a full-coverage result. An
 unchanged native image outside the PE timestamp does not need a fresh gameplay
 matrix.
 
-A run that worked on 2026-12-19: stage a directory with the rebuilt EXE as
-`th105.exe`, symlinks to the three local DATs, a copy of the install's
-`configex.ini`, `config.dat`, `score.dat` and `Profile/`, and one replay in
-`Replay/`. Start Xvfb, then run the tracer silently, because the host's
-audio is in use; disabling Wine's audio drivers makes TH105 exit, so
-route ALSA to a null device instead:
+`scripts/semantic/replay_smoke.py` does this for five recorded battles. It
+stages both executables with the local DATs and the fixture in
+`build/game-link/smoke-fixture/`, drives the menus under Xvfb and compares every
+captured frame. It never plays sound on the host: Wine's ALSA output goes to a
+null device, because disabling the audio drivers makes TH105 exit. Do not build
+TH105 while it runs; under load the tracer can read a torn frame, which appears
+as an isolated one-frame difference. Rerun that replay by name to confirm.
 
-```sh
-printf 'pcm.!default { type null }\npcm.null { type null }\n' > asound-null.conf
-DISPLAY=:93 LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1 \
-PULSE_SERVER=unix:/nonexistent/pulse ALSA_CONFIG_PATH=$PWD/asound-null.conf \
-WINEDLLOVERRIDES="winepulse.drv,wineoss.drv=d" \
-scripts/repo-python scripts/trace-battle-frames.py STAGE \
-  --map PATH_TO_MATCHING_MAP --out new.log --status new.scene
-```
-
-Drive the menus to the replay with `xdotool` (z; six Downs to Replay; z
-three times) and wait for the status file to leave scene 5. Trace the
-original with `--original` the same way. `pactl list clients short` should
-list no Wine client during the run. The reloc build's replay of a
-5813-frame battle matched the original on every frame.
+    scripts/repo-python scripts/semantic/replay_smoke.py [NAME_SUBSTRING...]
 
 ## Milestone audit
 
