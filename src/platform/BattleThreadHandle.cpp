@@ -17,9 +17,9 @@ BattleThreadHandle::~BattleThreadHandle()
 
 #include "platform/BattleThreadStart.cpp"
 
+#include <windows.h>
 #ifndef TH105_SEPARATE_BATTLE_THREAD_WAIT
 #include "platform/BattleThreadWait.cpp"
-#include <windows.h>
 #endif
 
 namespace th105 {

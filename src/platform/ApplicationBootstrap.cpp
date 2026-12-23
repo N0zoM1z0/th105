@@ -17,13 +17,13 @@
 #include "platform/ApplicationThreadEntries.hpp"
 #include "ui/profile/ProfileImeWindow.hpp"
 
+#include <windows.h>
+#include <mmsystem.h>
+#include <objbase.h>
 // A link with ApplicationLifecycle.cpp uses its real thread-handle methods.
 #ifndef TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE
 #define TH105_SEPARATE_BATTLE_THREAD_WAIT
 #include "platform/BattleThreadHandle.cpp"
-#include <windows.h>
-#include <mmsystem.h>
-#include <objbase.h>
 #undef TH105_SEPARATE_BATTLE_THREAD_WAIT
 #endif
 

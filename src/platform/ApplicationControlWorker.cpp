@@ -15,6 +15,8 @@
 #include "platform/ApplicationThreadEntries.hpp"
 #include "platform/ApplicationControlWorker.hpp"
 
+#include <windows.h>
+#include <mmsystem.h>
 // The worker inlines start() but calls wait_for_exit. A link that already
 // compiles these methods defines TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE.
 #ifndef TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE
@@ -23,8 +25,6 @@
 #undef TH105_SEPARATE_BATTLE_THREAD_WAIT
 #else
 #include "platform/BattleThreadHandle.hpp"
-#include <windows.h>
-#include <mmsystem.h>
 #endif
 
 namespace th105 {

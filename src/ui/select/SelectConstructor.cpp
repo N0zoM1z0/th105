@@ -9,13 +9,13 @@
 #include "battle/fighter/CharacterPolicyMaps.hpp"
 #include "config/ScoreData.hpp"
 #include "input/InputSelection.hpp"
+#include <windows.h>
 void CSpriteEx::set_texture(th105::DesignTextureHandle handle, int x, int y, int width, int height)
 {
     set_texture_options(handle, x, y, width, height, 0, 0);
 }
 #ifndef TH105_DESIGN_LOOKUP_ELSEWHERE
 #include "ui/design/DesignObjectLookup.cpp"
-#include <windows.h>
 #endif
 
 namespace th105 {

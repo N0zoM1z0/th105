@@ -8732,3 +8732,33 @@ number for indices, quantities and per-file resource ids.
 | object ids listed in [ACTION_IDS.md](ACTION_IDS.md) | no spawn call and no move named by their code | per-file ids with no established identity |
 | `Unlisted...`, `...Form2` | no card-table row in any archive | no source for a name |
 | geometry terms, comparator operands, SDK parameters | | conventional or fixed by the interface |
+
+## Source cleanup to the TH08 standard — 2026-12-23
+
+The debt report was already zero, so this pass worked from what a reader sees.
+
+- Comments state what the code does and where it sits in the original. Notes on
+  how a shape was matched stay only where removing them would invite a change
+  that breaks the unit.
+- Include-only headers and dead sources are gone, shared script and policy
+  macros live in `characters/*Macros.hpp`, and the duplicated lock and event
+  guards are `ScopedLock`, `ScopedCriticalSection` and `ScopedEventWait`.
+- Files and types are named after their class or subsystem instead of
+  `Runtime`, `Leaves`, `Facade` or `EventBridge`.
+- Win32 and Winsock imports, structs and constants come from the SDK headers.
+
+What the SDK switch needed:
+
+- `CCriticalSection.hpp` includes a lean `windows.h`. Winsock 1 declares
+  `sendto` and friends without `dllimport`, so calls go through the import
+  thunk; Winsock 2 declares them `dllimport`, so calls go through the import
+  table. The original does both, and each network source includes the header
+  its calls show. `NetworkWinsockPeerRemoval.cpp` needs Winsock 2.
+- `TryEnterCriticalSection` needs `_WIN32_WINNT` 0x0500.
+- A renamed type changes the decorated names in `config/`. `rename_words.py`
+  misses those that follow a type code, such as `3UName@`.
+
+Manual vtable calls (`set_action`, `next_sequence_block`, `spawn_object`) turned
+out to match as ordinary virtual calls. Still different, so the narrow layout
+views stay: `size()`, `operator[]` and `at()` on the gamepad vector, and
+`size()` on the scenario control deque.

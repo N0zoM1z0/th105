@@ -7,11 +7,11 @@
 #include "audio/BgmServiceLookup.cpp"
 #endif
 
+#include <windows.h>
+#include <mmsystem.h>
 #if !defined(TH105_WAVE_MERGED) && !defined(TH105_BGM_BUFFER_VOLUME_ELSEWHERE)
 #include "audio/BgmBufferVolume.cpp"
 #include <math.h>
-#include <windows.h>
-#include <mmsystem.h>
 #pragma function(log10)
 
 namespace th105 {
