@@ -30,11 +30,6 @@ namespace th105 {
             facing = 1;                                      \
         work_float_0 = 0.0f;                                 \
     } while (0)
-#define RETIRE()  \
-    do {          \
-        --active; \
-        return;   \
-    } while (0)
 #define FINISH()                          \
     do {                                  \
         if (advance_frame_and_dispatch()) \
@@ -92,22 +87,22 @@ void AliceObject::update_action()
                     return;
                 }
                 if (is_oob())
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
             }
             if (frame_index == 1) {
                 scale_x *= 0.85f;
                 scale_y = scale_x;
                 if (color_alpha <= 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 20;
             }
         } else {
             scale_x += 0.02f;
             scale_y = scale_x;
             if (color_alpha <= 10)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 10;
         }
         FINISH();
@@ -220,7 +215,7 @@ void AliceObject::update_action()
                     position_y += velocity_y;
                     rotation_z += 15.0;
                     if (color_alpha < 20)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     color_alpha -= 20;
                     break;
                 }
@@ -270,7 +265,7 @@ void AliceObject::update_action()
                     break;
                 case 10:
                     if (!parent_object)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     if (parent_object->sequence_index == 9) {
                         if (attack_state.collision_result != 0) {
                             if (count_0 >= 7) {
@@ -286,19 +281,19 @@ void AliceObject::update_action()
                         scale_x *= 0.85f;
                         scale_y = scale_x;
                         if (scale_x <= 0.01f)
-                            RETIRE();
+                            DEACTIVATE_AND_RETURN();
                     }
                     break;
                 case 11: {
                     rotation_z += 15.0;
                     if (!parent_object)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     position_x = parent_object->position_x;
                     position_y = parent_object->position_y;
                     if (parent_object->attack_state.remaining_hits <= 0) {
                         scale_y *= 0.65f;
                         if (scale_y <= 0.01f)
-                            RETIRE();
+                            DEACTIVATE_AND_RETURN();
                     } else {
                         scale_y += 0.3f;
                         if (scale_y > 3.0f)
@@ -308,13 +303,13 @@ void AliceObject::update_action()
                 }
                 case 12: {
                     if (!parent_object)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     position_x = parent_object->position_x;
                     position_y = parent_object->position_y;
                     scale_y = lookup_orientation_sine(3 * sequence_time) * 6.0;
                     scale_x = scale_y;
                     if (color_alpha < 9)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     color_alpha -= 9;
                     break;
                 }
@@ -430,7 +425,7 @@ void AliceObject::update_action()
                 position_y += velocity_y;
                 rotation_z += 15.0;
                 if (color_alpha < 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 20;
                 break;
             }
@@ -466,7 +461,7 @@ void AliceObject::update_action()
                         return;
                     }
                 }
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
                 break;
             case 2:
                 if (sequence_time % 3 == 0 && count_0 <= 7) {
@@ -512,7 +507,7 @@ void AliceObject::update_action()
                 position_y += velocity_y;
                 rotation_z += 15.0;
                 if (color_alpha < 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 20;
                 break;
             case 6:
@@ -530,14 +525,14 @@ void AliceObject::update_action()
     }
     case AliceObjectShot6BChild: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (sequence_index <= 6) {
             if (frame_index == 0) {
                 spawn_params[SpawnParamSpeed] -= 2.0;
                 if (spawn_params[SpawnParamSpeed] < 0.5f)
                     spawn_params[SpawnParamSpeed] = 0.5f;
                 if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 3))
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 if (sequence_time >= 30) {
                     next_sequence_frame();
                     return;
@@ -557,20 +552,20 @@ void AliceObject::update_action()
                 }
                 if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
                     position_y < -160.0)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
             }
             if (frame_index == 1) {
                 spawn_params[SpawnParamSpeed] -= 2.0;
                 if (spawn_params[SpawnParamSpeed] < 0.5f)
                     spawn_params[SpawnParamSpeed] = 0.5f;
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
                 scale_x *= 0.85f;
                 scale_y = scale_x;
                 if (color_alpha <= 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 20;
             }
         } else {
@@ -578,11 +573,11 @@ void AliceObject::update_action()
             if (spawn_params[SpawnParamSpeed] < 0.5f)
                 spawn_params[SpawnParamSpeed] = 0.5f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
             scale_x *= 0.85f;
             scale_y = scale_x;
             if (color_alpha <= random_0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= random_0;
         }
         FINISH();
@@ -605,7 +600,7 @@ void AliceObject::update_action()
                     next_sequence_block();
                     return;
                 }
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
                 if (position_y < stage_surface_height_at_x(this))
                     position_y = stage_surface_height_at_x(this);
                 break;
@@ -698,7 +693,7 @@ void AliceObject::update_action()
                 position_y += velocity_y;
                 rotation_z += 15.0;
                 if (color_alpha < 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
                 break;
             case 7: {
@@ -786,11 +781,11 @@ void AliceObject::update_action()
     }
     case AliceObjectDeployableDollChild: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (sequence_index <= 6) {
             if (frame_index == 0) {
                 if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4))
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 if (attack_state.collision_result != 0 || sequence_time > 60) {
                     next_sequence_frame();
                     float packet[3] = {0.0f, 0.0f, sequence_index + 7};
@@ -800,22 +795,22 @@ void AliceObject::update_action()
                 }
                 if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
                     position_y < -160.0f)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
             }
             if (frame_index == 1) {
                 scale_x *= 0.85f;
                 scale_y = scale_x;
                 if (color_alpha <= 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 20;
             }
         } else {
             scale_x += 0.02f;
             scale_y = scale_x;
             if (color_alpha <= 10)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 10;
         }
         FINISH();
@@ -823,7 +818,7 @@ void AliceObject::update_action()
     case AliceObjectShot6BChildB: {
         {
             if (attack_state.collision_result == th105::CollisionClashOverpowered)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (owner_character->current_action > FighterLastBeforeHitReaction &&
                 owner_character->current_action < FighterStandingGuardFirst && frame_index <= 1) {
                 for (float index = 0.0f; index < 12.0f; index += 1.0)
@@ -834,7 +829,7 @@ void AliceObject::update_action()
                                 lookup_orientation_sine_quantized_abs(rotation_z) * 130.0 +
                                     position_y,
                                 facing, 1);
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             }
             short frame = frame_index;
             if (frame <= 1 && (!parent_object || parent_object->sequence_index == 6)) {
@@ -860,7 +855,7 @@ void AliceObject::update_action()
                 attack_state.remaining_hits = 0;
                 scale_y *= 0.9f;
                 if (frame_timer >= 60)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
             }
             FINISH();
         }
@@ -879,7 +874,7 @@ void AliceObject::update_action()
                 next_sequence_block();
                 return;
             }
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
             if (position_y < 0.0f)
                 position_y = 0.0f;
         }
@@ -932,7 +927,7 @@ void AliceObject::update_action()
             position_y += velocity_y;
             rotation_z += 15.0;
             if (color_alpha < 20)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 20;
         }
         if (sequence_index == 4 && update_from_owner_and_target(3))
@@ -940,10 +935,10 @@ void AliceObject::update_action()
         if (sequence_index == 5) {
             rotation_z += 25.0;
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (parent_object->sequence_index != 1) {
                 if (color_alpha < 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 scale_x += 0.1f;
                 color_alpha -= 20;
                 color_red -= 20;
@@ -984,7 +979,7 @@ void AliceObject::update_action()
                     state_0 = 1;
                 }
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
             }
             if (state_0 == 1 && ++count_1 >= 30) {
                 if (owner_character->skill_levels[AliceLevelNingyouKisou] >= 3) {
@@ -1007,7 +1002,7 @@ void AliceObject::update_action()
                 position_y = nextY;
                 if (absolute_scalar_float(owner->position_x - position_x) < 20.0f &&
                     absolute_scalar_float(owner->position_y + 100.0 - nextY) < 20.0f)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
             }
         }
         if (sequence_index == 1) {
@@ -1024,17 +1019,17 @@ void AliceObject::update_action()
             position_y += velocity_y;
             rotation_z += 15.0;
             if (color_alpha < 10)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 10;
         }
         if (sequence_index == 2 && update_from_owner_and_target(1))
             return;
         if (sequence_index == 3) {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (parent_object->sequence_index != 0) {
                 if (color_alpha < 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 scale_x += 0.1f;
                 color_alpha -= 20;
                 color_red -= 20;
@@ -1058,11 +1053,11 @@ void AliceObject::update_action()
     }
     case AliceObjectNingyouMusou: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 4))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (position_y + velocity_y <= stage_surface_height_at_x(this) ||
                 attack_state.health < 0) {
                 publish_battle_layout_scalar(5.0f);
@@ -1078,7 +1073,7 @@ void AliceObject::update_action()
             }
             if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
                 position_y < -160.0f)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             velocity_y -= 0.5;
             position_x = static_cast<double>(facing) * velocity_x + position_x;
             position_y += velocity_y;
@@ -1087,7 +1082,7 @@ void AliceObject::update_action()
         case 1:
             rotation_z += 15.0;
             if (color_alpha <= 5)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 5;
             velocity_y -= 0.5;
             position_x = static_cast<double>(facing) * velocity_x + position_x;
@@ -1102,7 +1097,7 @@ void AliceObject::update_action()
                 color_green -= 10;
                 color_blue -= 10;
             } else
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             break;
         case 3:
             scale_x += 0.02f;
@@ -1113,7 +1108,7 @@ void AliceObject::update_action()
                     color_blue -= 20;
                 } else {
                     if (color_alpha <= 20)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     color_green = 0;
                     color_blue = 0;
                     color_alpha -= 20;
@@ -1132,7 +1127,7 @@ void AliceObject::update_action()
                     color_blue = 0;
                 }
                 if (color_alpha < 25)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 25;
             }
             break;
@@ -1141,14 +1136,14 @@ void AliceObject::update_action()
     }
     case AliceObjectNingyouKasou: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
             rotation_z += 15.0;
             if (rotation_z >= 360.0f)
                 rotation_z = 360.0f;
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 1, 4))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (velocity_y < 0.0f) {
                 double dySquared =
                     square_float_value(attack_state.opponent->position_y + 100.0 - position_y);
@@ -1180,7 +1175,7 @@ void AliceObject::update_action()
             }
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
                 position_y < -160.0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             velocity_y -= 1.0;
             position_x = static_cast<double>(facing) * velocity_x + position_x;
             position_y += velocity_y;
@@ -1189,7 +1184,7 @@ void AliceObject::update_action()
         case 1:
             rotation_z += 15.0;
             if (color_alpha <= 5)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 5;
             velocity_y -= 0.5;
             position_x = static_cast<double>(facing) * velocity_x + position_x;
@@ -1200,7 +1195,7 @@ void AliceObject::update_action()
             scale_x -= 0.01f;
             scale_y = scale_x;
             if (color_alpha <= 10)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 10;
             color_green -= 10;
             color_blue -= 10;
@@ -1214,7 +1209,7 @@ void AliceObject::update_action()
                     color_blue -= 20;
                 } else {
                     if (color_alpha <= 20)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     color_green = 0;
                     color_blue = 0;
                     color_alpha -= 20;
@@ -1233,7 +1228,7 @@ void AliceObject::update_action()
                     color_blue = 0;
                 }
                 if (color_alpha < 25)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 25;
             }
             break;
@@ -1245,14 +1240,14 @@ void AliceObject::update_action()
                                                 3);
             }
             if (sequence_time == 4)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             break;
         }
         FINISH();
     }
     case AliceObjectOoedoKarakuriDoll: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
             if ((owner_character->current_action == AliceSkillOoedoKarakuriDoll ||
@@ -1264,7 +1259,7 @@ void AliceObject::update_action()
                 return;
             }
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (position_y + velocity_y <= stage_surface_height_at_x(this)) {
                 velocity_x = 0.0f;
                 velocity_y = 0.0f;
@@ -1274,7 +1269,7 @@ void AliceObject::update_action()
             }
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
                 position_y < -160.0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             velocity_y -= 0.5;
             position_x = static_cast<double>(facing) * velocity_x + position_x;
             position_y += velocity_y;
@@ -1290,7 +1285,7 @@ void AliceObject::update_action()
                 return;
             }
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             velocity_x = 2.0f;
             velocity_y = 0.0f;
             if (position_y > stage_surface_height_at_x(this)) {
@@ -1327,7 +1322,7 @@ void AliceObject::update_action()
             }
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
                 position_y < -160.0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = static_cast<double>(facing) * velocity_x + position_x;
             position_y += velocity_y;
             break;
@@ -1337,7 +1332,7 @@ void AliceObject::update_action()
             scale_x -= 0.01f;
             scale_y = scale_x;
             if (color_alpha <= 10)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 10;
             color_green -= 10;
             color_blue -= 10;
@@ -1351,7 +1346,7 @@ void AliceObject::update_action()
                     color_blue -= 20;
                 } else {
                     if (color_alpha <= 20)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     color_green = 0;
                     color_blue = 0;
                     color_alpha -= 20;
@@ -1370,7 +1365,7 @@ void AliceObject::update_action()
                     color_blue = 0;
                 }
                 if (color_alpha < 25)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 25;
             }
             break;
@@ -1382,12 +1377,12 @@ void AliceObject::update_action()
                                                 3);
             }
             if (sequence_time == 4)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             break;
         case 6:
             rotation_z += 15.0;
             if (color_alpha <= 5)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 5;
             velocity_y -= 0.5;
             position_x = static_cast<double>(facing) * velocity_x + position_x;
@@ -1403,7 +1398,7 @@ void AliceObject::update_action()
                 return;
             }
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             velocity_y -= 0.5;
             if (velocity_y + position_y <= stage_surface_height_at_x(this)) {
                 select_sequence(1);
@@ -1427,14 +1422,14 @@ void AliceObject::update_action()
             }
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
                 position_y < -160.0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = static_cast<double>(facing) * velocity_x + position_x;
             position_y += velocity_y;
             break;
         }
         case 8: {
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             velocity_y -= 0.5;
             if (velocity_y + position_y <= stage_surface_height_at_x(this) ||
                 (square_float_value(position_x - attack_state.opponent->position_x) <= 2500.0 &&
@@ -1453,7 +1448,7 @@ void AliceObject::update_action()
             }
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
                 position_y < -160.0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = static_cast<double>(facing) * velocity_x + position_x;
             position_y += velocity_y;
             break;
@@ -1468,7 +1463,7 @@ void AliceObject::update_action()
                 return;
             }
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (position_y + velocity_y <= stage_surface_height_at_x(this)) {
                 velocity_x = 0.0f;
                 velocity_y = 0.0f;
@@ -1478,7 +1473,7 @@ void AliceObject::update_action()
             }
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
                 position_y < -160.0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             velocity_y -= 0.5;
             position_x = static_cast<double>(facing) * velocity_x + position_x;
             position_y += velocity_y;
@@ -1494,7 +1489,7 @@ void AliceObject::update_action()
                 return;
             }
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             velocity_x = owner_character->skill_levels[AliceLevelOoedoKarakuriDoll] + 3.0;
             velocity_y = 0.0f;
             if (position_y > stage_surface_height_at_x(this)) {
@@ -1530,7 +1525,7 @@ void AliceObject::update_action()
             }
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
                 position_y < -160.0)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = static_cast<double>(facing) * velocity_x + position_x;
             position_y += velocity_y;
             break;
@@ -1599,7 +1594,7 @@ void AliceObject::update_action()
                     facing = 1;
                 return;
             }
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
         }
         if (sequence_index == 4) {
             if (update_owner_tracking_and_proximity())
@@ -1621,7 +1616,7 @@ void AliceObject::update_action()
             position_y += velocity_y;
             rotation_z += 15.0;
             if (color_alpha < 20)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 20;
         }
         if (sequence_index == 6 && update_from_owner_and_target(5))
@@ -1635,7 +1630,7 @@ void AliceObject::update_action()
                 owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 1)
                 select_sequence(3);
             if (sequence_index == 0) {
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
             }
             if (sequence_index >= 1 && sequence_index <= 2) {
                 velocity_x -= 2.0;
@@ -1651,11 +1646,11 @@ void AliceObject::update_action()
                     attack_state.remaining_hits = 0;
                     select_sequence(2);
                 }
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
             }
             if (sequence_index == 2) {
                 if (color_alpha < 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
             }
             if (sequence_index == 3) {
@@ -1672,14 +1667,14 @@ void AliceObject::update_action()
                 position_y += velocity_y;
                 rotation_z += 15.0;
                 if (color_alpha < 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 20;
             }
             if (sequence_index == 4) {
                 scale_x += 0.05f;
                 scale_y *= 0.8f;
                 if (scale_y <= 0.01f)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 velocity_x = 10.0f;
                 position_x = facing * 10.0 + position_x;
             }
@@ -1687,7 +1682,7 @@ void AliceObject::update_action()
                 scale_x += 0.05f;
                 scale_y = scale_x;
                 if (color_alpha < 30)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 30;
             }
             if (advance_frame_and_dispatch())
@@ -1718,7 +1713,7 @@ void AliceObject::update_action()
                 next_sequence_block();
                 return;
             }
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
             if (position_y < 0.0f)
                 position_y = 0.0f;
         }
@@ -1778,7 +1773,7 @@ void AliceObject::update_action()
             position_y += velocity_y;
             rotation_z += 15.0;
             if (color_alpha < 20)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 20;
         }
         if (sequence_index == 4 && update_from_owner_and_target(3))
@@ -1786,7 +1781,7 @@ void AliceObject::update_action()
         if (sequence_index == 5) {
             rotation_z += 25.0;
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (parent_object->sequence_index == 1) {
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
@@ -1800,7 +1795,7 @@ void AliceObject::update_action()
                     color_alpha = 255;
             } else {
                 if (color_alpha < 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 scale_x += 0.1f;
                 color_alpha -= 20;
                 color_red -= 20;
@@ -1819,7 +1814,7 @@ void AliceObject::update_action()
         case 0:
         case 3: {
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             float trail[3] = {0.0f, 0.0f, 1.0f};
             spawn_unparented_related_object(Alice::DOLL_CHAIN_PROJECTILE, position_x, position_y,
                                             facing, 1, trail, 3);
@@ -1871,7 +1866,7 @@ void AliceObject::update_action()
             if (owner_character->doll_counters[Alice::PLACED_DOLL_COUNT] <= 0 &&
                 (position_x < -100.0f || position_x > 1380.0f || position_y > 1060.0f ||
                  position_y < -260.0f))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             break;
         }
         case 1:
@@ -1879,7 +1874,7 @@ void AliceObject::update_action()
             scale_x *= 0.98f;
             scale_y = scale_x;
             if (color_alpha <= 5)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 5;
             color_green -= 5;
             color_blue -= 5;
@@ -1891,7 +1886,7 @@ void AliceObject::update_action()
             if (growth_0 < 0.05f)
                 growth_0 = 0.05f;
             if (color_alpha <= 10)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 10;
             color_green -= 10;
             color_blue -= 10;
@@ -1899,7 +1894,7 @@ void AliceObject::update_action()
         case 5:
         case 6: {
             if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 3, 5))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             float trail[3] = {0.0f, 0.0f, 1.0f};
             spawn_unparented_related_object(Alice::DOLL_CHAIN_PROJECTILE, position_x, position_y,
                                             facing, 1, trail, 3);
@@ -1951,7 +1946,7 @@ void AliceObject::update_action()
             if (owner_character->doll_counters[Alice::PLACED_DOLL_COUNT] <= 0 &&
                 (position_x < -100.0f || position_x > 1380.0f || position_y > 1060.0f ||
                  position_y < -260.0f))
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             break;
         }
         }
@@ -2013,7 +2008,7 @@ void AliceObject::update_action()
             position_y += velocity_y;
             rotation_z += 15.0;
             if (color_alpha < 20)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 20;
         }
         FINISH();
@@ -2097,7 +2092,7 @@ void AliceObject::update_action()
                 position_y += velocity_y;
                 rotation_z += 15.0;
                 if (color_alpha < 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 20;
             }
             if (sequence_index == 5) {
@@ -2114,7 +2109,7 @@ void AliceObject::update_action()
                         state_0 = 1;
                     if (owner_character->current_action > FighterLastBeforeHitReaction &&
                         owner_character->current_action < FighterStandingGuardFirst)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     if (owner_character->current_action != Alice::COMMAND_ONE_ORBIT_DOLL ||
                         sequence_index == 3)
                         state_0 = 1;
@@ -2123,7 +2118,7 @@ void AliceObject::update_action()
                     scale_x *= 0.85f;
                     scale_y = scale_x;
                     if (scale_x < 0.02f)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
             }
             if (sequence_index == 6) {
@@ -2140,7 +2135,7 @@ void AliceObject::update_action()
                                         (static_cast<double>(40 * index * facing) + position_x),
                                     centerY - RANDOM_FLOAT(20), facing, 1);
                     }
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 }
                 if (state_0 == 0) {
                     if (parent_object) {
@@ -2172,7 +2167,7 @@ void AliceObject::update_action()
                     attack_state.remaining_hits = 0;
                     scale_y *= 0.85f;
                     if (scale_y <= 0.01f)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
             }
             FINISH();
@@ -2277,7 +2272,7 @@ void AliceObject::update_action()
                 position_y += velocity_y;
                 rotation_z += 15.0;
                 if (color_alpha < 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 20;
             }
             if (sequence_index == 5) {
@@ -2294,7 +2289,7 @@ void AliceObject::update_action()
                         state_0 = 1;
                     if (owner_character->current_action > FighterLastBeforeHitReaction &&
                         owner_character->current_action < FighterStandingGuardFirst)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     if (owner_character->current_action != Alice::COMMAND_ALL_ORBIT_DOLLS ||
                         sequence_index == 3)
                         state_0 = 1;
@@ -2303,7 +2298,7 @@ void AliceObject::update_action()
                     scale_x *= 0.85f;
                     scale_y = scale_x;
                     if (scale_x < 0.02f)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
             }
             if (sequence_index == 6) {
@@ -2320,7 +2315,7 @@ void AliceObject::update_action()
                                         (static_cast<double>(60 * index * facing) + position_x),
                                     centerY - RANDOM_FLOAT(20), facing, 1);
                     }
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 }
                 if (state_0 == 0) {
                     if (parent_object) {
@@ -2352,7 +2347,7 @@ void AliceObject::update_action()
                     attack_state.remaining_hits = 0;
                     scale_y *= 0.85f;
                     if (scale_y <= 0.01f)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
             }
             FINISH();
@@ -2426,16 +2421,16 @@ void AliceObject::update_action()
                 position_y += velocity_y;
                 rotation_z += 15.0;
                 if (color_alpha < 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 20;
                 break;
             case 5:
                 scale_x += 0.01f;
                 scale_y *= 0.8f;
                 if (scale_y <= 0.05f)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 set_velocity_polar(spawn_params[SpawnParamHeading], 15.0f);
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
                 break;
             case 6:
             case 7:
@@ -2532,7 +2527,7 @@ void AliceObject::update_action()
                     position_y = owner_character->position_y + 105.0 + offset_1;
                     owner_character->attack_state.collision_result = attack_state.collision_result;
                     if (frame_index == 2 && frame_timer == 10)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
                 break;
             }
@@ -2540,7 +2535,7 @@ void AliceObject::update_action()
                 scale_x += 0.05f;
                 scale_y *= 0.85f;
                 if (color_alpha < 15)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 15;
                 velocity_x = 10.0f;
                 position_x = facing * 10.0 + position_x;
@@ -2594,10 +2589,10 @@ void AliceObject::update_action()
                 scale_x += 0.05f;
                 scale_y *= 0.85f;
                 if (color_alpha < 15)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 15;
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
                 break;
             case 14:
             case 15:
@@ -2694,7 +2689,7 @@ void AliceObject::update_action()
                     position_y = owner_character->position_y + 140.0 + offset_1;
                     owner_character->attack_state.collision_result = attack_state.collision_result;
                     if (frame_index == 2 && frame_timer == 10)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
                 break;
             }
@@ -2839,14 +2834,14 @@ void AliceObject::update_action()
                 if (attack_state.collision_result != 0)
                     owner_character->attack_state.collision_result = attack_state.collision_result;
                 if (10 * sequence_time >= 350)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 break;
             case 22:
                 if (parent_object) {
                     draw_layer = parent_object->draw_layer;
                     short phase = parent_object->sequence_index;
                     if (phase != 21 && phase != 23)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     position_x = parent_object->position_x;
                     position_y = parent_object->position_y;
                     scale_y = scale_x;
@@ -2856,7 +2851,7 @@ void AliceObject::update_action()
                         color_alpha = 255;
                 } else {
                     if (color_alpha < 30)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     scale_x += 0.1f;
                     color_alpha -= 30;
                     color_red -= 30;
@@ -2903,7 +2898,7 @@ void AliceObject::update_action()
                 if (attack_state.collision_result != 0)
                     owner_character->attack_state.collision_result = attack_state.collision_result;
                 if (10 * sequence_time >= 350)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 break;
             case 24:
             case 25: {
@@ -3000,7 +2995,7 @@ void AliceObject::update_action()
     }
     case AliceObjectArtfulSacrifice: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (sequence_index == 0) {
             rotation_z += 30.0;
             if (position_y + velocity_y <= stage_surface_height_at_x(this)) {
@@ -3022,7 +3017,7 @@ void AliceObject::update_action()
         if (sequence_index == 1) {
             rotation_z += 15.0;
             if (color_alpha <= 10)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 10;
             velocity_y -= 0.5;
             position_x = static_cast<double>(facing) * velocity_x + position_x;
@@ -3033,7 +3028,7 @@ void AliceObject::update_action()
             scale_x -= 0.005f;
             scale_y = scale_x;
             if (color_alpha <= 5)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 5;
             color_green -= 5;
             color_blue -= 5;
@@ -3047,7 +3042,7 @@ void AliceObject::update_action()
                     color_blue -= 25;
                 } else {
                     if (color_alpha <= 25)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     color_green = 0;
                     color_blue = 0;
                     color_alpha -= 25;
@@ -3066,7 +3061,7 @@ void AliceObject::update_action()
                     color_blue = 0;
                 }
                 if (color_alpha < 25)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 25;
             }
         }
@@ -3082,7 +3077,7 @@ void AliceObject::update_action()
             if (color_alpha >= 5)
                 color_alpha -= 5;
             else
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
         }
         FINISH();
     }
@@ -3159,14 +3154,14 @@ void AliceObject::update_action()
             position_y += velocity_y;
             rotation_z += 15.0;
             if (color_alpha < 20)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 20;
         }
         if (sequence_index == 4 && update_from_owner_and_target(3))
             return;
         if (sequence_index == 5) {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (parent_object->sequence_index == 1) {
                 if (color_alpha <= 225)
                     color_alpha += 30;
@@ -3176,7 +3171,7 @@ void AliceObject::update_action()
                 position_y = parent_object->position_y;
             } else {
                 if (color_alpha < 30)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 scale_x += 0.15f;
                 scale_y = scale_x;
                 color_alpha -= 30;
@@ -3269,7 +3264,7 @@ void AliceObject::update_action()
                 position_y += velocity_y;
                 rotation_z += 15.0;
                 if (color_alpha < 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 20;
             }
             if (sequence_index == 5) {
@@ -3286,7 +3281,7 @@ void AliceObject::update_action()
                         state_0 = 1;
                     if (owner_character->current_action > FighterLastBeforeHitReaction &&
                         owner_character->current_action < FighterStandingGuardFirst)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     if (owner_character->current_action != AliceSpellShanghaiDoll ||
                         sequence_index == 3)
                         state_0 = 1;
@@ -3295,7 +3290,7 @@ void AliceObject::update_action()
                     scale_x *= 0.85f;
                     scale_y = scale_x;
                     if (scale_x < 0.02f)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
             }
             if (sequence_index == 6) {
@@ -3304,7 +3299,7 @@ void AliceObject::update_action()
                     if (state_0 <= 1 && owner_character->current_action != AliceSpellShanghaiDoll)
                         state_0 = 2;
                 } else if (state_0 <= 1)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 if (state_0 == 0) {
                     if (parent_object) {
                         position_x = parent_object->position_x;
@@ -3342,7 +3337,7 @@ void AliceObject::update_action()
                     attack_state.remaining_hits = 0;
                     scale_y *= 0.85f;
                     if (scale_y <= 0.01f)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
             }
             if (sequence_index == 7) {
@@ -3353,22 +3348,22 @@ void AliceObject::update_action()
                     position_y = parent_object->position_y;
                 if (owner_character->current_action > FighterLastBeforeHitReaction &&
                     owner_character->current_action < FighterStandingGuardFirst)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 if (color_alpha < 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
                 color_green -= 10;
                 color_blue -= 10;
                 position_x = static_cast<double>(25 * facing) + position_x;
                 if (position_x > 1380.0f || position_x < -100.0f)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
             }
             FINISH();
         }
     }
     case AliceObjectReturnInanimateness: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         if (sequence_index == 0) {
             rotation_z += 30.0;
             if (position_y + velocity_y <= stage_surface_height_at_x(this)) {
@@ -3390,7 +3385,7 @@ void AliceObject::update_action()
         if (sequence_index == 1) {
             rotation_z += 15.0;
             if (color_alpha <= 10)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 10;
             velocity_y -= 0.5;
             position_x = static_cast<double>(facing) * velocity_x + position_x;
@@ -3410,7 +3405,7 @@ void AliceObject::update_action()
                     color_blue -= 25;
                 } else {
                     if (color_alpha <= 25)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     color_green = 0;
                     color_blue = 0;
                     color_alpha -= 25;
@@ -3429,7 +3424,7 @@ void AliceObject::update_action()
                     color_blue = 0;
                 }
                 if (color_alpha < 25)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 25;
             }
         }
@@ -3441,7 +3436,7 @@ void AliceObject::update_action()
             if (spawn_params[SpawnParamSpeed] < 0.5f) {
                 spawn_params[SpawnParamSpeed] = 0.5f;
                 if (color_alpha < 5)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 5;
             }
             position_x = static_cast<double>(facing) * velocity_x + position_x;
@@ -3545,14 +3540,14 @@ void AliceObject::update_action()
             position_y += velocity_y;
             rotation_z += 15.0;
             if (color_alpha < 20)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 20;
         }
         if (sequence_index == 4 && update_from_owner_and_target(3))
             return;
         if (sequence_index == 5 || sequence_index == 6) {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (parent_object->sequence_index == 1) {
                 if (color_alpha <= 225)
                     color_alpha += 30;
@@ -3562,7 +3557,7 @@ void AliceObject::update_action()
                 position_y = parent_object->position_y;
             } else {
                 if (color_alpha < 30)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 scale_x += 0.15f;
                 scale_y = scale_x;
                 color_alpha -= 30;
@@ -3676,7 +3671,7 @@ void AliceObject::update_action()
                 position_y += velocity_y;
                 rotation_z += 15.0;
                 if (color_alpha < 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 20;
             }
             if (sequence_index == 5) {
@@ -3693,7 +3688,7 @@ void AliceObject::update_action()
                         state_0 = 1;
                     if (owner_character->current_action > FighterLastBeforeHitReaction &&
                         owner_character->current_action < FighterStandingGuardFirst)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     if (owner_character->current_action != AliceSpellHouraiDoll ||
                         sequence_index == 3)
                         state_0 = 1;
@@ -3702,7 +3697,7 @@ void AliceObject::update_action()
                     scale_x *= 0.85f;
                     scale_y = scale_x;
                     if (scale_x < 0.02f)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
             }
             if (sequence_index == 6) {
@@ -3711,7 +3706,7 @@ void AliceObject::update_action()
                     if (state_0 <= 1 && owner_character->current_action != AliceSpellHouraiDoll)
                         state_0 = 2;
                 } else if (state_0 <= 1)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 if (state_0 == 0) {
                     if (parent_object) {
                         position_x = parent_object->position_x;
@@ -3742,7 +3737,7 @@ void AliceObject::update_action()
                     attack_state.remaining_hits = 0;
                     scale_y *= 0.85f;
                     if (scale_y <= 0.01f)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
             }
             FINISH();
@@ -3761,7 +3756,7 @@ void AliceObject::update_action()
                     next_sequence_block();
                     return;
                 }
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
             }
             if (sequence_index == 1 && sequence_time >= 10) {
                 next_sequence_block();
@@ -3800,7 +3795,7 @@ void AliceObject::update_action()
                 position_y += velocity_y;
                 rotation_z += 15.0;
                 if (color_alpha < 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 20;
             }
             if (sequence_index == 7 && update_from_owner_and_target(6))
@@ -3813,10 +3808,10 @@ void AliceObject::update_action()
                 spin_0 *= 0.9f;
                 if (attack_state.collision_result == th105::CollisionClashOverpowered ||
                     !parent_object)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 short phase = parent_object->sequence_index;
                 if (phase == 6 || phase == 5)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 if (phase == 4) {
                     set_sequence_frame(2);
                     return;
@@ -3840,12 +3835,12 @@ void AliceObject::update_action()
                 if (frame_index == 2) {
                     scale_y *= 0.8f;
                     if (frame_timer >= 20)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
             }
             if (sequence_index == 9) {
                 if (!parent_object)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 if (flag_0 == 0) {
                     scale_x = (sequence_time % 2) * static_cast<double>(0.2f) + 1.0;
                     scale_y = scale_x;
@@ -3855,7 +3850,7 @@ void AliceObject::update_action()
                 if (flag_0 == 1) {
                     scale_y *= 0.9f;
                     if (frame_timer >= 60)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
             }
             if (advance_frame_and_dispatch())
@@ -3926,11 +3921,11 @@ void AliceObject::update_action()
                 }
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
         }
         if (sequence_index == 2) {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (state_0 == 0) {
                 position_x = static_cast<double>(40 * facing) + parent_object->position_x;
                 position_y = parent_object->position_y + 5.0;
@@ -3961,7 +3956,7 @@ void AliceObject::update_action()
                 attack_state.remaining_hits = 0;
                 scale_y *= 0.85f;
                 if (color_alpha < 8)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 8;
                 color_blue -= 8;
                 color_green -= 8;
@@ -4004,7 +3999,7 @@ void AliceObject::update_action()
                 scale_x *= 0.97f;
                 scale_y = scale_x;
                 if (color_alpha < 8)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 8;
                 color_blue -= 8;
                 color_green -= 8;
@@ -4012,13 +4007,13 @@ void AliceObject::update_action()
         }
         if (sequence_index == 4) {
             if (!parent_object)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             scale_x += 0.2f;
             scale_y = scale_x;
             if (color_alpha < 8)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 8;
         }
         if (sequence_index == 5) {
@@ -4035,7 +4030,7 @@ void AliceObject::update_action()
             position_y += velocity_y;
             rotation_z += 15.0;
             if (color_alpha < 20)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 20;
         }
         if (sequence_index == 6) {
@@ -4592,7 +4587,7 @@ void AliceObject::update_action()
                 velocity_y -= 0.5;
                 rotation_z += 15.0;
                 if (color_alpha < 20)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 20;
                 position_x = facing * velocity_x + position_x;
                 position_y += velocity_y;
@@ -4611,7 +4606,7 @@ void AliceObject::update_action()
                 scale_x += 0.01f;
                 scale_y *= 0.8f;
                 if (scale_y <= 0.05f)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 set_velocity_polar(spawn_params[SpawnParamHeading], 15.0f);
                 position_x = facing * velocity_x + position_x;
                 position_y = velocity_y + position_y;
@@ -4620,19 +4615,19 @@ void AliceObject::update_action()
                 scale_x += 0.05f;
                 scale_y *= 0.85f;
                 if (scale_y <= 0.01f)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 position_x = facing * velocity_x + position_x;
                 position_y = velocity_y + position_y;
                 break;
             case 23: {
                 rotation_z += 25.0;
                 if (!parent_object)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 position_x = parent_object->position_x;
                 position_y = parent_object->position_y;
                 if (parent_object->sequence_index != 10) {
                     if (color_alpha < 20)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     scale_x += 0.1f;
                     color_alpha -= 20;
                     color_red -= 20;
@@ -4653,13 +4648,13 @@ void AliceObject::update_action()
             }
             case 24:
                 if (!parent_object)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 {
                     position_x = parent_object->position_x;
                     position_y = parent_object->position_y;
                     short phase = parent_object->sequence_index;
                     if (phase == 15 || phase == 16)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
                 break;
             case 26:
@@ -4671,7 +4666,7 @@ void AliceObject::update_action()
             case 32:
                 if (frame_index == 0) {
                     if (emit_repeated_effects_for_owner_state(ScatterOnOwnerHit, 0, 4))
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     if (attack_state.collision_result != 0) {
                         next_sequence_frame();
                         float packet[3] = {0.0f, 0.0f, sequence_index + 7};
@@ -4681,7 +4676,7 @@ void AliceObject::update_action()
                     }
                     if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
                         position_y < -160.0f)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     set_velocity_polar(spawn_params[SpawnParamHeading],
                                        spawn_params[SpawnParamSpeed]);
                     position_x = facing * velocity_x + position_x;
@@ -4691,7 +4686,7 @@ void AliceObject::update_action()
                     scale_x *= 0.85f;
                     scale_y = scale_x;
                     if (color_alpha <= 20)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     color_alpha -= 20;
                 }
                 break;
@@ -4710,7 +4705,7 @@ void AliceObject::update_action()
                             state_0 = 1;
                         if (owner_character->current_action > FighterLastBeforeHitReaction &&
                             owner_character->current_action < FighterStandingGuardFirst)
-                            RETIRE();
+                            DEACTIVATE_AND_RETURN();
                     }
                 } else
                     state_0 = 1;
@@ -4718,7 +4713,7 @@ void AliceObject::update_action()
                     scale_x *= 0.85f;
                     scale_y = scale_x;
                     if (scale_x < 0.02f)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
                 break;
             case 34:
@@ -4753,7 +4748,7 @@ void AliceObject::update_action()
                     attack_state.remaining_hits = 0;
                     scale_y *= 0.85f;
                     if (scale_y <= 0.01f)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                 }
                 break;
             }
@@ -4860,7 +4855,7 @@ void AliceObject::update_action()
                 position_y += velocity_y;
                 rotation_z += 15.0;
                 if (color_alpha < 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
                 break;
             case 4: {
@@ -4868,7 +4863,7 @@ void AliceObject::update_action()
                 count_recoverable_clash(0);
                 if (owner_character->current_action != Alice::SPELL_COMMAND_PLACED_DOLLS ||
                     owner_character->sequence_index != 1)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 publish_bounds_descriptor(0, 10, scale_x * 256.0, -10, rotation_z, 0, 0);
                 if (update_from_owner_and_target(6))
                     return;
@@ -4890,7 +4885,7 @@ void AliceObject::update_action()
                     scale_x *= 0.98f;
                     scale_y = scale_x;
                     if (color_alpha < 6)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     color_alpha -= 6;
                     color_blue -= 6;
                     color_green -= 6;
@@ -4902,11 +4897,11 @@ void AliceObject::update_action()
                 scale_x *= 0.99f;
                 scale_y = scale_x;
                 if (color_alpha < 6)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 6;
                 color_blue -= 6;
                 color_green -= 6;
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
                 break;
             }
             if (advance_frame_and_dispatch())
@@ -4921,7 +4916,7 @@ void AliceObject::update_action()
     }
     case AliceStoryObjectSuicideSquad: {
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
-            RETIRE();
+            DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
             if (owner_character->attack_state.health <= 0 || attack_state.health < -500) {
@@ -4975,7 +4970,7 @@ void AliceObject::update_action()
                 return;
             }
             if (position_x > 1580.0f || position_x < -300.0f || position_y > 1000.0f)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             switch (g_battle_difficulty) {
             case DifficultyLunatic: {
                 turn_heading_toward_related(0.0f, 1.5f, 100.0f);
@@ -5030,7 +5025,7 @@ void AliceObject::update_action()
         case 2:
             rotation_z += 15.0;
             if (color_alpha <= 5)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 5;
             velocity_y -= 0.5;
             position_x = static_cast<double>(facing) * velocity_x + position_x;
@@ -5042,7 +5037,7 @@ void AliceObject::update_action()
             scale_x -= 0.01f;
             scale_y = scale_x;
             if (color_alpha <= 10)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 10;
             color_green -= 10;
             color_blue -= 10;
@@ -5056,7 +5051,7 @@ void AliceObject::update_action()
                     color_blue -= 20;
                 } else {
                     if (color_alpha <= 20)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     color_green = 0;
                     color_blue = 0;
                     color_alpha -= 20;
@@ -5075,7 +5070,7 @@ void AliceObject::update_action()
                     color_blue = 0;
                 }
                 if (color_alpha < 25)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 25;
             }
             break;
@@ -5085,7 +5080,7 @@ void AliceObject::update_action()
             if (color_alpha >= 10)
                 color_alpha -= 10;
             else
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             break;
         }
         FINISH();
@@ -5113,7 +5108,7 @@ void AliceObject::update_action()
                     state_0 = 1;
                 }
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
             }
             if (state_0 == 1) {
                 if (++count_1 >= 30) {
@@ -5122,7 +5117,7 @@ void AliceObject::update_action()
                     state_0 = 2;
                 }
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
             }
             if (state_0 == 2) {
                 spawn_params[SpawnParamHeading] =
@@ -5138,7 +5133,7 @@ void AliceObject::update_action()
                     square_float_value(owner_character->position_y + 100.0 - position_y);
                 if (square_float_value(owner_character->position_x - position_x) + dySquared <=
                     400.0)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
             }
         }
         if (sequence_index == 1) {
@@ -5155,7 +5150,7 @@ void AliceObject::update_action()
             position_y += velocity_y;
             rotation_z += 15.0;
             if (color_alpha < 10)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_alpha -= 10;
         }
         if (sequence_index == 2 && update_from_owner_and_target(1))
@@ -5165,7 +5160,7 @@ void AliceObject::update_action()
             if (parent_object) {
                 if (parent_object->sequence_index != 0) {
                     if (color_alpha < 10)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     scale_x += 0.1f;
                     color_alpha -= 10;
                 } else {
@@ -5183,7 +5178,7 @@ void AliceObject::update_action()
                 }
             } else {
                 if (color_alpha < 15)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 scale_x += 0.1f;
                 scale_y = scale_x;
                 color_alpha -= 15;
@@ -5323,7 +5318,7 @@ void AliceObject::update_action()
                 if (color_alpha >= 5)
                     color_alpha -= 5;
                 else
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 break;
             }
             case 4:
@@ -5340,16 +5335,16 @@ void AliceObject::update_action()
                 position_y += velocity_y;
                 rotation_z += 15.0;
                 if (color_alpha < 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
                 break;
             case 5:
                 scale_x += 0.01f;
                 scale_y *= 0.8f;
                 if (scale_y <= 0.05f)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 set_velocity_polar(spawn_params[SpawnParamHeading], 15.0f);
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
                 break;
             }
             FINISH();
@@ -5359,7 +5354,7 @@ void AliceObject::update_action()
         {
             int collision = attack_state.collision_result;
             if (collision == th105::CollisionClashOverpowered)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             if (sequence_index <= 6) {
                 if (frame_index == 0) {
                     if (collision != 0 || sequence_time >= 60) {
@@ -5368,23 +5363,23 @@ void AliceObject::update_action()
                     }
                     if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
                         position_y < -160.0f)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     set_velocity_polar(spawn_params[SpawnParamHeading],
                                        spawn_params[SpawnParamSpeed]);
-                    STEP_POSITION_VELOCITY_FIRST();
+                    STEP_POSITION();
                 }
                 if (frame_index == 1) {
                     scale_x *= 0.85f;
                     scale_y = scale_x;
                     if (color_alpha <= 20)
-                        RETIRE();
+                        DEACTIVATE_AND_RETURN();
                     color_alpha -= 20;
                 }
             } else {
                 scale_x *= 0.9f;
                 scale_y = scale_x;
                 if (color_alpha <= 10)
-                    RETIRE();
+                    DEACTIVATE_AND_RETURN();
                 color_alpha -= 10;
             }
             FINISH();
@@ -5418,7 +5413,7 @@ void AliceObject::update_action()
         }
         if (sequence_index == 1) {
             if (color_alpha < 10)
-                RETIRE();
+                DEACTIVATE_AND_RETURN();
             color_green -= 10;
             color_blue -= 10;
             color_alpha -= 10;

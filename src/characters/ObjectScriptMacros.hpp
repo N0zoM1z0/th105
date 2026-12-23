@@ -51,12 +51,6 @@
         return;                 \
     }
 
-#define STEP_POSITION_VELOCITY_FIRST()                 \
-    do {                                               \
-        position_x = facing * velocity_x + position_x; \
-        position_y = velocity_y + position_y;          \
-    } while (0)
-
 #define AT_SEQUENCE_FRAME(n, f) (sequence_index == n && frame_timer == 0 && frame_index == f)
 
 #define ADVANCE_TO(n)                     \

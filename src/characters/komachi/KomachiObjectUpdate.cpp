@@ -17,11 +17,6 @@ using namespace th105;
 namespace th105 {
 
 #define RND_OFFSET(n, k) (static_cast<unsigned>(selector_random_roll(n) - k))
-#define STEP_POSITION()                       \
-    {                                         \
-        position_x += facing * velocity_x;    \
-        position_y = velocity_y + position_y; \
-    }
 #define FADE_GE(step)                \
     {                                \
         if (color_alpha >= step)     \
@@ -35,10 +30,6 @@ namespace th105 {
             color_alpha -= step;     \
         else                         \
             DEACTIVATE_AND_RETURN(); \
-    }
-#define SET_SCALE(expr)           \
-    {                             \
-        scale_y = scale_x = expr; \
     }
 #define BURST(a, r, base, kind)                      \
     {                                                \

@@ -123,7 +123,7 @@ void MarisaObject::update_action()
             color_green -= 20;
             break;
         }
-        STEP_POSITION_VELOCITY_FIRST();
+        STEP_POSITION();
         FINISH();
     }
     case MarisaObjectShotC: {
@@ -171,7 +171,7 @@ void MarisaObject::update_action()
                 spawn_unparented_related_object(MarisaObjectShotC, position_x, position_y, facing,
                                                 1, packet, 3);
             }
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
             break;
         }
         case 1: {
@@ -215,7 +215,7 @@ void MarisaObject::update_action()
                 spawn_unparented_related_object(MarisaObjectShotC, position_x, position_y, facing,
                                                 1, packet, 3);
             }
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
             break;
         }
         case 2:
@@ -296,7 +296,7 @@ void MarisaObject::update_action()
             spawn_params[SpawnParamSpeed] -= 0.4f;
             if (spawn_params[SpawnParamSpeed] < 0.5)
                 spawn_params[SpawnParamSpeed] = 0.5f;
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
             scale_x *= 0.97f;
             scale_y = scale_x;
             if (color_alpha < 5)
@@ -430,7 +430,7 @@ void MarisaObject::update_action()
             color_alpha -= 25;
             break;
         }
-        STEP_POSITION_VELOCITY_FIRST();
+        STEP_POSITION();
         FINISH();
     }
     case MarisaObjectShot6C: {
@@ -516,7 +516,7 @@ void MarisaObject::update_action()
         if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
             position_y < -100.0)
             RETIRE_AND_RETURN();
-        STEP_POSITION_VELOCITY_FIRST();
+        STEP_POSITION();
         FINISH();
     }
     case MarisaObjectRadialStrike: {
@@ -542,7 +542,7 @@ void MarisaObject::update_action()
                 }
             }
             if (sequence_time <= 120 && attack_state.remaining_hits > 0) {
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
             } else {
                 next_sequence_block();
                 return;
@@ -551,7 +551,7 @@ void MarisaObject::update_action()
         case 1:
             spawn_params[SpawnParamSpeed] *= 0.9f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
             break;
         case 2:
             scale_x += growth_0;
@@ -581,7 +581,7 @@ void MarisaObject::update_action()
                 color_red -= 15;
                 color_green -= 15;
             }
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
             break;
         case 4:
             scale_x += growth_0;
@@ -709,7 +709,7 @@ void MarisaObject::update_action()
             if (sequence_time < 15 && attack_state.remaining_hits > 0) {
                 spawn_params[SpawnParamSpeed] *= 0.9f;
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
                 break;
             }
             owner_character->dispatch_character_wave_handle(31);
@@ -860,7 +860,7 @@ void MarisaObject::update_action()
                 }
                 RETIRE_AND_RETURN();
             }
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
             break;
         }
         case 2:
@@ -1416,7 +1416,7 @@ void MarisaObject::update_action()
                 RETIRE_AND_RETURN();
             break;
         }
-        STEP_POSITION_VELOCITY_FIRST();
+        STEP_POSITION();
         FINISH();
     }
     case MarisaObjectMeteonicDebris: {
@@ -1442,7 +1442,7 @@ void MarisaObject::update_action()
                 position_y < -100.0)
                 RETIRE_AND_RETURN();
             if (frame_timer <= 45 && attack_state.collision_result == 0) {
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
                 FINISH();
             }
             float packet[3] = {0.0f, 0.0f, 7.0f};
@@ -1800,7 +1800,7 @@ void MarisaObject::update_action()
                 RETIRE_AND_RETURN();
             spawn_params[SpawnParamHeading] -= 1.5;
             velocity_x = spawn_params[SpawnParamHeading];
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
             break;
         }
         case 5:
@@ -1813,7 +1813,7 @@ void MarisaObject::update_action()
             if (spawn_params[SpawnParamSpeed] < 0.5)
                 spawn_params[SpawnParamSpeed] = 0.5f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
             break;
         case 6: {
             if (sequence_time == 0)
@@ -2119,7 +2119,7 @@ void MarisaObject::update_action()
             if (sequence_time == 40)
                 RETIRE_AND_RETURN();
             set_velocity_polar(-30.0f, 10.0f);
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
         }
         if (sequence_index == 2) {
             position_x = 25 * facing + owner_character->position_x;
@@ -2148,7 +2148,7 @@ void MarisaObject::update_action()
         }
         if (sequence_index == 5) {
             set_velocity_polar(-30.0f, 60.0f);
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
             rotation_z += 30.0;
             scale_y += 0.4f;
             scale_x += 0.4f;
@@ -2185,7 +2185,7 @@ void MarisaObject::update_action()
             if (sequence_time == 40)
                 RETIRE_AND_RETURN();
             set_velocity_polar(rotation_z, 10.0f);
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
         }
         if (sequence_index == 2) {
             position_x =
@@ -2447,7 +2447,7 @@ void MarisaObject::update_action()
                 position_y < -100.0)
                 RETIRE_AND_RETURN();
         }
-        STEP_POSITION_VELOCITY_FIRST();
+        STEP_POSITION();
         FINISH();
     }
     case MarisaObjectMeteonicShower: {
@@ -2476,7 +2476,7 @@ void MarisaObject::update_action()
                 owner_character->spawn_owned_object_via_manager(
                     MarisaObjectMeteonicShower, position_x, position_y, facing, 1, packet, 4);
             }
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
         }
         if (frame_index == 1 && sequence_index < 4) {
             if (color_alpha <= 30)
@@ -2526,7 +2526,7 @@ void MarisaObject::update_action()
             }
             if (attack_state.collision_result != 0)
                 attack_state.collision_result = 0;
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
         }
         if (sequence_index == 1) {
             if (parent_object) {
@@ -2557,7 +2557,7 @@ void MarisaObject::update_action()
             scale_x += 0.005f;
             scale_y += 0.005f;
             color_alpha -= 10;
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
         }
         if (sequence_index == 3) {
             if (color_alpha <= 8)
@@ -2608,7 +2608,7 @@ void MarisaObject::update_action()
                 RETIRE_AND_RETURN();
             if (frame_timer > 240 || attack_state.collision_result != 0)
                 retire();
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
         }
         if (frame_index == 1 && sequence_index < 4) {
             if (color_alpha <= 20)
@@ -2690,7 +2690,7 @@ void MarisaObject::update_action()
                 owner_character->dispatch_character_wave_handle(8);
                 return;
             }
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
         }
         if (sequence_index == 2) {
             if (sequence_time >= 0 && sequence_time % 3 == 0 && sequence_time <= 15) {
@@ -2889,7 +2889,7 @@ void MarisaObject::update_action()
             }
             spawn_params[SpawnParamSpeed] += 0.1f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0f ||
                 position_y < -100.0)
                 RETIRE_AND_RETURN();
@@ -3196,7 +3196,7 @@ void MarisaObject::update_action()
                     RETIRE_AND_RETURN();
                 color_alpha -= 10;
             }
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
             break;
         }
         FINISH();
@@ -3281,7 +3281,7 @@ void MarisaObject::update_action()
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0f ||
                 position_y < -100.0)
                 RETIRE_AND_RETURN();
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
             break;
         }
         case 4:
@@ -3365,7 +3365,7 @@ void MarisaObject::update_action()
                 RETIRE_AND_RETURN();
             color_alpha -= 10;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
             break;
         case 18:
             if (owner_character->attack_state.health <= 0 || attack_state.remaining_hits <= 0) {
@@ -3384,7 +3384,7 @@ void MarisaObject::update_action()
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0f ||
                 position_y < -100.0)
                 RETIRE_AND_RETURN();
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
             break;
         }
         FINISH();
@@ -3494,7 +3494,7 @@ void MarisaObject::update_action()
             if (owner_character->attack_state.health > 0 && attack_state.remaining_hits > 0) {
                 spawn_params[SpawnParamSpeed] += 0.1f;
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                STEP_POSITION_VELOCITY_FIRST();
+                STEP_POSITION();
                 if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0f ||
                     position_y < -100.0)
                     RETIRE_AND_RETURN();
@@ -3524,7 +3524,7 @@ void MarisaObject::update_action()
                 RETIRE_AND_RETURN();
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1060.0f ||
                 position_y < -100.0)
                 RETIRE_AND_RETURN();
@@ -3907,7 +3907,7 @@ void MarisaObject::update_action()
                     RETIRE_AND_RETURN();
                 color_alpha -= 10;
             }
-            STEP_POSITION_VELOCITY_FIRST();
+            STEP_POSITION();
             break;
         }
         FINISH();
@@ -3928,7 +3928,7 @@ void MarisaObject::update_action()
             scale_x += 0.05f;
             scale_y = scale_x;
         }
-        STEP_POSITION_VELOCITY_FIRST();
+        STEP_POSITION();
         if (position_x > 1380.0f || position_x < -100.0 || position_y < -200.0 ||
             position_y > 1000.0)
             RETIRE_AND_RETURN();

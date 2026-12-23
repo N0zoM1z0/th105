@@ -18,11 +18,6 @@
 using namespace th105;
 
 namespace th105 {
-#define STEP_POSITION()                    \
-    {                                      \
-        position_x += facing * velocity_x; \
-        position_y += velocity_y;          \
-    }
 #define CONTACT2468                                                       \
     (attack_state.collision_result == th105::CollisionGuardContact ||     \
      attack_state.collision_result == th105::CollisionClashInterrupted || \
@@ -2284,7 +2279,6 @@ void SakuyaObject::update_action()
 }
 
 namespace th105 {
-#undef STEP_POSITION
 #undef CONTACT2468
 #undef CONTACT24768
 #undef PARENTED

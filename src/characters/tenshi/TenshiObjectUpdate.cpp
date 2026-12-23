@@ -24,16 +24,6 @@ using namespace th105;
 
 namespace th105 {
 
-#define FADEGT(t, d)           \
-    do {                       \
-        if (color_alpha > (t)) \
-            color_alpha -= d;  \
-        else {                 \
-            retire();          \
-            return;            \
-        }                      \
-    } while (0)
-
 } // namespace th105
 
 void TenshiObject::update_action()
@@ -89,13 +79,13 @@ void TenshiObject::update_action()
         case 1:
             velocity_y -= 0.4f;
             rotation_z += 12.0;
-            FADEGT(10, 10);
+            FADE_ABOVE_OR_RETIRE(10, 10);
             STEP_POSITION();
             break;
         case 2:
             SET_SCALE(scale_x - 0.005f);
             if (frame_index >= 1) {
-                FADEGT(20, 20);
+                FADE_ABOVE_OR_RETIRE(20, 20);
                 color_red -= 20;
                 color_green -= 20;
             }
@@ -105,7 +95,7 @@ void TenshiObject::update_action()
             if (angle_0 > 90.0f)
                 angle_0 = 90;
             SET_SCALE((lookup_orientation_cosine_quantized_abs(angle_0) * 0.2f + 0.01f) + scale_x);
-            FADEGT(10, 10);
+            FADE_ABOVE_OR_RETIRE(10, 10);
             color_red -= 10;
             color_green -= 10;
             break;
@@ -424,7 +414,7 @@ void TenshiObject::update_action()
             rotation_z += spin_1;
             SET_SCALE(scale_x + 0.02f);
             if (sequence_time >= 0)
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             break;
         case 6:
             if (sequence_time >= 3) {
@@ -470,7 +460,7 @@ void TenshiObject::update_action()
             rotation_z += spin_1;
             SET_SCALE(scale_x + 0.02f);
             if (sequence_time >= 0)
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             break;
         case 6:
             if (sequence_time >= 3) {
@@ -542,7 +532,7 @@ void TenshiObject::update_action()
             rotation_z += spin_1;
             SET_SCALE(scale_x + 0.02f);
             if (sequence_time >= 0)
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             break;
         case 5:
         case 6:
@@ -1163,7 +1153,7 @@ void TenshiObject::update_action()
             rotation_z += spin_1;
             SET_SCALE(scale_x + 0.02f);
             if (sequence_time >= 0)
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             break;
         case 2:
             if (flag_0 == 0) {
@@ -1195,7 +1185,7 @@ void TenshiObject::update_action()
             } else {
                 scale_x += 0.1f;
                 scale_y *= 0.95f;
-                FADEGT(10, 10);
+                FADE_ABOVE_OR_RETIRE(10, 10);
             }
             break;
         }
@@ -1289,7 +1279,7 @@ void TenshiObject::update_action()
             rotation_z += spin_1;
             SET_SCALE(scale_x + 0.02f);
             if (sequence_time >= 0)
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             break;
         case 6:
             if (sequence_time >= 3) {
@@ -1411,7 +1401,7 @@ void TenshiObject::update_action()
             rotation_z += spin_1;
             SET_SCALE(scale_x + 0.02f);
             if (sequence_time >= 0)
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             break;
         case 2:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -1419,7 +1409,7 @@ void TenshiObject::update_action()
             rotation_z += spin_0;
             spin_0 *= 0.98f;
             SET_SCALE(scale_x + 0.02f);
-            FADEGT(4, 4);
+            FADE_ABOVE_OR_RETIRE(4, 4);
             STEP_POSITION();
             break;
         case 3:
@@ -1427,7 +1417,7 @@ void TenshiObject::update_action()
             spawn_params[SpawnParamSpeed] *= 0.92f;
             if (spawn_params[SpawnParamSpeed] < 0.05f)
                 spawn_params[SpawnParamSpeed] = 0.05f;
-            FADEGT(6, 6);
+            FADE_ABOVE_OR_RETIRE(6, 6);
             break;
         case 4:
             if (owner_character->current_action != TenshiSpellTendouZehiNoKen ||
@@ -1577,7 +1567,7 @@ void TenshiObject::update_action()
             rotation_z += spin_1;
             SET_SCALE(scale_x + 0.02f);
             if (sequence_time >= 0)
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             break;
         case 6:
             if (sequence_time >= 3) {
@@ -1685,7 +1675,7 @@ void TenshiObject::update_action()
                 spawn_params[SpawnParamSpeed] = 0.1f;
             STEP_POSITION();
             if (sequence_time >= 10)
-                FADEGT(10, 10);
+                FADE_ABOVE_OR_RETIRE(10, 10);
             break;
         case 5:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -1697,7 +1687,7 @@ void TenshiObject::update_action()
             rotation_z += spin_1;
             SET_SCALE(scale_x + 0.02f);
             if (sequence_time >= 15)
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             break;
         case 6:
             count_projectile_graze(0);
@@ -1748,7 +1738,7 @@ void TenshiObject::update_action()
             scale_x -= 0.01f;
             STEP_POSITION();
             if (sequence_time >= 2)
-                FADEGT(10, 10);
+                FADE_ABOVE_OR_RETIRE(10, 10);
             break;
         case 8:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -1759,7 +1749,7 @@ void TenshiObject::update_action()
             rotation_z += spin_1;
             SET_SCALE(scale_x + 0.02f);
             if (sequence_time >= 5)
-                FADEGT(8, 8);
+                FADE_ABOVE_OR_RETIRE(8, 8);
             break;
         }
         if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1000.0, -100.0)) {
@@ -1856,7 +1846,7 @@ void TenshiObject::update_action()
             rotation_z += spin_1;
             SET_SCALE(scale_x + 0.02f);
             if (sequence_time >= 0)
-                FADEGT(5, 5);
+                FADE_ABOVE_OR_RETIRE(5, 5);
             break;
         case 2:
             SET_SCALE(scale_x * 0.98f);
@@ -3327,7 +3317,5 @@ void TenshiObject::update_action()
 }
 
 namespace th105 {
-
-#undef FADEGT
 
 } // namespace th105
