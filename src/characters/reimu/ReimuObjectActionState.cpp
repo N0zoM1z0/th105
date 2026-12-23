@@ -1161,9 +1161,9 @@ void ReimuObject::update_action()
                 if (velocity_x < 0.0f)
                     velocity_x = 0.0f;
             } else {
-                const Character *target = attack_state.opponent;
-                const float dx = target->position_x - position_x;
-                if (fabs(dx) <= 120.0 && fabs(target->position_y - position_y) <= 10.0) {
+                const float dx = attack_state.opponent->position_x - position_x;
+                if (fabs(dx) <= 120.0 &&
+                    fabs(attack_state.opponent->position_y - position_y) <= 10.0) {
                     select_sequence(6);
                     float copied[3] = {0.0f, 0.0f, 4.0f};
                     spawn_parented_related_object(ReimuObjectJoochijin, position_x, position_y,

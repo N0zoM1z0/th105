@@ -8,11 +8,10 @@ namespace th105 {
 // released button counters.
 void Character::update_input()
 {
-    PlayerInputLink *binding = input_binding;
-    if (!binding)
+    if (!input_binding)
         return;
 
-    CInputManagerEx *source = binding->manager;
+    CInputManagerEx *source = input_binding->manager;
     source->update_player_input_counters_from_raw();
 
     unsigned old_a = input_a;

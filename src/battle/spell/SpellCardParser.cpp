@@ -30,15 +30,14 @@ void SpellCardCsvLoader::parse_spell_csv_and_build_card_resources(const char *ch
         parsed.story_time_limit_frames = reader.next_int();
         parsed.reward_tier = reader.next_int();
 
-        SpellTextureHandles *handles = image_owner;
-        if (handles != 0) {
+        if (image_owner != 0) {
             char card_path[260];
             wsprintfA(card_path, "data/card/%s/card%03d.bmp", character_name, key);
 
             unsigned card_handle;
-            handles->push_back(*g_title_resource_manager.load_texture(
+            image_owner->push_back(*g_title_resource_manager.load_texture(
                 &card_handle, card_path, &g_spell_card_image_width, &g_spell_card_image_height));
-            parsed.card_texture_handle = handles->back();
+            parsed.card_texture_handle = image_owner->back();
             atlas_text.append(parsed.name + "<br>");
             parsed.name_atlas_y = SPELL_NAME_ROW_HEIGHT * names_in_batch++;
 
@@ -47,7 +46,7 @@ void SpellCardCsvLoader::parse_spell_csv_and_build_card_resources(const char *ch
             if (names_in_batch == SPELL_NAMES_PER_ATLAS || !has_next_row) {
                 TextureHandleResult atlas_texture = g_title_resource_manager.create_text_texture(
                     atlas_text.c_str(), &g_spell_name_atlas_font, 512, 256, 0, 0);
-                handles->push_back(atlas_texture.value);
+                image_owner->push_back(atlas_texture.value);
 
                 SpellRecordMap::reverse_iterator current = records->rbegin();
                 for (int index = 0; index < names_in_batch; ++index)

@@ -32,14 +32,13 @@ bool FileBufferContext::load_plain(const char *path)
     FileReaderOwner file;
     if (!file.open(path))
         return false;
-    CFileReader *reader = file.reader;
-    size = reader->size();
+    size = file.reader->size();
     if (size != 0) {
         if (data != 0)
             delete[] data;
         data = new unsigned char[size + 1];
         data[size] = 0;
-        read_file_buffer(reader, data, size);
+        read_file_buffer(file.reader, data, size);
     }
     return true;
 }
@@ -48,14 +47,13 @@ bool FileBufferContext::load_encoded(const char *path)
     FileReaderOwner file;
     if (!file.open(path))
         return false;
-    CFileReader *reader = file.reader;
-    size = reader->size();
+    size = file.reader->size();
     if (size != 0) {
         if (data != 0)
             delete[] data;
         data = new unsigned char[size + 1];
         data[size] = 0;
-        read_file_buffer(reader, data, size);
+        read_file_buffer(file.reader, data, size);
         unsigned char key = 0x8b, delta = 0x71;
         unsigned char *cursor = data;
         for (unsigned i = 0; i < size; ++i, ++cursor) {

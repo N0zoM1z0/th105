@@ -294,8 +294,8 @@ signed char CScenarioData::update()
                 scenario.story_result.begin_dismissal();
             }
         } else {
-            CInputManager *input = scenario.input;
-            if (input->hold.buttons[InputButtonA] == 1 || input->hold.buttons[InputButtonC] != 0) {
+            if (scenario.input->hold.buttons[InputButtonA] == 1 ||
+                scenario.input->hold.buttons[InputButtonC] != 0) {
                 if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
                     const unsigned short word = g_pair_state;
                     get_replay_storage()->queue_control_word(word);
@@ -340,8 +340,8 @@ signed char CScenarioData::update()
             replay->selected_slot->pop_control_word(&word);
             replay->control_queue_lock.leave();
         } else {
-            CInputManager *input = scenario.input;
-            if (input->hold.buttons[InputButtonA] != 1 && input->hold.buttons[InputButtonC] == 0)
+            if (scenario.input->hold.buttons[InputButtonA] != 1 &&
+                scenario.input->hold.buttons[InputButtonC] == 0)
                 goto keep_running;
             if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
                 const unsigned short word = g_pair_state;

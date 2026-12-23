@@ -33,15 +33,14 @@ CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
     edited_profile = player;
     live_player_slot = input_slot;
     signed char source = get_active_input_source();
-    PlayerSlotRecord *slot = edited_profile;
     if (source == InputSourceKeyboard) {
-        memcpy(&draft, &slot->primary, sizeof(slot->primary));
+        memcpy(&draft, &edited_profile->primary, sizeof(edited_profile->primary));
     } else {
-        memcpy(&draft, &slot->secondary, sizeof(slot->secondary));
+        memcpy(&draft, &edited_profile->secondary, sizeof(edited_profile->secondary));
         draft.source_id = source;
     }
 
-    direct_combo_buttons = slot->input_link.direct_combo_buttons;
+    direct_combo_buttons = edited_profile->input_link.direct_combo_buttons;
     held_input_ticks = 1;
     next_binding_row = 0;
 

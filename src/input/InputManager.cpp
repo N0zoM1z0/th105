@@ -26,9 +26,8 @@ RawGamepadState *DirectInputBackend::get_gamepad_state(int index)
     if (index < 0 || index >= gamepad_count)
         return 0;
 
-    DirectInputBackend *backend = this;
     RawGamepadStateVectorLayout *states =
-        reinterpret_cast<RawGamepadStateVectorLayout *>(&backend->gamepad_states);
+        reinterpret_cast<RawGamepadStateVectorLayout *>(&gamepad_states);
     RawGamepadState *begin = states->begin;
     unsigned int size = 0;
     if (begin != 0)

@@ -99,8 +99,7 @@ int CBattleManagerStory::run_180_frame_pipeline()
     if (frame_counter > 300) {
         if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
             if (fighters[0]->lost_match == 0) {
-                BattlePhaseBlock *phase = g_battle_phase_block;
-                if (phase->page_index < phase->page_count) {
+                if (g_battle_phase_block->page_index < g_battle_phase_block->page_count) {
                     // Both Story terminal gates are still open.
                 } else {
                     return BattleFrameQuit;

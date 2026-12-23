@@ -20,8 +20,7 @@ bool CProfileCharacterSelect::update()
 {
     guide.update();
 
-    CInputManager *input = g_active_menu_input;
-    if (input->hold.buttons[InputButtonA] == 1) {
+    if (g_active_menu_input->hold.buttons[InputButtonA] == 1) {
         dispatch_indexed_event(SystemSoundConfirm);
         if (roster_cursors[ROW_CURSOR].selection < back_row) {
             CProfileDeckEdit *menu =
@@ -30,7 +29,7 @@ bool CProfileCharacterSelect::update()
             return true;
         }
         return false;
-    } else if (input->hold.buttons[InputButtonB] == 1 ||
+    } else if (g_active_menu_input->hold.buttons[InputButtonB] == 1 ||
                is_menu_initial_press(ScanEscape, false, false, false)) {
         dispatch_indexed_event(SystemSoundCancel);
         return false;

@@ -1293,9 +1293,9 @@ void AliceObject::update_action()
                 return;
             }
             if (owner_character->skill_levels[AliceLevelOoedoKarakuriDoll] >= 2 && flag_0 == 0) {
-                th105::Character *target = attack_state.opponent;
-                double dx = (target->position_x - static_cast<double>(position_x)) * facing;
-                if (dx <= 200.0 && dx >= 0.0 && target->position_y > position_y) {
+                double dx =
+                    (attack_state.opponent->position_x - static_cast<double>(position_x)) * facing;
+                if (dx <= 200.0 && dx >= 0.0 && attack_state.opponent->position_y > position_y) {
                     flag_0 = 1;
                     select_sequence(7);
                     velocity_x = 4.0f;
@@ -1497,9 +1497,9 @@ void AliceObject::update_action()
                 return;
             }
             if (owner_character->skill_levels[AliceLevelOoedoKarakuriDoll] >= 2) {
-                th105::Character *target = attack_state.opponent;
-                double dx = (target->position_x - static_cast<double>(position_x)) * facing;
-                if (dx <= 200.0 && dx >= 0.0 && target->position_y <= position_y) {
+                double dx =
+                    (attack_state.opponent->position_x - static_cast<double>(position_x)) * facing;
+                if (dx <= 200.0 && dx >= 0.0 && attack_state.opponent->position_y <= position_y) {
                     select_sequence(8);
                     emit_effect(CommonEffectHitA, position_x, position_y, facing, 1);
                     owner_character->dispatch_indexed_event_member(th105::SystemSoundHitA);
@@ -1718,10 +1718,9 @@ void AliceObject::update_action()
                 position_y = 0.0f;
         }
         if (sequence_index == 1) {
-            th105::Character *target = attack_state.opponent;
-            angle_2 =
-                -atan2_degrees(target->position_y + 100.0 - position_y,
-                               (target->position_x - static_cast<double>(position_x)) * facing);
+            angle_2 = -atan2_degrees(
+                attack_state.opponent->position_y + 100.0 - position_y,
+                (attack_state.opponent->position_x - static_cast<double>(position_x)) * facing);
             set_velocity_polar(angle_2, 2.0f);
             if (sequence_time == 0) {
                 float packet[3] = {0.0f, 0.0f, 5.0f};
@@ -3878,10 +3877,10 @@ void AliceObject::update_action()
             if (sequence_index == 1) {
                 if (sequence_time == 10) {
                     owner_character->dispatch_character_wave_handle(30);
-                    th105::Character *target = attack_state.opponent;
                     angle_0 = -atan2_degrees(
-                        target->position_y + 100.0 - position_y,
-                        (target->position_x - static_cast<double>(position_x)) * facing);
+                        attack_state.opponent->position_y + 100.0 - position_y,
+                        (attack_state.opponent->position_x - static_cast<double>(position_x)) *
+                            facing);
                     float packet[3] = {0.0f, 0.0f, 3.0f};
                     spawn_parented_related_object(AliceObjectHollandDoll,
                                                   static_cast<double>(40 * facing) + position_x,
@@ -4483,10 +4482,10 @@ void AliceObject::update_action()
                 if (sequence_time % 3 == 0 && count_0 <= 6) {
                     owner_character->dispatch_character_wave_handle(0);
                     ++count_0;
-                    th105::Character *target = attack_state.opponent;
                     angle_2 = -atan2_degrees(
-                        target->position_y + 100.0 - position_y,
-                        (target->position_x - static_cast<double>(position_x)) * facing);
+                        attack_state.opponent->position_y + 100.0 - position_y,
+                        (attack_state.opponent->position_x - static_cast<double>(position_x)) *
+                            facing);
                     if (angle_2 < -30.0f)
                         angle_2 = -30.0f;
                     if (angle_2 > 30.0f)
@@ -4926,10 +4925,9 @@ void AliceObject::update_action()
             if (sequence_time >= 60) {
                 next_sequence_block();
                 owner_character->dispatch_character_wave_handle(34);
-                th105::Character *target = attack_state.opponent;
-                double aim =
-                    atan2_degrees(target->position_y + 100.0 - position_y,
-                                  (target->position_x - static_cast<double>(position_x)) * facing);
+                double aim = atan2_degrees(
+                    attack_state.opponent->position_y + 100.0 - position_y,
+                    (attack_state.opponent->position_x - static_cast<double>(position_x)) * facing);
                 spawn_params[SpawnParamHeading] = 15.0 - aim - RANDOM_FLOAT(30);
                 spawn_params[SpawnParamSpeed] = 0.0f;
                 if (spawn_params[SpawnParamHeading] > 60.0f)

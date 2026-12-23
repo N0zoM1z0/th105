@@ -28,7 +28,6 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
         int count;
         int index;
     };
-    void *destination = bits;
     unsigned word_stride;
     unsigned dword_stride;
     if (bitmap->rle_byte_count) {
@@ -82,8 +81,7 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
             do {
                 int x = 0;
                 if (x < bitmap->width_pixels) {
-                    unsigned short *pixel =
-                        static_cast<unsigned short *>(destination) + y * word_stride;
+                    unsigned short *pixel = static_cast<unsigned short *>(bits) + y * word_stride;
                     do {
                         ++position.count;
                         *pixel = color;
@@ -116,7 +114,7 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
             do {
                 int x = 0;
                 if (x < bitmap->width_pixels) {
-                    unsigned *pixel = static_cast<unsigned *>(destination) + y * dword_stride;
+                    unsigned *pixel = static_cast<unsigned *>(bits) + y * dword_stride;
                     do {
                         ++count;
                         *pixel = color;
@@ -139,7 +137,7 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
     } else {
         switch (pixel_format) {
         case BitmapIndexed8: {
-            unsigned short *row = static_cast<unsigned short *>(destination);
+            unsigned short *row = static_cast<unsigned short *>(bits);
             word_stride = pitch / 2;
             int y = 0;
             const unsigned char *source = bitmap->pixel_bytes;
@@ -158,7 +156,7 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
             dword_stride = pitch / 4;
             int width = bitmap->width_pixels >> 1;
             int source_stride = bitmap->row_stride_pixels >> 1;
-            unsigned *row = static_cast<unsigned *>(destination);
+            unsigned *row = static_cast<unsigned *>(bits);
             for (int y = 0; y < bitmap->height_pixels; ++y) {
                 for (int x = 0; x < width; ++x)
                     row[x] = bitmap_buffer_field<unsigned>(source, x);
@@ -171,7 +169,7 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
         case BitmapArgb32: {
             const unsigned char *source = bitmap->pixel_bytes;
             dword_stride = pitch / 4;
-            unsigned *row = static_cast<unsigned *>(destination);
+            unsigned *row = static_cast<unsigned *>(bits);
             for (int y = 0; y < bitmap->height_pixels; ++y) {
                 for (int x = 0; x < bitmap->width_pixels; ++x)
                     row[x] = bitmap_buffer_field<unsigned>(source, x);

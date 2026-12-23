@@ -16,27 +16,26 @@ void StoryOpponentPanel::render(float)
 
 void StoryOpponentPanel::update_story()
 {
-    Character *fighter = opponent;
-    if (shown_health < fighter->attack_state.health) {
+    if (shown_health < opponent->attack_state.health) {
         shown_health =
-            (shown_health + fighter->attack_state.max_health / 120 < fighter->attack_state.health)
-                ? (shown_health + fighter->attack_state.max_health / 120)
-                : fighter->attack_state.health;
+            (shown_health + opponent->attack_state.max_health / 120 < opponent->attack_state.health)
+                ? (shown_health + opponent->attack_state.max_health / 120)
+                : opponent->attack_state.health;
     } else {
-        shown_health = fighter->attack_state.health;
+        shown_health = opponent->attack_state.health;
     }
-    if (shown_trail > fighter->health_bar_target) {
+    if (shown_trail > opponent->health_bar_target) {
         shown_trail =
-            (shown_trail - fighter->attack_state.max_health / 120 > fighter->health_bar_target)
-                ? (shown_trail - fighter->attack_state.max_health / 120)
-                : fighter->health_bar_target;
+            (shown_trail - opponent->attack_state.max_health / 120 > opponent->health_bar_target)
+                ? (shown_trail - opponent->attack_state.max_health / 120)
+                : opponent->health_bar_target;
     } else {
-        shown_trail = fighter->health_bar_target;
+        shown_trail = opponent->health_bar_target;
     }
 
-    if (fighter->story_time_remaining_frames >= 0) {
-        countdown_seconds = fighter->story_time_remaining_frames / 60.0;
-        if (fighter->story_time_limit_frames - fighter->story_time_remaining_frames > 60 &&
+    if (opponent->story_time_remaining_frames >= 0) {
+        countdown_seconds = opponent->story_time_remaining_frames / 60.0;
+        if (opponent->story_time_limit_frames - opponent->story_time_remaining_frames > 60 &&
             countdown_alpha < 255)
             countdown_alpha += 15;
         countdown_number->set_color((countdown_alpha << 24) | 0x00ffffff);

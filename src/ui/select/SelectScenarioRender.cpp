@@ -52,8 +52,8 @@ bool CSelectScenario::render()
     scenario_widgets[2]->set_color(color);
     scenario_design.render();
 
-    ::CDesignObjectBase *scenario = profile_info_anchor;
-    profile_name_sprite->render(scenario->position_x + 88.0, scenario->position_y + 10.0);
+    profile_name_sprite->render(profile_info_anchor->position_x + 88.0,
+                                profile_info_anchor->position_y + 10.0);
 
     g_renderer.set_sampler_filter(D3DFilterPoint);
     guide.render();

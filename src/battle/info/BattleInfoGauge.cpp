@@ -98,24 +98,21 @@ void PlayerInfoPanel::bind_fighter(Character *fighter)
 
 void StoryOpponentPanel::bind_gauge_values()
 {
-    StoryOpponentPanel *panel = this;
-    Character *fighter = panel->opponent;
-    panel->shown_health = fighter->attack_state.health;
-    panel->shown_trail = fighter->health_bar_target;
-    CGage *health = gauge_of(panel->health_bar);
+    Character *fighter = opponent;
+    shown_health = fighter->attack_state.health;
+    shown_trail = fighter->health_bar_target;
+    CGage *health = gauge_of(health_bar);
     float health_span = fighter->attack_state.max_health;
     release_value_source(health);
-    health->value_source = new TGageValue<int *>(&panel->shown_health, 0.0f, health_span);
+    health->value_source = new TGageValue<int *>(&shown_health, 0.0f, health_span);
 
-    CGage *trail = gauge_of(panel->trail_bar);
-    float trail_span = panel->opponent->attack_state.max_health;
+    CGage *trail = gauge_of(trail_bar);
+    float trail_span = opponent->attack_state.max_health;
     release_value_source(trail);
-    trail->value_source = new TGageValue<int *>(&panel->shown_trail, 0.0f, trail_span);
+    trail->value_source = new TGageValue<int *>(&shown_trail, 0.0f, trail_span);
 
-    static_cast<CDesignNumber *>(panel->countdown_number)
-        ->number.bind_value(&panel->countdown_seconds);
-    static_cast<CDesignNumber *>(panel->secondary_countdown_number)
-        ->number.bind_value(&panel->countdown_seconds);
+    static_cast<CDesignNumber *>(countdown_number)->number.bind_value(&countdown_seconds);
+    static_cast<CDesignNumber *>(secondary_countdown_number)->number.bind_value(&countdown_seconds);
 }
 
 } // namespace th105

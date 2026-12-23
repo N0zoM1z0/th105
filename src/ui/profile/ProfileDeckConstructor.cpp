@@ -117,9 +117,8 @@ CProfileDeckEdit::CProfileDeckEdit(PlayerSlotRecord *player, int character, CSpr
     draft_card_count = 0;
     import_deck_counts(*edited_profile->saved_deck(0, character_id));
     show_record(&filtered_cards[0]->second);
-    CInputManager *input = g_active_menu_input;
-    if (input) {
-        filter_cursor.input_counter = &input->hold.horizontal;
+    if (g_active_menu_input) {
+        filter_cursor.input_counter = &g_active_menu_input->hold.horizontal;
     } else {
         filter_cursor.input_counter = 0;
     }

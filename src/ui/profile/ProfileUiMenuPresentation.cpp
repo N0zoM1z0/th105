@@ -66,8 +66,8 @@ extern "C" void __stdcall render_menu_list(bool alternate)
 void Menu::render_profile_player_slot(PlayerSlotRecord *player, float x, float y)
 {
     g_profile_player_list.CDesignBase::render_offset(x, y);
-    ::CDesignObjectBase *anchor = g_profile_player_anchor;
-    player->name_sprite.render(anchor->position_x + 88.0 + x, anchor->position_y + 10.0 + y);
+    player->name_sprite.render(g_profile_player_anchor->position_x + 88.0 + x,
+                               g_profile_player_anchor->position_y + 10.0 + y);
 }
 
 void Menu::render_profile_tiles()

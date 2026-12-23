@@ -87,9 +87,8 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
 
     mt19937_seed_u32(setup->seed);
     int match_identifier = setup->difficulty;
-    BattleObjectManager *object_manager = g_battle_object_manager;
     g_battle_difficulty = match_identifier;
-    object_manager->reset_render_state();
+    g_battle_object_manager->reset_render_state();
     g_fighter_phase_context->initialize_slot(0, &setup->sides[0], false);
     g_fighter_phase_context->initialize_slot(1, &setup->sides[1], false);
     initialize_fighter_pair();

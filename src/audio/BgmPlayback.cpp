@@ -22,32 +22,30 @@ unsigned int __cdecl current_bgm_path_key()
 
 extern "C" void __cdecl load_bgm_source(const char *path)
 {
-    const char *source = path;
-    if (source != 0) {
-        g_bgm_source_path.assign(source, std::strlen(source));
+    if (path != 0) {
+        g_bgm_source_path.assign(path, std::strlen(path));
         if (g_bgm_handle != 0)
             g_bgm_service.fade(g_bgm_handle, 1000, 0, true);
         g_bgm_handle = g_bgm_service.allocate_handle().value;
         BgmHandleResult handle;
         handle.value = g_bgm_handle;
-        g_bgm_service.play(handle, source, false, 1.0f);
-        g_score_data.publish_bgm_path(source);
+        g_bgm_service.play(handle, path, false, 1.0f);
+        g_score_data.publish_bgm_path(path);
     }
 }
 
 extern "C" void __cdecl play_bgm(const char *path)
 {
-    const char *source = path;
-    if (source != 0) {
-        g_bgm_source_path.assign(source, std::strlen(source));
+    if (path != 0) {
+        g_bgm_source_path.assign(path, std::strlen(path));
         if (g_bgm_handle != 0)
             g_bgm_service.fade(g_bgm_handle, 1000, 0, true);
         g_bgm_handle = g_bgm_service.allocate_handle().value;
         BgmHandleResult handle;
         handle.value = g_bgm_handle;
-        g_bgm_service.play(handle, source, true, 1.0f);
+        g_bgm_service.play(handle, path, true, 1.0f);
         g_bgm_service.schedule_or_start(g_bgm_handle, 500);
-        g_score_data.publish_bgm_path(source);
+        g_score_data.publish_bgm_path(path);
         return;
     }
     g_bgm_service.schedule_or_start(g_bgm_handle, 0);

@@ -6,13 +6,12 @@ namespace th105 {
 
 void Character::update_movement_action_state()
 {
-    Character *fighter = this;
-    if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter))) {
+    if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
         air_action_count = 0;
         unread_airborne_latch = 0;
     }
 
-    if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter)))
+    if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))
         return;
 
     if (current_action == FighterNeutralJump || current_action == FighterForwardJump ||
@@ -20,7 +19,7 @@ void Character::update_movement_action_state()
         return;
 
     if (input_vertical < 0) {
-        update_fighter_facing_from_other_x(fighter);
+        update_fighter_facing_from_other_x(this);
         if (input_horizontal == 0) {
             if (current_action != FighterNeutralJump)
                 set_action(FighterNeutralJump);
@@ -42,28 +41,28 @@ void Character::update_movement_action_state()
         if (current_action != FighterCrouch) {
             if (current_action != FighterCrouchDown) {
                 set_action(FighterCrouchDown);
-                update_fighter_facing_from_other_x(fighter);
+                update_fighter_facing_from_other_x(this);
                 return;
             }
         }
         if (current_action != FighterCrouchDown) {
             set_action(FighterCrouch);
-            update_fighter_facing_from_other_x(fighter);
+            update_fighter_facing_from_other_x(this);
             return;
         }
     } else if (input_horizontal != 0) {
-        update_fighter_facing_from_other_x(fighter);
+        update_fighter_facing_from_other_x(this);
         int const direction = facing * input_horizontal;
         if (direction > 0) {
             if (current_action != FighterWalkForward) {
                 set_action(FighterWalkForward);
-                update_fighter_facing_from_other_x(fighter);
+                update_fighter_facing_from_other_x(this);
                 return;
             }
         } else {
             if (current_action != FighterWalkBackward) {
                 set_action(FighterWalkBackward);
-                update_fighter_facing_from_other_x(fighter);
+                update_fighter_facing_from_other_x(this);
                 return;
             }
         }
@@ -73,11 +72,11 @@ void Character::update_movement_action_state()
         } else if (current_action != FighterStand && current_action != FighterStandUp &&
                    current_action != FighterLand) {
             set_action(FighterStand);
-            update_fighter_facing_from_other_x(fighter);
+            update_fighter_facing_from_other_x(this);
             return;
         }
     }
-    update_fighter_facing_from_other_x(fighter);
+    update_fighter_facing_from_other_x(this);
 }
 
 } // namespace th105

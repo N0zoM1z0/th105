@@ -1318,12 +1318,11 @@ void SakuyaObject::update_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (sequence_time >= spawn_params[SpawnParamDuration3]) {
                 next_sequence_block();
-                float *parameters = spawn_params;
-                parameters[0] =
+                spawn_params[0] =
                     -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y,
                                    facing * (attack_state.opponent->position_x - position_x));
-                parameters[1] = 80.0f;
-                rotation_z = parameters[0];
+                spawn_params[1] = 80.0f;
+                rotation_z = spawn_params[0];
                 return;
             }
         }

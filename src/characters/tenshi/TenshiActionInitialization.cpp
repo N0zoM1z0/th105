@@ -396,8 +396,7 @@ void Tenshi::finalize_action()
         count_1 = 0;
         segment_2 = 0;
         count_3 = 0;
-        Character *peer = attack_state.opponent;
-        float distance = (position_x - peer->position_x) / 45.0;
+        float distance = (position_x - attack_state.opponent->position_x) / 45.0;
         distance = std::fabs(distance);
         policy_x = distance;
         policy_scale = 0.5555555820465088f;
