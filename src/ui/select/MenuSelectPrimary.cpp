@@ -55,31 +55,24 @@ bool CMenuSelect::update_primary_selection()
             step = 1;
             active_player = 1;
             break;
-        case SelectMenuDeckPlayer1:
-        {
-            Menu *menu =
-                new CProfileCharacterSelect(get_player_slot_record(0));
+        case SelectMenuDeckPlayer1: {
+            Menu *menu = new CProfileCharacterSelect(get_player_slot_record(0));
             install_menu_object(menu);
             active_player = 0;
             break;
         }
-        case SelectMenuDeckPlayer2:
-        {
-            Menu *menu =
-                new CProfileCharacterSelect(get_player_slot_record(1));
+        case SelectMenuDeckPlayer2: {
+            Menu *menu = new CProfileCharacterSelect(get_player_slot_record(1));
             install_menu_object(menu);
             active_player = 1;
             break;
         }
-        case SelectMenuKeysPlayer1:
-        {
-            Menu *menu =
-                new CProfileKeyConfig(get_player_slot_record(0), 0);
+        case SelectMenuKeysPlayer1: {
+            Menu *menu = new CProfileKeyConfig(get_player_slot_record(0), 0);
             install_menu_object(menu);
             break;
         }
-        case SelectMenuKeysPlayer2:
-        {
+        case SelectMenuKeysPlayer2: {
             Menu *menu;
             if (get_game_mode() == GAME_MODE_VS_PLAYER)
                 menu = new CProfileKeyConfig(get_player_slot_record(1), 1);
@@ -94,8 +87,7 @@ bool CMenuSelect::update_primary_selection()
         case SelectMenuClose:
             return false;
         }
-    } else if (input->buttons[InputButtonB] == 1 ||
-               is_menu_initial_press(ScanEscape, 0, 0, 0)) {
+    } else if (input->buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape, 0, 0, 0)) {
         dispatch_indexed_event(SystemSoundCancel);
         return false;
     }

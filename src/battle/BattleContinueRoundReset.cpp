@@ -35,7 +35,8 @@ void CBattleManagerStory::continue_battle()
     info_manager->bind_fighters();
     fighters[0]->round_marks = 3;
     if (g_battle_phase_block->select_script_label(std::string("Continue")))
-        while (g_battle_phase_block->run_scenario_step()) {}
+        while (g_battle_phase_block->run_scenario_step()) {
+        }
     enter_battle_phase(BattlePhaseRoundIntro);
 }
 

@@ -59,17 +59,15 @@ struct MatchSetup {
     unsigned char stage_was_random;
 };
 
-typedef char MatchSetupSide_size_must_be_0x20[
-    sizeof(MatchSetup::Side) == 0x20 ? 1 : -1];
-typedef char MatchSetupSide_category_offset[
-    offsetof(MatchSetup::Side, fighter_category) == 0x06 ? 1 : -1];
-typedef char MatchSetup_deck_starts_at_0x08[
-    offsetof(MatchSetup::Side, deck) == 0x08 ? 1 : -1];
-typedef char MatchSetup_random_choice_offsets[
-    offsetof(MatchSetup, character_was_random) == 0x4c &&
-    offsetof(MatchSetup, stage_was_random) == 0x4e ? 1 : -1];
-typedef char MatchSetup_size_must_be_0x50[
-    sizeof(MatchSetup) == 0x50 ? 1 : -1];
+typedef char MatchSetupSide_size_must_be_0x20[sizeof(MatchSetup::Side) == 0x20 ? 1 : -1];
+typedef char
+    MatchSetupSide_category_offset[offsetof(MatchSetup::Side, fighter_category) == 0x06 ? 1 : -1];
+typedef char MatchSetup_deck_starts_at_0x08[offsetof(MatchSetup::Side, deck) == 0x08 ? 1 : -1];
+typedef char MatchSetup_random_choice_offsets[offsetof(MatchSetup, character_was_random) == 0x4c &&
+                                                      offsetof(MatchSetup, stage_was_random) == 0x4e
+                                                  ? 1
+                                                  : -1];
+typedef char MatchSetup_size_must_be_0x50[sizeof(MatchSetup) == 0x50 ? 1 : -1];
 
 extern GameMode g_game_mode;
 extern MatchSetup g_match_setup;

@@ -2,7 +2,6 @@
 #include "CharacterObjectManager.hpp"
 #undef TH105_TOBJECT_MANAGER_BASE_DECLARATIONS_ONLY
 
-
 class Reimu;
 class Marisa;
 class Sakuya;
@@ -20,21 +19,22 @@ class Iku;
 class Tenshi;
 
 template <typename FighterType, typename ObjectType>
-CharacterObjectManager<FighterType, ObjectType>::CharacterObjectManager(
-    FighterType *owner)
+CharacterObjectManager<FighterType, ObjectType>::CharacterObjectManager(FighterType *owner)
     : TObjectManagerBase<ObjectType, CharacterObject>(), owner_fighter(owner)
 {
     this->preallocate_object_pool(256);
 }
 
 typedef CharacterObjectManager<Alice, AliceObject> AliceObjectManagerLayout;
-typedef char AliceObjectManagerLayout_check[
-    sizeof(AliceObjectManagerLayout) == 0x68 &&
-    offsetof(AliceObjectManagerLayout, owner_fighter) == 0x64 ? 1 : -1];
+typedef char
+    AliceObjectManagerLayout_check[sizeof(AliceObjectManagerLayout) == 0x68 &&
+                                           offsetof(AliceObjectManagerLayout, owner_fighter) == 0x64
+                                       ? 1
+                                       : -1];
 
-#define TH105_INSTANTIATE_CHARACTER_OBJECT_MANAGER_CTOR(FighterName) \
-    template CharacterObjectManager<FighterName, FighterName##Object>:: \
-        CharacterObjectManager(FighterName *owner)
+#define TH105_INSTANTIATE_CHARACTER_OBJECT_MANAGER_CTOR(FighterName)                           \
+    template CharacterObjectManager<FighterName, FighterName##Object>::CharacterObjectManager( \
+        FighterName *owner)
 
 TH105_INSTANTIATE_CHARACTER_OBJECT_MANAGER_CTOR(Reimu);
 TH105_INSTANTIATE_CHARACTER_OBJECT_MANAGER_CTOR(Marisa);

@@ -68,12 +68,12 @@ namespace {
 struct DirectInputPollDevice;
 struct DirectInputPollVtable {
     void *property_prefix_methods[6];
-    long (__stdcall *set_property)(DirectInputPollDevice *, const void *, const void *);
-    long (__stdcall *acquire)(DirectInputPollDevice *);
+    long(__stdcall *set_property)(DirectInputPollDevice *, const void *, const void *);
+    long(__stdcall *acquire)(DirectInputPollDevice *);
     void *unacquire;
-    long (__stdcall *get_device_state)(DirectInputPollDevice *, unsigned int, void *);
+    long(__stdcall *get_device_state)(DirectInputPollDevice *, unsigned int, void *);
     void *middle_methods[15];
-    long (__stdcall *poll)(DirectInputPollDevice *);
+    long(__stdcall *poll)(DirectInputPollDevice *);
 };
 struct DirectInputPollDevice {
     DirectInputPollVtable *vtable;
@@ -90,20 +90,18 @@ void poll_direct_input_gamepads()
         if (g_direct_input_backend.gamepad_devices[index] == 0)
             continue;
 
-        DirectInputPollDevice *device = static_cast<DirectInputPollDevice *>(
-            g_direct_input_backend.gamepad_devices[index]);
+        DirectInputPollDevice *device =
+            static_cast<DirectInputPollDevice *>(g_direct_input_backend.gamepad_devices[index]);
         if (device->vtable->poll(device) < 0) {
-            device = static_cast<DirectInputPollDevice *>(
-                g_direct_input_backend.gamepad_devices[index]);
+            device =
+                static_cast<DirectInputPollDevice *>(g_direct_input_backend.gamepad_devices[index]);
             device->vtable->acquire(device);
         }
 
-        device = static_cast<DirectInputPollDevice *>(
-            g_direct_input_backend.gamepad_devices[index]);
-        device->vtable->get_device_state(
-            device,
-            sizeof(RawGamepadState),
-            &g_direct_input_backend.gamepad_states[index]);
+        device =
+            static_cast<DirectInputPollDevice *>(g_direct_input_backend.gamepad_devices[index]);
+        device->vtable->get_device_state(device, sizeof(RawGamepadState),
+                                         &g_direct_input_backend.gamepad_states[index]);
     }
 }
 
@@ -121,8 +119,7 @@ struct DirectInputRangeProperty {
     int maximum;
 };
 
-int __stdcall configure_gamepad_axis(
-    const DIDEVICEOBJECTINSTANCE *object, void *)
+int __stdcall configure_gamepad_axis(const DIDEVICEOBJECTINSTANCE *object, void *)
 {
     DirectInputRangeProperty property;
     property.object = object->type;
@@ -132,10 +129,9 @@ int __stdcall configure_gamepad_axis(
     property.minimum = -1000;
     property.maximum = 1000;
 
-    DirectInputPollDevice *device = static_cast<DirectInputPollDevice *>(
-        *(g_direct_input_backend.gamepad_devices.end() - 1));
-    return device->vtable->set_property(
-               device, reinterpret_cast<const void *>(4), &property) >= 0;
+    DirectInputPollDevice *device =
+        static_cast<DirectInputPollDevice *>(*(g_direct_input_backend.gamepad_devices.end() - 1));
+    return device->vtable->set_property(device, reinterpret_cast<const void *>(4), &property) >= 0;
 }
 
 } // namespace th105

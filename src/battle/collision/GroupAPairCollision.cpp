@@ -2,20 +2,21 @@
 #include "battle/collision/Collision.hpp"
 #include <stddef.h>
 namespace th105 {
-int CBattleManagerBase::test_attack_against_hurt_boxes(
-    ::AttackObject *first,
-    ::AttackObject *second)
+int CBattleManagerBase::test_attack_against_hurt_boxes(::AttackObject *first,
+                                                       ::AttackObject *second)
 {
     const signed char &second_count = second->attack_state.hurt_box_count;
     int result = 0;
-    for (signed char first_index = 0; first_index < first->attack_state.attack_box_count; ++first_index) {
+    for (signed char first_index = 0; first_index < first->attack_state.attack_box_count;
+         ++first_index) {
         if (first->attack_state.attack_box_shape_ptrs[first_index] != 0) {
             for (signed char second_index = 0; second_index < second_count; ++second_index) {
                 ShapeWords *second_descriptor =
                     second->attack_state.hurt_box_shape_ptrs[second_index];
                 if (second_descriptor != 0)
                     result |= test_descriptor_shapes_overlap(
-                        &first->attack_state.attack_boxes[first_index], first->attack_state.attack_box_shape_ptrs[first_index],
+                        &first->attack_state.attack_boxes[first_index],
+                        first->attack_state.attack_box_shape_ptrs[first_index],
                         &second->attack_state.hurt_boxes[second_index], second_descriptor);
                 else
                     result |= test_aabb_against_descriptor_shape(

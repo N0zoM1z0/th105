@@ -1,11 +1,10 @@
 #include "EffectManager.hpp"
 #include "EffectObjectHierarchy.hpp"
 
-
 template <typename ObjectType>
-ObjectType *CEffectManager<ObjectType>::spawn_effect(
-    short effect_id, float x, float y, unsigned char facing,
-    unsigned char layer, AnimationObject *emitter)
+ObjectType *CEffectManager<ObjectType>::spawn_effect(short effect_id, float x, float y,
+                                                     unsigned char facing, unsigned char layer,
+                                                     AnimationObject *emitter)
 {
     ObjectType *object =
         TObjectManagerBase<ObjectType, EffectObjectBase>::acquire_and_link_object();
@@ -21,8 +20,7 @@ ObjectType *CEffectManager<ObjectType>::spawn_effect(
     return object;
 }
 
-
-#define TH105_INSTANTIATE_EFFECT_SPAWN(ObjectType) \
+#define TH105_INSTANTIATE_EFFECT_SPAWN(ObjectType)                 \
     template ObjectType *CEffectManager<ObjectType>::spawn_effect( \
         short, float, float, unsigned char, unsigned char, AnimationObject *)
 

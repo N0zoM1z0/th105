@@ -6,7 +6,6 @@ struct HIMC__;
 
 namespace th105 {
 
-
 struct ProfileMenuController {
     HIMC__ *ime_context;
     unsigned unread_reset_value;
@@ -30,8 +29,8 @@ struct ProfileMenuController {
 
 extern "C" ProfileMenuController g_profile_menu_controller;
 
-typedef char ProfileMenuController_size_must_be_0xa14[
-    sizeof(ProfileMenuController) == 0xa14 ? 1 : -1];
+typedef char
+    ProfileMenuController_size_must_be_0xa14[sizeof(ProfileMenuController) == 0xa14 ? 1 : -1];
 
 ProfileMenuController *__cdecl initialize_profile_menu_controller();
 } // namespace th105

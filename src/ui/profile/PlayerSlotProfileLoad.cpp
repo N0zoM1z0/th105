@@ -41,6 +41,5 @@ bool PlayerSlotRecord::load_profile(const char *path)
     return true;
 }
 
-typedef char PlayerSlotProfileFileReader_size_must_be_0x0c[
-    sizeof(CFileReader) == 0x0C ? 1 : -1];
+typedef char PlayerSlotProfileFileReader_size_must_be_0x0c[sizeof(CFileReader) == 0x0C ? 1 : -1];
 } // namespace th105

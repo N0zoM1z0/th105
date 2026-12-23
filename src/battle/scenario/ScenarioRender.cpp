@@ -46,16 +46,14 @@ void CScenarioData::render()
     if (dialogue_window_half_height != 0) {
         if (dialogue_window_argb != 0) {
             const float bottom = dialogue_window_half_height * 2.0 + 392.0;
-            g_renderer.draw_rect(
-                8.0f, 392.0f, 632.0f, bottom,
-                dialogue_window_argb, 1);
+            g_renderer.draw_rect(8.0f, 392.0f, 632.0f, bottom, dialogue_window_argb, 1);
 
             if (dialogue_window_requested != 0) {
                 render_it = dialogue_text_layers.begin();
                 for (; render_it != dialogue_text_layers.end(); ++render_it) {
                     CSprite *sprite = &render_it->sprite;
                     float scale = static_cast<double>(dialogue_window_half_height) /
-                            DialogueWindowOpenHalfHeight;
+                                  DialogueWindowOpenHalfHeight;
                     sprite->scale_x = 1.0f;
                     sprite->scale_y = scale;
                     render_it->sprite.render(0.0f, 394.0f);

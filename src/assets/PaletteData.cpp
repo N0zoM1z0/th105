@@ -14,16 +14,16 @@ const int PaletteEntryCount = 256;
 
 PaletteData::~PaletteData()
 {
-    typedef char PaletteDataLayout[
-        sizeof(PaletteData) == 8 && offsetof(PaletteData, pixel_format) == 0 &&
-        offsetof(PaletteData, owned_entries) == 4 ? 1 : -1];
+    typedef char PaletteDataLayout[sizeof(PaletteData) == 8 &&
+                                           offsetof(PaletteData, pixel_format) == 0 &&
+                                           offsetof(PaletteData, owned_entries) == 4
+                                       ? 1
+                                       : -1];
     if (owned_entries)
         ::operator delete(owned_entries);
 }
 
-bool PaletteData::load_bmp_palette(
-    const char *path,
-    unsigned char output_format)
+bool PaletteData::load_bmp_palette(const char *path, unsigned char output_format)
 {
     if (output_format != BitmapArgb1555 && output_format != BitmapRgb24 &&
         output_format != BitmapArgb32)
@@ -57,7 +57,8 @@ bool PaletteData::load_bmp_palette(
         owned_entries = new unsigned short[PaletteEntryCount];
         for (int index = 0; index < PaletteEntryCount; ++index) {
             static_cast<unsigned short *>(owned_entries)[index] = (source[index].red & ~7) << 7;
-            static_cast<unsigned short *>(owned_entries)[index] |= ((source[index].green & ~7) << 2);
+            static_cast<unsigned short *>(owned_entries)[index] |=
+                ((source[index].green & ~7) << 2);
             static_cast<unsigned short *>(owned_entries)[index] |= (source[index].blue >> 3);
             static_cast<unsigned short *>(owned_entries)[index] |= 0x8000;
         }

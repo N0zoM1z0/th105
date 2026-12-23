@@ -7,8 +7,8 @@
 #include "platform/ApplicationStartupData.hpp"
 #include "platform/ApplicationWindowMessages.hpp"
 
-extern "C" int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous,
-    char *command_line, int show)
+extern "C" int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous, char *command_line,
+                                 int show)
 {
     HANDLE mutex = CreateMutexA(0, TRUE, th105::startup_mutex_name);
     if (GetLastError() == ERROR_ALREADY_EXISTS)
@@ -19,10 +19,10 @@ extern "C" int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous,
     strrchr(module_path, '\\')[1] = '\0';
     SetCurrentDirectoryA(module_path);
 
-    int width = GetSystemMetrics(SM_CXEDGE) + GetSystemMetrics(SM_CXDLGFRAME)
-        + GetSystemMetrics(SM_CXBORDER) + 640;
-    int height = GetSystemMetrics(SM_CYEDGE) + GetSystemMetrics(SM_CYDLGFRAME)
-        + GetSystemMetrics(SM_CYBORDER) + GetSystemMetrics(SM_CYCAPTION) + 480;
+    int width = GetSystemMetrics(SM_CXEDGE) + GetSystemMetrics(SM_CXDLGFRAME) +
+                GetSystemMetrics(SM_CXBORDER) + 640;
+    int height = GetSystemMetrics(SM_CYEDGE) + GetSystemMetrics(SM_CYDLGFRAME) +
+                 GetSystemMetrics(SM_CYBORDER) + GetSystemMetrics(SM_CYCAPTION) + 480;
 
     WNDCLASSEXA window_class;
     window_class.cbSize = sizeof(window_class);
@@ -31,8 +31,8 @@ extern "C" int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous,
     window_class.lpfnWndProc = th105::application_window_proc;
     window_class.style = 0;
     window_class.hIcon = LoadIconA(instance, th105::startup_icon_name);
-    window_class.hIconSm = static_cast<HICON>(LoadImageA(
-        instance, MAKEINTRESOURCEA(112), IMAGE_ICON, 16, 16, 0));
+    window_class.hIconSm =
+        static_cast<HICON>(LoadImageA(instance, MAKEINTRESOURCEA(112), IMAGE_ICON, 16, 16, 0));
     window_class.hCursor = LoadCursorA(0, IDC_ARROW);
     window_class.lpszMenuName = 0;
     window_class.cbClsExtra = 0;
@@ -43,10 +43,9 @@ extern "C" int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous,
 
     char title[MAX_PATH];
     wsprintfA(title, th105::startup_title_format, th105::startup_window_title);
-    HWND window = CreateWindowExA(WS_EX_APPWINDOW,
-        th105::startup_window_class, title,
-        WS_CAPTION | WS_MINIMIZEBOX | WS_SYSMENU,
-        CW_USEDEFAULT, CW_USEDEFAULT, width, height, 0, 0, instance, 0);
+    HWND window = CreateWindowExA(WS_EX_APPWINDOW, th105::startup_window_class, title,
+                                  WS_CAPTION | WS_MINIMIZEBOX | WS_SYSMENU, CW_USEDEFAULT,
+                                  CW_USEDEFAULT, width, height, 0, 0, instance, 0);
     if (!window)
         return 0;
     ShowWindow(window, show);

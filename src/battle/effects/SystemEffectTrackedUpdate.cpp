@@ -1,7 +1,7 @@
 #include "battle/effects/SystemEffectManager.hpp"
 #include <list>
-template<>
-void TObjectManagerBase<SystemEffectObject,SystemEffectObjectBase>::update_and_prune(
+template <>
+void TObjectManagerBase<SystemEffectObject, SystemEffectObjectBase>::update_and_prune(
     void (SystemEffectObjectBase::*method)())
 {
     typedef std::list<SystemEffectObjectBase *> ObjectList;
@@ -22,11 +22,11 @@ void TObjectManagerBase<SystemEffectObject,SystemEffectObjectBase>::update_and_p
 namespace th105 {
 
 template <>
-void SystemEffectManager< ::SystemEffectObject>::render_each(void (::SystemEffectObjectBase::*method)())
+void SystemEffectManager< ::SystemEffectObject>::render_each(
+    void (::SystemEffectObjectBase::*method)())
 {
     typedef std::list<SystemEffectObjectBase *> ObjectList;
-    for (ObjectList::iterator it = linked_objects.begin();
-         it != linked_objects.end(); ++it)
+    for (ObjectList::iterator it = linked_objects.begin(); it != linked_objects.end(); ++it)
         ((*it)->*method)();
 }
 

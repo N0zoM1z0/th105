@@ -5,9 +5,9 @@
 #include "battle/effects/EventEffectStateData.hpp"
 #include "battle/effects/EffectGlobalCalls.hpp"
 namespace th105 {
-WeatherEffectObject *__cdecl emit_weather_effect(int id,float x,float y,int facing,int flag)
+WeatherEffectObject *__cdecl emit_weather_effect(int id, float x, float y, int facing, int flag)
 {
-    return g_event_effect_state->emit_effect(id,x,y,facing,flag);
+    return g_event_effect_state->emit_effect(id, x, y, facing, flag);
 }
 }
 

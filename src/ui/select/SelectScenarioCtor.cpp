@@ -17,16 +17,15 @@ CSelectScenario::CSelectScenario()
     unsigned int width;
     unsigned int height;
 
-    backdrop_texture = g_title_resource_manager.load_texture(
-        select_background_path, &width, &height);
+    backdrop_texture =
+        g_title_resource_manager.load_texture(select_background_path, &width, &height);
     backdrop.set_texture(backdrop_texture, 0, 0, width, height);
 
-    clear_badge_texture = g_title_resource_manager.load_texture(
-        select_clear_path, &width, &height);
+    clear_badge_texture = g_title_resource_manager.load_texture(select_clear_path, &width, &height);
     clear_badge.set_texture(clear_badge_texture, 0, 0, width, height);
 
-    scenario_name_texture = g_title_resource_manager.load_texture(
-        select_character_name_path, &width, &height);
+    scenario_name_texture =
+        g_title_resource_manager.load_texture(select_character_name_path, &width, &height);
     scenario_name_tiles.set_texture(scenario_name_texture, 0, 0, width, 64);
 
     profile_name_sprite = &get_player_slot_record(0)->name_sprite;

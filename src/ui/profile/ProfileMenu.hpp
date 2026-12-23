@@ -112,19 +112,16 @@ private:
     GuideOverlay guides[5];
 };
 
-typedef char ProfileEditor_size_must_be_0x168[
-    sizeof(ProfileEditor) == 0x168 ? 1 : -1];
-typedef char ProfileEditor_font_offset_must_be_0x08[
-    offsetof(ProfileEditor, font) == 0x08 ? 1 : -1];
-typedef char ProfileEditor_cell_geometry[
-    offsetof(ProfileEditor, cell_size) == 0x154 &&
-    offsetof(ProfileEditor, atlas_x) == 0x158 &&
-    offsetof(ProfileEditor, atlas_y) == 0x15c ? 1 : -1];
-typedef char ProfileEditor_limit_offset_must_be_0x164[
-    offsetof(ProfileEditor, configured_byte_limit) == 0x164 ? 1 : -1];
-typedef char ProfileMenu_std_string_size_must_be_0x1c[
-    sizeof(std::string) == 0x1C ? 1 : -1];
-typedef char CProfileMenu_size_must_be_0x8ec[
-    sizeof(CProfileMenu) == 0x8EC ? 1 : -1];
+typedef char ProfileEditor_size_must_be_0x168[sizeof(ProfileEditor) == 0x168 ? 1 : -1];
+typedef char ProfileEditor_font_offset_must_be_0x08[offsetof(ProfileEditor, font) == 0x08 ? 1 : -1];
+typedef char ProfileEditor_cell_geometry[offsetof(ProfileEditor, cell_size) == 0x154 &&
+                                                 offsetof(ProfileEditor, atlas_x) == 0x158 &&
+                                                 offsetof(ProfileEditor, atlas_y) == 0x15c
+                                             ? 1
+                                             : -1];
+typedef char ProfileEditor_limit_offset_must_be_0x164
+    [offsetof(ProfileEditor, configured_byte_limit) == 0x164 ? 1 : -1];
+typedef char ProfileMenu_std_string_size_must_be_0x1c[sizeof(std::string) == 0x1C ? 1 : -1];
+typedef char CProfileMenu_size_must_be_0x8ec[sizeof(CProfileMenu) == 0x8EC ? 1 : -1];
 
 } // namespace th105

@@ -60,8 +60,9 @@ public:
 namespace th105 {
 }
 
-typedef char CDSBufferLayout[
-    sizeof(CDSBuffer) == 0x0c && offsetof(CDSBuffer, sound_buffer) == 4 &&
-    offsetof(CDSBuffer, buffer_byte_count) == 8 ? 1 : -1];
-typedef char CDS3DBufferLayout[
-    sizeof(CDS3DBuffer) == 0x10 && offsetof(CDS3DBuffer, spatial_buffer) == 0x0c ? 1 : -1];
+typedef char CDSBufferLayout[sizeof(CDSBuffer) == 0x0c && offsetof(CDSBuffer, sound_buffer) == 4 &&
+                                     offsetof(CDSBuffer, buffer_byte_count) == 8
+                                 ? 1
+                                 : -1];
+typedef char CDS3DBufferLayout
+    [sizeof(CDS3DBuffer) == 0x10 && offsetof(CDS3DBuffer, spatial_buffer) == 0x0c ? 1 : -1];

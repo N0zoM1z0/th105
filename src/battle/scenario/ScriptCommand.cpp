@@ -3,10 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-extern "C" char *__cdecl strtok_s(
-    char *string,
-    const char *delimiter,
-    char **context);
+extern "C" char *__cdecl strtok_s(char *string, const char *delimiter, char **context);
 
 // The string member stays a call across the parser.
 extern template std::string &std::string::assign(const char *, std::size_t);
@@ -47,16 +44,14 @@ void CCommand0::parse(char *)
 {
 }
 
-template <class A>
-void TCommand1<A>::parse(char *string)
+template <class A> void TCommand1<A>::parse(char *string)
 {
     char delimiter[2] = ",";
     char *token = strtok_s(string, delimiter, &string);
     assign_command_argument(arg0, token);
 }
 
-template <class A, class B>
-void TCommand2<A, B>::parse(char *string)
+template <class A, class B> void TCommand2<A, B>::parse(char *string)
 {
     char delimiter[2] = ",";
     char *token = strtok_s(string, delimiter, &string);
@@ -65,8 +60,7 @@ void TCommand2<A, B>::parse(char *string)
     assign_command_argument(arg1, token);
 }
 
-template <class A, class B, class C>
-void TCommand3<A, B, C>::parse(char *string)
+template <class A, class B, class C> void TCommand3<A, B, C>::parse(char *string)
 {
     char delimiter[2] = ",";
     char *token = strtok_s(string, delimiter, &string);
@@ -77,8 +71,7 @@ void TCommand3<A, B, C>::parse(char *string)
     assign_command_argument(arg2, token);
 }
 
-template <class A, class B, class C, class D>
-void TCommand4<A, B, C, D>::parse(char *string)
+template <class A, class B, class C, class D> void TCommand4<A, B, C, D>::parse(char *string)
 {
     char delimiter[2] = ",";
     char *token = strtok_s(string, delimiter, &string);
@@ -107,8 +100,7 @@ void TCommand5<A, B, C, D, E>::parse(char *string)
     assign_command_argument(arg4, token);
 }
 
-template <class Command>
-CCommandBase *CScript::CCommandFactory<Command>::create()
+template <class Command> CCommandBase *CScript::CCommandFactory<Command>::create()
 {
     Command *command = new Command;
     command->command_id = command_id;
@@ -122,8 +114,7 @@ template class CScript::CCommandFactory<TCommand2<int, int> >;
 template class TCommand1<std::string>;
 template class CScript::CCommandFactory<TCommand1<std::string> >;
 template class TCommand5<int, std::string, int, int, int>;
-template class CScript::CCommandFactory<
-    TCommand5<int, std::string, int, int, int> >;
+template class CScript::CCommandFactory<TCommand5<int, std::string, int, int, int> >;
 template class TCommand5<int, float, float, float, int>;
 template class CScript::CCommandFactory<TCommand5<int, float, float, float, int> >;
 template class TCommand5<int, float, float, int, int>;
@@ -135,8 +126,7 @@ template class CScript::CCommandFactory<TCommand2<std::string, std::string> >;
 template class TCommand2<std::string, int>;
 template class CScript::CCommandFactory<TCommand2<std::string, int> >;
 template class TCommand4<std::string, int, float, float>;
-template class CScript::CCommandFactory<
-    TCommand4<std::string, int, float, float> >;
+template class CScript::CCommandFactory<TCommand4<std::string, int, float, float> >;
 template class TCommand3<std::string, int, bool>;
 template class CScript::CCommandFactory<TCommand3<std::string, int, bool> >;
 template class TCommand3<std::string, int, int>;

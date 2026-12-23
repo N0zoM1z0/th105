@@ -23,7 +23,8 @@ int ReplayStorage::build_filename(char *out, const char *first, const char *seco
             expand_pattern(&name, "file_story", first, second);
         else
             expand_pattern(&name, "file_vs", first, second);
-        if (!name.empty()) use_default = false;
+        if (!name.empty())
+            use_default = false;
         expand_pattern(&directory, "dir", first, second);
         if (directory.empty()) {
             directory = "Replay";
@@ -39,14 +40,14 @@ int ReplayStorage::build_filename(char *out, const char *first, const char *seco
         _localtime64_s(&local, &now);
         if (header.game_mode == GAME_MODE_STORY) {
             wsprintfA(buffer, "replay/%02d%02d%02d_%02d%02d_%s_story", local.tm_year % 100,
-                local.tm_mon + 1, local.tm_mday, local.tm_hour, local.tm_min,
-                character_key_to_name(slots[0].character_keys[0]));
+                      local.tm_mon + 1, local.tm_mday, local.tm_hour, local.tm_min,
+                      character_key_to_name(slots[0].character_keys[0]));
         } else {
             ReplayStorageSlot *slot = &slots[0];
             const char *other = character_key_to_name(slots[0].character_keys[1]);
             wsprintfA(buffer, "replay/%02d%02d%02d_%02d%02d_%s_%s", local.tm_year % 100,
-                local.tm_mon + 1, local.tm_mday, local.tm_hour, local.tm_min,
-                character_key_to_name(slot->character_keys[0]), other);
+                      local.tm_mon + 1, local.tm_mday, local.tm_hour, local.tm_min,
+                      character_key_to_name(slot->character_keys[0]), other);
         }
         name = buffer;
     }
@@ -55,7 +56,8 @@ int ReplayStorage::build_filename(char *out, const char *first, const char *seco
     for (;;) {
         wsprintfA(out, "%s%s", name.c_str(), suffix.c_str());
         CFileReader file(out);
-        if (!file.is_open()) break;
+        if (!file.is_open())
+            break;
         wsprintfA(buffer, "_%d.rep", index);
         suffix = buffer;
         ++index;
@@ -67,8 +69,8 @@ int ReplayStorage::build_filename(char *out, const char *first, const char *seco
 #include <mbstring.h>
 #include <vector>
 namespace th105 {
-void ReplayStorage::expand_pattern(
-    std::string *out, const char *key, const char *first, const char *second)
+void ReplayStorage::expand_pattern(std::string *out, const char *key, const char *first,
+                                   const char *second)
 {
     if (_mbschr(reinterpret_cast<const unsigned char *>(out->c_str()), '/') ||
         _mbschr(reinterpret_cast<const unsigned char *>(out->c_str()), '\\')) {

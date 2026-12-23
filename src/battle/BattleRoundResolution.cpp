@@ -9,7 +9,6 @@
 
 namespace th105 {
 
-
 void CBattleManagerStory::on_fighter_defeated(Character *fighter)
 {
     const signed char one = 1;
@@ -48,8 +47,7 @@ void CBattleManagerStory::advance_round_resolution()
 
     if (fighters[1]->defeat_state != FighterDefeatNone) {
         if (fighters[1]->story_time_limit_frames > 0) {
-            if (fighters[1]->story_spell_result_eligible == 0 ||
-                player_defeated_in_segment != 0) {
+            if (fighters[1]->story_spell_result_eligible == 0 || player_defeated_in_segment != 0) {
                 fighters[1]->story_spell_result_eligible = 0;
                 --spell_rank_delta;
             }
@@ -76,7 +74,7 @@ void CBattleManagerStory::advance_round_resolution()
         fighters[1]->lost_match = 1;
         if (g_battle_phase_block != 0) {
             g_battle_phase_block->script.story_result.apply_rank_deltas(
-                    damage_rank_delta, time_rank_delta, spell_rank_delta);
+                damage_rank_delta, time_rank_delta, spell_rank_delta);
         }
         fighters[0]->defeat_state = FighterDefeatNone;
         fighters[0]->lost_match = 0;

@@ -37,8 +37,7 @@ void CNetworkClient::on_rejected(unsigned code)
 // A watcher of this client asks for replay frames.
 void CNetworkClient::on_peer_data(unsigned slot, const void *payload, int)
 {
-    const NetworkInboundReplay *packet =
-        static_cast<const NetworkInboundReplay *>(payload);
+    const NetworkInboundReplay *packet = static_cast<const NetworkInboundReplay *>(payload);
     if (packet->opcode == SessionRequestReplay) {
         CDPP_REQ_REPLAY request;
         request.first_frame = packet->first_frame;
@@ -47,7 +46,6 @@ void CNetworkClient::on_peer_data(unsigned slot, const void *payload, int)
     }
 }
 
-typedef char NetworkInboundReplay_size_must_be_0x06[
-    sizeof(NetworkInboundReplay) == 0x06 ? 1 : -1];
+typedef char NetworkInboundReplay_size_must_be_0x06[sizeof(NetworkInboundReplay) == 0x06 ? 1 : -1];
 
 } // namespace th105

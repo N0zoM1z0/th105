@@ -8,13 +8,11 @@
 #include <vector>
 #include "engine/TextureHandleValue.hpp"
 
-
 class CSelectObject;
 class WeatherEffectObject;
 class EffectObject;
 class InfoEffectObject;
 class EffectObjectBase;
-
 
 class IEffectManager {
 public:
@@ -23,10 +21,8 @@ public:
     virtual ~IEffectManager() {}
 };
 
-
 typedef std::deque<th105::PatternData> EffectResourceDeque;
 typedef std::map<int, th105::PatternData *> EffectResourceMap;
-
 
 template <typename ObjectType>
 class CEffectManager : public IEffectManager,
@@ -36,16 +32,10 @@ public:
     virtual ~CEffectManager();
 
     void load_effect_resource(const char *path);
-    virtual void load_effect_resource_and_preallocate(
-        const char *path, unsigned target_count);
+    virtual void load_effect_resource_and_preallocate(const char *path, unsigned target_count);
     virtual void clear_effects_and_resources();
-    virtual ObjectType *spawn_effect(
-        short effect_id,
-        float x,
-        float y,
-        unsigned char facing,
-        unsigned char layer,
-        AnimationObject *emitter);
+    virtual ObjectType *spawn_effect(short effect_id, float x, float y, unsigned char facing,
+                                     unsigned char layer, AnimationObject *emitter);
     virtual void release_all_effects();
     virtual void update_effects();
     virtual void render_effects_for_layer(signed char layer);
@@ -58,9 +48,7 @@ public:
     EffectResourceMap lookup;
 };
 
-
-typedef char IEffectManager_size_must_be_0x04[
-    sizeof(IEffectManager) == 0x04 ? 1 : -1];
+typedef char IEffectManager_size_must_be_0x04[sizeof(IEffectManager) == 0x04 ? 1 : -1];
 typedef char EffectResourceDequeSize[sizeof(EffectResourceDeque) == 0x14 ? 1 : -1];
 typedef CEffectManager<CSelectObject> SelectEffectManager;
 typedef char SelectEffectResources[offsetof(SelectEffectManager, texture_handles) == 0x64 ? 1 : -1];

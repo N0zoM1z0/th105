@@ -42,13 +42,10 @@ void CTitle::advance_menu_item_wave()
 
 void CTitle::on_scene_enter(int previous_scene)
 {
-    if (// 4 has no scene in the factory.
-        previous_scene != 4 &&
-        previous_scene != SceneSelect &&
-        previous_scene != SceneSelectScenario &&
-        previous_scene != SceneLoadingWatch &&
-        previous_scene != SceneOpening &&
-        previous_scene != SceneSelectSV &&
+    if ( // 4 has no scene in the factory.
+        previous_scene != 4 && previous_scene != SceneSelect &&
+        previous_scene != SceneSelectScenario && previous_scene != SceneLoadingWatch &&
+        previous_scene != SceneOpening && previous_scene != SceneSelectSV &&
         previous_scene != SceneSelectCL)
         play_bgm(title_bgm_path);
 

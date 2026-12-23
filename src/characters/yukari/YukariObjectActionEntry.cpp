@@ -11,21 +11,23 @@ using namespace th105;
 // 0x005964C0: initial state of each YukariObject action.
 namespace th105 {
 
-#define MAYSELECT() if (spawn_params[SpawnParamVariant] != 0.0f) select_sequence(spawn_params[SpawnParamVariant])
-#define SPAWN_CHILD(a, x, y, layer, count)                                                  \
-    spawn_parented_related_object(a, x, y, facing, layer, \
-                                  payload, count)
-#define SPAWN_FREE(a, x, y, layer, count)                                                  \
-    spawn_unparented_related_object(a, x, y, facing, layer, \
-                                    payload, count)
+#define MAYSELECT()                              \
+    if (spawn_params[SpawnParamVariant] != 0.0f) \
+    select_sequence(spawn_params[SpawnParamVariant])
+#define SPAWN_CHILD(a, x, y, layer, count) \
+    spawn_parented_related_object(a, x, y, facing, layer, payload, count)
+#define SPAWN_FREE(a, x, y, layer, count) \
+    spawn_unparented_related_object(a, x, y, facing, layer, payload, count)
 
-__forceinline static float random_float(int n) {
+__forceinline static float random_float(int n)
+{
     return static_cast<unsigned>(selector_random_roll(n));
 }
 
 } // namespace th105
 
-void YukariObject::finalize_action() {
+void YukariObject::finalize_action()
+{
     velocity_x = 0;
     velocity_y = 0;
     work_float_0 = 0;
@@ -89,10 +91,14 @@ void YukariObject::finalize_action() {
         if (sequence_index == 1) {
             velocity_y = -25;
             replace_auxiliary_sprite(993);
-            aux_sprite->position_x = position_x -
-                (lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * 100.0 - 105.0) *
+            aux_sprite->position_x =
+                position_x -
+                (lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * 100.0 -
+                 105.0) *
                     facing;
-            aux_sprite->position_y = position_y - lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * 100.0;
+            aux_sprite->position_y =
+                position_y -
+                lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * 100.0;
             aux_sprite->scale_x = 4;
             aux_sprite->scale_y = 4;
             aux_sprite->facing = facing;

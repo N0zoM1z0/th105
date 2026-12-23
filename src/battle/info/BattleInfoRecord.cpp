@@ -13,19 +13,16 @@ static __forceinline void set_enabled(::CDesignObjectBase *object)
     object->enabled = true;
 }
 
-typedef char HandSlotGaugeWidthOffset[
-    offsetof(CDesignGage, gauge) + offsetof(CSpriteBase, texture_width) == 0x90 ? 1 : -1];
+typedef char HandSlotGaugeWidthOffset
+    [offsetof(CDesignGage, gauge) + offsetof(CSpriteBase, texture_width) == 0x90 ? 1 : -1];
 
 static __forceinline float hand_slot_texture_width(::CDesignObjectBase *object)
 {
     return static_cast<CDesignGage *>(object)->gauge.texture_width;
 }
 
-void PlayerInfoPanel::initialize(
-    int index,
-    CDesignBase *upper_design,
-    CDesignBase *lower_design,
-    InfoEffectManager *effect_manager)
+void PlayerInfoPanel::initialize(int index, CDesignBase *upper_design, CDesignBase *lower_design,
+                                 InfoEffectManager *effect_manager)
 {
     side = index;
     effects = effect_manager;
@@ -62,7 +59,8 @@ void PlayerInfoPanel::initialize(
     }
 
     first_card_width = static_cast<int>(hand_slot_texture_width(card_charge_gauges[0]));
-    card_scale = (static_cast<int>(hand_slot_texture_width(card_charge_gauges[1]))) / first_card_width;
+    card_scale =
+        (static_cast<int>(hand_slot_texture_width(card_charge_gauges[1]))) / first_card_width;
 }
 
 // Object IDs in data/battle/battleUpperStory.dat.
@@ -75,10 +73,8 @@ enum StoryUpperControlId {
     StoryUpperUnusedControl = 121
 };
 
-void StoryOpponentPanel::initialize_story(
-    CDesignBase *upper_design,
-    CDesignBase *,
-    InfoEffectManager *effect_manager)
+void StoryOpponentPanel::initialize_story(CDesignBase *upper_design, CDesignBase *,
+                                          InfoEffectManager *effect_manager)
 {
     effects = effect_manager;
     upper_design->bind_object_alt(&health_bar, StoryUpperHealth);

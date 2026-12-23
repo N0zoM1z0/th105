@@ -5,11 +5,12 @@ namespace th105 {
 
 bool reset_application_d3d_device()
 {
-    if (!g_d3d_backend.direct3d || !g_d3d_backend.device
-        || g_d3d_backend.cooperative_result == D3DDeviceLost)
+    if (!g_d3d_backend.direct3d || !g_d3d_backend.device ||
+        g_d3d_backend.cooperative_result == D3DDeviceLost)
         return false;
-    g_d3d_backend.presentation.back_buffer_format =
-        g_d3d_backend.presentation.windowed ? g_d3d_backend.adapter_display_mode.format : D3DFormatX8R8G8B8;
+    g_d3d_backend.presentation.back_buffer_format = g_d3d_backend.presentation.windowed
+                                                        ? g_d3d_backend.adapter_display_mode.format
+                                                        : D3DFormatX8R8G8B8;
     EnterCriticalSection(&g_d3d_backend.native.native);
     for (std::list<IRestore *>::iterator it = g_d3d_backend.reset_listeners.begin();
          it != g_d3d_backend.reset_listeners.end(); ++it)
@@ -38,16 +39,15 @@ void toggle_application_window_mode()
         return;
     }
     if (g_d3d_backend.presentation.windowed) {
-        int width = g_d3d_backend.presentation.back_buffer_width
-            + GetSystemMetrics(SM_CXBORDER) + GetSystemMetrics(SM_CXDLGFRAME) + GetSystemMetrics(SM_CXEDGE);
+        int width = g_d3d_backend.presentation.back_buffer_width + GetSystemMetrics(SM_CXBORDER) +
+                    GetSystemMetrics(SM_CXDLGFRAME) + GetSystemMetrics(SM_CXEDGE);
         int height = g_d3d_backend.presentation.back_buffer_height +
                      GetSystemMetrics(SM_CYCAPTION) + GetSystemMetrics(SM_CYBORDER) +
                      GetSystemMetrics(SM_CYDLGFRAME) + GetSystemMetrics(SM_CYEDGE);
         int x = (GetSystemMetrics(SM_CXSCREEN) - width) / 2;
         int y = (GetSystemMetrics(SM_CYSCREEN) - height) / 2;
-        SetWindowPos(g_d3d_backend.presentation.device_window,
-            HWND_NOTOPMOST,
-            x,y,width,height,SWP_FRAMECHANGED);
+        SetWindowPos(g_d3d_backend.presentation.device_window, HWND_NOTOPMOST, x, y, width, height,
+                     SWP_FRAMECHANGED);
     } else {
         // Fullscreen makes these seven calls and ignores their results.
         GetSystemMetrics(SM_CXEDGE);
@@ -64,8 +64,8 @@ void toggle_application_window_mode()
                   GetSystemMetrics(SM_CYEDGE)) /
                     2 -
                 GetSystemMetrics(SM_CYCAPTION);
-        SetWindowPos(g_d3d_backend.presentation.device_window,0,x,y,0,0,
-            SWP_NOSIZE | SWP_FRAMECHANGED);
+        SetWindowPos(g_d3d_backend.presentation.device_window, 0, x, y, 0, 0,
+                     SWP_NOSIZE | SWP_FRAMECHANGED);
     }
 }
 }

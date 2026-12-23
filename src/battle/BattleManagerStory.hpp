@@ -44,14 +44,16 @@ struct CBattleManagerStory : CBattleManagerBase {
 };
 
 typedef char BattleManagerStorySize[sizeof(CBattleManagerStory) == 0xa8 ? 1 : -1];
-typedef char BattleManagerStoryOffsets[
-    offsetof(CBattleManagerStory, battle_phase) == 0x88 &&
-    offsetof(CBattleManagerStory, info_manager) == 0x8c &&
-    offsetof(CBattleManagerStory, round_transition_code) == 0x90 &&
-    offsetof(CBattleManagerStory, player_defeated_in_segment) == 0x91 &&
-    offsetof(CBattleManagerStory, damage_rank_delta) == 0x94 &&
-    offsetof(CBattleManagerStory, time_rank_delta) == 0x98 &&
-    offsetof(CBattleManagerStory, spell_rank_delta) == 0x9c &&
-    offsetof(CBattleManagerStory, continued) == 0xa4 ? 1 : -1];
+typedef char BattleManagerStoryOffsets
+    [offsetof(CBattleManagerStory, battle_phase) == 0x88 &&
+             offsetof(CBattleManagerStory, info_manager) == 0x8c &&
+             offsetof(CBattleManagerStory, round_transition_code) == 0x90 &&
+             offsetof(CBattleManagerStory, player_defeated_in_segment) == 0x91 &&
+             offsetof(CBattleManagerStory, damage_rank_delta) == 0x94 &&
+             offsetof(CBattleManagerStory, time_rank_delta) == 0x98 &&
+             offsetof(CBattleManagerStory, spell_rank_delta) == 0x9c &&
+             offsetof(CBattleManagerStory, continued) == 0xa4
+         ? 1
+         : -1];
 
 } // namespace th105

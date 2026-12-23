@@ -73,8 +73,8 @@ void BattleObjectManager::render_tail()
     service->CommitChanges();
     service->Begin(0, 0);
     service->BeginPass(0);
-    g_renderer.submit_primitive(
-        D3DPrimitiveTriangleStrip, 2, overlay_quad, sizeof(BattleOverlayVertex), BATTLE_OVERLAY_FVF);
+    g_renderer.submit_primitive(D3DPrimitiveTriangleStrip, 2, overlay_quad,
+                                sizeof(BattleOverlayVertex), BATTLE_OVERLAY_FVF);
     service->EndPass();
     service->End();
 }

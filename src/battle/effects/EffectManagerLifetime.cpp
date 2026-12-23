@@ -1,20 +1,15 @@
 #include "EffectManager.hpp"
 
-
-template <typename ObjectType>
-CEffectManager<ObjectType>::CEffectManager()
+template <typename ObjectType> CEffectManager<ObjectType>::CEffectManager()
 {
 }
 
-
-template <typename ObjectType>
-CEffectManager<ObjectType>::~CEffectManager()
+template <typename ObjectType> CEffectManager<ObjectType>::~CEffectManager()
 {
 }
-
 
 #define TH105_INSTANTIATE_EFFECT_MANAGER_LIFETIME(ObjectType) \
-    template CEffectManager<ObjectType>::CEffectManager(); \
+    template CEffectManager<ObjectType>::CEffectManager();    \
     template CEffectManager<ObjectType>::~CEffectManager()
 
 TH105_INSTANTIATE_EFFECT_MANAGER_LIFETIME(CSelectObject);

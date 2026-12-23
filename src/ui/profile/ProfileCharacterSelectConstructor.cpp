@@ -14,26 +14,25 @@
 
 namespace th105 {
 
-CProfileCharacterSelect::CProfileCharacterSelect(
-    PlayerSlotRecord *player)
-    : stand_texture(0),
-      unread_constructor_value(0)
+CProfileCharacterSelect::CProfileCharacterSelect(PlayerSlotRecord *player)
+    : stand_texture(0), unread_constructor_value(0)
 {
-    typedef char CSprite_size[
-        sizeof(CSprite) == 0x94 ? 1 : -1];
-    typedef char CProfileCharacterSelect_size[
-        sizeof(CProfileCharacterSelect) == 0x288 ? 1 : -1];
-    typedef char CProfileCharacterSelect_stand[
-        offsetof(CProfileCharacterSelect, character_stand) == 0x08 ? 1 : -1];
-    typedef char CProfileCharacterSelect_portrait[
-        offsetof(CProfileCharacterSelect, unused_sprite) == 0xa8 ? 1 : -1];
-    typedef char CProfileCharacterSelect_design[
-        offsetof(CProfileCharacterSelect, design) == 0x13c ? 1 : -1];
-    typedef char CProfileCharacterSelect_guide[
-        offsetof(CProfileCharacterSelect, guide) == 0x1dc ? 1 : -1];
-    typedef char CProfileCharacterSelect_cursors[
-        offsetof(CProfileCharacterSelect, roster_cursors) == 0x1b4 &&
-        offsetof(CProfileCharacterSelect, roster_cursors) + sizeof(MenuCursorState) == 0x1c8 ? 1 : -1];
+    typedef char CSprite_size[sizeof(CSprite) == 0x94 ? 1 : -1];
+    typedef char CProfileCharacterSelect_size[sizeof(CProfileCharacterSelect) == 0x288 ? 1 : -1];
+    typedef char CProfileCharacterSelect_stand
+        [offsetof(CProfileCharacterSelect, character_stand) == 0x08 ? 1 : -1];
+    typedef char CProfileCharacterSelect_portrait
+        [offsetof(CProfileCharacterSelect, unused_sprite) == 0xa8 ? 1 : -1];
+    typedef char
+        CProfileCharacterSelect_design[offsetof(CProfileCharacterSelect, design) == 0x13c ? 1 : -1];
+    typedef char
+        CProfileCharacterSelect_guide[offsetof(CProfileCharacterSelect, guide) == 0x1dc ? 1 : -1];
+    typedef char CProfileCharacterSelect_cursors
+        [offsetof(CProfileCharacterSelect, roster_cursors) == 0x1b4 &&
+                 offsetof(CProfileCharacterSelect, roster_cursors) + sizeof(MenuCursorState) ==
+                     0x1c8
+             ? 1
+             : -1];
 
     edited_profile = player;
     design.load(profile_character_select_design_path);

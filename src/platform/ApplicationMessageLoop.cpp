@@ -16,8 +16,7 @@ void ApplicationState::run()
             DispatchMessageA(&message);
         } else {
             if (g_d3d_backend.device)
-                g_d3d_backend.cooperative_result =
-                    g_d3d_backend.device->TestCooperativeLevel();
+                g_d3d_backend.cooperative_result = g_d3d_backend.device->TestCooperativeLevel();
             if (g_d3d_backend.cooperative_result == D3DDeviceNotReset)
                 reset_application_d3d_device();
             WaitForSingleObject(event, 4);

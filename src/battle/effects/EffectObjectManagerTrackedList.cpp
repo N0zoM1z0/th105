@@ -2,9 +2,11 @@
 #include "EffectObjectHierarchy.hpp"
 #include "characters/TrackedObjectList.hpp"
 
-#define TH105_INSTANTIATE_TRACKED_LIST(ObjectType) \
-    template ObjectType *TObjectManagerBase<ObjectType, EffectObjectBase>::acquire_and_link_object(); \
-    template void TObjectManagerBase<ObjectType, EffectObjectBase>::preallocate_object_pool(unsigned)
+#define TH105_INSTANTIATE_TRACKED_LIST(ObjectType)                                           \
+    template ObjectType *                                                                    \
+    TObjectManagerBase<ObjectType, EffectObjectBase>::acquire_and_link_object();             \
+    template void TObjectManagerBase<ObjectType, EffectObjectBase>::preallocate_object_pool( \
+        unsigned)
 
 TH105_INSTANTIATE_TRACKED_LIST(CSelectObject);
 TH105_INSTANTIATE_TRACKED_LIST(WeatherEffectObject);

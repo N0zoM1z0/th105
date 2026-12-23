@@ -14,11 +14,7 @@ public:
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
 
-    enum {
-        SPIRIT_DRAIN_GRAB = 604,
-        GIANT_FORM = 605,
-        GIANT_FORM_SHRINK = 14
-    };
+    enum { SPIRIT_DRAIN_GRAB = 604, GIANT_FORM = 605, GIANT_FORM_SHRINK = 14 };
 
     short spirit_drain_ticks;
     short giant_form_ticks;
@@ -31,7 +27,9 @@ public:
     __forceinline void ending_fragments_jirei_mitsu();
     __forceinline void ending_smoke_story_carrier();
     __forceinline bool entry(short seq);
-    __forceinline void giant_ring_story_missing_purple_power_a(float *packet, float count, double spacing, float speed, int xoff);
+    __forceinline void giant_ring_story_missing_purple_power_a(float *packet, float count,
+                                                               double spacing, float speed,
+                                                               int xoff);
     __forceinline void giant_ring_story_missing_purple_power_b(int object, float *packet,
                                                                float count, double spacing,
                                                                float speed, int xoff);
@@ -47,14 +45,16 @@ public:
     __forceinline void release_fragments_jirei_mitsu();
     __forceinline void suiki_a_burst(bool air, bool phase);
     __forceinline void shot_particle_story_mou_mou_mei_mu();
-    __forceinline void spawn_offset(int object, int xoff, double height, float *packet, int count, int layer = 1);
+    __forceinline void spawn_offset(int object, int xoff, double height, float *packet, int count,
+                                    int layer = 1);
     __forceinline void spell_flash(int xoff, double height, int window);
     __forceinline void steer_cloud(double rate);
     __forceinline void sync_grab_peer();
     __forceinline void update_oriented_velocity();
 };
 
-typedef char SuikaSpellTimerOffsets[
-    offsetof(Suika, spirit_drain_ticks) == 0x7a4 &&
-    offsetof(Suika, giant_form_ticks) == 0x7a6 ? 1 : -1];
+typedef char SuikaSpellTimerOffsets[offsetof(Suika, spirit_drain_ticks) == 0x7a4 &&
+                                            offsetof(Suika, giant_form_ticks) == 0x7a6
+                                        ? 1
+                                        : -1];
 typedef char SuikaAllocationSize[sizeof(Suika) == 0x7a8 ? 1 : -1];

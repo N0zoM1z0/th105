@@ -14,10 +14,8 @@ void BackgroundBase::initialize_common(int background_id, int variant)
         wsprintfA(path, "data/background/BG%02d/0000_%02d.bmp", background_id, i);
         tile_texture_handles[i] = g_title_resource_manager.load_texture(path, 0, 0);
         if (tile_texture_handles[i].value != 0) {
-            tile_sprites[i].set_texture_options(
-                    tile_texture_handles[i].value, 0, 0, 256, 256,
-                    700 - col,
-                    variant - row + 860);
+            tile_sprites[i].set_texture_options(tile_texture_handles[i].value, 0, 0, 256, 256,
+                                                700 - col, variant - row + 860);
         }
     }
 }

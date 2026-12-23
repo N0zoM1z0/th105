@@ -4,12 +4,12 @@
 #include <vector>
 
 // The fill is inlined; the allocator is not.
-extern template th105::DesignTextureRectangle *std::_Allocate(
-    unsigned int, th105::DesignTextureRectangle *);
+extern template th105::DesignTextureRectangle *std::_Allocate(unsigned int,
+                                                              th105::DesignTextureRectangle *);
 
 // Keep the handle insert's SDK allocation call instead of outlining allocator::allocate.
-extern template th105::DesignTextureHandle *std::_Allocate(
-    unsigned int, th105::DesignTextureHandle *);
+extern template th105::DesignTextureHandle *std::_Allocate(unsigned int,
+                                                           th105::DesignTextureHandle *);
 
 #pragma float_control(precise, on, push)
 #pragma fenv_access(on)
@@ -31,8 +31,7 @@ extern template th105::DesignTextureHandle *std::_Allocate(
 #include "assets/TextureStageBinding.cpp"
 #include "CNumberLifetime.cpp"
 
-void CSprite::set_texture(th105::DesignTextureHandle handle,
-    int x, int y, int width, int height)
+void CSprite::set_texture(th105::DesignTextureHandle handle, int x, int y, int width, int height)
 {
     set_texture_options(handle, x, y, width, height, 0, 0);
 }

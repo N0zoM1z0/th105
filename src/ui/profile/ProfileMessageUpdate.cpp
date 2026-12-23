@@ -37,7 +37,7 @@ int Menu::update_profile_message()
         hide_message();
         return (g_profile_message_cursor.selection != 0) + MESSAGE_FIRST_CHOICE;
     } else if (g_active_menu_input->hold.buttons[InputButtonB] == 1 ||
-        is_menu_initial_press(ScanEscape, false, false, false)) {
+               is_menu_initial_press(ScanEscape, false, false, false)) {
         dispatch_indexed_event(SystemSoundCancel);
         hide_message();
         return MESSAGE_CANCELLED;

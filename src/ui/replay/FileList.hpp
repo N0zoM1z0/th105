@@ -16,9 +16,8 @@ public:
     virtual void populate();
     virtual void finalize();
     virtual void shutdown();
-    virtual unsigned int format_item(
-        std::string *output,
-        std::deque<std::string>::iterator current);
+    virtual unsigned int format_item(std::string *output,
+                                     std::deque<std::string>::iterator current);
 
     int item_count() const;
     void render_item(float x, float y, unsigned int index);
@@ -39,7 +38,7 @@ protected:
     std::string search_pattern;
     std::string root_directory;
     std::string browse_directory;
-    int label_byte_limit;  // Stop at a Shift-JIS character boundary.
+    int label_byte_limit; // Stop at a Shift-JIS character boundary.
     int label_suffix_bytes;
     unsigned char browse_subdirectories;
 };
@@ -53,20 +52,15 @@ public:
 class CReplayList : public CFileList {
 public:
     CReplayList();
-    virtual unsigned int format_item(
-        std::string *output,
-        std::deque<std::string>::iterator current);
+    virtual unsigned int format_item(std::string *output,
+                                     std::deque<std::string>::iterator current);
 };
 
-typedef char CTile_size_must_be_0xA4[
-    sizeof(CTile) == 0xA4 ? 1 : -1];
-typedef char CFileList_size_must_be_0xB4[
-    sizeof(CFileList) == 0xB4 ? 1 : -1];
-typedef char CProfileList_size_must_be_0xB4[
-    sizeof(CProfileList) == 0xB4 ? 1 : -1];
-typedef char CReplayList_size_must_be_0xB4[
-    sizeof(CReplayList) == 0xB4 ? 1 : -1];
-typedef char CFileList_string_iterator_size_must_be_0x0C[
-    sizeof(std::deque<std::string>::iterator) == 0x0C ? 1 : -1];
+typedef char CTile_size_must_be_0xA4[sizeof(CTile) == 0xA4 ? 1 : -1];
+typedef char CFileList_size_must_be_0xB4[sizeof(CFileList) == 0xB4 ? 1 : -1];
+typedef char CProfileList_size_must_be_0xB4[sizeof(CProfileList) == 0xB4 ? 1 : -1];
+typedef char CReplayList_size_must_be_0xB4[sizeof(CReplayList) == 0xB4 ? 1 : -1];
+typedef char CFileList_string_iterator_size_must_be_0x0C
+    [sizeof(std::deque<std::string>::iterator) == 0x0C ? 1 : -1];
 
 } // namespace th105

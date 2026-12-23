@@ -1,7 +1,6 @@
 #include "audio/BgmService.hpp"
 #include <windows.h>
 
-
 namespace th105 {
 
 BgmService g_bgm_service;
@@ -13,7 +12,9 @@ BgmService::BgmService()
     running = false;
 }
 
-BgmService::~BgmService() {}
+BgmService::~BgmService()
+{
+}
 
 void BgmService::shutdown()
 {
@@ -30,11 +31,14 @@ void BgmService::shutdown()
         CloseHandle(loading_event);
         loading_event = 0;
     }
-    for (std::list<BgmHandleResult>::iterator it = active_handles.begin(); it != active_handles.end(); ++it)
+    for (std::list<BgmHandleResult>::iterator it = active_handles.begin();
+         it != active_handles.end(); ++it)
         manager.release(it->value);
-    for (std::list<BgmHandleResult>::iterator it = pending_load_handles.begin(); it != pending_load_handles.end(); ++it)
+    for (std::list<BgmHandleResult>::iterator it = pending_load_handles.begin();
+         it != pending_load_handles.end(); ++it)
         manager.release(it->value);
-    for (std::list<BgmHandleResult>::iterator it = retired_handles.begin(); it != retired_handles.end(); ++it)
+    for (std::list<BgmHandleResult>::iterator it = retired_handles.begin();
+         it != retired_handles.end(); ++it)
         manager.release(it->value);
     active_handles.clear();
     pending_load_handles.clear();

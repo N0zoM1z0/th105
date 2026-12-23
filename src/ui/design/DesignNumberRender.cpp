@@ -27,17 +27,17 @@ void __stdcall render_bound(CNumber *number, float x, float y)
 {
     if (number->fractional_digit_count != 0)
         render_floating(number, number->value_source->get_floating(), x, y,
-            number->integer_digit_count, number->fractional_digit_count,
-            number->positive_sign_mode);
+                        number->integer_digit_count, number->fractional_digit_count,
+                        number->positive_sign_mode);
     else
-        number->render(number->value_source->get_integer(), x, y,
-            number->integer_digit_count, number->positive_sign_mode);
+        number->render(number->value_source->get_integer(), x, y, number->integer_digit_count,
+                       number->positive_sign_mode);
 }
 
 // The frame keeps EBP, with both digit counts on the stack.
 #pragma optimize("y", off)
-void __stdcall render_floating(CNumber *number, float value,
-    float x, float y, int integer_digits, int fractional_digits, char show_positive_sign)
+void __stdcall render_floating(CNumber *number, float value, float x, float y, int integer_digits,
+                               int fractional_digits, char show_positive_sign)
 {
     // As in the integer draw, add the sign to the left of the digits.
     char sign_code;
@@ -56,25 +56,24 @@ void __stdcall render_floating(CNumber *number, float value,
         int fraction = fmod(static_cast<double>(value), 1.0) * multiplier;
         do {
             int glyph = fraction % 10;
-            number->tile.render(current_x, y,
-                glyph % number->glyph_columns, glyph / number->glyph_columns);
+            number->tile.render(current_x, y, glyph % number->glyph_columns,
+                                glyph / number->glyph_columns);
             fraction /= 10;
             --fractional_digits;
             current_x -= (number->glyph_width + number->glyph_spacing) * number->horizontal_scale;
         } while (fractional_digits > 0);
         current_x += (1.0f - 0.33f) *
-            ((number->glyph_width + number->glyph_spacing) * number->horizontal_scale);
+                     ((number->glyph_width + number->glyph_spacing) * number->horizontal_scale);
         const int decimal_point_glyph = 12;
-        number->tile.render(current_x, y,
-            decimal_point_glyph % number->glyph_columns,
-            decimal_point_glyph / number->glyph_columns);
+        number->tile.render(current_x, y, decimal_point_glyph % number->glyph_columns,
+                            decimal_point_glyph / number->glyph_columns);
         current_x -= (number->glyph_width + number->glyph_spacing) * number->horizontal_scale;
     }
     if (integer_digits > 0) {
         do {
             int glyph = integer_part % 10;
-            number->tile.render(current_x, y,
-                glyph % number->glyph_columns, glyph / number->glyph_columns);
+            number->tile.render(current_x, y, glyph % number->glyph_columns,
+                                glyph / number->glyph_columns);
             integer_part /= 10;
             --integer_digits;
             current_x -= (number->glyph_width + number->glyph_spacing) * number->horizontal_scale;
@@ -82,8 +81,8 @@ void __stdcall render_floating(CNumber *number, float value,
     } else {
         while (integer_part >= 0) {
             int glyph = integer_part % 10;
-            number->tile.render(current_x, y,
-                glyph % number->glyph_columns, glyph / number->glyph_columns);
+            number->tile.render(current_x, y, glyph % number->glyph_columns,
+                                glyph / number->glyph_columns);
             if (integer_part < 10)
                 integer_part = -1;
             else
@@ -93,8 +92,8 @@ void __stdcall render_floating(CNumber *number, float value,
     }
     if (sign_code != 0) {
         int glyph = sign_code + 9;
-        number->tile.render(current_x, y,
-            glyph % number->glyph_columns, glyph / number->glyph_columns);
+        number->tile.render(current_x, y, glyph % number->glyph_columns,
+                            glyph / number->glyph_columns);
     }
 }
 

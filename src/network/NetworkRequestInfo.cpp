@@ -7,16 +7,14 @@ void CNetworkServer::send_request_info()
 {
     CDPP_REQ_INFO request;
     CDPP_REQ_INFO *packet = &request;
-    transport.send_server(
-        0, packet_buffer, packet->serialize(packet_buffer), 0x20, 0);
+    transport.send_server(0, packet_buffer, packet->serialize(packet_buffer), 0x20, 0);
 }
 
 void CNetworkClient::send_request_info()
 {
     CDPP_REQ_INFO request;
     CDPP_REQ_INFO *packet = &request;
-    transport.send_client(
-        packet_buffer, packet->serialize(packet_buffer), 0x50, 0);
+    transport.send_client(packet_buffer, packet->serialize(packet_buffer), 0x50, 0);
 }
 
 } // namespace th105

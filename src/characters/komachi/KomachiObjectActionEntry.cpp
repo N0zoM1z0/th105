@@ -12,17 +12,18 @@ using namespace th105;
 // 0x00600390: initial state of each KomachiObject action.
 namespace th105 {
 
-#define SPAWN_CHILD(a)                                                                                   \
-    spawn_unparented_related_object(a, position_x, position_y, facing, \
-                                    1, payload, 3)
+#define SPAWN_CHILD(a) \
+    spawn_unparented_related_object(a, position_x, position_y, facing, 1, payload, 3)
 
-__forceinline static float random_float(int n) {
+__forceinline static float random_float(int n)
+{
     return static_cast<unsigned>(selector_random_roll(n));
 }
 
 } // namespace th105
 
-void KomachiObject::finalize_action() {
+void KomachiObject::finalize_action()
+{
     velocity_x = 0;
     velocity_y = 0;
     work_float_0 = 0;

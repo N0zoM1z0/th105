@@ -8,7 +8,6 @@ namespace th105 {
 class SecondaryAnimation;
 }
 
-
 // Initialization-bearing four-byte handle view. The ordinary unsigned API is
 // preserved while construction belongs to the value, before the base body.
 class ObjectHandleValue {
@@ -26,10 +25,7 @@ public:
 
 class CObjectBase {
 public:
-    CObjectBase()
-    {
-        active = 1;
-    }
+    CObjectBase() { active = 1; }
 
     // Request retirement. The manager releases only zero after the update.
     void retire() { --active; }
@@ -38,9 +34,7 @@ public:
     ObjectHandleValue pool_handle;
 };
 
-typedef char ObjectHandleValue_size_must_be_4[
-    sizeof(ObjectHandleValue) == 4 ? 1 : -1];
-
+typedef char ObjectHandleValue_size_must_be_4[sizeof(ObjectHandleValue) == 4 ? 1 : -1];
 
 class CharacterObject : public CObjectBase, public AttackObject {
 public:
@@ -119,12 +113,9 @@ public:
     short unused_constructor_word;
 };
 
-
-typedef char CObjectBase_size_must_be_0x08[
-    sizeof(CObjectBase) == 0x08 ? 1 : -1];
-typedef char CharacterObject_state_offset_must_be_0x330[
-    offsetof(CharacterObject, active) == 0x330 ? 1 : -1];
-typedef char CharacterObject_handle_offset_must_be_0x334[
-    offsetof(CharacterObject, pool_handle) == 0x334 ? 1 : -1];
-typedef char CharacterObject_size_must_be_0x348[
-    sizeof(CharacterObject) == 0x348 ? 1 : -1];
+typedef char CObjectBase_size_must_be_0x08[sizeof(CObjectBase) == 0x08 ? 1 : -1];
+typedef char
+    CharacterObject_state_offset_must_be_0x330[offsetof(CharacterObject, active) == 0x330 ? 1 : -1];
+typedef char CharacterObject_handle_offset_must_be_0x334
+    [offsetof(CharacterObject, pool_handle) == 0x334 ? 1 : -1];
+typedef char CharacterObject_size_must_be_0x348[sizeof(CharacterObject) == 0x348 ? 1 : -1];

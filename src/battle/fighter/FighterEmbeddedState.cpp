@@ -11,8 +11,7 @@ void SpellCutIn::update()
 
     switch (previous) {
     case 0: {
-        float position =
-            (lookup_orientation_sine(3 * timer) - 1.0f) * 480.0f - 64.0f;
+        float position = (lookup_orientation_sine(3 * timer) - 1.0f) * 480.0f - 64.0f;
         x = position;
         if (side == 1)
             x = 640.0f - position;
@@ -29,8 +28,7 @@ void SpellCutIn::update()
             alpha -= 2;
         else
             state = -1;
-        sprite.set_color(
-            (alpha << 24) | 0x00ffffffu);
+        sprite.set_color((alpha << 24) | 0x00ffffffu);
         break;
     }
 

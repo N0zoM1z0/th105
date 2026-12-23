@@ -2,7 +2,9 @@
 
 namespace th105 {
 
-BattlePhaseBlock::BattlePhaseBlock() {}
+BattlePhaseBlock::BattlePhaseBlock()
+{
+}
 
 BattlePhaseBlock::~BattlePhaseBlock()
 {

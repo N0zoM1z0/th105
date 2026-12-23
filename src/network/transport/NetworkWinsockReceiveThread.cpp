@@ -47,8 +47,8 @@ struct NetworkReceiveRequest {
 };
 #pragma pack(pop)
 
-static NetworkPeerIndex::iterator __stdcall find_receive_peer(
-    CNetworkUDP *owner, const NetworkSocketAddress &sender)
+static NetworkPeerIndex::iterator __stdcall find_receive_peer(CNetworkUDP *owner,
+                                                              const NetworkSocketAddress &sender)
 {
     std::pair<NetworkPeerIndex::iterator, NetworkPeerIndex::iterator> range =
         owner->peer_index.equal_range(sender.address);
@@ -58,8 +58,8 @@ static NetworkPeerIndex::iterator __stdcall find_receive_peer(
     return owner->peer_index.end();
 }
 
-static NetworkPeerRecord &__stdcall request_peer(
-    std::vector<NetworkPeerRecord> &peers, unsigned int slot)
+static NetworkPeerRecord &__stdcall request_peer(std::vector<NetworkPeerRecord> &peers,
+                                                 unsigned int slot)
 {
     return peers[slot];
 }
@@ -69,11 +69,11 @@ static NetworkPeerRecord &__stdcall request_peer(
 // Leave the checked insertion's iterator/bool return inside the SDK entry.
 typedef th105::NetworkPeerIndex::_Mybase ReceivePeerTree;
 template __declspec(noinline) std::pair<ReceivePeerTree::iterator, bool>
-    ReceivePeerTree::insert(const ReceivePeerTree::value_type &);
+ReceivePeerTree::insert(const ReceivePeerTree::value_type &);
 
 // The request scans expand checked vector subscripting at the read sites.
 template __forceinline th105::NetworkPeerRecord &
-    std::vector<th105::NetworkPeerRecord>::operator[](size_t);
+std::vector<th105::NetworkPeerRecord>::operator[](size_t);
 
 namespace th105 {
 
@@ -120,7 +120,9 @@ struct RequestPeerVectorAccess : RequestPeerVector {
     static __forceinline NetworkPeerRecord *first(const RequestPeerVector &peers)
     {
         typedef char Layout[sizeof(RequestPeerVector) == 0x10 &&
-            offsetof(RequestPeerVectorAccess, _Myfirst) == 4 ? 1 : -1];
+                                    offsetof(RequestPeerVectorAccess, _Myfirst) == 4
+                                ? 1
+                                : -1];
         NetworkPeerRecord *RequestPeerVector::*const member = &RequestPeerVectorAccess::_Myfirst;
         return peers.*member;
     }
@@ -139,8 +141,8 @@ static __forceinline bool request_slot_is_occupied(const RequestPeerVector &peer
 #endif
 }
 
-static __forceinline const NetworkSocketAddress &request_redirect_endpoint(
-    std::vector<NetworkPeerRecord> &peers, unsigned index)
+static __forceinline const NetworkSocketAddress &
+request_redirect_endpoint(std::vector<NetworkPeerRecord> &peers, unsigned index)
 {
     // The redirect copy checks the index before the checked subscript.
     _SCL_SECURE_VALIDATE_RANGE(index < peers.size());
@@ -159,14 +161,14 @@ typedef char ReceiveAdmissionValueSize[sizeof(ReceiveAdmissionValue) == 8 ? 1 : 
 
 // Takes sender in ECX and packet in EDX and pops the owner argument; the
 // owner-first declaration fixes the order of the parameter copies.
-void __stdcall network_udp_receive_request(CNetworkUDP *owner,
-    const NetworkSocketAddress *sender, const NetworkReceiveRequest *packet)
+void __stdcall network_udp_receive_request(CNetworkUDP *owner, const NetworkSocketAddress *sender,
+                                           const NetworkReceiveRequest *packet)
 {
     CNetworkUDP &state = *owner;
     if (!state.running || state.peer_limit == 0)
         return;
-    if (!request_key_matches(&state.outbound_protocol, packet->key)
-        && !request_key_matches(&state.alternate_protocol, packet->key))
+    if (!request_key_matches(&state.outbound_protocol, packet->key) &&
+        !request_key_matches(&state.alternate_protocol, packet->key))
         return;
 
     void *reply_data = 0;
@@ -176,16 +178,15 @@ void __stdcall network_udp_receive_request(CNetworkUDP *owner,
     NetworkPeerRecord *peer = 0;
     ReceiveAdmissionStorage admission;
     NET_PACKET_UDP_BUFFER outgoing;
-    NetworkRequestReply &reply =
-        *reinterpret_cast<NetworkRequestReply *>(outgoing.payload);
+    NetworkRequestReply &reply = *reinterpret_cast<NetworkRequestReply *>(outgoing.payload);
     if (it == state.peer_index.end()) {
         if (state.active_count >= state.peer_limit) {
             unsigned int best = 0xffffffffU;
             unsigned int selected;
             for (unsigned int index = 0; index < state.records.size(); ++index) {
-                if (state.records[index].slot != -1
-                    && state.records[index].reported_capacity < best
-                    && request_peer(state.records, index).reported_capacity > 0) {
+                if (state.records[index].slot != -1 &&
+                    state.records[index].reported_capacity < best &&
+                    request_peer(state.records, index).reported_capacity > 0) {
                     best = request_peer(state.records, index).reported_capacity;
                     selected = index;
                 }
@@ -198,8 +199,7 @@ void __stdcall network_udp_receive_request(CNetworkUDP *owner,
             NetworkSocketAddress *next = reply.redirect.endpoints;
             for (; offset < state.records.size() && offset < 4; ++offset) {
                 unsigned int index = (selected + offset) % state.records.size();
-                if (state.records[index].slot != -1
-                    && state.records[index].reported_capacity > 0) {
+                if (state.records[index].slot != -1 && state.records[index].reported_capacity > 0) {
                     const NetworkSocketAddress &address =
                         request_redirect_endpoint(state.records, index);
                     ++count;
@@ -208,7 +208,8 @@ void __stdcall network_udp_receive_request(CNetworkUDP *owner,
             }
             reply.redirect.count = count;
             sendto(state.socket, reinterpret_cast<const char *>(&reply),
-                   sizeof(NetworkRequestRedirect), 0, reinterpret_cast<const sockaddr *>(sender), sizeof(NetworkSocketAddress));
+                   sizeof(NetworkRequestRedirect), 0, reinterpret_cast<const sockaddr *>(sender),
+                   sizeof(NetworkSocketAddress));
             return;
         }
         for (unsigned int slot = 0; slot < state.records.size(); ++slot) {
@@ -218,9 +219,9 @@ void __stdcall network_udp_receive_request(CNetworkUDP *owner,
             if (state.callback) {
                 int response_code;
                 const int payload_size = packet->payload_size;
-                int result = state.callback->route_payload(slot, &response_code,
-                    reinterpret_cast<const unsigned char *>(packet + 1), payload_size,
-                    &reply_data, &reply_size);
+                int result = state.callback->route_payload(
+                    slot, &response_code, reinterpret_cast<const unsigned char *>(packet + 1),
+                    payload_size, &reply_data, &reply_size);
                 if (result == RoutePayloadAccepted) {
                     request_peer(state.records, slot).endpoint = *sender;
                     request_peer(state.records, slot).slot = slot;
@@ -239,7 +240,9 @@ void __stdcall network_udp_receive_request(CNetworkUDP *owner,
                     reply.rejected.opcode = TransportJoinReject;
                     reply.rejected.code = response_code;
                     sendto(state.socket, reinterpret_cast<const char *>(&reply),
-                           sizeof(NetworkRequestReject), 0, reinterpret_cast<const sockaddr *>(sender), sizeof(NetworkSocketAddress));
+                           sizeof(NetworkRequestReject), 0,
+                           reinterpret_cast<const sockaddr *>(sender),
+                           sizeof(NetworkSocketAddress));
                     return;
                 }
             }
@@ -259,8 +262,8 @@ void __stdcall network_udp_receive_request(CNetworkUDP *owner,
     reply.accepted.header.payload_size = reply_size;
     if (reply_data != 0)
         memcpy(reply.accepted.payload, reply_data, reply_size);
-    sendto(state.socket, reinterpret_cast<const char *>(&reply),
-           admission.packet_size, 0, reinterpret_cast<const sockaddr *>(&peer->endpoint), sizeof(NetworkSocketAddress));
+    sendto(state.socket, reinterpret_cast<const char *>(&reply), admission.packet_size, 0,
+           reinterpret_cast<const sockaddr *>(&peer->endpoint), sizeof(NetworkSocketAddress));
 }
 
 typedef char RequestHeaderSize[sizeof(NetworkReceiveRequest) == 24 ? 1 : -1];
@@ -268,8 +271,7 @@ typedef char RequestAcceptSize[sizeof(NetworkRequestAcceptHeader) == 13 ? 1 : -1
 typedef char RequestRedirectSize[sizeof(NetworkRequestRedirect) == 69 ? 1 : -1];
 typedef char RequestReplySize[sizeof(NetworkRequestReply) == 81 ? 1 : -1];
 
-void __stdcall receive_rejection(CNetworkUDP *owner,
-                                 const NetworkReceiveReject *packet)
+void __stdcall receive_rejection(CNetworkUDP *owner, const NetworkReceiveReject *packet)
 {
     ScopedCriticalSection lock(&owner->callback_lock);
     if (owner->callback)
@@ -278,14 +280,13 @@ void __stdcall receive_rejection(CNetworkUDP *owner,
 }
 
 // The owner is in EDI; the packet is pushed.
-void __stdcall receive_endpoint_list(CNetworkUDP *owner,
-    const NetworkReceiveEndpointList *packet)
+void __stdcall receive_endpoint_list(CNetworkUDP *owner, const NetworkReceiveEndpointList *packet)
 {
     ScopedCriticalSection lock(&owner->endpoint_lock);
     int count = packet->count > 4 ? 4 : packet->count;
     for (int index = 0; index < count; ++index) {
-        if (owner->published_endpoint.address == packet->endpoints[index].address
-            && owner->published_endpoint.port == packet->endpoints[index].port)
+        if (owner->published_endpoint.address == packet->endpoints[index].address &&
+            owner->published_endpoint.port == packet->endpoints[index].port)
             return;
     }
     owner->previous_endpoint = owner->published_endpoint;
@@ -308,8 +309,8 @@ void CNetworkUDP::receive_loop()
     NET_PACKET_UDP_BUFFER outgoing;
     unsigned char (&reply)[1024] = outgoing.payload;
     while (running) {
-        int received = recvfrom(socket, reinterpret_cast<char *>(packet),
-                                sizeof(packet), 0, reinterpret_cast<sockaddr *>(&sender), &sender_size);
+        int received = recvfrom(socket, reinterpret_cast<char *>(packet), sizeof(packet), 0,
+                                reinterpret_cast<sockaddr *>(&sender), &sender_size);
         if (static_cast<unsigned int>(received) > 1023)
             continue;
         const unsigned int opcode = packet[0];
@@ -318,7 +319,8 @@ void CNetworkUDP::receive_loop()
         switch (opcode) {
         case TransportCapacityReport:
             if (size == 4) {
-                const NetworkReceiveProbe *probe = reinterpret_cast<const NetworkReceiveProbe *>(payload);
+                const NetworkReceiveProbe *probe =
+                    reinterpret_cast<const NetworkReceiveProbe *>(payload);
                 EnterCriticalSection(&peer_lock.native);
                 NetworkPeerIndex::iterator it = find_receive_peer(this, sender);
                 if (it != peer_index.end()) {
@@ -328,8 +330,8 @@ void CNetworkUDP::receive_loop()
                 } else {
                     LeaveCriticalSection(&peer_lock.native);
                     ScopedCriticalSection endpoint_scope(endpoint_lock);
-                    if (primary_endpoint.address == sender.address
-                        && primary_endpoint.port == sender.port) {
+                    if (primary_endpoint.address == sender.address &&
+                        primary_endpoint.port == sender.port) {
                         primary_reported_capacity = probe->reported_value;
                         primary_missed_probes = 0;
                     }
@@ -340,10 +342,12 @@ void CNetworkUDP::receive_loop()
             if (size == sizeof(NetworkReceiveRoute)) {
                 const NetworkReceiveRoute *route =
                     reinterpret_cast<const NetworkReceiveRoute *>(payload);
-                if (route->second.address == route->claimed_endpoint.address
-                    && route->second.port == route->claimed_endpoint.port) {
+                if (route->second.address == route->claimed_endpoint.address &&
+                    route->second.port == route->claimed_endpoint.port) {
                     reply[0] = TransportRouteReply;
-                    sendto(socket, reinterpret_cast<const char *>(reply), sizeof(reply[0]), 0, reinterpret_cast<const sockaddr *>(&sender), sizeof(NetworkSocketAddress));
+                    sendto(socket, reinterpret_cast<const char *>(reply), sizeof(reply[0]), 0,
+                           reinterpret_cast<const sockaddr *>(&sender),
+                           sizeof(NetworkSocketAddress));
                 } else {
                     NetworkReceiveForwardReply &forward =
                         *reinterpret_cast<NetworkReceiveForwardReply *>(reply);
@@ -356,14 +360,16 @@ void CNetworkUDP::receive_loop()
                         forward.sender.port = htons(port);
                     }
                     sendto(socket, reinterpret_cast<const char *>(reply), RouteForwardPacketSize, 0,
-                           reinterpret_cast<const sockaddr *>(&route->second), sizeof(NetworkSocketAddress));
+                           reinterpret_cast<const sockaddr *>(&route->second),
+                           sizeof(NetworkSocketAddress));
                 }
             }
             break;
         case TransportRouteForward:
             if (size == RouteForwardPacketSize - 1) {
                 reply[0] = TransportRouteReply;
-                sendto(socket, reinterpret_cast<const char *>(reply), sizeof(reply[0]), 0, reinterpret_cast<const sockaddr *>(payload), sizeof(NetworkSocketAddress));
+                sendto(socket, reinterpret_cast<const char *>(reply), sizeof(reply[0]), 0,
+                       reinterpret_cast<const sockaddr *>(payload), sizeof(NetworkSocketAddress));
             }
             break;
         case TransportRouteReply:
@@ -374,7 +380,8 @@ void CNetworkUDP::receive_loop()
             LeaveCriticalSection(&endpoint_lock.native);
             break;
         case TransportJoinRequest: {
-            const NetworkReceiveRequest *request = reinterpret_cast<const NetworkReceiveRequest *>(payload);
+            const NetworkReceiveRequest *request =
+                reinterpret_cast<const NetworkReceiveRequest *>(payload);
             if (size == request->payload_size + 24)
                 network_udp_receive_request(this, &sender, request);
             break;
@@ -392,7 +399,8 @@ void CNetworkUDP::receive_loop()
             break;
         case TransportJoinRedirect:
             if (size == 68) {
-                receive_endpoint_list(this, reinterpret_cast<const NetworkReceiveEndpointList *>(payload));
+                receive_endpoint_list(
+                    this, reinterpret_cast<const NetworkReceiveEndpointList *>(payload));
             }
             break;
         case TransportDisconnect: {
@@ -405,15 +413,14 @@ void CNetworkUDP::receive_loop()
                 }
             }
             ScopedCriticalSection endpoint_scope(&endpoint_lock);
-            if (primary_endpoint.address == sender.address
-                && primary_endpoint.port == sender.port)
+            if (primary_endpoint.address == sender.address && primary_endpoint.port == sender.port)
                 start_connection(0, 0, 0, 0xffff);
             break;
         }
         case TransportHostData:
             EnterCriticalSection(&endpoint_lock.native);
-            if (primary_endpoint.address != sender.address
-                || primary_endpoint.port != sender.port) {
+            if (primary_endpoint.address != sender.address ||
+                primary_endpoint.port != sender.port) {
                 LeaveCriticalSection(&endpoint_lock.native);
                 break;
             }
@@ -422,8 +429,7 @@ void CNetworkUDP::receive_loop()
             {
                 ScopedCriticalSection callback_scope(&callback_lock);
                 if (callback)
-                    callback->on_primary_data(payload,
-                        (packet + received) - payload);
+                    callback->on_primary_data(payload, (packet + received) - payload);
             }
             break;
         case TransportPeerData: {
@@ -438,8 +444,7 @@ void CNetworkUDP::receive_loop()
             LeaveCriticalSection(&peer_lock.native);
             ScopedCriticalSection callback_scope(&callback_lock);
             if (callback)
-                callback->on_peer_data(slot, payload,
-                    (packet + received) - payload);
+                callback->on_peer_data(slot, payload, (packet + received) - payload);
             break;
         }
         }
@@ -453,7 +458,8 @@ extern "C" unsigned long __stdcall network_winsock_receive_thread(void *owner)
 }
 
 typedef char ReceiveForwardReplySize[sizeof(NetworkReceiveForwardReply) == 17 ? 1 : -1];
-typedef char ReceiveForwardReplySenderOffset[offsetof(NetworkReceiveForwardReply, sender) == 1 ? 1 : -1];
+typedef char
+    ReceiveForwardReplySenderOffset[offsetof(NetworkReceiveForwardReply, sender) == 1 ? 1 : -1];
 typedef char ReceivePeerSize[sizeof(NetworkPeerRecord) == 32 ? 1 : -1];
 typedef char ReceiveRouteSize[sizeof(NetworkReceiveRoute) == 36 ? 1 : -1];
 typedef char ReceiveListSize[sizeof(NetworkReceiveEndpointList) == 68 ? 1 : -1];

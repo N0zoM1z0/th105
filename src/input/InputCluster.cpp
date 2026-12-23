@@ -29,11 +29,8 @@ void InputStateTableStorage::set_input_state_table_entry(unsigned char key, bool
     key_counters[key] = state;
 }
 
-bool InputStateTableStorage::is_initial_press(
-    unsigned char key,
-    bool require_shift,
-    bool require_alt,
-    bool require_control) const
+bool InputStateTableStorage::is_initial_press(unsigned char key, bool require_shift,
+                                              bool require_alt, bool require_control) const
 {
     if (key_counters[key] != 1)
         return false;

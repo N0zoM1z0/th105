@@ -5,8 +5,8 @@
 namespace th105 {
 
 // The receive caller passes the owner and sender in registers.
-void __stdcall network_udp_accept(CNetworkUDP *owner,
-    const NetworkSocketAddress *sender, const NetworkAcceptPacketHeader *packet)
+void __stdcall network_udp_accept(CNetworkUDP *owner, const NetworkSocketAddress *sender,
+                                  const NetworkAcceptPacketHeader *packet)
 {
     if (owner->connection_state == TransportJoinPending) {
         ScopedCriticalSection endpoint_lock(&owner->endpoint_lock);

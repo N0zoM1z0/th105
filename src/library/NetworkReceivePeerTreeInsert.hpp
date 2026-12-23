@@ -7,9 +7,9 @@ typedef th105::NetworkPeerIndex::_Mybase ReceiveAdmissionTree;
 // The right rotation of an inside child stays a call.
 template __declspec(noinline) void ReceiveAdmissionTree::_Rrotate(ReceiveAdmissionTree::_Nodeptr);
 
-template<>
+template <>
 ReceiveAdmissionTree::iterator ReceiveAdmissionTree::_Insert(bool add_left, _Nodeptr where,
-    const value_type &value)
+                                                             const value_type &value)
 {
     if (max_size() - 1 <= _Mysize)
         _THROW(length_error, "map/set<T> too long");
@@ -29,7 +29,7 @@ ReceiveAdmissionTree::iterator ReceiveAdmissionTree::_Insert(bool add_left, _Nod
             _Rmost() = inserted;
     }
 
-    for (_Nodeptr node = inserted; _Color(_Parent(node)) == _Red; ) {
+    for (_Nodeptr node = inserted; _Color(_Parent(node)) == _Red;) {
         if (_Parent(node) == _Left(_Parent(_Parent(node)))) {
             where = _Right(_Parent(_Parent(node)));
             if (_Color(where) == _Red) {

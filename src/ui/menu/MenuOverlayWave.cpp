@@ -19,9 +19,9 @@ namespace th105 {
 
 void CMenuConnect::on_resume()
 {
-    state=ConnectMain;
-    g_profile_message_main->enabled=false;
-    g_scene_mode=SceneNoRequest;
+    state = ConnectMain;
+    g_profile_message_main->enabled = false;
+    g_scene_mode = SceneNoRequest;
 }
 
 bool CMenuConnect::update()

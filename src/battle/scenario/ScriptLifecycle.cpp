@@ -2,9 +2,7 @@
 
 extern template void CScript::CommandMap::const_iterator::_Inc();
 
-CScript::CScript()
-    : commands(), pending(),
-      cursor()
+CScript::CScript() : commands(), pending(), cursor()
 {
     default_factory = 0;
 }
@@ -18,8 +16,7 @@ void CScript::clear_commands()
 {
     clear_pending_commands();
 
-    for (CommandMap::const_iterator it = commands.begin();
-         it != commands.end(); ++it)
+    for (CommandMap::const_iterator it = commands.begin(); it != commands.end(); ++it)
         delete it->second;
 
     commands.clear();
@@ -38,5 +35,4 @@ void CScript::clear_pending_commands()
         delete command;
         pending.pop_back();
     }
-
 }

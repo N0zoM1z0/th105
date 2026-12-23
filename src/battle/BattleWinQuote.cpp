@@ -26,9 +26,10 @@ void CBattleManager::begin_win_quote()
             scenario->configure(get_combined_menu_input());
             scenario->load_story_page(path);
             scenario->install_character("win", character_key_to_name(winner_key),
-                fighters[i]->attack_state.opponent->player_index,160,0,160,160,255);
+                                        fighters[i]->attack_state.opponent->player_index, 160, 0,
+                                        160, 160, 255);
             scenario->install_character("lose", character_key_to_name(loser_key),
-                fighters[i]->player_index,160,0,160,160,255);
+                                        fighters[i]->player_index, 160, 0, 160, 160, 255);
             break;
         }
     }
@@ -38,7 +39,7 @@ void CBattleManager::begin_win_quote()
     wsprintfA(formats[1], "%sU%%d", character_key_to_name(loser_key));
     wsprintfA(formats[2], "%s%%d", character_key_to_name(loser_key));
     wsprintfA(formats[3], "common%%d");
-    int weights[4] = {1,6,3,10};
+    int weights[4] = {1, 6, 3, 10};
     int budget = 10;
     for (int group = 0; group < 4; ++group) {
         if (budget > 0 && selector_random_roll(budget) >= weights[group]) {

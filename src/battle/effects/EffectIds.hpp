@@ -6,8 +6,8 @@ namespace th105 {
 
 // data/effect/effect.pat. Attack frames select the hit sparks by id.
 enum CommonEffectId {
-    CommonEffectHitA = 1, // four sizes
-    CommonEffectHitB = 5, // eight
+    CommonEffectHitA = 1,  // four sizes
+    CommonEffectHitB = 5,  // eight
     CommonEffectHitC = 13, // two
     CommonEffectHitD = 15, // two
     CommonEffectWallImpact = 38,
@@ -93,17 +93,10 @@ enum WeatherEffectId {
 };
 
 // data/infoeffect/effect.pat shows weather k at First + Stride * k plus a part.
-enum WeatherDisplayEffectId {
-    WeatherDisplayFirst = 100,
-    WeatherDisplayStride = 10
-};
+enum WeatherDisplayEffectId { WeatherDisplayFirst = 100, WeatherDisplayStride = 10 };
 
 // How the current stage shows weather: in full, not at all, or with stage
 // 05's own sky.
-enum StageWeatherStyle {
-    StageWeatherOpen = 0,
-    StageWeatherSheltered = 1,
-    StageWeatherStage05 = 2
-};
+enum StageWeatherStyle { StageWeatherOpen = 0, StageWeatherSheltered = 1, StageWeatherStage05 = 2 };
 
 } // namespace th105

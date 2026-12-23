@@ -4,14 +4,8 @@
 using namespace th105;
 // Each value is converted as unsigned and divided under this FP environment.
 #pragma fenv_access(on)
-void CTile::set_texture_options(
-    unsigned int handle,
-    int x,
-    int y,
-    int width,
-    int height,
-    int anchor_x,
-    int anchor_y)
+void CTile::set_texture_options(unsigned int handle, int x, int y, int width, int height,
+                                int anchor_x, int anchor_y)
 {
     texture_width = width;
     texture_height = height;
@@ -19,19 +13,13 @@ void CTile::set_texture_options(
     pivot_y = anchor_y;
     texture_handle = handle;
 
-    g_title_resource_manager.get_texture_size(
-        handle,
-        &handle,
-        reinterpret_cast<unsigned int *>(&width));
+    g_title_resource_manager.get_texture_size(handle, &handle,
+                                              reinterpret_cast<unsigned int *>(&width));
 
-    vertices[0].color =
-        vertices[1].color =
-        vertices[2].color =
-        vertices[3].color = ~0u;
+    vertices[0].color = vertices[1].color = vertices[2].color = vertices[3].color = ~0u;
 
     u_origin = static_cast<float>(x) / handle;
-    v_origin = static_cast<float>(y) /
-        static_cast<unsigned int>(width);
+    v_origin = static_cast<float>(y) / static_cast<unsigned int>(width);
     u_step = texture_width / handle;
     v_step = texture_height / static_cast<unsigned int>(width);
 

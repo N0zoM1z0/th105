@@ -22,9 +22,7 @@ struct CCriticalSection {
     CRITICAL_SECTION native;
 };
 
-typedef char CheckCCriticalSectionSize[
-    sizeof(CCriticalSection) == 0x1c ? 1 : -1];
-typedef char CheckCCriticalSectionMemberOffset[
-    offsetof(CCriticalSection, native) == 0x04 ? 1 : -1];
+typedef char CheckCCriticalSectionSize[sizeof(CCriticalSection) == 0x1c ? 1 : -1];
+typedef char CheckCCriticalSectionMemberOffset[offsetof(CCriticalSection, native) == 0x04 ? 1 : -1];
 
 } // namespace th105

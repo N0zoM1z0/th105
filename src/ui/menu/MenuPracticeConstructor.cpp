@@ -29,8 +29,9 @@ CMenuPractice::CMenuPractice(CBattleManagerBase *owner) : texture(0)
         }
     }
     unsigned width, height;
-    texture = g_title_resource_manager.load_texture(
-        "data/menu/practice/Weather_list.bmp", &width, &height).value;
+    texture = g_title_resource_manager
+                  .load_texture("data/menu/practice/Weather_list.bmp", &width, &height)
+                  .value;
     weather_tile.set_texture(texture, 0, 0, width, 24);
     guide.load(7);
     guide.visible = true;

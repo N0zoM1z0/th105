@@ -27,7 +27,8 @@ public:
     __forceinline void idle_motion();
 };
 
-typedef char SakuyaTimeStopOffsets[
-    offsetof(Sakuya, continuous_time_stop_ticks) == 0x7a4 &&
-    offsetof(Sakuya, alternating_time_stop_ticks) == 0x7a6 ? 1 : -1];
+typedef char SakuyaTimeStopOffsets[offsetof(Sakuya, continuous_time_stop_ticks) == 0x7a4 &&
+                                           offsetof(Sakuya, alternating_time_stop_ticks) == 0x7a6
+                                       ? 1
+                                       : -1];
 typedef char SakuyaAllocationSize[sizeof(Sakuya) == 0x7a8 ? 1 : -1];

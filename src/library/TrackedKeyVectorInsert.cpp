@@ -5,8 +5,9 @@ typedef std::vector<unsigned char> TrackedKeys;
 
 // Both growth paths use the same placement fill. Keep the source as a
 // reference and initialize the count before the destination cursor.
-template<> __declspec(noinline) unsigned char *TrackedKeys::_Ufill(
-    pointer first, size_type count, const value_type &value)
+template <>
+__declspec(noinline) unsigned char *TrackedKeys::_Ufill(pointer first, size_type count,
+                                                        const value_type &value)
 {
     size_type remaining = count;
     for (pointer out = first; remaining > 0; --remaining, ++out) {
@@ -16,14 +17,14 @@ template<> __declspec(noinline) unsigned char *TrackedKeys::_Ufill(
     return first + count;
 }
 
-template<> void TrackedKeys::_Insert_n(iterator where, size_type count, const value_type &value)
+template <> void TrackedKeys::_Insert_n(iterator where, size_type count, const value_type &value)
 {
 #if _HAS_ITERATOR_DEBUGGING
     if (where._Mycont != this || where._Myptr < _Myfirst || _Mylast < where._Myptr)
         _DEBUG_ERROR("vector insert iterator outside range");
 #endif
     const_iterator insertion = where;
-    value_type saved = value;  // The original value can be an element of this vector.
+    value_type saved = value; // The original value can be an element of this vector.
     size_type available = capacity();
     if (count == 0) {
         return;
@@ -81,4 +82,5 @@ template<> void TrackedKeys::_Insert_n(iterator where, size_type count, const va
     }
 }
 
-template __declspec(noinline) TrackedKeys::iterator TrackedKeys::insert(iterator, const value_type &);
+template __declspec(noinline) TrackedKeys::iterator TrackedKeys::insert(iterator,
+                                                                        const value_type &);

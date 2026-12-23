@@ -19,7 +19,6 @@ struct GuideOverlay {
     void render();
 };
 
-typedef char GuideOverlay_size_must_be_0xa8[
-    sizeof(GuideOverlay) == 0xA8 ? 1 : -1];
+typedef char GuideOverlay_size_must_be_0xa8[sizeof(GuideOverlay) == 0xA8 ? 1 : -1];
 
 } // namespace th105

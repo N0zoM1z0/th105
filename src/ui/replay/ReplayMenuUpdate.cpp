@@ -4,7 +4,6 @@
 
 namespace th105 {
 
-
 bool CMenuReplay::update()
 {
     guides[ACTION_GUIDE].update();

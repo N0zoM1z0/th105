@@ -10,17 +10,17 @@ namespace th105 {
 // Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
 // Skill card 100 + 4 * variant + slot selects the variant.
 enum MarisaSkillAction {
-    MarisaSkillWitchLeyLine = 500, // 214
-    MarisaSkillRadialStrike = 505, // 214
-    MarisaSkillUpSweep = 510, // 214
-    MarisaSkillMiasmaSweep = 520, // 623
-    MarisaSkillBaskySweeper = 525, // 623
+    MarisaSkillWitchLeyLine = 500,   // 214
+    MarisaSkillRadialStrike = 505,   // 214
+    MarisaSkillUpSweep = 510,        // 214
+    MarisaSkillMiasmaSweep = 520,    // 623
+    MarisaSkillBaskySweeper = 525,   // 623
     MarisaSkillStellarMissile = 530, // 623
     MarisaSkillGroundStardust = 540, // 2N2
-    MarisaSkillDevildomTorch = 545, // 2N2
+    MarisaSkillDevildomTorch = 545,  // 2N2
     MarisaSkillMeteonicDebris = 560, // 236
-    MarisaSkillNarrowSpark = 565, // 236
-    MarisaSkillGreenSpread = 570 // 236
+    MarisaSkillNarrowSpark = 565,    // 236
+    MarisaSkillGreenSpread = 570     // 236
 };
 
 // Indices into skill_levels: command slot + 4 * form, so the levels of
@@ -144,8 +144,6 @@ enum MarisaStoryStageAction {
 };
 
 // Scenario commands only this fighter's handler implements.
-enum MarisaStoryCommand {
-    MarisaStoryCommandReleasePose = 107
-};
+enum MarisaStoryCommand { MarisaStoryCommandReleasePose = 107 };
 
 } // namespace th105

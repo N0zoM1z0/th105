@@ -16,12 +16,9 @@ void CSelectScenario::apply_scenario(int scenario_id)
     if (scenario_id == CSelect::RANDOM_CHARACTER_ID)
         return;
 
-    wsprintfA(
-        path, scenario_stand_path_format, character_key_to_name(scenario_id));
-    stand_texture = g_title_resource_manager.load_texture(
-        path, &width, &height);
-    stand_image.set_texture_options(
-        stand_texture, 0, 0, width, height, 64, 0);
+    wsprintfA(path, scenario_stand_path_format, character_key_to_name(scenario_id));
+    stand_texture = g_title_resource_manager.load_texture(path, &width, &height);
+    stand_image.set_texture_options(stand_texture, 0, 0, width, height, 64, 0);
 }
 
 } // namespace th105

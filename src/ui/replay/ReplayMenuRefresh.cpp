@@ -7,8 +7,8 @@
 
 namespace th105 {
 
-static inline void bind_replay_vertical_cursor(
-    MenuCursorState *cursor, CInputManager *input, int count)
+static inline void bind_replay_vertical_cursor(MenuCursorState *cursor, CInputManager *input,
+                                               int count)
 {
     if (input)
         cursor->input_counter = &input->hold.vertical;
@@ -22,15 +22,13 @@ static inline void bind_replay_vertical_cursor(
 
 void CMenuReplay::refresh_file_list()
 {
-    unsigned int previous =
-        file_cursor.selection;
+    unsigned int previous = file_cursor.selection;
     CFileList *const list = &replay_list;
     list->populate();
 
     if (list->item_count()) {
         int item_count = list->item_count();
-        bind_replay_vertical_cursor(
-            &file_cursor, g_active_menu_input, item_count);
+        bind_replay_vertical_cursor(&file_cursor, g_active_menu_input, item_count);
 
         const std::string *current = &get_replay_storage()->filename;
         int found = list->find_row(current);

@@ -18,13 +18,12 @@ struct PackageFileIndexNode {
     PackageByteOffset offset;
     PackageFileIndexNode *next;
 
-    PackageFileIndexNode(PackagePath source, unsigned int archive_index,
-                         unsigned int size, unsigned int offset);
+    PackageFileIndexNode(PackagePath source, unsigned int archive_index, unsigned int size,
+                         unsigned int offset);
     PackageFileIndexNode(const PackageFileIndexNode &other);
     ~PackageFileIndexNode();
 };
 
-typedef char PackageFileIndexNodeSize[
-    sizeof(PackageFileIndexNode) == 0x14 ? 1 : -1];
+typedef char PackageFileIndexNodeSize[sizeof(PackageFileIndexNode) == 0x14 ? 1 : -1];
 
 } // namespace th105

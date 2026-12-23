@@ -3,7 +3,6 @@
 #include "ui/menu/MenuSceneData.hpp"
 #include <windows.h>
 
-
 namespace th105 {
 
 GuideOverlay::GuideOverlay()

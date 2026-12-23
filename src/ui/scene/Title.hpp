@@ -39,23 +39,15 @@ typedef DesignTextureHandle TextureHandleResult;
 // cells start at +0x64.
 struct TitleResourceManager : TextureHandleManager {
     // 0x00404C90: load a texture file; a zero handle when it fails.
-    TextureHandleResult load_texture(
-        const char *path, unsigned int *width, unsigned int *height);
+    TextureHandleResult load_texture(const char *path, unsigned int *width, unsigned int *height);
     // The same function with its hidden result spelled out: 21 callers
     // keep the result in a named local, which the by-value call does not
     // reproduce.
-    unsigned int *load_texture(
-        unsigned int *result,
-        const char *path,
-        unsigned int *width,
-        unsigned int *height);
-    TextureHandleResult create_text_texture(
-        const char *text,
-        TextFontOwner *font,
-        unsigned int width,
-        unsigned int height,
-        unsigned int *width_out,
-        unsigned int *height_out);
+    unsigned int *load_texture(unsigned int *result, const char *path, unsigned int *width,
+                               unsigned int *height);
+    TextureHandleResult create_text_texture(const char *text, TextFontOwner *font,
+                                            unsigned int width, unsigned int height,
+                                            unsigned int *width_out, unsigned int *height_out);
     // The packed-token and handle-object overloads have identical bodies;
     // the linker folds them into one function at 0x404D70.
     unsigned char release_title_resource_handle(unsigned int handle);
@@ -67,8 +59,7 @@ struct TitleResourceManager : TextureHandleManager {
         handle = 0;
     }
     void bind_texture(DesignTextureHandle handle, int stage);
-    void get_texture_size(
-        unsigned int handle, unsigned int *width, unsigned int *height);
+    void get_texture_size(unsigned int handle, unsigned int *width, unsigned int *height);
 };
 
 extern TitleResourceManager g_title_resource_manager;

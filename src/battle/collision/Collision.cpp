@@ -12,9 +12,8 @@ void CBattleManagerBase::reset_collision_extents()
     overlap_bottom = 10000;
 }
 
-void CBattleManagerBase::accumulate_collision_extents(
-    const LocalAabb *first,
-    const LocalAabb *second)
+void CBattleManagerBase::accumulate_collision_extents(const LocalAabb *first,
+                                                      const LocalAabb *second)
 {
     // X endpoints may arrive reversed; narrow the running intersection with
     // the lesser and greater endpoint of each box in turn.
@@ -66,9 +65,7 @@ void CBattleManagerBase::accumulate_collision_extents(
     }
 }
 
-int CBattleManagerBase::test_and_accumulate_float_aabb_overlap(
-    WorldAabb *first,
-    WorldAabb *second)
+int CBattleManagerBase::test_and_accumulate_float_aabb_overlap(WorldAabb *first, WorldAabb *second)
 {
     float differences[4];
     differences[0] = second->left - first->right;
@@ -85,8 +82,8 @@ int CBattleManagerBase::test_and_accumulate_float_aabb_overlap(
     std::memcpy(&first_left_gap_bits, &differences[2], sizeof(first_left_gap_bits));
     std::memcpy(&second_top_gap_bits, &differences[1], sizeof(second_top_gap_bits));
     std::memcpy(&first_top_gap_bits, &differences[3], sizeof(first_top_gap_bits));
-    unsigned sign_bits = second_left_gap_bits & first_left_gap_bits &
-                         second_top_gap_bits & first_top_gap_bits;
+    unsigned sign_bits =
+        second_left_gap_bits & first_left_gap_bits & second_top_gap_bits & first_top_gap_bits;
     if (sign_bits & 0x80000000u) {
         accumulate_float_collision_extents(first, second);
         return 1;
@@ -94,10 +91,8 @@ int CBattleManagerBase::test_and_accumulate_float_aabb_overlap(
     return 0;
 }
 
-void CBattleManagerBase::transform_local_aabb_to_world(
-    const ::AnimationObject *actor,
-    const LocalAabb *local,
-    WorldAabb *world)
+void CBattleManagerBase::transform_local_aabb_to_world(const ::AnimationObject *actor,
+                                                       const LocalAabb *local, WorldAabb *world)
 {
     if (actor->facing == 1) {
         world->left = local->left + actor->position_x;

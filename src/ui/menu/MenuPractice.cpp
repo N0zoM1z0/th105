@@ -6,8 +6,8 @@
 
 namespace th105 {
 
-static inline void bind_practice_horizontal_cursor(
-    MenuCursorState *cursor, CInputManager *input, int count)
+static inline void bind_practice_horizontal_cursor(MenuCursorState *cursor, CInputManager *input,
+                                                   int count)
 {
     if (input)
         cursor->input_counter = &input->hold.horizontal;
@@ -25,10 +25,7 @@ void CMenuPractice::configure_subcursor(int row)
     switch (row) {
     default:
         if (option_items[row].size()) {
-            bind_practice_horizontal_cursor(
-                &cursor,
-                g_active_menu_input,
-                option_items[row].size());
+            bind_practice_horizontal_cursor(&cursor, g_active_menu_input, option_items[row].size());
             cursor.selection = settings->menu_options[row - WeatherRow];
         } else {
             bind_practice_horizontal_cursor(&cursor, g_active_menu_input, 1);

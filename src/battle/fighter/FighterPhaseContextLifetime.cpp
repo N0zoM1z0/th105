@@ -5,7 +5,8 @@
 #include "battle/fighter/FighterPhaseContextLifetime.hpp"
 
 template void std::list<th105::Character *>::push_back(th105::Character *const &);
-template void std::list<th105::FighterPhaseInitRequest>::push_back(const th105::FighterPhaseInitRequest &);
+template void
+std::list<th105::FighterPhaseInitRequest>::push_back(const th105::FighterPhaseInitRequest &);
 
 namespace th105 {
 
@@ -54,8 +55,7 @@ void FighterPhaseContext::pending_worker_loop()
     while (running) {
         WaitForSingleObject(load_event, INFINITE);
         while (load_requests.size() != 0) {
-            create_fighter_for_slot(load_requests.front().slot,
-                                    load_requests.front().side);
+            create_fighter_for_slot(load_requests.front().slot, load_requests.front().side);
             load_requests.pop_front();
         }
     }
@@ -72,9 +72,7 @@ void FighterPhaseContext::release_slots_and_signal()
     SetEvent(release_event);
 }
 
-void FighterPhaseContext::swap_slots(
-    unsigned first,
-    unsigned second)
+void FighterPhaseContext::swap_slots(unsigned first, unsigned second)
 {
     Character *pointer = owned_slots[first];
     owned_slots[first] = owned_slots[second];

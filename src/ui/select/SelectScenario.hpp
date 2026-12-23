@@ -56,7 +56,6 @@ private:
     GuideOverlay guide;
 };
 
-typedef char CSelectScenario_size_must_be_0x3ec[
-    sizeof(CSelectScenario) == 0x3EC ? 1 : -1];
+typedef char CSelectScenario_size_must_be_0x3ec[sizeof(CSelectScenario) == 0x3EC ? 1 : -1];
 
 } // namespace th105

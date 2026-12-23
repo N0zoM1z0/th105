@@ -4,8 +4,7 @@
 #include "characters/CharacterExLifetime.cpp"
 #endif
 
-Youmu::Youmu(const th105::MatchSetup::Side *setup)
-    : CharacterEx(setup)
+Youmu::Youmu(const th105::MatchSetup::Side *setup) : CharacterEx(setup)
 {
     object_manager = new CharacterObjectManager<Youmu, YoumuObject>(this);
 }

@@ -96,8 +96,8 @@ void __fastcall update_spirit_recovery(Character *fighter)
 
             if (fighter->orb_repair_progress >= OrbRepairThreshold) {
                 g_info_manager->emit_record_effect(InfoEffectObject::SpiritOrbRestored,
-                    fighter->player_index,
-                    previous_capacity / SpiritPerOrb);
+                                                   fighter->player_index,
+                                                   previous_capacity / SpiritPerOrb);
                 fighter->max_spirit += SpiritPerOrb;
                 fighter->orb_repair_progress = 0;
             }
@@ -138,11 +138,11 @@ void __fastcall decrement_fighter_timers_and_cleanup(Character *fighter)
     }
 
     if (fighter->limit != 0) {
-        if (fighter->current_action >= FighterGetUpForward && fighter->current_action <= FighterGuardOrRecoveryEnd - 1) {
+        if (fighter->current_action >= FighterGetUpForward &&
+            fighter->current_action <= FighterGuardOrRecoveryEnd - 1) {
             fighter->hit_exchange_hold_frames = 0;
             fighter->limit = 0;
-        } else if (fighter->hit_exchange_hold_frames == 0 &&
-                   !is_in_hit_reaction(fighter)) {
+        } else if (fighter->hit_exchange_hold_frames == 0 && !is_in_hit_reaction(fighter)) {
             fighter->hit_exchange_hold_frames = 0;
             fighter->limit = 0;
         }
@@ -187,8 +187,7 @@ void __fastcall decrement_fighter_timers_and_cleanup(Character *fighter)
     }
 
     const signed char standard_hand_limit = StandardHandCapacity;
-    if (fighter->card_gauge >= CardChargePerDraw &&
-        fighter->hand_count < standard_hand_limit &&
+    if (fighter->card_gauge >= CardChargePerDraw && fighter->hand_count < standard_hand_limit &&
         fighter->fighter_category != FighterCategoryStoryOpponent) {
         fighter->draw_card_into_hand();
         // Notify and clear the charge even if the draw queue was empty.

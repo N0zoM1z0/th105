@@ -31,5 +31,4 @@ void CMenuConnect::parse_endpoint(const std::string &endpoint)
     port = 10800;
 }
 
-
 } // namespace th105

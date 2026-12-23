@@ -3,8 +3,7 @@
 
 namespace th105 {
 
-CNetworkBase::CNetworkBase()
-    : texture(0)
+CNetworkBase::CNetworkBase() : texture(0)
 {
     peer_joined = 0;
     option_bits = 0;

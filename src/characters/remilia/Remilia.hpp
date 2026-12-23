@@ -25,7 +25,8 @@ public:
     __forceinline void decelerate(double amount, bool clear);
     __forceinline void diving_sealing_fear(float vx);
     __forceinline bool entry(short seq);
-    __forceinline void fan_shot_b(int count, int random_range, double bias, double speed, int x, double y);
+    __forceinline void fan_shot_b(int count, int random_range, double bias, double speed, int x,
+                                  double y);
     __forceinline void fan_demons_dinner_fork(double offset, bool charged);
     __forceinline void ground_servant_flier(unsigned &control, float speed);
     __forceinline void ground_chain_gang(unsigned &control);
@@ -45,7 +46,8 @@ public:
     __forceinline void ring_servant_flier(float speed, bool charged);
     __forceinline void ring_story_vampire_swoop(float *packet, int count);
     __forceinline void ring_story_remilia_stalker(float *packet, int count, double step);
-    __forceinline void fire_shot_b(float low, float high, int count, int range, double bias, double speed, int x, double y, bool air);
+    __forceinline void fire_shot_b(float low, float high, int count, int range, double bias,
+                                   double speed, int x, double y, bool air);
     __forceinline void spawn_offset(int object, int xoff, double height, float *packet, int count);
     __forceinline void spell_finish();
     __forceinline void spell_flash(int xoff, double height, int outcome);

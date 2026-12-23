@@ -4,7 +4,6 @@
 
 namespace th105 {
 
-
 void *__cdecl create_audio_scheduler_listener_event()
 {
     void *empty_handle = 0;
@@ -40,8 +39,7 @@ __declspec(nothrow) int __stdcall remove_audio_scheduler_listener_event(void *ha
 
 int __stdcall wait_audio_scheduler_listener_event(void *handle)
 {
-    if (TryEnterCriticalSection(
-            &g_audio_scheduler_state.listener_lock.native) > 0) {
+    if (TryEnterCriticalSection(&g_audio_scheduler_state.listener_lock.native) > 0) {
         std::list<void *>::const_iterator it = g_audio_scheduler_state.listener_events.begin();
         std::list<void *>::const_iterator end = g_audio_scheduler_state.listener_events.end();
         for (; it != end; ++it) {

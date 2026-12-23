@@ -2,8 +2,8 @@
 #include "CharacterObjectManager.hpp"
 
 #define TH105_DEFINE_ROSTER_CTOR(Name)                                         \
-    Name::Name(const th105::MatchSetup::Side *setup) : CharacterEx(setup)       \
-    {                                                                         \
+    Name::Name(const th105::MatchSetup::Side *setup) : CharacterEx(setup)      \
+    {                                                                          \
         object_manager = new CharacterObjectManager<Name, Name##Object>(this); \
     }
 

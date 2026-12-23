@@ -28,14 +28,12 @@ void ReplayStorage::collect_control_words()
     }
 
     if (link_inputs[0]) {
-        queue_control_word(
-            (link_inputs[0]->resolved_mask & BATTLE_PLAYER_INPUT_MASK) |
-            packed_control_bits);
+        queue_control_word((link_inputs[0]->resolved_mask & BATTLE_PLAYER_INPUT_MASK) |
+                           packed_control_bits);
     }
 
     if (link_inputs[1]) {
-        queue_control_word(
-            link_inputs[1]->resolved_mask & BATTLE_PLAYER_INPUT_MASK);
+        queue_control_word(link_inputs[1]->resolved_mask & BATTLE_PLAYER_INPUT_MASK);
     }
 }
 

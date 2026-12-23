@@ -7,26 +7,17 @@ void CMenuReplay::render()
 {
     if (view == CHOOSE_ACTION) {
         ::CDesignObjectBase *item = action_rows[action_cursor.selection];
-        render_cursor(
-            item->position_x,
-            item->position_y + 4.0,
-            128.0f);
+        render_cursor(item->position_x, item->position_y + 4.0, 128.0f);
     } else {
-        render_cursor(
-            336.0f,
-            (file_cursor.selection - file_cursor.window_start) *
-                    16.0 +
-                128.0,
-            256.0f);
+        render_cursor(336.0f, (file_cursor.selection - file_cursor.window_start) * 16.0 + 128.0,
+                      256.0f);
     }
 
     if (replay_list.item_count()) {
         for (unsigned int i = 0; i < 16; ++i) {
             float row = i;
             float y = row * 16.0 + 128.0;
-            replay_list.render_item(
-                336.0f, y,
-                i + file_cursor.window_start);
+            replay_list.render_item(336.0f, y, i + file_cursor.window_start);
         }
     }
 

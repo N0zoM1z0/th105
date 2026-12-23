@@ -1,3 +1,5 @@
 #include "Gage.hpp"
 
-CGage::CGage() : value_source(0) {}
+CGage::CGage() : value_source(0)
+{
+}

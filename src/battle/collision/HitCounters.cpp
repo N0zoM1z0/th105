@@ -25,8 +25,7 @@ void Character::reduce_card_gauge(short drain)
             if (hand_count > 0) {
                 // Pay the shortfall with one front card, not a loop over the hand.
                 card_gauge = before - drain + CardChargePerDraw;
-                emit_effect(
-                    CommonEffectCardCrash1, position_x, position_y + 100.0, facing, 1);
+                emit_effect(CommonEffectCardCrash1, position_x, position_y + 100.0, facing, 1);
                 discard_front_hand_entry();
                 return;
             }

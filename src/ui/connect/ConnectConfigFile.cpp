@@ -5,13 +5,12 @@
 
 namespace th105 {
 
-
 extern "C" const char connect_config_file[] = "configex.ini";
 extern "C" const char connect_config_section[] = "network";
 
 IniFile g_configex_ini;
-typedef char ConnectConfigIniView_path_buffer_size[
-    sizeof(((IniFile *)0)->path_buffer) == 260 ? 1 : -1];
+typedef char
+    ConnectConfigIniView_path_buffer_size[sizeof(((IniFile *)0)->path_buffer) == 260 ? 1 : -1];
 
 bool IniFile::has_file(const char *path)
 {
@@ -24,17 +23,15 @@ bool IniFile::has_file(const char *path)
     return false;
 }
 
-unsigned int IniFile::read_uint(
-    const char *section, const char *key)
+unsigned int IniFile::read_uint(const char *section, const char *key)
 {
     return GetPrivateProfileIntA(section, key, -1, path_buffer);
 }
 
-unsigned long IniFile::read_string(
-    const char *section, const char *key, char *output, unsigned long size)
+unsigned long IniFile::read_string(const char *section, const char *key, char *output,
+                                   unsigned long size)
 {
-    return GetPrivateProfileStringA(
-        section, key, "", output, size, path_buffer);
+    return GetPrivateProfileStringA(section, key, "", output, size, path_buffer);
 }
 
 } // namespace th105

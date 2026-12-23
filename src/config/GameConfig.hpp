@@ -38,21 +38,22 @@ struct GameConfig {
     void save_config();
 };
 
-typedef char GameConfigLayout[
-    offsetof(GameConfig, profile_filenames) == 0x00 &&
-    offsetof(GameConfig, player1_profile_filename) == 0x00 &&
-    offsetof(GameConfig, player2_profile_filename) == 0x1c &&
-    offsetof(GameConfig, server_port) == 0x38 &&
-    offsetof(GameConfig, remote_address) == 0x3c &&
-    offsetof(GameConfig, remote_port) == 0x44 &&
-    offsetof(GameConfig, connect_history) == 0x48 &&
-    offsetof(GameConfig, unused_option_first) == 0x5c &&
-    offsetof(GameConfig, unused_option_value) == 0x60 &&
-    offsetof(GameConfig, difficulty) == 0x64 &&
-    offsetof(GameConfig, volume_bgm) == 0x68 &&
-    offsetof(GameConfig, fullscreen) == 0x70 &&
-    offsetof(GameConfig, auto_save_replay) == 0x71 &&
-    sizeof(GameConfig) == 0x74 ? 1 : -1];
+typedef char GameConfigLayout[offsetof(GameConfig, profile_filenames) == 0x00 &&
+                                      offsetof(GameConfig, player1_profile_filename) == 0x00 &&
+                                      offsetof(GameConfig, player2_profile_filename) == 0x1c &&
+                                      offsetof(GameConfig, server_port) == 0x38 &&
+                                      offsetof(GameConfig, remote_address) == 0x3c &&
+                                      offsetof(GameConfig, remote_port) == 0x44 &&
+                                      offsetof(GameConfig, connect_history) == 0x48 &&
+                                      offsetof(GameConfig, unused_option_first) == 0x5c &&
+                                      offsetof(GameConfig, unused_option_value) == 0x60 &&
+                                      offsetof(GameConfig, difficulty) == 0x64 &&
+                                      offsetof(GameConfig, volume_bgm) == 0x68 &&
+                                      offsetof(GameConfig, fullscreen) == 0x70 &&
+                                      offsetof(GameConfig, auto_save_replay) == 0x71 &&
+                                      sizeof(GameConfig) == 0x74
+                                  ? 1
+                                  : -1];
 
 extern GameConfig g_game_config;
 

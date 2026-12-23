@@ -20,7 +20,6 @@ struct MenuCursorState {
     void move_page_forward();
 };
 
-typedef char MenuCursorState_size_must_be_0x14[
-    sizeof(MenuCursorState) == 0x14 ? 1 : -1];
+typedef char MenuCursorState_size_must_be_0x14[sizeof(MenuCursorState) == 0x14 ? 1 : -1];
 
 } // namespace th105

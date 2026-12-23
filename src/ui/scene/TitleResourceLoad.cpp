@@ -10,14 +10,14 @@ static __forceinline unsigned packed_resource_token(const ResourceHandleToken &t
     return packed;
 }
 
-TextureHandleResult TitleResourceManager::load_texture(const char *path,
-                                                    unsigned *width,unsigned *height)
+TextureHandleResult TitleResourceManager::load_texture(const char *path, unsigned *width,
+                                                       unsigned *height)
 {
     ResourceHandleToken token;
     memset(&token, 0, sizeof token);
     IDirect3DTexture9 **cell = tokens.acquire(token);
     *cell = 0;
-    if (TextureFileLoading::load(reinterpret_cast<DdsTexture9 **>(cell),path,width,height)<0) {
+    if (TextureFileLoading::load(reinterpret_cast<DdsTexture9 **>(cell), path, width, height) < 0) {
         tokens.release(packed_resource_token(token));
         return 0;
     }

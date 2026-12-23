@@ -21,33 +21,32 @@ struct D3DUnknown {
 };
 
 struct D3DSwapChain9 : D3DUnknown {
-    virtual D3DHResult __stdcall Present(
-        const void *source_rect,
-        const void *destination_rect,
-        D3DWindowHandle destination_window,
-        const void *dirty_region,
-        unsigned flags) = 0; // 3
+    virtual D3DHResult __stdcall Present(const void *source_rect, const void *destination_rect,
+                                         D3DWindowHandle destination_window,
+                                         const void *dirty_region,
+                                         unsigned flags) = 0; // 3
 };
 
 struct D3DDeviceCaps;
 struct D3DPresentParameters;
 
 struct D3DDevice9 : D3DUnknown {
-    virtual D3DHResult __stdcall TestCooperativeLevel() = 0;        // 3
-    virtual unsigned __stdcall GetAvailableTextureMem() = 0;       // 4
-    virtual D3DHResult __stdcall EvictManagedResources() = 0;      // 5
-    virtual D3DHResult __stdcall GetDirect3D(void **) = 0;         // 6
-    virtual D3DHResult __stdcall GetDeviceCaps(D3DDeviceCaps *) = 0; // 7
-    virtual D3DHResult __stdcall GetDisplayMode(unsigned, void *) = 0; // 8
-    virtual D3DHResult __stdcall GetCreationParameters(void *) = 0; // 9
+    virtual D3DHResult __stdcall TestCooperativeLevel() = 0;                          // 3
+    virtual unsigned __stdcall GetAvailableTextureMem() = 0;                          // 4
+    virtual D3DHResult __stdcall EvictManagedResources() = 0;                         // 5
+    virtual D3DHResult __stdcall GetDirect3D(void **) = 0;                            // 6
+    virtual D3DHResult __stdcall GetDeviceCaps(D3DDeviceCaps *) = 0;                  // 7
+    virtual D3DHResult __stdcall GetDisplayMode(unsigned, void *) = 0;                // 8
+    virtual D3DHResult __stdcall GetCreationParameters(void *) = 0;                   // 9
     virtual D3DHResult __stdcall SetCursorProperties(unsigned, unsigned, void *) = 0; // 10
-    virtual void __stdcall SetCursorPosition(int, int, unsigned) = 0; // 11
-    virtual int __stdcall ShowCursor(int) = 0;                     // 12
-    virtual D3DHResult __stdcall CreateAdditionalSwapChain(void *, void **) = 0; // 13
-    virtual D3DHResult __stdcall GetSwapChain(unsigned, D3DSwapChain9 **) = 0; // 14
-    virtual unsigned __stdcall GetNumberOfSwapChains() = 0;       // 15
-    virtual D3DHResult __stdcall Reset(D3DPresentParameters *) = 0; // 16
-    virtual D3DHResult __stdcall Present(const void *, const void *, D3DWindowHandle, const void *) = 0; // 17
+    virtual void __stdcall SetCursorPosition(int, int, unsigned) = 0;                 // 11
+    virtual int __stdcall ShowCursor(int) = 0;                                        // 12
+    virtual D3DHResult __stdcall CreateAdditionalSwapChain(void *, void **) = 0;      // 13
+    virtual D3DHResult __stdcall GetSwapChain(unsigned, D3DSwapChain9 **) = 0;        // 14
+    virtual unsigned __stdcall GetNumberOfSwapChains() = 0;                           // 15
+    virtual D3DHResult __stdcall Reset(D3DPresentParameters *) = 0;                   // 16
+    virtual D3DHResult __stdcall Present(const void *, const void *, D3DWindowHandle,
+                                         const void *) = 0; // 17
 #define TH105_D3D_SLOT(N) virtual void __stdcall d3d_slot_##N() = 0;
     TH105_D3D_SLOT(18)
     TH105_D3D_SLOT(19)
@@ -73,10 +72,10 @@ struct D3DDevice9 : D3DUnknown {
     TH105_D3D_SLOT(39)
     TH105_D3D_SLOT(40)
 #undef TH105_D3D_SLOT
-    virtual D3DHResult __stdcall BeginScene() = 0;                 // 41
-    virtual D3DHResult __stdcall EndScene() = 0;                   // 42
-    virtual D3DHResult __stdcall Clear(
-        unsigned, const void *, unsigned, unsigned, float, unsigned) = 0; // 43
+    virtual D3DHResult __stdcall BeginScene() = 0; // 41
+    virtual D3DHResult __stdcall EndScene() = 0;   // 42
+    virtual D3DHResult __stdcall Clear(unsigned, const void *, unsigned, unsigned, float,
+                                       unsigned) = 0; // 43
 #define TH105_D3D_SLOT(N) virtual void __stdcall d3d_slot_##N() = 0;
     TH105_D3D_SLOT(44)
     TH105_D3D_SLOT(45)
@@ -105,12 +104,12 @@ struct D3DDevice9 : D3DUnknown {
     virtual D3DHResult __stdcall SetTexture(unsigned, void *) = 0; // 65
 #define TH105_D3D_SLOT(N) virtual void __stdcall d3d_slot_##N() = 0;
     TH105_D3D_SLOT(66)
-    virtual D3DHResult __stdcall SetTextureStageState(
-        unsigned stage, unsigned type, unsigned value) = 0; // 67
+    virtual D3DHResult __stdcall SetTextureStageState(unsigned stage, unsigned type,
+                                                      unsigned value) = 0; // 67
     TH105_D3D_SLOT(68)
 #undef TH105_D3D_SLOT
-    virtual D3DHResult __stdcall SetSamplerState(
-        unsigned sampler, unsigned type, unsigned value) = 0; // 69
+    virtual D3DHResult __stdcall SetSamplerState(unsigned sampler, unsigned type,
+                                                 unsigned value) = 0; // 69
 #define TH105_D3D_SLOT(N) virtual void __stdcall d3d_slot_##N() = 0;
     TH105_D3D_SLOT(70)
     TH105_D3D_SLOT(71)
@@ -126,11 +125,9 @@ struct D3DDevice9 : D3DUnknown {
     TH105_D3D_SLOT(81)
     TH105_D3D_SLOT(82)
 #undef TH105_D3D_SLOT
-    virtual D3DHResult __stdcall DrawPrimitiveUP(
-        unsigned primitive_type,
-        unsigned primitive_count,
-        const void *vertices,
-        unsigned stride) = 0; // 83
+    virtual D3DHResult __stdcall DrawPrimitiveUP(unsigned primitive_type, unsigned primitive_count,
+                                                 const void *vertices,
+                                                 unsigned stride) = 0; // 83
 #define TH105_D3D_SLOT(N) virtual void __stdcall d3d_slot_##N() = 0;
     TH105_D3D_SLOT(84)
     TH105_D3D_SLOT(85)
@@ -218,32 +215,31 @@ struct D3DBackend {
 
 extern D3DBackend g_d3d_backend;
 
-typedef char D3DPresentParameters_layout[
-    sizeof(D3DPresentParameters) == 0x38 &&
-    offsetof(D3DPresentParameters, flags) == 0x2c &&
-    offsetof(D3DPresentParameters, presentation_interval) == 0x34 ? 1 : -1];
-typedef char D3DDisplayMode_layout[
-    sizeof(D3DDisplayMode) == 0x10 &&
-    offsetof(D3DDisplayMode, format) == 0x0c ? 1 : -1];
-typedef char D3DDeviceCaps_layout[
-    sizeof(D3DDeviceCaps) == 0x130 &&
-    offsetof(D3DDeviceCaps, texture_caps) == 0x3c ? 1 : -1];
-typedef char D3DBackend_direct3d_offset_must_be_0x1c[
-    offsetof(D3DBackend, direct3d) == 0x1c ? 1 : -1];
-typedef char D3DBackend_device_offset_must_be_0x20[
-    offsetof(D3DBackend, device) == 0x20 ? 1 : -1];
-typedef char D3DBackend_swap_chain_offset_must_be_0x24[
-    offsetof(D3DBackend, swap_chain) == 0x24 ? 1 : -1];
-typedef char D3DBackend_caps_offset_must_be_0x28[
-    offsetof(D3DBackend, caps) == 0x28 ? 1 : -1];
-typedef char D3DBackend_presentation_offset_must_be_0x158[
-    offsetof(D3DBackend, presentation) == 0x158 ? 1 : -1];
-typedef char D3DBackend_display_mode_offset_must_be_0x190[
-    offsetof(D3DBackend, adapter_display_mode) == 0x190 ? 1 : -1];
-typedef char D3DBackend_cooperative_offset_must_be_0x1a4[
-    offsetof(D3DBackend, cooperative_result) == 0x1a4 ? 1 : -1];
-typedef char D3DBackend_listener_list_offset_must_be_0x1ac[
-    offsetof(D3DBackend, reset_listeners) == 0x1ac ? 1 : -1];
+typedef char D3DPresentParameters_layout[sizeof(D3DPresentParameters) == 0x38 &&
+                                                 offsetof(D3DPresentParameters, flags) == 0x2c &&
+                                                 offsetof(D3DPresentParameters,
+                                                          presentation_interval) == 0x34
+                                             ? 1
+                                             : -1];
+typedef char D3DDisplayMode_layout
+    [sizeof(D3DDisplayMode) == 0x10 && offsetof(D3DDisplayMode, format) == 0x0c ? 1 : -1];
+typedef char D3DDeviceCaps_layout
+    [sizeof(D3DDeviceCaps) == 0x130 && offsetof(D3DDeviceCaps, texture_caps) == 0x3c ? 1 : -1];
+typedef char
+    D3DBackend_direct3d_offset_must_be_0x1c[offsetof(D3DBackend, direct3d) == 0x1c ? 1 : -1];
+typedef char D3DBackend_device_offset_must_be_0x20[offsetof(D3DBackend, device) == 0x20 ? 1 : -1];
+typedef char
+    D3DBackend_swap_chain_offset_must_be_0x24[offsetof(D3DBackend, swap_chain) == 0x24 ? 1 : -1];
+typedef char D3DBackend_caps_offset_must_be_0x28[offsetof(D3DBackend, caps) == 0x28 ? 1 : -1];
+typedef char
+    D3DBackend_presentation_offset_must_be_0x158[offsetof(D3DBackend, presentation) == 0x158 ? 1
+                                                                                             : -1];
+typedef char D3DBackend_display_mode_offset_must_be_0x190
+    [offsetof(D3DBackend, adapter_display_mode) == 0x190 ? 1 : -1];
+typedef char D3DBackend_cooperative_offset_must_be_0x1a4
+    [offsetof(D3DBackend, cooperative_result) == 0x1a4 ? 1 : -1];
+typedef char D3DBackend_listener_list_offset_must_be_0x1ac
+    [offsetof(D3DBackend, reset_listeners) == 0x1ac ? 1 : -1];
 
 void shutdown_d3d_backend();
 } // namespace th105

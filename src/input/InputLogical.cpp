@@ -44,8 +44,7 @@ void CInputManagerEx::update_player_input_counters_from_raw()
 
         // Injected input reloads B, C and D from the low byte, then tests AB through
         // button 7 as words.
-        unsigned char *mask_bytes = reinterpret_cast<unsigned char *>(
-            &injected_mask);
+        unsigned char *mask_bytes = reinterpret_cast<unsigned char *>(&injected_mask);
         if (mask_bytes[0] & PLAYER_INPUT_B)
             hold.buttons[th105::InputButtonB] += increment;
         else

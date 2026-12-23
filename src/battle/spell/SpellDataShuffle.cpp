@@ -2,7 +2,8 @@
 #include <deque>
 #include "battle/collision/OutcomeRandom.hpp"
 
-template __declspec(noinline) std::deque<short>::iterator std::deque<short>::erase(std::deque<short>::iterator);
+template __declspec(noinline) std::deque<short>::iterator
+    std::deque<short>::erase(std::deque<short>::iterator);
 
 namespace th105 {
 typedef std::deque<short> CardQueue;

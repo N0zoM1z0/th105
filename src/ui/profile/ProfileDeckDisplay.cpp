@@ -25,20 +25,14 @@ void CProfileDeckEdit::show_record(SpellCardRecord *record)
 
     g_title_resource_manager.release_title_resource_handle(description_texture);
     if (record->card_texture_handle != 0) {
-        card_art_sprite.set_texture_options(
-            record->card_texture_handle,
-            0,
-            0,
-            g_spell_card_image_width,
-            g_spell_card_image_height,
-            -5,
-            -5);
+        card_art_sprite.set_texture_options(record->card_texture_handle, 0, 0,
+                                            g_spell_card_image_width, g_spell_card_image_height, -5,
+                                            -5);
     }
 
     description_texture = g_title_resource_manager.create_text_texture(
         record->description.c_str(), &g_profile_ui_font, 220, 256, 0, 0);
-    description_sprite.set_texture_options(
-        description_texture, 0, 0, 220, 256, -70, -26);
+    description_sprite.set_texture_options(description_texture, 0, 0, 220, 256, -70, -26);
 
     displayed_card_cost = record->kind_payload.value;
     if (record->kind == SPELL_RECORD_SKILL_CARD) {

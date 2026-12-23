@@ -34,7 +34,6 @@ struct SpellCardBanner {
     void update();
 };
 
-typedef char SpellCardBanner_size_must_be_0x154[
-    sizeof(SpellCardBanner) == 0x154 ? 1 : -1];
+typedef char SpellCardBanner_size_must_be_0x154[sizeof(SpellCardBanner) == 0x154 ? 1 : -1];
 
 } // namespace th105

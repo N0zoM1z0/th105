@@ -4,7 +4,8 @@
 #include "engine/CRenderer.hpp"
 #include "engine/D3DRenderStates.hpp"
 namespace th105 {
-void BackgroundBase::render_base_sprites() {
+void BackgroundBase::render_base_sprites()
+{
     g_renderer.set_blend_mode(RenderBlendAlpha);
     g_renderer.set_sampler_filter(D3DFilterPoint);
     g_renderer.set_sampler_state(0, D3DSamplerAddressU, D3DAddressClamp);

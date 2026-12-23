@@ -1,9 +1,12 @@
 #include "ProfileMenu.hpp"
 
-extern "C" const char profile_copy_prompt_suffix[] = " \x82\xf0\x83\x52\x83\x73\x81\x5b\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48";
-extern "C" const char profile_delete_prompt_suffix[] = " \x82\xf0\x8d\xed\x8f\x9c\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48";
+extern "C" const char profile_copy_prompt_suffix[] =
+    " \x82\xf0\x83\x52\x83\x73\x81\x5b\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48";
+extern "C" const char profile_delete_prompt_suffix[] =
+    " \x82\xf0\x8d\xed\x8f\x9c\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48";
 extern template __declspec(noinline) std::string std::operator+(const std::string &, const char *);
-extern template __declspec(noinline) std::string &std::string::assign(const std::string &, std::size_t, std::size_t);
+extern template __declspec(noinline) std::string &std::string::assign(const std::string &,
+                                                                      std::size_t, std::size_t);
 extern template __declspec(noinline) std::string::~basic_string();
 
 namespace th105 {
@@ -15,10 +18,7 @@ bool CProfileMenu::update_copy()
         guides[GUIDE_PROFILE_LIST].visible = true;
         switch (select_profile(&selected_filename, &selected_stem)) {
         case MenuEditConfirmed:
-            message_text.assign(
-                std::operator+(
-                    selected_stem,
-                    profile_copy_prompt_suffix));
+            message_text.assign(std::operator+(selected_stem, profile_copy_prompt_suffix));
             show_profile_message(message_text.c_str(), 0);
             phase = PHASE_CONFIRM;
             return true;
@@ -58,10 +58,7 @@ bool CProfileMenu::update_delete()
         guides[GUIDE_PROFILE_LIST].visible = true;
         switch (select_profile(&selected_filename, &selected_stem)) {
         case MenuEditConfirmed:
-            message_text.assign(
-                std::operator+(
-                    selected_stem,
-                    profile_delete_prompt_suffix));
+            message_text.assign(std::operator+(selected_stem, profile_delete_prompt_suffix));
             show_profile_message(message_text.c_str(), 0);
             phase = PHASE_CONFIRM;
             return true;

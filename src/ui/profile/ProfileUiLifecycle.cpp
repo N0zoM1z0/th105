@@ -21,10 +21,8 @@ struct CNetworkBase;
 
 void draw_profile_overlay(unsigned char alpha)
 {
-    g_renderer.draw_rect(0.0f, 0.0f, 640.0f, 480.0f,
-                                    (3 * alpha / 4) << 24, 1);
-    g_profile_overlay_list.CDesignBase::set_color(
-        (alpha << 24) | 0x00ffffffu);
+    g_renderer.draw_rect(0.0f, 0.0f, 640.0f, 480.0f, (3 * alpha / 4) << 24, 1);
+    g_profile_overlay_list.CDesignBase::set_color((alpha << 24) | 0x00ffffffu);
     g_profile_overlay_list.CDesignBase::render();
 }
 
@@ -36,16 +34,13 @@ static CSprite *player_name_sprite(PlayerSlotRecord *player)
 bool __cdecl render_profile_ui_frame()
 {
     if (g_ui_menu_fade &&
-        (g_ui_suspended_menu_count < g_ui_menu_stack.size() ||
-         g_ui_suspended_menu_count <= 0)) {
+        (g_ui_suspended_menu_count < g_ui_menu_stack.size() || g_ui_suspended_menu_count <= 0)) {
         bool result = g_renderer.begin_frame();
         if (!result)
             return result;
 
         g_renderer.set_blend_mode(RenderBlendAlpha);
-        unsigned int color =
-            (g_ui_menu_fade << 24) |
-            0x00ffffffu;
+        unsigned int color = (g_ui_menu_fade << 24) | 0x00ffffffu;
         draw_profile_overlay(g_ui_menu_fade);
         g_profile_menu_background.CDesignBase::set_color(color);
         g_profile_menu_background.CDesignBase::render();
@@ -64,9 +59,7 @@ bool __cdecl render_profile_ui_frame()
             CSprite *player = players[index];
             player->set_color(color);
             ::CDesignObjectBase *anchor = g_profile_player_buttons[index];
-            player->render(
-                anchor->position_x + 88.0,
-                anchor->position_y + 10.0);
+            player->render(anchor->position_x + 88.0, anchor->position_y + 10.0);
             player->set_color(0xffffffffu);
             ++index;
         } while (index < 2);
@@ -88,12 +81,9 @@ unsigned char __cdecl shutdown_profile_ui()
     g_profile_player_list.CDesignBase::virtual_cleanup();
     g_profile_footer_background.CDesignBase::virtual_cleanup();
     g_title_resource_manager.release_title_resource_handle(g_profile_back_texture);
-    g_title_resource_manager.release_title_resource_handle(
-        g_profile_list_seat_texture);
-    g_title_resource_manager.release_title_resource_handle(
-        g_profile_cursor_texture);
-    return g_title_resource_manager.release_title_resource_handle(
-        g_profile_message_texture);
+    g_title_resource_manager.release_title_resource_handle(g_profile_list_seat_texture);
+    g_title_resource_manager.release_title_resource_handle(g_profile_cursor_texture);
+    return g_title_resource_manager.release_title_resource_handle(g_profile_message_texture);
 }
 
 } // namespace th105

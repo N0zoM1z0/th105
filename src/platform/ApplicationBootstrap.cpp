@@ -37,14 +37,18 @@ struct BootstrapDirect3D9 : D3DUnknown {
     virtual D3DHResult __stdcall EnumAdapterModes(unsigned, unsigned, unsigned, void *) = 0;
     virtual D3DHResult __stdcall GetAdapterDisplayMode(unsigned, D3DDisplayMode *) = 0;
     virtual D3DHResult __stdcall CheckDeviceType(unsigned, unsigned, unsigned, unsigned, int) = 0;
-    virtual D3DHResult __stdcall CheckDeviceFormat(unsigned, unsigned, unsigned, unsigned, unsigned, unsigned) = 0;
-    virtual D3DHResult __stdcall CheckDeviceMultiSampleType(unsigned, unsigned, unsigned, int, unsigned, unsigned *) = 0;
-    virtual D3DHResult __stdcall CheckDepthStencilMatch(unsigned, unsigned, unsigned, unsigned, unsigned) = 0;
-    virtual D3DHResult __stdcall CheckDeviceFormatConversion(unsigned, unsigned, unsigned, unsigned) = 0;
+    virtual D3DHResult __stdcall CheckDeviceFormat(unsigned, unsigned, unsigned, unsigned, unsigned,
+                                                   unsigned) = 0;
+    virtual D3DHResult __stdcall CheckDeviceMultiSampleType(unsigned, unsigned, unsigned, int,
+                                                            unsigned, unsigned *) = 0;
+    virtual D3DHResult __stdcall CheckDepthStencilMatch(unsigned, unsigned, unsigned, unsigned,
+                                                        unsigned) = 0;
+    virtual D3DHResult __stdcall CheckDeviceFormatConversion(unsigned, unsigned, unsigned,
+                                                             unsigned) = 0;
     virtual D3DHResult __stdcall GetDeviceCaps(unsigned, unsigned, void *) = 0;
     virtual void *__stdcall GetAdapterMonitor(unsigned) = 0;
     virtual D3DHResult __stdcall CreateDevice(unsigned, unsigned, void *, unsigned,
-        D3DPresentParameters *, D3DDevice9 **) = 0;
+                                              D3DPresentParameters *, D3DDevice9 **) = 0;
 };
 extern "C" BootstrapDirect3D9 *__stdcall Direct3DCreate9(unsigned);
 
@@ -64,7 +68,8 @@ struct BootstrapDirectSound8 : DirectSound8 {
 };
 
 static void __stdcall initialize_window_paths(HINSTANCE__ *instance, HWND__ *window);
-static bool __stdcall initialize_graphics(HWND__ *window, int width, int height, bool vsync_enabled);
+static bool __stdcall initialize_graphics(HWND__ *window, int width, int height,
+                                          bool vsync_enabled);
 static bool __stdcall initialize_audio(HWND__ *window, BootstrapAudioOptions flags);
 
 bool ApplicationState::initialize(const ApplicationStartupOptions *startup)
@@ -87,16 +92,16 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *startup)
         ShowCursor(0);
     running = true;
     if (options.graphics_enabled) {
-        if (!initialize_graphics(static_cast<HWND__ *>(window),
-                options.requested_back_buffer_width, options.requested_back_buffer_height,
-                options.vsync_enabled))
+        if (!initialize_graphics(static_cast<HWND__ *>(window), options.requested_back_buffer_width,
+                                 options.requested_back_buffer_height, options.vsync_enabled))
             return false;
         graphics.start(bootstrap_graphics_thread, 0);
         graphics.set_priority(-15);
         initialize_renderer();
     }
     if (options.input_enabled) {
-        if (!initialize_direct_input(static_cast<HWND__ *>(window), static_cast<HINSTANCE__ *>(instance)))
+        if (!initialize_direct_input(static_cast<HWND__ *>(window),
+                                     static_cast<HINSTANCE__ *>(instance)))
             return false;
         if (!initialize_keyboard_device())
             return false;
@@ -179,16 +184,20 @@ static bool __stdcall initialize_graphics(HWND__ *window, int width, int height,
     parameters.auto_depth_stencil_format = D3DFormatD24S8;
     parameters.flags = D3DPresentDiscardDepthStencil;
     parameters.fullscreen_refresh_rate = 0;
-    parameters.presentation_interval = vsync_enabled ? D3DPresentIntervalOne : D3DPresentIntervalImmediate;
-    if (static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)->CreateDevice(
-            D3DDefaultAdapter, D3DDeviceHal, window, D3DCreateMultithreaded | D3DCreateHardwareVertexProcessing,
-            &parameters, &g_d3d_backend.device) < 0
-        && static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)->CreateDevice(
-            D3DDefaultAdapter, D3DDeviceHal, window, D3DCreateMultithreaded | D3DCreateSoftwareVertexProcessing,
-            &parameters, &g_d3d_backend.device) < 0
-        && static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)->CreateDevice(
-            D3DDefaultAdapter, D3DDeviceReference, window, D3DCreateMultithreaded | D3DCreateSoftwareVertexProcessing,
-            &parameters, &g_d3d_backend.device) < 0) {
+    parameters.presentation_interval =
+        vsync_enabled ? D3DPresentIntervalOne : D3DPresentIntervalImmediate;
+    if (static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)
+                ->CreateDevice(D3DDefaultAdapter, D3DDeviceHal, window,
+                               D3DCreateMultithreaded | D3DCreateHardwareVertexProcessing,
+                               &parameters, &g_d3d_backend.device) < 0 &&
+        static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)
+                ->CreateDevice(D3DDefaultAdapter, D3DDeviceHal, window,
+                               D3DCreateMultithreaded | D3DCreateSoftwareVertexProcessing,
+                               &parameters, &g_d3d_backend.device) < 0 &&
+        static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)
+                ->CreateDevice(D3DDefaultAdapter, D3DDeviceReference, window,
+                               D3DCreateMultithreaded | D3DCreateSoftwareVertexProcessing,
+                               &parameters, &g_d3d_backend.device) < 0) {
         MessageBoxA(0, graphics_device_error, graphics_error_title, 0);
         return false;
     }
@@ -203,11 +212,12 @@ static bool __stdcall initialize_audio(HWND__ *window, BootstrapAudioOptions fla
 {
     BootstrapSoundCaps caps;
     if (CoCreateInstance(sound_class_id, 0, 3, sound_interface_id,
-            reinterpret_cast<void **>(&g_direct_sound_globals.direct_sound)) < 0) {
+                         reinterpret_cast<void **>(&g_direct_sound_globals.direct_sound)) < 0) {
         MessageBoxA(0, sound_create_error, sound_error_title, 0);
         return false;
     }
-    if (static_cast<BootstrapDirectSound8 *>(g_direct_sound_globals.direct_sound)->initialize(0) < 0) {
+    if (static_cast<BootstrapDirectSound8 *>(g_direct_sound_globals.direct_sound)->initialize(0) <
+        0) {
         MessageBoxA(0, sound_initialize_error, sound_error_title, 0);
         return false;
     }
@@ -224,16 +234,18 @@ static bool __stdcall initialize_audio(HWND__ *window, BootstrapAudioOptions fla
     unsigned listener = flags.value & 1;
     DirectSoundBufferDescription description = {};
     description.size = sizeof(description);
-    description.flags = (DsCapsPrimaryBuffer | DsCapsSoftware) +
-        (listener ? DsCapsControl3D : 0);
-    if (g_direct_sound_globals.direct_sound->create_sound_buffer(&description,
-            reinterpret_cast<DirectSoundBuffer **>(&g_direct_sound_globals.primary_sound_buffer), 0) < 0) {
+    description.flags = (DsCapsPrimaryBuffer | DsCapsSoftware) + (listener ? DsCapsControl3D : 0);
+    if (g_direct_sound_globals.direct_sound->create_sound_buffer(
+            &description,
+            reinterpret_cast<DirectSoundBuffer **>(&g_direct_sound_globals.primary_sound_buffer),
+            0) < 0) {
         MessageBoxA(0, sound_buffer_error, sound_error_title, 0);
         return false;
     }
     if (listener) {
         if (g_direct_sound_globals.primary_sound_buffer->query_interface(
-                &sound_listener_id, reinterpret_cast<void **>(&g_direct_sound_globals.direct_sound_listener)) < 0) {
+                &sound_listener_id,
+                reinterpret_cast<void **>(&g_direct_sound_globals.direct_sound_listener)) < 0) {
             MessageBoxA(0, sound_listener_error, sound_error_title, 0);
             return false;
         }
@@ -246,5 +258,6 @@ static bool __stdcall initialize_audio(HWND__ *window, BootstrapAudioOptions fla
 typedef char BootstrapSoundCapsSize[sizeof(BootstrapSoundCaps) == 96 ? 1 : -1];
 typedef char BootstrapRunningOffset[offsetof(ApplicationState, running) == 0x4c ? 1 : -1];
 typedef char BootstrapManagerOffset[offsetof(ApplicationState, manager) == 0x74 ? 1 : -1];
-typedef char BootstrapRequestedStateOffset[offsetof(ApplicationState, requested_scene_id) == 0xb0 ? 1 : -1];
+typedef char
+    BootstrapRequestedStateOffset[offsetof(ApplicationState, requested_scene_id) == 0xb0 ? 1 : -1];
 }

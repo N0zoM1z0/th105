@@ -15,8 +15,8 @@ unsigned char Character::resolve_stage_surface_landing_transition()
     if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter)))
         return 0;
 
-    if (position_y - stage_surface_height_at_x(fighter) <= 5.0
-        || current_action == FighterKnockedDown || current_action == FighterDefeated) {
+    if (position_y - stage_surface_height_at_x(fighter) <= 5.0 ||
+        current_action == FighterKnockedDown || current_action == FighterDefeated) {
         position_y = stage_surface_height_at_x(fighter);
         return 0;
     }
@@ -71,6 +71,5 @@ void AnimationObject::dispatch_indexed_event_member(unsigned index)
 
 int AnimationObject::has_crossed_stage_surface_while_descending()
 {
-    return position_y <= th105::stage_surface_height_at_x(this)
-        && velocity_y < 0.0f;
+    return position_y <= th105::stage_surface_height_at_x(this) && velocity_y < 0.0f;
 }

@@ -2,9 +2,9 @@
 #include <utility>
 
 namespace th105 {
-void CScenarioData::install_character(
-    std::string actor_key, std::string character_directory,
-    int slot, int x, int y, unsigned char red, unsigned char green, unsigned char blue)
+void CScenarioData::install_character(std::string actor_key, std::string character_directory,
+                                      int slot, int x, int y, unsigned char red,
+                                      unsigned char green, unsigned char blue)
 {
     CScenarioData &scenario = *this;
     const signed char fighter_slot = slot;

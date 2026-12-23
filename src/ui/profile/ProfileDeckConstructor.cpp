@@ -24,18 +24,19 @@
 #include <windows.h>
 
 extern "C" const char deck_name_path_format[] = "data/profile/deck2/name/%s.bmp";
-extern "C" const char deck_digit_text_format[] = "%d  <color FF8080>%d</color>  /%d <color FF8080>/%d</color><br>";
+extern "C" const char deck_digit_text_format[] =
+    "%d  <color FF8080>%d</color>  /%d <color FF8080>/%d</color><br>";
 extern "C" const char deck_design_path[] = "data/profile/deck2/deck2.dat";
 extern "C" const char deck_disabled_text[39] =
     "<color 808080>\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48</color>";
 
 namespace th105 {
 
-#define FIND_DECK_DESIGN(index,id) design.find_object(&objects[index],id)
+#define FIND_DECK_DESIGN(index, id) design.find_object(&objects[index], id)
 
-CProfileDeckEdit::CProfileDeckEdit(
-    PlayerSlotRecord *player, int character, CSprite *stand)
-    : description_texture(0), unread_constructor_value(0), digit_atlas_texture(0), character_name_texture(0)
+CProfileDeckEdit::CProfileDeckEdit(PlayerSlotRecord *player, int character, CSprite *stand)
+    : description_texture(0), unread_constructor_value(0), digit_atlas_texture(0),
+      character_name_texture(0)
 {
     edited_profile = player;
     character_id = character;
@@ -73,9 +74,11 @@ CProfileDeckEdit::CProfileDeckEdit(
         wsprintfA(text, deck_digit_text_format, i, i, i, i);
         digits.append(text, strlen(text));
     }
-    digits.append(deck_disabled_text, sizeof(deck_disabled_text)-1);
-    digit_atlas_texture = g_title_resource_manager.create_text_texture(
-        digits.c_str(), &g_profile_ui_font, 256, 256, 0, 0).value;
+    digits.append(deck_disabled_text, sizeof(deck_disabled_text) - 1);
+    digit_atlas_texture =
+        g_title_resource_manager
+            .create_text_texture(digits.c_str(), &g_profile_ui_font, 256, 256, 0, 0)
+            .value;
     card_count_digits.set_texture(digit_atlas_texture, 0, 0, 21, 16);
 
     design.load(deck_design_path);
@@ -88,9 +91,9 @@ CProfileDeckEdit::CProfileDeckEdit(
     FIND_DECK_DESIGN(5, 124);
     FIND_DECK_DESIGN(6, 123);
     for (int i = 0; i < 5; ++i)
-        design.bind_object_alt(&objects[12+i], 200+i);
+        design.bind_object_alt(&objects[12 + i], 200 + i);
     for (int i = 0; i < FILTER_PAGE_COUNT; ++i)
-        design.bind_object_alt(&objects[FIRST_FILTER_MARK_SLOT + i], 101+i);
+        design.bind_object_alt(&objects[FIRST_FILTER_MARK_SLOT + i], 101 + i);
     FIND_DECK_DESIGN(17, 130);
     static_cast<CDesignNumber *>(objects[17])->number.bind_value(&displayed_card_cost);
     objects[17]->enabled = true;

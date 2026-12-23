@@ -10,7 +10,6 @@
 
 namespace th105 {
 
-
 void CBattleManagerStory::update_presentation()
 {
     g_weather_timer = 0;

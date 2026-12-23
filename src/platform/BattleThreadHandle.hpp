@@ -8,7 +8,7 @@ public:
     BattleThreadHandle();
     ~BattleThreadHandle();
 
-    bool start(unsigned long (__stdcall *entry)(void *), void *parameter);
+    bool start(unsigned long(__stdcall *entry)(void *), void *parameter);
     void wait_for_exit();
     int set_priority(int priority);
     bool is_running();
@@ -19,7 +19,6 @@ private:
     unsigned long thread_id_;
 };
 
-typedef char BattleThreadHandle_size_must_be_8[
-    sizeof(BattleThreadHandle) == 8 ? 1 : -1];
+typedef char BattleThreadHandle_size_must_be_8[sizeof(BattleThreadHandle) == 8 ? 1 : -1];
 
 } // namespace th105

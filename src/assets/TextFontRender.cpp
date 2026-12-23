@@ -35,8 +35,6 @@ enum ShiftJisByte {
     ShiftJisLeadEnd = 0xff
 };
 
-
-
 enum {
     GdiShiftJisCharset = 128,
     GdiTrueTypePrecision = 4,
@@ -49,10 +47,10 @@ enum {
 
 static void __stdcall start_text_render(TextFontOwner *font)
 {
-    font->render_font = CreateFontA(font->config.height, 0, 0, 0,
-        font->config.weight, font->config.italic, 0, 0,
-        GdiShiftJisCharset, GdiTrueTypePrecision, GdiDefaultClipPrecision,
-        GdiProofQuality, GdiFixedPitch | GdiModernFamily, font->config.face_name);
+    font->render_font =
+        CreateFontA(font->config.height, 0, 0, 0, font->config.weight, font->config.italic, 0, 0,
+                    GdiShiftJisCharset, GdiTrueTypePrecision, GdiDefaultClipPrecision,
+                    GdiProofQuality, GdiFixedPitch | GdiModernFamily, font->config.face_name);
     HWND__ *const &window = g_main_window;
     font->render_dc = GetDC(window);
     font->previous_font = static_cast<HFONT__ *>(SelectObject(font->render_dc, font->render_font));
@@ -83,15 +81,14 @@ static void __stdcall finish_text_render(TextFontOwner *font)
     font->render_dc = 0;
 }
 
-
 static void __stdcall draw_text_accent_dot(TextFontOwner *font, int center_x, int top_y)
 {
     // Read the measurement DC on entry; the fetch reads it again below.
     HDC__ *query_dc = static_cast<HDC__ *const volatile &>(font->render_dc);
     int row_y = top_y;
     GLYPHMETRICS metrics = GLYPHMETRICS();
-    const unsigned long bytes = GetGlyphOutlineA(query_dc, '.', GdiGray4Bitmap,
-        &metrics, 0, 0, &g_text_accent_transform);
+    const unsigned long bytes =
+        GetGlyphOutlineA(query_dc, '.', GdiGray4Bitmap, &metrics, 0, 0, &g_text_accent_transform);
     if (bytes == 0xffffffffu)
         return;
     // The incoming Y is now held in row_y; reuse its slot for the measured height.
@@ -106,18 +103,19 @@ static void __stdcall draw_text_accent_dot(TextFontOwner *font, int center_x, in
     unsigned char *glyph = new unsigned char[bytes];
     unsigned char *coverage = glyph;
     GetGlyphOutlineA(font->render_dc, '.', GdiGray4Bitmap, &metrics, bytes, coverage,
-        &g_text_accent_transform);
+                     &g_text_accent_transform);
     // Rebase the incoming Y coordinate using the second query's origin.
     int &vertical = row_y;
-    vertical = ((vertical - metrics.gmptGlyphOrigin.y) + font->font_ascent) *
-        font->surface_pitch_dwords;
+    vertical =
+        ((vertical - metrics.gmptGlyphOrigin.y) + font->font_ascent) * font->surface_pitch_dwords;
     vertical -= metrics.gmBlackBoxX >> 1;
     vertical += center_x;
     unsigned *destination = font->draw_pixels + vertical;
     if (font->active_color_rows) {
         for (int y = 0; y < height; ++y) {
             for (int x = 0; x < width; ++x) {
-                *destination = ((0x0ff00000u * *coverage++) & 0xff000000u) | *font->active_color_rows;
+                *destination =
+                    ((0x0ff00000u * *coverage++) & 0xff000000u) | *font->active_color_rows;
                 ++destination;
             }
             coverage += stride - width;
@@ -138,19 +136,20 @@ static void __stdcall draw_text_accent_dot(TextFontOwner *font, int center_x, in
     delete[] glyph;
 }
 
-static void __stdcall draw_font_glyph(TextFontOwner *font,
-    unsigned character, unsigned *width_out, unsigned *height_out)
+static void __stdcall draw_font_glyph(TextFontOwner *font, unsigned character, unsigned *width_out,
+                                      unsigned *height_out)
 {
     GLYPHMETRICS metrics = {0};
     const unsigned long bytes = GetGlyphOutlineA(font->render_dc, character, GdiGray4Bitmap,
-        &metrics, 0, 0, &g_text_glyph_transform);
+                                                 &metrics, 0, 0, &g_text_glyph_transform);
     if (bytes == 0xffffffffu)
         return;
     const unsigned stride = (bytes / metrics.gmBlackBoxY) & ~3u;
     const int width = metrics.gmBlackBoxX;
     const int height = metrics.gmBlackBoxY;
     const int right = font->pen_position.x + metrics.gmptGlyphOrigin.x + width;
-    const int bottom = font->font_ascent - metrics.gmptGlyphOrigin.y + font->pen_position.y + height;
+    const int bottom =
+        font->font_ascent - metrics.gmptGlyphOrigin.y + font->pen_position.y + height;
     if (bottom >= static_cast<int>(font->surface_height))
         return;
     if (right > static_cast<int>(font->surface_width)) {
@@ -163,9 +162,11 @@ static void __stdcall draw_font_glyph(TextFontOwner *font,
         unsigned char *glyph = new unsigned char[bytes];
         unsigned char *coverage = glyph;
         GetGlyphOutlineA(font->render_dc, character, GdiGray4Bitmap, &metrics, bytes, coverage,
-            &g_text_glyph_transform);
-        unsigned *destination = font->draw_pixels +
-            (font->font_ascent - metrics.gmptGlyphOrigin.y + font->pen_position.y) * font->surface_pitch_dwords +
+                         &g_text_glyph_transform);
+        unsigned *destination =
+            font->draw_pixels +
+            (font->font_ascent - metrics.gmptGlyphOrigin.y + font->pen_position.y) *
+                font->surface_pitch_dwords +
             font->pen_position.x + metrics.gmptGlyphOrigin.x;
         unsigned *color = font->active_color_rows;
         if (color) {
@@ -193,7 +194,7 @@ static void __stdcall draw_font_glyph(TextFontOwner *font,
     }
     if (font->accent)
         th105::draw_text_accent_dot(font, font->pen_position.x + metrics.gmCellIncX / 2,
-            font->pen_position.y - font->config.height);
+                                    font->pen_position.y - font->config.height);
     font->pen_position.x += metrics.gmCellIncX + font->config.spacing_x;
     if (width_out) {
         const unsigned extent = right;
@@ -211,8 +212,8 @@ static void __stdcall draw_font_glyph(TextFontOwner *font,
 #endif
 #ifdef TH105_FONT_MARKUP_PROVIDER
 #else
-void __stdcall set_markup_color(TextFontOwner *font,
-    unsigned char red, unsigned char green, unsigned char blue)
+void __stdcall set_markup_color(TextFontOwner *font, unsigned char red, unsigned char green,
+                                unsigned char blue)
 {
     if (font->base_color_rows) {
         font->markup_color_rows.push_front(new unsigned[font->config.height]);
@@ -220,12 +221,13 @@ void __stdcall set_markup_color(TextFontOwner *font,
         for (int y = 0; y <= last; ++y) {
             unsigned *color = font->markup_color_rows.front();
             color[y] =
-                (((red - font->config.gradient.top_red) * y / last +
-                  font->config.gradient.top_red) << 16) |
+                (((red - font->config.gradient.top_red) * y / last + font->config.gradient.top_red)
+                 << 16) |
                 (((green - font->config.gradient.top_green) * y / last +
-                  font->config.gradient.top_green) << 8) |
+                  font->config.gradient.top_green)
+                 << 8) |
                 ((blue - font->config.gradient.top_blue) * y / last +
-                  font->config.gradient.top_blue);
+                 font->config.gradient.top_blue);
         }
         font->active_color_rows = font->markup_color_rows.front();
     } else {
@@ -243,10 +245,8 @@ static void __stdcall reset_markup_color(TextFontOwner *font)
     if (font->base_color_rows) {
         font->active_color_rows = font->base_color_rows;
     } else {
-        font->solid_rgb =
-            (font->config.gradient.top_red << 16) |
-            (font->config.gradient.top_green << 8) |
-            font->config.gradient.top_blue;
+        font->solid_rgb = (font->config.gradient.top_red << 16) |
+                          (font->config.gradient.top_green << 8) | font->config.gradient.top_blue;
     }
 }
 #ifdef TH105_FONT_MARKUP_CIL
@@ -259,7 +259,8 @@ struct TextSurfaceRows {
 };
 static void __stdcall set_font_surface(TextFontOwner *, unsigned *, unsigned, TextSurfaceRows);
 static unsigned char __cdecl decode_markup_hex(unsigned char);
-#if !defined(TH105_TEXT_FONT_LINKED) || defined(TH105_FONT_MARKUP_PROVIDER) || defined(TH105_FONT_MARKUP_CIL)
+#if !defined(TH105_TEXT_FONT_LINKED) || defined(TH105_FONT_MARKUP_PROVIDER) || \
+    defined(TH105_FONT_MARKUP_CIL)
 // The checked access keeps the private string and index entry.
 static char &__cdecl checked_markup_character(std::string *text, unsigned index)
 {
@@ -268,18 +269,18 @@ static char &__cdecl checked_markup_character(std::string *text, unsigned index)
 #endif
 
 #ifdef TH105_SEPARATE_FONT_MARKUP
-int __fastcall parse_text_markup(unsigned *height_out, TextFontOwner *font,
-    const char *cursor, unsigned *width_out);
+int __fastcall parse_text_markup(unsigned *height_out, TextFontOwner *font, const char *cursor,
+                                 unsigned *width_out);
 #else
 #if defined(TH105_FONT_MARKUP_CIL)
-int __stdcall parse_text_markup(TextFontOwner *font, const char *cursor,
-    unsigned *width_out, unsigned *height_out)
+int __stdcall parse_text_markup(TextFontOwner *font, const char *cursor, unsigned *width_out,
+                                unsigned *height_out)
 #elif defined(TH105_FONT_MARKUP_PROVIDER)
-int __fastcall parse_text_markup(unsigned *height_out, TextFontOwner *font,
-    const char *cursor, unsigned *width_out)
+int __fastcall parse_text_markup(unsigned *height_out, TextFontOwner *font, const char *cursor,
+                                 unsigned *width_out)
 #else
-static int __stdcall parse_text_markup(
-    TextFontOwner *font, const char *cursor, unsigned *width_out, unsigned *height_out)
+static int __stdcall parse_text_markup(TextFontOwner *font, const char *cursor, unsigned *width_out,
+                                       unsigned *height_out)
 #endif
 {
     std::deque<std::string> words;
@@ -325,10 +326,9 @@ static int __stdcall parse_text_markup(
                 struct RubyColor {
                     unsigned char blue, green, red;
                 };
-                const RubyColor color = {
-                    font->config.gradient.top_blue, font->config.gradient.top_green,
-                    font->config.gradient.top_red
-                };
+                const RubyColor color = {font->config.gradient.top_blue,
+                                         font->config.gradient.top_green,
+                                         font->config.gradient.top_red};
                 config.gradient.top_blue = config.gradient.bottom_blue = color.blue;
                 const int saved_y = font->ruby_start.y;
                 config.height = ruby_height;
@@ -336,10 +336,13 @@ static int __stdcall parse_text_markup(
                 config.gradient.top_green = config.gradient.bottom_green = color.green;
                 if (saved_y >= ruby_height) {
                     const TextSurfaceRows rows = {font->surface_height, font->surface_pitch_dwords};
-                    set_font_surface(&ruby, font->draw_pixels +
-                        (saved_y - ruby_height) * rows.pitch_dwords + font->ruby_start.x,
-                        font->surface_width, rows);
-                    const int span = font->pen_position.x - font->config.spacing_x - font->ruby_start.x;
+                    set_font_surface(&ruby,
+                                     font->draw_pixels +
+                                         (saved_y - ruby_height) * rows.pitch_dwords +
+                                         font->ruby_start.x,
+                                     font->surface_width, rows);
+                    const int span =
+                        font->pen_position.x - font->config.spacing_x - font->ruby_start.x;
                     if (span > 0) {
                         const int length = font->ruby_annotation.size();
                         const char *const text = font->ruby_annotation.c_str();
@@ -347,10 +350,12 @@ static int __stdcall parse_text_markup(
                         int characters = 0;
                         while (offset < length) {
                             const unsigned char lead = text[offset];
-                            if (lead < ShiftJisFirstLead || (lead >= ShiftJisFirstKana && lead < ShiftJisSecondLead)) {
+                            if (lead < ShiftJisFirstLead ||
+                                (lead >= ShiftJisFirstKana && lead < ShiftJisSecondLead)) {
                             single_byte:
                                 ++offset;
-                            } else if (lead < ShiftJisFirstKana || (lead >= ShiftJisSecondLead && lead < ShiftJisLeadEnd)) {
+                            } else if (lead < ShiftJisFirstKana ||
+                                       (lead >= ShiftJisSecondLead && lead < ShiftJisLeadEnd)) {
                                 offset += 2;
                             } else {
                                 goto single_byte;
@@ -372,10 +377,14 @@ static int __stdcall parse_text_markup(
             font->accent = 0;
         } else if (words[0] == "color") {
             if (words.size() > 1) {
-#if defined(TH105_TEXT_FONT_LINKED) && !defined(TH105_FONT_MARKUP_PROVIDER) && !defined(TH105_FONT_MARKUP_CIL)
-                const unsigned char r = (decode_markup_hex(words[1].at(0)) << 4) | decode_markup_hex(words[1].at(1));
-                const unsigned char g = (decode_markup_hex(words[1].at(2)) << 4) | decode_markup_hex(words[1].at(3));
-                const unsigned char b = (decode_markup_hex(words[1].at(4)) << 4) | decode_markup_hex(words[1].at(5));
+#if defined(TH105_TEXT_FONT_LINKED) && !defined(TH105_FONT_MARKUP_PROVIDER) && \
+    !defined(TH105_FONT_MARKUP_CIL)
+                const unsigned char r =
+                    (decode_markup_hex(words[1].at(0)) << 4) | decode_markup_hex(words[1].at(1));
+                const unsigned char g =
+                    (decode_markup_hex(words[1].at(2)) << 4) | decode_markup_hex(words[1].at(3));
+                const unsigned char b =
+                    (decode_markup_hex(words[1].at(4)) << 4) | decode_markup_hex(words[1].at(5));
 #else
                 const unsigned char r =
                     (decode_markup_hex(checked_markup_character(&words[1], 0)) << 4) |
@@ -428,12 +437,13 @@ void TextFontOwner::render_text(const char *text, unsigned *width_out, unsigned 
         single_byte:
             character = static_cast<signed char>(lead);
             consumed = 1;
-        } else if (lead < ShiftJisFirstKana || (lead >= ShiftJisSecondLead && lead < ShiftJisLeadEnd)) {
+        } else if (lead < ShiftJisFirstKana ||
+                   (lead >= ShiftJisSecondLead && lead < ShiftJisLeadEnd)) {
             // Reads a DWORD, then swaps its two low bytes.
             unsigned packed;
             memcpy(&packed, text + offset, sizeof(packed));
-            character = static_cast<unsigned char>(packed >> 8)
-                | ((static_cast<unsigned char>(packed)) << 8);
+            character = static_cast<unsigned char>(packed >> 8) |
+                        ((static_cast<unsigned char>(packed)) << 8);
             consumed = 2;
         } else {
             goto single_byte;
@@ -480,8 +490,8 @@ static unsigned char __cdecl decode_markup_hex(unsigned char value)
 // Ruby text goes through the surface setter at 0x00412359.
 #pragma auto_inline(off)
 #endif
-static void __stdcall set_font_surface(TextFontOwner *font,
-    unsigned *pixels, unsigned width, TextSurfaceRows rows)
+static void __stdcall set_font_surface(TextFontOwner *font, unsigned *pixels, unsigned width,
+                                       TextSurfaceRows rows)
 {
     font->draw_pixels = font->output_pixels = pixels;
     font->surface_width = width;
@@ -492,8 +502,8 @@ static void __stdcall set_font_surface(TextFontOwner *font,
 #pragma auto_inline(on)
 #endif
 
-static unsigned char *__stdcall blend_font_surface(TextFontOwner *font,
-    const unsigned *source, unsigned *destination)
+static unsigned char *__stdcall blend_font_surface(TextFontOwner *font, const unsigned *source,
+                                                   unsigned *destination)
 {
     const int height = font->surface_height;
     const int width = font->surface_width;

@@ -4,9 +4,7 @@
 
 namespace th105 {
 
-bool CBattleManagerBase::try_graze_attack(
-    ::AttackObject *candidate,
-    Character *fighter)
+bool CBattleManagerBase::try_graze_attack(::AttackObject *candidate, Character *fighter)
 {
     const unsigned flags = candidate->attack_state.prepared_frame->attack_flags;
     if ((flags & PatProjectile) == 0) {

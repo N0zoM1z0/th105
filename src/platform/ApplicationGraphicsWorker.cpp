@@ -42,9 +42,10 @@ extern "C" void __cdecl application_graphics_worker()
             WaitForSingleObject(self.graphics_wake_event, INFINITE);
             while (self.running) {
                 for (int attempt = 0; attempt < 16; ++attempt) {
-                    if (g_renderer.frame_pending_present
-                            && TryEnterCriticalSection(&g_d3d_backend.native.native) > 0) {
-                        if (g_d3d_backend.swap_chain->Present(0, 0, 0, 0, D3DPresentDoNotWait) != 0) {
+                    if (g_renderer.frame_pending_present &&
+                        TryEnterCriticalSection(&g_d3d_backend.native.native) > 0) {
+                        if (g_d3d_backend.swap_chain->Present(0, 0, 0, 0, D3DPresentDoNotWait) !=
+                            0) {
                             LeaveCriticalSection(&g_d3d_backend.native.native);
                         } else {
                             g_renderer.frame_pending_present = 0;
@@ -53,7 +54,7 @@ extern "C" void __cdecl application_graphics_worker()
                             break;
                         }
                     }
-                    unsigned long (__stdcall &wait)(void *, unsigned long) = WaitForSingleObject;
+                    unsigned long(__stdcall & wait)(void *, unsigned long) = WaitForSingleObject;
                     wait(pause_event, 1);
                 }
                 WaitForSingleObject(self.graphics_wake_event, INFINITE);
@@ -65,9 +66,12 @@ extern "C" void __cdecl application_graphics_worker()
     }
     CloseHandle(self.graphics_wake_event);
 }
-typedef char GraphicsWorkerRenderCountOffset[offsetof(ApplicationState, render_count) == 0x44 ? 1 : -1];
-typedef char GraphicsWorkerPresentCountOffset[offsetof(ApplicationState, present_count) == 0x48 ? 1 : -1];
+typedef char
+    GraphicsWorkerRenderCountOffset[offsetof(ApplicationState, render_count) == 0x44 ? 1 : -1];
+typedef char
+    GraphicsWorkerPresentCountOffset[offsetof(ApplicationState, present_count) == 0x48 ? 1 : -1];
 typedef char GraphicsWorkerRunOffset[offsetof(ApplicationState, running) == 0x4c ? 1 : -1];
-typedef char GraphicsWorkerEventOffset[offsetof(ApplicationState, graphics_wake_event) == 0x60 ? 1 : -1];
+typedef char
+    GraphicsWorkerEventOffset[offsetof(ApplicationState, graphics_wake_event) == 0x60 ? 1 : -1];
 typedef char GraphicsWorkerSceneOffset[offsetof(ApplicationState, active_scene) == 0x7c ? 1 : -1];
 } // namespace th105

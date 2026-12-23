@@ -3,7 +3,6 @@
 #include <windows.h>
 #include <objbase.h>
 
-
 namespace th105 {
 
 void BgmService::link_handles(unsigned first, unsigned second)

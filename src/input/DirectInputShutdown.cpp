@@ -15,7 +15,8 @@ struct DirectInputUnknownPrefix {
 };
 struct DirectInputShutdownDevice : DirectInputUnknownPrefix {
     virtual long __stdcall GetCapabilities(DirectInputCapabilities *) = 0;
-    virtual long __stdcall EnumObjects(int (__stdcall *)(const DirectInputObjectInstance *, void *), void *, unsigned long) = 0;
+    virtual long __stdcall EnumObjects(int(__stdcall *)(const DirectInputObjectInstance *, void *),
+                                       void *, unsigned long) = 0;
     virtual long __stdcall GetProperty(const _GUID &, DirectInputPropertyHeader *) = 0;
     virtual long __stdcall SetProperty(const _GUID &, const DirectInputPropertyHeader *) = 0;
     virtual long __stdcall Acquire() = 0;
@@ -29,14 +30,17 @@ void shutdown_direct_input()
         g_direct_input_backend.mouse_device = 0;
     }
     if (g_direct_input_backend.keyboard_device) {
-        static_cast<DirectInputShutdownDevice *>(g_direct_input_backend.keyboard_device)->Unacquire();
+        static_cast<DirectInputShutdownDevice *>(g_direct_input_backend.keyboard_device)
+            ->Unacquire();
         static_cast<DirectInputShutdownDevice *>(g_direct_input_backend.keyboard_device)->Release();
         g_direct_input_backend.keyboard_device = 0;
     }
     for (unsigned index = 0; index < g_direct_input_backend.gamepad_devices.size(); ++index) {
         if (g_direct_input_backend.gamepad_devices[index]) {
-            static_cast<DirectInputShutdownDevice *>(g_direct_input_backend.gamepad_devices[index])->Unacquire();
-            static_cast<DirectInputShutdownDevice *>(g_direct_input_backend.gamepad_devices[index])->Release();
+            static_cast<DirectInputShutdownDevice *>(g_direct_input_backend.gamepad_devices[index])
+                ->Unacquire();
+            static_cast<DirectInputShutdownDevice *>(g_direct_input_backend.gamepad_devices[index])
+                ->Release();
             g_direct_input_backend.gamepad_devices[index] = 0;
         }
     }
@@ -51,7 +55,11 @@ void shutdown_direct_input()
 }
 
 namespace th105 {
-typedef char ShutdownDeviceVectorOffset[offsetof(DirectInputBackend,gamepad_devices)==0x10?1:-1];
-typedef char ShutdownStateVectorOffset[offsetof(DirectInputBackend,gamepad_states)==0x124?1:-1];
-typedef char ShutdownButtonVectorOffset[offsetof(DirectInputBackend,gamepad_button_counts)==0x134?1:-1];
+typedef char
+    ShutdownDeviceVectorOffset[offsetof(DirectInputBackend, gamepad_devices) == 0x10 ? 1 : -1];
+typedef char
+    ShutdownStateVectorOffset[offsetof(DirectInputBackend, gamepad_states) == 0x124 ? 1 : -1];
+typedef char ShutdownButtonVectorOffset[offsetof(DirectInputBackend, gamepad_button_counts) == 0x134
+                                            ? 1
+                                            : -1];
 }

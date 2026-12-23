@@ -10,16 +10,16 @@ namespace th105 {
 // Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
 // Skill card 100 + 4 * variant + slot selects the variant.
 enum AyaSkillAction {
-    AyaSkillShippuusen = 500, // 236
-    AyaSkillReppuusen = 505, // 236
-    AyaSkillShissoufuubi = 520, // 214
-    AyaSkillShissouYuubi = 525, // 214
-    AyaSkillTenguNameshi = 530, // 214
+    AyaSkillShippuusen = 500,        // 236
+    AyaSkillReppuusen = 505,         // 236
+    AyaSkillShissoufuubi = 520,      // 214
+    AyaSkillShissouYuubi = 525,      // 214
+    AyaSkillTenguNameshi = 530,      // 214
     AyaSkillTenguTachiTsumuji = 540, // 2N2
-    AyaSkillTenguDownburst = 545, // 2N2
-    AyaSkillTenguDrum = 550, // 2N2
-    AyaSkillAnyaNoTsubute = 560, // 421
-    AyaSkillKamaitachiVeiling = 565 // 421
+    AyaSkillTenguDownburst = 545,    // 2N2
+    AyaSkillTenguDrum = 550,         // 2N2
+    AyaSkillAnyaNoTsubute = 560,     // 421
+    AyaSkillKamaitachiVeiling = 565  // 421
 };
 
 // Indices into skill_levels: command slot + 4 * form, so the levels of
@@ -114,14 +114,9 @@ enum AyaObjectAction {
 };
 
 // Later stages, unselected alternates and event actions of the story patterns.
-enum AyaStoryStageAction {
-    AyaStoryDownburst = 791
-};
+enum AyaStoryStageAction { AyaStoryDownburst = 791 };
 
 // Scenario commands only this fighter's handler implements.
-enum AyaStoryCommand {
-    AyaStoryCommandDownburst = 52,
-    AyaStoryCommandWaitDownburst = 53
-};
+enum AyaStoryCommand { AyaStoryCommandDownburst = 52, AyaStoryCommandWaitDownburst = 53 };
 
 } // namespace th105

@@ -37,8 +37,7 @@ void CEffectManager<ObjectType>::load_effect_resource(const char *path)
         char resource_path[260];
         read_file_buffer(file.reader, filename, 128);
         wsprintfA(resource_path, "%s%s", directory, filename);
-        texture_handles.at(index) =
-            g_title_resource_manager.load_texture(resource_path, 0, 0);
+        texture_handles.at(index) = g_title_resource_manager.load_texture(resource_path, 0, 0);
     }
     std::list<int> alias_keys;
     std::list<int> alias_targets;

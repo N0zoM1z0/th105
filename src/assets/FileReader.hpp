@@ -24,8 +24,8 @@ public:
     CFileReader() : file(0) {}
     explicit CFileReader(const char *path)
     {
-        file = CreateFileA(path, FILE_READ_DATA, FILE_SHARE_READ, 0,
-                           OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+        file = CreateFileA(path, FILE_READ_DATA, FILE_SHARE_READ, 0, OPEN_EXISTING,
+                           FILE_ATTRIBUTE_NORMAL, 0);
         if (file == reinterpret_cast<th105::FileHandle>(-1))
             file = 0;
     }
@@ -73,10 +73,7 @@ public:
 
     virtual th105::FileSize last_write_size() const { return bytes_written; }
 
-    virtual long seek(long offset, int origin)
-    {
-        return SetFilePointer(file, offset, 0, origin);
-    }
+    virtual long seek(long offset, int origin) { return SetFilePointer(file, offset, 0, origin); }
 
     bool is_open() const { return file != 0; }
 
@@ -128,5 +125,6 @@ public:
 
 struct PackageByteOffset;
 
-FileHandle __stdcall open_package_file_entry( const char *path, FileSize *entry_size, PackageByteOffset *entry_offset);
+FileHandle __stdcall open_package_file_entry(const char *path, FileSize *entry_size,
+                                             PackageByteOffset *entry_offset);
 } // namespace th105

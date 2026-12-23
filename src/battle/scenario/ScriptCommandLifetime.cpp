@@ -7,10 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-extern "C" char *__cdecl strtok_s(
-    char *string,
-    const char *delimiter,
-    char **context);
+extern "C" char *__cdecl strtok_s(char *string, const char *delimiter, char **context);
 
 extern template std::string &std::string::assign(const char *, std::size_t);
 
@@ -44,8 +41,8 @@ void CComCharacter::parse(char *string)
     slot = static_cast<unsigned char>(atol(token));
     token = strtok_s(0, delimiter, &string);
 
-    color[0] = static_cast<unsigned char>(
-        (script_hex_nibble(token[0]) << 4) | script_hex_nibble(token[1]));
+    color[0] = static_cast<unsigned char>((script_hex_nibble(token[0]) << 4) |
+                                          script_hex_nibble(token[1]));
     color[1] = (script_hex_nibble(token[2]) << 4) | script_hex_nibble(token[3]);
     color[2] = (script_hex_nibble(token[4]) << 4) | script_hex_nibble(token[5]);
 }

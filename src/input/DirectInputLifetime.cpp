@@ -23,9 +23,10 @@ __declspec(noinline) DirectInputBackend::~DirectInputBackend()
 } // namespace th105
 
 template __declspec(noinline) void std::vector<void *>::clear();
-template __declspec(noinline) std::vector<void *>::iterator std::vector<void *>::erase(
-    std::vector<void *>::iterator, std::vector<void *>::iterator);
+template __declspec(noinline) std::vector<void *>::iterator
+    std::vector<void *>::erase(std::vector<void *>::iterator, std::vector<void *>::iterator);
 template __declspec(noinline) void std::vector<th105::RawGamepadState>::clear();
-template __declspec(noinline) std::vector<th105::RawGamepadState>::iterator std::vector<th105::RawGamepadState>::erase(
-    std::vector<th105::RawGamepadState>::iterator, std::vector<th105::RawGamepadState>::iterator);
+template __declspec(noinline) std::vector<th105::RawGamepadState>::iterator
+    std::vector<th105::RawGamepadState>::erase(std::vector<th105::RawGamepadState>::iterator,
+                                               std::vector<th105::RawGamepadState>::iterator);
 template __declspec(noinline) void std::vector<int>::clear();

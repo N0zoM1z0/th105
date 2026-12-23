@@ -19,12 +19,16 @@ namespace th105 {
 CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
     : keyboard_labels(0), gamepad_labels(0)
 {
-    typedef char BindingDraftOffsets[
-        sizeof(BindingDraft) == sizeof(InputBindings) &&
-        offsetof(BindingDraft, source_id) == offsetof(InputBindings, source_id) &&
-        offsetof(BindingDraft, codes) == offsetof(InputBindings, up) &&
-        offsetof(BindingDraft, codes) + DIRECTION_ROWS * sizeof(int) == offsetof(InputBindings, buttons) &&
-        offsetof(CProfileKeyConfig, draft) == 0x2ec ? 1 : -1];
+    typedef char
+        BindingDraftOffsets[sizeof(BindingDraft) == sizeof(InputBindings) &&
+                                    offsetof(BindingDraft, source_id) ==
+                                        offsetof(InputBindings, source_id) &&
+                                    offsetof(BindingDraft, codes) == offsetof(InputBindings, up) &&
+                                    offsetof(BindingDraft, codes) + DIRECTION_ROWS * sizeof(int) ==
+                                        offsetof(InputBindings, buttons) &&
+                                    offsetof(CProfileKeyConfig, draft) == 0x2ec
+                                ? 1
+                                : -1];
 
     edited_profile = player;
     live_player_slot = input_slot;
@@ -41,8 +45,7 @@ CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
     held_input_ticks = 1;
     next_binding_row = 0;
 
-    design.load(
-        "data/profile/keyconfig/keyconfig.dat");
+    design.load("data/profile/keyconfig/keyconfig.dat");
     design.bind_object_alt(&objects[0], 100);
     design.bind_object_alt(&objects[1], 103);
     objects[0]->enabled = true;
@@ -52,11 +55,13 @@ CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
     objects[2]->enabled = true;
     objects[3]->enabled = true;
 
-    keyboard_labels = g_title_resource_manager.load_texture(
-        "data/profile/keyconfig/010_KeyConfig_moji1.bmp", 0, 0).value;
+    keyboard_labels = g_title_resource_manager
+                          .load_texture("data/profile/keyconfig/010_KeyConfig_moji1.bmp", 0, 0)
+                          .value;
     keyboard_label_tile.set_texture(keyboard_labels, 0, 0, 64, 16);
-    gamepad_labels = g_title_resource_manager.load_texture(
-        "data/profile/keyconfig/011_KeyConfig_moji2.bmp", 0, 0).value;
+    gamepad_labels = g_title_resource_manager
+                         .load_texture("data/profile/keyconfig/011_KeyConfig_moji2.bmp", 0, 0)
+                         .value;
     gamepad_label_tile.set_texture(gamepad_labels, 0, 0, 64, 16);
 
     if (direct_combo_buttons) {
@@ -87,8 +92,7 @@ void CProfileKeyConfig::render()
     if (draft.source_id == -1) {
         for (int i = 0; i < CAPTURE_ROWS; ++i) {
             if (draft.codes[i] >= 0) {
-                keyboard_label_tile.render(
-                    x, y, draft.codes[i] % 8, draft.codes[i] / 8);
+                keyboard_label_tile.render(x, y, draft.codes[i] % 8, draft.codes[i] / 8);
             }
             x += 16.0;
             y += 20.0;
@@ -101,8 +105,7 @@ void CProfileKeyConfig::render()
         }
         for (int i = DIRECTION_ROWS; i < CAPTURE_ROWS; ++i) {
             if (draft.codes[i] >= 0) {
-                gamepad_label_tile.render(
-                    x, y, draft.codes[i] % 4, draft.codes[i] / 4 + 1);
+                gamepad_label_tile.render(x, y, draft.codes[i] % 4, draft.codes[i] / 4 + 1);
             }
             x += 16.0;
             y += 20.0;

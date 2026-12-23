@@ -25,10 +25,7 @@ struct OggStreamSource : FileReaderOwner {
     void load_sfl_metadata(const char *path);
 };
 
-enum BgmStartMode {
-    BgmStartWhenReady = 0,
-    BgmWaitForStart = 3
-};
+enum BgmStartMode { BgmStartWhenReady = 0, BgmWaitForStart = 3 };
 
 struct BgmStream {
     std::string source_path;
@@ -60,7 +57,8 @@ struct BgmStream {
 };
 
 int __cdecl close_ogg_data_source(void *);
-unsigned long __cdecl read_ogg_data_source( void *buffer, unsigned long item_size, unsigned long item_count, void *data_source);
-int __cdecl seek_ogg_data_source( void *data_source, OggOffset offset, int origin);
+unsigned long __cdecl read_ogg_data_source(void *buffer, unsigned long item_size,
+                                           unsigned long item_count, void *data_source);
+int __cdecl seek_ogg_data_source(void *data_source, OggOffset offset, int origin);
 long __cdecl tell_ogg_data_source(void *);
 } // namespace th105

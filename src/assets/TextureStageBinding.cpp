@@ -10,11 +10,9 @@ void TitleResourceManager::bind_texture(DesignTextureHandle handle, int stage)
         g_d3d_backend.device->SetTexture(stage, 0);
         cached_handles[stage] = 0;
     } else if (handle != cached_handles[stage]) {
-        g_d3d_backend.device->SetTexture(
-            stage, *lookup_token(handle.value));
+        g_d3d_backend.device->SetTexture(stage, *lookup_token(handle.value));
         cached_handles[stage] = handle;
     }
 }
-typedef char TextureCacheOffset[
-    offsetof(TextureHandleManager, cached_handles) == 0x64 ? 1 : -1];
+typedef char TextureCacheOffset[offsetof(TextureHandleManager, cached_handles) == 0x64 ? 1 : -1];
 } // namespace th105

@@ -30,10 +30,7 @@ enum PracticeGuardPolicy {
     PracticeGuardAfterHit = 4
 };
 
-enum PracticeCounterHitPolicy {
-    PracticeCounterHitForced = 0,
-    PracticeCounterHitNormal = 1
-};
+enum PracticeCounterHitPolicy { PracticeCounterHitForced = 0, PracticeCounterHitNormal = 1 };
 
 enum PracticeRecovery {
     PracticeRecoveryForward = 0,
@@ -77,12 +74,14 @@ struct PracticeSettings : ::Environment {
 };
 
 typedef char PracticeSettingsSize[sizeof(PracticeSettings) == 0x30 ? 1 : -1];
-typedef char PracticeSettingsOptions[
-    offsetof(PracticeSettings, dummy_guard_start_allowed) == 0x0c &&
-    offsetof(PracticeSettings, menu_options) == 0x10 &&
-    offsetof(PracticeSettings, weather_choice) == 0x10 &&
-    offsetof(PracticeSettings, air_recovery) == 0x28 &&
-    offsetof(PracticeSettings, unread_first_tail_flag) == 0x2c ? 1 : -1];
+typedef char
+    PracticeSettingsOptions[offsetof(PracticeSettings, dummy_guard_start_allowed) == 0x0c &&
+                                    offsetof(PracticeSettings, menu_options) == 0x10 &&
+                                    offsetof(PracticeSettings, weather_choice) == 0x10 &&
+                                    offsetof(PracticeSettings, air_recovery) == 0x28 &&
+                                    offsetof(PracticeSettings, unread_first_tail_flag) == 0x2c
+                                ? 1
+                                : -1];
 
 extern PracticeSettings *g_practice_settings;
 extern CEffectManager<EffectObject> *g_battle_effect_pool;

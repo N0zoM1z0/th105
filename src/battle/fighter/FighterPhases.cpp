@@ -9,8 +9,7 @@
 
 namespace th105 {
 
-void __fastcall run_active_character_and_owned_object_callbacks(
-    FighterPhaseContext *context)
+void __fastcall run_active_character_and_owned_object_callbacks(FighterPhaseContext *context)
 {
     unsigned index;
     for (index = 0; index < context->active_fighters.size(); ++index) {

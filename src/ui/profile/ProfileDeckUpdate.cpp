@@ -45,8 +45,8 @@ bool CProfileDeckEdit::update()
             return true;
         }
     }
-    ProfileDeckCountMap::iterator count = draft_counts.find(
-        filtered_cards[card_list_cursor.selection]->first);
+    ProfileDeckCountMap::iterator count =
+        draft_counts.find(filtered_cards[card_list_cursor.selection]->first);
     if (g_active_menu_input->hold.buttons[InputButtonA] == 1) {
         if (available_count_for_index(card_list_cursor.selection)) {
             dispatch_indexed_event(SystemSoundConfirm);
@@ -55,7 +55,8 @@ bool CProfileDeckEdit::update()
             dispatch_indexed_event(SystemSoundConfirm);
             editing_card_count = !editing_card_count;
         }
-    } else if (g_active_menu_input->hold.buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape, 0, 0, 0)) {
+    } else if (g_active_menu_input->hold.buttons[InputButtonB] == 1 ||
+               is_menu_initial_press(ScanEscape, 0, 0, 0)) {
         dispatch_indexed_event(SystemSoundCancel);
         if (editing_card_count)
             editing_card_count = 0;
@@ -73,14 +74,17 @@ bool CProfileDeckEdit::update()
             dispatch_indexed_event(SystemSoundCursor);
             if (count == draft_counts.end()) {
                 draft_counts.insert(std::make_pair(
-                    static_cast<short>(filtered_cards[card_list_cursor.selection]->first), static_cast<signed char>(0)));
+                    static_cast<short>(filtered_cards[card_list_cursor.selection]->first),
+                    static_cast<signed char>(0)));
                 count = draft_counts.find(filtered_cards[card_list_cursor.selection]->first);
             }
-            if (count->second < available_count_for_index(card_list_cursor.selection) && count->second < MAX_COPIES_PER_CARD) {
+            if (count->second < available_count_for_index(card_list_cursor.selection) &&
+                count->second < MAX_COPIES_PER_CARD) {
                 ++count->second;
                 ++draft_card_count;
             }
-        } else if (g_active_menu_input->hold.horizontal == -1 || g_active_menu_input->hold.vertical == 1) {
+        } else if (g_active_menu_input->hold.horizontal == -1 ||
+                   g_active_menu_input->hold.vertical == 1) {
             dispatch_indexed_event(SystemSoundCursor);
             if (count != draft_counts.end() && count->second > 0) {
                 --count->second;
@@ -89,7 +93,8 @@ bool CProfileDeckEdit::update()
         }
     } else {
         if (is_menu_initial_press(CLEAR_DRAFT_SCAN_CODE, 0, 0, 0)) {
-            for (ProfileDeckCountMap::iterator item = draft_counts.begin(); item != draft_counts.end(); ++item)
+            for (ProfileDeckCountMap::iterator item = draft_counts.begin();
+                 item != draft_counts.end(); ++item)
                 item->second = 0;
             draft_card_count = 0;
             dispatch_indexed_event(SystemSoundCancel);

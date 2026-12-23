@@ -12,8 +12,8 @@ extern "C" const char menu_replay_design_path[] = "data/menu/replay/replay.dat";
 
 namespace th105 {
 
-static inline void bind_replay_vertical_cursor(
-    MenuCursorState *cursor, CInputManager *input, int count, int page)
+static inline void bind_replay_vertical_cursor(MenuCursorState *cursor, CInputManager *input,
+                                               int count, int page)
 {
     if (input)
         cursor->input_counter = &input->hold.vertical;
@@ -27,14 +27,15 @@ static inline void bind_replay_vertical_cursor(
 
 CMenuReplay::CMenuReplay()
 {
-    typedef char ReplayMenuLayout[
-        offsetof(CMenuReplay, view) == 0x04 &&
-        offsetof(CMenuReplay, delete_phase) == 0x05 &&
-        offsetof(CMenuReplay, action_rows) == 0xF0 &&
-        offsetof(CMenuReplay, action_cursor) == 0xFC &&
-        offsetof(CMenuReplay, file_cursor) == 0x110 &&
-        offsetof(CMenuReplay, guides) == 0x124 &&
-        offsetof(CMenuReplay, parent_row_indices) == 0x274 ? 1 : -1];
+    typedef char ReplayMenuLayout[offsetof(CMenuReplay, view) == 0x04 &&
+                                          offsetof(CMenuReplay, delete_phase) == 0x05 &&
+                                          offsetof(CMenuReplay, action_rows) == 0xF0 &&
+                                          offsetof(CMenuReplay, action_cursor) == 0xFC &&
+                                          offsetof(CMenuReplay, file_cursor) == 0x110 &&
+                                          offsetof(CMenuReplay, guides) == 0x124 &&
+                                          offsetof(CMenuReplay, parent_row_indices) == 0x274
+                                      ? 1
+                                      : -1];
 
     g_scene_mode = SceneNoRequest;
     g_next_scene_mode = GAME_MODE_VS_PLAYER;

@@ -7,8 +7,7 @@
 #include <new>
 
 // Borrows a live HUD or fighter scalar and normalizes it without clipping.
-template <typename T>
-class TGageValue : public IGageValue {
+template <typename T> class TGageValue : public IGageValue {
 public:
     TGageValue(T sample, float range_start, float range_end)
         : sample(sample), range_start(range_start), range_span(range_end - range_start)
@@ -22,8 +21,7 @@ public:
     float range_span;
 };
 
-template <typename T>
-float TGageValue<T>::value()
+template <typename T> float TGageValue<T>::value()
 {
     return ((*sample) - range_start) / range_span;
 }
@@ -70,8 +68,8 @@ void PlayerInfoPanel::bind_fighter(Character *fighter)
         CGage *spirit = gauge_of(record->spirit_fill[i]);
         short *spirit_points = &record->fighter->spirit;
         release_value_source(spirit);
-        spirit->value_source = new TGageValue<short *>(
-            spirit_points, start_value, start + SpiritPerOrb);
+        spirit->value_source =
+            new TGageValue<short *>(spirit_points, start_value, start + SpiritPerOrb);
 
         CGage *repair = gauge_of(record->spirit_repair_gauges[i]);
         short *repair_progress = &record->fighter->orb_repair_progress;
@@ -114,8 +112,10 @@ void StoryOpponentPanel::bind_gauge_values()
     release_value_source(trail);
     trail->value_source = new TGageValue<int *>(&panel->shown_trail, 0.0f, trail_span);
 
-    static_cast<CDesignNumber *>(panel->countdown_number)->number.bind_value(&panel->countdown_seconds);
-    static_cast<CDesignNumber *>(panel->secondary_countdown_number)->number.bind_value(&panel->countdown_seconds);
+    static_cast<CDesignNumber *>(panel->countdown_number)
+        ->number.bind_value(&panel->countdown_seconds);
+    static_cast<CDesignNumber *>(panel->secondary_countdown_number)
+        ->number.bind_value(&panel->countdown_seconds);
 }
 
 } // namespace th105

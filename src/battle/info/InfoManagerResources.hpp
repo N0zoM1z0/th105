@@ -47,28 +47,29 @@ struct PlayerInfoPanel {
     ::CDesignObjectBase *round_mark_2;
     ::CDesignObjectBase *round_mark_3;
 
-    void initialize(
-        int index,
-        CDesignBase *upper,
-        CDesignBase *lower,
-        InfoEffectManager *effect_manager);
+    void initialize(int index, CDesignBase *upper, CDesignBase *lower,
+                    InfoEffectManager *effect_manager);
     void bind_fighter(Character *fighter);
     void update_runtime();
     void render_hand(float shift);
     void emit_spirit_effect(int effect_id, int orb_index);
 };
 
-typedef char PlayerInfoPanel_size_must_be_0xf8[
-    sizeof(PlayerInfoPanel) == 0xf8 ? 1 : -1];
-typedef char PlayerInfoPanel_spirit_rows_layout[
-    offsetof(PlayerInfoPanel, spirit_fill) == 0x24 &&
-    offsetof(PlayerInfoPanel, spirit_repair_gauges) == 0x38 ? 1 : -1];
-typedef char PlayerInfoPanel_card_rows_layout[
-    offsetof(PlayerInfoPanel, card_charge_gauges) == 0x88 &&
-    offsetof(PlayerInfoPanel, hidden_hand_slots) == 0x9c &&
-    offsetof(PlayerInfoPanel, card_cost_markers) == 0xb0 &&
-    offsetof(PlayerInfoPanel, card_remainder_markers) == 0xc4 &&
-    offsetof(PlayerInfoPanel, card_ready_glows) == 0xd8 ? 1 : -1];
+typedef char PlayerInfoPanel_size_must_be_0xf8[sizeof(PlayerInfoPanel) == 0xf8 ? 1 : -1];
+typedef char PlayerInfoPanel_spirit_rows_layout[offsetof(PlayerInfoPanel, spirit_fill) == 0x24 &&
+                                                        offsetof(PlayerInfoPanel,
+                                                                 spirit_repair_gauges) == 0x38
+                                                    ? 1
+                                                    : -1];
+typedef char
+    PlayerInfoPanel_card_rows_layout[offsetof(PlayerInfoPanel, card_charge_gauges) == 0x88 &&
+                                             offsetof(PlayerInfoPanel, hidden_hand_slots) == 0x9c &&
+                                             offsetof(PlayerInfoPanel, card_cost_markers) == 0xb0 &&
+                                             offsetof(PlayerInfoPanel, card_remainder_markers) ==
+                                                 0xc4 &&
+                                             offsetof(PlayerInfoPanel, card_ready_glows) == 0xd8
+                                         ? 1
+                                         : -1];
 
 struct StoryOpponentPanel {
     unsigned char unused_head[8];
@@ -94,18 +95,19 @@ struct StoryOpponentPanel {
     void render(float shift);
 };
 
-typedef char StoryOpponentPanelLayout[
-    sizeof(StoryOpponentPanel) == 0x80 &&
-    offsetof(StoryOpponentPanel, shown_health) == 0x08 &&
-    offsetof(StoryOpponentPanel, shown_trail) == 0x0c &&
-    offsetof(StoryOpponentPanel, countdown_seconds) == 0x10 &&
-    offsetof(StoryOpponentPanel, countdown_alpha) == 0x14 &&
-    offsetof(StoryOpponentPanel, opponent) == 0x1c &&
-    offsetof(StoryOpponentPanel, health_bar) == 0x20 &&
-    offsetof(StoryOpponentPanel, trail_bar) == 0x24 &&
-    offsetof(StoryOpponentPanel, countdown_number) == 0x70 &&
-    offsetof(StoryOpponentPanel, secondary_countdown_number) == 0x74 &&
-    offsetof(StoryOpponentPanel, countdown_companion) == 0x78 &&
-    offsetof(StoryOpponentPanel, unused_upper_control) == 0x7c ? 1 : -1];
+typedef char StoryOpponentPanelLayout
+    [sizeof(StoryOpponentPanel) == 0x80 && offsetof(StoryOpponentPanel, shown_health) == 0x08 &&
+             offsetof(StoryOpponentPanel, shown_trail) == 0x0c &&
+             offsetof(StoryOpponentPanel, countdown_seconds) == 0x10 &&
+             offsetof(StoryOpponentPanel, countdown_alpha) == 0x14 &&
+             offsetof(StoryOpponentPanel, opponent) == 0x1c &&
+             offsetof(StoryOpponentPanel, health_bar) == 0x20 &&
+             offsetof(StoryOpponentPanel, trail_bar) == 0x24 &&
+             offsetof(StoryOpponentPanel, countdown_number) == 0x70 &&
+             offsetof(StoryOpponentPanel, secondary_countdown_number) == 0x74 &&
+             offsetof(StoryOpponentPanel, countdown_companion) == 0x78 &&
+             offsetof(StoryOpponentPanel, unused_upper_control) == 0x7c
+         ? 1
+         : -1];
 
 } // namespace th105

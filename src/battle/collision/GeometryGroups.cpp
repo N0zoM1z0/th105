@@ -2,9 +2,8 @@
 
 namespace th105 {
 
-int CBattleManagerBase::test_attack_against_primary_box(
-    ::AttackObject *first,
-    ::AttackObject *second)
+int CBattleManagerBase::test_attack_against_primary_box(::AttackObject *first,
+                                                        ::AttackObject *second)
 {
     const signed char &count = first->attack_state.attack_box_count;
     int result = 0;
@@ -12,9 +11,7 @@ int CBattleManagerBase::test_attack_against_primary_box(
         return 0;
     }
 
-    for (signed char index = 0;
-         index < count;
-         ++index) {
+    for (signed char index = 0; index < count; ++index) {
         ShapeWords *descriptor = first->attack_state.attack_box_shape_ptrs[index];
 
         if (descriptor != 0) {

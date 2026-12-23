@@ -48,23 +48,22 @@ public:
 namespace th105 {
 using ::CDesignBase;
 
-typedef char DesignColorInterface_size_must_be_0x04[
-    sizeof(::IColor) == 0x04 ? 1 : -1];
-typedef char DesignHandleVector_size_must_be_0x10[
-    sizeof(std::vector<DesignTextureHandle>) == 0x10 ? 1 : -1];
-typedef char DesignTextureHandle_size_must_be_0x04[
-    sizeof(DesignTextureHandle) == 0x04 ? 1 : -1];
-typedef char DesignTextureHandle_value_offset_must_be_0x00[
-    offsetof(DesignTextureHandle, value) == 0 ? 1 : -1];
-typedef char CDesignBase_size_must_be_0x34[
-    sizeof(CDesignBase) == 0x34 ? 1 : -1];
-typedef char CDesignBase_handle_vector_offset_must_be_0x04[
-    offsetof(CDesignBase, texture_handles) == 0x04 ? 1 : -1];
-typedef char CDesignBase_object_list_offset_must_be_0x14[
-    offsetof(CDesignBase, draw_order) == 0x14 ? 1 : -1];
-typedef char CDesignBase_object_tree_offset_must_be_0x20[
-    offsetof(CDesignBase, objects_by_id) == 0x20 ? 1 : -1];
-typedef char CDesignBase_current_offset_must_be_0x2c[
-    offsetof(CDesignBase, draw_cursor) == 0x2c ? 1 : -1];
+typedef char DesignColorInterface_size_must_be_0x04[sizeof(::IColor) == 0x04 ? 1 : -1];
+typedef char
+    DesignHandleVector_size_must_be_0x10[sizeof(std::vector<DesignTextureHandle>) == 0x10 ? 1 : -1];
+typedef char DesignTextureHandle_size_must_be_0x04[sizeof(DesignTextureHandle) == 0x04 ? 1 : -1];
+typedef char DesignTextureHandle_value_offset_must_be_0x00[offsetof(DesignTextureHandle, value) == 0
+                                                               ? 1
+                                                               : -1];
+typedef char CDesignBase_size_must_be_0x34[sizeof(CDesignBase) == 0x34 ? 1 : -1];
+typedef char CDesignBase_handle_vector_offset_must_be_0x04
+    [offsetof(CDesignBase, texture_handles) == 0x04 ? 1 : -1];
+typedef char
+    CDesignBase_object_list_offset_must_be_0x14[offsetof(CDesignBase, draw_order) == 0x14 ? 1 : -1];
+typedef char
+    CDesignBase_object_tree_offset_must_be_0x20[offsetof(CDesignBase, objects_by_id) == 0x20 ? 1
+                                                                                             : -1];
+typedef char
+    CDesignBase_current_offset_must_be_0x2c[offsetof(CDesignBase, draw_cursor) == 0x2c ? 1 : -1];
 
 } // namespace th105

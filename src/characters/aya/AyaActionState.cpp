@@ -27,19 +27,19 @@ namespace th105 {
         else                                                           \
             (packet)[0] = RANDOM_FLOAT(30) + angle_1 - 15.0;           \
     } while (0)
-#define ORBIT_SPAWN(packet, radius, range, offset)                                               \
-    do {                                                                                         \
-        spawn_owned_object_via_manager(                                                          \
-            903,                                                                                 \
-            (RANDOM_FLOAT(range) +                                                               \
+#define ORBIT_SPAWN(packet, radius, range, offset)                                           \
+    do {                                                                                     \
+        spawn_owned_object_via_manager(                                                      \
+            903,                                                                             \
+            (RANDOM_FLOAT(range) +                                                           \
              (lookup_orientation_cosine_quantized_abs(180.0 - packet[0]) * radius * facing + \
-              position_x)) -                                                                     \
-                offset,                                                                        \
-            (RANDOM_FLOAT(range) +                                                               \
+              position_x)) -                                                                 \
+                offset,                                                                      \
+            (RANDOM_FLOAT(range) +                                                           \
              (lookup_orientation_sine_quantized_abs(180.0 - packet[0]) * radius +            \
-              (position_y + 100.0))) -                                                           \
-                offset,                                                                        \
-            facing, 1, packet, 3);                                                               \
+              (position_y + 100.0))) -                                                       \
+                offset,                                                                      \
+            facing, 1, packet, 3);                                                           \
     } while (0)
 #define AT_SEQUENCE_FRAME(n, f) (sequence_index == n && frame_timer == 0 && frame_index == f)
 #define ADVANCE_TO(n)                     \
@@ -53,7 +53,7 @@ namespace th105 {
             if (input_vertical < 0)          \
                 state_0 = 1;                 \
             if (input_vertical > 0)          \
-                state_0 = up ? -1 : 0;     \
+                state_0 = up ? -1 : 0;       \
             if (!input_vertical)             \
                 state_0 = 0;                 \
         }                                    \
@@ -61,7 +61,7 @@ namespace th105 {
             if (input_vertical < 0)          \
                 state_0 = 2;                 \
             if (input_vertical > 0)          \
-                state_0 = up ? -2 : 0;     \
+                state_0 = up ? -2 : 0;       \
             if (!input_vertical)             \
                 state_0 = 0;                 \
         }                                    \
@@ -70,7 +70,7 @@ namespace th105 {
             if (input_vertical < 0)          \
                 state_0 = 1;                 \
             if (input_vertical > 0)          \
-                state_0 = up ? -1 : 0;     \
+                state_0 = up ? -1 : 0;       \
             if (!input_vertical)             \
                 state_0 = 0;                 \
         }                                    \
@@ -85,7 +85,7 @@ namespace th105 {
     do {                                                                                 \
         emit_effect(CommonEffectDashLineAlternate,                                       \
                     (position_x + 50.0) - static_cast<float>(mt19937_next_u32() % 100u), \
-                    (mt19937_next_u32() % 200u) + position_y, dir, 1);                 \
+                    (mt19937_next_u32() % 200u) + position_y, dir, 1);                   \
     } while (0)
 
 } // namespace th105

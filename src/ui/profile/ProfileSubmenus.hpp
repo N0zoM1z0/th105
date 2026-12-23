@@ -67,7 +67,7 @@ private:
         int codes[STORED_CODES];
     };
 
-    bool capture_binding(); // True while capture consumes the frame.
+    bool capture_binding();           // True while capture consumes the frame.
     PlayerSlotRecord *edited_profile; // Borrowed.
     CDesignBase design;
     DesignTextureHandle keyboard_labels;
@@ -83,9 +83,8 @@ private:
     int live_player_slot; // -1 skips live input rebinding.
 };
 
-typedef char CProfileCharacterSelect_size_must_be_0x288[
-    sizeof(CProfileCharacterSelect) == 0x288 ? 1 : -1];
-typedef char CProfileKeyConfig_size_must_be_0x330[
-    sizeof(CProfileKeyConfig) == 0x330 ? 1 : -1];
+typedef char
+    CProfileCharacterSelect_size_must_be_0x288[sizeof(CProfileCharacterSelect) == 0x288 ? 1 : -1];
+typedef char CProfileKeyConfig_size_must_be_0x330[sizeof(CProfileKeyConfig) == 0x330 ? 1 : -1];
 
 } // namespace th105

@@ -15,44 +15,27 @@ template __declspec(noinline) void std::deque<unsigned>::push_back(const unsigne
 
 namespace th105 {
 
-
 void Character::load_indexed_character_wave_resources()
 {
     char path[260];
     const char *const character_name = character_key_to_name(character_key);
 
     for (int index = 0; index < 64; ++index) {
-        wsprintfA(
-            path,
-            "data/se/%s/%03d.wav",
-            character_name,
-            index);
-        attack_state.wave_handles[index].value =
-            g_wave_service_lifetime.load_wave(path).value;
+        wsprintfA(path, "data/se/%s/%03d.wav", character_name, index);
+        attack_state.wave_handles[index].value = g_wave_service_lifetime.load_wave(path).value;
     }
 }
 
-void SpellCutIn::load(
-    int character_key,
-    int portrait_side)
+void SpellCutIn::load(int character_key, int portrait_side)
 {
     unsigned width;
     unsigned height;
     char path[260];
 
     side = portrait_side;
-    wsprintfA(
-        path,
-        "data/stand/cutin/%s.bmp",
-        character_key_to_name(character_key));
-    handle = g_title_resource_manager.load_texture(
-        path, &width, &height);
-    sprite.set_texture(
-        handle,
-        0,
-        0,
-        width - 1,
-        height);
+    wsprintfA(path, "data/stand/cutin/%s.bmp", character_key_to_name(character_key));
+    handle = g_title_resource_manager.load_texture(path, &width, &height);
+    sprite.set_texture(handle, 0, 0, width - 1, height);
 
     CSprite *const portrait = &sprite;
     if (side == 1) {
@@ -71,26 +54,13 @@ void Character::initialize_fighter_spell_resources()
     load_pat_data_and_palette_resources();
     load_indexed_character_wave_resources();
 
-    spell_deck.load_spell_data(
-        character_key,
-        fighter_category == FighterCategoryStoryOpponent,
-        0);
+    spell_deck.load_spell_data(character_key, fighter_category == FighterCategoryStoryOpponent, 0);
 
     const char *const character_name = character_key_to_name(character_key);
-    wsprintfA(
-        path,
-        "data/character/%s/face/face%03d.bmp",
-        character_name,
-        0);
+    wsprintfA(path, "data/character/%s/face/face%03d.bmp", character_name, 0);
 
-    face_texture = g_title_resource_manager.load_texture(
-        path, &width, &height);
-    face_sprite.set_texture(
-        face_texture,
-        0,
-        0,
-        width,
-        height);
+    face_texture = g_title_resource_manager.load_texture(path, &width, &height);
+    face_sprite.set_texture(face_texture, 0, 0, width, height);
 
     CSprite *const sprite = &face_sprite;
     if (player_index == 1) {
@@ -99,13 +69,8 @@ void Character::initialize_fighter_spell_resources()
     }
 
     for (int index = 0; index < 10; ++index) {
-        wsprintfA(
-            path,
-            "data/character/%s/back/spell%03d.bmp",
-            character_name,
-            index);
-        const DesignTextureHandle loaded_handle =
-            g_title_resource_manager.load_texture(path, 0, 0);
+        wsprintfA(path, "data/character/%s/back/spell%03d.bmp", character_name, index);
+        const DesignTextureHandle loaded_handle = g_title_resource_manager.load_texture(path, 0, 0);
         if (loaded_handle.value == 0) {
             break;
         }

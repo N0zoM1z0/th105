@@ -11,13 +11,15 @@
 
 namespace th105 {
 
-static bool __stdcall change_application_window_mode(
-    ApplicationState *owner, bool expected_current_fullscreen)
+static bool __stdcall change_application_window_mode(ApplicationState *owner,
+                                                     bool expected_current_fullscreen)
 {
     bool was_fullscreen = !g_d3d_backend.presentation.windowed;
     if (!expected_current_fullscreen) {
-        if (was_fullscreen) return false;
-    } else if (!was_fullscreen) return false;
+        if (was_fullscreen)
+            return false;
+    } else if (!was_fullscreen)
+        return false;
     EnterCriticalSection(&owner->scene_lock.native);
     toggle_application_window_mode();
     LeaveCriticalSection(&owner->scene_lock.native);
@@ -36,8 +38,8 @@ static bool __stdcall change_application_window_mode(
     return !was_fullscreen;
 }
 
-LRESULT __stdcall dispatch_application_window_message(
-    ApplicationState *owner, ::HWND window, UINT message, WPARAM wparam, LPARAM lparam)
+LRESULT __stdcall dispatch_application_window_message(ApplicationState *owner, ::HWND window,
+                                                      UINT message, WPARAM wparam, LPARAM lparam)
 {
     if (owner->options.ime_enabled && process_ime_window_message(window, message, wparam, lparam))
         return 0;
@@ -74,9 +76,11 @@ LRESULT __stdcall dispatch_application_window_message(
     }
 }
 
-extern "C" LRESULT __stdcall application_window_proc(::HWND window, UINT message, WPARAM wparam, LPARAM lparam)
+extern "C" LRESULT __stdcall application_window_proc(::HWND window, UINT message, WPARAM wparam,
+                                                     LPARAM lparam)
 {
-    return dispatch_application_window_message(&g_application_state, window, message, wparam, lparam);
+    return dispatch_application_window_message(&g_application_state, window, message, wparam,
+                                               lparam);
 }
 
 } // namespace th105

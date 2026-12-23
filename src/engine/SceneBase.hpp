@@ -3,9 +3,7 @@
 #include "platform/ApplicationState.hpp"
 
 struct IScene {
-    virtual ~IScene()
-    {
-    }
+    virtual ~IScene() {}
 
     virtual int update() = 0;
     virtual bool render() = 0;

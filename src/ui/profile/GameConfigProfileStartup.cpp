@@ -9,15 +9,13 @@ void __cdecl initialize_player_profiles_from_game_config()
 {
     g_game_config.load_config();
 
-    if (!g_player_slot_records[0].load_profile(
-            g_game_config.profile_filenames[0].c_str()) &&
+    if (!g_player_slot_records[0].load_profile(g_game_config.profile_filenames[0].c_str()) &&
         !g_player_slot_records[0].load_profile("Profile1P.dat")) {
         g_player_slot_records[0].initialize_defaults();
         g_player_slot_records[0].save_to_profile("Profile1P.dat");
     }
 
-    if (!g_player_slot_records[1].load_profile(
-            g_game_config.profile_filenames[1].c_str()) &&
+    if (!g_player_slot_records[1].load_profile(g_game_config.profile_filenames[1].c_str()) &&
         !g_player_slot_records[1].load_profile("Profile2P.dat")) {
         g_player_slot_records[1].initialize_defaults();
         g_player_slot_records[1].save_to_profile("Profile2P.dat");

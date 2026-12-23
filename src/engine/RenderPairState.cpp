@@ -1,8 +1,7 @@
 #include "engine/CRenderer.hpp"
 
 namespace th105 {
-void CRenderer::set_alpha_state(
-    unsigned char blend_enable, unsigned char test_enable)
+void CRenderer::set_alpha_state(unsigned char blend_enable, unsigned char test_enable)
 {
     device->SetRenderState(D3DStateAlphaBlendEnable, blend_enable);
     device->SetRenderState(D3DStateAlphaTestEnable, test_enable);

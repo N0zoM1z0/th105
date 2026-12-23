@@ -4,8 +4,7 @@ namespace th105 {
 
 void EventEffectStateData::update_background_entries()
 {
-    std::deque<BackgroundRenderEntry>::iterator entry =
-        sky_layers.begin();
+    std::deque<BackgroundRenderEntry>::iterator entry = sky_layers.begin();
     ++entry;
 
     while (entry != sky_layers.end()) {

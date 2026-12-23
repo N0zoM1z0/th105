@@ -5,7 +5,7 @@ void CDesignSprite::set_color(unsigned int color)
     sprite.set_color(color);
 }
 
-void CDesignSprite::set_vertex_colors(const unsigned int * colors)
+void CDesignSprite::set_vertex_colors(const unsigned int *colors)
 {
     sprite.set_vertex_colors(colors);
 }
@@ -20,7 +20,7 @@ void CDesignGage::set_color(unsigned int color)
     gauge.set_color(color);
 }
 
-void CDesignGage::set_vertex_colors(const unsigned int * colors)
+void CDesignGage::set_vertex_colors(const unsigned int *colors)
 {
     gauge.set_vertex_colors(colors);
 }
@@ -35,7 +35,7 @@ void CDesignNumber::set_color(unsigned int color)
     number.set_color(color);
 }
 
-void CDesignNumber::set_vertex_colors(const unsigned int * colors)
+void CDesignNumber::set_vertex_colors(const unsigned int *colors)
 {
     number.set_vertex_colors(colors);
 }

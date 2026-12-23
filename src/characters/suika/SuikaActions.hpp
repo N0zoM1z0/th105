@@ -11,14 +11,14 @@ namespace th105 {
 // Skill card 100 + 4 * variant + slot selects the variant.
 enum SuikaSkillAction {
     SuikaSkillYoukiMitsu = 500, // 236
-    SuikaSkillGanKiDama = 505, // 236
+    SuikaSkillGanKiDama = 505,  // 236
     SuikaSkillJireiMitsu = 520, // 623
-    SuikaSkillJireiSo = 525, // 623
-    SuikaSkillHiOni = 530, // 623
-    SuikaSkillYoukiSo = 540, // 214
-    SuikaSkillEnmu = 545, // 214
-    SuikaSkillSuiki = 560, // 2N2
-    SuikaSkillSoki = 565 // 2N2
+    SuikaSkillJireiSo = 525,    // 623
+    SuikaSkillHiOni = 530,      // 623
+    SuikaSkillYoukiSo = 540,    // 214
+    SuikaSkillEnmu = 545,       // 214
+    SuikaSkillSuiki = 560,      // 2N2
+    SuikaSkillSoki = 565        // 2N2
 };
 
 // Indices into skill_levels: command slot + 4 * form, so the levels of
@@ -115,24 +115,15 @@ enum SuikaObjectAction {
 };
 
 // Reached from another move or a special input; no card table names them.
-enum SuikaFollowUpAction {
-    SuikaDashSlide = 205
-};
+enum SuikaFollowUpAction { SuikaDashSlide = 205 };
 
 // Attacks with animations that no input or story code selects.
-enum SuikaUnselectedAction {
-    SuikaLeapAttack = 330,
-    SuikaRollAttack = 331
-};
+enum SuikaUnselectedAction { SuikaLeapAttack = 330, SuikaRollAttack = 331 };
 
 // Later stages, unselected alternates and event actions of the story patterns.
-enum SuikaStoryStageAction {
-    SuikaMillionOniFollowUp = 751
-};
+enum SuikaStoryStageAction { SuikaMillionOniFollowUp = 751 };
 
 // Scenario commands only this fighter's handler implements.
-enum SuikaStoryCommand {
-    SuikaStoryCommandReleasePose = 107
-};
+enum SuikaStoryCommand { SuikaStoryCommandReleasePose = 107 };
 
 } // namespace th105

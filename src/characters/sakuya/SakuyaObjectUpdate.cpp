@@ -2194,7 +2194,7 @@ void SakuyaObject::update_action()
         if (owner_character->continuous_time_stop_ticks == 0)
             STEP_POSITION();
         if (position_x > 1780.0 || position_x < -500.0 || position_y > 1400.0f ||
-             position_y < -560.0f)
+            position_y < -560.0f)
             RETIRE();
         if (advance_frame_and_dispatch())
             --active;

@@ -19,9 +19,9 @@ bool CSelect::render()
     for (int i = 0; i < 16; ++i) {
         if (character_cell_anchors[i]->enabled) {
             g_renderer.draw_rect(character_cell_anchors[i]->position_x,
-                character_cell_anchors[i]->position_y + 95.0,
-                character_cell_anchors[i]->position_x + 47.0,
-                character_cell_anchors[i]->position_y + 95.0 + 5.0, 0x60000000, 1);
+                                 character_cell_anchors[i]->position_y + 95.0,
+                                 character_cell_anchors[i]->position_x + 47.0,
+                                 character_cell_anchors[i]->position_y + 95.0 + 5.0, 0x60000000, 1);
         }
     }
     character_design.render_through(CharacterDesignBeforePortraits);
@@ -37,32 +37,31 @@ bool CSelect::render()
         if (show_character_panel[player]) {
             const SelectCursor2D &cursor = character_cursors[player];
             int selected = cursor.horizontal.selection + 4 * cursor.vertical.selection;
-            cursor_images[player].render(character_cell_anchors[selected]->position_x, character_cell_anchors[selected]->position_y);
+            cursor_images[player].render(character_cell_anchors[selected]->position_x,
+                                         character_cell_anchors[selected]->position_y);
             int character = select_character_grid_ids[selected];
             if (character != RANDOM_CHARACTER_ID)
                 character_name_tiles.render(character_name_anchors[player]->position_x,
                                             character_name_anchors[player]->position_y, 0,
                                             character);
             else
-                random_name_image.render(character_name_anchors[player]->position_x, character_name_anchors[player]->position_y);
+                random_name_image.render(character_name_anchors[player]->position_x,
+                                         character_name_anchors[player]->position_y);
         }
     }
     character_design.render_through(CharacterDesignBeforeProfileNames);
     for (int player = 0; player < 2; ++player) {
         if (show_character_panel[player] && player_info_anchors[player]->enabled)
-            player_name_sprites[player]->render(
-                player_info_anchors[player]->position_x + 88.0,
-                player_info_anchors[player]->position_y + 10.0);
+            player_name_sprites[player]->render(player_info_anchors[player]->position_x + 88.0,
+                                                player_info_anchors[player]->position_y + 10.0);
     }
     character_design.render();
     if (stage_panel_alpha) {
         draw_profile_overlay(stage_panel_alpha);
-        g_renderer.draw_rect(0.0f,
-            stage_preview_anchor->position_y - 6.0,
-            640.0f, stage_preview_anchor->position_y + 80.0 - 6.0,
-            (stage_panel_alpha << 23) | 0xFFFFFF, 1);
-        stage_design.set_color(
-            (stage_panel_alpha << 24) | 0xFFFFFF);
+        g_renderer.draw_rect(0.0f, stage_preview_anchor->position_y - 6.0, 640.0f,
+                             stage_preview_anchor->position_y + 80.0 - 6.0,
+                             (stage_panel_alpha << 23) | 0xFFFFFF, 1);
+        stage_design.set_color((stage_panel_alpha << 24) | 0xFFFFFF);
         for (int row = 0; row < 7; ++row) {
             int count = stage_choice_count;
             int selected = (stage_cursor.selection + count + row - 3) % count;
@@ -74,8 +73,7 @@ bool CSelect::render()
             float name_y = stage_name_anchor->position_y + distance;
             float music_x = bgm_label_anchor->position_x;
             float music_y = bgm_label_anchor->position_y + distance;
-            double alpha = (255.0 - fabs(distance)) *
-                stage_panel_alpha / 255.0;
+            double alpha = (255.0 - fabs(distance)) * stage_panel_alpha / 255.0;
             if (alpha < 0.0)
                 alpha = 0.0;
             unsigned color = ((static_cast<unsigned char>(alpha)) << 24) | 0xFFFFFF;

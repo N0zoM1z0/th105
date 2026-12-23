@@ -24,9 +24,11 @@ struct __declspec(align(4)) WaveFormatExStorage20 {
     WaveFormatEx format;
 };
 
-typedef char WaveFormatLayout[
-    sizeof(WaveFormatEx) == 18 && offsetof(WaveFormatEx, extra_size) == 16 &&
-    sizeof(WaveFormatExStorage20) == 20 &&
-    offsetof(WaveFormatExStorage20, format) == 0 ? 1 : -1];
+typedef char WaveFormatLayout[sizeof(WaveFormatEx) == 18 &&
+                                      offsetof(WaveFormatEx, extra_size) == 16 &&
+                                      sizeof(WaveFormatExStorage20) == 20 &&
+                                      offsetof(WaveFormatExStorage20, format) == 0
+                                  ? 1
+                                  : -1];
 
 } // namespace th105

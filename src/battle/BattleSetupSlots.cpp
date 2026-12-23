@@ -19,8 +19,7 @@ void ReplayStorage::save_setup_slot(signed char slot, MatchSetup *setup)
 
     selected_slot = &slots[slot];
     for (int side = 0; side < 2; ++side) {
-        selected_slot->character_keys[side] =
-            setup->sides[side].character_key;
+        selected_slot->character_keys[side] = setup->sides[side].character_key;
         selected_slot->palettes[side] = setup->sides[side].palette;
         selected_slot->decks[side] = setup->sides[side].deck;
         selected_slot->player_indices[side] = setup->sides[side].player_index;
@@ -63,8 +62,7 @@ void ReplayStorage::load_setup_slot(signed char slot, MatchSetup *setup)
         setup->sides[side].player_index = storage->selected_slot->player_indices[side];
         setup->sides[side].fighter_category = storage->selected_slot->fighter_categories[side];
         if ((storage->header.link_mask & (1 << side)) != 0) {
-            storage->links[side].direct_combo_buttons =
-                storage->selected_slot->combo_buttons[side];
+            storage->links[side].direct_combo_buttons = storage->selected_slot->combo_buttons[side];
             setup->sides[side].transition_link =
                 ((storage->header.link_mask & (1 << side)) != 0) ? &storage->links[side] : 0;
         } else {
@@ -78,9 +76,8 @@ void ReplayStorage::load_setup_slot(signed char slot, MatchSetup *setup)
     setup->seed = storage->selected_slot->seed;
 }
 
-static inline void rebind_link(
-    PlayerInputLink *&link, unsigned char &combo_buttons, PlayerInputLink *replay_link,
-    const PlayerInputLink *source)
+static inline void rebind_link(PlayerInputLink *&link, unsigned char &combo_buttons,
+                               PlayerInputLink *replay_link, const PlayerInputLink *source)
 {
     if (link != 0) {
         combo_buttons = source->direct_combo_buttons;
@@ -94,18 +91,18 @@ static inline void rebind_link(
 // replay's injected inputs.
 void ReplayStorage::configure_watch_player(signed char slot, MatchSetup *setup)
 {
-    header.link_mask = 2 * (setup->sides[1].transition_link != 0) +
-        (setup->sides[0].transition_link != 0);
+    header.link_mask =
+        2 * (setup->sides[1].transition_link != 0) + (setup->sides[0].transition_link != 0);
     save_setup_slot(slot, setup);
     injected[0].use_injected_input = 1;
     injected[0].injected_mask = 0;
-    rebind_link(setup->sides[0].transition_link, links[0].direct_combo_buttons,
-        &links[0], setup->sides[0].transition_link);
+    rebind_link(setup->sides[0].transition_link, links[0].direct_combo_buttons, &links[0],
+                setup->sides[0].transition_link);
     injected[1].use_injected_input = 1;
     injected[1].injected_mask = 0;
     // The second side copies its buttons from the already rebound first link.
-    rebind_link(setup->sides[1].transition_link, links[1].direct_combo_buttons,
-        &links[1], setup->sides[0].transition_link);
+    rebind_link(setup->sides[1].transition_link, links[1].direct_combo_buttons, &links[1],
+                setup->sides[0].transition_link);
 }
 
 } // namespace th105

@@ -17,7 +17,8 @@ struct PhaseRenderEntry {
     signed char blend_mode;
 };
 
-typedef char PhaseRenderEntry_sprite_size[(offsetof(PhaseRenderEntry, blend_mode) == 0xe8) ? 1 : -1];
+typedef char
+    PhaseRenderEntry_sprite_size[(offsetof(PhaseRenderEntry, blend_mode) == 0xe8) ? 1 : -1];
 
 struct FighterPhaseRenderState {
     std::list<PhaseRenderEntry> entries;

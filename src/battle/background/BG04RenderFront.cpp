@@ -13,10 +13,7 @@ void BG04::render_front()
     g_renderer.set_sampler_state(0, D3DSamplerAddressV, D3DAddressClamp);
     detail_sprites[0].reset_transform();
 
-    detail_sprites[0].set_uv_size(
-        animation_tick * 0.25 -
-            g_battle_camera.offset_x / 2.5,
-        0.0f);
+    detail_sprites[0].set_uv_size(animation_tick * 0.25 - g_battle_camera.offset_x / 2.5, 0.0f);
 
     {
         CSpriteEx &sprite = detail_sprites[0];

@@ -37,12 +37,10 @@ bool CMenuConnect::start_hosting()
     clear_network_session();
     network = create_connect_session();
 
-    network->apply_profile(
-        get_player_slot_record(0)->display_name.c_str(), allow_watchers);
+    network->apply_profile(get_player_slot_record(0)->display_name.c_str(), allow_watchers);
 
     NetworkProtocolKey key = get_connect_key();
-    bool result = network->transport.initialize(
-        &key, static_cast<unsigned short>(port));
+    bool result = network->transport.initialize(&key, static_cast<unsigned short>(port));
     network->transport.peer_limit = 1;
     return result;
 }

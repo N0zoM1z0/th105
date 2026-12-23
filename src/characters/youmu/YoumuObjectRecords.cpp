@@ -6,8 +6,7 @@ using namespace th105;
 
 unsigned char YoumuObject::apply_delayed_owner_pose(unsigned int frames_ago)
 {
-    const YoumuObjectRecord *pose =
-        &owner_character->pose_history.at(frames_ago);
+    const YoumuObjectRecord *pose = &owner_character->pose_history.at(frames_ago);
     if (pose->frame != attack_state.collision_frame) {
         render_frame = attack_state.collision_frame = pose->frame;
         apply_current_frame();

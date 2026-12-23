@@ -10,15 +10,15 @@ namespace th105 {
 // Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
 // Skill card 100 + 4 * variant + slot selects the variant.
 enum YuyukoSkillAction {
-    YuyukoSkillYuukochou = 500, // 214
-    YuyukoSkillKoushiNoRei = 505, // 214
-    YuyukoSkillSphereBloom = 510, // 214
-    YuyukoSkillMishouNoHikari = 520, // 236
-    YuyukoSkillAgehaYari = 525, // 236
-    YuyukoSkillShikkaiHoukou = 540, // 421
+    YuyukoSkillYuukochou = 500,        // 214
+    YuyukoSkillKoushiNoRei = 505,      // 214
+    YuyukoSkillSphereBloom = 510,      // 214
+    YuyukoSkillMishouNoHikari = 520,   // 236
+    YuyukoSkillAgehaYari = 525,        // 236
+    YuyukoSkillShikkaiHoukou = 540,    // 421
     YuyukoSkillYuureiNoKanmitsu = 545, // 421
-    YuyukoSkillKochouYumeNoMai = 560, // 623
-    YuyukoSkillSakasaByoubu = 565 // 623
+    YuyukoSkillKochouYumeNoMai = 560,  // 623
+    YuyukoSkillSakasaByoubu = 565      // 623
 };
 
 // Indices into skill_levels: command slot + 4 * form, so the levels of

@@ -2,18 +2,17 @@
 
 namespace th105 {
 
-void CBattleManagerBase::resolve_attack_candidate_against_fighter(
-    ::AttackObject *candidate,
-    Character *fighter)
+void CBattleManagerBase::resolve_attack_candidate_against_fighter(::AttackObject *candidate,
+                                                                  Character *fighter)
 {
-    if (candidate->attack_state.owner_fighter->defeat_state_at_collision_start != FighterDefeatNone) {
+    if (candidate->attack_state.owner_fighter->defeat_state_at_collision_start !=
+        FighterDefeatNone) {
         return;
     }
     if (fighter->defeat_state_at_collision_start == FighterDefeatStory) {
         return;
     }
-    if (static_cast<signed char>(
-            has_expired_air_hitstun(fighter)) != 0) {
+    if (static_cast<signed char>(has_expired_air_hitstun(fighter)) != 0) {
         return;
     }
     if (fighter->limit >= 100) {
@@ -39,19 +38,18 @@ void CBattleManagerBase::resolve_attack_candidate_against_fighter(
             (fighter->attack_state.collision_frame->state_flags & PatThrowImmuneMask) != 0) {
             return;
         }
-        overlap = test_attack_against_primary_box(
-            static_cast<::AttackObject *>(candidate),
-            static_cast<::AttackObject *>(fighter));
+        overlap = test_attack_against_primary_box(static_cast< ::AttackObject *>(candidate),
+                                                  static_cast< ::AttackObject *>(fighter));
     } else {
-        overlap = test_attack_against_hurt_boxes(
-            static_cast<::AttackObject *>(candidate),
-            static_cast<::AttackObject *>(fighter));
+        overlap = test_attack_against_hurt_boxes(static_cast< ::AttackObject *>(candidate),
+                                                 static_cast< ::AttackObject *>(fighter));
     }
     if (overlap == 0) {
         return;
     }
 
-    fighter->contact_was_nonprojectile = ~(candidate->attack_state.prepared_frame->attack_flags >> PatProjectileBit) & 1;
+    fighter->contact_was_nonprojectile =
+        ~(candidate->attack_state.prepared_frame->attack_flags >> PatProjectileBit) & 1;
     if (try_reversal_contact(candidate, fighter)) {
         return;
     }

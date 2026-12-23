@@ -10,8 +10,6 @@
 
 namespace th105 {
 
-
-
 unsigned char __cdecl start_async_engine_scene_load(int scene)
 {
     ScopedEventWait event;
@@ -19,8 +17,7 @@ unsigned char __cdecl start_async_engine_scene_load(int scene)
         event.wait();
 
     g_async_scene_load_request = scene;
-    unsigned char started =
-        g_async_scene_thread.start(async_scene_load_worker, 0);
+    unsigned char started = g_async_scene_thread.start(async_scene_load_worker, 0);
     return started;
 }
 

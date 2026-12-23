@@ -54,27 +54,29 @@ extern "C" void __cdecl application_control_worker()
                 self.render_count = 0;
                 self.present_count = 0;
                 if (self.options.show_fps_in_title) {
-                    wsprintfA(title, control_fps_format, control_fps_prefix,
-                        self.control_fps, self.render_fps, self.present_fps);
+                    wsprintfA(title, control_fps_format, control_fps_prefix, self.control_fps,
+                              self.render_fps, self.present_fps);
                     SetWindowTextA(static_cast<HWND>(self.window), title);
                 }
             }
             if (self.options.input_enabled) {
                 poll_direct_input_gamepads();
-                IDirectInputDevice8 *keyboard = static_cast<IDirectInputDevice8 *>(
-                    g_direct_input_backend.keyboard_device);
-                if (keyboard && keyboard->get_device_state(
-                        sizeof(g_direct_input_backend.raw_keyboard_state),
-                        g_direct_input_backend.raw_keyboard_state) < 0) {
-                    static_cast<IDirectInputDevice8 *>(g_direct_input_backend.keyboard_device)->acquire();
+                IDirectInputDevice8 *keyboard =
+                    static_cast<IDirectInputDevice8 *>(g_direct_input_backend.keyboard_device);
+                if (keyboard &&
+                    keyboard->get_device_state(sizeof(g_direct_input_backend.raw_keyboard_state),
+                                               g_direct_input_backend.raw_keyboard_state) < 0) {
+                    static_cast<IDirectInputDevice8 *>(g_direct_input_backend.keyboard_device)
+                        ->acquire();
                     memset(g_direct_input_backend.raw_keyboard_state, 0,
-                        sizeof(g_direct_input_backend.raw_keyboard_state));
+                           sizeof(g_direct_input_backend.raw_keyboard_state));
                 }
-                IDirectInputDevice8 *mouse = static_cast<IDirectInputDevice8 *>(
-                    g_direct_input_backend.mouse_device);
-                if (mouse && mouse->get_device_state(
-                        sizeof(g_control_mouse_state), &g_control_mouse_state) < 0)
-                    static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device)->acquire();
+                IDirectInputDevice8 *mouse =
+                    static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device);
+                if (mouse && mouse->get_device_state(sizeof(g_control_mouse_state),
+                                                     &g_control_mouse_state) < 0)
+                    static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device)
+                        ->acquire();
             }
             self.manager->update();
             if (self.active_scene_id == self.requested_scene_id) {
@@ -128,8 +130,10 @@ extern "C" void __cdecl application_control_worker()
 }
 typedef char ControlWorkerTimestampOffset[offsetof(ApplicationState, timestamp) == 0x38 ? 1 : -1];
 typedef char ControlWorkerRunningOffset[offsetof(ApplicationState, running) == 0x4c ? 1 : -1];
-typedef char ControlWorkerSceneThreadOffset[offsetof(ApplicationState, scene_creation) == 0x64 ? 1 : -1];
+typedef char
+    ControlWorkerSceneThreadOffset[offsetof(ApplicationState, scene_creation) == 0x64 ? 1 : -1];
 typedef char ControlWorkerManagerOffset[offsetof(ApplicationState, manager) == 0x74 ? 1 : -1];
 typedef char ControlWorkerSceneOffset[offsetof(ApplicationState, active_scene) == 0x7c ? 1 : -1];
-typedef char ControlWorkerStateOffset[offsetof(ApplicationState, requested_scene_id) == 0xb0 ? 1 : -1];
+typedef char
+    ControlWorkerStateOffset[offsetof(ApplicationState, requested_scene_id) == 0xb0 ? 1 : -1];
 } // namespace th105

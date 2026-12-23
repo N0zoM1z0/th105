@@ -1,13 +1,11 @@
 #include "characters/TObjectManagerBase.hpp"
 
-
 class CSelectObject;
 class WeatherEffectObject;
 class EffectObject;
 class SystemEffectObject;
 class EffectObjectBase;
 class SystemEffectObjectBase;
-
 
 template TObjectManagerBase<CSelectObject, EffectObjectBase>::TObjectManagerBase();
 template TObjectManagerBase<CSelectObject, EffectObjectBase>::~TObjectManagerBase();

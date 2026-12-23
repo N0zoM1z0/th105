@@ -15,11 +15,10 @@ void EventEffectStateData::set_event_id(int event_id)
     }
 }
 
-WeatherEffectObject *EventEffectStateData::emit_effect(
-    int effect_id, float x, float y, int flag_a, int flag_b)
+WeatherEffectObject *EventEffectStateData::emit_effect(int effect_id, float x, float y, int flag_a,
+                                                       int flag_b)
 {
-    return emitter.spawn_effect(effect_id, x, y,
-        flag_a, flag_b, 0);
+    return emitter.spawn_effect(effect_id, x, y, flag_a, flag_b, 0);
 }
 
 void EventEffectStateData::dispatch_emitter_state(signed char layer)
@@ -27,15 +26,13 @@ void EventEffectStateData::dispatch_emitter_state(signed char layer)
     emitter.render_effects_for_layer(layer);
 }
 
-
 void EventEffectStateData::render_background_effects()
 {
     g_renderer.set_blend_mode(RenderBlendAlpha);
     g_renderer.set_sampler_filter(D3DFilterLinear);
     g_renderer.set_sampler_state(0, D3DSamplerAddressV, D3DAddressClamp);
 
-    for (std::deque<BackgroundRenderEntry>::iterator it =
-             sky_layers.begin();
+    for (std::deque<BackgroundRenderEntry>::iterator it = sky_layers.begin();
          it != sky_layers.end(); ++it) {
         CSpriteEx *sprite = it->sprite;
         if (sprite != 0) {
@@ -45,13 +42,10 @@ void EventEffectStateData::render_background_effects()
             sprite->scale_z(3.0f);
             sprite->translate(0.0f, -100.0f, 0.0f);
             g_battle_camera.place_background_sprite(sprite, 1.0f, 1.0f);
-            sprite->set_color((it->alpha << 24) |
-                              0x00ffffffu);
+            sprite->set_color((it->alpha << 24) | 0x00ffffffu);
             sprite->finalize_render();
         } else if (it != sky_layers.begin()) {
-            g_renderer.draw_rect(
-                0.0f, 0.0f, 640.0f, 480.0f,
-                it->alpha << 24, 1);
+            g_renderer.draw_rect(0.0f, 0.0f, 640.0f, 480.0f, it->alpha << 24, 1);
         }
     }
 

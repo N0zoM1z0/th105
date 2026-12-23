@@ -5,14 +5,14 @@
 #include <windows.h>
 
 extern template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
-extern template __declspec(noinline) std::string &std::string::assign(const std::string &, std::size_t, std::size_t);
+extern template __declspec(noinline) std::string &std::string::assign(const std::string &,
+                                                                      std::size_t, std::size_t);
 
 namespace th105 {
 
 extern const char replay_list_pattern[] = "Replay/*.rep";
 extern const char replay_extension_pattern[] = "*.rep";
 extern const char replay_directory_name[] = "Replay";
-
 
 CReplayList::CReplayList()
 {
@@ -24,9 +24,8 @@ CReplayList::CReplayList()
     browse_subdirectories = 1;
 }
 
-unsigned int CReplayList::format_item(
-    std::string *output,
-    std::deque<std::string>::iterator current)
+unsigned int CReplayList::format_item(std::string *output,
+                                      std::deque<std::string>::iterator current)
 {
     std::string value = *current;
     unsigned int index = current - rows.begin();
@@ -37,8 +36,7 @@ unsigned int CReplayList::format_item(
     } else {
         char path[260];
         wsprintfA(path, "%s/%s", browse_directory.c_str(), value.c_str());
-        if (get_replay_storage()->read_header_code(path) !=
-            get_current_replay_header_code()) {
+        if (get_replay_storage()->read_header_code(path) != get_current_replay_header_code()) {
             output->append("<color 404040>", 14);
             trim_item_text(&value);
             output->append(value, 0, -1);

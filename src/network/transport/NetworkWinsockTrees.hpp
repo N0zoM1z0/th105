@@ -15,12 +15,13 @@ struct NetworkPeerRecord {
     unsigned int reported_capacity;
 };
 
-typedef char NetworkPeerRecordLayout[
-    sizeof(NetworkPeerRecord) == 0x20 &&
-    offsetof(NetworkPeerRecord, slot) == 0x10 &&
-    offsetof(NetworkPeerRecord, missed_probes) == 0x14 &&
-    offsetof(NetworkPeerRecord, admission_code) == 0x18 &&
-    offsetof(NetworkPeerRecord, reported_capacity) == 0x1c ? 1 : -1];
+typedef char NetworkPeerRecordLayout[sizeof(NetworkPeerRecord) == 0x20 &&
+                                             offsetof(NetworkPeerRecord, slot) == 0x10 &&
+                                             offsetof(NetworkPeerRecord, missed_probes) == 0x14 &&
+                                             offsetof(NetworkPeerRecord, admission_code) == 0x18 &&
+                                             offsetof(NetworkPeerRecord, reported_capacity) == 0x1c
+                                         ? 1
+                                         : -1];
 
 // The address-keyed tree points into the peer vector.
 typedef std::multimap<unsigned int, NetworkPeerRecord *> NetworkPeerIndex;

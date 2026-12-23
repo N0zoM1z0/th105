@@ -10,13 +10,10 @@
 
 namespace th105 {
 
-void __cdecl CBitmapData_png_read(
-    PngStruct *png_ptr,
-    unsigned char *destination,
-    unsigned long size)
+void __cdecl CBitmapData_png_read(PngStruct *png_ptr, unsigned char *destination,
+                                  unsigned long size)
 {
-    FileReaderOwner *file =
-        static_cast<FileReaderOwner *>(png_get_io_ptr(png_ptr));
+    FileReaderOwner *file = static_cast<FileReaderOwner *>(png_get_io_ptr(png_ptr));
     file->reader->read(destination, size);
 }
 
@@ -24,14 +21,16 @@ void __cdecl CBitmapData_png_read(
 
 CBitmapData::CBitmapData()
 {
-    typedef char BitmapDataOffsets[
-        offsetof(CBitmapData, pixel_format) == 0x04 &&
-        offsetof(CBitmapData, width_pixels) == 0x08 &&
-        offsetof(CBitmapData, height_pixels) == 0x0c &&
-        offsetof(CBitmapData, row_stride_pixels) == 0x10 &&
-        offsetof(CBitmapData, rle_byte_count) == 0x14 &&
-        offsetof(CBitmapData, indexed_palette_argb1555) == 0x18 &&
-        offsetof(CBitmapData, pixel_bytes) == 0x1c ? 1 : -1];
+    typedef char
+        BitmapDataOffsets[offsetof(CBitmapData, pixel_format) == 0x04 &&
+                                  offsetof(CBitmapData, width_pixels) == 0x08 &&
+                                  offsetof(CBitmapData, height_pixels) == 0x0c &&
+                                  offsetof(CBitmapData, row_stride_pixels) == 0x10 &&
+                                  offsetof(CBitmapData, rle_byte_count) == 0x14 &&
+                                  offsetof(CBitmapData, indexed_palette_argb1555) == 0x18 &&
+                                  offsetof(CBitmapData, pixel_bytes) == 0x1c
+                              ? 1
+                              : -1];
     pixel_format = th105::BitmapFormatAuto;
     pixel_bytes = 0;
     indexed_palette_argb1555 = 0;
@@ -81,8 +80,7 @@ bool CBitmapData::load_bitmap(const char *path)
     reader->read(file_data, file_size);
 
     BmpFileHeader *file_header = reinterpret_cast<BmpFileHeader *>(file_data);
-    BmpInfoHeader *info = reinterpret_cast<BmpInfoHeader *>(
-        file_data + sizeof(BmpFileHeader));
+    BmpInfoHeader *info = reinterpret_cast<BmpInfoHeader *>(file_data + sizeof(BmpFileHeader));
     unsigned char *source = file_data + file_header->bits_offset;
     unsigned char source_bpp = info->bit_count;
 
@@ -118,8 +116,8 @@ bool CBitmapData::load_bitmap(const char *path)
             palette16 = new unsigned short[256];
             for (int index = 0; index < 256; ++index) {
                 palette16[index] = ((palette[index].red >> 3) << 10) |
-                    ((palette[index].green >> 3) << 5) |
-                    (palette[index].blue >> 3) | 0x8000;
+                                   ((palette[index].green >> 3) << 5) | (palette[index].blue >> 3) |
+                                   0x8000;
             }
             palette16[0] &= 0x7FFF;
         } else if (pixel_format == BitmapRgb24) {
@@ -157,8 +155,7 @@ bool CBitmapData::load_bitmap(const char *path)
 
     switch (pixel_format) {
     case BitmapIndexed8: {
-        unsigned char *destination =
-            new unsigned char[row_stride_pixels * height_pixels];
+        unsigned char *destination = new unsigned char[row_stride_pixels * height_pixels];
         pixel_bytes = destination;
         for (int y = 0; y < height_pixels; ++y) {
             for (int x = 0; x < width_pixels; ++x)
@@ -168,8 +165,7 @@ bool CBitmapData::load_bitmap(const char *path)
         break;
     }
     case BitmapArgb1555: {
-        unsigned short *destination =
-            new unsigned short[row_stride_pixels * height_pixels];
+        unsigned short *destination = new unsigned short[row_stride_pixels * height_pixels];
         pixel_bytes = reinterpret_cast<unsigned char *>(destination);
         if (source_bpp <= 8) {
             for (int y = 0; y < height_pixels; ++y) {
@@ -187,8 +183,7 @@ bool CBitmapData::load_bitmap(const char *path)
                         ((source[x * 3 + y * source_stride + 1] & ~7) << 2);
                     destination[x + row_stride_pixels * (height_pixels - y - 1)] |=
                         ((source[x * 3 + y * source_stride + 2] & ~7) << 7);
-                    if ((source[x * 3 + y * source_stride] |
-                         source[x * 3 + y * source_stride + 1] |
+                    if ((source[x * 3 + y * source_stride] | source[x * 3 + y * source_stride + 1] |
                          source[x * 3 + y * source_stride + 2]) == 0)
                         destination[x + row_stride_pixels * (height_pixels - y - 1)] &= 0x7FFF;
                     else
@@ -199,8 +194,7 @@ bool CBitmapData::load_bitmap(const char *path)
         break;
     }
     case BitmapRgb24: {
-        unsigned int *destination =
-            new unsigned int[row_stride_pixels * height_pixels];
+        unsigned int *destination = new unsigned int[row_stride_pixels * height_pixels];
         pixel_bytes = reinterpret_cast<unsigned char *>(destination);
         if (source_bpp <= 8) {
             for (int y = 0; y < height_pixels; ++y) {
@@ -223,16 +217,14 @@ bool CBitmapData::load_bitmap(const char *path)
                         source[x * 3 + y * source_stride + 2] == 0)
                         destination[x + row_stride_pixels * (height_pixels - y - 1)] = 0;
                     else
-                        destination[x + row_stride_pixels * (height_pixels - y - 1)] |=
-                            0xFF000000u;
+                        destination[x + row_stride_pixels * (height_pixels - y - 1)] |= 0xFF000000u;
                 }
             }
         }
         break;
     }
     case BitmapArgb32: {
-        unsigned int *destination =
-            new unsigned int[row_stride_pixels * height_pixels];
+        unsigned int *destination = new unsigned int[row_stride_pixels * height_pixels];
         pixel_bytes = reinterpret_cast<unsigned char *>(destination);
         if (source_bpp <= 8) {
             for (int y = 0; y < height_pixels; ++y) {
@@ -245,8 +237,7 @@ bool CBitmapData::load_bitmap(const char *path)
             for (int y = 0; y < height_pixels; ++y) {
                 for (int x = 0; x < width_pixels; ++x) {
                     destination[x + row_stride_pixels * (height_pixels - y - 1)] =
-                        reinterpret_cast<unsigned int *>(
-                            source + y * source_stride)[x];
+                        reinterpret_cast<unsigned int *>(source + y * source_stride)[x];
                 }
             }
         }
@@ -304,10 +295,8 @@ bool CBitmapData::load_png(const char *path)
     unsigned int row_index = 0;
     switch (pixel_format) {
     case BitmapRgb24: {
-        unsigned char *row =
-            new unsigned char[row_scale * width_pixels * info->channels];
-        unsigned char *destination =
-            new unsigned char[4 * height_pixels * row_stride_pixels];
+        unsigned char *row = new unsigned char[row_scale * width_pixels * info->channels];
+        unsigned char *destination = new unsigned char[4 * height_pixels * row_stride_pixels];
         pixel_bytes = destination;
         if (info->height > 0) {
             do {
@@ -333,8 +322,8 @@ bool CBitmapData::load_png(const char *path)
     } break;
     case BitmapArgb32: {
         unsigned int offset = 0;
-        unsigned char *pixels = new unsigned char[
-            row_scale * height_pixels * width_pixels * info->channels];
+        unsigned char *pixels =
+            new unsigned char[row_scale * height_pixels * width_pixels * info->channels];
         if (info->height > 0) {
             do {
                 png_read_row(png, pixels + offset, 0);
@@ -352,8 +341,6 @@ bool CBitmapData::load_png(const char *path)
     png_destroy_read_struct(&png, &info, 0);
     return true;
 }
-
-
 
 void CBitmapData::copy_from(const th105::BitmapSource *source)
 {
@@ -380,11 +367,12 @@ void CBitmapData::copy_from(const th105::BitmapSource *source)
 }
 
 typedef char CBitmapDataSize[sizeof(CBitmapData) == 0x20 ? 1 : -1];
-typedef char BitmapSourceLayout[
-    sizeof(th105::BitmapSource) == 0x18 &&
-    offsetof(th105::BitmapSource, row_stride_pixels) == 0x08 &&
-    offsetof(th105::BitmapSource, pixel_format) == 0x0c &&
-    offsetof(th105::BitmapSource, rle_byte_count) == 0x10 &&
-    offsetof(th105::BitmapSource, pixel_bytes) == 0x14 ? 1 : -1];
+typedef char BitmapSourceLayout[sizeof(th105::BitmapSource) == 0x18 &&
+                                        offsetof(th105::BitmapSource, row_stride_pixels) == 0x08 &&
+                                        offsetof(th105::BitmapSource, pixel_format) == 0x0c &&
+                                        offsetof(th105::BitmapSource, rle_byte_count) == 0x10 &&
+                                        offsetof(th105::BitmapSource, pixel_bytes) == 0x14
+                                    ? 1
+                                    : -1];
 
 #include "CBitmapFileLoad.cpp"

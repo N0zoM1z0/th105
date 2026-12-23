@@ -5,7 +5,6 @@
 
 namespace th105 {
 
-
 AudioSchedulerState::AudioSchedulerState()
 {
     tick_wait_ms = 16;

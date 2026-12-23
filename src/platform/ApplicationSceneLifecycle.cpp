@@ -51,6 +51,7 @@ extern "C" unsigned long __stdcall bootstrap_scene_thread(void *)
 typedef char SceneCommitListSize[sizeof(std::list<IScene *>) == 12 ? 1 : -1];
 typedef char SceneCommitActiveOffset[offsetof(ApplicationState, active_scene) == 0x7c ? 1 : -1];
 typedef char SceneCommitPendingOffset[offsetof(ApplicationState, pending_scene) == 0x80 ? 1 : -1];
-typedef char SceneCommitEventOffset[offsetof(ApplicationState, scene_disposal_event) == 0x90 ? 1 : -1];
+typedef char
+    SceneCommitEventOffset[offsetof(ApplicationState, scene_disposal_event) == 0x90 ? 1 : -1];
 typedef char SceneCommitLockOffset[offsetof(ApplicationState, scene_lock) == 0x94 ? 1 : -1];
 } // namespace th105

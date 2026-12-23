@@ -42,8 +42,7 @@ unsigned char AttackObject::next_sequence_frame()
 
 void AttackObject::previous_sequence_frame()
 {
-    frame_index = (frame_index + sequence_frame_count - 1) %
-        sequence_frame_count;
+    frame_index = (frame_index + sequence_frame_count - 1) % sequence_frame_count;
     apply_sequence_frame();
 }
 

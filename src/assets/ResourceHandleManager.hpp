@@ -15,9 +15,7 @@ struct ResourceSlotCell {
     void *resource;
 };
 
-typedef char ResourceHandleToken_size_must_be_0x04[
-    sizeof(ResourceHandleToken) == 0x04 ? 1 : -1];
-typedef char ResourceSlotCell_size_must_be_0x04[
-    sizeof(ResourceSlotCell) == 0x04 ? 1 : -1];
+typedef char ResourceHandleToken_size_must_be_0x04[sizeof(ResourceHandleToken) == 0x04 ? 1 : -1];
+typedef char ResourceSlotCell_size_must_be_0x04[sizeof(ResourceSlotCell) == 0x04 ? 1 : -1];
 
 } // namespace th105

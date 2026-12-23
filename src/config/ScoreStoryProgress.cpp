@@ -67,8 +67,7 @@ void ScoreData::refresh_story_progress()
     }
 }
 
-void ScoreData::record_story_clear(
-    int scenario_id, int difficulty)
+void ScoreData::record_story_clear(int scenario_id, int difficulty)
 {
     if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK)
         return;
@@ -78,8 +77,7 @@ void ScoreData::record_story_clear(
     story_progress_flags |= 1u << difficulty;
     if (scenario_id == CharacterTenshi)
         story_progress_flags |= FINAL_STORY_ROUTE_CLEARED;
-    story_clear_difficulty_bits[scenario_id] |=
-        (1u << difficulty);
+    story_clear_difficulty_bits[scenario_id] |= (1u << difficulty);
     arcade_reward_available[CharacterIku] = 1;
     arcade_reward_available[CharacterTenshi] = 1;
     refresh_story_progress();

@@ -16,13 +16,10 @@ CMenuConnect::CMenuConnect()
 {
     network = get_network_session();
 
-    glyph_texture.value = g_title_resource_manager.create_text_texture(
-        connect_ctor_initial_text,
-        &g_profile_ui_font,
-        256,
-        256,
-        0,
-        0).value;
+    glyph_texture.value =
+        g_title_resource_manager
+            .create_text_texture(connect_ctor_initial_text, &g_profile_ui_font, 256, 256, 0, 0)
+            .value;
     glyph_tile.set_texture(glyph_texture, 0, 0, 256, 16);
 
     number.initialize(glyph_texture, 1, 0, 15, 16, 10, 0.0f, 0, 0, 0);

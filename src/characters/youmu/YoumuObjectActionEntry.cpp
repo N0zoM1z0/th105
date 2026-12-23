@@ -48,10 +48,8 @@ void YoumuObject::finalize_action()
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
-            angle_2 = -atan2_degrees(
-                (attack_state.opponent->position_y - position_y) + 100.0,
-                (attack_state.opponent->position_x - position_x) *
-                    facing);
+            angle_2 = -atan2_degrees((attack_state.opponent->position_y - position_y) + 100.0,
+                                     (attack_state.opponent->position_x - position_x) * facing);
             if (angle_2 > spawn_params[SpawnParamHeading4] + 10.0f)
                 angle_2 = spawn_params[SpawnParamHeading4] + 10.0f;
             if (angle_2 < spawn_params[SpawnParamHeading4] - 10.0f)
@@ -69,18 +67,15 @@ void YoumuObject::finalize_action()
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             float payload[3] = {0.0f, 0.0f, 2.0f};
-            spawn_unparented_related_object(
-                YoumuObjectPhantomChildA, position_x, position_y,
-                facing,
-                1, payload, 3);
+            spawn_unparented_related_object(YoumuObjectPhantomChildA, position_x, position_y,
+                                            facing, 1, payload, 3);
         }
         return;
     }
 
     case YoumuObjectHanshaGekaiZanA: {
         rotation_y = -60.0f;
-        rotation_x =
-            30 * facing;
+        rotation_x = 30 * facing;
         attack_state.skill_index = 0;
         attack_state.remaining_hits = 1;
         if (owner_character->skill_levels[YoumuLevelHanshaGekaiZan] == 0) {
@@ -119,8 +114,7 @@ void YoumuObject::finalize_action()
         }
         if (sequence_index == 1) {
             rotation_z = unsigned_random_as_float(360);
-            rotation_x =
-                facing * spawn_params[SpawnParamHeading];
+            rotation_x = facing * spawn_params[SpawnParamHeading];
             rotation_y = static_cast<unsigned int>(selector_random_roll(30) + 50);
         }
         return;
@@ -182,14 +176,11 @@ void YoumuObject::finalize_action()
         attack_state.skill_index = 11;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            set_velocity_polar(
-                spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             float payload[3] = {0.0f, 0.0f, 1.0f};
             attack_state.remaining_hits = 1;
-            spawn_unparented_related_object(
-                YoumuObjectPhantomChildD, position_x, position_y,
-                facing,
-                1, payload, 3);
+            spawn_unparented_related_object(YoumuObjectPhantomChildD, position_x, position_y,
+                                            facing, 1, payload, 3);
         }
         if (sequence_index == 1)
             rate_0 = 0.25f;
@@ -260,8 +251,7 @@ void YoumuObject::finalize_action()
         if (sequence_index == 2) {
             float const scaled_random = unsigned_random_as_float(10) * 0.1f;
             scale_y = scaled_random + 1.0f;
-            scale_x =
-                mt19937_next_u32() + 0.75f;
+            scale_x = mt19937_next_u32() + 0.75f;
         }
         return;
 
@@ -273,8 +263,7 @@ void YoumuObject::finalize_action()
             float const scale = scaled_random + 0.5f;
             scale_x = scale;
             scale_y = scale;
-            set_velocity_polar(
-                spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rate_0 = 3.0f - unsigned_random_as_float(6);
         }
         if (sequence_index == 2) {
@@ -284,8 +273,7 @@ void YoumuObject::finalize_action()
             scale_x = scaled_x + 0.5f;
             float const scaled_y = unsigned_random_as_float(5) * 0.1f;
             scale_y = scaled_y + 0.1f;
-            reinterpret_cast<AttackObject *>(this)->
-                replace_auxiliary_sprite(991);
+            reinterpret_cast<AttackObject *>(this)->replace_auxiliary_sprite(991);
             aux_sprite->scale_x = 10.0f;
             aux_sprite->scale_y = 10.0f;
             aux_sprite->position_x = position_x;
@@ -306,8 +294,7 @@ void YoumuObject::finalize_action()
             float const scale = scaled_random + 0.5f;
             scale_x = scale;
             scale_y = scale;
-            set_velocity_polar(
-                spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             spin_0 = 5.0 - unsigned_random_as_float(10);
         }
         return;
@@ -320,8 +307,7 @@ void YoumuObject::finalize_action()
             velocity_y = 4.0f;
         if (sequence_index == 4) {
             rotation_z = unsigned_random_as_float(360);
-            rotation_x =
-                facing * spawn_params[SpawnParamHeading];
+            rotation_x = facing * spawn_params[SpawnParamHeading];
             rotation_y = static_cast<unsigned int>(selector_random_roll(30) + 50);
         }
         return;
@@ -349,31 +335,24 @@ void YoumuObject::finalize_action()
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             rotation_z = unsigned_random_as_float(360);
-            float const scaled_random =
-                unsigned_random_as_float(10) * 0.1f;
+            float const scaled_random = unsigned_random_as_float(10) * 0.1f;
             float const scale = scaled_random + 0.5f;
             scale_x = scale;
             scale_y = scale;
-            set_velocity_polar(
-                spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            spin_0 =
-                3.0 - unsigned_random_as_float(6);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            spin_0 = 3.0 - unsigned_random_as_float(6);
         }
         if (sequence_index == 2)
             rotation_z = spawn_params[SpawnParamHeading];
         if (sequence_index == 3) {
-            double const horizontal_random =
-                unsigned_random_as_float(80) - 40.0;
-            rotation_x = horizontal_random *
-                facing;
+            double const horizontal_random = unsigned_random_as_float(80) - 40.0;
+            rotation_x = horizontal_random * facing;
             rotation_y = unsigned_random_as_float(80) - 40.0;
             attack_state.remaining_hits = 1;
         }
         if (sequence_index == 4) {
-            double const horizontal_random =
-                unsigned_random_as_float(80) - 40.0;
-            rotation_x = horizontal_random *
-                facing;
+            double const horizontal_random = unsigned_random_as_float(80) - 40.0;
+            rotation_x = horizontal_random * facing;
             rotation_y = unsigned_random_as_float(80) - 40.0;
             attack_state.remaining_hits = 1;
         }
@@ -413,10 +392,8 @@ void YoumuObject::finalize_action()
             float const scale = scaled_random + 0.5f;
             scale_x = scale;
             scale_y = scale;
-            set_velocity_polar(
-                spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            unsigned int const decay_roll =
-                selector_random_roll(6);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            unsigned int const decay_roll = selector_random_roll(6);
             spin_0 = 3.0f - decay_roll;
             attack_state.remaining_hits = 1;
         }
@@ -427,8 +404,7 @@ void YoumuObject::finalize_action()
             scale_x = scaled_x + 0.5f;
             float const scaled_y = unsigned_random_as_float(5) * 0.1f;
             scale_y = scaled_y + 0.1f;
-            reinterpret_cast<AttackObject *>(this)->
-                replace_auxiliary_sprite(991);
+            reinterpret_cast<AttackObject *>(this)->replace_auxiliary_sprite(991);
             aux_sprite->scale_x = 10.0f;
             aux_sprite->scale_y = 10.0f;
             aux_sprite->position_x = position_x;
@@ -445,10 +421,8 @@ void YoumuObject::finalize_action()
             float const scale = scaled_random + 0.5f;
             scale_x = scale;
             scale_y = scale;
-            set_velocity_polar(
-                spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            unsigned int const decay_roll =
-                selector_random_roll(10);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            unsigned int const decay_roll = selector_random_roll(10);
             spin_0 = 5.0f - decay_roll;
             attack_state.remaining_hits = 1;
         }
@@ -463,14 +437,12 @@ void YoumuObject::finalize_action()
         }
         if (sequence_index == FRAGMENT_SHOT) {
             rotation_z = spawn_params[SpawnParamHeading];
-            set_velocity_polar(
-                spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             attack_state.remaining_hits = 1;
         }
         if (sequence_index == RING_SHOT) {
             rotation_z = spawn_params[SpawnParamHeading];
-            set_velocity_polar(
-                spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             attack_state.remaining_hits = 1;
         }
         if (sequence_index == SLASH_FLASH)

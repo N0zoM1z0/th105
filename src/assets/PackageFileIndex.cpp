@@ -12,7 +12,8 @@ namespace th105 {
 #pragma optimize("s", on)
 #endif
 static __forceinline bool update_existing_package_entry(PackageFileIndexNode *&node,
-    const char *path, unsigned archive_index, unsigned size, unsigned offset)
+                                                        const char *path, unsigned archive_index,
+                                                        unsigned size, unsigned offset)
 {
     while (_stricmp(node->path, path) != 0) {
         if (node->next == 0)
@@ -26,13 +27,11 @@ static __forceinline bool update_existing_package_entry(PackageFileIndexNode *&n
 }
 
 // 0x0041BCF0: the three temporary owners live until insert returns.
-void __stdcall register_package_file_entry(
-    const char *path, unsigned int archive_index,
-    unsigned int size, unsigned int offset)
+void __stdcall register_package_file_entry(const char *path, unsigned int archive_index,
+                                           unsigned int size, unsigned int offset)
 {
-    unsigned int hash = case_insensitive_crc32(
-        reinterpret_cast<const unsigned char *>(path),
-        strlen(path));
+    unsigned int hash =
+        case_insensitive_crc32(reinterpret_cast<const unsigned char *>(path), strlen(path));
     const PackagePath source = {path};
     PackageEntryMap::iterator entry = g_package_archive_store.entries.find(hash);
     if (entry == g_package_archive_store.entries.end()) {

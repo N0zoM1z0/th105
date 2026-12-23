@@ -14,14 +14,13 @@ namespace th105 {
 // bytes, with its tracked objects at +0x54. Its render-each member is a
 // multiple-inheritance pointer to member.
 template <typename ObjectType>
-class SystemEffectManager
-    : public TObjectManagerBase<ObjectType, ::SystemEffectObjectBase> {
+class SystemEffectManager : public TObjectManagerBase<ObjectType, ::SystemEffectObjectBase> {
 public:
     ObjectType *spawn(const char *path, short display_profile, float x, float y);
     void render_each(void (::SystemEffectObjectBase::*method)());
 };
 
-typedef char SystemEffectManager_size_must_be_0x60[
-    sizeof(SystemEffectManager< ::SystemEffectObject>) == 0x60 ? 1 : -1];
+typedef char SystemEffectManager_size_must_be_0x60
+    [sizeof(SystemEffectManager< ::SystemEffectObject>) == 0x60 ? 1 : -1];
 
 } // namespace th105

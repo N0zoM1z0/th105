@@ -2,7 +2,8 @@
 #include <cstring>
 
 namespace th105 {
-bool PaletteDecodeMode::load_palette(const char *path, PaletteData *palette, unsigned char output_format)
+bool PaletteDecodeMode::load_palette(const char *path, PaletteData *palette,
+                                     unsigned char output_format)
 {
     if (encoded) {
         char palette_path[260];

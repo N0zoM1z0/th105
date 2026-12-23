@@ -9,12 +9,13 @@
 #include <windows.h>
 #include <mmsystem.h>
 
-
 namespace th105 {
 
-typedef char SceneInterpolationEntry_size[
-    sizeof(SceneInterpolationEntry) == 0x18 &&
-    offsetof(SceneInterpolationEntry, command_id) == 0x14 ? 1 : -1];
+typedef char
+    SceneInterpolationEntry_size[sizeof(SceneInterpolationEntry) == 0x18 &&
+                                         offsetof(SceneInterpolationEntry, command_id) == 0x14
+                                     ? 1
+                                     : -1];
 bool SceneRenderCluster::advance_timeline()
 {
     notify_fired = 0;
@@ -43,70 +44,47 @@ bool SceneRenderCluster::advance_timeline()
 
             switch (it->command_id) {
             case TimelineTranslateX:
-                interpolate_scene_float(
-                    &object->translate_x, &object->translate_base_x,
-                    &*it,
-                    smoothed_elapsed_ms);
+                interpolate_scene_float(&object->translate_x, &object->translate_base_x, &*it,
+                                        smoothed_elapsed_ms);
                 break;
             case TimelineTranslateY:
-                interpolate_scene_float(
-                    &object->translate_y, &object->translate_base_y,
-                    &*it,
-                    smoothed_elapsed_ms);
+                interpolate_scene_float(&object->translate_y, &object->translate_base_y, &*it,
+                                        smoothed_elapsed_ms);
                 break;
             case TimelineRed:
-                interpolate_scene_byte(
-                    &object->red, &object->red_base,
-                    &*it,
-                    smoothed_elapsed_ms);
+                interpolate_scene_byte(&object->red, &object->red_base, &*it, smoothed_elapsed_ms);
                 break;
             case TimelineGreen:
-                interpolate_scene_byte(
-                    &object->green, &object->green_base,
-                    &*it,
-                    smoothed_elapsed_ms);
+                interpolate_scene_byte(&object->green, &object->green_base, &*it,
+                                       smoothed_elapsed_ms);
                 break;
             case TimelineBlue:
-                interpolate_scene_byte(
-                    &object->blue, &object->blue_base,
-                    &*it,
-                    smoothed_elapsed_ms);
+                interpolate_scene_byte(&object->blue, &object->blue_base, &*it,
+                                       smoothed_elapsed_ms);
                 break;
             case TimelineUvWidth:
-                interpolate_scene_float(
-                    &object->uv_width, &object->uv_base_width,
-                    &*it,
-                    smoothed_elapsed_ms);
+                interpolate_scene_float(&object->uv_width, &object->uv_base_width, &*it,
+                                        smoothed_elapsed_ms);
                 break;
             case TimelineUvHeight:
-                interpolate_scene_float(
-                    &object->uv_height, &object->uv_base_height,
-                    &*it,
-                    smoothed_elapsed_ms);
+                interpolate_scene_float(&object->uv_height, &object->uv_base_height, &*it,
+                                        smoothed_elapsed_ms);
                 break;
             case TimelineAlpha:
-                interpolate_scene_byte(
-                    &object->alpha, &object->alpha_base,
-                    &*it,
-                    smoothed_elapsed_ms);
+                interpolate_scene_byte(&object->alpha, &object->alpha_base, &*it,
+                                       smoothed_elapsed_ms);
                 break;
             case TimelineScaleX:
-                interpolate_scene_float(
-                    &object->scale_x, &object->scale_base_x,
-                    &*it,
-                    smoothed_elapsed_ms);
+                interpolate_scene_float(&object->scale_x, &object->scale_base_x, &*it,
+                                        smoothed_elapsed_ms);
                 break;
             case TimelineScaleY:
-                interpolate_scene_float(
-                    &object->scale_y, &object->scale_base_y,
-                    &*it,
-                    smoothed_elapsed_ms);
+                interpolate_scene_float(&object->scale_y, &object->scale_base_y, &*it,
+                                        smoothed_elapsed_ms);
                 break;
             case TimelineRotate:
-                interpolate_scene_float(
-                    &object->rotation_z, &object->rotation_base_z,
-                    &*it,
-                    smoothed_elapsed_ms);
+                interpolate_scene_float(&object->rotation_z, &object->rotation_base_z, &*it,
+                                        smoothed_elapsed_ms);
                 break;
             default:
                 break;

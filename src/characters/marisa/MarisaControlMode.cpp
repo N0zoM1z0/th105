@@ -22,7 +22,8 @@ void Marisa::update_control_mode()
     input_ab = 0;
     input_bc = 0;
 
-    if (current_action > FighterLastBeforeHitReaction && current_action < FighterStandingGuardFirst) {
+    if (current_action > FighterLastBeforeHitReaction &&
+        current_action < FighterStandingGuardFirst) {
         control_step = 0;
         control_phase = 0;
         cpu_input_plan = CPU_PLAN_UNSELECTED;
@@ -39,9 +40,10 @@ void Marisa::update_control_mode()
 
     const short record_id = (&hand[0])->record_id;
     switch (record_id) {
-    case MarisaStoryPolarisUnique + DifficultyEasy: case MarisaStoryPolarisUnique + DifficultyNormal:
-    case MarisaStoryPolarisUnique + DifficultyHard: case MarisaStoryPolarisUnique + DifficultyLunatic:
-        {
+    case MarisaStoryPolarisUnique + DifficultyEasy:
+    case MarisaStoryPolarisUnique + DifficultyNormal:
+    case MarisaStoryPolarisUnique + DifficultyHard:
+    case MarisaStoryPolarisUnique + DifficultyLunatic: {
         if (control_phase == 0) {
             if (current_action == FighterStoryIdle || current_action == FighterStand) {
                 set_action(FighterStorySpellDeclare);
@@ -52,8 +54,8 @@ void Marisa::update_control_mode()
         if (control_phase == 1 && attack_state.opponent->attack_state.health > 0 &&
             (current_action == FighterStoryIdle || current_action == FighterStand)) {
             face_opponent_and_flip_horizontal_velocity();
-            policy_x = -static_cast<float>(
-                static_cast<unsigned int>(selector_random_roll(10))) - 10.0;
+            policy_x =
+                -static_cast<float>(static_cast<unsigned int>(selector_random_roll(10))) - 10.0;
             policy_y = 12.0f;
             policy_scale = 0.5f;
             set_action(FighterStoryJump + 2);
@@ -75,10 +77,12 @@ void Marisa::update_control_mode()
         }
         if (control_phase == 3 && attack_state.opponent->attack_state.health > 0 &&
             (current_action == FighterStoryIdle || current_action == FighterStand)) {
-            if (position_x > 640.0f) facing = -1;
-            else facing = 1;
-            policy_x = static_cast<float>(
-                static_cast<unsigned int>(selector_random_roll(10))) + 10.0;
+            if (position_x > 640.0f)
+                facing = -1;
+            else
+                facing = 1;
+            policy_x =
+                static_cast<float>(static_cast<unsigned int>(selector_random_roll(10))) + 10.0;
             policy_y = 12.5f;
             policy_scale = 0.4f;
             set_action(FighterStoryJump + 1);
@@ -93,9 +97,10 @@ void Marisa::update_control_mode()
         return;
     }
 
-    case MarisaStoryOrrerysUniverse + DifficultyEasy: case MarisaStoryOrrerysUniverse + DifficultyNormal:
-    case MarisaStoryOrrerysUniverse + DifficultyHard: case MarisaStoryOrrerysUniverse + DifficultyLunatic:
-        {
+    case MarisaStoryOrrerysUniverse + DifficultyEasy:
+    case MarisaStoryOrrerysUniverse + DifficultyNormal:
+    case MarisaStoryOrrerysUniverse + DifficultyHard:
+    case MarisaStoryOrrerysUniverse + DifficultyLunatic: {
         if (control_phase == 0) {
             if (current_action == FighterStoryIdle || current_action == FighterStand) {
                 set_action(FighterStorySpellDeclare);
@@ -103,20 +108,22 @@ void Marisa::update_control_mode()
                 return;
             }
         }
-        if (control_phase == 1 && (current_action == FighterStoryIdle || current_action == FighterStand)) {
+        if (control_phase == 1 &&
+            (current_action == FighterStoryIdle || current_action == FighterStand)) {
             face_opponent_and_flip_horizontal_velocity();
             set_action(MarisaOrrerysUniversePattern);
             control_phase = 2;
             return;
         }
-        if (control_phase == 2 && current_action == MarisaOrrerysUniversePattern && sequence_index == 4) {
+        if (control_phase == 2 && current_action == MarisaOrrerysUniversePattern &&
+            sequence_index == 4) {
             control_phase = 3;
             return;
         }
-        if (control_phase == 3 && current_action == MarisaOrrerysUniversePattern && sequence_index == 4 &&
-            control_delay <= 0) {
-            control_phase = static_cast<float>(
-                    static_cast<unsigned int>(selector_random_roll(3))) + 4.0;
+        if (control_phase == 3 && current_action == MarisaOrrerysUniversePattern &&
+            sequence_index == 4 && control_delay <= 0) {
+            control_phase =
+                static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 4.0;
             select_sequence(control_phase + 1);
             if (control_phase == 4)
                 control_delay = 80;
@@ -125,26 +132,26 @@ void Marisa::update_control_mode()
             if (control_phase == 6)
                 control_delay = 240;
         }
-        if (control_phase == 4 && current_action == MarisaOrrerysUniversePattern && sequence_index == 5 &&
-            control_delay <= 0) {
+        if (control_phase == 4 && current_action == MarisaOrrerysUniversePattern &&
+            sequence_index == 5 && control_delay <= 0) {
             control_phase = 7;
             select_sequence(4);
             control_delay = 80;
         }
-        if (control_phase == 5 && current_action == MarisaOrrerysUniversePattern && sequence_index == 6 &&
-            control_delay <= 0) {
+        if (control_phase == 5 && current_action == MarisaOrrerysUniversePattern &&
+            sequence_index == 6 && control_delay <= 0) {
             control_phase = 7;
             select_sequence(4);
             control_delay = 80;
         }
-        if (control_phase == 6 && current_action == MarisaOrrerysUniversePattern && sequence_index == 7 &&
-            control_delay <= 0) {
+        if (control_phase == 6 && current_action == MarisaOrrerysUniversePattern &&
+            sequence_index == 7 && control_delay <= 0) {
             control_phase = 7;
             select_sequence(4);
             control_delay = 80;
         }
-        if (control_phase == 7 && current_action == MarisaOrrerysUniversePattern && sequence_index == 4 &&
-            control_delay <= 0) {
+        if (control_phase == 7 && current_action == MarisaOrrerysUniversePattern &&
+            sequence_index == 4 && control_delay <= 0) {
             control_phase = 3;
             select_sequence(2);
             control_delay = 30;
@@ -152,9 +159,10 @@ void Marisa::update_control_mode()
         return;
     }
 
-    case MarisaStoryFruitfulMasterSpark + DifficultyEasy: case MarisaStoryFruitfulMasterSpark + DifficultyNormal:
-    case MarisaStoryFruitfulMasterSpark + DifficultyHard: case MarisaStoryFruitfulMasterSpark + DifficultyLunatic:
-        {
+    case MarisaStoryFruitfulMasterSpark + DifficultyEasy:
+    case MarisaStoryFruitfulMasterSpark + DifficultyNormal:
+    case MarisaStoryFruitfulMasterSpark + DifficultyHard:
+    case MarisaStoryFruitfulMasterSpark + DifficultyLunatic: {
         if (control_phase == 0) {
             if (current_action == FighterStoryIdle || current_action == FighterStand) {
                 set_action(FighterStorySpellDeclare);
@@ -165,8 +173,8 @@ void Marisa::update_control_mode()
         if (control_phase == 1 && attack_state.opponent->attack_state.health > 0 &&
             (current_action == FighterStoryIdle || current_action == FighterStand)) {
             face_opponent_and_flip_horizontal_velocity();
-            policy_x = -static_cast<float>(
-                static_cast<unsigned int>(selector_random_roll(10))) - 10.0;
+            policy_x =
+                -static_cast<float>(static_cast<unsigned int>(selector_random_roll(10))) - 10.0;
             policy_y = 12.0f;
             policy_scale = 0.5f;
             set_action(FighterStoryJump + 2);
@@ -190,10 +198,11 @@ void Marisa::update_control_mode()
         }
         if (control_phase == 3 && attack_state.opponent->attack_state.health > 0 &&
             (current_action == FighterStoryIdle || current_action == FighterStand)) {
-            if (position_x > 640.0f) facing = -1;
-            else facing = 1;
-            policy_x = static_cast<float>(
-                static_cast<unsigned int>(selector_random_roll(5))) + 5.0;
+            if (position_x > 640.0f)
+                facing = -1;
+            else
+                facing = 1;
+            policy_x = static_cast<float>(static_cast<unsigned int>(selector_random_roll(5))) + 5.0;
             policy_y = 12.5f;
             policy_scale = 0.4f;
             set_action(FighterStoryJump + 1);

@@ -10,15 +10,15 @@ namespace th105 {
 // Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
 // Skill card 100 + 4 * variant + slot selects the variant.
 enum YukariSkillAction {
-    YukariSkillTamatebako = 500, // 236
-    YukariSkillItarutokoroSeizan = 505, // 236
-    YukariSkillMiwakuNoEsa = 510, // 236
-    YukariSkillZenjiYouchou = 520, // 623
-    YukariSkillGensouManjiGasa = 525, // 623
-    YukariSkillChinsekiSouryuu = 540, // ?
+    YukariSkillTamatebako = 500,               // 236
+    YukariSkillItarutokoroSeizan = 505,        // 236
+    YukariSkillMiwakuNoEsa = 510,              // 236
+    YukariSkillZenjiYouchou = 520,             // 623
+    YukariSkillGensouManjiGasa = 525,          // 623
+    YukariSkillChinsekiSouryuu = 540,          // ?
     YukariSkillMatterAntimatterUniverse = 545, // ?
-    YukariSkillGensouKyousouAna = 560, // 421
-    YukariSkillNikutaiBunkaiKi = 565 // 421
+    YukariSkillGensouKyousouAna = 560,         // 421
+    YukariSkillNikutaiBunkaiKi = 565           // 421
 };
 
 // Indices into skill_levels: command slot + 4 * form, so the levels of
@@ -111,9 +111,7 @@ enum YukariObjectAction {
 };
 
 // Later stages, unselected alternates and event actions of the story patterns.
-enum YukariStoryStageAction {
-    YukariStoryEventVolley = 794
-};
+enum YukariStoryStageAction { YukariStoryEventVolley = 794 };
 
 // Scenario commands only this fighter's handler implements.
 enum YukariStoryCommand {

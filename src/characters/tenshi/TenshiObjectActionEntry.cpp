@@ -13,20 +13,19 @@ using namespace th105;
 // 0x00657150: initial state of each TenshiObject action.
 namespace th105 {
 
-#define SPAWN_CHILD(a, x, y, l)                                                         \
-    spawn_parented_related_object(a, x, y, facing, l, \
-                                  payload, 3)
-#define SPAWN_FREE(a, l)                                                                              \
-    spawn_unparented_related_object(a, position_x, position_y, facing, \
-                                    l, payload, 3)
+#define SPAWN_CHILD(a, x, y, l) spawn_parented_related_object(a, x, y, facing, l, payload, 3)
+#define SPAWN_FREE(a, l) \
+    spawn_unparented_related_object(a, position_x, position_y, facing, l, payload, 3)
 
-__forceinline static float random_float(int n) {
+__forceinline static float random_float(int n)
+{
     return static_cast<unsigned>(selector_random_roll(n));
 }
 
 } // namespace th105
 
-void TenshiObject::finalize_action() {
+void TenshiObject::finalize_action()
+{
     velocity_x = 0;
     velocity_y = 0;
     work_float_0 = 0;
@@ -512,7 +511,8 @@ void TenshiObject::finalize_action() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 10;
-            SPAWN_CHILD(TenshiStoryObjectEarthCalmingStone, position_x, stage_surface_height_at_x(this), -1);
+            SPAWN_CHILD(TenshiStoryObjectEarthCalmingStone, position_x,
+                        stage_surface_height_at_x(this), -1);
             replace_auxiliary_sprite(990);
             aux_sprite->scale_x = 4;
             aux_sprite->scale_y = 4;
@@ -603,11 +603,13 @@ void TenshiObject::finalize_action() {
             payload[1] = 180;
             payload[2] = 9;
             SPAWN_CHILD(TenshiStoryObjectScarletWeatherRhapsody,
-                  lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                         100.0 * facing +
-                                     position_x,
-                  lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * 100.0 + position_y,
-                  1);
+                        lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                                100.0 * facing +
+                            position_x,
+                        lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                                100.0 +
+                            position_y,
+                        1);
         }
         return;
     }
@@ -647,13 +649,11 @@ void TenshiObject::finalize_action() {
                 payload[0] = random_float(30) + n * 45.0;
                 if (payload[0] >= 0 && payload[0] <= 180)
                     spawn_unparented_related_object(TenshiObjectPunishmentPillar, position_x,
-                                                    stage_surface_height_at_x(this),
-                                                    facing, 1,
+                                                    stage_surface_height_at_x(this), facing, 1,
                                                     payload, 3);
                 else
                     spawn_unparented_related_object(TenshiObjectPunishmentPillar, position_x,
-                                                    stage_surface_height_at_x(this),
-                                                    facing, -1,
+                                                    stage_surface_height_at_x(this), facing, -1,
                                                     payload, 3);
             }
         }

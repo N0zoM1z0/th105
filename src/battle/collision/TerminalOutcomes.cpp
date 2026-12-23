@@ -5,9 +5,7 @@
 
 namespace th105 {
 
-void CBattleManagerBase::apply_guard_crush(
-    ::AttackObject *candidate,
-    Character *fighter)
+void CBattleManagerBase::apply_guard_crush(::AttackObject *candidate, Character *fighter)
 {
     CharacterFrameData *frame = candidate->attack_state.prepared_frame;
     fighter->crush_spirit_orbs(1);
@@ -27,9 +25,8 @@ void CBattleManagerBase::apply_guard_crush(
 
     if (candidate->attack_state.credited_fighter->card_gauge_drain_fraction > 0.0f) {
         collision_card_drain_by_side[fighter->player_index] +=
-            static_cast<short>(
-                (static_cast<short>(frame->guard_card_gain) / 2) *
-                candidate->attack_state.credited_fighter->card_gauge_drain_fraction);
+            static_cast<short>((static_cast<short>(frame->guard_card_gain) / 2) *
+                               candidate->attack_state.credited_fighter->card_gauge_drain_fraction);
     }
 
     update_fighter_facing_from_other_x(fighter);

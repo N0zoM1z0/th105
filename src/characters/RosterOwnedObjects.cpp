@@ -1,11 +1,11 @@
 #include "characters/RosterObjectPools.hpp"
 #include "characters/TrackedObjectList.hpp"
 
-#define TH105_INSTANTIATE_TRACKED_LIST(FighterName)                            \
-    template FighterName##Object *                                             \
-        TObjectManagerBase<FighterName##Object, CharacterObject>::acquire_and_link_object(); \
-    template void                                                              \
-        TObjectManagerBase<FighterName##Object, CharacterObject>::preallocate_object_pool(unsigned)
+#define TH105_INSTANTIATE_TRACKED_LIST(FighterName)                                      \
+    template FighterName##Object *                                                       \
+    TObjectManagerBase<FighterName##Object, CharacterObject>::acquire_and_link_object(); \
+    template void                                                                        \
+    TObjectManagerBase<FighterName##Object, CharacterObject>::preallocate_object_pool(unsigned)
 
 TH105_INSTANTIATE_TRACKED_LIST(Reimu);
 TH105_INSTANTIATE_TRACKED_LIST(Marisa);

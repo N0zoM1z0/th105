@@ -63,14 +63,17 @@ bool ScoreData::load()
             StoryCardResultRecord record;
             decoded.read(&record, sizeof(record));
             bool found = false;
-            for (unsigned previous = 0; previous < story_card_results[character].size(); ++previous) {
-                if (record.opponent_character == story_card_results[character][previous].opponent_character &&
+            for (unsigned previous = 0; previous < story_card_results[character].size();
+                 ++previous) {
+                if (record.opponent_character ==
+                        story_card_results[character][previous].opponent_character &&
                     record.record_id == story_card_results[character][previous].record_id) {
                     found = true;
                     break;
                 }
             }
-            if (!found) story_card_results[character].push_back(record);
+            if (!found)
+                story_card_results[character].push_back(record);
         }
     }
     refresh_story_progress();

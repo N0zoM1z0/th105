@@ -37,8 +37,7 @@ bool ScenarioResultResource::update()
             int wave_input = (phase_frame - 10 * i - 10) * 3;
             if (wave_input >= 1 && wave_input <= 89) {
                 ::CDesignObjectBase *object = panels[i + 1];
-                object->origin_x =
-                    (1.0f - lookup_orientation_cosine(wave_input)) * -640.0f;
+                object->origin_x = (1.0f - lookup_orientation_cosine(wave_input)) * -640.0f;
                 object->origin_y = 0.0f;
             }
         }

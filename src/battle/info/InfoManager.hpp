@@ -69,20 +69,23 @@ struct CInfoManagerStory : CInfoManagerBase {
 };
 
 typedef char InfoManagerStorySize[sizeof(CInfoManagerStory) == 0x610 ? 1 : -1];
-typedef char InfoManagerStoryPanels[
-    offsetof(CInfoManagerStory, player_panel) == 0x498 &&
-    offsetof(CInfoManagerStory, opponent_panel) == 0x590 ? 1 : -1];
+typedef char InfoManagerStoryPanels[offsetof(CInfoManagerStory, player_panel) == 0x498 &&
+                                            offsetof(CInfoManagerStory, opponent_panel) == 0x590
+                                        ? 1
+                                        : -1];
 typedef char InfoManagerBaseSize[sizeof(CInfoManagerBase) == 0x498 ? 1 : -1];
-typedef char InfoManagerBaseOffsets[
-    offsetof(CInfoManagerBase, hud_effects) == 0x004 &&
-    offsetof(CInfoManagerBase, upper) == 0x098 &&
-    offsetof(CInfoManagerBase, lower) == 0x0cc &&
-    offsetof(CInfoManagerBase, combo_display) == 0x100 &&
-    offsetof(CInfoManagerBase, combo_counters) == 0x16c &&
-    offsetof(CInfoManagerBase, spell_banners) == 0x1d4 &&
-    offsetof(CInfoManagerBase, fighter_portraits) == 0x47c &&
-    offsetof(CInfoManagerBase, update_ticks) == 0x484 &&
-    offsetof(CInfoManagerBase, slide_progress) == 0x494 ? 1 : -1];
+typedef char
+    InfoManagerBaseOffsets[offsetof(CInfoManagerBase, hud_effects) == 0x004 &&
+                                   offsetof(CInfoManagerBase, upper) == 0x098 &&
+                                   offsetof(CInfoManagerBase, lower) == 0x0cc &&
+                                   offsetof(CInfoManagerBase, combo_display) == 0x100 &&
+                                   offsetof(CInfoManagerBase, combo_counters) == 0x16c &&
+                                   offsetof(CInfoManagerBase, spell_banners) == 0x1d4 &&
+                                   offsetof(CInfoManagerBase, fighter_portraits) == 0x47c &&
+                                   offsetof(CInfoManagerBase, update_ticks) == 0x484 &&
+                                   offsetof(CInfoManagerBase, slide_progress) == 0x494
+                               ? 1
+                               : -1];
 typedef char InfoManagerNormalSize[sizeof(CInfoManager) == 0x688 ? 1 : -1];
 typedef char InfoManagerNormalRecords[offsetof(CInfoManager, records) == 0x498 ? 1 : -1];
 

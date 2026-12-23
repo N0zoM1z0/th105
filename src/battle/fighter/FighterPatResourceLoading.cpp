@@ -14,14 +14,15 @@
 #include "battle/animation/PatGroup.cpp"
 #include "battle/scenario/ScenarioEventNameResolver.hpp"
 
-
 namespace th105 {
 
-typedef char PatActionOffsetAndOwnerFlags[
-    offsetof(CharacterFrameData, airborne_hit_action) == 0x36 &&
-    offsetof(CharacterFrameData, ground_hit_action_override) == 0x38 &&
-    offsetof(CharacterFrameData, reaction_action_offset) == 0x48 &&
-    offsetof(CharacterFrameData, owner_combo_modifier_bits) == 0x49 ? 1 : -1];
+typedef char PatActionOffsetAndOwnerFlags
+    [offsetof(CharacterFrameData, airborne_hit_action) == 0x36 &&
+             offsetof(CharacterFrameData, ground_hit_action_override) == 0x38 &&
+             offsetof(CharacterFrameData, reaction_action_offset) == 0x48 &&
+             offsetof(CharacterFrameData, owner_combo_modifier_bits) == 0x49
+         ? 1
+         : -1];
 
 // PatGroup occupies a full deque block; these are the checked iterator's
 // reads from the 0x65c deque after an append.
@@ -33,18 +34,18 @@ struct PatGroupDequeReadView {
     unsigned element_count;
 };
 
-typedef char PatGroupDequeReadView_layout[
-    sizeof(PatGroupDequeReadView) == sizeof(std::deque<PatGroup>) &&
-    sizeof(PatGroup) == 0x20 &&
-    offsetof(PatGroupDequeReadView, block_map) == 4 &&
-    offsetof(PatGroupDequeReadView, map_capacity) == 8 &&
-    offsetof(PatGroupDequeReadView, first_element_offset) == 0x0c &&
-    offsetof(PatGroupDequeReadView, element_count) == 0x10 ? 1 : -1];
+typedef char PatGroupDequeReadView_layout
+    [sizeof(PatGroupDequeReadView) == sizeof(std::deque<PatGroup>) && sizeof(PatGroup) == 0x20 &&
+             offsetof(PatGroupDequeReadView, block_map) == 4 &&
+             offsetof(PatGroupDequeReadView, map_capacity) == 8 &&
+             offsetof(PatGroupDequeReadView, first_element_offset) == 0x0c &&
+             offsetof(PatGroupDequeReadView, element_count) == 0x10
+         ? 1
+         : -1];
 
 static __forceinline PatGroup &checked_last_pat_group(const std::deque<PatGroup> &groups)
 {
-    const PatGroupDequeReadView &q =
-        reinterpret_cast<const PatGroupDequeReadView &>(groups);
+    const PatGroupDequeReadView &q = reinterpret_cast<const PatGroupDequeReadView &>(groups);
     unsigned offset = q.first_element_offset;
     const unsigned end = offset + q.element_count;
     if (offset > end)
@@ -83,8 +84,7 @@ void Character::load_pat_data_and_palette_resources()
         char resource_path[260];
         read_file_buffer(file.reader, filename, 128);
         wsprintfA(resource_path, "data/character/%s/%s", character, filename);
-        texture_handles->at(index) =
-            g_title_resource_manager.load_texture(resource_path, 0, 0);
+        texture_handles->at(index) = g_title_resource_manager.load_texture(resource_path, 0, 0);
     }
 
     std::list<int> alias_keys;
@@ -202,8 +202,10 @@ void Character::load_pat_data_and_palette_resources()
             read_file_buffer(file.reader, &frame.indexed_event, 2);
             read_file_buffer(file.reader, &frame.effect, 2);
             // The file stores a word here, then a separate combo-modifier byte.
-            read_file_buffer(file.reader, reinterpret_cast<unsigned char *>(&frame) +
-                             offsetof(CharacterFrameData, reaction_action_offset), 2);
+            read_file_buffer(file.reader,
+                             reinterpret_cast<unsigned char *>(&frame) +
+                                 offsetof(CharacterFrameData, reaction_action_offset),
+                             2);
             read_file_buffer(file.reader, &frame.owner_combo_modifier_bits, 1);
             read_file_buffer(file.reader, &frame.state_flags, 4);
             read_file_buffer(file.reader, &frame.attack_flags, 4);
@@ -237,9 +239,11 @@ void Character::load_pat_data_and_palette_resources()
         }
     }
     while (!alias_targets.empty()) {
-        std::map<int, PatGroup *>::iterator found = attack_state.action_tree->find(alias_targets.back());
+        std::map<int, PatGroup *>::iterator found =
+            attack_state.action_tree->find(alias_targets.back());
         if (found != attack_state.action_tree->end())
-            attack_state.action_tree->insert(std::pair<int, PatGroup *>(alias_keys.back(), found->second));
+            attack_state.action_tree->insert(
+                std::pair<int, PatGroup *>(alias_keys.back(), found->second));
         alias_keys.pop_back();
         alias_targets.pop_back();
     }

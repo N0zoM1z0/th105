@@ -71,9 +71,8 @@ unsigned char Reimu::handle_character_event(int event_code)
     case StoryCommandCarriedAway: {
         set_action(FighterStoryEvent8Action);
         float copied_words[3] = {0.0f, 0.0f, 0.0f};
-        spawn_owned_object_via_manager(
-            FighterObjectStoryCarrier, position_x, position_y, 1, 1,
-            copied_words, 3);
+        spawn_owned_object_via_manager(FighterObjectStoryCarrier, position_x, position_y, 1, 1,
+                                       copied_words, 3);
         return false;
     }
 
@@ -116,8 +115,7 @@ unsigned char Reimu::handle_character_event(int event_code)
     case StoryCommandAppearBehindOpponent: {
         Character *const other = attack_state.opponent;
         position_y = 960.0f;
-        position_x = other->position_x +
-            250 * other->facing;
+        position_x = other->position_x + 250 * other->facing;
         facing = -other->facing;
         set_action(FighterStoryEntranceLeap);
         return false;
@@ -140,7 +138,6 @@ unsigned char Reimu::handle_character_event(int event_code)
     enter_exit_pose:
         set_action(FighterStoryReturnRight);
         return false;
-
     }
     return true;
 }

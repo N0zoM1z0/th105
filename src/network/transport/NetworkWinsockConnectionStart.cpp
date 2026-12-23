@@ -8,8 +8,7 @@
 
 namespace th105 {
 
-static void __stdcall clear_connection_endpoints(
-    std::vector<NetworkSocketAddress> &endpoints)
+static void __stdcall clear_connection_endpoints(std::vector<NetworkSocketAddress> &endpoints)
 {
     endpoints.clear();
 }
@@ -24,8 +23,8 @@ static __forceinline bool connection_worker_active(const BattleThreadHandle &wor
     return false;
 }
 
-char CNetworkUDP::start_connection(const char *endpoint,
-    unsigned short port, const void *packet, unsigned short size)
+char CNetworkUDP::start_connection(const char *endpoint, unsigned short port, const void *packet,
+                                   unsigned short size)
 {
     if (connection_worker_active(connection_worker))
         return 0;
@@ -59,8 +58,7 @@ char CNetworkUDP::start_connection(const char *endpoint,
             const char *const &address = host->h_addr_list[0];
             if (!address)
                 return 0;
-            connection_endpoint.address =
-                *reinterpret_cast<const unsigned int *>(address);
+            connection_endpoint.address = *reinterpret_cast<const unsigned int *>(address);
         }
     }
     published_endpoint = connection_endpoint;
@@ -68,8 +66,7 @@ char CNetworkUDP::start_connection(const char *endpoint,
     clear_connection_endpoints(endpoints);
     endpoints.push_back(connection_endpoint);
     connection_state = TransportContacting;
-    connection_worker.start(
-        network_winsock_connection_thread, &handoff);
+    connection_worker.start(network_winsock_connection_thread, &handoff);
     while (handoff.copied == 0)
         WaitForSingleObject(connection_worker.native_handle(), 16);
     return 1;

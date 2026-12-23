@@ -71,7 +71,7 @@ unsigned char Iku::handle_character_event(int event_code)
         spawn_story_carrier_words[1] = 0.0f;
         spawn_story_carrier_words[2] = 0.0f;
         spawn_owned_object_via_manager(FighterObjectStoryCarrier, position_x, position_y, 1, 1,
-            spawn_story_carrier_words, 3);
+                                       spawn_story_carrier_words, 3);
         return false;
     case StoryCommandLeapIn:
         position_x = 100.0f;
@@ -148,7 +148,7 @@ unsigned char Iku::handle_character_event(int event_code)
         story_reveal_words[2] = 0.0f;
         story_reveal_tint = 32;
         spawn_owned_object_via_manager(STORY_REVEAL_SCREEN_EFFECT, 0.0f, 0.0f, 1, 1,
-            story_reveal_words, 3);
+                                       story_reveal_words, 3);
         return false;
     case IkuStoryCommandRestoreBackdrop:
         set_action(STORY_REVEAL);

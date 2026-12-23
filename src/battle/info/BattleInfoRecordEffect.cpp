@@ -5,18 +5,14 @@
 
 namespace th105 {
 
-static void read_design_object_position(
-    const ::CDesignObjectBase *object,
-    float *out_x,
-    float *out_y)
+static void read_design_object_position(const ::CDesignObjectBase *object, float *out_x,
+                                        float *out_y)
 {
     *out_x = object->position_x;
     *out_y = object->position_y;
 }
 
-void PlayerInfoPanel::emit_spirit_effect(
-    int effect_id,
-    int orb_index)
+void PlayerInfoPanel::emit_spirit_effect(int effect_id, int orb_index)
 {
     float x;
     float y;
@@ -29,9 +25,7 @@ void PlayerInfoPanel::emit_spirit_effect(
     effects->spawn_effect(effect_id, x, y, direction, 1, 0);
 }
 
-typedef char BattleInfoRecordEmitterOffset[
-    offsetof(PlayerInfoPanel, effects) == 0x14 ? 1 : -1];
-typedef char BattleInfoRecordGroupsOffset[
-    offsetof(PlayerInfoPanel, spirit_slot) == 0x60 ? 1 : -1];
+typedef char BattleInfoRecordEmitterOffset[offsetof(PlayerInfoPanel, effects) == 0x14 ? 1 : -1];
+typedef char BattleInfoRecordGroupsOffset[offsetof(PlayerInfoPanel, spirit_slot) == 0x60 ? 1 : -1];
 
 } // namespace th105

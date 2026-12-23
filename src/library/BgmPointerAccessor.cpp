@@ -5,4 +5,4 @@ struct BgmStream;
 }
 
 template std::vector<th105::BgmStream *>::reference
-    std::vector<th105::BgmStream *>::at(std::size_t);
+std::vector<th105::BgmStream *>::at(std::size_t);

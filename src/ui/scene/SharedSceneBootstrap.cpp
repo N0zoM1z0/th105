@@ -20,16 +20,14 @@ void __cdecl initialize_shared_battle_runtime()
     g_battle_effect_pool = new CEffectManager<EffectObject>;
     g_practice_settings = new PracticeSettings;
 
-    g_battle_effect_pool->load_effect_resource_and_preallocate(
-        "data/effect/effect.pat", 256);
+    g_battle_effect_pool->load_effect_resource_and_preallocate("data/effect/effect.pat", 256);
     g_event_effect_state->initialize_effect_runtime();
 
     char path[260];
     for (int track = 0; track < BgmBannerTrackCount; ++track) {
         wsprintfA(path, "data/bgm/st%02d.ogg", track);
-        const unsigned path_key = case_insensitive_crc32(
-            reinterpret_cast<const unsigned char *>(path),
-            strlen(path));
+        const unsigned path_key =
+            case_insensitive_crc32(reinterpret_cast<const unsigned char *>(path), strlen(path));
         g_bgm_banner_actions.insert(
             std::make_pair(path_key, static_cast<unsigned short>(track + FirstBgmBannerAction)));
     }

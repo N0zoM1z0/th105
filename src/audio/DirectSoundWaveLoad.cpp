@@ -23,7 +23,8 @@ bool CDSBuffer::load_wave_file(const char *path)
         return false;
     void *audio1, *audio2;
     ULong bytes1, bytes2;
-    if (sound_buffer->lock(0, buffer_byte_count, &audio1, &bytes1, &audio2, &bytes2, DsLockEntireBuffer) < 0) {
+    if (sound_buffer->lock(0, buffer_byte_count, &audio1, &bytes1, &audio2, &bytes2,
+                           DsLockEntireBuffer) < 0) {
         MessageBoxA(0, wave_lock_error, wave_error_title, 0);
         return false;
     }

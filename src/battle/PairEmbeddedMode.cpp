@@ -16,12 +16,7 @@ void Environment::set_weather(int mode, unsigned char publish)
 
     if (mode != WEATHER_NONE) {
         dispatch_indexed_event(SystemSoundWeatherChange);
-        g_info_manager->emit_effect(
-            lookup_event_effect_record(mode) + 2,
-            320.0f,
-            32.0f,
-            1,
-            1);
+        g_info_manager->emit_effect(lookup_event_effect_record(mode) + 2, 320.0f, 32.0f, 1, 1);
     }
 
     g_weather_forecast = mode;

@@ -31,7 +31,8 @@ void __cdecl prepare_title_match_mode(int mode, int option)
     g_selected_input_sources[1] = -2;
     rebind_selected_input(0, 0);
     switch (g_game_mode) {
-    case GAME_MODE_NETWORK_SERVER: case GAME_MODE_NETWORK_CLIENT:
+    case GAME_MODE_NETWORK_SERVER:
+    case GAME_MODE_NETWORK_CLIENT:
         g_network_session->bind_result_input(g_selected_inputs[0], g_player_slot_records);
         g_network_session->replay_storage = &g_replay_storage;
         g_selected_inputs[0] = g_network_session->links[0].manager;

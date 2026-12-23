@@ -24,7 +24,6 @@ struct AttackBounds {
 };
 }
 
-
 // Every target construction of the base calls its out-of-line constructor at
 // 0x00421FF0, which constructs the inline animation state.
 // The state below is the layout AnimationSpriteState also describes for
@@ -78,9 +77,6 @@ public:
     float rotation_z;
 };
 
-
-
-
 class AnimationObject : public AnimationObjectBase, public Environment {
 public:
     AnimationObject()
@@ -113,8 +109,7 @@ public:
     void apply_current_frame();
     // 0x00435240: emit effect `effect_code` at (x, y) with this object as
     // its context. Fighters, their objects and effects all call it.
-    void emit_effect(short effect_code, float x, float y, unsigned char direction,
-                     int layer);
+    void emit_effect(short effect_code, float x, float y, unsigned char direction, int layer);
     // 0x004359F0: play system sound `index`; the object is not used.
     void dispatch_indexed_event_member(unsigned index);
     // True once the object is at or below the stage surface and falling.
@@ -144,7 +139,6 @@ public:
     // CSpriteEx at offset 0.
     th105::AuxiliarySprite *aux_sprite;
 };
-
 
 // Tail of AttackObject, assigned by its constructor after the base and the
 // derived vptr.
@@ -232,7 +226,6 @@ public:
     th105::LocalAabb *collision_box_ptr;
 };
 
-
 class AttackObject : public AnimationObject {
 public:
     AttackObject();
@@ -252,8 +245,8 @@ public:
     void dispatch_character_wave_handle(unsigned index);
     // Set the battle background layout's runtime scalar (0x004359D0).
     void publish_battle_layout_scalar(float value);
-    void publish_bounds_descriptor(int x1, int y1, int x2, int y2,
-                                   short angle, short pivot_x, short pivot_y);
+    void publish_bounds_descriptor(int x1, int y1, int x2, int y2, short angle, short pivot_x,
+                                   short pivot_y);
     // 0x0045E950: outline the object's boxes.
     void render_debug_geometry();
     // The damage scale of a hit from this object: the owner's attack
@@ -267,44 +260,49 @@ public:
     int calculate_scaled_chip_damage();
     void replace_auxiliary_sprite(short resource_id);
     // 0x0045C060: pass a hit quantity on to the opponent pair.
-    void forward_hit_quantity(int base_damage, int combo_rate_per_thousand,
-                              short combo_hit_delta, signed char use_live_damage_scale);
+    void forward_hit_quantity(int base_damage, int combo_rate_per_thousand, short combo_hit_delta,
+                              signed char use_live_damage_scale);
 
     AttackObjectState attack_state;
     // Show frame frame_index of the current block.
     void apply_sequence_frame();
 };
 
-
-typedef char AnimationObjectBase_size_must_be_0x12c[
-    sizeof(AnimationObjectBase) == 0x12c ? 1 : -1];
+typedef char AnimationObjectBase_size_must_be_0x12c[sizeof(AnimationObjectBase) == 0x12c ? 1 : -1];
 typedef char Environment_empty_base_size[sizeof(Environment) == 1 ? 1 : -1];
-typedef char AnimationObject_owned_state_offset[
-    offsetof(AnimationObject, texture_handles) == 0x130 ? 1 : -1];
-typedef char AnimationObject_position_offset_must_be_0xec[
-    offsetof(AnimationObject, position_x) == 0xec ? 1 : -1];
-typedef char AnimationObject_environment_flag_offset_must_be_0x134[
-    offsetof(AnimationObject, screen_space) == 0x134 ? 1 : -1];
-typedef char AnimationObject_stage_projection_layout[
-    offsetof(AnimationObject, stage_projection_enabled) == 0x135 &&
-    offsetof(AnimationObject, stage_projection_y_offset) == 0x138 ? 1 : -1];
-typedef char AnimationObject_action_offset[offsetof(AnimationObject, current_action) == 0x13c ? 1 : -1];
-typedef char AnimationObject_frame_offset[offsetof(AnimationObject, render_frame) == 0x150 ? 1 : -1];
-typedef char AnimationObject_pointer_offset_must_be_0x154[
-    offsetof(AnimationObject, aux_sprite) == 0x154 ? 1 : -1];
-typedef char AnimationObject_size_must_be_0x158[
-    sizeof(AnimationObject) == 0x158 ? 1 : -1];
-typedef char AttackObjectState_size_must_be_0x1d8[
-    sizeof(AttackObjectState) == 0x1d8 ? 1 : -1];
-typedef char AttackObjectState_fighter_link_offsets[
-    offsetof(AttackObjectState, action_tree) == 0x08 &&
-    offsetof(AttackObjectState, owner_fighter) == 0x10 &&
-    offsetof(AttackObjectState, credited_fighter) == 0x14 &&
-    offsetof(AttackObjectState, opponent) == 0x18 ? 1 : -1];
-typedef char AttackObjectState_reflection_layout[
-    offsetof(AttackObjectState, reflection_count) == 0x30 &&
-    offsetof(AttackObjectState, reflection_disabled) == 0x31 ? 1 : -1];
-typedef char AttackObject_state_offset_must_be_0x158[
-    offsetof(AttackObject, attack_state) == 0x158 ? 1 : -1];
-typedef char AttackObject_size_must_be_0x330[
-    sizeof(AttackObject) == 0x330 ? 1 : -1];
+typedef char AnimationObject_owned_state_offset[offsetof(AnimationObject, texture_handles) == 0x130
+                                                    ? 1
+                                                    : -1];
+typedef char AnimationObject_position_offset_must_be_0xec
+    [offsetof(AnimationObject, position_x) == 0xec ? 1 : -1];
+typedef char AnimationObject_environment_flag_offset_must_be_0x134
+    [offsetof(AnimationObject, screen_space) == 0x134 ? 1 : -1];
+typedef char AnimationObject_stage_projection_layout
+    [offsetof(AnimationObject, stage_projection_enabled) == 0x135 &&
+             offsetof(AnimationObject, stage_projection_y_offset) == 0x138
+         ? 1
+         : -1];
+typedef char
+    AnimationObject_action_offset[offsetof(AnimationObject, current_action) == 0x13c ? 1 : -1];
+typedef char
+    AnimationObject_frame_offset[offsetof(AnimationObject, render_frame) == 0x150 ? 1 : -1];
+typedef char AnimationObject_pointer_offset_must_be_0x154
+    [offsetof(AnimationObject, aux_sprite) == 0x154 ? 1 : -1];
+typedef char AnimationObject_size_must_be_0x158[sizeof(AnimationObject) == 0x158 ? 1 : -1];
+typedef char AttackObjectState_size_must_be_0x1d8[sizeof(AttackObjectState) == 0x1d8 ? 1 : -1];
+typedef char AttackObjectState_fighter_link_offsets
+    [offsetof(AttackObjectState, action_tree) == 0x08 &&
+             offsetof(AttackObjectState, owner_fighter) == 0x10 &&
+             offsetof(AttackObjectState, credited_fighter) == 0x14 &&
+             offsetof(AttackObjectState, opponent) == 0x18
+         ? 1
+         : -1];
+typedef char
+    AttackObjectState_reflection_layout[offsetof(AttackObjectState, reflection_count) == 0x30 &&
+                                                offsetof(AttackObjectState, reflection_disabled) ==
+                                                    0x31
+                                            ? 1
+                                            : -1];
+typedef char
+    AttackObject_state_offset_must_be_0x158[offsetof(AttackObject, attack_state) == 0x158 ? 1 : -1];
+typedef char AttackObject_size_must_be_0x330[sizeof(AttackObject) == 0x330 ? 1 : -1];

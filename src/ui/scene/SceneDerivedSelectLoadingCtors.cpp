@@ -3,12 +3,20 @@
 #include "ui/scene/LoadingScene.hpp"
 
 namespace th105 {
-CSelectSV::CSelectSV() {}
-CSelectCL::CSelectCL() {}
+CSelectSV::CSelectSV()
+{
+}
+CSelectCL::CSelectCL()
+{
+}
 }
 
-CLoadingSV::CLoadingSV() {}
-CLoadingCL::CLoadingCL() {}
+CLoadingSV::CLoadingSV()
+{
+}
+CLoadingCL::CLoadingCL()
+{
+}
 
 int CLoadingSV::update()
 {

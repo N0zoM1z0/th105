@@ -6,19 +6,20 @@
 
 namespace th105 {
 
-typedef char FighterPrimaryCommandsOffset[
-    offsetof(Character, primary_command_flags) == 0x724 ? 1 : -1];
-typedef char FighterSecondaryCommandsOffset[
-    offsetof(Character, secondary_command_flags) == 0x728 ? 1 : -1];
+typedef char
+    FighterPrimaryCommandsOffset[offsetof(Character, primary_command_flags) == 0x724 ? 1 : -1];
+typedef char
+    FighterSecondaryCommandsOffset[offsetof(Character, secondary_command_flags) == 0x728 ? 1 : -1];
 
 // These values are matcher tokens, not extra sample bits.
 enum CommandWildcardToken {
-    COMMAND_TOKEN_ANY_DOWN = 0x0b,    // '0': down, including diagonals
-    COMMAND_TOKEN_ANY_BUTTON = 0xf0  // 'X': report which of A/B/C/D matched
+    COMMAND_TOKEN_ANY_DOWN = 0x0b,  // '0': down, including diagonals
+    COMMAND_TOKEN_ANY_BUTTON = 0xf0 // 'X': report which of A/B/C/D matched
 };
 
 // The arrays are indexed by ASCII character minus '0'. L/R refer to absolute
 // directions; only their translation changes with the fighter's facing.
+// clang-format off: the rows follow the ASCII ranges
 extern const unsigned char g_command_pattern_map_left[44] = {
     COMMAND_TOKEN_ANY_DOWN, INPUT_SAMPLE_DOWN | INPUT_SAMPLE_BACK, INPUT_SAMPLE_DOWN,
     INPUT_SAMPLE_DOWN | INPUT_SAMPLE_FORWARD, INPUT_SAMPLE_BACK, INPUT_SAMPLE_NEUTRAL, INPUT_SAMPLE_FORWARD,
@@ -39,11 +40,9 @@ extern const unsigned char g_command_pattern_map_right[44] = {
     INPUT_SAMPLE_BACK, 0, INPUT_SAMPLE_NEUTRAL, 0, 0, 0, INPUT_SAMPLE_FORWARD, // 'L' through 'R'
     0, 0, 0, 0, 0, COMMAND_TOKEN_ANY_BUTTON, 0, 0, 0
 };
+// clang-format on
 
-unsigned char Character::match_command(
-    const char *pattern,
-    int length,
-    int window)
+unsigned char Character::match_command(const char *pattern, int length, int window)
 {
     typedef std::deque<short>::const_iterator InputIterator;
 
@@ -53,12 +52,10 @@ unsigned char Character::match_command(
 
     if (facing > 0) {
         for (int i = 0; i < static_cast<signed char>(length); ++i)
-            translated[i] = g_command_pattern_map_right[
-                pattern[i] - '0'];
+            translated[i] = g_command_pattern_map_right[pattern[i] - '0'];
     } else {
         for (int i = 0; i < static_cast<signed char>(length); ++i)
-            translated[i] = g_command_pattern_map_left[
-                pattern[i] - '0'];
+            translated[i] = g_command_pattern_map_left[pattern[i] - '0'];
     }
 
     int pattern_index = 0;
@@ -81,7 +78,8 @@ unsigned char Character::match_command(
                 if (token >= INPUT_SAMPLE_A &&
                     pattern_index + 1 == static_cast<signed char>(length)) {
                     if (token != COMMAND_TOKEN_ANY_BUTTON) {
-                        if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_ABCD_MASK) == token) {
+                        if ((static_cast<unsigned char>(*cursor) & INPUT_SAMPLE_ABCD_MASK) ==
+                            token) {
                             ++pattern_index;
                             if (pattern_index == static_cast<signed char>(length))
                                 return 1;
@@ -127,30 +125,44 @@ unsigned char CharacterEx::build_command_flags()
 {
     primary_command_flags = 0;
     secondary_command_flags = 0;
-    if (match_command("NRNR", 4, 15)) primary_command_flags |= COMMAND_DOUBLE_TAP_RIGHT;
-    if (match_command("NLNL", 4, 15)) primary_command_flags |= COMMAND_DOUBLE_TAP_LEFT;
-    if (match_command("N09", 3, 20)) primary_command_flags |= COMMAND_HIGH_JUMP_FORWARD;
-    if (match_command("N07", 3, 20)) primary_command_flags |= COMMAND_HIGH_JUMP_BACK;
-    if (match_command("N08", 3, 20)) primary_command_flags |= COMMAND_HIGH_JUMP_NEUTRAL;
-    if (match_command("DD", 2, 15)) primary_command_flags |= COMMAND_DOUBLE_D;
+    if (match_command("NRNR", 4, 15))
+        primary_command_flags |= COMMAND_DOUBLE_TAP_RIGHT;
+    if (match_command("NLNL", 4, 15))
+        primary_command_flags |= COMMAND_DOUBLE_TAP_LEFT;
+    if (match_command("N09", 3, 20))
+        primary_command_flags |= COMMAND_HIGH_JUMP_FORWARD;
+    if (match_command("N07", 3, 20))
+        primary_command_flags |= COMMAND_HIGH_JUMP_BACK;
+    if (match_command("N08", 3, 20))
+        primary_command_flags |= COMMAND_HIGH_JUMP_NEUTRAL;
+    if (match_command("DD", 2, 15))
+        primary_command_flags |= COMMAND_DOUBLE_D;
 
     // X returns the matched button as 1..4 (A, B, C, D).
     unsigned char button = match_command("421X", 4, 20);
-    if (button) secondary_command_flags |= COMMAND_421_A << (button - 1);
+    if (button)
+        secondary_command_flags |= COMMAND_421_A << (button - 1);
     button = match_command("214X", 4, 20);
-    if (button) secondary_command_flags |= COMMAND_214_A << (button - 1);
+    if (button)
+        secondary_command_flags |= COMMAND_214_A << (button - 1);
     button = match_command("412X", 4, 20);
-    if (button) secondary_command_flags |= COMMAND_412_A << (button - 1);
+    if (button)
+        secondary_command_flags |= COMMAND_412_A << (button - 1);
     button = match_command("623X", 4, 20);
-    if (button) secondary_command_flags |= COMMAND_623_A << (button - 1);
+    if (button)
+        secondary_command_flags |= COMMAND_623_A << (button - 1);
     button = match_command("236X", 4, 20);
-    if (button) secondary_command_flags |= COMMAND_236_A << (button - 1);
+    if (button)
+        secondary_command_flags |= COMMAND_236_A << (button - 1);
     button = match_command("4136X", 5, 25);
-    if (button) secondary_command_flags |= COMMAND_4136_A << (button - 1);
+    if (button)
+        secondary_command_flags |= COMMAND_4136_A << (button - 1);
     button = match_command("6314X", 5, 25);
-    if (button) secondary_command_flags |= COMMAND_6314_A << (button - 1);
+    if (button)
+        secondary_command_flags |= COMMAND_6314_A << (button - 1);
     button = match_command("2N2X", 4, 15);
-    if (button) secondary_command_flags |= COMMAND_2N2_A << (button - 1);
+    if (button)
+        secondary_command_flags |= COMMAND_2N2_A << (button - 1);
     return button;
 }
 }

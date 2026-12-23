@@ -47,10 +47,11 @@ public:
 };
 
 typedef char AliceAllocationSize[sizeof(Alice) == 0x7d8 ? 1 : -1];
-typedef char AliceDollCounterLayout[
-    offsetof(Alice, doll_counter_pair) == 0x7a4 &&
-    offsetof(Alice, doll_orbit_phase) == 0x7ac &&
-    offsetof(Alice, placed_doll_x) == 0x7b0 &&
-    offsetof(Alice, placed_doll_y) == 0x7c0 &&
-    offsetof(Alice, orbit_doll_command_pending) == 0x7d0 &&
-    offsetof(Alice, placed_doll_consumed) == 0x7d1 ? 1 : -1];
+typedef char AliceDollCounterLayout[offsetof(Alice, doll_counter_pair) == 0x7a4 &&
+                                            offsetof(Alice, doll_orbit_phase) == 0x7ac &&
+                                            offsetof(Alice, placed_doll_x) == 0x7b0 &&
+                                            offsetof(Alice, placed_doll_y) == 0x7c0 &&
+                                            offsetof(Alice, orbit_doll_command_pending) == 0x7d0 &&
+                                            offsetof(Alice, placed_doll_consumed) == 0x7d1
+                                        ? 1
+                                        : -1];

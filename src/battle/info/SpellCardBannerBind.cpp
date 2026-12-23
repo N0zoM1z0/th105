@@ -11,10 +11,8 @@ void SpellCardBanner::bind(SpellDeck *deck, unsigned char side)
     record.mirrored = side;
 
     unsigned width, height;
-    g_title_resource_manager.get_texture_size(
-        g_common_spell_extra_handle, &width, &height);
-    record.frame_sprite.set_texture(
-        g_common_spell_extra_handle, 0, 0, width, height);
+    g_title_resource_manager.get_texture_size(g_common_spell_extra_handle, &width, &height);
+    record.frame_sprite.set_texture(g_common_spell_extra_handle, 0, 0, width, height);
 
     record.active = 0;
     record.alpha_primary = 0;

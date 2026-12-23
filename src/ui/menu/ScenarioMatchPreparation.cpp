@@ -20,12 +20,9 @@ void __cdecl prepare_scenario_match(int player)
     g_match_setup.sides[1].fighter_category = FighterCategoryStoryOpponent;
     g_match_setup.sides[0].palette = zero;
     g_match_setup.sides[1].palette = zero;
-    record->saved_deck(
-        &g_match_setup.sides[0].deck,
-        g_match_setup.sides[0].character_key);
+    record->saved_deck(&g_match_setup.sides[0].deck, g_match_setup.sides[0].character_key);
 
-    record->select_input_source(
-        g_selected_input_sources[0]);
+    record->select_input_source(g_selected_input_sources[0]);
     g_match_setup.sides[0].transition_link = &record->input_link;
     g_match_setup.sides[1].transition_link = 0;
     g_match_setup.seed = mt19937_next_u32();

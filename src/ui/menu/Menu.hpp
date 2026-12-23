@@ -27,8 +27,7 @@ public:
 protected:
     void initialize_profile_menu();
     void render_cursor(float x, float y, float scale);
-    void render_profile_player_slot(
-        PlayerSlotRecord *player, float x, float y);
+    void render_profile_player_slot(PlayerSlotRecord *player, float x, float y);
     void render_profile_tiles();
     void render_profile_menu_footer();
     void show_profile_message(const char *message, bool alternate);

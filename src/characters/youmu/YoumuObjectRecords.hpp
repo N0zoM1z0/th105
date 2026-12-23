@@ -22,8 +22,8 @@ struct YoumuObjectRecord {
     unsigned char mimic_hit_reload; // Zero leaves the phantom's hit state unchanged.
 };
 
-typedef char CheckYoumuObjectRecordHitReloadOffset[
-    offsetof(YoumuObjectRecord, mimic_hit_reload) == 0x29 ? 1 : -1];
+typedef char CheckYoumuObjectRecordHitReloadOffset
+    [offsetof(YoumuObjectRecord, mimic_hit_reload) == 0x29 ? 1 : -1];
 
 } // namespace th105
 

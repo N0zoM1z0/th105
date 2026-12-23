@@ -5,8 +5,7 @@
 
 SystemEffectObjectBase::~SystemEffectObjectBase()
 {
-    th105::g_title_resource_manager.release_title_resource_handle(
-        resource_handle);
+    th105::g_title_resource_manager.release_title_resource_handle(resource_handle);
     resource_handle = 0;
 }
 
@@ -102,15 +101,8 @@ void SystemEffectObjectBase::render_effect()
     sprite.reset_transform();
     sprite.scale_x(scale_x, center_x);
     sprite.scale_y(scale_y, center_y);
-    sprite.rotate_xyz(
-        rotation_x,
-        rotation_y,
-        rotation_z,
-        center_x,
-        center_y,
-        0.0f);
-    sprite.translate(
-        position_x, position_y, 0.0f);
+    sprite.rotate_xyz(rotation_x, rotation_y, rotation_z, center_x, center_y, 0.0f);
+    sprite.translate(position_x, position_y, 0.0f);
     IColor *color_target = &sprite;
     color_target->set_color(color);
     sprite.finalize_render();

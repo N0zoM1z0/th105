@@ -14,8 +14,7 @@ namespace th105 {
 
 void CMenuEnd::initialize_runtime()
 {
-    g_title_resource_manager.release_title_resource_handle(
-        g_profile_back_texture);
+    g_title_resource_manager.release_title_resource_handle(g_profile_back_texture);
 
     int character_keys[2];
     switch (get_game_mode()) {
@@ -23,16 +22,14 @@ void CMenuEnd::initialize_runtime()
     case GAME_MODE_ARCADE:
     case GAME_MODE_VS_COM:
     case GAME_MODE_NETWORK_SERVER:
-        character_keys[0] = character_keys[1] =
-            get_match_setup()->sides[0].character_key;
+        character_keys[0] = character_keys[1] = get_match_setup()->sides[0].character_key;
         break;
     case GAME_MODE_VS_PLAYER:
         character_keys[0] = get_match_setup()->sides[0].character_key;
         character_keys[1] = get_match_setup()->sides[1].character_key;
         break;
     case GAME_MODE_NETWORK_CLIENT:
-        character_keys[0] = character_keys[1] =
-            get_match_setup()->sides[1].character_key;
+        character_keys[0] = character_keys[1] = get_match_setup()->sides[1].character_key;
         break;
     default:
         break;
@@ -45,16 +42,17 @@ void CMenuEnd::initialize_runtime()
         do {
             if (index >= 32)
                 break;
-            if (get_score_data()->grant_card_reward(
-                    character_keys[selector_random_roll(2)], &name)) {
+            if (get_score_data()->grant_card_reward(character_keys[selector_random_roll(2)],
+                                                    &name)) {
                 text.append(name + "<br>", 0, -1);
             }
             ++index;
         } while (index < static_cast<signed char>(g_card_reward_rolls));
     }
 
-    unsigned int handle = g_title_resource_manager.create_text_texture(
-        text.c_str(), &g_profile_ui_font, 512, 512, 0, 0).value;
+    unsigned int handle = g_title_resource_manager
+                              .create_text_texture(text.c_str(), &g_profile_ui_font, 512, 512, 0, 0)
+                              .value;
     g_profile_back_texture = handle;
     g_profile_tile.set_texture(handle, 0, 0, 512, 16);
     get_score_data()->save();

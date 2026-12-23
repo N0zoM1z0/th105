@@ -8,10 +8,8 @@ using namespace th105;
 
 unsigned char AliceObject::update_owner_tracking_and_proximity()
 {
-    float const heading = -atan2_degrees(
-        owner_character->position_y
-            + 100.0 - position_y,
-        owner_character->position_x - position_x);
+    float const heading = -atan2_degrees(owner_character->position_y + 100.0 - position_y,
+                                         owner_character->position_x - position_x);
     heading_2 = heading;
 
     float speed = speed_0 + 2.0;
@@ -29,8 +27,7 @@ unsigned char AliceObject::update_owner_tracking_and_proximity()
     float delta_x = owner_character->position_x - position_x;
     float distance_x = fabs(static_cast<double>(delta_x));
     if (distance_x < 20.0f) {
-        float delta_y = owner_character->position_y
-            + 100.0 - position_y;
+        float delta_y = owner_character->position_y + 100.0 - position_y;
         float distance_y = fabs(static_cast<double>(delta_y));
         if (distance_y < 20.0f) {
             --active;
@@ -40,21 +37,19 @@ unsigned char AliceObject::update_owner_tracking_and_proximity()
     return 0;
 }
 
-unsigned char AliceObject::update_from_owner_and_target(
-    short expected_state)
+unsigned char AliceObject::update_from_owner_and_target(short expected_state)
 {
     position_x = owner_character->position_x;
     position_y = owner_character->position_y + 100.0;
 
     if (parent_object) {
         if (facing == 1) {
-            rotation_z = -atan2_degrees(
-                parent_object->position_y - position_y,
-                parent_object->position_x - position_x);
+            rotation_z = -atan2_degrees(parent_object->position_y - position_y,
+                                        parent_object->position_x - position_x);
         } else {
-            rotation_z = atan2_degrees(
-                parent_object->position_y - position_y,
-                parent_object->position_x - position_x) + 180.0;
+            rotation_z = atan2_degrees(parent_object->position_y - position_y,
+                                       parent_object->position_x - position_x) +
+                         180.0;
         }
 
         dx_squared_0 =

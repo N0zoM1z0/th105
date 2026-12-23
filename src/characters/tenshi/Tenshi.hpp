@@ -56,33 +56,37 @@ public:
     int armor_buff_frames;
     int pillar_rain_tick;
     short finale_intro_state;
-    __forceinline void aim(float low,float high);
-    __forceinline void burst_hisou_no_ken_b(int offset,float mode);
-    __forceinline void burst_payload(float *packet,float count,double step,int xoff,double yoff,bool surface,int object);
+    __forceinline void aim(float low, float high);
+    __forceinline void burst_hisou_no_ken_b(int offset, float mode);
+    __forceinline void burst_payload(float *packet, float count, double step, int xoff, double yoff,
+                                     bool surface, int object);
     __forceinline short card();
     __forceinline void dash_hisou_no_ken_a();
     __forceinline void dash_dust(bool reverse);
-    __forceinline void dash_effects(bool reverse,double height,bool ahead);
+    __forceinline void dash_effects(bool reverse, double height, bool ahead);
     __forceinline void smoke_b_pair();
     __forceinline void ground_face();
     __forceinline void idle_motion();
     __forceinline void spawn_vertical_pair();
     __forceinline void recover_air_sequence();
     __forceinline void spawn_object_ring(double height);
-    __forceinline void spell_flash(int xoff,double yoff,int outcome);
+    __forceinline void spell_flash(int xoff, double yoff, int outcome);
 };
 
 typedef char TenshiAllocationSize[sizeof(Tenshi) == 0x844 ? 1 : -1];
-typedef char TenshiTerrainOffsets[
-    offsetof(Tenshi, terrain_segment_heights) == 0x7a4 &&
-    offsetof(Tenshi, terrain_backdrop_shift) == 0x828 &&
-    offsetof(Tenshi, terrain_targets_active) == 0x82c ? 1 : -1];
-typedef char TenshiOrbiterOffsets[
-    offsetof(Tenshi, orbiter_window_ticks) == 0x82e &&
-    offsetof(Tenshi, orbiter_release_command) == 0x830 &&
-    offsetof(Tenshi, held_orbiter_count) == 0x834 ? 1 : -1];
+typedef char TenshiTerrainOffsets[offsetof(Tenshi, terrain_segment_heights) == 0x7a4 &&
+                                          offsetof(Tenshi, terrain_backdrop_shift) == 0x828 &&
+                                          offsetof(Tenshi, terrain_targets_active) == 0x82c
+                                      ? 1
+                                      : -1];
+typedef char TenshiOrbiterOffsets[offsetof(Tenshi, orbiter_window_ticks) == 0x82e &&
+                                          offsetof(Tenshi, orbiter_release_command) == 0x830 &&
+                                          offsetof(Tenshi, held_orbiter_count) == 0x834
+                                      ? 1
+                                      : -1];
 typedef char TenshiArmorBuffOffset[offsetof(Tenshi, armor_buff_frames) == 0x838 ? 1 : -1];
-typedef char TenshiStoryOffsets[
-    offsetof(Tenshi, next_rain_pillar_slot) == 0x824 &&
-    offsetof(Tenshi, pillar_rain_tick) == 0x83c &&
-    offsetof(Tenshi, finale_intro_state) == 0x840 ? 1 : -1];
+typedef char TenshiStoryOffsets[offsetof(Tenshi, next_rain_pillar_slot) == 0x824 &&
+                                        offsetof(Tenshi, pillar_rain_tick) == 0x83c &&
+                                        offsetof(Tenshi, finale_intro_state) == 0x840
+                                    ? 1
+                                    : -1];

@@ -34,7 +34,6 @@ struct ConnectJoinRequest {
     char name[38];
 };
 
-typedef char ConnectJoinRequest_size_must_be_0x28[
-    sizeof(ConnectJoinRequest) == 0x28 ? 1 : -1];
+typedef char ConnectJoinRequest_size_must_be_0x28[sizeof(ConnectJoinRequest) == 0x28 ? 1 : -1];
 
 } // namespace th105

@@ -34,9 +34,10 @@ struct CBattleManager : CBattleManagerBase {
 
 typedef char BattleManagerSize[sizeof(CBattleManager) == 0x5b4 ? 1 : -1];
 typedef char BattleManagerRoundIntro[offsetof(CBattleManager, round_intro_index) == 0x5b0 ? 1 : -1];
-typedef char CBattleManager_phase_offset_must_be_0x88[
-    offsetof(CBattleManager, battle_phase) == 0x88 ? 1 : -1];
-typedef char CBattleManager_phase_object_offset_must_be_0x8c[
-    offsetof(CBattleManager, win_quote_scenario) == 0x8c ? 1 : -1];
+typedef char CBattleManager_phase_offset_must_be_0x88[offsetof(CBattleManager, battle_phase) == 0x88
+                                                          ? 1
+                                                          : -1];
+typedef char CBattleManager_phase_object_offset_must_be_0x8c
+    [offsetof(CBattleManager, win_quote_scenario) == 0x8c ? 1 : -1];
 
 } // namespace th105

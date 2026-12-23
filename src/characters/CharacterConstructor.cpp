@@ -3,8 +3,7 @@
 
 namespace th105 {
 
-Character::Character(const MatchSetup::Side *setup)
-    : face_texture(0)
+Character::Character(const MatchSetup::Side *setup) : face_texture(0)
 {
     attack_state.credited_fighter = this;
     attack_state.owner_fighter = this;
@@ -18,8 +17,7 @@ Character::Character(const MatchSetup::Side *setup)
     character_key = setup->character_key;
     palette = setup->palette;
     player_index = setup->player_index;
-    spell_deck.initialize_side_deck(
-        &setup->deck);
+    spell_deck.initialize_side_deck(&setup->deck);
     input_binding = setup->transition_link;
     if (input_binding == 0)
         fighter_category = setup->fighter_category;

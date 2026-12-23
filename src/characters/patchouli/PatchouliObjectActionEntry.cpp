@@ -13,17 +13,17 @@ using namespace th105;
 
 namespace th105 {
 
-#define SCALE_RANDOMLY_INLINE(n, factor, base)                                                             \
-    scale_y = scale_x = (random_float(n) * factor + \
-                                           base)
+#define SCALE_RANDOMLY_INLINE(n, factor, base) scale_y = scale_x = (random_float(n) * factor + base)
 
-__forceinline static float random_float(int n) {
+__forceinline static float random_float(int n)
+{
     return static_cast<unsigned>(selector_random_roll(n));
 }
 
 } // namespace th105
 
-void PatchouliObject::finalize_action() {
+void PatchouliObject::finalize_action()
+{
     velocity_x = 0;
     velocity_y = 0;
     work_float_0 = 0;
@@ -268,7 +268,9 @@ void PatchouliObject::finalize_action() {
             payload[2] = 3;
             payload[3] = 0;
             for (float n = 0; n < 6; n += 1.0) {
-                payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) + n * 60.0;
+                payload[0] =
+                    static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) +
+                    n * 60.0;
                 SPAWN_UNPARENTED(PatchouliObjectDoyouSpear, 1, 4);
             }
         }
@@ -311,11 +313,11 @@ void PatchouliObject::finalize_action() {
             payload[1] = 15;
             payload[2] = 1;
             for (float n = 0; n < 6; n += 1.0) {
-                payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) + n * 60.0;
+                payload[0] =
+                    static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) +
+                    n * 60.0;
                 spawn_unparented_related_object(PatchouliObjectEmeraldCity, position_x,
-                                                position_y + 320.0,
-                                                facing, 1,
-                                                payload, 3);
+                                                position_y + 320.0, facing, 1, payload, 3);
             }
         }
         if (sequence_index == 1) {
@@ -340,11 +342,11 @@ void PatchouliObject::finalize_action() {
             payload[1] = 15;
             payload[2] = 1;
             for (float n = 0; n < 6; n += 1.0) {
-                payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) + n * 60.0;
+                payload[0] =
+                    static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) +
+                    n * 60.0;
                 spawn_unparented_related_object(PatchouliObjectEmeraldCity, position_x,
-                                                position_y + 480.0,
-                                                facing, 1,
-                                                payload, 3);
+                                                position_y + 480.0, facing, 1, payload, 3);
             }
         }
         return;
@@ -519,12 +521,14 @@ void PatchouliObject::finalize_action() {
         }
         if (sequence_index == 4) {
             if (parent_object) {
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                 spawn_params[SpawnParamRadius1] * facing +
-                             parent_object->position_x;
-                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                 spawn_params[SpawnParamRadius1] * 0.2f +
-                             parent_object->position_y;
+                position_x =
+                    lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                        spawn_params[SpawnParamRadius1] * facing +
+                    parent_object->position_x;
+                position_y =
+                    lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                        spawn_params[SpawnParamRadius1] * 0.2f +
+                    parent_object->position_y;
             }
             scale_y = 0.01f;
             scale_x = 0.01f;

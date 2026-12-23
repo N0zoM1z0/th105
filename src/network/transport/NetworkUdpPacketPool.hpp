@@ -42,19 +42,19 @@ public:
     CCriticalSection critical;
 };
 
-typedef char NetworkUdpPacketSize[
-    sizeof(NET_PACKET_UDP_BUFFER) == 0x41c ? 1 : -1];
-typedef char NetworkUdpPacketPayloadOffset[
-    offsetof(NET_PACKET_UDP_BUFFER, payload) == 0x1c ? 1 : -1];
-typedef char NetworkUdpPacketPoolSize[
-    sizeof(NetworkUdpPacketHandleManager) == 0x64 ? 1 : -1];
-typedef char NetworkUdpPacketPoolSlotsOffset[
-    offsetof(NetworkUdpPacketHandleManager, slots) == 0x18 ? 1 : -1];
-typedef char NetworkUdpPacketPoolGenerationOffset[
-    offsetof(NetworkUdpPacketHandleManager, generations) == 0x28 ? 1 : -1];
-typedef char NetworkUdpPacketPoolFreeSlotsOffset[
-    offsetof(NetworkUdpPacketHandleManager, free_slots) == 0x38 ? 1 : -1];
-typedef char NetworkUdpPacketPoolLockOffset[
-    offsetof(NetworkUdpPacketHandleManager, critical) == 0x48 ? 1 : -1];
+typedef char NetworkUdpPacketSize[sizeof(NET_PACKET_UDP_BUFFER) == 0x41c ? 1 : -1];
+typedef char
+    NetworkUdpPacketPayloadOffset[offsetof(NET_PACKET_UDP_BUFFER, payload) == 0x1c ? 1 : -1];
+typedef char NetworkUdpPacketPoolSize[sizeof(NetworkUdpPacketHandleManager) == 0x64 ? 1 : -1];
+typedef char NetworkUdpPacketPoolSlotsOffset[offsetof(NetworkUdpPacketHandleManager, slots) == 0x18
+                                                 ? 1
+                                                 : -1];
+typedef char NetworkUdpPacketPoolGenerationOffset
+    [offsetof(NetworkUdpPacketHandleManager, generations) == 0x28 ? 1 : -1];
+typedef char NetworkUdpPacketPoolFreeSlotsOffset
+    [offsetof(NetworkUdpPacketHandleManager, free_slots) == 0x38 ? 1 : -1];
+typedef char
+    NetworkUdpPacketPoolLockOffset[offsetof(NetworkUdpPacketHandleManager, critical) == 0x48 ? 1
+                                                                                             : -1];
 
 } // namespace th105

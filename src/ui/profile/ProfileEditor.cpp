@@ -15,13 +15,13 @@ void ProfileEditor::initialize(TextFontOwner *text_font, int byte_limit)
     // Only the byte cursor keeps the nested settings base; direct member access
     // would fold it into the displacements.
     const unsigned char *settings = reinterpret_cast<const unsigned char *>(font);
-    cell_size = *reinterpret_cast<const int *>(settings +
-        offsetof(TextFontOwner, config) + offsetof(TextFontConfig, height));
+    cell_size = *reinterpret_cast<const int *>(settings + offsetof(TextFontOwner, config) +
+                                               offsetof(TextFontConfig, height));
     settings += offsetof(TextFontOwner, config);
-    atlas_x = *reinterpret_cast<const int *>(settings + offsetof(TextFontConfig, origin_x))
-        + settings[offsetof(TextFontConfig, outline)];
-    atlas_y = *reinterpret_cast<const int *>(settings + offsetof(TextFontConfig, origin_y))
-        + settings[offsetof(TextFontConfig, outline)];
+    atlas_x = *reinterpret_cast<const int *>(settings + offsetof(TextFontConfig, origin_x)) +
+              settings[offsetof(TextFontConfig, outline)];
+    atlas_y = *reinterpret_cast<const int *>(settings + offsetof(TextFontConfig, origin_y)) +
+              settings[offsetof(TextFontConfig, outline)];
     caret_blink_tick = 0;
 }
 

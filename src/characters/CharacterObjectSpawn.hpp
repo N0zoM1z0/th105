@@ -8,9 +8,8 @@
 // script words into spawn_params and start action_id at (x, y).
 template <typename FighterType, typename ObjectType>
 CharacterObject *CharacterObjectManager<FighterType, ObjectType>::spawn_object(
-    CharacterObject *parent, th105::Character *credited_fighter, int action_id,
-    float x, float y, signed char facing, unsigned char draw_layer,
-    const float *copied_words, int copied_word_count)
+    CharacterObject *parent, th105::Character *credited_fighter, int action_id, float x, float y,
+    signed char facing, unsigned char draw_layer, const float *copied_words, int copied_word_count)
 {
     ObjectType *object = this->acquire_and_link_object();
 
@@ -30,10 +29,7 @@ CharacterObject *CharacterObjectManager<FighterType, ObjectType>::spawn_object(
     if (copied_word_count > 0) {
         object->spawn_params = new float[copied_word_count];
         if (copied_words != 0) {
-            memcpy(
-                object->spawn_params,
-                copied_words,
-                copied_word_count * sizeof(unsigned));
+            memcpy(object->spawn_params, copied_words, copied_word_count * sizeof(unsigned));
         }
     }
 

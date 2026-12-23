@@ -26,16 +26,14 @@ bool CMenuResult::update_active()
     if (character_cursor.update()) {
         dispatch_indexed_event(SystemSoundCursor);
         selected_character =
-            reinterpret_cast<std::vector<int> &>(available_characters)[
-                character_cursor.selection];
+            reinterpret_cast<std::vector<int> &>(available_characters)[character_cursor.selection];
         refresh_selected_character();
     } else if (result_cursor.update()) {
         dispatch_indexed_event(SystemSoundCursor);
     }
 
     if (input->buttons[InputButtonA] == 1) {
-        short *card_id = &results[selected_character].practice_card_ids[
-            result_cursor.selection];
+        short *card_id = &results[selected_character].practice_card_ids[result_cursor.selection];
         if (*card_id >= 0) {
             dispatch_indexed_event(SystemSoundConfirm);
             prepare_title_match_mode(GAME_MODE_SPELL_PRACTICE, SESSION_REPLAY_NONE);
@@ -47,8 +45,7 @@ bool CMenuResult::update_active()
 
             // The opponent's deck is the one spell card to face.
             get_match_setup()->sides[1].deck.clear();
-            card_id = &results[selected_character].practice_card_ids[
-                result_cursor.selection];
+            card_id = &results[selected_character].practice_card_ids[result_cursor.selection];
             get_match_setup()->sides[1].deck.push_back(*card_id);
             prepare_scenario_match(0);
             g_scene_mode = SceneLoading;
@@ -59,8 +56,7 @@ bool CMenuResult::update_active()
         CProfileMenu *menu;
         menu = new CProfileMenu;
         install_menu_object(menu);
-    } else if (input->buttons[InputButtonB] == 1 ||
-               is_menu_initial_press(ScanEscape, 0, 0, 0)) {
+    } else if (input->buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape, 0, 0, 0)) {
         dispatch_indexed_event(SystemSoundCancel);
         return false;
     }

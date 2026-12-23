@@ -40,7 +40,7 @@ void __cdecl shutdown_scene_resources()
     shutdown_scene_auxiliary();
     g_player_slot_records[0].release_name_texture();
     g_player_slot_records[1].release_name_texture();
-    for (int i=0;i<128;++i)
+    for (int i = 0; i < 128; ++i)
         g_wave_service_lifetime.release_handle(g_indexed_event_handles[i]);
     g_game_config.fullscreen = g_d3d_backend.presentation.windowed == 0;
     if (g_game_config.fullscreen)

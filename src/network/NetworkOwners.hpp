@@ -128,8 +128,8 @@ public:
     virtual unsigned char disconnected();
     virtual unsigned char finish_session();
     virtual void on_peer_data(unsigned slot, const void *payload, int size);
-    virtual int route_payload(unsigned slot, int *code,
-        const unsigned char *payload, int size, void **reply, unsigned short *reply_size);
+    virtual int route_payload(unsigned slot, int *code, const unsigned char *payload, int size,
+                              void **reply, unsigned short *reply_size);
 
     void send_packet(unsigned int channel, IPacket *packet, int option);
 
@@ -161,8 +161,8 @@ public:
     virtual void on_rejected(unsigned code);
     virtual void on_primary_data(const void *payload, int size);
     virtual void on_peer_data(unsigned slot, const void *payload, int size);
-    virtual int route_payload(unsigned slot, int *code,
-        const unsigned char *payload, int size, void **reply, unsigned short *reply_size);
+    virtual int route_payload(unsigned slot, int *code, const unsigned char *payload, int size,
+                              void **reply, unsigned short *reply_size);
 
     int send_packet(IPacket *packet, int option);
     int send_simple_packet(IPacket *packet, int option);
@@ -176,30 +176,29 @@ public:
 typedef char NetworkBaseSize[sizeof(CNetworkBase) == 0x6dc ? 1 : -1];
 typedef char NetworkServerSize[sizeof(CNetworkServer) == 0x6ec ? 1 : -1];
 typedef char NetworkClientSize[sizeof(CNetworkClient) == 0x6e4 ? 1 : -1];
-typedef char NetworkBaseLayout[
-    offsetof(CNetworkBase, packet_lock) == 0x48 &&
-    offsetof(CNetworkBase, scene_packets) == 0x64 &&
-    offsetof(CNetworkBase, server_input) == 0x7c &&
-    offsetof(CNetworkBase, adaptive_delay) == 0x80 &&
-    offsetof(CNetworkBase, frame_counters) == 0x84 &&
-    offsetof(CNetworkBase, input_packet) == 0x90 &&
-    offsetof(CNetworkBase, input_lock) == 0xdc &&
-    offsetof(CNetworkBase, endpoints) == 0xf8 &&
-    offsetof(CNetworkBase, links) == 0x1f0 &&
-    offsetof(CNetworkBase, input) == 0x208 &&
-    offsetof(CNetworkBase, setup) == 0x20c &&
-    offsetof(CNetworkBase, setup_lock) == 0x25c &&
-    offsetof(CNetworkBase, texture) == 0x278 &&
-    offsetof(CNetworkBase, peer_joined) == 0x3a4 &&
-    offsetof(CNetworkBase, option_bits) == 0x3ac &&
-    offsetof(CNetworkBase, transport) == 0x3b4 &&
-    offsetof(CNetworkBase, packet_buffer) == 0x5b4 &&
-    offsetof(CNetworkBase, replay_storage) == 0x6b4 &&
-    offsetof(CNetworkBase, replay_end) == 0x6c0 &&
-    offsetof(CNetworkBase, replay_values) == 0x6c8 &&
-    offsetof(CNetworkServer, delay_samples) == 0x6e0 &&
-    offsetof(CNetworkServer, acked_frame_count) == 0x6e8 &&
-    offsetof(CNetworkClient, watching) == 0x6e0 ? 1 : -1];
+typedef char NetworkBaseLayout
+    [offsetof(CNetworkBase, packet_lock) == 0x48 && offsetof(CNetworkBase, scene_packets) == 0x64 &&
+             offsetof(CNetworkBase, server_input) == 0x7c &&
+             offsetof(CNetworkBase, adaptive_delay) == 0x80 &&
+             offsetof(CNetworkBase, frame_counters) == 0x84 &&
+             offsetof(CNetworkBase, input_packet) == 0x90 &&
+             offsetof(CNetworkBase, input_lock) == 0xdc &&
+             offsetof(CNetworkBase, endpoints) == 0xf8 && offsetof(CNetworkBase, links) == 0x1f0 &&
+             offsetof(CNetworkBase, input) == 0x208 && offsetof(CNetworkBase, setup) == 0x20c &&
+             offsetof(CNetworkBase, setup_lock) == 0x25c &&
+             offsetof(CNetworkBase, texture) == 0x278 &&
+             offsetof(CNetworkBase, peer_joined) == 0x3a4 &&
+             offsetof(CNetworkBase, option_bits) == 0x3ac &&
+             offsetof(CNetworkBase, transport) == 0x3b4 &&
+             offsetof(CNetworkBase, packet_buffer) == 0x5b4 &&
+             offsetof(CNetworkBase, replay_storage) == 0x6b4 &&
+             offsetof(CNetworkBase, replay_end) == 0x6c0 &&
+             offsetof(CNetworkBase, replay_values) == 0x6c8 &&
+             offsetof(CNetworkServer, delay_samples) == 0x6e0 &&
+             offsetof(CNetworkServer, acked_frame_count) == 0x6e8 &&
+             offsetof(CNetworkClient, watching) == 0x6e0
+         ? 1
+         : -1];
 
 extern CNetworkBase *g_network_session;
 

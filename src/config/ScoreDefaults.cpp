@@ -31,7 +31,8 @@ void ScoreData::initialize_defaults()
     for (int character = 0; character < CharacterCount; ++character) {
         character_counts[character].clear();
         resources.load_character_card_resources(character, 0, 0);
-        for (SpellMap::iterator it = resources.local_records.begin(); it != resources.local_records.end(); ++it)
+        for (SpellMap::iterator it = resources.local_records.begin();
+             it != resources.local_records.end(); ++it)
             character_counts[character].insert(std::pair<int, int>(it->first, 0));
         resources.clear_spell_entries();
         std::deque<short> deck;
@@ -70,9 +71,10 @@ void ScoreData::initialize_defaults()
                         bool found = false;
                         unsigned index = 0;
                         for (; index < story_card_results[character].size(); ++index) {
-                            if (record.opponent_character == story_card_results[character][index].opponent_character &&
-                                record.record_id == story_card_results[character][index].record_id)
-                            {
+                            if (record.opponent_character ==
+                                    story_card_results[character][index].opponent_character &&
+                                record.record_id ==
+                                    story_card_results[character][index].record_id) {
                                 found = true;
                                 break;
                             }

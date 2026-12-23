@@ -12,7 +12,8 @@
 
 extern template bool std::operator==(const std::string &, const char *);
 extern template __declspec(noinline) std::string std::operator+(const std::string &, const char *);
-extern template __declspec(noinline) std::string &std::string::assign(const std::string &, std::size_t, std::size_t);
+extern template __declspec(noinline) std::string &std::string::assign(const std::string &,
+                                                                      std::size_t, std::size_t);
 extern template __declspec(noinline) std::string::~basic_string();
 
 namespace th105 {
@@ -44,17 +45,11 @@ bool CProfileMenu::update_rename()
             label->enabled = false;
             editor.read_profile_name(&entered_stem);
             if (!(entered_stem == profile_name_empty)) {
-            requested_filename.assign(
-                std::operator+(
-                    entered_stem,
-                    profile_file_extension));
+                requested_filename.assign(std::operator+(entered_stem, profile_file_extension));
 
                 if (_stricmp(requested_filename.c_str(), selected_filename.c_str()) != 0) {
                     if (g_profile_ui_files.contains(&requested_filename)) {
-                        message_text.assign(
-                            std::operator+(
-                                entered_stem,
-                                profile_copy_suffix));
+                        message_text.assign(std::operator+(entered_stem, profile_copy_suffix));
                         show_profile_message(message_text.c_str(), 0);
                         phase = PHASE_CONFIRM;
                         return true;

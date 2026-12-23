@@ -10,17 +10,17 @@ namespace th105 {
 // Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
 // Skill card 100 + 4 * variant + slot selects the variant.
 enum UdongeSkillAction {
-    UdongeSkillMindExplosion = 500, // 236
-    UdongeSkillMindBending = 505, // 236
-    UdongeSkillMindDropping = 510, // 236
+    UdongeSkillMindExplosion = 500,    // 236
+    UdongeSkillMindBending = 505,      // 236
+    UdongeSkillMindDropping = 510,     // 236
     UdongeSkillIllusionaryBlast = 520, // 214
     UdongeSkillEyesightCleaning = 525, // 214
-    UdongeSkillRippleVision = 530, // 214
-    UdongeSkillFieldUltraRed = 540, // 623
+    UdongeSkillRippleVision = 530,     // 214
+    UdongeSkillFieldUltraRed = 540,    // 623
     UdongeSkillFieldUltraViolet = 545, // 623
-    UdongeSkillUnderSenseBreak = 550, // 623
-    UdongeSkillDisbeliefAspect = 560, // 2N2
-    UdongeSkillDisorderEye = 565 // 2N2
+    UdongeSkillUnderSenseBreak = 550,  // 623
+    UdongeSkillDisbeliefAspect = 560,  // 2N2
+    UdongeSkillDisorderEye = 565       // 2N2
 };
 
 // Indices into skill_levels: command slot + 4 * form, so the levels of
@@ -113,13 +113,9 @@ enum UdongeObjectAction {
 };
 
 // Reached from another move or a special input; no card table names them.
-enum UdongeFollowUpAction {
-    UdongeAirAttackLanding = 11
-};
+enum UdongeFollowUpAction { UdongeAirAttackLanding = 11 };
 
 // Scenario commands only this fighter's handler implements.
-enum UdongeStoryCommand {
-    UdongeStoryCommandSunny = 104
-};
+enum UdongeStoryCommand { UdongeStoryCommandSunny = 104 };
 
 } // namespace th105

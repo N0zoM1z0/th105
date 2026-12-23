@@ -14,15 +14,19 @@ void CMenuConnect::begin_address_edit()
     show_profile_result(connect_endpoint_edit_prompt);
     CInputManager *input = get_combined_menu_input();
     MenuCursorState &column = editor_cursors[0];
-    if (input != 0) column.input_counter = &input->hold.horizontal;
-    else column.input_counter = 0;
+    if (input != 0)
+        column.input_counter = &input->hold.horizontal;
+    else
+        column.input_counter = 0;
     column.selection = 0;
     column.window_start = 0;
     column.item_count = 17;
     column.page_size = 0;
     MenuCursorState &digit = editor_cursors[1];
-    if (input != 0) digit.input_counter = &input->hold.vertical;
-    else digit.input_counter = 0;
+    if (input != 0)
+        digit.input_counter = &input->hold.vertical;
+    else
+        digit.input_counter = 0;
     digit.selection = 0;
     digit.window_start = 0;
     digit.page_size = 0;
@@ -38,7 +42,8 @@ int CMenuConnect::select_list_entry()
         dispatch_indexed_event(SystemSoundConfirm);
         parse_endpoint(list_rows[list_cursor.selection]);
         return MenuEditConfirmed;
-    } else if (get_combined_menu_hold_counters()->buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape,0,0,0)) {
+    } else if (get_combined_menu_hold_counters()->buttons[InputButtonB] == 1 ||
+               is_menu_initial_press(ScanEscape, 0, 0, 0)) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(SystemSoundCancel);
         return MenuEditCancelled;

@@ -31,18 +31,14 @@ public:
 
     void load_combo();
     void release_combo();
-    void render_combo(
-        float x,
-        float y,
-        Character *fighter,
-        std::deque<ComboLabel> *entries);
+    void render_combo(float x, float y, Character *fighter, std::deque<ComboLabel> *entries);
 };
 
 // One side's combo count: it slides in when a combo reaches two hits and
 // stays for 180 frames after the last hit.
 struct ComboCounter {
     ComboDisplay *display; // Borrowed from the HUD.
-    Character *fighter;   // Borrowed from the fighter phase context.
+    Character *fighter;    // Borrowed from the fighter phase context.
     float slide_x;
     float y;
     int shown_hits;
@@ -59,17 +55,15 @@ struct ComboCounter {
     void reset_combo();
 };
 
-typedef char InfoComboEntry_size_must_be_0x0c[
-    sizeof(ComboLabel) == 0x0c ? 1 : -1];
-typedef char InfoComboResource_size_must_be_0x6c[
-    sizeof(ComboDisplay) == 0x6c ? 1 : -1];
+typedef char InfoComboEntry_size_must_be_0x0c[sizeof(ComboLabel) == 0x0c ? 1 : -1];
+typedef char InfoComboResource_size_must_be_0x6c[sizeof(ComboDisplay) == 0x6c ? 1 : -1];
 typedef char InfoComboDesignOffset[offsetof(ComboDisplay, design) == 0 ? 1 : -1];
 typedef char InfoComboItemsOffset[offsetof(ComboDisplay, labels) == 0x44 ? 1 : -1];
 typedef char InfoComboValuesOffset[offsetof(ComboDisplay, hits) == 0x5c ? 1 : -1];
-typedef char InfoShortRecord34_size_must_be_0x34[
-    sizeof(ComboCounter) == 0x34 ? 1 : -1];
-typedef char ComboCounterQueueLayout[
-    offsetof(ComboCounter, reported_modifier_mask) == 0x1c &&
-    offsetof(ComboCounter, labels) == 0x20 ? 1 : -1];
+typedef char InfoShortRecord34_size_must_be_0x34[sizeof(ComboCounter) == 0x34 ? 1 : -1];
+typedef char ComboCounterQueueLayout[offsetof(ComboCounter, reported_modifier_mask) == 0x1c &&
+                                             offsetof(ComboCounter, labels) == 0x20
+                                         ? 1
+                                         : -1];
 
 } // namespace th105

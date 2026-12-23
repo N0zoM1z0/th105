@@ -22,8 +22,8 @@ void CScenarioData::configure(CInputManager *input)
     story_result.reset();
 }
 
-void CScenarioData::set_effect_color_bytes(
-    unsigned char red, unsigned char green, unsigned char blue)
+void CScenarioData::set_effect_color_bytes(unsigned char red, unsigned char green,
+                                           unsigned char blue)
 {
     TextFontConfig *config = &dialogue_font_config;
     config->gradient.top_red = 0xff;
@@ -48,8 +48,7 @@ namespace th105 {
 
 void CScenarioData::reset_runtime_state()
 {
-    std::map<std::string, ScenarioTextEntryDC>::iterator it =
-        actors.begin();
+    std::map<std::string, ScenarioTextEntryDC>::iterator it = actors.begin();
     while (it != actors.end()) {
         ScenarioTextEntryDC &entry = it->second;
         entry.slide_out_frames = 30;
@@ -97,11 +96,11 @@ void ScenarioTextEntryDC::render_dynamic()
     else
         sprite.set_color(0x80ffffffu);
 
-    sprite.render(
-        base_x -
-            ((1.0 - lookup_orientation_cosine(3 * slide_out_frames)) *
-                 slide_distance + unfocused_offset) * facing,
-        vertical_offset + base_y + unfocused_offset);
+    sprite.render(base_x -
+                      ((1.0 - lookup_orientation_cosine(3 * slide_out_frames)) * slide_distance +
+                       unfocused_offset) *
+                          facing,
+                  vertical_offset + base_y + unfocused_offset);
 }
 
 } // namespace th105

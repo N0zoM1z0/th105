@@ -8,18 +8,17 @@
 
 namespace th105 {
 
-
-CFileList::CFileList()
-    : label_byte_limit(0), label_suffix_bytes(4), browse_subdirectories(0)
+CFileList::CFileList() : label_byte_limit(0), label_suffix_bytes(4), browse_subdirectories(0)
 {
-    typedef char FileListLayout[
-        offsetof(CFileList, directory_flags) == 0x18 &&
-        offsetof(CFileList, search_pattern) == 0x54 &&
-        offsetof(CFileList, root_directory) == 0x70 &&
-        offsetof(CFileList, browse_directory) == 0x8C &&
-        offsetof(CFileList, label_byte_limit) == 0xA8 &&
-        offsetof(CFileList, label_suffix_bytes) == 0xAC &&
-        offsetof(CFileList, browse_subdirectories) == 0xB0 ? 1 : -1];
+    typedef char FileListLayout[offsetof(CFileList, directory_flags) == 0x18 &&
+                                        offsetof(CFileList, search_pattern) == 0x54 &&
+                                        offsetof(CFileList, root_directory) == 0x70 &&
+                                        offsetof(CFileList, browse_directory) == 0x8C &&
+                                        offsetof(CFileList, label_byte_limit) == 0xA8 &&
+                                        offsetof(CFileList, label_suffix_bytes) == 0xAC &&
+                                        offsetof(CFileList, browse_subdirectories) == 0xB0
+                                    ? 1
+                                    : -1];
 }
 
 CFileList::~CFileList()
@@ -40,8 +39,7 @@ void CFileList::render_item(float x, float y, unsigned int index)
 
 bool CFileList::contains(const std::string *value) const
 {
-    for (std::deque<std::string>::const_iterator it = rows.begin();
-         it != rows.end(); ++it) {
+    for (std::deque<std::string>::const_iterator it = rows.begin(); it != rows.end(); ++it) {
         if (_stricmp(it->c_str(), value->c_str()) == 0)
             return true;
     }
@@ -65,18 +63,14 @@ void CFileList::trim_item_text(std::string *value)
     if (label_byte_limit != 0) {
         unsigned int position = 0;
         while (position < value->size()) {
-            position += g_module_path_text.extra_bytes(
-                (*value)[position]) + 1;
+            position += g_module_path_text.extra_bytes((*value)[position]) + 1;
             if (position >= label_byte_limit)
                 value->erase(position, value->size() - position);
         }
     }
 }
 
-
-unsigned int CFileList::format_item(
-    std::string *output,
-    std::deque<std::string>::iterator current)
+unsigned int CFileList::format_item(std::string *output, std::deque<std::string>::iterator current)
 {
     std::string value = *current;
     trim_item_text(&value);

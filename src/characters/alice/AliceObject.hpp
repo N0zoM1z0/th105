@@ -21,6 +21,5 @@ public:
     __forceinline bool retire_on_collision5();
 };
 
-typedef char AliceObjectPlacedDollSlot[
-    offsetof(AliceObject, placed_doll_slot) == 0x388 ? 1 : -1];
+typedef char AliceObjectPlacedDollSlot[offsetof(AliceObject, placed_doll_slot) == 0x388 ? 1 : -1];
 typedef char AliceObject_size_must_match[sizeof(AliceObject) == 0x38c ? 1 : -1];

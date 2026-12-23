@@ -1,3 +1,5 @@
 #include "DesignObjects.hpp"
 
-CDesignGage::CDesignGage() {}
+CDesignGage::CDesignGage()
+{
+}

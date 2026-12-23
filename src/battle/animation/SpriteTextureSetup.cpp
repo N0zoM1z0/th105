@@ -4,37 +4,32 @@
 namespace th105 {
 // Private to this file: VC8 passes self in EAX and pops only the six float
 // arguments.
-static void __stdcall initialize_texture_rectangle(CSpriteEx *self, float x, float y,
-    float width, float height, float pivot_x, float pivot_y);
+static void __stdcall initialize_texture_rectangle(CSpriteEx *self, float x, float y, float width,
+                                                   float height, float pivot_x, float pivot_y);
 }
 
 #pragma float_control(except, off, push)
-void CSpriteEx::set_texture_options(unsigned handle, int x, int y,
-    int width, int height, int pivot_x, int pivot_y)
+void CSpriteEx::set_texture_options(unsigned handle, int x, int y, int width, int height,
+                                    int pivot_x, int pivot_y)
 {
     texture_handle = handle;
     if (handle) {
         unsigned atlas_width;
         unsigned atlas_height;
-        th105::g_title_resource_manager.get_texture_size(
-            handle, &atlas_width, &atlas_height);
+        th105::g_title_resource_manager.get_texture_size(handle, &atlas_width, &atlas_height);
         texture_width = atlas_width;
         texture_height = atlas_height;
     } else {
         texture_width = texture_height = 0.0f;
     }
-    source_quad[0].z = source_quad[1].z =
-        source_quad[2].z = source_quad[3].z = 0.0f;
-    vertices[0].color = vertices[1].color =
-        vertices[2].color = vertices[3].color = ~0u;
-    th105::initialize_texture_rectangle(this, x, y,
-        width, height,
-        pivot_x, pivot_y);
+    source_quad[0].z = source_quad[1].z = source_quad[2].z = source_quad[3].z = 0.0f;
+    vertices[0].color = vertices[1].color = vertices[2].color = vertices[3].color = ~0u;
+    th105::initialize_texture_rectangle(this, x, y, width, height, pivot_x, pivot_y);
 }
 
 namespace th105 {
-static void __stdcall initialize_texture_rectangle(CSpriteEx *self, float x, float y,
-    float width, float height, float pivot_x, float pivot_y)
+static void __stdcall initialize_texture_rectangle(CSpriteEx *self, float x, float y, float width,
+                                                   float height, float pivot_x, float pivot_y)
 {
     if (self->texture_handle) {
         float u = width / self->texture_width;

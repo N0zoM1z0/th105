@@ -12,8 +12,7 @@ template <typename ObjectType>
 ObjectType *CHandleManagerEx<ObjectType>::acquire(unsigned *handle_token)
 {
     th105::ScopedLock guard(&lock);
-    th105::ObjectPoolHandle *handle =
-        reinterpret_cast<th105::ObjectPoolHandle *>(handle_token);
+    th105::ObjectPoolHandle *handle = reinterpret_cast<th105::ObjectPoolHandle *>(handle_token);
     unsigned slot;
 
     if (free_slots.empty()) {

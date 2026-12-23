@@ -10,11 +10,7 @@ namespace {
 
 enum { COMMON_REWARD_POOL = 15 };
 
-enum CardRewardTier {
-    REWARD_TIER_FREQUENT = 0,
-    REWARD_TIER_UNCOMMON = 1,
-    REWARD_TIER_RARE = 2
-};
+enum CardRewardTier { REWARD_TIER_FREQUENT = 0, REWARD_TIER_UNCOMMON = 1, REWARD_TIER_RARE = 2 };
 
 } // namespace
 

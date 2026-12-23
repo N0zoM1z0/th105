@@ -44,7 +44,7 @@ void AyaObject::update_action()
                 return;
             }
             if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
-                 position_y < -160.0f) {
+                position_y < -160.0f) {
                 retire();
                 return;
             }
@@ -140,7 +140,7 @@ void AyaObject::update_action()
                 return;
             }
             if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
-                 position_y < -160.0f) {
+                position_y < -160.0f) {
                 retire();
                 return;
             }
@@ -231,7 +231,7 @@ void AyaObject::update_action()
                 return;
             }
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
-                 position_y < -160.0f) {
+                position_y < -160.0f) {
                 retire();
                 return;
             }

@@ -7,20 +7,17 @@
 
 namespace th105 {
 
-void ScoreData::record_story_card_clear(
-    int player_character,
-    int opponent_character,
-    int record_id,
-    int remaining_frames)
+void ScoreData::record_story_card_clear(int player_character, int opponent_character, int record_id,
+                                        int remaining_frames)
 {
-    if (get_game_mode() != GAME_MODE_STORY || get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
+    if (get_game_mode() != GAME_MODE_STORY ||
+        get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
         return;
     }
 
     for (std::vector<StoryCardResultRecord>::iterator record =
              story_card_results[player_character].begin();
-         record != story_card_results[player_character].end();
-         ++record) {
+         record != story_card_results[player_character].end(); ++record) {
         if (record->opponent_character == opponent_character && record->record_id == record_id) {
             ++record->story_card_clears;
             if (remaining_frames > record->best_remaining_frames) {

@@ -11,15 +11,9 @@ unsigned char __cdecl render_scene_fade_overlay()
         if (!g_renderer.begin_frame())
             return false;
 
-        const unsigned alpha = (g_scene_fade_color >> 24) *
-            g_scene_fade_value;
-        g_renderer.draw_rect(
-            0.0f,
-            0.0f,
-            640.0f,
-            480.0f,
-            (g_scene_fade_color & 0x00ffffffu) | (alpha << 24),
-            1);
+        const unsigned alpha = (g_scene_fade_color >> 24) * g_scene_fade_value;
+        g_renderer.draw_rect(0.0f, 0.0f, 640.0f, 480.0f,
+                             (g_scene_fade_color & 0x00ffffffu) | (alpha << 24), 1);
         g_renderer.finish_frame();
     }
 

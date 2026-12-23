@@ -12,7 +12,8 @@ namespace th105 {
 
 void WaveServiceLifetime::set_handle_gain(unsigned handle, float gain)
 {
-    if (!handle) return;
+    if (!handle)
+        return;
     __declspec(align(8)) const float requested_gain = gain;
     float effective = master_gain * requested_gain;
     long volume = effective <= bgm_minimum_gain ? -10000 : linear_gain_to_ds_volume(effective);

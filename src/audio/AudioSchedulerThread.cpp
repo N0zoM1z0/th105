@@ -25,16 +25,24 @@ unsigned long __stdcall AudioScheduler_thread_main(void *)
                 used_wait_adjustment = false;
             } else {
                 float selected_drift_ms;
-                if (window_correction_ms > static_cast<float>(
-                        scheduled_wait_ms - g_audio_scheduler_state.tick_wait_ms * 60.0f - past_window_ms))
+                if (window_correction_ms >
+                    static_cast<float>(scheduled_wait_ms -
+                                       g_audio_scheduler_state.tick_wait_ms * 60.0f -
+                                       past_window_ms))
                     selected_drift_ms = window_correction_ms;
                 else
-                    selected_drift_ms = scheduled_wait_ms - g_audio_scheduler_state.tick_wait_ms * 60.0f - past_window_ms;
+                    selected_drift_ms = scheduled_wait_ms -
+                                        g_audio_scheduler_state.tick_wait_ms * 60.0f -
+                                        past_window_ms;
                 if (correction_limit_ms < selected_drift_ms)
                     window_correction_ms = correction_limit_ms;
-                else if (!(window_correction_ms > static_cast<float>(
-                        scheduled_wait_ms - g_audio_scheduler_state.tick_wait_ms * 60.0f - past_window_ms)))
-                    window_correction_ms = scheduled_wait_ms - g_audio_scheduler_state.tick_wait_ms * 60.0f - past_window_ms;
+                else if (!(window_correction_ms >
+                           static_cast<float>(scheduled_wait_ms -
+                                              g_audio_scheduler_state.tick_wait_ms * 60.0f -
+                                              past_window_ms)))
+                    window_correction_ms = scheduled_wait_ms -
+                                           g_audio_scheduler_state.tick_wait_ms * 60.0f -
+                                           past_window_ms;
                 correction_per_tick_ms = window_correction_ms / 60.0f;
             }
             scheduled_wait_ms = 0;
@@ -51,7 +59,8 @@ unsigned long __stdcall AudioScheduler_thread_main(void *)
         }
         if (g_audio_scheduler_state.next_wait_adjustment_ms) {
             WaitForSingleObject(wait_event, g_audio_scheduler_state.next_wait_adjustment_ms +
-                                g_audio_scheduler_state.tick_wait_ms + extra_wait_ms);
+                                                g_audio_scheduler_state.tick_wait_ms +
+                                                extra_wait_ms);
             g_audio_scheduler_state.next_wait_adjustment_ms = 0;
             used_wait_adjustment = true;
         } else {

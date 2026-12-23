@@ -7,7 +7,6 @@
 
 namespace th105 {
 
-
 // Moves "host:port" to the front of the connection history, which keeps
 // the last five.
 void CMenuConnect::remember_endpoint()
@@ -16,10 +15,8 @@ void CMenuConnect::remember_endpoint()
     wsprintfA(source, connect_endpoint_port_format, host.c_str(), port);
 
     std::string key(source);
-    for (std::deque<std::string>::iterator it =
-             config->connect_history.begin();
-         it != config->connect_history.end();
-         ++it) {
+    for (std::deque<std::string>::iterator it = config->connect_history.begin();
+         it != config->connect_history.end(); ++it) {
         if (*it == key) {
             config->connect_history.erase(it);
             break;

@@ -11,7 +11,7 @@
 using namespace th105;
 
 namespace th105 {
-#define SCALE_RANDOMLY_INLINE(n,factor,base) scale_y=scale_x=(random_float(n)*factor+base)
+#define SCALE_RANDOMLY_INLINE(n, factor, base) scale_y = scale_x = (random_float(n) * factor + base)
 __forceinline static float random_float(int n)
 {
     return static_cast<unsigned>(selector_random_roll(n));
@@ -90,10 +90,10 @@ void UdongeObject::finalize_action()
         }
         if (sequence_index == 5 || sequence_index == 6) {
             rotation_z = random_float(360);
-            rotation_x = 30.0-random_float(60);
-            rotation_y = 30.0-random_float(60);
+            rotation_x = 30.0 - random_float(60);
+            rotation_y = 30.0 - random_float(60);
             rate_0 = random_float(8) + 4.0;
-            float const product = random_float(8)*0.01f;
+            float const product = random_float(8) * 0.01f;
             growth_1 = product + 0.04f;
             SCALE_RANDOMLY(100, 0.01f, 1.0);
         }
@@ -129,10 +129,10 @@ void UdongeObject::finalize_action()
             rotation_z = random_float(360);
         if (sequence_index == 7 || sequence_index == 6) {
             rotation_z = random_float(360);
-            rotation_x = 30.0-random_float(60);
-            rotation_y = 30.0-random_float(60);
+            rotation_x = 30.0 - random_float(60);
+            rotation_y = 30.0 - random_float(60);
             rate_0 = random_float(8) + 4.0;
-            float const product = random_float(15)*0.01f;
+            float const product = random_float(15) * 0.01f;
             growth_1 = product + 0.1f;
             SCALE_RANDOMLY(100, 0.01f, 1.0);
         }
@@ -170,11 +170,11 @@ void UdongeObject::finalize_action()
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
-            set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 1) {
             attack_state.remaining_hits = 1;
-            set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             velocity_y *= 0.25;
         }
         if (sequence_index == 3)
@@ -223,7 +223,7 @@ void UdongeObject::finalize_action()
     case UdongeObjectRippleVision:
         rotation_y = 60;
         attack_state.skill_index = 9;
-        rotation_x = facing*spawn_params[SpawnParamTilt0];
+        rotation_x = facing * spawn_params[SpawnParamTilt0];
         attack_state.skill_index = 9;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
@@ -249,7 +249,7 @@ void UdongeObject::finalize_action()
     select_skill_sequence:
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 3) {
-            input_scale = spawn_params[SpawnParamScale0]-0.3f;
+            input_scale = spawn_params[SpawnParamScale0] - 0.3f;
             goto heading_scale;
         }
         return;
@@ -266,9 +266,9 @@ void UdongeObject::finalize_action()
             SCALE_RANDOMLY_INLINE(60, 0.01f, 0.7f);
         }
         if (sequence_index == 3) {
-            float const product1 = random_float(100)*0.01f;
+            float const product1 = random_float(100) * 0.01f;
             scale_x = product1 + 0.5;
-            float const product2 = random_float(50)*0.01f;
+            float const product2 = random_float(50) * 0.01f;
             scale_y = product2 + 0.5;
         }
         return;
@@ -311,7 +311,7 @@ void UdongeObject::finalize_action()
         }
         if (sequence_index == 5)
             growth_0 = 0.71f;
-        rotation_z = -spawn_params[SpawnParamHeading]*facing;
+        rotation_z = -spawn_params[SpawnParamHeading] * facing;
         return;
 
     case UdongeObjectMeleeA:
@@ -415,9 +415,9 @@ void UdongeObject::finalize_action()
             rate_0 = 0.3f;
         if (sequence_index >= 3 && sequence_index <= 6) {
             rotation_z = random_float(360);
-            rate_0 = 3.0-random_float(6);
+            rate_0 = 3.0 - random_float(6);
             SCALE_RANDOMLY(10, 0.1f, 0.5);
-            set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 7) {
             SCALE_RANDOMLY(10, 0.1f, 0.5);
@@ -453,9 +453,9 @@ void UdongeObject::finalize_action()
             rate_0 = 0.4f;
         if (sequence_index >= 3 && sequence_index <= 6) {
             rotation_z = random_float(360);
-            rate_0 = 3.0-random_float(6);
+            rate_0 = 3.0 - random_float(6);
             SCALE_RANDOMLY(10, 0.1f, 0.5);
-            set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 7) {
             SCALE_RANDOMLY(10, 0.1f, 0.5);
@@ -478,9 +478,9 @@ void UdongeObject::finalize_action()
             rotation_z = random_float(360);
         if (sequence_index == 12) {
             rotation_z = spawn_params[SpawnParamHeading];
-            float const product1 = random_float(5)*0.1f;
+            float const product1 = random_float(5) * 0.1f;
             scale_x = product1 + 1.0;
-            float const product2 = random_float(10)*0.1f;
+            float const product2 = random_float(10) * 0.1f;
             scale_y = product2 + 1.0;
         }
         return;
@@ -490,7 +490,7 @@ void UdongeObject::finalize_action()
         select_sequence(spawn_params[SpawnParamVariant]);
         switch (sequence_index) {
         case 0:
-            set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             return;
 
         case 1:
@@ -499,7 +499,7 @@ void UdongeObject::finalize_action()
         case 2:
             rotation_z = random_float(360);
             SCALE_RANDOMLY_INLINE(50, 0.01f, 1.0);
-            spin_0 = random_float(20)*0.1f - 1.0;
+            spin_0 = random_float(20) * 0.1f - 1.0;
             return;
 
         case 3:
@@ -548,9 +548,11 @@ void UdongeObject::finalize_action()
             SPAWN_UNPARENTED(UdongeObjectKokushiMusouPill, 1, 3);
             SPAWN_UNPARENTED(UdongeObjectKokushiMusouPill, 1, 3);
             for (float n = 0; n < 4; ++n) {
-                float const angle = random_float(40)-n * 60.0 - 20.0;
+                float const angle = random_float(40) - n * 60.0 - 20.0;
                 for (input_scale = 0; input_scale < 8; ++input_scale) {
-                    payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) + angle - 15.0;
+                    payload[0] =
+                        static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) +
+                        angle - 15.0;
                     payload[1] = random_float(6) + input_scale * 7.0 + 12.0;
                     payload[2] = 10;
                     SPAWN_UNPARENTED(UdongeObjectKokushiMusouPill, 1, 3);
@@ -570,7 +572,7 @@ void UdongeObject::finalize_action()
         case 10:
             SCALE_RANDOMLY_INLINE(10, 0.1f, 1.0);
             rotation_z = random_float(360);
-            spin_0 = 20.0-random_float(10);
+            spin_0 = 20.0 - random_float(10);
             return;
         }
         return;
@@ -606,10 +608,10 @@ void UdongeObject::finalize_action()
             rotation_z = random_float(360);
         if (sequence_index == 7 || sequence_index == 6) {
             rotation_z = random_float(360);
-            rotation_x = 30.0-random_float(60);
-            rotation_y = 30.0-random_float(60);
+            rotation_x = 30.0 - random_float(60);
+            rotation_y = 30.0 - random_float(60);
             rate_0 = random_float(8) + 4.0;
-            float const product = random_float(15)*0.01f;
+            float const product = random_float(15) * 0.01f;
             growth_1 = product + 0.1f;
             SCALE_RANDOMLY(100, 0.01f, 1.0);
         }
@@ -656,14 +658,12 @@ void UdongeObject::finalize_action()
     case UdongeStoryObjectBluffBarrageA:
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            angle_1 = -atan2_degrees(
-                attack_state.opponent->position_y + 100.0 - position_y,
-                (attack_state.opponent->position_x - position_x) *
-                                   facing);
+            angle_1 = -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y,
+                                     (attack_state.opponent->position_x - position_x) * facing);
         }
         if (sequence_index == 3) {
             rotation_z = random_float(360);
-            input_scale = spawn_params[SpawnParamScale0]-0.3f;
+            input_scale = spawn_params[SpawnParamScale0] - 0.3f;
         heading_scale:
             color_alpha = 0;
             scale_y = scale_x = input_scale;
@@ -681,13 +681,13 @@ void UdongeObject::finalize_action()
         float payload[3];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
-            set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             color_alpha = 192;
         }
         if (sequence_index == 14) {
             owner_character->dispatch_character_wave_handle(2);
             rotation_z = spawn_params[SpawnParamHeading];
-            set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             payload[0] = rotation_z;
             payload[1] = 0;
             payload[2] = 15;

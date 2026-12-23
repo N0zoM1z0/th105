@@ -86,27 +86,27 @@ private:
 };
 
 struct CProfileDeckEdit::Layout {
-    typedef char PresentationOffsets[
-        offsetof(CProfileDeckEdit, description_texture) == 0x094 &&
-        offsetof(CProfileDeckEdit, description_sprite) == 0x098 &&
-        offsetof(CProfileDeckEdit, card_art_sprite) == 0x1c4 &&
-        offsetof(CProfileDeckEdit, digit_atlas_texture) == 0x258 &&
-        offsetof(CProfileDeckEdit, card_count_digits) == 0x25c &&
-        offsetof(CProfileDeckEdit, character_name_texture) == 0x300 &&
-        offsetof(CProfileDeckEdit, character_name_sprite) == 0x304 ? 1 : -1];
-    typedef char FilterOffsets[
-        offsetof(CProfileDeckEdit, displayed_card_cost) == 0x3e0 &&
-        offsetof(CProfileDeckEdit, draft_card_count) == 0x3e1 &&
-        offsetof(CProfileDeckEdit, card_list_cursor) == 0x3e4 &&
-        offsetof(CProfileDeckEdit, filter_cursor) == 0x3f8 &&
-        offsetof(CProfileDeckEdit, filter_page) == 0x40c ? 1 : -1];
+    typedef char
+        PresentationOffsets[offsetof(CProfileDeckEdit, description_texture) == 0x094 &&
+                                    offsetof(CProfileDeckEdit, description_sprite) == 0x098 &&
+                                    offsetof(CProfileDeckEdit, card_art_sprite) == 0x1c4 &&
+                                    offsetof(CProfileDeckEdit, digit_atlas_texture) == 0x258 &&
+                                    offsetof(CProfileDeckEdit, card_count_digits) == 0x25c &&
+                                    offsetof(CProfileDeckEdit, character_name_texture) == 0x300 &&
+                                    offsetof(CProfileDeckEdit, character_name_sprite) == 0x304
+                                ? 1
+                                : -1];
+    typedef char FilterOffsets[offsetof(CProfileDeckEdit, displayed_card_cost) == 0x3e0 &&
+                                       offsetof(CProfileDeckEdit, draft_card_count) == 0x3e1 &&
+                                       offsetof(CProfileDeckEdit, card_list_cursor) == 0x3e4 &&
+                                       offsetof(CProfileDeckEdit, filter_cursor) == 0x3f8 &&
+                                       offsetof(CProfileDeckEdit, filter_page) == 0x40c
+                                   ? 1
+                                   : -1];
 };
 
-typedef char CSprite_size_must_be_0x94[
-    sizeof(CSprite) == 0x94 ? 1 : -1];
-typedef char CTile_size_must_be_0xa4[
-    sizeof(CTile) == 0xA4 ? 1 : -1];
-typedef char CProfileDeckEdit_size_must_be_0x6b0[
-    sizeof(CProfileDeckEdit) == 0x6B0 ? 1 : -1];
+typedef char CSprite_size_must_be_0x94[sizeof(CSprite) == 0x94 ? 1 : -1];
+typedef char CTile_size_must_be_0xa4[sizeof(CTile) == 0xA4 ? 1 : -1];
+typedef char CProfileDeckEdit_size_must_be_0x6b0[sizeof(CProfileDeckEdit) == 0x6B0 ? 1 : -1];
 
 } // namespace th105

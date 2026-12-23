@@ -30,15 +30,14 @@ void ScenarioResultResource::hide_and_reset()
     active = 0;
 }
 
-void ScenarioResultResource::apply_rank_deltas(
-    int damage_delta, int time_delta, int spell_delta)
+void ScenarioResultResource::apply_rank_deltas(int damage_delta, int time_delta, int spell_delta)
 {
-    rank_levels[DamageRank] = damage_delta + rank_levels[DamageRank] < 0
-        ? 0 : damage_delta + rank_levels[DamageRank];
-    rank_levels[TimeRank] = time_delta + rank_levels[TimeRank] < 0
-        ? 0 : time_delta + rank_levels[TimeRank];
-    rank_levels[SpellRank] = spell_delta + rank_levels[SpellRank] < 0
-        ? 0 : spell_delta + rank_levels[SpellRank];
+    rank_levels[DamageRank] =
+        damage_delta + rank_levels[DamageRank] < 0 ? 0 : damage_delta + rank_levels[DamageRank];
+    rank_levels[TimeRank] =
+        time_delta + rank_levels[TimeRank] < 0 ? 0 : time_delta + rank_levels[TimeRank];
+    rank_levels[SpellRank] =
+        spell_delta + rank_levels[SpellRank] < 0 ? 0 : spell_delta + rank_levels[SpellRank];
 }
 
 void ScenarioResultResource::begin_dismissal()
@@ -95,8 +94,7 @@ void ScenarioResultResource::update_rank_icon(int index, int reveal_frame)
         rank_icon_scale[index] = (15 - reveal_frame) / 7.5 + 1.0;
     } else {
         rank_icon_scale[index] = 1.0f;
-        rank_icon_argb[index] =
-            ((255 * reveal_frame / 15) << 24) | 0x00ffffffu;
+        rank_icon_argb[index] = ((255 * reveal_frame / 15) << 24) | 0x00ffffffu;
     }
 }
 
@@ -106,8 +104,7 @@ void ScenarioResultResource::render()
         return;
     if (presentation_alpha != 0)
         draw_profile_overlay(presentation_alpha);
-    panels[0]->set_color(
-        (presentation_alpha << 24) | 0x00ffffffu);
+    panels[0]->set_color((presentation_alpha << 24) | 0x00ffffffu);
     result_design.render();
 
     CTile *tile = &rank_icon;
@@ -120,11 +117,7 @@ void ScenarioResultResource::render()
         ::CDesignObjectBase *anchor = rank_anchors[index];
         ::CDesignObjectBase *panel = panels[index + 1];
         const int rank_column = rank_levels[index];
-        tile->render(
-            panel->origin_x + anchor->position_x,
-            anchor->position_y,
-            rank_column,
-            0);
+        tile->render(panel->origin_x + anchor->position_x, anchor->position_y, rank_column, 0);
     }
 }
 

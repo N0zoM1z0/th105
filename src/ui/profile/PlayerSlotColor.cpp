@@ -5,10 +5,7 @@
 
 namespace th105 {
 
-void PlayerSlotRecord::set_name_color(
-    unsigned char red,
-    unsigned char green,
-    unsigned char blue)
+void PlayerSlotRecord::set_name_color(unsigned char red, unsigned char green, unsigned char blue)
 {
     TextFontOwner text_owner;
     TextFontConfig config;
@@ -21,8 +18,9 @@ void PlayerSlotRecord::set_name_color(
     text_owner.configure(&config);
 
     g_title_resource_manager.release_title_resource_handle(name_texture);
-    name_texture = g_title_resource_manager.create_text_texture(
-        display_name.c_str(), &text_owner, 256, 64, 0, 0).value;
+    name_texture = g_title_resource_manager
+                       .create_text_texture(display_name.c_str(), &text_owner, 256, 64, 0, 0)
+                       .value;
     name_sprite.set_texture(name_texture, 0, 0, 256, 32);
 }
 

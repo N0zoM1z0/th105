@@ -4,17 +4,13 @@
 #include "battle/effects/EffectObjectHierarchy.hpp"
 #include "battle/effects/SystemEffectObject.hpp"
 
-
 template <typename ObjectType>
-CHandleManagerEx<ObjectType>::CHandleManagerEx()
-    : slots(), generations(), free_slots(), lock()
+CHandleManagerEx<ObjectType>::CHandleManagerEx() : slots(), generations(), free_slots(), lock()
 {
     generation_counter = 0;
 }
 
-
-template <typename ObjectType>
-CHandleManagerEx<ObjectType>::~CHandleManagerEx()
+template <typename ObjectType> CHandleManagerEx<ObjectType>::~CHandleManagerEx()
 {
     for (unsigned index = 0; index < slots.size(); ++index) {
         ObjectType *object = slots[index];
@@ -23,13 +19,11 @@ CHandleManagerEx<ObjectType>::~CHandleManagerEx()
     }
 }
 
-
 template <typename ObjectType>
 void CHandleManagerEx<ObjectType>::release_handle(unsigned handle_token)
 {
     lock.enter();
-    const unsigned index =
-        reinterpret_cast<th105::ObjectPoolHandle *>(&handle_token)->slot;
+    const unsigned index = reinterpret_cast<th105::ObjectPoolHandle *>(&handle_token)->slot;
     if (generations[index] ==
         reinterpret_cast<th105::ObjectPoolHandle *>(&handle_token)->generation) {
         generations[index] = 0;
@@ -40,9 +34,8 @@ void CHandleManagerEx<ObjectType>::release_handle(unsigned handle_token)
     lock.leave();
 }
 
-
-#define TH105_INSTANTIATE_HANDLE_MANAGER(ObjectType) \
-    template CHandleManagerEx<ObjectType>::CHandleManagerEx(); \
+#define TH105_INSTANTIATE_HANDLE_MANAGER(ObjectType)            \
+    template CHandleManagerEx<ObjectType>::CHandleManagerEx();  \
     template CHandleManagerEx<ObjectType>::~CHandleManagerEx(); \
     template void CHandleManagerEx<ObjectType>::release_handle(unsigned)
 

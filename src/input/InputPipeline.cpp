@@ -5,8 +5,7 @@ void CInputManager::update_player_input_counters_from_raw()
 {
     signed char source_id = bindings.source_id;
     if (source_id >= 0) {
-        th105::RawGamepadState *state =
-            th105::g_direct_input_backend.get_gamepad_state(source_id);
+        th105::RawGamepadState *state = th105::g_direct_input_backend.get_gamepad_state(source_id);
         if (state == 0)
             return;
 
@@ -48,14 +47,15 @@ void CInputManager::update_player_input_counters_from_raw()
 
     if (source_id == th105::InputSourceKeyboard) {
         if (bindings.left >= 0 && bindings.right >= 0) {
-            if (th105::g_direct_input_backend.raw_keyboard_state[
-                    static_cast<unsigned char>(bindings.left)] & 0x80) {
+            if (th105::g_direct_input_backend
+                    .raw_keyboard_state[static_cast<unsigned char>(bindings.left)] &
+                0x80) {
                 if (hold.horizontal > 0)
                     hold.horizontal = 0;
                 --hold.horizontal;
-            } else if (
-                th105::g_direct_input_backend.raw_keyboard_state[
-                    static_cast<unsigned char>(bindings.right)] & 0x80) {
+            } else if (th105::g_direct_input_backend
+                           .raw_keyboard_state[static_cast<unsigned char>(bindings.right)] &
+                       0x80) {
                 if (hold.horizontal < 0)
                     hold.horizontal = 0;
                 ++hold.horizontal;
@@ -64,14 +64,15 @@ void CInputManager::update_player_input_counters_from_raw()
             }
         }
         if (bindings.up >= 0 && bindings.down >= 0) {
-            if (th105::g_direct_input_backend.raw_keyboard_state[
-                    static_cast<unsigned char>(bindings.up)] & 0x80) {
+            if (th105::g_direct_input_backend
+                    .raw_keyboard_state[static_cast<unsigned char>(bindings.up)] &
+                0x80) {
                 if (hold.vertical > 0)
                     hold.vertical = 0;
                 --hold.vertical;
-            } else if (
-                th105::g_direct_input_backend.raw_keyboard_state[
-                    static_cast<unsigned char>(bindings.down)] & 0x80) {
+            } else if (th105::g_direct_input_backend
+                           .raw_keyboard_state[static_cast<unsigned char>(bindings.down)] &
+                       0x80) {
                 if (hold.vertical < 0)
                     hold.vertical = 0;
                 ++hold.vertical;
@@ -82,8 +83,9 @@ void CInputManager::update_player_input_counters_from_raw()
 
         for (int i = 0; i < 8; ++i) {
             if (bindings.buttons[i] >= 0) {
-                if (th105::g_direct_input_backend.raw_keyboard_state[
-                        static_cast<unsigned char>(bindings.buttons[i])] & 0x80)
+                if (th105::g_direct_input_backend
+                        .raw_keyboard_state[static_cast<unsigned char>(bindings.buttons[i])] &
+                    0x80)
                     ++hold.buttons[i];
                 else
                     hold.buttons[i] = 0;

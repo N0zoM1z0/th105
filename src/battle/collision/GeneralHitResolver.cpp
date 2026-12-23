@@ -14,22 +14,20 @@ const int HitReactionThreshold = 100;
 
 // Resolves a general hit between a source and a target.
 
-void CBattleManagerBase::resolve_general_attack_hit(
-    ::AttackObject *candidate,
-    Character *fighter)
+void CBattleManagerBase::resolve_general_attack_hit(::AttackObject *candidate, Character *fighter)
 {
     CharacterFrameData *frame = candidate->attack_state.prepared_frame;
     bool boosted_path = false;
 
-    if (is_in_hit_reaction(fighter) == 0 &&
-        fighter->hit_exchange_hold_frames == 0) {
+    if (is_in_hit_reaction(fighter) == 0 && fighter->hit_exchange_hold_frames == 0) {
         reset_hit_exchange_scratch(candidate->attack_state.credited_fighter, fighter);
     }
 
     if (fighter->hit_reaction_gain_scale != 0.0f) {
         double increment;
         unsigned current_flags;
-        if ((candidate->attack_state.prepared_frame->attack_flags & PatBypassFrameReactionResistance) != 0) {
+        if ((candidate->attack_state.prepared_frame->attack_flags &
+             PatBypassFrameReactionResistance) != 0) {
             increment = frame->hit_reaction_gain;
         } else {
             current_flags = fighter->attack_state.collision_frame->state_flags;
@@ -37,14 +35,13 @@ void CBattleManagerBase::resolve_general_attack_hit(
                 goto threshold_done;
             }
             if ((current_flags & PatHalveHitReactionGain) != 0) {
-                increment = frame->hit_reaction_gain *
-                    fighter->hit_reaction_gain_scale * 0.5;
+                increment = frame->hit_reaction_gain * fighter->hit_reaction_gain_scale * 0.5;
                 goto apply_hit_reaction_gain;
             }
             increment = frame->hit_reaction_gain;
         }
         increment *= fighter->hit_reaction_gain_scale;
-apply_hit_reaction_gain:
+    apply_hit_reaction_gain:
         fighter->hit_reaction_points += static_cast<short>(increment);
     }
 threshold_done:
@@ -68,7 +65,8 @@ threshold_done:
             candidate->attack_state.credited_fighter->combo_hits == 0) {
             boost_gate = true;
         }
-        if ((candidate->attack_state.prepared_frame->attack_flags & PatCounterHitEligible) != 0 && boost_gate) {
+        if ((candidate->attack_state.prepared_frame->attack_flags & PatCounterHitEligible) != 0 &&
+            boost_gate) {
             boosted_path = true;
             ++action_bias;
             if (action_bias > 3) {
@@ -80,34 +78,49 @@ threshold_done:
             unsigned short action = frame->airborne_hit_action;
             selected_action = action == FighterAirHit ? FighterAirHitLaunched : action;
         } else if (static_cast<signed char>(is_y_at_or_below_stage_surface(fighter)) != 0 &&
-                   (fighter->attack_state.collision_frame->state_flags & PatUseAirborneReaction) == 0) {
+                   (fighter->attack_state.collision_frame->state_flags & PatUseAirborneReaction) ==
+                       0) {
             unsigned short action = frame->ground_hit_action_override;
             if (action != 0) {
                 if (boosted_path) {
-                    if (action == FighterAirHitLaunched) selected_action = FighterAirHitLaunchedWallBounce;
-                    else if (action == FighterAirHitBlownBack) selected_action = FighterAirHitBlownBackGroundBounce;
-                    else selected_action = action;
+                    if (action == FighterAirHitLaunched)
+                        selected_action = FighterAirHitLaunchedWallBounce;
+                    else if (action == FighterAirHitBlownBack)
+                        selected_action = FighterAirHitBlownBackGroundBounce;
+                    else
+                        selected_action = action;
                 } else {
                     selected_action = action;
                     goto action_decided;
                 }
-            } else if ((fighter->attack_state.collision_frame->state_flags & PatStandingFrame) != 0) {
-                if ((candidate->attack_state.prepared_frame->attack_flags & PatAlternateStandingReaction) != 0)
-                    selected_action = static_cast<unsigned short>(action_bias + FighterAlternateStandingHitFirst);
+            } else if ((fighter->attack_state.collision_frame->state_flags & PatStandingFrame) !=
+                       0) {
+                if ((candidate->attack_state.prepared_frame->attack_flags &
+                     PatAlternateStandingReaction) != 0)
+                    selected_action =
+                        static_cast<unsigned short>(action_bias + FighterAlternateStandingHitFirst);
                 else
-                    selected_action = static_cast<unsigned short>(action_bias + FighterStandingHitFirst);
-            } else if ((fighter->attack_state.collision_frame->state_flags & PatCrouchingFrame) != 0) {
-                selected_action = static_cast<unsigned short>(action_bias + FighterCrouchingHitFirst);
+                    selected_action =
+                        static_cast<unsigned short>(action_bias + FighterStandingHitFirst);
+            } else if ((fighter->attack_state.collision_frame->state_flags & PatCrouchingFrame) !=
+                       0) {
+                selected_action =
+                    static_cast<unsigned short>(action_bias + FighterCrouchingHitFirst);
             }
         } else {
             unsigned short action = frame->airborne_hit_action;
             if (action != 0) {
                 if (boosted_path) {
-                    if (action == FighterAirHitLaunched) selected_action = FighterAirHitLaunchedWallBounce;
-                    else if (action == FighterAirHitBlownBack) selected_action = FighterAirHitBlownBackGroundBounce;
-                    else selected_action = action;
-                } else selected_action = action;
-            } else selected_action = FighterAirHit;
+                    if (action == FighterAirHitLaunched)
+                        selected_action = FighterAirHitLaunchedWallBounce;
+                    else if (action == FighterAirHitBlownBack)
+                        selected_action = FighterAirHitBlownBackGroundBounce;
+                    else
+                        selected_action = action;
+                } else
+                    selected_action = action;
+            } else
+                selected_action = FighterAirHit;
         }
     } else {
         candidate->attack_state.collision_result = CollisionHitBelowReactionThreshold;
@@ -136,20 +149,20 @@ action_decided:
         fighter->attack_state.hit_velocity_x = frame->target_hit_velocity_x * 1.5;
         fighter->attack_state.hit_velocity_y = frame->target_hit_velocity_y * 1.5;
         fighter->untech_time = ((frame->target_untech_frames * 3) / 2) *
-            candidate->attack_state.credited_fighter->combo_rate;
+                               candidate->attack_state.credited_fighter->combo_rate;
         hit_damage = (static_cast<short>(candidate->calculate_scaled_hit_damage()) * 4) / 3;
         emit_effect_at_collision_center(CommonEffectCounterBanner, candidate->facing);
     } else {
         fighter->attack_state.hit_velocity_x = frame->target_hit_velocity_x;
         fighter->attack_state.hit_velocity_y = frame->target_hit_velocity_y;
-        fighter->untech_time = frame->target_untech_frames *
-            candidate->attack_state.credited_fighter->combo_rate;
+        fighter->untech_time =
+            frame->target_untech_frames * candidate->attack_state.credited_fighter->combo_rate;
         hit_damage = candidate->calculate_scaled_hit_damage();
     }
 
     // The attacker's card award comes from the prepared frame, not the HP loss.
-    short hit_card_award = candidate->attack_state.credited_fighter->card_gain_multiplier *
-            frame->hit_card_gain;
+    short hit_card_award =
+        candidate->attack_state.credited_fighter->card_gain_multiplier * frame->hit_card_gain;
     candidate->attack_state.credited_fighter->add_card_gauge(hit_card_award);
     if (candidate->attack_state.credited_fighter->card_gauge_drain_fraction > 0.0f) {
         float card_award_float = hit_card_award;
@@ -160,14 +173,13 @@ action_decided:
     }
 
     ++candidate->attack_state.credited_fighter->combo_hits;
-    candidate->attack_state.credited_fighter->combo_rate *=
-        frame->combo_rate_per_thousand / 1000.0;
+    candidate->attack_state.credited_fighter->combo_rate *= frame->combo_rate_per_thousand / 1000.0;
     candidate->attack_state.credited_fighter->combo_modifiers |= frame->owner_combo_modifier_bits;
     candidate->attack_state.credited_fighter->combo_damage += hit_damage;
     if (candidate->attack_state.credited_fighter->damage_heal_fraction > 0.0f) {
         collision_healing_by_side[candidate->attack_state.credited_fighter->player_index] +=
-            static_cast<short>(
-                hit_damage * candidate->attack_state.credited_fighter->damage_heal_fraction);
+            static_cast<short>(hit_damage *
+                               candidate->attack_state.credited_fighter->damage_heal_fraction);
     }
 
     fighter->attack_state.round_damage += hit_damage;
@@ -176,19 +188,20 @@ action_decided:
         if (fighter->attack_state.health <= 0) {
             fighter->attack_state.health = 0;
             on_fighter_defeated(fighter);
-            selected_action = frame->airborne_hit_action == FighterAirHit ? FighterAirHitLaunched :
-                frame->airborne_hit_action;
+            selected_action = frame->airborne_hit_action == FighterAirHit
+                                  ? FighterAirHitLaunched
+                                  : frame->airborne_hit_action;
         }
     }
 
-    if (candidate->attack_state.collision_result != CollisionHitBelowReactionThreshold || fighter->attack_state.health <= 0) {
+    if (candidate->attack_state.collision_result != CollisionHitBelowReactionThreshold ||
+        fighter->attack_state.health <= 0) {
         update_fighter_facing_from_other_x(fighter);
     }
     if (static_cast<short>(selected_action) >= 0) {
         fighter->set_action(selected_action);
     }
-    emit_effect_at_collision_center(
-        frame->effect, candidate->facing);
+    emit_effect_at_collision_center(frame->effect, candidate->facing);
     reset_collision_extents();
     dispatch_indexed_event(frame->indexed_event);
 }

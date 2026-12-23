@@ -10,9 +10,8 @@ namespace th105 {
 #ifdef TH105_PACKAGE_INDEX_CSV_LINK
 __declspec(noinline)
 #endif
-PackageFileIndexNode::PackageFileIndexNode(
-    PackagePath source, unsigned int archive_index,
-    unsigned int size, unsigned int offset)
+PackageFileIndexNode::PackageFileIndexNode(PackagePath source, unsigned int archive_index,
+                                           unsigned int size, unsigned int offset)
 {
     const char *const source_path = source.text;
     size_t length = strlen(source_path) + 1;
@@ -42,6 +41,5 @@ PackageFileIndexNode::~PackageFileIndexNode()
     if (next != 0)
         delete next;
 }
-
 
 } // namespace th105

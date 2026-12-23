@@ -18,7 +18,6 @@
 
 namespace th105 {
 
-
 // The control words a watcher has buffered.
 static unsigned watch_buffered_control_count()
 {
@@ -95,8 +94,7 @@ void CBattleWatch::on_scene_enter(int)
 int CBattleWatch::update()
 {
     CNetworkClient *session = static_cast<CNetworkClient *>(get_network_session());
-    if (session->disconnected() ||
-        is_menu_initial_press(ScanEscape, false, false, false) ||
+    if (session->disconnected() || is_menu_initial_press(ScanEscape, false, false, false) ||
         get_combined_menu_hold_counters()->buttons[InputButtonB] == 1)
         return SceneTitle;
 

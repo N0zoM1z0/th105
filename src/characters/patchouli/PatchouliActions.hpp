@@ -10,16 +10,16 @@ namespace th105 {
 // Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
 // Skill card 100 + 5 * variant + slot selects the variant.
 enum PatchouliSkillAction {
-    PatchouliSkillSummerRed = 500, // 236
-    PatchouliSkillSummerFlame = 505, // 236
-    PatchouliSkillWinterElement = 520, // 2N2
+    PatchouliSkillSummerRed = 500,       // 236
+    PatchouliSkillSummerFlame = 505,     // 236
+    PatchouliSkillWinterElement = 520,   // 2N2
     PatchouliSkillCondensedBubble = 525, // 2N2
-    PatchouliSkillSpringWind = 540, // 623
-    PatchouliSkillFlashOfSpring = 545, // 623
-    PatchouliSkillAutumnEdge = 560, // 214
-    PatchouliSkillAutumnBlade = 565, // 214
-    PatchouliSkillDoyouSpear = 580, // 421
-    PatchouliSkillEmeraldCity = 585 // 421
+    PatchouliSkillSpringWind = 540,      // 623
+    PatchouliSkillFlashOfSpring = 545,   // 623
+    PatchouliSkillAutumnEdge = 560,      // 214
+    PatchouliSkillAutumnBlade = 565,     // 214
+    PatchouliSkillDoyouSpear = 580,      // 421
+    PatchouliSkillEmeraldCity = 585      // 421
 };
 
 // Indices into skill_levels: command slot + 5 * form, so the levels of
@@ -36,7 +36,7 @@ enum PatchouliSkillLevel {
     PatchouliLevelAutumnBlade = 8,
     PatchouliLevelEmeraldCity = 9,
     PatchouliLevelSlot0Form2 = 10, // no card name established
-    PatchouliLevelSlot3Form2 = 13 // no card name established
+    PatchouliLevelSlot3Form2 = 13  // no card name established
 };
 
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
@@ -113,8 +113,6 @@ enum PatchouliObjectAction {
 };
 
 // Scenario commands only this fighter's handler implements.
-enum PatchouliStoryCommand {
-    PatchouliStoryCommandDrizzle = 104
-};
+enum PatchouliStoryCommand { PatchouliStoryCommandDrizzle = 104 };
 
 } // namespace th105

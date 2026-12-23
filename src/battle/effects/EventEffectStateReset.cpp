@@ -14,8 +14,7 @@ namespace th105 {
 
 void EventEffectStateData::refresh_stage_sky(signed char stage_id)
 {
-    signed char sky_id =
-        sky_ids_by_stage.find(stage_id)->second[current_event_id];
+    signed char sky_id = sky_ids_by_stage.find(stage_id)->second[current_event_id];
     if (sky_id != selected_sky_id) {
         selected_sky_id = sky_id;
         BackgroundRenderEntry entry;

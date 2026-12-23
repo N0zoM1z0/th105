@@ -67,7 +67,8 @@ struct BattleCamera {
 typedef char BattleCamera_forced_center_x[offsetof(BattleCamera, forced_center_x) == 0x20 ? 1 : -1];
 typedef char BattleCamera_shake_x[offsetof(BattleCamera, shake_x) == 0x30 ? 1 : -1];
 typedef char BattleCamera_tracked_first_x[offsetof(BattleCamera, tracked_first_x) == 0x44 ? 1 : -1];
-typedef char BattleCamera_tracked_second_y[offsetof(BattleCamera, tracked_second_y) == 0x50 ? 1 : -1];
+typedef char
+    BattleCamera_tracked_second_y[offsetof(BattleCamera, tracked_second_y) == 0x50 ? 1 : -1];
 typedef char BattleCamera_viewport_left[offsetof(BattleCamera, viewport_left) == 0x5c ? 1 : -1];
 typedef char BattleCamera_size[sizeof(BattleCamera) == 0x6c ? 1 : -1];
 

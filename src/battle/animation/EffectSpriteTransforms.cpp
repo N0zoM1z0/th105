@@ -59,8 +59,7 @@ void CSpriteEx::scale_x(float scale)
 void CSpriteEx::scale_x(float scale, float pivot)
 {
     for (int i = 0; i < 4; ++i)
-        working_quad[i].x =
-            (working_quad[i].x - pivot) * scale + pivot;
+        working_quad[i].x = (working_quad[i].x - pivot) * scale + pivot;
 }
 
 void CSpriteEx::scale_y(float scale)
@@ -74,8 +73,7 @@ void CSpriteEx::scale_y(float scale)
 void CSpriteEx::scale_y(float scale, float pivot)
 {
     for (int i = 0; i < 4; ++i)
-        working_quad[i].y =
-            (working_quad[i].y - pivot) * scale + pivot;
+        working_quad[i].y = (working_quad[i].y - pivot) * scale + pivot;
 }
 
 void CSpriteEx::scale_z(float scale)
@@ -89,15 +87,13 @@ void CSpriteEx::scale_z(float scale)
 void CSpriteEx::scale_z(float scale, float pivot)
 {
     for (int i = 0; i < 4; ++i)
-        working_quad[i].z =
-            (working_quad[i].z - pivot) * scale + pivot;
+        working_quad[i].z = (working_quad[i].z - pivot) * scale + pivot;
 }
 
 // Preserve the runtime floating-point environment for the rotation tests.
 #pragma fenv_access(on)
-void CSpriteEx::rotate_xyz(
-    float x_angle, float y_angle, float z_angle,
-    float pivot_x, float pivot_y, float pivot_z)
+void CSpriteEx::rotate_xyz(float x_angle, float y_angle, float z_angle, float pivot_x,
+                           float pivot_y, float pivot_z)
 {
     float cosine, sine;
     float x, y, z;

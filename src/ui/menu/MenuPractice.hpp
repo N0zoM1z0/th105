@@ -47,14 +47,13 @@ public:
     unsigned int unused_after_tile;
     CDesignBase design;
     ::CDesignObjectBase *row_items[RowCount];
-    std::vector<::CDesignObjectBase *> option_items[RowCount];
+    std::vector< ::CDesignObjectBase *> option_items[RowCount];
     MenuCursorState cursors[2];
     CBattleManagerBase *battle; // Borrowed from the battle that opened the menu.
 };
 
-typedef char CMenuPractice_vector_size_must_be_0x10[
-    sizeof(std::vector<::CDesignObjectBase *>) == 0x10 ? 1 : -1];
-typedef char CMenuPractice_size_must_be_0x288[
-    sizeof(CMenuPractice) == 0x288 ? 1 : -1];
+typedef char CMenuPractice_vector_size_must_be_0x10
+    [sizeof(std::vector< ::CDesignObjectBase *>) == 0x10 ? 1 : -1];
+typedef char CMenuPractice_size_must_be_0x288[sizeof(CMenuPractice) == 0x288 ? 1 : -1];
 
 } // namespace th105

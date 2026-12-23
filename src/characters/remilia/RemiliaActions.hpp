@@ -10,15 +10,15 @@ namespace th105 {
 // Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
 // Skill card 100 + 4 * variant + slot selects the variant.
 enum RemiliaSkillAction {
-    RemiliaSkillDemonLordWalk = 500, // 236
-    RemiliaSkillVampireClaw = 505, // 236
-    RemiliaSkillServantFlier = 520, // 214
-    RemiliaSkillChainGang = 525, // 214
+    RemiliaSkillDemonLordWalk = 500,    // 236
+    RemiliaSkillVampireClaw = 505,      // 236
+    RemiliaSkillServantFlier = 520,     // 214
+    RemiliaSkillChainGang = 525,        // 214
     RemiliaSkillDemonsDinnerFork = 530, // 214
-    RemiliaSkillDemonLordCradle = 540, // 623
-    RemiliaSkillRocketKickUp = 545, // 623
-    RemiliaSkillDemonLordArrow = 560, // 2N2
-    RemiliaSkillSealingFear = 565 // 2N2
+    RemiliaSkillDemonLordCradle = 540,  // 623
+    RemiliaSkillRocketKickUp = 545,     // 623
+    RemiliaSkillDemonLordArrow = 560,   // 2N2
+    RemiliaSkillSealingFear = 565       // 2N2
 };
 
 // Indices into skill_levels: command slot + 4 * form, so the levels of
@@ -111,9 +111,7 @@ enum RemiliaObjectAction {
 };
 
 // Reached from another move or a special input; no card table names them.
-enum RemiliaFollowUpAction {
-    RemiliaAirAttackAA = 325
-};
+enum RemiliaFollowUpAction { RemiliaAirAttackAA = 325 };
 
 // Later stages, unselected alternates and event actions of the story patterns.
 enum RemiliaStoryStageAction {

@@ -14,25 +14,20 @@ extern template void std::list<void *>::_Tidy();
 
 namespace th105 {
 
-
 AudioSchedulerState::~AudioSchedulerState()
 {
     running = 0;
     thread.wait_for_exit();
-    EnterCriticalSection(
-        &listener_lock.native);
+    EnterCriticalSection(&listener_lock.native);
 
-    for (std::list<void *>::iterator it = listener_events.begin(),
-         end = listener_events.end();
-         it != end;
-         ++it) {
+    for (std::list<void *>::iterator it = listener_events.begin(), end = listener_events.end();
+         it != end; ++it) {
         SetEvent(*it);
         CloseHandle(*it);
     }
     listener_events.clear();
 
-    LeaveCriticalSection(
-        &listener_lock.native);
+    LeaveCriticalSection(&listener_lock.native);
 }
 
 AudioSchedulerState g_audio_scheduler_state;

@@ -482,9 +482,9 @@ void Marisa::update_cpu_action_policy()
              attack_state.opponent->current_action >= FighterFirstAfterDownReaction)) {
 #define PRESS_VERTICAL_FIRST_AND_BREAK(button, x, y) \
     {                                                \
-        button = 2;                                \
-        input_vertical = y;                        \
-        input_horizontal = x;                      \
+        button = 2;                                  \
+        input_vertical = y;                          \
+        input_horizontal = x;                        \
         break;                                       \
     }
             if (position_y == 0.0f) {

@@ -291,7 +291,7 @@ void Alice::update_action()
                 dash_dust(false);
             }
             if (input_vertical < 0) {
-                input_product = facing*input_horizontal;
+                input_product = facing * input_horizontal;
                 if (input_product > 0)
                     set_action(FighterDashHighJumpForward);
                 else

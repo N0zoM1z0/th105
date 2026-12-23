@@ -22,14 +22,12 @@ int CLoadingWatch::update()
 
     int state = load_started;
     if (state == 0) {
-        if (session->disconnected() ||
-            is_menu_initial_press(ScanEscape, false, false, false) ||
+        if (session->disconnected() || is_menu_initial_press(ScanEscape, false, false, false) ||
             get_combined_menu_hold_counters()->buttons[InputButtonB] == 1)
             return SceneTitle;
 
         if (session->export_setup(get_match_setup())) {
-            get_replay_storage()->reset_slots(
-                1, get_game_mode());
+            get_replay_storage()->reset_slots(1, get_game_mode());
             get_replay_storage()->configure_watch_player(0, get_match_setup());
             start_async_engine_scene_load(SceneLoadMatch);
             load_started = 1;

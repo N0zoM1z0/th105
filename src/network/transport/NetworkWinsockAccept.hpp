@@ -16,13 +16,16 @@ struct NetworkAcceptPacketHeader {
 };
 #pragma pack(pop)
 
-typedef char NetworkAcceptPacketLayout[
-    sizeof(NetworkAcceptPacketHeader) == 12 &&
-    offsetof(NetworkAcceptPacketHeader, code) == 4 &&
-    offsetof(NetworkAcceptPacketHeader, payload_size) == 8 ? 1 : -1];
+typedef char
+    NetworkAcceptPacketLayout[sizeof(NetworkAcceptPacketHeader) == 12 &&
+                                      offsetof(NetworkAcceptPacketHeader, code) == 4 &&
+                                      offsetof(NetworkAcceptPacketHeader, payload_size) == 8
+                                  ? 1
+                                  : -1];
 
 class CNetworkUDP;
 struct NetworkSocketAddress;
 
-void __stdcall network_udp_accept(CNetworkUDP *owner, const NetworkSocketAddress *sender, const NetworkAcceptPacketHeader *packet);
+void __stdcall network_udp_accept(CNetworkUDP *owner, const NetworkSocketAddress *sender,
+                                  const NetworkAcceptPacketHeader *packet);
 } // namespace th105

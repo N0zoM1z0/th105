@@ -548,9 +548,9 @@ void Alice::update_cpu_action_policy()
              attack_state.opponent->current_action >= FighterFirstAfterDownReaction)) {
 #define PRESS_AND_DISPATCH(button, x, y) \
     {                                    \
-        button = 2;                    \
-        input_vertical = y;            \
-        input_horizontal = x;          \
+        button = 2;                      \
+        input_vertical = y;              \
+        input_horizontal = x;            \
         goto policy_dispatch;            \
     }
             if (position_y == 0.0f) {

@@ -22,8 +22,8 @@ struct BattlePhaseBlock {
     signed char run_scenario_step();
     void render_scenario();
     void load_next_story_page();
-    void initialize_story(
-        int character_key, CInputManager *selected_input, int selected_difficulty);
+    void initialize_story(int character_key, CInputManager *selected_input,
+                          int selected_difficulty);
     void read_opponent_row(MatchSetup::Side *destination);
     void load_story_ending_page();
     // 0x0045A360: consume the next opponent round's transition code.
@@ -51,15 +51,16 @@ struct BattlePhaseBlock {
 };
 
 typedef char BattlePhaseBlockSize[sizeof(BattlePhaseBlock) == 0x5b0 ? 1 : -1];
-typedef char BattlePhaseBlockOffsets[
-    offsetof(BattlePhaseBlock, reader) == 0x38 &&
-    offsetof(BattlePhaseBlock, script) == 0x68 &&
-    offsetof(BattlePhaseBlock, input_manager) == 0x58c &&
-    offsetof(BattlePhaseBlock, difficulty) == 0x590 &&
-    offsetof(BattlePhaseBlock, page_index) == 0x594 &&
-    offsetof(BattlePhaseBlock, page_count) == 0x595 &&
-    offsetof(BattlePhaseBlock, initial_round_transition_codes) == 0x598 &&
-    offsetof(BattlePhaseBlock, remaining_round_transition_codes) == 0x5a4 ? 1 : -1];
+typedef char BattlePhaseBlockOffsets
+    [offsetof(BattlePhaseBlock, reader) == 0x38 && offsetof(BattlePhaseBlock, script) == 0x68 &&
+             offsetof(BattlePhaseBlock, input_manager) == 0x58c &&
+             offsetof(BattlePhaseBlock, difficulty) == 0x590 &&
+             offsetof(BattlePhaseBlock, page_index) == 0x594 &&
+             offsetof(BattlePhaseBlock, page_count) == 0x595 &&
+             offsetof(BattlePhaseBlock, initial_round_transition_codes) == 0x598 &&
+             offsetof(BattlePhaseBlock, remaining_round_transition_codes) == 0x5a4
+         ? 1
+         : -1];
 
 extern BattlePhaseBlock *g_battle_phase_block;
 

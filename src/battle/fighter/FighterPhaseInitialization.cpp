@@ -1,13 +1,11 @@
 #include "FighterPhaseContext.hpp"
 
-extern template void std::list<th105::FighterPhaseInitRequest>::push_back(const th105::FighterPhaseInitRequest &);
+extern template void
+std::list<th105::FighterPhaseInitRequest>::push_back(const th105::FighterPhaseInitRequest &);
 
 namespace th105 {
 
-void FighterPhaseContext::initialize_slot(
-    unsigned slot,
-    MatchSetup::Side *side,
-    bool asynchronous)
+void FighterPhaseContext::initialize_slot(unsigned slot, MatchSetup::Side *side, bool asynchronous)
 {
     if (slot > 2)
         return;

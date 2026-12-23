@@ -26,11 +26,7 @@ namespace th105 {
 
 typedef std::map<int, PatGroup *> CharacterActionTree;
 
-enum SpiritMeterLimits {
-    SpiritPerOrb = 200,
-    FullSpiritCapacity = 1000,
-    OrbRepairThreshold = 4800
-};
+enum SpiritMeterLimits { SpiritPerOrb = 200, FullSpiritCapacity = 1000, OrbRepairThreshold = 4800 };
 
 enum FighterDefeatState {
     FighterDefeatNone = 0,
@@ -73,7 +69,8 @@ public:
     unsigned short pending_time_stop;
     short time_stop;
     short guard_disabled_time;
-    unsigned char contact_was_nonprojectile; // Last admitted attack overlap, even if guarded or grazed.
+    unsigned char
+        contact_was_nonprojectile; // Last admitted attack overlap, even if guarded or grazed.
     unsigned char combo_modifiers;
     float combo_rate;
     short combo_hits;
@@ -89,7 +86,8 @@ public:
     short grab_invulnerable_time;
     short bullet_invulnerable_time;
     short graze_time;
-    short skill_and_card_lock_frames; // Blocks the skill-motion and card branch, not normal attacks.
+    short
+        skill_and_card_lock_frames; // Blocks the skill-motion and card branch, not normal attacks.
     short weather_seal_time;
     short healing_card_frames;
     unsigned char weather_card_drain_active;
@@ -168,10 +166,8 @@ public:
     unsigned secondary_command_flags;
     signed char fighter_category; // Selected at construction, after binding this side's input.
 
-    void dispatch_indexed_sequence_window(
-        signed char relative_index,
-        int outcome,
-        int source_token);
+    void dispatch_indexed_sequence_window(signed char relative_index, int outcome,
+                                          int source_token);
     unsigned char rotate_front_spell_sequence_entry_to_back();
     void zero_velocity_acceleration();
     int configure_render_history(int countdown, signed char period, int color_mask);
@@ -182,9 +178,9 @@ public:
     char force_camera_center_x(char enabled, float target);
     char force_camera_center_y(char enabled, float target);
     char force_camera_scale(char enabled, float target);
-    CharacterObject *spawn_owned_object_via_manager(
-        int action, float x, float y, signed char facing, signed char group,
-        const float *words, int word_count);
+    CharacterObject *spawn_owned_object_via_manager(int action, float x, float y,
+                                                    signed char facing, signed char group,
+                                                    const float *words, int word_count);
     void face_opponent_and_flip_horizontal_velocity();
     unsigned char resolve_stage_surface_landing_transition();
     void publish_texture_state(signed char spell_background_index, short duration);
@@ -213,24 +209,13 @@ public:
     unsigned char try_high_jump_from_direction();
     void dispatch_spell_card_action(int action_id, int window_value);
     short lookup_command_gate_value(short command_key);
-    unsigned char try_high_jump_cancel(
-        int window_value,
-        int bypass_window_gate);
-    unsigned char try_ground_dash(
-        int window_value,
-        int bypass_back_dash_window);
-    unsigned char try_air_dash_forward(
-        int window_value,
-        int bypass_window_gate,
-        int air_movement_limit,
-        int repeat_from_sequence);
-    unsigned char try_air_dash_back(
-        int window_value,
-        int bypass_window_gate,
-        int air_movement_limit,
-        int repeat_from_sequence);
-    unsigned char try_use_skill_or_system_card(
-        int window_value);
+    unsigned char try_high_jump_cancel(int window_value, int bypass_window_gate);
+    unsigned char try_ground_dash(int window_value, int bypass_back_dash_window);
+    unsigned char try_air_dash_forward(int window_value, int bypass_window_gate,
+                                       int air_movement_limit, int repeat_from_sequence);
+    unsigned char try_air_dash_back(int window_value, int bypass_window_gate,
+                                    int air_movement_limit, int repeat_from_sequence);
+    unsigned char try_use_skill_or_system_card(int window_value);
     short skill_card_activation_effect(int card_id) const;
     int select_guard_outcome(unsigned incoming_attack_flags);
     signed char classify_fighter_x_boundary();

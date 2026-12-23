@@ -40,9 +40,7 @@ private:
     GuideOverlay guide;
 };
 
-typedef char MusicList_size_must_be_0xdc[
-    sizeof(MusicList) == 0xdc ? 1 : -1];
-typedef char CMenuMusic_size_must_be_0x1ec[
-    sizeof(CMenuMusic) == 0x1ec ? 1 : -1];
+typedef char MusicList_size_must_be_0xdc[sizeof(MusicList) == 0xdc ? 1 : -1];
+typedef char CMenuMusic_size_must_be_0x1ec[sizeof(CMenuMusic) == 0x1ec ? 1 : -1];
 
 } // namespace th105

@@ -6,7 +6,8 @@ namespace th105 {
 BackgroundBase::BackgroundBase()
     : tile_texture_handles(), tile_sprites(), detail_texture_handles(), detail_sprites()
 {
-    draw_offset_x = draw_offset_y = fade_alpha = rgb_adjust_red = rgb_adjust_green = rgb_adjust_blue = 0.0f;
+    draw_offset_x = draw_offset_y = fade_alpha = rgb_adjust_red = rgb_adjust_green =
+        rgb_adjust_blue = 0.0f;
 }
 
 BackgroundBase::~BackgroundBase()

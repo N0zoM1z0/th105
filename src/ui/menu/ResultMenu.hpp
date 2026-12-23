@@ -58,9 +58,7 @@ private:
     GuideOverlay guide;
 };
 
-typedef char ResultList_size_must_be_0x108[
-    sizeof(ResultList) == 0x108 ? 1 : -1];
-typedef char CMenuResult_size_must_be_0x1148[
-    sizeof(CMenuResult) == 0x1148 ? 1 : -1];
+typedef char ResultList_size_must_be_0x108[sizeof(ResultList) == 0x108 ? 1 : -1];
+typedef char CMenuResult_size_must_be_0x1148[sizeof(CMenuResult) == 0x1148 ? 1 : -1];
 
 } // namespace th105

@@ -47,19 +47,14 @@ long CPackageFileReader::seek(long offset, int origin)
 {
     switch (origin) {
     case th105::StreamSeekSet:
-        position =
-            SetFilePointer(file, entry_offset.value + offset, 0, 0) - entry_offset.value;
+        position = SetFilePointer(file, entry_offset.value + offset, 0, 0) - entry_offset.value;
         return position;
     case th105::StreamSeekCurrent:
         position = SetFilePointer(file, offset, 0, FILE_CURRENT) - entry_offset.value;
         return position;
     case th105::StreamSeekEnd:
-        position = SetFilePointer(
-                       file,
-                       entry_size - offset + entry_offset.value,
-                       0,
-                       0) -
-            entry_offset.value;
+        position = SetFilePointer(file, entry_size - offset + entry_offset.value, 0, 0) -
+                   entry_offset.value;
         return position;
     default:
         return 0;

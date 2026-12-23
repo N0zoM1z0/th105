@@ -6,7 +6,8 @@ namespace th105 {
 
 int report_direct_input_error(const char *message)
 {
-    return MessageBoxA(static_cast<HWND>(g_direct_input_backend.window_handle),message,direct_input_error_title,0);
+    return MessageBoxA(static_cast<HWND>(g_direct_input_backend.window_handle), message,
+                       direct_input_error_title, 0);
 }
 
 struct MouseErrorMessages {
@@ -20,33 +21,28 @@ struct MouseErrorMessages {
 #pragma inline_depth(0)
 unsigned char initialize_mouse_device()
 {
-    const MouseErrorMessages errors = {
-        direct_input_create_mouse_error, direct_input_set_format_error,
-        direct_input_cooperative_error, direct_input_property_error
-    };
+    const MouseErrorMessages errors = {direct_input_create_mouse_error,
+                                       direct_input_set_format_error,
+                                       direct_input_cooperative_error, direct_input_property_error};
     if (g_direct_input_backend.mouse_device != 0)
         return 1;
 
-    if (static_cast<IDirectInput8 *>(g_direct_input_backend.direct_input)->vtable->create_device(
-            static_cast<IDirectInput8 *>(g_direct_input_backend.direct_input),
-            &GUID_SysMouse,
-            reinterpret_cast<IDirectInputDevice8 **>(&g_direct_input_backend.mouse_device),
-            0) < 0) {
-        MessageBoxA(
-            static_cast<HWND>(g_direct_input_backend.window_handle),
-            errors.create,
-            direct_input_error_title,
-            0);
+    if (static_cast<IDirectInput8 *>(g_direct_input_backend.direct_input)
+            ->vtable->create_device(
+                static_cast<IDirectInput8 *>(g_direct_input_backend.direct_input), &GUID_SysMouse,
+                reinterpret_cast<IDirectInputDevice8 **>(&g_direct_input_backend.mouse_device),
+                0) < 0) {
+        MessageBoxA(static_cast<HWND>(g_direct_input_backend.window_handle), errors.create,
+                    direct_input_error_title, 0);
         return 0;
     }
 
-    if (static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device)->vtable->set_data_format(
-            static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device), &c_dfDIMouse2) < 0) {
-        MessageBoxA(
-            static_cast<HWND>(g_direct_input_backend.window_handle),
-            errors.format,
-            direct_input_error_title,
-            0);
+    if (static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device)
+            ->vtable->set_data_format(
+                static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device),
+                &c_dfDIMouse2) < 0) {
+        MessageBoxA(static_cast<HWND>(g_direct_input_backend.window_handle), errors.format,
+                    direct_input_error_title, 0);
         return 0;
     }
 
@@ -54,11 +50,8 @@ unsigned char initialize_mouse_device()
             ->vtable->set_cooperative_level(
                 static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device),
                 static_cast<HWND>(g_direct_input_backend.window_handle), 6) < 0) {
-        MessageBoxA(
-            static_cast<HWND>(g_direct_input_backend.window_handle),
-            errors.cooperative,
-            direct_input_error_title,
-            0);
+        MessageBoxA(static_cast<HWND>(g_direct_input_backend.window_handle), errors.cooperative,
+                    direct_input_error_title, 0);
         return 0;
     }
 
@@ -68,8 +61,10 @@ unsigned char initialize_mouse_device()
     property[2] = 0;
     property[3] = 0;
     property[4] = 1;
-    if (static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device)->vtable->set_property(
-            static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device), reinterpret_cast<const GUID *>(2), property) < 0) {
+    if (static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device)
+            ->vtable->set_property(
+                static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device),
+                reinterpret_cast<const GUID *>(2), property) < 0) {
         report_direct_input_error(errors.property);
         return 0;
     }

@@ -2,7 +2,6 @@
 
 namespace th105 {
 
-
 CCriticalSection::CCriticalSection()
 {
     InitializeCriticalSection(&native);

@@ -61,18 +61,20 @@ struct BgmService {
 extern BgmService g_bgm_service;
 
 typedef char BgmManagerExtent[sizeof(BgmStreamManager) == 0x50 ? 1 : -1];
-typedef char BgmManagerGenerationOffset[offsetof(BgmStreamManager, last_generation) == 0x30 ? 1 : -1];
+typedef char
+    BgmManagerGenerationOffset[offsetof(BgmStreamManager, last_generation) == 0x30 ? 1 : -1];
 typedef char BgmManagerLockOffset[offsetof(BgmStreamManager, lock) == 0x34 ? 1 : -1];
 typedef char BgmServiceExtent[sizeof(BgmService) == 0xb4 ? 1 : -1];
 typedef char BgmPlaybackThreadOffset[offsetof(BgmService, playback_thread) == 0x00 ? 1 : -1];
 typedef char BgmLoadingThreadOffset[offsetof(BgmService, loading_thread) == 0x08 ? 1 : -1];
 typedef char BgmLockOffset[offsetof(BgmService, lock) == 0x1c ? 1 : -1];
 typedef char BgmManagerOffset[offsetof(BgmService, manager) == 0x38 ? 1 : -1];
-typedef char BgmServiceQueuesAndGain[
-    offsetof(BgmService, active_handles) == 0x88 &&
-    offsetof(BgmService, pending_load_handles) == 0x94 &&
-    offsetof(BgmService, retired_handles) == 0xa0 &&
-    offsetof(BgmService, master_gain) == 0xac &&
-    offsetof(BgmService, master_gain_scale) == 0xb0 ? 1 : -1];
+typedef char BgmServiceQueuesAndGain[offsetof(BgmService, active_handles) == 0x88 &&
+                                             offsetof(BgmService, pending_load_handles) == 0x94 &&
+                                             offsetof(BgmService, retired_handles) == 0xa0 &&
+                                             offsetof(BgmService, master_gain) == 0xac &&
+                                             offsetof(BgmService, master_gain_scale) == 0xb0
+                                         ? 1
+                                         : -1];
 
 } // namespace th105

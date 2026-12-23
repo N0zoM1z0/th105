@@ -35,12 +35,9 @@ public:
 
 typedef char NetworkRequestInfoExtent[sizeof(CDPP_REQ_INFO) == 8 ? 1 : -1];
 typedef char NetworkDelayPacketExtent[sizeof(CDPP_DELAY) == 0x0c ? 1 : -1];
-typedef char NetworkDelayPayloadOffset[
-    offsetof(CDPP_DELAY, delay) == 8 ? 1 : -1];
+typedef char NetworkDelayPayloadOffset[offsetof(CDPP_DELAY, delay) == 8 ? 1 : -1];
 typedef char SceneAckPacketExtent[sizeof(CDPP_SCENE_ACK) == 0x0c ? 1 : -1];
-typedef char SceneAckPacketPayloadOffset[
-    offsetof(CDPP_SCENE_ACK, scene) == 8 ? 1 : -1];
-typedef char NetworkTerminatePacketExtent[
-    sizeof(CDPP_TERMINATE) == 8 ? 1 : -1];
+typedef char SceneAckPacketPayloadOffset[offsetof(CDPP_SCENE_ACK, scene) == 8 ? 1 : -1];
+typedef char NetworkTerminatePacketExtent[sizeof(CDPP_TERMINATE) == 8 ? 1 : -1];
 
 } // namespace th105

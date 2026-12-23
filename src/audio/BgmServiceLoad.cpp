@@ -58,18 +58,23 @@ namespace th105 {
 void BgmService::set_master_gain(float requested_gain)
 {
     __declspec(align(8)) const float gain = requested_gain;
-    if (gain < 0.0f) master_gain = 0.0f;
-    else if (gain > 1.0f) master_gain = 1.0f;
-    else master_gain = gain;
+    if (gain < 0.0f)
+        master_gain = 0.0f;
+    else if (gain > 1.0f)
+        master_gain = 1.0f;
+    else
+        master_gain = gain;
     EnterCriticalSection(&lock.native);
-    for (std::list<BgmHandleResult>::iterator it = active_handles.begin(); it != active_handles.end(); ++it) {
+    for (std::list<BgmHandleResult>::iterator it = active_handles.begin();
+         it != active_handles.end(); ++it) {
         BgmStream *stream = manager.lookup(it->value);
         if (stream) {
             float master = master_gain * master_gain_scale;
             stream->master_gain_scale = master;
             if (stream->initialized) {
                 float effective = master * stream->stream_gain;
-                long volume = effective <= bgm_minimum_gain ? -10000 : linear_gain_to_ds_volume(effective);
+                long volume =
+                    effective <= bgm_minimum_gain ? -10000 : linear_gain_to_ds_volume(effective);
                 stream->playback_buffer.set_volume(volume);
             }
         }

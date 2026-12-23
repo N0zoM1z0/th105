@@ -12,4 +12,4 @@ namespace th105 {
 
 class Character;
 
-}  // namespace th105
+} // namespace th105

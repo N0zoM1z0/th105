@@ -48,8 +48,7 @@ void CBattleManagerStory::update_battle_input()
         return;
     }
     if (battle_phase != BattlePhaseRoundIntro) {
-        clear_fighter_attack_input(
-            this);
+        clear_fighter_attack_input(this);
         return;
     }
     clear_fighter_input(this);

@@ -12,7 +12,6 @@ void set_fighter_action(Character *fighter, short action)
     fighter->set_action(action);
 }
 
-
 __forceinline void reset_fighter_action_scratch_after_outcome(Character *fighter)
 {
     fighter->reset_transform();
@@ -20,9 +19,7 @@ __forceinline void reset_fighter_action_scratch_after_outcome(Character *fighter
 
 } // namespace
 
-bool CBattleManagerBase::apply_matched_guard(
-    ::AttackObject *candidate,
-    Character *fighter)
+bool CBattleManagerBase::apply_matched_guard(::AttackObject *candidate, Character *fighter)
 {
     CharacterFrameData *frame = candidate->attack_state.prepared_frame;
     if (is_in_hit_reaction(fighter) == 0 && fighter->hit_exchange_hold_frames == 0) {
@@ -37,9 +34,8 @@ bool CBattleManagerBase::apply_matched_guard(
         }
         if (candidate->attack_state.credited_fighter->damage_heal_fraction > 0.0f) {
             collision_healing_by_side[candidate->attack_state.credited_fighter->player_index] +=
-                static_cast<short>(
-                    static_cast<short>(chip_damage) *
-                    candidate->attack_state.credited_fighter->damage_heal_fraction);
+                static_cast<short>(static_cast<short>(chip_damage) *
+                                   candidate->attack_state.credited_fighter->damage_heal_fraction);
         }
     }
 
@@ -50,8 +46,7 @@ bool CBattleManagerBase::apply_matched_guard(
             fighter->spirit_regen_delay = 0x3c;
         } else if (fighter->select_guard_outcome(
                        candidate->attack_state.prepared_frame->attack_flags) == GuardAirborne) {
-            fighter->spirit -=
-                candidate->attack_state.prepared_frame->guard_spirit_damage / 2;
+            fighter->spirit -= candidate->attack_state.prepared_frame->guard_spirit_damage / 2;
             fighter->spirit_regen_delay = 0x3c;
         }
         if (fighter->spirit <= 0 && fighter->spirit < before) {
@@ -67,11 +62,12 @@ bool CBattleManagerBase::apply_matched_guard(
     fighter->attack_state.hit_velocity_x = frame->target_hit_velocity_x;
     fighter->attack_state.hit_velocity_y = frame->target_hit_velocity_y;
     const short adjusted_amount = static_cast<short>(frame->guard_card_gain) *
-        candidate->attack_state.credited_fighter->card_gain_multiplier;
+                                  candidate->attack_state.credited_fighter->card_gain_multiplier;
     candidate->attack_state.credited_fighter->add_card_gauge(adjusted_amount);
     if (candidate->attack_state.credited_fighter->card_gauge_drain_fraction > 0.0f) {
-        collision_card_drain_by_side[fighter->player_index] += static_cast<short>(
-            (adjusted_amount / 2) * candidate->attack_state.credited_fighter->card_gauge_drain_fraction);
+        collision_card_drain_by_side[fighter->player_index] +=
+            static_cast<short>((adjusted_amount / 2) *
+                               candidate->attack_state.credited_fighter->card_gauge_drain_fraction);
     }
     update_fighter_facing_from_other_x(fighter);
     dispatch_indexed_event(SystemSoundGuard);
@@ -80,9 +76,7 @@ bool CBattleManagerBase::apply_matched_guard(
     return false;
 }
 
-bool CBattleManagerBase::apply_wrong_stance_guard(
-    ::AttackObject *candidate,
-    Character *fighter)
+bool CBattleManagerBase::apply_wrong_stance_guard(::AttackObject *candidate, Character *fighter)
 {
     CharacterFrameData *frame = candidate->attack_state.prepared_frame;
     if (is_in_hit_reaction(fighter) == 0 && fighter->hit_exchange_hold_frames == 0) {
@@ -97,9 +91,8 @@ bool CBattleManagerBase::apply_wrong_stance_guard(
         }
         if (candidate->attack_state.credited_fighter->damage_heal_fraction > 0.0f) {
             collision_healing_by_side[candidate->attack_state.credited_fighter->player_index] +=
-                static_cast<short>(
-                    static_cast<short>(chip_damage) *
-                    candidate->attack_state.credited_fighter->damage_heal_fraction);
+                static_cast<short>(static_cast<short>(chip_damage) *
+                                   candidate->attack_state.credited_fighter->damage_heal_fraction);
         }
     }
 
@@ -128,12 +121,13 @@ bool CBattleManagerBase::apply_wrong_stance_guard(
     fighter->attack_state.hit_stop = frame->target_guard_hitstop;
     fighter->attack_state.hit_velocity_x = frame->target_hit_velocity_x;
     fighter->attack_state.hit_velocity_y = frame->target_hit_velocity_y;
-    candidate->attack_state.credited_fighter->add_card_gauge(static_cast<short>(frame->guard_card_gain) *
+    candidate->attack_state.credited_fighter->add_card_gauge(
+        static_cast<short>(frame->guard_card_gain) *
         candidate->attack_state.credited_fighter->card_gain_multiplier);
     if (candidate->attack_state.credited_fighter->card_gauge_drain_fraction > 0.0f) {
-        collision_card_drain_by_side[fighter->player_index] += static_cast<short>(
-            (static_cast<short>(frame->guard_card_gain) / 2) *
-            candidate->attack_state.credited_fighter->card_gauge_drain_fraction);
+        collision_card_drain_by_side[fighter->player_index] +=
+            static_cast<short>((static_cast<short>(frame->guard_card_gain) / 2) *
+                               candidate->attack_state.credited_fighter->card_gauge_drain_fraction);
     }
     update_fighter_facing_from_other_x(fighter);
     dispatch_indexed_event(SystemSoundWrongStanceGuard);
@@ -142,12 +136,9 @@ bool CBattleManagerBase::apply_wrong_stance_guard(
     return false;
 }
 
-bool CBattleManagerBase::resolve_guard(
-    ::AttackObject *candidate,
-    Character *fighter)
+bool CBattleManagerBase::resolve_guard(::AttackObject *candidate, Character *fighter)
 {
-    switch (fighter->select_guard_outcome(
-        candidate->attack_state.prepared_frame->attack_flags)) {
+    switch (fighter->select_guard_outcome(candidate->attack_state.prepared_frame->attack_flags)) {
     case GuardNone:
         return false;
     case GuardStanding:
@@ -156,10 +147,8 @@ bool CBattleManagerBase::resolve_guard(
             reset_fighter_action_scratch_after_outcome(fighter);
             return true;
         }
-        set_fighter_action(
-            fighter,
-            candidate->attack_state.prepared_frame->reaction_action_offset +
-                FighterStandingGuardFirst);
+        set_fighter_action(fighter, candidate->attack_state.prepared_frame->reaction_action_offset +
+                                        FighterStandingGuardFirst);
         // The common non-case cleanup is the physical fallthrough here.
     default:
         reset_fighter_action_scratch_after_outcome(fighter);
@@ -168,10 +157,9 @@ bool CBattleManagerBase::resolve_guard(
         if (apply_matched_guard(candidate, fighter))
             set_fighter_action(fighter, FighterGroundGuardCrush);
         else
-            set_fighter_action(
-                fighter,
-                candidate->attack_state.prepared_frame->reaction_action_offset +
-                    FighterCrouchingGuardFirst);
+            set_fighter_action(fighter,
+                               candidate->attack_state.prepared_frame->reaction_action_offset +
+                                   FighterCrouchingGuardFirst);
         reset_fighter_action_scratch_after_outcome(fighter);
         return true;
     case GuardAirborne:
@@ -185,20 +173,18 @@ bool CBattleManagerBase::resolve_guard(
         if (apply_wrong_stance_guard(candidate, fighter))
             set_fighter_action(fighter, FighterGroundGuardCrush);
         else
-            set_fighter_action(
-                fighter,
-                candidate->attack_state.prepared_frame->reaction_action_offset +
-                    FighterStandingWrongStanceGuardFirst);
+            set_fighter_action(fighter,
+                               candidate->attack_state.prepared_frame->reaction_action_offset +
+                                   FighterStandingWrongStanceGuardFirst);
         reset_fighter_action_scratch_after_outcome(fighter);
         return true;
     case GuardCrouchingWrongStance:
         if (apply_wrong_stance_guard(candidate, fighter))
             set_fighter_action(fighter, FighterGroundGuardCrush);
         else
-            set_fighter_action(
-                fighter,
-                candidate->attack_state.prepared_frame->reaction_action_offset +
-                    FighterCrouchingWrongStanceGuardFirst);
+            set_fighter_action(fighter,
+                               candidate->attack_state.prepared_frame->reaction_action_offset +
+                                   FighterCrouchingWrongStanceGuardFirst);
         reset_fighter_action_scratch_after_outcome(fighter);
         return true;
     case GuardWithoutActionChange:

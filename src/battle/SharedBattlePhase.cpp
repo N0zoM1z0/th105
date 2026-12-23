@@ -37,13 +37,8 @@ void CBattleManagerBase::render_battle()
 
 } // namespace th105
 
-void AnimationObject::emit_effect(
-    short effect_code,
-    float x,
-    float y,
-    unsigned char direction,
-    int layer)
+void AnimationObject::emit_effect(short effect_code, float x, float y, unsigned char direction,
+                                  int layer)
 {
-    th105::g_battle_effect_pool->spawn_effect(
-        effect_code, x, y, direction, layer, this);
+    th105::g_battle_effect_pool->spawn_effect(effect_code, x, y, direction, layer, this);
 }

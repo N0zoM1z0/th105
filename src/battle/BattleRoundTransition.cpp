@@ -59,8 +59,7 @@ void CBattleManagerStory::enter_battle_phase(int phase)
         }
         break;
     case BattlePhaseMatchEnd:
-        if (fighters[0]->lost_match == 0 &&
-            g_battle_phase_block != 0 &&
+        if (fighters[0]->lost_match == 0 && g_battle_phase_block != 0 &&
             g_battle_phase_block->page_index < g_battle_phase_block->page_count) {
             start_async_engine_scene_load(SceneLoadStoryOpponent);
         }

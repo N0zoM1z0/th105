@@ -3,7 +3,7 @@
 namespace th105 {
 CSelect::~CSelect()
 {
-    for(int i=0;i<15;++i) {
+    for (int i = 0; i < 15; ++i) {
         effects[i][0].clear_effects_and_resources();
         effects[i][1].clear_effects_and_resources();
     }
@@ -19,7 +19,7 @@ CSelect::~CSelect()
     g_title_resource_manager.release_title_resource_handle(character_backdrop_texture.value);
     character_design.virtual_cleanup();
     stage_design.virtual_cleanup();
-    for(int i=0;i<stage_choice_count;++i) {
+    for (int i = 0; i < stage_choice_count; ++i) {
         g_title_resource_manager.release_title_resource_handle(stage_preview_textures[i].value);
         g_title_resource_manager.release_title_resource_handle(stage_name_textures[i].value);
     }

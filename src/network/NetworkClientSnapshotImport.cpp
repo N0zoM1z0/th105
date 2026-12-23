@@ -22,8 +22,7 @@ void CNetworkClient::consume_ack_info(const CDPP_ACK_INFO *packet)
                 setup.sides[i].character_key = packet->character_keys[i];
                 setup.sides[i].palette = packet->palettes[i];
                 setup.sides[i].deck = packet->decks[i];
-                setup.sides[i].transition_link->direct_combo_buttons =
-                    packet->combo_buttons[i];
+                setup.sides[i].transition_link->direct_combo_buttons = packet->combo_buttons[i];
             }
             setup.stage = packet->stage;
             setup.bgm_id = packet->bgm_id;
@@ -36,8 +35,7 @@ void CNetworkClient::consume_ack_info(const CDPP_ACK_INFO *packet)
         setup.sides[1].palette = packet->palettes[1];
         setup.sides[0].deck = packet->decks[0];
         setup.sides[0].transition_link->direct_combo_buttons = packet->combo_buttons[0];
-        get_player_slot_record(0)->saved_deck(
-            &setup.sides[1].deck, setup.sides[1].character_key);
+        get_player_slot_record(0)->saved_deck(&setup.sides[1].deck, setup.sides[1].character_key);
         setup.stage = packet->stage;
         setup.bgm_id = packet->bgm_id;
         setup.seed = packet->seed;

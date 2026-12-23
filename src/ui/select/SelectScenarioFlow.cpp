@@ -22,8 +22,8 @@ namespace th105 {
 
 namespace {
 
-inline void bind_scenario_cursor_vertical(
-    MenuCursorState &cursor, CInputManager *input, int count, int page)
+inline void bind_scenario_cursor_vertical(MenuCursorState &cursor, CInputManager *input, int count,
+                                          int page)
 {
     if (input)
         cursor.input_counter = &input->hold.vertical;
@@ -35,8 +35,8 @@ inline void bind_scenario_cursor_vertical(
     cursor.page_size = page;
 }
 
-inline void bind_scenario_cursor_horizontal(
-    MenuCursorState &cursor, CInputManager *input, int count, int page)
+inline void bind_scenario_cursor_horizontal(MenuCursorState &cursor, CInputManager *input,
+                                            int count, int page)
 {
     if (input)
         cursor.input_counter = &input->hold.horizontal;
@@ -72,18 +72,14 @@ void CSelectScenario::on_scene_enter(int previous_scene)
     if (previous_scene != SceneTitle)
         play_bgm(title_bgm_path);
 
-    CInputManager *player_input =
-        get_selected_input(0);
+    CInputManager *player_input = get_selected_input(0);
     scenario_input = player_input;
-    bind_scenario_cursor_vertical(
-        scenario_cursor, player_input, scenario_count, 0);
-    bind_scenario_cursor_horizontal(
-        difficulty_cursor, scenario_input, 4, 0);
+    bind_scenario_cursor_vertical(scenario_cursor, player_input, scenario_count, 0);
+    bind_scenario_cursor_horizontal(difficulty_cursor, scenario_input, 4, 0);
 
     int index = 0;
     while (index < scenario_count) {
-        if (match_setup->sides[0].character_key ==
-            scenario_ids[index]) {
+        if (match_setup->sides[0].character_key == scenario_ids[index]) {
             scenario_cursor.selection = index;
             break;
         }
@@ -103,8 +99,8 @@ int CSelectScenario::update_selection()
 
     if (list_scroll_ticks != 0) {
         --list_scroll_ticks;
-        list_row_offset = (1.0 - lookup_orientation_cosine(list_scroll_ticks * 18)) *
-            0.5 * list_scroll_start_offset;
+        list_row_offset = (1.0 - lookup_orientation_cosine(list_scroll_ticks * 18)) * 0.5 *
+                          list_scroll_start_offset;
     }
 
     if (difficulty_cursor.update()) {
@@ -119,8 +115,7 @@ int CSelectScenario::update_selection()
     if (scenario_cursor.update()) {
         dispatch_indexed_event(SystemSoundCursor);
         unsigned int index = scenario_cursor.selection;
-        match_setup->sides[0].character_key =
-            scenario_ids[index];
+        match_setup->sides[0].character_key = scenario_ids[index];
         apply_scenario(match_setup->sides[0].character_key);
         if (scenario_input->hold.vertical > 0) {
             list_scroll_ticks = 10;

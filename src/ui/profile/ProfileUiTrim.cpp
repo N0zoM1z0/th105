@@ -6,8 +6,7 @@ namespace th105 {
 
 void __cdecl trim_profile_ui_menu_stack()
 {
-    unsigned char remove_count = g_ui_menu_stack.size() -
-        g_ui_suspended_menu_count;
+    unsigned char remove_count = g_ui_menu_stack.size() - g_ui_suspended_menu_count;
     while (remove_count != 0) {
         Menu *menu = g_ui_menu_stack.back();
         if (menu != 0)

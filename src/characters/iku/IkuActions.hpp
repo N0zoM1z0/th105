@@ -10,15 +10,15 @@ namespace th105 {
 // Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
 // Skill card 100 + 4 * variant + slot selects the variant.
 enum IkuSkillAction {
-    IkuSkillRyuugyoStrike = 500, // 236
-    IkuSkillRyuujinStrike = 505, // 236
-    IkuSkillHagoromoWater = 520, // 623
-    IkuSkillHagoromoWind = 525, // 623
-    IkuSkillRyuugyoWrath = 540, // 2N2
-    IkuSkillRyuujinWrath = 545, // 2N2
+    IkuSkillRyuugyoStrike = 500,      // 236
+    IkuSkillRyuujinStrike = 505,      // 236
+    IkuSkillHagoromoWater = 520,      // 623
+    IkuSkillHagoromoWind = 525,       // 623
+    IkuSkillRyuugyoWrath = 540,       // 2N2
+    IkuSkillRyuujinWrath = 545,       // 2N2
     IkuSkillStaticHomingBullet = 560, // 214
-    IkuSkillRyuujinLightning = 565, // 214
-    IkuSkillDragonEye = 570 // 214
+    IkuSkillRyuujinLightning = 565,   // 214
+    IkuSkillDragonEye = 570           // 214
 };
 
 // Indices into skill_levels: command slot + 4 * form, so the levels of
@@ -107,14 +107,10 @@ enum IkuObjectAction {
 };
 
 // Reached from another move or a special input; no card table names them.
-enum IkuFollowUpAction {
-    IkuShot4C = 417
-};
+enum IkuFollowUpAction { IkuShot4C = 417 };
 
 // Later stages, unselected alternates and event actions of the story patterns.
-enum IkuStoryStageAction {
-    IkuStorySpiralDescent = 780
-};
+enum IkuStoryStageAction { IkuStorySpiralDescent = 780 };
 
 // Scenario commands only this fighter's handler implements.
 enum IkuStoryCommand {

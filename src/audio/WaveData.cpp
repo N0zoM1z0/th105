@@ -46,7 +46,7 @@ struct RiffFileName {
 typedef char RiffFileNameSize[sizeof(RiffFileName) == 4 ? 1 : -1];
 
 bool __cdecl load_wave_data(RiffFileName name, unsigned char *&payload,
-    WaveFormatExStorage20 &format, unsigned int &payload_size)
+                            WaveFormatExStorage20 &format, unsigned int &payload_size)
 {
     FileReaderOwner file;
     if (!file.open(name.text))
@@ -88,9 +88,10 @@ bool __cdecl load_wave_data(RiffFileName name, unsigned char *&payload,
     return true;
 }
 
-typedef char WaveDataLayout[
-    sizeof(WaveData) == 0x1c && offsetof(WaveData, format_header) == 0 &&
-    offsetof(WaveData, pcm_bytes) == 0x14 &&
-    offsetof(WaveData, pcm_byte_count) == 0x18 ? 1 : -1];
+typedef char WaveDataLayout[sizeof(WaveData) == 0x1c && offsetof(WaveData, format_header) == 0 &&
+                                    offsetof(WaveData, pcm_bytes) == 0x14 &&
+                                    offsetof(WaveData, pcm_byte_count) == 0x18
+                                ? 1
+                                : -1];
 
 } // namespace th105

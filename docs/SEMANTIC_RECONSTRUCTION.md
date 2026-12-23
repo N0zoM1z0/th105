@@ -69,6 +69,7 @@ attest it with `scripts/check-ida-mcp.py` before using its xrefs.
   (`0x004BBE00: ...`). Matching history, unit names and byte counts belong to
   the ledgers. A code shape that only exists for the compiler keeps a short
   note saying what breaks without it.
+- Format sources with `clang-format` using the checked-in `.clang-format`.
 - Call functions directly. A macro is for control flow a function cannot
   express (`return`, `break`); the ones several sources use live in
   `characters/*Macros.hpp` and are not redefined locally.

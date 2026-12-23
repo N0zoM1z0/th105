@@ -24,7 +24,7 @@ void Yukari::finalize_action()
         velocity_x = -attack_state.hit_velocity_x;
         velocity_y = attack_state.hit_velocity_y;
         acceleration_y = 0.8f;
-        if (velocity_x>0.0f) {
+        if (velocity_x > 0.0f) {
             side_0 = 1;
         }
         if (velocity_x < 0.0f) {
@@ -74,10 +74,9 @@ void Yukari::finalize_action()
         attack_state.hit_stop = 5;
         default_center_x = 0;
         default_center_y = 85;
-        emit_effect(CommonEffectWallImpact, position_x - facing * 50,
-                    position_y + 100.0, facing, 1);
-        emit_effect(CommonEffectWallBound, position_x - facing * 50,
-                    position_y + 100.0, facing, 1);
+        emit_effect(CommonEffectWallImpact, position_x - facing * 50, position_y + 100.0, facing,
+                    1);
+        emit_effect(CommonEffectWallBound, position_x - facing * 50, position_y + 100.0, facing, 1);
         center_x = default_center_x;
         center_y = default_center_y;
         velocity_x = 0;
@@ -110,10 +109,9 @@ void Yukari::finalize_action()
         acceleration_y = 0;
         publish_battle_layout_scalar(4.0f);
         dispatch_indexed_event_member(SystemSoundImpact);
-        emit_effect(CommonEffectWallImpact, position_x - facing * 50,
-                    position_y + 100.0, facing, 1);
-        emit_effect(CommonEffectWallBound, position_x - facing * 50,
-                    position_y + 100.0, facing, 1);
+        emit_effect(CommonEffectWallImpact, position_x - facing * 50, position_y + 100.0, facing,
+                    1);
+        emit_effect(CommonEffectWallBound, position_x - facing * 50, position_y + 100.0, facing, 1);
         rotation_z = 0;
         return;
 
@@ -124,7 +122,8 @@ void Yukari::finalize_action()
         }
         if (recovery_effect_spawned == 0) {
             recovery_effect_spawned = 1;
-            spawn_owned_object_via_manager(RECOVERY_EFFECT, position_x, position_y, facing, 1, 0, 0);
+            spawn_owned_object_via_manager(RECOVERY_EFFECT, position_x, position_y, facing, 1, 0,
+                                           0);
         }
         emit_effect(CommonEffectGroundBound, position_x, 0, facing, -1);
         rotation_z = 0;
@@ -368,7 +367,8 @@ void Yukari::finalize_action()
         attack_state.remaining_hits = 4;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
-        if (current_action == YukariSkillZenjiYouchou && skill_levels[YukariLevelZenjiYouchou] >= 4) {
+        if (current_action == YukariSkillZenjiYouchou &&
+            skill_levels[YukariLevelZenjiYouchou] >= 4) {
             melee_invulnerable_time = 2;
         }
         return;

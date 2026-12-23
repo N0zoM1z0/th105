@@ -12,18 +12,22 @@ using namespace th105;
 
 namespace th105 {
 
-#define SCALE_RANDOMLY_INLINE(n, factor, base)                                                             \
-    scale_y = scale_x = (random_float(n) * factor + \
-                                           base)
-#define JITTER() { float const product = random_float(100) * 0.1f; spin_0 = product - 5.0; }
+#define SCALE_RANDOMLY_INLINE(n, factor, base) scale_y = scale_x = (random_float(n) * factor + base)
+#define JITTER()                                        \
+    {                                                   \
+        float const product = random_float(100) * 0.1f; \
+        spin_0 = product - 5.0;                         \
+    }
 
-__forceinline static float random_float(int n) {
+__forceinline static float random_float(int n)
+{
     return static_cast<unsigned>(selector_random_roll(n));
 }
 
 } // namespace th105
 
-void YuyukoObject::finalize_action() {
+void YuyukoObject::finalize_action()
+{
     velocity_x = 0;
     velocity_y = 0;
     work_float_0 = 0;
@@ -548,10 +552,10 @@ void YuyukoObject::finalize_action() {
             saved_x_0 = position_x;
             saved_y_1 = position_y;
             attack_state.remaining_hits = 1;
-            position_x =
-                lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading] + count_4 * 4) *
-                    spawn_params[SpawnParamRadius1] * facing +
-                saved_x_0;
+            position_x = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading] +
+                                                                 count_4 * 4) *
+                             spawn_params[SpawnParamRadius1] * facing +
+                         saved_x_0;
             position_y = lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading] +
                                                                count_4 * 4) *
                              spawn_params[SpawnParamRadius1] +

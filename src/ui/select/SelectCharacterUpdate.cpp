@@ -24,8 +24,7 @@ int CSelect::update_characters()
                     character_confirmed[i] = 0;
                 }
             } else {
-                unsigned char moved =
-                    character_cursors[i].update();
+                unsigned char moved = character_cursors[i].update();
                 if (moved) {
                     if (bonus_characters_locked) {
                         while ((character_cursors[i].horizontal.selection == 1 ||
@@ -36,7 +35,7 @@ int CSelect::update_characters()
                     }
                     dispatch_indexed_event(SystemSoundCursor);
                     signed char selected = character_cursors[i].horizontal.selection +
-                        4 * character_cursors[i].vertical.selection;
+                                           4 * character_cursors[i].vertical.selection;
                     if (selected >= FULL_ROSTER_SIZE)
                         setup->sides[i].character_key = RANDOM_CHARACTER_ID;
                     else
@@ -44,8 +43,7 @@ int CSelect::update_characters()
                     bind_character(i, setup->sides[i].character_key);
                 } else if (inputs[i]->hold.buttons[InputButtonA] == 1) {
                     dispatch_indexed_event(SystemSoundConfirm);
-                    setup->sides[i].palette =
-                        inputs[i]->hold.buttons[InputButtonD] > 0u;
+                    setup->sides[i].palette = inputs[i]->hold.buttons[InputButtonD] > 0u;
                     character_confirmed[i] = 1;
                 } else if (inputs[i]->hold.buttons[InputButtonB] == 1) {
                     dispatch_indexed_event(SystemSoundCancel);

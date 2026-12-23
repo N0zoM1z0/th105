@@ -8,18 +8,19 @@
 #include "engine/ScopedEvent.hpp"
 
 namespace th105 {
-template<class Scene>
+template <class Scene>
 static __forceinline void enter_network_select(Scene &scene, int previous_scene)
 {
-    CNetworkBase *session=get_network_session();
+    CNetworkBase *session = get_network_session();
     ScopedEventWait event;
-    while(!session->enter_scene(SceneSelect)) {
-        if(session->disconnected())break;
+    while (!session->enter_scene(SceneSelect)) {
+        if (session->disconnected())
+            break;
         event.wait();
     }
-    session->input=session->local_input;
+    session->input = session->local_input;
     scene.CSelect::on_scene_enter(previous_scene);
-    scene.pending=0;
+    scene.pending = 0;
 }
 
 void CSelectSV::on_scene_enter(int previous_scene)
@@ -34,22 +35,23 @@ void CSelectCL::on_scene_enter(int previous_scene)
 
 int CSelectSV::update()
 {
-    CNetworkBase *session=get_network_session();
-    if(session->disconnected() || is_menu_initial_press(ScanEscape,false,false,false))
+    CNetworkBase *session = get_network_session();
+    if (session->disconnected() || is_menu_initial_press(ScanEscape, false, false, false))
         return SceneTitle;
-    if(pending) {
-        if(session->finish_session()) {
+    if (pending) {
+        if (session->finish_session()) {
             session->send_request_info();
-            if(session->export_setup(setup))return SceneLoadingSV;
+            if (session->export_setup(setup))
+                return SceneLoadingSV;
         }
     } else {
         session->publish_input();
-        while(session->advance_frame()) {
+        while (session->advance_frame()) {
             inputs[0]->update_player_input_counters_from_raw();
             inputs[1]->update_player_input_counters_from_raw();
-            if(update_selection()==SceneLoading) {
+            if (update_selection() == SceneLoading) {
                 session->import_setup(setup);
-                pending=1;
+                pending = 1;
                 break;
             }
         }
@@ -59,30 +61,31 @@ int CSelectSV::update()
 
 int CSelectCL::update()
 {
-    CNetworkBase *session=get_network_session();
-    if(get_game_mode()!=GAME_MODE_NETWORK_CLIENT ||
-       is_menu_initial_press(ScanEscape,false,false,false) || session->disconnected())
+    CNetworkBase *session = get_network_session();
+    if (get_game_mode() != GAME_MODE_NETWORK_CLIENT ||
+        is_menu_initial_press(ScanEscape, false, false, false) || session->disconnected())
         return SceneTitle;
-    if(g_direct_input_backend.is_raw_key_down(ScanLeftShift) ||
-       g_direct_input_backend.is_raw_key_down(ScanRightShift)) {
-        for(int i=0;i<9;++i) {
-            if(g_direct_input_backend.is_raw_key_down(i+2))
+    if (g_direct_input_backend.is_raw_key_down(ScanLeftShift) ||
+        g_direct_input_backend.is_raw_key_down(ScanRightShift)) {
+        for (int i = 0; i < 9; ++i) {
+            if (g_direct_input_backend.is_raw_key_down(i + 2))
                 session->update_delay(i);
         }
     }
-    if(pending) {
-        if(session->finish_session()) {
+    if (pending) {
+        if (session->finish_session()) {
             session->send_request_info();
-            if(session->export_setup(setup))return SceneLoadingCL;
+            if (session->export_setup(setup))
+                return SceneLoadingCL;
         }
     } else {
         session->publish_input();
-        while(session->advance_frame()) {
+        while (session->advance_frame()) {
             inputs[0]->update_player_input_counters_from_raw();
             inputs[1]->update_player_input_counters_from_raw();
-            if(update_selection()==SceneLoading) {
+            if (update_selection() == SceneLoading) {
                 session->import_setup(setup);
-                pending=1;
+                pending = 1;
                 break;
             }
         }

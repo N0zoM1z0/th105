@@ -2,9 +2,7 @@
 
 namespace th105 {
 
-void CBattleManagerBase::accumulate_float_collision_extents(
-    WorldAabb *first,
-    WorldAabb *second)
+void CBattleManagerBase::accumulate_float_collision_extents(WorldAabb *first, WorldAabb *second)
 {
     if (first->left < first->right) {
         if (overlap_left < first->left)

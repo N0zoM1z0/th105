@@ -16,8 +16,7 @@
 
 #ifndef TH105_RESOURCE_TOKEN_MANAGER_EXTERNAL
 // Acquisition keeps the checked slot accessor and list erase out of line.
-extern template std::vector<CDSBuffer **>::reference
-    std::vector<CDSBuffer **>::at(std::size_t);
+extern template std::vector<CDSBuffer **>::reference std::vector<CDSBuffer **>::at(std::size_t);
 extern template std::list<unsigned>::iterator
     std::list<unsigned>::erase(std::list<unsigned>::iterator);
 #include "audio/WaveHandlePool.cpp"
@@ -35,8 +34,7 @@ extern "C" bool __fastcall dispatch_wave_resource(WaveData *output, const char *
         return load_cv3_wave_data(output, filename);
     }
     const RiffFileName name = {path};
-    return load_wave_data(name, output->pcm_bytes, output->format_header,
-        output->pcm_byte_count);
+    return load_wave_data(name, output->pcm_bytes, output->format_header, output->pcm_byte_count);
 }
 
 WaveLoadResult WaveServiceLifetime::load_wave(const char *path)

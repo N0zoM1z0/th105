@@ -59,7 +59,9 @@ Opening::Opening()
 int Opening::update()
 {
     if (cluster.advance_timeline()) {
-        return (th105::get_combined_menu_hold_counters()->buttons[th105::InputButtonA] - 1) ? th105::SceneOpening : th105::SceneTitle;
+        return (th105::get_combined_menu_hold_counters()->buttons[th105::InputButtonA] - 1)
+                   ? th105::SceneOpening
+                   : th105::SceneTitle;
     }
     fade->tint_rgb = 0xFFFFFF;
     return th105::SceneTitle;

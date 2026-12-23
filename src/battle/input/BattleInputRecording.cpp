@@ -17,8 +17,7 @@ namespace th105 {
 // The recording-format marker comes from a constant-return helper at
 // 0x0043AA40, not an inlined literal.
 
-typedef char CFileReader_size_must_be_0x0c[
-    sizeof(CFileReader) == 0x0c ? 1 : -1];
+typedef char CFileReader_size_must_be_0x0c[sizeof(CFileReader) == 0x0c ? 1 : -1];
 
 // Loads a replay file for playback; every match starts with both injected
 // inputs enabled and idle.

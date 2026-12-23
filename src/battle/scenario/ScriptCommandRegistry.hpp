@@ -20,13 +20,9 @@ public:
         virtual CCommandBase *create() = 0;
     };
 
-    template <class Command>
-    class CCommandFactory : public CCommandFactoryBase {
+    template <class Command> class CCommandFactory : public CCommandFactoryBase {
     public:
-        explicit CCommandFactory(int command_id)
-            : command_id(command_id)
-        {
-        }
+        explicit CCommandFactory(int command_id) : command_id(command_id) {}
 
         virtual CCommandBase *create();
 
@@ -43,8 +39,7 @@ public:
     bool load(const char *path, int option);
     void clear_pending_commands();
 
-    template <class Command>
-    void register_command(int command_id, std::string name);
+    template <class Command> void register_command(int command_id, std::string name);
 
     CommandMap commands;
     CCommandFactoryBase *default_factory;
@@ -54,11 +49,8 @@ public:
     PendingCommands::iterator cursor;
 };
 
-typedef char CScriptCommandMap_size_must_be_0x0c[
-    sizeof(CScript::CommandMap) == 0x0c ? 1 : -1];
-typedef char CScript_iterator_size_must_be_0x0c[
-    sizeof(CScript::PendingCommands::iterator) == 0x0c ? 1 : -1];
-typedef char CScript_iterator_offset_must_be_0x28[
-    offsetof(CScript, cursor) == 0x28 ? 1 : -1];
-typedef char CScript_size_must_be_0x34[
-    sizeof(CScript) == 0x34 ? 1 : -1];
+typedef char CScriptCommandMap_size_must_be_0x0c[sizeof(CScript::CommandMap) == 0x0c ? 1 : -1];
+typedef char
+    CScript_iterator_size_must_be_0x0c[sizeof(CScript::PendingCommands::iterator) == 0x0c ? 1 : -1];
+typedef char CScript_iterator_offset_must_be_0x28[offsetof(CScript, cursor) == 0x28 ? 1 : -1];
+typedef char CScript_size_must_be_0x34[sizeof(CScript) == 0x34 ? 1 : -1];

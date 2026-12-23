@@ -19,11 +19,7 @@ void CNetworkClient::send_ack_info_if_ready()
     packet.decks[1] = setup.sides[1].deck;
     packet.combo_buttons[1] = setup.sides[1].transition_link->direct_combo_buttons;
     IPacket *request = &packet;
-    transport.send_client(
-        packet_buffer,
-        request->serialize(packet_buffer),
-        0,
-        0);
+    transport.send_client(packet_buffer, request->serialize(packet_buffer), 0, 0);
     lock->leave();
 }
 
@@ -48,12 +44,7 @@ void CNetworkServer::send_ack_info_if_ready()
     packet.bgm_id = setup.bgm_id;
     packet.seed = setup.seed;
     IPacket *request = &packet;
-    transport.send_server(
-        0,
-        packet_buffer,
-        request->serialize(packet_buffer),
-        0,
-        0);
+    transport.send_server(0, packet_buffer, request->serialize(packet_buffer), 0, 0);
     lock->leave();
 }
 

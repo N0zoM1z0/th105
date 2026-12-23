@@ -19,11 +19,12 @@ class CNumber : public IColor {
 public:
     CNumber()
     {
-        typedef char FormatOffsets[
-            offsetof(CNumber, glyph_columns) == 0x14 &&
-            offsetof(CNumber, integer_digit_count) == 0x18 &&
-            offsetof(CNumber, fractional_digit_count) == 0x1c &&
-            offsetof(CNumber, positive_sign_mode) == 0x20 ? 1 : -1];
+        typedef char FormatOffsets[offsetof(CNumber, glyph_columns) == 0x14 &&
+                                           offsetof(CNumber, integer_digit_count) == 0x18 &&
+                                           offsetof(CNumber, fractional_digit_count) == 0x1c &&
+                                           offsetof(CNumber, positive_sign_mode) == 0x20
+                                       ? 1
+                                       : -1];
         typedef char ValueOffset[offsetof(CNumber, value_source) == 0x24 ? 1 : -1];
         typedef char TileOffset[offsetof(CNumber, tile) == 0x28 ? 1 : -1];
         value_source = 0;
@@ -37,21 +38,19 @@ public:
     virtual void set_vertex_colors(const unsigned int *);
     virtual void multiply_color(unsigned int);
 
-    void initialize(
-        th105::DesignTextureHandle texture, int left, int top, int right, int bottom,
-        int columns, float spacing, int integer_digits, int fractional_digits,
-        int show_positive_sign);
+    void initialize(th105::DesignTextureHandle texture, int left, int top, int right, int bottom,
+                    int columns, float spacing, int integer_digits, int fractional_digits,
+                    int show_positive_sign);
     void render(int value, float x, float y, int digits, char show_positive_sign);
 
-    template <typename T>
-    void bind_value(T sample);
+    template <typename T> void bind_value(T sample);
 
 private:
     friend class CDesignBase;
     friend void __stdcall th105::render_bound(CNumber *number, float x, float y);
-    friend void __stdcall th105::render_floating(CNumber *number, float value,
-        float x, float y, int integer_digits, int fractional_digits,
-        char show_positive_sign);
+    friend void __stdcall th105::render_floating(CNumber *number, float value, float x, float y,
+                                                 int integer_digits, int fractional_digits,
+                                                 char show_positive_sign);
     float glyph_width;
     float glyph_spacing;
     float horizontal_scale;
@@ -73,8 +72,7 @@ struct INumberValue {
     virtual float get_floating() = 0;
 };
 
-template <typename T>
-class TNumberValue : public INumberValue {
+template <typename T> class TNumberValue : public INumberValue {
 public:
     explicit TNumberValue(T source) : sample(source) {}
     virtual int get_integer() { return static_cast<int>(*sample); }
@@ -84,18 +82,15 @@ private:
     T sample;
 };
 
-typedef char TNumberValue_intptr_size_must_be_0x08[
-    sizeof(TNumberValue<int *>) == 0x08 ? 1 : -1];
+typedef char TNumberValue_intptr_size_must_be_0x08[sizeof(TNumberValue<int *>) == 0x08 ? 1 : -1];
 
 } // namespace th105
 
-template <typename T>
-void CNumber::bind_value(T sample)
+template <typename T> void CNumber::bind_value(T sample)
 {
     if (value_source)
         operator delete(value_source);
     value_source = new th105::TNumberValue<T>(sample);
 }
 
-typedef char CNumber_size_must_be_0xcc[
-    sizeof(CNumber) == 0xCC ? 1 : -1];
+typedef char CNumber_size_must_be_0xcc[sizeof(CNumber) == 0xCC ? 1 : -1];

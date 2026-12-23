@@ -22,7 +22,8 @@ void Remilia::update_control_mode()
     input_ab = 0;
     input_bc = 0;
 
-    if (current_action > FighterLastBeforeHitReaction && current_action < FighterStandingGuardFirst) {
+    if (current_action > FighterLastBeforeHitReaction &&
+        current_action < FighterStandingGuardFirst) {
         control_step = 0;
         control_phase = 0;
         cpu_input_plan = CPU_PLAN_UNSELECTED;
@@ -37,8 +38,10 @@ void Remilia::update_control_mode()
     if (hand_count >= 1) {
         const short record_id = (&hand[0])->record_id;
         switch (record_id) {
-        case RemiliaStoryMiserableFate + DifficultyEasy: case RemiliaStoryMiserableFate + DifficultyNormal:
-        case RemiliaStoryMiserableFate + DifficultyHard: case RemiliaStoryMiserableFate + DifficultyLunatic:
+        case RemiliaStoryMiserableFate + DifficultyEasy:
+        case RemiliaStoryMiserableFate + DifficultyNormal:
+        case RemiliaStoryMiserableFate + DifficultyHard:
+        case RemiliaStoryMiserableFate + DifficultyLunatic:
             if (control_phase == 0) {
                 if (current_action == FighterStoryIdle || current_action == FighterStand) {
                     set_action(FighterStorySpellDeclare);
@@ -50,9 +53,10 @@ void Remilia::update_control_mode()
                 if (current_action == FighterStoryIdle || current_action == FighterStand) {
                     face_opponent_and_flip_horizontal_velocity();
                     policy_x = 15.0 - static_cast<float>(
-                            static_cast<unsigned int>(selector_random_roll(30)));
-                    policy_y = static_cast<float>(
-                            static_cast<unsigned int>(selector_random_roll(4))) + 15.0;
+                                          static_cast<unsigned int>(selector_random_roll(30)));
+                    policy_y =
+                        static_cast<float>(static_cast<unsigned int>(selector_random_roll(4))) +
+                        15.0;
                     policy_scale = 0.75f;
                     set_action(FighterStoryJump);
                     control_phase = 2;
@@ -72,8 +76,10 @@ void Remilia::update_control_mode()
             }
             break;
 
-        case RemiliaStoryBombardNight + DifficultyEasy: case RemiliaStoryBombardNight + DifficultyNormal:
-        case RemiliaStoryBombardNight + DifficultyHard: case RemiliaStoryBombardNight + DifficultyLunatic:
+        case RemiliaStoryBombardNight + DifficultyEasy:
+        case RemiliaStoryBombardNight + DifficultyNormal:
+        case RemiliaStoryBombardNight + DifficultyHard:
+        case RemiliaStoryBombardNight + DifficultyLunatic:
             if (control_phase == 0) {
                 if (current_action == FighterStoryIdle || current_action == FighterStand) {
                     set_action(FighterStorySpellDeclare);
@@ -93,9 +99,10 @@ void Remilia::update_control_mode()
                 if (current_action == FighterStoryIdle || current_action == FighterStand) {
                     face_opponent_and_flip_horizontal_velocity();
                     policy_x = 15.0 - static_cast<float>(
-                            static_cast<unsigned int>(selector_random_roll(30)));
-                    policy_y = static_cast<float>(
-                            static_cast<unsigned int>(selector_random_roll(4))) + 15.0;
+                                          static_cast<unsigned int>(selector_random_roll(30)));
+                    policy_y =
+                        static_cast<float>(static_cast<unsigned int>(selector_random_roll(4))) +
+                        15.0;
                     policy_scale = 0.75f;
                     set_action(FighterStoryJump);
                     control_phase = 3;
@@ -111,8 +118,10 @@ void Remilia::update_control_mode()
             }
             break;
 
-        case RemiliaStoryVampireSwoop + DifficultyEasy: case RemiliaStoryVampireSwoop + DifficultyNormal:
-        case RemiliaStoryVampireSwoop + DifficultyHard: case RemiliaStoryVampireSwoop + DifficultyLunatic:
+        case RemiliaStoryVampireSwoop + DifficultyEasy:
+        case RemiliaStoryVampireSwoop + DifficultyNormal:
+        case RemiliaStoryVampireSwoop + DifficultyHard:
+        case RemiliaStoryVampireSwoop + DifficultyLunatic:
             if (control_phase == 0) {
                 if (current_action == FighterStoryIdle || current_action == FighterStand) {
                     set_action(FighterStorySpellDeclare);
@@ -145,8 +154,10 @@ void Remilia::update_control_mode()
             update_cpu_action_policy();
             break;
 
-        case RemiliaStoryRemiliaStalker + DifficultyEasy: case RemiliaStoryRemiliaStalker + DifficultyNormal:
-        case RemiliaStoryRemiliaStalker + DifficultyHard: case RemiliaStoryRemiliaStalker + DifficultyLunatic:
+        case RemiliaStoryRemiliaStalker + DifficultyEasy:
+        case RemiliaStoryRemiliaStalker + DifficultyNormal:
+        case RemiliaStoryRemiliaStalker + DifficultyHard:
+        case RemiliaStoryRemiliaStalker + DifficultyLunatic:
             if (control_phase == 0 &&
                 (current_action == FighterStoryIdle || current_action == FighterStand)) {
                 set_action(RemiliaRemiliaStalkerPattern);

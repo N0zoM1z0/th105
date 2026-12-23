@@ -2,9 +2,10 @@
 #include "EffectManager.hpp"
 
 template <>
-InfoEffectObject *CEffectManager<InfoEffectObject>::spawn_effect(
-    short effect_id, float x, float y, unsigned char facing,
-    unsigned char layer, AnimationObject *emitter)
+InfoEffectObject *CEffectManager<InfoEffectObject>::spawn_effect(short effect_id, float x, float y,
+                                                                 unsigned char facing,
+                                                                 unsigned char layer,
+                                                                 AnimationObject *emitter)
 {
     InfoEffectObject *object =
         TObjectManagerBase<InfoEffectObject, EffectObjectBase>::acquire_and_link_object();
@@ -21,8 +22,8 @@ InfoEffectObject *CEffectManager<InfoEffectObject>::spawn_effect(
 }
 
 template <>
-void CEffectManager<InfoEffectObject>::load_effect_resource_and_preallocate(
-    const char *path, unsigned target_count)
+void CEffectManager<InfoEffectObject>::load_effect_resource_and_preallocate(const char *path,
+                                                                            unsigned target_count)
 {
     load_effect_resource(path);
     TObjectManagerBase<InfoEffectObject, EffectObjectBase>::preallocate_object_pool(target_count);

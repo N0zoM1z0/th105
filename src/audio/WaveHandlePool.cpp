@@ -4,8 +4,7 @@
 
 using th105::ResourceHandleToken;
 
-template<>
-CDSBuffer **CHandleManager<CDSBuffer *>::acquire(ResourceHandleToken &token)
+template <> CDSBuffer **CHandleManager<CDSBuffer *>::acquire(ResourceHandleToken &token)
 {
     th105::ScopedCriticalSection scope(&critical);
     unsigned slot;
@@ -32,20 +31,17 @@ CDSBuffer **CHandleManager<CDSBuffer *>::acquire(ResourceHandleToken &token)
     return slots.at(slot);
 }
 
-template<>
-CDSBuffer **CHandleManager<CDSBuffer *>::lookup_token(unsigned packed_token)
+template <> CDSBuffer **CHandleManager<CDSBuffer *>::lookup_token(unsigned packed_token)
 {
     th105::ScopedCriticalSection scope(&critical);
     ResourceHandleToken token;
     memcpy(&token, &packed_token, sizeof token);
-    if (generations.size() <= token.slot ||
-        generations[token.slot] != token.generation)
+    if (generations.size() <= token.slot || generations[token.slot] != token.generation)
         return 0;
     return slots.at(token.slot);
 }
 
-template<>
-void CHandleManager<CDSBuffer *>::release(unsigned packed_token)
+template <> void CHandleManager<CDSBuffer *>::release(unsigned packed_token)
 {
     ResourceHandleToken token;
     memcpy(&token, &packed_token, sizeof token);

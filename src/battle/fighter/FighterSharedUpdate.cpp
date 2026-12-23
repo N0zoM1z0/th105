@@ -19,7 +19,8 @@ void CharacterEx::update_shared_state()
     }
 
     th105::Character *const peer = attack_state.opponent;
-    if (peer->current_action >= FighterSpellActionFirst && peer->current_action <= FighterSpellActionLast)
+    if (peer->current_action >= FighterSpellActionFirst &&
+        peer->current_action <= FighterSpellActionLast)
         opponent_in_spell_action = 1;
     else
         opponent_in_spell_action = 0;
@@ -51,14 +52,12 @@ void CharacterEx::update_shared_state()
             attack_state.health = attack_state.max_health;
 
         if (healing_card_frames % 15 == 0) {
-            emit_effect(
-                CommonEffectPowerAuraGreen, position_x, position_y, facing, 1);
+            emit_effect(CommonEffectPowerAuraGreen, position_x, position_y, facing, 1);
         }
         if (healing_card_frames % 10 == 0) {
             const double y = position_y;
             if (stage_surface_height_at_x(this) >= y) {
-                emit_effect(
-                    CommonEffectFlashAuraGreen, position_x, position_y, facing, -1);
+                emit_effect(CommonEffectFlashAuraGreen, position_x, position_y, facing, -1);
             }
         }
         --healing_card_frames;
@@ -79,15 +78,14 @@ void CharacterEx::update_shared_state()
 
     if (limit >= 100 && limit_effect_shown == 0) {
         const float burst_y = position_y + 100.0;
-        emit_effect(
-            CommonEffectComboLimit, position_x, burst_y, facing, -1);
+        emit_effect(CommonEffectComboLimit, position_x, burst_y, facing, -1);
         const float ring_y = position_y + 100.0;
-        emit_effect(
-            CommonEffectComboLimitB, position_x, ring_y, facing, -1);
+        emit_effect(CommonEffectComboLimitB, position_x, ring_y, facing, -1);
         limit_effect_shown = 1;
     }
 
-    if ((current_action < FighterHitReactionFirst || current_action > FighterHitReactionLast) && hit_exchange_hold_frames <= 0)
+    if ((current_action < FighterHitReactionFirst || current_action > FighterHitReactionLast) &&
+        hit_exchange_hold_frames <= 0)
         limit_effect_shown = 0;
 
     float zero = 0.0f;
@@ -102,26 +100,21 @@ void CharacterEx::update_shared_state()
 
             float parameters[3];
             parameters[0] = static_cast<unsigned int>(selector_random_roll(360));
-            parameters[1] = (static_cast<float>(
-                    static_cast<unsigned int>(selector_random_roll(60)))) +
-                90.0;
+            parameters[1] =
+                (static_cast<float>(static_cast<unsigned int>(selector_random_roll(60)))) + 90.0;
             parameters[2] = 0.0f;
 
-            const float vertical_offset = 25.0 - (static_cast<float>(
-                    static_cast<unsigned int>(selector_random_roll(50))));
+            const float vertical_offset =
+                25.0 - (static_cast<float>(static_cast<unsigned int>(selector_random_roll(50))));
             spawn_owned_object_via_manager(
                 FighterObjectParticle,
-                ((static_cast<unsigned int>(selector_random_roll(100))) + position_x) -
-                    50.0,
-                vertical_offset + position_y,
-                facing,
-                1 - 2 * (vertical_offset >= 0.0f),
-                parameters,
+                ((static_cast<unsigned int>(selector_random_roll(100))) + position_x) - 50.0,
+                vertical_offset + position_y, facing, 1 - 2 * (vertical_offset >= 0.0f), parameters,
                 3);
             zero = 0.0f;
-                } else {
+        } else {
             --seal_aura_period;
-                }
+        }
     }
 
     const int weather_id = weather;
@@ -162,7 +155,8 @@ void CharacterEx::update_shared_state()
         return;
 
     case WEATHER_BLUE_SKY:
-        if (current_action <= FighterSkillActionFirst - 1 || current_action >= FighterSpellActionFirst) {
+        if (current_action <= FighterSkillActionFirst - 1 ||
+            current_action >= FighterSpellActionFirst) {
             skill_cancel_blocked_0 = 0;
             skill_cancel_blocked_1 = 0;
             skill_cancel_blocked_2 = 0;
@@ -212,11 +206,10 @@ void CharacterEx::update_shared_state()
                 adjustment = -3.0f;
 
             // River Mist writes the peer's slot because this fighter will read it.
-            peer->outgoing_push_x =
-                ((peer->position_x < position_x && facing == 1) ||
-                 (peer->position_x > position_x && facing == -1))
-                    ? peer->outgoing_push_x - adjustment
-                    : adjustment;
+            peer->outgoing_push_x = ((peer->position_x < position_x && facing == 1) ||
+                                     (peer->position_x > position_x && facing == -1))
+                                        ? peer->outgoing_push_x - adjustment
+                                        : adjustment;
         }
         return;
 

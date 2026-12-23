@@ -2,12 +2,7 @@
 
 #include "CNumber.hpp"
 
-void CNumber::render(
-    int value,
-    float x,
-    float y,
-    int digits,
-    char show_positive_sign)
+void CNumber::render(int value, float x, float y, int digits, char show_positive_sign)
 {
     // The atlas stores + and - immediately after digit 9.
     char sign_code;
@@ -23,8 +18,7 @@ void CNumber::render(
     if (digits > 0) {
         do {
             int glyph = value % 10;
-            tile.render(
-                current_x, y, glyph % glyph_columns, glyph / glyph_columns);
+            tile.render(current_x, y, glyph % glyph_columns, glyph / glyph_columns);
             --digits;
             value /= 10;
             current_x -= (glyph_spacing + glyph_width) * horizontal_scale;
@@ -32,8 +26,7 @@ void CNumber::render(
     } else {
         while (value >= 0) {
             int glyph = value % 10;
-            tile.render(
-                current_x, y, glyph % glyph_columns, glyph / glyph_columns);
+            tile.render(current_x, y, glyph % glyph_columns, glyph / glyph_columns);
             if (value < 10)
                 value = -1;
             else
@@ -44,7 +37,6 @@ void CNumber::render(
 
     if (sign_code != 0) {
         int glyph = sign_code + 9;
-        tile.render(
-            current_x, y, glyph % glyph_columns, glyph / glyph_columns);
+        tile.render(current_x, y, glyph % glyph_columns, glyph / glyph_columns);
     }
 }

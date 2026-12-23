@@ -22,7 +22,8 @@ void Komachi::update_control_mode()
     input_ab = 0;
     input_bc = 0;
 
-    if (current_action > FighterLastBeforeHitReaction && current_action < FighterStandingGuardFirst) {
+    if (current_action > FighterLastBeforeHitReaction &&
+        current_action < FighterStandingGuardFirst) {
         control_step = 0;
         control_phase = 0;
         cpu_input_plan = CPU_PLAN_UNSELECTED;
@@ -37,8 +38,10 @@ void Komachi::update_control_mode()
     if (hand_count >= 1) {
         const short record_id = hand[0].record_id;
         switch (record_id) {
-        case KomachiStoryAwakenedJibakurei + DifficultyEasy: case KomachiStoryAwakenedJibakurei + DifficultyNormal:
-        case KomachiStoryAwakenedJibakurei + DifficultyHard: case KomachiStoryAwakenedJibakurei + DifficultyLunatic:
+        case KomachiStoryAwakenedJibakurei + DifficultyEasy:
+        case KomachiStoryAwakenedJibakurei + DifficultyNormal:
+        case KomachiStoryAwakenedJibakurei + DifficultyHard:
+        case KomachiStoryAwakenedJibakurei + DifficultyLunatic:
             if (control_phase == 0) {
                 if (current_action == FighterStoryIdle || current_action == FighterStand) {
                     set_action(FighterStorySpellDeclare);
@@ -64,53 +67,57 @@ void Komachi::update_control_mode()
                 if (attack_state.opponent->attack_state.health > 0 &&
                     (current_action == FighterStoryIdle || current_action == FighterStand)) {
                     face_opponent_and_flip_horizontal_velocity();
-                if (facing == 1) {
-                    if (position_x < 180.0f) {
-                        set_action(FighterStoryWalkForward);
-                        motion_x = 5.0f;
-                        control_delay = selector_random_roll(30) + 60;
-                        return;
-                    }
-                    if (static_cast<unsigned int>(selector_random_roll(100)) > 50) {
-                        set_action(FighterStoryWalkForward);
-                        motion_x = 4.0f;
-                        control_delay = selector_random_roll(60) + 30;
-                        return;
+                    if (facing == 1) {
+                        if (position_x < 180.0f) {
+                            set_action(FighterStoryWalkForward);
+                            motion_x = 5.0f;
+                            control_delay = selector_random_roll(30) + 60;
+                            return;
+                        }
+                        if (static_cast<unsigned int>(selector_random_roll(100)) > 50) {
+                            set_action(FighterStoryWalkForward);
+                            motion_x = 4.0f;
+                            control_delay = selector_random_roll(60) + 30;
+                            return;
+                        } else {
+                            set_action(FighterStoryWalkBackward);
+                            motion_y = -4.0f;
+                            control_delay = selector_random_roll(60) + 30;
+                            return;
+                        }
                     } else {
-                        set_action(FighterStoryWalkBackward);
-                        motion_y = -4.0f;
-                        control_delay = selector_random_roll(60) + 30;
-                        return;
-                    }
-                } else {
-                    if (position_x > 1100.0f) {
-                        set_action(FighterStoryWalkForward);
-                        motion_x = 5.0f;
-                        control_delay = selector_random_roll(30) + 60;
-                        return;
-                    }
-                    if (static_cast<unsigned int>(selector_random_roll(100)) > 50) {
-                        set_action(FighterStoryWalkForward);
-                        motion_x = 4.0f;
-                        control_delay = selector_random_roll(60) + 30;
-                        return;
-                    } else {
-                        set_action(FighterStoryWalkBackward);
-                        motion_y = -4.0f;
-                        control_delay = selector_random_roll(60) + 30;
-                        return;
+                        if (position_x > 1100.0f) {
+                            set_action(FighterStoryWalkForward);
+                            motion_x = 5.0f;
+                            control_delay = selector_random_roll(30) + 60;
+                            return;
+                        }
+                        if (static_cast<unsigned int>(selector_random_roll(100)) > 50) {
+                            set_action(FighterStoryWalkForward);
+                            motion_x = 4.0f;
+                            control_delay = selector_random_roll(60) + 30;
+                            return;
+                        } else {
+                            set_action(FighterStoryWalkBackward);
+                            motion_y = -4.0f;
+                            control_delay = selector_random_roll(60) + 30;
+                            return;
+                        }
                     }
                 }
-                }
-                if ((current_action == FighterStoryWalkForward || current_action == FighterStoryWalkBackward) && control_delay <= 0) {
+                if ((current_action == FighterStoryWalkForward ||
+                     current_action == FighterStoryWalkBackward) &&
+                    control_delay <= 0) {
                     control_phase = 1;
                     set_action(FighterStoryIdle);
                 }
             }
             return;
 
-        case KomachiStorySenbetsuScythe + DifficultyEasy: case KomachiStorySenbetsuScythe + DifficultyNormal:
-        case KomachiStorySenbetsuScythe + DifficultyHard: case KomachiStorySenbetsuScythe + DifficultyLunatic:
+        case KomachiStorySenbetsuScythe + DifficultyEasy:
+        case KomachiStorySenbetsuScythe + DifficultyNormal:
+        case KomachiStorySenbetsuScythe + DifficultyHard:
+        case KomachiStorySenbetsuScythe + DifficultyLunatic:
             if (control_phase == 0) {
                 if (current_action == FighterStoryIdle || current_action == FighterStand) {
                     set_action(FighterStorySpellDeclare);
@@ -122,7 +129,7 @@ void Komachi::update_control_mode()
                 if (current_action == FighterStoryIdle || current_action == FighterStand) {
                     face_opponent_and_flip_horizontal_velocity();
                     policy_x = 10.0 - static_cast<float>(
-                            static_cast<unsigned int>(selector_random_roll(20)));
+                                          static_cast<unsigned int>(selector_random_roll(20)));
                     policy_y = (static_cast<unsigned int>(selector_random_roll(4))) + 10.0f;
                     policy_scale = 0.5f;
                     set_action(FighterStoryJump);
@@ -139,8 +146,10 @@ void Komachi::update_control_mode()
             }
             return;
 
-        case KomachiStorySoulGame + DifficultyEasy: case KomachiStorySoulGame + DifficultyNormal:
-        case KomachiStorySoulGame + DifficultyHard: case KomachiStorySoulGame + DifficultyLunatic:
+        case KomachiStorySoulGame + DifficultyEasy:
+        case KomachiStorySoulGame + DifficultyNormal:
+        case KomachiStorySoulGame + DifficultyHard:
+        case KomachiStorySoulGame + DifficultyLunatic:
             if (control_phase == 0) {
                 if (current_action == FighterStoryIdle || current_action == FighterStand) {
                     set_action(FighterStorySpellDeclare);
@@ -159,47 +168,49 @@ void Komachi::update_control_mode()
                 if (attack_state.opponent->attack_state.health > 0 &&
                     (current_action == FighterStoryIdle || current_action == FighterStand)) {
                     face_opponent_and_flip_horizontal_velocity();
-                if (static_cast<unsigned int>(selector_random_roll(100)) < 50) {
-                    control_phase = 1;
-                    set_action(KomachiSoulGamePatternB);
-                } else if (facing == 1) {
-                    if (position_x < 180.0f) {
+                    if (static_cast<unsigned int>(selector_random_roll(100)) < 50) {
+                        control_phase = 1;
+                        set_action(KomachiSoulGamePatternB);
+                    } else if (facing == 1) {
+                        if (position_x < 180.0f) {
+                            set_action(FighterStoryWalkForward);
+                            motion_x = 5.0f;
+                            control_delay = selector_random_roll(30) + 60;
+                            return;
+                        }
+                        if (static_cast<unsigned int>(selector_random_roll(100)) > 50) {
+                            set_action(FighterStoryWalkForward);
+                            motion_x = 4.0f;
+                            control_delay = selector_random_roll(60) + 30;
+                            return;
+                        } else {
+                            set_action(FighterStoryWalkBackward);
+                            motion_y = -4.0f;
+                            control_delay = selector_random_roll(60) + 30;
+                            return;
+                        }
+                    } else if (position_x > 1100.0f) {
                         set_action(FighterStoryWalkForward);
                         motion_x = 5.0f;
                         control_delay = selector_random_roll(30) + 60;
                         return;
-                    }
-                    if (static_cast<unsigned int>(selector_random_roll(100)) > 50) {
-                        set_action(FighterStoryWalkForward);
-                        motion_x = 4.0f;
-                        control_delay = selector_random_roll(60) + 30;
-                        return;
                     } else {
-                        set_action(FighterStoryWalkBackward);
-                        motion_y = -4.0f;
-                        control_delay = selector_random_roll(60) + 30;
-                        return;
-                    }
-                } else if (position_x > 1100.0f) {
-                    set_action(FighterStoryWalkForward);
-                    motion_x = 5.0f;
-                    control_delay = selector_random_roll(30) + 60;
-                    return;
-                } else {
-                    if (static_cast<unsigned int>(selector_random_roll(100)) > 50) {
-                        set_action(FighterStoryWalkForward);
-                        motion_x = 4.0f;
-                        control_delay = selector_random_roll(60) + 30;
-                        return;
-                    } else {
-                        set_action(FighterStoryWalkBackward);
-                        motion_y = -4.0f;
-                        control_delay = selector_random_roll(60) + 30;
-                        return;
+                        if (static_cast<unsigned int>(selector_random_roll(100)) > 50) {
+                            set_action(FighterStoryWalkForward);
+                            motion_x = 4.0f;
+                            control_delay = selector_random_roll(60) + 30;
+                            return;
+                        } else {
+                            set_action(FighterStoryWalkBackward);
+                            motion_y = -4.0f;
+                            control_delay = selector_random_roll(60) + 30;
+                            return;
+                        }
                     }
                 }
-                }
-                if ((current_action == FighterStoryWalkForward || current_action == FighterStoryWalkBackward) && control_delay <= 0) {
+                if ((current_action == FighterStoryWalkForward ||
+                     current_action == FighterStoryWalkBackward) &&
+                    control_delay <= 0) {
                     control_phase = 1;
                     set_action(FighterStoryIdle);
                 }
@@ -217,7 +228,8 @@ void Komachi::update_control_mode()
                     return;
                 }
             }
-            if (control_phase == 1 && (current_action == FighterStoryIdle || current_action == FighterStand)) {
+            if (control_phase == 1 &&
+                (current_action == FighterStoryIdle || current_action == FighterStand)) {
                 control_phase = 2;
                 set_action(FighterStoryUnusedSpell4Pattern);
             }

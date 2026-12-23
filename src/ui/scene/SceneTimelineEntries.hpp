@@ -19,13 +19,12 @@ struct SceneInterpolationEntry {
 };
 
 struct SceneTimelineStartLess {
-    bool operator()(const SceneInterpolationEntry &a,
-                    const SceneInterpolationEntry &b) const
+    bool operator()(const SceneInterpolationEntry &a, const SceneInterpolationEntry &b) const
     {
         return a.start_ms < b.start_ms;
     }
 };
-typedef std::multiset<SceneInterpolationEntry,SceneTimelineStartLess> SceneTimelineEntries;
+typedef std::multiset<SceneInterpolationEntry, SceneTimelineStartLess> SceneTimelineEntries;
 
-typedef char SceneTimelineEntrySize[sizeof(SceneInterpolationEntry)==0x18?1:-1];
+typedef char SceneTimelineEntrySize[sizeof(SceneInterpolationEntry) == 0x18 ? 1 : -1];
 }

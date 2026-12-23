@@ -126,29 +126,26 @@ public:
     GuideOverlay guides[8];
 };
 
-typedef char ConnectDequeString_size_must_be_0x14[
-    sizeof(std::deque<std::string>) == 0x14 ? 1 : -1];
-typedef char CMenuConnectLayout[
-    offsetof(CMenuConnect, network) == 0x004 &&
-    offsetof(CMenuConnect, state) == 0x008 &&
-    offsetof(CMenuConnect, substate) == 0x009 &&
-    offsetof(CMenuConnect, items) == 0x040 &&
-    offsetof(CMenuConnect, glyph_texture) == 0x060 &&
-    offsetof(CMenuConnect, column_marker) == 0x1d4 &&
-    offsetof(CMenuConnect, address_frame) == 0x268 &&
-    offsetof(CMenuConnect, list_texture) == 0x2fc &&
-    offsetof(CMenuConnect, list_rows) == 0x3a4 &&
-    offsetof(CMenuConnect, join_as_player) == 0x3b8 &&
-    offsetof(CMenuConnect, allow_watchers) == 0x3b9 &&
-    offsetof(CMenuConnect, main_cursor) == 0x3bc &&
-    offsetof(CMenuConnect, list_cursor) == 0x3e4 &&
-    offsetof(CMenuConnect, editor_cursors) == 0x3f8 &&
-    offsetof(CMenuConnect, address) == 0x420 &&
-    offsetof(CMenuConnect, port) == 0x428 &&
-    offsetof(CMenuConnect, host) == 0x42c &&
-    offsetof(CMenuConnect, endpoint_text) == 0x448 &&
-    offsetof(CMenuConnect, config) == 0xc48 &&
-    offsetof(CMenuConnect, guides) == 0xc4c &&
-    sizeof(CMenuConnect) == 0x118C ? 1 : -1];
+typedef char ConnectDequeString_size_must_be_0x14[sizeof(std::deque<std::string>) == 0x14 ? 1 : -1];
+typedef char CMenuConnectLayout
+    [offsetof(CMenuConnect, network) == 0x004 && offsetof(CMenuConnect, state) == 0x008 &&
+             offsetof(CMenuConnect, substate) == 0x009 && offsetof(CMenuConnect, items) == 0x040 &&
+             offsetof(CMenuConnect, glyph_texture) == 0x060 &&
+             offsetof(CMenuConnect, column_marker) == 0x1d4 &&
+             offsetof(CMenuConnect, address_frame) == 0x268 &&
+             offsetof(CMenuConnect, list_texture) == 0x2fc &&
+             offsetof(CMenuConnect, list_rows) == 0x3a4 &&
+             offsetof(CMenuConnect, join_as_player) == 0x3b8 &&
+             offsetof(CMenuConnect, allow_watchers) == 0x3b9 &&
+             offsetof(CMenuConnect, main_cursor) == 0x3bc &&
+             offsetof(CMenuConnect, list_cursor) == 0x3e4 &&
+             offsetof(CMenuConnect, editor_cursors) == 0x3f8 &&
+             offsetof(CMenuConnect, address) == 0x420 && offsetof(CMenuConnect, port) == 0x428 &&
+             offsetof(CMenuConnect, host) == 0x42c &&
+             offsetof(CMenuConnect, endpoint_text) == 0x448 &&
+             offsetof(CMenuConnect, config) == 0xc48 && offsetof(CMenuConnect, guides) == 0xc4c &&
+             sizeof(CMenuConnect) == 0x118C
+         ? 1
+         : -1];
 
 } // namespace th105

@@ -18,10 +18,11 @@ void CommonSpellResources::clear_common_resources()
     g_common_spell_tree.clear();
 }
 
-unsigned char CommonSpellResources::reload_common_resources(
-    unsigned char red, unsigned char green, unsigned char blue)
+unsigned char CommonSpellResources::reload_common_resources(unsigned char red, unsigned char green,
+                                                            unsigned char blue)
 {
-    g_common_spell_extra_handle = g_title_resource_manager.load_texture(common_spell_bar_path, 0, 0);
+    g_common_spell_extra_handle =
+        g_title_resource_manager.load_texture(common_spell_bar_path, 0, 0);
 
     TextFontConfig config;
     config.set_face(profile_ui_effect_label);
@@ -38,7 +39,7 @@ unsigned char CommonSpellResources::reload_common_resources(
 
     g_spell_name_atlas_font.configure(&config);
     parse_spell_csv_and_build_card_resources(common_spell_name, common_spell_csv_path,
-        &g_common_spell_image_handles, &g_common_spell_tree);
+                                             &g_common_spell_image_handles, &g_common_spell_tree);
     return 1;
 }
 

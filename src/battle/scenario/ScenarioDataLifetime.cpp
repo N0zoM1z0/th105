@@ -14,16 +14,17 @@ CScenarioData::CScenarioData()
 {
     script.register_command<TCommand1<std::string> >(ScenarioDialogue, "");
     script.register_command<TCommand1<std::string> >(ScenarioLabel, "Label");
-    script.register_command<CComCharacter >(ScenarioCharacter, "Character");
+    script.register_command<CComCharacter>(ScenarioCharacter, "Character");
     script.register_command<TCommand2<std::string, std::string> >(ScenarioFace, "Face");
     script.register_command<TCommand2<std::string, int> >(ScenarioAction, "Action");
     script.register_command<TCommand4<std::string, int, float, float> >(ScenarioObject, "Object");
     script.register_command<TCommand2<int, int> >(ScenarioStage, "Stage");
     script.register_command<TCommand1<std::string> >(ScenarioPlayBgm, "Bgm");
     script.register_command<TCommand1<std::string> >(ScenarioPlayBgm, "PlayBgm");
-    script.register_command<CCommand0 >(ScenarioStopBgm, "StopBgm");
+    script.register_command<CCommand0>(ScenarioStopBgm, "StopBgm");
     script.register_command<TCommand2<int, int> >(ScenarioFadeBgm, "FadeBgm");
-    script.register_command<TCommand3<std::string, int, bool> >(ScenarioCrossFadeBgm, "CrossFadeBgm");
+    script.register_command<TCommand3<std::string, int, bool> >(ScenarioCrossFadeBgm,
+                                                                "CrossFadeBgm");
     script.register_command<TCommand2<std::string, int> >(ScenarioPlaySound, "PlaySE");
     script.register_command<TCommand1<std::string> >(ScenarioBackground, "Background");
     script.register_command<TCommand3<std::string, int, int> >(ScenarioCg, "CG");
@@ -31,11 +32,12 @@ CScenarioData::CScenarioData()
     script.register_command<TCommand1<int> >(ScenarioNext, "Next");
     script.register_command<TCommand4<std::string, int, int, int> >(ScenarioFont, "Font");
     script.register_command<TCommand1<std::string> >(ScenarioColor, "Color");
-    script.register_command<TCommand4<unsigned char, unsigned char, unsigned char, unsigned char> >(ScenarioWindow, "Window");
+    script.register_command<TCommand4<unsigned char, unsigned char, unsigned char, unsigned char> >(
+        ScenarioWindow, "Window");
     script.register_command<TCommand1<int> >(ScenarioHide, "Hide");
-    script.register_command<CCommand0 >(ScenarioResult, "Result");
-    script.register_command<CCommand0 >(ScenarioStaffRoll, "StaffRoll");
-    script.register_command<CCommand0 >(ScenarioEnd, "End");
+    script.register_command<CCommand0>(ScenarioResult, "Result");
+    script.register_command<CCommand0>(ScenarioStaffRoll, "StaffRoll");
+    script.register_command<CCommand0>(ScenarioEnd, "End");
     dialogue_font_config.set_face(profile_ui_effect_label);
     dialogue_font_config.height = 24;
     dialogue_font_config.set_gradient(255, 255, 255, 0, 0, 0);

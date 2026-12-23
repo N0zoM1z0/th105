@@ -26,13 +26,9 @@ struct AuxiliarySprite {
     signed char facing;
 };
 
-typedef char AuxiliarySprite_size[
-    sizeof(AuxiliarySprite) == 0x108 ? 1 : -1];
-typedef char AuxiliarySprite_x_offset[
-    offsetof(AuxiliarySprite, position_x) == 0xe8 ? 1 : -1];
-typedef char AuxiliarySprite_frame_x_offset[
-    offsetof(AuxiliarySprite, pivot_x) == 0xf0 ? 1 : -1];
-typedef char AuxiliarySprite_facing_offset[
-    offsetof(AuxiliarySprite, facing) == 0x104 ? 1 : -1];
+typedef char AuxiliarySprite_size[sizeof(AuxiliarySprite) == 0x108 ? 1 : -1];
+typedef char AuxiliarySprite_x_offset[offsetof(AuxiliarySprite, position_x) == 0xe8 ? 1 : -1];
+typedef char AuxiliarySprite_frame_x_offset[offsetof(AuxiliarySprite, pivot_x) == 0xf0 ? 1 : -1];
+typedef char AuxiliarySprite_facing_offset[offsetof(AuxiliarySprite, facing) == 0x104 ? 1 : -1];
 
 } // namespace th105

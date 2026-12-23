@@ -10,7 +10,6 @@ SpellCardResources::~SpellCardResources()
 {
 }
 
-typedef char SpellCardResources_size[
-    sizeof(SpellCardResources) == 0x20 ? 1 : -1];
+typedef char SpellCardResources_size[sizeof(SpellCardResources) == 0x20 ? 1 : -1];
 
 } // namespace th105

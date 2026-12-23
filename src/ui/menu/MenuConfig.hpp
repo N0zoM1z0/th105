@@ -56,14 +56,15 @@ private:
     void refresh_setting_value(int row);
 };
 
-typedef char MenuConfigLayout[
-    offsetof(CMenuConfig, config) == 0x04 &&
-    offsetof(CMenuConfig, meter_texture) == 0xb4 &&
-    offsetof(CMenuConfig, volume_meters) == 0xb8 &&
-    offsetof(CMenuConfig, design) == 0x1e8 &&
-    offsetof(CMenuConfig, setting_rows) == 0x224 &&
-    offsetof(CMenuConfig, setting_cursor) == 0x264 &&
-    offsetof(CMenuConfig, value_cursor) == 0x278 &&
-    sizeof(CMenuConfig) == 0x28c ? 1 : -1];
+typedef char MenuConfigLayout[offsetof(CMenuConfig, config) == 0x04 &&
+                                      offsetof(CMenuConfig, meter_texture) == 0xb4 &&
+                                      offsetof(CMenuConfig, volume_meters) == 0xb8 &&
+                                      offsetof(CMenuConfig, design) == 0x1e8 &&
+                                      offsetof(CMenuConfig, setting_rows) == 0x224 &&
+                                      offsetof(CMenuConfig, setting_cursor) == 0x264 &&
+                                      offsetof(CMenuConfig, value_cursor) == 0x278 &&
+                                      sizeof(CMenuConfig) == 0x28c
+                                  ? 1
+                                  : -1];
 
 } // namespace th105

@@ -12,11 +12,7 @@ unsigned char CNetworkClient::enter_scene(signed char scene)
     if (!same) {
         CDPP_SCENE *packet = &scene_packets[1];
         unsigned char *buffer = packet_buffer;
-        transport.send_client(
-            buffer,
-            packet->serialize(buffer),
-            80,
-            &packet->result.value);
+        transport.send_client(buffer, packet->serialize(buffer), 80, &packet->result.value);
         lock->leave();
         return 0;
     }
@@ -51,11 +47,7 @@ void CNetworkClient::publish_input()
 
     IPacket *packet = &input_packet;
     unsigned char *buffer = packet_buffer;
-    transport.send_client(
-        buffer,
-        packet->serialize(buffer),
-        80,
-        &packet->result.value);
+    transport.send_client(buffer, packet->serialize(buffer), 80, &packet->result.value);
     lock->leave();
 }
 
@@ -68,12 +60,7 @@ unsigned char CNetworkServer::enter_scene(signed char scene)
     if (!same) {
         CDPP_SCENE *packet = &scene_packets[0];
         unsigned char *buffer = packet_buffer;
-        transport.send_server(
-            0,
-            buffer,
-            packet->serialize(buffer),
-            80,
-            &packet->result.value);
+        transport.send_server(0, buffer, packet->serialize(buffer), 80, &packet->result.value);
         lock->leave();
         return 0;
     }

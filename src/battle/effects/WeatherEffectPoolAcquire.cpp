@@ -6,7 +6,6 @@
 #include <string.h>
 #include "engine/ScopedLock.hpp"
 
-
 // A token holds the slot in its low word and the generation in its high
 // word, written as bytes.
 template <>
@@ -17,7 +16,8 @@ WeatherEffectObject *CHandleManagerEx<WeatherEffectObject>::acquire(unsigned *ha
     unsigned slot;
     if (free_slots.empty()) {
         slot = slots.size();
-        if (++generation_counter > 0xffff) generation_counter = 1;
+        if (++generation_counter > 0xffff)
+            generation_counter = 1;
         memcpy(handle_bytes, &slot, sizeof(unsigned short));
         memcpy(handle_bytes + 2, &generation_counter, sizeof(unsigned short));
         WeatherEffectObject *object = new WeatherEffectObject;
@@ -25,7 +25,8 @@ WeatherEffectObject *CHandleManagerEx<WeatherEffectObject>::acquire(unsigned *ha
         generations.push_back(*handle_token >> 16);
     } else {
         slot = free_slots.back();
-        if (++generation_counter > 0xffff) generation_counter = 1;
+        if (++generation_counter > 0xffff)
+            generation_counter = 1;
         memcpy(handle_bytes, &slot, sizeof(unsigned short));
         memcpy(handle_bytes + 2, &generation_counter, sizeof(unsigned short));
         free_slots.erase(--free_slots.end());
@@ -35,15 +36,15 @@ WeatherEffectObject *CHandleManagerEx<WeatherEffectObject>::acquire(unsigned *ha
     }
     return slots.at(slot);
 }
-template <>
-EffectObject *CHandleManagerEx<EffectObject>::acquire(unsigned *handle_token)
+template <> EffectObject *CHandleManagerEx<EffectObject>::acquire(unsigned *handle_token)
 {
     th105::ScopedLock guard(&lock);
     unsigned char *handle_bytes = reinterpret_cast<unsigned char *>(handle_token);
     unsigned slot;
     if (free_slots.empty()) {
         slot = slots.size();
-        if (++generation_counter > 0xffff) generation_counter = 1;
+        if (++generation_counter > 0xffff)
+            generation_counter = 1;
         memcpy(handle_bytes, &slot, sizeof(unsigned short));
         memcpy(handle_bytes + 2, &generation_counter, sizeof(unsigned short));
         EffectObject *object = new EffectObject;
@@ -51,7 +52,8 @@ EffectObject *CHandleManagerEx<EffectObject>::acquire(unsigned *handle_token)
         generations.push_back(*handle_token >> 16);
     } else {
         slot = free_slots.back();
-        if (++generation_counter > 0xffff) generation_counter = 1;
+        if (++generation_counter > 0xffff)
+            generation_counter = 1;
         memcpy(handle_bytes, &slot, sizeof(unsigned short));
         memcpy(handle_bytes + 2, &generation_counter, sizeof(unsigned short));
         free_slots.erase(--free_slots.end());

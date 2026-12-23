@@ -11,7 +11,7 @@ class CWaveBuffer;
 class CDSBuffer;
 struct IDirect3DTexture9;
 
-template<class T> class CHandleManager {
+template <class T> class CHandleManager {
 public:
     CHandleManager();
     virtual ~CHandleManager();
@@ -29,14 +29,15 @@ template <class T> CHandleManager<T>::CHandleManager()
 {
     last_generation = 0;
 }
-template<class T>
-CHandleManager<T>::~CHandleManager() {}
+template <class T> CHandleManager<T>::~CHandleManager()
+{
+}
 
 namespace th105 {
 typedef ::CHandleManager<IDirect3DTexture9 *> TextureManagerLayout;
-typedef char ManagerSlotsOffset[offsetof(TextureManagerLayout, slots)==0x18?1:-1];
-typedef char ManagerGenerationsOffset[offsetof(TextureManagerLayout, generations)==0x28?1:-1];
-typedef char ManagerFreeSlotsOffset[offsetof(TextureManagerLayout, free_slots)==0x38?1:-1];
-typedef char ManagerCriticalOffset[offsetof(TextureManagerLayout, critical)==0x48?1:-1];
-typedef char ManagerSize[sizeof(TextureManagerLayout)==0x64?1:-1];
+typedef char ManagerSlotsOffset[offsetof(TextureManagerLayout, slots) == 0x18 ? 1 : -1];
+typedef char ManagerGenerationsOffset[offsetof(TextureManagerLayout, generations) == 0x28 ? 1 : -1];
+typedef char ManagerFreeSlotsOffset[offsetof(TextureManagerLayout, free_slots) == 0x38 ? 1 : -1];
+typedef char ManagerCriticalOffset[offsetof(TextureManagerLayout, critical) == 0x48 ? 1 : -1];
+typedef char ManagerSize[sizeof(TextureManagerLayout) == 0x64 ? 1 : -1];
 }

@@ -21,10 +21,7 @@ public:
         STORY_REVEAL = 781,
         STORY_REVEAL_SCREEN_EFFECT = 995
     };
-    enum StoryRevealSequence {
-        REVEAL_HOLD = 0,
-        REVEAL_RESTORE_BACKDROP = 1
-    };
+    enum StoryRevealSequence { REVEAL_HOLD = 0, REVEAL_RESTORE_BACKDROP = 1 };
 
     int story_storm_tick;
     int storm_burst_next_shot; // 1-based while emitting; zero when idle.
@@ -41,7 +38,8 @@ public:
     __forceinline void emit_static_homing_bullet_aimed(int variant);
     __forceinline void emit_upper_burst(bool second, bool wave_first);
     __forceinline void emit_ryuuguu_messenger_swarm_triplet(bool reverse_first);
-    __forceinline void emit_story_thunder_thornfish_ring(float speed, double offset, float *payload);
+    __forceinline void emit_story_thunder_thornfish_ring(float speed, double offset,
+                                                         float *payload);
     __forceinline void emit_ryuujin_lightning(float *payload);
     __forceinline void emit_ryuujin_lightning_phase(int count);
     __forceinline void emit_six_ring(float speed, bool ahead, float *payload);
@@ -51,9 +49,11 @@ public:
     __forceinline void finish_spell_effect(int outcome);
     __forceinline void middle_cost(int floor, int scaled);
     __forceinline void middle_decelerate(double amount);
-    __forceinline void middle_fan_shot_b(int ahead, double height, double first, int step, int limit);
+    __forceinline void middle_fan_shot_b(int ahead, double height, double first, int step,
+                                         int limit);
     __forceinline bool middle_frame(short frame);
-    __forceinline void middle_ring(int object, int ahead, float speed, bool on_surface, float *payload);
+    __forceinline void middle_ring(int object, int ahead, float speed, bool on_surface,
+                                   float *payload);
     __forceinline void middle_ring(int object, int ahead, float speed, bool on_surface);
     __forceinline void middle_scatter_shot_c(bool second_sequence);
     __forceinline void opening_brake(double amount, bool clear_motion);
@@ -71,11 +71,10 @@ public:
     __forceinline void steer(bool fixed_limit);
 };
 
-typedef char IkuStateOffsets[
-    offsetof(Iku, story_storm_tick) == 0x7a4 &&
-    offsetof(Iku, storm_burst_next_shot) == 0x7a8 &&
-    offsetof(Iku, storm_burst_tick) == 0x7ac &&
-    offsetof(Iku, melee_ward_ticks) == 0x7b0 &&
-    offsetof(Iku, story_reveal_tint) == 0x7b2 &&
-    offsetof(Iku, story_backdrop_y) == 0x7b4 ? 1 : -1];
+typedef char IkuStateOffsets
+    [offsetof(Iku, story_storm_tick) == 0x7a4 && offsetof(Iku, storm_burst_next_shot) == 0x7a8 &&
+             offsetof(Iku, storm_burst_tick) == 0x7ac && offsetof(Iku, melee_ward_ticks) == 0x7b0 &&
+             offsetof(Iku, story_reveal_tint) == 0x7b2 && offsetof(Iku, story_backdrop_y) == 0x7b4
+         ? 1
+         : -1];
 typedef char IkuAllocationSize[sizeof(Iku) == 0x7b8 ? 1 : -1];

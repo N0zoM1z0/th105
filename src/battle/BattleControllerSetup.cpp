@@ -24,7 +24,6 @@
 
 namespace th105 {
 
-
 inline signed char current_phase_setup_slot()
 {
     return g_battle_phase_block->page_index;
@@ -33,11 +32,9 @@ inline signed char current_phase_setup_slot()
 void CBattleManagerStory::prepare_match_roster()
 {
     if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
-        get_replay_storage()->load_setup_slot(
-            current_phase_setup_slot(), get_match_setup());
+        get_replay_storage()->load_setup_slot(current_phase_setup_slot(), get_match_setup());
     } else if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
-        get_replay_storage()->save_setup_slot(
-            current_phase_setup_slot(), get_match_setup());
+        get_replay_storage()->save_setup_slot(current_phase_setup_slot(), get_match_setup());
     }
 
     // Drop the effects the outgoing fighter spawned.
@@ -53,11 +50,8 @@ void CBattleManagerStory::prepare_match_roster()
     }
 
     fighters[0]->set_opponent(fighters[1]);
-    g_battle_camera.track_positions(
-        &fighters[0]->position_x,
-        &fighters[0]->position_y,
-        &fighters[1]->position_x,
-        &fighters[1]->position_y);
+    g_battle_camera.track_positions(&fighters[0]->position_x, &fighters[0]->position_y,
+                                    &fighters[1]->position_x, &fighters[1]->position_y);
     frame_counter = 0;
     round_start_request = 0;
     fighters[0]->attack_state.health = fighters[0]->attack_state.max_health;
@@ -70,8 +64,7 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
 {
     char path[260];
 
-    if (get_game_mode() == GAME_MODE_STORY &&
-        get_session_setup_option() == SESSION_REPLAY_NONE) {
+    if (get_game_mode() == GAME_MODE_STORY && get_session_setup_option() == SESSION_REPLAY_NONE) {
         set_session_setup_option(SESSION_REPLAY_RECORD);
     }
 
@@ -81,18 +74,14 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
 
     info_manager = static_cast<CInfoManagerStory *>(g_info_manager);
     if (g_battle_phase_block != 0) {
-        g_battle_phase_block->initialize_story(
-            setup->sides[0].character_key,
-            get_selected_input(0),
-            setup->difficulty);
-        g_battle_phase_block->read_opponent_row(
-            &setup->sides[1]);
+        g_battle_phase_block->initialize_story(setup->sides[0].character_key, get_selected_input(0),
+                                               setup->difficulty);
+        g_battle_phase_block->read_opponent_row(&setup->sides[1]);
     }
 
     if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
         signed char slot_count = g_battle_phase_block->page_count;
-        get_replay_storage()->reset_slots(
-            slot_count, get_game_mode());
+        get_replay_storage()->reset_slots(slot_count, get_game_mode());
         get_replay_storage()->save_setup_slot(0, setup);
     }
 
@@ -111,16 +100,11 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
         if (setup->sides[0].character_key == CharacterRemilia) {
             setup->stage = 16;
         } else {
-            setup->stage = get_stage_for_character(
-                setup->sides[1].character_key);
+            setup->stage = get_stage_for_character(setup->sides[1].character_key);
         }
-        setup->bgm_id = get_bgm_for_character(
-            setup->sides[1].character_key);
+        setup->bgm_id = get_bgm_for_character(setup->sides[1].character_key);
         change_stage(setup->stage, 0);
-        wsprintfA(
-            path,
-            arcade_bgm_path_format,
-            setup->bgm_id);
+        wsprintfA(path, arcade_bgm_path_format, setup->bgm_id);
         play_bgm(path);
         enter_battle_phase(BattlePhaseRoundIntro);
     }

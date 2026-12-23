@@ -4,11 +4,11 @@
 
 namespace th105 {
 
-#define TH105_BG_OVERRIDES() \
-    virtual void update(); \
-    virtual void render_front(); \
+#define TH105_BG_OVERRIDES()      \
+    virtual void update();        \
+    virtual void render_front();  \
     virtual void render_middle(); \
-    virtual void render_back(); \
+    virtual void render_back();   \
     virtual void apply_stage_projection(CSpriteEx *sprite)
 
 struct BGCommon : BackgroundBase {

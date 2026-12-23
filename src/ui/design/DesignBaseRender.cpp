@@ -3,16 +3,16 @@
 
 void CDesignBase::set_vertex_colors(const unsigned int *colors)
 {
-    for (std::list<CDesignObjectBase *>::iterator it = draw_order.begin();
-         it != draw_order.end(); ++it) {
+    for (std::list<CDesignObjectBase *>::iterator it = draw_order.begin(); it != draw_order.end();
+         ++it) {
         (*it)->set_vertex_colors(colors);
     }
 }
 
 void CDesignBase::multiply_color(unsigned int color)
 {
-    for (std::list<CDesignObjectBase *>::iterator it = draw_order.begin();
-         it != draw_order.end(); ++it) {
+    for (std::list<CDesignObjectBase *>::iterator it = draw_order.begin(); it != draw_order.end();
+         ++it) {
         (*it)->multiply_color(color);
     }
 }

@@ -77,16 +77,13 @@ void CTile::render(float x, float y, int column, int row)
         g_title_resource_manager.cached_handles[0] = handle;
     }
     g_renderer.device->SetFVF(D3DVertexScreenColorTexture);
-    g_renderer.device->DrawPrimitiveUP(
-        D3DPrimitiveTriangleStrip, 2, vertices, sizeof(SpriteVertex));
+    g_renderer.device->DrawPrimitiveUP(D3DPrimitiveTriangleStrip, 2, vertices,
+                                       sizeof(SpriteVertex));
 }
 #pragma float_control(pop)
 
 typedef char SpriteVertexSize[sizeof(SpriteVertex) == 0x1c ? 1 : -1];
 typedef char CTileSize[sizeof(CTile) == 0xa4 ? 1 : -1];
-typedef char UiTileRenderVerticesOffset[
-    offsetof(CTile, vertices) == 0x08 ? 1 : -1];
-typedef char UiTileRenderPivotOffset[
-    offsetof(CTile, pivot_x) == 0x80 ? 1 : -1];
-typedef char UiTileRenderUvStepOffset[
-    offsetof(CTile, u_step) == 0x9c ? 1 : -1];
+typedef char UiTileRenderVerticesOffset[offsetof(CTile, vertices) == 0x08 ? 1 : -1];
+typedef char UiTileRenderPivotOffset[offsetof(CTile, pivot_x) == 0x80 ? 1 : -1];
+typedef char UiTileRenderUvStepOffset[offsetof(CTile, u_step) == 0x9c ? 1 : -1];

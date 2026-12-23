@@ -6,16 +6,17 @@
 typedef std::vector<th105::NetworkSocketAddress> ReceiveAddresses;
 
 // Shared by the receive list and connection start.
-template<>
-template<>
-inline __declspec(noinline) th105::NetworkSocketAddress *ReceiveAddresses::_Umove<th105::NetworkSocketAddress *>(
-    th105::NetworkSocketAddress *first, th105::NetworkSocketAddress *last,
-    th105::NetworkSocketAddress *destination)
+template <>
+template <>
+inline __declspec(noinline) th105::NetworkSocketAddress *
+ReceiveAddresses::_Umove<th105::NetworkSocketAddress *>(th105::NetworkSocketAddress *first,
+                                                        th105::NetworkSocketAddress *last,
+                                                        th105::NetworkSocketAddress *destination)
 {
     return stdext::_Unchecked_uninitialized_move(first, last, destination, this->_Alval);
 }
 
-template<>
+template <>
 inline void ReceiveAddresses::_Insert_n(iterator where, size_type count, const value_type &value)
 {
 #if _HAS_ITERATOR_DEBUGGING

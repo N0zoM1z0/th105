@@ -24,30 +24,13 @@ private:
     bool update_browse_state();
     bool update_mode_state();
 
-    enum View {
-        CHOOSE_ACTION = 0,
-        BROWSE_REPLAYS = 1,
-        DELETE_REPLAYS = 2
-    };
+    enum View { CHOOSE_ACTION = 0, BROWSE_REPLAYS = 1, DELETE_REPLAYS = 2 };
 
-    enum DeletePhase {
-        SELECT_FILE_TO_DELETE = 0,
-        CONFIRM_DELETE = 1,
-        SHOW_DELETE_RESULT = 2
-    };
+    enum DeletePhase { SELECT_FILE_TO_DELETE = 0, CONFIRM_DELETE = 1, SHOW_DELETE_RESULT = 2 };
 
-    enum Action {
-        PLAY_REPLAY = 0,
-        REMOVE_REPLAY = 1,
-        LEAVE_MENU = 2,
-        ACTION_COUNT = 3
-    };
+    enum Action { PLAY_REPLAY = 0, REMOVE_REPLAY = 1, LEAVE_MENU = 2, ACTION_COUNT = 3 };
 
-    enum Guide {
-        ACTION_GUIDE = 0,
-        BROWSE_GUIDE = 1,
-        GUIDE_COUNT = 2
-    };
+    enum Guide { ACTION_GUIDE = 0, BROWSE_GUIDE = 1, GUIDE_COUNT = 2 };
 
     signed char view;
     signed char delete_phase;
@@ -60,7 +43,6 @@ private:
     std::list<int> parent_row_indices;
 };
 
-typedef char CMenuReplay_size_must_be_0x280[
-    sizeof(CMenuReplay) == 0x280 ? 1 : -1];
+typedef char CMenuReplay_size_must_be_0x280[sizeof(CMenuReplay) == 0x280 ? 1 : -1];
 
 } // namespace th105

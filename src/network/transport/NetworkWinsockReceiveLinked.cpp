@@ -6,13 +6,15 @@
 
 // All three receive cases call the checked accessor.
 template __declspec(noinline) th105::NetworkPeerIndex::iterator::pointer
-    th105::NetworkPeerIndex::iterator::operator->() const;
+th105::NetworkPeerIndex::iterator::operator->() const;
 
 // The endpoint-list handler calls the checked range erase after validating the
 // iterators, and push_back out of line.
 typedef std::vector<th105::NetworkSocketAddress> ReceiveEndpointVector;
 template __declspec(noinline) ReceiveEndpointVector::iterator
     ReceiveEndpointVector::erase(ReceiveEndpointVector::iterator, ReceiveEndpointVector::iterator);
-template __declspec(noinline) void ReceiveEndpointVector::push_back(const th105::NetworkSocketAddress &);
-template __forceinline th105::NetworkSocketAddress *stdext::unchecked_copy(
-    th105::NetworkSocketAddress *, th105::NetworkSocketAddress *, th105::NetworkSocketAddress *);
+template __declspec(noinline) void
+ReceiveEndpointVector::push_back(const th105::NetworkSocketAddress &);
+template __forceinline th105::NetworkSocketAddress *
+stdext::unchecked_copy(th105::NetworkSocketAddress *, th105::NetworkSocketAddress *,
+                       th105::NetworkSocketAddress *);

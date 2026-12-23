@@ -17,7 +17,7 @@ public:
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
 
-    virtual void update_shared_state();  // +0x40 history override, 0x00539B70
+    virtual void update_shared_state(); // +0x40 history override, 0x00539B70
     enum PhantomCommand {
         PHANTOM_NO_COMMAND = 0,
         PHANTOM_SPIRAL_SHOT = 1,
@@ -50,15 +50,17 @@ typedef char YoumuAllocationSize[sizeof(Youmu) == 0x800 ? 1 : -1];
 
 typedef char YoumuPendingPoseOffset[offsetof(Youmu, pending_pose) == 0x7a4 ? 1 : -1];
 typedef char YoumuPoseHistoryOffset[offsetof(Youmu, pose_history) == 0x7d0 ? 1 : -1];
-typedef char YoumuPhantomLayout[
-    offsetof(Youmu, phantom_spawn_requested) == 0x7e4 &&
-    offsetof(Youmu, phantom_command_status) == 0x7e5 &&
-    offsetof(Youmu, phantom_command) == 0x7e6 &&
-    offsetof(Youmu, phantom_follow_opponent_ticks) == 0x7e8 &&
-    offsetof(Youmu, phantom_mimic_ticks) == 0x7ea &&
-    offsetof(Youmu, mimic_no_card_gain) == 0x7ec ? 1 : -1];
-typedef char YoumuStorySlashLayout[
-    offsetof(Youmu, story_slash_origin_x) == 0x7f0 &&
-    offsetof(Youmu, story_slash_origin_y) == 0x7f4 &&
-    offsetof(Youmu, story_slash_angle) == 0x7f8 &&
-    offsetof(Youmu, story_slash_line_active) == 0x7fc ? 1 : -1];
+typedef char YoumuPhantomLayout[offsetof(Youmu, phantom_spawn_requested) == 0x7e4 &&
+                                        offsetof(Youmu, phantom_command_status) == 0x7e5 &&
+                                        offsetof(Youmu, phantom_command) == 0x7e6 &&
+                                        offsetof(Youmu, phantom_follow_opponent_ticks) == 0x7e8 &&
+                                        offsetof(Youmu, phantom_mimic_ticks) == 0x7ea &&
+                                        offsetof(Youmu, mimic_no_card_gain) == 0x7ec
+                                    ? 1
+                                    : -1];
+typedef char YoumuStorySlashLayout[offsetof(Youmu, story_slash_origin_x) == 0x7f0 &&
+                                           offsetof(Youmu, story_slash_origin_y) == 0x7f4 &&
+                                           offsetof(Youmu, story_slash_angle) == 0x7f8 &&
+                                           offsetof(Youmu, story_slash_line_active) == 0x7fc
+                                       ? 1
+                                       : -1];

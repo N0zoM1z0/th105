@@ -111,8 +111,7 @@ void AyaObject::finalize_action()
         int const sequence = sequence_index;
         switch (sequence) {
         case 0:
-            rotation_z =
-                -spawn_params[SpawnParamHeading] - (90 * facing);
+            rotation_z = -spawn_params[SpawnParamHeading] - (90 * facing);
             return;
         case 2:
             rotation_z = unsigned_random_as_float(360);
@@ -145,8 +144,7 @@ void AyaObject::finalize_action()
             rotation_z = unsigned_random_as_float(360);
             spin_0 = unsigned_random_as_float(20) + 10.0f;
             rotation_y = unsigned_random_as_float(25) + 50.0f;
-            rotation_x =
-                facing * spawn_params[SpawnParamTilt0];
+            rotation_x = facing * spawn_params[SpawnParamTilt0];
             return;
         }
         case 0: {
@@ -154,14 +152,8 @@ void AyaObject::finalize_action()
             attack_state.remaining_hits = 1;
             rotation_z = heading[0];
             float payload[3] = {0.0f, 0.0f, 1.0f};
-            spawn_unparented_related_object(
-                AyaObjectTenguNameshi,
-                position_x,
-                position_y,
-                facing,
-                1,
-                payload,
-                3);
+            spawn_unparented_related_object(AyaObjectTenguNameshi, position_x, position_y, facing,
+                                            1, payload, 3);
             return;
         }
         }
@@ -181,9 +173,7 @@ void AyaObject::finalize_action()
             rotation_y = unsigned_mt_mod_as_float(60) - 30.0f;
             rotation_z = unsigned_mt_mod_as_float(360);
         }
-        if (sequence_index == 4 ||
-            sequence_index == 5 ||
-            sequence_index == 6) {
+        if (sequence_index == 4 || sequence_index == 5 || sequence_index == 6) {
             float *const heading = spawn_params;
             rotation_z = heading[0];
         }
@@ -233,8 +223,7 @@ void AyaObject::finalize_action()
             rotation_z = unsigned_random_as_float(360);
             spin_0 = unsigned_random_as_float(20) + 10.0f;
             rotation_y = unsigned_random_as_float(25) + 50.0f;
-            rotation_x =
-                facing * spawn_params[SpawnParamTilt0];
+            rotation_x = facing * spawn_params[SpawnParamTilt0];
             return;
         }
         case 0: {
@@ -242,14 +231,8 @@ void AyaObject::finalize_action()
             attack_state.remaining_hits = 1;
             rotation_z = heading[0];
             float payload[3] = {0.0f, 0.0f, 1.0f};
-            spawn_unparented_related_object(
-                AyaObjectTenguDrum,
-                position_x,
-                position_y,
-                facing,
-                1,
-                payload,
-                3);
+            spawn_unparented_related_object(AyaObjectTenguDrum, position_x, position_y, facing, 1,
+                                            payload, 3);
             return;
         }
         }
@@ -322,7 +305,8 @@ void AyaObject::finalize_action()
         }
         if (sequence_index == 4 || sequence_index == 6)
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-        if (sequence_index == 4 || sequence_index == 5 || sequence_index == 6 || sequence_index == 7) {
+        if (sequence_index == 4 || sequence_index == 5 || sequence_index == 6 ||
+            sequence_index == 7) {
             scale_x = unsigned_random_as_float(35) * 0.01f + 0.85f;
             attack_state.remaining_hits = 1;
             rotation_z = spawn_params[SpawnParamHeading];
@@ -348,10 +332,9 @@ void AyaObject::finalize_action()
         if (sequence_index == 1 || sequence_index == 2 || sequence_index == 3) {
             if (sequence_index == 1) {
                 Character *const target = attack_state.opponent;
-                float const dx = (target->position_x - position_x) *
-                    facing;
-                spawn_params[SpawnParamHeading] = -atan2_degrees(
-                    (target->position_y + 100.0f) - position_y, dx);
+                float const dx = (target->position_x - position_x) * facing;
+                spawn_params[SpawnParamHeading] =
+                    -atan2_degrees((target->position_y + 100.0f) - position_y, dx);
                 if (spawn_params[SpawnParamHeading] > 10.0f)
                     spawn_params[SpawnParamHeading] = 10.0f;
                 if (spawn_params[SpawnParamHeading] < -10.0f)
@@ -376,18 +359,19 @@ void AyaObject::finalize_action()
 
     case AyaObjectKamaitachiBailing:
         attack_state.remaining_hits = 10;
-    kamaitachi_objects_shared: {
-        rate_0 = 0.3f;
-        scale_x = 0.25f;
-        scale_y = 0.25f;
-        select_sequence(spawn_params[SpawnParamVariant]);
-        if (sequence_index == 1) {
-            float *const heading = spawn_params;
-            rotation_x = heading[0];
-            rotation_y = heading[1];
+    kamaitachi_objects_shared:
+        {
+            rate_0 = 0.3f;
+            scale_x = 0.25f;
+            scale_y = 0.25f;
+            select_sequence(spawn_params[SpawnParamVariant]);
+            if (sequence_index == 1) {
+                float *const heading = spawn_params;
+                rotation_x = heading[0];
+                rotation_y = heading[1];
+            }
+            return;
         }
-        return;
-    }
 
     case AyaObjectSarutahikoGuidance: {
         float *const heading = spawn_params;
@@ -402,14 +386,8 @@ void AyaObject::finalize_action()
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             float payload[3] = {0.0f, 0.0f, 1.0f};
-            spawn_parented_related_object(
-                AyaStoryObjectSarutahikoGuidance,
-                position_x,
-                position_y + 100.0f,
-                facing,
-                1,
-                payload,
-                3);
+            spawn_parented_related_object(AyaStoryObjectSarutahikoGuidance, position_x,
+                                          position_y + 100.0f, facing, 1, payload, 3);
             attack_state.remaining_hits = 1;
         }
         if (sequence_index == 1) {

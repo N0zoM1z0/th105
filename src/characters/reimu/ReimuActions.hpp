@@ -10,16 +10,16 @@ namespace th105 {
 // Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
 // Skill card 100 + 4 * variant + slot selects the variant.
 enum ReimuSkillAction {
-    ReimuSkillHakureiAmulet = 500, // 236
-    ReimuSkillYoukaiBuster = 505, // 236
-    ReimuSkillSpreadAmulet = 510, // 236
-    ReimuSkillKeiseijin = 520, // 214
-    ReimuSkillKeibakujin = 525, // 214
-    ReimuSkillJoochijin = 530, // 214
-    ReimuSkillAkuuketsu = 540, // 421
-    ReimuSkillFuumaAkuuketsu = 545, // 421
-    ReimuSkillSetsunaAkuuketsu = 550, // 421
-    ReimuSkillShoutenkyaku = 560, // 623
+    ReimuSkillHakureiAmulet = 500,      // 236
+    ReimuSkillYoukaiBuster = 505,       // 236
+    ReimuSkillSpreadAmulet = 510,       // 236
+    ReimuSkillKeiseijin = 520,          // 214
+    ReimuSkillKeibakujin = 525,         // 214
+    ReimuSkillJoochijin = 530,          // 214
+    ReimuSkillAkuuketsu = 540,          // 421
+    ReimuSkillFuumaAkuuketsu = 545,     // 421
+    ReimuSkillSetsunaAkuuketsu = 550,   // 421
+    ReimuSkillShoutenkyaku = 560,       // 623
     ReimuSkillShouchiShoutenkyaku = 565 // 623
 };
 

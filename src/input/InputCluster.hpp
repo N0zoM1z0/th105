@@ -15,10 +15,12 @@ public:
     virtual void update_player_input_counters_from_raw();
 };
 
-typedef char CInputManagerCluster_layout[
-    sizeof(CInputManagerCluster) == 0x78 &&
-    offsetof(CInputManagerCluster, sources) == 0x60 &&
-    offsetof(CInputManagerCluster, contributing_source_id) == 0x74 ? 1 : -1];
+typedef char CInputManagerCluster_layout[sizeof(CInputManagerCluster) == 0x78 &&
+                                                 offsetof(CInputManagerCluster, sources) == 0x60 &&
+                                                 offsetof(CInputManagerCluster,
+                                                          contributing_source_id) == 0x74
+                                             ? 1
+                                             : -1];
 
 namespace th105 {
 
@@ -36,17 +38,16 @@ struct InputStateTableStorage {
     void update_input_state_table();
     void add_tracked_key(unsigned char key);
     void set_input_state_table_entry(unsigned char key, bool state);
-    bool is_initial_press(
-        unsigned char key,
-        bool require_shift,
-        bool require_alt,
-        bool require_control) const;
+    bool is_initial_press(unsigned char key, bool require_shift, bool require_alt,
+                          bool require_control) const;
 };
 
-typedef char InputStateTableStorage_layout[
-    offsetof(InputStateTableStorage, tracked_keys) == 0x400 &&
-    offsetof(InputStateTableStorage, shift_down) == 0x410 &&
-    offsetof(InputStateTableStorage, alt_down) == 0x411 &&
-    offsetof(InputStateTableStorage, control_down) == 0x412 ? 1 : -1];
+typedef char
+    InputStateTableStorage_layout[offsetof(InputStateTableStorage, tracked_keys) == 0x400 &&
+                                          offsetof(InputStateTableStorage, shift_down) == 0x410 &&
+                                          offsetof(InputStateTableStorage, alt_down) == 0x411 &&
+                                          offsetof(InputStateTableStorage, control_down) == 0x412
+                                      ? 1
+                                      : -1];
 
 } // namespace th105

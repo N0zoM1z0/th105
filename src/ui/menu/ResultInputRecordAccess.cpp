@@ -3,4 +3,4 @@
 #include "input/MenuInput.hpp"
 
 template __declspec(noinline) std::vector<CInputManagerEx>::reference
-std::vector<CInputManagerEx>::operator[](size_type);
+    std::vector<CInputManagerEx>::operator[](size_type);

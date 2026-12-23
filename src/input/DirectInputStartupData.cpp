@@ -4,12 +4,14 @@
 namespace th105 {
 
 const char direct_input_error_title[] = "DInput-Error";
-const char direct_input_create_error[] =
-    "DirectInput" "\x83\x49\x83\x75\x83\x57\x83\x46\x83\x4e\x83\x67"
-    "\x82\xcc\x8d\xec\x90\xac\x82\xc9\x8e\xb8\x94\x73" "#0";
-const char direct_input_initialize_error[] =
-    "DirectInput" "\x83\x49\x83\x75\x83\x57\x83\x46\x83\x4e\x83\x67"
-    "\x82\xcc\x8d\xec\x90\xac\x82\xc9\x8e\xb8\x94\x73" "#1";
+const char direct_input_create_error[] = "DirectInput"
+                                         "\x83\x49\x83\x75\x83\x57\x83\x46\x83\x4e\x83\x67"
+                                         "\x82\xcc\x8d\xec\x90\xac\x82\xc9\x8e\xb8\x94\x73"
+                                         "#0";
+const char direct_input_initialize_error[] = "DirectInput"
+                                             "\x83\x49\x83\x75\x83\x57\x83\x46\x83\x4e\x83\x67"
+                                             "\x82\xcc\x8d\xec\x90\xac\x82\xc9\x8e\xb8\x94\x73"
+                                             "#1";
 const char direct_input_create_keyboard_error[] =
     "\x83\x4c\x81\x5b\x83\x7b\x81\x5b\x83\x68\x82\xcc"
     "\x8f\x89\x8a\xfa\x89\xbb\x82\xc9\x8e\xb8\x94\x73";

@@ -7,10 +7,7 @@
 
 namespace th105 {
 
-enum InputSourceId {
-    InputSourceNone = -2,
-    InputSourceKeyboard = -1
-};
+enum InputSourceId { InputSourceNone = -2, InputSourceKeyboard = -1 };
 
 struct InputBindings {
     signed char source_id; // Nonnegative IDs index the gamepad records.
@@ -60,13 +57,13 @@ public:
     virtual void update_player_input_counters_from_raw();
 };
 
-typedef char CInputManager_size_must_be_0x60[
-    sizeof(CInputManager) == 0x60 ? 1 : -1];
-typedef char CInputManagerEx_control_word_layout[
-    sizeof(CInputManagerEx) == 0x68 &&
-    offsetof(CInputManagerEx, injected_mask) == 0x60 &&
-    offsetof(CInputManagerEx, resolved_mask) == 0x62 &&
-    offsetof(CInputManagerEx, use_injected_input) == 0x64 ? 1 : -1];
+typedef char CInputManager_size_must_be_0x60[sizeof(CInputManager) == 0x60 ? 1 : -1];
+typedef char CInputManagerEx_control_word_layout
+    [sizeof(CInputManagerEx) == 0x68 && offsetof(CInputManagerEx, injected_mask) == 0x60 &&
+             offsetof(CInputManagerEx, resolved_mask) == 0x62 &&
+             offsetof(CInputManagerEx, use_injected_input) == 0x64
+         ? 1
+         : -1];
 
 namespace th105 {
 

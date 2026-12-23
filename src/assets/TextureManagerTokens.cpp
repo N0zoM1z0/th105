@@ -6,7 +6,7 @@
 
 using th105::ResourceHandleToken;
 
-template<>
+template <>
 IDirect3DTexture9 **CHandleManager<IDirect3DTexture9 *>::acquire(ResourceHandleToken &token)
 {
     th105::ScopedCriticalSection scope(&critical);
@@ -34,8 +34,7 @@ IDirect3DTexture9 **CHandleManager<IDirect3DTexture9 *>::acquire(ResourceHandleT
     return slots.at(slot);
 }
 
-template<>
-void CHandleManager<IDirect3DTexture9 *>::release(unsigned int packed_token)
+template <> void CHandleManager<IDirect3DTexture9 *>::release(unsigned int packed_token)
 {
     ResourceHandleToken token;
     memcpy(&token, &packed_token, sizeof token);

@@ -11,15 +11,15 @@ namespace th105 {
 // Skill card 100 + 4 * variant + slot selects the variant.
 enum KomachiSkillAction {
     KomachiSkillMayowazuIkitaHitodama = 500, // 236
-    KomachiSkillReaperScythe = 505, // 236
-    KomachiSkillPassingHitodama = 510, // 236
-    KomachiSkillJibakurei = 520, // 623
-    KomachiSkillShideNoKaze = 525, // 623
-    KomachiSkillDakkonNoGi = 540, // 2N2
-    KomachiSkillMugenNoMichi = 545, // 2N2
-    KomachiSkillTrialWelcome = 550, // 2N2
-    KomachiSkillLazyFuyuurei = 560, // 214
-    KomachiSkillLonelyJibakurei = 565 // 214
+    KomachiSkillReaperScythe = 505,          // 236
+    KomachiSkillPassingHitodama = 510,       // 236
+    KomachiSkillJibakurei = 520,             // 623
+    KomachiSkillShideNoKaze = 525,           // 623
+    KomachiSkillDakkonNoGi = 540,            // 2N2
+    KomachiSkillMugenNoMichi = 545,          // 2N2
+    KomachiSkillTrialWelcome = 550,          // 2N2
+    KomachiSkillLazyFuyuurei = 560,          // 214
+    KomachiSkillLonelyJibakurei = 565        // 214
 };
 
 // Indices into skill_levels: command slot + 4 * form, so the levels of

@@ -2,7 +2,6 @@
 #include "audio/BgmData.hpp"
 #include "audio/BgmPlaybackControl.hpp"
 
-
 #ifndef TH105_WAVE_MERGED
 #include "audio/BgmServiceLookup.cpp"
 #endif
@@ -19,8 +18,10 @@ int __stdcall linear_gain_to_ds_volume(float gain)
 {
     gain = log10(static_cast<double>(gain));
     int volume = direct_sound_volume_units * logarithmic_volume_scale * gain;
-    if (volume < -10000) return -10000;
-    if (volume > 0) return 0;
+    if (volume < -10000)
+        return -10000;
+    if (volume > 0)
+        return 0;
     return volume;
 }
 }

@@ -29,7 +29,8 @@ extern const char profile_character_select_design_path[] = "data/profile/deck1/d
 // The menu font/texture pipeline consumes CP932 rather than UTF-8.
 extern const char continue_save_prompt[] = "\x83\x8a\x83\x76\x83\x8c\x83\x43\x82\xf0\x95\xdb\x91"
                                            "\xb6\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48";
-extern const char continue_save_success[] = "\x83\x8a\x83\x76\x83\x8c\x83\x43\x82\xf0\x95\xdb\x91\xb6\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
+extern const char continue_save_success[] =
+    "\x83\x8a\x83\x76\x83\x8c\x83\x43\x82\xf0\x95\xdb\x91\xb6\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
 extern const char continue_count_prompt_format[] =
     "\x83\x52\x83\x93\x83\x65\x83\x42\x83\x6a\x83\x85\x81\x5b\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81"
     "\x48\x20\x20\x20\x82\xa0\x82\xc6\x25\x64\x89\xf1";
@@ -39,7 +40,8 @@ extern const char battle_save_select_prompt[] =
 extern const char battle_save_title_prompt[] =
     "\x83\x5e\x83\x43\x83\x67\x83\x8b\x82\xc9\x96\xdf\x82\xe8\x82\xdc\x82\xb7\x81\x42\x83\x8a\x83"
     "\x76\x83\x8c\x83\x43\x82\xf0\x95\xdb\x91\xb6\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48";
-extern const char battle_save_success[] = "\x83\x8a\x83\x76\x83\x8c\x83\x43\x82\xf0\x95\xdb\x91\xb6\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
+extern const char battle_save_success[] =
+    "\x83\x8a\x83\x76\x83\x8c\x83\x43\x82\xf0\x95\xdb\x91\xb6\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
 
 extern const char select_ctor_bg[] = "data/scene/select/bg.bmp";
 extern const char select_ctor_bg_design[] = "data/scene/select/bg/bg.dat";
@@ -59,8 +61,11 @@ extern const char select_character_portrait_format[] = "data/scene/select/charac
 
 // Parallel entries describe the stage's default and alternative music choices.
 extern const int select_stage_ids[16] = {99, 0, 1, 2, 3, 4, 5, 10, 11, 12, 13, 14, 15, 16, 17, 18};
-extern const int select_default_bgm_ids[16] = {99, 0, 1, 2, 3, 4, 5, 10, 11, 12, 13, 15, 14, 17, 16, 20};
-extern const int select_alternate_bgm_ids[16] = {-1, 19, 18, 22, 21, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
-extern const int select_character_grid_ids[16] = {0, 2, 5, 1, 3, 6, 7, 4, 8, 10, 11, 9, 12, 13, 14, 15};
+extern const int select_default_bgm_ids[16] = {99, 0,  1,  2,  3,  4,  5,  10,
+                                               11, 12, 13, 15, 14, 17, 16, 20};
+extern const int select_alternate_bgm_ids[16] = {-1, 19, 18, 22, 21, -1, -1, -1,
+                                                 -1, -1, -1, -1, -1, -1, -1, -1};
+extern const int select_character_grid_ids[16] = {0, 2,  5,  1, 3,  6,  7,  4,
+                                                  8, 10, 11, 9, 12, 13, 14, 15};
 
 } // extern "C"

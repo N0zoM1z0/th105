@@ -6,12 +6,12 @@
 
 namespace th105 {
 
-typedef char ack_size[sizeof(CDPP_ACK_INFO)==0x40?1:-1];
-typedef char ack_value[offsetof(CDPP_ACK_INFO,character_keys)==0x08?1:-1];
-typedef char ack_status[offsetof(CDPP_ACK_INFO,palettes)==0x0a?1:-1];
-typedef char ack_deque[offsetof(CDPP_ACK_INFO,decks)==0x0c?1:-1];
-typedef char ack_peer[offsetof(CDPP_ACK_INFO,combo_buttons)==0x34?1:-1];
-typedef char ack_tail[offsetof(CDPP_ACK_INFO,seed)==0x38?1:-1];
+typedef char ack_size[sizeof(CDPP_ACK_INFO) == 0x40 ? 1 : -1];
+typedef char ack_value[offsetof(CDPP_ACK_INFO, character_keys) == 0x08 ? 1 : -1];
+typedef char ack_status[offsetof(CDPP_ACK_INFO, palettes) == 0x0a ? 1 : -1];
+typedef char ack_deque[offsetof(CDPP_ACK_INFO, decks) == 0x0c ? 1 : -1];
+typedef char ack_peer[offsetof(CDPP_ACK_INFO, combo_buttons) == 0x34 ? 1 : -1];
+typedef char ack_tail[offsetof(CDPP_ACK_INFO, seed) == 0x38 ? 1 : -1];
 
 unsigned int CDPP_ACK_INFO::serialize(void *buffer)
 {

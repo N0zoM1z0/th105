@@ -49,21 +49,24 @@ public:
     short orb_charge_ticks;
     short orb_charges;
     short orb_charge_locked;
-    __forceinline void emit_fighter_effect_byte_direction( int code, float x, float y, unsigned char direction, int trailing);
+    __forceinline void emit_fighter_effect_byte_direction(int code, float x, float y,
+                                                          unsigned char direction, int trailing);
 };
 
-typedef char ReimuBoundaryOffsets[
-    offsetof(Reimu, knockdown_effect_spawned) == 0x7a4 &&
-    offsetof(Reimu, inner_boundary_min_x) == 0x7a8 &&
-    offsetof(Reimu, outer_boundary_min_x) == 0x7ac &&
-    offsetof(Reimu, inner_boundary_max_x) == 0x7b0 &&
-    offsetof(Reimu, outer_boundary_max_x) == 0x7b4 &&
-    offsetof(Reimu, inner_boundary_max_y) == 0x7b8 &&
-    offsetof(Reimu, outer_boundary_max_y) == 0x7bc &&
-    offsetof(Reimu, inner_boundary_min_y) == 0x7c0 &&
-    offsetof(Reimu, outer_boundary_min_y) == 0x7c4 ? 1 : -1];
-typedef char ReimuOrbChargeOffsets[
-    offsetof(Reimu, orb_charge_ticks) == 0x7c8 &&
-    offsetof(Reimu, orb_charges) == 0x7ca &&
-    offsetof(Reimu, orb_charge_locked) == 0x7cc ? 1 : -1];
+typedef char ReimuBoundaryOffsets[offsetof(Reimu, knockdown_effect_spawned) == 0x7a4 &&
+                                          offsetof(Reimu, inner_boundary_min_x) == 0x7a8 &&
+                                          offsetof(Reimu, outer_boundary_min_x) == 0x7ac &&
+                                          offsetof(Reimu, inner_boundary_max_x) == 0x7b0 &&
+                                          offsetof(Reimu, outer_boundary_max_x) == 0x7b4 &&
+                                          offsetof(Reimu, inner_boundary_max_y) == 0x7b8 &&
+                                          offsetof(Reimu, outer_boundary_max_y) == 0x7bc &&
+                                          offsetof(Reimu, inner_boundary_min_y) == 0x7c0 &&
+                                          offsetof(Reimu, outer_boundary_min_y) == 0x7c4
+                                      ? 1
+                                      : -1];
+typedef char ReimuOrbChargeOffsets[offsetof(Reimu, orb_charge_ticks) == 0x7c8 &&
+                                           offsetof(Reimu, orb_charges) == 0x7ca &&
+                                           offsetof(Reimu, orb_charge_locked) == 0x7cc
+                                       ? 1
+                                       : -1];
 typedef char ReimuAllocationSize[sizeof(Reimu) == 0x7d0 ? 1 : -1];

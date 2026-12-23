@@ -4,9 +4,7 @@
 
 namespace th105 {
 
-
-CBaseEffect::CBaseEffect()
-    : effect_(0)
+CBaseEffect::CBaseEffect() : effect_(0)
 {
 }
 

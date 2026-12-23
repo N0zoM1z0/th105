@@ -38,17 +38,20 @@ public:
     __forceinline void orbit_story_obsessioner(float *packet);
     __forceinline bool peer_in_cone();
     __forceinline void spawn_at_peer(int object, float *packet);
-    __forceinline void spawn_offset(int object, int xoff, double height, float *packet, int count, int layer = 1);
+    __forceinline void spawn_offset(int object, int xoff, double height, float *packet, int count,
+                                    int layer = 1);
     __forceinline void spell_flash(int xoff, double height, int window);
     int reset_action_visual_state();
 };
 
 typedef char UdongeAllocationSize[sizeof(Udonge) == 0x7bc ? 1 : -1];
-typedef char UdongeIllusionOffsets[
-    offsetof(Udonge, opacity_scale) == 0x7a8 &&
-    offsetof(Udonge, bullet_shroud_ticks) == 0x7ac &&
-    offsetof(Udonge, illusion_shot_ticks) == 0x7ae &&
-    offsetof(Udonge, cone_half_angle) == 0x7b0 ? 1 : -1];
-typedef char UdongeSelfBuffStateLayout[
-    offsetof(Udonge, self_buff_level) == 0x7b4 &&
-    offsetof(Udonge, self_buff_ticks) == 0x7b8 ? 1 : -1];
+typedef char UdongeIllusionOffsets[offsetof(Udonge, opacity_scale) == 0x7a8 &&
+                                           offsetof(Udonge, bullet_shroud_ticks) == 0x7ac &&
+                                           offsetof(Udonge, illusion_shot_ticks) == 0x7ae &&
+                                           offsetof(Udonge, cone_half_angle) == 0x7b0
+                                       ? 1
+                                       : -1];
+typedef char UdongeSelfBuffStateLayout[offsetof(Udonge, self_buff_level) == 0x7b4 &&
+                                               offsetof(Udonge, self_buff_ticks) == 0x7b8
+                                           ? 1
+                                           : -1];

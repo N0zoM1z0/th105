@@ -7,9 +7,7 @@ extern const float bgm_minimum_gain = 0.002f;
 extern const float logarithmic_volume_scale = 33.22f;
 extern const float direct_sound_volume_units = 100.0f;
 extern const GUID iid_direct_sound_3d_buffer = {
-    0x279afa86, 0x4981, 0x11ce,
-    {0xa5, 0x21, 0x00, 0x20, 0xaf, 0x0b, 0xe5, 0x60}
-};
+    0x279afa86, 0x4981, 0x11ce, {0xa5, 0x21, 0x00, 0x20, 0xaf, 0x0b, 0xe5, 0x60}};
 
 extern "C" const char direct_sound_buffer8_acquire_error[] =
     "DirectSoundBuffer8\x82\xcc\x8e\xe6\x93\xbe\x82\xc9\x8e\xb8\x94\x73";

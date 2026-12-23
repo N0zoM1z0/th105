@@ -18,9 +18,10 @@ bool CTitle::render()
     int selected = cursor.selection;
     ::CDesignObjectBase *item = menu_items[selected];
     menu_item_sprite.render(menu_item_wave_offsets[selected] + item->position_x,
-                    item->position_y + 4.0);
+                            item->position_y + 4.0);
     for (int i = 0; i < 12; ++i) {
-        menu_item_tile.render(menu_item_wave_offsets[i] + menu_items[i]->position_x, menu_items[i]->position_y, 0, i);
+        menu_item_tile.render(menu_item_wave_offsets[i] + menu_items[i]->position_x,
+                              menu_items[i]->position_y, 0, i);
     }
     g_renderer.set_sampler_filter(D3DFilterPoint);
     g_renderer.finish_frame();

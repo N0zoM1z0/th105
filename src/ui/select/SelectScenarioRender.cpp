@@ -22,43 +22,38 @@ bool CSelectScenario::render()
 
     for (int item = 0; item < 7; ++item) {
         unsigned int scenario_index =
-            (scenario_count + item - 3 + scenario_cursor.selection) %
-            scenario_count;
+            (scenario_count + item - 3 + scenario_cursor.selection) % scenario_count;
         float offset = (item - 3) + list_row_offset;
         offset *= 80.0;
         double alpha = 255.0 - fabs(offset);
         if (alpha < 0.0)
             alpha = 0.0;
-        unsigned int color =
-            ((static_cast<unsigned char>(alpha)) << 24) | 0xFFFFFF;
+        unsigned int color = ((static_cast<unsigned char>(alpha)) << 24) | 0xFFFFFF;
         scenario_name_tiles.set_color(color);
 
         std::vector<int> &ids = scenario_ids;
-        scenario_name_tiles.render(
-            scenario_list_anchor->position_x,
-            scenario_list_anchor->position_y + offset,
-            0, ids[scenario_index]);
+        scenario_name_tiles.render(scenario_list_anchor->position_x,
+                                   scenario_list_anchor->position_y + offset, 0,
+                                   ids[scenario_index]);
 
         if ((get_score_data()->story_clear_difficulty_bits[ids[scenario_index]] &
-                (1 << match_setup->difficulty)) != 0) {
+             (1 << match_setup->difficulty)) != 0) {
             clear_badge.set_color(color);
-            clear_badge.render(
-                clear_badge_anchor->position_x, clear_badge_anchor->position_y + offset);
+            clear_badge.render(clear_badge_anchor->position_x,
+                               clear_badge_anchor->position_y + offset);
         }
     }
 
     double alpha = (1.0 - fabs(list_row_offset)) * 255.0;
     if (alpha < 0.0)
         alpha = 0.0;
-    unsigned int color =
-        ((static_cast<unsigned char>(alpha)) << 24) | 0xFFFFFF;
+    unsigned int color = ((static_cast<unsigned char>(alpha)) << 24) | 0xFFFFFF;
     scenario_widgets[1]->set_color(color);
     scenario_widgets[2]->set_color(color);
     scenario_design.render();
 
     ::CDesignObjectBase *scenario = profile_info_anchor;
-    profile_name_sprite->render(
-        scenario->position_x + 88.0, scenario->position_y + 10.0);
+    profile_name_sprite->render(scenario->position_x + 88.0, scenario->position_y + 10.0);
 
     g_renderer.set_sampler_filter(D3DFilterPoint);
     guide.render();

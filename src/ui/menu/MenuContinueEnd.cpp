@@ -17,7 +17,6 @@
 #include "ui/scene/SceneMenus.hpp"
 #include <windows.h>
 
-
 namespace th105 {
 
 bool CMenuContinue::update()
@@ -52,10 +51,7 @@ bool CMenuContinue::update()
         break;
     case SHOW_CONTINUE_PROMPT: {
         char message[1024];
-        wsprintfA(
-            message,
-            continue_count_prompt_format,
-            owner->remaining_continues);
+        wsprintfA(message, continue_count_prompt_format, owner->remaining_continues);
         show_profile_message(message, true);
         state = WAIT_CONTINUE_CHOICE;
         break;

@@ -2,16 +2,23 @@
 
 namespace th105 {
 
-BGCommon::BGCommon(int background_id, int variant)
-    : BackgroundBase()
+BGCommon::BGCommon(int background_id, int variant) : BackgroundBase()
 {
     initialize_common(background_id, variant);
 }
 
-BG02::~BG02() {}
-BG04::~BG04() {}
-BG16::~BG16() {}
-BGCommon::~BGCommon() {}
+BG02::~BG02()
+{
+}
+BG04::~BG04()
+{
+}
+BG16::~BG16()
+{
+}
+BGCommon::~BGCommon()
+{
+}
 
 void BG02::update()
 {
@@ -26,12 +33,24 @@ void BG16::update()
     ++animation_tick;
 }
 
-void BG02::render_front() {}
-void BG02::render_middle() {}
-void BG04::render_middle() {}
-void BGCommon::update() {}
-void BGCommon::render_front() {}
-void BGCommon::render_middle() {}
+void BG02::render_front()
+{
+}
+void BG02::render_middle()
+{
+}
+void BG04::render_middle()
+{
+}
+void BGCommon::update()
+{
+}
+void BGCommon::render_front()
+{
+}
+void BGCommon::render_middle()
+{
+}
 
 void BG04::render_back()
 {

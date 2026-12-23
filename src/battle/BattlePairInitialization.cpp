@@ -32,11 +32,8 @@ void CBattleManagerBase::initialize_fighter_pair()
     g_fighter_phase_context->finish_fighter_slot_setup(zero);
     g_fighter_phase_context->finish_fighter_slot_setup(1);
 
-    g_battle_camera.reset_tracking(
-        &fighters[0]->position_x,
-        &fighters[0]->position_y,
-        &fighters[1]->position_x,
-        &fighters[1]->position_y);
+    g_battle_camera.reset_tracking(&fighters[0]->position_x, &fighters[0]->position_y,
+                                   &fighters[1]->position_x, &fighters[1]->position_y);
 
     g_battle_effect_pool->release_all_effects();
     reset_collision_extents();
@@ -45,10 +42,7 @@ void CBattleManagerBase::initialize_fighter_pair()
     g_pair_state = zero;
     frame_counter = zero;
     round_start_request = zero;
-    std::memset(
-        stage_surface_heights,
-        zero,
-        sizeof(stage_surface_heights));
+    std::memset(stage_surface_heights, zero, sizeof(stage_surface_heights));
 
     g_info_manager->bind_fighters();
 

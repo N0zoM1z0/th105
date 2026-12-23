@@ -15,7 +15,8 @@ void Character::update_movement_action_state()
     if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter)))
         return;
 
-    if (current_action == FighterNeutralJump || current_action == FighterForwardJump || current_action == FighterBackwardJump)
+    if (current_action == FighterNeutralJump || current_action == FighterForwardJump ||
+        current_action == FighterBackwardJump)
         return;
 
     if (input_vertical < 0) {
@@ -69,7 +70,8 @@ void Character::update_movement_action_state()
     } else {
         if (current_action == FighterCrouchDown || current_action == FighterCrouch) {
             set_action(FighterStandUp);
-        } else if (current_action != FighterStand && current_action != FighterStandUp && current_action != FighterLand) {
+        } else if (current_action != FighterStand && current_action != FighterStandUp &&
+                   current_action != FighterLand) {
             set_action(FighterStand);
             update_fighter_facing_from_other_x(fighter);
             return;

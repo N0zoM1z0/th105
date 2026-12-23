@@ -18,15 +18,11 @@ void save_recorded_replay()
     char path[260];
     ReplayStorage *replay = &g_replay_storage;
     if (g_network_session != 0) {
-        replay->build_filename(
-            path,
-            g_network_session->profile.names[0],
-            g_network_session->profile.names[1]);
+        replay->build_filename(path, g_network_session->profile.names[0],
+                               g_network_session->profile.names[1]);
     } else {
-        replay->build_filename(
-            path,
-            g_player_slot_records[0].display_name.c_str(),
-            g_player_slot_records[1].display_name.c_str());
+        replay->build_filename(path, g_player_slot_records[0].display_name.c_str(),
+                               g_player_slot_records[1].display_name.c_str());
     }
     replay->save(path);
 }

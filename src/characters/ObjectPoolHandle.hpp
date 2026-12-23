@@ -11,9 +11,10 @@ struct ObjectPoolHandle {
     unsigned short generation;
 };
 
-typedef char ObjectPoolHandle_layout[
-    sizeof(ObjectPoolHandle) == 4 &&
-    offsetof(ObjectPoolHandle, slot) == 0 &&
-    offsetof(ObjectPoolHandle, generation) == 2 ? 1 : -1];
+typedef char ObjectPoolHandle_layout[sizeof(ObjectPoolHandle) == 4 &&
+                                             offsetof(ObjectPoolHandle, slot) == 0 &&
+                                             offsetof(ObjectPoolHandle, generation) == 2
+                                         ? 1
+                                         : -1];
 
 } // namespace th105

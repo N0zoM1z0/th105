@@ -9,8 +9,7 @@ const unsigned char KeyboardDownBit = 0x80;
 
 void InputStateTableStorage::update_input_state_table()
 {
-    const unsigned char *raw_keyboard_state =
-        g_direct_input_backend.raw_keyboard_state;
+    const unsigned char *raw_keyboard_state = g_direct_input_backend.raw_keyboard_state;
 
     for (unsigned i = 0; i < tracked_keys.size(); i++) {
         unsigned char key = tracked_keys.at(i);

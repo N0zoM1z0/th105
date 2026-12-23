@@ -14,8 +14,7 @@ void PlayerSlotRecord::normalize_profile_name()
 
     unsigned int position = 0;
     while (position < display_name.size()) {
-        position += g_module_path_text.extra_bytes(
-            profile_filename[position]) + 1;
+        position += g_module_path_text.extra_bytes(profile_filename[position]) + 1;
         if (position >= 16)
             display_name.erase(position, display_name.size() - position);
     }
@@ -35,10 +34,7 @@ bool PlayerSlotRecord::save_to_profile(const char *path)
     }
 
     normalize_profile_name();
-    file_name.assign(
-        profile_directory_prefix + file_name,
-        0,
-        ~0u);
+    file_name.assign(profile_directory_prefix + file_name, 0, ~0u);
 
     CFileWriter writer(file_name.c_str());
     if (!writer.is_open())

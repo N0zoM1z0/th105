@@ -27,8 +27,7 @@ void __stdcall parse_script_line(CScript *script, char *line)
         int length = (space != 0 && space < colon) ? space - line : colon - line;
         char *prefix = new char[length + 1];
         strncpy_s(prefix, length + 1, line, length);
-        CScript::CommandMap::iterator found =
-            script->commands.find(std::string(prefix));
+        CScript::CommandMap::iterator found = script->commands.find(std::string(prefix));
         delete[] prefix;
         if (found != script->commands.end()) {
             command = found->second->create();
@@ -48,18 +47,20 @@ append:
 
 bool CScript::load(const char *path, int option)
 {
- th105::FileBufferContext file;
- if(!file.load_text(path))return false;
- clear_pending_commands();
- char delimiters[3]="\r\n";
- char *context;
- char *line=strtok_s(reinterpret_cast<char *>(file.data),delimiters,&context);
- while(line){
-  if(*line!='#')th105::parse_script_line(this,line);
-  line=strtok_s(0,delimiters,&context);
- }
- cursor=pending.begin();
- return true;
+    th105::FileBufferContext file;
+    if (!file.load_text(path))
+        return false;
+    clear_pending_commands();
+    char delimiters[3] = "\r\n";
+    char *context;
+    char *line = strtok_s(reinterpret_cast<char *>(file.data), delimiters, &context);
+    while (line) {
+        if (*line != '#')
+            th105::parse_script_line(this, line);
+        line = strtok_s(0, delimiters, &context);
+    }
+    cursor = pending.begin();
+    return true;
 }
 
 #ifndef TH105_TEXTURE_LOADER_ELSEWHERE

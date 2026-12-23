@@ -8746,6 +8746,9 @@ The debt report was already zero, so this pass worked from what a reader sees.
 - Files and types are named after their class or subsystem instead of
   `Runtime`, `Leaves`, `Facade` or `EventBridge`.
 - Win32 and Winsock imports, structs and constants come from the SDK headers.
+- The tree is formatted with the checked-in `.clang-format`. It changes layout
+  only: the token stream, comments and directives of every file are unchanged.
+  Tables grouped by hand are fenced with `clang-format off`.
 
 What the SDK switch needed:
 

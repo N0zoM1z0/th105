@@ -10,9 +10,7 @@ void ComboCounter::render()
     if (visible_frames == 0)
         return;
 
-    float render_x = fighter->player_index == 0
-        ? 0.0f - slide_x
-        : slide_x + 520.0f;
+    float render_x = fighter->player_index == 0 ? 0.0f - slide_x : slide_x + 520.0f;
     y = 0.0f;
 
     unsigned char alpha = 0xff;
@@ -20,8 +18,7 @@ void ComboCounter::render()
         alpha = visible_frames * 255 / 30;
 
     g_renderer.set_blend_mode(RenderBlendAlpha);
-    display->design.set_color(
-        (alpha << 24) | 0x00ffffff);
+    display->design.set_color((alpha << 24) | 0x00ffffff);
     display->render_combo(render_x, y, fighter, &labels);
 }
 
@@ -52,25 +49,19 @@ void ComboCounter::update()
 
     --visible_frames;
     if (slide_in != 0) {
-        slide_x =
-            (1.0f - lookup_orientation_cosine(slide_in * 9)) * 300.0f;
+        slide_x = (1.0f - lookup_orientation_cosine(slide_in * 9)) * 300.0f;
         --slide_in;
     } else {
         slide_x = 0.0f;
     }
 
-    for (std::deque<ComboLabel>::iterator it = labels.begin();
-         it != labels.end(); ++it) {
+    for (std::deque<ComboLabel>::iterator it = labels.begin(); it != labels.end(); ++it) {
         if (it->slide_timer != 0) {
             --it->slide_timer;
             if (fighter->player_index == 0) {
-                it->offset_x =
-                    (1.0f - lookup_orientation_cosine(it->slide_timer * 9)) *
-                    -300.0f;
+                it->offset_x = (1.0f - lookup_orientation_cosine(it->slide_timer * 9)) * -300.0f;
             } else {
-                it->offset_x =
-                    (1.0f - lookup_orientation_cosine(it->slide_timer * 9)) *
-                    300.0f;
+                it->offset_x = (1.0f - lookup_orientation_cosine(it->slide_timer * 9)) * 300.0f;
             }
         }
     }

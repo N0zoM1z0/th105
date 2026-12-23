@@ -56,8 +56,7 @@ void CInfoManagerStory::render_info()
     g_renderer.set_cull_mode(D3DCullNone);
     g_renderer.set_blend_mode(RenderBlendAlpha);
 
-    const float shift = (1.0f - lookup_orientation_cosine(
-            slide_progress * 3)) * 200.0;
+    const float shift = (1.0f - lookup_orientation_cosine(slide_progress * 3)) * 200.0;
     const float negative_shift = -shift;
 
     fighter_portraits[0]->render(0.0f, negative_shift);

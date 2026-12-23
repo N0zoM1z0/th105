@@ -2,9 +2,8 @@
 
 using namespace th105;
 
-void CSpriteEx::render_luma_alpha(
-    float luma_red, float luma_green, float luma_blue,
-    float alpha, float red, float green, float blue)
+void CSpriteEx::render_luma_alpha(float luma_red, float luma_green, float luma_blue, float alpha,
+                                  float red, float green, float blue)
 {
     if (alpha != 0.0f) {
         float luma[4] = {luma_red, luma_green, luma_blue, 0.0f};

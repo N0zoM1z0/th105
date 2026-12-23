@@ -2,4 +2,6 @@
 
 #include "DesignObjects.hpp"
 
-CDesignNumber::CDesignNumber() {}
+CDesignNumber::CDesignNumber()
+{
+}

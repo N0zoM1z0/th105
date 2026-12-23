@@ -19,25 +19,22 @@
 #include "audio/DirectSoundDevice.hpp"
 #include "audio/BgmPlaybackControl.hpp"
 namespace th105 {
-static const GUID iid_direct_sound_buffer8 = {0x6825a449,0x7524,0x4d82,{0x92,0x0f,0x50,0xe3,0x6a,0xb3,0xab,0x1e}};
+static const GUID iid_direct_sound_buffer8 = {
+    0x6825a449, 0x7524, 0x4d82, {0x92, 0x0f, 0x50, 0xe3, 0x6a, 0xb3, 0xab, 0x1e}};
 #ifndef TH105_WAVE_MERGED
-HResult __stdcall create_secondary_buffer8(
-    const DirectSoundBufferDescription *description,
-    DirectSoundBuffer8 **buffer)
+HResult __stdcall create_secondary_buffer8(const DirectSoundBufferDescription *description,
+                                           DirectSoundBuffer8 **buffer)
 {
     DirectSoundBuffer *temporary_buffer = 0;
-    HResult result = g_direct_sound_globals.direct_sound->create_sound_buffer(
-        description,
-        &temporary_buffer,
-        0);
+    HResult result =
+        g_direct_sound_globals.direct_sound->create_sound_buffer(description, &temporary_buffer, 0);
     if (result < 0) {
         MessageBoxA(0, create_sound_buffer_error, direct_sound_error_title, 0);
         return result;
     }
 
-    result = temporary_buffer->query_interface(
-        &iid_direct_sound_buffer8,
-        reinterpret_cast<void **>(buffer));
+    result = temporary_buffer->query_interface(&iid_direct_sound_buffer8,
+                                               reinterpret_cast<void **>(buffer));
     temporary_buffer->release();
     return result;
 }
@@ -68,28 +65,18 @@ int __stdcall linear_gain_to_ds_volume(float gain)
 
 // Decoder callbacks and opening.
 namespace th105 {
-OggCallbacks ogg_callbacks = {
-    read_ogg_data_source,
-    seek_ogg_data_source,
-    close_ogg_data_source,
-    tell_ogg_data_source
-};
+OggCallbacks ogg_callbacks = {read_ogg_data_source, seek_ogg_data_source, close_ogg_data_source,
+                              tell_ogg_data_source};
 
-unsigned long __cdecl read_ogg_data_source(
-    void *buffer,
-    unsigned long item_size,
-    unsigned long item_count,
-    void *data_source)
+unsigned long __cdecl read_ogg_data_source(void *buffer, unsigned long item_size,
+                                           unsigned long item_count, void *data_source)
 {
     OggStreamSource *source = static_cast<OggStreamSource *>(data_source);
     source->reader->read(buffer, item_size * item_count);
     return source->reader->last_read_size();
 }
 
-int __cdecl seek_ogg_data_source(
-    void *data_source,
-    OggOffset offset,
-    int origin)
+int __cdecl seek_ogg_data_source(void *data_source, OggOffset offset, int origin)
 {
     OggStreamSource *source = static_cast<OggStreamSource *>(data_source);
     long position;
@@ -177,9 +164,9 @@ bool OggStreamSource::open(const char *path)
 }
 
 // The SFL loop metadata reader needs precise floating point with exceptions.
-#pragma float_control(precise,on,push)
+#pragma float_control(precise, on, push)
 #pragma fenv_access(on)
-#pragma float_control(except,on)
+#pragma float_control(except, on)
 #include "assets/FileReader.hpp"
 
 #include <new>
@@ -200,37 +187,28 @@ void OggStreamSource::load_sfl_metadata(const char *audio_path)
 
     FileReaderOwner file;
     if (file.open(metadata_path) && file.reader->size() != 0) {
+        unsigned long size = file.reader->size();
+        unsigned char *data = new unsigned char[size];
+        file.reader->read(data, size);
 
-    unsigned long size = file.reader->size();
-    unsigned char *data = new unsigned char[size];
-    file.reader->read(data, size);
-
-    unsigned long cue_position = 0;
-    unsigned long adtl_length = 0;
-    for (int index = 0; index < static_cast<int>(size - 3); index++) {
-        if (data[index] == 'c' &&
-            data[index + 1] == 'u' &&
-            data[index + 2] == 'e') {
-            cue_position = *reinterpret_cast<unsigned long *>(
-                data + index + 0x10);
-        } else if (data[index] == 'a' &&
-                   data[index + 1] == 'd' &&
-                   data[index + 2] == 't' &&
-                   data[index + 3] == 'l') {
-            adtl_length = *reinterpret_cast<unsigned long *>(
-                data + index + 0x10);
+        unsigned long cue_position = 0;
+        unsigned long adtl_length = 0;
+        for (int index = 0; index < static_cast<int>(size - 3); index++) {
+            if (data[index] == 'c' && data[index + 1] == 'u' && data[index + 2] == 'e') {
+                cue_position = *reinterpret_cast<unsigned long *>(data + index + 0x10);
+            } else if (data[index] == 'a' && data[index + 1] == 'd' && data[index + 2] == 't' &&
+                       data[index + 3] == 'l') {
+                adtl_length = *reinterpret_cast<unsigned long *>(data + index + 0x10);
+            }
         }
-    }
 
-    if (cue_position > 0 && adtl_length > 0) {
-        unsigned long sample_rate = pcm_format.format.samples_per_second;
-        loop_start =
-            cue_position / static_cast<double>(sample_rate);
-        loop_end = (cue_position + adtl_length) /
-                           static_cast<double>(sample_rate);
-    }
+        if (cue_position > 0 && adtl_length > 0) {
+            unsigned long sample_rate = pcm_format.format.samples_per_second;
+            loop_start = cue_position / static_cast<double>(sample_rate);
+            loop_end = (cue_position + adtl_length) / static_cast<double>(sample_rate);
+        }
 
-    delete[] data;
+        delete[] data;
     }
 }
 
@@ -240,7 +218,7 @@ void OggStreamSource::load_sfl_metadata(const char *audio_path)
 #pragma float_control(pop)
 
 // The PCM fill also runs with precise floating point.
-#pragma float_control(precise,on,push)
+#pragma float_control(precise, on, push)
 #pragma fenv_access(on)
 #include <string.h>
 #include <stddef.h>
@@ -250,9 +228,7 @@ void OggStreamSource::load_sfl_metadata(const char *audio_path)
 
 namespace th105 {
 
-unsigned int __stdcall fill_ogg_pcm_block(
-    OggStreamSource *source,
-    void *destination)
+unsigned int __stdcall fill_ogg_pcm_block(OggStreamSource *source, void *destination)
 {
     unsigned int total = 0;
     // ov_read writes this out-parameter; it is not initialized first.
@@ -264,14 +240,7 @@ unsigned int __stdcall fill_ogg_pcm_block(
         unsigned int amount = 0x8000 - total;
         if (amount >= 0x1000)
             amount = 0x1000;
-        int bytes_read = ov_read(
-            &source->vorbis_file,
-            output + total,
-            amount,
-            0,
-            2,
-            1,
-            &bitstream);
+        int bytes_read = ov_read(&source->vorbis_file, output + total, amount, 0, 2, 1, &bitstream);
         double current_time = ov_time_tell(&source->vorbis_file);
         if (bytes_read == 0) {
             if (source->loop_end == 0.0)
@@ -279,9 +248,8 @@ unsigned int __stdcall fill_ogg_pcm_block(
             ov_time_seek(&source->vorbis_file, 0.0);
         } else {
             if (source->loop_end > 0.0 && current_time > source->loop_end) {
-                ov_time_seek(
-                    &source->vorbis_file,
-                    current_time - source->loop_end + source->loop_start);
+                ov_time_seek(&source->vorbis_file,
+                             current_time - source->loop_end + source->loop_start);
             }
         }
         total += bytes_read;
@@ -293,12 +261,9 @@ unsigned int __stdcall fill_ogg_pcm_block(
     return total;
 }
 
-typedef char OggPcmFileOffset[
-    offsetof(OggStreamSource, vorbis_file) == 0x10 ? 1 : -1];
-typedef char OggPcmLoopStartOffset[
-    offsetof(OggStreamSource, loop_start) == 0x12e8 ? 1 : -1];
-typedef char OggPcmLoopEndOffset[
-    offsetof(OggStreamSource, loop_end) == 0x12f0 ? 1 : -1];
+typedef char OggPcmFileOffset[offsetof(OggStreamSource, vorbis_file) == 0x10 ? 1 : -1];
+typedef char OggPcmLoopStartOffset[offsetof(OggStreamSource, loop_start) == 0x12e8 ? 1 : -1];
+typedef char OggPcmLoopEndOffset[offsetof(OggStreamSource, loop_end) == 0x12f0 ? 1 : -1];
 
 } // namespace th105
 
@@ -320,9 +285,9 @@ void CDSBuffer::clear()
     if (sound_buffer) {
         void *data;
         ULong bytes;
-        sound_buffer->lock(0,0,&data,&bytes,0,0,DsLockEntireBuffer);
-        memset(data,0,0);
-        sound_buffer->unlock(data,bytes,0,0);
+        sound_buffer->lock(0, 0, &data, &bytes, 0, 0, DsLockEntireBuffer);
+        memset(data, 0, 0);
+        sound_buffer->unlock(data, bytes, 0, 0);
     }
 }
 th105::HResult CDSBuffer::stop_if_playing()
@@ -330,7 +295,8 @@ th105::HResult CDSBuffer::stop_if_playing()
     if (sound_buffer) {
         ULong status;
         sound_buffer->get_status(&status);
-        if (status & DsStatusPlaying) return sound_buffer->stop();
+        if (status & DsStatusPlaying)
+            return sound_buffer->stop();
     }
     return 0;
 }
@@ -340,19 +306,22 @@ th105::HResult CDSBuffer::stop_if_playing()
 
 void CDSBuffer::play(bool loop)
 {
-    if (sound_buffer) sound_buffer->play(0, 0, loop ? DsPlayLooping : 0);
+    if (sound_buffer)
+        sound_buffer->play(0, 0, loop ? DsPlayLooping : 0);
 }
 void CDSBuffer::set_current_position(th105::ULong position)
 {
-    if (sound_buffer) sound_buffer->set_current_position(position);
+    if (sound_buffer)
+        sound_buffer->set_current_position(position);
 }
 th105::ULong CDSBuffer::get_play_position()
 {
     ULong play = ~0u, write = ~0u;
-    if (sound_buffer) sound_buffer->get_current_position(&play, &write);
+    if (sound_buffer)
+        sound_buffer->get_current_position(&play, &write);
     return play;
 }
-bool CDSBuffer::load_raw(const void *source,unsigned bytes,const void *format)
+bool CDSBuffer::load_raw(const void *source, unsigned bytes, const void *format)
 {
     if (sound_buffer) {
         sound_buffer->release();
@@ -370,12 +339,12 @@ bool CDSBuffer::load_raw(const void *source,unsigned bytes,const void *format)
             MessageBoxA(0, wave_lock_error, wave_error_title, 0);
             return false;
         }
-        memcpy(first,source,first_size);
-        memcpy(second,static_cast<const unsigned char *>(source)+first_size,second_size);
-        sound_buffer->unlock(first,first_size,second,second_size);
+        memcpy(first, source, first_size);
+        memcpy(second, static_cast<const unsigned char *>(source) + first_size, second_size);
+        sound_buffer->unlock(first, first_size, second, second_size);
     } else
         clear();
-    buffer_byte_count=bytes;
+    buffer_byte_count = bytes;
     return true;
 }
 
@@ -399,7 +368,8 @@ const int BgmRefillBytes = 0x8000;
 #endif
 bool BgmStream::start()
 {
-    if (!decoder.open(source_path.c_str())) return false;
+    if (!decoder.open(source_path.c_str()))
+        return false;
     playback_buffer.load_raw(0, BgmRingBytes, &decoder.pcm_format.format);
     float effective = master_gain_scale * stream_gain;
     long volume = effective <= bgm_minimum_gain ? -10000 : linear_gain_to_ds_volume(effective);
@@ -411,7 +381,8 @@ bool BgmStream::start()
     previous_write_offset_bytes = 0;
     write_offset_bytes = 0;
     eof_offset_bytes = BgmNoEof;
-    if (fade_duration_ms) fade_start_ms = timeGetTime();
+    if (fade_duration_ms)
+        fade_start_ms = timeGetTime();
     initialized = true;
     if (start_mode == BgmStartWhenReady) {
         if (start_deadline_ms == 0 || timeGetTime() > start_deadline_ms) {
@@ -423,7 +394,8 @@ bool BgmStream::start()
             update();
             playback_buffer.play(true);
         }
-    } else update();
+    } else
+        update();
     return true;
 }
 #ifdef TH105_BGM_START_LOCAL_OPTIMIZATION
@@ -436,14 +408,15 @@ bool BgmStream::start()
 bool BgmStream::update()
 {
     unsigned char samples[BgmRefillBytes];
-    if (!initialized) return false;
+    if (!initialized)
+        return false;
     // DirectSound reports its own cursors, separate from our refill offsets.
     ULong play_offset, device_write_offset;
     playback_buffer.sound_buffer->get_current_position(&play_offset, &device_write_offset);
     if (eof_offset_bytes != BgmNoEof) {
         if (play_offset > eof_offset_bytes &&
-            play_offset < write_offset_bytes +
-                ((write_offset_bytes < previous_write_offset_bytes) << BgmRingSizeShift)) {
+            play_offset < write_offset_bytes + ((write_offset_bytes < previous_write_offset_bytes)
+                                                << BgmRingSizeShift)) {
             playback_buffer.stop_if_playing();
             if (handoff_destination != 0)
                 return false;
@@ -451,17 +424,19 @@ bool BgmStream::update()
         }
     } else {
         if (device_write_offset >= previous_write_offset_bytes &&
-            device_write_offset < write_offset_bytes +
-                ((previous_write_offset_bytes >= write_offset_bytes) << BgmRingSizeShift)) {
+            device_write_offset <
+                write_offset_bytes +
+                    ((previous_write_offset_bytes >= write_offset_bytes) << BgmRingSizeShift)) {
             unsigned bytes = fill_ogg_pcm_block(&decoder, samples);
             if (bytes < BgmRefillBytes)
                 eof_offset_bytes = (bytes + previous_write_offset_bytes) & BgmRingOffsetMask;
             void *first, *second;
             ULong first_size, second_size;
-            playback_buffer.sound_buffer->lock(write_offset_bytes, BgmRefillBytes,
-                &first, &first_size, &second, &second_size, 0);
+            playback_buffer.sound_buffer->lock(write_offset_bytes, BgmRefillBytes, &first,
+                                               &first_size, &second, &second_size, 0);
             memcpy(first, samples, first_size);
-            if (second) memcpy(second, samples + first_size, second_size);
+            if (second)
+                memcpy(second, samples + first_size, second_size);
             playback_buffer.sound_buffer->unlock(first, first_size, second, second_size);
             previous_write_offset_bytes = write_offset_bytes;
             write_offset_bytes = (write_offset_bytes + BgmRefillBytes) & BgmRingOffsetMask;
@@ -476,21 +451,25 @@ bool BgmStream::update()
                 playback_buffer.play(true);
             }
             start_deadline_ms = 0;
-            if (fade_start_ms < now) fade_start_ms = now;
+            if (fade_start_ms < now)
+                fade_start_ms = now;
         } else if (retire_requested && handoff_destination == 0) {
             return true;
         }
         return false;
     }
-    if (!fade_duration_ms) return false;
+    if (!fade_duration_ms)
+        return false;
     unsigned now = timeGetTime();
-    if (now <= fade_start_ms) return false;
+    if (now <= fade_start_ms)
+        return false;
     float progress = static_cast<float>(now - fade_start_ms) / fade_duration_ms;
     if (progress >= 1.0f) {
         float level = fade_target_gain;
         stream_gain = level;
         float effective = level * master_gain_scale;
-        playback_buffer.set_volume(effective <= bgm_minimum_gain ? -10000 : linear_gain_to_ds_volume(effective));
+        playback_buffer.set_volume(
+            effective <= bgm_minimum_gain ? -10000 : linear_gain_to_ds_volume(effective));
         if (retire_requested) {
             if (handoff_destination != 0)
                 return false;
@@ -501,7 +480,8 @@ bool BgmStream::update()
         float level = progress * (fade_target_gain - fade_initial_gain) + fade_initial_gain;
         stream_gain = level;
         float effective = level * master_gain_scale;
-        playback_buffer.set_volume(effective <= bgm_minimum_gain ? -10000 : linear_gain_to_ds_volume(effective));
+        playback_buffer.set_volume(
+            effective <= bgm_minimum_gain ? -10000 : linear_gain_to_ds_volume(effective));
     }
     return false;
 }
@@ -523,25 +503,31 @@ void BgmStream::handoff(BgmStream *source)
     }
     playback_buffer.stop_if_playing();
     playback_buffer.clear();
-    if (!source->initialized) return;
+    if (!source->initialized)
+        return;
     ULong play_offset = source->playback_buffer.get_play_position();
     double time = ov_time_tell(&source->decoder.vorbis_file);
     previous_write_offset_bytes = source->previous_write_offset_bytes;
     write_offset_bytes = source->write_offset_bytes;
     eof_offset_bytes = source->eof_offset_bytes;
     int blocks = 0;
-    if (previous_write_offset_bytes < play_offset) previous_write_offset_bytes += BgmRingBytes;
-    if (write_offset_bytes < play_offset) write_offset_bytes += BgmRingBytes;
+    if (previous_write_offset_bytes < play_offset)
+        previous_write_offset_bytes += BgmRingBytes;
+    if (write_offset_bytes < play_offset)
+        write_offset_bytes += BgmRingBytes;
     while (write_offset_bytes > play_offset) {
         previous_write_offset_bytes -= BgmRefillBytes;
         write_offset_bytes -= BgmRefillBytes;
         ++blocks;
         time -= BgmRefillBytes /
-            static_cast<double>(decoder.pcm_format.format.average_bytes_per_second);
-        if (time <= 0.0) break;
+                static_cast<double>(decoder.pcm_format.format.average_bytes_per_second);
+        if (time <= 0.0)
+            break;
     }
-    if (previous_write_offset_bytes > BgmRingBytes) previous_write_offset_bytes += BgmRingBytes;
-    if (write_offset_bytes > BgmRingBytes) write_offset_bytes += BgmRingBytes;
+    if (previous_write_offset_bytes > BgmRingBytes)
+        previous_write_offset_bytes += BgmRingBytes;
+    if (write_offset_bytes > BgmRingBytes)
+        write_offset_bytes += BgmRingBytes;
     ov_time_seek(&decoder.vorbis_file, time);
     while (blocks) {
         unsigned bytes = fill_ogg_pcm_block(&decoder, samples);
@@ -549,10 +535,11 @@ void BgmStream::handoff(BgmStream *source)
             eof_offset_bytes = (bytes + previous_write_offset_bytes) & BgmRingOffsetMask;
         void *first, *second;
         ULong first_size, second_size;
-        playback_buffer.sound_buffer->lock(write_offset_bytes, BgmRefillBytes,
-            &first, &first_size, &second, &second_size, 0);
+        playback_buffer.sound_buffer->lock(write_offset_bytes, BgmRefillBytes, &first, &first_size,
+                                           &second, &second_size, 0);
         memcpy(first, samples, first_size);
-        if (second) memcpy(second, samples + first_size, second_size);
+        if (second)
+            memcpy(second, samples + first_size, second_size);
         playback_buffer.sound_buffer->unlock(first, first_size, second, second_size);
         previous_write_offset_bytes = write_offset_bytes;
         write_offset_bytes = (write_offset_bytes + BgmRefillBytes) & BgmRingOffsetMask;

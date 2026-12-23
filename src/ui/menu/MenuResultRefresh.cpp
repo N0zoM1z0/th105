@@ -6,7 +6,6 @@
 #include "ui/menu/MenuSceneData.hpp"
 #include <windows.h>
 
-
 namespace th105 {
 
 void CMenuResult::refresh_selected_character()
@@ -15,14 +14,10 @@ void CMenuResult::refresh_selected_character()
 
     g_title_resource_manager.release_texture(texture);
     if (selected_character != 15) {
-        wsprintfA(
-            path,
-            scenario_stand_path_format,
-            character_key_to_name(selected_character));
+        wsprintfA(path, scenario_stand_path_format, character_key_to_name(selected_character));
         texture = g_title_resource_manager.load_texture(path, 0, 0).value;
         if (texture != 0) {
-            character_sprite.set_texture(
-                texture, 0, 0, 0x200, 0x1E0);
+            character_sprite.set_texture(texture, 0, 0, 0x200, 0x1E0);
             character_sprite.set_color(0xFF808080);
         }
     }

@@ -28,6 +28,7 @@ struct NetworkInputEndpoint {
 
 typedef char NetworkMembersInputExtent[sizeof(NetworkInputEndpoint) == 0x7c ? 1 : -1];
 typedef char NetworkMembersPacketExtent[sizeof(CDPP_INPUT) == 0x24 ? 1 : -1];
-typedef char NetworkMembersEndpointQueue[offsetof(NetworkInputEndpoint, delayed_inputs) == 0x68 ? 1 : -1];
+typedef char
+    NetworkMembersEndpointQueue[offsetof(NetworkInputEndpoint, delayed_inputs) == 0x68 ? 1 : -1];
 
 } // namespace th105

@@ -17,8 +17,8 @@
 
 namespace th105 {
 
-typedef char PauseMenuSceneResultOffset[
-    offsetof(CBattleManagerBase, scene_result) == 0x84 ? 1 : -1];
+typedef char
+    PauseMenuSceneResultOffset[offsetof(CBattleManagerBase, scene_result) == 0x84 ? 1 : -1];
 
 bool CMenuBattle::update()
 {
@@ -52,8 +52,7 @@ bool CMenuBattle::update()
                             battle->scene_result = BattleFrameQuit;
                         return true;
                     } else {
-                        pause_state = menu_entries[entry_cursor.selection] *
-                            SAVE_PROMPT_STRIDE;
+                        pause_state = menu_entries[entry_cursor.selection] * SAVE_PROMPT_STRIDE;
                         if (menu_entries[entry_cursor.selection] == EXIT_TO_SELECT)
                             show_profile_message(battle_save_select_prompt, false);
                         else
@@ -67,7 +66,8 @@ bool CMenuBattle::update()
                     battle->scene_result = BattleFrameQuit;
                 return true;
             }
-        } else if (input->buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape, false, false, false)) {
+        } else if (input->buttons[InputButtonB] == 1 ||
+                   is_menu_initial_press(ScanEscape, false, false, false)) {
             dispatch_indexed_event(SystemSoundCancel);
             return false;
         }

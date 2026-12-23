@@ -2,9 +2,7 @@
 
 namespace th105 {
 
-
-BattleThreadHandle::BattleThreadHandle()
-    : handle_(0)
+BattleThreadHandle::BattleThreadHandle() : handle_(0)
 {
 }
 

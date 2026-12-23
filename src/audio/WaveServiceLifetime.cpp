@@ -6,8 +6,12 @@
 
 namespace th105 {
 
-WaveServiceLifetime::WaveServiceLifetime() {}
-WaveServiceLifetime::~WaveServiceLifetime() {}
+WaveServiceLifetime::WaveServiceLifetime()
+{
+}
+WaveServiceLifetime::~WaveServiceLifetime()
+{
+}
 WaveServiceLifetime g_wave_service_lifetime;
 
 } // namespace th105

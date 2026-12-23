@@ -16,12 +16,11 @@ typedef char PackageVectorSize[sizeof(PackageArchiveNames) == 16 ? 1 : -1];
 typedef char PackageStringSize[sizeof(std::string) == 28 ? 1 : -1];
 typedef char PackageIteratorSize[sizeof(PackageEntryMap::iterator) == 8 ? 1 : -1];
 
-FileHandle __stdcall open_package_file_entry(
-    const char *path, FileSize *entry_size, PackageByteOffset *volatile entry_offset)
+FileHandle __stdcall open_package_file_entry(const char *path, FileSize *entry_size,
+                                             PackageByteOffset *volatile entry_offset)
 {
-    unsigned int hash = case_insensitive_crc32(
-        reinterpret_cast<const unsigned char *>(path),
-        std::strlen(path));
+    unsigned int hash =
+        case_insensitive_crc32(reinterpret_cast<const unsigned char *>(path), std::strlen(path));
     PackageEntryMap::iterator entry = g_package_archive_store.entries.find(hash);
     if (entry == g_package_archive_store.entries.end())
         return 0;
@@ -43,9 +42,9 @@ FileHandle __stdcall open_package_file_entry(
     // pointer after CreateFileA rather than keeping it in a callee-saved register.
     *entry_size = node->size;
     *entry_offset = node->offset;
-    FileHandle file = CreateFileA(
-        g_package_archive_store.names[index].c_str(),
-        GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    FileHandle file =
+        CreateFileA(g_package_archive_store.names[index].c_str(), GENERIC_READ, FILE_SHARE_READ,
+                    NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
     if (file != INVALID_HANDLE_VALUE) {
         SetFilePointer(file, entry_offset->value, NULL, FILE_BEGIN);
         return file;

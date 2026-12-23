@@ -26,8 +26,8 @@ void BattleCamera::compute_target()
     if (horizontal_span < 640.0f)
         horizontal_span = 640.0f;
 
-    float diagonal_squared = vertical_span * vertical_span * 1.5 * 1.5
-        + horizontal_span * horizontal_span;
+    float diagonal_squared =
+        vertical_span * vertical_span * 1.5 * 1.5 + horizontal_span * horizontal_span;
     float diagonal = sqrt(diagonal_squared);
     if (diagonal <= 0.0f)
         target_scale = 1.0f;
@@ -58,8 +58,7 @@ void BattleCamera::compute_target()
         if (target_center_y < scaled_height * -420.0)
             target_center_y = scaled_height * -420.0;
     } else {
-        float upper_fighter = *first_y < *second_y
-            ? *first_y : *second_y;
+        float upper_fighter = *first_y < *second_y ? *first_y : *second_y;
         float separation = *first_y - *second_y;
         separation = fabs(separation);
         target_center_y = -separation * 0.2f * scaled_height;
@@ -121,8 +120,8 @@ void BattleCamera::follow_target()
         if (target_center_y < center_y)
             center_y = target_center_y;
     } else {
-        float upper_fighter = *tracked_first_y < *tracked_second_y
-            ? *tracked_first_y : *tracked_second_y;
+        float upper_fighter =
+            *tracked_first_y < *tracked_second_y ? *tracked_first_y : *tracked_second_y;
         if (upper_fighter > 270.0f) {
             center_y -= (center_y - target_center_y) / 10.0 + 1.0;
             if (target_center_y > center_y)
@@ -165,11 +164,7 @@ void BattleCamera::follow_target()
     viewport_bottom = offset_y - 480.0 / scale;
 }
 
-void BattleCamera::track_positions(
-    float *first_x,
-    float *first_y,
-    float *second_x,
-    float *second_y)
+void BattleCamera::track_positions(float *first_x, float *first_y, float *second_x, float *second_y)
 {
     tracked_first_x = first_x;
     tracked_first_y = first_y;
@@ -177,11 +172,7 @@ void BattleCamera::track_positions(
     tracked_second_y = second_y;
 }
 
-void BattleCamera::reset_tracking(
-    float *first_x,
-    float *first_y,
-    float *second_x,
-    float *second_y)
+void BattleCamera::reset_tracking(float *first_x, float *first_y, float *second_x, float *second_y)
 {
     shake_x = 0.0f;
     shake_y = 0.0f;

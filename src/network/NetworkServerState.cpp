@@ -8,8 +8,7 @@ void CNetworkServer::import_setup(const MatchSetup *source)
 {
     setup_lock.enter();
     setup.sides[0].deck = source->sides[0].deck;
-    setup.sides[0].transition_link->direct_combo_buttons =
-        local_link->direct_combo_buttons;
+    setup.sides[0].transition_link->direct_combo_buttons = local_link->direct_combo_buttons;
     setup.sides[0].character_key = source->sides[0].character_key;
     setup.sides[0].palette = source->sides[0].palette;
     setup.sides[0].fighter_category = source->sides[0].fighter_category;

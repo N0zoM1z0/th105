@@ -49,16 +49,19 @@ struct FighterPhaseContext {
 };
 
 typedef char FighterPhaseContext_size[sizeof(FighterPhaseContext) == 0x54 ? 1 : -1];
-typedef char FighterPhaseContext_slot_layout[
-    offsetof(FighterPhaseContext, load_requests) == 0x00 &&
-    offsetof(FighterPhaseContext, load_thread) == 0x10 &&
-    offsetof(FighterPhaseContext, release_thread) == 0x18 &&
-    offsetof(FighterPhaseContext, load_event) == 0x20 &&
-    offsetof(FighterPhaseContext, release_event) == 0x24 &&
-    offsetof(FighterPhaseContext, owned_slots) == 0x28 &&
-    offsetof(FighterPhaseContext, active_slots) == 0x34 &&
-    offsetof(FighterPhaseContext, active_fighters) == 0x38 &&
-    offsetof(FighterPhaseContext, retired_fighters) == 0x48 ? 1 : -1];
+typedef char
+    FighterPhaseContext_slot_layout[offsetof(FighterPhaseContext, load_requests) == 0x00 &&
+                                            offsetof(FighterPhaseContext, load_thread) == 0x10 &&
+                                            offsetof(FighterPhaseContext, release_thread) == 0x18 &&
+                                            offsetof(FighterPhaseContext, load_event) == 0x20 &&
+                                            offsetof(FighterPhaseContext, release_event) == 0x24 &&
+                                            offsetof(FighterPhaseContext, owned_slots) == 0x28 &&
+                                            offsetof(FighterPhaseContext, active_slots) == 0x34 &&
+                                            offsetof(FighterPhaseContext, active_fighters) ==
+                                                0x38 &&
+                                            offsetof(FighterPhaseContext, retired_fighters) == 0x48
+                                        ? 1
+                                        : -1];
 
 extern FighterPhaseContext *g_fighter_phase_context;
 

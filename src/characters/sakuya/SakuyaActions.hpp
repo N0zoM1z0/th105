@@ -10,14 +10,14 @@ namespace th105 {
 // Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
 // Skill card 100 + 4 * variant + slot selects the variant.
 enum SakuyaSkillAction {
-    SakuyaSkillCloseUpMagic = 500, // 623
-    SakuyaSkillPropellingSilver = 505, // 623
-    SakuyaSkillBounceNoBounce = 520, // 214
-    SakuyaSkillSquareRicochet = 525, // 214
-    SakuyaSkillMagicStarSword = 540, // 236
-    SakuyaSkillRikenNoKen = 545, // 236
+    SakuyaSkillCloseUpMagic = 500,        // 623
+    SakuyaSkillPropellingSilver = 505,    // 623
+    SakuyaSkillBounceNoBounce = 520,      // 214
+    SakuyaSkillSquareRicochet = 525,      // 214
+    SakuyaSkillMagicStarSword = 540,      // 236
+    SakuyaSkillRikenNoKen = 545,          // 236
     SakuyaSkillVanishingEverything = 560, // 2N2
-    SakuyaSkillPerfectMaid = 565 // 2N2
+    SakuyaSkillPerfectMaid = 565          // 2N2
 };
 
 // Indices into skill_levels: command slot + 4 * form, so the levels of
@@ -112,8 +112,6 @@ enum SakuyaObjectAction {
 };
 
 // Later stages, unselected alternates and event actions of the story patterns.
-enum SakuyaStoryStageAction {
-    SakuyaStopwatchPatternC = 722
-};
+enum SakuyaStoryStageAction { SakuyaStopwatchPatternC = 722 };
 
 } // namespace th105

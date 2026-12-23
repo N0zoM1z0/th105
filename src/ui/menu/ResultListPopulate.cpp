@@ -5,7 +5,8 @@
 #include <string>
 #include <vector>
 #include <stdio.h>
-extern "C" const char result_empty_row_format[] = "<color 808080>"
+extern "C" const char result_empty_row_format[] =
+    "<color 808080>"
     "\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48"
     "\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48</color>";
 extern "C" const char result_row_format[] = "%-38s %s  %03d/%03d  Time %02d.%02d";
@@ -26,8 +27,7 @@ void ResultList::populate()
     unsigned short difficulty_labels[4] = {'E', 'N', 'H', 'L'};
     SpellCardResources card_names;
     int loaded_opponent = 15;
-    for (unsigned index = 0;
-         index < get_score_data()->story_card_results[player_character].size();
+    for (unsigned index = 0; index < get_score_data()->story_card_results[player_character].size();
          ++index) {
         StoryCardResultRecord &record =
             get_score_data()->story_card_results[player_character][index];
@@ -36,16 +36,15 @@ void ResultList::populate()
             card_names.load_character_card_resources(loaded_opponent, 1, 0);
         }
 
-        SpellCardRecord *spell =
-            card_names.find_local_then_common_spell_record(record.record_id);
+        SpellCardRecord *spell = card_names.find_local_then_common_spell_record(record.record_id);
         if (spell) {
             char row[1024];
             if (record.story_card_attempts != 0) {
                 sprintf_s(row, sizeof(row), result_row_format, spell->name.c_str(),
-                    reinterpret_cast<char *>(difficulty_labels + record.difficulty),
-                    record.story_card_clears, record.story_card_attempts,
-                    record.best_remaining_frames / 60,
-                    record.best_remaining_frames * 100 / 60 % 100);
+                          reinterpret_cast<char *>(difficulty_labels + record.difficulty),
+                          record.story_card_clears, record.story_card_attempts,
+                          record.best_remaining_frames / 60,
+                          record.best_remaining_frames * 100 / 60 % 100);
                 practice_card_ids.push_back(record.record_id);
             } else {
                 sprintf_s(row, sizeof(row), result_empty_row_format);

@@ -11,10 +11,10 @@ class ICharacterObjectManager {
 public:
     virtual ~ICharacterObjectManager() {}
     // Credit can differ from the manager's fighter, for example after reflection.
-    virtual CharacterObject *spawn_object(
-        CharacterObject *parent, th105::Character *credited_fighter, int action,
-        float x, float y, signed char facing, unsigned char group,
-        const float *words, int word_count) = 0;
+    virtual CharacterObject *spawn_object(CharacterObject *parent,
+                                          th105::Character *credited_fighter, int action, float x,
+                                          float y, signed char facing, unsigned char group,
+                                          const float *words, int word_count) = 0;
     virtual void release_all() = 0;
     virtual void invoke_slot_40_each() = 0;
     virtual void update_objects() = 0;
@@ -22,28 +22,29 @@ public:
     virtual void render_stage_projections_each() = 0;
     virtual void render_each() = 0;
     // When a fighter is replaced, retarget the objects aimed at it.
-    virtual void replace_opponent_each(th105::Character *old_opponent, th105::Character *new_opponent) = 0;
+    virtual void replace_opponent_each(th105::Character *old_opponent,
+                                       th105::Character *new_opponent) = 0;
     virtual std::list<CharacterObject *> &objects() = 0;
 };
 
 template <typename FighterType, typename ObjectType>
-class CharacterObjectManager
-    : public ICharacterObjectManager,
-      public TObjectManagerBase<ObjectType, CharacterObject> {
+class CharacterObjectManager : public ICharacterObjectManager,
+                               public TObjectManagerBase<ObjectType, CharacterObject> {
 public:
     explicit CharacterObjectManager(FighterType *owner);
 
-    virtual CharacterObject *spawn_object(
-        CharacterObject *parent, th105::Character *credited_fighter, int action,
-        float x, float y, signed char facing, unsigned char group,
-        const float *words, int word_count);
+    virtual CharacterObject *spawn_object(CharacterObject *parent,
+                                          th105::Character *credited_fighter, int action, float x,
+                                          float y, signed char facing, unsigned char group,
+                                          const float *words, int word_count);
     virtual void release_all();
     virtual void invoke_slot_40_each();
     virtual void update_objects();
     virtual void render_group_each(signed char group);
     virtual void render_stage_projections_each();
     virtual void render_each();
-    virtual void replace_opponent_each(th105::Character *old_opponent, th105::Character *new_opponent);
+    virtual void replace_opponent_each(th105::Character *old_opponent,
+                                       th105::Character *new_opponent);
     virtual std::list<CharacterObject *> &objects();
 
     // Borrowed from the fighter that owns this manager. A spawn can give

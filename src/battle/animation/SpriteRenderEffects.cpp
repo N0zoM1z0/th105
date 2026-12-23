@@ -19,8 +19,7 @@ void CSpriteEx::render_rgb(float red, float green, float blue)
     service->End();
 }
 
-void CSpriteEx::render_alpha_rgb(
-    float alpha, float red, float green, float blue)
+void CSpriteEx::render_alpha_rgb(float alpha, float red, float green, float blue)
 {
     if (alpha != 0.0f) {
         float value[4] = {red, green, blue, alpha};

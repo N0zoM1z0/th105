@@ -5,48 +5,28 @@
 
 namespace th105 {
 
-D3DHResult CRenderer::submit_primitive(
-    unsigned primitive_type,
-    unsigned primitive_count,
-    const void *vertices,
-    unsigned stride,
-    unsigned fvf)
+D3DHResult CRenderer::submit_primitive(unsigned primitive_type, unsigned primitive_count,
+                                       const void *vertices, unsigned stride, unsigned fvf)
 {
     device->SetFVF(fvf);
-    return device->DrawPrimitiveUP(
-        primitive_type, primitive_count, vertices, stride);
+    return device->DrawPrimitiveUP(primitive_type, primitive_count, vertices, stride);
 }
 
-D3DHResult CRenderer::submit_textured_primitive(
-    DesignTextureHandle texture_handle,
-    unsigned primitive_type,
-    unsigned primitive_count,
-    const void *vertices,
-    unsigned stride,
-    unsigned fvf)
+D3DHResult CRenderer::submit_textured_primitive(DesignTextureHandle texture_handle,
+                                                unsigned primitive_type, unsigned primitive_count,
+                                                const void *vertices, unsigned stride, unsigned fvf)
 {
     g_title_resource_manager.bind_texture(texture_handle, 0);
     device->SetFVF(fvf);
-    return device->DrawPrimitiveUP(
-        primitive_type, primitive_count, vertices, stride);
+    return device->DrawPrimitiveUP(primitive_type, primitive_count, vertices, stride);
 }
 
-int CRenderer::draw_rect_int(
-    const int *rect,
-    unsigned color,
-    unsigned char filled)
+int CRenderer::draw_rect_int(const int *rect, unsigned color, unsigned char filled)
 {
-    return draw_rect(
-        rect[0],
-        rect[1],
-        rect[2],
-        rect[3],
-        color,
-        filled);
+    return draw_rect(rect[0], rect[1], rect[2], rect[3], color, filled);
 }
 
-D3DHResult CRenderer::set_sampler_state(
-    unsigned sampler, unsigned state, unsigned value)
+D3DHResult CRenderer::set_sampler_state(unsigned sampler, unsigned state, unsigned value)
 {
     return device->SetSamplerState(sampler, state, value);
 }

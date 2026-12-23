@@ -26,6 +26,7 @@ struct TextureHandleManager {
 
 typedef char TextureServiceExtent[sizeof(TextureHandleManager) == 0x84 ? 1 : -1];
 typedef char TextureServiceTokenOffset[offsetof(TextureHandleManager, tokens) == 0 ? 1 : -1];
-typedef char TextureServiceCacheOffset[offsetof(TextureHandleManager, cached_handles) == 0x64 ? 1 : -1];
+typedef char
+    TextureServiceCacheOffset[offsetof(TextureHandleManager, cached_handles) == 0x64 ? 1 : -1];
 
 } // namespace th105

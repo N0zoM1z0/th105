@@ -2,5 +2,6 @@
 
 void CDSBuffer::set_volume(long volume)
 {
-    if (sound_buffer) sound_buffer->set_volume(volume);
+    if (sound_buffer)
+        sound_buffer->set_volume(volume);
 }

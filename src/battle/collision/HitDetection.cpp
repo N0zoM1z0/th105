@@ -3,9 +3,7 @@
 
 namespace th105 {
 
-bool CBattleManagerBase::try_reversal_contact(
-    ::AttackObject *candidate,
-    Character *fighter)
+bool CBattleManagerBase::try_reversal_contact(::AttackObject *candidate, Character *fighter)
 {
     const unsigned candidate_flags = candidate->attack_state.prepared_frame->attack_flags;
 

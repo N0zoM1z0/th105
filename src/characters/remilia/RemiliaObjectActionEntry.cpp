@@ -9,13 +9,15 @@ using namespace th105;
 
 namespace th105 {
 
-__forceinline static float random_float(int limit) {
+__forceinline static float random_float(int limit)
+{
     return static_cast<unsigned>(selector_random_roll(limit));
 }
 
 } // namespace th105
 
-void RemiliaObject::finalize_action() {
+void RemiliaObject::finalize_action()
+{
     velocity_x = 0.0f;
     velocity_y = 0.0f;
     work_float_0 = 0.0f;
@@ -43,7 +45,7 @@ void RemiliaObject::finalize_action() {
             payload[1] = 0.0f;
             payload[2] = 1.0f;
             spawn_parented_related_object(RemiliaObjectShotB, position_x, position_y, facing, -1,
-                           payload, 3);
+                                          payload, 3);
         }
         if (sequence_index == 1)
             rotation_z = spawn_params[SpawnParamHeading];
@@ -155,7 +157,8 @@ void RemiliaObject::finalize_action() {
             return;
         case 3:
             rotation_z = random_float(360);
-            rotation_x = static_cast<float>(static_cast<unsigned>(selector_random_roll(20) + 50)) * facing;
+            rotation_x =
+                static_cast<float>(static_cast<unsigned>(selector_random_roll(20) + 50)) * facing;
             if (static_cast<unsigned>(selector_random_roll(100)) < 50)
                 rotation_y = 180.0f;
             scale_y = scale_x = random_float(40) * 0.01f + 0.8f;
@@ -239,8 +242,8 @@ void RemiliaObject::finalize_action() {
             payload[0] = spawn_params[SpawnParamHeading];
             payload[1] = 0.0f;
             payload[2] = 6.0f;
-            spawn_parented_related_object(RemiliaObjectSpearTheGungnir, position_x, position_y, facing, 1,
-                           payload, 3);
+            spawn_parented_related_object(RemiliaObjectSpearTheGungnir, position_x, position_y,
+                                          facing, 1, payload, 3);
         }
         if (sequence_index == 3)
             rotation_z = spawn_params[SpawnParamHeading];
@@ -312,7 +315,8 @@ void RemiliaObject::finalize_action() {
             return;
         case 3:
             rotation_z = random_float(360);
-            rotation_x = static_cast<float>(static_cast<unsigned>(selector_random_roll(20) + 50)) * facing;
+            rotation_x =
+                static_cast<float>(static_cast<unsigned>(selector_random_roll(20) + 50)) * facing;
             if (static_cast<unsigned>(selector_random_roll(100)) < 50)
                 rotation_y = 180.0f;
             scale_y = scale_x = random_float(40) * 0.01f + 0.8f;

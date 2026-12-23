@@ -37,9 +37,11 @@ struct BmpPaletteEntry {
     unsigned char alpha_or_reserved;
 };
 
-typedef char BmpFileLayout[
-    sizeof(BmpFileHeader) == 14 && offsetof(BmpFileHeader, bits_offset) == 10 &&
-    sizeof(BmpInfoHeader) == 40 && offsetof(BmpInfoHeader, bit_count) == 14 &&
-    sizeof(BmpPaletteEntry) == 4 ? 1 : -1];
+typedef char
+    BmpFileLayout[sizeof(BmpFileHeader) == 14 && offsetof(BmpFileHeader, bits_offset) == 10 &&
+                          sizeof(BmpInfoHeader) == 40 && offsetof(BmpInfoHeader, bit_count) == 14 &&
+                          sizeof(BmpPaletteEntry) == 4
+                      ? 1
+                      : -1];
 
 } // namespace th105

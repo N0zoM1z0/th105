@@ -2,9 +2,7 @@
 #include "assets/CaseInsensitivePathHash.hpp"
 // Path hash of the package index, built on zlib's CRC table.
 namespace th105 {
-unsigned __cdecl case_insensitive_crc32(
-    const unsigned char *bytes,
-    int length)
+unsigned __cdecl case_insensitive_crc32(const unsigned char *bytes, int length)
 {
     if (bytes == 0)
         return 0;

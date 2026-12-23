@@ -33,12 +33,14 @@ struct ApplicationStartupOptions {
     bool encoded_assets;
 };
 
-typedef char ApplicationStartupOptionsSize[
-    sizeof(ApplicationStartupOptions) == 0x28 ? 1 : -1];
-typedef char ApplicationStartupOptionsAudio[
-    offsetof(ApplicationStartupOptions, audio_option) == 0x10 ? 1 : -1];
-typedef char ApplicationStartupOptionsFlags[
-    offsetof(ApplicationStartupOptions, graphics_enabled) == 0x20 &&
-    offsetof(ApplicationStartupOptions, vsync_enabled) == 0x25 &&
-    offsetof(ApplicationStartupOptions, show_fps_in_title) == 0x26 ? 1 : -1];
+typedef char ApplicationStartupOptionsSize[sizeof(ApplicationStartupOptions) == 0x28 ? 1 : -1];
+typedef char
+    ApplicationStartupOptionsAudio[offsetof(ApplicationStartupOptions, audio_option) == 0x10 ? 1
+                                                                                             : -1];
+typedef char ApplicationStartupOptionsFlags
+    [offsetof(ApplicationStartupOptions, graphics_enabled) == 0x20 &&
+             offsetof(ApplicationStartupOptions, vsync_enabled) == 0x25 &&
+             offsetof(ApplicationStartupOptions, show_fps_in_title) == 0x26
+         ? 1
+         : -1];
 } // namespace th105

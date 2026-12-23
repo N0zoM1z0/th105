@@ -10,12 +10,10 @@ using namespace th105;
 // 0x0063B310: initial state of each IkuObject action.
 namespace th105 {
 #define DRAGON_EYE_LEVEL (owner_character->skill_levels[IkuLevelDragonEye])
-#define SPAWN_CHILD(a, x, y, layer)                                                         \
-    spawn_parented_related_object(a, x, y, facing, layer, \
-                                  payload, 3)
-#define SPAWN_FREE(a)                                                                                 \
-    spawn_unparented_related_object(a, position_x, position_y, facing, \
-                                    1, payload, 3)
+#define SPAWN_CHILD(a, x, y, layer) \
+    spawn_parented_related_object(a, x, y, facing, layer, payload, 3)
+#define SPAWN_FREE(a) \
+    spawn_unparented_related_object(a, position_x, position_y, facing, 1, payload, 3)
 __forceinline static float random_float(int n)
 {
     return static_cast<unsigned>(selector_random_roll(n));
@@ -66,7 +64,7 @@ void IkuObject::finalize_action()
         }
         if (sequence_index == 5) {
             attack_state.remaining_hits = 1;
-            set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 6)
             scale_y = 0.5f;
@@ -91,13 +89,13 @@ void IkuObject::finalize_action()
                 spin_1 = -1;
         }
         if (sequence_index == 3) {
-            rotation_x = facing*spawn_params[SpawnParamHeading];
+            rotation_x = facing * spawn_params[SpawnParamHeading];
             rotation_y = 70;
         }
         if (sequence_index == 4) {
             rotation_y = 70;
             rotation_z = spawn_params[SpawnParamHeading];
-            rotation_x = facing*-20.0;
+            rotation_x = facing * -20.0;
         }
         if (sequence_index == 5) {
             rotation_z = spawn_params[SpawnParamHeading];
@@ -244,7 +242,7 @@ void IkuObject::finalize_action()
             replace_secondary_animation(990, 15, 30, 1, 2);
         }
         if (sequence_index == 2) {
-            float scale = random_float(5)*0.1f;
+            float scale = random_float(5) * 0.1f;
             scale_y = scale_x = scale + 0.75;
         }
         if (sequence_index == 3) {
@@ -254,7 +252,7 @@ void IkuObject::finalize_action()
             SPAWN_FREE(IkuObjectRyuujinLightning);
         }
         if (sequence_index == 4) {
-            float scale = random_float(10)*0.01f;
+            float scale = random_float(10) * 0.01f;
             growth_0 = scale + 0.25;
             rotation_x = random_float(120) - 60.0;
             rotation_y = random_float(120) - 60.0;
@@ -284,7 +282,7 @@ void IkuObject::finalize_action()
             SPAWN_CHILD(IkuObjectDragonEye, position_x, position_y, 1);
         }
         if (sequence_index == 3) {
-            float scale = random_float(5)*0.1f;
+            float scale = random_float(5) * 0.1f;
             scale_y = scale_x = scale + 0.75;
         }
         return;
@@ -302,14 +300,14 @@ void IkuObject::finalize_action()
             ease_2 = 1;
         }
         if (sequence_index == 3) {
-            float scale = random_float(10)*0.1f;
+            float scale = random_float(10) * 0.1f;
             scale_y = scale_x = scale + 0.5;
         }
         if (sequence_index == 4)
             growth_0 = 1;
         if (sequence_index == 5) {
             rotation_z = random_float(360);
-            scale_y = scale_x = random_float(60)*0.01f + 1.0;
+            scale_y = scale_x = random_float(60) * 0.01f + 1.0;
         }
         return;
 
@@ -367,7 +365,7 @@ void IkuObject::finalize_action()
         ignores_time_stop = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
-            scale_y = scale_x = random_float(5)*0.1f + 0.5;
+            scale_y = scale_x = random_float(5) * 0.1f + 0.5;
             rotation_z = random_float(360);
             rotation_y = random_float(90) - 45.0;
             rotation_x = random_float(90) - 45.0;
@@ -398,11 +396,11 @@ void IkuObject::finalize_action()
         if (sequence_index == 3)
             color_alpha = 0;
         if (sequence_index == 4) {
-            float scale = random_float(50)*0.01f;
+            float scale = random_float(50) * 0.01f;
             scale_y = scale_x = scale + 0.5;
         }
         if (sequence_index == 7) {
-            float scale = random_float(50)*0.01f;
+            float scale = random_float(50) * 0.01f;
             scale_y = scale_x = scale + 0.5;
             rotation_z = random_float(360);
             attack_state.remaining_hits = 1;
@@ -418,12 +416,12 @@ void IkuObject::finalize_action()
             saved_y_1 = position_y;
             unread_float_2 = 45;
             unread_float_3 = spawn_params[SpawnParamHeading];
-            set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 2)
             attack_state.remaining_hits = 1;
         if (sequence_index == 3) {
-            float scale = random_float(10)*0.1f;
+            float scale = random_float(10) * 0.1f;
             scale_y = scale_x = scale + 0.5;
         }
         if (sequence_index == 4) {
@@ -444,7 +442,7 @@ void IkuObject::finalize_action()
 
     case IkuObjectMelee:
         rotation_z = spawn_params[SpawnParamHeading];
-        if (spawn_params[SpawnParamVariant]>0.0f)
+        if (spawn_params[SpawnParamVariant] > 0.0f)
             select_sequence(spawn_params[SpawnParamVariant]);
         return;
 
@@ -465,7 +463,7 @@ void IkuObject::finalize_action()
             SPAWN_CHILD(IkuStoryObjectDragonEyes, position_x, position_y, 1);
         }
         if (sequence_index == 3) {
-            float scale = random_float(5)*0.1f;
+            float scale = random_float(5) * 0.1f;
             scale_y = scale_x = scale + 0.75;
         }
         if (sequence_index == 4) {
@@ -503,7 +501,7 @@ void IkuObject::finalize_action()
         if (sequence_index == 6)
             color_alpha = 0;
         if (sequence_index == 7) {
-            float scale = random_float(50)*0.01f;
+            float scale = random_float(50) * 0.01f;
             scale_y = scale_x = scale + 0.5;
             rotation_z = random_float(360);
             attack_state.remaining_hits = 1;
@@ -523,7 +521,8 @@ void IkuObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 3;
-            SPAWN_CHILD(IkuStoryObjectThunderThornfish, position_x, stage_surface_height_at_x(this), -1);
+            SPAWN_CHILD(IkuStoryObjectThunderThornfish, position_x, stage_surface_height_at_x(this),
+                        -1);
             payload[2] = 5;
             SPAWN_CHILD(IkuStoryObjectThunderThornfish, position_x, position_y, 1);
             payload[2] = 6;
@@ -534,11 +533,11 @@ void IkuObject::finalize_action()
         if (sequence_index == 3)
             color_alpha = 0;
         if (sequence_index == 4) {
-            float scale = random_float(50)*0.01f;
+            float scale = random_float(50) * 0.01f;
             scale_y = scale_x = scale + 0.5;
         }
         if (sequence_index == 7) {
-            float scale = random_float(50)*0.01f;
+            float scale = random_float(50) * 0.01f;
             scale_y = scale_x = scale + 0.5;
             rotation_z = random_float(360);
             attack_state.remaining_hits = 1;
@@ -565,10 +564,10 @@ void IkuObject::finalize_action()
 
     case Iku::STORY_REVEAL_SCREEN_EFFECT:
         screen_space = 1;
-        if (spawn_params[SpawnParamVariant]>0.0f)
+        if (spawn_params[SpawnParamVariant] > 0.0f)
             select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
-            float scale = random_float(10)*0.1f;
+            float scale = random_float(10) * 0.1f;
             scale_y = scale_x = scale + 1.0;
         }
         return;

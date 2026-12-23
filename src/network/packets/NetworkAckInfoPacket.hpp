@@ -23,7 +23,6 @@ public:
     unsigned char match_serial;
 };
 
-typedef char CDPP_ACK_INFO_size[
-    sizeof(CDPP_ACK_INFO) == 0x40 ? 1 : -1];
+typedef char CDPP_ACK_INFO_size[sizeof(CDPP_ACK_INFO) == 0x40 ? 1 : -1];
 
 } // namespace th105

@@ -9,10 +9,9 @@ struct IDirectInput8;
 struct IDirectInputDevice8;
 struct IDirectInput8Vtbl {
     void *leading_methods[3];
-    long (__stdcall *create_device)(
-        IDirectInput8 *, const GUID *, IDirectInputDevice8 **, void *);
+    long(__stdcall *create_device)(IDirectInput8 *, const GUID *, IDirectInputDevice8 **, void *);
     void *enumeration_methods[3];
-    long (__stdcall *initialize)(IDirectInput8 *, HINSTANCE, unsigned long);
+    long(__stdcall *initialize)(IDirectInput8 *, HINSTANCE, unsigned long);
 };
 struct IDirectInput8 {
     IDirectInput8Vtbl *vtable;
@@ -20,15 +19,14 @@ struct IDirectInput8 {
 
 struct IDirectInputDevice8Vtbl {
     void *leading_methods[6];
-    long (__stdcall *set_property)(IDirectInputDevice8 *, const GUID *, const void *);
-    long (__stdcall *acquire)(IDirectInputDevice8 *);
+    long(__stdcall *set_property)(IDirectInputDevice8 *, const GUID *, const void *);
+    long(__stdcall *acquire)(IDirectInputDevice8 *);
     void *unacquire;
-    long (__stdcall *get_device_state)(IDirectInputDevice8 *, unsigned long, void *);
+    long(__stdcall *get_device_state)(IDirectInputDevice8 *, unsigned long, void *);
     void *get_device_data;
-    long (__stdcall *set_data_format)(IDirectInputDevice8 *, const void *);
+    long(__stdcall *set_data_format)(IDirectInputDevice8 *, const void *);
     void *set_event_notification;
-    long (__stdcall *set_cooperative_level)(
-        IDirectInputDevice8 *, HWND, unsigned long);
+    long(__stdcall *set_cooperative_level)(IDirectInputDevice8 *, HWND, unsigned long);
 };
 struct IDirectInputDevice8 {
     IDirectInputDevice8Vtbl *vtable;
@@ -39,10 +37,11 @@ struct IDirectInputDevice8 {
         return vtable->get_device_state(this, bytes, output);
     }
 };
-typedef char DirectInputDeviceAcquireSlot[
-    offsetof(IDirectInputDevice8Vtbl, acquire) == 0x1c ? 1 : -1];
-typedef char DirectInputDeviceGetStateSlot[
-    offsetof(IDirectInputDevice8Vtbl, get_device_state) == 0x24 ? 1 : -1];
+typedef char
+    DirectInputDeviceAcquireSlot[offsetof(IDirectInputDevice8Vtbl, acquire) == 0x1c ? 1 : -1];
+typedef char
+    DirectInputDeviceGetStateSlot[offsetof(IDirectInputDevice8Vtbl, get_device_state) == 0x24 ? 1
+                                                                                              : -1];
 
 // DIMOUSESTATE2 returned by the control thread's get_device_state call.
 struct ControlMouseState {

@@ -13,13 +13,12 @@ extern template void std::deque<unsigned int>::push_back(const unsigned int &);
 
 namespace th105 {
 
-int CNetworkUDP::send_client(
-    const void *payload, unsigned int size,
-    unsigned int timeout_ms, unsigned int *result)
+int CNetworkUDP::send_client(const void *payload, unsigned int size, unsigned int timeout_ms,
+                             unsigned int *result)
 {
     unsigned int token = 0;
-    NET_PACKET_UDP_BUFFER *packet = send_pool.acquire(
-        *reinterpret_cast<ResourceHandleToken *>(&token));
+    NET_PACKET_UDP_BUFFER *packet =
+        send_pool.acquire(*reinterpret_cast<ResourceHandleToken *>(&token));
     packet->payload[0] = TransportPeerData;
     packet->timeout_ms = timeout_ms;
     packet->timestamp = timeGetTime();
@@ -47,15 +46,14 @@ int CNetworkUDP::send_client(
     return SetEvent(send_ready_event);
 }
 
-void CNetworkUDP::send_server(
-    unsigned int slot, const void *payload, unsigned int size,
-    unsigned int timeout_ms, unsigned int *result)
+void CNetworkUDP::send_server(unsigned int slot, const void *payload, unsigned int size,
+                              unsigned int timeout_ms, unsigned int *result)
 {
     if (records[slot].slot == -1)
         return;
     unsigned int token = 0;
-    NET_PACKET_UDP_BUFFER *packet = send_pool.acquire(
-        *reinterpret_cast<ResourceHandleToken *>(&token));
+    NET_PACKET_UDP_BUFFER *packet =
+        send_pool.acquire(*reinterpret_cast<ResourceHandleToken *>(&token));
     packet->payload[0] = TransportHostData;
     packet->timeout_ms = timeout_ms;
     packet->timestamp = timeGetTime();
@@ -106,10 +104,13 @@ void CNetworkUDP::send_loop()
                 if (packet->timeout_ms != 0) {
                     if (timeGetTime() - packet->timestamp < packet->timeout_ms)
                         sendto(socket, reinterpret_cast<const char *>(packet->payload),
-                            packet->size, 0, reinterpret_cast<const sockaddr *>(packet->endpoint), sizeof(NetworkSocketAddress));
+                               packet->size, 0,
+                               reinterpret_cast<const sockaddr *>(packet->endpoint),
+                               sizeof(NetworkSocketAddress));
                 } else {
-                    sendto(socket, reinterpret_cast<const char *>(packet->payload),
-                        packet->size, 0, reinterpret_cast<const sockaddr *>(packet->endpoint), sizeof(NetworkSocketAddress));
+                    sendto(socket, reinterpret_cast<const char *>(packet->payload), packet->size, 0,
+                           reinterpret_cast<const sockaddr *>(packet->endpoint),
+                           sizeof(NetworkSocketAddress));
                 }
                 pool->release(token);
             }
@@ -173,8 +174,7 @@ NET_PACKET_UDP_BUFFER *NetworkUdpPacketHandleManager::lookup(unsigned int packed
     ScopedCriticalSection scope(&critical);
     const ResourceHandleToken &token =
         *reinterpret_cast<const ResourceHandleToken *>(&packed_token);
-    if (generations.size() <= token.slot
-        || generations[token.slot] != token.generation)
+    if (generations.size() <= token.slot || generations[token.slot] != token.generation)
         return 0;
     return slots.at(token.slot);
 }

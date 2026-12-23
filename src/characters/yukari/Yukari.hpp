@@ -14,12 +14,8 @@ public:
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
 
-    unsigned char try_ground_dash(
-        int window_value, int bypass_back_dash_window);
-    enum WallBackDashSequence {
-        BACK_DASH_WALL_ENTRY = 4,
-        BACK_DASH_CROSS_STAGE = 5
-    };
+    unsigned char try_ground_dash(int window_value, int bypass_back_dash_window);
+    enum WallBackDashSequence { BACK_DASH_WALL_ENTRY = 4, BACK_DASH_CROSS_STAGE = 5 };
 
     enum GapSkillAction {
         OPEN_CAPTURE_GAP = 540,
@@ -41,11 +37,7 @@ public:
         RELEASED_SHOT_FADE = 8
     };
 
-    enum StoryAction {
-        CAST_STORY_AMBUSH = 730,
-        CAST_STORY_EDGE_BARRAGE = 741,
-        STORY_FINALE = 750
-    };
+    enum StoryAction { CAST_STORY_AMBUSH = 730, CAST_STORY_EDGE_BARRAGE = 741, STORY_FINALE = 750 };
     enum StoryObjectAction {
         STORY_AMBUSH_GAP = 920,
         STORY_CROSSFIRE = 930,
@@ -67,9 +59,11 @@ public:
     short story_edge_barrage_row;
     short finale_ring_tick;
     __forceinline void aim_shot_b(float cap);
-    __forceinline void air_zenji_youchou_a(float speed, float first_x, float first_square, float second_x, float second_square);
+    __forceinline void air_zenji_youchou_a(float speed, float first_x, float first_square,
+                                           float second_x, float second_square);
     __forceinline void air_tamatebako(unsigned &control, int x);
-    __forceinline void burst_story_split_everything(float *packet, int count, double angle, int range, int speed_range, double speed);
+    __forceinline void burst_story_split_everything(float *packet, int count, double angle,
+                                                    int range, int speed_range, double speed);
     __forceinline void charge_shot_b();
     __forceinline void dash_dust(bool reverse);
     __forceinline void dash_effects(bool reverse, double height, bool ahead);
@@ -118,17 +112,19 @@ public:
     __forceinline void vanish_gensou_kyousou_ana();
 };
 
-typedef char YukariGapSkillOffsets[
-    offsetof(Yukari, stored_shot_count) == 0x7a6 &&
-    offsetof(Yukari, paired_orb_x) == 0x7ac &&
-    offsetof(Yukari, paired_orb_y) == 0x7b4 &&
-    offsetof(Yukari, paired_orb_count) == 0x7bc ? 1 : -1];
-typedef char YukariStoryOffsets[
-    offsetof(Yukari, recovery_effect_spawned) == 0x7a4 &&
-    offsetof(Yukari, story_ambush_ticks) == 0x7be &&
-    offsetof(Yukari, story_ambush_recast_ticks) == 0x7c0 &&
-    offsetof(Yukari, story_crossfire_cooldown) == 0x7c2 &&
-    offsetof(Yukari, story_edge_barrage_ticks) == 0x7c4 &&
-    offsetof(Yukari, story_edge_barrage_row) == 0x7c6 &&
-    offsetof(Yukari, finale_ring_tick) == 0x7c8 ? 1 : -1];
+typedef char YukariGapSkillOffsets[offsetof(Yukari, stored_shot_count) == 0x7a6 &&
+                                           offsetof(Yukari, paired_orb_x) == 0x7ac &&
+                                           offsetof(Yukari, paired_orb_y) == 0x7b4 &&
+                                           offsetof(Yukari, paired_orb_count) == 0x7bc
+                                       ? 1
+                                       : -1];
+typedef char YukariStoryOffsets[offsetof(Yukari, recovery_effect_spawned) == 0x7a4 &&
+                                        offsetof(Yukari, story_ambush_ticks) == 0x7be &&
+                                        offsetof(Yukari, story_ambush_recast_ticks) == 0x7c0 &&
+                                        offsetof(Yukari, story_crossfire_cooldown) == 0x7c2 &&
+                                        offsetof(Yukari, story_edge_barrage_ticks) == 0x7c4 &&
+                                        offsetof(Yukari, story_edge_barrage_row) == 0x7c6 &&
+                                        offsetof(Yukari, finale_ring_tick) == 0x7c8
+                                    ? 1
+                                    : -1];
 typedef char YukariAllocationSize[sizeof(Yukari) == 0x7cc ? 1 : -1];

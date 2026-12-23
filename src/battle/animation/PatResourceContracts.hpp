@@ -6,10 +6,7 @@
 namespace th105 {
 
 // Negative keys in the fighter and effect PAT action streams.
-enum PatActionEntryKey {
-    PAT_APPEND_SEQUENCE_BLOCK = -2,
-    PAT_ACTION_ALIAS = -1
-};
+enum PatActionEntryKey { PAT_APPEND_SEQUENCE_BLOCK = -2, PAT_ACTION_ALIAS = -1 };
 
 enum PatFrameRenderStyle {
     PAT_FRAME_DOUBLE_SCALE = 0,
@@ -172,7 +169,8 @@ public:
     short indexed_event;
     unsigned short effect;
     signed char reaction_action_offset; // Added to the fallback hit or ground-guard action base.
-    unsigned char owner_combo_modifier_bits; // ORed into the attacker's combo mask after hit scaling.
+    unsigned char
+        owner_combo_modifier_bits; // ORed into the attacker's combo mask after hit scaling.
     // +0x4A..+0x4B are natural alignment padding and are not copy members.
     unsigned state_flags;
     unsigned attack_flags;
@@ -213,39 +211,44 @@ int CharacterFrameData_resize_raw16_values(void *self, int count, void *source);
 int __cdecl PatGroup_copy_construct(void *destination, void const *source);
 int PatGroup_resize_records(PatGroup *self, int count, void *source);
 
-typedef char PatGroup_size_must_be_0x20[
-    sizeof(PatGroup) == 0x20 ? 1 : -1];
-typedef char PatGroupCommandAndClashOffsets[
-    offsetof(PatGroup, command_gate_or_clash_value) == 0x10 &&
-    offsetof(PatGroup, input_window_or_clash_rank) == 0x12 ? 1 : -1];
-typedef char PatGroup_links_must_begin_at_0x18[
-    offsetof(PatGroup, previous_block) == 0x18 ? 1 : -1];
-typedef char PatFrameRenderOptionsLayout[
-    sizeof(PatFrameRenderOptions) == 0x20 &&
-    offsetof(PatFrameRenderOptions, tint_argb) == 0x04 &&
-    offsetof(PatFrameRenderOptions, tint_alpha) == 0x07 &&
-    offsetof(PatFrameRenderOptions, scale_x) == 0x08 &&
-    offsetof(PatFrameRenderOptions, rotation_x) == 0x14 ? 1 : -1];
-typedef char FrameData_size_must_be_0x1c[
-    sizeof(FrameData) == 0x1C ? 1 : -1];
-typedef char CharacterFrameData_size_must_be_0x88[
-    sizeof(CharacterFrameData) == 0x88 ? 1 : -1];
-typedef char CharacterFrameData_render_style_must_be_at_0x14[
-    offsetof(CharacterFrameData, render_style) == 0x14 ? 1 : -1];
-typedef char CharacterFrameData_damage_and_card_offsets[
-    offsetof(CharacterFrameData, base_hit_damage) == 0x1c &&
-    offsetof(CharacterFrameData, combo_rate_per_thousand) == 0x1e &&
-    offsetof(CharacterFrameData, base_chip_damage) == 0x20 &&
-    offsetof(CharacterFrameData, hit_card_gain) == 0x32 &&
-    offsetof(CharacterFrameData, guard_card_gain) == 0x34 ? 1 : -1];
-typedef char CharacterFrameData_hitstop_word_offsets[
-    offsetof(CharacterFrameData, source_hitstop) == 0x2a &&
-    offsetof(CharacterFrameData, target_hitstop) == 0x2c ? 1 : -1];
-typedef char CharacterFrameData_state_flags_offset[
-    offsetof(CharacterFrameData, state_flags) == 0x4c ? 1 : -1];
-typedef char CharacterFrameData_nested_vectors_must_begin_at_0x58[
-    offsetof(CharacterFrameData, local_hurt_boxes) == 0x58 ? 1 : -1];
-typedef char PatTransientPairNode_size_must_be_0x0c[
-    sizeof(PatTransientPairNode) == 0x0c ? 1 : -1];
+typedef char PatGroup_size_must_be_0x20[sizeof(PatGroup) == 0x20 ? 1 : -1];
+typedef char
+    PatGroupCommandAndClashOffsets[offsetof(PatGroup, command_gate_or_clash_value) == 0x10 &&
+                                           offsetof(PatGroup, input_window_or_clash_rank) == 0x12
+                                       ? 1
+                                       : -1];
+typedef char PatGroup_links_must_begin_at_0x18[offsetof(PatGroup, previous_block) == 0x18 ? 1 : -1];
+typedef char
+    PatFrameRenderOptionsLayout[sizeof(PatFrameRenderOptions) == 0x20 &&
+                                        offsetof(PatFrameRenderOptions, tint_argb) == 0x04 &&
+                                        offsetof(PatFrameRenderOptions, tint_alpha) == 0x07 &&
+                                        offsetof(PatFrameRenderOptions, scale_x) == 0x08 &&
+                                        offsetof(PatFrameRenderOptions, rotation_x) == 0x14
+                                    ? 1
+                                    : -1];
+typedef char FrameData_size_must_be_0x1c[sizeof(FrameData) == 0x1C ? 1 : -1];
+typedef char CharacterFrameData_size_must_be_0x88[sizeof(CharacterFrameData) == 0x88 ? 1 : -1];
+typedef char CharacterFrameData_render_style_must_be_at_0x14
+    [offsetof(CharacterFrameData, render_style) == 0x14 ? 1 : -1];
+typedef char CharacterFrameData_damage_and_card_offsets
+    [offsetof(CharacterFrameData, base_hit_damage) == 0x1c &&
+             offsetof(CharacterFrameData, combo_rate_per_thousand) == 0x1e &&
+             offsetof(CharacterFrameData, base_chip_damage) == 0x20 &&
+             offsetof(CharacterFrameData, hit_card_gain) == 0x32 &&
+             offsetof(CharacterFrameData, guard_card_gain) == 0x34
+         ? 1
+         : -1];
+typedef char
+    CharacterFrameData_hitstop_word_offsets[offsetof(CharacterFrameData, source_hitstop) == 0x2a &&
+                                                    offsetof(CharacterFrameData, target_hitstop) ==
+                                                        0x2c
+                                                ? 1
+                                                : -1];
+typedef char CharacterFrameData_state_flags_offset[offsetof(CharacterFrameData, state_flags) == 0x4c
+                                                       ? 1
+                                                       : -1];
+typedef char CharacterFrameData_nested_vectors_must_begin_at_0x58
+    [offsetof(CharacterFrameData, local_hurt_boxes) == 0x58 ? 1 : -1];
+typedef char PatTransientPairNode_size_must_be_0x0c[sizeof(PatTransientPairNode) == 0x0c ? 1 : -1];
 
 } // namespace th105

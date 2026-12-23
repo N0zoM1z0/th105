@@ -1,8 +1,8 @@
 #include "ScriptCommandRegistry.hpp"
 
 // This read uses the checked const dereference instantiated in the SDK TU.
-extern template CCommandBase *const &std::_Deque_const_iterator<
-    CCommandBase *, std::allocator<CCommandBase *>, true>::operator*() const;
+extern template CCommandBase *const &
+std::_Deque_const_iterator<CCommandBase *, std::allocator<CCommandBase *>, true>::operator*() const;
 
 CCommandBase *CScript::next_command()
 {

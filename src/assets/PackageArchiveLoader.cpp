@@ -15,7 +15,8 @@ namespace th105 {
 // The original takes its argument in ECX; VC8 derives that from this helper.
 static bool load_package_archive_impl(const char *path)
 {
-    FileHandle file = CreateFileA(path, GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+    FileHandle file = CreateFileA(path, GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING,
+                                  FILE_ATTRIBUTE_NORMAL, 0);
     if (file == reinterpret_cast<FileHandle>(-1))
         return false;
 

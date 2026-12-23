@@ -3,7 +3,6 @@
 
 namespace th105 {
 
-
 void BattleThreadHandle::wait_for_exit()
 {
     if (handle_ != 0) {

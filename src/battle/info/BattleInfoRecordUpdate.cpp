@@ -34,7 +34,8 @@ void PlayerInfoPanel::update_runtime()
     const int lower_target = player->health_bar_target;
     if (shown_trail > lower_target) {
         shown_trail = shown_trail - player->attack_state.max_health / 120 > lower_target
-            ? shown_trail - player->attack_state.max_health / 120 : lower_target;
+                          ? shown_trail - player->attack_state.max_health / 120
+                          : lower_target;
     } else {
         shown_trail = lower_target;
     }
@@ -54,11 +55,11 @@ void PlayerInfoPanel::update_runtime()
     else if (round_mark_3 != 0)
         round_mark_3->enabled = false;
 
-#define UPDATE_SPIRIT_ORB_ROW(I)                                           \
-    spirit_fill[I]->enabled = fighter->spirit < (I + 1) * SpiritPerOrb;  \
-    spirit_full[I]->enabled = !spirit_fill[I]->enabled;                    \
-    spirit_slot[I]->enabled = fighter->max_spirit > (I) * SpiritPerOrb;    \
-    spirit_broken[I]->enabled = !spirit_slot[I]->enabled;                  \
+#define UPDATE_SPIRIT_ORB_ROW(I)                                        \
+    spirit_fill[I]->enabled = fighter->spirit < (I + 1) * SpiritPerOrb; \
+    spirit_full[I]->enabled = !spirit_fill[I]->enabled;                 \
+    spirit_slot[I]->enabled = fighter->max_spirit > (I) * SpiritPerOrb; \
+    spirit_broken[I]->enabled = !spirit_slot[I]->enabled;               \
     spirit_repair_gauges[I]->enabled = fighter->max_spirit == I * SpiritPerOrb
 
     UPDATE_SPIRIT_ORB_ROW(0);
@@ -70,15 +71,14 @@ void PlayerInfoPanel::update_runtime()
 
     Character *panel_fighter = fighter;
     const int held_cards = panel_fighter->hand_count;
-    const int total_cards_left = held_cards +
-        panel_fighter->spell_deck.draw_queue.size();
+    const int total_cards_left = held_cards + panel_fighter->spell_deck.draw_queue.size();
 
     if (panel_fighter->hide_card_hand != 0) {
-#define HIDE_HAND_SLOT(I)                                                 \
-        hidden_hand_slots[I]->enabled = true;                             \
-        card_cost_markers[I]->enabled = true;                             \
-        card_remainder_markers[I]->enabled = false;                       \
-        release_effect(card_ready_glows[I])
+#define HIDE_HAND_SLOT(I)                       \
+    hidden_hand_slots[I]->enabled = true;       \
+    card_cost_markers[I]->enabled = true;       \
+    card_remainder_markers[I]->enabled = false; \
+    release_effect(card_ready_glows[I])
         HIDE_HAND_SLOT(0);
         HIDE_HAND_SLOT(1);
         HIDE_HAND_SLOT(2);
@@ -88,7 +88,7 @@ void PlayerInfoPanel::update_runtime()
         return;
     }
 
-#define UPDATE_CARD_CHARGE_SLOT(I)                                        \
+#define UPDATE_CARD_CHARGE_SLOT(I) \
     card_charge_gauges[I]->enabled = fighter->hand_count == I && total_cards_left > (I)
     card_charge_gauges[0]->enabled = held_cards == 0 && total_cards_left > 0;
     UPDATE_CARD_CHARGE_SLOT(1);
@@ -109,12 +109,12 @@ void PlayerInfoPanel::update_runtime()
     if (cost_cutoff > total_cards_left)
         cost_cutoff = 15;
 
-#define UPDATE_CARD_COST_MARKERS(I)                                                    \
-    hidden_hand_slots[I]->enabled = false;                                             \
-    card_cost_markers[I]->enabled = cost_cutoff > (I) && total_cards_left > (I);       \
+#define UPDATE_CARD_COST_MARKERS(I)                                                  \
+    hidden_hand_slots[I]->enabled = false;                                           \
+    card_cost_markers[I]->enabled = cost_cutoff > (I) && total_cards_left > (I);     \
     card_remainder_markers[I]->enabled = cost_cutoff <= I && total_cards_left > (I); \
     if (cost_cutoff <= I)                                                            \
-        release_effect(card_ready_glows[I])
+    release_effect(card_ready_glows[I])
     UPDATE_CARD_COST_MARKERS(0);
     UPDATE_CARD_COST_MARKERS(1);
     UPDATE_CARD_COST_MARKERS(2);
@@ -134,12 +134,9 @@ void PlayerInfoPanel::update_runtime()
     for (int i = 0; i < cost_cutoff; ++i) {
         if (card_ready_glows[i] == 0) {
             const unsigned short effect_id = (i > 0) + InfoEffectObject::FirstCardReadyGlow;
-            card_ready_glows[i] = effects->spawn_effect(
-                    effect_id,
-                    card_charge_gauges[i]->position_x,
-                    card_charge_gauges[i]->position_y,
-                    direction,
-                    1, 0);
+            card_ready_glows[i] =
+                effects->spawn_effect(effect_id, card_charge_gauges[i]->position_x,
+                                      card_charge_gauges[i]->position_y, direction, 1, 0);
         }
     }
 }

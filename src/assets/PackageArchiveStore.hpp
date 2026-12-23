@@ -26,11 +26,9 @@ struct PackageArchiveStore {
 extern PackageArchiveStore g_package_archive_store;
 
 typedef char PackageArchiveStoreSize[sizeof(PackageArchiveStore) == 0x3c ? 1 : -1];
-typedef char PackageArchiveNamesOffset[
-    offsetof(PackageArchiveStore, names) == 0x1c ? 1 : -1];
-typedef char PackageArchiveEntriesOffset[
-    offsetof(PackageArchiveStore, entries) == 0x2c ? 1 : -1];
-typedef char PackageArchiveCountOffset[
-    offsetof(PackageArchiveStore, archive_count) == 0x38 ? 1 : -1];
+typedef char PackageArchiveNamesOffset[offsetof(PackageArchiveStore, names) == 0x1c ? 1 : -1];
+typedef char PackageArchiveEntriesOffset[offsetof(PackageArchiveStore, entries) == 0x2c ? 1 : -1];
+typedef char
+    PackageArchiveCountOffset[offsetof(PackageArchiveStore, archive_count) == 0x38 ? 1 : -1];
 
 } // namespace th105

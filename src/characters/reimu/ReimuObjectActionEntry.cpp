@@ -55,7 +55,7 @@ void ReimuObject::finalize_action()
         goto zero_scales_angle_and_positive_sequence;
     case 804:
         attack_state.remaining_hits = 5;
-angle_and_positive_sequence:
+    angle_and_positive_sequence:
         rotation_z = spawn_params[SpawnParamHeading];
         if (spawn_params[SpawnParamVariant] > 0.0f)
             select_sequence(spawn_params[SpawnParamVariant]);
@@ -82,7 +82,7 @@ angle_and_positive_sequence:
         shared_parameters = spawn_params;
         attack_state.skill_index = 0;
         attack_state.remaining_hits = 2;
-zero_scales_angle_and_positive_sequence:
+    zero_scales_angle_and_positive_sequence:
         scale_x = 0.0f;
         scale_y = 0.0f;
         rotation_z = shared_parameters[0];
@@ -100,10 +100,8 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             float payload[3] = {rotation_z, 0.0f, 1.0f};
-            spawn_parented_related_object(
-                ReimuObjectYoukaiBuster, position_x, position_y,
-                facing,
-                1, payload, 3);
+            spawn_parented_related_object(ReimuObjectYoukaiBuster, position_x, position_y, facing,
+                                          1, payload, 3);
         }
         if (sequence_index == 4) {
             scale_x = unsigned_random_as_float(20) * 0.01f + 1.0f;
@@ -157,10 +155,8 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             float payload[3] = {0.0f, 0.0f, 2.0f};
-            spawn_parented_related_object(
-                ReimuObjectJoochijin, position_x, position_y,
-                facing,
-                1, payload, 3);
+            spawn_parented_related_object(ReimuObjectJoochijin, position_x, position_y, facing, 1,
+                                          payload, 3);
         }
         if (sequence_index == 3)
             alpha_0 = 255.0f;
@@ -182,10 +178,8 @@ zero_scales_angle_and_positive_sequence:
         if (sequence_index == 9) {
             velocity_x = spawn_params[SpawnParamVelocityX1];
             float payload[3] = {0.0f, 0.0f, 2.0f};
-            spawn_parented_related_object(
-                ReimuObjectJoochijin, position_x, position_y,
-                facing,
-                1, payload, 3);
+            spawn_parented_related_object(ReimuObjectJoochijin, position_x, position_y, facing, 1,
+                                          payload, 3);
         }
         return;
     case ReimuObjectFuumaAkuuketsu:
@@ -201,7 +195,8 @@ zero_scales_angle_and_positive_sequence:
         if (spawn_params[SpawnParamVariant] > 0.0f)
             select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
-            attack_state.remaining_hits = owner_character->skill_levels[ReimuLevelSetsunaAkuuketsu] >= 4;
+            attack_state.remaining_hits =
+                owner_character->skill_levels[ReimuLevelSetsunaAkuuketsu] >= 4;
         if (sequence_index == 1)
             color_alpha = 0;
         if (sequence_index == 4) {
@@ -214,8 +209,7 @@ zero_scales_angle_and_positive_sequence:
         if (sequence_index == 5 || sequence_index == 6) {
             float const scaled_y = unsigned_random_as_float(40) * 0.1f;
             velocity_y = scaled_y + 2.0f;
-            scale_y = scale_x =
-                unsigned_random_as_float(50) * 0.01f + 0.5f;
+            scale_y = scale_x = unsigned_random_as_float(50) * 0.01f + 0.5f;
         }
         return;
     case ReimuObjectShoutenkyaku:
@@ -288,7 +282,8 @@ zero_scales_angle_and_positive_sequence:
         if (spawn_params[SpawnParamVariant] != 0.0f)
             select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
-            reinterpret_cast<CharacterObject *>(this)->replace_secondary_animation(992, 60.0f, 20, 1, 2);
+            reinterpret_cast<CharacterObject *>(this)->replace_secondary_animation(992, 60.0f, 20,
+                                                                                   1, 2);
         return;
     case ReimuObjectOnmyouKishinGyoku:
         scale_x = 1.5f;
@@ -346,14 +341,13 @@ zero_scales_angle_and_positive_sequence:
         if (spawn_params[SpawnParamVariant] != 0.0f)
             select_sequence(spawn_params[SpawnParamVariant]);
         switch (sequence_index) {
-        case 0: case 1: {
+        case 0:
+        case 1: {
             rotation_z = spawn_params[SpawnParamHeading];
             float payload[3] = {0.0f, 0.0f, 2.0f};
             attack_state.remaining_hits = 1;
-            spawn_unparented_related_object(
-                ReimuStoryObjectYakuyokeKigan, position_x, position_y,
-                facing,
-                1, payload, 3);
+            spawn_unparented_related_object(ReimuStoryObjectYakuyokeKigan, position_x, position_y,
+                                            facing, 1, payload, 3);
             break;
         }
         }
@@ -368,8 +362,11 @@ zero_scales_angle_and_positive_sequence:
         case 1: {
             velocity_y = 15.0f;
             attack_state.remaining_hits = 1;
-            velocity_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * 5.0;
-            velocity_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * 2.0 + velocity_y;
+            velocity_x =
+                lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) * 5.0;
+            velocity_y =
+                lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * 2.0 +
+                velocity_y;
             spin_0 = unsigned_random_as_float(40) * 0.1f - 2.0f;
             attack_state.health = spawn_params[SpawnParamHealth1];
             break;
@@ -386,7 +383,8 @@ zero_scales_angle_and_positive_sequence:
         if (spawn_params[SpawnParamVariant] != 0.0f)
             select_sequence(spawn_params[SpawnParamVariant]);
         switch (sequence_index) {
-        case Reimu::INNER_BOUNDARY: case Reimu::OUTER_BOUNDARY:
+        case Reimu::INNER_BOUNDARY:
+        case Reimu::OUTER_BOUNDARY:
             ease_0 = 1.0f;
             break;
         case Reimu::CROSSING_SHOT: {
@@ -394,10 +392,8 @@ zero_scales_angle_and_positive_sequence:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             float payload[3] = {0.0f, 0.0f, Reimu::EDGE_FLASH};
             attack_state.remaining_hits = 1;
-            spawn_unparented_related_object(
-                Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y,
-                facing,
-                1, payload, 3);
+            spawn_unparented_related_object(Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y,
+                                            facing, 1, payload, 3);
             break;
         }
         }
@@ -406,15 +402,17 @@ zero_scales_angle_and_positive_sequence:
         if (spawn_params[SpawnParamVariant] != 0.0f)
             select_sequence(spawn_params[SpawnParamVariant]);
         switch (sequence_index) {
-        case 0: case 1: case 2: {
-            scale_y = scale_x =
-                unsigned_random_as_float(10) * 0.1f + 1.0f;
+        case 0:
+        case 1:
+        case 2: {
+            scale_y = scale_x = unsigned_random_as_float(10) * 0.1f + 1.0f;
             attack_state.remaining_hits = 1;
             break;
         }
-        case 3: case 4: case 5: {
-            scale_y = scale_x =
-                unsigned_random_as_float(15) * 0.1f + 0.5f;
+        case 3:
+        case 4:
+        case 5: {
+            scale_y = scale_x = unsigned_random_as_float(15) * 0.1f + 0.5f;
             rotation_z = unsigned_random_as_float(360);
             break;
         }
@@ -424,15 +422,17 @@ zero_scales_angle_and_positive_sequence:
         if (spawn_params[SpawnParamVariant] != 0.0f)
             select_sequence(spawn_params[SpawnParamVariant]);
         switch (sequence_index) {
-        case 0: case 1: case 2: {
-            scale_y = scale_x =
-                unsigned_random_as_float(10) * 0.1f + 1.0f;
+        case 0:
+        case 1:
+        case 2: {
+            scale_y = scale_x = unsigned_random_as_float(10) * 0.1f + 1.0f;
             attack_state.remaining_hits = 1;
             break;
         }
-        case 3: case 4: case 5: {
-            scale_y = scale_x =
-                unsigned_random_as_float(15) * 0.1f + 0.5f;
+        case 3:
+        case 4:
+        case 5: {
+            scale_y = scale_x = unsigned_random_as_float(15) * 0.1f + 0.5f;
             rotation_z = unsigned_random_as_float(360);
             break;
         }
@@ -453,10 +453,9 @@ zero_scales_angle_and_positive_sequence:
             break;
         case 4:
             rotation_z = spawn_params[SpawnParamHeading];
-            spawn_params[SpawnParamHeading] = -atan2_degrees(
-                (attack_state.opponent->position_y + 100.0) - position_y,
-                facing *
-                    (attack_state.opponent->position_x - position_x));
+            spawn_params[SpawnParamHeading] =
+                -atan2_degrees((attack_state.opponent->position_y + 100.0) - position_y,
+                               facing * (attack_state.opponent->position_x - position_x));
             attack_state.remaining_hits = 1;
             break;
         case 5:

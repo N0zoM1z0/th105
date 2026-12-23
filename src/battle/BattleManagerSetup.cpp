@@ -15,7 +15,6 @@
 
 namespace th105 {
 
-
 void CBattleManager::prepare_battle_setup(MatchSetup *setup)
 {
     char path[260];
@@ -23,8 +22,7 @@ void CBattleManager::prepare_battle_setup(MatchSetup *setup)
     if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
         get_replay_storage()->load_setup_slot(0, setup);
     } else if (get_session_setup_option() == SESSION_REPLAY_RECORD) {
-        get_replay_storage()->reset_slots(
-            1, get_game_mode());
+        get_replay_storage()->reset_slots(1, get_game_mode());
         get_replay_storage()->save_setup_slot(0, setup);
     }
 

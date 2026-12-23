@@ -9,8 +9,8 @@ struct IniFile {
 
     bool has_file(const char *path);
     unsigned int read_uint(const char *section, const char *key);
-    unsigned long read_string(
-        const char *section, const char *key, char *output, unsigned long size);
+    unsigned long read_string(const char *section, const char *key, char *output,
+                              unsigned long size);
 };
 
 extern IniFile g_configex_ini;

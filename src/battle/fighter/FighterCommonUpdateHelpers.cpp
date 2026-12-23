@@ -13,8 +13,7 @@ bool __fastcall is_in_basic_movement_range(Character *fighter)
 void __fastcall update_air_recovery(Character *fighter)
 {
     if ((fighter->attack_state.collision_frame->state_flags & PatSuppressAirRecovery) != 0 ||
-        fighter->limit >= 100 ||
-        fighter->attack_state.health <= 0 ||
+        fighter->limit >= 100 || fighter->attack_state.health <= 0 ||
         static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter))) {
         return;
     }
@@ -46,12 +45,10 @@ void __fastcall update_air_recovery(Character *fighter)
     }
 
     if (fighter->input_horizontal != 0 &&
-        (fighter->input_d | fighter->input_c |
-         fighter->input_b | fighter->input_a) != 0) {
+        (fighter->input_d | fighter->input_c | fighter->input_b | fighter->input_a) != 0) {
         fighter->limit = 0;
         update_fighter_facing_from_other_x(fighter);
-        if (fighter->facing *
-                fighter->input_horizontal > 0) {
+        if (fighter->facing * fighter->input_horizontal > 0) {
             fighter->set_action(FighterAirRecoverForward);
             return;
         }

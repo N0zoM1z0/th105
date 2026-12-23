@@ -3,25 +3,26 @@
 #include <map>
 
 class CDesignObjectBase;
-typedef std::_Tree<std::_Tmap_traits<unsigned int, CDesignObjectBase *,
-    std::less<unsigned int>, std::allocator<std::pair<const unsigned int, CDesignObjectBase *> >,
-    false> > DesignLoaderTree;
+typedef std::_Tree<
+    std::_Tmap_traits<unsigned int, CDesignObjectBase *, std::less<unsigned int>,
+                      std::allocator<std::pair<const unsigned int, CDesignObjectBase *> >, false> >
+    DesignLoaderTree;
 
 // The tree allocates one node at a time.
 struct DesignLoaderNodeType : DesignLoaderTree {
     typedef _Nodeptr Pointer;
 };
-template __forceinline DesignLoaderNodeType::Pointer std::_Allocate(
-    size_t, DesignLoaderNodeType::Pointer);
+template __forceinline DesignLoaderNodeType::Pointer std::_Allocate(size_t,
+                                                                    DesignLoaderNodeType::Pointer);
 
 // Keep the SDK rotations for the inside-child cases. The outer rotations
 // belong to the insertion fixup and also finish the parent/color updates.
 template __declspec(noinline) void DesignLoaderTree::_Lrotate(DesignLoaderTree::_Nodeptr);
 template __declspec(noinline) void DesignLoaderTree::_Rrotate(DesignLoaderTree::_Nodeptr);
 
-template<>
+template <>
 DesignLoaderTree::iterator DesignLoaderTree::_Insert(bool add_left, _Nodeptr where,
-    const value_type &value)
+                                                     const value_type &value)
 {
     if (max_size() - 1 <= _Mysize)
         _THROW(length_error, "map/set<T> too long");
@@ -41,7 +42,7 @@ DesignLoaderTree::iterator DesignLoaderTree::_Insert(bool add_left, _Nodeptr whe
             _Rmost() = inserted;
     }
 
-    for (_Nodeptr node = inserted; _Color(_Parent(node)) == _Red; ) {
+    for (_Nodeptr node = inserted; _Color(_Parent(node)) == _Red;) {
         if (_Parent(node) == _Left(_Parent(_Parent(node)))) {
             where = _Right(_Parent(_Parent(node)));
             if (_Color(where) == _Red) {

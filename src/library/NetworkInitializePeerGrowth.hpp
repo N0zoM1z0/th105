@@ -7,16 +7,17 @@
 
 typedef std::vector<th105::NetworkPeerRecord> InitializePeers;
 
-template<>
-template<>
-__declspec(noinline) th105::NetworkPeerRecord *InitializePeers::_Umove<th105::NetworkPeerRecord *>(
-    th105::NetworkPeerRecord *first, th105::NetworkPeerRecord *last,
-    th105::NetworkPeerRecord *destination)
+template <>
+template <>
+__declspec(noinline) th105::NetworkPeerRecord *
+InitializePeers::_Umove<th105::NetworkPeerRecord *>(th105::NetworkPeerRecord *first,
+                                                    th105::NetworkPeerRecord *last,
+                                                    th105::NetworkPeerRecord *destination)
 {
     return stdext::_Unchecked_uninitialized_move(first, last, destination, this->_Alval);
 }
 
-template<>
+template <>
 void InitializePeers::_Insert_n(iterator where, size_type count, const value_type &value)
 {
 #if _HAS_ITERATOR_DEBUGGING

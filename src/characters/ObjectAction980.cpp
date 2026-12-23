@@ -26,8 +26,7 @@ void CharacterObjectEx<FighterType, ObjectType>::start_common_particle()
     if (sequence_index == 1) {
         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         velocity_y = 1.0f;
-        float const scale =
-            unsigned_random_as_float(5) * 0.01f + 0.2f;
+        float const scale = unsigned_random_as_float(5) * 0.01f + 0.2f;
         color_alpha = 0;
         scale_x = scale;
         scale_y = scale;

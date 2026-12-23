@@ -116,10 +116,8 @@ unsigned int CDPP_REPLAY::serialize(void *buffer)
 
     unsigned char compressed_size = encode_score_payload(
         reinterpret_cast<const unsigned char *>(&decoded),
-        reinterpret_cast<unsigned char *>(value) -
-            reinterpret_cast<unsigned char *>(&decoded),
-        output + 2,
-        254);
+        reinterpret_cast<unsigned char *>(value) - reinterpret_cast<unsigned char *>(&decoded),
+        output + 2, 254);
     output[1] = compressed_size;
     return compressed_size + 2;
 }
@@ -127,9 +125,8 @@ unsigned int CDPP_REPLAY::serialize(void *buffer)
 void CDPP_REPLAY::parse(const unsigned char *input)
 {
     ReplayPacketRecord decoded;
-    decode_score_payload(
-        input + 2, input[1],
-        reinterpret_cast<unsigned char *>(&decoded), sizeof(decoded));
+    decode_score_payload(input + 2, input[1], reinterpret_cast<unsigned char *>(&decoded),
+                         sizeof(decoded));
 
     frame_count = decoded.frame_count;
     replay_end = decoded.replay_end;
@@ -149,14 +146,9 @@ void CDPP_REPLAY::parse(const unsigned char *input)
     }
 }
 
-int CNetworkClient::send_simple_packet(
-    IPacket *packet, int option)
+int CNetworkClient::send_simple_packet(IPacket *packet, int option)
 {
-    return transport.send_client(
-        packet_buffer,
-        packet->serialize(packet_buffer),
-        option,
-        0);
+    return transport.send_client(packet_buffer, packet->serialize(packet_buffer), option, 0);
 }
 
 void CNetworkBase::flush_replay_values()
@@ -177,11 +169,7 @@ void CNetworkClient::pump_replay_request()
         packet.match_serial = match_serial;
         packet.first_frame = replay_frames_received;
         IPacket *request = &packet;
-        transport.send_client(
-            packet_buffer,
-            request->serialize(packet_buffer),
-            0x20,
-            0);
+        transport.send_client(packet_buffer, request->serialize(packet_buffer), 0x20, 0);
     }
 }
 
@@ -189,18 +177,14 @@ void CNetworkBase::save_replay_if_enabled()
 {
     char path[260];
     if (g_configex_ini.has_file(connect_config_file) &&
-        g_configex_ini.read_uint(
-            connect_config_section, network_save_replay_key)) {
+        g_configex_ini.read_uint(connect_config_section, network_save_replay_key)) {
         ScopedLock scope(&input_lock);
         replay_storage->reset_locked();
         for (std::deque<unsigned short>::iterator it = replay_values.begin();
-             it != replay_values.end();
-             ++it) {
-            replay_storage->queue_control_word(
-                *it);
+             it != replay_values.end(); ++it) {
+            replay_storage->queue_control_word(*it);
         }
-        replay_storage->build_filename(
-            path, profile.names[0], profile.names[1]);
+        replay_storage->build_filename(path, profile.names[0], profile.names[1]);
         replay_storage->save(path);
         replay_storage->reset_locked();
     }
@@ -219,13 +203,9 @@ void ReplayStorage::reset_locked()
     selected_slot->clear_controls();
 }
 
-typedef char CDPP_INPUT_size[
-    sizeof(CDPP_INPUT) == 0x24 ? 1 : -1];
-typedef char CDPP_REPLAY_size[
-    sizeof(CDPP_REPLAY) == 0x28 ? 1 : -1];
-typedef char ReplayPacketDequeOwner_size[
-    sizeof(ReplayPacketDequeOwner) == 0x28 ? 1 : -1];
-typedef char ReplayPacketRecord_size[
-    sizeof(ReplayPacketRecord) == 0x100 ? 1 : -1];
+typedef char CDPP_INPUT_size[sizeof(CDPP_INPUT) == 0x24 ? 1 : -1];
+typedef char CDPP_REPLAY_size[sizeof(CDPP_REPLAY) == 0x28 ? 1 : -1];
+typedef char ReplayPacketDequeOwner_size[sizeof(ReplayPacketDequeOwner) == 0x28 ? 1 : -1];
+typedef char ReplayPacketRecord_size[sizeof(ReplayPacketRecord) == 0x100 ? 1 : -1];
 
 } // namespace th105

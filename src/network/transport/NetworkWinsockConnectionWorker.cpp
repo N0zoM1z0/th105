@@ -31,8 +31,7 @@ struct NetworkConnectionRequestHeader {
 
 extern "C" unsigned long __stdcall network_winsock_connection_thread(void *parameter)
 {
-    NetworkConnectionHandoff *handoff =
-        static_cast<NetworkConnectionHandoff *>(parameter);
+    NetworkConnectionHandoff *handoff = static_cast<NetworkConnectionHandoff *>(parameter);
     CNetworkUDP *owner = handoff->owner;
     void *pacing_handle = owner->connection_worker.native_handle();
     // The packet owners stay separate.
@@ -67,7 +66,8 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
     bool auxiliary_bound = false;
     unsigned int auxiliary = socket(AF_INET, SOCK_DGRAM, 0);
     if (auxiliary != 0xffffffffU) {
-        if (bind(auxiliary, reinterpret_cast<const sockaddr *>(&local), sizeof(NetworkSocketAddress)) >= 0)
+        if (bind(auxiliary, reinterpret_cast<const sockaddr *>(&local),
+                 sizeof(NetworkSocketAddress)) >= 0)
             auxiliary_bound = true;
         else
             closesocket(auxiliary);
@@ -86,21 +86,31 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
                 probe.claimed_endpoint = published;
                 probe.port = 0;
                 sendto(owner->socket, reinterpret_cast<const char *>(&probe),
-                    sizeof(NetworkConnectionProbe), 0, reinterpret_cast<const sockaddr *>(&published), sizeof(NetworkSocketAddress));
+                       sizeof(NetworkConnectionProbe), 0,
+                       reinterpret_cast<const sockaddr *>(&published),
+                       sizeof(NetworkSocketAddress));
                 if (auxiliary_bound)
                     sendto(auxiliary, reinterpret_cast<const char *>(&probe),
-                        sizeof(NetworkConnectionProbe), 0, reinterpret_cast<const sockaddr *>(&published), sizeof(NetworkSocketAddress));
+                           sizeof(NetworkConnectionProbe), 0,
+                           reinterpret_cast<const sockaddr *>(&published),
+                           sizeof(NetworkSocketAddress));
                 probe.claimed_endpoint = owner->previous_endpoint;
                 probe.port = probe_count;
                 sendto(owner->socket, reinterpret_cast<const char *>(&probe),
-                    sizeof(NetworkConnectionProbe), 0, reinterpret_cast<const sockaddr *>(&owner->previous_endpoint), sizeof(NetworkSocketAddress));
+                       sizeof(NetworkConnectionProbe), 0,
+                       reinterpret_cast<const sockaddr *>(&owner->previous_endpoint),
+                       sizeof(NetworkSocketAddress));
                 probe.port = owner->local_port + probe_count;
                 sendto(owner->socket, reinterpret_cast<const char *>(&probe),
-                    sizeof(NetworkConnectionProbe), 0, reinterpret_cast<const sockaddr *>(&owner->previous_endpoint), sizeof(NetworkSocketAddress));
+                       sizeof(NetworkConnectionProbe), 0,
+                       reinterpret_cast<const sockaddr *>(&owner->previous_endpoint),
+                       sizeof(NetworkSocketAddress));
                 if (auxiliary_bound) {
                     probe.port = ntohs(local.port) + probe_count;
                     sendto(owner->socket, reinterpret_cast<const char *>(&probe),
-                        sizeof(NetworkConnectionProbe), 0, reinterpret_cast<const sockaddr *>(&owner->previous_endpoint), sizeof(NetworkSocketAddress));
+                           sizeof(NetworkConnectionProbe), 0,
+                           reinterpret_cast<const sockaddr *>(&owner->previous_endpoint),
+                           sizeof(NetworkSocketAddress));
                 }
                 if (probe_count++ > 32) {
                     ++owner->endpoint_index;
@@ -114,8 +124,9 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
                 }
                 request_count = 0;
             } else if (owner->connection_state == TransportJoinPending) {
-                sendto(owner->socket, reinterpret_cast<const char *>(request_bytes),
-                    request_size, 0, reinterpret_cast<const sockaddr *>(&published), sizeof(NetworkSocketAddress));
+                sendto(owner->socket, reinterpret_cast<const char *>(request_bytes), request_size,
+                       0, reinterpret_cast<const sockaddr *>(&published),
+                       sizeof(NetworkSocketAddress));
                 if (request_count++ > 100)
                     owner->connection_state = TransportFailed;
                 probe_count = 0;

@@ -97,7 +97,7 @@ void Suika::finalize_action()
     case FighterAirAttack8A:
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        if (velocity_x>8.0f) {
+        if (velocity_x > 8.0f) {
             velocity_x = 8.0f;
         }
         if (velocity_x < -8.0f) {
@@ -512,12 +512,12 @@ void Suika::finalize_action()
         acceleration_y = 0.1f;
         dispatch_character_wave_handle(19);
         for (float index = 0; index < 8.0f; index += 1.0f) {
-            payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(40))) + (index * 45.0 - 20.0);
+            payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(40))) +
+                         (index * 45.0 - 20.0);
             payload[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(12))) + 16.0;
             payload[2] = 0;
-            spawn_owned_object_via_manager(FighterObjectStoryCarrier, position_x, position_y + 100.0,
-                                           facing, 1, payload,
-                                           3);
+            spawn_owned_object_via_manager(FighterObjectStoryCarrier, position_x,
+                                           position_y + 100.0, facing, 1, payload, 3);
         }
         return;
     }

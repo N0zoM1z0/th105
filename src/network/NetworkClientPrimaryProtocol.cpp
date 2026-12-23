@@ -33,8 +33,7 @@ unsigned char CNetworkClient::finish_session()
     critical->enter();
     IPacket *packet = &input_packet;
     unsigned char *buffer = packet_buffer;
-    transport.send_client(
-        buffer, packet->serialize(buffer), 80, &packet->result.value);
+    transport.send_client(buffer, packet->serialize(buffer), 80, &packet->result.value);
     critical->leave();
     return false;
 }
@@ -45,8 +44,7 @@ void CNetworkClient::update_delay(int value)
     CDPP_DELAY packet;
     CDPP_DELAY *request = &packet;
     request->delay = value;
-    transport.send_client(
-        packet_buffer, request->serialize(packet_buffer), 0, 0);
+    transport.send_client(packet_buffer, request->serialize(packet_buffer), 0, 0);
 }
 
 void NetworkInputEndpoint::advance_delay_queue()

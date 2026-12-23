@@ -19,13 +19,15 @@ struct NetworkProbeReport {
 #pragma pack(pop)
 
 static __forceinline void probe_peer(CNetworkUDP &state, unsigned int slot,
-    const NetworkProbeReport &report, void *timer_event, unsigned long wait_ms)
+                                     const NetworkProbeReport &report, void *timer_event,
+                                     unsigned long wait_ms)
 {
     CNetworkUDP *const owner = &state;
     EnterCriticalSection(&owner->peer_lock.native);
     if (owner->records[slot].slot != -1) {
-        sendto(owner->socket, reinterpret_cast<const char *>(&report), sizeof(NetworkProbeReport), 0,
-               reinterpret_cast<const sockaddr *>(&owner->records[slot].endpoint), sizeof(NetworkSocketAddress));
+        sendto(owner->socket, reinterpret_cast<const char *>(&report), sizeof(NetworkProbeReport),
+               0, reinterpret_cast<const sockaddr *>(&owner->records[slot].endpoint),
+               sizeof(NetworkSocketAddress));
         if (owner->records[slot].missed_probes++ >= 10)
             owner->remove_peer(slot);
         LeaveCriticalSection(&owner->peer_lock.native);
@@ -41,8 +43,7 @@ extern "C" unsigned long __stdcall network_udp_service_thread(void *parameter)
     unsigned int slot;
     void *timer_event = CreateEventA(0, 0, 0, 0);
     NetworkUdpPacketStorage storage;
-    NetworkProbeReport &report =
-        *reinterpret_cast<NetworkProbeReport *>(storage.packet.payload);
+    NetworkProbeReport &report = *reinterpret_cast<NetworkProbeReport *>(storage.packet.payload);
     report.opcode = TransportCapacityReport;
     while (owner->running) {
         const unsigned int active = owner->active_count;
@@ -62,8 +63,10 @@ extern "C" unsigned long __stdcall network_udp_service_thread(void *parameter)
         }
         EnterCriticalSection(&owner->endpoint_lock.native);
         if (owner->connection_state == TransportConnected) {
-            sendto(owner->socket, reinterpret_cast<const char *>(&report), sizeof(NetworkProbeReport), 0,
-                   reinterpret_cast<const sockaddr *>(&owner->primary_endpoint), sizeof(NetworkSocketAddress));
+            sendto(owner->socket, reinterpret_cast<const char *>(&report),
+                   sizeof(NetworkProbeReport), 0,
+                   reinterpret_cast<const sockaddr *>(&owner->primary_endpoint),
+                   sizeof(NetworkSocketAddress));
             if (owner->primary_missed_probes++ >= 10)
                 owner->connection_state = TransportFailed;
         }

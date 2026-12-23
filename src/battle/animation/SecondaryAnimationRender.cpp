@@ -9,16 +9,12 @@
 
 namespace th105 {
 
-extern "C" SecondaryAnimationPoint *__stdcall D3DXVec2Hermite(
-    SecondaryAnimationPoint *destination,
-    const SecondaryAnimationPoint *point1,
-    const SecondaryAnimationPoint *tangent1,
-    const SecondaryAnimationPoint *point2,
-    const SecondaryAnimationPoint *tangent2,
-    float amount);
-extern "C" SecondaryAnimationPoint *__stdcall D3DXVec2Normalize(
-    SecondaryAnimationPoint *destination,
-    const SecondaryAnimationPoint *source);
+extern "C" SecondaryAnimationPoint *__stdcall
+D3DXVec2Hermite(SecondaryAnimationPoint *destination, const SecondaryAnimationPoint *point1,
+                const SecondaryAnimationPoint *tangent1, const SecondaryAnimationPoint *point2,
+                const SecondaryAnimationPoint *tangent2, float amount);
+extern "C" SecondaryAnimationPoint *__stdcall
+D3DXVec2Normalize(SecondaryAnimationPoint *destination, const SecondaryAnimationPoint *source);
 
 void SecondaryAnimation::set_vertex_color(unsigned int color)
 {
@@ -42,9 +38,9 @@ void SecondaryAnimation::update_secondary()
     if (expired_spans != 0) {
         if (static_cast<int>(motion_samples.size()) > expired_spans) {
             motion_samples.pop_back();
-            strip_edge_points.erase(
-                strip_edge_points.end() - 2 * subdivisions_per_span * expired_spans,
-                strip_edge_points.end());
+            strip_edge_points.erase(strip_edge_points.end() -
+                                        2 * subdivisions_per_span * expired_spans,
+                                    strip_edge_points.end());
         } else {
             motion_samples.clear();
             strip_edge_points.clear();
@@ -56,9 +52,7 @@ void SecondaryAnimation::update_secondary()
         return;
 
     // Keep the newest sample and strip vertices at the front.
-    motion_samples.push_front(SecondaryAnimationPoint(
-        owner->position_x,
-        owner->position_y));
+    motion_samples.push_front(SecondaryAnimationPoint(owner->position_x, owner->position_y));
 
     SecondaryAnimationPoint zero(0.0f, 0.0f);
     SecondaryAnimationPoint normal;
@@ -96,16 +90,10 @@ void SecondaryAnimation::update_secondary()
         start_tangent = previous_center;
         previous_center = *second_sample;
         for (int index = subdivisions_per_span - 1; index >= 0; --index) {
-
-            D3DXVec2Hermite(
-                &center,
-                first_sample,
-                &zero,
-                second_sample,
-                &start_tangent,
-                static_cast<float>(index) / subdivisions_per_span);
-            D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(
-                previous_center.y - center.y, center.x - previous_center.x));
+            D3DXVec2Hermite(&center, first_sample, &zero, second_sample, &start_tangent,
+                            static_cast<float>(index) / subdivisions_per_span);
+            D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(previous_center.y - center.y,
+                                                                center.x - previous_center.x));
             normal *= half_width;
             strip_edge_points.push_front(center + normal);
             strip_edge_points.push_front(center - normal);
@@ -124,22 +112,15 @@ void SecondaryAnimation::update_secondary()
         previous_center.y = 0.0f;
         end_tangent = previous_center;
 
-        strip_edge_points.erase(
-            strip_edge_points.begin(),
-            strip_edge_points.begin() + 2 * subdivisions_per_span);
+        strip_edge_points.erase(strip_edge_points.begin(),
+                                strip_edge_points.begin() + 2 * subdivisions_per_span);
 
         previous_center = *third_sample;
         for (int index = subdivisions_per_span - 1; index >= 0; --index) {
-
-            D3DXVec2Hermite(
-                &center,
-                second_sample,
-                &start_tangent,
-                third_sample,
-                &end_tangent,
-                static_cast<float>(index) / subdivisions_per_span);
-            D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(
-                previous_center.y - center.y, center.x - previous_center.x));
+            D3DXVec2Hermite(&center, second_sample, &start_tangent, third_sample, &end_tangent,
+                            static_cast<float>(index) / subdivisions_per_span);
+            D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(previous_center.y - center.y,
+                                                                center.x - previous_center.x));
             normal *= half_width;
             strip_edge_points.push_front(center + normal);
             strip_edge_points.push_front(center - normal);
@@ -147,16 +128,10 @@ void SecondaryAnimation::update_secondary()
         }
 
         for (int index = subdivisions_per_span - 1; index >= 0; --index) {
-
-            D3DXVec2Hermite(
-                &center,
-                first_sample,
-                &zero,
-                second_sample,
-                &start_tangent,
-                static_cast<float>(index) / subdivisions_per_span);
-            D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(
-                previous_center.y - center.y, center.x - previous_center.x));
+            D3DXVec2Hermite(&center, first_sample, &zero, second_sample, &start_tangent,
+                            static_cast<float>(index) / subdivisions_per_span);
+            D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(previous_center.y - center.y,
+                                                                center.x - previous_center.x));
             normal *= half_width;
             strip_edge_points.push_front(center + normal);
             strip_edge_points.push_front(center - normal);
@@ -172,22 +147,15 @@ void SecondaryAnimation::update_secondary()
         start_tangent = motion_samples[2] - motion_samples[0];
         end_tangent = motion_samples[3] - motion_samples[1];
 
-        strip_edge_points.erase(
-            strip_edge_points.begin(),
-            strip_edge_points.begin() + 2 * subdivisions_per_span);
+        strip_edge_points.erase(strip_edge_points.begin(),
+                                strip_edge_points.begin() + 2 * subdivisions_per_span);
 
         previous_center = *third_sample;
         for (int index = subdivisions_per_span - 1; index >= 0; --index) {
-
-            D3DXVec2Hermite(
-                &center,
-                second_sample,
-                &start_tangent,
-                third_sample,
-                &end_tangent,
-                static_cast<float>(index) / subdivisions_per_span);
-            D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(
-                previous_center.y - center.y, center.x - previous_center.x));
+            D3DXVec2Hermite(&center, second_sample, &start_tangent, third_sample, &end_tangent,
+                            static_cast<float>(index) / subdivisions_per_span);
+            D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(previous_center.y - center.y,
+                                                                center.x - previous_center.x));
             normal *= half_width;
             strip_edge_points.push_front(center + normal);
             strip_edge_points.push_front(center - normal);
@@ -195,16 +163,10 @@ void SecondaryAnimation::update_secondary()
         }
 
         for (int index = subdivisions_per_span - 1; index >= 0; --index) {
-
-            D3DXVec2Hermite(
-                &center,
-                first_sample,
-                &zero,
-                second_sample,
-                &start_tangent,
-                static_cast<float>(index) / subdivisions_per_span);
-            D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(
-                previous_center.y - center.y, center.x - previous_center.x));
+            D3DXVec2Hermite(&center, first_sample, &zero, second_sample, &start_tangent,
+                            static_cast<float>(index) / subdivisions_per_span);
+            D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(previous_center.y - center.y,
+                                                                center.x - previous_center.x));
             normal *= half_width;
             strip_edge_points.push_front(center + normal);
             strip_edge_points.push_front(center - normal);
@@ -215,8 +177,7 @@ void SecondaryAnimation::update_secondary()
     }
 }
 
-SecondaryAnimation::SecondaryAnimation()
-    : texture_handle(0), vertices(0)
+SecondaryAnimation::SecondaryAnimation() : texture_handle(0), vertices(0)
 {
 }
 
@@ -228,13 +189,9 @@ SecondaryAnimation::~SecondaryAnimation()
     }
 }
 
-void SecondaryAnimation::initialize(
-    ::AnimationObject *object,
-    const CharacterFrameData *frame,
-    float half_width,
-    int sample_span_limit,
-    int subdivisions_per_span,
-    int blend_mode)
+void SecondaryAnimation::initialize(::AnimationObject *object, const CharacterFrameData *frame,
+                                    float half_width, int sample_span_limit,
+                                    int subdivisions_per_span, int blend_mode)
 {
     owner = object;
     this->half_width = half_width;
@@ -253,19 +210,16 @@ void SecondaryAnimation::initialize(
     strip_edge_points.push_front(motion_samples.front());
 
     unread_frame_marker = -1;
-    texture_handle =
-        owner->texture_handles->at(static_cast<short>(frame->texture_index_bits));
+    texture_handle = owner->texture_handles->at(static_cast<short>(frame->texture_index_bits));
     unsigned int texture_width;
     unsigned int texture_height;
-    g_title_resource_manager.get_texture_size(
-        texture_handle, &texture_width, &texture_height);
+    g_title_resource_manager.get_texture_size(texture_handle, &texture_width, &texture_height);
     texture_u_extent =
         static_cast<float>(static_cast<short>(frame->texture_width_bits)) / texture_width;
     texture_v_extent =
         static_cast<float>(static_cast<short>(frame->texture_height_bits)) / texture_height;
 
-    int vertex_count =
-        2 * this->sample_span_limit * this->subdivisions_per_span + 2;
+    int vertex_count = 2 * this->sample_span_limit * this->subdivisions_per_span + 2;
     vertices = new SpriteVertex[vertex_count];
     for (int i = 0; i < vertex_count; ++i) {
         vertices[i].z = 0.0f;
@@ -296,25 +250,19 @@ void SecondaryAnimation::render_secondary()
     }
 
     for (unsigned int i = 0; i < point_count; i += 2) {
-        float v = i /
-            static_cast<float>(point_count) * texture_v_extent;
+        float v = i / static_cast<float>(point_count) * texture_v_extent;
         vertices[i + 1].v = v;
         vertices[i].v = vertices[i + 1].v;
     }
 
     g_renderer.set_blend_mode(blend_mode);
     g_renderer.set_sampler_filter(D3DFilterLinear);
-    g_renderer.submit_textured_primitive(
-        texture_handle,
-        D3DPrimitiveTriangleStrip,
-        point_count - 2,
-        vertices,
-        sizeof(SpriteVertex),
-        D3DVertexScreenColorTexture);
+    g_renderer.submit_textured_primitive(texture_handle, D3DPrimitiveTriangleStrip, point_count - 2,
+                                         vertices, sizeof(SpriteVertex),
+                                         D3DVertexScreenColorTexture);
     g_renderer.set_sampler_filter(D3DFilterPoint);
 }
 
-typedef char SecondaryAnimationPoint_size[
-    sizeof(SecondaryAnimationPoint) == 0x08 ? 1 : -1];
+typedef char SecondaryAnimationPoint_size[sizeof(SecondaryAnimationPoint) == 0x08 ? 1 : -1];
 
 } // namespace th105

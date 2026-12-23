@@ -14,8 +14,7 @@ void BG16::render_front()
     g_renderer.set_sampler_filter(D3DFilterLinear);
     g_renderer.set_blend_mode(RenderBlendAdditive);
 
-    float vertical_scale = (lookup_orientation_sine(2 * animation_tick) + 6.0) *
-        0.1f;
+    float vertical_scale = (lookup_orientation_sine(2 * animation_tick) + 6.0) * 0.1f;
 
     detail_sprites[2].reset_transform();
     {

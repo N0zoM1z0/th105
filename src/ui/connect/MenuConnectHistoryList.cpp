@@ -25,8 +25,9 @@ bool CMenuConnect::load_history_list()
         list_rows.push_back(config->connect_history[i]);
         text += config->connect_history[i] + "<br>";
     }
-    list_texture = g_title_resource_manager.create_text_texture(
-        text.c_str(), &g_profile_ui_font, 256, 256, 0, 0).value;
+    list_texture = g_title_resource_manager
+                       .create_text_texture(text.c_str(), &g_profile_ui_font, 256, 256, 0, 0)
+                       .value;
     list_tile.set_texture(list_texture, 0, 0, 256, 16);
     list_cursor.bind_vertical(get_combined_menu_input(), list_rows.size(), 1);
     return true;

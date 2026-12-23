@@ -21,8 +21,7 @@ void apply_se_percent(int value)
     do {
         g_wave_service_lifetime.set_handle_gain(*current, 1.0f);
         ++current;
-    } while (reinterpret_cast<int>(current) <
-             reinterpret_cast<int>(g_indexed_event_handles + 128));
+    } while (reinterpret_cast<int>(current) < reinterpret_cast<int>(g_indexed_event_handles + 128));
 }
 
 } // namespace th105

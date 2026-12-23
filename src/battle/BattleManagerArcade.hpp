@@ -12,12 +12,11 @@ struct ArcadeOpponentProgress {
     unsigned char opponent_swap_pending;
 };
 
-typedef char ArcadeOpponentProgress_match_offset[
-    offsetof(ArcadeOpponentProgress, match_number) == 0x0c ? 1 : -1];
-typedef char ArcadeOpponentProgress_swap_offset[
-    offsetof(ArcadeOpponentProgress, opponent_swap_pending) == 0x10 ? 1 : -1];
-typedef char ArcadeOpponentProgress_extent[
-    sizeof(ArcadeOpponentProgress) == 0x14 ? 1 : -1];
+typedef char ArcadeOpponentProgress_match_offset
+    [offsetof(ArcadeOpponentProgress, match_number) == 0x0c ? 1 : -1];
+typedef char ArcadeOpponentProgress_swap_offset
+    [offsetof(ArcadeOpponentProgress, opponent_swap_pending) == 0x10 ? 1 : -1];
+typedef char ArcadeOpponentProgress_extent[sizeof(ArcadeOpponentProgress) == 0x14 ? 1 : -1];
 
 struct CBattleManagerArcade : CBattleManager {
     CBattleManagerArcade();
@@ -33,6 +32,7 @@ struct CBattleManagerArcade : CBattleManager {
 };
 
 typedef char BattleManagerArcadeSize[sizeof(CBattleManagerArcade) == 0x5c8 ? 1 : -1];
-typedef char BattleManagerArcadeProgress[offsetof(CBattleManagerArcade, arcade_progress) == 0x5b4 ? 1 : -1];
+typedef char
+    BattleManagerArcadeProgress[offsetof(CBattleManagerArcade, arcade_progress) == 0x5b4 ? 1 : -1];
 
 } // namespace th105

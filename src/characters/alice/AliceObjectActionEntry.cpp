@@ -12,16 +12,15 @@
 using namespace th105;
 
 namespace th105 {
-#define AIM_AT_OPPONENT()                                                                                    \
+#define AIM_AT_OPPONENT()                                                                        \
     {                                                                                            \
-        rotation_z = -atan2_degrees(                                                             \
-            attack_state.opponent->position_y + 100.0 - position_y,          \
-            attack_state.opponent->position_x - position_x);                 \
+        rotation_z = -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y,      \
+                                    attack_state.opponent->position_x - position_x);             \
         dx_squared_0 =                                                                           \
             (parent_object->position_x - position_x) * (parent_object->position_x - position_x); \
         dy_squared_1 =                                                                           \
             (parent_object->position_y - position_y) * (parent_object->position_y - position_y); \
-        float const distance = sqrt(dy_squared_1 + dx_squared_0);            \
+        float const distance = sqrt(dy_squared_1 + dx_squared_0);                                \
         distance_2 = distance;                                                                   \
         scale_x = distance_2 * 0.00390625;                                                       \
     }
@@ -120,7 +119,7 @@ void AliceObject::finalize_action()
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index >= 7) {
             random_0 = selector_random_roll(15) + 5;
-            float product = random_float(15)*0.1f;
+            float product = random_float(15) * 0.1f;
             scale_y = scale_x = product + 0.5;
         }
         return;
@@ -210,7 +209,7 @@ void AliceObject::finalize_action()
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
-            set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         if (sequence_index == 2) {
             payload[0] = 0;
             payload[1] = 0;
@@ -232,7 +231,8 @@ void AliceObject::finalize_action()
         if (sequence_index == 0) {
             velocity_x = spawn_params[SpawnParamVelocityX0];
             velocity_y = spawn_params[SpawnParamVelocityY1];
-            attack_state.remaining_hits = owner_character->skill_levels[AliceLevelNingyouKasou] >= 4;
+            attack_state.remaining_hits =
+                owner_character->skill_levels[AliceLevelNingyouKasou] >= 4;
         }
         if (sequence_index == 2) {
             payload[0] = 0;
@@ -302,10 +302,8 @@ void AliceObject::finalize_action()
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 5;
-            spawn_unparented_related_object(
-                AliceObjectNingyouSensou, position_x - facing * 140,
-                position_y, facing, 1,
-                payload, 3);
+            spawn_unparented_related_object(AliceObjectNingyouSensou, position_x - facing * 140,
+                                            position_y, facing, 1, payload, 3);
         }
         return;
     }
@@ -339,7 +337,8 @@ void AliceObject::finalize_action()
     case Alice::DOLL_CHAIN_PROJECTILE:
         attack_state.skill_index = 11;
         select_sequence(spawn_params[SpawnParamVariant]);
-        if (sequence_index == 0 || sequence_index == 3 || sequence_index == 5 || sequence_index == 6)
+        if (sequence_index == 0 || sequence_index == 3 || sequence_index == 5 ||
+            sequence_index == 6)
             attack_state.remaining_hits = 1;
         if (sequence_index == 2 || sequence_index == 4)
             growth_0 = 0.4f;
@@ -465,7 +464,7 @@ void AliceObject::finalize_action()
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            float const dx = attack_state.opponent->position_x-position_x;
+            float const dx = attack_state.opponent->position_x - position_x;
             float const magnitude = fabs(static_cast<double>(dx));
             velocity_x = magnitude / 42.0;
             if (velocity_x < 2)
@@ -540,7 +539,7 @@ void AliceObject::finalize_action()
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            float const dx = attack_state.opponent->position_x-position_x;
+            float const dx = attack_state.opponent->position_x - position_x;
             float const magnitude = fabs(static_cast<double>(dx));
             velocity_x = magnitude / 22.0;
             if (velocity_x < 2)
@@ -624,7 +623,7 @@ void AliceObject::finalize_action()
         if (sequence_index == 7 && parent_object)
             AIM_AT_OPPONENT();
         if (sequence_index == 8) {
-            spin_0 = (static_cast<int>(spawn_params[SpawnParamOrdinal3])%2) * 4 - 2.0;
+            spin_0 = (static_cast<int>(spawn_params[SpawnParamOrdinal3]) % 2) * 4 - 2.0;
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 0;
             scale_x = 4;
@@ -674,7 +673,7 @@ void AliceObject::finalize_action()
         }
         if (sequence_index == 21 || sequence_index == 22) {
             rotation_z = spawn_params[SpawnParamHeading];
-            set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 23) {
             scale_y = scale_x = 2.5f;
@@ -704,7 +703,7 @@ void AliceObject::finalize_action()
     case Alice::SPELL_COMMANDED_DOLL:
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 6)
-            scale_y = scale_x = random_float(10)*0.1f + 0.5;
+            scale_y = scale_x = random_float(10) * 0.1f + 0.5;
         return;
 
     case AliceStoryObjectSuicideSquad: {
@@ -713,7 +712,7 @@ void AliceObject::finalize_action()
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
-            set_velocity_polar(spawn_params[SpawnParamHeading],spawn_params[SpawnParamSpeed]);
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         if (sequence_index == 3) {
             payload[0] = 0;
             payload[1] = 0;

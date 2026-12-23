@@ -25,25 +25,18 @@ CNetworkUDP::~CNetworkUDP()
     }
 }
 
-typedef char CNetworkWinsockSize[
-    sizeof(CNetworkWinsock) == 0x5c ? 1 : -1];
-typedef char NetworkPeerIndex_size[
-    sizeof(NetworkPeerIndex) == 0x0c ? 1 : -1];
-typedef char NetworkPendingTreeSize[sizeof(NetworkPendingTree)==0x0c?1:-1];
-typedef char CNetworkUDP_size[
-    sizeof(CNetworkUDP) == 0x200 ? 1 : -1];
-typedef char CNetworkUDP_heap_offset[
-    offsetof(CNetworkUDP, request_data) == 0x78 ? 1 : -1];
-typedef char CNetworkUDP_records_offset[
-    offsetof(CNetworkUDP, records) == 0x108 ? 1 : -1];
-typedef char CNetworkUDP_endpoint_offset[
-    offsetof(CNetworkUDP, endpoints) == 0x14c ? 1 : -1];
-typedef char CNetworkUDP_pending_tokens_offset[
-    offsetof(CNetworkUDP, pending_tokens) == 0x168 ? 1 : -1];
-typedef char CNetworkUDP_event_offset[
-    offsetof(CNetworkUDP, send_ready_event) == 0x1e0 ? 1 : -1];
-typedef char CNetworkUDP_final_critical_offset[
-    offsetof(CNetworkUDP, send_queue_lock) == 0x1e4 ? 1 : -1];
+typedef char CNetworkWinsockSize[sizeof(CNetworkWinsock) == 0x5c ? 1 : -1];
+typedef char NetworkPeerIndex_size[sizeof(NetworkPeerIndex) == 0x0c ? 1 : -1];
+typedef char NetworkPendingTreeSize[sizeof(NetworkPendingTree) == 0x0c ? 1 : -1];
+typedef char CNetworkUDP_size[sizeof(CNetworkUDP) == 0x200 ? 1 : -1];
+typedef char CNetworkUDP_heap_offset[offsetof(CNetworkUDP, request_data) == 0x78 ? 1 : -1];
+typedef char CNetworkUDP_records_offset[offsetof(CNetworkUDP, records) == 0x108 ? 1 : -1];
+typedef char CNetworkUDP_endpoint_offset[offsetof(CNetworkUDP, endpoints) == 0x14c ? 1 : -1];
+typedef char
+    CNetworkUDP_pending_tokens_offset[offsetof(CNetworkUDP, pending_tokens) == 0x168 ? 1 : -1];
+typedef char CNetworkUDP_event_offset[offsetof(CNetworkUDP, send_ready_event) == 0x1e0 ? 1 : -1];
+typedef char
+    CNetworkUDP_final_critical_offset[offsetof(CNetworkUDP, send_queue_lock) == 0x1e4 ? 1 : -1];
 
 } // namespace th105
 

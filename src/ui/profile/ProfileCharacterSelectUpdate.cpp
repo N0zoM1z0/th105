@@ -24,15 +24,14 @@ bool CProfileCharacterSelect::update()
     if (input->hold.buttons[InputButtonA] == 1) {
         dispatch_indexed_event(SystemSoundConfirm);
         if (roster_cursors[ROW_CURSOR].selection < back_row) {
-            CProfileDeckEdit *menu = new CProfileDeckEdit(
-                edited_profile, character_id, &character_stand);
+            CProfileDeckEdit *menu =
+                new CProfileDeckEdit(edited_profile, character_id, &character_stand);
             install_menu_object(menu);
             return true;
         }
         return false;
-    } else if (
-        input->hold.buttons[InputButtonB] == 1 ||
-        is_menu_initial_press(ScanEscape, false, false, false)) {
+    } else if (input->hold.buttons[InputButtonB] == 1 ||
+               is_menu_initial_press(ScanEscape, false, false, false)) {
         dispatch_indexed_event(SystemSoundCancel);
         return false;
     }

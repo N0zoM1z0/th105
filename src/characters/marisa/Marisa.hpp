@@ -29,27 +29,28 @@ public:
     short orbit_attack_ticks;
     float orbit_angle;
     float orbit_angular_step;
-    __forceinline void aim_short(short low,short high);
-    __forceinline void aimed_story_polaris_unique(int xoff,double height);
+    __forceinline void aim_short(short low, short high);
+    __forceinline void aimed_story_polaris_unique(int xoff, double height);
     __forceinline void dash_dust(bool reverse);
-    __forceinline void dash_effects(bool reverse,double height,bool ahead);
-    __forceinline void decelerate(double step,bool clear);
+    __forceinline void dash_effects(bool reverse, double height, bool ahead);
+    __forceinline void decelerate(double step, bool clear);
     __forceinline bool entry(short seq);
     __forceinline void ground_face();
     __forceinline void idle_motion();
-    __forceinline th105::Character * peer();
+    __forceinline th105::Character *peer();
     __forceinline void rising_trail();
-    __forceinline void shot_b_fan(int xoff,double height,int angle_step=-10);
-    __forceinline void meteonic_debris_burst(bool air,bool phase);
+    __forceinline void shot_b_fan(int xoff, double height, int angle_step = -10);
+    __forceinline void meteonic_debris_burst(bool air, bool phase);
     __forceinline int signed_facing();
-    __forceinline void spawn_offset(int object,int xoff,double height,float *packet,int count);
-    __forceinline void spell_flash(int xoff,double height,int window);
+    __forceinline void spawn_offset(int object, int xoff, double height, float *packet, int count);
+    __forceinline void spell_flash(int xoff, double height, int window);
 };
 
-typedef char MarisaOrbiterLayout[
-    offsetof(Marisa, orbit_command) == 0x7a4 &&
-    offsetof(Marisa, orbit_lifetime_ticks) == 0x7a6 &&
-    offsetof(Marisa, orbit_attack_ticks) == 0x7a8 &&
-    offsetof(Marisa, orbit_angle) == 0x7ac &&
-    offsetof(Marisa, orbit_angular_step) == 0x7b0 ? 1 : -1];
+typedef char MarisaOrbiterLayout[offsetof(Marisa, orbit_command) == 0x7a4 &&
+                                         offsetof(Marisa, orbit_lifetime_ticks) == 0x7a6 &&
+                                         offsetof(Marisa, orbit_attack_ticks) == 0x7a8 &&
+                                         offsetof(Marisa, orbit_angle) == 0x7ac &&
+                                         offsetof(Marisa, orbit_angular_step) == 0x7b0
+                                     ? 1
+                                     : -1];
 typedef char MarisaAllocationSize[sizeof(Marisa) == 0x7b4 ? 1 : -1];

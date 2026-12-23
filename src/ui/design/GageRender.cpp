@@ -102,8 +102,8 @@ void CGage::render(float x, float y)
 
     g_title_resource_manager.bind_texture(texture_handle, 0);
     g_renderer.device->SetFVF(D3DVertexScreenColorTexture);
-    g_renderer.device->DrawPrimitiveUP(
-        D3DPrimitiveTriangleStrip, 2, vertices, sizeof(SpriteVertex));
+    g_renderer.device->DrawPrimitiveUP(D3DPrimitiveTriangleStrip, 2, vertices,
+                                       sizeof(SpriteVertex));
 }
 #pragma float_control(pop)
 

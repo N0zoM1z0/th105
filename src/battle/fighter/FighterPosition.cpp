@@ -5,21 +5,18 @@ namespace th105 {
 
 void __fastcall integrate_and_clamp_fighter_position(Character *fighter)
 {
-    if (fighter->attack_state.hit_stop != 0 ||
-        fighter->attack_state.opponent->time_stop != 0) {
+    if (fighter->attack_state.hit_stop != 0 || fighter->attack_state.opponent->time_stop != 0) {
         return;
     }
 
-    const float delta_x =
-        (fighter->facing) *
-        (fighter->body_overlap_x + fighter->velocity_x +
-         fighter->attack_state.opponent->outgoing_push_x) *
-        fighter->horizontal_movement_scale;
+    const float delta_x = (fighter->facing) *
+                          (fighter->body_overlap_x + fighter->velocity_x +
+                           fighter->attack_state.opponent->outgoing_push_x) *
+                          fighter->horizontal_movement_scale;
 
     const signed char edge = fighter->classify_fighter_x_boundary();
     if (0.0 <= delta_x * edge &&
-        static_cast<char>(
-            fighter->stage_surface_blocks_x_move(delta_x)) == 0) {
+        static_cast<char>(fighter->stage_surface_blocks_x_move(delta_x)) == 0) {
         fighter->position_x += delta_x;
     }
 

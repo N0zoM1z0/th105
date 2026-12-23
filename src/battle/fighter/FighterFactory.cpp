@@ -7,9 +7,7 @@
 
 namespace th105 {
 
-int FighterPhaseContext::create_fighter_for_slot(
-    int slot,
-    const MatchSetup::Side *setup)
+int FighterPhaseContext::create_fighter_for_slot(int slot, const MatchSetup::Side *setup)
 {
     Character *fighter = 0;
 

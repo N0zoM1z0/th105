@@ -31,7 +31,6 @@ private:
     GuideOverlay guides[2];
 };
 
-typedef char CMenuSelect_size_must_be_0x1c4[
-    sizeof(CMenuSelect) == 0x1C4 ? 1 : -1];
+typedef char CMenuSelect_size_must_be_0x1c4[sizeof(CMenuSelect) == 0x1C4 ? 1 : -1];
 
 } // namespace th105

@@ -27,11 +27,12 @@ void __fastcall release_owned_pointer_buffer(void *buffer);
 
 struct CInfoManagerBase;
 
-typedef char Fighter_spell_owner_layout[
-    sizeof(SpellDeck) == 0x68 &&
-    offsetof(Character, spell_deck) == 0x4f0 &&
-    offsetof(Character, card_gauge) == 0x558 &&
-    offsetof(Character, hand) == 0x55c ? 1 : -1];
+typedef char Fighter_spell_owner_layout[sizeof(SpellDeck) == 0x68 &&
+                                                offsetof(Character, spell_deck) == 0x4f0 &&
+                                                offsetof(Character, card_gauge) == 0x558 &&
+                                                offsetof(Character, hand) == 0x55c
+                                            ? 1
+                                            : -1];
 
 // The selector's integer result drives the battle manager's guard dispatch.
 enum GuardOutcome {

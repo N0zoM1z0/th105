@@ -16,8 +16,8 @@ void CBattleManager::enter_battle_phase(int phase)
     case BattlePhaseRoundIntro:
         reset_fighter_round_counters(fighters[0]);
         reset_fighter_round_counters(fighters[1]);
-        g_info_manager->publish_transition_effect(
-            static_cast<signed char>(round_intro_index) + InfoEffectObject::FirstRoundIntro);
+        g_info_manager->publish_transition_effect(static_cast<signed char>(round_intro_index) +
+                                                  InfoEffectObject::FirstRoundIntro);
         if (round_intro_index == 0)
             g_info_manager->show_bgm_banner(400.0f);
         fighters[0]->attack_state.health = fighters[0]->attack_state.max_health;

@@ -12,28 +12,14 @@ void AnimationObject::prepare_render_transform()
     sprite.reset_transform();
     sprite.scale_x(facing);
 
-    sprite.scale_x(
-        scale_x,
-        (center_x + pivot_x) *
-            facing);
+    sprite.scale_x(scale_x, (center_x + pivot_x) * facing);
 
-    sprite.scale_y(
-        scale_y,
-        pivot_y - center_y);
+    sprite.scale_y(scale_y, pivot_y - center_y);
 
-    sprite.rotate_xyz(
-        rotation_x,
-        rotation_y,
-        facing * rotation_z,
-        (center_x + pivot_x) *
-            facing,
-        pivot_y - center_y,
-        0.0f);
+    sprite.rotate_xyz(rotation_x, rotation_y, facing * rotation_z, (center_x + pivot_x) * facing,
+                      pivot_y - center_y, 0.0f);
 
-    sprite.translate(
-        (-facing) * pivot_x,
-        -pivot_y,
-        0.0f);
+    sprite.translate((-facing) * pivot_x, -pivot_y, 0.0f);
 
     if (screen_space) {
         sprite.translate(position_x, position_y, 0.0f);
@@ -54,32 +40,15 @@ void AnimationObject::render_stage_projection()
     sprite.reset_transform();
     sprite.scale_x(facing);
 
-    sprite.scale_x(
-        scale_x,
-        (center_x + pivot_x) *
-            facing);
+    sprite.scale_x(scale_x, (center_x + pivot_x) * facing);
 
-    sprite.scale_y(
-        scale_y,
-        pivot_y - center_y);
+    sprite.scale_y(scale_y, pivot_y - center_y);
 
-    sprite.rotate_xyz(
-        rotation_x,
-        rotation_y,
-        facing * rotation_z,
-        (center_x + pivot_x) *
-            facing,
-        pivot_y - center_y,
-        0.0f);
+    sprite.rotate_xyz(rotation_x, rotation_y, facing * rotation_z, (center_x + pivot_x) * facing,
+                      pivot_y - center_y, 0.0f);
 
-    sprite.translate(
-        (-facing) * pivot_x,
-        -pivot_y,
-        0.0f);
-    sprite.translate(
-        position_x,
-        -position_y - stage_projection_y_offset,
-        0.0f);
+    sprite.translate((-facing) * pivot_x, -pivot_y, 0.0f);
+    sprite.translate(position_x, -position_y - stage_projection_y_offset, 0.0f);
 
     g_battle_object_manager->apply_stage_projection(&sprite);
     g_battle_camera.apply_to_sprite(&sprite);

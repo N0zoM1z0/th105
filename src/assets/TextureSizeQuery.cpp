@@ -3,8 +3,8 @@
 
 namespace th105 {
 
-void TitleResourceManager::get_texture_size(
-    unsigned int handle, unsigned int *width, unsigned int *height)
+void TitleResourceManager::get_texture_size(unsigned int handle, unsigned int *width,
+                                            unsigned int *height)
 {
     if (handle == 0) {
         *width = 256;

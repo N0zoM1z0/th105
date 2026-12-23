@@ -83,7 +83,7 @@ namespace th105 {
             SPAWN_UNPARENTED(YoumuObjectHanshaGekaiZanB, 1, 3);                                    \
             payload[2] = 1;                                                                        \
             SPAWN_UNPARENTED(YoumuObjectHanshaGekaiZanB, 1, 3);                                    \
-            if (!hard_only || g_battle_difficulty == DifficultyLunatic) {                        \
+            if (!hard_only || g_battle_difficulty == DifficultyLunatic) {                          \
                 for (int n = 0; n < 4; ++n) {                                                      \
                     fragments[0] = RANDOM_FLOAT(360);                                              \
                     fragments[1] = static_cast<float>(RANDOM_FLOAT(50) * 0.1f) + 5.0;              \

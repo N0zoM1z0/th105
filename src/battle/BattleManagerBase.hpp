@@ -17,12 +17,12 @@ struct WorldAabb;
 
 // enter_battle_phase arguments and the pipeline each one selects.
 enum BattlePhase {
-    BattlePhaseEntrance = 0,  // the fighters enter; the BGM or scenario starts
-    BattlePhaseRoundIntro = 1,  // waits for the HUD's round-start request
+    BattlePhaseEntrance = 0,   // the fighters enter; the BGM or scenario starts
+    BattlePhaseRoundIntro = 1, // waits for the HUD's round-start request
     BattlePhaseFight = 2,
-    BattlePhaseKnockout = 3,  // the round or story card is over
+    BattlePhaseKnockout = 3, // the round or story card is over
     BattlePhaseMatchEnd = 4,
-    BattlePhaseResult = 5,  // win quote or story epilogue lines
+    BattlePhaseResult = 5, // win quote or story epilogue lines
     BattlePhaseEndMenu = 6,
 };
 
@@ -30,8 +30,8 @@ enum BattlePhase {
 enum BattleFrameResult {
     BattleFrameContinue = 0,
     BattleFrameLeave = 1,  // back to character or scenario select
-    BattleFrameQuit = 2,  // back to the title
-    BattleFrameEnding = 3,  // the story is complete
+    BattleFrameQuit = 2,   // back to the title
+    BattleFrameEnding = 3, // the story is complete
 };
 
 // The 17-slot base vtable at 0x006C3624 owns the collision lists. Normal,
@@ -72,87 +72,47 @@ struct CBattleManagerBase : ::Environment {
     // Collision resolution, run on the manager's lists each frame.
     void reset_collision_extents();
     void accumulate_collision_extents(const LocalAabb *first, const LocalAabb *second);
-    void accumulate_float_collision_extents(
-        WorldAabb *first,
-        WorldAabb *second);
-    int test_and_accumulate_float_aabb_overlap(
-        WorldAabb *first,
-        WorldAabb *second);
-    void transform_local_aabb_to_world(
-        const ::AnimationObject *actor,
-        const LocalAabb *local,
-        WorldAabb *world);
-    void accumulate_descriptor_extents(
-        const LocalAabb *first,
-        const struct ShapeWords *descriptor,
-        const LocalAabb *second);
-    void accumulate_descriptor_pair_extents(
-        const LocalAabb *first,
-        const struct ShapeWords *first_descriptor,
-        const LocalAabb *second,
-        const struct ShapeWords *second_descriptor);
-    bool try_reversal_contact(
-        ::AttackObject *candidate,
-        Character *fighter);
-    bool try_graze_attack(
-        ::AttackObject *candidate,
-        Character *fighter);
+    void accumulate_float_collision_extents(WorldAabb *first, WorldAabb *second);
+    int test_and_accumulate_float_aabb_overlap(WorldAabb *first, WorldAabb *second);
+    void transform_local_aabb_to_world(const ::AnimationObject *actor, const LocalAabb *local,
+                                       WorldAabb *world);
+    void accumulate_descriptor_extents(const LocalAabb *first, const struct ShapeWords *descriptor,
+                                       const LocalAabb *second);
+    void accumulate_descriptor_pair_extents(const LocalAabb *first,
+                                            const struct ShapeWords *first_descriptor,
+                                            const LocalAabb *second,
+                                            const struct ShapeWords *second_descriptor);
+    bool try_reversal_contact(::AttackObject *candidate, Character *fighter);
+    bool try_graze_attack(::AttackObject *candidate, Character *fighter);
     void emit_effect_at_collision_center(short effect_code, unsigned char direction);
-    int test_descriptor_point_inside(
-        const LocalAabb *aabb,
-        const struct ShapeWords *descriptor,
-        int x,
-        int y);
-    int test_aabb_against_descriptor_shape(
-        const LocalAabb *first,
-        const struct ShapeWords *descriptor,
-        const LocalAabb *second);
-    int test_descriptor_shapes_overlap(
-        const LocalAabb *first,
-        const struct ShapeWords *first_descriptor,
-        const LocalAabb *second,
-        const struct ShapeWords *second_descriptor);
+    int test_descriptor_point_inside(const LocalAabb *aabb, const struct ShapeWords *descriptor,
+                                     int x, int y);
+    int test_aabb_against_descriptor_shape(const LocalAabb *first,
+                                           const struct ShapeWords *descriptor,
+                                           const LocalAabb *second);
+    int test_descriptor_shapes_overlap(const LocalAabb *first,
+                                       const struct ShapeWords *first_descriptor,
+                                       const LocalAabb *second,
+                                       const struct ShapeWords *second_descriptor);
     // A hit in any pair contributes to the shared collision extents.
-    int test_attack_against_primary_box(
-        ::AttackObject *first,
-        ::AttackObject *second);
-    int test_hurt_boxes_overlap(
-        ::AttackObject *source,
-        ::AttackObject *other);
-    int test_attack_against_hurt_boxes(
-        ::AttackObject *source,
-        ::AttackObject *other);
-    bool try_damage_object(
-        ::AttackObject *source,
-        ::AttackObject *other);
-    bool try_reflect_object(
-        ::AttackObject *source,
-        ::AttackObject *other);
-    void resolve_object_clash(
-        ::AttackObject *left,
-        ::AttackObject *right);
+    int test_attack_against_primary_box(::AttackObject *first, ::AttackObject *second);
+    int test_hurt_boxes_overlap(::AttackObject *source, ::AttackObject *other);
+    int test_attack_against_hurt_boxes(::AttackObject *source, ::AttackObject *other);
+    bool try_damage_object(::AttackObject *source, ::AttackObject *other);
+    bool try_reflect_object(::AttackObject *source, ::AttackObject *other);
+    void resolve_object_clash(::AttackObject *left, ::AttackObject *right);
     void reset_hit_exchange_scratch(Character *owner, Character *fighter);
-    void apply_guard_crush(
-        ::AttackObject *candidate,
-        Character *fighter);
+    void apply_guard_crush(::AttackObject *candidate, Character *fighter);
     // These two apply chip and guard costs; return true if the guard broke.
     bool apply_matched_guard(::AttackObject *candidate, Character *fighter);
     bool apply_wrong_stance_guard(::AttackObject *candidate, Character *fighter);
     // Returns true when a guard outcome handled the incoming attack.
     bool resolve_guard(::AttackObject *candidate, Character *fighter);
-    void resolve_general_attack_hit(
-        ::AttackObject *candidate,
-        Character *fighter);
-    void apply_forwarded_damage(
-        ::AttackObject *candidate,
-        Character *fighter,
-        int base_damage,
-        int combo_rate_per_thousand,
-        short combo_hit_delta,
-        signed char use_live_damage_scale);
-    void resolve_attack_candidate_against_fighter(
-        ::AttackObject *candidate,
-        Character *fighter);
+    void resolve_general_attack_hit(::AttackObject *candidate, Character *fighter);
+    void apply_forwarded_damage(::AttackObject *candidate, Character *fighter, int base_damage,
+                                int combo_rate_per_thousand, short combo_hit_delta,
+                                signed char use_live_damage_scale);
+    void resolve_attack_candidate_against_fighter(::AttackObject *candidate, Character *fighter);
     void resolve_attacks_on_objects();
     void resolve_object_clashes();
     void resolve_fighter_body_collision();
@@ -188,15 +148,17 @@ struct CBattleManagerBase : ::Environment {
 extern CBattleManagerBase *g_scene_renderer;
 
 typedef char BattleManagerBaseSize[sizeof(CBattleManagerBase) == 0x8c ? 1 : -1];
-typedef char BattleManagerBaseRoundStartOffset[
-    offsetof(CBattleManagerBase, round_start_request) == 0x08 ? 1 : -1];
-typedef char BattleManagerBaseCollisionOffsets[
-    offsetof(CBattleManagerBase, overlap_left) == 0x1c &&
-    offsetof(CBattleManagerBase, fighter_hit_candidates) == 0x2c &&
-    offsetof(CBattleManagerBase, objects_with_hurt_boxes) == 0x44 &&
-    offsetof(CBattleManagerBase, object_hit_candidates) == 0x5c &&
-    offsetof(CBattleManagerBase, collision_healing_by_side) == 0x74 &&
-    offsetof(CBattleManagerBase, collision_card_drain_by_side) == 0x7c &&
-    offsetof(CBattleManagerBase, battle_phase) == 0x88 ? 1 : -1];
+typedef char BattleManagerBaseRoundStartOffset
+    [offsetof(CBattleManagerBase, round_start_request) == 0x08 ? 1 : -1];
+typedef char BattleManagerBaseCollisionOffsets
+    [offsetof(CBattleManagerBase, overlap_left) == 0x1c &&
+             offsetof(CBattleManagerBase, fighter_hit_candidates) == 0x2c &&
+             offsetof(CBattleManagerBase, objects_with_hurt_boxes) == 0x44 &&
+             offsetof(CBattleManagerBase, object_hit_candidates) == 0x5c &&
+             offsetof(CBattleManagerBase, collision_healing_by_side) == 0x74 &&
+             offsetof(CBattleManagerBase, collision_card_drain_by_side) == 0x7c &&
+             offsetof(CBattleManagerBase, battle_phase) == 0x88
+         ? 1
+         : -1];
 
 } // namespace th105

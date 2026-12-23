@@ -2,7 +2,9 @@
 #include "ui/scene/Title.hpp"
 namespace th105 {
 template <>
-SystemEffectObject *SystemEffectManager< ::SystemEffectObject>::spawn(const char *path, short display_profile, float x, float y)
+SystemEffectObject *SystemEffectManager< ::SystemEffectObject>::spawn(const char *path,
+                                                                      short display_profile,
+                                                                      float x, float y)
 {
     SystemEffectObject *object = acquire_and_link_object();
     unsigned int width, height;

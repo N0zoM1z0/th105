@@ -20,7 +20,8 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case FighterNeutralJump:
-        if ((primary_command_flags&COMMAND_HIGH_JUMP_NEUTRAL) || (input_d>0 && input_vertical < 0 && input_horizontal == 0)) {
+        if ((primary_command_flags & COMMAND_HIGH_JUMP_NEUTRAL) ||
+            (input_d > 0 && input_vertical < 0 && input_horizontal == 0)) {
             set_action(FighterHighJumpNeutral);
             return;
         }
@@ -30,7 +31,8 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case FighterForwardJump:
-        if ((primary_command_flags&COMMAND_HIGH_JUMP_FORWARD) || (input_d>0 && input_vertical < 0 && facing*input_horizontal>0))
+        if ((primary_command_flags & COMMAND_HIGH_JUMP_FORWARD) ||
+            (input_d > 0 && input_vertical < 0 && facing * input_horizontal > 0))
             set_action(FighterHighJumpForward);
         else {
             if (carry_dash_momentum == 0)
@@ -40,7 +42,8 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case FighterBackwardJump:
-        if ((primary_command_flags&COMMAND_HIGH_JUMP_BACK) || (input_d>0 && input_vertical < 0 && facing*input_horizontal < 0))
+        if ((primary_command_flags & COMMAND_HIGH_JUMP_BACK) ||
+            (input_d > 0 && input_vertical < 0 && facing * input_horizontal < 0))
             set_action(FighterHighJumpBack);
         else {
             if (carry_dash_momentum == 0)
@@ -132,7 +135,7 @@ void CharacterEx::initialize_common_action_entry()
         velocity_x = -attack_state.hit_velocity_x;
         velocity_y = attack_state.hit_velocity_y;
         acceleration_y = 0.8f;
-        if (velocity_x>0)
+        if (velocity_x > 0)
             side_0 = 1;
         if (velocity_x < 0)
             side_0 = -1;
@@ -179,8 +182,9 @@ void CharacterEx::initialize_common_action_entry()
         center_x = default_center_x;
         center_y = default_center_y;
         attack_state.hit_stop = 5;
-        emit_effect(CommonEffectWallImpact, position_x-facing * 50, position_y + 100.0, facing, 1);
-        emit_effect(CommonEffectWallBound, position_x-facing * 50, position_y + 100.0, facing, 1);
+        emit_effect(CommonEffectWallImpact, position_x - facing * 50, position_y + 100.0, facing,
+                    1);
+        emit_effect(CommonEffectWallBound, position_x - facing * 50, position_y + 100.0, facing, 1);
         velocity_x = 0;
         velocity_y = 0;
         acceleration_y = 0;
@@ -208,8 +212,9 @@ void CharacterEx::initialize_common_action_entry()
         acceleration_y = 0;
         publish_battle_layout_scalar(4.0f);
         dispatch_indexed_event_member(SystemSoundImpact);
-        emit_effect(CommonEffectWallImpact, position_x-facing * 50, position_y + 100.0, facing, 1);
-        emit_effect(CommonEffectWallBound, position_x-facing * 50, position_y + 100.0, facing, 1);
+        emit_effect(CommonEffectWallImpact, position_x - facing * 50, position_y + 100.0, facing,
+                    1);
+        emit_effect(CommonEffectWallBound, position_x - facing * 50, position_y + 100.0, facing, 1);
         rotation_z = 0;
         return;
 
@@ -440,7 +445,7 @@ void CharacterEx::initialize_common_action_entry()
         emit_effect(CommonEffectCardUse, position_x, position_y + 100.0, facing, 1);
         work_short_0 = 0;
         work_short_1 = 0;
-        if (hand_count>0) {
+        if (hand_count > 0) {
             card_4 = hand[0].record_id;
             attack_state.collision_result = CollisionHitConfirm;
             zero_velocity_acceleration();

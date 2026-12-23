@@ -14,8 +14,7 @@ struct SpellRecordCopyShort {
 
     SpellRecordCopyShort() {}
     SpellRecordCopyShort(short source) : value(source) {}
-    SpellRecordCopyShort(const SpellRecordCopyShort &source)
-        : value(source.value)
+    SpellRecordCopyShort(const SpellRecordCopyShort &source) : value(source.value)
     {
         // The record's special member loads and stores this a second time.
         value = source.value;
@@ -35,10 +34,7 @@ enum SpellRecordKind {
     SPELL_RECORD_SPELL_CARD = 2
 };
 
-enum SpellNameAtlasGeometry {
-    SPELL_NAME_ROW_HEIGHT = 16,
-    SPELL_NAMES_PER_ATLAS = 16
-};
+enum SpellNameAtlasGeometry { SPELL_NAME_ROW_HEIGHT = 16, SPELL_NAMES_PER_ATLAS = 16 };
 
 struct SpellCardRecord {
     std::string name;
@@ -56,16 +52,17 @@ struct SpellCardRecord {
     SpellCardRecord() {}
 };
 
-typedef char SpellCardRecordOffsets[
-    offsetof(SpellCardRecord, name) == 0x00 &&
-    offsetof(SpellCardRecord, kind) == 0x1c &&
-    offsetof(SpellCardRecord, kind_payload) == 0x1e &&
-    offsetof(SpellCardRecord, story_time_limit_frames) == 0x3c &&
-    offsetof(SpellCardRecord, reward_tier) == 0x3e &&
-    offsetof(SpellCardRecord, name_atlas_texture) == 0x40 &&
-    offsetof(SpellCardRecord, name_atlas_y) == 0x48 ? 1 : -1];
-typedef char SpellCardRecord_size_must_be_0x4c[
-    sizeof(SpellCardRecord) == 0x4c ? 1 : -1];
+typedef char
+    SpellCardRecordOffsets[offsetof(SpellCardRecord, name) == 0x00 &&
+                                   offsetof(SpellCardRecord, kind) == 0x1c &&
+                                   offsetof(SpellCardRecord, kind_payload) == 0x1e &&
+                                   offsetof(SpellCardRecord, story_time_limit_frames) == 0x3c &&
+                                   offsetof(SpellCardRecord, reward_tier) == 0x3e &&
+                                   offsetof(SpellCardRecord, name_atlas_texture) == 0x40 &&
+                                   offsetof(SpellCardRecord, name_atlas_y) == 0x48
+                               ? 1
+                               : -1];
+typedef char SpellCardRecord_size_must_be_0x4c[sizeof(SpellCardRecord) == 0x4c ? 1 : -1];
 
 // The layout of a VC8 std::deque<short>, for the two places that reproduce
 // inlined code by reading its length.
@@ -85,11 +82,9 @@ typedef std::map<int, SpellCardRecord> SpellRecordMap;
 // The parser never reads the receiver. The checked deque/map are passed
 // explicitly so the same parser can build per-character and common cards.
 struct SpellCardCsvLoader {
-    void parse_spell_csv_and_build_card_resources(
-        const char *character_name,
-        const char *path,
-        SpellTextureHandles *image_owner,
-        SpellRecordMap *destination);
+    void parse_spell_csv_and_build_card_resources(const char *character_name, const char *path,
+                                                  SpellTextureHandles *image_owner,
+                                                  SpellRecordMap *destination);
 };
 
 // Each loaded record borrows its textures from this resource owner.
@@ -101,10 +96,8 @@ struct SpellCardResources : SpellCardCsvLoader {
     ~SpellCardResources();
     void clear_spell_entries();
     SpellCardRecord *find_local_then_common_spell_record(int key);
-    unsigned char load_character_card_resources(
-        int character_key,
-        signed char story_mode,
-        unsigned char load_textures);
+    unsigned char load_character_card_resources(int character_key, signed char story_mode,
+                                                unsigned char load_textures);
 };
 
 typedef char SpellResourceGroupSize[sizeof(SpellCardResources) == 0x20 ? 1 : -1];
@@ -121,30 +114,24 @@ struct SpellDeck : SpellCardResources {
     void initialize_side_deck(const std::deque<short> *cards);
     void clear_resources();
 
-    void parse_spell_csv(
-        const char *character_name,
-        const char *path,
-        SpellTextureHandles *image_owner,
-        SpellRecordMap *records,
-        std::deque<short> *selected_spell_ids);
+    void parse_spell_csv(const char *character_name, const char *path,
+                         SpellTextureHandles *image_owner, SpellRecordMap *records,
+                         std::deque<short> *selected_spell_ids);
     void finalize_loaded_spell_data();
     void shuffle_draw_queue();
     void reset_draw_queue(unsigned char shuffle);
     short draw_next_card_id(); // -1 when the queue is empty.
-    unsigned char load_spell_data(
-        int character_key,
-        signed char story_mode,
-        unsigned char alternate_loader);
-    unsigned char load_spell_csv(
-        int character_key,
-        signed char story_mode,
-        std::deque<short> *selected_spell_ids);
+    unsigned char load_spell_data(int character_key, signed char story_mode,
+                                  unsigned char alternate_loader);
+    unsigned char load_spell_csv(int character_key, signed char story_mode,
+                                 std::deque<short> *selected_spell_ids);
 };
 
-typedef char SpellDataOwnerIds[
-    offsetof(SpellDeck, starting_card_ids) == 0x20 &&
-    offsetof(SpellDeck, draw_queue) == 0x34 &&
-    offsetof(SpellDeck, selected_skill_card_ids) == 0x48 ? 1 : -1];
+typedef char SpellDataOwnerIds[offsetof(SpellDeck, starting_card_ids) == 0x20 &&
+                                       offsetof(SpellDeck, draw_queue) == 0x34 &&
+                                       offsetof(SpellDeck, selected_skill_card_ids) == 0x48
+                                   ? 1
+                                   : -1];
 typedef char SpellDataOwnerSize[sizeof(SpellDeck) == 0x68 ? 1 : -1];
 
 extern SpellRecordMap g_common_spell_tree;

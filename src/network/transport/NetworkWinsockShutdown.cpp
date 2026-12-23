@@ -13,7 +13,8 @@ void __stdcall prepare_udp_shutdown(CNetworkUDP *owner)
     storage.packet.payload[0] = TransportDisconnect;
     EnterCriticalSection(&owner->endpoint_lock.native);
     sendto(owner->socket, reinterpret_cast<const char *>(storage.packet.payload), 1, 0,
-           reinterpret_cast<const sockaddr *>(&owner->primary_endpoint), sizeof(owner->primary_endpoint));
+           reinterpret_cast<const sockaddr *>(&owner->primary_endpoint),
+           sizeof(owner->primary_endpoint));
     LeaveCriticalSection(&owner->endpoint_lock.native);
     for (unsigned int slot = 0; slot < owner->records.size(); ++slot)
         owner->remove_peer(slot);

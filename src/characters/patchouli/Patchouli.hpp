@@ -14,17 +14,8 @@ public:
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
 
-    enum {
-        ELEMENT_ORB_CARD = 205,
-        CAST_ELEMENT_ORBS = 605,
-        ELEMENT_ORB = 855
-    };
-    enum ElementOrbPhase {
-        ORB_APPEARING = 0,
-        ORB_ARMED = 1,
-        ORB_RECHARGING = 2,
-        ORB_EXPIRING = 3
-    };
+    enum { ELEMENT_ORB_CARD = 205, CAST_ELEMENT_ORBS = 605, ELEMENT_ORB = 855 };
+    enum ElementOrbPhase { ORB_APPEARING = 0, ORB_ARMED = 1, ORB_RECHARGING = 2, ORB_EXPIRING = 3 };
 
     short element_orb_ticks;
     short story_target_respawn_ticks; // -1 after the target is issued.
@@ -34,38 +25,40 @@ public:
     short story_lattice_ring;
     short linked_shot_redirect_ticks;
     float skill_pushback_speed;
-    __forceinline void aim(float low,float high);
+    __forceinline void aim(float low, float high);
     __forceinline void air_fan_motion();
-    __forceinline void air_fan_tick(int xoff,double height);
-    __forceinline void burst_back_shot_b(int xoff,double height);
-    __forceinline void charge_effect(int xoff,double height);
+    __forceinline void air_fan_tick(int xoff, double height);
+    __forceinline void burst_back_shot_b(int xoff, double height);
+    __forceinline void charge_effect(int xoff, double height);
     __forceinline void circle_shot_c();
     __forceinline void dash_dust(bool reverse);
-    __forceinline void dash_effects(bool reverse,double height,bool ahead);
+    __forceinline void dash_effects(bool reverse, double height, bool ahead);
     __forceinline bool entry(short seq);
-    __forceinline void fan_shot_4b_emit(int xoff,double height,double spread);
-    __forceinline void ground_summer_red_emit(float speed,float mode);
+    __forceinline void fan_shot_4b_emit(int xoff, double height, double spread);
+    __forceinline void ground_summer_red_emit(float speed, float mode);
     __forceinline void ground_face();
-    __forceinline void ground_fan_tick(int xoff,double height);
+    __forceinline void ground_fan_tick(int xoff, double height);
     __forceinline void idle_motion();
     __forceinline void orbit_autumn_edge(float *packet);
-    __forceinline void orbit_elemental_harvester(float *packet,double radius);
-    __forceinline void orbit_story_akiba_summer(float *packet,float &angle);
-    __forceinline void pair_shot_c_emit(int bound,double center,int xoff,double height);
-    __forceinline void pair_shot_c_tick(int xoff,double height);
+    __forceinline void orbit_elemental_harvester(float *packet, double radius);
+    __forceinline void orbit_story_akiba_summer(float *packet, float &angle);
+    __forceinline void pair_shot_c_emit(int bound, double center, int xoff, double height);
+    __forceinline void pair_shot_c_tick(int xoff, double height);
     __forceinline void release_flight(int sequence);
-    __forceinline void ring_spring_wind_ground(float *packet,int xoff);
+    __forceinline void ring_spring_wind_ground(float *packet, int xoff);
     __forceinline void ring_spring_wind_surface(float *packet);
-    __forceinline void spawn_offset(int object,int xoff,double yoff,float *packet,int count);
-    __forceinline void spell_flash(int xoff,double height,int outcome);
+    __forceinline void spawn_offset(int object, int xoff, double yoff, float *packet, int count);
+    __forceinline void spell_flash(int xoff, double height, int outcome);
 };
 
-typedef char PatchouliStateOffsets[
-    offsetof(Patchouli, element_orb_ticks) == 0x7a4 &&
-    offsetof(Patchouli, story_target_respawn_ticks) == 0x7a6 &&
-    offsetof(Patchouli, story_ring_cooldown_ticks) == 0x7a8 &&
-    offsetof(Patchouli, story_lattice_tick) == 0x7aa &&
-    offsetof(Patchouli, story_lattice_ring) == 0x7ae &&
-    offsetof(Patchouli, linked_shot_redirect_ticks) == 0x7b0 &&
-    offsetof(Patchouli, skill_pushback_speed) == 0x7b4 ? 1 : -1];
+typedef char
+    PatchouliStateOffsets[offsetof(Patchouli, element_orb_ticks) == 0x7a4 &&
+                                  offsetof(Patchouli, story_target_respawn_ticks) == 0x7a6 &&
+                                  offsetof(Patchouli, story_ring_cooldown_ticks) == 0x7a8 &&
+                                  offsetof(Patchouli, story_lattice_tick) == 0x7aa &&
+                                  offsetof(Patchouli, story_lattice_ring) == 0x7ae &&
+                                  offsetof(Patchouli, linked_shot_redirect_ticks) == 0x7b0 &&
+                                  offsetof(Patchouli, skill_pushback_speed) == 0x7b4
+                              ? 1
+                              : -1];
 typedef char PatchouliAllocationSize[sizeof(Patchouli) == 0x7b8 ? 1 : -1];

@@ -10,13 +10,13 @@ namespace th105 {
 // Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
 // Skill card 100 + 4 * variant + slot selects the variant.
 enum TenshiSkillAction {
-    TenshiSkillKongiNoKen = 500, // 214
-    TenshiSkillSixQuakes = 505, // 214
-    TenshiSkillPunishmentPillar = 520, // 2N2
-    TenshiSkillGuardianKeystone = 525, // 2N2
-    TenshiSkillHisouNoIkou = 540, // 236
-    TenshiSkillHeavenEarthPress = 545, // 236
-    TenshiSkillHisouNoKen = 560, // 623
+    TenshiSkillKongiNoKen = 500,         // 214
+    TenshiSkillSixQuakes = 505,          // 214
+    TenshiSkillPunishmentPillar = 520,   // 2N2
+    TenshiSkillGuardianKeystone = 525,   // 2N2
+    TenshiSkillHisouNoIkou = 540,        // 236
+    TenshiSkillHeavenEarthPress = 545,   // 236
+    TenshiSkillHisouNoKen = 560,         // 623
     TenshiSkillScarletThoughtSword = 565 // 623
 };
 

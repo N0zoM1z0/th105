@@ -11,14 +11,9 @@ extern template __declspec(noinline) std::string &std::string::assign(const char
 
 namespace th105 {
 
-
-
-void SpellDeck::parse_spell_csv(
-    const char *character_name,
-    const char *path,
-    SpellTextureHandles *image_owner,
-    SpellRecordMap *records,
-    std::deque<short> *selected_spell_ids)
+void SpellDeck::parse_spell_csv(const char *character_name, const char *path,
+                                SpellTextureHandles *image_owner, SpellRecordMap *records,
+                                std::deque<short> *selected_spell_ids)
 {
     CsvContext reader;
     reader.load(path);
@@ -45,18 +40,11 @@ void SpellDeck::parse_spell_csv(
             const short selected_key = key;
             if (selected_ids.find(selected_key) != selected_ids.end()) {
                 char card_path[260];
-                wsprintfA(
-                    card_path,
-                    "data/card/%s/card%03d.bmp",
-                    character_name,
-                    key);
+                wsprintfA(card_path, "data/card/%s/card%03d.bmp", character_name, key);
                 unsigned card_handle;
-                handles->push_back(
-                    *g_title_resource_manager.load_texture(
-                        &card_handle,
-                        card_path,
-                        &g_spell_card_image_width,
-                        &g_spell_card_image_height));
+                handles->push_back(*g_title_resource_manager.load_texture(
+                    &card_handle, card_path, &g_spell_card_image_width,
+                    &g_spell_card_image_height));
                 parsed.card_texture_handle = handles->back();
                 atlas_text.append(parsed.name + "<br>");
                 parsed.name_atlas_y = SPELL_NAME_ROW_HEIGHT * names_in_batch++;
@@ -65,20 +53,13 @@ void SpellDeck::parse_spell_csv(
             }
             has_next_row = reader.advance_row();
             if (names_in_batch == SPELL_NAMES_PER_ATLAS || !has_next_row) {
-                TextureHandleResult atlas_texture =
-                    g_title_resource_manager.create_text_texture(
-                        atlas_text.c_str(),
-                        &g_spell_name_atlas_font,
-                        0x200,
-                        0x100,
-                        0,
-                        0);
+                TextureHandleResult atlas_texture = g_title_resource_manager.create_text_texture(
+                    atlas_text.c_str(), &g_spell_name_atlas_font, 0x200, 0x100, 0, 0);
                 handles->push_back(atlas_texture.value);
 
                 SpellRecordMap::reverse_iterator current = records->rbegin();
                 for (int index = 0; index < names_in_batch; ++index)
-                    (current++)->second.name_atlas_texture =
-                        atlas_texture;
+                    (current++)->second.name_atlas_texture = atlas_texture;
                 atlas_text.assign("", 0u);
                 names_in_batch = 0;
             }

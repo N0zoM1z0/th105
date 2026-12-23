@@ -24,8 +24,7 @@ void Menu::initialize_profile_menu()
     g_profile_ui_files.CProfileList::populate();
     int item_count = g_profile_ui_files.item_count();
     if (g_active_menu_input)
-        g_profile_global_cursor.input_counter =
-            &g_active_menu_input->hold.vertical;
+        g_profile_global_cursor.input_counter = &g_active_menu_input->hold.vertical;
     else
         g_profile_global_cursor.input_counter = 0;
     g_profile_global_cursor.selection = 0;
@@ -38,9 +37,8 @@ void Menu::render_profile_menu_footer()
 {
     if (g_profile_message_main->enabled) {
         g_profile_footer_background.CDesignBase::render();
-        g_profile_message_sprite.render(
-            g_profile_message_main->position_x + 4.0,
-            g_profile_message_main->position_y + 10.0);
+        g_profile_message_sprite.render(g_profile_message_main->position_x + 4.0,
+                                        g_profile_message_main->position_y + 10.0);
     }
 }
 
@@ -50,9 +48,8 @@ extern "C" void __stdcall render_menu_list(bool alternate)
     if (alternate) {
         g_menu_cursor_sprite.scale_x = 0.5f;
         g_menu_cursor_sprite.scale_y = 1.0f;
-        float y = (g_profile_global_cursor.selection -
-                g_profile_global_cursor.window_start) *
-                16.0 +
+        float y =
+            (g_profile_global_cursor.selection - g_profile_global_cursor.window_start) * 16.0 +
             128.0;
         g_menu_cursor_sprite.render(388.0f, y);
     }
@@ -61,22 +58,16 @@ extern "C" void __stdcall render_menu_list(bool alternate)
     do {
         float row = i;
         float y = row * 16.0 + 128.0;
-        g_profile_ui_files.render_item(
-            392.0f,
-            y,
-            i + g_profile_global_cursor.window_start);
+        g_profile_ui_files.render_item(392.0f, y, i + g_profile_global_cursor.window_start);
         ++i;
     } while (i < 16);
 }
 
-void Menu::render_profile_player_slot(
-    PlayerSlotRecord *player, float x, float y)
+void Menu::render_profile_player_slot(PlayerSlotRecord *player, float x, float y)
 {
     g_profile_player_list.CDesignBase::render_offset(x, y);
     ::CDesignObjectBase *anchor = g_profile_player_anchor;
-    player->name_sprite.render(
-            anchor->position_x + 88.0 + x,
-            anchor->position_y + 10.0 + y);
+    player->name_sprite.render(anchor->position_x + 88.0 + x, anchor->position_y + 10.0 + y);
 }
 
 void Menu::render_profile_tiles()

@@ -54,7 +54,13 @@ struct AnimationSpriteState {
     float rotation_z;
 };
 typedef char AnimationSpriteState_size[sizeof(AnimationSpriteState) == 0x12c ? 1 : -1];
-typedef char AnimationSpriteState_position_offset[offsetof(AnimationSpriteState, position_x) == 0xe8 ? 1 : -1];
-typedef char AnimationSpriteState_facing_offset[offsetof(AnimationSpriteState, facing) == 0x100 ? 1 : -1];
-typedef char AnimationSpriteState_scale_offset[offsetof(AnimationSpriteState, scale_x) == 0x118 ? 1 : -1];
-typedef char AnimationSpriteState_color_a_offset[offsetof(AnimationSpriteState, color_alpha) == 0x10f ? 1 : -1];
+typedef char AnimationSpriteState_position_offset[offsetof(AnimationSpriteState, position_x) == 0xe8
+                                                      ? 1
+                                                      : -1];
+typedef char
+    AnimationSpriteState_facing_offset[offsetof(AnimationSpriteState, facing) == 0x100 ? 1 : -1];
+typedef char
+    AnimationSpriteState_scale_offset[offsetof(AnimationSpriteState, scale_x) == 0x118 ? 1 : -1];
+typedef char
+    AnimationSpriteState_color_a_offset[offsetof(AnimationSpriteState, color_alpha) == 0x10f ? 1
+                                                                                             : -1];

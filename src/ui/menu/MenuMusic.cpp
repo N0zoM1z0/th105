@@ -56,8 +56,7 @@ bool CMenuMusic::update_primary()
 {
     HoldCounters *input = &g_active_menu_input->hold;
     MenuCursorState *cursor = cursors;
-    unsigned char row_change =
-        cursor[1].update();
+    unsigned char row_change = cursor[1].update();
     row_change += row_change;
     const int zero = 0;
     if (cursor[0].update() | row_change) {
@@ -98,16 +97,13 @@ void CMenuMusic::render()
 
     const float left_x = row_anchor->position_x + 4.0;
     const float top_y = row_anchor->position_y;
-    const float cursor_x = cursors[0].selection * 256.0 +
-        row_anchor->position_x;
-    const float cursor_y = cursors[1].selection * 16.0 +
-        row_anchor->position_y;
+    const float cursor_x = cursors[0].selection * 256.0 + row_anchor->position_x;
+    const float cursor_y = cursors[1].selection * 16.0 + row_anchor->position_y;
     render_cursor(cursor_x, cursor_y, 256.0f);
 
     const float right_x = left_x + 256.0;
     for (unsigned int row = 0; row < 16; ++row) {
-        const float y = static_cast<float>(row) * 16.0 +
-            top_y;
+        const float y = static_cast<float>(row) * 16.0 + top_y;
         music_list.render_item(left_x, y, row);
         music_list.render_item(right_x, y, row + 16);
     }

@@ -28,8 +28,8 @@ void TextFontOwner::configure(const TextFontConfig *settings)
     if (config.gradient.top_red == config.gradient.bottom_red &&
         config.gradient.top_green == config.gradient.bottom_green &&
         config.gradient.top_blue == config.gradient.bottom_blue) {
-        solid_rgb = (config.gradient.top_red << 16) |
-            (config.gradient.top_green << 8) | config.gradient.top_blue;
+        solid_rgb = (config.gradient.top_red << 16) | (config.gradient.top_green << 8) |
+                    config.gradient.top_blue;
     } else {
         if (base_color_rows)
             delete[] base_color_rows;
@@ -38,11 +38,13 @@ void TextFontOwner::configure(const TextFontConfig *settings)
         for (int y = 0; y <= last; ++y) {
             base_color_rows[y] =
                 (((config.gradient.bottom_red - config.gradient.top_red) * y / last +
-                  config.gradient.top_red) << 16) |
+                  config.gradient.top_red)
+                 << 16) |
                 (((config.gradient.bottom_green - config.gradient.top_green) * y / last +
-                  config.gradient.top_green) << 8) |
+                  config.gradient.top_green)
+                 << 8) |
                 ((config.gradient.bottom_blue - config.gradient.top_blue) * y / last +
-                  config.gradient.top_blue);
+                 config.gradient.top_blue);
         }
         active_color_rows = base_color_rows;
     }

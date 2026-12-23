@@ -11,7 +11,7 @@
 #include <string.h>
 
 extern template std::vector<IDirect3DTexture9 **>::reference
-    std::vector<IDirect3DTexture9 **>::at(std::size_t);
+std::vector<IDirect3DTexture9 **>::at(std::size_t);
 extern template std::list<unsigned>::iterator
     std::list<unsigned>::erase(std::list<unsigned>::iterator);
 
@@ -29,24 +29,23 @@ struct TextTextureLockedRect {
 
 struct TextTexture9 : D3DUnknown {
 #define TEXT_TEXTURE_SLOT(N) virtual void __stdcall slot_##N() = 0;
-    TEXT_TEXTURE_SLOT(3) TEXT_TEXTURE_SLOT(4) TEXT_TEXTURE_SLOT(5)
-    TEXT_TEXTURE_SLOT(6) TEXT_TEXTURE_SLOT(7) TEXT_TEXTURE_SLOT(8)
-    TEXT_TEXTURE_SLOT(9) TEXT_TEXTURE_SLOT(10) TEXT_TEXTURE_SLOT(11)
-    TEXT_TEXTURE_SLOT(12) TEXT_TEXTURE_SLOT(13) TEXT_TEXTURE_SLOT(14)
-    TEXT_TEXTURE_SLOT(15) TEXT_TEXTURE_SLOT(16) TEXT_TEXTURE_SLOT(17)
-    TEXT_TEXTURE_SLOT(18)
+    TEXT_TEXTURE_SLOT(3)
+    TEXT_TEXTURE_SLOT(4) TEXT_TEXTURE_SLOT(5) TEXT_TEXTURE_SLOT(6) TEXT_TEXTURE_SLOT(7)
+        TEXT_TEXTURE_SLOT(8) TEXT_TEXTURE_SLOT(9) TEXT_TEXTURE_SLOT(10) TEXT_TEXTURE_SLOT(11)
+            TEXT_TEXTURE_SLOT(12) TEXT_TEXTURE_SLOT(13) TEXT_TEXTURE_SLOT(14) TEXT_TEXTURE_SLOT(15)
+                TEXT_TEXTURE_SLOT(16) TEXT_TEXTURE_SLOT(17) TEXT_TEXTURE_SLOT(18)
 #undef TEXT_TEXTURE_SLOT
-    virtual long __stdcall LockRect(unsigned, TextTextureLockedRect *, const void *, unsigned) = 0;
+                    virtual long __stdcall LockRect(unsigned, TextTextureLockedRect *, const void *,
+                                                    unsigned) = 0;
     virtual long __stdcall UnlockRect(unsigned) = 0;
 };
 
-extern "C" long __stdcall D3DXCreateTexture(
-    D3DDevice9 *, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned,
-    TextTexture9 **);
+extern "C" long __stdcall D3DXCreateTexture(D3DDevice9 *, unsigned, unsigned, unsigned, unsigned,
+                                            unsigned, unsigned, TextTexture9 **);
 
-long __stdcall populate_text_texture(TextTexture9 **texture,
-    const char *text, TextFontOwner *font, unsigned width, unsigned requested_height,
-    unsigned *width_out, unsigned *height_out)
+long __stdcall populate_text_texture(TextTexture9 **texture, const char *text, TextFontOwner *font,
+                                     unsigned width, unsigned requested_height, unsigned *width_out,
+                                     unsigned *height_out)
 {
     __declspec(align(8)) unsigned height = requested_height;
     if (g_d3d_backend.caps.texture_caps & D3DTextureCapsSquareOnly) {
@@ -56,8 +55,7 @@ long __stdcall populate_text_texture(TextTexture9 **texture,
             height = width;
     }
     EnterCriticalSection(&g_d3d_backend.native.native);
-    long status = D3DXCreateTexture(g_d3d_backend.device, width, height,
-        1, 0, 21, 1, texture);
+    long status = D3DXCreateTexture(g_d3d_backend.device, width, height, 1, 0, 21, 1, texture);
     LeaveCriticalSection(&g_d3d_backend.native.native);
     if (status >= 0) {
         EnterCriticalSection(&g_d3d_backend.native.native);
@@ -77,16 +75,17 @@ long __stdcall populate_text_texture(TextTexture9 **texture,
     return status;
 }
 
-TextureHandleResult TitleResourceManager::create_text_texture(const char *text,
-    TextFontOwner *font, unsigned width, unsigned height,
-    unsigned *width_out, unsigned *height_out)
+TextureHandleResult TitleResourceManager::create_text_texture(const char *text, TextFontOwner *font,
+                                                              unsigned width, unsigned height,
+                                                              unsigned *width_out,
+                                                              unsigned *height_out)
 {
     ResourceHandleToken token;
     memset(&token, 0, sizeof token);
     IDirect3DTexture9 **cell = tokens.acquire(token);
     *cell = 0;
-    if (populate_text_texture(reinterpret_cast<TextTexture9 **>(cell), text,
-            font, width, height, width_out, height_out) < 0) {
+    if (populate_text_texture(reinterpret_cast<TextTexture9 **>(cell), text, font, width, height,
+                              width_out, height_out) < 0) {
         unsigned packed;
         memcpy(&packed, &token, sizeof packed);
         tokens.release(packed);

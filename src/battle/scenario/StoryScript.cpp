@@ -7,7 +7,6 @@
 #include "battle/scenario/ScenarioEventNameResolver.hpp"
 #include <windows.h>
 
-
 namespace th105 {
 extern "C" const char scenario_page_path_format[] = "data/scenario/%s/%03d.txt";
 extern "C" const char scenario_csv_prefix[] = "data/csv/";
@@ -22,8 +21,8 @@ void BattlePhaseBlock::load_next_story_page()
     ++page_index;
 }
 
-void BattlePhaseBlock::initialize_story(
-    int character_key, CInputManager *selected_input, int selected_difficulty)
+void BattlePhaseBlock::initialize_story(int character_key, CInputManager *selected_input,
+                                        int selected_difficulty)
 {
     const char *name = character_key_to_name(character_key);
     character_name.assign(name, strlen(name));

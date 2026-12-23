@@ -14,18 +14,20 @@ using namespace th105;
 // 0x004C8050: initial state of each MarisaObject action.
 namespace th105 {
 
-
-__forceinline static float random_float(int n) {
+__forceinline static float random_float(int n)
+{
     return static_cast<unsigned>(selector_random_roll(n));
 }
 
-__forceinline static float modulo_float(unsigned n) {
+__forceinline static float modulo_float(unsigned n)
+{
     return mt19937_next_u32() % n;
 }
 
 } // namespace th105
 
-void MarisaObject::finalize_action() {
+void MarisaObject::finalize_action()
+{
     velocity_x = 0;
     velocity_y = 0;
     work_float_0 = 0;
@@ -427,9 +429,8 @@ void MarisaObject::finalize_action() {
             payload[3] = sequence_index;
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
-            owner_character->spawn_owned_object_via_manager(
-                MarisaObjectMeteonicShower, position_x, position_y, facing, 1,
-                payload, 4);
+            owner_character->spawn_owned_object_via_manager(MarisaObjectMeteonicShower, position_x,
+                                                            position_y, facing, 1, payload, 4);
         }
         if (sequence_index < 4 && frame_index == 1)
             rotation_z = spawn_params[SpawnParamHeading];
@@ -486,7 +487,8 @@ void MarisaObject::finalize_action() {
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             velocity_y = 10;
-            velocity_x = ((owner_character->attack_state.opponent->position_x - position_x) / 50.0) * facing;
+            velocity_x =
+                ((owner_character->attack_state.opponent->position_x - position_x) / 50.0) * facing;
         }
         if (sequence_index == 1) {
             velocity_y = -25;
@@ -505,12 +507,9 @@ void MarisaObject::finalize_action() {
                     side_0 = 1;
                 else
                     side_0 = -1;
-                spawn_unparented_related_object(
-                    MarisaObjectUnlistedSpell212,
-                    (facing * sequence_time * 20) + position_x,
-                    position_y, facing,
-                    side_0,
-                    payload, 4);
+                spawn_unparented_related_object(MarisaObjectUnlistedSpell212,
+                                                (facing * sequence_time * 20) + position_x,
+                                                position_y, facing, side_0, payload, 4);
             }
         }
         if (sequence_index == 4)

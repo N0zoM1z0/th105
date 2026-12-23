@@ -22,8 +22,7 @@ void BG02::render_back()
     }
     detail_sprites[base].translate(-332.0f, -472.0f, 0.0f);
     detail_sprites[base].translate(draw_offset_x, draw_offset_y, 0.0f);
-    g_battle_camera.place_background_sprite(
-        &detail_sprites[base], 1.0f, 1.0f);
+    g_battle_camera.place_background_sprite(&detail_sprites[base], 1.0f, 1.0f);
     detail_sprites[base].render_rgb(rgb_adjust_red, rgb_adjust_green, rgb_adjust_blue);
 
     detail_sprites[base + 1].reset_transform();
@@ -34,8 +33,7 @@ void BG02::render_back()
         sprite.scale_z(1.0f);
     }
     detail_sprites[base + 1].translate(54.0f, -472.0f, 0.0f);
-    g_battle_camera.place_background_sprite(
-        &detail_sprites[base + 1], 1.0f, 1.0f);
+    g_battle_camera.place_background_sprite(&detail_sprites[base + 1], 1.0f, 1.0f);
     detail_sprites[base + 1].render_rgb(rgb_adjust_red, rgb_adjust_green, rgb_adjust_blue);
 
     detail_sprites[base + 2].reset_transform();
@@ -47,8 +45,7 @@ void BG02::render_back()
     }
     detail_sprites[base + 2].translate(312.0f, -472.0f, 0.0f);
     detail_sprites[base + 2].translate(draw_offset_x, draw_offset_y, 0.0f);
-    g_battle_camera.place_background_sprite(
-        &detail_sprites[base + 2], 1.0f, 1.0f);
+    g_battle_camera.place_background_sprite(&detail_sprites[base + 2], 1.0f, 1.0f);
     detail_sprites[base + 2].render_rgb(rgb_adjust_red, rgb_adjust_green, rgb_adjust_blue);
 
     g_renderer.set_sampler_filter(D3DFilterPoint);

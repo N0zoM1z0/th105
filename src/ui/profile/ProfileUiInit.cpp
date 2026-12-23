@@ -54,9 +54,9 @@ bool __cdecl initialize_profile_ui(CInputManager *input)
 
     unsigned int width;
     unsigned int height;
-    g_profile_cursor_texture = g_title_resource_manager.load_texture(profile_cursor_path, &width, &height);
-    g_menu_cursor_sprite.set_texture(
-        g_profile_cursor_texture, 0, 0, width, height);
+    g_profile_cursor_texture =
+        g_title_resource_manager.load_texture(profile_cursor_path, &width, &height);
+    g_menu_cursor_sprite.set_texture(g_profile_cursor_texture, 0, 0, width, height);
 
     g_profile_message_cursor.input_counter =
         g_active_menu_input ? &g_active_menu_input->hold.horizontal : 0;
@@ -65,9 +65,9 @@ bool __cdecl initialize_profile_ui(CInputManager *input)
     g_profile_message_cursor.item_count = 2;
     g_profile_message_cursor.page_size = 0;
 
-    g_profile_list_seat_texture = g_title_resource_manager.load_texture(profile_list_seat_path, &width, &height);
-    g_profile_character_background.set_texture(
-        g_profile_list_seat_texture, 0, 0, width, height);
+    g_profile_list_seat_texture =
+        g_title_resource_manager.load_texture(profile_list_seat_path, &width, &height);
+    g_profile_character_background.set_texture(g_profile_list_seat_texture, 0, 0, width, height);
     return true;
 }
 

@@ -26,8 +26,8 @@ int CSelect::update_selection()
     }
     if (stage_scroll_ticks) {
         --stage_scroll_ticks;
-        stage_row_offset = (1.0 - lookup_orientation_cosine(stage_scroll_ticks * 18)) *
-            0.5 * stage_scroll_start_offset;
+        stage_row_offset = (1.0 - lookup_orientation_cosine(stage_scroll_ticks * 18)) * 0.5 *
+                           stage_scroll_start_offset;
     }
     backdrop_scroll_phase = (backdrop_scroll_phase + 1) % 1024;
     back_images[0].set_uv_size(0.0f, backdrop_scroll_phase * 0.5);

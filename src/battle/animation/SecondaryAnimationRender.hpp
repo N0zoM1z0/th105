@@ -15,14 +15,9 @@ struct SecondaryAnimationPoint {
     float x;
     float y;
 
-    SecondaryAnimationPoint()
-    {
-    }
+    SecondaryAnimationPoint() {}
 
-    SecondaryAnimationPoint(float x_value, float y_value)
-        : x(x_value), y(y_value)
-    {
-    }
+    SecondaryAnimationPoint(float x_value, float y_value) : x(x_value), y(y_value) {}
 
     SecondaryAnimationPoint operator+(const SecondaryAnimationPoint &other) const
     {
@@ -66,13 +61,8 @@ public:
     SecondaryAnimation();
     ~SecondaryAnimation();
 
-    void initialize(
-        ::AnimationObject *object,
-        const CharacterFrameData *frame,
-        float half_width,
-        int sample_span_limit,
-        int subdivisions_per_span,
-        int blend_mode);
+    void initialize(::AnimationObject *object, const CharacterFrameData *frame, float half_width,
+                    int sample_span_limit, int subdivisions_per_span, int blend_mode);
     void update_secondary();
     void render_secondary();
     void set_vertex_color(unsigned int color);
@@ -103,15 +93,17 @@ private:
 };
 
 struct SecondaryAnimationLayout {
-    typedef char ExpectedLayout[
-        sizeof(SecondaryAnimation) == 0x54 &&
-        offsetof(SecondaryAnimation, sample_span_limit) == 0x04 &&
-        offsetof(SecondaryAnimation, subdivisions_per_span) == 0x08 &&
-        offsetof(SecondaryAnimation, append_samples) == 0x24 &&
-        offsetof(SecondaryAnimation, span_expiry_step) == 0x25 &&
-        offsetof(SecondaryAnimation, motion_samples) == 0x28 &&
-        offsetof(SecondaryAnimation, strip_edge_points) == 0x3c &&
-        offsetof(SecondaryAnimation, vertices) == 0x50 ? 1 : -1];
+    typedef char
+        ExpectedLayout[sizeof(SecondaryAnimation) == 0x54 &&
+                               offsetof(SecondaryAnimation, sample_span_limit) == 0x04 &&
+                               offsetof(SecondaryAnimation, subdivisions_per_span) == 0x08 &&
+                               offsetof(SecondaryAnimation, append_samples) == 0x24 &&
+                               offsetof(SecondaryAnimation, span_expiry_step) == 0x25 &&
+                               offsetof(SecondaryAnimation, motion_samples) == 0x28 &&
+                               offsetof(SecondaryAnimation, strip_edge_points) == 0x3c &&
+                               offsetof(SecondaryAnimation, vertices) == 0x50
+                           ? 1
+                           : -1];
 };
 
 } // namespace th105

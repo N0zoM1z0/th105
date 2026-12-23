@@ -4,8 +4,7 @@ template <typename FighterType, typename ObjectType>
 CharacterObjectEx<FighterType, ObjectType>::~CharacterObjectEx()
 {
     if (parent_object != 0) {
-        typename std::deque<ObjectType *>::iterator it =
-            parent_object->child_objects.begin();
+        typename std::deque<ObjectType *>::iterator it = parent_object->child_objects.begin();
         for (; it != parent_object->child_objects.end(); ++it) {
             if (*it == this) {
                 parent_object->child_objects.erase(it);
@@ -23,16 +22,15 @@ CharacterObjectEx<FighterType, ObjectType>::~CharacterObjectEx()
 }
 
 typedef CharacterObjectEx<Reimu, ReimuObject> ReimuObjectLinks;
-typedef char ReimuObjectLinks_layout[
-    offsetof(ReimuObjectLinks, parent_object) == 0x34c &&
-    offsetof(ReimuObjectLinks, child_objects) == 0x350 &&
-    offsetof(ReimuObjectLinks, graze_count) == 0x384 &&
-    offsetof(ReimuObjectLinks, clash_count) == 0x386 &&
-    sizeof(ReimuObjectLinks) == 0x388 ? 1 : -1];
-typedef char ReimuObject_size_must_be_0x388[
-    sizeof(ReimuObject) == 0x388 ? 1 : -1];
-typedef char AliceObject_size_must_be_0x38c[
-    sizeof(AliceObject) == 0x38c ? 1 : -1];
+typedef char ReimuObjectLinks_layout[offsetof(ReimuObjectLinks, parent_object) == 0x34c &&
+                                             offsetof(ReimuObjectLinks, child_objects) == 0x350 &&
+                                             offsetof(ReimuObjectLinks, graze_count) == 0x384 &&
+                                             offsetof(ReimuObjectLinks, clash_count) == 0x386 &&
+                                             sizeof(ReimuObjectLinks) == 0x388
+                                         ? 1
+                                         : -1];
+typedef char ReimuObject_size_must_be_0x388[sizeof(ReimuObject) == 0x388 ? 1 : -1];
+typedef char AliceObject_size_must_be_0x38c[sizeof(AliceObject) == 0x38c ? 1 : -1];
 
 template CharacterObjectEx<Reimu, ReimuObject>::~CharacterObjectEx();
 template CharacterObjectEx<Marisa, MarisaObject>::~CharacterObjectEx();

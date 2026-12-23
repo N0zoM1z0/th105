@@ -13,13 +13,11 @@
 #include "battle/BattleState.hpp"
 #include <windows.h>
 
-
 namespace th105 {
 
 void EventEffectStateData::initialize_effect_runtime()
 {
-    emitter.load_effect_resource_and_preallocate(
-        "data/weather/effect/effect.pat", 0);
+    emitter.load_effect_resource_and_preallocate("data/weather/effect/effect.pat", 0);
 
     resources.assign(17, 0);
     sprites.assign(17, CEffectSprite());
@@ -30,8 +28,7 @@ void EventEffectStateData::initialize_effect_runtime()
         unsigned width;
         unsigned height;
         resources[i] = g_title_resource_manager.load_texture(path, &width, &height).value;
-        sprites[i].set_texture_options(
-                resources[i], 0, 0, width, height, width >> 1, height);
+        sprites[i].set_texture_options(resources[i], 0, 0, width, height, width >> 1, height);
     }
 
     CsvContext reader;
@@ -43,8 +40,7 @@ void EventEffectStateData::initialize_effect_runtime()
         row.assign(17, 0);
         for (int i = 0; i <= 16; ++i)
             row[i] = reader.next_int();
-        sky_ids_by_stage.insert(
-            std::pair<signed char, std::vector<unsigned char> >(key, row));
+        sky_ids_by_stage.insert(std::pair<signed char, std::vector<unsigned char> >(key, row));
         if (!reader.advance_row())
             break;
     }

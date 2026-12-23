@@ -8,9 +8,7 @@
 
 namespace th105 {
 
-static __forceinline void set_sprite_scale(
-    CSprite *sprite,
-    float scale)
+static __forceinline void set_sprite_scale(CSprite *sprite, float scale)
 {
     sprite->scale_x = scale;
     sprite->scale_y = scale;
@@ -34,22 +32,17 @@ void PlayerInfoPanel::render_hand(float shift)
             else
                 x = card_charge_gauges[index]->position_x - card_scale * first_card_width;
 
-            set_sprite_scale(
-                &fighter->hand[index].card_sprite,
-                card_scale);
+            set_sprite_scale(&fighter->hand[index].card_sprite, card_scale);
         } else {
             if (side == 0)
                 x = card_charge_gauges[index]->position_x;
             else
                 x = card_charge_gauges[index]->position_x - first_card_width;
 
-            set_sprite_scale(
-                &fighter->hand[index].card_sprite,
-                1.0f);
+            set_sprite_scale(&fighter->hand[index].card_sprite, 1.0f);
         }
 
-        fighter->hand[index].card_sprite.render(
-            x, card_charge_gauges[index]->position_y + shift);
+        fighter->hand[index].card_sprite.render(x, card_charge_gauges[index]->position_y + shift);
 
         --index;
     } while (index >= 0);

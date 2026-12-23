@@ -24,18 +24,15 @@
 #include "engine/SceneResourceBootstrap.hpp"
 
 // The deque body is visible, but both calls remain.
-template __declspec(noinline) void std::deque<CInputManager *>::push_back(
-    CInputManager *const &);
+template __declspec(noinline) void std::deque<CInputManager *>::push_back(CInputManager *const &);
 
 namespace th105 {
 
 void __cdecl initialize_scene_resources()
 {
-    char names[15][16] = {
-        "sfjnv", "nbsjtb", "tblvzb", "bmjdf", "qbudipvmj",
-        "zpvnv", "sfnjmjb", "zvzvlp", "zvlbsj", "tvjlb",
-        "vepohf", "bzb", "lpnbdij", "jlv", "ufotij"
-    };
+    char names[15][16] = {"sfjnv",  "nbsjtb",  "tblvzb",  "bmjdf",  "qbudipvmj",
+                          "zpvnv",  "sfnjmjb", "zvzvlp",  "zvlbsj", "tvjlb",
+                          "vepohf", "bzb",     "lpnbdij", "jlv",    "ufotij"};
     for (int character = 0; character < CharacterCount; ++character) {
         for (unsigned offset = 0; offset < std::strlen(names[character]); ++offset)
             --names[character][offset];

@@ -16,9 +16,8 @@ void ProfileEditor::render(float x, float y)
     const int composition_bytes = std::strlen(controller.composition_text);
     const int edit_bytes = std::strlen(controller.edit_text);
     const int composition_end = composition_bytes + cursor;
-    const int display_bytes = edit_bytes > composition_end
-        ? std::strlen(controller.edit_text)
-        : composition_end;
+    const int display_bytes =
+        edit_bytes > composition_end ? std::strlen(controller.edit_text) : composition_end;
 
     for (int index = 0; index < display_bytes; ++index) {
         const int left = static_cast<int>(x) + index * cell_size / 2;
@@ -55,11 +54,9 @@ void ProfileEditor::render(float x, float y)
 
     if (caret_blink_tick % 60 < 30) {
         RECT rect;
-        SetRect(&rect,
-            static_cast<int>(x) + cursor * cell_size / 2,
-            y,
-            static_cast<int>(x) + cursor * cell_size / 2 + 1,
-            static_cast<int>(y) + cell_size + 1);
+        SetRect(&rect, static_cast<int>(x) + cursor * cell_size / 2, y,
+                static_cast<int>(x) + cursor * cell_size / 2 + 1,
+                static_cast<int>(y) + cell_size + 1);
         g_renderer.draw_rect_int(reinterpret_cast<const int *>(&rect), 0xffffffffu, 1);
     }
 }

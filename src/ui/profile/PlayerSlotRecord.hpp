@@ -39,16 +39,19 @@ private:
 
 extern PlayerSlotRecord g_player_slot_records[2];
 
-typedef char ProfileNameOffsets[
-    offsetof(PlayerSlotRecord, name_texture) == 0x00 &&
-    offsetof(PlayerSlotRecord, name_sprite) == 0x04 &&
-    offsetof(PlayerSlotRecord, profile_filename) == 0x98 &&
-    offsetof(PlayerSlotRecord, display_name) == 0xb4 ? 1 : -1];
+typedef char ProfileNameOffsets[offsetof(PlayerSlotRecord, name_texture) == 0x00 &&
+                                        offsetof(PlayerSlotRecord, name_sprite) == 0x04 &&
+                                        offsetof(PlayerSlotRecord, profile_filename) == 0x98 &&
+                                        offsetof(PlayerSlotRecord, display_name) == 0xb4
+                                    ? 1
+                                    : -1];
 typedef char ProfileInputOffset[offsetof(PlayerSlotRecord, input) == 0xd0 ? 1 : -1];
 typedef char ProfileInputOwnerOffset[offsetof(PlayerSlotRecord, input_link) == 0x138 ? 1 : -1];
 typedef char ProfilePrimaryOffset[offsetof(PlayerSlotRecord, primary) == 0x140 ? 1 : -1];
 typedef char ProfileSecondaryOffset[offsetof(PlayerSlotRecord, secondary) == 0x174 ? 1 : -1];
-typedef char ProfileRequestedInputOffset[offsetof(PlayerSlotRecord, requested_input_source) == 0x1a8 ? 1 : -1];
+typedef char ProfileRequestedInputOffset[offsetof(PlayerSlotRecord, requested_input_source) == 0x1a8
+                                             ? 1
+                                             : -1];
 typedef char ProfileDeckOffset[offsetof(PlayerSlotRecord, saved_decks) == 0x1ac ? 1 : -1];
 typedef char PlayerSlotRecordSize[sizeof(PlayerSlotRecord) == 0x33c ? 1 : -1];
 

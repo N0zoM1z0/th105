@@ -21,7 +21,7 @@
 
 // The inlined peeks and pops use the SDK's checked iterator dereference.
 template __forceinline const unsigned short &
-    std::deque<unsigned short>::const_iterator::operator*() const;
+std::deque<unsigned short>::const_iterator::operator*() const;
 
 // Keep the unchanged bound and the iterator copy inline in each erase caller.
 template __forceinline std::string::iterator std::string::end();
@@ -34,8 +34,7 @@ extern template std::string std::operator+(const char *, const std::string &);
 extern template std::string std::operator+(const std::string &, const char *);
 extern template std::string std::operator+(const std::string &, const std::string &);
 template __forceinline int std::string::compare(const char *) const;
-extern template std::string::const_iterator &
-    std::string::const_iterator::operator+=(int);
+extern template std::string::const_iterator &std::string::const_iterator::operator+=(int);
 
 namespace th105 {
 
@@ -92,32 +91,30 @@ static __forceinline void scenario_pop_inline()
 }
 
 typedef char ScenarioStringIterator_size[sizeof(std::string::iterator) == 8 ? 1 : -1];
-typedef char ScenarioConstStringIterator_size[
-    sizeof(std::string::const_iterator) == 8 ? 1 : -1];
+typedef char ScenarioConstStringIterator_size[sizeof(std::string::const_iterator) == 8 ? 1 : -1];
 
-static __forceinline void scenario_install_character(CScenarioData &scenario, CComCharacter *command)
+static __forceinline void scenario_install_character(CScenarioData &scenario,
+                                                     CComCharacter *command)
 {
     scenario.install_character(command->directory, command->directory,
-        static_cast<signed char>(command->slot), command->x, command->y,
-        command->color[0], command->color[1], command->color[2]);
+                               static_cast<signed char>(command->slot), command->x, command->y,
+                               command->color[0], command->color[1], command->color[2]);
 }
 
-static __forceinline void scenario_append_render_entry(
-    std::list<ScenarioRenderEntry> &entries,
-    const ScenarioRenderEntry &entry)
+static __forceinline void scenario_append_render_entry(std::list<ScenarioRenderEntry> &entries,
+                                                       const ScenarioRenderEntry &entry)
 {
     entries.push_back(entry);
 }
 
-static __forceinline void scenario_begin_entry_fade(
-    std::list<ScenarioRenderEntry>::iterator &entry)
+static __forceinline void scenario_begin_entry_fade(std::list<ScenarioRenderEntry>::iterator &entry)
 {
     entry->delta = -5;
 }
 
 // These checked operations are inlined in the interpreter.
-static __forceinline ScenarioRenderEntry &scenario_last_render_entry(
-    std::list<ScenarioRenderEntry> &entries)
+static __forceinline ScenarioRenderEntry &
+scenario_last_render_entry(std::list<ScenarioRenderEntry> &entries)
 {
     return entries.back();
 }
@@ -127,14 +124,12 @@ static __forceinline const char *scenario_string_data(const std::string &text)
     return text.c_str();
 }
 
-static __forceinline void scenario_append_text(std::string &text,
-    const std::string &suffix)
+static __forceinline void scenario_append_text(std::string &text, const std::string &suffix)
 {
     text += suffix;
 }
 
-static __forceinline ScenarioTextEntryDC &scenario_text_entry(
-    ScenarioTextMap::iterator &it)
+static __forceinline ScenarioTextEntryDC &scenario_text_entry(ScenarioTextMap::iterator &it)
 {
     return it->second;
 }
@@ -144,27 +139,26 @@ static __forceinline const std::string &scenario_text_key(ScenarioTextMap::itera
     return (*it).first;
 }
 
-static __forceinline bool scenario_text_available(
-    const ScenarioTextMap::iterator &it, ScenarioTextMap &entries)
+static __forceinline bool scenario_text_available(const ScenarioTextMap::iterator &it,
+                                                  ScenarioTextMap &entries)
 {
     return it != entries.end();
 }
 
-static __forceinline bool scenario_render_entry_available(
-    const std::list<ScenarioRenderEntry>::iterator &entry,
-    std::list<ScenarioRenderEntry> &entries)
+static __forceinline bool
+scenario_render_entry_available(const std::list<ScenarioRenderEntry>::iterator &entry,
+                                std::list<ScenarioRenderEntry> &entries)
 {
     return entry != entries.end();
 }
 
-static __forceinline void scenario_next_render_entry(
-    std::list<ScenarioRenderEntry>::iterator &entry)
+static __forceinline void
+scenario_next_render_entry(std::list<ScenarioRenderEntry>::iterator &entry)
 {
     ++entry;
 }
 
-static __forceinline void scenario_next_text_entry(
-    ScenarioTextMap::iterator &entry)
+static __forceinline void scenario_next_text_entry(ScenarioTextMap::iterator &entry)
 {
     ++entry;
 }
@@ -177,7 +171,8 @@ struct ScenarioStandPath {
 };
 
 #if _SECURE_SCL && !_HAS_ITERATOR_DEBUGGING
-static __forceinline std::string::iterator scenario_adopt_suffix_end(std::string &text, char *cursor)
+static __forceinline std::string::iterator scenario_adopt_suffix_end(std::string &text,
+                                                                     char *cursor)
 {
     std::string::iterator result;
     result._Mycont = &text;
@@ -192,7 +187,8 @@ static __forceinline std::string::iterator scenario_checked_suffix_end(std::stri
     char *const cursor = const_cast<char *>(text.data() + text.size());
     // Validate the endpoint before attaching its VC8 iterator owner.
     _SCL_SECURE_VALIDATE(cursor != 0 && text.data() <= cursor &&
-        reinterpret_cast<size_t>(cursor) <= text.size() + reinterpret_cast<size_t>(text.data()));
+                         reinterpret_cast<size_t>(cursor) <=
+                             text.size() + reinterpret_cast<size_t>(text.data()));
     return scenario_adopt_suffix_end(text, cursor);
 #else
     return text.end();
@@ -207,7 +203,8 @@ static __forceinline std::string::iterator scenario_checked_continuation_end(std
     char *const cursor = const_cast<char *>(bytes + length);
     // Reload the storage pointer for the upper check after the lower check.
     _SCL_SECURE_VALIDATE(cursor != 0 && text.data() <= cursor &&
-        reinterpret_cast<size_t>(cursor) <= length + reinterpret_cast<size_t>(bytes = text.data()));
+                         reinterpret_cast<size_t>(cursor) <=
+                             length + reinterpret_cast<size_t>(bytes = text.data()));
     return scenario_adopt_suffix_end(text, cursor);
 #else
     return text.end();
@@ -239,8 +236,7 @@ signed char CScenarioData::update()
         if (scenario.dialogue_window_half_height > 0)
             scenario.dialogue_window_half_height -= 4;
     } else {
-        for (std::list<ScenarioRenderEntry>::iterator p =
-                 scenario.dialogue_text_layers.begin();
+        for (std::list<ScenarioRenderEntry>::iterator p = scenario.dialogue_text_layers.begin();
              scenario_render_entry_available(p, scenario.dialogue_text_layers);
              scenario_next_render_entry(p))
             p->delta = -20;
@@ -252,15 +248,14 @@ signed char CScenarioData::update()
         while (scenario_text_available(it, scenario.actors)) {
             if (scenario_text_entry(it).system_command_pending) {
                 if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
-                    if (static_cast<unsigned short>(g_pair_state) !=
-                        scenario_peek_inline())
+                    if (static_cast<unsigned short>(g_pair_state) != scenario_peek_inline())
                         goto keep_running;
                     scenario_pop_inline();
                     if (!g_fighter_phase_context->is_slot_active(
                             scenario_text_entry(it).fighter_slot)) {
                         ScopedEventWait event;
                         while (!g_fighter_phase_context->finish_fighter_slot_setup(
-                                   scenario_text_entry(it).fighter_slot))
+                            scenario_text_entry(it).fighter_slot))
                             event.wait();
                         const signed char active_slot = scenario_text_entry(it).fighter_slot;
                         scenario_prepare_fighter(scenario_character(active_slot));
@@ -281,8 +276,9 @@ signed char CScenarioData::update()
                     get_replay_storage()->queue_control_word(word);
                 }
                 const signed char command_slot = scenario_text_entry(it).fighter_slot;
-                scenario_text_entry(it).system_command_pending = scenario_character(command_slot)
-                    ->handle_system_command(scenario_text_entry(it).pending_system_command);
+                scenario_text_entry(it).system_command_pending =
+                    scenario_character(command_slot)
+                        ->handle_system_command(scenario_text_entry(it).pending_system_command);
                 if (!scenario_text_entry(it).system_command_pending)
                     scenario.command_dispatch_paused = 0;
                 goto keep_running;
@@ -293,8 +289,7 @@ signed char CScenarioData::update()
 
     if (scenario.story_result.update()) {
         if (get_session_setup_option() == SESSION_REPLAY_PLAYBACK) {
-            if (static_cast<unsigned short>(g_pair_state) ==
-                scenario_peek_inline()) {
+            if (static_cast<unsigned short>(g_pair_state) == scenario_peek_inline()) {
                 scenario_pop_inline();
                 scenario.story_result.begin_dismissal();
             }
@@ -378,8 +373,7 @@ signed char CScenarioData::update()
             it = scenario.actors.find(scenario.dialogue_speaker_key);
             if (scenario_text_available(it, scenario.actors))
                 scenario_text_entry(it).focused = 1;
-            TCommand1<std::string> *text =
-                static_cast<TCommand1<std::string> *>(command);
+            TCommand1<std::string> *text = static_cast<TCommand1<std::string> *>(command);
             scenario.dialogue_window_requested = 1;
             scenario_append_text(scenario.dialogue_markup, text->arg0);
             const char *at = reinterpret_cast<const char *>(_mbsrchr(
@@ -429,18 +423,18 @@ signed char CScenarioData::update()
                     // The record text holds the character resource directory.
                     path.text = "data/character/" + entry.character_directory + "/stand/" +
                                 character_command->arg1 + ".bmp";
-                    g_title_resource_manager.release_title_resource_handle(
-                        entry.resource_handle);
-                    entry.resource_handle = g_title_resource_manager.load_texture(scenario_string_data(path.text), &width, &height);
-                    entry.sprite.set_texture_options(
-                        entry.resource_handle, 0, 0, width, height, width >> 1, height);
+                    g_title_resource_manager.release_title_resource_handle(entry.resource_handle);
+                    entry.resource_handle = g_title_resource_manager.load_texture(
+                        scenario_string_data(path.text), &width, &height);
+                    entry.sprite.set_texture_options(entry.resource_handle, 0, 0, width, height,
+                                                     width >> 1, height);
                     entry.sprite.set_scale(entry.facing, 1.0f);
                     entry.show_requested = 1;
                 } else {
                     entry.show_requested = 0;
                 }
-                scenario.set_effect_color_bytes(entry.dialogue_red,
-                    entry.dialogue_green, entry.dialogue_blue);
+                scenario.set_effect_color_bytes(entry.dialogue_red, entry.dialogue_green,
+                                                entry.dialogue_blue);
                 scenario.dialogue_speaker_key = scenario_text_key(it);
             }
             break;
@@ -453,13 +447,12 @@ signed char CScenarioData::update()
                 scenario_text_entry(it).system_command_pending = 1;
                 scenario_text_entry(it).pending_system_command = character_command->arg1;
                 scenario.command_dispatch_paused = 1;
-                if (scenario_text_entry(it).fighter_slot != 0 &&
-                    it->second.fighter_slot != 1)
+                if (scenario_text_entry(it).fighter_slot != 0 && it->second.fighter_slot != 1)
                     goto keep_running;
                 const signed char slot = scenario_text_entry(it).fighter_slot;
                 Character *fighter = scenario_character(slot);
-                scenario_text_entry(it).system_command_pending = fighter->handle_system_command(
-                    scenario_text_entry(it).pending_system_command);
+                scenario_text_entry(it).system_command_pending =
+                    fighter->handle_system_command(scenario_text_entry(it).pending_system_command);
                 if (scenario_text_entry(it).system_command_pending)
                     goto keep_running;
                 scenario.command_dispatch_paused = 0;
@@ -470,7 +463,8 @@ signed char CScenarioData::update()
             typedef TCommand4<std::string, int, float, float> Effect;
             Effect *character_command = static_cast<Effect *>(command);
             scenario.system_effects.spawn(scenario_string_data(character_command->arg0),
-                character_command->arg1, character_command->arg2, character_command->arg3);
+                                          character_command->arg1, character_command->arg2,
+                                          character_command->arg3);
             break;
         }
         case ScenarioStage: {
@@ -492,7 +486,8 @@ signed char CScenarioData::update()
         case ScenarioCrossFadeBgm: {
             typedef TCommand3<std::string, int, bool> Sound;
             Sound *character_command = static_cast<Sound *>(command);
-            transition_bgm(scenario_string_data(character_command->arg0), character_command->arg1, character_command->arg2);
+            transition_bgm(scenario_string_data(character_command->arg0), character_command->arg1,
+                           character_command->arg2);
             break;
         }
         case ScenarioPlaySound: {
@@ -510,14 +505,12 @@ signed char CScenarioData::update()
         case ScenarioBackground: {
             TCommand1<std::string> *character_command =
                 static_cast<TCommand1<std::string> *>(command);
-            for (std::list<ScenarioRenderEntry>::iterator p =
-                     scenario.background_layers.begin();
+            for (std::list<ScenarioRenderEntry>::iterator p = scenario.background_layers.begin();
                  scenario_render_entry_available(p, scenario.background_layers);
                  scenario_next_render_entry(p))
                 scenario_begin_entry_fade(p);
             if (!character_command->arg0.empty()) {
-                scenario_append_render_entry(scenario.background_layers,
-                ScenarioRenderEntry());
+                scenario_append_render_entry(scenario.background_layers, ScenarioRenderEntry());
                 unsigned int width, height;
                 const char *filename = scenario_string_data(character_command->arg0);
                 ScenarioRenderEntry &destination =
@@ -526,44 +519,38 @@ signed char CScenarioData::update()
                     g_title_resource_manager.load_texture(filename, &width, &height);
                 scenario_last_render_entry(scenario.background_layers)
                     .sprite.set_texture(
-                        scenario_last_render_entry(scenario.background_layers)
-                            .resource_handle,
-                        0, 0, width, height);
-                scenario_last_render_entry(scenario.background_layers)
-                    .sprite.set_color(0x00ffffff);
+                        scenario_last_render_entry(scenario.background_layers).resource_handle, 0,
+                        0, width, height);
+                scenario_last_render_entry(scenario.background_layers).sprite.set_color(0x00ffffff);
             }
             break;
         }
         case ScenarioCg: {
             typedef TCommand3<std::string, int, int> Backdrop;
             Backdrop *character_command = static_cast<Backdrop *>(command);
-            for (std::list<ScenarioRenderEntry>::iterator p =
-                     scenario.cg_layers.begin();
+            for (std::list<ScenarioRenderEntry>::iterator p = scenario.cg_layers.begin();
                  scenario_render_entry_available(p, scenario.cg_layers);
                  scenario_next_render_entry(p))
                 scenario_begin_entry_fade(p);
-            scenario_append_render_entry(scenario.cg_layers,
-                ScenarioRenderEntry());
+            scenario_append_render_entry(scenario.cg_layers, ScenarioRenderEntry());
             const std::string &name = character_command->arg0;
             if (name.compare("BLACK") == 0) {
                 scenario_last_render_entry(scenario.cg_layers).resource_handle = 0;
-                scenario_last_render_entry(scenario.cg_layers).sprite.set_texture(0, 0, 0, 640, 480);
+                scenario_last_render_entry(scenario.cg_layers)
+                    .sprite.set_texture(0, 0, 0, 640, 480);
                 scenario_last_render_entry(scenario.cg_layers).sprite.set_color(0);
                 scenario.dialogue_text_fade_in_step = 4;
             } else if (!character_command->arg0.empty()) {
                 unsigned int width, height;
                 const char *filename = scenario_string_data(character_command->arg0);
-                ScenarioRenderEntry &destination =
-                    scenario_last_render_entry(scenario.cg_layers);
+                ScenarioRenderEntry &destination = scenario_last_render_entry(scenario.cg_layers);
                 destination.resource_handle =
                     g_title_resource_manager.load_texture(filename, &width, &height);
                 scenario_last_render_entry(scenario.cg_layers)
                     .sprite.set_texture_options(
-                        scenario_last_render_entry(scenario.cg_layers)
-                            .resource_handle,
-                        0, 0, width, height, -character_command->arg1, -character_command->arg2);
-                scenario_last_render_entry(scenario.cg_layers)
-                    .sprite.set_color(0x00ffffff);
+                        scenario_last_render_entry(scenario.cg_layers).resource_handle, 0, 0, width,
+                        height, -character_command->arg1, -character_command->arg2);
+                scenario_last_render_entry(scenario.cg_layers).sprite.set_color(0x00ffffff);
             }
             break;
         }
@@ -600,17 +587,16 @@ signed char CScenarioData::update()
                 scenario.dialogue_markup.append("</color>");
             scenario.dialogue_color_open_tag.assign("<color ", 7);
             scenario_append_text(scenario.dialogue_color_open_tag,
-                static_cast<TCommand1<std::string> *>(command)->arg0);
+                                 static_cast<TCommand1<std::string> *>(command)->arg0);
             scenario.dialogue_color_open_tag.append(">", 1);
             scenario_append_text(scenario.dialogue_markup, scenario.dialogue_color_open_tag);
             break;
         case ScenarioWindow: {
-            typedef TCommand4<unsigned char, unsigned char, unsigned char,
-                              unsigned char> Color;
+            typedef TCommand4<unsigned char, unsigned char, unsigned char, unsigned char> Color;
             Color *character_command = static_cast<Color *>(command);
             if (character_command->arg0)
-                scenario.dialogue_window_argb = (character_command->arg0 << 24) |
-                    (character_command->arg1 << 16) |
+                scenario.dialogue_window_argb =
+                    (character_command->arg0 << 24) | (character_command->arg1 << 16) |
                     (character_command->arg2 << 8) | character_command->arg3;
             else
                 scenario.dialogue_window_argb = 0;
@@ -646,14 +632,13 @@ signed char CScenarioData::update()
             scenario.staff_roll_requested = 1;
             scenario.advance_without_input = 1;
             goto keep_running;
-        case ScenarioEnd:
-            {
-                it = scenario.actors.begin();
-                while (scenario_text_available(it, scenario.actors)) {
-                    scenario_text_entry(it).show_requested = 0;
-                    scenario_next_text_entry(it);
-                }
+        case ScenarioEnd: {
+            it = scenario.actors.begin();
+            while (scenario_text_available(it, scenario.actors)) {
+                scenario_text_entry(it).show_requested = 0;
+                scenario_next_text_entry(it);
             }
+        }
             scenario.dialogue_window_requested = 0;
             scenario.scenario_end_pending = 1;
             return -1;

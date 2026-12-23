@@ -57,33 +57,16 @@ struct CRenderer : IRestore {
     void finish_frame();
     void prepare_frame();
     void set_sampler_filter(int filter);
-    D3DHResult set_sampler_state(
-        unsigned sampler, unsigned state, unsigned value);
-    D3DHResult submit_primitive(
-        unsigned primitive_type,
-        unsigned primitive_count,
-        const void *vertices,
-        unsigned stride,
-        unsigned fvf);
-    D3DHResult submit_textured_primitive(
-        DesignTextureHandle texture_handle,
-        unsigned primitive_type,
-        unsigned primitive_count,
-        const void *vertices,
-        unsigned stride,
-        unsigned fvf);
+    D3DHResult set_sampler_state(unsigned sampler, unsigned state, unsigned value);
+    D3DHResult submit_primitive(unsigned primitive_type, unsigned primitive_count,
+                                const void *vertices, unsigned stride, unsigned fvf);
+    D3DHResult submit_textured_primitive(DesignTextureHandle texture_handle,
+                                         unsigned primitive_type, unsigned primitive_count,
+                                         const void *vertices, unsigned stride, unsigned fvf);
     int draw_line(float x1, float y1, float x2, float y2, unsigned color);
-    int draw_rect(
-        float left,
-        float top,
-        float right,
-        float bottom,
-        unsigned color,
-        unsigned char filled);
-    int draw_rect_int(
-        const int *rect,
-        unsigned color,
-        unsigned char filled);
+    int draw_rect(float left, float top, float right, float bottom, unsigned color,
+                  unsigned char filled);
+    int draw_rect_int(const int *rect, unsigned color, unsigned char filled);
     void set_blend_mode(int mode);
     void set_alpha_state(unsigned char blend_enable, unsigned char test_enable);
     int set_depth_state(unsigned char test_enable, unsigned char write_enable);
@@ -97,26 +80,25 @@ struct CRenderer : IRestore {
 
 extern CRenderer g_renderer;
 
-typedef char RenderStateCache_layout[
-    sizeof(RenderStateCache) == 0x1c &&
-    offsetof(RenderStateCache, sampler_filter) == 0x04 &&
-    offsetof(RenderStateCache, cull_mode) == 0x08 &&
-    offsetof(RenderStateCache, stencil_pass) == 0x0c &&
-    offsetof(RenderStateCache, depth_test) == 0x10 &&
-    offsetof(RenderStateCache, depth_write) == 0x11 &&
-    offsetof(RenderStateCache, depth_compare) == 0x14 &&
-    offsetof(RenderStateCache, alpha_blend) == 0x18 &&
-    offsetof(RenderStateCache, alpha_test) == 0x19 &&
-    offsetof(RenderStateCache, stencil_argument) == 0x1a ? 1 : -1];
-typedef char CRenderer_size_must_be_0x34[
-    sizeof(CRenderer) == 0x34 ? 1 : -1];
-typedef char CRenderer_device_offset_must_be_0x04[
-    offsetof(CRenderer, device) == 0x04 ? 1 : -1];
-typedef char CRenderer_state_offset_must_be_0x0c[
-    offsetof(CRenderer, render_state) == 0x0c ? 1 : -1];
-typedef char CRenderer_frame_pending_present_offset_must_be_0x2a[
-    offsetof(CRenderer, frame_pending_present) == 0x2a ? 1 : -1];
-typedef char CRenderer_clear_color_offset_must_be_0x30[
-    offsetof(CRenderer, clear_color) == 0x30 ? 1 : -1];
+typedef char RenderStateCache_layout[sizeof(RenderStateCache) == 0x1c &&
+                                             offsetof(RenderStateCache, sampler_filter) == 0x04 &&
+                                             offsetof(RenderStateCache, cull_mode) == 0x08 &&
+                                             offsetof(RenderStateCache, stencil_pass) == 0x0c &&
+                                             offsetof(RenderStateCache, depth_test) == 0x10 &&
+                                             offsetof(RenderStateCache, depth_write) == 0x11 &&
+                                             offsetof(RenderStateCache, depth_compare) == 0x14 &&
+                                             offsetof(RenderStateCache, alpha_blend) == 0x18 &&
+                                             offsetof(RenderStateCache, alpha_test) == 0x19 &&
+                                             offsetof(RenderStateCache, stencil_argument) == 0x1a
+                                         ? 1
+                                         : -1];
+typedef char CRenderer_size_must_be_0x34[sizeof(CRenderer) == 0x34 ? 1 : -1];
+typedef char CRenderer_device_offset_must_be_0x04[offsetof(CRenderer, device) == 0x04 ? 1 : -1];
+typedef char
+    CRenderer_state_offset_must_be_0x0c[offsetof(CRenderer, render_state) == 0x0c ? 1 : -1];
+typedef char CRenderer_frame_pending_present_offset_must_be_0x2a
+    [offsetof(CRenderer, frame_pending_present) == 0x2a ? 1 : -1];
+typedef char
+    CRenderer_clear_color_offset_must_be_0x30[offsetof(CRenderer, clear_color) == 0x30 ? 1 : -1];
 
 } // namespace th105

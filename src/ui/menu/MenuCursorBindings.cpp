@@ -3,8 +3,7 @@
 
 namespace th105 {
 
-void MenuCursorState::bind_horizontal(
-    CInputManager *input, int count, int page)
+void MenuCursorState::bind_horizontal(CInputManager *input, int count, int page)
 {
     if (input)
         input_counter = &input->hold.horizontal;
@@ -16,8 +15,7 @@ void MenuCursorState::bind_horizontal(
     page_size = page;
 }
 
-void MenuCursorState::bind_vertical(
-    CInputManager *input, int count, int page)
+void MenuCursorState::bind_vertical(CInputManager *input, int count, int page)
 {
     if (input)
         input_counter = &input->hold.vertical;

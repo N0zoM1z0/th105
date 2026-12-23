@@ -9,12 +9,8 @@
 namespace th105 {
 
 BattleObjectManager::BattleObjectManager()
-    : background_load_requests(),
-      background_load_thread(),
-      background_release_thread(),
-      active_backgrounds(),
-      retired_backgrounds(),
-      effect()
+    : background_load_requests(), background_load_thread(), background_release_thread(),
+      active_backgrounds(), retired_backgrounds(), effect()
 {
     effect.initialize(battle_object_effect_blob, sizeof battle_object_effect_blob);
 
@@ -89,9 +85,8 @@ void BattleObjectManager::background_load_worker_loop()
     while (running) {
         WaitForSingleObject(background_load_event, INFINITE);
         while (!background_load_requests.empty()) {
-            dispatch_request(
-                background_load_requests.front().background_id,
-                background_load_requests.front().fade_in_delta);
+            dispatch_request(background_load_requests.front().background_id,
+                             background_load_requests.front().fade_in_delta);
             background_load_requests.pop_front();
         }
     }
@@ -147,41 +142,40 @@ void BattleObjectManager::update_background_runtime()
     if (background_red_adjustment < g_event_effect_state->target_background_red) {
         const double next = background_red_adjustment + 0.01f;
         background_red_adjustment = next < g_event_effect_state->target_background_red
-                ? next
-                : g_event_effect_state->target_background_red;
+                                        ? next
+                                        : g_event_effect_state->target_background_red;
     } else if (background_red_adjustment > g_event_effect_state->target_background_red) {
         const double next = background_red_adjustment - 0.01f;
         background_red_adjustment = next > g_event_effect_state->target_background_red
-                ? next
-                : g_event_effect_state->target_background_red;
+                                        ? next
+                                        : g_event_effect_state->target_background_red;
     }
 
     if (background_green_adjustment < g_event_effect_state->target_background_green) {
         const double next = background_green_adjustment + 0.01f;
         background_green_adjustment = next < g_event_effect_state->target_background_green
-                ? next
-                : g_event_effect_state->target_background_green;
+                                          ? next
+                                          : g_event_effect_state->target_background_green;
     } else if (background_green_adjustment > g_event_effect_state->target_background_green) {
         const double next = background_green_adjustment - 0.01f;
         background_green_adjustment = next > g_event_effect_state->target_background_green
-                ? next
-                : g_event_effect_state->target_background_green;
+                                          ? next
+                                          : g_event_effect_state->target_background_green;
     }
 
     if (background_blue_adjustment < g_event_effect_state->target_background_blue) {
         const double next = background_blue_adjustment + 0.01f;
         background_blue_adjustment = next < g_event_effect_state->target_background_blue
-                ? next
-                : g_event_effect_state->target_background_blue;
+                                         ? next
+                                         : g_event_effect_state->target_background_blue;
     } else if (background_blue_adjustment > g_event_effect_state->target_background_blue) {
         const double next = background_blue_adjustment - 0.01f;
         background_blue_adjustment = next > g_event_effect_state->target_background_blue
-                ? next
-                : g_event_effect_state->target_background_blue;
+                                         ? next
+                                         : g_event_effect_state->target_background_blue;
     }
 
-    g_event_effect_state
-        ->update_background_entries();
+    g_event_effect_state->update_background_entries();
 
     if (!active_backgrounds.empty()) {
         if (active_backgrounds.size() > 1) {
@@ -189,14 +183,13 @@ void BattleObjectManager::update_background_runtime()
             while (it != active_backgrounds.end()) {
                 {
                     BackgroundBase *background = *it;
-                    background->set_rgb_adjustment(
-                        background_red_adjustment, background_green_adjustment,
-                        background_blue_adjustment);
+                    background->set_rgb_adjustment(background_red_adjustment,
+                                                   background_green_adjustment,
+                                                   background_blue_adjustment);
                 }
                 {
                     BackgroundBase *background = *it;
-                    background->set_draw_offset(
-                        background_offset_x, background_offset_y);
+                    background->set_draw_offset(background_offset_x, background_offset_y);
                 }
                 (*it)->step_transition();
 
@@ -211,10 +204,8 @@ void BattleObjectManager::update_background_runtime()
             }
         } else {
             active_backgrounds.front()->set_rgb_adjustment(
-                background_red_adjustment, background_green_adjustment,
-                background_blue_adjustment);
-            active_backgrounds.front()->set_draw_offset(
-                background_offset_x, background_offset_y);
+                background_red_adjustment, background_green_adjustment, background_blue_adjustment);
+            active_backgrounds.front()->set_draw_offset(background_offset_x, background_offset_y);
             active_backgrounds.front()->step_transition();
             active_backgrounds.front()->update();
         }

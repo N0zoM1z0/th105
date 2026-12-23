@@ -64,8 +64,7 @@ float __fastcall stage_surface_height_at_x(::AnimationObject *object)
 
 } // namespace th105
 
-void Environment::fill_stage_surface_range(
-    float begin_x, float end_x, float height)
+void Environment::fill_stage_surface_range(float begin_x, float end_x, float height)
 {
     // Writes truncate both endpoints and include the last column.
     int begin = begin_x;

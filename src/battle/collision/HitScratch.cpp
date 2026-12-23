@@ -4,10 +4,7 @@
 
 namespace th105 {
 
-
-void CBattleManagerBase::reset_hit_exchange_scratch(
-    Character *owner,
-    Character *target)
+void CBattleManagerBase::reset_hit_exchange_scratch(Character *owner, Character *target)
 {
     target->health_bar_target = target->attack_state.health;
     target->limit = 0;
@@ -16,9 +13,7 @@ void CBattleManagerBase::reset_hit_exchange_scratch(
     owner->combo_damage = 0;
     owner->combo_limit = 0;
     owner->combo_modifiers = 0;
-    g_info_manager->combo_counters[
-        owner->player_index
-    ].reset_combo();
+    g_info_manager->combo_counters[owner->player_index].reset_combo();
 }
 
 void Character::crush_spirit_orbs(char count)
@@ -40,9 +35,8 @@ void Character::crush_spirit_orbs(char count)
             spirit = max_spirit;
             spirit_regen_delay = 0;
 
-            g_info_manager->emit_record_effect(InfoEffectObject::SpiritOrbCrushed,
-                player_index,
-                max_spirit / SpiritPerOrb);
+            g_info_manager->emit_record_effect(InfoEffectObject::SpiritOrbCrushed, player_index,
+                                               max_spirit / SpiritPerOrb);
 
             ++completed_steps;
         } while (completed_steps < requested_steps);

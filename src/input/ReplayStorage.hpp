@@ -88,25 +88,25 @@ struct ReplayStorage {
 
 extern ReplayStorage g_replay_storage;
 
-typedef char ReplaySlotLayout[
-    sizeof(ReplayStorageSlot) == 0x50 &&
-    offsetof(ReplayStorageSlot, fighter_categories) == 0x04 &&
-    offsetof(ReplayStorageSlot, decks) == 0x08 &&
-    offsetof(ReplayStorageSlot, combo_buttons) == 0x30 &&
-    offsetof(ReplayStorageSlot, bgm_id) == 0x34 &&
-    offsetof(ReplayStorageSlot, controls) == 0x3c ? 1 : -1];
-typedef char ReplayStorageLayout[
-    offsetof(ReplayStorage, injected) == 8 &&
-    offsetof(ReplayStorage, links) == 0xd8 &&
-    offsetof(ReplayStorage, header) == 0xe8 &&
-    offsetof(ReplayStorage, slots) == 0xf4 &&
-    offsetof(ReplayStorage, selected_slot) == 0x104 &&
-    offsetof(ReplayStorage, filename) == 0x108 &&
-    offsetof(ReplayStorage, control_queue_lock) == 0x124 &&
-    offsetof(ReplayStorage, last_recorded_slot_index) == 0x140 &&
-    offsetof(ReplayStorage, playback_slot_index) == 0x141 ? 1 : -1];
-typedef char ReplayHeaderLayout[
-    sizeof(ReplayHeader) == 10 &&
-    offsetof(ReplayHeader, recorded_slot_count) == 7 ? 1 : -1];
+typedef char ReplaySlotLayout[sizeof(ReplayStorageSlot) == 0x50 &&
+                                      offsetof(ReplayStorageSlot, fighter_categories) == 0x04 &&
+                                      offsetof(ReplayStorageSlot, decks) == 0x08 &&
+                                      offsetof(ReplayStorageSlot, combo_buttons) == 0x30 &&
+                                      offsetof(ReplayStorageSlot, bgm_id) == 0x34 &&
+                                      offsetof(ReplayStorageSlot, controls) == 0x3c
+                                  ? 1
+                                  : -1];
+typedef char ReplayStorageLayout
+    [offsetof(ReplayStorage, injected) == 8 && offsetof(ReplayStorage, links) == 0xd8 &&
+             offsetof(ReplayStorage, header) == 0xe8 && offsetof(ReplayStorage, slots) == 0xf4 &&
+             offsetof(ReplayStorage, selected_slot) == 0x104 &&
+             offsetof(ReplayStorage, filename) == 0x108 &&
+             offsetof(ReplayStorage, control_queue_lock) == 0x124 &&
+             offsetof(ReplayStorage, last_recorded_slot_index) == 0x140 &&
+             offsetof(ReplayStorage, playback_slot_index) == 0x141
+         ? 1
+         : -1];
+typedef char ReplayHeaderLayout
+    [sizeof(ReplayHeader) == 10 && offsetof(ReplayHeader, recorded_slot_count) == 7 ? 1 : -1];
 
 } // namespace th105

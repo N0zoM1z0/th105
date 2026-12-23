@@ -30,11 +30,7 @@ enum D3DCompare {
     D3DCompareAlways = 8
 };
 
-enum D3DCull {
-    D3DCullNone = 1,
-    D3DCullClockwise = 2,
-    D3DCullCounterclockwise = 3
-};
+enum D3DCull { D3DCullNone = 1, D3DCullClockwise = 2, D3DCullCounterclockwise = 3 };
 
 enum D3DBlendFactor {
     D3DBlendZero = 1,
@@ -44,10 +40,7 @@ enum D3DBlendFactor {
     D3DBlendInverseSourceAlpha = 6
 };
 
-enum D3DBlendOperation {
-    D3DBlendAdd = 1,
-    D3DBlendReverseSubtract = 3
-};
+enum D3DBlendOperation { D3DBlendAdd = 1, D3DBlendReverseSubtract = 3 };
 
 enum D3DSamplerStateId {
     D3DSamplerAddressU = 1,
@@ -57,32 +50,16 @@ enum D3DSamplerStateId {
     D3DSamplerMipFilter = 7
 };
 
-enum D3DTextureFilter {
-    D3DFilterPoint = 1,
-    D3DFilterLinear = 2
-};
+enum D3DTextureFilter { D3DFilterPoint = 1, D3DFilterLinear = 2 };
 
-enum D3DTextureAddress {
-    D3DAddressWrap = 1,
-    D3DAddressClamp = 3
-};
+enum D3DTextureAddress { D3DAddressWrap = 1, D3DAddressClamp = 3 };
 
-enum D3DClearMask {
-    D3DClearTarget = 1,
-    D3DClearDepth = 2,
-    D3DClearStencil = 4
-};
+enum D3DClearMask { D3DClearTarget = 1, D3DClearDepth = 2, D3DClearStencil = 4 };
 
-enum D3DPrimitiveType {
-    D3DPrimitiveLineList = 2,
-    D3DPrimitiveTriangleStrip = 5
-};
+enum D3DPrimitiveType { D3DPrimitiveLineList = 2, D3DPrimitiveTriangleStrip = 5 };
 
 // Flexible vertex formats: screen-space position and color, then textures.
-enum D3DVertexFormat {
-    D3DVertexScreenColor = 0x44,
-    D3DVertexScreenColorTexture = 0x144
-};
+enum D3DVertexFormat { D3DVertexScreenColor = 0x44, D3DVertexScreenColorTexture = 0x144 };
 
 enum { D3DStencilReplace = 3, D3DTextureStageAlphaOp = 4, D3DTextureOpModulate = 4 };
 

@@ -23,8 +23,7 @@ void CBattleManagerArcade::preload_next_opponent()
     MatchSetup *setup = get_match_setup();
     setup->sides[1].character_key = character;
     if (setup->sides[0].character_key == character)
-        setup->sides[1].palette =
-            setup->sides[0].palette == 0;
+        setup->sides[1].palette = setup->sides[0].palette == 0;
     else
         setup->sides[1].palette = 0;
 
@@ -72,8 +71,7 @@ void CBattleManagerArcade::preload_next_opponent()
             setup->stage = 16;
     }
 
-    get_player_slot_record(1)->load_default_deck(
-        &setup->sides[1].deck, character);
+    get_player_slot_record(1)->load_default_deck(&setup->sides[1].deck, character);
     start_async_engine_scene_load(SceneLoadStoryOpponent);
 }
 
@@ -106,8 +104,8 @@ void CBattleManagerArcade::prepare_battle_setup(MatchSetup *setup)
     setup->sides[1].character_key = opponents.front();
     opponents.erase(opponents.begin());
 
-    get_player_slot_record(1)->load_default_deck(
-        &setup->sides[1].deck, setup->sides[1].character_key);
+    get_player_slot_record(1)->load_default_deck(&setup->sides[1].deck,
+                                                 setup->sides[1].character_key);
 
     if ((get_score_data()->story_progress_flags & ScoreData::FINAL_STORY_ROUTE_CLEARED) != 0) {
         if (setup->sides[0].character_key == CharacterRemilia) {

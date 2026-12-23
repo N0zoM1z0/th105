@@ -25,11 +25,13 @@ int CMenuConnect::edit_address()
         dispatch_indexed_event(SystemSoundCursor);
         if (editing_address) {
             int power = 1;
-            for (int i=0; i<digit; ++i) power *= 10;
+            for (int i = 0; i < digit; ++i)
+                power *= 10;
             editor_cursors[1].selection = 9 - address[part] / power % 10;
         } else {
             int power = 1;
-            for (int i=0; i<digit; ++i) power *= 10;
+            for (int i = 0; i < digit; ++i)
+                power *= 10;
             editor_cursors[1].selection = 9 - port / power % 10;
         }
     } else if (changed & 2) {
@@ -38,11 +40,11 @@ int CMenuConnect::edit_address()
             unsigned value = address[part];
             address[part] = 0;
             unsigned power = 1;
-            for (int i=0; i<3; ++i) {
+            for (int i = 0; i < 3; ++i) {
                 if (i == digit)
-                    address[part] += (9-editor_cursors[1].selection)*power;
+                    address[part] += (9 - editor_cursors[1].selection) * power;
                 else
-                    address[part] += (value%10)*power;
+                    address[part] += (value % 10) * power;
                 value /= 10;
                 power *= 10;
             }
@@ -50,11 +52,11 @@ int CMenuConnect::edit_address()
             unsigned value = port;
             port = 0;
             unsigned power = 1;
-            for (int i=0; i<5; ++i) {
+            for (int i = 0; i < 5; ++i) {
                 if (i == digit)
-                    port += (9-editor_cursors[1].selection)*power;
+                    port += (9 - editor_cursors[1].selection) * power;
                 else
-                    port += (value%10)*power;
+                    port += (value % 10) * power;
                 value /= 10;
                 power *= 10;
             }
@@ -63,7 +65,8 @@ int CMenuConnect::edit_address()
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(SystemSoundConfirm);
         return MenuEditConfirmed;
-    } else if (get_combined_menu_hold_counters()->buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape,0,0,0)) {
+    } else if (get_combined_menu_hold_counters()->buttons[InputButtonB] == 1 ||
+               is_menu_initial_press(ScanEscape, 0, 0, 0)) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(SystemSoundCancel);
         return MenuEditCancelled;
@@ -77,19 +80,20 @@ int CMenuConnect::edit_port()
     if (changed & 1) {
         dispatch_indexed_event(SystemSoundCursor);
         int power = 1;
-        for (int i=0; i<4-editor_cursors[0].selection; ++i) power *= 10;
+        for (int i = 0; i < 4 - editor_cursors[0].selection; ++i)
+            power *= 10;
         editor_cursors[1].selection = 9 - port / power % 10;
     } else if (changed & 2) {
         dispatch_indexed_event(SystemSoundCursor);
         unsigned value = port;
-        int digit = 4-editor_cursors[0].selection;
+        int digit = 4 - editor_cursors[0].selection;
         port = 0;
         unsigned power = 1;
-        for (int i=0; i<5; ++i) {
+        for (int i = 0; i < 5; ++i) {
             if (i == digit)
-                port += (9-editor_cursors[1].selection)*power;
+                port += (9 - editor_cursors[1].selection) * power;
             else
-                port += (value%10)*power;
+                port += (value % 10) * power;
             value /= 10;
             power *= 10;
         }
@@ -97,7 +101,8 @@ int CMenuConnect::edit_port()
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(SystemSoundConfirm);
         return MenuEditConfirmed;
-    } else if (get_combined_menu_hold_counters()->buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape,0,0,0)) {
+    } else if (get_combined_menu_hold_counters()->buttons[InputButtonB] == 1 ||
+               is_menu_initial_press(ScanEscape, 0, 0, 0)) {
         g_profile_message_main->enabled = false;
         dispatch_indexed_event(SystemSoundCancel);
         return MenuEditCancelled;

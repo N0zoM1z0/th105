@@ -28,10 +28,7 @@ bool CBattle::render()
 using th105::g_renderer;
 
 namespace {
-enum {
-    FADE_MIDPOINT_TICK = 60,
-    FADE_END_TICK = 120
-};
+enum { FADE_MIDPOINT_TICK = 60, FADE_END_TICK = 120 };
 }
 
 bool CFade::initialize()
@@ -75,13 +72,8 @@ bool CFade::render()
         else
             alpha_numerator = 255 * fade_tick;
 
-        g_renderer.draw_rect(
-            0.0f,
-            0.0f,
-            640.0f,
-            480.0f,
-            tint_rgb | ((alpha_numerator / FADE_MIDPOINT_TICK) << 24),
-            1);
+        g_renderer.draw_rect(0.0f, 0.0f, 640.0f, 480.0f,
+                             tint_rgb | ((alpha_numerator / FADE_MIDPOINT_TICK) << 24), 1);
         g_renderer.finish_frame();
         return true;
     }
@@ -103,13 +95,7 @@ bool Ending::render()
     }
 
     if (cluster.ending_alpha != 0) {
-        g_renderer.draw_rect(
-            0.0f,
-            0.0f,
-            640.0f,
-            480.0f,
-            cluster.ending_alpha << 24,
-            1);
+        g_renderer.draw_rect(0.0f, 0.0f, 640.0f, 480.0f, cluster.ending_alpha << 24, 1);
     }
 
     g_renderer.finish_frame();

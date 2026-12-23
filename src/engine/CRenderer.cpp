@@ -15,12 +15,10 @@ CRenderer g_renderer;
 
 bool CRenderer::begin_frame()
 {
-    if (TryEnterCriticalSection(
-            &g_d3d_backend.native.native) > 0) {
+    if (TryEnterCriticalSection(&g_d3d_backend.native.native) > 0) {
         if (g_d3d_backend.device->BeginScene() == 0)
             return true;
-        LeaveCriticalSection(
-            &g_d3d_backend.native.native);
+        LeaveCriticalSection(&g_d3d_backend.native.native);
     }
     return false;
 }
@@ -28,14 +26,12 @@ bool CRenderer::begin_frame()
 void CRenderer::finish_frame()
 {
     device->EndScene();
-    LeaveCriticalSection(
-        &g_d3d_backend.native.native);
+    LeaveCriticalSection(&g_d3d_backend.native.native);
 }
 
 void CRenderer::prepare_frame()
 {
-    g_d3d_backend.device->Clear(
-        0, 0, D3DClearTarget | D3DClearDepth, clear_color, 1.0f, 0);
+    g_d3d_backend.device->Clear(0, 0, D3DClearTarget | D3DClearDepth, clear_color, 1.0f, 0);
 }
 
 void CRenderer::set_cull_mode(int mode)
@@ -61,8 +57,7 @@ int CRenderer::apply_stencil_pass(int pass, unsigned char argument)
     int result = pass - 1;
     switch (pass) {
     case StencilClear:
-        result = g_d3d_backend.device->Clear(
-            0, 0, D3DClearStencil, 0, 1.0f, argument);
+        result = g_d3d_backend.device->Clear(0, 0, D3DClearStencil, 0, 1.0f, argument);
         break;
 
     case StencilToggle:
@@ -76,8 +71,7 @@ int CRenderer::apply_stencil_pass(int pass, unsigned char argument)
                 g_d3d_backend.device->SetRenderState(D3DStateDepthEnable, 0);
             if (render_state.depth_write)
                 g_d3d_backend.device->SetRenderState(D3DStateDepthWriteEnable, 1);
-            g_d3d_backend.device->SetRenderState(
-                D3DStateDepthCompare, render_state.depth_compare);
+            g_d3d_backend.device->SetRenderState(D3DStateDepthCompare, render_state.depth_compare);
             result = g_d3d_backend.device->SetRenderState(D3DStateStencilEnable, 0);
         }
         break;
@@ -93,8 +87,7 @@ int CRenderer::apply_stencil_pass(int pass, unsigned char argument)
             g_d3d_backend.device->SetRenderState(D3DStateDepthEnable, 0);
         if (render_state.depth_write)
             g_d3d_backend.device->SetRenderState(D3DStateDepthWriteEnable, 1);
-        g_d3d_backend.device->SetRenderState(
-            D3DStateDepthCompare, render_state.depth_compare);
+        g_d3d_backend.device->SetRenderState(D3DStateDepthCompare, render_state.depth_compare);
         g_d3d_backend.device->SetRenderState(D3DStateStencilCompare, D3DCompareGreater);
         result = g_d3d_backend.device->SetRenderState(D3DStateStencilReference, argument);
         break;

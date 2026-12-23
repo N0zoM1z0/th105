@@ -10,16 +10,16 @@ namespace th105 {
 // Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
 // Skill card 100 + 4 * variant + slot selects the variant.
 enum YoumuSkillAction {
-    YoumuSkillHanshaGekaiZan = 500, // 236
-    YoumuSkillKekkaFuzaZan = 505, // 236
-    YoumuSkillGengetsuZan = 520, // 623
-    YoumuSkillFushiOriMuken = 525, // 623
-    YoumuSkillKeiganKen = 530, // 623
-    YoumuSkillShoujiRutenZan = 540, // 214
-    YoumuSkillShinshouZan = 545, // 214
+    YoumuSkillHanshaGekaiZan = 500,  // 236
+    YoumuSkillKekkaFuzaZan = 505,    // 236
+    YoumuSkillGengetsuZan = 520,     // 623
+    YoumuSkillFushiOriMuken = 525,   // 623
+    YoumuSkillKeiganKen = 530,       // 623
+    YoumuSkillShoujiRutenZan = 540,  // 214
+    YoumuSkillShinshouZan = 545,     // 214
     YoumuSkillYorimashiNoBaku = 560, // 2N2
-    YoumuSkillAshikiTama = 565, // 2N2
-    YoumuSkillKushibiHanshin = 570 // 2N2
+    YoumuSkillAshikiTama = 565,      // 2N2
+    YoumuSkillKushibiHanshin = 570   // 2N2
 };
 
 // Indices into skill_levels: command slot + 4 * form, so the levels of
@@ -108,14 +108,9 @@ enum YoumuObjectAction {
 };
 
 // Reached from another move or a special input; no card table names them.
-enum YoumuFollowUpAction {
-    YoumuAttackFar2A = 311,
-    YoumuAttackAAAAA = 323
-};
+enum YoumuFollowUpAction { YoumuAttackFar2A = 311, YoumuAttackAAAAA = 323 };
 
 // Scenario commands only this fighter's handler implements.
-enum YoumuStoryCommand {
-    YoumuStoryCommandSecondRunOff = 104
-};
+enum YoumuStoryCommand { YoumuStoryCommandSecondRunOff = 104 };
 
 } // namespace th105

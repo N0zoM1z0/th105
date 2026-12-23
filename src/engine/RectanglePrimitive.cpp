@@ -25,9 +25,8 @@ __forceinline const void *vertex_stream_data(RectangleStrip strip)
 
 // Keep each coordinate subtraction and its final float store distinct.
 #pragma fenv_access(on)
-int CRenderer::draw_rect(
-    float left, float top, float right, float bottom,
-    unsigned color, unsigned char filled)
+int CRenderer::draw_rect(float left, float top, float right, float bottom, unsigned color,
+                         unsigned char filled)
 {
     if (!filled) {
         draw_line(left, top, left, bottom, color);
@@ -53,7 +52,8 @@ int CRenderer::draw_rect(
     g_title_resource_manager.bind_texture(DesignTextureHandle(), 0);
     device->SetFVF(D3DVertexScreenColor);
     return device->DrawPrimitiveUP(D3DPrimitiveTriangleStrip, 2,
-        vertex_stream_data(RectangleStrip(vertices)), sizeof(vertices[0]));
+                                   vertex_stream_data(RectangleStrip(vertices)),
+                                   sizeof(vertices[0]));
 }
 #pragma fenv_access(off)
 } // namespace th105

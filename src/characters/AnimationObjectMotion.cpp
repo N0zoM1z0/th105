@@ -20,8 +20,7 @@ unsigned char AnimationObject::advance_frame_and_dispatch()
 }
 
 template <typename FighterType, typename ObjectType>
-unsigned char CharacterObjectEx<FighterType, ObjectType>::count_projectile_graze(
-    int limit)
+unsigned char CharacterObjectEx<FighterType, ObjectType>::count_projectile_graze(int limit)
 {
     if (attack_state.collision_result != th105::CollisionGrazed) {
         goto return_zero;
@@ -53,11 +52,11 @@ unsigned char CharacterObjectEx<FighterType, ObjectType>::count_recoverable_clas
     return 0;
 }
 
-#define TH105_OBJECT_COUNTERS(Fighter)                                                       \
-    template unsigned char                                                                  \
-        CharacterObjectEx<Fighter, Fighter##Object>::count_projectile_graze(int); \
-    template unsigned char                                                                  \
-        CharacterObjectEx<Fighter, Fighter##Object>::count_recoverable_clash(int);
+#define TH105_OBJECT_COUNTERS(Fighter)                                                           \
+    template unsigned char CharacterObjectEx<Fighter, Fighter##Object>::count_projectile_graze(  \
+        int);                                                                                    \
+    template unsigned char CharacterObjectEx<Fighter, Fighter##Object>::count_recoverable_clash( \
+        int);
 
 TH105_OBJECT_COUNTERS(Reimu)
 TH105_OBJECT_COUNTERS(Marisa)

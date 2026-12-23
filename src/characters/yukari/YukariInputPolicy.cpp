@@ -14,7 +14,7 @@ using namespace th105;
 namespace th105 {
 #define START_SKILL_UPRIGHT(key, cancel_blocked)  \
     {                                             \
-        cancel_blocked = 1;                     \
+        cancel_blocked = 1;                       \
         reset_input_history(this);                \
         if (window >= ComboCancelWindowThreshold) \
             combo_modifiers |= ComboSkillCancel;  \

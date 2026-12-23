@@ -15,11 +15,11 @@
 
 using namespace th105;
 
-__forceinline void Reimu::emit_fighter_effect_byte_direction(
-        int code, float x, float y, unsigned char direction, int trailing)
+__forceinline void Reimu::emit_fighter_effect_byte_direction(int code, float x, float y,
+                                                             unsigned char direction, int trailing)
 {
-        emit_effect(code, x, y, direction, trailing);
-    }
+    emit_effect(code, x, y, direction, trailing);
+}
 
 // 0x00478FA0: per-frame behaviour of Reimu's current action.
 void Reimu::update_action()
@@ -28,27 +28,29 @@ void Reimu::update_action()
     default_center_x = 0;
     reimu_center_height = 85;
     default_center_y = reimu_center_height;
-    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 && !guard_barrier_spawned) {
+    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 &&
+        !guard_barrier_spawned) {
         guard_barrier_spawned = 1;
         // Each call can change owner state. Preserve the three later action
         // reads and the unsigned direction argument independently of signed X.
-        if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst) {
+        if (current_action > FighterHitReactionLast &&
+            current_action < FighterCrouchingGuardFirst) {
             const int direction = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(FighterObjectGuardBarrier,
-                (static_cast<signed char>(direction) * 57) + position_x,
-                position_y + 94.0, direction, 1, 0, 0);
+                                           (static_cast<signed char>(direction) * 57) + position_x,
+                                           position_y + 94.0, direction, 1, 0, 0);
         }
         if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard) {
             const int direction = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(FighterObjectGuardBarrier,
-                (static_cast<signed char>(direction) * 57) + position_x,
-                position_y + 60.0, direction, 1, 0, 0);
+                                           (static_cast<signed char>(direction) * 57) + position_x,
+                                           position_y + 60.0, direction, 1, 0, 0);
         }
         if (current_action == FighterAirGuard) {
             const int direction = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(FighterObjectGuardBarrier,
-                (static_cast<signed char>(direction) * 57) + position_x,
-                position_y + 100.0, direction, 1, 0, 0);
+                                           (static_cast<signed char>(direction) * 57) + position_x,
+                                           position_y + 100.0, direction, 1, 0, 0);
         }
     }
     if (orb_charge_ticks > 0) {
@@ -101,7 +103,7 @@ void Reimu::update_action()
         }
         break;
     }
-        case FighterCrouchDown: {
+    case FighterCrouchDown: {
         resolve_stage_surface_landing_transition();
         if (!carry_dash_momentum) {
             zero_velocity_acceleration();
@@ -148,7 +150,7 @@ void Reimu::update_action()
         }
         break;
     }
-        case FighterStandUp: {
+    case FighterStandUp: {
         resolve_stage_surface_landing_transition();
         if (!carry_dash_momentum) {
             zero_velocity_acceleration();
@@ -173,15 +175,15 @@ void Reimu::update_action()
             set_action(FighterStand);
         return;
     }
-        case FighterWalkForward:
+    case FighterWalkForward:
         resolve_stage_surface_landing_transition();
         velocity_x = 4.5f;
         break;
-        case FighterWalkBackward:
+    case FighterWalkBackward:
         resolve_stage_surface_landing_transition();
         velocity_x = -4.5f;
         break;
-        case FighterNeutralJump:
+    case FighterNeutralJump:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && !carry_dash_momentum)
@@ -196,15 +198,14 @@ void Reimu::update_action()
             }
         }
         advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = 0.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.55f;
             carry_dash_momentum = 0;
         }
         return;
-        case FighterForwardJump:
+    case FighterForwardJump:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && !carry_dash_momentum)
@@ -219,15 +220,14 @@ void Reimu::update_action()
             }
         }
         advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = 4.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.55f;
             carry_dash_momentum = 0;
         }
         return;
-        case FighterBackwardJump:
+    case FighterBackwardJump:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && !carry_dash_momentum)
@@ -242,15 +242,14 @@ void Reimu::update_action()
             }
         }
         advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = -4.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.55f;
             carry_dash_momentum = 0;
         }
         return;
-        case FighterFall:
+    case FighterFall:
         if (!acceleration_y)
             acceleration_y = 0.6f;
         velocity_y -= acceleration_y;
@@ -261,7 +260,7 @@ void Reimu::update_action()
             return;
         }
         break;
-        case FighterLand:
+    case FighterLand:
         resolve_stage_surface_landing_transition();
         zero_velocity_acceleration();
         if (advance_frame_and_dispatch()) {
@@ -272,294 +271,91 @@ void Reimu::update_action()
         }
         return;
 
-        // Tumble and wall-bounce reactions save the truncated incoming
-        // velocities, scaled by 100 in the fighter's two work shorts.
-        case FighterAirHitLaunched: {
-            if (sequence_time == 0 && frame_timer == 0
-                    && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
-                knockdown_effect_spawned = 1;
-                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                    facing, 1, 0, 0);
-            }
-            if (sequence_index == 1 && velocity_y < 2.0f) {
-                next_sequence_block();
-                return;
-            }
-            velocity_y -= acceleration_y;
-            if (velocity_y > 0.0f)
-                velocity_y -= acceleration_y;
-
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
-                momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
-                zero_velocity_acceleration();
-                position_y = stage_surface_height_at_x(this);
-                set_action(FighterGroundImpact);
-                publish_battle_layout_scalar(2.0f);
-                dispatch_indexed_event_member(SystemSoundImpact);
-                return;
-            }
-            if (recoil_0 > 0)
-                --recoil_0;
-            if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
-                velocity_x += 1.0;
-                if (velocity_x > 0.0f)
-                    velocity_x = 0.0f;
-                if (contact_was_nonprojectile)
-                    outgoing_push_x = recoil_0 * -2.0;
-            }
-            advance_frame_and_dispatch();
+    // Tumble and wall-bounce reactions save the truncated incoming
+    // velocities, scaled by 100 in the fighter's two work shorts.
+    case FighterAirHitLaunched: {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
+            knockdown_effect_spawned == 0) {
+            knockdown_effect_spawned = 1;
+            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y, facing, 1, 0,
+                                           0);
+        }
+        if (sequence_index == 1 && velocity_y < 2.0f) {
+            next_sequence_block();
             return;
         }
-
-        case FighterAirHitHeavyFall: {
-            if (sequence_index == 1 && velocity_y < 2.0f) {
-                next_sequence_block();
-                return;
-            }
+        velocity_y -= acceleration_y;
+        if (velocity_y > 0.0f)
             velocity_y -= acceleration_y;
 
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
-                momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
-                zero_velocity_acceleration();
-                position_y = stage_surface_height_at_x(this);
-                set_action(FighterGroundImpact);
-                publish_battle_layout_scalar(2.0f);
-                dispatch_indexed_event_member(SystemSoundImpact);
-                return;
-            }
-            if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
-                velocity_x += 1.0;
-                if (velocity_x > 0.0f)
-                    velocity_x = 0.0f;
-                if (contact_was_nonprojectile)
-                    outgoing_push_x = velocity_x;
-            }
-            advance_frame_and_dispatch();
-            return;
-        }
-
-        case FighterAirHitBlownBack: {
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
-                momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
-                zero_velocity_acceleration();
-                position_y = stage_surface_height_at_x(this);
-                set_action(FighterGroundImpact);
-                publish_battle_layout_scalar(5.0f);
-                dispatch_indexed_event_member(SystemSoundImpact);
-                return;
-            }
-            advance_frame_and_dispatch();
-            if (sequence_time == 0 && frame_timer == 0
-                    && frame_index == 0 && sequence_index == 1) {
-                if (knockdown_effect_spawned == 0) {
-                    knockdown_effect_spawned = 1;
-                    spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                        facing, 1, 0, 0);
-                }
-                if (velocity_y) {
-                    if (!velocity_x) {
-                        select_sequence(3);
-                        return;
-                    }
-                    select_sequence(2);
-                    return;
-                }
-            }
-            --momentum_x_0;
-            if (momentum_x_0 < 0)
-                momentum_x_0 = 0;
-            if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
-                velocity_x += 2.5;
-                if (velocity_x > 0.0f)
-                    velocity_x = 0.0f;
-                if (contact_was_nonprojectile)
-                    outgoing_push_x = momentum_x_0 * -2.0;
-            }
-            return;
-        }
-
-        case FighterAirHitLaunchedWallBounce: {
-            if (sequence_time == 0 && frame_timer == 0
-                    && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
-                knockdown_effect_spawned = 1;
-                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                    facing, 1, 0, 0);
-            }
-            if (sequence_index == 1 && velocity_y < 2.0f) {
-                next_sequence_block();
-                return;
-            }
-            if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
-                set_action(FighterWallSlam);
-                return;
-            }
-            if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
-                set_action(FighterWallBounce);
-                return;
-            }
-            velocity_y -= acceleration_y;
-
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
-                momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
-                zero_velocity_acceleration();
-                position_y = stage_surface_height_at_x(this);
-                set_action(FighterGroundImpact);
-                publish_battle_layout_scalar(2.0f);
-                dispatch_indexed_event_member(SystemSoundImpact);
-                return;
-            }
-            advance_frame_and_dispatch();
-            return;
-        }
-
-        case FighterAirHitBlownBackWallBounce: {
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
-                momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
-                zero_velocity_acceleration();
-                position_y = stage_surface_height_at_x(this);
-                set_action(FighterGroundImpact);
-                publish_battle_layout_scalar(5.0f);
-                dispatch_indexed_event_member(SystemSoundImpact);
-                return;
-            }
-            if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
-                set_action(FighterWallSlam);
-                return;
-            }
-            if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
-                set_action(FighterWallBounce);
-                return;
-            }
-            advance_frame_and_dispatch();
-            if (sequence_time == 0 && frame_timer == 0
-                    && frame_index == 0 && sequence_index == 1) {
-                if (knockdown_effect_spawned == 0) {
-                    knockdown_effect_spawned = 1;
-                    spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                        facing, 1, 0, 0);
-                }
-                if (velocity_y) {
-                    if (!velocity_x) {
-                        select_sequence(3);
-                        return;
-                    }
-                    select_sequence(2);
-                    return;
-                }
-            }
-            return;
-        }
-
-        case FighterWallSlam: {
-            if (sequence_index > 0)
-                rotation_z -= 30.0;
-            velocity_y -= acceleration_y;
-
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                dispatch_indexed_event_member(SystemSoundImpact);
-                momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
-                momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
-                zero_velocity_acceleration();
-                position_y = stage_surface_height_at_x(this);
-                set_action(FighterGroundImpact);
-                rotation_z = 0.0f;
-                publish_battle_layout_scalar(4.0f);
-                reset_transform();
-                return;
-            }
-            advance_frame_and_dispatch();
-            if (sequence_time == 0 && frame_timer == 0
-                    && frame_index == 0 && sequence_index == 1) {
-                facing = -facing;
-                velocity_x = -3.0f;
-                velocity_y = 10.0f;
-                acceleration_y = 0.5f;
-                if (knockdown_effect_spawned == 0) {
-                    knockdown_effect_spawned = 1;
-                    spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                        facing, 1, 0, 0);
-                }
-            }
-            return;
-        }
-
-        case FighterAirHitSpinning: {
-            rotation_z -= 30.0;
-            velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                dispatch_indexed_event_member(SystemSoundImpact);
-                momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
-                momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
-                zero_velocity_acceleration();
-                position_y = stage_surface_height_at_x(this);
-                set_action(FighterGroundImpact);
-                rotation_z = 0.0f;
-                publish_battle_layout_scalar(2.0f);
-                reset_transform();
-                return;
-            }
-            if (sequence_time == 0 && frame_timer == 0
-                    && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
-                knockdown_effect_spawned = 1;
-                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                    facing, 1, 0, 0);
-            }
-            advance_frame_and_dispatch();
-            return;
-        }
-
-        case FighterWallBounce: {
-            velocity_y -= acceleration_y;
-
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
-                dispatch_indexed_event_member(SystemSoundImpact);
-                momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
-                momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
-                zero_velocity_acceleration();
-                position_y = stage_surface_height_at_x(this);
-                set_action(FighterGroundImpact);
-                publish_battle_layout_scalar(2.0f);
-                return;
-            }
-            advance_frame_and_dispatch();
-            if (sequence_time == 0 && frame_timer == 0
-                    && frame_index == 0 && sequence_index == 1) {
-                facing = -facing;
-                velocity_x = -5.0f;
-                velocity_y = 3.0f;
-                acceleration_y = 0.5f;
-                if (knockdown_effect_spawned == 0) {
-                    knockdown_effect_spawned = 1;
-                    spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                        facing, 1, 0, 0);
-                }
-            }
-            return;
-        }
-
-        case FighterAirHitBlownBackGroundBounce:
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
             momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
-            set_action(FighterGroundBounce);
+            set_action(FighterGroundImpact);
+            publish_battle_layout_scalar(2.0f);
+            dispatch_indexed_event_member(SystemSoundImpact);
+            return;
+        }
+        if (recoil_0 > 0)
+            --recoil_0;
+        if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
+            velocity_x += 1.0;
+            if (velocity_x > 0.0f)
+                velocity_x = 0.0f;
+            if (contact_was_nonprojectile)
+                outgoing_push_x = recoil_0 * -2.0;
+        }
+        advance_frame_and_dispatch();
+        return;
+    }
+
+    case FighterAirHitHeavyFall: {
+        if (sequence_index == 1 && velocity_y < 2.0f) {
+            next_sequence_block();
+            return;
+        }
+        velocity_y -= acceleration_y;
+
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
+            momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
+            zero_velocity_acceleration();
+            position_y = stage_surface_height_at_x(this);
+            set_action(FighterGroundImpact);
+            publish_battle_layout_scalar(2.0f);
+            dispatch_indexed_event_member(SystemSoundImpact);
+            return;
+        }
+        if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
+            velocity_x += 1.0;
+            if (velocity_x > 0.0f)
+                velocity_x = 0.0f;
+            if (contact_was_nonprojectile)
+                outgoing_push_x = velocity_x;
+        }
+        advance_frame_and_dispatch();
+        return;
+    }
+
+    case FighterAirHitBlownBack: {
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
+            momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
+            zero_velocity_acceleration();
+            position_y = stage_surface_height_at_x(this);
+            set_action(FighterGroundImpact);
             publish_battle_layout_scalar(5.0f);
             dispatch_indexed_event_member(SystemSoundImpact);
             return;
         }
         advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             if (knockdown_effect_spawned == 0) {
                 knockdown_effect_spawned = 1;
-                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                    facing, 1, 0, 0);
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y, facing, 1,
+                                               0, 0);
             }
             if (velocity_y) {
                 if (!velocity_x) {
@@ -581,7 +377,205 @@ void Reimu::update_action()
                 outgoing_push_x = momentum_x_0 * -2.0;
         }
         return;
-        case FighterGroundBounce:
+    }
+
+    case FighterAirHitLaunchedWallBounce: {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
+            knockdown_effect_spawned == 0) {
+            knockdown_effect_spawned = 1;
+            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y, facing, 1, 0,
+                                           0);
+        }
+        if (sequence_index == 1 && velocity_y < 2.0f) {
+            next_sequence_block();
+            return;
+        }
+        if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
+            set_action(FighterWallSlam);
+            return;
+        }
+        if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
+            set_action(FighterWallBounce);
+            return;
+        }
+        velocity_y -= acceleration_y;
+
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
+            momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
+            zero_velocity_acceleration();
+            position_y = stage_surface_height_at_x(this);
+            set_action(FighterGroundImpact);
+            publish_battle_layout_scalar(2.0f);
+            dispatch_indexed_event_member(SystemSoundImpact);
+            return;
+        }
+        advance_frame_and_dispatch();
+        return;
+    }
+
+    case FighterAirHitBlownBackWallBounce: {
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
+            momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
+            zero_velocity_acceleration();
+            position_y = stage_surface_height_at_x(this);
+            set_action(FighterGroundImpact);
+            publish_battle_layout_scalar(5.0f);
+            dispatch_indexed_event_member(SystemSoundImpact);
+            return;
+        }
+        if (classify_fighter_x_boundary() && velocity_x <= -25.0) {
+            set_action(FighterWallSlam);
+            return;
+        }
+        if (classify_fighter_x_boundary() && velocity_x <= -15.0) {
+            set_action(FighterWallBounce);
+            return;
+        }
+        advance_frame_and_dispatch();
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+            if (knockdown_effect_spawned == 0) {
+                knockdown_effect_spawned = 1;
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y, facing, 1,
+                                               0, 0);
+            }
+            if (velocity_y) {
+                if (!velocity_x) {
+                    select_sequence(3);
+                    return;
+                }
+                select_sequence(2);
+                return;
+            }
+        }
+        return;
+    }
+
+    case FighterWallSlam: {
+        if (sequence_index > 0)
+            rotation_z -= 30.0;
+        velocity_y -= acceleration_y;
+
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            dispatch_indexed_event_member(SystemSoundImpact);
+            momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
+            momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
+            zero_velocity_acceleration();
+            position_y = stage_surface_height_at_x(this);
+            set_action(FighterGroundImpact);
+            rotation_z = 0.0f;
+            publish_battle_layout_scalar(4.0f);
+            reset_transform();
+            return;
+        }
+        advance_frame_and_dispatch();
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+            facing = -facing;
+            velocity_x = -3.0f;
+            velocity_y = 10.0f;
+            acceleration_y = 0.5f;
+            if (knockdown_effect_spawned == 0) {
+                knockdown_effect_spawned = 1;
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y, facing, 1,
+                                               0, 0);
+            }
+        }
+        return;
+    }
+
+    case FighterAirHitSpinning: {
+        rotation_z -= 30.0;
+        velocity_y -= acceleration_y;
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            dispatch_indexed_event_member(SystemSoundImpact);
+            momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
+            momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
+            zero_velocity_acceleration();
+            position_y = stage_surface_height_at_x(this);
+            set_action(FighterGroundImpact);
+            rotation_z = 0.0f;
+            publish_battle_layout_scalar(2.0f);
+            reset_transform();
+            return;
+        }
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
+            knockdown_effect_spawned == 0) {
+            knockdown_effect_spawned = 1;
+            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y, facing, 1, 0,
+                                           0);
+        }
+        advance_frame_and_dispatch();
+        return;
+    }
+
+    case FighterWallBounce: {
+        velocity_y -= acceleration_y;
+
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            dispatch_indexed_event_member(SystemSoundImpact);
+            momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
+            momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
+            zero_velocity_acceleration();
+            position_y = stage_surface_height_at_x(this);
+            set_action(FighterGroundImpact);
+            publish_battle_layout_scalar(2.0f);
+            return;
+        }
+        advance_frame_and_dispatch();
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+            facing = -facing;
+            velocity_x = -5.0f;
+            velocity_y = 3.0f;
+            acceleration_y = 0.5f;
+            if (knockdown_effect_spawned == 0) {
+                knockdown_effect_spawned = 1;
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y, facing, 1,
+                                               0, 0);
+            }
+        }
+        return;
+    }
+
+    case FighterAirHitBlownBackGroundBounce:
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
+            momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
+            zero_velocity_acceleration();
+            position_y = stage_surface_height_at_x(this);
+            set_action(FighterGroundBounce);
+            publish_battle_layout_scalar(5.0f);
+            dispatch_indexed_event_member(SystemSoundImpact);
+            return;
+        }
+        advance_frame_and_dispatch();
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+            if (knockdown_effect_spawned == 0) {
+                knockdown_effect_spawned = 1;
+                spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y, facing, 1,
+                                               0, 0);
+            }
+            if (velocity_y) {
+                if (!velocity_x) {
+                    select_sequence(3);
+                    return;
+                }
+                select_sequence(2);
+                return;
+            }
+        }
+        --momentum_x_0;
+        if (momentum_x_0 < 0)
+            momentum_x_0 = 0;
+        if (classify_fighter_x_boundary() && velocity_x < 0.0f) {
+            velocity_x += 2.5;
+            if (velocity_x > 0.0f)
+                velocity_x = 0.0f;
+            if (contact_was_nonprojectile)
+                outgoing_push_x = momentum_x_0 * -2.0;
+        }
+        return;
+    case FighterGroundBounce:
         if (sequence_index > 0) {
             rotation_z -= 40.0;
             velocity_y -= acceleration_y;
@@ -599,8 +593,7 @@ void Reimu::update_action()
             }
         }
         advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = momentum_x_0 * 0.0025f;
             velocity_y = static_cast<float>(-momentum_y_1) * 0.0025f;
             acceleration_y = 0.25f;
@@ -610,12 +603,12 @@ void Reimu::update_action()
             center_y = default_center_y;
         }
         return;
-        case FighterAirGuardCrush:
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && knockdown_effect_spawned == 0) {
+    case FighterAirGuardCrush:
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
+            knockdown_effect_spawned == 0) {
             knockdown_effect_spawned = 1;
-            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y,
-                facing, 1, 0, 0);
+            spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y, facing, 1, 0,
+                                           0);
         }
         if (sequence_index == 1 && velocity_y < 2.0f) {
             next_sequence_block();
@@ -645,10 +638,9 @@ void Reimu::update_action()
         }
         advance_frame_and_dispatch();
         return;
-        case FighterGetUpForward:
+    case FighterGetUpForward:
         landing_sequence = 2;
-        if ((sequence_index == 0 && frame_index <= 2)
-                || sequence_index == 2)
+        if ((sequence_index == 0 && frame_index <= 2) || sequence_index == 2)
             resolve_stage_surface_landing_transition();
         if (sequence_index < 2)
             velocity_y -= acceleration_y;
@@ -669,24 +661,21 @@ void Reimu::update_action()
             if (input_vertical > 0)
                 set_action(FighterCrouchDown);
         }
-        if (sequence_index == 2 && frame_index == 4
-                && frame_timer == 0) {
+        if (sequence_index == 2 && frame_index == 4 && frame_timer == 0) {
             if (position_x > attack_state.opponent->position_x)
                 facing = -1;
             if (position_x < attack_state.opponent->position_x)
                 facing = 1;
         }
-        if (sequence_index == 0
-                && frame_index == 3 && frame_timer == 0) {
+        if (sequence_index == 0 && frame_index == 3 && frame_timer == 0) {
             velocity_y = 4.5f;
             velocity_x = 12.5f;
             acceleration_y = 0.35f;
         }
         return;
-        case FighterGetUpBack:
+    case FighterGetUpBack:
         landing_sequence = 2;
-        if ((sequence_index == 0 && frame_index <= 2)
-                || sequence_index == 2)
+        if ((sequence_index == 0 && frame_index <= 2) || sequence_index == 2)
             resolve_stage_surface_landing_transition();
         if (sequence_index < 2)
             velocity_y -= acceleration_y;
@@ -707,21 +696,19 @@ void Reimu::update_action()
             if (input_vertical > 0)
                 set_action(FighterCrouchDown);
         }
-        if (sequence_index == 2 && frame_index == 4
-                && frame_timer == 0) {
+        if (sequence_index == 2 && frame_index == 4 && frame_timer == 0) {
             if (position_x > attack_state.opponent->position_x)
                 facing = -1;
             if (position_x < attack_state.opponent->position_x)
                 facing = 1;
         }
-        if (sequence_index == 0
-                && frame_index == 3 && frame_timer == 0) {
+        if (sequence_index == 0 && frame_index == 3 && frame_timer == 0) {
             velocity_y = 4.5f;
             velocity_x = -12.5f;
             acceleration_y = 0.35f;
         }
         return;
-        case FighterGetUp:
+    case FighterGetUp:
         resolve_stage_surface_landing_transition();
         if (advance_frame_and_dispatch()) {
             if (fighter_category == FighterCategoryStoryOpponent) {
@@ -734,15 +721,14 @@ void Reimu::update_action()
             if (input_vertical > 0)
                 set_action(FighterCrouchDown);
         }
-        if (sequence_index == 2 && frame_index == 2
-                && frame_timer == 0) {
+        if (sequence_index == 2 && frame_index == 2 && frame_timer == 0) {
             if (position_x > attack_state.opponent->position_x)
                 facing = -1;
             if (position_x < attack_state.opponent->position_x)
                 facing = 1;
         }
         return;
-        case FighterGroundDashForward:
+    case FighterGroundDashForward:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
         if (velocity_x > 8.0f) {
@@ -755,13 +741,11 @@ void Reimu::update_action()
             if (sequence_time % 5 == 0) {
                 const double x_base = position_x + 50.0;
                 emit_effect(CommonEffectDashLineAlternate,
-                    x_base - static_cast<float>(mt19937_next_u32() % 100),
-                    (mt19937_next_u32() % 200) + position_y,
-                    facing, 1);
+                            x_base - static_cast<float>(mt19937_next_u32() % 100),
+                            (mt19937_next_u32() % 200) + position_y, facing, 1);
             }
             if (input_vertical < 0) {
-                if (static_cast<int>(facing
-                        * input_horizontal) > 0) {
+                if (static_cast<int>(facing * input_horizontal) > 0) {
                     set_action(FighterDashHighJumpForward);
                     return;
                 }
@@ -769,9 +753,7 @@ void Reimu::update_action()
                 return;
             }
             ++count_0;
-            if (((facing
-                    * input_horizontal) <= 0 && count_0 > 5)
-                    || count_0 > 45) {
+            if (((facing * input_horizontal) <= 0 && count_0 > 5) || count_0 > 45) {
                 set_action(FighterGroundDashForwardBrake);
                 return;
             }
@@ -781,12 +763,11 @@ void Reimu::update_action()
             const float effect_y = position_y + 80.0;
             const float effect_x = facing * 80 + position_x;
             emit_effect(CommonEffectDashRing, effect_x, effect_y, facing, 1);
-            emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0,
-                facing, 1);
+            emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, facing, 1);
             dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
-        case FighterGroundDashBack:
+    case FighterGroundDashBack:
         landing_sequence = 3;
         if (sequence_index == 0 || sequence_index == landing_sequence)
             resolve_stage_surface_landing_transition();
@@ -797,41 +778,39 @@ void Reimu::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) && sequence_time % 5 == 0) {
+        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
+            sequence_time % 5 == 0) {
             const double x_base = position_x + 50.0;
             emit_effect(CommonEffectDashLineAlternate,
-                x_base - static_cast<float>(mt19937_next_u32() % 100),
-                (mt19937_next_u32() % 200) + position_y,
-                -facing, 1);
+                        x_base - static_cast<float>(mt19937_next_u32() % 100),
+                        (mt19937_next_u32() % 200) + position_y, -facing, 1);
         }
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())
-                && sequence_index < landing_sequence) {
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
+            sequence_index < landing_sequence) {
             velocity_y = 0.0f;
             acceleration_y = 0.0f;
             position_y = stage_surface_height_at_x(this);
             select_sequence(landing_sequence);
             return;
-        }
-        else {
+        } else {
             if (advance_frame_and_dispatch()) {
                 set_action(FighterStand);
                 velocity_x = 0.0f;
                 return;
             }
-            if (sequence_time == 0 && frame_timer == 0
-                    && frame_index == 0 && sequence_index == 1) {
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
                 velocity_x = -14.0f;
                 velocity_y = 4.0f;
                 const float effect_y = position_y + 80.0;
                 emit_fighter_effect_byte_direction(CommonEffectDashRing, position_x, effect_y,
-                    -facing, 1);
-                emit_fighter_effect_byte_direction(CommonEffectDashBurst, position_x, position_y + 80.0,
-                    -facing, 1);
+                                                   -facing, 1);
+                emit_fighter_effect_byte_direction(CommonEffectDashBurst, position_x,
+                                                   position_y + 80.0, -facing, 1);
                 dispatch_indexed_event_member(SystemSoundDash);
             }
             return;
         }
-        case FighterAirDashForward:
+    case FighterAirDashForward:
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             zero_velocity_acceleration();
@@ -842,9 +821,8 @@ void Reimu::update_action()
         if (sequence_index == 1 && sequence_time % 5 == 0) {
             const double x_base = position_x + 50.0;
             emit_effect(CommonEffectDashLineAlternate,
-                x_base - static_cast<float>(mt19937_next_u32() % 100),
-                (mt19937_next_u32() % 200) + position_y,
-                facing, 1);
+                        x_base - static_cast<float>(mt19937_next_u32() % 100),
+                        (mt19937_next_u32() % 200) + position_y, facing, 1);
         }
         advance_frame_and_dispatch();
         if (sequence_index == 0 && frame_index == 3 && frame_timer == 0) {
@@ -854,26 +832,24 @@ void Reimu::update_action()
             acceleration_y = 0.45f;
             const float effect_y = position_y + 110.0;
             const float effect_x = facing * 80 + position_x;
-            emit_fighter_effect_byte_direction(CommonEffectDashRing, effect_x, effect_y,
-                facing, 1);
-            emit_fighter_effect_byte_direction(CommonEffectDashBurst, position_x, position_y + 110.0,
-                facing, 1);
+            emit_fighter_effect_byte_direction(CommonEffectDashRing, effect_x, effect_y, facing, 1);
+            emit_fighter_effect_byte_direction(CommonEffectDashBurst, position_x,
+                                               position_y + 110.0, facing, 1);
             dispatch_indexed_event_member(SystemSoundDash);
         }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 2)
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
             face_opponent_and_flip_horizontal_velocity();
         return;
-        case FighterAirDashBack:
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 0) {
+    case FighterAirDashBack:
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
             velocity_x = -10.0f;
             velocity_y = 4.0f;
             acceleration_y = 0.45f;
             const float effect_y = position_y + 120.0;
-            emit_fighter_effect_byte_direction(CommonEffectDashRing, position_x, effect_y, -facing, 1);
-            emit_fighter_effect_byte_direction(CommonEffectDashBurst, position_x, position_y + 120.0,
-                -facing, 1);
+            emit_fighter_effect_byte_direction(CommonEffectDashRing, position_x, effect_y, -facing,
+                                               1);
+            emit_fighter_effect_byte_direction(CommonEffectDashBurst, position_x,
+                                               position_y + 120.0, -facing, 1);
             dispatch_indexed_event_member(SystemSoundDash);
         }
         velocity_y -= acceleration_y;
@@ -886,16 +862,14 @@ void Reimu::update_action()
         if (sequence_index == 1 && sequence_time % 5 == 0) {
             const double x_base = position_x + 50.0;
             emit_effect(CommonEffectDashLineAlternate,
-                x_base - static_cast<float>(mt19937_next_u32() % 100),
-                (mt19937_next_u32() % 200) + position_y,
-                -facing, 1);
+                        x_base - static_cast<float>(mt19937_next_u32() % 100),
+                        (mt19937_next_u32() % 200) + position_y, -facing, 1);
         }
         advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 2)
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
             face_opponent_and_flip_horizontal_velocity();
         return;
-        case FighterGroundDashForwardBrake:
+    case FighterGroundDashForwardBrake:
         resolve_stage_surface_landing_transition();
         velocity_x -= 0.75;
         if (velocity_x < 0.0f) {
@@ -908,7 +882,7 @@ void Reimu::update_action()
         }
         return;
 
-        case FighterHighJumpNeutral:
+    case FighterHighJumpNeutral:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -926,16 +900,13 @@ void Reimu::update_action()
         }
         if (sequence_index == 1 && sequence_time % 5 == 0) {
             const double x_base = position_x + 50.0;
-            emit_effect(CommonEffectDashLine,
-                x_base - static_cast<float>(mt19937_next_u32() % 100),
-                (mt19937_next_u32() % 200) + position_y,
-                facing, 1);
+            emit_effect(CommonEffectDashLine, x_base - static_cast<float>(mt19937_next_u32() % 100),
+                        (mt19937_next_u32() % 200) + position_y, facing, 1);
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = 0.0f;
             velocity_y = 20.0f;
             acceleration_y = 0.65f;
@@ -943,7 +914,7 @@ void Reimu::update_action()
             emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
         }
         return;
-        case FighterHighJumpForward:
+    case FighterHighJumpForward:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -962,8 +933,7 @@ void Reimu::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = 8.0f;
             velocity_y = 17.5f;
             acceleration_y = 0.65f;
@@ -971,7 +941,7 @@ void Reimu::update_action()
             emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
         }
         return;
-        case FighterHighJumpBack:
+    case FighterHighJumpBack:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -990,8 +960,7 @@ void Reimu::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = -8.0f;
             velocity_y = 17.5f;
             acceleration_y = 0.65f;
@@ -999,7 +968,7 @@ void Reimu::update_action()
             emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
         }
         return;
-        case FighterDashHighJump:
+    case FighterDashHighJump:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1017,14 +986,11 @@ void Reimu::update_action()
         }
         if (sequence_index == 1 && sequence_time % 5 == 0) {
             const double x_base = position_x + 50.0;
-            emit_effect(CommonEffectDashLine,
-                x_base - static_cast<float>(mt19937_next_u32() % 100),
-                (mt19937_next_u32() % 200) + position_y,
-                facing, 1);
+            emit_effect(CommonEffectDashLine, x_base - static_cast<float>(mt19937_next_u32() % 100),
+                        (mt19937_next_u32() % 200) + position_y, facing, 1);
         }
         advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = 3.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.65f;
@@ -1032,7 +998,7 @@ void Reimu::update_action()
             emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
         }
         return;
-        case FighterDashHighJumpForward:
+    case FighterDashHighJumpForward:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1050,8 +1016,7 @@ void Reimu::update_action()
         }
 
         advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = 9.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.65f;
@@ -1059,7 +1024,7 @@ void Reimu::update_action()
             emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
         }
         return;
-        case FighterFlight: {
+    case FighterFlight: {
         if (advance_frame_and_dispatch()) {
             set_action(FighterFall);
             return;
@@ -1068,8 +1033,7 @@ void Reimu::update_action()
             if (sequence_index == 1)
                 dispatch_indexed_event_member(SystemSoundDash);
         }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 6) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 6) {
             set_action(FighterFall);
             return;
         }
@@ -1137,53 +1101,54 @@ void Reimu::update_action()
             if (velocity_x >= 0.0f && sequence_index == 4)
                 select_sequence(2);
             if (sequence_time % 5 == 1) {
-                emit_effect(CommonEffectDashRing,
+                emit_effect(
+                    CommonEffectDashRing,
                     lookup_orientation_cosine_quantized_abs(angle_1) * 100.0 * facing + position_x,
                     (lookup_orientation_sine_quantized_abs(angle_1) * 100.0 + position_y) + 100.0,
                     facing, 1);
             }
             if ((input_d == 0 && count_3 > 10) || spirit <= 0) {
                 if ((input_d == 0 && count_3 > 10) || spirit <= 0) {
-                reset_transform();
-                if (sequence_index == 1 || sequence_index == 2) {
-                    if (facing == 1) {
-                        if (position_x > attack_state.opponent->position_x) {
-                            facing = -facing;
-                            velocity_x = -velocity_x;
-                            select_sequence(6);
+                    reset_transform();
+                    if (sequence_index == 1 || sequence_index == 2) {
+                        if (facing == 1) {
+                            if (position_x > attack_state.opponent->position_x) {
+                                facing = -facing;
+                                velocity_x = -velocity_x;
+                                select_sequence(6);
+                            } else {
+                                select_sequence(5);
+                            }
                         } else {
-                            select_sequence(5);
-                        }
-                    } else {
-                        if (position_x < attack_state.opponent->position_x) {
-                            facing = -facing;
-                            velocity_x = -velocity_x;
-                            select_sequence(6);
-                        } else {
-                            select_sequence(5);
-                        }
-                    }
-                }
-                if (sequence_index == 3 || sequence_index == 4) {
-                    if (facing == 1) {
-                        if (position_x > attack_state.opponent->position_x) {
-                            facing = -facing;
-                            velocity_x = -velocity_x;
-                            select_sequence(5);
-                        } else {
-                            select_sequence(6);
-                        }
-                    } else {
-                        if (position_x < attack_state.opponent->position_x) {
-                            facing = -facing;
-                            velocity_x = -velocity_x;
-                            select_sequence(5);
-                        } else {
-                            select_sequence(6);
+                            if (position_x < attack_state.opponent->position_x) {
+                                facing = -facing;
+                                velocity_x = -velocity_x;
+                                select_sequence(6);
+                            } else {
+                                select_sequence(5);
+                            }
                         }
                     }
-                }
-                return;
+                    if (sequence_index == 3 || sequence_index == 4) {
+                        if (facing == 1) {
+                            if (position_x > attack_state.opponent->position_x) {
+                                facing = -facing;
+                                velocity_x = -velocity_x;
+                                select_sequence(5);
+                            } else {
+                                select_sequence(6);
+                            }
+                        } else {
+                            if (position_x < attack_state.opponent->position_x) {
+                                facing = -facing;
+                                velocity_x = -velocity_x;
+                                select_sequence(5);
+                            } else {
+                                select_sequence(6);
+                            }
+                        }
+                    }
+                    return;
                 }
             }
         }
@@ -1200,7 +1165,7 @@ void Reimu::update_action()
         }
         return;
     }
-        case FighterFlightLanding:
+    case FighterFlightLanding:
         resolve_stage_surface_landing_transition();
         if (velocity_x > 0.0f) {
             velocity_x -= 0.75;
@@ -1215,7 +1180,7 @@ void Reimu::update_action()
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         return;
-        case FighterBorderEscapeJump:
+    case FighterBorderEscapeJump:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1233,16 +1198,13 @@ void Reimu::update_action()
         }
         if (sequence_index == 1 && sequence_time % 5 == 0) {
             const double x_base = position_x + 50.0;
-            emit_effect(CommonEffectDashLine,
-                x_base - static_cast<float>(mt19937_next_u32() % 100),
-                (mt19937_next_u32() % 200) + position_y,
-                facing, 1);
+            emit_effect(CommonEffectDashLine, x_base - static_cast<float>(mt19937_next_u32() % 100),
+                        (mt19937_next_u32() % 200) + position_y, facing, 1);
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = 0.0f;
             velocity_y = 20.0f;
             acceleration_y = 0.65f;
@@ -1250,7 +1212,7 @@ void Reimu::update_action()
             emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
         }
         return;
-        case FighterBorderEscapeJumpForward:
+    case FighterBorderEscapeJumpForward:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1268,16 +1230,13 @@ void Reimu::update_action()
         }
         if (sequence_index == 1 && sequence_time % 5 == 0) {
             const double x_base = position_x + 50.0;
-            emit_effect(CommonEffectDashLine,
-                x_base - static_cast<float>(mt19937_next_u32() % 100),
-                (mt19937_next_u32() % 200) + position_y,
-                facing, 1);
+            emit_effect(CommonEffectDashLine, x_base - static_cast<float>(mt19937_next_u32() % 100),
+                        (mt19937_next_u32() % 200) + position_y, facing, 1);
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = 8.0f;
             velocity_y = 17.5f;
             acceleration_y = 0.65f;
@@ -1285,7 +1244,7 @@ void Reimu::update_action()
             emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
         }
         return;
-        case FighterBorderEscapeJumpBack:
+    case FighterBorderEscapeJumpBack:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1303,16 +1262,13 @@ void Reimu::update_action()
         }
         if (sequence_index == 1 && sequence_time % 5 == 0) {
             const double x_base = position_x + 50.0;
-            emit_effect(CommonEffectDashLine,
-                x_base - static_cast<float>(mt19937_next_u32() % 100),
-                (mt19937_next_u32() % 200) + position_y,
-                facing, 1);
+            emit_effect(CommonEffectDashLine, x_base - static_cast<float>(mt19937_next_u32() % 100),
+                        (mt19937_next_u32() % 200) + position_y, facing, 1);
         }
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_frame_and_dispatch();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = -8.0f;
             velocity_y = 17.5f;
             acceleration_y = 0.65f;
@@ -1320,7 +1276,7 @@ void Reimu::update_action()
             emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
         }
         return;
-        case FighterGroundBorderEscapeForward:
+    case FighterGroundBorderEscapeForward:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
         advance_frame_and_dispatch();
@@ -1328,13 +1284,11 @@ void Reimu::update_action()
             if (sequence_time % 5 == 0) {
                 const double x_base = position_x + 50.0;
                 emit_effect(CommonEffectDashLineAlternate,
-                    x_base - static_cast<float>(mt19937_next_u32() % 100),
-                    (mt19937_next_u32() % 200) + position_y,
-                    facing, 1);
+                            x_base - static_cast<float>(mt19937_next_u32() % 100),
+                            (mt19937_next_u32() % 200) + position_y, facing, 1);
             }
             ++count_0;
-            const int directed_input = facing
-                * input_horizontal;
+            const int directed_input = facing * input_horizontal;
             if ((directed_input <= 0 && count_0 > 12) || count_0 > 45) {
                 set_action(FighterGroundDashForwardBrake);
                 return;
@@ -1346,12 +1300,11 @@ void Reimu::update_action()
             const float effect_y = position_y + 80.0;
             const float effect_x = facing * 80 + position_x;
             emit_effect(CommonEffectDashRing, effect_x, effect_y, facing, 1);
-            emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0,
-                facing, 1);
+            emit_effect(CommonEffectDashBurst, position_x, position_y + 80.0, facing, 1);
             dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
-        case FighterGroundBorderEscapeBack:
+    case FighterGroundBorderEscapeBack:
         landing_sequence = 3;
         if (sequence_index == 0 || sequence_index == landing_sequence)
             resolve_stage_surface_landing_transition();
@@ -1362,38 +1315,39 @@ void Reimu::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) && sequence_time % 5 == 0) {
+        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
+            sequence_time % 5 == 0) {
             const double x_base = position_x + 50.0;
             emit_effect(CommonEffectDashLineAlternate,
-                x_base - static_cast<float>(mt19937_next_u32() % 100),
-                (mt19937_next_u32() % 200) + position_y,
-                -facing, 1);
+                        x_base - static_cast<float>(mt19937_next_u32() % 100),
+                        (mt19937_next_u32() % 200) + position_y, -facing, 1);
         }
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())
-                && sequence_index < landing_sequence) {
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
+            sequence_index < landing_sequence) {
             velocity_y = 0.0f;
             position_y = stage_surface_height_at_x(this);
-                select_sequence(landing_sequence);
-                return;
+            select_sequence(landing_sequence);
+            return;
         }
         if (advance_frame_and_dispatch()) {
             set_action(FighterStand);
             velocity_x = 0.0f;
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0
-                && sequence_index == 1 && flag_0 == 0) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
+            flag_0 == 0) {
             flag_0 = 1;
             velocity_x = -14.0f;
             velocity_y = 4.0f;
             const float effect_y = position_y + 80.0;
-            emit_fighter_effect_byte_direction(CommonEffectDashRing, position_x, effect_y, -facing, 1);
+            emit_fighter_effect_byte_direction(CommonEffectDashRing, position_x, effect_y, -facing,
+                                               1);
             emit_fighter_effect_byte_direction(CommonEffectDashBurst, position_x, position_y + 80.0,
-                -facing, 1);
+                                               -facing, 1);
             dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
-        case FighterAirBorderEscapeBack:
+    case FighterAirBorderEscapeBack:
         if (sequence_index >= 1)
             velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -1405,52 +1359,46 @@ void Reimu::update_action()
         if (sequence_index == 2 && sequence_time % 5 == 0) {
             const double x_base = position_x + 50.0;
             emit_effect(CommonEffectDashLineAlternate,
-                x_base - static_cast<float>(mt19937_next_u32() % 100),
-                (mt19937_next_u32() % 200) + position_y,
-                -facing, 1);
+                        x_base - static_cast<float>(mt19937_next_u32() % 100),
+                        (mt19937_next_u32() % 200) + position_y, -facing, 1);
         }
         if (advance_frame_and_dispatch())
             set_action(FighterFall);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             velocity_x = -10.0f;
             velocity_y = 4.0f;
             acceleration_y = 0.45f;
             const float effect_y = position_y + 120.0;
             const float effect_x = position_x;
-            emit_fighter_effect_byte_direction(CommonEffectDashRing, effect_x, effect_y,
-                -facing, 1);
+            emit_fighter_effect_byte_direction(CommonEffectDashRing, effect_x, effect_y, -facing,
+                                               1);
             emit_fighter_effect_byte_direction(CommonEffectDashBurst, position_x,
-                position_y + 120.0,
-                -facing, 1);
+                                               position_y + 120.0, -facing, 1);
             dispatch_indexed_event_member(SystemSoundDash);
         }
         return;
-        case FighterAirBorderEscapeForward:
+    case FighterAirBorderEscapeForward:
         velocity_y -= acceleration_y;
         if (!static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             if (sequence_index == 2 && sequence_time % 5 == 0) {
                 const double x_base = position_x + 50.0;
                 emit_effect(CommonEffectDashLineAlternate,
-                    x_base - static_cast<float>(mt19937_next_u32() % 100),
-                    (mt19937_next_u32() % 200) + position_y,
-                    facing, 1);
+                            x_base - static_cast<float>(mt19937_next_u32() % 100),
+                            (mt19937_next_u32() % 200) + position_y, facing, 1);
             }
             if (advance_frame_and_dispatch())
                 set_action(FighterFall);
-            if (sequence_time == 0 && frame_timer == 0
-                    && frame_index == 0 && sequence_index == 1) {
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
                 work_short_0 = 0;
                 velocity_x = 10.0f;
                 velocity_y = 4.0f;
                 acceleration_y = 0.45f;
                 const float effect_y = position_y + 110.0;
                 const float effect_x = facing * 80 + position_x;
-                emit_fighter_effect_byte_direction(CommonEffectDashRing, effect_x, effect_y,
-                    facing, 1);
+                emit_fighter_effect_byte_direction(CommonEffectDashRing, effect_x, effect_y, facing,
+                                                   1);
                 emit_fighter_effect_byte_direction(CommonEffectDashBurst, position_x,
-                    position_y + 110.0,
-                    facing, 1);
+                                                   position_y + 110.0, facing, 1);
                 dispatch_indexed_event_member(SystemSoundDash);
             }
             if (sequence_time != 0 || frame_timer != 0 || frame_index != 0)
@@ -1463,7 +1411,7 @@ void Reimu::update_action()
         position_y = stage_surface_height_at_x(this);
         set_action(FighterLand);
         return;
-        case FighterAttackA: {
+    case FighterAttackA: {
         resolve_stage_surface_landing_transition();
         reimu_directional_result = try_directional_high_jump(0);
         if (reimu_directional_result)
@@ -1484,14 +1432,14 @@ void Reimu::update_action()
             return;
         }
     }
-reimu_attack_a_event_gate:
-    if (frame_timer == 0 && frame_index == 3) {
-        dispatch_indexed_event_member(SystemSoundSwingLight);
-        carry_dash_momentum = 0;
-    }
-    return;
+    reimu_attack_a_event_gate:
+        if (frame_timer == 0 && frame_index == 3) {
+            dispatch_indexed_event_member(SystemSoundSwingLight);
+            carry_dash_momentum = 0;
+        }
+        return;
 
-        case FighterAttackFarA:
+    case FighterAttackFarA:
         resolve_stage_surface_landing_transition();
         if (try_directional_high_jump(0))
             return;
@@ -1515,7 +1463,7 @@ reimu_attack_a_event_gate:
             carry_dash_momentum = 0;
         }
         return;
-        case FighterAttack6A:
+    case FighterAttack6A:
         resolve_stage_surface_landing_transition();
         if (try_directional_high_jump(1))
             return;
@@ -1527,17 +1475,14 @@ reimu_attack_a_event_gate:
             velocity_x = 0.0f;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1)
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
             set_action(FighterStand);
         if (sequence_index == 0 && frame_timer == 0) {
             if (frame_index == 3) {
                 if (button_held == 1) {
                     next_sequence_block();
-                    emit_effect(CommonEffectShockwave,
-                        (facing * 40) + position_x,
-                        position_y + 70.0,
-                        facing, 1);
+                    emit_effect(CommonEffectShockwave, (facing * 40) + position_x,
+                                position_y + 70.0, facing, 1);
                     return;
                 }
                 velocity_x = 20.0f;
@@ -1545,10 +1490,8 @@ reimu_attack_a_event_gate:
             if (frame_timer == 0 && frame_index == 4) {
                 dispatch_indexed_event_member(SystemSoundSwingMedium);
                 const float parameters[3] = {0.0f, 0.0f, 1.0f};
-                spawn_owned_object_via_manager(ReimuObjectMelee,
-                    (facing * 130) + position_x,
-                    position_y + 80.0,
-                    facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(ReimuObjectMelee, (facing * 130) + position_x,
+                                               position_y + 80.0, facing, 1, parameters, 3);
             }
         }
         if (sequence_index == 1 && frame_timer == 0) {
@@ -1557,14 +1500,12 @@ reimu_attack_a_event_gate:
             if (frame_timer == 0 && frame_index == 1) {
                 dispatch_indexed_event_member(SystemSoundSwingMedium);
                 const float parameters[3] = {0.0f, 0.0f, 1.0f};
-                spawn_owned_object_via_manager(ReimuObjectMelee,
-                    (facing * 130) + position_x,
-                    position_y + 80.0,
-                    facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(ReimuObjectMelee, (facing * 130) + position_x,
+                                               position_y + 80.0, facing, 1, parameters, 3);
             }
         }
         return;
-        case FighterAttack2A:
+    case FighterAttack2A:
         resolve_stage_surface_landing_transition();
         if (try_directional_high_jump(0))
             return;
@@ -1588,9 +1529,9 @@ reimu_attack_a_event_gate:
         if (frame_timer == 0 && frame_index == 9)
             dispatch_indexed_event_member(SystemSoundSwingLight);
         return;
-        case FighterAttack3A:
-        if (sequence_index == 0 || sequence_index == 2
-                || sequence_index == 5 || sequence_index == 6)
+    case FighterAttack3A:
+        if (sequence_index == 0 || sequence_index == 2 || sequence_index == 5 ||
+            sequence_index == 6)
             resolve_stage_surface_landing_transition();
         if (input_a == 0)
             button_held = 0;
@@ -1632,13 +1573,10 @@ reimu_attack_a_event_gate:
             velocity_x -= 0.5;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             if (button_held == 1) {
                 select_sequence(3);
-                emit_effect(CommonEffectShockwave, position_x + 0.0,
-                    position_y + 50.0,
-                    facing, 1);
+                emit_effect(CommonEffectShockwave, position_x + 0.0, position_y + 50.0, facing, 1);
                 return;
             }
             carry_dash_momentum = 0;
@@ -1647,19 +1585,17 @@ reimu_attack_a_event_gate:
             velocity_y = 12.0f;
             acceleration_y = 0.75f;
         }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 3) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
             set_action(FighterStand);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 4) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
             velocity_x = 18.0f;
             velocity_y = 5.0f;
             acceleration_y = 1.0f;
         }
         return;
-        case FighterDashAttackA:
+    case FighterDashAttackA:
         resolve_stage_surface_landing_transition();
         if (try_directional_high_jump(1))
             return;
@@ -1674,7 +1610,7 @@ reimu_attack_a_event_gate:
         if (frame_timer == 0 && frame_index == 4)
             dispatch_indexed_event_member(SystemSoundSwingLight);
         return;
-        case FighterAirAttackA:
+    case FighterAirAttackA:
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             set_action(FighterLand);
@@ -1686,18 +1622,15 @@ reimu_attack_a_event_gate:
             next_sequence_block();
         if (advance_frame_and_dispatch())
             set_action(FighterFall);
-        if (sequence_index == 0
-                && frame_index == 1 && frame_timer == 0) {
+        if (sequence_index == 0 && frame_index == 1 && frame_timer == 0) {
             dispatch_indexed_event_member(SystemSoundSwingLight);
             const float parameters[3] = {0.0f, 0.0f, 3.0f};
-            spawn_owned_object_via_manager(ReimuObjectMelee,
-                (facing * 150) + position_x,
-                position_y + 65.0,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectMelee, (facing * 150) + position_x,
+                                           position_y + 65.0, facing, 1, parameters, 3);
         }
 
         return;
-        case FighterAirAttack6A:
+    case FighterAirAttack6A:
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             set_action(FighterLand);
@@ -1720,7 +1653,7 @@ reimu_attack_a_event_gate:
         }
 
         return;
-        case FighterAirAttack2A:
+    case FighterAirAttack2A:
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             set_action(FighterLand);
@@ -1736,14 +1669,14 @@ reimu_attack_a_event_gate:
             if (frame_timer == 0 && frame_index == 4) {
                 dispatch_indexed_event_member(SystemSoundSwingHeavy);
                 const float parameters[3] = {0.0f, 0.0f, 5.0f};
-                spawn_owned_object_via_manager(ReimuObjectMelee, position_x, position_y,
-                    facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(ReimuObjectMelee, position_x, position_y, facing, 1,
+                                               parameters, 3);
             }
             if (sequence_index == 1 && sequence_time > 10)
                 next_sequence_block();
         }
         return;
-        case FighterAirAttack8A:
+    case FighterAirAttack8A:
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             set_action(FighterLand);
@@ -1762,7 +1695,7 @@ reimu_attack_a_event_gate:
             acceleration_y = 0.9f;
         }
         return;
-        case FighterAirDiveAttack:
+    case FighterAirDiveAttack:
         if (attack_state.collision_result != 0) {
             ++count_0;
             if (count_0 > 5) {
@@ -1791,7 +1724,7 @@ reimu_attack_a_event_gate:
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         return;
-        case FighterAttackAA: {
+    case FighterAttackAA: {
         resolve_stage_surface_landing_transition();
         reimu_directional_result = try_directional_high_jump(0);
         if (reimu_directional_result)
@@ -1803,13 +1736,13 @@ reimu_attack_a_event_gate:
             velocity_x = 0.0f;
             carry_dash_momentum = 0;
         }
-reimu_attack_aa_advance:
+    reimu_attack_aa_advance:
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
 
         goto reimu_attack_a_event_gate;
     }
-        case FighterAttackAAA:
+    case FighterAttackAAA:
         resolve_stage_surface_landing_transition();
         if (try_directional_high_jump(0))
             return;
@@ -1825,7 +1758,7 @@ reimu_attack_aa_advance:
             carry_dash_momentum = 0;
         }
         return;
-        case FighterAttackAAAA:
+    case FighterAttackAAAA:
         resolve_stage_surface_landing_transition();
         if (try_directional_high_jump(1))
             return;
@@ -1835,8 +1768,7 @@ reimu_attack_aa_advance:
             velocity_x = 0.0f;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1)
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
             set_action(FighterStand);
         if (sequence_index == 0 && frame_timer == 0) {
             if (frame_index == 3)
@@ -1846,7 +1778,7 @@ reimu_attack_aa_advance:
         }
         return;
 
-        case FighterShotB: {
+    case FighterShotB: {
         resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && input_b == 0)
             button_held = 0;
@@ -1859,13 +1791,11 @@ reimu_attack_aa_advance:
                         consume_spirit(200, 45);
                     const int x_offset = 114;
                     const double y_offset = 96.0;
-                    float parameters[3] = {
-                        (count_1 - 2) * 5 + tilt_2, 15.0f, 0.0f};
+                    float parameters[3] = {(count_1 - 2) * 5 + tilt_2, 15.0f, 0.0f};
                     charge_card_gauge(10);
                     spawn_owned_object_via_manager(ReimuObjectShotB,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     dispatch_character_wave_handle(0);
                     ++count_1;
                 }
@@ -1876,17 +1806,19 @@ reimu_attack_aa_advance:
                         consume_spirit(200, 45);
                     const int x_offset = 114;
                     const double y_offset = 96.0;
-                    float parameters[3] = {
-                        (count_1 - 2) * 5 + tilt_2, 15.0f, 0.0f};
+                    float parameters[3] = {(count_1 - 2) * 5 + tilt_2, 15.0f, 0.0f};
                     charge_card_gauge(10);
-                    { int count = 0; do {
-                        parameters[0] = AnimationObjectBase::selector_random_range(0, 30) + tilt_2 - 15;
-                        parameters[1] = 15 - AnimationObjectBase::selector_random_range(0, 5);
-                        spawn_owned_object_via_manager(ReimuObjectShotB,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
-                    } while (++count < 2); }
+                    {
+                        int count = 0;
+                        do {
+                            parameters[0] =
+                                AnimationObjectBase::selector_random_range(0, 30) + tilt_2 - 15;
+                            parameters[1] = 15 - AnimationObjectBase::selector_random_range(0, 5);
+                            spawn_owned_object_via_manager(
+                                ReimuObjectShotB, (facing * x_offset) + position_x,
+                                position_y + y_offset, facing, 1, parameters, 3);
+                        } while (++count < 2);
+                    }
                     dispatch_character_wave_handle(0);
                     ++count_1;
                 }
@@ -1894,20 +1826,17 @@ reimu_attack_aa_advance:
         }
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && button_held == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
+            button_held == 1) {
             select_sequence(4);
-            emit_effect(CommonEffectShockwave,
-                (facing * 65) + position_x,
-                position_y + 55.0,
-                facing, 1);
+            emit_effect(CommonEffectShockwave, (facing * 65) + position_x, position_y + 55.0,
+                        facing, 1);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 2) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
             const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
-            const short angle = atan2_degrees(
-                attack_state.opponent->position_y - position_y, delta_x);
+            const short angle =
+                atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
             tilt_2 = -angle;
             const short lower = -30;
             const short upper = 30;
@@ -1920,16 +1849,14 @@ reimu_attack_aa_advance:
         if (sequence_index == 2 && sequence_time > 20) {
             next_sequence_block();
         }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 4)
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
             set_action(FighterStand);
         if (sequence_index == 4 && sequence_time > 15)
             next_sequence_block();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 6) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 6) {
             const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
-            const short angle = atan2_degrees(
-                attack_state.opponent->position_y - position_y, delta_x);
+            const short angle =
+                atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
             tilt_2 = -angle;
             const short lower = -30;
             const short upper = 30;
@@ -1944,7 +1871,7 @@ reimu_attack_aa_advance:
         }
         return;
     }
-        case FighterShot6B: {
+    case FighterShot6B: {
         resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && input_b == 0)
             button_held = 0;
@@ -1958,12 +1885,10 @@ reimu_attack_aa_advance:
                     charge_card_gauge(10);
                     const int x_offset = 90;
                     const double y_offset = 158.0;
-                    float parameters[3] = {
-                        (count_1 - 2) * 5 + tilt_2, 15.0f, 0.0f};
+                    float parameters[3] = {(count_1 - 2) * 5 + tilt_2, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectShotB,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     dispatch_character_wave_handle(0);
                     ++count_1;
                 }
@@ -1975,16 +1900,18 @@ reimu_attack_aa_advance:
                     charge_card_gauge(10);
                     const int x_offset = 90;
                     const double y_offset = 158.0;
-                    float parameters[3] = {
-                        (count_1 - 2) * 5 + tilt_2, 15.0f, 0.0f};
-                    { int count = 0; do {
-                        parameters[0] = AnimationObjectBase::selector_random_range(0, 30) + tilt_2 - 15;
-                        parameters[1] = 15 - AnimationObjectBase::selector_random_range(0, 5);
-                        spawn_owned_object_via_manager(ReimuObjectShotB,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
-                    } while (++count < 2); }
+                    float parameters[3] = {(count_1 - 2) * 5 + tilt_2, 15.0f, 0.0f};
+                    {
+                        int count = 0;
+                        do {
+                            parameters[0] =
+                                AnimationObjectBase::selector_random_range(0, 30) + tilt_2 - 15;
+                            parameters[1] = 15 - AnimationObjectBase::selector_random_range(0, 5);
+                            spawn_owned_object_via_manager(
+                                ReimuObjectShotB, (facing * x_offset) + position_x,
+                                position_y + y_offset, facing, 1, parameters, 3);
+                        } while (++count < 2);
+                    }
                     dispatch_character_wave_handle(0);
                     ++count_1;
                 }
@@ -1992,20 +1919,17 @@ reimu_attack_aa_advance:
         }
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && button_held == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
+            button_held == 1) {
             select_sequence(4);
-            emit_effect(CommonEffectShockwave,
-                (facing * 65) + position_x,
-                position_y + 55.0,
-                facing, 1);
+            emit_effect(CommonEffectShockwave, (facing * 65) + position_x, position_y + 55.0,
+                        facing, 1);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 2) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
             const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
-            const short angle = atan2_degrees(
-                attack_state.opponent->position_y - position_y, delta_x);
+            const short angle =
+                atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
             tilt_2 = -angle;
             const short lower = -60;
             const short upper = -40;
@@ -2018,16 +1942,14 @@ reimu_attack_aa_advance:
         if (sequence_index == 2 && sequence_time > 20) {
             next_sequence_block();
         }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 4)
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
             set_action(FighterStand);
         if (sequence_index == 4 && sequence_time > 15)
             next_sequence_block();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 6) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 6) {
             const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
-            const short angle = atan2_degrees(
-                attack_state.opponent->position_y - position_y, delta_x);
+            const short angle =
+                atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
             tilt_2 = -angle;
             const short lower = -60;
             const short upper = -40;
@@ -2042,7 +1964,7 @@ reimu_attack_aa_advance:
         }
         return;
     }
-        case FighterShot2B:
+    case FighterShot2B:
         resolve_stage_surface_landing_transition();
         if (count_0 > 0) {
             ++count_0;
@@ -2055,32 +1977,28 @@ reimu_attack_aa_advance:
         }
         if (advance_frame_and_dispatch())
             set_action(FighterCrouch);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 2) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(30);
             float parameters[3] = {0.0f, 0.0f, 0.0f};
-            spawn_owned_object_via_manager(ReimuObjectShot2B,
-                (facing * 94) + position_x,
-                position_y, facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectShot2B, (facing * 94) + position_x,
+                                           position_y, facing, 1, parameters, 3);
             parameters[2] = 1.0f;
-            spawn_owned_object_via_manager(ReimuObjectShot2B,
-                (facing * 94) + position_x,
-                position_y, facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectShot2B, (facing * 94) + position_x,
+                                           position_y, facing, 1, parameters, 3);
             dispatch_character_wave_handle(1);
             consume_spirit(200, 45);
         }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 4)
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
             set_action(FighterCrouch);
         return;
-        case FighterAirShotB: {
+    case FighterAirShotB: {
         if (sequence_index == 8)
             resolve_stage_surface_landing_transition();
         {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())
-                    && sequence_index < 8) {
+            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
+                sequence_index < 8) {
                 select_sequence(8);
                 air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
@@ -2101,12 +2019,10 @@ reimu_attack_aa_advance:
                         consume_spirit(200, 45);
                     const int x_offset = 83;
                     const double y_offset = 117.0;
-                    float parameters[3] = {
-                        (count_1 - 2) * 5 + tilt_2, 15.0f, 0.0f};
+                    float parameters[3] = {(count_1 - 2) * 5 + tilt_2, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectShotB,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     dispatch_character_wave_handle(0);
                     ++count_1;
                 }
@@ -2118,16 +2034,18 @@ reimu_attack_aa_advance:
                         consume_spirit(200, 45);
                     const int x_offset = 83;
                     const double y_offset = 117.0;
-                    float parameters[3] = {
-                        (count_1 - 2) * 5 + tilt_2, 15.0f, 0.0f};
-                    { int count = 0; do {
-                        parameters[0] = AnimationObjectBase::selector_random_range(0, 30) + tilt_2 - 15;
-                        parameters[1] = 15 - AnimationObjectBase::selector_random_range(0, 5);
-                        spawn_owned_object_via_manager(ReimuObjectShotB,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
-                    } while (++count < 2); }
+                    float parameters[3] = {(count_1 - 2) * 5 + tilt_2, 15.0f, 0.0f};
+                    {
+                        int count = 0;
+                        do {
+                            parameters[0] =
+                                AnimationObjectBase::selector_random_range(0, 30) + tilt_2 - 15;
+                            parameters[1] = 15 - AnimationObjectBase::selector_random_range(0, 5);
+                            spawn_owned_object_via_manager(
+                                ReimuObjectShotB, (facing * x_offset) + position_x,
+                                position_y + y_offset, facing, 1, parameters, 3);
+                        } while (++count < 2);
+                    }
                     dispatch_character_wave_handle(0);
                     ++count_1;
                 }
@@ -2135,20 +2053,17 @@ reimu_attack_aa_advance:
         }
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && button_held == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
+            button_held == 1) {
             select_sequence(4);
-            emit_effect(CommonEffectShockwave,
-                position_x - (facing * 35),
-                position_y + 135.0,
-                facing, 1);
+            emit_effect(CommonEffectShockwave, position_x - (facing * 35), position_y + 135.0,
+                        facing, 1);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 2) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
             const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
-            const short angle = atan2_degrees(
-                attack_state.opponent->position_y - position_y, delta_x);
+            const short angle =
+                atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
             tilt_2 = -angle;
             const short lower = -30;
             const short upper = 30;
@@ -2162,16 +2077,14 @@ reimu_attack_aa_advance:
             next_sequence_block();
             acceleration_y = 0.35f;
         }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 4)
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
             set_action(FighterFall);
         if (sequence_index == 4 && sequence_time > 15)
             next_sequence_block();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 6) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 6) {
             const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
-            const short angle = atan2_degrees(
-                attack_state.opponent->position_y - position_y, delta_x);
+            const short angle =
+                atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
             tilt_2 = -angle;
             const short lower = -30;
             const short upper = 30;
@@ -2185,18 +2098,17 @@ reimu_attack_aa_advance:
             next_sequence_block();
             acceleration_y = 0.35f;
         }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 8)
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 8)
             set_action(FighterFall);
         return;
     }
-        case FighterAirShot2B: {
+    case FighterAirShot2B: {
         if (sequence_index == 8)
             resolve_stage_surface_landing_transition();
         {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())
-                    && sequence_index < 8) {
+            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
+                sequence_index < 8) {
                 select_sequence(8);
                 air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
@@ -2217,12 +2129,10 @@ reimu_attack_aa_advance:
                         consume_spirit(200, 45);
                     const int x_offset = 67;
                     const double y_offset = 75.0;
-                    float parameters[3] = {
-                        (count_1 - 2) * 5 + tilt_2, 15.0f, 0.0f};
+                    float parameters[3] = {(count_1 - 2) * 5 + tilt_2, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectShotB,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     dispatch_character_wave_handle(0);
                     ++count_1;
                 }
@@ -2234,16 +2144,18 @@ reimu_attack_aa_advance:
                         consume_spirit(200, 45);
                     const int x_offset = 67;
                     const double y_offset = 75.0;
-                    float parameters[3] = {
-                        (count_1 - 2) * 5 + tilt_2, 15.0f, 0.0f};
-                    { int count = 0; do {
-                        parameters[0] = AnimationObjectBase::selector_random_range(0, 30) + tilt_2 - 15;
-                        parameters[1] = 15 - AnimationObjectBase::selector_random_range(0, 5);
-                        spawn_owned_object_via_manager(ReimuObjectShotB,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
-                    } while (++count < 2); }
+                    float parameters[3] = {(count_1 - 2) * 5 + tilt_2, 15.0f, 0.0f};
+                    {
+                        int count = 0;
+                        do {
+                            parameters[0] =
+                                AnimationObjectBase::selector_random_range(0, 30) + tilt_2 - 15;
+                            parameters[1] = 15 - AnimationObjectBase::selector_random_range(0, 5);
+                            spawn_owned_object_via_manager(
+                                ReimuObjectShotB, (facing * x_offset) + position_x,
+                                position_y + y_offset, facing, 1, parameters, 3);
+                        } while (++count < 2);
+                    }
                     dispatch_character_wave_handle(0);
                     ++count_1;
                 }
@@ -2251,20 +2163,17 @@ reimu_attack_aa_advance:
         }
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1 && button_held == 1) {
-            emit_effect(CommonEffectShockwave,
-                position_x - (facing * 35),
-                position_y + 135.0,
-                facing, 1);
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
+            button_held == 1) {
+            emit_effect(CommonEffectShockwave, position_x - (facing * 35), position_y + 135.0,
+                        facing, 1);
             select_sequence(4);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 2) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
             const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
-            const short angle = atan2_degrees(
-                attack_state.opponent->position_y - position_y, delta_x);
+            const short angle =
+                atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
             tilt_2 = -angle;
             const short lower = 40;
             const short upper = 60;
@@ -2278,16 +2187,14 @@ reimu_attack_aa_advance:
             next_sequence_block();
             acceleration_y = 0.35f;
         }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 4)
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
             set_action(FighterFall);
         if (sequence_index == 4 && sequence_time > 15)
             next_sequence_block();
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 6) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 6) {
             const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
-            const short angle = atan2_degrees(
-                attack_state.opponent->position_y - position_y, delta_x);
+            const short angle =
+                atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
             tilt_2 = -angle;
             const short lower = 40;
             const short upper = 60;
@@ -2301,12 +2208,11 @@ reimu_attack_aa_advance:
             next_sequence_block();
             acceleration_y = 0.35f;
         }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 8)
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 8)
             set_action(FighterFall);
         return;
     }
-        case FighterDashShotB:
+    case FighterDashShotB:
         if (sequence_index == 1 || sequence_index == 2)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && frame_index == 2) {
@@ -2332,20 +2238,18 @@ reimu_attack_aa_advance:
             velocity_y = 3.5f;
             acceleration_y = 0.75f;
         }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1)
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
             dispatch_indexed_event_member(SystemSoundSwingMedium);
         return;
 
-// Middle shot/movement source, included directly in the staged root method.
-        case FighterShotC: {
+        // Middle shot/movement source, included directly in the staged root method.
+    case FighterShotC: {
         resolve_stage_surface_landing_transition();
         if (input_c == 0)
             button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0
-                && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             set_action(FighterStand);
             return;
         }
@@ -2361,44 +2265,40 @@ reimu_attack_aa_advance:
         if (frame_index != 6)
             goto reimu_shot_c_frame3_done;
         if (button_held != static_cast<unsigned char>(frame_timer_value)) {
-            register int frame3_direction =
-                static_cast<unsigned char>(facing);
+            register int frame3_direction = static_cast<unsigned char>(facing);
             emit_effect(CommonEffectShockwave,
-                (static_cast<signed char>(frame3_direction) * 67) + position_x,
-                position_y + 57.0, frame3_direction, 1);
+                        (static_cast<signed char>(frame3_direction) * 67) + position_x,
+                        position_y + 57.0, frame3_direction, 1);
             next_sequence_block();
             return;
         }
-reimu_shot_c_frame3_done:
+    reimu_shot_c_frame3_done:
         if (frame_timer_value == 0 && frame_index == 8) {
-                const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
-                const short angle = atan2_degrees(
-                    attack_state.opponent->position_y - position_y, delta_x);
-                tilt_2 = -angle;
-                if (tilt_2 < -10)
-                    tilt_2 = -10;
-                if (tilt_2 > 10)
-                    tilt_2 = 10;
-                dispatch_character_wave_handle(2);
-                consume_spirit(200, 60);
-                attack_state.collision_result = th105::CollisionHitConfirm;
-                const float parameters[4] = {tilt_2, 10.0f, 1.0f, 0.0f};
-                charge_card_gauge(50);
-                spawn_owned_object_via_manager(ReimuObjectShotC,
-                    (facing * 48) + position_x,
-                    position_y + 100.0,
-                    facing, 1, parameters, 4);
+            const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
+            const short angle =
+                atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
+            tilt_2 = -angle;
+            if (tilt_2 < -10)
+                tilt_2 = -10;
+            if (tilt_2 > 10)
+                tilt_2 = 10;
+            dispatch_character_wave_handle(2);
+            consume_spirit(200, 60);
+            attack_state.collision_result = th105::CollisionHitConfirm;
+            const float parameters[4] = {tilt_2, 10.0f, 1.0f, 0.0f};
+            charge_card_gauge(50);
+            spawn_owned_object_via_manager(ReimuObjectShotC, (facing * 48) + position_x,
+                                           position_y + 100.0, facing, 1, parameters, 4);
         }
-reimu_shot_c_after_frame_gates:
+    reimu_shot_c_after_frame_gates:
         if (sequence_index == 1 && sequence_time >= 25) {
             next_sequence_block();
             return;
         }
-        if (sequence_index == 2 && frame_timer == 0
-                && frame_index == 2) {
+        if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
             const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
-            const short angle = atan2_degrees(
-                attack_state.opponent->position_y - position_y, delta_x);
+            const short angle =
+                atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
             tilt_2 = -angle;
             if (tilt_2 < -10)
                 tilt_2 = -10;
@@ -2409,21 +2309,18 @@ reimu_shot_c_after_frame_gates:
             attack_state.collision_result = th105::CollisionHitConfirm;
             const float parameters[4] = {tilt_2, 10.0f, 1.0f, 1.0f};
             charge_card_gauge(50);
-            spawn_owned_object_via_manager(ReimuObjectShotC,
-                (facing * 48) + position_x,
-                position_y + 100.0,
-                facing, 1, parameters, 4);
+            spawn_owned_object_via_manager(ReimuObjectShotC, (facing * 48) + position_x,
+                                           position_y + 100.0, facing, 1, parameters, 4);
         }
         return;
     }
-        case FighterShot2C:
+    case FighterShot2C:
         resolve_stage_surface_landing_transition();
         if (input_c == 0)
             button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 3) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
             set_action(FighterStand);
             return;
         }
@@ -2433,22 +2330,22 @@ reimu_shot_c_after_frame_gates:
             charge_card_gauge(50);
             dispatch_character_wave_handle(3);
             float parameters[3] = {0.0f, 0.0f, 0.0f};
-            spawn_owned_object_via_manager(ReimuObjectShot2C, position_x, position_y,
-                facing, -1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectShot2C, position_x, position_y, facing, -1,
+                                           parameters, 3);
             parameters[2] = 1.0f;
-            spawn_owned_object_via_manager(ReimuObjectShot2C, position_x, position_y,
-                facing, -1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectShot2C, position_x, position_y, facing, -1,
+                                           parameters, 3);
         }
         if (sequence_index == 1 && sequence_time > 20)
             next_sequence_block();
         return;
-        case FighterAirShotC: {
+    case FighterAirShotC: {
         frame_threshold = 4;
         landing_sequence = 3;
         if (sequence_index == landing_sequence)
             resolve_stage_surface_landing_transition();
-        if ((sequence_index == 0 && frame_index >= 8)
-                || (sequence_index == 2 && frame_index >= frame_threshold)) {
+        if ((sequence_index == 0 && frame_index >= 8) ||
+            (sequence_index == 2 && frame_index >= frame_threshold)) {
             acceleration_y = 0.6f;
             velocity_y -= 0.6f;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -2462,30 +2359,27 @@ reimu_shot_c_after_frame_gates:
             button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0
-                && sequence_index == 1)
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
             goto reimu_air_shot_c_fall_exit;
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 3) {
-reimu_air_shot_c_fall_exit:
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
+        reimu_air_shot_c_fall_exit:
             set_action(FighterFall);
             return;
         }
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == frame_threshold && button_held != 0) {
-                register int frame3_direction =
-                    static_cast<unsigned char>(facing);
+                register int frame3_direction = static_cast<unsigned char>(facing);
                 emit_effect(CommonEffectShockwave,
-                    (static_cast<signed char>(frame3_direction) * 62) + position_x,
-                    position_y + 108.0, frame3_direction, 1);
+                            (static_cast<signed char>(frame3_direction) * 62) + position_x,
+                            position_y + 108.0, frame3_direction, 1);
                 next_sequence_block();
                 return;
             }
             if (frame_timer == 0 && frame_index == 5) {
                 charge_card_gauge(50);
                 const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
-                const short angle = atan2_degrees(
-                    attack_state.opponent->position_y - position_y, delta_x);
+                const short angle =
+                    atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
                 tilt_2 = -angle;
                 if (tilt_2 < -10)
                     tilt_2 = -10;
@@ -2495,22 +2389,20 @@ reimu_air_shot_c_fall_exit:
                 consume_spirit(200, 60);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 const float parameters[4] = {tilt_2, 10.0f, 1.0f, 0.0f};
-                spawn_owned_object_via_manager(ReimuObjectShotC,
-                    (facing * 62) + position_x,
-                    position_y + 108.0,
-                    facing, 1, parameters, frame_threshold);
+                spawn_owned_object_via_manager(ReimuObjectShotC, (facing * 62) + position_x,
+                                               position_y + 108.0, facing, 1, parameters,
+                                               frame_threshold);
             }
         }
         if (sequence_index == 1 && sequence_time >= 25) {
             next_sequence_block();
             return;
         }
-        if (sequence_index == 2 && frame_timer == 0
-                && frame_index == 1) {
+        if (sequence_index == 2 && frame_timer == 0 && frame_index == 1) {
             charge_card_gauge(50);
             const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
-            const short angle = atan2_degrees(
-                attack_state.opponent->position_y - position_y, delta_x);
+            const short angle =
+                atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
             tilt_2 = -angle;
             if (tilt_2 < -10)
                 tilt_2 = -10;
@@ -2520,14 +2412,13 @@ reimu_air_shot_c_fall_exit:
             consume_spirit(200, 60);
             attack_state.collision_result = th105::CollisionHitConfirm;
             const float parameters[4] = {tilt_2, 10.0f, 1.0f, 1.0f};
-            spawn_owned_object_via_manager(ReimuObjectShotC,
-                (facing * 62) + position_x,
-                position_y + 108.0,
-                facing, 1, parameters, frame_threshold);
+            spawn_owned_object_via_manager(ReimuObjectShotC, (facing * 62) + position_x,
+                                           position_y + 108.0, facing, 1, parameters,
+                                           frame_threshold);
         }
         return;
     }
-        case FighterAirShot2C: {
+    case FighterAirShot2C: {
         frame_threshold = 4;
         landing_sequence = 3;
         if (sequence_index == landing_sequence)
@@ -2536,31 +2427,28 @@ reimu_air_shot_c_fall_exit:
             goto reimu_air_shot_2c_gravity_frame_threshold;
         if (sequence_index == 2 && frame_index >= 1)
             goto reimu_air_shot_2c_gravity;
-reimu_air_shot_2c_common:
+    reimu_air_shot_2c_common:
         if (input_c == 0)
             button_held = 0;
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0
-                && sequence_index == 1)
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
             goto reimu_shot_fall_exit;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0
-                && sequence_index == 3)
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
             goto reimu_shot_fall_exit;
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 3 && button_held != 0) {
-                register int frame3_direction =
-                    static_cast<unsigned char>(facing);
+                register int frame3_direction = static_cast<unsigned char>(facing);
                 emit_effect(CommonEffectShockwave,
-                    (static_cast<signed char>(frame3_direction) * 14) + position_x,
-                    position_y + 197.0, frame3_direction, 1);
+                            (static_cast<signed char>(frame3_direction) * 14) + position_x,
+                            position_y + 197.0, frame3_direction, 1);
                 next_sequence_block();
                 return;
             }
             goto reimu_air_shot_2c_frame_threshold_check;
         }
         goto reimu_air_shot_2c_after_frame_threshold;
-reimu_air_shot_2c_frame_threshold_check:
+    reimu_air_shot_2c_frame_threshold_check:
         if (frame_timer == 0 && frame_index == frame_threshold) {
             velocity_x = -5.0f;
             velocity_y = 6.5f;
@@ -2571,12 +2459,11 @@ reimu_air_shot_2c_frame_threshold_check:
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             const float parameters[4] = {aim_2, 10.0f, 1.0f, 0.0f};
-            spawn_owned_object_via_manager(ReimuObjectShotC,
-                (facing * 55) + position_x,
-                position_y + 80.0,
-                facing, 1, parameters, frame_threshold);
+            spawn_owned_object_via_manager(ReimuObjectShotC, (facing * 55) + position_x,
+                                           position_y + 80.0, facing, 1, parameters,
+                                           frame_threshold);
         }
-reimu_air_shot_2c_after_frame_threshold:
+    reimu_air_shot_2c_after_frame_threshold:
         if (sequence_index == 1 && sequence_time >= 25) {
             next_sequence_block();
             return;
@@ -2591,14 +2478,13 @@ reimu_air_shot_2c_after_frame_threshold:
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             const float parameters[4] = {aim_2, 10.0f, 1.0f, 1.0f};
-            spawn_owned_object_via_manager(ReimuObjectShotC,
-                (facing * 55) + position_x,
-                position_y + 80.0,
-                facing, 1, parameters, frame_threshold);
+            spawn_owned_object_via_manager(ReimuObjectShotC, (facing * 55) + position_x,
+                                           position_y + 80.0, facing, 1, parameters,
+                                           frame_threshold);
         }
         return;
-reimu_air_shot_2c_gravity_frame_threshold:
-reimu_air_shot_2c_gravity:
+    reimu_air_shot_2c_gravity_frame_threshold:
+    reimu_air_shot_2c_gravity:
         acceleration_y = 0.6f;
         velocity_y -= 0.6f;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -2609,12 +2495,12 @@ reimu_air_shot_2c_gravity:
         }
         goto reimu_air_shot_2c_common;
     }
-        case FighterDashShotC:
+    case FighterDashShotC:
         if ((sequence_index == 0 && frame_index <= 2) || sequence_index == 2)
             resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())
-                && sequence_index < 2) {
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
+            sequence_index < 2) {
             position_y = stage_surface_height_at_x(this);
             acceleration_y = 0.0f;
             velocity_y = 0.0f;
@@ -2634,14 +2520,13 @@ reimu_air_shot_2c_gravity:
         }
         return;
 
-// Twelve physical500-family bodies and their shared charge/landing exits.
-        case ReimuSkillHakureiAmulet: {
+        // Twelve physical500-family bodies and their shared charge/landing exits.
+    case ReimuSkillHakureiAmulet: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
         if (sequence_index <= 1 && input_b == 0)
             button_held = 0;
-        if (sequence_index == 2 && frame_timer == 0
-                && frame_index == 2) {
+        if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -2652,47 +2537,41 @@ reimu_air_shot_2c_gravity:
                 if (state_3 == 0) {
                     float parameters[3] = {20.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
                         float parameters[3] = {angle, 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
+                        spawn_owned_object_via_manager(
+                            ReimuObjectHakureiAmulet, (facing * x_offset) + position_x,
+                            position_y + y_offset, facing, 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {angle, 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
+                        spawn_owned_object_via_manager(
+                            ReimuObjectHakureiAmulet, (facing * x_offset) + position_x,
+                            position_y + y_offset, facing, 1, parameters, 3);
                     }
                 }
                 if (state_3 == 2) {
                     for (int angle = 20; angle < 80; angle += 20) {
                         float parameters[3] = {angle, 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
+                        spawn_owned_object_via_manager(
+                            ReimuObjectHakureiAmulet, (facing * x_offset) + position_x,
+                            position_y + y_offset, facing, 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {angle, 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
+                        spawn_owned_object_via_manager(
+                            ReimuObjectHakureiAmulet, (facing * x_offset) + position_x,
+                            position_y + y_offset, facing, 1, parameters, 3);
                     }
                 }
             }
@@ -2702,10 +2581,8 @@ reimu_air_shot_2c_gravity:
         if (sequence_index == 1) {
             if (sequence_time > 20 && state_3 == 0) {
                 state_3 = 1;
-                emit_effect(CommonEffectShockwave,
-                    (facing * 65) + position_x,
-                    position_y + 55.0,
-                    facing, 1);
+                emit_effect(CommonEffectShockwave, (facing * 65) + position_x, position_y + 55.0,
+                            facing, 1);
             }
             if (sequence_time > 60) {
                 state_3 = 2;
@@ -2719,13 +2596,12 @@ reimu_air_shot_2c_gravity:
         return;
     }
 
-        case ReimuSkillHakureiAmulet + SkillStrong: {
+    case ReimuSkillHakureiAmulet + SkillStrong: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
         if (sequence_index <= 1 && input_c == 0)
             button_held = 0;
-        if (sequence_index == 2 && frame_timer == 0
-                && frame_index == 2) {
+        if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -2736,47 +2612,41 @@ reimu_air_shot_2c_gravity:
                 if (state_3 == 0) {
                     float parameters[3] = {20.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
                         float parameters[3] = {angle, 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
+                        spawn_owned_object_via_manager(
+                            ReimuObjectHakureiAmulet, (facing * x_offset) + position_x,
+                            position_y + y_offset, facing, 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {angle, 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
+                        spawn_owned_object_via_manager(
+                            ReimuObjectHakureiAmulet, (facing * x_offset) + position_x,
+                            position_y + y_offset, facing, 1, parameters, 3);
                     }
                 }
                 if (state_3 == 2) {
                     for (int angle = 20; angle < 80; angle += 20) {
                         float parameters[3] = {angle, 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
+                        spawn_owned_object_via_manager(
+                            ReimuObjectHakureiAmulet, (facing * x_offset) + position_x,
+                            position_y + y_offset, facing, 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {angle, 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
+                        spawn_owned_object_via_manager(
+                            ReimuObjectHakureiAmulet, (facing * x_offset) + position_x,
+                            position_y + y_offset, facing, 1, parameters, 3);
                     }
                 }
             }
@@ -2786,10 +2656,8 @@ reimu_air_shot_2c_gravity:
         if (sequence_index == 1) {
             if (sequence_time > 20 && state_3 == 0) {
                 state_3 = 1;
-                emit_effect(CommonEffectShockwave,
-                    (facing * 65) + position_x,
-                    position_y + 55.0,
-                    facing, 1);
+                emit_effect(CommonEffectShockwave, (facing * 65) + position_x, position_y + 55.0,
+                            facing, 1);
             }
             if (sequence_time > 60) {
                 state_3 = 2;
@@ -2803,7 +2671,7 @@ reimu_air_shot_2c_gravity:
         return;
     }
 
-        case ReimuSkillHakureiAmulet + SkillAirborne: {
+    case ReimuSkillHakureiAmulet + SkillAirborne: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
@@ -2821,8 +2689,7 @@ reimu_air_shot_2c_gravity:
                 return;
             }
         }
-        if (sequence_index == 2 && frame_timer == 0
-                && frame_index == 1) {
+        if (sequence_index == 2 && frame_timer == 0 && frame_index == 1) {
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -2833,65 +2700,56 @@ reimu_air_shot_2c_gravity:
                 if (state_3 == 0) {
                     float parameters[3] = {20.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
                         float parameters[3] = {angle, 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
+                        spawn_owned_object_via_manager(
+                            ReimuObjectHakureiAmulet, (facing * x_offset) + position_x,
+                            position_y + y_offset, facing, 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {angle, 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
+                        spawn_owned_object_via_manager(
+                            ReimuObjectHakureiAmulet, (facing * x_offset) + position_x,
+                            position_y + y_offset, facing, 1, parameters, 3);
                     }
                 }
                 if (state_3 == 2) {
                     for (int angle = 20; angle < 80; angle += 20) {
                         float parameters[3] = {angle, 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
+                        spawn_owned_object_via_manager(
+                            ReimuObjectHakureiAmulet, (facing * x_offset) + position_x,
+                            position_y + y_offset, facing, 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {angle, 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
+                        spawn_owned_object_via_manager(
+                            ReimuObjectHakureiAmulet, (facing * x_offset) + position_x,
+                            position_y + y_offset, facing, 1, parameters, 3);
                     }
                 }
             }
         }
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 5) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
             set_action(FighterFall);
             return;
         }
         if (sequence_index == 1) {
             if (sequence_time > 20 && state_3 == 0) {
                 state_3 = 1;
-                emit_effect(CommonEffectShockwave,
-                    position_x - (facing * 35),
-                    position_y + 135.0,
-                    facing, 1);
+                emit_effect(CommonEffectShockwave, position_x - (facing * 35), position_y + 135.0,
+                            facing, 1);
             }
             if (sequence_time > 60) {
                 state_3 = 2;
@@ -2905,7 +2763,7 @@ reimu_air_shot_2c_gravity:
         return;
     }
 
-        case ReimuSkillHakureiAmulet + SkillAirborneStrong: {
+    case ReimuSkillHakureiAmulet + SkillAirborneStrong: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
@@ -2923,8 +2781,7 @@ reimu_air_shot_2c_gravity:
                 return;
             }
         }
-        if (sequence_index == 2 && frame_timer == 0
-                && frame_index == 1) {
+        if (sequence_index == 2 && frame_timer == 0 && frame_index == 1) {
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -2935,65 +2792,56 @@ reimu_air_shot_2c_gravity:
                 if (state_3 == 0) {
                     float parameters[3] = {20.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 1) {
                     for (int angle = 20; angle < 60; angle += 20) {
                         float parameters[3] = {angle, 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
+                        spawn_owned_object_via_manager(
+                            ReimuObjectHakureiAmulet, (facing * x_offset) + position_x,
+                            position_y + y_offset, facing, 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -60; angle -= 20) {
                         float parameters[3] = {angle, 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
+                        spawn_owned_object_via_manager(
+                            ReimuObjectHakureiAmulet, (facing * x_offset) + position_x,
+                            position_y + y_offset, facing, 1, parameters, 3);
                     }
                 }
                 if (state_3 == 2) {
                     for (int angle = 20; angle < 80; angle += 20) {
                         float parameters[3] = {angle, 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
+                        spawn_owned_object_via_manager(
+                            ReimuObjectHakureiAmulet, (facing * x_offset) + position_x,
+                            position_y + y_offset, facing, 1, parameters, 3);
                     }
                     for (int angle = -20; angle > -80; angle -= 20) {
                         float parameters[3] = {angle, 15.0f, 0.0f};
-                        spawn_owned_object_via_manager(ReimuObjectHakureiAmulet,
-                            (facing * x_offset) + position_x,
-                            position_y + y_offset,
-                            facing, 1, parameters, 3);
+                        spawn_owned_object_via_manager(
+                            ReimuObjectHakureiAmulet, (facing * x_offset) + position_x,
+                            position_y + y_offset, facing, 1, parameters, 3);
                     }
                 }
             }
         }
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 5) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
             set_action(FighterFall);
             return;
         }
         if (sequence_index == 1) {
             if (sequence_time > 20 && state_3 == 0) {
                 state_3 = 1;
-                emit_effect(CommonEffectShockwave,
-                    position_x - (facing * 35),
-                    position_y + 135.0,
-                    facing, 1);
+                emit_effect(CommonEffectShockwave, position_x - (facing * 35), position_y + 135.0,
+                            facing, 1);
             }
             if (sequence_time > 60) {
                 state_3 = 2;
@@ -3007,13 +2855,12 @@ reimu_air_shot_2c_gravity:
         return;
     }
 
-        case ReimuSkillYoukaiBuster: {
+    case ReimuSkillYoukaiBuster: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 4;
         if (sequence_index <= 1 && input_b == 0)
             button_held = 0;
-        if (sequence_index == 2 && frame_timer == 0
-                && frame_index == 2) {
+        if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -3024,86 +2871,74 @@ reimu_air_shot_2c_gravity:
                 if (state_3 == 0) {
                     float parameters[3] = {10.0f, 23.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 25.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -10.0f;
                     parameters[1] = 23.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 5.0f;
                     parameters[1] = 27.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -5.0f;
                     parameters[1] = 27.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 25.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 10.0f;
                     parameters[1] = 27.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 29.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -10.0f;
                     parameters[1] = 27.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 26.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
             }
         }
@@ -3112,10 +2947,8 @@ reimu_air_shot_2c_gravity:
         if (sequence_index == 1) {
             if (sequence_time > 20 && state_3 == 0) {
                 state_3 = 1;
-                emit_effect(CommonEffectShockwave,
-                    (facing * 65) + position_x,
-                    position_y + 55.0,
-                    facing, 1);
+                emit_effect(CommonEffectShockwave, (facing * 65) + position_x, position_y + 55.0,
+                            facing, 1);
             }
             if (sequence_time > 60) {
                 state_3 = 2;
@@ -3129,13 +2962,12 @@ reimu_air_shot_2c_gravity:
         return;
     }
 
-        case ReimuSkillYoukaiBuster + SkillStrong: {
+    case ReimuSkillYoukaiBuster + SkillStrong: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 4;
         if (sequence_index <= 1 && input_c == 0)
             button_held = 0;
-        if (sequence_index == 2 && frame_timer == 0
-                && frame_index == 2) {
+        if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -3146,86 +2978,74 @@ reimu_air_shot_2c_gravity:
                 if (state_3 == 0) {
                     float parameters[3] = {10.0f, 23.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 25.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -10.0f;
                     parameters[1] = 23.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 5.0f;
                     parameters[1] = 27.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -5.0f;
                     parameters[1] = 27.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 25.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 10.0f;
                     parameters[1] = 27.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 29.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -10.0f;
                     parameters[1] = 27.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 26.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
             }
         }
@@ -3234,10 +3054,8 @@ reimu_air_shot_2c_gravity:
         if (sequence_index == 1) {
             if (sequence_time > 20 && state_3 == 0) {
                 state_3 = 1;
-                emit_effect(CommonEffectShockwave,
-                    (facing * 65) + position_x,
-                    position_y + 55.0,
-                    facing, 1);
+                emit_effect(CommonEffectShockwave, (facing * 65) + position_x, position_y + 55.0,
+                            facing, 1);
             }
             if (sequence_time > 60) {
                 state_3 = 2;
@@ -3251,7 +3069,7 @@ reimu_air_shot_2c_gravity:
         return;
     }
 
-        case ReimuSkillYoukaiBuster + SkillAirborne: {
+    case ReimuSkillYoukaiBuster + SkillAirborne: {
         frame_threshold = 5;
         if (sequence_index == frame_threshold)
             resolve_stage_surface_landing_transition();
@@ -3271,8 +3089,7 @@ reimu_air_shot_2c_gravity:
                 return;
             }
         }
-        if (sequence_index == 2 && frame_timer == 0
-                && frame_index == frame_one) {
+        if (sequence_index == 2 && frame_timer == 0 && frame_index == frame_one) {
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -3283,103 +3100,88 @@ reimu_air_shot_2c_gravity:
                 if (state_3 == 0) {
                     float parameters[3] = {10.0f, 23.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 25.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -10.0f;
                     parameters[1] = 23.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 5.0f;
                     parameters[1] = 27.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -5.0f;
                     parameters[1] = 27.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 25.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 10.0f;
                     parameters[1] = 27.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 29.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -10.0f;
                     parameters[1] = 27.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 26.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
             }
         }
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 5) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
             set_action(FighterFall);
             return;
         }
         if (sequence_index == 1) {
             if (sequence_time > 20 && state_3 == 0) {
                 state_3 = 1;
-                emit_effect(CommonEffectShockwave,
-                    position_x - (facing * 35),
-                    position_y + 135.0,
-                    facing, 1);
+                emit_effect(CommonEffectShockwave, position_x - (facing * 35), position_y + 135.0,
+                            facing, 1);
             }
             if (sequence_time > 60) {
                 state_3 = 2;
@@ -3393,7 +3195,7 @@ reimu_air_shot_2c_gravity:
         return;
     }
 
-        case ReimuSkillYoukaiBuster + SkillAirborneStrong: {
+    case ReimuSkillYoukaiBuster + SkillAirborneStrong: {
         frame_threshold = 5;
         if (sequence_index == frame_threshold)
             resolve_stage_surface_landing_transition();
@@ -3413,8 +3215,7 @@ reimu_air_shot_2c_gravity:
                 return;
             }
         }
-        if (sequence_index == 2 && frame_timer == 0
-                && frame_index == frame_one) {
+        if (sequence_index == 2 && frame_timer == 0 && frame_index == frame_one) {
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -3425,103 +3226,88 @@ reimu_air_shot_2c_gravity:
                 if (state_3 == 0) {
                     float parameters[3] = {10.0f, 23.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 25.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -10.0f;
                     parameters[1] = 23.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 1) {
                     float parameters[3] = {15.0f, 25.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 5.0f;
                     parameters[1] = 27.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -5.0f;
                     parameters[1] = 27.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 25.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 2) {
                     float parameters[3] = {20.0f, 26.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 10.0f;
                     parameters[1] = 27.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 29.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -10.0f;
                     parameters[1] = 27.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -20.0f;
                     parameters[1] = 26.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectYoukaiBuster,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
             }
         }
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 5) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
             set_action(FighterFall);
             return;
         }
         if (sequence_index == 1) {
             if (sequence_time > 20 && state_3 == 0) {
                 state_3 = 1;
-                emit_effect(CommonEffectShockwave,
-                    position_x - (facing * 35),
-                    position_y + 135.0,
-                    facing, 1);
+                emit_effect(CommonEffectShockwave, position_x - (facing * 35), position_y + 135.0,
+                            facing, 1);
             }
             if (sequence_time > 60) {
                 state_3 = 2;
@@ -3535,13 +3321,12 @@ reimu_air_shot_2c_gravity:
         return;
     }
 
-        case ReimuSkillSpreadAmulet: {
+    case ReimuSkillSpreadAmulet: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 8;
         if (sequence_index <= 1 && input_b == 0)
             button_held = 0;
-        if (sequence_index == 2 && frame_timer == 0
-                && frame_index == 2) {
+        if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -3552,86 +3337,74 @@ reimu_air_shot_2c_gravity:
                 if (state_3 == 0) {
                     float parameters[3] = {30.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
             }
         }
@@ -3640,10 +3413,8 @@ reimu_air_shot_2c_gravity:
         if (sequence_index == 1) {
             if (sequence_time > 20 && state_3 == 0) {
                 state_3 = 1;
-                emit_effect(CommonEffectShockwave,
-                    (facing * 65) + position_x,
-                    position_y + 55.0,
-                    facing, 1);
+                emit_effect(CommonEffectShockwave, (facing * 65) + position_x, position_y + 55.0,
+                            facing, 1);
             }
             if (sequence_time > 60) {
                 state_3 = 2;
@@ -3657,13 +3428,12 @@ reimu_air_shot_2c_gravity:
         return;
     }
 
-        case ReimuSkillSpreadAmulet + SkillStrong: {
+    case ReimuSkillSpreadAmulet + SkillStrong: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 8;
         if (sequence_index <= 1 && input_c == 0)
             button_held = 0;
-        if (sequence_index == 2 && frame_timer == 0
-                && frame_index == 2) {
+        if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -3674,86 +3444,74 @@ reimu_air_shot_2c_gravity:
                 if (state_3 == 0) {
                     float parameters[3] = {30.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
             }
         }
@@ -3762,10 +3520,8 @@ reimu_air_shot_2c_gravity:
         if (sequence_index == 1) {
             if (sequence_time > 20 && state_3 == 0) {
                 state_3 = 1;
-                emit_effect(CommonEffectShockwave,
-                    (facing * 65) + position_x,
-                    position_y + 55.0,
-                    facing, 1);
+                emit_effect(CommonEffectShockwave, (facing * 65) + position_x, position_y + 55.0,
+                            facing, 1);
             }
             if (sequence_time > 60) {
                 state_3 = 2;
@@ -3779,7 +3535,7 @@ reimu_air_shot_2c_gravity:
         return;
     }
 
-        case ReimuSkillSpreadAmulet + SkillAirborne: {
+    case ReimuSkillSpreadAmulet + SkillAirborne: {
         frame_threshold = 5;
         if (sequence_index == frame_threshold)
             resolve_stage_surface_landing_transition();
@@ -3799,8 +3555,7 @@ reimu_air_shot_2c_gravity:
                 return;
             }
         }
-        if (sequence_index == 2 && frame_timer == 0
-                && frame_index == frame_one) {
+        if (sequence_index == 2 && frame_timer == 0 && frame_index == frame_one) {
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -3811,103 +3566,88 @@ reimu_air_shot_2c_gravity:
                 if (state_3 == 0) {
                     float parameters[3] = {30.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
             }
         }
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 5) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
             set_action(FighterFall);
             return;
         }
         if (sequence_index == 1) {
             if (sequence_time > 20 && state_3 == 0) {
                 state_3 = 1;
-                emit_effect(CommonEffectShockwave,
-                    position_x - (facing * 35),
-                    position_y + 135.0,
-                    facing, 1);
+                emit_effect(CommonEffectShockwave, position_x - (facing * 35), position_y + 135.0,
+                            facing, 1);
             }
             if (sequence_time > 60) {
                 state_3 = 2;
@@ -3921,7 +3661,7 @@ reimu_air_shot_2c_gravity:
         return;
     }
 
-        case ReimuSkillSpreadAmulet + SkillAirborneStrong: {
+    case ReimuSkillSpreadAmulet + SkillAirborneStrong: {
         frame_threshold = 5;
         if (sequence_index == frame_threshold)
             resolve_stage_surface_landing_transition();
@@ -3941,8 +3681,7 @@ reimu_air_shot_2c_gravity:
                 return;
             }
         }
-        if (sequence_index == 2 && frame_timer == 0
-                && frame_index == frame_one) {
+        if (sequence_index == 2 && frame_timer == 0 && frame_index == frame_one) {
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
@@ -3953,103 +3692,88 @@ reimu_air_shot_2c_gravity:
                 if (state_3 == 0) {
                     float parameters[3] = {30.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 1) {
                     float parameters[3] = {45.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -15.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -45.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
                 if (state_3 == 2) {
                     float parameters[3] = {60.0f, 15.0f, 0.0f};
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = 0.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -30.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                     parameters[0] = -60.0f;
                     parameters[1] = 15.0f;
                     parameters[2] = 0.0f;
                     spawn_owned_object_via_manager(ReimuObjectSpreadAmulet,
-                        (facing * x_offset) + position_x,
-                        position_y + y_offset,
-                        facing, 1, parameters, 3);
+                                                   (facing * x_offset) + position_x,
+                                                   position_y + y_offset, facing, 1, parameters, 3);
                 }
             }
         }
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 5) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
             set_action(FighterFall);
             return;
         }
         if (sequence_index == 1) {
             if (sequence_time > 20 && state_3 == 0) {
                 state_3 = 1;
-                emit_effect(CommonEffectShockwave,
-                    position_x - (facing * 35),
-                    position_y + 135.0,
-                    facing, 1);
+                emit_effect(CommonEffectShockwave, position_x - (facing * 35), position_y + 135.0,
+                            facing, 1);
             }
             if (sequence_time > 60) {
                 state_3 = 2;
@@ -4063,7 +3787,7 @@ reimu_air_shot_2c_gravity:
         return;
     }
 
-        case ReimuSkillKeiseijin: {
+    case ReimuSkillKeiseijin: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 1;
         if (sequence_index == 3 && sequence_time == 0) {
@@ -4073,37 +3797,27 @@ reimu_air_shot_2c_gravity:
             const int x_offset = 114;
             const double y_offset = 96.0;
             float parameters[3] = {0.0f, 12.0f, 0.0f};
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             parameters[0] = atan2_degrees(135.0f, 135.0f);
             float shot_speed = sqrt_float_value(37825.0f) / 15.0;
             parameters[1] = shot_speed;
             parameters[2] = 2.0f;
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             parameters[0] = atan2_degrees(-135.0f, 135.0f);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             parameters[0] = atan2_degrees(-115.0f, 225.0f);
             shot_speed = sqrt_float_value(65025.0f) / 15.0;
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             parameters[0] = atan2_degrees(115.0f, 225.0f);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             dispatch_character_wave_handle(21);
         }
         if (advance_frame_and_dispatch())
@@ -4112,7 +3826,7 @@ reimu_air_shot_2c_gravity:
             next_sequence_block();
         return;
     }
-        case ReimuSkillKeiseijin + SkillStrong: {
+    case ReimuSkillKeiseijin + SkillStrong: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 1;
         if (sequence_index == 3 && sequence_time == 0) {
@@ -4122,37 +3836,27 @@ reimu_air_shot_2c_gravity:
             const int x_offset = 114;
             const double y_offset = 96.0;
             float parameters[3] = {0.0f, 25.0f, 0.0f};
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             parameters[0] = atan2_degrees(135.0f, 330.0f);
             float shot_speed = sqrt_float_value(128500.0f) / 15.0;
             parameters[1] = shot_speed;
             parameters[2] = 2.0f;
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             parameters[0] = atan2_degrees(-135.0f, 330.0f);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             parameters[0] = atan2_degrees(-115.0f, 420.0f);
             shot_speed = sqrt_float_value(190800.0f) / 15.0;
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             parameters[0] = atan2_degrees(115.0f, 420.0f);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             dispatch_character_wave_handle(21);
         }
         if (advance_frame_and_dispatch())
@@ -4161,7 +3865,7 @@ reimu_air_shot_2c_gravity:
             next_sequence_block();
         return;
     }
-        case ReimuSkillKeiseijin + SkillAirborne: {
+    case ReimuSkillKeiseijin + SkillAirborne: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 1;
@@ -4184,43 +3888,32 @@ reimu_air_shot_2c_gravity:
             const int x_offset = 43;
             const double y_offset = 107.0;
             float parameters[3] = {0.0f, 12.0f, 0.0f};
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             parameters[0] = atan2_degrees(135.0f, 135.0f);
             float shot_speed = sqrt_float_value(37825.0f) / 15.0;
             parameters[1] = shot_speed;
             parameters[2] = 2.0f;
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             parameters[0] = atan2_degrees(-135.0f, 135.0f);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             parameters[0] = atan2_degrees(-115.0f, 225.0f);
             shot_speed = sqrt_float_value(65025.0f) / 15.0;
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             parameters[0] = atan2_degrees(115.0f, 225.0f);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             dispatch_character_wave_handle(21);
         }
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 5) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
             set_action(FighterFall);
             return;
         }
@@ -4228,7 +3921,7 @@ reimu_air_shot_2c_gravity:
             next_sequence_block();
         return;
     }
-        case ReimuSkillKeiseijin + SkillAirborneStrong: {
+    case ReimuSkillKeiseijin + SkillAirborneStrong: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 1;
@@ -4251,43 +3944,32 @@ reimu_air_shot_2c_gravity:
             const int x_offset = 43;
             const double y_offset = 107.0;
             float parameters[3] = {0.0f, 25.0f, 0.0f};
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             parameters[0] = atan2_degrees(135.0f, 330.0f);
             float shot_speed = sqrt_float_value(128500.0f) / 15.0;
             parameters[1] = shot_speed;
             parameters[2] = 2.0f;
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             parameters[0] = atan2_degrees(-135.0f, 330.0f);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             parameters[0] = atan2_degrees(-115.0f, 420.0f);
             shot_speed = sqrt_float_value(190800.0f) / 15.0;
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             parameters[0] = atan2_degrees(115.0f, 420.0f);
             parameters[1] = shot_speed;
-            spawn_owned_object_via_manager(ReimuObjectKeiseijin,
-                (facing * x_offset) + position_x,
-                position_y + y_offset,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectKeiseijin, (facing * x_offset) + position_x,
+                                           position_y + y_offset, facing, 1, parameters, 3);
             dispatch_character_wave_handle(21);
         }
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 5) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
             set_action(FighterFall);
             return;
         }
@@ -4295,11 +3977,11 @@ reimu_air_shot_2c_gravity:
             next_sequence_block();
         return;
     }
-        case ReimuSkillKeibakujin:
+    case ReimuSkillKeibakujin:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 5;
-        if ((sequence_index == 1 && sequence_time > 10)
-                || (sequence_index == 2 && sequence_time > 50)) {
+        if ((sequence_index == 1 && sequence_time > 10) ||
+            (sequence_index == 2 && sequence_time > 50)) {
             next_sequence_block();
             return;
         }
@@ -4314,35 +3996,33 @@ reimu_air_shot_2c_gravity:
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 0.0f;
-                spawn_owned_object_via_manager(ReimuObjectKeibakujin,
-                    attack_state.opponent->position_x - (facing * 50),
-                    attack_state.opponent->position_y + 125.0,
-                    facing, 1, parameters, 3);
-                spawn_owned_object_via_manager(ReimuObjectKeibakujin,
-                    (facing * 50) + attack_state.opponent->position_x,
-                    attack_state.opponent->position_y + 125.0,
-                    -facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(
+                    ReimuObjectKeibakujin, attack_state.opponent->position_x - (facing * 50),
+                    attack_state.opponent->position_y + 125.0, facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(
+                    ReimuObjectKeibakujin, (facing * 50) + attack_state.opponent->position_x,
+                    attack_state.opponent->position_y + 125.0, -facing, 1, parameters, 3);
             }
             if (skill_levels[ReimuLevelKeibakujin] >= 4) {
                 parameters[0] = 90.0f;
                 parameters[1] = 30.0f;
                 parameters[2] = 4.0f;
-                spawn_owned_object_via_manager(ReimuObjectKeibakujin, attack_state.opponent->position_x,
-                    attack_state.opponent->position_y + 50.0,
-                    facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(
+                    ReimuObjectKeibakujin, attack_state.opponent->position_x,
+                    attack_state.opponent->position_y + 50.0, facing, 1, parameters, 3);
                 parameters[0] = -90.0f;
-                spawn_owned_object_via_manager(ReimuObjectKeibakujin, attack_state.opponent->position_x,
-                    attack_state.opponent->position_y + 150.0,
-                    facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(
+                    ReimuObjectKeibakujin, attack_state.opponent->position_x,
+                    attack_state.opponent->position_y + 150.0, facing, 1, parameters, 3);
             }
             dispatch_character_wave_handle(5);
         }
         return;
-        case ReimuSkillKeibakujin + SkillStrong:
+    case ReimuSkillKeibakujin + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 5;
-        if ((sequence_index == 1 && sequence_time > 10)
-                || (sequence_index == 2 && sequence_time > 50)) {
+        if ((sequence_index == 1 && sequence_time > 10) ||
+            (sequence_index == 2 && sequence_time > 50)) {
             next_sequence_block();
             return;
         }
@@ -4357,31 +4037,29 @@ reimu_air_shot_2c_gravity:
                 parameters[0] = 90.0f;
                 parameters[1] = 30.0f;
                 parameters[2] = 4.0f;
-                spawn_owned_object_via_manager(ReimuObjectKeibakujin, attack_state.opponent->position_x,
-                    attack_state.opponent->position_y + 50.0,
-                    facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(
+                    ReimuObjectKeibakujin, attack_state.opponent->position_x,
+                    attack_state.opponent->position_y + 50.0, facing, 1, parameters, 3);
                 parameters[0] = -90.0f;
-                spawn_owned_object_via_manager(ReimuObjectKeibakujin, attack_state.opponent->position_x,
-                    attack_state.opponent->position_y + 150.0,
-                    facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(
+                    ReimuObjectKeibakujin, attack_state.opponent->position_x,
+                    attack_state.opponent->position_y + 150.0, facing, 1, parameters, 3);
             }
             if (skill_levels[ReimuLevelKeibakujin] >= 4) {
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 0.0f;
-                spawn_owned_object_via_manager(ReimuObjectKeibakujin,
-                    attack_state.opponent->position_x - (facing * 50),
-                    attack_state.opponent->position_y + 125.0,
-                    facing, 1, parameters, 3);
-                spawn_owned_object_via_manager(ReimuObjectKeibakujin,
-                    (facing * 50) + attack_state.opponent->position_x,
-                    attack_state.opponent->position_y + 125.0,
-                    -facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(
+                    ReimuObjectKeibakujin, attack_state.opponent->position_x - (facing * 50),
+                    attack_state.opponent->position_y + 125.0, facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(
+                    ReimuObjectKeibakujin, (facing * 50) + attack_state.opponent->position_x,
+                    attack_state.opponent->position_y + 125.0, -facing, 1, parameters, 3);
             }
             dispatch_character_wave_handle(5);
         }
         return;
-        case ReimuSkillJoochijin:
+    case ReimuSkillJoochijin:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 9;
         if (sequence_index == 1 && sequence_time >= 18) {
@@ -4390,22 +4068,18 @@ reimu_air_shot_2c_gravity:
         }
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            const float parameters[3] = {0.0f, 0.0f,
-                0.0f};
-            spawn_owned_object_via_manager(ReimuObjectJoochijin,
-                (facing * 10) + position_x,
-                position_y - 10.0,
-                facing, -1, parameters, 3);
+            const float parameters[3] = {0.0f, 0.0f, 0.0f};
+            spawn_owned_object_via_manager(ReimuObjectJoochijin, (facing * 10) + position_x,
+                                           position_y - 10.0, facing, -1, parameters, 3);
             dispatch_character_wave_handle(15);
         }
         return;
 
-        case ReimuSkillJoochijin + SkillStrong:
+    case ReimuSkillJoochijin + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 9;
         if (sequence_index == 1 && sequence_time >= 18) {
@@ -4414,22 +4088,18 @@ reimu_air_shot_2c_gravity:
         }
         if (advance_frame_and_dispatch())
             set_action(FighterCrouch);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            const float parameters[3] = {0.0f, 20.0f,
-                9.0f};
-            spawn_owned_object_via_manager(ReimuObjectJoochijin,
-                (facing * 50) + position_x,
-                position_y - 10.0,
-                facing, -1, parameters, 3);
+            const float parameters[3] = {0.0f, 20.0f, 9.0f};
+            spawn_owned_object_via_manager(ReimuObjectJoochijin, (facing * 50) + position_x,
+                                           position_y - 10.0, facing, -1, parameters, 3);
             dispatch_character_wave_handle(15);
         }
         return;
 
-        case ReimuSkillAkuuketsu: {
+    case ReimuSkillAkuuketsu: {
         if (sequence_index == 4)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 2;
@@ -4469,8 +4139,8 @@ reimu_air_shot_2c_gravity:
             if (frame_index < 7)
                 velocity_y -= 0.7f;
         }
-        if (sequence_index == 3
-                && static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (sequence_index == 3 &&
+            static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             next_sequence_block();
@@ -4480,8 +4150,7 @@ reimu_air_shot_2c_gravity:
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         {
-            if (sequence_time == 0 && frame_timer == 0
-                    && frame_index == 0 && sequence_index == 2) {
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
                 consume_spirit(200, 120);
                 position_x = attack_state.opponent->position_x - facing * 180;
                 position_y = 200.0f;
@@ -4498,8 +4167,8 @@ reimu_air_shot_2c_gravity:
         return;
     }
 
-// Shared550/551 body and direct560, ending before the high-table selector.
-        case ReimuSkillAkuuketsu + SkillStrong: {
+        // Shared550/551 body and direct560, ending before the high-table selector.
+    case ReimuSkillAkuuketsu + SkillStrong: {
         if (sequence_index == 3 || sequence_index == 4 || sequence_index == 5)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 2;
@@ -4576,8 +4245,7 @@ reimu_air_shot_2c_gravity:
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         {
-            if (sequence_time == 0 && frame_timer == 0
-                    && frame_index == 0 && sequence_index == 1) {
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
                 consume_spirit(200, 120);
                 position_x = facing * 100 + position_x;
                 position_y = 50.0f;
@@ -4590,8 +4258,8 @@ reimu_air_shot_2c_gravity:
         return;
     }
 
-// Shared550/551 body and direct560, ending before the high-table selector.
-        case ReimuSkillFuumaAkuuketsu: {
+        // Shared550/551 body and direct560, ending before the high-table selector.
+    case ReimuSkillFuumaAkuuketsu: {
         if (sequence_index == 6)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 6;
@@ -4628,7 +4296,6 @@ reimu_air_shot_2c_gravity:
                     color_alpha = 255;
                 }
             }
-
         }
 
         {
@@ -4649,8 +4316,7 @@ reimu_air_shot_2c_gravity:
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         {
-            if (sequence_time == 0 && frame_timer == 0
-                    && frame_index == 0 && sequence_index == 2) {
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
                 consume_spirit(200, 120);
                 position_y += 100.0;
                 if (position_y > 350.0f)
@@ -4660,11 +4326,10 @@ reimu_air_shot_2c_gravity:
                 acceleration_y = 0.5f;
                 dispatch_character_wave_handle(6);
                 const float parameters[3] = {0.0f, 0.0f, 3.0f};
-                spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu, position_x, position_y + 100.0,
-                    facing, -1, parameters, 3);
+                spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu, position_x,
+                                               position_y + 100.0, facing, -1, parameters, 3);
             }
-            if (sequence_time == 0 && frame_timer == 0
-                    && frame_index == 0 && sequence_index == 3) {
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
                 dispatch_character_wave_handle(14);
                 charge_card_gauge(50);
                 float parameters[3];
@@ -4673,40 +4338,42 @@ reimu_air_shot_2c_gravity:
                         parameters[0] = i * 9.0 + 34.5;
                         parameters[1] = 22.0f;
                         parameters[2] = 0.0f;
-                        spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu,
-                            lookup_orientation_cosine_quantized_abs(-parameters[0])
-                                * (facing * 50) + position_x,
-                            lookup_orientation_sine_quantized_abs(-parameters[0])
-                                * 50.0 + position_y + 100.0,
+                        spawn_owned_object_via_manager(
+                            ReimuObjectFuumaAkuuketsu,
+                            lookup_orientation_cosine_quantized_abs(-parameters[0]) *
+                                    (facing * 50) +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(-parameters[0]) * 50.0 +
+                                position_y + 100.0,
                             facing, 1, parameters, 3);
                     }
                     parameters[0] = i * 9.0 + 30.0;
                     parameters[1] = 25.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu,
-                        lookup_orientation_cosine_quantized_abs(-parameters[0])
-                            * (facing * 50) + position_x,
-                        lookup_orientation_sine_quantized_abs(-parameters[0])
-                            * 50.0 + position_y + 100.0,
+                    spawn_owned_object_via_manager(
+                        ReimuObjectFuumaAkuuketsu,
+                        lookup_orientation_cosine_quantized_abs(-parameters[0]) * (facing * 50) +
+                            position_x,
+                        lookup_orientation_sine_quantized_abs(-parameters[0]) * 50.0 + position_y +
+                            100.0,
                         facing, 1, parameters, 3);
                 }
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 4.0f;
-                spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu, position_x, position_y + 100.0,
-                    facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu, position_x,
+                                               position_y + 100.0, facing, 1, parameters, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
             }
-            if (sequence_time == 0 && frame_timer == 0
-                    && frame_index == 0 && sequence_index == 5) {
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
                 set_action(FighterFall);
             }
         }
         return;
     }
 
-// Shared550/551 body and direct560, ending before the high-table selector.
-        case ReimuSkillFuumaAkuuketsu + SkillStrong: {
+        // Shared550/551 body and direct560, ending before the high-table selector.
+    case ReimuSkillFuumaAkuuketsu + SkillStrong: {
         if (sequence_index == 6)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 6;
@@ -4743,7 +4410,6 @@ reimu_air_shot_2c_gravity:
                     color_alpha = 255;
                 }
             }
-
         }
 
         {
@@ -4764,8 +4430,7 @@ reimu_air_shot_2c_gravity:
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         {
-            if (sequence_time == 0 && frame_timer == 0
-                    && frame_index == 0 && sequence_index == 2) {
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
                 consume_spirit(200, 120);
                 position_x -= facing * 320;
                 position_y += 100.0;
@@ -4776,11 +4441,10 @@ reimu_air_shot_2c_gravity:
                 acceleration_y = 0.5f;
                 dispatch_character_wave_handle(6);
                 const float parameters[3] = {0.0f, 0.0f, 3.0f};
-                spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu, position_x, position_y + 100.0,
-                    facing, -1, parameters, 3);
+                spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu, position_x,
+                                               position_y + 100.0, facing, -1, parameters, 3);
             }
-            if (sequence_time == 0 && frame_timer == 0
-                    && frame_index == 0 && sequence_index == 3) {
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
                 dispatch_character_wave_handle(14);
                 charge_card_gauge(50);
                 float parameters[3];
@@ -4789,32 +4453,34 @@ reimu_air_shot_2c_gravity:
                         parameters[0] = 35.5 - i * 9.0;
                         parameters[1] = 22.0f;
                         parameters[2] = 0.0f;
-                        spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu,
-                            lookup_orientation_cosine_quantized_abs(-parameters[0])
-                                * (facing * 50) + position_x,
-                            lookup_orientation_sine_quantized_abs(-parameters[0])
-                                * 50.0 + position_y + 100.0,
+                        spawn_owned_object_via_manager(
+                            ReimuObjectFuumaAkuuketsu,
+                            lookup_orientation_cosine_quantized_abs(-parameters[0]) *
+                                    (facing * 50) +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(-parameters[0]) * 50.0 +
+                                position_y + 100.0,
                             facing, 1, parameters, 3);
                     }
                     parameters[0] = 40.0 - i * 9.0;
                     parameters[1] = 25.0f;
                     parameters[2] = 0.0f;
-                    spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu,
-                        lookup_orientation_cosine_quantized_abs(-parameters[0])
-                            * (facing * 50) + position_x,
-                        lookup_orientation_sine_quantized_abs(-parameters[0])
-                            * 50.0 + position_y + 100.0,
+                    spawn_owned_object_via_manager(
+                        ReimuObjectFuumaAkuuketsu,
+                        lookup_orientation_cosine_quantized_abs(-parameters[0]) * (facing * 50) +
+                            position_x,
+                        lookup_orientation_sine_quantized_abs(-parameters[0]) * 50.0 + position_y +
+                            100.0,
                         facing, 1, parameters, 3);
                 }
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 4.0f;
-                spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu, position_x, position_y + 100.0,
-                    facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu, position_x,
+                                               position_y + 100.0, facing, 1, parameters, 3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
             }
-            if (sequence_time == 0 && frame_timer == 0
-                    && frame_index == 0 && sequence_index == 5) {
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
                 goto reimu_shot_fall_exit;
                 set_action(FighterFall);
             }
@@ -4822,14 +4488,14 @@ reimu_air_shot_2c_gravity:
         return;
     }
 
-// Shared550/551 body and direct560, ending before the high-table selector.
+        // Shared550/551 body and direct560, ending before the high-table selector.
     reimu_shot_fall_exit:
-    set_action(FighterFall);
-    return;
-    case ReimuSkillSetsunaAkuuketsu: case ReimuSkillSetsunaAkuuketsu + SkillStrong:
+        set_action(FighterFall);
+        return;
+    case ReimuSkillSetsunaAkuuketsu:
+    case ReimuSkillSetsunaAkuuketsu + SkillStrong:
         attack_state.skill_index = 10;
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 2)
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
             velocity_x = -2.0f;
         switch (sequence_index) {
         case 0:
@@ -4851,11 +4517,14 @@ reimu_air_shot_2c_gravity:
                     for (float i = 0.0f; i < 8.0f; i += 1.0f) {
                         const unsigned int random = selector_random_roll(45);
                         parameters[0] = (static_cast<float>(random)) + i * 45.0;
-                        spawn_owned_object_via_manager(ReimuObjectSetsunaAkuuketsu,
-                            lookup_orientation_cosine_quantized_abs(parameters[0])
-                                * (frame_timer * 20) * facing + position_x,
-                            lookup_orientation_sine_quantized_abs(parameters[0])
-                                * (frame_timer * 20) + position_y + 100.0,
+                        spawn_owned_object_via_manager(
+                            ReimuObjectSetsunaAkuuketsu,
+                            lookup_orientation_cosine_quantized_abs(parameters[0]) *
+                                    (frame_timer * 20) * facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(parameters[0]) *
+                                    (frame_timer * 20) +
+                                position_y + 100.0,
                             facing, 1, parameters, 4);
                     }
                 }
@@ -4867,18 +4536,22 @@ reimu_air_shot_2c_gravity:
                             parameters[0] = sector * 72.0 - 90.0 + 162.0;
                             parameters[1] = layer * 18.0 + 8.0;
                             parameters[3] = layer + 30.0;
-                            spawn_owned_object_via_manager(ReimuObjectSetsunaAkuuketsu,
-                                lookup_orientation_cosine_quantized_abs(90.0 - sector * 72.0)
-                                    * 250.0 * facing + position_x,
-                                lookup_orientation_sine_quantized_abs(90.0 - sector * 72.0)
-                                    * 250.0 + position_y + 100.0,
+                            spawn_owned_object_via_manager(
+                                ReimuObjectSetsunaAkuuketsu,
+                                lookup_orientation_cosine_quantized_abs(90.0 - sector * 72.0) *
+                                        250.0 * facing +
+                                    position_x,
+                                lookup_orientation_sine_quantized_abs(90.0 - sector * 72.0) *
+                                        250.0 +
+                                    position_y + 100.0,
                                 facing, 1, parameters, 4);
                         }
                     }
                 }
             }
             break;
-        case 2: case 3:
+        case 2:
+        case 3:
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 set_action(FighterLand);
@@ -4895,13 +4568,11 @@ reimu_air_shot_2c_gravity:
         }
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             set_action(FighterStand);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 2) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
             velocity_x = -200.0f;
             position_y += 100.0;
             velocity_y = 2.0f;
@@ -4913,14 +4584,14 @@ reimu_air_shot_2c_gravity:
             charge_card_gauge(50);
         }
         return;
-        case ReimuSkillShoutenkyaku:
+    case ReimuSkillShoutenkyaku:
         if (sequence_index == 0 || sequence_index == 3)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 3;
         if (sequence_index == 1 || sequence_index == 2)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())
-                && sequence_index < 3) {
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
+            sequence_index < 3) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             select_sequence(3);
@@ -4930,12 +4601,11 @@ reimu_air_shot_2c_gravity:
             set_action(FighterStand);
         if (frame_timer == 0 && frame_index == 3 && sequence_index == 0) {
             const float parameters[3] = {0.0f, 12.0f, 0.0f};
-            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y, facing,
+                                           1, parameters, 3);
             dispatch_character_wave_handle(7);
         }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             velocity_x = 4.5f;
@@ -4944,15 +4614,15 @@ reimu_air_shot_2c_gravity:
         }
         return;
 
-// First high-table families; continuation of the same action dispatcher.
-        case ReimuSkillShoutenkyaku + SkillStrong:
+        // First high-table families; continuation of the same action dispatcher.
+    case ReimuSkillShoutenkyaku + SkillStrong:
         if (sequence_index == 0 || sequence_index == 3)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 3;
         if (sequence_index == 1 || sequence_index == 2)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())
-                && sequence_index < 3) {
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
+            sequence_index < 3) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             select_sequence(3);
@@ -4962,12 +4632,11 @@ reimu_air_shot_2c_gravity:
             set_action(FighterStand);
         if (frame_timer == 0 && frame_index == 3 && sequence_index == 0) {
             const float parameters[3] = {0.0f, 12.0f, 0.0f};
-            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y, facing,
+                                           1, parameters, 3);
             dispatch_character_wave_handle(7);
         }
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 1) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             velocity_x = 4.5f;
@@ -4975,23 +4644,25 @@ reimu_air_shot_2c_gravity:
             acceleration_y = 0.75f;
         }
         return;
-        case ReimuSkillShouchiShoutenkyaku: {
-        if ((sequence_index == 0 && frame_index <= 1) || sequence_index == 1
-                || sequence_index == 2 || sequence_index == 3 || sequence_index == 6 || sequence_index == 8)
+    case ReimuSkillShouchiShoutenkyaku: {
+        if ((sequence_index == 0 && frame_index <= 1) || sequence_index == 1 ||
+            sequence_index == 2 || sequence_index == 3 || sequence_index == 6 ||
+            sequence_index == 8)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 7;
         if (input_b == 0)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index < 1) {
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
+            sequence_index < 1) {
             position_y = stage_surface_height_at_x(this);
             acceleration_y = 0.0f;
             velocity_y = 0.0f;
             select_sequence(1);
         }
         const double next_y = velocity_y + position_y;
-        if (stage_surface_height_at_x(this) >= next_y && velocity_y < 0.0f
-                && (sequence_index == 4 || sequence_index == 5 || sequence_index == 7)) {
+        if (stage_surface_height_at_x(this) >= next_y && velocity_y < 0.0f &&
+            (sequence_index == 4 || sequence_index == 5 || sequence_index == 7)) {
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             select_sequence(6);
@@ -5023,8 +4694,7 @@ reimu_air_shot_2c_gravity:
         }
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 8) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 8) {
             select_sequence(5);
             return;
         }
@@ -5035,8 +4705,8 @@ reimu_air_shot_2c_gravity:
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
-        if (sequence_index == 4 && frame_timer == 0 && frame_index == 4
-                && button_held != 0 && skill_levels[ReimuLevelShouchiShoutenkyaku] >= 4) {
+        if (sequence_index == 4 && frame_timer == 0 && frame_index == 4 && button_held != 0 &&
+            skill_levels[ReimuLevelShouchiShoutenkyaku] >= 4) {
             select_sequence(7);
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
@@ -5046,10 +4716,8 @@ reimu_air_shot_2c_gravity:
         }
         if (sequence_index == 7 && frame_timer == 0 && frame_index == 1) {
             const float parameters[3] = {-75.0f, 12.0f, 1.0f};
-            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku,
-                (facing * 85) + position_x,
-                position_y + 117.0,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, (facing * 85) + position_x,
+                                           position_y + 117.0, facing, 1, parameters, 3);
             dispatch_character_wave_handle(10);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
@@ -5058,31 +4726,33 @@ reimu_air_shot_2c_gravity:
             velocity_y = 10.0f;
             acceleration_y = 0.5f;
             const float parameters[3] = {0.0f, 12.0f, 0.0f};
-            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y, facing,
+                                           1, parameters, 3);
             dispatch_character_wave_handle(7);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 7)
             set_action(FighterStand);
         return;
     }
-        case ReimuSkillShouchiShoutenkyaku + SkillStrong: {
-        if ((sequence_index == 0 && frame_index <= 1) || sequence_index == 1
-                || sequence_index == 2 || sequence_index == 3 || sequence_index == 6 || sequence_index == 8)
+    case ReimuSkillShouchiShoutenkyaku + SkillStrong: {
+        if ((sequence_index == 0 && frame_index <= 1) || sequence_index == 1 ||
+            sequence_index == 2 || sequence_index == 3 || sequence_index == 6 ||
+            sequence_index == 8)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 7;
         if (input_c == 0)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index < 1) {
+        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
+            sequence_index < 1) {
             position_y = stage_surface_height_at_x(this);
             acceleration_y = 0.0f;
             velocity_y = 0.0f;
             select_sequence(1);
         }
         const double next_y = velocity_y + position_y;
-        if (stage_surface_height_at_x(this) >= next_y && velocity_y < 0.0f
-                && (sequence_index == 4 || sequence_index == 5 || sequence_index == 7)) {
+        if (stage_surface_height_at_x(this) >= next_y && velocity_y < 0.0f &&
+            (sequence_index == 4 || sequence_index == 5 || sequence_index == 7)) {
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             select_sequence(6);
@@ -5114,8 +4784,7 @@ reimu_air_shot_2c_gravity:
         }
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0
-                && frame_index == 0 && sequence_index == 8) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 8) {
             select_sequence(5);
             return;
         }
@@ -5126,8 +4795,8 @@ reimu_air_shot_2c_gravity:
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
-        if (sequence_index == 4 && frame_timer == 0 && frame_index == 4
-                && button_held != 0 && skill_levels[ReimuLevelShouchiShoutenkyaku] >= 4) {
+        if (sequence_index == 4 && frame_timer == 0 && frame_index == 4 && button_held != 0 &&
+            skill_levels[ReimuLevelShouchiShoutenkyaku] >= 4) {
             select_sequence(7);
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
@@ -5137,10 +4806,8 @@ reimu_air_shot_2c_gravity:
         }
         if (sequence_index == 7 && frame_timer == 0 && frame_index == 1) {
             const float parameters[3] = {-75.0f, 12.0f, 1.0f};
-            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku,
-                (facing * 85) + position_x,
-                position_y + 117.0,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, (facing * 85) + position_x,
+                                           position_y + 117.0, facing, 1, parameters, 3);
             dispatch_character_wave_handle(10);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
@@ -5149,15 +4816,15 @@ reimu_air_shot_2c_gravity:
             velocity_y = 10.0f;
             acceleration_y = 0.5f;
             const float parameters[3] = {0.0f, 12.0f, 0.0f};
-            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y, facing,
+                                           1, parameters, 3);
             dispatch_character_wave_handle(7);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 7)
             set_action(FighterStand);
         return;
     }
-        case ReimuSpellMusouMyouju: {
+    case ReimuSpellMusouMyouju: {
         resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
         const int limit = 30;
@@ -5171,10 +4838,8 @@ reimu_air_shot_2c_gravity:
             float angle;
             angle = (count_0 - 2) * 45;
             float parameters[3] = {angle, 0.0f, count_0 % 3};
-            spawn_owned_object_via_manager(ReimuObjectMusouMyouju,
-                (facing * 18) + position_x,
-                position_y + 120.0,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectMusouMyouju, (facing * 18) + position_x,
+                                           position_y + 120.0, facing, 1, parameters, 3);
             ++count_0;
         }
         if (advance_frame_and_dispatch()) {
@@ -5186,14 +4851,14 @@ reimu_air_shot_2c_gravity:
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(CommonEffectSpellCall,
-                position_x - static_cast<signed char>(direction_bits) * 2,
-                position_y + 120.0, direction_bits, 1);
+                        position_x - static_cast<signed char>(direction_bits) * 2,
+                        position_y + 120.0, direction_bits, 1);
             dispatch_indexed_sequence_window(0, 2, 60);
             advance_secondary_event_effect_cycle();
         }
         return;
     }
-        case ReimuSpellMusouFuuin: {
+    case ReimuSpellMusouFuuin: {
         resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
         const int limit = 60;
@@ -5207,17 +4872,13 @@ reimu_air_shot_2c_gravity:
             float angle;
             angle = count_0 * -36.0;
             float parameters[3] = {angle, 0.0f, count_0 % 3};
-            spawn_owned_object_via_manager(ReimuObjectMusouFuuinA,
-                (facing * 18) + position_x,
-                position_y + 120.0,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectMusouFuuinA, (facing * 18) + position_x,
+                                           position_y + 120.0, facing, 1, parameters, 3);
             {
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
-                spawn_owned_object_via_manager(ReimuObjectMusouFuuinB,
-                    (facing * 18) + position_x,
-                    position_y + 120.0,
-                    facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(ReimuObjectMusouFuuinB, (facing * 18) + position_x,
+                                               position_y + 120.0, facing, 1, parameters, 3);
             }
             ++count_0;
         }
@@ -5230,14 +4891,14 @@ reimu_air_shot_2c_gravity:
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(CommonEffectSpellCall,
-                position_x - static_cast<signed char>(direction_bits) * 2,
-                position_y + 120.0, direction_bits, 1);
+                        position_x - static_cast<signed char>(direction_bits) * 2,
+                        position_y + 120.0, direction_bits, 1);
             dispatch_indexed_sequence_window(0, 5, 60);
             advance_secondary_event_effect_cycle();
         }
         return;
     }
-        case FighterSpellActionFirst + 2: {
+    case FighterSpellActionFirst + 2: {
         resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
         const int limit = 45;
@@ -5246,16 +4907,14 @@ reimu_air_shot_2c_gravity:
             return;
         }
         const int count_limit = 14;
-        if (sequence_time == 0 && frame_timer == 0
-                    && frame_index == 0 && sequence_index == 1 && count_0 < count_limit) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
+            count_0 < count_limit) {
             dispatch_character_wave_handle(8);
             float angle;
             angle = (static_cast<float>(mt19937_next_u32() % 70U)) - 35.0;
             float parameters[3] = {angle, 0.0f, count_0 % 3};
-            spawn_owned_object_via_manager(ReimuObjectUnlistedSpell202,
-                (facing * 18) + position_x,
-                position_y + 120.0,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectUnlistedSpell202, (facing * 18) + position_x,
+                                           position_y + 120.0, facing, 1, parameters, 3);
             ++count_0;
         }
         if (advance_frame_and_dispatch()) {
@@ -5266,18 +4925,18 @@ reimu_air_shot_2c_gravity:
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(CommonEffectSpellCall,
-                position_x - static_cast<signed char>(direction_bits) * 2,
-                position_y + 120.0, direction_bits, 1);
+                        position_x - static_cast<signed char>(direction_bits) * 2,
+                        position_y + 120.0, direction_bits, 1);
             dispatch_indexed_sequence_window(0, 2, 60);
             advance_secondary_event_effect_cycle();
         }
         return;
     }
-        case FighterSpellActionFirst + 4:
+    case FighterSpellActionFirst + 4:
         resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
-        if ((sequence_index == 1 && sequence_time > (30))
-                || (sequence_index == 2 && sequence_time > (30))) {
+        if ((sequence_index == 1 && sequence_time > (30)) ||
+            (sequence_index == 2 && sequence_time > (30))) {
             next_sequence_block();
             return;
         }
@@ -5285,10 +4944,9 @@ reimu_air_shot_2c_gravity:
             request_time_stop(40);
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
-            emit_effect(
-                CommonEffectSpellCall,
-                (static_cast<signed char>(direction_bits) * 7) + position_x,
-                position_y + 226.0, direction_bits, 1);
+            emit_effect(CommonEffectSpellCall,
+                        (static_cast<signed char>(direction_bits) * 7) + position_x,
+                        position_y + 226.0, direction_bits, 1);
             dispatch_indexed_sequence_window(0, 2, 60);
             advance_secondary_event_effect_cycle();
         }
@@ -5298,13 +4956,13 @@ reimu_air_shot_2c_gravity:
             const float parameters[1] = {0.0f};
             {
                 spawn_owned_object_via_manager(ReimuObjectUnlistedSpell204, position_x, position_y,
-                    facing, 1, parameters, 1);
+                                               facing, 1, parameters, 1);
             }
             dispatch_character_wave_handle(9);
         }
         return;
 
-        case FighterSpellActionFirst + 5:
+    case FighterSpellActionFirst + 5:
         resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
         if (sequence_index == 1 && sequence_time > (30)) {
@@ -5315,10 +4973,9 @@ reimu_air_shot_2c_gravity:
             request_time_stop(40);
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
-            emit_effect(
-                CommonEffectSpellCall,
-                (static_cast<signed char>(direction_bits) * 7) + position_x,
-                position_y + 226.0, direction_bits, 1);
+            emit_effect(CommonEffectSpellCall,
+                        (static_cast<signed char>(direction_bits) * 7) + position_x,
+                        position_y + 226.0, direction_bits, 1);
             dispatch_indexed_sequence_window(0, 3, 60);
             advance_secondary_event_effect_cycle();
         }
@@ -5328,21 +4985,21 @@ reimu_air_shot_2c_gravity:
             const float parameters[1] = {0.0f};
             {
                 spawn_owned_object_via_manager(ReimuObjectUnlistedSpell205,
-                    (facing * 75) + position_x, position_y,
-                    facing, 1, parameters, 1);
+                                               (facing * 75) + position_x, position_y, facing, 1,
+                                               parameters, 1);
                 spawn_owned_object_via_manager(ReimuObjectUnlistedSpell205,
-                    position_x - (facing * 75), position_y,
-                    -facing, 1, parameters, 1);
+                                               position_x - (facing * 75), position_y, -facing, 1,
+                                               parameters, 1);
             }
             dispatch_character_wave_handle(9);
         }
         return;
 
-        case ReimuSpellHappouKibakujin:
+    case ReimuSpellHappouKibakujin:
         resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
-        if ((sequence_index == 1 && sequence_time > (90))
-                || (sequence_index == 2 && sequence_time > (70))) {
+        if ((sequence_index == 1 && sequence_time > (90)) ||
+            (sequence_index == 2 && sequence_time > (70))) {
             next_sequence_block();
             return;
         }
@@ -5350,10 +5007,9 @@ reimu_air_shot_2c_gravity:
             request_time_stop(40);
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
-            emit_effect(
-                CommonEffectSpellCall,
-                (static_cast<signed char>(direction_bits) * 7) + position_x,
-                position_y + 226.0, direction_bits, 1);
+            emit_effect(CommonEffectSpellCall,
+                        (static_cast<signed char>(direction_bits) * 7) + position_x,
+                        position_y + 226.0, direction_bits, 1);
             dispatch_indexed_sequence_window(0, 4, 60);
             advance_secondary_event_effect_cycle();
         }
@@ -5363,13 +5019,13 @@ reimu_air_shot_2c_gravity:
             const float parameters[1] = {0.0f};
             {
                 spawn_owned_object_via_manager(ReimuObjectHappouKibakujin, position_x, position_y,
-                    facing, 1, parameters, 1);
+                                               facing, 1, parameters, 1);
             }
             dispatch_character_wave_handle(9);
         }
         return;
 
-        case ReimuSpellMeijuAntou:
+    case ReimuSpellMeijuAntou:
         landing_sequence = 3;
         if ((sequence_index == 0 && frame_index <= 3) || sequence_index == 3)
             resolve_stage_surface_landing_transition();
@@ -5399,8 +5055,7 @@ reimu_air_shot_2c_gravity:
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 const int direction_bits = static_cast<unsigned char>(facing);
                 emit_effect(CommonEffectSpellCall,
-                            (static_cast<signed char>(direction_bits) * 24) +
-                                position_x,
+                            (static_cast<signed char>(direction_bits) * 24) + position_x,
                             position_y + 144.0, direction_bits, 1);
             }
             if (frame_timer == 0 && frame_index == 5) {
@@ -5417,28 +5072,24 @@ reimu_air_shot_2c_gravity:
             --delay_1;
             if (delay_1 <= 0 && count_2 < 3) {
                 float parameters[3] = {count_2 * 10.0 - 80.0, 0.0f, 0.0f};
-                spawn_owned_object_via_manager(ReimuObjectMeijuAntou,
-                    (facing * 78) + position_x,
-                    position_y + 120.0,
-                    facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(ReimuObjectMeijuAntou, (facing * 78) + position_x,
+                                               position_y + 120.0, facing, 1, parameters, 3);
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 2.0f;
-                spawn_owned_object_via_manager(ReimuObjectMeijuAntou,
-                    (facing * 78) + position_x,
-                    position_y + 120.0,
-                    facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(ReimuObjectMeijuAntou, (facing * 78) + position_x,
+                                               position_y + 120.0, facing, 1, parameters, 3);
                 dispatch_character_wave_handle(11);
                 delay_1 = 6;
                 ++count_2;
             }
         }
         return;
-        case ReimuSpellOnmyouHougyoku:
+    case ReimuSpellOnmyouHougyoku:
         resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
-        if ((sequence_index == 1 && (sequence_time > 40 || flag_4 == 1))
-                || (sequence_index == 2 && sequence_time > 24)) {
+        if ((sequence_index == 1 && (sequence_time > 40 || flag_4 == 1)) ||
+            (sequence_index == 2 && sequence_time > 24)) {
             next_sequence_block();
             return;
         }
@@ -5446,14 +5097,12 @@ reimu_air_shot_2c_gravity:
             set_action(FighterStand);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 5) {
             const float parameters[3] = {0.0f, 0.0f, 0.0f};
-            spawn_owned_object_via_manager(ReimuObjectOnmyouHougyoku,
-                (facing * 228) + position_x,
-                position_y + 93.0,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectOnmyouHougyoku, (facing * 228) + position_x,
+                                           position_y + 93.0, facing, 1, parameters, 3);
             dispatch_character_wave_handle(12);
         }
         return;
-        case ReimuSpellOnmyouKishinGyoku:
+    case ReimuSpellOnmyouKishinGyoku:
         resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
         if (sequence_index == 1 && sequence_time > 60) {
@@ -5466,13 +5115,12 @@ reimu_air_shot_2c_gravity:
         }
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 7) {
             spawn_owned_object_via_manager(ReimuObjectOnmyouKishinGyoku,
-                (facing * 280) + position_x,
-                position_y + 93.0,
-                facing, 1, 0, 0);
+                                           (facing * 280) + position_x, position_y + 93.0, facing,
+                                           1, 0, 0);
             dispatch_character_wave_handle(13);
         }
         return;
-        case FighterSpellActionFirst + 12: {
+    case FighterSpellActionFirst + 12: {
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 1) {
                 center_x = 0.0f;
@@ -5543,8 +5191,9 @@ reimu_air_shot_2c_gravity:
         }
         return;
     }
-        case ReimuSpellTenhaFuujinkyaku:
-        if (sequence_index == 0 || sequence_index == 3 || sequence_index == 4 || sequence_index == 7)
+    case ReimuSpellTenhaFuujinkyaku:
+        if (sequence_index == 0 || sequence_index == 3 || sequence_index == 4 ||
+            sequence_index == 7)
             resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
         velocity_y -= acceleration_y;
@@ -5570,13 +5219,13 @@ reimu_air_shot_2c_gravity:
                 advance_secondary_event_effect_cycle();
                 request_time_stop(40);
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
-                emit_effect(CommonEffectSpellCall, (facing * 24) + position_x,
-                    position_y + 144.0, facing, 1);
+                emit_effect(CommonEffectSpellCall, (facing * 24) + position_x, position_y + 144.0,
+                            facing, 1);
             }
             if (frame_timer == 0 && frame_index == 3) {
                 const float parameters[3] = {0.0f, 12.0f, 0.0f};
                 spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y,
-                    facing, 1, parameters, 3);
+                                               facing, 1, parameters, 3);
                 dispatch_character_wave_handle(7);
             }
         }
@@ -5587,21 +5236,21 @@ reimu_air_shot_2c_gravity:
             velocity_y = 10.0f;
             acceleration_y = 1.25f;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0
-                && sequence_index == 4 && count_0 < 2) {
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4 &&
+            count_0 < 2) {
             ++count_0;
             select_sequence(0);
             frame_timer = 0;
             frame_index = 3;
             const float parameters[3] = {0.0f, 12.0f, 0.0f};
-            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y, facing,
+                                           1, parameters, 3);
             dispatch_character_wave_handle(7);
         }
         if (sequence_index == 4 && frame_timer == 0 && frame_index == 2) {
             const float parameters[3] = {0.0f, 12.0f, 0.0f};
-            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y,
-                facing, 1, parameters, 3);
+            spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, position_x, position_y, facing,
+                                           1, parameters, 3);
             dispatch_character_wave_handle(7);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
@@ -5616,10 +5265,8 @@ reimu_air_shot_2c_gravity:
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
                 const float parameters[3] = {-75.0f, 12.0f, 1.0f};
-                spawn_owned_object_via_manager(ReimuObjectShoutenkyaku,
-                    (facing * 85) + position_x,
-                    position_y + 117.0,
-                    facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(ReimuObjectShoutenkyaku, (facing * 85) + position_x,
+                                               position_y + 117.0, facing, 1, parameters, 3);
                 dispatch_character_wave_handle(10);
             }
             if (frame_timer == 0 && frame_index == 6) {
@@ -5631,7 +5278,7 @@ reimu_air_shot_2c_gravity:
                 acceleration_y = 0.5f;
         }
         return;
-        case FighterSpellActionFirst + 16: {
+    case FighterSpellActionFirst + 16: {
         if (sequence_index == 8)
             resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
@@ -5640,7 +5287,8 @@ reimu_air_shot_2c_gravity:
         // The seven-entry table is indexed with sequence - 1 under an unsigned bound
         // check, so zero and negative sequences fall outside it.
         switch (sequence_index - 1) {
-        case 0: case 1: {
+        case 0:
+        case 1: {
             velocity_y -= acceleration_y;
             const double next_y = velocity_y + position_y;
             if (stage_surface_height_at_x(this) + 300.0 >= next_y && velocity_y < 0.0f) {
@@ -5652,8 +5300,9 @@ reimu_air_shot_2c_gravity:
                 for (float i = 0.0f; i < 8.0f; i += 1.0f) {
                     parameters[0] = i * 45.0;
                     parameters[1] = 30.0f;
-                    spawn_owned_object_via_manager(ReimuObjectUnlistedSpell216, position_x, stage_surface_height_at_x(this),
-                        facing, 1, parameters, 3);
+                    spawn_owned_object_via_manager(ReimuObjectUnlistedSpell216, position_x,
+                                                   stage_surface_height_at_x(this), facing, 1,
+                                                   parameters, 3);
                 }
                 return;
             }
@@ -5665,7 +5314,8 @@ reimu_air_shot_2c_gravity:
             if (offset_0 > 20.0f)
                 offset_0 = 20.0f;
             break;
-        case 3: case 4: {
+        case 3:
+        case 4: {
             velocity_x += 0.2f;
             if (velocity_x > 8.0f)
                 velocity_x = 8.0f;
@@ -5686,7 +5336,8 @@ reimu_air_shot_2c_gravity:
             }
             break;
         }
-        case 5: case 6:
+        case 5:
+        case 6:
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 zero_velocity_acceleration();
@@ -5707,23 +5358,23 @@ reimu_air_shot_2c_gravity:
             acceleration_y = 0.7f;
             const float parameters[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(ReimuObjectUnlistedSpell216, position_x,
-                stage_surface_height_at_x(this) + 150.0,
-                facing, -1, parameters, 3);
+                                           stage_surface_height_at_x(this) + 150.0, facing, -1,
+                                           parameters, 3);
             dispatch_indexed_sequence_window(0, 3, 60);
             advance_secondary_event_effect_cycle();
             request_time_stop(120);
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const unsigned int direction_bits = static_cast<unsigned char>(facing);
             emit_effect(CommonEffectSpellCall,
-                (static_cast<signed char>(direction_bits) * 24) + position_x,
-                position_y + 144.0, direction_bits, 1);
+                        (static_cast<signed char>(direction_bits) * 24) + position_x,
+                        position_y + 144.0, direction_bits, 1);
         }
         if (sequence_index == 3 && frame_timer == 0 && frame_index == sequence_five_frame)
             request_time_stop(1);
         return;
-        }
+    }
 
-        case BEGIN_SEVEN_ORB_SPELL:
+    case BEGIN_SEVEN_ORB_SPELL:
         resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
         if (sequence_index == 1 && sequence_time >= 20) {
@@ -5731,7 +5382,7 @@ reimu_air_shot_2c_gravity:
             return;
         }
         if (advance_frame_and_dispatch()) {
-reimu_finish_grounded:
+        reimu_finish_grounded:
             set_action(FighterStand);
             return;
         }
@@ -5741,22 +5392,20 @@ reimu_finish_grounded:
                 advance_secondary_event_effect_cycle();
                 request_time_stop(40);
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
-                emit_effect(CommonEffectSpellCall, position_x, position_y + 120.0,
-                    facing, 1);
+                emit_effect(CommonEffectSpellCall, position_x, position_y + 120.0, facing, 1);
             }
             if (frame_timer == 0 && frame_index == 5) {
                 dispatch_character_wave_handle(22);
                 for (float i = 0.0f; i < 7.0f; i += 1.0f) {
-                    const float parameters[4] = {
-                        51.4f * i, 0.0f, 0.0f, i};
+                    const float parameters[4] = {51.4f * i, 0.0f, 0.0f, i};
                     if (lookup_orientation_sine_quantized_abs(parameters[0]) > 0.0f) {
                         spawn_owned_object_via_manager(SEVEN_ORB_OBJECT, position_x,
-                            stage_surface_height_at_x(this) + 150.0,
-                            facing, -1, parameters, 4);
+                                                       stage_surface_height_at_x(this) + 150.0,
+                                                       facing, -1, parameters, 4);
                     } else {
                         spawn_owned_object_via_manager(SEVEN_ORB_OBJECT, position_x,
-                            stage_surface_height_at_x(this) + 150.0,
-                            facing, 1, parameters, 4);
+                                                       stage_surface_height_at_x(this) + 150.0,
+                                                       facing, 1, parameters, 4);
                     }
                 }
                 orb_charge_ticks = 900;
@@ -5766,8 +5415,8 @@ reimu_finish_grounded:
         }
         return;
 
-// Late high-table actions; continuation of the same dispatcher.
-        case ReimuSpellMusouMyouju + SpellAirborne: {
+        // Late high-table actions; continuation of the same dispatcher.
+    case ReimuSpellMusouMyouju + SpellAirborne: {
         if (sequence_index == 4)
             resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
@@ -5784,16 +5433,11 @@ reimu_finish_grounded:
                 return;
             }
         }
-        if (sequence_index == 1 && count_0 < 5
-                && sequence_time % 5 == 0) {
+        if (sequence_index == 1 && count_0 < 5 && sequence_time % 5 == 0) {
             dispatch_character_wave_handle(8);
-            float parameters[3] = {
-                (count_0 - 2) * 30,
-                0.0f, count_0 % 3};
-            spawn_owned_object_via_manager(ReimuObjectMusouMyouju,
-                (facing * 18) + position_x,
-                position_y + 120.0,
-                facing, 1, parameters, 3);
+            float parameters[3] = {(count_0 - 2) * 30, 0.0f, count_0 % 3};
+            spawn_owned_object_via_manager(ReimuObjectMusouMyouju, (facing * 18) + position_x,
+                                           position_y + 120.0, facing, 1, parameters, 3);
             ++count_0;
         }
         if (advance_frame_and_dispatch())
@@ -5802,14 +5446,15 @@ reimu_finish_grounded:
             request_time_stop(40);
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
-            emit_effect(CommonEffectSpellCall, position_x - static_cast<signed char>(direction_bits) * 2,
-                position_y + 120.0, direction_bits, 1);
+            emit_effect(CommonEffectSpellCall,
+                        position_x - static_cast<signed char>(direction_bits) * 2,
+                        position_y + 120.0, direction_bits, 1);
             dispatch_indexed_sequence_window(0, 2, 60);
             advance_secondary_event_effect_cycle();
         }
         return;
     }
-        case ReimuSpellMusouFuuin + SpellAirborne: {
+    case ReimuSpellMusouFuuin + SpellAirborne: {
         if (sequence_index == 4)
             resolve_stage_surface_landing_transition();
         publish_texture_state(6, 2);
@@ -5817,23 +5462,16 @@ reimu_finish_grounded:
             next_sequence_block();
             return;
         }
-        if (sequence_index == 1 && count_0 < 10
-                && sequence_time % 5 == 0) {
+        if (sequence_index == 1 && count_0 < 10 && sequence_time % 5 == 0) {
             dispatch_character_wave_handle(8);
-            float parameters[3] = {
-                count_0 * -45.0,
-                0.0f, count_0 % 3};
-            spawn_owned_object_via_manager(ReimuObjectMusouFuuinA,
-                (facing * 18) + position_x,
-                position_y + 120.0,
-                facing, 1, parameters, 3);
+            float parameters[3] = {count_0 * -45.0, 0.0f, count_0 % 3};
+            spawn_owned_object_via_manager(ReimuObjectMusouFuuinA, (facing * 18) + position_x,
+                                           position_y + 120.0, facing, 1, parameters, 3);
             {
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
-                spawn_owned_object_via_manager(ReimuObjectMusouFuuinB,
-                    (facing * 18) + position_x,
-                    position_y + 120.0,
-                    facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(ReimuObjectMusouFuuinB, (facing * 18) + position_x,
+                                               position_y + 120.0, facing, 1, parameters, 3);
             }
             ++count_0;
         }
@@ -5852,14 +5490,15 @@ reimu_finish_grounded:
             request_time_stop(40);
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
             const int direction_bits = static_cast<unsigned char>(facing);
-            emit_effect(CommonEffectSpellCall, position_x - static_cast<signed char>(direction_bits) * 2,
-                position_y + 120.0, direction_bits, 1);
+            emit_effect(CommonEffectSpellCall,
+                        position_x - static_cast<signed char>(direction_bits) * 2,
+                        position_y + 120.0, direction_bits, 1);
             dispatch_indexed_sequence_window(0, 5, 60);
             advance_secondary_event_effect_cycle();
         }
         return;
     }
-        case ReimuSpellMeijuAntou + SpellAirborne:
+    case ReimuSpellMeijuAntou + SpellAirborne:
         landing_sequence = 3;
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
@@ -5887,8 +5526,7 @@ reimu_finish_grounded:
                 dispatch_indexed_event_member(SystemSoundSpellDeclare);
                 const int direction_bits = static_cast<unsigned char>(facing);
                 emit_effect(CommonEffectSpellCall,
-                            (static_cast<signed char>(direction_bits) * 24) +
-                                position_x,
+                            (static_cast<signed char>(direction_bits) * 24) + position_x,
                             position_y + 144.0, direction_bits, 1);
             }
             if (frame_timer == 0 && frame_index == 5) {
@@ -5905,24 +5543,20 @@ reimu_finish_grounded:
             --delay_1;
             if (delay_1 <= 0 && count_2 < 3) {
                 float parameters[3] = {count_2 * 10.0 - 80.0, 0.0f, 0.0f};
-                spawn_owned_object_via_manager(ReimuObjectMeijuAntou,
-                    (facing * 78) + position_x,
-                    position_y + 120.0,
-                    facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(ReimuObjectMeijuAntou, (facing * 78) + position_x,
+                                               position_y + 120.0, facing, 1, parameters, 3);
                 parameters[0] = 0.0f;
                 parameters[1] = 0.0f;
                 parameters[2] = 2.0f;
-                spawn_owned_object_via_manager(ReimuObjectMeijuAntou,
-                    (facing * 78) + position_x,
-                    position_y + 120.0,
-                    facing, 1, parameters, 3);
+                spawn_owned_object_via_manager(ReimuObjectMeijuAntou, (facing * 78) + position_x,
+                                               position_y + 120.0, facing, 1, parameters, 3);
                 dispatch_character_wave_handle(11);
                 delay_1 = 6;
                 ++count_2;
             }
         }
         return;
-        case RELEASE_SEVEN_ORB_SPELL:
+    case RELEASE_SEVEN_ORB_SPELL:
         publish_texture_state(6, 2);
         if (sequence_index == 1) {
             if (sequence_time >= 240) {
@@ -5937,22 +5571,26 @@ reimu_finish_grounded:
                         parameters[0] = i * 120.0 + angle_0;
                         parameters[1] = 30.0f;
                         parameters[2] = 3.0f;
-                        spawn_owned_object_via_manager(SEVEN_ORB_OBJECT,
-                            lookup_orientation_cosine_quantized_abs(-parameters[0])
-                                * 80.0 * facing + position_x,
-                            lookup_orientation_sine_quantized_abs(-parameters[0])
-                                * 80.0 + (position_y + 100.0),
+                        spawn_owned_object_via_manager(
+                            SEVEN_ORB_OBJECT,
+                            lookup_orientation_cosine_quantized_abs(-parameters[0]) * 80.0 *
+                                    facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(-parameters[0]) * 80.0 +
+                                (position_y + 100.0),
                             facing, 1, parameters, 3);
                     }
                     for (float i = 0.0f; i < 4.0f; i += 1.0f) {
                         parameters[0] = i * 90.0 - angle_0;
                         parameters[1] = 30.0f;
                         parameters[2] = 3.0f;
-                        spawn_owned_object_via_manager(SEVEN_ORB_OBJECT,
-                            lookup_orientation_cosine_quantized_abs(-parameters[0])
-                                * 80.0 * facing + position_x,
-                            lookup_orientation_sine_quantized_abs(-parameters[0])
-                                * 80.0 + (position_y + 100.0),
+                        spawn_owned_object_via_manager(
+                            SEVEN_ORB_OBJECT,
+                            lookup_orientation_cosine_quantized_abs(-parameters[0]) * 80.0 *
+                                    facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(-parameters[0]) * 80.0 +
+                                (position_y + 100.0),
                             facing, 1, parameters, 3);
                     }
                     angle_0 += 4.0;
@@ -5960,13 +5598,13 @@ reimu_finish_grounded:
                 if (sequence_time % 8 == 0) {
                     const float parameters[3] = {0.0f, 0.0f, 4.0f};
                     spawn_owned_object_via_manager(SEVEN_ORB_OBJECT, position_x, position_y + 100.0,
-                        facing, 1, parameters, 3);
+                                                   facing, 1, parameters, 3);
                 }
                 if (sequence_time % 10 == 0) {
                     const float parameters[3] = {
                         static_cast<unsigned int>(selector_random_roll(360)), 0.0f, 5.0f};
                     spawn_owned_object_via_manager(SEVEN_ORB_OBJECT, position_x, position_y + 100.0,
-                        facing, 1, parameters, 3);
+                                                   facing, 1, parameters, 3);
                 }
             }
         }
@@ -5991,31 +5629,27 @@ reimu_finish_grounded:
             advance_secondary_event_effect_cycle();
             request_time_stop(40);
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
-            emit_effect(CommonEffectSpellCall, position_x, position_y + 120.0,
-                facing, 1);
+            emit_effect(CommonEffectSpellCall, position_x, position_y + 120.0, facing, 1);
             orb_charge_ticks = 0;
             orb_charges = 0;
             orb_charge_locked = 0;
         }
         return;
-        case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
+    case FIGHTER_USE_SPIRITUAL_STRIKE_CARD:
         resolve_stage_surface_landing_transition();
         if (advance_frame_and_dispatch())
             set_action(FighterStand);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 6) {
             dispatch_indexed_event_member(SystemSoundSpiritualStrike);
-            emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0,
-                facing, 1);
-            emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0,
-                facing, 1);
-            emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0,
-                facing, 1);
-            emit_effect(CommonEffectSpiritualStrikeAura, position_x, position_y + 100.0,
-                facing, -1);
+            emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
+            emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
+            emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
+            emit_effect(CommonEffectSpiritualStrikeAura, position_x, position_y + 100.0, facing,
+                        -1);
             emit_effect(CommonEffectSpiritualStrikeBanner, position_x, position_y, facing, -1);
         }
         return;
-        case FIGHTER_USE_GUARD_REVERSAL_CARD:
+    case FIGHTER_USE_GUARD_REVERSAL_CARD:
         resolve_stage_surface_landing_transition();
         if (velocity_x > 0.0f)
             velocity_x -= 1.5;
@@ -6030,7 +5664,7 @@ reimu_finish_grounded:
                 dispatch_indexed_event_member(SystemSoundSwingMedium);
         }
         return;
-        case ReimuYakuyokeKiganPatternA:
+    case ReimuYakuyokeKiganPatternA:
         if (sequence_index == 6)
             resolve_stage_surface_landing_transition();
         if (sequence_index >= 1 && sequence_index <= 5) {
@@ -6066,61 +5700,77 @@ reimu_finish_grounded:
                     switch (difficulty) {
                     case DifficultyLunatic:
                         for (float i = 0.0f; i < 8.0f; i += 1.0f) {
-                            parameters[0] = i * 45.0 + (-atan2_degrees(
-                                    attack_state.opponent->position_y - position_y,
-                                    (attack_state.opponent->position_x - position_x) * facing));
+                            parameters[0] =
+                                i * 45.0 +
+                                (-atan2_degrees(attack_state.opponent->position_y - position_y,
+                                                (attack_state.opponent->position_x - position_x) *
+                                                    facing));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
-                            spawn_owned_object_via_manager(ReimuStoryObjectYakuyokeKigan,
-                                lookup_orientation_cosine_quantized_abs(-parameters[0])
-                                    * 100.0 * facing + position_x,
-                                lookup_orientation_sine_quantized_abs(-parameters[0])
-                                    * 100.0 + position_y + 100.0,
+                            spawn_owned_object_via_manager(
+                                ReimuStoryObjectYakuyokeKigan,
+                                lookup_orientation_cosine_quantized_abs(-parameters[0]) * 100.0 *
+                                        facing +
+                                    position_x,
+                                lookup_orientation_sine_quantized_abs(-parameters[0]) * 100.0 +
+                                    position_y + 100.0,
                                 facing, 1, parameters, 3);
                         }
                         break;
                     case DifficultyHard:
                         for (float i = 0.0f; i < 6.0f; i += 1.0f) {
-                            parameters[0] = i * 60.0 + (-atan2_degrees(
-                                    attack_state.opponent->position_y - position_y,
-                                    (attack_state.opponent->position_x - position_x) * facing));
+                            parameters[0] =
+                                i * 60.0 +
+                                (-atan2_degrees(attack_state.opponent->position_y - position_y,
+                                                (attack_state.opponent->position_x - position_x) *
+                                                    facing));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
-                            spawn_owned_object_via_manager(ReimuStoryObjectYakuyokeKigan,
-                                lookup_orientation_cosine_quantized_abs(-parameters[0])
-                                    * 100.0 * facing + position_x,
-                                lookup_orientation_sine_quantized_abs(-parameters[0])
-                                    * 100.0 + position_y + 100.0,
+                            spawn_owned_object_via_manager(
+                                ReimuStoryObjectYakuyokeKigan,
+                                lookup_orientation_cosine_quantized_abs(-parameters[0]) * 100.0 *
+                                        facing +
+                                    position_x,
+                                lookup_orientation_sine_quantized_abs(-parameters[0]) * 100.0 +
+                                    position_y + 100.0,
                                 facing, 1, parameters, 3);
                         }
                         break;
                     case DifficultyNormal:
                         for (float i = 0.0f; i < 4.0f; i += 1.0f) {
-                            parameters[0] = i * 90.0 + (-atan2_degrees(
-                                    attack_state.opponent->position_y - position_y,
-                                    (attack_state.opponent->position_x - position_x) * facing));
+                            parameters[0] =
+                                i * 90.0 +
+                                (-atan2_degrees(attack_state.opponent->position_y - position_y,
+                                                (attack_state.opponent->position_x - position_x) *
+                                                    facing));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
-                            spawn_owned_object_via_manager(ReimuStoryObjectYakuyokeKigan,
-                                lookup_orientation_cosine_quantized_abs(-parameters[0])
-                                    * 100.0 * facing + position_x,
-                                lookup_orientation_sine_quantized_abs(-parameters[0])
-                                    * 100.0 + position_y + 100.0,
+                            spawn_owned_object_via_manager(
+                                ReimuStoryObjectYakuyokeKigan,
+                                lookup_orientation_cosine_quantized_abs(-parameters[0]) * 100.0 *
+                                        facing +
+                                    position_x,
+                                lookup_orientation_sine_quantized_abs(-parameters[0]) * 100.0 +
+                                    position_y + 100.0,
                                 facing, 1, parameters, 3);
                         }
                         break;
                     case DifficultyEasy:
                         for (float i = 0.0f; i < 3.0f; i += 1.0f) {
-                            parameters[0] = i * 120.0 + (-atan2_degrees(
-                                    attack_state.opponent->position_y - position_y,
-                                    (attack_state.opponent->position_x - position_x) * facing));
+                            parameters[0] =
+                                i * 120.0 +
+                                (-atan2_degrees(attack_state.opponent->position_y - position_y,
+                                                (attack_state.opponent->position_x - position_x) *
+                                                    facing));
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
-                            spawn_owned_object_via_manager(ReimuStoryObjectYakuyokeKigan,
-                                lookup_orientation_cosine_quantized_abs(-parameters[0])
-                                    * 100.0 * facing + position_x,
-                                lookup_orientation_sine_quantized_abs(-parameters[0])
-                                    * 100.0 + position_y + 100.0,
+                            spawn_owned_object_via_manager(
+                                ReimuStoryObjectYakuyokeKigan,
+                                lookup_orientation_cosine_quantized_abs(-parameters[0]) * 100.0 *
+                                        facing +
+                                    position_x,
+                                lookup_orientation_sine_quantized_abs(-parameters[0]) * 100.0 +
+                                    position_y + 100.0,
                                 facing, 1, parameters, 3);
                         }
                         break;
@@ -6134,8 +5784,8 @@ reimu_finish_grounded:
         }
         return;
 
-// Final high-table families; continuation of the same staged dispatcher.
-        case ReimuYakuyokeKiganPatternB:
+        // Final high-table families; continuation of the same staged dispatcher.
+    case ReimuYakuyokeKiganPatternB:
         if (sequence_index == 6)
             resolve_stage_surface_landing_transition();
         if (sequence_index >= 1 && sequence_index <= 5) {
@@ -6171,81 +5821,81 @@ reimu_finish_grounded:
                     switch (difficulty) {
                     case DifficultyLunatic:
                         for (float i = 0.0f; i < 6.0f; i += 1.0f) {
-                            parameters[0] = i * 36.0 +
-                                (-atan2_degrees(
-                                     attack_state.opponent->position_y -
-                                         position_y,
-                                     (attack_state.opponent->position_x -
-                                          position_x) *
-                                         facing) -
+                            parameters[0] =
+                                i * 36.0 +
+                                (-atan2_degrees(attack_state.opponent->position_y - position_y,
+                                                (attack_state.opponent->position_x - position_x) *
+                                                    facing) -
                                  90.0);
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
-                            spawn_owned_object_via_manager(ReimuStoryObjectYakuyokeKigan,
-                                lookup_orientation_cosine_quantized_abs(-parameters[0])
-                                    * 100.0 * facing + position_x,
-                                lookup_orientation_sine_quantized_abs(-parameters[0])
-                                    * 100.0 + position_y + 100.0,
+                            spawn_owned_object_via_manager(
+                                ReimuStoryObjectYakuyokeKigan,
+                                lookup_orientation_cosine_quantized_abs(-parameters[0]) * 100.0 *
+                                        facing +
+                                    position_x,
+                                lookup_orientation_sine_quantized_abs(-parameters[0]) * 100.0 +
+                                    position_y + 100.0,
                                 facing, 1, parameters, 3);
                         }
                         break;
                     case DifficultyHard:
                         for (float i = 0.0f; i < 5.0f; i += 1.0f) {
-                            parameters[0] = i * 45.0 +
-                                (-atan2_degrees(
-                                     attack_state.opponent->position_y -
-                                         position_y,
-                                     (attack_state.opponent->position_x -
-                                          position_x) *
-                                         facing) -
+                            parameters[0] =
+                                i * 45.0 +
+                                (-atan2_degrees(attack_state.opponent->position_y - position_y,
+                                                (attack_state.opponent->position_x - position_x) *
+                                                    facing) -
                                  90.0);
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
-                            spawn_owned_object_via_manager(ReimuStoryObjectYakuyokeKigan,
-                                lookup_orientation_cosine_quantized_abs(-parameters[0])
-                                    * 100.0 * facing + position_x,
-                                lookup_orientation_sine_quantized_abs(-parameters[0])
-                                    * 100.0 + position_y + 100.0,
+                            spawn_owned_object_via_manager(
+                                ReimuStoryObjectYakuyokeKigan,
+                                lookup_orientation_cosine_quantized_abs(-parameters[0]) * 100.0 *
+                                        facing +
+                                    position_x,
+                                lookup_orientation_sine_quantized_abs(-parameters[0]) * 100.0 +
+                                    position_y + 100.0,
                                 facing, 1, parameters, 3);
                         }
                         break;
                     case DifficultyNormal:
                         for (float i = 0.0f; i < 4.0f; i += 1.0f) {
-                            parameters[0] = i * 60.0 +
-                                (-atan2_degrees(
-                                     attack_state.opponent->position_y -
-                                         position_y,
-                                     (attack_state.opponent->position_x -
-                                          position_x) *
-                                         facing) -
+                            parameters[0] =
+                                i * 60.0 +
+                                (-atan2_degrees(attack_state.opponent->position_y - position_y,
+                                                (attack_state.opponent->position_x - position_x) *
+                                                    facing) -
                                  90.0);
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
-                            spawn_owned_object_via_manager(ReimuStoryObjectYakuyokeKigan,
-                                lookup_orientation_cosine_quantized_abs(-parameters[0])
-                                    * 100.0 * facing + position_x,
-                                lookup_orientation_sine_quantized_abs(-parameters[0])
-                                    * 100.0 + position_y + 100.0,
+                            spawn_owned_object_via_manager(
+                                ReimuStoryObjectYakuyokeKigan,
+                                lookup_orientation_cosine_quantized_abs(-parameters[0]) * 100.0 *
+                                        facing +
+                                    position_x,
+                                lookup_orientation_sine_quantized_abs(-parameters[0]) * 100.0 +
+                                    position_y + 100.0,
                                 facing, 1, parameters, 3);
                         }
                         break;
                     case DifficultyEasy:
                         for (float i = 0.0f; i < 3.0f; i += 1.0f) {
-                            parameters[0] = i * 60.0 +
-                                (-atan2_degrees(
-                                     attack_state.opponent->position_y -
-                                         position_y,
-                                     (attack_state.opponent->position_x -
-                                          position_x) *
-                                         facing) -
+                            parameters[0] =
+                                i * 60.0 +
+                                (-atan2_degrees(attack_state.opponent->position_y - position_y,
+                                                (attack_state.opponent->position_x - position_x) *
+                                                    facing) -
                                  60.0);
                             parameters[1] = 4.0f;
                             parameters[2] = 0.0f;
-                            spawn_owned_object_via_manager(ReimuStoryObjectYakuyokeKigan,
-                                lookup_orientation_cosine_quantized_abs(-parameters[0])
-                                    * 100.0 * facing + position_x,
-                                lookup_orientation_sine_quantized_abs(-parameters[0])
-                                    * 100.0 + position_y + 100.0,
+                            spawn_owned_object_via_manager(
+                                ReimuStoryObjectYakuyokeKigan,
+                                lookup_orientation_cosine_quantized_abs(-parameters[0]) * 100.0 *
+                                        facing +
+                                    position_x,
+                                lookup_orientation_sine_quantized_abs(-parameters[0]) * 100.0 +
+                                    position_y + 100.0,
                                 facing, 1, parameters, 3);
                         }
                         break;
@@ -6259,8 +5909,8 @@ reimu_finish_grounded:
         }
         return;
 
-// Final high-table families; continuation of the same staged dispatcher.
-        case ReimuOdoruOnmyouDamaPattern:
+        // Final high-table families; continuation of the same staged dispatcher.
+    case ReimuOdoruOnmyouDamaPattern:
         if ((sequence_index == 0 && frame_index <= 3) || sequence_index == 6)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && frame_index > 3) {
@@ -6305,69 +5955,71 @@ reimu_finish_grounded:
         if (advance_frame_and_dispatch())
             set_action(FighterStoryIdle);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
-            position_x = static_cast<float>(static_cast<unsigned int>(selector_random_roll(800))) + 240.0;
-            position_y = static_cast<float>(static_cast<unsigned int>(selector_random_roll(250))) + 100.0;
+            position_x =
+                static_cast<float>(static_cast<unsigned int>(selector_random_roll(800))) + 240.0;
+            position_y =
+                static_cast<float>(static_cast<unsigned int>(selector_random_roll(250))) + 100.0;
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
-                dispatch_character_wave_handle(13);
-                const unsigned int difficulty = g_battle_difficulty;
-                float parameters[4];
-                float base;
-                switch (difficulty) {
-                default:
-                    return;
-                case DifficultyLunatic: {
-                    base = static_cast<unsigned int>(selector_random_roll(360));
-                    for (float i = 0.0f; i < 8.0f; i += 1.0f) {
-                        parameters[0] = i * 45.0 + base;
-                        parameters[1] = 10.0f;
-                        parameters[2] = 0.0f;
-                        parameters[3] = 3.0f;
-                        spawn_owned_object_via_manager(ReimuStoryObjectOdoruOnmyouDama, position_x, position_y + 100.0,
-                            facing, 1, parameters, 4);
-                    }
-                    break;
+            dispatch_character_wave_handle(13);
+            const unsigned int difficulty = g_battle_difficulty;
+            float parameters[4];
+            float base;
+            switch (difficulty) {
+            default:
+                return;
+            case DifficultyLunatic: {
+                base = static_cast<unsigned int>(selector_random_roll(360));
+                for (float i = 0.0f; i < 8.0f; i += 1.0f) {
+                    parameters[0] = i * 45.0 + base;
+                    parameters[1] = 10.0f;
+                    parameters[2] = 0.0f;
+                    parameters[3] = 3.0f;
+                    spawn_owned_object_via_manager(ReimuStoryObjectOdoruOnmyouDama, position_x,
+                                                   position_y + 100.0, facing, 1, parameters, 4);
                 }
-                case DifficultyHard: {
-                    base = static_cast<unsigned int>(selector_random_roll(360));
-                    for (float i = 0.0f; i < 6.0f; i += 1.0f) {
-                        parameters[0] = i * 60.0 + base;
-                        parameters[1] = 10.0f;
-                        parameters[2] = 0.0f;
-                        parameters[3] = 2.0f;
-                        spawn_owned_object_via_manager(ReimuStoryObjectOdoruOnmyouDama, position_x, position_y + 100.0,
-                            facing, 1, parameters, 4);
-                    }
-                    break;
+                break;
+            }
+            case DifficultyHard: {
+                base = static_cast<unsigned int>(selector_random_roll(360));
+                for (float i = 0.0f; i < 6.0f; i += 1.0f) {
+                    parameters[0] = i * 60.0 + base;
+                    parameters[1] = 10.0f;
+                    parameters[2] = 0.0f;
+                    parameters[3] = 2.0f;
+                    spawn_owned_object_via_manager(ReimuStoryObjectOdoruOnmyouDama, position_x,
+                                                   position_y + 100.0, facing, 1, parameters, 4);
                 }
-                case DifficultyNormal: {
-                    base = static_cast<unsigned int>(selector_random_roll(360));
-                    for (float i = 0.0f; i < 4.0f; i += 1.0f) {
-                        parameters[0] = i * 90.0 + base;
-                        parameters[1] = 10.0f;
-                        parameters[2] = 0.0f;
-                        parameters[3] = 2.0f;
-                        spawn_owned_object_via_manager(ReimuStoryObjectOdoruOnmyouDama, position_x, position_y + 100.0,
-                            facing, 1, parameters, 4);
-                    }
-                    break;
+                break;
+            }
+            case DifficultyNormal: {
+                base = static_cast<unsigned int>(selector_random_roll(360));
+                for (float i = 0.0f; i < 4.0f; i += 1.0f) {
+                    parameters[0] = i * 90.0 + base;
+                    parameters[1] = 10.0f;
+                    parameters[2] = 0.0f;
+                    parameters[3] = 2.0f;
+                    spawn_owned_object_via_manager(ReimuStoryObjectOdoruOnmyouDama, position_x,
+                                                   position_y + 100.0, facing, 1, parameters, 4);
                 }
-                case DifficultyEasy: {
-                    base = static_cast<unsigned int>(selector_random_roll(360));
-                    for (float i = 0.0f; i < 3.0f; i += 1.0f) {
-                        parameters[0] = i * 120.0 + base;
-                        parameters[1] = 10.0f;
-                        parameters[2] = 0.0f;
-                        parameters[3] = 1.0f;
-                        spawn_owned_object_via_manager(ReimuStoryObjectOdoruOnmyouDama, position_x, position_y + 100.0,
-                            facing, 1, parameters, 4);
-                    }
-                    break;
+                break;
+            }
+            case DifficultyEasy: {
+                base = static_cast<unsigned int>(selector_random_roll(360));
+                for (float i = 0.0f; i < 3.0f; i += 1.0f) {
+                    parameters[0] = i * 120.0 + base;
+                    parameters[1] = 10.0f;
+                    parameters[2] = 0.0f;
+                    parameters[3] = 1.0f;
+                    spawn_owned_object_via_manager(ReimuStoryObjectOdoruOnmyouDama, position_x,
+                                                   position_y + 100.0, facing, 1, parameters, 4);
                 }
-                }
+                break;
+            }
+            }
         }
         return;
-        case CAST_STORY_BOUNDARY_PATTERN:
+    case CAST_STORY_BOUNDARY_PATTERN:
         if (advance_frame_and_dispatch())
             set_action(FighterStoryIdle);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
@@ -6383,14 +6035,15 @@ reimu_finish_grounded:
             zero_velocity_acceleration();
             {
                 float parameters[3] = {0.0f, 0.0f, 0.0f};
-                spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN, position_x, position_y + 100.0,
-                    1, 1, parameters, 3);
-                if (g_battle_difficulty == DifficultyHard || g_battle_difficulty == DifficultyLunatic) {
+                spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN, position_x,
+                                               position_y + 100.0, 1, 1, parameters, 3);
+                if (g_battle_difficulty == DifficultyHard ||
+                    g_battle_difficulty == DifficultyLunatic) {
                     parameters[0] = 0.0f;
                     parameters[1] = 0.0f;
                     parameters[2] = 1.0f;
-                    spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN, position_x, position_y + 100.0,
-                        -1, 1, parameters, 3);
+                    spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN, position_x,
+                                                   position_y + 100.0, -1, 1, parameters, 3);
                 }
             }
         }
@@ -6410,11 +6063,13 @@ reimu_finish_grounded:
                         parameters[0] = angle_0;
                         parameters[1] = 4.0f;
                         parameters[2] = 2.0f;
-                        spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN,
-                            lookup_orientation_cosine_quantized_abs(-parameters[0])
-                                * 100.0 * facing + position_x,
-                            lookup_orientation_sine_quantized_abs(-parameters[0])
-                                * 100.0 + position_y + 100.0,
+                        spawn_owned_object_via_manager(
+                            STORY_BOUNDARY_PATTERN,
+                            lookup_orientation_cosine_quantized_abs(-parameters[0]) * 100.0 *
+                                    facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(-parameters[0]) * 100.0 +
+                                position_y + 100.0,
                             facing, 1, parameters, 3);
                     }
                     break;
@@ -6423,40 +6078,51 @@ reimu_finish_grounded:
                         parameters[0] = angle_0;
                         parameters[1] = 4.0f;
                         parameters[2] = 2.0f;
-                        spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN,
-                            lookup_orientation_cosine_quantized_abs(-parameters[0])
-                                * 100.0 * facing + position_x,
-                            lookup_orientation_sine_quantized_abs(-parameters[0])
-                                * 100.0 + position_y + 100.0,
+                        spawn_owned_object_via_manager(
+                            STORY_BOUNDARY_PATTERN,
+                            lookup_orientation_cosine_quantized_abs(-parameters[0]) * 100.0 *
+                                    facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(-parameters[0]) * 100.0 +
+                                position_y + 100.0,
                             facing, 1, parameters, 3);
                     }
                     break;
                 case DifficultyHard:
                     if (sequence_time % 5 == 0) {
                         parameters[0] = angle_0;
-                        parameters[1] = 4.0
-                            - static_cast<float>(static_cast<unsigned int>(selector_random_roll(5))) * 0.1f;
+                        parameters[1] =
+                            4.0 -
+                            static_cast<float>(static_cast<unsigned int>(selector_random_roll(5))) *
+                                0.1f;
                         parameters[2] = 2.0f;
-                        spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN,
-                            lookup_orientation_cosine_quantized_abs(-parameters[0])
-                                * 100.0 * facing + position_x,
-                            lookup_orientation_sine_quantized_abs(-parameters[0])
-                                * 100.0 + position_y + 100.0,
+                        spawn_owned_object_via_manager(
+                            STORY_BOUNDARY_PATTERN,
+                            lookup_orientation_cosine_quantized_abs(-parameters[0]) * 100.0 *
+                                    facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(-parameters[0]) * 100.0 +
+                                position_y + 100.0,
                             facing, 1, parameters, 3);
                     }
                     break;
                 case DifficultyLunatic:
                     if (sequence_time % 4 == 0) {
                         const double angle = angle_0 + 7.0;
-                        parameters[0] = angle - static_cast<float>(static_cast<unsigned int>(selector_random_roll(14)));
-                        parameters[1] = 4.0
-                            - static_cast<float>(static_cast<unsigned int>(selector_random_roll(10))) * 0.1f;
+                        parameters[0] =
+                            angle -
+                            static_cast<float>(static_cast<unsigned int>(selector_random_roll(14)));
+                        parameters[1] = 4.0 - static_cast<float>(static_cast<unsigned int>(
+                                                  selector_random_roll(10))) *
+                                                  0.1f;
                         parameters[2] = 2.0f;
-                        spawn_owned_object_via_manager(STORY_BOUNDARY_PATTERN,
-                            lookup_orientation_cosine_quantized_abs(-parameters[0])
-                                * 100.0 * facing + position_x,
-                            lookup_orientation_sine_quantized_abs(-parameters[0])
-                                * 100.0 + position_y + 100.0,
+                        spawn_owned_object_via_manager(
+                            STORY_BOUNDARY_PATTERN,
+                            lookup_orientation_cosine_quantized_abs(-parameters[0]) * 100.0 *
+                                    facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(-parameters[0]) * 100.0 +
+                                position_y + 100.0,
                             facing, 1, parameters, 3);
                     }
                     break;
@@ -6465,7 +6131,7 @@ reimu_finish_grounded:
             }
         }
         return;
-        case ReimuShinreiHoujuPattern: {
+    case ReimuShinreiHoujuPattern: {
         if (sequence_index == 1) {
             int cadence;
             int limit;
@@ -6495,13 +6161,14 @@ reimu_finish_grounded:
             if (sequence_time % cadence == 0 && limit > count_0) {
                 dispatch_character_wave_handle(8);
                 float parameters[3];
-                parameters[0] = 10.0 - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)));
-                parameters[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) + 15.0;
+                parameters[0] =
+                    10.0 - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)));
+                parameters[1] =
+                    static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) + 15.0;
                 parameters[2] = count_0 % 3;
                 spawn_owned_object_via_manager(ReimuStoryObjectShinreiHouju,
-                    (facing * 18) + position_x,
-                    position_y + 120.0,
-                    facing, 1, parameters, 3);
+                                               (facing * 18) + position_x, position_y + 120.0,
+                                               facing, 1, parameters, 3);
                 ++count_0;
             }
             if (sequence_time > duration) {
@@ -6534,7 +6201,7 @@ reimu_finish_grounded:
             dispatch_character_wave_handle(2);
         return;
     }
-        case ReimuKyoukaiMikoPattern:
+    case ReimuKyoukaiMikoPattern:
         if (advance_frame_and_dispatch())
             set_action(FighterStoryIdle);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
@@ -6550,23 +6217,23 @@ reimu_finish_grounded:
             zero_velocity_acceleration();
             {
                 float parameters[3] = {0.0f, 1.0f, 0.0f};
-                spawn_owned_object_via_manager(ReimuStoryObjectKyoukaiMikoA, position_x, position_y + 100.0,
-                    1, 1, parameters, 3);
+                spawn_owned_object_via_manager(ReimuStoryObjectKyoukaiMikoA, position_x,
+                                               position_y + 100.0, 1, 1, parameters, 3);
                 parameters[0] = 0.0f;
                 parameters[1] = -1.5f;
                 parameters[2] = 0.0f;
-                spawn_owned_object_via_manager(ReimuStoryObjectKyoukaiMikoB, position_x, position_y + 100.0,
-                    1, 1, parameters, 3);
+                spawn_owned_object_via_manager(ReimuStoryObjectKyoukaiMikoB, position_x,
+                                               position_y + 100.0, 1, 1, parameters, 3);
                 parameters[0] = 0.0f;
                 parameters[1] = 2.0f;
                 parameters[2] = 0.0f;
-                spawn_owned_object_via_manager(ReimuStoryObjectKyoukaiMikoC, position_x, position_y + 100.0,
-                    1, 1, parameters, 3);
+                spawn_owned_object_via_manager(ReimuStoryObjectKyoukaiMikoC, position_x,
+                                               position_y + 100.0, 1, 1, parameters, 3);
                 parameters[0] = 0.0f;
                 parameters[1] = -2.5f;
                 parameters[2] = 0.0f;
-                spawn_owned_object_via_manager(ReimuStoryObjectKyoukaiMikoD, position_x, position_y + 100.0,
-                    1, 1, parameters, 3);
+                spawn_owned_object_via_manager(ReimuStoryObjectKyoukaiMikoD, position_x,
+                                               position_y + 100.0, 1, 1, parameters, 3);
             }
         }
         if (sequence_index == 4 && sequence_time >= 60) {
@@ -6596,7 +6263,7 @@ reimu_finish_grounded:
             delay_3 = 3;
         }
         return;
-        case FighterStorySpellDeclare:
+    case FighterStorySpellDeclare:
         if (advance_frame_and_dispatch())
             set_action(FighterStoryIdle);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 7) {
@@ -6612,7 +6279,7 @@ reimu_finish_grounded:
             dispatch_indexed_event_member(SystemSoundSpellDeclare);
         }
         return;
-        case FighterStoryEntranceLeap:
+    case FighterStoryEntranceLeap:
         if (sequence_index == 0) {
             velocity_y -= 0.3f;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -6626,7 +6293,7 @@ reimu_finish_grounded:
             set_action(FighterStoryIdle);
         return;
 
-        case FighterStoryEntrance:
+    case FighterStoryEntrance:
         if (sequence_index == 0) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -6644,7 +6311,7 @@ reimu_finish_grounded:
             set_action(FighterStand);
         return;
 
-        case FighterStoryAltEntrance:
+    case FighterStoryAltEntrance:
         if (sequence_index == 0) {
             velocity_y -= acceleration_y;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
@@ -6662,10 +6329,9 @@ reimu_finish_grounded:
             set_action(FighterStoryIdle);
         return;
 
-        default:
+    default:
         update_common_action_state();
         return;
     }
     advance_frame_and_dispatch();
-
 }

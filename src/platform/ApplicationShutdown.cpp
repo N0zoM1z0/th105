@@ -55,6 +55,9 @@ void ApplicationState::shutdown()
     CoUninitialize();
 }
 typedef char ApplicationShutdownRunningOffset[offsetof(ApplicationState, running) == 0x4c ? 1 : -1];
-typedef char ApplicationShutdownThreadsOffset[offsetof(ApplicationState, scene_creation) == 0x64 ? 1 : -1];
-typedef char ApplicationShutdownEventOffset[offsetof(ApplicationState, scene_disposal_event) == 0x90 ? 1 : -1];
+typedef char
+    ApplicationShutdownThreadsOffset[offsetof(ApplicationState, scene_creation) == 0x64 ? 1 : -1];
+typedef char ApplicationShutdownEventOffset[offsetof(ApplicationState, scene_disposal_event) == 0x90
+                                                ? 1
+                                                : -1];
 } // namespace th105

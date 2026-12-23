@@ -16,8 +16,7 @@ extern "C" const char menu_result_design_path[] = "data/menu/result/result.dat";
 
 namespace th105 {
 
-CMenuResult::CMenuResult()
-    : texture(0)
+CMenuResult::CMenuResult() : texture(0)
 {
     g_scene_mode = SceneNoRequest;
     design.load(menu_result_design_path);
@@ -80,19 +79,12 @@ void CMenuResult::render()
 
     const float x = selection->position_x + 128.0f;
     const float y = selection->position_y;
-    render_cursor(
-        x,
-        y + (result_cursor.selection - result_cursor.window_start) *
-                16.0f,
-        512.0f);
+    render_cursor(x, y + (result_cursor.selection - result_cursor.window_start) * 16.0f, 512.0f);
 
     unsigned int row = 0;
     do {
         unsigned int index = result_cursor.window_start + row;
-        results[selected_character].render_item(
-            x,
-            y + row * 16.0f,
-            index);
+        results[selected_character].render_item(x, y + row * 16.0f, index);
         ++row;
     } while (row < 16);
 

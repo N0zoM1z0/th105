@@ -3,19 +3,16 @@
 #include "input/InputSelectionInitialization.hpp"
 
 extern template __declspec(noinline) std::vector<CInputManagerEx>::reference
-std::vector<CInputManagerEx>::operator[](size_type);
+    std::vector<CInputManagerEx>::operator[](size_type);
 
 namespace th105 {
 
-void __cdecl rebind_selected_input(
-    int slot,
-    signed char require_distinct)
+void __cdecl rebind_selected_input(int slot, signed char require_distinct)
 {
     if (g_selected_inputs[slot] != 0)
         return;
 
-    g_selected_input_sources[slot] =
-        g_combined_menu_input.get_active_source();
+    g_selected_input_sources[slot] = g_combined_menu_input.get_active_source();
 
     if (g_selected_input_sources[0] == g_selected_input_sources[1]) {
         if (require_distinct) {

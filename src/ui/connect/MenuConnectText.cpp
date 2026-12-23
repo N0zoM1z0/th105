@@ -4,21 +4,20 @@
 namespace th105 {
 // The network protocol identifier is copied by the connection setup getter.
 extern const NetworkProtocolKey g_connect_key = {{
-    0x5ff7108f, 0x45a6cebf, 0xdc74b791u, 0x967dfd28u,
+    0x5ff7108f,
+    0x45a6cebf,
+    0xdc74b791u,
+    0x967dfd28u,
 }};
 }
 
 // Connect menu strings, in the original Shift-JIS bytes.
-extern "C" const char connect_address_list_path[] =
-    "address.txt";
+extern "C" const char connect_address_list_path[] = "address.txt";
 extern "C" const char connect_endpoint_edit_prompt[] =
     "\x90\xda\x91\xb1\x90\xe6\x82\xcc\x83\x41\x83h\x83\x8c\x83X\x82\xf0\x93\xfc\x97\xcd\x82\xb5\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2";
-extern "C" const char connect_config_key_port[] =
-    "clientport";
-extern "C" const char connect_endpoint_port_format[] =
-    "%s:%d";
-extern "C" const char connect_waiting_message[] =
-    "\x90\xda\x91\xb1\x8e\xf3\x95t\x92\x86";
+extern "C" const char connect_config_key_port[] = "clientport";
+extern "C" const char connect_endpoint_port_format[] = "%s:%d";
+extern "C" const char connect_waiting_message[] = "\x90\xda\x91\xb1\x8e\xf3\x95t\x92\x86";
 extern "C" const char connect_enable_prompt[] =
     "\x8a\xcf\x90\xed\x82\xf0\x97L\x8c\xf8\x82\xc9\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81H";
 extern "C" const char connect_address_result[] =
@@ -33,7 +32,6 @@ extern "C" const char connect_match_in_progress_message[] =
     "\x82\xb7\x82\xc5\x82\xc9\x91\xce\x90\xed\x92\x86\x82\xc5\x82\xb7";
 extern "C" const char connect_watch_instead_prompt[] =
     "\x82\xb7\x82\xc5\x82\xc9\x91\xce\x90\xed\x92\x86\x82\xc5\x82\xb7 \x8a\xcf\x90\xed\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81H";
-extern "C" const char connect_connecting_message[] =
-    "\x90\xda\x91\xb1\x92\x86";
+extern "C" const char connect_connecting_message[] = "\x90\xda\x91\xb1\x92\x86";
 extern "C" const char connect_play_prompt[] =
     "\x91\xce\x90\xed\x82\xf0\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81H";

@@ -4,31 +4,18 @@
 
 namespace th105 {
 
-
-unsigned char SpellDeck::load_spell_csv(
-    int character_key,
-    signed char story_mode,
-    std::deque<short> *selected_spell_ids)
+unsigned char SpellDeck::load_spell_csv(int character_key, signed char story_mode,
+                                        std::deque<short> *selected_spell_ids)
 {
     char path[260];
     clear_spell_entries();
     if (story_mode) {
-        wsprintfA(
-            path,
-            "data/csv/%s/storySpell.csv",
-            character_key_to_name(character_key));
+        wsprintfA(path, "data/csv/%s/storySpell.csv", character_key_to_name(character_key));
     } else {
-        wsprintfA(
-            path,
-            "data/csv/%s/spellcard.csv",
-            character_key_to_name(character_key));
+        wsprintfA(path, "data/csv/%s/spellcard.csv", character_key_to_name(character_key));
     }
-    parse_spell_csv(
-        character_key_to_name(character_key),
-        path,
-        &owned_textures,
-        &local_records,
-        selected_spell_ids);
+    parse_spell_csv(character_key_to_name(character_key), path, &owned_textures, &local_records,
+                    selected_spell_ids);
     return 1;
 }
 

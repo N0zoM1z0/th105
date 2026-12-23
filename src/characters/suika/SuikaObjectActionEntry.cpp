@@ -11,17 +11,18 @@ using namespace th105;
 // 0x005BD380: initial state of each SuikaObject action.
 namespace th105 {
 
-#define SPAWN_CHILD(a, l)                                                                                \
-    spawn_unparented_related_object(a, position_x, position_y, facing, \
-                                    l, payload, 3)
+#define SPAWN_CHILD(a, l) \
+    spawn_unparented_related_object(a, position_x, position_y, facing, l, payload, 3)
 
-__forceinline static float random_float(int n) {
+__forceinline static float random_float(int n)
+{
     return static_cast<unsigned>(selector_random_roll(n));
 }
 
 } // namespace th105
 
-void SuikaObject::finalize_action() {
+void SuikaObject::finalize_action()
+{
     velocity_x = 0;
     velocity_y = 0;
     work_float_0 = 0;
@@ -212,7 +213,8 @@ void SuikaObject::finalize_action() {
         attack_state.skill_index = 6;
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
-        if (sequence_index == 1 || sequence_index == 2 || sequence_index == 4 || sequence_index == 5) {
+        if (sequence_index == 1 || sequence_index == 2 || sequence_index == 4 ||
+            sequence_index == 5) {
             if (sequence_index == 5)
                 color_alpha = 0;
             float product = random_float(50) * 0.01f;

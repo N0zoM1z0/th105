@@ -10,16 +10,16 @@ namespace th105 {
 // Skill action = 500 + 20 * slot + 5 * variant, plus a FighterSkillForm.
 // Skill card 100 + 4 * variant + slot selects the variant.
 enum AliceSkillAction {
-    AliceSkillNingyouSousou = 500, // 236
-    AliceSkillNingyouKisou = 505, // 236
-    AliceSkillNingyouMusou = 520, // 623
-    AliceSkillNingyouKasou = 525, // 623
+    AliceSkillNingyouSousou = 500,     // 236
+    AliceSkillNingyouKisou = 505,      // 236
+    AliceSkillNingyouMusou = 520,      // 623
+    AliceSkillNingyouKasou = 525,      // 623
     AliceSkillOoedoKarakuriDoll = 530, // 623
-    AliceSkillNingyouOkisou = 540, // 214
-    AliceSkillNingyouSensou = 545, // 214
-    AliceSkillNingyouShinki = 560, // ?
-    AliceSkillNingyouSp = 565, // ?
-    AliceSkillSeekerWire = 570 // ?
+    AliceSkillNingyouOkisou = 540,     // 214
+    AliceSkillNingyouSensou = 545,     // 214
+    AliceSkillNingyouShinki = 560,     // ?
+    AliceSkillNingyouSp = 565,         // ?
+    AliceSkillSeekerWire = 570         // ?
 };
 
 // Indices into skill_levels: command slot + 4 * form, so the levels of

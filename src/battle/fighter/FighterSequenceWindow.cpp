@@ -12,15 +12,12 @@ static SpellCardBanner *player_indexed_callback_at(int player_index)
 }
 
 typedef std::deque<FighterSequenceSlot> FighterSequenceDeque;
-typedef char fighter_sequence_deque_size[
-    sizeof(FighterSequenceDeque) == 0x14 ? 1 : -1];
-typedef char fighter_sequence_iterator_size[
-    sizeof(FighterSequenceDeque::iterator) == 0x0c ? 1 : -1];
+typedef char fighter_sequence_deque_size[sizeof(FighterSequenceDeque) == 0x14 ? 1 : -1];
+typedef char
+    fighter_sequence_iterator_size[sizeof(FighterSequenceDeque::iterator) == 0x0c ? 1 : -1];
 
-void Character::dispatch_indexed_sequence_window(
-    signed char relative_index,
-    int outcome,
-    int source_token)
+void Character::dispatch_indexed_sequence_window(signed char relative_index, int outcome,
+                                                 int source_token)
 {
     (void)outcome;
 
@@ -43,12 +40,9 @@ void Character::dispatch_indexed_sequence_window(
         cut_in.start();
     }
 
-    player_indexed_callback_at(player_index)
-        ->show_spell_card((*iterator).record_id, source_token);
+    player_indexed_callback_at(player_index)->show_spell_card((*iterator).record_id, source_token);
 
-    for (signed char erased = 0;
-         erased < erase_count && iterator != hand.end();
-         ++erased) {
+    for (signed char erased = 0; erased < erase_count && iterator != hand.end(); ++erased) {
         iterator = hand.erase(iterator);
     }
 

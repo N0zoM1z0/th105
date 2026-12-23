@@ -13,9 +13,7 @@ void CInfoManagerBase::show_bgm_banner(float y)
     unsigned int path_key = current_bgm_path_key();
     BgmBannerActionMap::iterator banner = g_bgm_banner_actions.find(path_key);
     if (banner != g_bgm_banner_actions.end()) {
-        hud_effects.spawn_effect(
-            banner->second,
-            2000.0f, y, 1, 0, 0);
+        hud_effects.spawn_effect(banner->second, 2000.0f, y, 1, 0, 0);
     }
 }
 

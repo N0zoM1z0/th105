@@ -6,9 +6,9 @@
 // rotation stays in the insertion fixup, like both left rotations.
 extern template void PackageIndexTree::_Rrotate(PackageIndexTree::_Nodeptr);
 
-template<>
+template <>
 PackageIndexTree::iterator PackageIndexTree::_Insert(bool add_left, _Nodeptr where,
-    const value_type &value)
+                                                     const value_type &value)
 {
     if (max_size() - 1 <= _Mysize)
         _THROW(length_error, "map/set<T> too long");
@@ -28,7 +28,7 @@ PackageIndexTree::iterator PackageIndexTree::_Insert(bool add_left, _Nodeptr whe
             _Rmost() = inserted;
     }
 
-    for (_Nodeptr node = inserted; _Color(_Parent(node)) == _Red; ) {
+    for (_Nodeptr node = inserted; _Color(_Parent(node)) == _Red;) {
         if (_Parent(node) == _Left(_Parent(_Parent(node)))) {
             where = _Right(_Parent(_Parent(node)));
             if (_Color(where) == _Red) {

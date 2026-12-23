@@ -3,7 +3,6 @@
 
 #include <new>
 
-
 CharacterObject::CharacterObject()
 {
     spawn_params = 0;

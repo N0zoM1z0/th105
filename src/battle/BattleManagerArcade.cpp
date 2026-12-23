@@ -11,10 +11,10 @@
 #include "battle/BattleStageMusic.hpp"
 #include <windows.h>
 
-template __declspec(noinline) std::list<int>::iterator std::list<int>::erase(std::list<int>::iterator);
+template
+    __declspec(noinline) std::list<int>::iterator std::list<int>::erase(std::list<int>::iterator);
 
 namespace th105 {
-
 
 void CBattleManagerArcade::start_next_opponent()
 {
@@ -59,8 +59,7 @@ int CBattleManagerArcade::run_info_phase_pipeline()
     }
 
     if (win_quote_scenario.update() <= 0) {
-        if (!progress.pending_opponents.empty() &&
-            fighters[0]->lost_match == 0) {
+        if (!progress.pending_opponents.empty() && fighters[0]->lost_match == 0) {
             fade_bgm(1000, 0);
             start_scene_fade_in(0xff000000u, 60);
             progress.opponent_swap_pending = 1;

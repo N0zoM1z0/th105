@@ -106,11 +106,7 @@ enum FighterNormalAttack {
 };
 
 // A skill action adds one of these to its variant's base number.
-enum FighterSkillForm {
-    SkillStrong = 1,
-    SkillAirborne = 2,
-    SkillAirborneStrong = 3
-};
+enum FighterSkillForm { SkillStrong = 1, SkillAirborne = 2, SkillAirborneStrong = 3 };
 
 // Each command slot spans 20 skill actions.
 enum FighterSkillSlotRange {
@@ -177,9 +173,7 @@ enum FighterStoryUnusedRecord {
     FighterStoryUnusedSpell5Record = 16
 };
 // Scenario event 8 starts it together with the story carrier.
-enum FighterStoryEventAction {
-    FighterStoryEvent8Action = 139
-};
+enum FighterStoryEventAction { FighterStoryEvent8Action = 139 };
 enum FighterStoryCommonAction {
     FighterStoryIdle = 700,
     FighterStoryJump = 701,
@@ -200,38 +194,46 @@ enum FighterStoryCommonAction {
     FighterStoryReturnLeft = 799
 };
 
-enum BattleDifficulty {
-    DifficultyEasy,
-    DifficultyNormal,
-    DifficultyHard,
-    DifficultyLunatic
-};
+enum BattleDifficulty { DifficultyEasy, DifficultyNormal, DifficultyHard, DifficultyLunatic };
 
 // Story records that run no spell pattern, one per difficulty.
-enum StoryNoSpellRecord {
-    StoryNoSpellFirst = 248,
-    StoryNoSpellSecond = 252
-};
+enum StoryNoSpellRecord { StoryNoSpellFirst = 248, StoryNoSpellSecond = 252 };
 
 // Character::secondary_command_flags. Each motion has four consecutive
 // bits, one per A/B/C/D match. N stands for neutral in the pattern.
 enum FighterMotionCommand {
-    COMMAND_236_A = 0x00000001, COMMAND_236_B = 0x00000002,
-    COMMAND_236_C = 0x00000004, COMMAND_236_D = 0x00000008,
-    COMMAND_214_A = 0x00000010, COMMAND_214_B = 0x00000020,
-    COMMAND_214_C = 0x00000040, COMMAND_214_D = 0x00000080,
-    COMMAND_623_A = 0x00000100, COMMAND_623_B = 0x00000200,
-    COMMAND_623_C = 0x00000400, COMMAND_623_D = 0x00000800,
-    COMMAND_421_A = 0x00001000, COMMAND_421_B = 0x00002000,
-    COMMAND_421_C = 0x00004000, COMMAND_421_D = 0x00008000,
-    COMMAND_412_A = 0x00010000, COMMAND_412_B = 0x00020000,
-    COMMAND_412_C = 0x00040000, COMMAND_412_D = 0x00080000,
-    COMMAND_4136_A = 0x00100000, COMMAND_4136_B = 0x00200000,
-    COMMAND_4136_C = 0x00400000, COMMAND_4136_D = 0x00800000,
-    COMMAND_6314_A = 0x01000000, COMMAND_6314_B = 0x02000000,
-    COMMAND_6314_C = 0x04000000, COMMAND_6314_D = 0x08000000,
-    COMMAND_2N2_A = 0x10000000, COMMAND_2N2_B = 0x20000000,
-    COMMAND_2N2_C = 0x40000000, COMMAND_2N2_D = 0x80000000u
+    COMMAND_236_A = 0x00000001,
+    COMMAND_236_B = 0x00000002,
+    COMMAND_236_C = 0x00000004,
+    COMMAND_236_D = 0x00000008,
+    COMMAND_214_A = 0x00000010,
+    COMMAND_214_B = 0x00000020,
+    COMMAND_214_C = 0x00000040,
+    COMMAND_214_D = 0x00000080,
+    COMMAND_623_A = 0x00000100,
+    COMMAND_623_B = 0x00000200,
+    COMMAND_623_C = 0x00000400,
+    COMMAND_623_D = 0x00000800,
+    COMMAND_421_A = 0x00001000,
+    COMMAND_421_B = 0x00002000,
+    COMMAND_421_C = 0x00004000,
+    COMMAND_421_D = 0x00008000,
+    COMMAND_412_A = 0x00010000,
+    COMMAND_412_B = 0x00020000,
+    COMMAND_412_C = 0x00040000,
+    COMMAND_412_D = 0x00080000,
+    COMMAND_4136_A = 0x00100000,
+    COMMAND_4136_B = 0x00200000,
+    COMMAND_4136_C = 0x00400000,
+    COMMAND_4136_D = 0x00800000,
+    COMMAND_6314_A = 0x01000000,
+    COMMAND_6314_B = 0x02000000,
+    COMMAND_6314_C = 0x04000000,
+    COMMAND_6314_D = 0x08000000,
+    COMMAND_2N2_A = 0x10000000,
+    COMMAND_2N2_B = 0x20000000,
+    COMMAND_2N2_C = 0x40000000,
+    COMMAND_2N2_D = 0x80000000u
 };
 
 // The input policies check this range before testing individual motion bits.

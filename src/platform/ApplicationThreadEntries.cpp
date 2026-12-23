@@ -7,7 +7,6 @@
 #include <windows.h>
 #include <objbase.h>
 
-
 namespace th105 {
 
 extern "C" unsigned long __stdcall bootstrap_control_thread(void *)
@@ -39,5 +38,6 @@ extern "C" unsigned long __stdcall bootstrap_scene_creation_thread(void *)
 }
 typedef char SceneCreationManagerOffset[offsetof(ApplicationState, manager) == 0x74 ? 1 : -1];
 typedef char SceneCreationPendingOffset[offsetof(ApplicationState, pending_scene) == 0x80 ? 1 : -1];
-typedef char SceneCreationStateOffset[offsetof(ApplicationState, requested_scene_id) == 0xb0 ? 1 : -1];
+typedef char
+    SceneCreationStateOffset[offsetof(ApplicationState, requested_scene_id) == 0xb0 ? 1 : -1];
 } // namespace th105

@@ -53,19 +53,21 @@ struct ScenarioResultResource {
     bool update();
 };
 
-typedef char ScenarioResultResource_size_must_be_0x128[
-    sizeof(ScenarioResultResource) == 0x128 ? 1 : -1];
-typedef char ScenarioResultResource_offsets[
-    offsetof(ScenarioResultResource, phase) == 0x01 &&
-    offsetof(ScenarioResultResource, phase_frame) == 0x04 &&
-    offsetof(ScenarioResultResource, result_design) == 0x08 &&
-    offsetof(ScenarioResultResource, panels) == 0x3c &&
-    offsetof(ScenarioResultResource, rank_anchors) == 0x4c &&
-    offsetof(ScenarioResultResource, rank_icon) == 0x5c &&
-    offsetof(ScenarioResultResource, rank_levels) == 0x100 &&
-    offsetof(ScenarioResultResource, rank_icon_argb) == 0x10c &&
-    offsetof(ScenarioResultResource, rank_icon_scale) == 0x118 &&
-    offsetof(ScenarioResultResource, presentation_alpha) == 0x124 ? 1 : -1];
+typedef char
+    ScenarioResultResource_size_must_be_0x128[sizeof(ScenarioResultResource) == 0x128 ? 1 : -1];
+typedef char ScenarioResultResource_offsets
+    [offsetof(ScenarioResultResource, phase) == 0x01 &&
+             offsetof(ScenarioResultResource, phase_frame) == 0x04 &&
+             offsetof(ScenarioResultResource, result_design) == 0x08 &&
+             offsetof(ScenarioResultResource, panels) == 0x3c &&
+             offsetof(ScenarioResultResource, rank_anchors) == 0x4c &&
+             offsetof(ScenarioResultResource, rank_icon) == 0x5c &&
+             offsetof(ScenarioResultResource, rank_levels) == 0x100 &&
+             offsetof(ScenarioResultResource, rank_icon_argb) == 0x10c &&
+             offsetof(ScenarioResultResource, rank_icon_scale) == 0x118 &&
+             offsetof(ScenarioResultResource, presentation_alpha) == 0x124
+         ? 1
+         : -1];
 
 struct ScenarioRenderEntry {
     DesignTextureHandle resource_handle;
@@ -83,8 +85,7 @@ struct ScenarioRenderEntry {
     ~ScenarioRenderEntry();
 };
 
-typedef char ScenarioRenderEntry_size_must_be_0x9c[
-    sizeof(ScenarioRenderEntry) == 0x9c ? 1 : -1];
+typedef char ScenarioRenderEntry_size_must_be_0x9c[sizeof(ScenarioRenderEntry) == 0x9c ? 1 : -1];
 
 struct ScenarioTextEntryDC {
     DesignTextureHandle resource_handle;
@@ -107,27 +108,29 @@ struct ScenarioTextEntryDC {
     int update_dynamic_state();
 };
 
-typedef char ScenarioTextEntryDC_size_must_be_0xdc[
-    sizeof(ScenarioTextEntryDC) == 0xdc ? 1 : -1];
-typedef char ScenarioTextEntryDC_portrait_offsets[
-    offsetof(ScenarioTextEntryDC, character_directory) == 0x98 &&
-    offsetof(ScenarioTextEntryDC, dialogue_red) == 0xb5 &&
-    offsetof(ScenarioTextEntryDC, base_x) == 0xb8 &&
-    offsetof(ScenarioTextEntryDC, slide_distance) == 0xc0 &&
-    offsetof(ScenarioTextEntryDC, unfocused_offset) == 0xc8 &&
-    offsetof(ScenarioTextEntryDC, slide_out_frames) == 0xcc &&
-    offsetof(ScenarioTextEntryDC, visible) == 0xd9 ? 1 : -1];
-typedef char ScenarioTextEntryDC_command_offsets[
-    offsetof(ScenarioTextEntryDC, pending_system_command) == 0xd0 &&
-    offsetof(ScenarioTextEntryDC, fighter_slot) == 0xd4 &&
-    offsetof(ScenarioTextEntryDC, system_command_pending) == 0xd8 ? 1 : -1];
+typedef char ScenarioTextEntryDC_size_must_be_0xdc[sizeof(ScenarioTextEntryDC) == 0xdc ? 1 : -1];
+typedef char ScenarioTextEntryDC_portrait_offsets
+    [offsetof(ScenarioTextEntryDC, character_directory) == 0x98 &&
+             offsetof(ScenarioTextEntryDC, dialogue_red) == 0xb5 &&
+             offsetof(ScenarioTextEntryDC, base_x) == 0xb8 &&
+             offsetof(ScenarioTextEntryDC, slide_distance) == 0xc0 &&
+             offsetof(ScenarioTextEntryDC, unfocused_offset) == 0xc8 &&
+             offsetof(ScenarioTextEntryDC, slide_out_frames) == 0xcc &&
+             offsetof(ScenarioTextEntryDC, visible) == 0xd9
+         ? 1
+         : -1];
+typedef char ScenarioTextEntryDC_command_offsets
+    [offsetof(ScenarioTextEntryDC, pending_system_command) == 0xd0 &&
+             offsetof(ScenarioTextEntryDC, fighter_slot) == 0xd4 &&
+             offsetof(ScenarioTextEntryDC, system_command_pending) == 0xd8
+         ? 1
+         : -1];
 
 class CScenarioData : public ::Environment {
 public:
     CScenarioData();
     virtual void configure(CInputManager *input);
-    void set_effect_color_bytes(
-        unsigned char red, unsigned char green, unsigned char blue);
+    void set_effect_color_bytes(unsigned char red, unsigned char green, unsigned char blue);
     virtual void clear_runtime();
     virtual signed char update();
     virtual void render();
@@ -167,42 +170,50 @@ public:
     void trim_render_entries_and_begin_fade();
     void rebuild_text(std::string *text);
     void update_list(std::list<ScenarioRenderEntry> *entries);
-    void install_character(std::string actor_key, std::string character_directory,
-                           int slot, int x, int y, unsigned char red,
-                           unsigned char green, unsigned char blue);
+    void install_character(std::string actor_key, std::string character_directory, int slot, int x,
+                           int y, unsigned char red, unsigned char green, unsigned char blue);
 };
 
-typedef char CScenarioData_size_must_be_0x524[
-    sizeof(CScenarioData) == 0x524 ? 1 : -1];
-typedef char CScenarioData_dialogue_font_offsets[
-    offsetof(CScenarioData, dialogue_font) == 0x68 &&
-    offsetof(CScenarioData, dialogue_font_config) == 0x1fc ? 1 : -1];
-typedef char CScenarioData_dialogue_window_offsets[
-    offsetof(CScenarioData, dialogue_window_half_height) == 0x324 &&
-    offsetof(CScenarioData, dialogue_window_argb) == 0x328 &&
-    offsetof(CScenarioData, dialogue_text_layers) == 0x350 &&
-    offsetof(CScenarioData, dialogue_window_requested) == 0x50d &&
-    offsetof(CScenarioData, dialogue_text_fade_in_step) == 0x520 ? 1 : -1];
-typedef char CScenarioData_dialogue_page_offsets[
-    offsetof(CScenarioData, dialogue_markup) == 0x4b8 &&
-    offsetof(CScenarioData, dialogue_color_open_tag) == 0x4d4 &&
-    offsetof(CScenarioData, dialogue_speaker_key) == 0x4f0 &&
-    offsetof(CScenarioData, dialogue_page_reset_pending) == 0x510 ? 1 : -1];
-typedef char CScenarioData_script_control_offsets[
-    offsetof(CScenarioData, command_dispatch_paused) == 0x50c &&
-    offsetof(CScenarioData, scenario_end_pending) == 0x50f &&
-    offsetof(CScenarioData, advance_without_input) == 0x511 &&
-    offsetof(CScenarioData, staff_roll_requested) == 0x514 &&
-    offsetof(CScenarioData, script_sleep_frames) == 0x518 &&
-    offsetof(CScenarioData, advance_delay_frames) == 0x51c ? 1 : -1];
-typedef char CScenarioData_map_offset_must_be_0x32c[
-    offsetof(CScenarioData, actors) == 0x32c ? 1 : -1];
-typedef char CScenarioData_background_offsets[
-    offsetof(CScenarioData, background_layers) == 0x338 &&
-    offsetof(CScenarioData, cg_layers) == 0x344 ? 1 : -1];
-typedef char CScenarioData_script_offset_must_be_0x35c[
-    offsetof(CScenarioData, script) == 0x35c ? 1 : -1];
-typedef char CScenarioData_result_offset_must_be_0x390[
-    offsetof(CScenarioData, story_result) == 0x390 ? 1 : -1];
+typedef char CScenarioData_size_must_be_0x524[sizeof(CScenarioData) == 0x524 ? 1 : -1];
+typedef char CScenarioData_dialogue_font_offsets[offsetof(CScenarioData, dialogue_font) == 0x68 &&
+                                                         offsetof(CScenarioData,
+                                                                  dialogue_font_config) == 0x1fc
+                                                     ? 1
+                                                     : -1];
+typedef char CScenarioData_dialogue_window_offsets
+    [offsetof(CScenarioData, dialogue_window_half_height) == 0x324 &&
+             offsetof(CScenarioData, dialogue_window_argb) == 0x328 &&
+             offsetof(CScenarioData, dialogue_text_layers) == 0x350 &&
+             offsetof(CScenarioData, dialogue_window_requested) == 0x50d &&
+             offsetof(CScenarioData, dialogue_text_fade_in_step) == 0x520
+         ? 1
+         : -1];
+typedef char CScenarioData_dialogue_page_offsets
+    [offsetof(CScenarioData, dialogue_markup) == 0x4b8 &&
+             offsetof(CScenarioData, dialogue_color_open_tag) == 0x4d4 &&
+             offsetof(CScenarioData, dialogue_speaker_key) == 0x4f0 &&
+             offsetof(CScenarioData, dialogue_page_reset_pending) == 0x510
+         ? 1
+         : -1];
+typedef char CScenarioData_script_control_offsets
+    [offsetof(CScenarioData, command_dispatch_paused) == 0x50c &&
+             offsetof(CScenarioData, scenario_end_pending) == 0x50f &&
+             offsetof(CScenarioData, advance_without_input) == 0x511 &&
+             offsetof(CScenarioData, staff_roll_requested) == 0x514 &&
+             offsetof(CScenarioData, script_sleep_frames) == 0x518 &&
+             offsetof(CScenarioData, advance_delay_frames) == 0x51c
+         ? 1
+         : -1];
+typedef char
+    CScenarioData_map_offset_must_be_0x32c[offsetof(CScenarioData, actors) == 0x32c ? 1 : -1];
+typedef char CScenarioData_background_offsets[offsetof(CScenarioData, background_layers) == 0x338 &&
+                                                      offsetof(CScenarioData, cg_layers) == 0x344
+                                                  ? 1
+                                                  : -1];
+typedef char
+    CScenarioData_script_offset_must_be_0x35c[offsetof(CScenarioData, script) == 0x35c ? 1 : -1];
+typedef char
+    CScenarioData_result_offset_must_be_0x390[offsetof(CScenarioData, story_result) == 0x390 ? 1
+                                                                                             : -1];
 
 } // namespace th105

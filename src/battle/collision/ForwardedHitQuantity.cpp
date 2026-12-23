@@ -4,16 +4,12 @@ namespace th105 {
 
 static void add_fighter_health(Character *owner, short amount);
 
-void CBattleManagerBase::apply_forwarded_damage(
-    ::AttackObject *candidate,
-    Character *fighter,
-    int base_damage,
-    int combo_rate_per_thousand,
-    short combo_hit_delta,
-    signed char use_live_damage_scale)
+void CBattleManagerBase::apply_forwarded_damage(::AttackObject *candidate, Character *fighter,
+                                                int base_damage, int combo_rate_per_thousand,
+                                                short combo_hit_delta,
+                                                signed char use_live_damage_scale)
 {
-    if (is_in_hit_reaction(fighter) == 0 &&
-        fighter->hit_exchange_hold_frames == 0) {
+    if (is_in_hit_reaction(fighter) == 0 && fighter->hit_exchange_hold_frames == 0) {
         reset_hit_exchange_scratch(candidate->attack_state.credited_fighter, fighter);
     }
 
@@ -22,21 +18,16 @@ void CBattleManagerBase::apply_forwarded_damage(
         applied_damage = candidate->calculate_live_damage_scale() * applied_damage;
     }
 
-    fighter->add_card_gauge(
-        applied_damage / 20);
+    fighter->add_card_gauge(applied_damage / 20);
     candidate->attack_state.credited_fighter->combo_hits += combo_hit_delta;
     candidate->attack_state.credited_fighter->combo_rate =
-        (combo_rate_per_thousand / 1000.0f) *
-        candidate->attack_state.credited_fighter->combo_rate;
-    candidate->attack_state.credited_fighter->combo_damage +=
-        applied_damage;
+        (combo_rate_per_thousand / 1000.0f) * candidate->attack_state.credited_fighter->combo_rate;
+    candidate->attack_state.credited_fighter->combo_damage += applied_damage;
 
     // Scripted damage credits healing immediately, outside the collision totals.
     if (candidate->attack_state.credited_fighter->damage_heal_fraction > 0.0f) {
         Character *credited = candidate->attack_state.credited_fighter;
-        add_fighter_health(
-            credited,
-            credited->damage_heal_fraction * applied_damage);
+        add_fighter_health(credited, credited->damage_heal_fraction * applied_damage);
     }
 
     fighter->attack_state.health -= applied_damage;
@@ -49,7 +40,8 @@ void CBattleManagerBase::apply_forwarded_damage(
 
 static void add_fighter_health(Character *owner, short amount)
 {
-    owner->attack_state.health = owner->attack_state.health + amount >= owner->attack_state.max_health
+    owner->attack_state.health =
+        owner->attack_state.health + amount >= owner->attack_state.max_health
             ? owner->attack_state.max_health
             : owner->attack_state.health + amount;
 }

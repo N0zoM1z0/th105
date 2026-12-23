@@ -24,8 +24,7 @@ void run_bgm_loading_worker()
         WaitForSingleObject(g_bgm_service.loading_event, INFINITE);
         while (!pending.empty()) {
             WaitForSingleObject(g_bgm_service.loading_event, 1);
-            BgmStream *stream = g_bgm_service.manager.lookup(
-                pending.front().value);
+            BgmStream *stream = g_bgm_service.manager.lookup(pending.front().value);
             if (stream) {
                 if (stream->start()) {
                     EnterCriticalSection(&g_bgm_service.lock.native);
@@ -47,12 +46,13 @@ void run_bgm_loading_worker()
     }
 }
 
-typedef char LoadingWorkerEvent[offsetof(BgmService, loading_event)==0x14?1:-1];
-typedef char LoadingWorkerRunning[offsetof(BgmService, running)==0x18?1:-1];
-typedef char LoadingWorkerLock[offsetof(BgmService, lock) +
-    offsetof(CCriticalSection, native)==0x20?1:-1];
-typedef char LoadingWorkerManager[offsetof(BgmService, manager)==0x38?1:-1];
-typedef char LoadingWorkerPending[offsetof(BgmService, pending_load_handles)==0x94?1:-1];
-typedef char LoadingWorkerRetired[offsetof(BgmService, retired_handles)==0xa0?1:-1];
+typedef char LoadingWorkerEvent[offsetof(BgmService, loading_event) == 0x14 ? 1 : -1];
+typedef char LoadingWorkerRunning[offsetof(BgmService, running) == 0x18 ? 1 : -1];
+typedef char
+    LoadingWorkerLock[offsetof(BgmService, lock) + offsetof(CCriticalSection, native) == 0x20 ? 1
+                                                                                              : -1];
+typedef char LoadingWorkerManager[offsetof(BgmService, manager) == 0x38 ? 1 : -1];
+typedef char LoadingWorkerPending[offsetof(BgmService, pending_load_handles) == 0x94 ? 1 : -1];
+typedef char LoadingWorkerRetired[offsetof(BgmService, retired_handles) == 0xa0 ? 1 : -1];
 
 } // namespace th105

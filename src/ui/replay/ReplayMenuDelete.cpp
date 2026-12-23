@@ -7,7 +7,8 @@
 #include "ui/replay/ReplayMenuDelete.hpp"
 #include <windows.h>
 
-extern "C" const char replay_delete_prompt[] = "\x8d\xed\x8f\x9c\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48";
+extern "C" const char replay_delete_prompt[] =
+    "\x8d\xed\x8f\x9c\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48";
 extern "C" const char profile_delete_success_text[] =
     "\x8d\xed\x8f\x9c\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
 extern "C" const char profile_delete_failure_text[] =

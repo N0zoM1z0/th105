@@ -64,8 +64,8 @@ static __forceinline void submit_sprite(CSprite &sprite, float x, float y, unsig
         g_title_resource_manager.cached_handles[0] = handle;
     }
     g_renderer.device->SetFVF(fvf);
-    g_renderer.device->DrawPrimitiveUP(
-        th105::D3DPrimitiveTriangleStrip, 2, sprite.vertices, sizeof(SpriteVertex));
+    g_renderer.device->DrawPrimitiveUP(th105::D3DPrimitiveTriangleStrip, 2, sprite.vertices,
+                                       sizeof(SpriteVertex));
 }
 
 void CSprite::render(float x, float y)
@@ -82,7 +82,5 @@ void CSprite::render_fvf4142(float x, float y)
 
 typedef char SpriteVertexSize[sizeof(SpriteVertex) == 0x1c ? 1 : -1];
 typedef char CSpriteSize[sizeof(CSprite) == 0x94 ? 1 : -1];
-typedef char SpriteRenderVerticesOffset[
-    offsetof(CSprite, vertices) == 0x08 ? 1 : -1];
-typedef char SpriteRenderPivotOffset[
-    offsetof(CSprite, pivot_x) == 0x80 ? 1 : -1];
+typedef char SpriteRenderVerticesOffset[offsetof(CSprite, vertices) == 0x08 ? 1 : -1];
+typedef char SpriteRenderPivotOffset[offsetof(CSprite, pivot_x) == 0x80 ? 1 : -1];

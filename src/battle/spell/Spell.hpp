@@ -5,10 +5,7 @@
 
 namespace th105 {
 
-enum {
-    StandardHandCapacity = 5,
-    CardChargePerDraw = 500
-};
+enum { StandardHandCapacity = 5, CardChargePerDraw = 500 };
 
 enum CardActivationId {
     SYSTEM_CARD_WEATHER = 0,
@@ -35,15 +32,16 @@ enum FighterCardAction {
 };
 
 struct FighterSequenceSlot {
-    short record_id;  // Also identifies story health records, not just playable cards.
+    short record_id; // Also identifies story health records, not just playable cards.
     unsigned short card_cost;
-    CSprite card_sprite;  // Uses a texture kept by the card resources.
+    CSprite card_sprite; // Uses a texture kept by the card resources.
 };
 
-typedef char FighterSequenceSlotLayout[
-    sizeof(FighterSequenceSlot) == 0x98 &&
-    offsetof(FighterSequenceSlot, record_id) == 0 &&
-    offsetof(FighterSequenceSlot, card_cost) == 2 &&
-    offsetof(FighterSequenceSlot, card_sprite) == 4 ? 1 : -1];
+typedef char FighterSequenceSlotLayout[sizeof(FighterSequenceSlot) == 0x98 &&
+                                               offsetof(FighterSequenceSlot, record_id) == 0 &&
+                                               offsetof(FighterSequenceSlot, card_cost) == 2 &&
+                                               offsetof(FighterSequenceSlot, card_sprite) == 4
+                                           ? 1
+                                           : -1];
 
 } // namespace th105
