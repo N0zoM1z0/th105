@@ -160,6 +160,19 @@ the rotation, and moves the retry to EDX. See `owner-keep/`,
   condition, or comparing through a helper that takes the name by reference,
   changes the control flow.
 
+A 2026-12-23 sweep linked 1383 spellings, crossing forms of the hash call, map
+lookup, node binding, collision walk, guard, output stores and `CreateFileA`
+block. None matches, and the closest two shapes bound the problem:
+
+- With the walk's `path` local, every variant of the other parts that stays at
+  356 bytes keeps the same two-byte residual.
+- With a named filename for the first comparison and `node->path` in the retry,
+  the body matches except for register names: the retry takes EDX instead of
+  ECX, and the publication and vector-index registers rotate with it (15 bytes).
+  No lookup or node spelling moved that rotation. A change that makes the local
+  allocator pick one register fewer, or two more, before the retry would close
+  this form.
+
 `build/gpt-6.2-sol-package-opener/probe.py` regenerates scratch variants by
 name from the selected source and the configured link's metadata. Build
 that unit first if its inputs are missing. `caller-context-audit.py` checks
