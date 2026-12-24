@@ -255,14 +255,14 @@ __forceinline void Komachi::ring_dakkon_no_gi_a()
 {
     play_shared_sound(SystemSoundSwingHeavy);
     for (int angle = 0; angle < 360; angle += 45) {
-        float packet[3] = {(static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
+        float params[3] = {(static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
                                (angle + 30.0),
                            10.0f, 2.0f};
-        spawn_ring_dakkon_no_gi_a(packet, 228);
+        spawn_ring_dakkon_no_gi_a(params, 228);
     }
 }
 
-__forceinline void Komachi::spawn_offset(int object, int xoff, double height, float *packet,
+__forceinline void Komachi::spawn_offset(int object, int xoff, double height, float *params,
                                          int count)
 {
     int direction = ufacing();
@@ -273,7 +273,7 @@ __forceinline void Komachi::spawn_offset(int object, int xoff, double height, fl
             : (xoff < 0
                    ? static_cast<float>(position_x - (-xoff) * static_cast<signed char>(direction))
                    : static_cast<float>(xoff * static_cast<signed char>(direction) + position_x));
-    spawn_owned_object_via_manager(object, x, y, direction, 1, packet, count);
+    spawn_owned_object_via_manager(object, x, y, direction, 1, params, count);
 }
 
 __forceinline void Komachi::aim(float low, float high)
@@ -301,20 +301,20 @@ __forceinline void Komachi::stream_shot_b(int limit, double bias, int x, double 
 {
     if (count_1 % 2 == 0 && count_2 < limit) {
         play_character_sound(0);
-        float packet[3];
+        float params[3];
         if (narrow) {
-            packet[0] = angle_2 - count_2 + 6.0;
-            packet[1] = count_2 * 1.5 + 9.0;
+            params[SpawnParamHeading] = angle_2 - count_2 + 6.0;
+            params[SpawnParamSpeed] = count_2 * 1.5 + 9.0;
         } else if (reverse) {
-            packet[0] = angle_2 - count_2 * 5.0 + bias;
-            packet[1] = count_2 + 10.0;
+            params[SpawnParamHeading] = angle_2 - count_2 * 5.0 + bias;
+            params[SpawnParamSpeed] = count_2 + 10.0;
         } else {
             double step = count_2 * 5.0;
-            packet[0] = step + angle_2 - bias;
-            packet[1] = count_2 + 10.0;
+            params[SpawnParamHeading] = step + angle_2 - bias;
+            params[SpawnParamSpeed] = count_2 + 10.0;
         }
-        packet[2] = count_2 % 3;
-        spawn_offset(KomachiObjectShotB, x, y, packet, 3);
+        params[SpawnParamVariant] = count_2 % 3;
+        spawn_offset(KomachiObjectShotB, x, y, params, 3);
         ++count_2;
     }
     ++count_1;
@@ -349,21 +349,25 @@ __forceinline void Komachi::ground_shot_b(bool reverse, float low, float high)
         start_shot_b(low, high, false);
 }
 
-__forceinline void Komachi::emit_shot_c(float *packet, double xoff, double yoff)
+__forceinline void Komachi::emit_shot_c(float *params, double xoff, double yoff)
 {
     if (xoff == 0.0) {
         spawn_owned_object_via_manager(
             KomachiObjectShotC,
-            lookup_orientation_cosine_quantized_abs(-packet[0]) * 150.0 * facing + position_x,
-            lookup_orientation_sine_quantized_abs(-packet[0]) * 150.0 + position_y + yoff, facing,
-            1, packet, 3);
+            lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 150.0 * facing +
+                position_x,
+            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 150.0 + position_y +
+                yoff,
+            facing, 1, params, 3);
     } else {
         spawn_owned_object_via_manager(
             KomachiObjectShotC,
-            (lookup_orientation_cosine_quantized_abs(-packet[0]) * 150.0 + xoff) * facing +
+            (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 150.0 + xoff) *
+                    facing +
                 position_x,
-            lookup_orientation_sine_quantized_abs(-packet[0]) * 150.0 + position_y + yoff, facing,
-            1, packet, 3);
+            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 150.0 + position_y +
+                yoff,
+            facing, 1, params, 3);
     }
 }
 
@@ -376,17 +380,17 @@ __forceinline void Komachi::fan_shot_c(double spread, double second, float secon
     attack_state.collision_result = th105::CollisionHitConfirm;
     consume_spirit(200, 60);
     aim(low, high);
-    float packet[3] = {angle_2 + spread, 20.0f, 2.0f};
-    emit_shot_c(packet, xoff, yoff);
-    packet[0] = angle_2 - spread;
-    emit_shot_c(packet, xoff, yoff);
+    float params[3] = {angle_2 + spread, 20.0f, 2.0f};
+    emit_shot_c(params, xoff, yoff);
+    params[SpawnParamHeading] = angle_2 - spread;
+    emit_shot_c(params, xoff, yoff);
     if (charged) {
-        packet[0] = angle_2 + second;
-        packet[1] = second_speed;
-        packet[2] = 2.0f;
-        emit_shot_c(packet, xoff, yoff);
-        packet[0] = angle_2 - second;
-        emit_shot_c(packet, xoff, yoff);
+        params[SpawnParamHeading] = angle_2 + second;
+        params[SpawnParamSpeed] = second_speed;
+        params[SpawnParamVariant] = 2.0f;
+        emit_shot_c(params, xoff, yoff);
+        params[SpawnParamHeading] = angle_2 - second;
+        emit_shot_c(params, xoff, yoff);
     }
 }
 
@@ -399,13 +403,13 @@ __forceinline void Komachi::skill_cost(int wave)
 
 __forceinline void Komachi::fire_reaper_scythe(float variant, float upgraded_variant)
 {
-    float packet[3] = {0.0f, 0.0f, variant};
+    float params[3] = {0.0f, 0.0f, variant};
     spawn_owned_object_via_manager(KomachiObjectReaperScythe, position_x, position_y, ufacing(), 1,
-                                   packet, 3);
+                                   params, 3);
     if (skill_levels[KomachiLevelReaperScythe] >= 4) {
-        packet[2] = upgraded_variant;
+        params[SpawnParamVariant] = upgraded_variant;
         spawn_owned_object_via_manager(KomachiObjectReaperScythe, position_x, position_y, ufacing(),
-                                       1, packet, 3);
+                                       1, params, 3);
     }
     skill_cost(16);
 }
@@ -436,16 +440,16 @@ __forceinline void Komachi::stream_jibakurei(double speed)
             limit = 8;
         if (count_1 < limit) {
             if (!(count_2 % 3)) {
-                float packet[3];
-                packet[0] =
+                float params[3];
+                params[SpawnParamHeading] =
                     -80.0 - (static_cast<float>(static_cast<unsigned>(selector_random_roll(20))));
-                packet[1] =
+                params[SpawnParamSpeed] =
                     (static_cast<float>(static_cast<unsigned>(selector_random_roll(50)))) * 0.1f +
                     speed;
-                packet[2] = 0.0f;
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(KomachiObjectJibakurei,
                                                113 * signed_facing() + position_x, position_y,
-                                               ufacing(), 1, packet, 3);
+                                               ufacing(), 1, params, 3);
                 ++count_1;
             }
             ++count_2;
@@ -469,18 +473,18 @@ __forceinline bool Komachi::sweep_dakkon_no_gi_a(float heading, double speed, in
     }
     if (!(sequence_time % 5)) {
         play_character_sound(29);
-        float packet[3] = {
+        float params[3] = {
             heading, (static_cast<float>(static_cast<unsigned>(selector_random_roll(5)))) + speed,
             0.0f};
-        spawn_offset(KomachiObjectDakkonNoGiA, 120, 140.0, packet, 3);
+        spawn_offset(KomachiObjectDakkonNoGiA, 120, 140.0, params, 3);
     }
     if (!(sequence_time % 15)) {
         for (int angle = 0; angle < 360; angle += 60) {
-            float packet[3] = {
+            float params[3] = {
                 (static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))) +
                     (angle + 30.0),
                 10.0f, 2.0f};
-            spawn_ring_dakkon_no_gi_a(packet, 120);
+            spawn_ring_dakkon_no_gi_a(params, 120);
         }
     }
     if (sequence_time >= timeout) {
@@ -500,12 +504,12 @@ __forceinline void Komachi::sweep_entry()
 
 __forceinline void Komachi::pair_mugen_no_michi(float heading)
 {
-    float packet[3] = {heading, 10.0f, 0.0f};
+    float params[3] = {heading, 10.0f, 0.0f};
     spawn_owned_object_via_manager(KomachiObjectMugenNoMichi, 200 * signed_facing() + position_x,
-                                   position_y, ufacing(), 1, packet, 3);
-    packet[2] = 4.0f;
+                                   position_y, ufacing(), 1, params, 3);
+    params[SpawnParamVariant] = 4.0f;
     spawn_owned_object_via_manager(KomachiObjectMugenNoMichi, 200 * signed_facing() + position_x,
-                                   position_y, ufacing(), -1, packet, 3);
+                                   position_y, ufacing(), -1, params, 3);
     skill_cost(19);
 }
 
@@ -562,12 +566,12 @@ __forceinline void Komachi::movement_trial_welcome(unsigned &control, unsigned &
     if (sequence_index == 1) {
         accelerate_trial_welcome();
         if (!(sequence_time % 3)) {
-            float packet[3] = {
+            float params[3] = {
                 static_cast<unsigned>(selector_random_roll(360)),
                 (static_cast<float>(static_cast<unsigned>(selector_random_roll(150)))) + 250.0,
                 0.0f};
             spawn_owned_object_via_manager(KomachiObjectTrialWelcome, position_x, position_y,
-                                           facing, 1, packet, 3);
+                                           facing, 1, params, 3);
         }
         push_peer_away();
         if (sequence_time >= 10) {
@@ -611,11 +615,11 @@ __forceinline void Komachi::movement_trial_welcome(unsigned &control, unsigned &
     if (sequence_index == 2 && !frame_timer && frame_index == 3) {
         play_character_sound(16);
         for (int angle = 0; angle < 360; angle += 60) {
-            float packet[3] = {
+            float params[3] = {
                 (static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))) +
                     (angle + 30.0),
                 10.0f, 2.0f};
-            spawn_ring_dakkon_no_gi_a(packet, 120);
+            spawn_ring_dakkon_no_gi_a(params, 120);
         }
     }
 }
@@ -623,8 +627,8 @@ __forceinline void Komachi::movement_trial_welcome(unsigned &control, unsigned &
 __forceinline void Komachi::primary_lazy_fuyuurei_b()
 {
     play_character_sound(14);
-    float packet[3] = {angle_2 - count_2 * 25.0 + 25.0, 7.0f, 0.0f};
-    spawn_offset(KomachiObjectLazyFuyuureiB, 90, 180.0, packet, 3);
+    float params[3] = {angle_2 - count_2 * 25.0 + 25.0, 7.0f, 0.0f};
+    spawn_offset(KomachiObjectLazyFuyuureiB, 90, 180.0, params, 3);
     ++count_2;
 }
 
@@ -648,8 +652,8 @@ __forceinline void Komachi::ground_lazy_fuyuurei_b(unsigned &control)
                 primary_lazy_fuyuurei_b();
             else if (count_3 < high + 2) {
                 play_character_sound(14);
-                float packet[3] = {angle_2 - count_3 * 25.0 + 12.5, 7.0f, 0.0f};
-                spawn_offset(KomachiObjectLazyFuyuureiB, 90, 180.0, packet, 3);
+                float params[3] = {angle_2 - count_3 * 25.0 + 12.5, 7.0f, 0.0f};
+                spawn_offset(KomachiObjectLazyFuyuureiB, 90, 180.0, params, 3);
                 ++count_3;
             }
         }
@@ -693,11 +697,11 @@ __forceinline void Komachi::aim_short()
 
 __forceinline void Komachi::burst_lazy_fuyuurei_a()
 {
-    float packet[3];
-    packet[0] = tilt_2 + 30.0 - (static_cast<float>(mt19937_next_u32() % 60u));
-    packet[1] = 15.0f;
-    packet[2] = static_cast<unsigned>(selector_random_roll(4));
-    spawn_offset(KomachiObjectLazyFuyuureiA, 44, 85.0, packet, 3);
+    float params[3];
+    params[SpawnParamHeading] = tilt_2 + 30.0 - (static_cast<float>(mt19937_next_u32() % 60u));
+    params[SpawnParamSpeed] = 15.0f;
+    params[SpawnParamVariant] = static_cast<unsigned>(selector_random_roll(4));
+    spawn_offset(KomachiObjectLazyFuyuureiA, 44, 85.0, params, 3);
 }
 
 __forceinline void Komachi::ground_lonely_jibakurei_b(unsigned &control)
@@ -709,8 +713,8 @@ __forceinline void Komachi::ground_lonely_jibakurei_b(unsigned &control)
         if (!sequence_index) {
             if (!(count_1 % 5) && count_2 < 1) {
                 play_character_sound(14);
-                float packet[3] = {count_2 * -60.0, 7.0f, 0.0f};
-                spawn_offset(KomachiObjectLonelyJibakureiB, 90, 180.0, packet, 3);
+                float params[3] = {count_2 * -60.0, 7.0f, 0.0f};
+                spawn_offset(KomachiObjectLonelyJibakureiB, 90, 180.0, params, 3);
                 ++count_2;
             }
             ++count_1;
@@ -718,8 +722,8 @@ __forceinline void Komachi::ground_lonely_jibakurei_b(unsigned &control)
         if (sequence_index == 1) {
             if (!(count_1 % 5) && count_2 < 2) {
                 play_character_sound(14);
-                float packet[3] = {45.0 - count_2 * 90.0, 7.0f, 0.0f};
-                spawn_offset(KomachiObjectLonelyJibakureiB, 90, 180.0, packet, 3);
+                float params[3] = {45.0 - count_2 * 90.0, 7.0f, 0.0f};
+                spawn_offset(KomachiObjectLonelyJibakureiB, 90, 180.0, params, 3);
                 ++count_2;
             }
             ++count_1;
@@ -764,27 +768,28 @@ __forceinline void Komachi::spell_flash(int xoff, double height, int outcome)
     advance_weather_forecast();
 }
 
-__forceinline void Komachi::ring_dakkon_no_gi_a_at(float *packet, int xoff)
+__forceinline void Komachi::ring_dakkon_no_gi_a_at(float *params, int xoff)
 {
     for (int angle = 0; angle < 360; angle += 45) {
-        packet[0] =
+        params[SpawnParamHeading] =
             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) + (angle + 30.0);
-        packet[1] = 13.0f;
-        packet[2] = 2.0f;
-        spawn_ring_dakkon_no_gi_a(packet, xoff);
+        params[SpawnParamSpeed] = 13.0f;
+        params[SpawnParamVariant] = 2.0f;
+        spawn_ring_dakkon_no_gi_a(params, xoff);
     }
 }
 
 __forceinline void Komachi::spell_ground_particles(int object, int random_range, double bias,
                                                    double speed, float variant)
 {
-    float packet[3];
-    packet[0] =
+    float params[3];
+    params[SpawnParamHeading] =
         bias - (static_cast<float>(static_cast<unsigned>(selector_random_roll(random_range))));
-    packet[1] = (static_cast<float>(static_cast<unsigned>(selector_random_roll(5)))) + speed;
-    packet[2] = variant;
+    params[SpawnParamSpeed] =
+        (static_cast<float>(static_cast<unsigned>(selector_random_roll(5)))) + speed;
+    params[SpawnParamVariant] = variant;
     spawn_owned_object_via_manager(object, 80 * signed_facing() + position_x, position_y, ufacing(),
-                                   1, packet, 3);
+                                   1, params, 3);
 }
 
 __forceinline void Komachi::grab_peer()
@@ -794,22 +799,22 @@ __forceinline void Komachi::grab_peer()
     next_sequence_block();
 }
 
-__forceinline void Komachi::spawn_ring_dakkon_no_gi_a(float *packet, int xoff)
+__forceinline void Komachi::spawn_ring_dakkon_no_gi_a(float *params, int xoff)
 {
-    if (packet[0] >= 0.0f && packet[0] <= 180.0f) {
+    if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f) {
         int direction = ufacing();
         float y = position_y;
         float x = xoff == 0
                       ? position_x
                       : static_cast<float>(xoff * static_cast<signed char>(direction) + position_x);
-        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA, x, y, direction, 1, packet, 3);
+        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA, x, y, direction, 1, params, 3);
     } else {
         int direction = ufacing();
         float y = position_y;
         float x = xoff == 0
                       ? position_x
                       : static_cast<float>(xoff * static_cast<signed char>(direction) + position_x);
-        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA, x, y, direction, -1, packet, 3);
+        spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA, x, y, direction, -1, params, 3);
     }
 }
 
@@ -1907,15 +1912,15 @@ void Komachi::update_action()
             float params[3] = {0.0f, 85.0f, 4.0f};
             spawn_owned_object_via_manager(KomachiObjectShotC, 84 * signed_facing() + position_x,
                                            position_y, ufacing(), 1, params, 3);
-            params[0] =
+            params[SpawnParamHeading] =
                 (static_cast<float>(static_cast<unsigned>(selector_random_roll(80)))) - 40.0;
-            params[1] =
+            params[SpawnParamTilt1] =
                 (static_cast<float>(static_cast<unsigned>(selector_random_roll(80)))) - 40.0;
             spawn_owned_object_via_manager(KomachiObjectShotC, 84 * signed_facing() + position_x,
                                            position_y, ufacing(), 1, params, 3);
-            params[0] =
+            params[SpawnParamHeading] =
                 (static_cast<float>(static_cast<unsigned>(selector_random_roll(80)))) - 40.0;
-            params[1] =
+            params[SpawnParamTilt1] =
                 (static_cast<float>(static_cast<unsigned>(selector_random_roll(80)))) - 40.0;
             spawn_owned_object_via_manager(KomachiObjectShotC, 84 * signed_facing() + position_x,
                                            position_y, ufacing(), 1, params, 3);
@@ -2143,7 +2148,7 @@ void Komachi::update_action()
         if (!sequence_index && !frame_timer && frame_index == 10) {
             float params[3] = {0.0f, 10.0f, 0.0f};
             if (skill_levels[KomachiLevelPassingHitodama] >= 4)
-                params[2] = 2.0f;
+                params[SpawnParamVariant] = 2.0f;
             if (facing == 1)
                 spawn_owned_object_via_manager(KomachiObjectPassingHitodama,
                                                g_battle_camera.viewport_right + 100.0, position_y,
@@ -2165,7 +2170,7 @@ void Komachi::update_action()
         if (!sequence_index && !frame_timer && frame_index == 10) {
             float params[3] = {0.0f, 10.0f, 0.0f};
             if (skill_levels[KomachiLevelPassingHitodama] >= 4)
-                params[2] = 2.0f;
+                params[SpawnParamVariant] = 2.0f;
             if (facing == -1)
                 spawn_owned_object_via_manager(KomachiObjectPassingHitodama,
                                                g_battle_camera.viewport_right + 100.0, position_y,
@@ -2236,13 +2241,13 @@ void Komachi::update_action()
             if (peer()->current_action <= FighterSkillActionLast) {
                 float params[3] = {0.0f, 0.0f, 1.0f};
                 spawn_offset(KomachiObjectDakkonNoGiB, 0, 100.0, params, 3);
-                params[1] = 1.0f;
+                params[SpawnParamSpeed] = 1.0f;
                 spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
                                                peer()->position_y + 100.0, ufacing(), 1, params, 3);
-                params[1] = 0.0f;
-                params[2] = 2.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 2.0f;
                 spawn_offset(KomachiObjectDakkonNoGiB, 0, 100.0, params, 3);
-                params[1] = 1.0f;
+                params[SpawnParamSpeed] = 1.0f;
                 spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
                                                peer()->position_y + 100.0, ufacing(), 1, params, 3);
                 if (skill_levels[KomachiLevelDakkonNoGi] != 4) {
@@ -2251,12 +2256,13 @@ void Komachi::update_action()
                 }
                 if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
                     for (int angle = 0; angle < 360; angle += 45) {
-                        params[0] =
+                        params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
                             (angle + 30.0);
-                        params[1] = 13.0f;
-                        params[2] = 2.0f;
-                        if (params[0] >= 0.0f && params[0] <= 180.0f)
+                        params[SpawnParamSpeed] = 13.0f;
+                        params[SpawnParamVariant] = 2.0f;
+                        if (params[SpawnParamHeading] >= 0.0f &&
+                            params[SpawnParamHeading] <= 180.0f)
                             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA, position_x,
                                                            position_y, facing, 1, params, 3);
                         else
@@ -2266,12 +2272,13 @@ void Komachi::update_action()
                 }
                 if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))) {
                     for (int angle = 0; angle < 360; angle += 45) {
-                        params[0] =
+                        params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
                             (angle + 30.0);
-                        params[1] = 13.0f;
-                        params[2] = 2.0f;
-                        if (!(params[0] >= 0.0f && params[0] <= 180.0f))
+                        params[SpawnParamSpeed] = 13.0f;
+                        params[SpawnParamVariant] = 2.0f;
+                        if (!(params[SpawnParamHeading] >= 0.0f &&
+                              params[SpawnParamHeading] <= 180.0f))
                             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA,
                                                            peer()->position_x, peer()->position_y,
                                                            facing, -1, params, 3);
@@ -2306,7 +2313,7 @@ void Komachi::update_action()
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, position_y + 100.0,
                                            ufacing(), -1, params, 3);
-            params[1] = 1.0f;
+            params[SpawnParamSpeed] = 1.0f;
             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, position_y + 100.0,
                                            ufacing(), -1, params, 3);
         }
@@ -2324,23 +2331,24 @@ void Komachi::update_action()
             if (peer()->current_action <= FighterSkillActionLast) {
                 float params[3] = {0.0f, 0.0f, 1.0f};
                 spawn_offset(KomachiObjectDakkonNoGiB, 0, 100.0, params, 3);
-                params[1] = 1.0f;
+                params[SpawnParamSpeed] = 1.0f;
                 spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
                                                peer()->position_y + 100.0, ufacing(), 1, params, 3);
-                params[1] = 0.0f;
-                params[2] = 2.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 2.0f;
                 spawn_offset(KomachiObjectDakkonNoGiB, 0, 100.0, params, 3);
-                params[1] = 1.0f;
+                params[SpawnParamSpeed] = 1.0f;
                 spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
                                                peer()->position_y + 100.0, ufacing(), 1, params, 3);
                 if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
                     for (int angle = 0; angle < 360; angle += 45) {
-                        params[0] =
+                        params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
                             (angle + 30.0);
-                        params[1] = 13.0f;
-                        params[2] = 2.0f;
-                        if (params[0] >= 0.0f && params[0] <= 180.0f)
+                        params[SpawnParamSpeed] = 13.0f;
+                        params[SpawnParamVariant] = 2.0f;
+                        if (params[SpawnParamHeading] >= 0.0f &&
+                            params[SpawnParamHeading] <= 180.0f)
                             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA, position_x,
                                                            position_y, facing, 1, params, 3);
                         else
@@ -2350,12 +2358,13 @@ void Komachi::update_action()
                 }
                 if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))) {
                     for (int angle = 0; angle < 360; angle += 45) {
-                        params[0] =
+                        params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
                             (angle + 30.0);
-                        params[1] = 13.0f;
-                        params[2] = 2.0f;
-                        if (!(params[0] >= 0.0f && params[0] <= 180.0f))
+                        params[SpawnParamSpeed] = 13.0f;
+                        params[SpawnParamVariant] = 2.0f;
+                        if (!(params[SpawnParamHeading] >= 0.0f &&
+                              params[SpawnParamHeading] <= 180.0f))
                             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA,
                                                            peer()->position_x, peer()->position_y,
                                                            facing, -1, params, 3);
@@ -2406,7 +2415,7 @@ void Komachi::update_action()
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, position_y + 100.0,
                                            ufacing(), -1, params, 3);
-            params[1] = 1.0f;
+            params[SpawnParamSpeed] = 1.0f;
             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, position_y + 100.0,
                                            ufacing(), -1, params, 3);
         }
@@ -2424,23 +2433,24 @@ void Komachi::update_action()
             if (peer()->current_action <= FighterSkillActionLast) {
                 float params[3] = {0.0f, 0.0f, 1.0f};
                 spawn_offset(KomachiObjectDakkonNoGiB, 0, 100.0, params, 3);
-                params[1] = 1.0f;
+                params[SpawnParamSpeed] = 1.0f;
                 spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
                                                peer()->position_y + 100.0, ufacing(), 1, params, 3);
-                params[1] = 0.0f;
-                params[2] = 2.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 2.0f;
                 spawn_offset(KomachiObjectDakkonNoGiB, 0, 100.0, params, 3);
-                params[1] = 1.0f;
+                params[SpawnParamSpeed] = 1.0f;
                 spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
                                                peer()->position_y + 100.0, ufacing(), 1, params, 3);
                 if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
                     for (int angle = 0; angle < 360; angle += 45) {
-                        params[0] =
+                        params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
                             (angle + 30.0);
-                        params[1] = 13.0f;
-                        params[2] = 2.0f;
-                        if (params[0] >= 0.0f && params[0] <= 180.0f)
+                        params[SpawnParamSpeed] = 13.0f;
+                        params[SpawnParamVariant] = 2.0f;
+                        if (params[SpawnParamHeading] >= 0.0f &&
+                            params[SpawnParamHeading] <= 180.0f)
                             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA, position_x,
                                                            position_y, facing, 1, params, 3);
                         else
@@ -2450,12 +2460,13 @@ void Komachi::update_action()
                 }
                 if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))) {
                     for (int angle = 0; angle < 360; angle += 45) {
-                        params[0] =
+                        params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
                             (angle + 30.0);
-                        params[1] = 13.0f;
-                        params[2] = 2.0f;
-                        if (!(params[0] >= 0.0f && params[0] <= 180.0f))
+                        params[SpawnParamSpeed] = 13.0f;
+                        params[SpawnParamVariant] = 2.0f;
+                        if (!(params[SpawnParamHeading] >= 0.0f &&
+                              params[SpawnParamHeading] <= 180.0f))
                             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA,
                                                            peer()->position_x, peer()->position_y,
                                                            facing, -1, params, 3);
@@ -2494,7 +2505,7 @@ void Komachi::update_action()
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, position_y + 100.0,
                                            ufacing(), -1, params, 3);
-            params[1] = 1.0f;
+            params[SpawnParamSpeed] = 1.0f;
             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, position_y + 100.0,
                                            ufacing(), -1, params, 3);
         }
@@ -2512,23 +2523,24 @@ void Komachi::update_action()
             if (peer()->current_action <= FighterSkillActionLast) {
                 float params[3] = {0.0f, 0.0f, 1.0f};
                 spawn_offset(KomachiObjectDakkonNoGiB, 0, 100.0, params, 3);
-                params[1] = 1.0f;
+                params[SpawnParamSpeed] = 1.0f;
                 spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
                                                peer()->position_y + 100.0, ufacing(), 1, params, 3);
-                params[1] = 0.0f;
-                params[2] = 2.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 2.0f;
                 spawn_offset(KomachiObjectDakkonNoGiB, 0, 100.0, params, 3);
-                params[1] = 1.0f;
+                params[SpawnParamSpeed] = 1.0f;
                 spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
                                                peer()->position_y + 100.0, ufacing(), 1, params, 3);
                 if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
                     for (int angle = 0; angle < 360; angle += 45) {
-                        params[0] =
+                        params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
                             (angle + 30.0);
-                        params[1] = 13.0f;
-                        params[2] = 2.0f;
-                        if (params[0] >= 0.0f && params[0] <= 180.0f)
+                        params[SpawnParamSpeed] = 13.0f;
+                        params[SpawnParamVariant] = 2.0f;
+                        if (params[SpawnParamHeading] >= 0.0f &&
+                            params[SpawnParamHeading] <= 180.0f)
                             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA, position_x,
                                                            position_y, facing, 1, params, 3);
                         else
@@ -2538,12 +2550,13 @@ void Komachi::update_action()
                 }
                 if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))) {
                     for (int angle = 0; angle < 360; angle += 45) {
-                        params[0] =
+                        params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
                             (angle + 30.0);
-                        params[1] = 13.0f;
-                        params[2] = 2.0f;
-                        if (!(params[0] >= 0.0f && params[0] <= 180.0f))
+                        params[SpawnParamSpeed] = 13.0f;
+                        params[SpawnParamVariant] = 2.0f;
+                        if (!(params[SpawnParamHeading] >= 0.0f &&
+                              params[SpawnParamHeading] <= 180.0f))
                             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA,
                                                            peer()->position_x, peer()->position_y,
                                                            facing, -1, params, 3);
@@ -2594,7 +2607,7 @@ void Komachi::update_action()
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, position_y + 100.0,
                                            ufacing(), -1, params, 3);
-            params[1] = 1.0f;
+            params[SpawnParamSpeed] = 1.0f;
             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, position_x, position_y + 100.0,
                                            ufacing(), -1, params, 3);
         }
@@ -2739,9 +2752,9 @@ void Komachi::update_action()
             spawn_owned_object_via_manager(KomachiObjectUnlistedSkill,
                                            20 * signed_facing() * (count_0 + 1) + position_x,
                                            position_y, ufacing(), 1, params, 3);
-            params[0] = mt19937_next_u32() % 360u;
-            params[1] = 0.0f;
-            params[2] = 1.0f;
+            params[SpawnParamHeading] = mt19937_next_u32() % 360u;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 1.0f;
             spawn_owned_object_via_manager(KomachiObjectShotC,
                                            20 * signed_facing() * (count_0 + 1) + position_x,
                                            position_y, ufacing(), 1, params, 3);
@@ -2957,15 +2970,15 @@ void Komachi::update_action()
             if (!sequence_time && !frame_timer && !frame_index) {
                 float params[3];
                 for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
-                    params[0] = n * 45.0;
-                    params[1] = 0.0f;
-                    params[2] = 0.0f;
+                    params[SpawnParamHeading] = n * 45.0;
+                    params[SpawnParamRadius1] = 0.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_offset(KomachiObjectFushakuShinmyou, 0, 100.0, params, 3);
                 }
                 for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
-                    params[0] = n * 45.0;
-                    params[1] = 0.0f;
-                    params[2] = 1.0f;
+                    params[SpawnParamHeading] = n * 45.0;
+                    params[SpawnParamRadius1] = 0.0f;
+                    params[SpawnParamVariant] = 1.0f;
                     spawn_owned_object_via_manager(KomachiObjectFushakuShinmyou, peer()->position_x,
                                                    peer()->position_y + 100.0, ufacing(), 1, params,
                                                    3);
@@ -2981,33 +2994,33 @@ void Komachi::update_action()
                 shake_camera(3.0f);
                 float params[3];
                 ring_dakkon_no_gi_a_at(params, 120);
-                params[0] = 0.0f;
-                params[1] = 0.0f;
-                params[2] = 5.0f;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 5.0f;
                 spawn_owned_object_via_manager(KomachiObjectFushakuShinmyou, peer()->position_x,
                                                peer()->position_y + 100.0, ufacing(), 1, params, 3);
                 for (int n = 6; n; --n) {
-                    params[0] = static_cast<unsigned>(selector_random_roll(360));
-                    params[1] =
+                    params[SpawnParamHeading] = static_cast<unsigned>(selector_random_roll(360));
+                    params[SpawnParamSpeed] =
                         (static_cast<float>(static_cast<unsigned>(selector_random_roll(75)))) *
                             0.1f +
                         10.0;
-                    params[2] = 4.0f;
+                    params[SpawnParamVariant] = 4.0f;
                     spawn_owned_object_via_manager(KomachiObjectFushakuShinmyou, peer()->position_x,
                                                    peer()->position_y + 100.0, ufacing(), 1, params,
                                                    3);
                 }
-                params[0] = 0.0f;
-                params[1] = 0.0f;
-                params[2] = 5.0f;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 5.0f;
                 spawn_offset(KomachiObjectFushakuShinmyou, 0, 100.0, params, 3);
                 for (int n = 6; n; --n) {
-                    params[0] = static_cast<unsigned>(selector_random_roll(360));
-                    params[1] =
+                    params[SpawnParamHeading] = static_cast<unsigned>(selector_random_roll(360));
+                    params[SpawnParamSpeed] =
                         (static_cast<float>(static_cast<unsigned>(selector_random_roll(75)))) *
                             0.1f +
                         10.0;
-                    params[2] = 4.0f;
+                    params[SpawnParamVariant] = 4.0f;
                     spawn_owned_object_via_manager(KomachiObjectFushakuShinmyou, position_x,
                                                    position_y, ufacing(), 1, params, 3);
                 }
@@ -3077,7 +3090,7 @@ void Komachi::update_action()
                 spawn_owned_object_via_manager(KomachiObjectMugenNoHazama,
                                                200 * signed_facing() + position_x, position_y,
                                                ufacing(), 1, params, 3);
-                params[2] = 4.0f;
+                params[SpawnParamVariant] = 4.0f;
                 spawn_owned_object_via_manager(KomachiObjectMugenNoHazama,
                                                200 * signed_facing() + position_x, position_y,
                                                ufacing(), -1, params, 3);
@@ -3160,7 +3173,7 @@ void Komachi::update_action()
             flag_0 = 1;
             float params[3];
             ring_dakkon_no_gi_a_at(params, 112);
-            params[2] = 6.0f;
+            params[SpawnParamVariant] = 6.0f;
             spawn_owned_object_via_manager(KomachiStoryObjectAwakenedJibakurei,
                                            112 * signed_facing() + position_x, position_y,
                                            ufacing(), 1, params, 3);
@@ -3175,23 +3188,24 @@ void Komachi::update_action()
             play_character_sound(19);
             float params[3];
             for (int angle = 0; angle < 360; angle += 45) {
-                params[0] = (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
-                            (angle + 30.0);
-                params[1] = 13.0f;
-                params[2] = 2.0f;
-                if (!(params[0] >= 0.0f && params[0] <= 180.0f))
+                params[SpawnParamHeading] =
+                    (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
+                    (angle + 30.0);
+                params[SpawnParamSpeed] = 13.0f;
+                params[SpawnParamVariant] = 2.0f;
+                if (!(params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f))
                     spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA, position_x, position_y,
                                                    ufacing(), -1, params, 3);
                 else
                     spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA, position_x, position_y,
                                                    ufacing(), 1, params, 3);
             }
-            params[0] = 0.0f;
-            params[1] = 10.0f;
-            params[2] = 0.0f;
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 10.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(KomachiStoryObjectSenbetsuScythe, peer()->position_x,
                                            position_y, ufacing(), 1, params, 3);
-            params[2] = 4.0f;
+            params[SpawnParamVariant] = 4.0f;
             spawn_owned_object_via_manager(KomachiStoryObjectSenbetsuScythe, peer()->position_x,
                                            position_y, ufacing(), -1, params, 3);
         }
@@ -3199,30 +3213,30 @@ void Komachi::update_action()
             float params[3];
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
-                params[0] = 0.0f;
-                params[1] = -80.0f;
-                params[2] = 13.0f;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamVelocityY1] = -80.0f;
+                params[SpawnParamVariant] = 13.0f;
                 spawn_owned_object_via_manager(KomachiStoryObjectSenbetsuScythe, peer()->position_x,
                                                1000.0f, facing, 1, params, 3);
                 break;
             case DifficultyHard:
-                params[0] = 0.0f;
-                params[1] = -70.0f;
-                params[2] = 12.0f;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamVelocityY1] = -70.0f;
+                params[SpawnParamVariant] = 12.0f;
                 spawn_owned_object_via_manager(KomachiStoryObjectSenbetsuScythe, peer()->position_x,
                                                1000.0f, facing, 1, params, 3);
                 break;
             case DifficultyNormal:
-                params[0] = 0.0f;
-                params[1] = -60.0f;
-                params[2] = 11.0f;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamVelocityY1] = -60.0f;
+                params[SpawnParamVariant] = 11.0f;
                 spawn_owned_object_via_manager(KomachiStoryObjectSenbetsuScythe, peer()->position_x,
                                                1000.0f, facing, 1, params, 3);
                 break;
             case DifficultyEasy:
-                params[0] = 0.0f;
-                params[1] = -50.0f;
-                params[2] = 10.0f;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamVelocityY1] = -50.0f;
+                params[SpawnParamVariant] = 10.0f;
                 spawn_owned_object_via_manager(KomachiStoryObjectSenbetsuScythe, peer()->position_x,
                                                1000.0f, facing, 1, params, 3);
                 break;
@@ -3241,83 +3255,83 @@ void Komachi::update_action()
             float jitter =
                 (static_cast<float>(static_cast<unsigned>(selector_random_roll(20)))) - 10.0;
             float coord;
-            float packet[3];
+            float params[3];
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
                 for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
                     coord = n * 45.0 + base_angle;
-                    packet[0] = n * 45.0 + base_angle + jitter + 180.0;
-                    packet[1] = 6.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = n * 45.0 + base_angle + jitter + 180.0;
+                    params[SpawnParamSpeed] = 6.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(
                         KomachiStoryObjectSoulGameA,
                         lookup_orientation_cosine_quantized_abs(-coord) * 500.0 * facing +
                             attack_state.opponent->position_x,
                         lookup_orientation_sine_quantized_abs(-coord) * 500.0 +
                             attack_state.opponent->position_y + 100.0,
-                        facing, 1, packet, 3);
+                        facing, 1, params, 3);
                 }
                 for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
                     double angle = n * 45.0 + base_angle + 22.5;
                     coord = angle + 180.0;
-                    packet[0] = angle + jitter;
-                    packet[1] = 4.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = angle + jitter;
+                    params[SpawnParamSpeed] = 4.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(
                         KomachiStoryObjectSoulGameA,
                         lookup_orientation_cosine_quantized_abs(-coord) * 500.0 * facing +
                             attack_state.opponent->position_x,
                         lookup_orientation_sine_quantized_abs(-coord) * 500.0 +
                             attack_state.opponent->position_y + 100.0,
-                        facing, 1, packet, 3);
+                        facing, 1, params, 3);
                 }
                 break;
             case DifficultyHard:
                 for (float n = 0.0f; n < 12.0f; n = n + 1.0) {
                     double angle = n * 30.0 + base_angle;
                     coord = angle + 180.0;
-                    packet[0] = angle + jitter;
-                    packet[1] = 5.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = angle + jitter;
+                    params[SpawnParamSpeed] = 5.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(
                         KomachiStoryObjectSoulGameA,
                         lookup_orientation_cosine_quantized_abs(-coord) * 500.0 * facing +
                             attack_state.opponent->position_x,
                         lookup_orientation_sine_quantized_abs(-coord) * 500.0 +
                             attack_state.opponent->position_y + 100.0,
-                        facing, 1, packet, 3);
+                        facing, 1, params, 3);
                 }
                 break;
             case DifficultyNormal:
                 for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
                     double angle = n * 45.0 + base_angle;
                     coord = angle + 180.0;
-                    packet[0] = angle + jitter;
-                    packet[1] = 5.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = angle + jitter;
+                    params[SpawnParamSpeed] = 5.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(
                         KomachiStoryObjectSoulGameA,
                         lookup_orientation_cosine_quantized_abs(-coord) * 500.0 * facing +
                             attack_state.opponent->position_x,
                         lookup_orientation_sine_quantized_abs(-coord) * 500.0 +
                             attack_state.opponent->position_y + 100.0,
-                        facing, 1, packet, 3);
+                        facing, 1, params, 3);
                 }
                 break;
             case DifficultyEasy:
                 for (float n = 0.0f; n < 6.0f; n = n + 1.0) {
                     double angle = n * 60.0 + base_angle;
                     coord = angle + 180.0;
-                    packet[0] = angle + jitter;
-                    packet[1] = 5.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = angle + jitter;
+                    params[SpawnParamSpeed] = 5.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(
                         KomachiStoryObjectSoulGameA,
                         lookup_orientation_cosine_quantized_abs(-coord) * 500.0 * facing +
                             attack_state.opponent->position_x,
                         lookup_orientation_sine_quantized_abs(-coord) * 500.0 +
                             attack_state.opponent->position_y + 100.0,
-                        facing, 1, packet, 3);
+                        facing, 1, params, 3);
                 }
                 break;
             }
@@ -3332,7 +3346,7 @@ void Komachi::update_action()
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(KomachiStoryObjectSoulGameB, position_x,
                                            position_y + 100.0, ufacing(), -1, params, 3);
-            params[1] = 1.0f;
+            params[SpawnParamSpeed] = 1.0f;
             spawn_owned_object_via_manager(KomachiStoryObjectSoulGameB, position_x,
                                            position_y + 100.0, ufacing(), -1, params, 3);
         }
@@ -3340,23 +3354,24 @@ void Komachi::update_action()
             if (peer()->current_action <= FighterSkillActionLast) {
                 float params[3] = {0.0f, 0.0f, 1.0f};
                 spawn_offset(KomachiStoryObjectSoulGameB, 0, 100.0, params, 3);
-                params[1] = 1.0f;
+                params[SpawnParamSpeed] = 1.0f;
                 spawn_owned_object_via_manager(KomachiStoryObjectSoulGameB, peer()->position_x,
                                                peer()->position_y + 100.0, ufacing(), 1, params, 3);
-                params[1] = 0.0f;
-                params[2] = 2.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 2.0f;
                 spawn_offset(KomachiStoryObjectSoulGameB, 0, 100.0, params, 3);
-                params[1] = 1.0f;
+                params[SpawnParamSpeed] = 1.0f;
                 spawn_owned_object_via_manager(KomachiStoryObjectSoulGameB, peer()->position_x,
                                                peer()->position_y + 100.0, ufacing(), 1, params, 3);
                 if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
                     for (int angle = 0; angle < 360; angle += 45) {
-                        params[0] =
+                        params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
                             (angle + 30.0);
-                        params[1] = 13.0f;
-                        params[2] = 2.0f;
-                        if (params[0] >= 0.0f && params[0] <= 180.0f)
+                        params[SpawnParamSpeed] = 13.0f;
+                        params[SpawnParamVariant] = 2.0f;
+                        if (params[SpawnParamHeading] >= 0.0f &&
+                            params[SpawnParamHeading] <= 180.0f)
                             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA, position_x,
                                                            position_y, facing, 1, params, 3);
                         else
@@ -3366,12 +3381,13 @@ void Komachi::update_action()
                 }
                 if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))) {
                     for (int angle = 0; angle < 360; angle += 45) {
-                        params[0] =
+                        params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
                             (angle + 30.0);
-                        params[1] = 13.0f;
-                        params[2] = 2.0f;
-                        if (!(params[0] >= 0.0f && params[0] <= 180.0f))
+                        params[SpawnParamSpeed] = 13.0f;
+                        params[SpawnParamVariant] = 2.0f;
+                        if (!(params[SpawnParamHeading] >= 0.0f &&
+                              params[SpawnParamHeading] <= 180.0f))
                             spawn_owned_object_via_manager(KomachiObjectDakkonNoGiA,
                                                            peer()->position_x, peer()->position_y,
                                                            ufacing(), -1, params, 3);

@@ -129,23 +129,23 @@ void MarisaObject::finalize_action()
         scale_y = scale_x = random_float(50) * 0.01f + 0.5;
         return;
     case MarisaObjectRadialStrike: {
-        float payload[4];
+        float params[4];
         attack_state.skill_index = 4;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             growth_0 = 5;
             attack_state.remaining_hits = 1;
             for (int n = 0; n < 16; ++n) {
-                payload[0] = 80.0 - random_float(160);
-                payload[1] = random_float(250) * 0.1f + 10.0;
-                payload[2] = 3;
-                payload[3] = random_float(45);
+                params[SpawnParamHeading] = 80.0 - random_float(160);
+                params[SpawnParamSpeed] = random_float(250) * 0.1f + 10.0;
+                params[SpawnParamVariant] = 3;
+                params[SpawnParamDuration3] = random_float(45);
                 SPAWN_UNPARENTED(MarisaObjectRadialStrike, 1, 4);
             }
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 4;
-            payload[3] = 0;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 4;
+            params[SpawnParamDuration3] = 0;
             SPAWN_UNPARENTED(MarisaObjectRadialStrike, 1, 4);
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = spawn_params[SpawnParamHeading];
@@ -187,24 +187,24 @@ void MarisaObject::finalize_action()
         }
         return;
     case MarisaObjectGroundStardust: {
-        float payload[3];
+        float params[3];
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             velocity_y = 10;
             velocity_x = spawn_params[SpawnParamVelocityX0];
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 7;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 7;
             SPAWN_PARENTED(MarisaObjectGroundStardust, -1, 3);
         }
         if (sequence_index == 1) {
             velocity_y = -25;
             velocity_x = 5;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 7;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 7;
             SPAWN_PARENTED(MarisaObjectGroundStardust, -1, 3);
         }
         if (sequence_index == 5) {
@@ -214,7 +214,7 @@ void MarisaObject::finalize_action()
         return;
     }
     case MarisaObjectDevildomTorchB: {
-        float payload[1];
+        float params[1];
         attack_state.skill_index = 6;
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant0]);
@@ -224,9 +224,9 @@ void MarisaObject::finalize_action()
         }
         if (sequence_index == 5) {
             velocity_y = spawn_params[SpawnParamVelocityY1];
-            payload[0] = 7;
+            params[SpawnParamVariant0] = 7;
             SPAWN_UNPARENTED(MarisaObjectDevildomTorchB, 1, 1);
-            payload[0] = 8;
+            params[SpawnParamVariant0] = 8;
             SPAWN_UNPARENTED(MarisaObjectDevildomTorchB, -1, 1);
         }
         if (sequence_index == 6)
@@ -234,25 +234,25 @@ void MarisaObject::finalize_action()
         return;
     }
     case MarisaObjectUnlistedSkillSlot3: {
-        float payload[3];
+        float params[3];
         attack_state.skill_index = 10;
         select_sequence(spawn_params[SpawnParamVariant]);
         graze_count = 0;
         if (sequence_index <= 5) {
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 12;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 12;
             SPAWN_PARENTED(MarisaObjectUnlistedSkillSlot3, -1, 3);
         } else {
             rotation_z = spawn_params[SpawnParamHeading];
         }
         if (sequence_index == 6) {
             attack_state.remaining_hits = 1;
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0;
-            payload[2] = 7;
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 7;
             SPAWN_PARENTED(MarisaObjectUnlistedSkillSlot3, -1, 3);
-            payload[2] = 8;
+            params[SpawnParamVariant] = 8;
             SPAWN_PARENTED(MarisaObjectUnlistedSkillSlot3, -1, 3);
         }
         return;
@@ -416,7 +416,7 @@ void MarisaObject::finalize_action()
             rotation_z = modulo_float(360);
         return;
     case MarisaObjectMeteonicShower: {
-        float payload[4];
+        float params[4];
         if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
             spin_0 = 8;
         else
@@ -425,33 +425,33 @@ void MarisaObject::finalize_action()
         set_sequence_frame(spawn_params[SpawnParamFrame3]);
         if (sequence_index < 4 && frame_index == 0) {
             rotation_z = random_float(360);
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 4;
-            payload[3] = sequence_index;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 4;
+            params[SpawnParamFrame3] = sequence_index;
             attack_state.remaining_hits = 1;
             attack_state.collision_result = 0;
             owner_character->spawn_owned_object_via_manager(MarisaObjectMeteonicShower, position_x,
-                                                            position_y, facing, 1, payload, 4);
+                                                            position_y, facing, 1, params, 4);
         }
         if (sequence_index < 4 && frame_index == 1)
             rotation_z = spawn_params[SpawnParamHeading];
         return;
     }
     case MarisaObjectLuminousStrike: {
-        float payload[4];
+        float params[4];
         select_sequence(spawn_params[SpawnParamVariant]);
         set_sequence_frame(spawn_params[SpawnParamFrame3]);
         if (sequence_index == 0) {
             rate_0 = 5;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 3;
-            payload[3] = 0;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 3;
+            params[SpawnParamFrame3] = 0;
             attack_state.remaining_hits = 6;
             SPAWN_UNPARENTED(MarisaObjectLuminousStrike, 1, 4);
-            payload[2] = 4;
-            payload[3] = 0;
+            params[SpawnParamVariant] = 4;
+            params[SpawnParamFrame3] = 0;
             SPAWN_PARENTED(MarisaObjectLuminousStrike, 1, 4);
         }
         if (sequence_index == 2) {
@@ -485,7 +485,7 @@ void MarisaObject::finalize_action()
             growth_0 = 0.75f;
         return;
     case MarisaObjectUnlistedSpell212: {
-        float payload[4];
+        float params[4];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             velocity_y = 10;
@@ -501,17 +501,17 @@ void MarisaObject::finalize_action()
             growth_0 = 1;
             attack_state.remaining_hits = 1;
             for (int n = 0; n < 3; ++n) {
-                payload[0] = -modulo_float(180);
-                payload[1] = modulo_float(50) * 0.1f + 15.0;
-                payload[2] = 5;
-                payload[3] = random_float(15);
-                if (payload[0] < 0)
+                params[SpawnParamHeading] = -modulo_float(180);
+                params[SpawnParamSpeed] = modulo_float(50) * 0.1f + 15.0;
+                params[SpawnParamVariant] = 5;
+                params[SpawnParamDuration3] = random_float(15);
+                if (params[SpawnParamHeading] < 0)
                     side_0 = 1;
                 else
                     side_0 = -1;
                 spawn_unparented_related_object(MarisaObjectUnlistedSpell212,
                                                 (facing * sequence_time * 20) + position_x,
-                                                position_y, facing, side_0, payload, 4);
+                                                position_y, facing, side_0, params, 4);
             }
         }
         if (sequence_index == 4)
@@ -541,7 +541,7 @@ void MarisaObject::finalize_action()
         }
         return;
     case MarisaObjectFruitfulMasterSpark: {
-        float payload[4];
+        float params[4];
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1 || sequence_index == 3 || sequence_index == 5)
@@ -557,16 +557,16 @@ void MarisaObject::finalize_action()
             scale_y = 0;
         }
         if (sequence_index == 11) {
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0;
-            payload[2] = 10;
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 10;
             SPAWN_PARENTED(MarisaObjectFruitfulMasterSpark, 1, 3);
-            payload[1] = 5;
-            payload[2] = 9;
-            payload[3] = 0.2f;
+            params[SpawnParamSpeed] = 5;
+            params[SpawnParamVariant] = 9;
+            params[SpawnParamGrowth3] = 0.2f;
             SPAWN_PARENTED(MarisaObjectFruitfulMasterSpark, 1, 4);
-            payload[1] = 15;
-            payload[3] = 0.4f;
+            params[SpawnParamSpeed] = 15;
+            params[SpawnParamGrowth3] = 0.4f;
             SPAWN_PARENTED(MarisaObjectFruitfulMasterSpark, 1, 4);
         }
         if (sequence_index == 12)
@@ -574,7 +574,7 @@ void MarisaObject::finalize_action()
         return;
     }
     case MarisaStoryObjectPolarisUnique: {
-        float payload[4];
+        float params[4];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index <= 3) {
             rotation_z = random_float(360);
@@ -582,10 +582,10 @@ void MarisaObject::finalize_action()
             target_x_0 = attack_state.opponent->position_x;
             target_y_1 = attack_state.opponent->position_y + 100.0;
             replace_secondary_animation(sequence_index + 991, 30, 10, 1, RenderBlendAdditive);
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = sequence_index + 4;
-            payload[3] = 0;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = sequence_index + 4;
+            params[SpawnParamUnread3] = 0;
             SPAWN_UNPARENTED(MarisaStoryObjectPolarisUnique, 1, 4);
             spin_2 = random_float(10) - 5.0;
         }
@@ -646,21 +646,21 @@ void MarisaObject::finalize_action()
         return;
     // No move creates this object.
     case 910: {
-        float payload[3];
+        float params[3];
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             velocity_x = 0;
             velocity_y = 0;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 2;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 2;
             SPAWN_PARENTED(910, 1, 3);
         }
         if (sequence_index == 3) {
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 4;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 4;
             SPAWN_PARENTED(910, 1, 3);
         }
         if (sequence_index == 4)
@@ -671,9 +671,9 @@ void MarisaObject::finalize_action()
             rotation_z = spawn_params[SpawnParamHeading];
         }
         if (sequence_index == 6) {
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 7;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 7;
             SPAWN_PARENTED(910, 1, 3);
         }
         if (sequence_index == 8) {
@@ -711,7 +711,7 @@ void MarisaObject::finalize_action()
         }
         return;
     case MarisaStoryObjectFruitfulMasterSpark: {
-        float payload[4];
+        float params[4];
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1 || sequence_index == 3 || sequence_index == 5)
@@ -727,16 +727,16 @@ void MarisaObject::finalize_action()
             scale_y = 0;
         }
         if (sequence_index == 11) {
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0;
-            payload[2] = 10;
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 10;
             SPAWN_PARENTED(MarisaStoryObjectFruitfulMasterSpark, 1, 3);
-            payload[1] = 5;
-            payload[2] = 9;
-            payload[3] = 0.2f;
+            params[SpawnParamSpeed] = 5;
+            params[SpawnParamVariant] = 9;
+            params[SpawnParamGrowth3] = 0.2f;
             SPAWN_PARENTED(MarisaStoryObjectFruitfulMasterSpark, 1, 4);
-            payload[1] = 15;
-            payload[3] = 0.4f;
+            params[SpawnParamSpeed] = 15;
+            params[SpawnParamGrowth3] = 0.4f;
             SPAWN_PARENTED(MarisaStoryObjectFruitfulMasterSpark, 1, 4);
         }
         if (sequence_index == 12)
@@ -752,14 +752,14 @@ void MarisaObject::finalize_action()
         return;
     // No move creates this object.
     case 989: {
-        float payload[3];
+        float params[3];
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 1;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamOffsetY1] = 0;
+            params[SpawnParamVariant] = 1;
             SPAWN_PARENTED(989, 1, 3);
             color_red = 0;
             color_green = 0;

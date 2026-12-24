@@ -547,27 +547,27 @@ void Yukari::finalize_action()
         return;
 
     case FighterStoryEntrance: {
-        float payload[3];
+        float params[3];
         zero_velocity_acceleration();
-        payload[0] = 0;
-        payload[1] = 0;
-        payload[2] = 0;
+        params[SpawnParamHeading] = 0;
+        params[SpawnParamGrowth1] = 0;
+        params[SpawnParamVariant] = 0;
         work_short_0 = 0;
         spawn_owned_object_via_manager(YukariStoryObjectEntrance, 360.0f, 100.0f, facing, -1,
-                                       payload, 3);
+                                       params, 3);
         play_character_sound(1);
         return;
     }
 
     case FighterStoryAltEntrance: {
-        float payload[3];
+        float params[3];
         zero_velocity_acceleration();
-        payload[0] = 0;
-        payload[1] = 0;
-        payload[2] = 0;
+        params[SpawnParamHeading] = 0;
+        params[SpawnParamGrowth1] = 0;
+        params[SpawnParamVariant] = 0;
         work_short_0 = 0;
         spawn_owned_object_via_manager(YukariStoryObjectEntrance, 920.0f, 100.0f, facing, -1,
-                                       payload, 3);
+                                       params, 3);
         play_character_sound(1);
         return;
     }

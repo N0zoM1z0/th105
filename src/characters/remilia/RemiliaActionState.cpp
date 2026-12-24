@@ -103,12 +103,12 @@ __forceinline void Remilia::normal_jump(float vx, float vy)
     }
 }
 
-__forceinline void Remilia::spawn_offset(int object, int xoff, double height, float *packet,
+__forceinline void Remilia::spawn_offset(int object, int xoff, double height, float *params,
                                          int count)
 {
     spawn_owned_object_via_manager(
         object, xoff == 0 ? position_x : static_cast<float>(xoff * facing + position_x),
-        position_y + height, facing, 1, packet, count);
+        position_y + height, facing, 1, params, count);
 }
 
 __forceinline void Remilia::recovery_jump(float vx, float vy)
@@ -156,8 +156,8 @@ __forceinline void Remilia::decelerate(double amount, bool clear)
 
 __forceinline void Remilia::spawn_melee(float variant)
 {
-    float packet[3] = {0.0f, 0.0f, variant};
-    spawn_owned_object_via_manager(RemiliaObjectMelee, position_x, position_y, facing, 1, packet,
+    float params[3] = {0.0f, 0.0f, variant};
+    spawn_owned_object_via_manager(RemiliaObjectMelee, position_x, position_y, facing, 1, params,
                                    3);
 }
 
@@ -192,14 +192,14 @@ __forceinline void Remilia::charge(int xoff, double y)
 __forceinline void Remilia::fan_shot_b(int count, int random_range, double bias, double speed,
                                        int x, double y)
 {
-    float packet[3];
+    float params[3];
     for (int n = 0; n < count; ++n) {
-        packet[0] =
+        params[SpawnParamHeading] =
             (static_cast<float>(static_cast<unsigned>(selector_random_roll(random_range)))) +
             (angle_2 - bias);
-        packet[1] = n + speed;
-        packet[2] = 0.0f;
-        spawn_offset(RemiliaObjectShotB, x, y, packet, 3);
+        params[SpawnParamSpeed] = n + speed;
+        params[SpawnParamVariant] = 0.0f;
+        spawn_offset(RemiliaObjectShotB, x, y, params, 3);
     }
 }
 
@@ -254,8 +254,8 @@ __forceinline void Remilia::air_shot_b(float low, float high, int x, double y)
 
 __forceinline void Remilia::spawn_shot_c(float angle, float speed, int x, double y)
 {
-    float packet[3] = {angle, speed, 0.0f};
-    spawn_offset(RemiliaObjectShotC, x, y, packet, 3);
+    float params[3] = {angle, speed, 0.0f};
+    spawn_offset(RemiliaObjectShotC, x, y, params, 3);
     play_character_sound(1);
 }
 
@@ -269,23 +269,24 @@ __forceinline void Remilia::start_shot_c(int x, double y, float angle)
 
 __forceinline void Remilia::ring_demon_lord_walk_a()
 {
-    float packet[3];
-    packet[2] = 0.0f;
-    packet[1] = 30.0f;
+    float params[3];
+    params[SpawnParamVariant] = 0.0f;
+    params[SpawnParamSpeed] = 30.0f;
     for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
-        packet[0] =
+        params[SpawnParamHeading] =
             (static_cast<float>(static_cast<unsigned>(selector_random_roll(25)))) + n * 45.0;
-        signed char layer = 2 * (lookup_orientation_sine_quantized_abs(packet[0]) >= 0.0) - 1;
+        signed char layer =
+            2 * (lookup_orientation_sine_quantized_abs(params[SpawnParamHeading]) >= 0.0) - 1;
         spawn_owned_object_via_manager(RemiliaObjectDemonLordWalkA, position_x, position_y, facing,
-                                       layer, packet, 3);
+                                       layer, params, 3);
     }
 }
 
 __forceinline void Remilia::spawn_vampire_claw(float variant)
 {
-    float packet[3] = {0.0f, 0.0f, variant};
+    float params[3] = {0.0f, 0.0f, variant};
     spawn_owned_object_via_manager(RemiliaObjectVampireClaw, position_x, position_y, facing, 1,
-                                   packet, 3);
+                                   params, 3);
 }
 
 __forceinline void Remilia::ring_servant_flier(float speed, bool charged)
@@ -307,18 +308,18 @@ __forceinline void Remilia::ring_servant_flier(float speed, bool charged)
         shot_count_1 = charged ? 7.0f : 5.0f;
         break;
     }
-    float packet[4];
+    float params[4];
     for (float n = 0.0f; n < shot_count_1; n = n + 1.0) {
-        packet[0] = 360.0 * n / shot_count_1;
-        packet[1] = speed;
-        packet[2] = 0.0f;
-        packet[3] = n * 5.0 + 60.0;
-        spawn_offset(RemiliaObjectServantFlier, 40, 102.0, packet, 4);
+        params[SpawnParamHeading] = 360.0 * n / shot_count_1;
+        params[SpawnParamSpeed] = speed;
+        params[SpawnParamVariant] = 0.0f;
+        params[SpawnParamDuration3] = n * 5.0 + 60.0;
+        spawn_offset(RemiliaObjectServantFlier, 40, 102.0, params, 4);
     }
-    packet[2] = 2.0f;
-    spawn_offset(RemiliaObjectServantFlier, 40, 102.0, packet, 3);
-    packet[2] = 3.0f;
-    spawn_offset(RemiliaObjectServantFlier, 40, 102.0, packet, 3);
+    params[SpawnParamVariant] = 2.0f;
+    spawn_offset(RemiliaObjectServantFlier, 40, 102.0, params, 3);
+    params[SpawnParamVariant] = 3.0f;
+    spawn_offset(RemiliaObjectServantFlier, 40, 102.0, params, 3);
 }
 
 __forceinline void Remilia::ground_servant_flier(unsigned &control, float speed)
@@ -359,10 +360,10 @@ __forceinline void Remilia::ground_chain_gang(unsigned &control)
     if (advance_animation())
         set_action(FighterStand);
     if (entry(1)) {
-        float packet[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-        spawn_offset(RemiliaObjectChainGang, 20, 100.0, packet, 4);
-        packet[2] = 1.0f;
-        spawn_offset(RemiliaObjectChainGang, 20, 100.0, packet, 4);
+        float params[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        spawn_offset(RemiliaObjectChainGang, 20, 100.0, params, 4);
+        params[SpawnParamVariant] = 1.0f;
+        spawn_offset(RemiliaObjectChainGang, 20, 100.0, params, 4);
         play_character_sound(16);
         consume_spirit(200, 120);
         charge_card_gauge(50);
@@ -376,30 +377,38 @@ __forceinline void Remilia::fan_demons_dinner_fork(double offset, bool charged)
     play_character_sound(20);
     charge_card_gauge(50);
     aim_shot_b(-15.0f, 0.0f);
-    float packet[3];
+    float params[3];
     if (charged) {
         for (float n = 0.0f; n < 6.0f; n = n + 1.0) {
-            packet[0] = offset == 0.0 ? (angle_2 - n * 6.0) : (angle_2 - n * 6.0 - offset);
-            packet[1] = 35.0f;
-            packet[2] = 0.0f;
+            params[SpawnParamHeading] =
+                offset == 0.0 ? (angle_2 - n * 6.0) : (angle_2 - n * 6.0 - offset);
+            params[SpawnParamSpeed] = 35.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(
                 RemiliaObjectDemonsDinnerFork,
-                (lookup_orientation_cosine_quantized_abs(-packet[0]) * 200.0 - 120.0) * facing +
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 120.0) *
+                        facing +
                     position_x,
-                lookup_orientation_sine_quantized_abs(-packet[0]) * 200.0 + position_y + 100.0,
-                facing, 1, packet, 4);
+                lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 200.0 +
+                    position_y + 100.0,
+                facing, 1, params, 4);
         }
     } else {
         for (float n = 0.0f; n < skill_levels[RemiliaLevelDemonsDinnerFork] + 1; n = n + 1.0) {
-            packet[0] = offset == 0.0 ? (angle_2 - n * 6.0) : (angle_2 - n * 6.0 - offset);
-            packet[1] = 35.0f;
-            packet[2] = 0.0f;
+            params[SpawnParamHeading] =
+                offset == 0.0 ? (angle_2 - n * 6.0) : (angle_2 - n * 6.0 - offset);
+            params[SpawnParamSpeed] = 35.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(
                 RemiliaObjectDemonsDinnerFork,
-                (lookup_orientation_cosine_quantized_abs(-packet[0]) * 200.0 - 120.0) * facing +
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 120.0) *
+                        facing +
                     position_x,
-                lookup_orientation_sine_quantized_abs(-packet[0]) * 200.0 + position_y + 100.0,
-                facing, 1, packet, 4);
+                lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 200.0 +
+                    position_y + 100.0,
+                facing, 1, params, 4);
         }
     }
 }
@@ -438,17 +447,17 @@ __forceinline void Remilia::ground_demon_lord_walk_b(float angle)
         charge_card_gauge(50);
         consume_spirit(200, 120);
         attack_state.collision_result = th105::CollisionHitConfirm;
-        float packet[3] = {angle, 20.0f, 4.0f};
+        float params[3] = {angle, 20.0f, 4.0f};
         if (skill_levels[RemiliaLevelRocketKickUp] <= 3)
-            packet[2] = 3.0f;
+            params[SpawnParamVariant] = 3.0f;
         if (skill_levels[RemiliaLevelRocketKickUp] <= 1)
-            packet[2] = 0.0f;
-        spawn_offset(RemiliaObjectDemonLordWalkB, 110, 227.0, packet, 3);
-        packet[0] = 0.0f;
-        packet[1] = 0.5f;
-        packet[2] = 2.0f;
+            params[SpawnParamVariant] = 0.0f;
+        spawn_offset(RemiliaObjectDemonLordWalkB, 110, 227.0, params, 3);
+        params[SpawnParamHeading] = 0.0f;
+        params[SpawnParamGrowth1] = 0.5f;
+        params[SpawnParamVariant] = 2.0f;
         spawn_owned_object_via_manager(RemiliaObjectDemonLordWalkB, 80 * facing + position_x,
-                                       position_y, facing, -1, packet, 3);
+                                       position_y, facing, -1, params, 3);
         play_character_sound(23);
     }
 }
@@ -459,9 +468,9 @@ __forceinline void Remilia::diving_sealing_fear(float vx)
         resolve_stage_surface_landing_transition();
     if (sequence_index == 3) {
         if (!(sequence_time % 2)) {
-            float packet[3] = {0.0f, 0.0f, 3.0f};
+            float params[3] = {0.0f, 0.0f, 3.0f};
             spawn_owned_object_via_manager(RemiliaObjectSealingFear, position_x, position_y + 100.0,
-                                           facing, -1, packet, 3);
+                                           facing, -1, params, 3);
         }
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
             next_sequence_block();
@@ -471,36 +480,37 @@ __forceinline void Remilia::diving_sealing_fear(float vx)
             velocity_x = -15.0f;
             velocity_y = 12.5f;
             acceleration_y = 0.5f;
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(RemiliaObjectSealingFear, position_x, position_y, facing,
-                                           -1, packet, 3);
-            packet[1] = 15.0f;
-            packet[2] = 1.0f;
+                                           -1, params, 3);
+            params[SpawnParamSpeed] = 15.0f;
+            params[SpawnParamVariant] = 1.0f;
             for (float n = 0.0f; n < 6.0f; n = n + 1.0) {
-                packet[0] = (static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))) +
-                            (n * 60.0 + 30.0);
-                if (packet[0] >= 0.0f && packet[0] <= 180.0f)
+                params[SpawnParamHeading] =
+                    (static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))) +
+                    (n * 60.0 + 30.0);
+                if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f)
                     spawn_owned_object_via_manager(RemiliaObjectSealingFear, position_x, position_y,
-                                                   facing, 1, packet, 3);
+                                                   facing, 1, params, 3);
                 else
                     spawn_owned_object_via_manager(RemiliaObjectSealingFear, position_x, position_y,
-                                                   facing, -1, packet, 3);
+                                                   facing, -1, params, 3);
             }
-            packet[0] = 0.0f;
-            packet[1] = 50.0f;
-            packet[2] = 6.0f;
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 50.0f;
+            params[SpawnParamVariant] = 6.0f;
             if (skill_levels[RemiliaLevelSealingFear] <= 3) {
-                packet[1] = 42.5f;
-                packet[2] = 4.0f;
+                params[SpawnParamSpeed] = 42.5f;
+                params[SpawnParamVariant] = 4.0f;
             }
             if (skill_levels[RemiliaLevelSealingFear] <= 1) {
-                packet[1] = 35.0f;
-                packet[2] = 4.0f;
+                params[SpawnParamSpeed] = 35.0f;
+                params[SpawnParamVariant] = 4.0f;
             }
             spawn_owned_object_via_manager(RemiliaObjectSealingFear, 50 * facing + position_x,
-                                           position_y, facing, 1, packet, 3);
+                                           position_y, facing, 1, params, 3);
             spawn_owned_object_via_manager(RemiliaObjectSealingFear, 50 * facing + position_x,
-                                           position_y, -facing, 1, packet, 3);
+                                           position_y, -facing, 1, params, 3);
         }
     }
     if (sequence_index == 4 || sequence_index == 5) {
@@ -527,9 +537,9 @@ __forceinline void Remilia::diving_sealing_fear(float vx)
     if (entry(2))
         zero_velocity_acceleration();
     if (entry(3)) {
-        float packet[3] = {0.0f, 0.0f, 2.0f};
+        float params[3] = {0.0f, 0.0f, 2.0f};
         spawn_owned_object_via_manager(RemiliaObjectSealingFear, position_x, position_y, facing, 1,
-                                       packet, 3);
+                                       params, 3);
         velocity_y = -50.0f;
         charge_card_gauge(50);
     }
@@ -574,38 +584,41 @@ __forceinline void Remilia::aim_unbounded()
 __forceinline void Remilia::random_story_vampire_swoop(int range)
 {
     play_character_sound(58);
-    float packet[3];
-    packet[0] = static_cast<unsigned>(selector_random_roll(360));
-    packet[1] =
+    float params[3];
+    params[SpawnParamHeading] = static_cast<unsigned>(selector_random_roll(360));
+    params[SpawnParamSpeed] =
         (static_cast<float>(static_cast<unsigned>(selector_random_roll(range)))) * 0.1f + 4.0;
-    packet[2] = 0.0f;
-    spawn_offset(RemiliaStoryObjectVampireSwoop, 30, 90.0, packet, 3);
+    params[SpawnParamVariant] = 0.0f;
+    spawn_offset(RemiliaStoryObjectVampireSwoop, 30, 90.0, params, 3);
 }
 
-__forceinline void Remilia::ring_story_vampire_swoop(float *packet, int count)
+__forceinline void Remilia::ring_story_vampire_swoop(float *params, int count)
 {
     for (float n = 0.0f; n < count; n = n + 1.0) {
-        packet[0] = static_cast<unsigned>(selector_random_roll(360));
-        packet[1] = (static_cast<float>(static_cast<unsigned>(selector_random_roll(12)))) + 18.0;
-        packet[2] = 1.0f;
-        spawn_owned_object_via_manager(RemiliaStoryObjectVampireSwoop,
-                                       lookup_orientation_cosine_quantized_abs(180.0 - packet[0]) *
-                                               (packet[1] * 60.0) * facing +
-                                           position_x,
-                                       lookup_orientation_sine_quantized_abs(180.0 - packet[0]) *
-                                               (packet[1] * 60.0) +
-                                           (position_y + 100.0),
-                                       facing, 1, packet, 3);
+        params[SpawnParamHeading] = static_cast<unsigned>(selector_random_roll(360));
+        params[SpawnParamSpeed] =
+            (static_cast<float>(static_cast<unsigned>(selector_random_roll(12)))) + 18.0;
+        params[SpawnParamVariant] = 1.0f;
+        spawn_owned_object_via_manager(
+            RemiliaStoryObjectVampireSwoop,
+            lookup_orientation_cosine_quantized_abs(180.0 - params[SpawnParamHeading]) *
+                    (params[SpawnParamSpeed] * 60.0) * facing +
+                position_x,
+            lookup_orientation_sine_quantized_abs(180.0 - params[SpawnParamHeading]) *
+                    (params[SpawnParamSpeed] * 60.0) +
+                (position_y + 100.0),
+            facing, 1, params, 3);
     }
 }
 
-__forceinline void Remilia::burst_story_vampire_swoop(float *packet, int count, double bias)
+__forceinline void Remilia::burst_story_vampire_swoop(float *params, int count, double bias)
 {
     for (float n = 0.0f; n < count; n = n + 1.0) {
-        packet[0] = static_cast<unsigned>(selector_random_roll(360));
-        packet[1] = (static_cast<float>(static_cast<unsigned>(selector_random_roll(10)))) + bias;
-        packet[2] = 5.0f;
-        spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, packet, 3);
+        params[SpawnParamHeading] = static_cast<unsigned>(selector_random_roll(360));
+        params[SpawnParamSpeed] =
+            (static_cast<float>(static_cast<unsigned>(selector_random_roll(10)))) + bias;
+        params[SpawnParamVariant] = 5.0f;
+        spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, params, 3);
     }
 }
 
@@ -647,50 +660,50 @@ __forceinline void Remilia::teleport_story_vampire_swoop(float vx, float vy)
             position_x = attack_state.opponent->position_x;
             position_y = attack_state.opponent->position_y;
             play_character_sound(59);
-            float packet[3];
+            float params[3];
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
-                ring_story_vampire_swoop(packet, 20);
+                ring_story_vampire_swoop(params, 20);
                 break;
             case DifficultyHard:
-                ring_story_vampire_swoop(packet, 15);
+                ring_story_vampire_swoop(params, 15);
                 break;
             case DifficultyNormal:
-                ring_story_vampire_swoop(packet, 10);
+                ring_story_vampire_swoop(params, 10);
                 break;
             case DifficultyEasy:
-                ring_story_vampire_swoop(packet, 10);
+                ring_story_vampire_swoop(params, 10);
                 break;
             }
         }
         if (sequence_time == 85) {
             play_character_sound(60);
-            float packet[3];
+            float params[3];
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
-                burst_story_vampire_swoop(packet, 25, 1.0);
+                burst_story_vampire_swoop(params, 25, 1.0);
                 break;
             case DifficultyHard:
-                burst_story_vampire_swoop(packet, 18, 2.0);
+                burst_story_vampire_swoop(params, 18, 2.0);
                 break;
             case DifficultyNormal:
-                burst_story_vampire_swoop(packet, 12, 2.0);
+                burst_story_vampire_swoop(params, 12, 2.0);
                 break;
             }
-            packet[0] = 0.0f;
-            packet[1] = 0.0f;
-            packet[2] = 2.0f;
-            spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, packet, 3);
-            spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, packet, 3);
-            spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, packet, 3);
-            packet[2] = 4.0f;
-            spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, packet, 3);
-            packet[2] = 3.0f;
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 2.0f;
+            spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, params, 3);
+            spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, params, 3);
+            spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, params, 3);
+            params[SpawnParamVariant] = 4.0f;
+            spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, params, 3);
+            params[SpawnParamVariant] = 3.0f;
             for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
-                packet[0] = static_cast<unsigned>(selector_random_roll(360));
-                packet[1] =
+                params[SpawnParamHeading] = static_cast<unsigned>(selector_random_roll(360));
+                params[SpawnParamSpeed] =
                     (static_cast<float>(static_cast<unsigned>(selector_random_roll(22)))) + 8.0;
-                spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, packet, 3);
+                spawn_offset(RemiliaStoryObjectVampireSwoop, 0, 100.0, params, 3);
             }
             select_sequence(4);
             return;
@@ -722,25 +735,25 @@ __forceinline void Remilia::spell_finish()
     play_shared_sound(SystemSoundSpellDeclare);
 }
 
-__forceinline void Remilia::ring_story_remilia_stalker(float *packet, int count, double step)
+__forceinline void Remilia::ring_story_remilia_stalker(float *params, int count, double step)
 {
     float angle = static_cast<unsigned>(selector_random_roll(360));
     for (float n = 0.0f; n < count; n = n + 1.0) {
-        packet[0] = n * step + angle;
-        packet[1] = 0.0f;
-        packet[2] = 0.0f;
-        spawn_offset(RemiliaStoryObjectRemiliaStalker, 0, 230.0, packet, 3);
+        params[SpawnParamHeading] = n * step + angle;
+        params[SpawnParamSpeed] = 0.0f;
+        params[SpawnParamVariant] = 0.0f;
+        spawn_offset(RemiliaStoryObjectRemiliaStalker, 0, 230.0, params, 3);
     }
 }
 
-__forceinline void Remilia::burst_story_remilia_stalker(float *packet, int count, double bias)
+__forceinline void Remilia::burst_story_remilia_stalker(float *params, int count, double bias)
 {
     for (float n = 0.0f; n < count; n = n + 1.0) {
-        packet[0] = static_cast<unsigned>(selector_random_roll(360));
-        packet[1] =
+        params[SpawnParamHeading] = static_cast<unsigned>(selector_random_roll(360));
+        params[SpawnParamSpeed] =
             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) * 0.1f + bias;
-        packet[2] = 3.0f;
-        spawn_offset(RemiliaStoryObjectRemiliaStalker, 0, 230.0, packet, 3);
+        params[SpawnParamVariant] = 3.0f;
+        spawn_offset(RemiliaStoryObjectRemiliaStalker, 0, 230.0, params, 3);
     }
 }
 
@@ -1690,14 +1703,14 @@ void Remilia::update_action()
                 consume_spirit(200, 45);
                 charge_card_gauge(30);
                 play_character_sound(0);
-                float packet[3];
+                float params[3];
                 for (float n = 0.0f; n < 6.0f; n = n + 1.0) {
-                    packet[0] =
+                    params[SpawnParamHeading] =
                         (static_cast<float>(static_cast<unsigned>(selector_random_roll(20)))) +
                         (angle_2 - 10.0);
-                    packet[1] = n + 15.0;
-                    packet[2] = 0.0f;
-                    spawn_offset(RemiliaObjectShotB, 70, 108.0, packet, 3);
+                    params[SpawnParamSpeed] = n + 15.0;
+                    params[SpawnParamVariant] = 0.0f;
+                    spawn_offset(RemiliaObjectShotB, 70, 108.0, params, 3);
                 }
             }
         }
@@ -1745,8 +1758,8 @@ void Remilia::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 5) {
-            float packet = 0.0f;
-            spawn_offset(RemiliaObjectDemonLordArrow, 106, 103.0, &packet, 3);
+            float params = 0.0f;
+            spawn_offset(RemiliaObjectDemonLordArrow, 106, 103.0, &params, 3);
         }
         return;
     case FighterAirShot4B:
@@ -1919,11 +1932,11 @@ void Remilia::update_action()
                 velocity_x = -4.0f;
                 velocity_y = 8.0f;
                 acceleration_y = 0.5f;
-                float packet[3] = {60.0f, 17.5f, 0.0f};
+                float params[3] = {60.0f, 17.5f, 0.0f};
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 consume_spirit(200, 60);
                 charge_card_gauge(50);
-                spawn_offset(RemiliaObjectShotC, 30, 60.0, packet, 3);
+                spawn_offset(RemiliaObjectShotC, 30, 60.0, params, 3);
             }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) {
@@ -1931,15 +1944,15 @@ void Remilia::update_action()
             velocity_x = -4.0f;
             velocity_y = 8.0f;
             acceleration_y = 0.5f;
-            float packet[3] = {60.0f, 17.5f, 0.0f};
+            float params[3] = {60.0f, 17.5f, 0.0f};
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            spawn_offset(RemiliaObjectShotC, 30, 60.0, packet, 3);
-            packet[0] = 70.0f;
-            packet[1] = 12.5f;
-            packet[2] = 0.0f;
-            spawn_offset(RemiliaObjectShotC, 30, 60.0, packet, 3);
+            spawn_offset(RemiliaObjectShotC, 30, 60.0, params, 3);
+            params[SpawnParamHeading] = 70.0f;
+            params[SpawnParamSpeed] = 12.5f;
+            params[SpawnParamVariant] = 0.0f;
+            spawn_offset(RemiliaObjectShotC, 30, 60.0, params, 3);
         }
         return;
     case FighterDashShotC:
@@ -1949,9 +1962,9 @@ void Remilia::update_action()
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 4) {
-                float packet[3] = {0.0f, 0.0f, 0.0f};
+                float params[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(RemiliaObjectDashShotC, position_x, position_y,
-                                               facing, 1, packet, 3);
+                                               facing, 1, params, 3);
             }
             if (!frame_timer && frame_index == 5) {
                 play_shared_sound(SystemSoundSwingHeavy);
@@ -2181,9 +2194,9 @@ void Remilia::update_action()
             velocity_x = 10.0f;
             velocity_y = 12.5f;
             acceleration_y = 0.4f;
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(RemiliaObjectDemonLordCradle, position_x, position_y,
-                                           facing, 1, packet, 3);
+                                           facing, 1, params, 3);
         }
         if (entry(4))
             velocity_x *= 0.5;
@@ -2219,9 +2232,9 @@ void Remilia::update_action()
             velocity_x = 15.0f;
             velocity_y = 11.0f;
             acceleration_y = 0.35f;
-            float packet[3] = {0.0f, 0.0f, 1.0f};
+            float params[3] = {0.0f, 0.0f, 1.0f};
             spawn_owned_object_via_manager(RemiliaObjectDemonLordCradle, position_x, position_y,
-                                           facing, 1, packet, 3);
+                                           facing, 1, params, 3);
         }
         if (entry(4))
             velocity_x *= 0.5;
@@ -2298,9 +2311,9 @@ void Remilia::update_action()
             center_y = 80.0f;
             rotation_z = angle_2;
             play_character_sound(14);
-            float packet[3] = {rotation_z, 0.0f, 0.0f};
+            float params[3] = {rotation_z, 0.0f, 0.0f};
             spawn_owned_object_via_manager(RemiliaObjectDemonLordArrow, position_x, position_y,
-                                           facing, -1, packet, 3);
+                                           facing, -1, params, 3);
         } else {
             if (sequence_index == 1 || sequence_index == 2)
                 velocity_y -= acceleration_y;
@@ -2378,17 +2391,17 @@ void Remilia::update_action()
     case FighterSkillActionLast:
         if (count_0 > 0 && frame_index < 7 && count_0 < 12) {
             random_2 = mt19937_next_u32() % 35u;
-            float packet[3] = {-20 - random_2, static_cast<short>(mt19937_next_u32() % 5u + 10),
+            float params[3] = {-20 - random_2, static_cast<short>(mt19937_next_u32() % 5u + 10),
                                0.0f};
             spawn_owned_object_via_manager(RemiliaObjectUnlistedSkill,
                                            20 * facing * (count_0 + 1) + position_x, position_y,
-                                           facing, 1, packet, 3);
-            packet[0] = mt19937_next_u32() % 360u;
-            packet[1] = 0.0f;
-            packet[2] = 1.0f;
+                                           facing, 1, params, 3);
+            params[SpawnParamHeading] = mt19937_next_u32() % 360u;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 1.0f;
             spawn_owned_object_via_manager(RemiliaObjectShotC,
                                            20 * facing * (count_0 + 1) + position_x, position_y,
-                                           facing, 1, packet, 3);
+                                           facing, 1, params, 3);
             if (count_0 == 1) {
                 play_character_sound(0);
                 consume_spirit(200, 120);
@@ -2427,9 +2440,9 @@ void Remilia::update_action()
         if (entry(1))
             velocity_y = 0.0f;
         if (entry(2)) {
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(RemiliaObjectRedNightlessCastle, position_x,
-                                           stage_surface_height_at_x(this), facing, 1, packet, 3);
+                                           stage_surface_height_at_x(this), facing, 1, params, 3);
             play_character_sound(50);
         }
         return;
@@ -2437,19 +2450,19 @@ void Remilia::update_action()
         if (entry(0)) {
             spell_flash(-14, 190.0, 2);
             play_character_sound(52);
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(RemiliaObjectHeartBreak, position_x, position_y, facing,
-                                           1, packet, 3);
+                                           1, params, 3);
         }
         resolve_stage_surface_landing_transition();
         show_spell_background(6, 2);
         if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 12) {
-            float packet[3] = {0.0f, 60.0f, 2.0f};
-            spawn_offset(RemiliaObjectHeartBreak, 100, 160.0, packet, 3);
-            packet[2] = 4.0f;
-            spawn_offset(RemiliaObjectHeartBreak, 100, 160.0, packet, 3);
+            float params[3] = {0.0f, 60.0f, 2.0f};
+            spawn_offset(RemiliaObjectHeartBreak, 100, 160.0, params, 3);
+            params[SpawnParamVariant] = 4.0f;
+            spawn_offset(RemiliaObjectHeartBreak, 100, 160.0, params, 3);
             play_character_sound(53);
         }
         return;
@@ -2467,8 +2480,8 @@ void Remilia::update_action()
             }
         }
         if (sequence_index == 2 || sequence_index == 3) {
-            float packet[3] = {0.0f, 0.0f, static_cast<unsigned>(selector_random_roll(2))};
-            spawn_offset(RemiliaObjectDemonKingCradle, 75, 145.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, static_cast<unsigned>(selector_random_roll(2))};
+            spawn_offset(RemiliaObjectDemonKingCradle, 75, 145.0, params, 3);
         }
         if (sequence_index == 4 || sequence_index == 5) {
             velocity_x -= 0.2f;
@@ -2499,14 +2512,14 @@ void Remilia::update_action()
         show_spell_background(6, 2);
         if (sequence_index == 2) {
             if (!(sequence_time % 7)) {
-                float packet[3] = {0.0f, 0.0f, 6.0f};
+                float params[3] = {0.0f, 0.0f, 6.0f};
                 spawn_owned_object_via_manager(
                     RemiliaObjectScarletDevil,
                     (position_x + 400.0) -
                         (static_cast<float>(static_cast<unsigned>(selector_random_roll(800)))),
                     (stage_surface_height_at_x(this) + 50.0) -
                         (static_cast<float>(static_cast<unsigned>(selector_random_roll(100)))),
-                    facing, 1, packet, 3);
+                    facing, 1, params, 3);
             }
             if (sequence_time >= 120) {
                 next_sequence_block();
@@ -2536,14 +2549,14 @@ void Remilia::update_action()
         if (!sequence_index && !frame_timer && frame_index == 3)
             spell_flash(0, 200.0, 5);
         if (entry(1)) {
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(RemiliaObjectScarletDevil, position_x,
-                                           stage_surface_height_at_x(this), facing, 1, packet, 3);
-            packet[2] = 4.0f;
+                                           stage_surface_height_at_x(this), facing, 1, params, 3);
+            params[SpawnParamVariant] = 4.0f;
             spawn_owned_object_via_manager(RemiliaObjectScarletDevil, position_x,
-                                           stage_surface_height_at_x(this), facing, 1, packet, 3);
-            packet[2] = 5.0f;
-            spawn_offset(RemiliaObjectScarletDevil, 0, 200.0, packet, 3);
+                                           stage_surface_height_at_x(this), facing, 1, params, 3);
+            params[SpawnParamVariant] = 5.0f;
+            spawn_offset(RemiliaObjectScarletDevil, 0, 200.0, params, 3);
             play_character_sound(51);
         }
         return;
@@ -2551,21 +2564,21 @@ void Remilia::update_action()
         if (entry(0)) {
             spell_flash(-14, 190.0, 4);
             play_character_sound(52);
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(RemiliaObjectSpearTheGungnir, position_x, position_y,
-                                           facing, 1, packet, 3);
+                                           facing, 1, params, 3);
         }
         resolve_stage_surface_landing_transition();
         show_spell_background(6, 2);
         if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 12) {
-            float packet[3] = {0.0f, 100.0f, 2.0f};
-            spawn_offset(RemiliaObjectSpearTheGungnir, 100, 160.0, packet, 3);
-            packet[2] = 4.0f;
-            spawn_offset(RemiliaObjectSpearTheGungnir, 100, 160.0, packet, 3);
-            packet[2] = 5.0f;
-            spawn_offset(RemiliaObjectSpearTheGungnir, 100, 160.0, packet, 3);
+            float params[3] = {0.0f, 100.0f, 2.0f};
+            spawn_offset(RemiliaObjectSpearTheGungnir, 100, 160.0, params, 3);
+            params[SpawnParamVariant] = 4.0f;
+            spawn_offset(RemiliaObjectSpearTheGungnir, 100, 160.0, params, 3);
+            params[SpawnParamVariant] = 5.0f;
+            spawn_offset(RemiliaObjectSpearTheGungnir, 100, 160.0, params, 3);
             play_character_sound(53);
         }
         return;
@@ -2583,8 +2596,8 @@ void Remilia::update_action()
             }
         }
         if (sequence_index == 1) {
-            float packet[3] = {0.0f, 0.0f, static_cast<unsigned>(selector_random_roll(2))};
-            spawn_offset(RemiliaObjectDraculaCradle, 90, 125.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, static_cast<unsigned>(selector_random_roll(2))};
+            spawn_offset(RemiliaObjectDraculaCradle, 90, 125.0, params, 3);
         }
         if (sequence_index == 2 || sequence_index == 3) {
             velocity_x -= 0.2f;
@@ -2607,8 +2620,8 @@ void Remilia::update_action()
             velocity_x = 27.5f;
             velocity_y = 15.0f;
             play_character_sound(55);
-            float packet[3] = {0.0f, 0.0f, 2.0f};
-            spawn_offset(RemiliaObjectDraculaCradle, 90, 125.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 2.0f};
+            spawn_offset(RemiliaObjectDraculaCradle, 90, 125.0, params, 3);
         }
         return;
     case RemiliaSpellBadLadyScramble:
@@ -2629,8 +2642,8 @@ void Remilia::update_action()
             velocity_x = 50.0f;
             velocity_y -= 25.0;
             play_character_sound(55);
-            float packet[3] = {0.0f, 0.0f, 2.0f};
-            spawn_offset(RemiliaObjectBadLadyScramble, 90, 25.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 2.0f};
+            spawn_offset(RemiliaObjectBadLadyScramble, 90, 25.0, params, 3);
             return;
         }
         if (sequence_index == 1 || sequence_index == 2)
@@ -2653,8 +2666,8 @@ void Remilia::update_action()
         if (sequence_index == 3 && !frame_timer && frame_index == 3)
             spell_flash(-53, 76.0, 3);
         if (sequence_index == 4) {
-            float packet[3] = {0.0f, 0.0f, static_cast<unsigned>(selector_random_roll(2))};
-            spawn_offset(RemiliaObjectBadLadyScramble, 90, 125.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, static_cast<unsigned>(selector_random_roll(2))};
+            spawn_offset(RemiliaObjectBadLadyScramble, 90, 125.0, params, 3);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 reset_transform();
                 position_y = stage_surface_height_at_x(this);
@@ -2672,11 +2685,11 @@ void Remilia::update_action()
                 return;
             }
             if (!(sequence_time % 15) && counter_0 < 4.0f) {
-                float packet[4] = {counter_0 * 90.0 + angle_2, 0.0f, 1.0f, 0.0f};
-                spawn_offset(RemiliaObjectMiserableFate, 20, 100.0, packet, 4);
+                float params[4] = {counter_0 * 90.0 + angle_2, 0.0f, 1.0f, 0.0f};
+                spawn_offset(RemiliaObjectMiserableFate, 20, 100.0, params, 4);
                 if (counter_0 == 0.0f) {
-                    packet[2] = 0.0f;
-                    spawn_offset(RemiliaObjectMiserableFate, 20, 100.0, packet, 4);
+                    params[SpawnParamVariant] = 0.0f;
+                    spawn_offset(RemiliaObjectMiserableFate, 20, 100.0, params, 4);
                 }
                 attack_state.owner_fighter->play_character_sound(16);
                 counter_0 += 1.0;
@@ -2809,7 +2822,7 @@ void Remilia::update_action()
             set_action(FighterStoryIdle);
         return;
     case RemiliaMiserableFatePattern: {
-        float packet[4];
+        float params[4];
         if (sequence_index == 1) {
             if (sequence_time >= 120) {
                 next_sequence_block();
@@ -2819,14 +2832,14 @@ void Remilia::update_action()
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
                     if (counter_0 < 4.0f) {
-                        packet[0] = counter_0 * 90.0 + angle_2;
-                        packet[1] = 0.0f;
-                        packet[2] = 1.0f;
-                        packet[3] = 0.0f;
-                        spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, packet, 4);
+                        params[SpawnParamHeading] = counter_0 * 90.0 + angle_2;
+                        params[SpawnParamSpeed] = 0.0f;
+                        params[SpawnParamVariant] = 1.0f;
+                        params[SpawnParamOrdinal3] = 0.0f;
+                        spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, params, 4);
                         if (counter_0 == 0.0f) {
-                            packet[2] = 0.0f;
-                            spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, packet, 4);
+                            params[SpawnParamVariant] = 0.0f;
+                            spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, params, 4);
                         }
                         attack_state.owner_fighter->play_character_sound(16);
                         counter_0 += 1.0;
@@ -2834,15 +2847,15 @@ void Remilia::update_action()
                     break;
                 case DifficultyHard:
                     if (counter_0 < 3.0f) {
-                        packet[0] = counter_0 * 120.0 + angle_2;
-                        packet[1] = 0.0f;
-                        packet[2] = 1.0f;
-                        packet[3] = 0.0f;
-                        spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, packet, 4);
-                        packet[0] = 0.0f;
+                        params[SpawnParamHeading] = counter_0 * 120.0 + angle_2;
+                        params[SpawnParamSpeed] = 0.0f;
+                        params[SpawnParamVariant] = 1.0f;
+                        params[SpawnParamOrdinal3] = 0.0f;
+                        spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, params, 4);
+                        params[SpawnParamHeading] = 0.0f;
                         if (counter_0 == 0.0f) {
-                            packet[2] = 0.0f;
-                            spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, packet, 4);
+                            params[SpawnParamVariant] = 0.0f;
+                            spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, params, 4);
                         }
                         attack_state.owner_fighter->play_character_sound(16);
                         counter_0 += 1.0;
@@ -2855,15 +2868,15 @@ void Remilia::update_action()
                         angle_2 = -90.0f;
                     if (counter_0 < 2.0f) {
                         double step = counter_0 * 90.0;
-                        packet[0] = step + (angle_2 - 45.0);
-                        packet[1] = 0.0f;
-                        packet[2] = 1.0f;
-                        packet[3] = 0.0f;
-                        spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, packet, 4);
-                        packet[0] = counter_0 * 90.0 + angle_2;
+                        params[SpawnParamHeading] = step + (angle_2 - 45.0);
+                        params[SpawnParamSpeed] = 0.0f;
+                        params[SpawnParamVariant] = 1.0f;
+                        params[SpawnParamOrdinal3] = 0.0f;
+                        spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, params, 4);
+                        params[SpawnParamHeading] = counter_0 * 90.0 + angle_2;
                         if (counter_0 == 0.0f) {
-                            packet[2] = 0.0f;
-                            spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, packet, 4);
+                            params[SpawnParamVariant] = 0.0f;
+                            spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, params, 4);
                         }
                         attack_state.owner_fighter->play_character_sound(16);
                         counter_0 += 1.0;
@@ -2875,13 +2888,13 @@ void Remilia::update_action()
                     if (angle_2 <= -90.0f)
                         angle_2 = -90.0f;
                     if (counter_0 == 0.0f) {
-                        packet[0] = angle_2;
-                        packet[1] = 0.0f;
-                        packet[2] = 1.0f;
-                        packet[3] = 0.0f;
-                        spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, packet, 4);
-                        packet[2] = 0.0f;
-                        spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, packet, 4);
+                        params[SpawnParamHeading] = angle_2;
+                        params[SpawnParamSpeed] = 0.0f;
+                        params[SpawnParamVariant] = 1.0f;
+                        params[SpawnParamOrdinal3] = 0.0f;
+                        spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, params, 4);
+                        params[SpawnParamVariant] = 0.0f;
+                        spawn_offset(RemiliaStoryObjectMiserableFate, 20, 100.0, params, 4);
                         attack_state.owner_fighter->play_character_sound(16);
                         counter_0 += 1.0;
                     }
@@ -2921,9 +2934,9 @@ void Remilia::update_action()
         if (entry(1))
             velocity_y = 0.0f;
         if (entry(2)) {
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(RemiliaObjectRedNightlessCastle, position_x,
-                                           stage_surface_height_at_x(this), facing, 1, packet, 3);
+                                           stage_surface_height_at_x(this), facing, 1, params, 3);
             play_character_sound(50);
         }
         return;
@@ -2942,9 +2955,9 @@ void Remilia::update_action()
                 if (sequence_time == 45) {
                     position_x = attack_state.opponent->position_x;
                     saved_x_0 = position_x;
-                    float packet[3] = {0.0f, 0.0f, 6.0f};
+                    float params[3] = {0.0f, 0.0f, 6.0f};
                     spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, 0.0f,
-                                                   facing, -1, packet, 3);
+                                                   facing, -1, params, 3);
                 }
                 if (sequence_time >= 120)
                     position_x = saved_x_0;
@@ -2953,9 +2966,9 @@ void Remilia::update_action()
                 if (sequence_time == 30) {
                     position_x = attack_state.opponent->position_x;
                     saved_x_0 = position_x;
-                    float packet[3] = {0.0f, 0.0f, 6.0f};
+                    float params[3] = {0.0f, 0.0f, 6.0f};
                     spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, 0.0f,
-                                                   facing, -1, packet, 3);
+                                                   facing, -1, params, 3);
                 }
                 if (sequence_time >= 100)
                     position_x = saved_x_0;
@@ -2964,9 +2977,9 @@ void Remilia::update_action()
                 if (sequence_time == 15) {
                     position_x = attack_state.opponent->position_x;
                     saved_x_0 = position_x;
-                    float packet[3] = {0.0f, 0.0f, 6.0f};
+                    float params[3] = {0.0f, 0.0f, 6.0f};
                     spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, 0.0f,
-                                                   facing, -1, packet, 3);
+                                                   facing, -1, params, 3);
                 }
                 if (sequence_time >= 80)
                     position_x = saved_x_0;
@@ -2975,9 +2988,9 @@ void Remilia::update_action()
                 if (!sequence_time) {
                     position_x = attack_state.opponent->position_x;
                     saved_x_0 = position_x;
-                    float packet[3] = {0.0f, 0.0f, 6.0f};
+                    float params[3] = {0.0f, 0.0f, 6.0f};
                     spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, 0.0f,
-                                                   facing, -1, packet, 3);
+                                                   facing, -1, params, 3);
                 }
                 if (sequence_time >= 60)
                     position_x = saved_x_0;
@@ -2985,9 +2998,9 @@ void Remilia::update_action()
             }
             if (sequence_time >= 60) {
                 next_sequence_block();
-                float packet[3] = {0.0f, 0.0f, 2.0f};
+                float params[3] = {0.0f, 0.0f, 2.0f};
                 spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x,
-                                               position_y, facing, 1, packet, 3);
+                                               position_y, facing, 1, params, 3);
                 velocity_y = -70.0f;
             }
         }
@@ -3004,57 +3017,57 @@ void Remilia::update_action()
                 velocity_x = -15.0f;
                 velocity_y = 15.0f;
                 acceleration_y = 0.4f;
-                float packet[3] = {0.0f, 0.0f, 0.0f};
+                float params[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x,
-                                               position_y, facing, -1, packet, 3);
-                packet[1] = 25.0f;
-                packet[2] = 1.0f;
+                                               position_y, facing, -1, params, 3);
+                params[SpawnParamSpeed] = 25.0f;
+                params[SpawnParamVariant] = 1.0f;
                 for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
-                    packet[0] =
+                    params[SpawnParamHeading] =
                         (static_cast<float>(static_cast<unsigned>(selector_random_roll(30)))) +
                         (n * 45.0 + 30.0);
-                    if (packet[0] >= 0.0f && packet[0] <= 180.0f)
+                    if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f)
                         spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x,
-                                                       position_y, facing, 1, packet, 3);
+                                                       position_y, facing, 1, params, 3);
                     else
                         spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x,
-                                                       position_y, facing, -1, packet, 3);
+                                                       position_y, facing, -1, params, 3);
                 }
-                packet[0] = 0.0f;
-                packet[1] = 35.0f;
-                packet[2] = 4.0f;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 35.0f;
+                params[SpawnParamVariant] = 4.0f;
                 spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight,
                                                50 * facing + position_x, position_y, facing, 1,
-                                               packet, 3);
+                                               params, 3);
                 spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight,
                                                50 * facing + position_x, position_y, -facing, 1,
-                                               packet, 3);
+                                               params, 3);
                 switch (g_battle_difficulty) {
                 case DifficultyNormal:
                     for (float n = 0.0f; n < 3.0f; n = n + 1.0) {
-                        packet[0] = -45.0 - n * 45.0;
-                        packet[1] = 10.0f;
-                        packet[2] = 7.0f;
+                        params[SpawnParamHeading] = -45.0 - n * 45.0;
+                        params[SpawnParamSpeed] = 10.0f;
+                        params[SpawnParamVariant] = 7.0f;
                         spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x,
-                                                       position_y, facing, 1, packet, 3);
+                                                       position_y, facing, 1, params, 3);
                     }
                     break;
                 case DifficultyHard:
                     for (float n = 0.0f; n < 5.0f; n = n + 1.0) {
-                        packet[0] = -30.0 - n * 30.0;
-                        packet[1] = 10.0f;
-                        packet[2] = 7.0f;
+                        params[SpawnParamHeading] = -30.0 - n * 30.0;
+                        params[SpawnParamSpeed] = 10.0f;
+                        params[SpawnParamVariant] = 7.0f;
                         spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x,
-                                                       position_y, facing, 1, packet, 3);
+                                                       position_y, facing, 1, params, 3);
                     }
                     break;
                 case DifficultyLunatic:
                     for (float n = 0.0f; n < 7.0f; n = n + 1.0) {
-                        packet[0] = -30.0 - n * 20.0;
-                        packet[1] = 10.0f;
-                        packet[2] = 7.0f;
+                        params[SpawnParamHeading] = -30.0 - n * 20.0;
+                        params[SpawnParamSpeed] = 10.0f;
+                        params[SpawnParamVariant] = 7.0f;
                         spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x,
-                                                       position_y, facing, 1, packet, 3);
+                                                       position_y, facing, 1, params, 3);
                     }
                     break;
                 }
@@ -3112,9 +3125,9 @@ void Remilia::update_action()
             center_y = 80.0f;
             rotation_z = angle_2;
             play_character_sound(14);
-            float packet[3] = {rotation_z, 0.0f, 9.0f};
+            float params[3] = {rotation_z, 0.0f, 9.0f};
             spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x, position_y,
-                                           facing, 1, packet, 3);
+                                           facing, 1, params, 3);
             return;
         }
         if (sequence_index == 1 || sequence_index == 2)
@@ -3136,9 +3149,9 @@ void Remilia::update_action()
             }
         }
         if (sequence_index == 4) {
-            float packet[3] = {0.0f, 0.0f, 10.0f};
+            float params[3] = {0.0f, 0.0f, 10.0f};
             spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, 50 * facing + position_x,
-                                           position_y + 80.0, facing, -1, packet, 3);
+                                           position_y + 80.0, facing, -1, params, 3);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 reset_transform();
                 position_y = stage_surface_height_at_x(this);
@@ -3158,27 +3171,27 @@ void Remilia::update_action()
                 switch (g_battle_difficulty) {
                 case DifficultyNormal:
                     for (float n = 0.0f; n < 3.0f; n = n + 1.0) {
-                        impact[0] = -135.0 - n * 45.0;
-                        impact[1] = 10.0f;
-                        impact[2] = 7.0f;
+                        impact[SpawnParamHeading] = -135.0 - n * 45.0;
+                        impact[SpawnParamSpeed] = 10.0f;
+                        impact[SpawnParamVariant] = 7.0f;
                         spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x,
                                                        position_y, facing, 1, impact, 3);
                     }
                     break;
                 case DifficultyHard:
                     for (float n = 0.0f; n < 5.0f; n = n + 1.0) {
-                        impact[0] = -120.0 - n * 30.0;
-                        impact[1] = 10.0f;
-                        impact[2] = 7.0f;
+                        impact[SpawnParamHeading] = -120.0 - n * 30.0;
+                        impact[SpawnParamSpeed] = 10.0f;
+                        impact[SpawnParamVariant] = 7.0f;
                         spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x,
                                                        position_y, facing, 1, impact, 3);
                     }
                     break;
                 case DifficultyLunatic:
                     for (float n = 0.0f; n < 7.0f; n = n + 1.0) {
-                        impact[0] = -120.0 - n * 20.0;
-                        impact[1] = 10.0f;
-                        impact[2] = 7.0f;
+                        impact[SpawnParamHeading] = -120.0 - n * 20.0;
+                        impact[SpawnParamSpeed] = 10.0f;
+                        impact[SpawnParamVariant] = 7.0f;
                         spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x,
                                                        position_y, facing, 1, impact, 3);
                     }
@@ -3282,32 +3295,34 @@ void Remilia::update_action()
                 }
             }
             if (state_0 == 1) {
-                float packet[3];
+                float params[3];
                 if (!count_1) {
                     play_character_sound(61);
-                    packet[0] = 0.0f;
-                    packet[1] = 0.0f;
-                    packet[2] = 7.0f;
-                    spawn_offset(RemiliaStoryObjectRemiliaStalker, 0, 230.0, packet, 3);
+                    params[SpawnParamHeading] = 0.0f;
+                    params[SpawnParamSpeed] = 0.0f;
+                    params[SpawnParamVariant] = 7.0f;
+                    spawn_offset(RemiliaStoryObjectRemiliaStalker, 0, 230.0, params, 3);
                 }
                 if (!(sequence_time % 6)) {
-                    packet[0] = static_cast<unsigned>(selector_random_roll(360));
-                    packet[1] =
+                    params[SpawnParamHeading] = static_cast<unsigned>(selector_random_roll(360));
+                    params[SpawnParamRadius1] =
                         (static_cast<float>(static_cast<unsigned>(selector_random_roll(600)))) +
                         100.0;
-                    packet[2] = 5.0f;
+                    params[SpawnParamVariant] = 5.0f;
                     spawn_owned_object_via_manager(
                         RemiliaStoryObjectRemiliaStalker,
-                        lookup_orientation_cosine_quantized_abs(-packet[0]) * packet[1] * facing +
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                params[SpawnParamRadius1] * facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(-packet[0]) * packet[1] +
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                params[SpawnParamRadius1] +
                             (position_y + 230.0),
-                        facing, 1, packet, 3);
+                        facing, 1, params, 3);
                 }
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
                     if (!count_1)
-                        ring_story_remilia_stalker(packet, 12, 30.0);
+                        ring_story_remilia_stalker(params, 12, 30.0);
                     if (count_1 >= 90) {
                         count_1 = 0;
                         state_0 = 2;
@@ -3316,7 +3331,7 @@ void Remilia::update_action()
                     break;
                 case DifficultyHard:
                     if (!count_1)
-                        ring_story_remilia_stalker(packet, 10, 36.0);
+                        ring_story_remilia_stalker(params, 10, 36.0);
                     if (count_1 >= 90) {
                         count_1 = 0;
                         state_0 = 2;
@@ -3325,7 +3340,7 @@ void Remilia::update_action()
                     break;
                 case DifficultyNormal:
                     if (!count_1)
-                        ring_story_remilia_stalker(packet, 8, 45.0);
+                        ring_story_remilia_stalker(params, 8, 45.0);
                     if (count_1 >= 90) {
                         count_1 = 0;
                         state_0 = 2;
@@ -3334,7 +3349,7 @@ void Remilia::update_action()
                     break;
                 case DifficultyEasy:
                     if (!count_1)
-                        ring_story_remilia_stalker(packet, 6, 60.0);
+                        ring_story_remilia_stalker(params, 6, 60.0);
                     if (count_1 >= 90) {
                         count_1 = 0;
                         state_0 = 2;
@@ -3351,19 +3366,19 @@ void Remilia::update_action()
                     spawn_offset(RemiliaStoryObjectRemiliaStalker, 0, 230.0, flash, 3);
                     spawn_offset(RemiliaStoryObjectRemiliaStalker, 0, 230.0, flash, 3);
                     spawn_offset(RemiliaStoryObjectRemiliaStalker, 0, 230.0, flash, 3);
-                    float packet[3];
+                    float params[3];
                     switch (g_battle_difficulty) {
                     case DifficultyLunatic:
-                        burst_story_remilia_stalker(packet, 30, 2.0);
+                        burst_story_remilia_stalker(params, 30, 2.0);
                         break;
                     case DifficultyHard:
-                        burst_story_remilia_stalker(packet, 20, 3.0);
+                        burst_story_remilia_stalker(params, 20, 3.0);
                         break;
                     case DifficultyNormal:
-                        burst_story_remilia_stalker(packet, 12, 3.0);
+                        burst_story_remilia_stalker(params, 12, 3.0);
                         break;
                     case DifficultyEasy:
-                        burst_story_remilia_stalker(packet, 8, 3.0);
+                        burst_story_remilia_stalker(params, 8, 3.0);
                         break;
                     }
                 }

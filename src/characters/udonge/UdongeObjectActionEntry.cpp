@@ -38,13 +38,13 @@ void UdongeObject::finalize_action()
     work_short_4 = 0;
     switch (current_action) {
     case UdongeObjectShotB: {
-        float payload[3];
+        float params[3];
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            payload[0] = rotation_z;
-            payload[1] = 0;
-            payload[2] = 3;
+            params[SpawnParamHeading] = rotation_z;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 3;
             attack_state.remaining_hits = 1;
             SPAWN_PARENTED(UdongeObjectShotB, -1, 3);
         }
@@ -53,9 +53,9 @@ void UdongeObject::finalize_action()
             rotation_z = random_float(360);
             SCALE_RANDOMLY_INLINE(20, 0.1f, 0.8f);
             for (int n = 0; n < 5; ++n) {
-                payload[0] = random_float(360);
-                payload[1] = static_cast<unsigned>(selector_random_roll(15) + 10);
-                payload[2] = 2;
+                params[SpawnParamHeading] = random_float(360);
+                params[SpawnParamSpeed] = static_cast<unsigned>(selector_random_roll(15) + 10);
+                params[SpawnParamVariant] = 2;
                 SPAWN_UNPARENTED(UdongeObjectShotB, 1, 3);
             }
         }
@@ -65,9 +65,9 @@ void UdongeObject::finalize_action()
         if (sequence_index == 3)
             scale_x = 2;
         if (sequence_index == 4) {
-            payload[0] = rotation_z;
-            payload[1] = 0;
-            payload[2] = 3;
+            params[SpawnParamHeading] = rotation_z;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 3;
             attack_state.remaining_hits = 0;
             SPAWN_PARENTED(UdongeObjectShotB, -1, 3);
             color_alpha = 128;
@@ -193,7 +193,7 @@ void UdongeObject::finalize_action()
         return;
 
     case UdongeObjectIllusionaryBlast: {
-        float payload[3];
+        float params[3];
         attack_state.skill_index = 1;
         attack_state.remaining_hits = 10;
         rotation_z = spawn_params[SpawnParamHeading];
@@ -201,9 +201,9 @@ void UdongeObject::finalize_action()
         if (sequence_index == 0) {
             scale_x = 4;
             scale_y = 3;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 3;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpin1] = 0;
+            params[SpawnParamVariant] = 3;
             SPAWN_PARENTED(UdongeObjectIllusionaryBlast, 1, 3);
         }
         return;
@@ -273,7 +273,7 @@ void UdongeObject::finalize_action()
         return;
 
     case UdongeObjectDisbeliefAspect: {
-        float payload[3];
+        float params[3];
         attack_state.skill_index = 3;
         rotation_z = spawn_params[SpawnParamHeading];
         acceleration_y = 0;
@@ -285,9 +285,9 @@ void UdongeObject::finalize_action()
             acceleration_y = 0.45f;
         }
         if (sequence_index == 8) {
-            payload[0] = rotation_z;
-            payload[1] = 0;
-            payload[2] = 3;
+            params[SpawnParamHeading] = rotation_z;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 3;
             attack_state.remaining_hits = 1;
             SPAWN_PARENTED(UdongeObjectShotB, -1, 3);
         }
@@ -332,15 +332,15 @@ void UdongeObject::finalize_action()
         return;
 
     case UdongeObjectCorollaVision: {
-        float payload[3];
+        float params[3];
         rotation_y = 60;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 5;
-            payload[1] = 0;
-            payload[2] = 1;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 1;
             for (float n = 0; n < 4; n += 1.0) {
-                payload[0] = n * 90.0;
+                params[SpawnParamHeading] = n * 90.0;
                 SPAWN_PARENTED(UdongeObjectCorollaVision, 1, 3);
             }
         }
@@ -377,13 +377,13 @@ void UdongeObject::finalize_action()
         return;
 
     case UdongeObjectCrownVision: {
-        float payload[3];
+        float params[3];
         rotation_y = 60;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            payload[1] = 0;
-            payload[2] = 1;
-            payload[0] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 1;
+            params[SpawnParamHeading] = 0;
             attack_state.remaining_hits = 1;
             SPAWN_PARENTED(UdongeObjectCrownVision, 1, 3);
         }
@@ -401,12 +401,12 @@ void UdongeObject::finalize_action()
         return;
 
     case UdongeObjectDemotivation: {
-        float payload[3];
+        float params[3];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 2;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 2;
             attack_state.remaining_hits = 1;
             SPAWN_UNPARENTED(UdongeObjectDemotivation, 1, 3);
         }
@@ -433,18 +433,18 @@ void UdongeObject::finalize_action()
     }
 
     case UdongeObjectDiscarder: {
-        float payload[3];
+        float params[3];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 2;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 2;
             attack_state.remaining_hits = 1;
             SPAWN_UNPARENTED(UdongeObjectDiscarder, 1, 3);
             for (int n = 0; n < 6; ++n) {
-                payload[0] = random_float(360);
-                payload[1] = 0;
-                payload[2] = 12;
+                params[SpawnParamHeading] = random_float(360);
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 12;
                 SPAWN_UNPARENTED(UdongeObjectDiscarder, 1, 3);
             }
         }
@@ -509,7 +509,7 @@ void UdongeObject::finalize_action()
         return;
 
     case UdongeObjectKokushiMusouPill: {
-        float payload[3];
+        float params[3];
         select_sequence(spawn_params[SpawnParamVariant]);
         switch (sequence_index) {
         case 0:
@@ -539,9 +539,9 @@ void UdongeObject::finalize_action()
             return;
 
         case 6:
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 7;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 7;
             attack_state.remaining_hits = 1;
             SPAWN_UNPARENTED(UdongeObjectKokushiMusouPill, 1, 3);
             SPAWN_UNPARENTED(UdongeObjectKokushiMusouPill, 1, 3);
@@ -549,11 +549,11 @@ void UdongeObject::finalize_action()
             for (float n = 0; n < 4; ++n) {
                 float const angle = random_float(40) - n * 60.0 - 20.0;
                 for (input_scale = 0; input_scale < 8; ++input_scale) {
-                    payload[0] =
+                    params[SpawnParamHeading] =
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) +
                         angle - 15.0;
-                    payload[1] = random_float(6) + input_scale * 7.0 + 12.0;
-                    payload[2] = 10;
+                    params[SpawnParamSpeed] = random_float(6) + input_scale * 7.0 + 12.0;
+                    params[SpawnParamVariant] = 10;
                     SPAWN_UNPARENTED(UdongeObjectKokushiMusouPill, 1, 3);
                 }
             }
@@ -578,14 +578,14 @@ void UdongeObject::finalize_action()
     }
 
     case UdongeStoryObjectObsessioner: {
-        float payload[3];
+        float params[3];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
             rotation_z = spawn_params[SpawnParamHeading];
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 5;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 5;
             SPAWN_UNPARENTED(UdongeStoryObjectObsessioner, 1, 3);
         }
         if (sequence_index == 1)
@@ -622,7 +622,7 @@ void UdongeObject::finalize_action()
     }
 
     case UdongeStoryObjectBluffBarrage: {
-        float payload[3];
+        float params[3];
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
@@ -630,9 +630,9 @@ void UdongeObject::finalize_action()
             rotation_z = random_float(360);
             SCALE_RANDOMLY_INLINE(20, 0.1f, 0.8f);
             for (int n = 0; n < 5; ++n) {
-                payload[0] = random_float(360);
-                payload[1] = static_cast<unsigned>(selector_random_roll(15) + 10);
-                payload[2] = 2;
+                params[SpawnParamHeading] = random_float(360);
+                params[SpawnParamSpeed] = static_cast<unsigned>(selector_random_roll(15) + 10);
+                params[SpawnParamVariant] = 2;
                 SPAWN_UNPARENTED(UdongeObjectShotB, 1, 3);
             }
         }
@@ -642,12 +642,12 @@ void UdongeObject::finalize_action()
         if (sequence_index == 3)
             scale_x = 2;
         if (sequence_index == 4) {
-            payload[0] = rotation_z;
-            payload[1] = 0;
-            payload[2] = 3;
+            params[SpawnParamHeading] = rotation_z;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 3;
             attack_state.remaining_hits = 0;
             SPAWN_PARENTED(UdongeStoryObjectBluffBarrage, -1, 3);
-            payload[2] = 1;
+            params[SpawnParamVariant] = 1;
             SPAWN_UNPARENTED(UdongeStoryObjectBluffBarrage, -1, 3);
             color_alpha = 128;
         }
@@ -677,7 +677,7 @@ void UdongeObject::finalize_action()
         return;
 
     case UdongeStoryObjectParallelCross: {
-        float payload[3];
+        float params[3];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -687,23 +687,23 @@ void UdongeObject::finalize_action()
             owner_character->play_character_sound(2);
             rotation_z = spawn_params[SpawnParamHeading];
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            payload[0] = rotation_z;
-            payload[1] = 0;
-            payload[2] = 15;
+            params[SpawnParamHeading] = rotation_z;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 15;
             attack_state.remaining_hits = 1;
             SPAWN_UNPARENTED(UdongeStoryObjectParallelCross, 1, 3);
-            payload[0] = rotation_z;
-            payload[1] = 0;
-            payload[2] = 17;
+            params[SpawnParamHeading] = rotation_z;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 17;
             SPAWN_PARENTED(UdongeStoryObjectParallelCross, -1, 3);
         }
         if (sequence_index == 15) {
             rotation_z = random_float(360);
             SCALE_RANDOMLY_INLINE(20, 0.1f, 0.8f);
             for (int n = 0; n < 2; ++n) {
-                payload[0] = random_float(360);
-                payload[1] = static_cast<unsigned>(selector_random_roll(15) + 10);
-                payload[2] = 16;
+                params[SpawnParamHeading] = random_float(360);
+                params[SpawnParamSpeed] = static_cast<unsigned>(selector_random_roll(15) + 10);
+                params[SpawnParamVariant] = 16;
                 SPAWN_UNPARENTED(UdongeStoryObjectParallelCross, 1, 3);
             }
         }

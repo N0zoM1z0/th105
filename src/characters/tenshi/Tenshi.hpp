@@ -58,8 +58,8 @@ public:
     short finale_intro_state;
     __forceinline void aim(float low, float high);
     __forceinline void burst_hisou_no_ken_b(int offset, float variant);
-    __forceinline void burst_payload(float *packet, float count, double step, int xoff, double yoff,
-                                     bool surface, int object);
+    __forceinline void spawn_random_heading_ring(float *params, float count, double step, int xoff,
+                                                 double yoff, bool surface, int object);
     __forceinline short current_card_id();
     __forceinline void dash_hisou_no_ken_a();
     __forceinline void dash_dust(bool reverse);

@@ -13,7 +13,7 @@ using namespace th105;
 namespace th105 {
 
 #define SPAWN_CHILD(a) \
-    spawn_unparented_related_object(a, position_x, position_y, facing, 1, payload, 3)
+    spawn_unparented_related_object(a, position_x, position_y, facing, 1, params, 3)
 
 __forceinline static float random_float(int n)
 {
@@ -63,7 +63,7 @@ void KomachiObject::finalize_action()
             rotation_z = spawn_params[SpawnParamHeading];
         if (sequence_index == 4) {
             rotation_y = spawn_params[SpawnParamHeading];
-            rotation_x = spawn_params[SpawnParamSpeed];
+            rotation_x = spawn_params[SpawnParamTilt1];
         }
         return;
     case KomachiObjectMayowazuIkitaHitodama:
@@ -137,7 +137,7 @@ void KomachiObject::finalize_action()
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             double scale = static_cast<float>(random_float(50) * 0.01f);
-            scale_y = scale_x = scale + spawn_params[SpawnParamHeading];
+            scale_y = scale_x = scale + spawn_params[SpawnParamScale0];
             rotation_z = random_float(360);
             rotation_x = random_float(30) - 15.0;
             rotation_y = random_float(20) + 50.0;
@@ -151,16 +151,16 @@ void KomachiObject::finalize_action()
         }
         return;
     case KomachiObjectDakkonNoGiB: {
-        float payload[3];
+        float params[3];
         attack_state.skill_index = 2;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             color_alpha = 0;
         if (sequence_index == 1) {
             for (int n = 12; n != 0; --n) {
-                payload[0] = random_float(360);
-                payload[1] = random_float(30) + 10.0;
-                payload[2] = 3;
+                params[SpawnParamHeading] = random_float(360);
+                params[SpawnParamSpeed] = random_float(30) + 10.0;
+                params[SpawnParamVariant] = 3;
                 SPAWN_CHILD(KomachiObjectDakkonNoGiB);
             }
         }
@@ -266,7 +266,7 @@ void KomachiObject::finalize_action()
     case KomachiObjectYaegiriFerry:
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            velocity_x = spawn_params[SpawnParamHeading];
+            velocity_x = spawn_params[SpawnParamVelocityX0];
             attack_state.remaining_hits = 1;
             sequence_time = static_cast<short>(selector_random_roll(360));
             float scale = random_float(50) * 0.01f;
@@ -392,16 +392,16 @@ void KomachiObject::finalize_action()
         }
         return;
     case KomachiStoryObjectSoulGameA: {
-        float payload[3];
+        float params[3];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
             rotation_z = spawn_params[SpawnParamHeading];
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 2;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 2;
             SPAWN_CHILD(KomachiStoryObjectSoulGameA);
-            payload[2] = 3;
+            params[SpawnParamVariant] = 3;
             SPAWN_CHILD(KomachiStoryObjectSoulGameA);
             switch (g_battle_difficulty) {
             case DifficultyHard:
@@ -425,16 +425,16 @@ void KomachiObject::finalize_action()
         return;
     }
     case KomachiStoryObjectSoulGameB: {
-        float payload[3];
+        float params[3];
         attack_state.skill_index = 2;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             color_alpha = 0;
         if (sequence_index == 1) {
             for (int n = 12; n != 0; --n) {
-                payload[0] = random_float(360);
-                payload[1] = random_float(30) + 10.0;
-                payload[2] = 3;
+                params[SpawnParamHeading] = random_float(360);
+                params[SpawnParamSpeed] = random_float(30) + 10.0;
+                params[SpawnParamVariant] = 3;
                 SPAWN_CHILD(KomachiStoryObjectSoulGameB);
             }
         }

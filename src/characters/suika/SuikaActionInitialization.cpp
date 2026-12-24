@@ -506,18 +506,20 @@ void Suika::finalize_action()
 
     case FighterStoryEntrance:
     case FighterStoryAltEntrance: {
-        float payload[3];
+        float params[3];
         velocity_y = 3.0f;
         work_short_2 = 0;
         acceleration_y = 0.1f;
         play_character_sound(19);
         for (float index = 0; index < 8.0f; index += 1.0f) {
-            payload[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(40))) +
-                         (index * 45.0 - 20.0);
-            payload[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(12))) + 16.0;
-            payload[2] = 0;
+            params[SpawnParamVelocityX0] =
+                static_cast<float>(static_cast<unsigned>(selector_random_roll(40))) +
+                (index * 45.0 - 20.0);
+            params[SpawnParamVelocityY1] =
+                static_cast<float>(static_cast<unsigned>(selector_random_roll(12))) + 16.0;
+            params[SpawnParamVariant] = 0;
             spawn_owned_object_via_manager(FighterObjectStoryCarrier, position_x,
-                                           position_y + 100.0, facing, 1, payload, 3);
+                                           position_y + 100.0, facing, 1, params, 3);
         }
         return;
     }

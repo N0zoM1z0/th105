@@ -45,40 +45,41 @@ namespace th105 {
                 heading_0 = spawn_params[SpawnParamHeading] - 135.0;                               \
             if (count_0 % 2 == 0)                                                                  \
                 owner_character->play_character_sound(1);                                          \
-            payload[0] = 90.0 + heading_0;                                                         \
-            payload[1] = 0.5f;                                                                     \
-            payload[2] = 2;                                                                        \
+            params[SpawnParamHeading] = 90.0 + heading_0;                                          \
+            params[SpawnParamSpeed] = 0.5f;                                                        \
+            params[SpawnParamVariant] = 2;                                                         \
             SPAWN_AT(                                                                              \
-                901,                                                                               \
+                YoumuObjectHanshaGekaiZanB,                                                        \
                 lookup_orientation_cosine_quantized_abs(-heading_0) * 100.0 * facing + position_x, \
                 lookup_orientation_sine_quantized_abs(-heading_0) * 100.0 + position_y, 1, 3);     \
             ++count_0;                                                                             \
         }                                                                                          \
         if (sequence_time >= spawn_params[SpawnParamDuration1]) {                                  \
-            payload[0] = 0;                                                                        \
-            payload[1] = 0;                                                                        \
-            payload[2] = 0;                                                                        \
+            params[SpawnParamHeading] = 0;                                                         \
+            params[SpawnParamSpeed] = 0;                                                           \
+            params[SpawnParamVariant] = 0;                                                         \
             SPAWN_UNPARENTED(YoumuObjectHanshaGekaiZanB, 1, 3);                                    \
             float fragments[3];                                                                    \
             for (int n = 0; n < 6; ++n) {                                                          \
-                fragments[0] = RANDOM_FLOAT(360);                                                  \
-                fragments[1] = static_cast<float>(RANDOM_FLOAT(50) * 0.1f) + 10.0;                 \
-                fragments[2] = 1;                                                                  \
+                fragments[SpawnParamHeading] = RANDOM_FLOAT(360);                                  \
+                fragments[SpawnParamSpeed] = static_cast<float>(RANDOM_FLOAT(50) * 0.1f) + 10.0;   \
+                fragments[SpawnParamVariant] = 1;                                                  \
                 spawn_unparented_related_object(YoumuObjectHanshaGekaiZanB, position_x,            \
                                                 position_y, facing, 1, fragments, 3);              \
             }                                                                                      \
-            payload[1] = 0.5f;                                                                     \
-            payload[2] = final_kind;                                                               \
+            params[SpawnParamGrowth1] = 0.5f;                                                      \
+            params[SpawnParamVariant] = final_kind;                                                \
             SPAWN_UNPARENTED(YoumuObjectHanshaGekaiZanB, 1, 3);                                    \
-            payload[2] = 1;                                                                        \
+            params[SpawnParamVariant] = 1;                                                         \
             SPAWN_UNPARENTED(YoumuObjectHanshaGekaiZanB, 1, 3);                                    \
             if (!hard_only || g_battle_difficulty == DifficultyLunatic) {                          \
                 for (int n = 0; n < 4; ++n) {                                                      \
-                    fragments[0] = RANDOM_FLOAT(360);                                              \
-                    fragments[1] = static_cast<float>(RANDOM_FLOAT(50) * 0.1f) + 5.0;              \
-                    fragments[2] = 7;                                                              \
-                    spawn_unparented_related_object(901, position_x, position_y, facing, 1,        \
-                                                    fragments, 3);                                 \
+                    fragments[SpawnParamHeading] = RANDOM_FLOAT(360);                              \
+                    fragments[SpawnParamSpeed] =                                                   \
+                        static_cast<float>(RANDOM_FLOAT(50) * 0.1f) + 5.0;                         \
+                    fragments[SpawnParamVariant] = 7;                                              \
+                    spawn_unparented_related_object(YoumuObjectHanshaGekaiZanB, position_x,        \
+                                                    position_y, facing, 1, fragments, 3);          \
                 }                                                                                  \
             }                                                                                      \
             owner_character->play_character_sound(4);                                              \
@@ -89,7 +90,7 @@ namespace th105 {
 
 void YoumuObject::update_action()
 {
-    float payload[5];
+    float params[5];
     switch (current_action) {
     case YoumuObjectShotB:
         if (attack_state.collision_result == th105::CollisionClashOverpowered)
@@ -102,13 +103,13 @@ void YoumuObject::update_action()
             STEP_POSITION();
             if (sequence_time % 2 == 0) {
                 owner_character->play_character_sound(0);
-                payload[0] = 0;
-                payload[1] = 0;
-                payload[2] = 2;
-                payload[3] = 0;
-                payload[4] = spawn_params[SpawnParamHeading4];
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 2;
+                params[SpawnParamLimit3] = 0;
+                params[SpawnParamHeading4] = spawn_params[SpawnParamHeading4];
                 SPAWN_UNPARENTED(YoumuObjectShotB, 1, 5);
-                payload[2] = 3;
+                params[SpawnParamVariant] = 3;
                 SPAWN_UNPARENTED(YoumuObjectShotB, 1, 5);
                 ++count_0;
             }
@@ -157,11 +158,11 @@ void YoumuObject::update_action()
                     RETIRE_AND_RETURN();
             }
             if (sequence_time == 18) {
-                payload[0] = 0;
-                payload[1] = 5;
-                payload[2] = 1;
-                payload[3] = 0;
-                payload[4] = spawn_params[SpawnParamHeading4];
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 5;
+                params[SpawnParamVariant] = 1;
+                params[SpawnParamLimit3] = 0;
+                params[SpawnParamHeading4] = spawn_params[SpawnParamHeading4];
                 SPAWN_UNPARENTED(YoumuObjectShotB, 1, 5);
             }
         }
@@ -204,9 +205,9 @@ void YoumuObject::update_action()
         if (sequence_index == 1) {
             scale_y = scale_x = static_cast<float>(scale_x * 0.9f);
             if (sequence_time == 0) {
-                payload[0] = spawn_params[SpawnParamHeading];
-                payload[1] = 6;
-                payload[2] = 0;
+                params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+                params[SpawnParamSpeed] = 6;
+                params[SpawnParamVariant] = 0;
                 SPAWN_UNPARENTED(YoumuObjectPhantomChildA, 1, 3);
             }
             if (sequence_time >= 0) {
@@ -493,10 +494,10 @@ void YoumuObject::update_action()
                 RETIRE_AND_RETURN();
             if (color_alpha <= 64)
                 attack_state.remaining_hits = 0;
-            scale_x += spawn_params[SpawnParamSpeed];
-            spawn_params[SpawnParamSpeed] -= 0.15f;
-            if (spawn_params[SpawnParamSpeed] < 0.02f)
-                spawn_params[SpawnParamSpeed] = 0.02f;
+            scale_x += spawn_params[SpawnParamGrowth1];
+            spawn_params[SpawnParamGrowth1] -= 0.15f;
+            if (spawn_params[SpawnParamGrowth1] < 0.02f)
+                spawn_params[SpawnParamGrowth1] = 0.02f;
             scale_y = scale_x;
             break;
         case 1:
@@ -575,20 +576,20 @@ void YoumuObject::update_action()
             if (OUTSIDE_BOUNDS(1480.0f, -200.0, 1300.0f, -200.0))
                 RETIRE_AND_RETURN();
             if (sequence_time % 3 == 0) {
-                payload[0] = RANDOM_FLOAT(360);
-                payload[1] = RANDOM_FLOAT(60) * 0.1f + 5.0;
-                payload[2] = 3;
+                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                params[SpawnParamSpeed] = RANDOM_FLOAT(60) * 0.1f + 5.0;
+                params[SpawnParamVariant] = 3;
                 SPAWN_UNPARENTED(YoumuObjectPhantomChildD, 1, 3);
             }
             if (attack_state.remaining_hits <= 0) {
-                payload[0] = 0;
-                payload[1] = 0;
-                payload[2] = 4;
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 4;
                 SPAWN_UNPARENTED(YoumuObjectPhantomChildD, 1, 3);
                 for (int n = 0; n < 6; ++n) {
-                    payload[0] = RANDOM_FLOAT(360);
-                    payload[1] = RANDOM_FLOAT(60) * 0.1f + 3.0;
-                    payload[2] = 1;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(60) * 0.1f + 3.0;
+                    params[SpawnParamVariant] = 1;
                     SPAWN_UNPARENTED(YoumuObjectPhantomChildD, 1, 3);
                 }
                 RETIRE_AND_RETURN();
@@ -814,11 +815,11 @@ void YoumuObject::update_action()
             if (owner_character->attack_state.health <= 0)
                 RETIRE_AND_RETURN();
             if (sequence_time >= spawn_params[SpawnParamDuration1]) {
-                payload[0] = 0;
-                payload[1] = 0;
-                payload[2] = 4;
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 4;
                 SPAWN_UNPARENTED(YoumuObjectOukaSenSen, 1, 3);
-                payload[2] = 0;
+                params[SpawnParamVariant] = 0;
                 SPAWN_AT(YoumuObjectOukaSenSen,
                          static_cast<float>(position_x + 100.0 - RANDOM_FLOAT(200)),
                          static_cast<float>(RANDOM_FLOAT(400) + position_y), 1, 3);
@@ -830,9 +831,9 @@ void YoumuObject::update_action()
             retire();
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 1) {
             for (int n = 0; n < 6; ++n) {
-                payload[0] = RANDOM_FLOAT(360);
-                payload[1] = static_cast<float>(RANDOM_FLOAT(50) * 0.1f) + 5.0;
-                payload[2] = 1;
+                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                params[SpawnParamSpeed] = static_cast<float>(RANDOM_FLOAT(50) * 0.1f) + 5.0;
+                params[SpawnParamVariant] = 1;
                 SPAWN_UNPARENTED(YoumuObjectOukaSenSen, 1, 3);
             }
         }
@@ -843,9 +844,9 @@ void YoumuObject::update_action()
         case 1:
         case 2:
             if (count_0 % 20 == 0 && sequence_index < 2) {
-                payload[0] = 0;
-                payload[1] = 0;
-                payload[2] = 3;
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 3;
                 SPAWN_AT(YoumuObjectJoubutsuTokudatsuZan,
                          static_cast<float>(facing * 110 + position_x), position_y, 1, 3);
             }
@@ -858,9 +859,9 @@ void YoumuObject::update_action()
                 attack_state.collision_result = 0;
             }
             if (sequence_index <= 1) {
-                payload[0] = RANDOM_FLOAT(40) - 100.0;
-                payload[1] = RANDOM_FLOAT(25) + 5.0;
-                payload[2] = 4;
+                params[SpawnParamHeading] = RANDOM_FLOAT(40) - 100.0;
+                params[SpawnParamSpeed] = RANDOM_FLOAT(25) + 5.0;
+                params[SpawnParamVariant] = 4;
                 SPAWN_AT(YoumuObjectJoubutsuTokudatsuZan,
                          static_cast<float>(facing * (RANDOM_FLOAT(150) + 25.0) + position_x),
                          static_cast<float>(position_y + 50.0), 1, 3);
@@ -946,9 +947,9 @@ void YoumuObject::update_action()
             scale_y = scale_x = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_0)) * 0.2f + 1.0);
             if (degrees_0 % 10 == 0) {
-                payload[0] = 0;
-                payload[1] = 0;
-                payload[2] = 1;
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 1;
                 SPAWN_AT(Youmu::PHANTOM_OBJECT,
                          static_cast<float>(RANDOM_FLOAT(50) - 25.0 + position_x),
                          static_cast<float>(RANDOM_FLOAT(50) - 25.0 + position_y), -1, 3);
@@ -1047,25 +1048,29 @@ void YoumuObject::update_action()
             velocity_y *= 0.5;
             if (sequence_time >= 10 && sequence_time % 5 == 0 && count_0 <= 10) {
                 owner_character->play_character_sound(0);
-                payload[0] = static_cast<float>(count_0 * 20);
-                payload[1] = 0;
-                payload[2] = 1;
+                params[SpawnParamHeading] = static_cast<float>(count_0 * 20);
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 1;
                 SPAWN_AT(
                     YoumuObjectPhantomChildA,
-                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-payload[0]) * 50.0 *
-                                           facing +
-                                       position_x),
-                    static_cast<float>(lookup_orientation_sine_quantized_abs(-payload[0]) * 50.0 +
-                                       position_y),
+                    static_cast<float>(
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 50.0 *
+                            facing +
+                        position_x),
+                    static_cast<float>(
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 50.0 +
+                        position_y),
                     1, 3);
-                payload[0] = count_0 * 20 + 180.0;
+                params[SpawnParamHeading] = count_0 * 20 + 180.0;
                 SPAWN_AT(
                     YoumuObjectPhantomChildA,
-                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-payload[0]) * 50.0 *
-                                           facing +
-                                       position_x),
-                    static_cast<float>(lookup_orientation_sine_quantized_abs(-payload[0]) * 50.0 +
-                                       position_y),
+                    static_cast<float>(
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 50.0 *
+                            facing +
+                        position_x),
+                    static_cast<float>(
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 50.0 +
+                        position_y),
                     1, 3);
                 ++count_0;
             }
@@ -1102,9 +1107,9 @@ void YoumuObject::update_action()
                     return;
                 }
             } else {
-                payload[0] = spawn_params[SpawnParamSpeed];
-                payload[1] = 0;
-                payload[2] = 4;
+                params[SpawnParamHeading] = spawn_params[SpawnParamSpeed];
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 4;
                 SPAWN_UNPARENTED(Youmu::PHANTOM_OBJECT, 1, 3);
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -1124,25 +1129,29 @@ void YoumuObject::update_action()
             velocity_y *= 0.5;
             if (sequence_time >= 30 && sequence_time % 5 == 0 && count_0 <= 17) {
                 owner_character->play_character_sound(0);
-                payload[0] = static_cast<float>(count_0 * 25);
-                payload[1] = 0;
-                payload[2] = 1;
+                params[SpawnParamHeading] = static_cast<float>(count_0 * 25);
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 1;
                 SPAWN_AT(
                     YoumuObjectPhantomChildA,
-                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-payload[0]) * 50.0 *
-                                           facing +
-                                       position_x),
-                    static_cast<float>(lookup_orientation_sine_quantized_abs(-payload[0]) * 50.0 +
-                                       position_y),
+                    static_cast<float>(
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 50.0 *
+                            facing +
+                        position_x),
+                    static_cast<float>(
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 50.0 +
+                        position_y),
                     1, 3);
-                payload[0] = count_0 * 25 + 180.0;
+                params[SpawnParamHeading] = count_0 * 25 + 180.0;
                 SPAWN_AT(
                     YoumuObjectPhantomChildA,
-                    static_cast<float>(lookup_orientation_cosine_quantized_abs(-payload[0]) * 50.0 *
-                                           facing +
-                                       position_x),
-                    static_cast<float>(lookup_orientation_sine_quantized_abs(-payload[0]) * 50.0 +
-                                       position_y),
+                    static_cast<float>(
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 50.0 *
+                            facing +
+                        position_x),
+                    static_cast<float>(
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 50.0 +
+                        position_y),
                     1, 3);
                 ++count_0;
             }
@@ -1213,14 +1222,14 @@ void YoumuObject::update_action()
                 owner_character->phantom_command_status = 0;
                 return;
             }
-            payload[0] = spawn_params[SpawnParamSpeed];
-            payload[1] = 0;
-            payload[2] = 1;
+            params[SpawnParamHeading] = spawn_params[SpawnParamSpeed];
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 1;
             SPAWN_UNPARENTED(YoumuObjectPhantomChildB, 1, 3);
             if (sequence_time % 2 == 0) {
-                payload[0] = RANDOM_FLOAT(360);
-                payload[1] = 0;
-                payload[2] = 0;
+                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 0;
                 SPAWN_AT(YoumuObjectPhantomChildB,
                          static_cast<float>(position_x + 50.0 - RANDOM_FLOAT(100)),
                          static_cast<float>(position_y + 50.0 - RANDOM_FLOAT(100)), 1, 3);
@@ -1237,24 +1246,24 @@ void YoumuObject::update_action()
                 velocity_y = 0;
                 if (count_0 <= 4) {
                     if (sequence_time % 7 == 0) {
-                        payload[0] = static_cast<float>(count_0 * 20);
-                        payload[1] = 0.5f;
+                        params[SpawnParamHeading] = static_cast<float>(count_0 * 20);
+                        params[SpawnParamGrowth1] = 0.5f;
                         if (owner_character->skill_levels[YoumuLevelAshikiTama] >= 3)
-                            payload[1] = 0.6f;
-                        payload[2] = 0;
+                            params[SpawnParamGrowth1] = 0.6f;
+                        params[SpawnParamVariant] = 0;
                         SPAWN_UNPARENTED(YoumuObjectPhantomChildC, 1, 3);
                         ++count_0;
                     }
                     if (sequence_time % 10 == 0) {
-                        payload[0] = RANDOM_FLOAT(360);
-                        payload[1] = 0;
-                        payload[2] = 1;
+                        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                        params[SpawnParamSpeed] = 0;
+                        params[SpawnParamVariant] = 1;
                         SPAWN_UNPARENTED(YoumuObjectPhantomChildC, 1, 3);
                     }
                     if (sequence_time % 2 == 0) {
-                        payload[0] = RANDOM_FLOAT(360);
-                        payload[1] = RANDOM_FLOAT(60) * 0.1f + 10.0;
-                        payload[2] = 2;
+                        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(60) * 0.1f + 10.0;
+                        params[SpawnParamVariant] = 2;
                         SPAWN_UNPARENTED(YoumuObjectPhantomChildC, 1, 3);
                     }
                 }
@@ -1284,9 +1293,9 @@ void YoumuObject::update_action()
                 if (owner_character->skill_levels[YoumuLevelKushibiHanshin] >= 4)
                     limit = 4;
                 if (count_0 <= limit && sequence_time % 7 == 0) {
-                    payload[0] = 30.0 - angle_0;
-                    payload[1] = 15;
-                    payload[2] = 0;
+                    params[SpawnParamHeading] = 30.0 - angle_0;
+                    params[SpawnParamSpeed] = 15;
+                    params[SpawnParamVariant] = 0;
                     SPAWN_UNPARENTED(YoumuObjectPhantomChildD, 1, 3);
                     ++count_0;
                     angle_0 += 10.0;
@@ -1322,9 +1331,9 @@ void YoumuObject::update_action()
             scale_y = scale_x = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_0)) * 0.2f + 1.0);
             if (degrees_0 % 10 == 0) {
-                payload[0] = 0;
-                payload[1] = 0;
-                payload[2] = 1;
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 1;
                 SPAWN_AT(Youmu::PHANTOM_OBJECT,
                          static_cast<float>(RANDOM_FLOAT(50) - 25.0 + position_x),
                          static_cast<float>(RANDOM_FLOAT(50) - 25.0 + position_y), -1, 3);
@@ -1346,9 +1355,9 @@ void YoumuObject::update_action()
             scale_y = scale_x = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(static_cast<float>(degrees_0)) * 0.2f + 1.0);
             if (degrees_0 % 10 == 0) {
-                payload[0] = 0;
-                payload[1] = 0;
-                payload[2] = 1;
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 1;
                 SPAWN_AT(Youmu::PHANTOM_OBJECT,
                          static_cast<float>(RANDOM_FLOAT(50) - 25.0 + position_x),
                          static_cast<float>(RANDOM_FLOAT(50) - 25.0 + position_y), -1, 3);
@@ -1393,14 +1402,14 @@ void YoumuObject::update_action()
                 float n = 0;
                 if (0.0 < ring_shot_count) {
                     do {
-                        payload[0] = n * 360.0 / ring_shot_count;
-                        payload[1] = RANDOM_FLOAT(15) * 0.1f + 3.0;
-                        payload[2] = RING_SHOT;
+                        params[SpawnParamHeading] = n * 360.0 / ring_shot_count;
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(15) * 0.1f + 3.0;
+                        params[SpawnParamVariant] = RING_SHOT;
                         SPAWN_UNPARENTED(STORY_SLASH_PATTERN, 1, 3);
                         n += 1.0;
                     } while (n < ring_shot_count);
                 }
-                payload[2] = RING_FLASH;
+                params[SpawnParamVariant] = RING_FLASH;
                 SPAWN_UNPARENTED(STORY_SLASH_PATTERN, 1, 3);
                 owner_character->play_character_sound(1);
             }
@@ -1420,9 +1429,9 @@ void YoumuObject::update_action()
                 break;
             }
             if (sequence_time % slash_period == 0) {
-                payload[0] = RANDOM_FLOAT(80) - 40.0;
-                payload[1] = 0;
-                payload[2] = SLASH_CHARGE;
+                params[SpawnParamHeading] = RANDOM_FLOAT(80) - 40.0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = SLASH_CHARGE;
                 SPAWN_AT(STORY_SLASH_PATTERN, attack_state.opponent->position_x,
                          static_cast<float>(attack_state.opponent->position_y + 100.0), 1, 3);
                 owner_character->play_character_sound(50);
@@ -1492,17 +1501,17 @@ void YoumuObject::update_action()
                                                      lookup_orientation_sine_quantized_abs(
                                                          -spawn_params[SpawnParamHeading]) +
                                                  position_y);
-                    payload[0] = -atan2_degrees(
+                    params[SpawnParamHeading] = -atan2_degrees(
                         static_cast<float>(attack_state.opponent->position_y + 100.0 - y),
                         static_cast<float>(facing * (attack_state.opponent->position_x - x)));
-                    payload[1] = 2;
-                    payload[2] = 1;
+                    params[SpawnParamSpeed] = 2;
+                    params[SpawnParamVariant] = 1;
                     SPAWN_AT(YoumuStoryObjectTennyoGaeshi, x, y, 1, 3);
-                    payload[1] = 0.5f;
-                    payload[2] = 4;
+                    params[SpawnParamGrowth1] = 0.5f;
+                    params[SpawnParamVariant] = 4;
                     SPAWN_AT(YoumuStoryObjectTennyoGaeshi, x, y, 1, 3);
-                    payload[1] = 0.75f;
-                    payload[2] = 4;
+                    params[SpawnParamGrowth1] = 0.75f;
+                    params[SpawnParamVariant] = 4;
                     SPAWN_AT(YoumuStoryObjectTennyoGaeshi, x, y, 1, 3);
                     if (g_battle_difficulty != DifficultyEasy) {
                         angle_1 = RANDOM_FLOAT(9);
@@ -1510,14 +1519,15 @@ void YoumuObject::update_action()
                         float n = 0;
                         if (0.0 < count) {
                             do {
-                                payload[0] = static_cast<float>(n * (360.0 / count) + angle_1);
-                                payload[1] = 5;
-                                payload[2] = 2;
+                                params[SpawnParamHeading] =
+                                    static_cast<float>(n * (360.0 / count) + angle_1);
+                                params[SpawnParamSpeed] = 5;
+                                params[SpawnParamVariant] = 2;
                                 SPAWN_AT(YoumuStoryObjectTennyoGaeshi, x, y, 1, 3);
                                 n += 1.0;
                             } while (n < count);
                         }
-                        payload[2] = 3;
+                        params[SpawnParamVariant] = 3;
                         SPAWN_AT(YoumuStoryObjectTennyoGaeshi, x, y, 1, 3);
                     }
                 }
@@ -1606,8 +1616,8 @@ void YoumuObject::update_action()
                 RETIRE_AND_RETURN();
             break;
         case 4:
-            scale_x += spawn_params[SpawnParamSpeed];
-            spawn_params[SpawnParamSpeed] *= 0.95f;
+            scale_x += spawn_params[SpawnParamGrowth1];
+            spawn_params[SpawnParamGrowth1] *= 0.95f;
             scale_y = scale_x;
             if (color_alpha >= 10)
                 color_alpha -= 10;
@@ -1669,8 +1679,8 @@ void YoumuObject::update_action()
             break;
         case 3:
         case 4:
-            scale_y = scale_x = static_cast<float>(scale_x + spawn_params[SpawnParamSpeed]);
-            spawn_params[SpawnParamSpeed] *= 0.95f;
+            scale_y = scale_x = static_cast<float>(scale_x + spawn_params[SpawnParamGrowth1]);
+            spawn_params[SpawnParamGrowth1] *= 0.95f;
             count_projectile_graze(0);
             if (color_alpha >= 10)
                 color_alpha -= 10;
@@ -1684,9 +1694,9 @@ void YoumuObject::update_action()
             if (owner_character->attack_state.health <= 0)
                 RETIRE_AND_RETURN();
             if (sequence_time % interval_1 == 0 && count_0 < limit_2) {
-                payload[0] = RANDOM_FLOAT(360);
-                payload[1] = 20;
-                payload[2] = 5;
+                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                params[SpawnParamSpeed] = 20;
+                params[SpawnParamVariant] = 5;
                 SPAWN_UNPARENTED(YoumuObjectHanshaGekaiZanB, 1, 3);
                 ++count_0;
                 if (count_0 >= limit_2)
@@ -1765,8 +1775,8 @@ void YoumuObject::update_action()
             }
             break;
         case 3:
-            scale_x += spawn_params[SpawnParamSpeed];
-            spawn_params[SpawnParamSpeed] *= 0.95f;
+            scale_x += spawn_params[SpawnParamGrowth1];
+            spawn_params[SpawnParamGrowth1] *= 0.95f;
             scale_y *= 0.99f;
             if (sequence_time >= 10) {
                 if (color_alpha >= 10)
@@ -1787,28 +1797,28 @@ void YoumuObject::update_action()
             if (owner_character->attack_state.health <= 0)
                 RETIRE_AND_RETURN();
             if (sequence_time % 4 == 0) {
-                payload[0] = 10.0 - RANDOM_FLOAT(45);
-                payload[1] = 0;
-                payload[2] = 2;
+                params[SpawnParamHeading] = 10.0 - RANDOM_FLOAT(45);
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 2;
                 height_0 = static_cast<float>(position_y + 20.0 - RANDOM_FLOAT(40));
                 SPAWN_AT(YoumuStoryObjectSoumokuJoubutsuZan,
                          static_cast<float>(RANDOM_FLOAT(100) + position_x - 50.0), height_0,
                          static_cast<signed char>(2 * (height_0 <= position_y) - 1), 3);
             }
             if (sequence_time % 5 == 0) {
-                payload[0] = 0;
-                payload[1] = 0;
-                payload[2] = 4;
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 4;
                 SPAWN_UNPARENTED(YoumuStoryObjectSoumokuJoubutsuZan, 1, 3);
-                payload[2] = 0;
+                params[SpawnParamVariant] = 0;
                 SPAWN_AT(YoumuStoryObjectSoumokuJoubutsuZan,
                          static_cast<float>(position_x + 100.0 - RANDOM_FLOAT(200)),
                          static_cast<float>(RANDOM_FLOAT(200) + position_y), 1, 3);
             }
             if (sequence_time % 10 == 0) {
-                payload[0] = 0;
-                payload[1] = RANDOM_FLOAT(15) * 0.01f + 0.2f;
-                payload[2] = 3;
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamGrowth1] = RANDOM_FLOAT(15) * 0.01f + 0.2f;
+                params[SpawnParamVariant] = 3;
                 SPAWN_AT(YoumuStoryObjectSoumokuJoubutsuZan,
                          static_cast<float>(position_x + 100.0 - RANDOM_FLOAT(200)), position_y, 1,
                          3);
@@ -1822,9 +1832,9 @@ void YoumuObject::update_action()
         case 7:
         case 8:
             if (count_0 % 20 == 0 && (sequence_index == 6 || sequence_index == 7)) {
-                payload[0] = 0;
-                payload[1] = 0;
-                payload[2] = 9;
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 9;
                 SPAWN_AT(YoumuStoryObjectSoumokuJoubutsuZan,
                          static_cast<float>(facing * 110 + position_x), position_y, 1, 3);
             }
@@ -1838,9 +1848,9 @@ void YoumuObject::update_action()
             }
             if (sequence_index == 7) {
                 if (sequence_time % 5 == 0) {
-                    payload[0] = RANDOM_FLOAT(20) - 90.0;
-                    payload[1] = RANDOM_FLOAT(15) + 20.0;
-                    payload[2] = 10;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(20) - 90.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(15) + 20.0;
+                    params[SpawnParamVariant] = 10;
                     SPAWN_AT(YoumuStoryObjectSoumokuJoubutsuZan,
                              static_cast<float>(facing * (RANDOM_FLOAT(150) + 25.0) + position_x),
                              static_cast<float>(position_y + 50.0), 1, 3);
@@ -1888,9 +1898,9 @@ void YoumuObject::update_action()
             RETIRE_AND_RETURN();
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 1) {
             for (int n = 0; n < 3; ++n) {
-                payload[0] = -RANDOM_FLOAT(90) - 45.0;
-                payload[1] = static_cast<float>(RANDOM_FLOAT(70) * 0.1f) + 10.0;
-                payload[2] = 1;
+                params[SpawnParamHeading] = -RANDOM_FLOAT(90) - 45.0;
+                params[SpawnParamSpeed] = static_cast<float>(RANDOM_FLOAT(70) * 0.1f) + 10.0;
+                params[SpawnParamVariant] = 1;
                 SPAWN_UNPARENTED(YoumuStoryObjectSoumokuJoubutsuZan, 1, 3);
             }
         }
@@ -1906,9 +1916,9 @@ void YoumuObject::update_action()
                 scale_x += 0.2f;
                 scale_y += 0.005f;
                 if (sequence_time >= 60) {
-                    payload[0] = rotation_z;
-                    payload[1] = 0;
-                    payload[2] = SLASH_FLASH;
+                    params[SpawnParamHeading] = rotation_z;
+                    params[SpawnParamSpeed] = 0;
+                    params[SpawnParamVariant] = SLASH_FLASH;
                     SPAWN_UNPARENTED(STORY_SLASH_PATTERN, 1, 3);
                     owner_character->play_character_sound(51);
                     scale_y = 3;
@@ -1993,16 +2003,16 @@ void YoumuObject::update_action()
                             fragment_count = 7;
                             break;
                         }
-                        payload[0] = 0;
-                        payload[1] = 0;
-                        payload[2] = SHOT_BURST;
+                        params[SpawnParamHeading] = 0;
+                        params[SpawnParamSpeed] = 0;
+                        params[SpawnParamVariant] = SHOT_BURST;
                         SPAWN_UNPARENTED(STORY_SLASH_PATTERN, 1, 3);
                         int n = 0;
                         if (0.0 < fragment_count) {
                             do {
-                                payload[0] = RANDOM_FLOAT(360);
-                                payload[1] = RANDOM_FLOAT(20) * 0.1f + 3.0;
-                                payload[2] = FRAGMENT_SHOT;
+                                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                                params[SpawnParamSpeed] = RANDOM_FLOAT(20) * 0.1f + 3.0;
+                                params[SpawnParamVariant] = FRAGMENT_SHOT;
                                 SPAWN_UNPARENTED(STORY_SLASH_PATTERN, 1, 3);
                                 ++n;
                             } while (n < fragment_count);
@@ -2012,9 +2022,9 @@ void YoumuObject::update_action()
                 }
                 if (sequence_time >= 300 || attack_state.remaining_hits <= 0 ||
                     owner_character->attack_state.health <= 0) {
-                    payload[0] = 0;
-                    payload[1] = 0;
-                    payload[2] = SHOT_BURST;
+                    params[SpawnParamHeading] = 0;
+                    params[SpawnParamSpeed] = 0;
+                    params[SpawnParamVariant] = SHOT_BURST;
                     SPAWN_UNPARENTED(STORY_SLASH_PATTERN, 1, 3);
                     scale_x = 2;
                     flag_0 = 1;

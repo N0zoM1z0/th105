@@ -66,9 +66,9 @@ void YoumuObject::finalize_action()
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            float payload[3] = {0.0f, 0.0f, 2.0f};
+            float params[3] = {0.0f, 0.0f, 2.0f};
             spawn_unparented_related_object(YoumuObjectPhantomChildA, position_x, position_y,
-                                            facing, 1, payload, 3);
+                                            facing, 1, params, 3);
         }
         return;
     }
@@ -177,10 +177,10 @@ void YoumuObject::finalize_action()
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            float payload[3] = {0.0f, 0.0f, 1.0f};
+            float params[3] = {0.0f, 0.0f, 1.0f};
             attack_state.remaining_hits = 1;
             spawn_unparented_related_object(YoumuObjectPhantomChildD, position_x, position_y,
-                                            facing, 1, payload, 3);
+                                            facing, 1, params, 3);
         }
         if (sequence_index == 1)
             rate_0 = 0.25f;

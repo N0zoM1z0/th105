@@ -10,7 +10,7 @@ using namespace th105;
 // 0x005D0E60: initial state of each Udonge action.
 void Udonge::finalize_action()
 {
-    float payload[3];
+    float params[3];
     switch (current_action) {
     case FighterWalkForward:
         velocity_x = 4.0f;
@@ -317,15 +317,15 @@ void Udonge::finalize_action()
         return;
     case FighterAirAttack2A: {
         acceleration_y = 0.5f;
-        payload[0] = velocity_x;
-        payload[1] = velocity_y;
-        payload[2] = 5.0f;
+        params[SpawnParamVelocityX0] = velocity_x;
+        params[SpawnParamVelocityY1] = velocity_y;
+        params[SpawnParamVariant] = 5.0f;
         button_held = 1;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         opacity = 0;
         spawn_owned_object_via_manager(UdongeObjectMeleeA, position_x, position_y, facing, 1,
-                                       payload, 3);
+                                       params, 3);
         count_0 = 0;
         velocity_y = 5.5f;
         return;

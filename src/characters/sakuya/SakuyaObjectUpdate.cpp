@@ -30,7 +30,7 @@ namespace th105 {
      attack_state.collision_result == th105::CollisionGrazed ||                    \
      attack_state.collision_result == th105::CollisionClashResisted)
 #define PARENTED(a, l, c) \
-    spawn_parented_related_object(a, position_x, position_y, facing, l, payload, c)
+    spawn_parented_related_object(a, position_x, position_y, facing, l, params, c)
 
 typedef char CheckSakuyaOwnerHealth[offsetof(Character, attack_state.health) == 0x174 ? 1 : -1];
 typedef char CheckSakuyaOwnerGate[offsetof(Character, time_stop) == 0x48c ? 1 : -1];
@@ -62,19 +62,18 @@ __forceinline void SakuyaObject::advance_orbit()
 
 namespace th105 {
 
-static __forceinline void spawn_close_up_magic_child(SakuyaObject &object,
-                                                     const float (&parameters)[3])
+static __forceinline void spawn_close_up_magic_child(SakuyaObject &object, const float (&params)[3])
 {
     object.owner_character->spawn_owned_object_via_manager(SakuyaObjectCloseUpMagicChild,
                                                            object.position_x, object.position_y,
-                                                           object.facing, -1, parameters, 3);
+                                                           object.facing, -1, params, 3);
 }
 
 static __forceinline void spawn_night_mist_murderer_child(SakuyaObject &object,
-                                                          const float (&parameters)[4])
+                                                          const float (&params)[4])
 {
     object.spawn_unparented_related_object(SakuyaObjectNightMistMurderer, object.position_x,
-                                           object.position_y, object.facing, 1, parameters, 4);
+                                           object.position_y, object.facing, 1, params, 4);
 }
 
 static __forceinline void advance_fade_scale(SakuyaObject &object)
@@ -270,7 +269,7 @@ void SakuyaObject::update_action()
             --active;
         if (sequence_index <= 2 && frame_timer == 0 && frame_index == 2) {
             replace_secondary_animation(994, 4.0f, 10, 2, RenderBlendAdditive);
-            float payload[3] = {spawn_params[SpawnParamHeading], 0, 3};
+            float params[3] = {spawn_params[SpawnParamHeading], 0, 3};
             PARENTED(SakuyaObjectShot2C, -1, 3);
         }
         return;
@@ -443,9 +442,9 @@ void SakuyaObject::update_action()
             position_x += facing * velocity_x;
             position_y += velocity_y;
             if (frame_index == 1) {
-                float payload[3] = {spawn_params[SpawnParamHeading], 0, 2};
+                float params[3] = {spawn_params[SpawnParamHeading], 0, 2};
                 owner_character->spawn_owned_object_via_manager(804, position_x, position_y, facing,
-                                                                -1, payload, 3);
+                                                                -1, params, 3);
             }
         }
 
@@ -508,8 +507,8 @@ void SakuyaObject::update_action()
             if (owner_character->current_action != SakuyaSkillMagicStarSword)
                 select_sequence(2);
 
-            float payload[3] = {spawn_params[SpawnParamHeading], 0, 3};
-            spawn_close_up_magic_child(*this, payload);
+            float params[3] = {spawn_params[SpawnParamHeading], 0, 3};
+            spawn_close_up_magic_child(*this, params);
         }
 
         if (sequence_index == 1) {
@@ -518,8 +517,8 @@ void SakuyaObject::update_action()
             position_x += facing * velocity_x;
             position_y += velocity_y;
 
-            float payload[3] = {spawn_params[SpawnParamHeading], 0, 3};
-            spawn_close_up_magic_child(*this, payload);
+            float params[3] = {spawn_params[SpawnParamHeading], 0, 3};
+            spawn_close_up_magic_child(*this, params);
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -787,10 +786,10 @@ void SakuyaObject::update_action()
             rotation_z += 20.0;
             if (frame_index <= 1) {
                 params = spawn_params;
-                radius_0 += params[1];
-                params[1] -= 0.5;
-                if (params[1] <= 0.1f)
-                    params[1] = 0.1f;
+                radius_0 += params[SpawnParamGrowth1];
+                params[SpawnParamGrowth1] -= 0.5;
+                if (params[SpawnParamGrowth1] <= 0.1f)
+                    params[SpawnParamGrowth1] = 0.1f;
                 angle_1 += facing * 6;
                 position_x = origin_x_0 + lookup_orientation_cosine_quantized_abs(
                                               angle_1 + spawn_params[SpawnParamHeading]) *
@@ -803,8 +802,8 @@ void SakuyaObject::update_action()
                         float child[3] = {0, 0, 1};
                         spawn_parented_related_object(SakuyaObjectPropellingSilver, position_x,
                                                       position_y, facing, 1, child, 3);
-                        child[1] = -15;
-                        child[2] = 4;
+                        child[SpawnParamSpin1] = -15;
+                        child[SpawnParamVariant] = 4;
                         spawn_unparented_related_object(SakuyaObjectPropellingSilver, position_x,
                                                         position_y, facing, 1, child, 3);
                     }
@@ -1007,7 +1006,7 @@ void SakuyaObject::update_action()
                 DEACTIVATE_AND_RETURN();
             if (frame_timer == 0 && frame_index == 2) {
                 replace_secondary_animation(994, 4.0f, 10, 2, RenderBlendAdditive);
-                float payload[3] = {spawn_params[SpawnParamHeading], 0, 3};
+                float params[3] = {spawn_params[SpawnParamHeading], 0, 3};
                 PARENTED(SakuyaObjectRikenNoKen, -1, 3);
             }
             if (frame_index < 3) {
@@ -1084,7 +1083,7 @@ void SakuyaObject::update_action()
                     next_sequence_frame();
                     ignores_time_stop = 0;
                     replace_secondary_animation(994, 4.0f, 10, 2, RenderBlendAdditive);
-                    float payload[3] = {spawn_params[SpawnParamHeading], 0, 1};
+                    float params[3] = {spawn_params[SpawnParamHeading], 0, 1};
                     PARENTED(SakuyaObjectPerfectMaidA, -1, 3);
                     return;
                 }
@@ -1168,9 +1167,9 @@ void SakuyaObject::update_action()
         case 2: {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             params = spawn_params;
-            params[1] -= 0.5;
-            if (params[1] < 0.5f)
-                params[1] = 0.5f;
+            params[SpawnParamSpeed] -= 0.5;
+            if (params[SpawnParamSpeed] < 0.5f)
+                params[SpawnParamSpeed] = 0.5f;
             position_x += facing * velocity_x;
             position_y += velocity_y * 0.25;
             rotation_z += spin_1;
@@ -1218,7 +1217,7 @@ void SakuyaObject::update_action()
                 float children[4] = {spawn_params[SpawnParamHeading], 0, 4, 0};
                 spawn_parented_related_object(SakuyaObjectKillingDoll, position_x, position_y,
                                               facing, -1, children, 4);
-                children[2] = 5;
+                children[SpawnParamVariant] = 5;
                 spawn_parented_related_object(SakuyaObjectKillingDoll, position_x, position_y,
                                               facing, -1, children, 4);
                 spawn_params[SpawnParamSpeed] = 35.0f;
@@ -1293,24 +1292,24 @@ void SakuyaObject::update_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (sequence_time >= spawn_params[SpawnParamDuration3]) {
                 --active;
-                float child_parameters[4];
-                child_parameters[1] = 30;
-                child_parameters[2] = 1;
-                child_parameters[3] = 90;
+                float params[4];
+                params[SpawnParamSpeed] = 30;
+                params[SpawnParamVariant] = 1;
+                params[SpawnParamDuration3] = 90;
                 owner_character->play_character_sound(13);
 
                 float child_index = 0;
                 do {
-                    child_parameters[0] =
+                    params[SpawnParamHeading] =
                         (spawn_params[SpawnParamHeading] + 15.0) - child_index * 15.0;
-                    spawn_night_mist_murderer_child(*this, child_parameters);
+                    spawn_night_mist_murderer_child(*this, params);
                     child_index += 1.0;
                 } while (child_index < 3.0f);
 
-                child_parameters[2] = 6;
-                spawn_night_mist_murderer_child(*this, child_parameters);
-                child_parameters[2] = 7;
-                spawn_night_mist_murderer_child(*this, child_parameters);
+                params[SpawnParamVariant] = 6;
+                spawn_night_mist_murderer_child(*this, params);
+                params[SpawnParamVariant] = 7;
+                spawn_night_mist_murderer_child(*this, params);
             }
         }
         if (sequence_index == 1) {
@@ -1742,8 +1741,8 @@ void SakuyaObject::update_action()
         case 6:
             advance_fade_scale(*this);
             scale_y = scale_x;
-            rotation_z += spawn_params[SpawnParamSpeed];
-            spawn_params[SpawnParamSpeed] *= 0.95f;
+            rotation_z += spawn_params[SpawnParamSpin1];
+            spawn_params[SpawnParamSpin1] *= 0.95f;
             if (sequence_time >= 5) {
                 if (color_green >= 10) {
                     color_green -= 10;
@@ -1954,8 +1953,8 @@ void SakuyaObject::update_action()
         case 6:
             advance_fade_scale(*this);
             scale_y = scale_x;
-            rotation_z += spawn_params[SpawnParamSpeed];
-            spawn_params[SpawnParamSpeed] *= 0.95f;
+            rotation_z += spawn_params[SpawnParamSpin1];
+            spawn_params[SpawnParamSpin1] *= 0.95f;
             if (sequence_time >= 5) {
                 if (color_green >= 10) {
                     color_green -= 10;

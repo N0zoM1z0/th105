@@ -839,7 +839,7 @@ void Alice::update_action()
         return;
 
     case FighterAttackFarA: {
-        float spawn_payload[3];
+        float params[3];
         int facing_value;
 
         resolve_stage_surface_landing_transition();
@@ -855,19 +855,19 @@ void Alice::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 2) {
-            spawn_payload[0] = 0.0f;
-            spawn_payload[1] = 0.0f;
-            spawn_payload[2] = 1.0f;
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 1.0f;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
                 AliceObjectMelee, position_x + (30 * static_cast<signed char>(facing_value)),
-                position_y + 100.0, facing_value, 1, spawn_payload, 3);
+                position_y + 100.0, facing_value, 1, params, 3);
         }
         return;
     }
 
     case FighterAttack6A: {
-        float spawn_payload[3];
+        float params[3];
         int facing_value;
 
         resolve_stage_surface_landing_transition();
@@ -884,13 +884,13 @@ void Alice::update_action()
             set_action(FighterStand);
         if (!frame_timer && frame_index == 3) {
             play_shared_sound(SystemSoundSwingHeavy);
-            spawn_payload[0] = 0.0f;
-            spawn_payload[1] = 0.0f;
-            spawn_payload[2] = 8.0f;
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 8.0f;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
                 AliceObjectMelee, position_x + (110 * static_cast<signed char>(facing_value)),
-                position_y + 105.0, facing_value, 1, spawn_payload, 3);
+                position_y + 105.0, facing_value, 1, params, 3);
         }
         return;
     }
@@ -915,7 +915,7 @@ void Alice::update_action()
         return;
 
     case FighterAttack3A: {
-        float spawn_payload[3];
+        float params[3];
         int spawn_index;
         int facing_value;
 
@@ -930,13 +930,12 @@ void Alice::update_action()
         if (frame_index >= 4 && frame_index <= 6) {
             if (count_0 % 4 == 0 && count_1 <= 4) {
                 spawn_index = count_1;
-                spawn_payload[0] = -10.0 - 13.0 * spawn_index;
-                spawn_payload[1] = 30.0f;
-                spawn_payload[2] = 11.0f;
+                params[SpawnParamHeading] = -10.0 - 13.0 * spawn_index;
+                params[SpawnParamSpeed] = 30.0f;
+                params[SpawnParamVariant] = 11.0f;
                 facing_value = facing;
                 spawn_owned_object_via_manager(AliceObjectMelee, position_x + 30.0,
-                                               position_y + 100.0, facing_value, 1, spawn_payload,
-                                               3);
+                                               position_y + 100.0, facing_value, 1, params, 3);
                 ++count_1;
             }
             ++count_0;
@@ -976,7 +975,7 @@ void Alice::update_action()
         return;
 
     case FighterAirAttack6A: {
-        float spawn_payload[3];
+        float params[3];
         int facing_value;
 
         if (frame_index >= 11)
@@ -992,19 +991,19 @@ void Alice::update_action()
             set_action(FighterFall);
         if (!frame_timer && frame_index == 3) {
             play_shared_sound(SystemSoundSwingHeavy);
-            spawn_payload[0] = 0.0f;
-            spawn_payload[1] = 0.0f;
-            spawn_payload[2] = 16.0f;
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 16.0f;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
                 AliceObjectMelee, position_x + (50 * static_cast<signed char>(facing_value)),
-                position_y + 140.0, facing_value, 1, spawn_payload, 3);
+                position_y + 140.0, facing_value, 1, params, 3);
         }
         return;
     }
 
     case FighterAirAttack2A: {
-        float spawn_payload[3];
+        float params[3];
 
         int i;
 
@@ -1022,11 +1021,11 @@ void Alice::update_action()
         if (!sequence_index) {
             if (!frame_timer && frame_index == 4) {
                 for (i = 0; i < 6; ++i) {
-                    spawn_payload[0] = -static_cast<float>(i) * 60.0;
-                    spawn_payload[1] = 13.0f;
-                    spawn_payload[2] = 17.0f;
+                    params[SpawnParamHeading] = -static_cast<float>(i) * 60.0;
+                    params[SpawnParamSpeed] = 13.0f;
+                    params[SpawnParamVariant] = 17.0f;
                     spawn_owned_object_via_manager(AliceObjectMelee, position_x + (25 * facing),
-                                                   position_y + 95.0, facing, 1, spawn_payload, 3);
+                                                   position_y + 95.0, facing, 1, params, 3);
                     ++count_1;
                 }
             }
@@ -1041,7 +1040,7 @@ void Alice::update_action()
     }
 
     case FighterAirAttack8A: {
-        float spawn_payload[3];
+        float params[3];
 
         int i;
 
@@ -1058,11 +1057,11 @@ void Alice::update_action()
             play_shared_sound(SystemSoundSwingHeavy);
         if (!sequence_index && !frame_timer && frame_index == 3) {
             for (i = 0; i < 6; ++i) {
-                spawn_payload[0] = -static_cast<float>(i) * 60.0;
-                spawn_payload[1] = 13.0f;
-                spawn_payload[2] = 24.0f;
+                params[SpawnParamHeading] = -static_cast<float>(i) * 60.0;
+                params[SpawnParamSpeed] = 13.0f;
+                params[SpawnParamVariant] = 24.0f;
                 spawn_owned_object_via_manager(AliceObjectMelee, position_x + (30 * facing),
-                                               position_y + 120.0, facing, 1, spawn_payload, 3);
+                                               position_y + 120.0, facing, 1, params, 3);
                 ++count_1;
             }
         }
@@ -1205,18 +1204,18 @@ void Alice::update_action()
                 select_sequence(4);
                 emit_effect(CommonEffectShockwave, 25 * facing + position_x, position_y + 148.0,
                             facing, 1);
-                float packet[3] = {-74, 100, 0};
+                float params[3] = {-74, 100, 0};
                 spawn_owned_object_via_manager(AliceObjectShotBB, position_x - 74 * facing,
-                                               position_y + 104.0, facing, 1, packet, 3);
+                                               position_y + 104.0, facing, 1, params, 3);
                 play_character_sound(2);
                 consume_spirit(200, 45);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(30);
                 return;
             }
-            float packet[3] = {-74, 100, 0};
+            float params[3] = {-74, 100, 0};
             spawn_owned_object_via_manager(AliceObjectShotBA, position_x - 74 * facing,
-                                           position_y + 104.0, facing, 1, packet, 3);
+                                           position_y + 104.0, facing, 1, params, 3);
             play_character_sound(2);
             consume_spirit(200, 45);
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1236,7 +1235,7 @@ void Alice::update_action()
     }
 
     case FighterShot6B: {
-        float spawn_payload[3];
+        float params[3];
         int facing_value;
         resolve_stage_surface_landing_transition();
         if (!input_b)
@@ -1244,13 +1243,13 @@ void Alice::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
-            spawn_payload[0] = -74.0f;
-            spawn_payload[1] = 100.0f;
-            spawn_payload[2] = 0.0f;
+            params[SpawnParamHeading] = -74.0f;
+            params[SpawnParamSpeed] = 100.0f;
+            params[SpawnParamVariant] = 0.0f;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
                 AliceObjectShot6B, position_x - (74 * static_cast<signed char>(facing_value)),
-                position_y + 104.0, facing_value, 1, spawn_payload, 3);
+                position_y + 104.0, facing_value, 1, params, 3);
             play_character_sound(2);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 45);
@@ -1270,19 +1269,19 @@ void Alice::update_action()
     }
 
     case FighterShot2B: {
-        float spawn_payload[3];
+        float params[3];
         int facing_value;
         resolve_stage_surface_landing_transition();
         if (advance_animation())
             set_action(FighterCrouch);
         if (!frame_timer && frame_index == 4) {
-            spawn_payload[0] = 0.0f;
-            spawn_payload[1] = 0.0f;
-            spawn_payload[2] = 7.0f;
+            params[SpawnParamOffsetX0] = 0.0f;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 7.0f;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
                 AliceObjectShotBA, position_x + (20 * static_cast<signed char>(facing_value)),
-                position_y + 90.0, facing_value, 1, spawn_payload, 3);
+                position_y + 90.0, facing_value, 1, params, 3);
             play_character_sound(2);
             consume_spirit(200, 45);
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1311,18 +1310,18 @@ void Alice::update_action()
                 select_sequence(4);
                 emit_effect(CommonEffectShockwave, 25 * facing + position_x, position_y + 148.0,
                             facing, 1);
-                float packet[3] = {-74, 100, 0};
+                float params[3] = {-74, 100, 0};
                 spawn_owned_object_via_manager(AliceObjectShotBB, position_x - 74 * facing,
-                                               position_y + 104.0, facing, 1, packet, 3);
+                                               position_y + 104.0, facing, 1, params, 3);
                 play_character_sound(2);
                 consume_spirit(200, 45);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(30);
                 return;
             }
-            float packet[3] = {-74, 100, 0};
+            float params[3] = {-74, 100, 0};
             spawn_owned_object_via_manager(AliceObjectShotBA, position_x - 74 * facing,
-                                           position_y + 104.0, facing, 1, packet, 3);
+                                           position_y + 104.0, facing, 1, params, 3);
             play_character_sound(2);
             consume_spirit(200, 45);
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1362,18 +1361,18 @@ void Alice::update_action()
                 select_sequence(4);
                 emit_effect(CommonEffectShockwave, 25 * facing + position_x, position_y + 148.0,
                             facing, 1);
-                float packet[3] = {-74, 100, 1};
+                float params[3] = {-74, 100, 1};
                 spawn_owned_object_via_manager(AliceObjectShotBB, position_x - 74 * facing,
-                                               position_y + 104.0, facing, 1, packet, 3);
+                                               position_y + 104.0, facing, 1, params, 3);
                 play_character_sound(2);
                 consume_spirit(200, 45);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(30);
                 return;
             }
-            float packet[3] = {-74, 100, 1};
+            float params[3] = {-74, 100, 1};
             spawn_owned_object_via_manager(AliceObjectShotBA, position_x - 74 * facing,
-                                           position_y + 104.0, facing, 1, packet, 3);
+                                           position_y + 104.0, facing, 1, params, 3);
             play_character_sound(2);
             consume_spirit(200, 45);
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1394,7 +1393,7 @@ void Alice::update_action()
         return;
     }
     case FighterDashShotB: {
-        float spawn_payload[3];
+        float params[3];
         int facing_value;
 
         resolve_stage_surface_landing_transition();
@@ -1408,13 +1407,13 @@ void Alice::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 2) {
-            spawn_payload[0] = 0.0f;
-            spawn_payload[1] = 0.0f;
-            spawn_payload[2] = 19.0f;
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 19.0f;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
                 AliceObjectMelee, position_x + (30 * static_cast<signed char>(facing_value)),
-                position_y + 100.0, facing_value, 1, spawn_payload, 3);
+                position_y + 100.0, facing_value, 1, params, 3);
         }
         return;
     }
@@ -1433,7 +1432,7 @@ void Alice::update_action()
         return;
 
     case FighterShotC: {
-        float spawn_payload[3];
+        float params[3];
         int facing_value;
         resolve_stage_surface_landing_transition();
         if (!input_c)
@@ -1441,13 +1440,13 @@ void Alice::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 3) {
-            spawn_payload[0] = -45.0f;
-            spawn_payload[1] = 40.0f;
-            spawn_payload[2] = 0.0f;
+            params[SpawnParamHeading] = -45.0f;
+            params[SpawnParamSpeed] = 40.0f;
+            params[SpawnParamVariant] = 0.0f;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
                 DEPLOYABLE_DOLL, position_x + (5 * static_cast<signed char>(facing_value)),
-                position_y + 108.0, facing_value, 1, spawn_payload, 3);
+                position_y + 108.0, facing_value, 1, params, 3);
             play_character_sound(2);
             consume_spirit(200, 60);
             charge_card_gauge(30);
@@ -1469,7 +1468,7 @@ void Alice::update_action()
     }
 
     case FighterShot6C: {
-        float spawn_payload[3];
+        float params[3];
         int facing_value;
 
         resolve_stage_surface_landing_transition();
@@ -1478,13 +1477,13 @@ void Alice::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 3) {
-            spawn_payload[0] = 0.0f;
-            spawn_payload[1] = 40.0f;
-            spawn_payload[2] = 0.0f;
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 40.0f;
+            params[SpawnParamVariant] = 0.0f;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
                 DEPLOYABLE_DOLL, position_x + (5 * static_cast<signed char>(facing_value)),
-                position_y + 108.0, facing_value, 1, spawn_payload, 3);
+                position_y + 108.0, facing_value, 1, params, 3);
             play_character_sound(2);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
@@ -1506,7 +1505,7 @@ void Alice::update_action()
     }
 
     case FighterShot2C: {
-        float spawn_payload[3];
+        float params[3];
         int facing_value;
 
         resolve_stage_surface_landing_transition();
@@ -1518,13 +1517,13 @@ void Alice::update_action()
             set_action(FighterStand);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 9) {
-                spawn_payload[0] = -80.0f;
-                spawn_payload[1] = 40.0f;
-                spawn_payload[2] = 0.0f;
+                params[SpawnParamHeading] = -80.0f;
+                params[SpawnParamSpeed] = 40.0f;
+                params[SpawnParamVariant] = 0.0f;
                 facing_value = static_cast<unsigned char>(facing);
                 spawn_owned_object_via_manager(
                     DEPLOYABLE_DOLL, position_x + (5 * static_cast<signed char>(facing_value)),
-                    position_y + 108.0, facing_value, 1, spawn_payload, 3);
+                    position_y + 108.0, facing_value, 1, params, 3);
                 play_character_sound(2);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 consume_spirit(200, 60);
@@ -1566,9 +1565,9 @@ void Alice::update_action()
             set_action(FighterStand);
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 6) {
-                float packet[3] = {45, 40, 0};
+                float params[3] = {45, 40, 0};
                 spawn_owned_object_via_manager(DEPLOYABLE_DOLL, 20 * facing + position_x,
-                                               position_y + 100.0, facing, 1, packet, 3);
+                                               position_y + 100.0, facing, 1, params, 3);
                 play_character_sound(2);
                 consume_spirit(200, 60);
                 attack_state.collision_result = th105::CollisionHitConfirm;
@@ -1608,9 +1607,9 @@ void Alice::update_action()
             set_action(FighterStand);
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 6) {
-                float packet[3] = {0, 40, 0};
+                float params[3] = {0, 40, 0};
                 spawn_owned_object_via_manager(DEPLOYABLE_DOLL, 20 * facing + position_x,
-                                               position_y + 100.0, facing, 1, packet, 3);
+                                               position_y + 100.0, facing, 1, params, 3);
                 play_character_sound(2);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 consume_spirit(200, 60);
@@ -1650,9 +1649,9 @@ void Alice::update_action()
             set_action(FighterStand);
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 5) {
-                float packet[3] = {80, 40, 0};
+                float params[3] = {80, 40, 0};
                 spawn_owned_object_via_manager(DEPLOYABLE_DOLL, 20 * facing + position_x,
-                                               position_y + 100.0, facing, 1, packet, 3);
+                                               position_y + 100.0, facing, 1, params, 3);
                 play_character_sound(2);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 consume_spirit(200, 60);
@@ -1686,45 +1685,45 @@ void Alice::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (frame_timer == 0 && frame_index == 2) {
-            float packet[3] = {0, 0, 21};
+            float params[3] = {0, 0, 21};
             spawn_owned_object_via_manager(AliceObjectMelee, position_x + 0.0, position_y + 50.0,
-                                           facing, -1, packet, 3);
+                                           facing, -1, params, 3);
             play_shared_sound(th105::SystemSoundSwingHeavy);
         }
         if (frame_timer == 0 && frame_index == 3) {
-            float packet[3] = {0, 0, 23};
+            float params[3] = {0, 0, 23};
             spawn_owned_object_via_manager(AliceObjectMelee, position_x + 0.0, position_y + 50.0,
-                                           facing, 1, packet, 3);
+                                           facing, 1, params, 3);
             play_shared_sound(th105::SystemSoundSwingHeavy);
         }
         if (frame_timer == 0 && frame_index == 4) {
-            float packet[3] = {0, 0, 21};
+            float params[3] = {0, 0, 21};
             spawn_owned_object_via_manager(AliceObjectMelee, position_x + 0.0, position_y + 50.0,
-                                           facing, -1, packet, 3);
+                                           facing, -1, params, 3);
             play_shared_sound(th105::SystemSoundSwingHeavy);
         }
         if (frame_timer == 0 && frame_index == 5) {
-            float packet[3] = {0, 0, 23};
+            float params[3] = {0, 0, 23};
             spawn_owned_object_via_manager(AliceObjectMelee, position_x + 0.0, position_y + 50.0,
-                                           facing, 1, packet, 3);
+                                           facing, 1, params, 3);
             play_shared_sound(th105::SystemSoundSwingHeavy);
         }
         return;
     case AliceSkillNingyouSousou: {
-        float spawn_payload[3];
+        float params[3];
         int facing_value;
         resolve_stage_surface_landing_transition();
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 3) {
-            spawn_payload[0] = 20.0f;
-            spawn_payload[1] = 30.0f;
-            spawn_payload[2] = 0.0f;
+            params[SpawnParamHeading] = 20.0f;
+            params[SpawnParamSpeed] = 30.0f;
+            params[SpawnParamVariant] = 0.0f;
             attack_state.collision_result = th105::CollisionHitConfirm;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
                 AliceObjectNingyouSousou, position_x + (8 * static_cast<signed char>(facing_value)),
-                position_y + 100.0, facing_value, 1, spawn_payload, 3);
+                position_y + 100.0, facing_value, 1, params, 3);
             play_character_sound(3);
             consume_spirit(200, 120);
             charge_card_gauge(30);
@@ -1733,20 +1732,20 @@ void Alice::update_action()
     }
 
     case AliceSkillNingyouSousou + SkillStrong: {
-        float spawn_payload[3];
+        float params[3];
         int facing_value;
         resolve_stage_surface_landing_transition();
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 3) {
-            spawn_payload[0] = -25.0f;
-            spawn_payload[1] = 30.0f;
-            spawn_payload[2] = 0.0f;
+            params[SpawnParamHeading] = -25.0f;
+            params[SpawnParamSpeed] = 30.0f;
+            params[SpawnParamVariant] = 0.0f;
             attack_state.collision_result = th105::CollisionHitConfirm;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
                 AliceObjectNingyouSousou, position_x + (8 * static_cast<signed char>(facing_value)),
-                position_y + 100.0, facing_value, 1, spawn_payload, 3);
+                position_y + 100.0, facing_value, 1, params, 3);
             play_character_sound(3);
             consume_spirit(200, 120);
             charge_card_gauge(30);
@@ -1755,20 +1754,20 @@ void Alice::update_action()
     }
 
     case AliceSkillNingyouKisou: {
-        float spawn_payload[3];
+        float params[3];
         int facing_value;
         resolve_stage_surface_landing_transition();
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 7) {
-            spawn_payload[0] = 0.0f;
-            spawn_payload[1] = 25.0f;
-            spawn_payload[2] = 0.0f;
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 25.0f;
+            params[SpawnParamVariant] = 0.0f;
             attack_state.collision_result = th105::CollisionHitConfirm;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
                 AliceObjectNingyouKisou, position_x + (8 * static_cast<signed char>(facing_value)),
-                position_y + 100.0, facing_value, 1, spawn_payload, 3);
+                position_y + 100.0, facing_value, 1, params, 3);
             play_character_sound(10);
             consume_spirit(200, 120);
             charge_card_gauge(30);
@@ -1777,20 +1776,20 @@ void Alice::update_action()
     }
 
     case AliceSkillNingyouKisou + SkillStrong: {
-        float spawn_payload[3];
+        float params[3];
         int facing_value;
         resolve_stage_surface_landing_transition();
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 7) {
-            spawn_payload[0] = -45.0f;
-            spawn_payload[1] = 25.0f;
-            spawn_payload[2] = 0.0f;
+            params[SpawnParamHeading] = -45.0f;
+            params[SpawnParamSpeed] = 25.0f;
+            params[SpawnParamVariant] = 0.0f;
             attack_state.collision_result = th105::CollisionHitConfirm;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
                 AliceObjectNingyouKisou, position_x + (8 * static_cast<signed char>(facing_value)),
-                position_y + 100.0, facing_value, 1, spawn_payload, 3);
+                position_y + 100.0, facing_value, 1, params, 3);
             play_character_sound(10);
             consume_spirit(200, 120);
             charge_card_gauge(30);
@@ -1799,7 +1798,7 @@ void Alice::update_action()
     }
 
     case AliceSkillNingyouKisou + SkillAirborne: {
-        float spawn_payload[3];
+        float params[3];
         int facing_value;
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
@@ -1821,15 +1820,15 @@ void Alice::update_action()
                 acceleration_y = 0.5f;
             }
             if (!frame_timer && frame_index == 6) {
-                spawn_payload[0] = 0.0f;
-                spawn_payload[1] = 25.0f;
-                spawn_payload[2] = 0.0f;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 25.0f;
+                params[SpawnParamVariant] = 0.0f;
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 facing_value = static_cast<unsigned char>(facing);
-                spawn_owned_object_via_manager(
-                    AliceObjectNingyouKisou,
-                    position_x + (17 * static_cast<signed char>(facing_value)), position_y + 104.0,
-                    facing_value, 1, spawn_payload, 3);
+                spawn_owned_object_via_manager(AliceObjectNingyouKisou,
+                                               position_x +
+                                                   (17 * static_cast<signed char>(facing_value)),
+                                               position_y + 104.0, facing_value, 1, params, 3);
                 play_character_sound(10);
                 consume_spirit(200, 120);
                 charge_card_gauge(30);
@@ -1841,7 +1840,7 @@ void Alice::update_action()
     }
 
     case AliceSkillNingyouKisou + SkillAirborneStrong: {
-        float spawn_payload[3];
+        float params[3];
         int facing_value;
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
@@ -1863,15 +1862,15 @@ void Alice::update_action()
                 acceleration_y = 0.5f;
             }
             if (!frame_timer && frame_index == 6) {
-                spawn_payload[0] = 45.0f;
-                spawn_payload[1] = 25.0f;
-                spawn_payload[2] = 0.0f;
+                params[SpawnParamHeading] = 45.0f;
+                params[SpawnParamSpeed] = 25.0f;
+                params[SpawnParamVariant] = 0.0f;
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 facing_value = static_cast<unsigned char>(facing);
-                spawn_owned_object_via_manager(
-                    AliceObjectNingyouKisou,
-                    position_x + (17 * static_cast<signed char>(facing_value)), position_y + 104.0,
-                    facing_value, 1, spawn_payload, 3);
+                spawn_owned_object_via_manager(AliceObjectNingyouKisou,
+                                               position_x +
+                                                   (17 * static_cast<signed char>(facing_value)),
+                                               position_y + 104.0, facing_value, 1, params, 3);
                 play_character_sound(10);
                 consume_spirit(200, 120);
                 charge_card_gauge(30);
@@ -1905,12 +1904,12 @@ void Alice::update_action()
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
                 ++count_0;
-                float packet[3];
-                packet[0] = -25 * count_0 + 70;
-                packet[1] = 15;
-                packet[2] = 0;
+                float params[3];
+                params[SpawnParamHeading] = -25 * count_0 + 70;
+                params[SpawnParamSpeed] = 15;
+                params[SpawnParamVariant] = 0;
                 spawn_owned_object_via_manager(AliceObjectNingyouMusou, 14 * facing + position_x,
-                                               position_y + 111.0, facing, 1, packet, 3);
+                                               position_y + 111.0, facing, 1, params, 3);
                 play_character_sound(5);
                 if (count_0 == 1)
                     consume_spirit(200, 120);
@@ -1934,12 +1933,12 @@ void Alice::update_action()
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 ++count_0;
                 charge_card_gauge(10);
-                float packet[3];
-                packet[0] = (5 - count_0) * 15;
-                packet[1] = 15;
-                packet[2] = 0;
+                float params[3];
+                params[SpawnParamHeading] = (5 - count_0) * 15;
+                params[SpawnParamSpeed] = 15;
+                params[SpawnParamVariant] = 0;
                 spawn_owned_object_via_manager(AliceObjectNingyouMusou, 14 * facing + position_x,
-                                               position_y + 111.0, facing, 1, packet, 3);
+                                               position_y + 111.0, facing, 1, params, 3);
                 play_character_sound(5);
                 if (count_0 == 1)
                     consume_spirit(200, 120);
@@ -1998,12 +1997,12 @@ void Alice::update_action()
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
                 ++count_0;
-                float packet[3];
-                packet[0] = -25 * count_0 + 40;
-                packet[1] = 15;
-                packet[2] = 0;
+                float params[3];
+                params[SpawnParamHeading] = -25 * count_0 + 40;
+                params[SpawnParamSpeed] = 15;
+                params[SpawnParamVariant] = 0;
                 spawn_owned_object_via_manager(AliceObjectNingyouMusou, 14 * facing + position_x,
-                                               position_y + 111.0, facing, 1, packet, 3);
+                                               position_y + 111.0, facing, 1, params, 3);
                 play_character_sound(5);
                 if (count_0 == 1)
                     consume_spirit(200, 120);
@@ -2027,12 +2026,12 @@ void Alice::update_action()
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 ++count_0;
                 charge_card_gauge(10);
-                float packet[3];
-                packet[0] = (5 - count_0) * 15;
-                packet[1] = 15;
-                packet[2] = 0;
+                float params[3];
+                params[SpawnParamHeading] = (5 - count_0) * 15;
+                params[SpawnParamSpeed] = 15;
+                params[SpawnParamVariant] = 0;
                 spawn_owned_object_via_manager(AliceObjectNingyouMusou, 14 * facing + position_x,
-                                               position_y + 111.0, facing, 1, packet, 3);
+                                               position_y + 111.0, facing, 1, params, 3);
                 play_character_sound(5);
                 if (count_0 == 1)
                     consume_spirit(200, 120);
@@ -2091,12 +2090,12 @@ void Alice::update_action()
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
                 ++count_0;
-                float packet[3];
-                packet[0] = -25 * count_0 + 70;
-                packet[1] = 15;
-                packet[2] = 0;
+                float params[3];
+                params[SpawnParamHeading] = -25 * count_0 + 70;
+                params[SpawnParamSpeed] = 15;
+                params[SpawnParamVariant] = 0;
                 spawn_owned_object_via_manager(AliceObjectNingyouMusou, 14 * facing + position_x,
-                                               position_y + 111.0, facing, 1, packet, 3);
+                                               position_y + 111.0, facing, 1, params, 3);
                 play_character_sound(5);
                 if (count_0 == 1)
                     consume_spirit(200, 120);
@@ -2120,12 +2119,12 @@ void Alice::update_action()
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 ++count_0;
                 charge_card_gauge(10);
-                float packet[3];
-                packet[0] = (5 - count_0) * 15;
-                packet[1] = 15;
-                packet[2] = 0;
+                float params[3];
+                params[SpawnParamHeading] = (5 - count_0) * 15;
+                params[SpawnParamSpeed] = 15;
+                params[SpawnParamVariant] = 0;
                 spawn_owned_object_via_manager(AliceObjectNingyouMusou, 14 * facing + position_x,
-                                               position_y + 111.0, facing, 1, packet, 3);
+                                               position_y + 111.0, facing, 1, params, 3);
                 play_character_sound(5);
                 if (count_0 == 1)
                     consume_spirit(200, 120);
@@ -2184,12 +2183,12 @@ void Alice::update_action()
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
                 ++count_0;
-                float packet[3];
-                packet[0] = -25 * count_0 + 40;
-                packet[1] = 15;
-                packet[2] = 0;
+                float params[3];
+                params[SpawnParamHeading] = -25 * count_0 + 40;
+                params[SpawnParamSpeed] = 15;
+                params[SpawnParamVariant] = 0;
                 spawn_owned_object_via_manager(AliceObjectNingyouMusou, 14 * facing + position_x,
-                                               position_y + 111.0, facing, 1, packet, 3);
+                                               position_y + 111.0, facing, 1, params, 3);
                 play_character_sound(5);
                 if (count_0 == 1)
                     consume_spirit(200, 120);
@@ -2213,12 +2212,12 @@ void Alice::update_action()
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 ++count_0;
                 charge_card_gauge(10);
-                float packet[3];
-                packet[0] = (5 - count_0) * 15;
-                packet[1] = 15;
-                packet[2] = 0;
+                float params[3];
+                params[SpawnParamHeading] = (5 - count_0) * 15;
+                params[SpawnParamSpeed] = 15;
+                params[SpawnParamVariant] = 0;
                 spawn_owned_object_via_manager(AliceObjectNingyouMusou, 14 * facing + position_x,
-                                               position_y + 111.0, facing, 1, packet, 3);
+                                               position_y + 111.0, facing, 1, params, 3);
                 play_character_sound(5);
                 if (count_0 == 1)
                     consume_spirit(200, 120);
@@ -2273,13 +2272,13 @@ void Alice::update_action()
             }
             if (frame_timer == 0 && frame_index == 10) {
                 for (float n = 0; n < skill_levels[AliceLevelNingyouKasou] + 1; n += 1.0) {
-                    float packet[3];
-                    packet[0] = 2.0 + n * 2.0;
-                    packet[1] = n * 2.0 + 21.0;
-                    packet[2] = 0;
+                    float params[3];
+                    params[SpawnParamVelocityX0] = 2.0 + n * 2.0;
+                    params[SpawnParamVelocityY1] = n * 2.0 + 21.0;
+                    params[SpawnParamVariant] = 0;
                     spawn_owned_object_via_manager(AliceObjectNingyouKasou,
                                                    124 * facing + position_x, position_y + 100.0,
-                                                   facing, 1, packet, 3);
+                                                   facing, 1, params, 3);
                 }
                 play_character_sound(3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
@@ -2293,12 +2292,12 @@ void Alice::update_action()
         }
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
             for (float n = 0; n < skill_levels[AliceLevelNingyouKasou] + 3; n += 1.0) {
-                float packet[3];
-                packet[0] = 1.0 + n * 2.0;
-                packet[1] = n * 2.0 + 21.0;
-                packet[2] = 0;
+                float params[3];
+                params[SpawnParamVelocityX0] = 1.0 + n * 2.0;
+                params[SpawnParamVelocityY1] = n * 2.0 + 21.0;
+                params[SpawnParamVariant] = 0;
                 spawn_owned_object_via_manager(AliceObjectNingyouKasou, 124 * facing + position_x,
-                                               position_y + 100.0, facing, 1, packet, 3);
+                                               position_y + 100.0, facing, 1, params, 3);
             }
             play_character_sound(3);
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -2326,13 +2325,13 @@ void Alice::update_action()
             }
             if (frame_timer == 0 && frame_index == 10) {
                 for (float n = 0; n < skill_levels[AliceLevelNingyouKasou] + 1; n += 1.0) {
-                    float packet[3];
-                    packet[0] = 10.0 + n * 2.0;
-                    packet[1] = n * 2.0 + 21.0;
-                    packet[2] = 0;
+                    float params[3];
+                    params[SpawnParamVelocityX0] = 10.0 + n * 2.0;
+                    params[SpawnParamVelocityY1] = n * 2.0 + 21.0;
+                    params[SpawnParamVariant] = 0;
                     spawn_owned_object_via_manager(AliceObjectNingyouKasou,
                                                    124 * facing + position_x, position_y + 100.0,
-                                                   facing, 1, packet, 3);
+                                                   facing, 1, params, 3);
                 }
                 play_character_sound(3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
@@ -2346,12 +2345,12 @@ void Alice::update_action()
         }
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
             for (float n = 0; n < skill_levels[AliceLevelNingyouKasou] + 3; n += 1.0) {
-                float packet[3];
-                packet[0] = 2.0 + n * 2.0;
-                packet[1] = n * 2.0 + 21.0;
-                packet[2] = 0;
+                float params[3];
+                params[SpawnParamVelocityX0] = 2.0 + n * 2.0;
+                params[SpawnParamVelocityY1] = n * 2.0 + 21.0;
+                params[SpawnParamVariant] = 0;
                 spawn_owned_object_via_manager(AliceObjectNingyouKasou, 124 * facing + position_x,
-                                               position_y + 100.0, facing, 1, packet, 3);
+                                               position_y + 100.0, facing, 1, params, 3);
             }
             play_character_sound(3);
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -2367,9 +2366,9 @@ void Alice::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 3) {
-            float packet[3] = {3, 5, 0};
+            float params[3] = {3, 5, 0};
             spawn_owned_object_via_manager(AliceObjectOoedoKarakuriDoll, position_x,
-                                           position_y + 100.0, facing, 1, packet, 3);
+                                           position_y + 100.0, facing, 1, params, 3);
             play_character_sound(3);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
@@ -2384,9 +2383,9 @@ void Alice::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 3) {
-            float packet[3] = {3, 5, 9};
+            float params[3] = {3, 5, 9};
             spawn_owned_object_via_manager(AliceObjectOoedoKarakuriDoll, position_x,
-                                           position_y + 100.0, facing, 1, packet, 3);
+                                           position_y + 100.0, facing, 1, params, 3);
             play_character_sound(3);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
@@ -2407,24 +2406,24 @@ void Alice::update_action()
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
-            float packet[4] = {4, 15, 0, 30};
+            float params[4] = {4, 15, 0, 30};
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
-                                           position_y + 120.0, facing, -1, packet, 4);
-            packet[0] = -4;
-            packet[1] = 15;
-            packet[3] = 15;
+                                           position_y + 120.0, facing, -1, params, 4);
+            params[SpawnParamVelocityX0] = -4;
+            params[SpawnParamVelocityY1] = 15;
+            params[SpawnParamDelay3] = 15;
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
-                                           position_y + 120.0, facing, -1, packet, 4);
-            packet[0] = 8;
-            packet[1] = 14;
-            packet[3] = 45;
+                                           position_y + 120.0, facing, -1, params, 4);
+            params[SpawnParamVelocityX0] = 8;
+            params[SpawnParamVelocityY1] = 14;
+            params[SpawnParamDelay3] = 45;
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
-                                           position_y + 120.0, facing, -1, packet, 4);
-            packet[0] = -8;
-            packet[1] = 14;
-            packet[3] = 0;
+                                           position_y + 120.0, facing, -1, params, 4);
+            params[SpawnParamVelocityX0] = -8;
+            params[SpawnParamVelocityY1] = 14;
+            params[SpawnParamDelay3] = 0;
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
-                                           position_y + 120.0, facing, -1, packet, 4);
+                                           position_y + 120.0, facing, -1, params, 4);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
             set_action(FighterStand);
@@ -2443,24 +2442,24 @@ void Alice::update_action()
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
-            float packet[4] = {5, 17, 0, 0};
+            float params[4] = {5, 17, 0, 0};
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
-                                           position_y + 120.0, facing, -1, packet, 4);
-            packet[0] = 10;
-            packet[1] = 17;
-            packet[3] = 5;
+                                           position_y + 120.0, facing, -1, params, 4);
+            params[SpawnParamVelocityX0] = 10;
+            params[SpawnParamVelocityY1] = 17;
+            params[SpawnParamDelay3] = 5;
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
-                                           position_y + 120.0, facing, -1, packet, 4);
-            packet[0] = 5;
-            packet[1] = 12;
-            packet[3] = 10;
+                                           position_y + 120.0, facing, -1, params, 4);
+            params[SpawnParamVelocityX0] = 5;
+            params[SpawnParamVelocityY1] = 12;
+            params[SpawnParamDelay3] = 10;
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
-                                           position_y + 120.0, facing, -1, packet, 4);
-            packet[0] = 10;
-            packet[1] = 12;
-            packet[3] = 15;
+                                           position_y + 120.0, facing, -1, params, 4);
+            params[SpawnParamVelocityX0] = 10;
+            params[SpawnParamVelocityY1] = 12;
+            params[SpawnParamDelay3] = 15;
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
-                                           position_y + 120.0, facing, -1, packet, 4);
+                                           position_y + 120.0, facing, -1, params, 4);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
             set_action(FighterStand);
@@ -2490,24 +2489,24 @@ void Alice::update_action()
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
-            float packet[4] = {4, 15, 0, 30};
+            float params[4] = {4, 15, 0, 30};
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
-                                           position_y + 120.0, facing, -1, packet, 4);
-            packet[0] = -4;
-            packet[1] = 15;
-            packet[3] = 15;
+                                           position_y + 120.0, facing, -1, params, 4);
+            params[SpawnParamVelocityX0] = -4;
+            params[SpawnParamVelocityY1] = 15;
+            params[SpawnParamDelay3] = 15;
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
-                                           position_y + 120.0, facing, -1, packet, 4);
-            packet[0] = 8;
-            packet[1] = 14;
-            packet[3] = 45;
+                                           position_y + 120.0, facing, -1, params, 4);
+            params[SpawnParamVelocityX0] = 8;
+            params[SpawnParamVelocityY1] = 14;
+            params[SpawnParamDelay3] = 45;
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
-                                           position_y + 120.0, facing, -1, packet, 4);
-            packet[0] = -8;
-            packet[1] = 14;
-            packet[3] = 0;
+                                           position_y + 120.0, facing, -1, params, 4);
+            params[SpawnParamVelocityX0] = -8;
+            params[SpawnParamVelocityY1] = 14;
+            params[SpawnParamDelay3] = 0;
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
-                                           position_y + 120.0, facing, -1, packet, 4);
+                                           position_y + 120.0, facing, -1, params, 4);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
             set_action(FighterFall);
@@ -2541,24 +2540,24 @@ void Alice::update_action()
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
-            float packet[4] = {5, 17, 0, 0};
+            float params[4] = {5, 17, 0, 0};
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
-                                           position_y + 120.0, facing, -1, packet, 4);
-            packet[0] = 10;
-            packet[1] = 17;
-            packet[3] = 5;
+                                           position_y + 120.0, facing, -1, params, 4);
+            params[SpawnParamVelocityX0] = 10;
+            params[SpawnParamVelocityY1] = 17;
+            params[SpawnParamDelay3] = 5;
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
-                                           position_y + 120.0, facing, -1, packet, 4);
-            packet[0] = 5;
-            packet[1] = 12;
-            packet[3] = 10;
+                                           position_y + 120.0, facing, -1, params, 4);
+            params[SpawnParamVelocityX0] = 5;
+            params[SpawnParamVelocityY1] = 12;
+            params[SpawnParamDelay3] = 10;
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
-                                           position_y + 120.0, facing, -1, packet, 4);
-            packet[0] = 10;
-            packet[1] = 12;
-            packet[3] = 15;
+                                           position_y + 120.0, facing, -1, params, 4);
+            params[SpawnParamVelocityX0] = 10;
+            params[SpawnParamVelocityY1] = 12;
+            params[SpawnParamDelay3] = 15;
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
-                                           position_y + 120.0, facing, -1, packet, 4);
+                                           position_y + 120.0, facing, -1, params, 4);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
             set_action(FighterFall);
@@ -2572,19 +2571,19 @@ void Alice::update_action()
         resolve_stage_surface_landing_transition();
         if ((sequence_index == 1 || sequence_index == 2) && sequence_time % 7 == 0 &&
             count_0 <= 6) {
-            float packet[3];
-            packet[0] = static_cast<float>(mt19937_next_u32() % 110) - 60.0;
-            packet[1] = static_cast<float>(mt19937_next_u32() % 170) + 10.0;
-            packet[2] = 0;
+            float params[3];
+            params[SpawnParamHeading] = static_cast<float>(mt19937_next_u32() % 110) - 60.0;
+            params[SpawnParamSpeed] = static_cast<float>(mt19937_next_u32() % 170) + 10.0;
+            params[SpawnParamVariant] = 0;
             if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
                 side_1 = 1;
             else
                 side_1 = -1;
             const unsigned int doll_facing = static_cast<unsigned char>(facing);
-            spawn_owned_object_via_manager(AliceObjectNingyouSensou,
-                                           static_cast<signed char>(doll_facing) * packet[0] +
-                                               position_x,
-                                           position_y + packet[1], doll_facing, side_1, packet, 3);
+            spawn_owned_object_via_manager(
+                AliceObjectNingyouSensou,
+                static_cast<signed char>(doll_facing) * params[SpawnParamHeading] + position_x,
+                position_y + params[SpawnParamSpeed], doll_facing, side_1, params, 3);
             ++count_0;
         }
         if (sequence_index == 2 && sequence_time >= 40) {
@@ -2605,10 +2604,10 @@ void Alice::update_action()
         resolve_stage_surface_landing_transition();
         if (sequence_index == 1) {
             if (sequence_time % 7 == 0 && count_0 <= 7) {
-                float packet[3];
-                packet[0] = static_cast<float>(mt19937_next_u32() % 110) - 60.0;
-                packet[1] = static_cast<float>(mt19937_next_u32() % 170) + 10.0;
-                packet[2] = 0;
+                float params[3];
+                params[SpawnParamHeading] = static_cast<float>(mt19937_next_u32() % 110) - 60.0;
+                params[SpawnParamSpeed] = static_cast<float>(mt19937_next_u32() % 170) + 10.0;
+                params[SpawnParamVariant] = 0;
                 if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
                     side_1 = 1;
                 else
@@ -2616,8 +2615,8 @@ void Alice::update_action()
                 const unsigned int doll_facing = static_cast<unsigned char>(facing);
                 spawn_owned_object_via_manager(
                     AliceObjectNingyouSensou,
-                    static_cast<signed char>(doll_facing) * packet[0] + position_x,
-                    position_y + packet[1], doll_facing, side_1, packet, 3);
+                    static_cast<signed char>(doll_facing) * params[SpawnParamHeading] + position_x,
+                    position_y + params[SpawnParamSpeed], doll_facing, side_1, params, 3);
                 ++count_0;
             }
             if (sequence_index == 1 && sequence_time >= 60) {
@@ -2640,19 +2639,19 @@ void Alice::update_action()
             resolve_stage_surface_landing_transition();
         if ((sequence_index == 1 || sequence_index == 2) && sequence_time % 7 == 0 &&
             count_0 <= 6) {
-            float packet[3];
-            packet[0] = static_cast<float>(mt19937_next_u32() % 110) - 60.0;
-            packet[1] = static_cast<float>(mt19937_next_u32() % 170) + 10.0;
-            packet[2] = 0;
+            float params[3];
+            params[SpawnParamHeading] = static_cast<float>(mt19937_next_u32() % 110) - 60.0;
+            params[SpawnParamSpeed] = static_cast<float>(mt19937_next_u32() % 170) + 10.0;
+            params[SpawnParamVariant] = 0;
             if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
                 side_1 = 1;
             else
                 side_1 = -1;
             const unsigned int doll_facing = static_cast<unsigned char>(facing);
-            spawn_owned_object_via_manager(AliceObjectNingyouSensou,
-                                           static_cast<signed char>(doll_facing) * packet[0] +
-                                               position_x,
-                                           position_y + packet[1], doll_facing, side_1, packet, 3);
+            spawn_owned_object_via_manager(
+                AliceObjectNingyouSensou,
+                static_cast<signed char>(doll_facing) * params[SpawnParamHeading] + position_x,
+                position_y + params[SpawnParamSpeed], doll_facing, side_1, params, 3);
             ++count_0;
         }
         if (sequence_index == 2 && sequence_time >= 30) {
@@ -2685,19 +2684,19 @@ void Alice::update_action()
             resolve_stage_surface_landing_transition();
         if ((sequence_index == 1 || sequence_index == 2) && sequence_time % 7 == 0 &&
             count_0 <= 10) {
-            float packet[3];
-            packet[0] = static_cast<float>(mt19937_next_u32() % 110) - 60.0;
-            packet[1] = static_cast<float>(mt19937_next_u32() % 170) + 10.0;
-            packet[2] = 0;
+            float params[3];
+            params[SpawnParamHeading] = static_cast<float>(mt19937_next_u32() % 110) - 60.0;
+            params[SpawnParamSpeed] = static_cast<float>(mt19937_next_u32() % 170) + 10.0;
+            params[SpawnParamVariant] = 0;
             if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
                 side_1 = 1;
             else
                 side_1 = -1;
             const unsigned int doll_facing = static_cast<unsigned char>(facing);
-            spawn_owned_object_via_manager(AliceObjectNingyouSensou,
-                                           static_cast<signed char>(doll_facing) * packet[0] +
-                                               position_x,
-                                           position_y + packet[1], doll_facing, side_1, packet, 3);
+            spawn_owned_object_via_manager(
+                AliceObjectNingyouSensou,
+                static_cast<signed char>(doll_facing) * params[SpawnParamHeading] + position_x,
+                position_y + params[SpawnParamSpeed], doll_facing, side_1, params, 3);
             ++count_0;
         }
         if (sequence_index == 2 && sequence_time >= 50) {
@@ -2785,12 +2784,12 @@ void Alice::update_action()
             ++doll_counters[ORBIT_DOLL_COUNT];
             if (doll_counters[ORBIT_DOLL_COUNT] >= 3)
                 doll_counters[ORBIT_DOLL_COUNT] = 3;
-            float packet[3];
-            packet[0] = 0;
-            packet[1] = 0;
-            packet[2] = doll_counters[ORBIT_DOLL_COUNT];
+            float params[3];
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamOrdinal2] = doll_counters[ORBIT_DOLL_COUNT];
             spawn_owned_object_via_manager(AliceObjectSummonOrbitDoll, position_x + 0.0,
-                                           position_y + 120.0, facing, -1, packet, 3);
+                                           position_y + 120.0, facing, -1, params, 3);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
             set_action(FighterStand);
@@ -2808,27 +2807,27 @@ void Alice::update_action()
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
-            float packet[3];
+            float params[3];
             short const index = doll_counters[PLACED_DOLL_COUNT];
-            // The count is four, but packet[3] is never stored.
+            // The count is four, but the fourth word is never stored.
             if (index > 0)
-                packet[0] =
+                params[SpawnParamHeading] =
                     -atan2_degrees(placed_doll_y[index - 1] - position_y - 115.0,
                                    (placed_doll_x[index - 1] - position_x - 13 * facing) * facing);
             else
-                packet[0] = 0;
-            packet[1] = 30;
+                params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 30;
             if (skill_levels[AliceLevelSeekerWire] >= 4)
-                packet[2] = 3;
+                params[SpawnParamVariant] = 3;
             else
-                packet[2] = 0;
+                params[SpawnParamVariant] = 0;
             spawn_owned_object_via_manager(DOLL_CHAIN_PROJECTILE, 13 * facing + position_x,
-                                           position_y + 115.0, facing, -1, packet, 4);
-            packet[0] = 0;
-            packet[1] = 0;
-            packet[2] = 2;
+                                           position_y + 115.0, facing, -1, params, 4);
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 2;
             spawn_owned_object_via_manager(DOLL_CHAIN_PROJECTILE, 13 * facing + position_x,
-                                           position_y + 115.0, facing, -1, packet, 4);
+                                           position_y + 115.0, facing, -1, params, 4);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
             set_action(FighterStand);
@@ -2847,27 +2846,27 @@ void Alice::update_action()
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
-            float packet[3];
+            float params[3];
             short const index = doll_counters[PLACED_DOLL_COUNT];
             // As in570, the fourth transmitted word is not assigned by this arm.
             if (index > 0)
-                packet[0] =
+                params[SpawnParamHeading] =
                     -atan2_degrees(placed_doll_y[index - 1] - position_y - 115.0,
                                    (placed_doll_x[index - 1] - position_x - 13 * facing) * facing);
             else
-                packet[0] = 0;
-            packet[1] = 30;
+                params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 30;
             if (skill_levels[AliceLevelSeekerWire] >= 4)
-                packet[2] = 6;
+                params[SpawnParamVariant] = 6;
             else
-                packet[2] = 5;
+                params[SpawnParamVariant] = 5;
             spawn_owned_object_via_manager(DOLL_CHAIN_PROJECTILE, 13 * facing + position_x,
-                                           position_y + 115.0, facing, -1, packet, 4);
-            packet[0] = 0;
-            packet[1] = 0;
-            packet[2] = 2;
+                                           position_y + 115.0, facing, -1, params, 4);
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 2;
             spawn_owned_object_via_manager(DOLL_CHAIN_PROJECTILE, 13 * facing + position_x,
-                                           position_y + 115.0, facing, -1, packet, 4);
+                                           position_y + 115.0, facing, -1, params, 4);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
             set_action(FighterStand);
@@ -2892,9 +2891,9 @@ void Alice::update_action()
         }
         if (sequence_index == 2 && frame_index == 2 && frame_timer == 0) {
             play_character_sound(20);
-            float packet[3] = {0, 0, 0};
+            float params[3] = {0, 0, 0};
             spawn_owned_object_via_manager(AliceObjectArtfulSacrifice, 125 * facing + position_x,
-                                           position_y + 120.0, facing, 1, packet, 3);
+                                           position_y + 120.0, facing, 1, params, 3);
         }
         return;
     }
@@ -2918,13 +2917,13 @@ void Alice::update_action()
         if (frame_timer == 0 && frame_index == 6) {
             play_character_sound(22);
             for (int n = 0; n < 360; n += 60) {
-                float packet[4];
-                packet[0] = 0;
-                packet[1] = 0;
-                packet[2] = 0;
-                packet[3] = n;
+                float params[4];
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 0;
+                params[SpawnParamAngle3] = n;
                 spawn_owned_object_via_manager(AliceObjectLittleLegion, 32 * facing + position_x,
-                                               position_y + 104.0, facing, -1, packet, 4);
+                                               position_y + 104.0, facing, -1, params, 4);
             }
         }
         return;
@@ -2949,9 +2948,9 @@ void Alice::update_action()
             advance_weather_forecast();
         }
         if (frame_timer == 0 && frame_index == 4) {
-            float packet[3] = {0, 0, 0};
+            float params[3] = {0, 0, 0};
             spawn_owned_object_via_manager(AliceObjectShanghaiDoll, position_x - 50 * facing,
-                                           position_y + 184.0, facing, -1, packet, 3);
+                                           position_y + 184.0, facing, -1, params, 3);
         }
         return;
     }
@@ -2974,10 +2973,10 @@ void Alice::update_action()
         }
         if (sequence_index == 2 && frame_index == 2 && frame_timer == 0) {
             play_character_sound(24);
-            float packet[3] = {0, 0, 0};
+            float params[3] = {0, 0, 0};
             spawn_owned_object_via_manager(AliceObjectReturnInanimateness,
                                            125 * facing + position_x, position_y + 120.0, facing, 1,
-                                           packet, 3);
+                                           params, 3);
         }
         return;
     }
@@ -3001,13 +3000,13 @@ void Alice::update_action()
         if (frame_timer == 0 && frame_index == 6) {
             play_character_sound(26);
             for (int n = 0; n < 720; n += 60) {
-                float packet[4];
-                packet[0] = 0;
-                packet[1] = 0;
-                packet[2] = 0;
-                packet[3] = n;
+                float params[4];
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 0;
+                params[SpawnParamAngle3] = n;
                 spawn_owned_object_via_manager(AliceObjectDollsWar, 32 * facing + position_x,
-                                               position_y + 104.0, facing, -1, packet, 4);
+                                               position_y + 104.0, facing, -1, params, 4);
             }
         }
         return;
@@ -3033,13 +3032,13 @@ void Alice::update_action()
         }
         if (frame_timer == 0 && frame_index == 4) {
             for (int n = 0; n < 6; ++n) {
-                float packet[4];
-                packet[0] = 0;
-                packet[1] = 0;
-                packet[2] = 0;
-                packet[3] = n;
+                float params[4];
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 0;
+                params[SpawnParamOrdinal3] = n;
                 spawn_owned_object_via_manager(AliceObjectHouraiDoll, position_x - 50 * facing,
-                                               position_y + 184.0, facing, -1, packet, 4);
+                                               position_y + 184.0, facing, -1, params, 4);
             }
         }
         return;
@@ -3050,13 +3049,13 @@ void Alice::update_action()
         if (sequence_index == 1) {
             if (sequence_time % 2 == 0 && count_0 <= 7) {
                 play_character_sound(28);
-                float packet[4];
-                packet[0] = (count_0 % 4) * 6 - 60.0;
-                packet[1] = count_0 * 3.0 + 20.0;
-                packet[2] = 0;
-                packet[3] = count_0;
+                float params[4];
+                params[SpawnParamHeading] = (count_0 % 4) * 6 - 60.0;
+                params[SpawnParamSpeed] = count_0 * 3.0 + 20.0;
+                params[SpawnParamVariant] = 0;
+                params[SpawnParamOrdinal3] = count_0;
                 spawn_owned_object_via_manager(AliceObjectSeekerDolls, position_x,
-                                               position_y + 110.0, facing, -1, packet, 4);
+                                               position_y + 110.0, facing, -1, params, 4);
                 ++count_0;
             }
             if (sequence_time >= 20)
@@ -3091,9 +3090,9 @@ void Alice::update_action()
         }
         if (frame_timer == 0 && frame_index == 9) {
             play_character_sound(5);
-            float packet[3] = {-30, 30, 0};
+            float params[3] = {-30, 30, 0};
             spawn_owned_object_via_manager(AliceObjectHollandDoll, 20 * facing + position_x,
-                                           position_y + 110.0, facing, 1, packet, 3);
+                                           position_y + 110.0, facing, 1, params, 3);
         }
         return;
     }
@@ -3115,9 +3114,9 @@ void Alice::update_action()
             advance_weather_forecast();
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
-            float packet[3] = {0, 0, 1};
+            float params[3] = {0, 0, 1};
             spawn_owned_object_via_manager(AliceObjectFutureBunraku, 30 * facing + position_x,
-                                           position_y + 130.0, facing, 1, packet, 3);
+                                           position_y + 130.0, facing, 1, params, 3);
         }
         return;
     }
@@ -3180,13 +3179,14 @@ void Alice::update_action()
     case AliceSuicideSquadPatternA: {
         resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && frame_index == 3 && sequence_time % 8 == 0 && count_0 > 0) {
-            float packet[3];
-            packet[0] =
+            float params[3];
+            params[SpawnParamHeading] =
                 -100.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(60)));
-            packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) + 15.0;
-            packet[2] = 0;
+            params[SpawnParamSpeed] =
+                static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) + 15.0;
+            params[SpawnParamVariant] = 0;
             spawn_owned_object_via_manager(AliceStoryObjectSuicideSquad, position_x - 20 * facing,
-                                           position_y + 105.0, facing, -1, packet, 3);
+                                           position_y + 105.0, facing, -1, params, 3);
             play_character_sound(31);
             --count_0;
         }
@@ -3218,12 +3218,14 @@ void Alice::update_action()
         if (sequence_index == 0 || sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 2 && sequence_time % 8 == 0 && count_0 > 0) {
-            float packet[3];
-            packet[0] = -80.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(60)));
-            packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) + 15.0;
-            packet[2] = 0;
+            float params[3];
+            params[SpawnParamHeading] =
+                -80.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(60)));
+            params[SpawnParamSpeed] =
+                static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) + 15.0;
+            params[SpawnParamVariant] = 0;
             spawn_owned_object_via_manager(AliceStoryObjectSuicideSquad, position_x - 45 * facing,
-                                           position_y + 108.0, facing, -1, packet, 3);
+                                           position_y + 108.0, facing, -1, params, 3);
             play_character_sound(31);
             --count_0;
         }
@@ -3280,49 +3282,49 @@ void Alice::update_action()
         switch (g_battle_difficulty) {
         case DifficultyLunatic:
             for (float n = 0; n < 12; n += 1.0) {
-                float packet[4];
-                packet[0] = n * 30.0 + roll_0;
-                packet[1] = 15;
-                packet[2] = 0;
-                packet[3] = 0;
+                float params[4];
+                params[SpawnParamHeading] = n * 30.0 + roll_0;
+                params[SpawnParamSpeed] = 15;
+                params[SpawnParamVariant] = 0;
+                params[SpawnParamSelector3] = 0;
                 spawn_owned_object_via_manager(AliceStoryObjectSoldierOfCross, position_x,
-                                               position_y + 105.0, facing, -1, packet, 4);
+                                               position_y + 105.0, facing, -1, params, 4);
                 play_character_sound(32);
             }
             return;
         case DifficultyHard:
             for (float n = 0; n < 9; n += 1.0) {
-                float packet[4];
-                packet[0] = n * 40.0 + roll_0;
-                packet[1] = 15;
-                packet[2] = 0;
-                packet[3] = 0;
+                float params[4];
+                params[SpawnParamHeading] = n * 40.0 + roll_0;
+                params[SpawnParamSpeed] = 15;
+                params[SpawnParamVariant] = 0;
+                params[SpawnParamSelector3] = 0;
                 spawn_owned_object_via_manager(AliceStoryObjectSoldierOfCross, position_x,
-                                               position_y + 105.0, facing, -1, packet, 4);
+                                               position_y + 105.0, facing, -1, params, 4);
                 play_character_sound(32);
             }
             return;
         case DifficultyNormal:
             for (float n = 0; n < 6; n += 1.0) {
-                float packet[4];
-                packet[0] = n * 60.0 + roll_0;
-                packet[1] = 15;
-                packet[2] = 0;
-                packet[3] = 0;
+                float params[4];
+                params[SpawnParamHeading] = n * 60.0 + roll_0;
+                params[SpawnParamSpeed] = 15;
+                params[SpawnParamVariant] = 0;
+                params[SpawnParamSelector3] = 0;
                 spawn_owned_object_via_manager(AliceStoryObjectSoldierOfCross, position_x,
-                                               position_y + 105.0, facing, -1, packet, 4);
+                                               position_y + 105.0, facing, -1, params, 4);
                 play_character_sound(32);
             }
             return;
         case DifficultyEasy:
             for (float n = 0; n < 4; n += 1.0) {
-                float packet[4];
-                packet[0] = n * 90.0 + roll_0;
-                packet[1] = 15;
-                packet[2] = 0;
-                packet[3] = 0;
+                float params[4];
+                params[SpawnParamHeading] = n * 90.0 + roll_0;
+                params[SpawnParamSpeed] = 15;
+                params[SpawnParamVariant] = 0;
+                params[SpawnParamSelector3] = 0;
                 spawn_owned_object_via_manager(AliceStoryObjectSoldierOfCross, position_x,
-                                               position_y + 105.0, facing, -1, packet, 4);
+                                               position_y + 105.0, facing, -1, params, 4);
                 play_character_sound(32);
             }
             return;
@@ -3341,50 +3343,50 @@ void Alice::update_action()
         case DifficultyLunatic:
             for (float n = 0; n < 4; n += 1.0) {
                 double offset = n * 10.0;
-                float packet[4];
-                packet[0] = offset + (angle_0 - 15.0);
-                packet[1] = n * 3.0 + 15.0;
-                packet[2] = 0;
-                packet[3] = 1;
+                float params[4];
+                params[SpawnParamHeading] = offset + (angle_0 - 15.0);
+                params[SpawnParamSpeed] = n * 3.0 + 15.0;
+                params[SpawnParamVariant] = 0;
+                params[SpawnParamSelector3] = 1;
                 spawn_owned_object_via_manager(AliceStoryObjectSoldierOfCross, position_x,
-                                               position_y + 110.0, facing, -1, packet, 4);
+                                               position_y + 110.0, facing, -1, params, 4);
                 play_character_sound(32);
             }
             return;
         case DifficultyHard:
             for (float n = 0; n < 3; n += 1.0) {
                 double offset = n * 10.0;
-                float packet[4];
-                packet[0] = offset + (angle_0 - 10.0);
-                packet[1] = n * 3.0 + 15.0;
-                packet[2] = 0;
-                packet[3] = 1;
+                float params[4];
+                params[SpawnParamHeading] = offset + (angle_0 - 10.0);
+                params[SpawnParamSpeed] = n * 3.0 + 15.0;
+                params[SpawnParamVariant] = 0;
+                params[SpawnParamSelector3] = 1;
                 spawn_owned_object_via_manager(AliceStoryObjectSoldierOfCross, position_x,
-                                               position_y + 110.0, facing, -1, packet, 4);
+                                               position_y + 110.0, facing, -1, params, 4);
                 play_character_sound(32);
             }
             return;
         case DifficultyNormal:
             for (float n = 0; n < 2; n += 1.0) {
-                float packet[4];
-                packet[0] = 10.0 * n + angle_0;
-                packet[1] = n * 3.0 + 15.0;
-                packet[2] = 0;
-                packet[3] = 1;
+                float params[4];
+                params[SpawnParamHeading] = 10.0 * n + angle_0;
+                params[SpawnParamSpeed] = n * 3.0 + 15.0;
+                params[SpawnParamVariant] = 0;
+                params[SpawnParamSelector3] = 1;
                 spawn_owned_object_via_manager(AliceStoryObjectSoldierOfCross, position_x,
-                                               position_y + 110.0, facing, -1, packet, 4);
+                                               position_y + 110.0, facing, -1, params, 4);
                 play_character_sound(32);
             }
             return;
         case DifficultyEasy:
             for (float n = 0; n < 1; n += 1.0) {
-                float packet[4];
-                packet[0] = angle_0;
-                packet[1] = n * 3.0 + 15.0;
-                packet[2] = 0;
-                packet[3] = 1;
+                float params[4];
+                params[SpawnParamHeading] = angle_0;
+                params[SpawnParamSpeed] = n * 3.0 + 15.0;
+                params[SpawnParamVariant] = 0;
+                params[SpawnParamSelector3] = 1;
                 spawn_owned_object_via_manager(AliceStoryObjectSoldierOfCross, position_x,
-                                               position_y + 110.0, facing, -1, packet, 4);
+                                               position_y + 110.0, facing, -1, params, 4);
                 play_character_sound(32);
             }
             return;
@@ -3432,46 +3434,46 @@ void Alice::update_action()
         switch (g_battle_difficulty) {
         case DifficultyLunatic:
             for (float n = 0; n < 6; n += 1.0) {
-                float packet[3];
-                packet[0] = n * 60.0 + heading;
-                packet[1] = 20;
-                packet[2] = 0;
+                float params[3];
+                params[SpawnParamHeading] = n * 60.0 + heading;
+                params[SpawnParamSpeed] = 20;
+                params[SpawnParamVariant] = 0;
                 spawn_owned_object_via_manager(AliceStoryObjectSoullessFolkDance, position_x,
                                                position_y + 110.0, 2 * (control_phase == 4) - 1, -1,
-                                               packet, 3);
+                                               params, 3);
             }
             return;
         case DifficultyHard:
             for (float n = 0; n < 5; n += 1.0) {
-                float packet[3];
-                packet[0] = n * 72.0 + heading;
-                packet[1] = 20;
-                packet[2] = 0;
+                float params[3];
+                params[SpawnParamHeading] = n * 72.0 + heading;
+                params[SpawnParamSpeed] = 20;
+                params[SpawnParamVariant] = 0;
                 spawn_owned_object_via_manager(AliceStoryObjectSoullessFolkDance, position_x,
                                                position_y + 110.0, 2 * (control_phase == 4) - 1, -1,
-                                               packet, 3);
+                                               params, 3);
             }
             return;
         case DifficultyNormal:
             for (float n = 0; n < 4; n += 1.0) {
-                float packet[3];
-                packet[0] = n * 90.0 + heading;
-                packet[1] = 20;
-                packet[2] = 0;
+                float params[3];
+                params[SpawnParamHeading] = n * 90.0 + heading;
+                params[SpawnParamSpeed] = 20;
+                params[SpawnParamVariant] = 0;
                 spawn_owned_object_via_manager(AliceStoryObjectSoullessFolkDance, position_x,
                                                position_y + 110.0, 2 * (control_phase == 4) - 1, -1,
-                                               packet, 3);
+                                               params, 3);
             }
             return;
         case DifficultyEasy:
             for (float n = 0; n < 3; n += 1.0) {
-                float packet[3];
-                packet[0] = n * 120.0 + heading;
-                packet[1] = 20;
-                packet[2] = 0;
+                float params[3];
+                params[SpawnParamHeading] = n * 120.0 + heading;
+                params[SpawnParamSpeed] = 20;
+                params[SpawnParamVariant] = 0;
                 spawn_owned_object_via_manager(AliceStoryObjectSoullessFolkDance, position_x,
                                                position_y + 110.0, 2 * (control_phase == 4) - 1, -1,
-                                               packet, 3);
+                                               params, 3);
             }
             return;
         default:

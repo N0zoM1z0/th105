@@ -13,33 +13,34 @@ using namespace th105;
 
 namespace th105 {
 
-#define JITTER_ANGLE(packet, opposite)                                       \
-    do {                                                                     \
-        if (opposite)                                                        \
-            (packet)[0] = RANDOM_FLOAT(40) * 0.1f + (angle_1 + 180.0) - 2.0; \
-        else                                                                 \
-            (packet)[0] = RANDOM_FLOAT(40) * 0.1f + angle_1 - 2.0;           \
-    } while (0)
-#define WIDE_ANGLE(packet, opposite)                                   \
-    do {                                                               \
-        if (opposite)                                                  \
-            (packet)[0] = RANDOM_FLOAT(30) + (angle_1 + 180.0) - 15.0; \
-        else                                                           \
-            (packet)[0] = RANDOM_FLOAT(30) + angle_1 - 15.0;           \
-    } while (0)
-#define ORBIT_SPAWN(packet, radius, range, offset)                                           \
+#define JITTER_ANGLE(params, opposite)                                                       \
     do {                                                                                     \
-        spawn_owned_object_via_manager(                                                      \
-            903,                                                                             \
-            (RANDOM_FLOAT(range) +                                                           \
-             (lookup_orientation_cosine_quantized_abs(180.0 - packet[0]) * radius * facing + \
-              position_x)) -                                                                 \
-                offset,                                                                      \
-            (RANDOM_FLOAT(range) +                                                           \
-             (lookup_orientation_sine_quantized_abs(180.0 - packet[0]) * radius +            \
-              (position_y + 100.0))) -                                                       \
-                offset,                                                                      \
-            facing, 1, packet, 3);                                                           \
+        if (opposite)                                                                        \
+            (params)[SpawnParamHeading] = RANDOM_FLOAT(40) * 0.1f + (angle_1 + 180.0) - 2.0; \
+        else                                                                                 \
+            (params)[SpawnParamHeading] = RANDOM_FLOAT(40) * 0.1f + angle_1 - 2.0;           \
+    } while (0)
+#define WIDE_ANGLE(params, opposite)                                                   \
+    do {                                                                               \
+        if (opposite)                                                                  \
+            (params)[SpawnParamHeading] = RANDOM_FLOAT(30) + (angle_1 + 180.0) - 15.0; \
+        else                                                                           \
+            (params)[SpawnParamHeading] = RANDOM_FLOAT(30) + angle_1 - 15.0;           \
+    } while (0)
+#define ORBIT_SPAWN(params, radius, range, offset)                                                \
+    do {                                                                                          \
+        spawn_owned_object_via_manager(                                                           \
+            AyaStoryObjectGensouFuubi,                                                            \
+            (RANDOM_FLOAT(range) +                                                                \
+             (lookup_orientation_cosine_quantized_abs(180.0 - params[SpawnParamHeading]) *        \
+                  radius * facing +                                                               \
+              position_x)) -                                                                      \
+                offset,                                                                           \
+            (RANDOM_FLOAT(range) +                                                                \
+             (lookup_orientation_sine_quantized_abs(180.0 - params[SpawnParamHeading]) * radius + \
+              (position_y + 100.0))) -                                                            \
+                offset,                                                                           \
+            facing, 1, params, 3);                                                                \
     } while (0)
 #define CHOOSE_FOLLOWUP(up)                  \
     do {                                     \
@@ -1422,9 +1423,9 @@ void Aya::update_action()
                     tilt_2 = 10;
                 consume_spirit(200, 45);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                float packet[3] = {tilt_2, 20.0f, 0.0f};
+                float params[3] = {tilt_2, 20.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x,
-                                               position_y + 126.0, facing, 1, packet, 3);
+                                               position_y + 126.0, facing, 1, params, 3);
                 play_character_sound(0);
             }
         }
@@ -1437,19 +1438,19 @@ void Aya::update_action()
                 tilt_2 = 10;
             consume_spirit(200, 45);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float packet[3] = {tilt_2, 20.0f, 0.0f};
+            float params[3] = {tilt_2, 20.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x,
-                                           position_y + 126.0, facing, 1, packet, 3);
-            packet[0] = tilt_2 + 15.0;
-            packet[1] = 20.0f;
-            packet[2] = 0.0f;
+                                           position_y + 126.0, facing, 1, params, 3);
+            params[SpawnParamHeading] = tilt_2 + 15.0;
+            params[SpawnParamSpeed] = 20.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x,
-                                           position_y + 126.0, facing, 1, packet, 3);
-            packet[0] = tilt_2 - 15.0;
-            packet[1] = 20.0f;
-            packet[2] = 0.0f;
+                                           position_y + 126.0, facing, 1, params, 3);
+            params[SpawnParamHeading] = tilt_2 - 15.0;
+            params[SpawnParamSpeed] = 20.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x,
-                                           position_y + 126.0, facing, 1, packet, 3);
+                                           position_y + 126.0, facing, 1, params, 3);
             play_character_sound(0);
         }
         return;
@@ -1480,9 +1481,9 @@ void Aya::update_action()
                 consume_spirit(200, 45);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
-                float packet[3] = {tilt_2, 20.0f, 0.0f};
+                float params[3] = {tilt_2, 20.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x,
-                                               position_y + 126.0, facing, 1, packet, 3);
+                                               position_y + 126.0, facing, 1, params, 3);
                 play_character_sound(0);
             }
         }
@@ -1495,19 +1496,19 @@ void Aya::update_action()
             consume_spirit(200, 45);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(30);
-            float packet[3] = {tilt_2, 20.0f, 0.0f};
+            float params[3] = {tilt_2, 20.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x,
-                                           position_y + 126.0, facing, 1, packet, 3);
-            packet[0] = tilt_2 + 15.0;
-            packet[1] = 20.0f;
-            packet[2] = 0.0f;
+                                           position_y + 126.0, facing, 1, params, 3);
+            params[SpawnParamHeading] = tilt_2 + 15.0;
+            params[SpawnParamSpeed] = 20.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x,
-                                           position_y + 126.0, facing, 1, packet, 3);
-            packet[0] = tilt_2 - 15.0;
-            packet[1] = 20.0f;
-            packet[2] = 0.0f;
+                                           position_y + 126.0, facing, 1, params, 3);
+            params[SpawnParamHeading] = tilt_2 - 15.0;
+            params[SpawnParamSpeed] = 20.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x,
-                                           position_y + 126.0, facing, 1, packet, 3);
+                                           position_y + 126.0, facing, 1, params, 3);
             play_character_sound(0);
         }
         return;
@@ -1521,9 +1522,9 @@ void Aya::update_action()
             charge_card_gauge(30);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 45);
-            float packet[3] = {0.0f, 20.0f, 0.0f};
+            float params[3] = {0.0f, 20.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShot2B, 100 * facing + position_x,
-                                           position_y + 70.0, facing, 1, packet, 3);
+                                           position_y + 70.0, facing, 1, params, 3);
         }
         return;
     }
@@ -1564,9 +1565,9 @@ void Aya::update_action()
                 consume_spirit(200, 45);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
-                float packet[3] = {tilt_2, 20.0f, 0.0f};
+                float params[3] = {tilt_2, 20.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x,
-                                               position_y + 126.0, facing, 1, packet, 3);
+                                               position_y + 126.0, facing, 1, params, 3);
                 play_character_sound(0);
             }
         }
@@ -1579,19 +1580,19 @@ void Aya::update_action()
             consume_spirit(200, 45);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(30);
-            float packet[3] = {tilt_2, 20.0f, 0.0f};
+            float params[3] = {tilt_2, 20.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x,
-                                           position_y + 126.0, facing, 1, packet, 3);
-            packet[0] = tilt_2 + 15.0;
-            packet[1] = 20.0f;
-            packet[2] = 0.0f;
+                                           position_y + 126.0, facing, 1, params, 3);
+            params[SpawnParamHeading] = tilt_2 + 15.0;
+            params[SpawnParamSpeed] = 20.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x,
-                                           position_y + 126.0, facing, 1, packet, 3);
-            packet[0] = tilt_2 - 15.0;
-            packet[1] = 20.0f;
-            packet[2] = 0.0f;
+                                           position_y + 126.0, facing, 1, params, 3);
+            params[SpawnParamHeading] = tilt_2 - 15.0;
+            params[SpawnParamSpeed] = 20.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x,
-                                           position_y + 126.0, facing, 1, packet, 3);
+                                           position_y + 126.0, facing, 1, params, 3);
             play_character_sound(0);
         }
         return;
@@ -1633,9 +1634,9 @@ void Aya::update_action()
                 consume_spirit(200, 45);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
-                float packet[3] = {tilt_2, 20.0f, 0.0f};
+                float params[3] = {tilt_2, 20.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x,
-                                               position_y + 126.0, facing, 1, packet, 3);
+                                               position_y + 126.0, facing, 1, params, 3);
                 play_character_sound(0);
             }
         }
@@ -1648,19 +1649,19 @@ void Aya::update_action()
             consume_spirit(200, 45);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(30);
-            float packet[3] = {tilt_2, 20.0f, 0.0f};
+            float params[3] = {tilt_2, 20.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x,
-                                           position_y + 126.0, facing, 1, packet, 3);
-            packet[0] = tilt_2 + 15.0;
-            packet[1] = 20.0f;
-            packet[2] = 0.0f;
+                                           position_y + 126.0, facing, 1, params, 3);
+            params[SpawnParamHeading] = tilt_2 + 15.0;
+            params[SpawnParamSpeed] = 20.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x,
-                                           position_y + 126.0, facing, 1, packet, 3);
-            packet[0] = tilt_2 - 15.0;
-            packet[1] = 20.0f;
-            packet[2] = 0.0f;
+                                           position_y + 126.0, facing, 1, params, 3);
+            params[SpawnParamHeading] = tilt_2 - 15.0;
+            params[SpawnParamSpeed] = 20.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x,
-                                           position_y + 126.0, facing, 1, packet, 3);
+                                           position_y + 126.0, facing, 1, params, 3);
             play_character_sound(0);
         }
         return;
@@ -1710,9 +1711,9 @@ void Aya::update_action()
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(50);
                 play_character_sound(2);
-                float packet[3] = {-40.0f, 4.0f, 0.0f};
+                float params[3] = {-40.0f, 4.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotC, 110 * facing + position_x,
-                                               position_y + 100.0, facing, 1, packet, 3);
+                                               position_y + 100.0, facing, 1, params, 3);
             }
         }
         if (AT_SEQUENCE_FRAME(1, 3)) {
@@ -1725,14 +1726,14 @@ void Aya::update_action()
             if (tilt_2 > 10)
                 tilt_2 = 10;
             play_character_sound(2);
-            float packet[3] = {50.0f, -4.0f, 0.0f};
+            float params[3] = {50.0f, -4.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShotC, 116 * facing + position_x,
-                                           position_y + 105.0, facing, 1, packet, 3);
-            packet[0] = -50.0f;
-            packet[1] = 4.0f;
-            packet[2] = 0.0f;
+                                           position_y + 105.0, facing, 1, params, 3);
+            params[SpawnParamHeading] = -50.0f;
+            params[SpawnParamTurn1] = 4.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectShotC, 116 * facing + position_x,
-                                           position_y + 105.0, facing, 1, packet, 3);
+                                           position_y + 105.0, facing, 1, params, 3);
         }
         return;
     }
@@ -1751,18 +1752,18 @@ void Aya::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(3);
-            float packet[3] = {0.0f, 25.0f, 0.0f};
+            float params[3] = {0.0f, 25.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShot6C, 110 * facing + position_x, position_y,
-                                           facing, 1, packet, 3);
+                                           facing, 1, params, 3);
         }
         if (AT_SEQUENCE_FRAME(1, 3)) {
             consume_spirit(200, 60);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(3);
-            float packet[3] = {0.0f, 25.0f, 0.0f};
+            float params[3] = {0.0f, 25.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShot6C, 110 * facing + position_x, position_y,
-                                           facing, 1, packet, 3);
+                                           facing, 1, params, 3);
         }
         return;
     }
@@ -1788,9 +1789,9 @@ void Aya::update_action()
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(50);
                 play_character_sound(2);
-                float packet[3] = {40.0f, -4.0f, 0.0f};
+                float params[3] = {40.0f, -4.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotC, 110 * facing + position_x,
-                                               position_y + 50.0, facing, 1, packet, 3);
+                                               position_y + 50.0, facing, 1, params, 3);
             }
         }
         if (AT_SEQUENCE_FRAME(1, 3)) {
@@ -1803,14 +1804,14 @@ void Aya::update_action()
             if (tilt_2 > 10)
                 tilt_2 = 10;
             play_character_sound(2);
-            float packet[3] = {50.0f, -4.0f, 0.0f};
+            float params[3] = {50.0f, -4.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShotC, 116 * facing + position_x,
-                                           position_y + 105.0, facing, 1, packet, 3);
-            packet[0] = -50.0f;
-            packet[1] = 4.0f;
-            packet[2] = 0.0f;
+                                           position_y + 105.0, facing, 1, params, 3);
+            params[SpawnParamHeading] = -50.0f;
+            params[SpawnParamTurn1] = 4.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectShotC, 116 * facing + position_x,
-                                           position_y + 105.0, facing, 1, packet, 3);
+                                           position_y + 105.0, facing, 1, params, 3);
         }
         return;
     }
@@ -1851,9 +1852,9 @@ void Aya::update_action()
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(50);
                 play_character_sound(2);
-                float packet[3] = {-50.0f, 4.0f, 0.0f};
+                float params[3] = {-50.0f, 4.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotC, 110 * facing + position_x,
-                                               position_y + 156.0, facing, 1, packet, 3);
+                                               position_y + 156.0, facing, 1, params, 3);
             }
         }
         if (AT_SEQUENCE_FRAME(1, 3)) {
@@ -1866,14 +1867,14 @@ void Aya::update_action()
             if (tilt_2 > 10)
                 tilt_2 = 10;
             play_character_sound(2);
-            float packet[3] = {50.0f, -4.0f, 0.0f};
+            float params[3] = {50.0f, -4.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShotC, 116 * facing + position_x,
-                                           position_y + 105.0, facing, 1, packet, 3);
-            packet[0] = -50.0f;
-            packet[1] = 4.0f;
-            packet[2] = 0.0f;
+                                           position_y + 105.0, facing, 1, params, 3);
+            params[SpawnParamHeading] = -50.0f;
+            params[SpawnParamTurn1] = 4.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectShotC, 116 * facing + position_x,
-                                           position_y + 105.0, facing, 1, packet, 3);
+                                           position_y + 105.0, facing, 1, params, 3);
         }
         return;
     }
@@ -1903,9 +1904,9 @@ void Aya::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(3);
-            float packet[3] = {0.0f, 25.0f, 0.0f};
+            float params[3] = {0.0f, 25.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShot6C, 110 * facing + position_x, position_y,
-                                           facing, 1, packet, 3);
+                                           facing, 1, params, 3);
         }
         return;
     }
@@ -1946,9 +1947,9 @@ void Aya::update_action()
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(50);
                 play_character_sound(2);
-                float packet[3] = {50.0f, -4.0f, 0.0f};
+                float params[3] = {50.0f, -4.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotC, 110 * facing + position_x,
-                                               position_y + 50.0, facing, 1, packet, 3);
+                                               position_y + 50.0, facing, 1, params, 3);
             }
         }
         if (AT_SEQUENCE_FRAME(1, 3)) {
@@ -1961,14 +1962,14 @@ void Aya::update_action()
             if (tilt_2 > 10)
                 tilt_2 = 10;
             play_character_sound(2);
-            float packet[3] = {50.0f, -4.0f, 0.0f};
+            float params[3] = {50.0f, -4.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShotC, 116 * facing + position_x,
-                                           position_y + 105.0, facing, 1, packet, 3);
-            packet[0] = -50.0f;
-            packet[1] = 4.0f;
-            packet[2] = 0.0f;
+                                           position_y + 105.0, facing, 1, params, 3);
+            params[SpawnParamHeading] = -50.0f;
+            params[SpawnParamTurn1] = 4.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectShotC, 116 * facing + position_x,
-                                           position_y + 105.0, facing, 1, packet, 3);
+                                           position_y + 105.0, facing, 1, params, 3);
         }
         return;
     }
@@ -2025,9 +2026,9 @@ void Aya::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float packet[3] = {0.0f, 25.0f, 0.0f};
+            float params[3] = {0.0f, 25.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShippuusen, 60 * facing + position_x,
-                                           position_y, facing, 1, packet, 3);
+                                           position_y, facing, 1, params, 3);
         }
         return;
     }
@@ -2058,9 +2059,9 @@ void Aya::update_action()
             velocity_x = -4.0;
             velocity_y = 6.0;
             acceleration_y = 0.5f;
-            float packet[3] = {60.0f, 20.0f, 1.0f};
+            float params[3] = {60.0f, 20.0f, 1.0f};
             spawn_owned_object_via_manager(AyaObjectShippuusen, 53 * facing + position_x,
-                                           position_y + 76.0, facing, 1, packet, 3);
+                                           position_y + 76.0, facing, 1, params, 3);
         }
         return;
     }
@@ -2085,18 +2086,20 @@ void Aya::update_action()
                 count = 3;
             if (skill_levels[AyaLevelReppuusen] <= 1)
                 count = 2;
-            float packet[3];
+            float params[3];
             for (int i = 0; i < count; ++i) {
-                packet[0] = i * -20 + 20.0;
-                packet[1] = 25.0f;
-                packet[2] = 0.0f;
+                params[SpawnParamHeading] = i * -20 + 20.0;
+                params[SpawnParamSpeed] = 25.0f;
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(
                     AyaObjectReppuusen,
-                    (lookup_orientation_cosine_quantized_abs(-packet[0]) * 100.0 + 100.0) * facing +
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 100.0 +
+                     100.0) *
+                            facing +
                         position_x,
-                    lookup_orientation_sine_quantized_abs(-packet[0]) * 100.0 +
+                    lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 100.0 +
                         (position_y + 100.0),
-                    facing, 1, packet, 3);
+                    facing, 1, params, 3);
             }
         }
         return;
@@ -2122,18 +2125,20 @@ void Aya::update_action()
                 count = 3;
             if (skill_levels[AyaLevelReppuusen] <= 1)
                 count = 2;
-            float packet[3];
+            float params[3];
             for (int i = 0; i < count; ++i) {
-                packet[0] = i * -20 - 30.0;
-                packet[1] = 25.0f;
-                packet[2] = 0.0f;
+                params[SpawnParamHeading] = i * -20 - 30.0;
+                params[SpawnParamSpeed] = 25.0f;
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(
                     AyaObjectReppuusen,
-                    (lookup_orientation_cosine_quantized_abs(-packet[0]) * 100.0 + 100.0) * facing +
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 100.0 +
+                     100.0) *
+                            facing +
                         position_x,
-                    lookup_orientation_sine_quantized_abs(-packet[0]) * 100.0 +
+                    lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 100.0 +
                         (position_y + 100.0),
-                    facing, 1, packet, 3);
+                    facing, 1, params, 3);
             }
         }
         return;
@@ -2171,19 +2176,20 @@ void Aya::update_action()
                     count = 3;
                 if (skill_levels[AyaLevelReppuusen] <= 1)
                     count = 2;
-                float packet[3];
+                float params[3];
                 for (int i = 0; i < count; ++i) {
-                    packet[0] = i * -20 + 20.0;
-                    packet[1] = 25.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = i * -20 + 20.0;
+                    params[SpawnParamSpeed] = 25.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(
                         AyaObjectReppuusen,
-                        (lookup_orientation_cosine_quantized_abs(-packet[0]) * 100.0 + 47.0) *
-                                facing +
+                        (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                             100.0 +
+                         47.0) * facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(-packet[0]) * 100.0 +
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 100.0 +
                             (position_y + 121.0),
-                        facing, 1, packet, 3);
+                        facing, 1, params, 3);
                 }
             }
             if (!frame_timer && frame_index == 8)
@@ -2224,19 +2230,20 @@ void Aya::update_action()
                     count = 3;
                 if (skill_levels[AyaLevelReppuusen] <= 1)
                     count = 2;
-                float packet[3];
+                float params[3];
                 for (int i = 0; i < count; ++i) {
-                    packet[0] = i * 20 + 30.0;
-                    packet[1] = 25.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = i * 20 + 30.0;
+                    params[SpawnParamSpeed] = 25.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(
                         AyaObjectReppuusen,
-                        (lookup_orientation_cosine_quantized_abs(-packet[0]) * 100.0 + 47.0) *
-                                facing +
+                        (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                             100.0 +
+                         47.0) * facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(-packet[0]) * 100.0 +
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 100.0 +
                             (position_y + 121.0),
-                        facing, 1, packet, 3);
+                        facing, 1, params, 3);
                 }
             }
             if (!frame_timer && frame_index == 8)
@@ -2258,31 +2265,31 @@ void Aya::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float packet[3] = {0.0f, 0.0f, 1.0f};
+            float params[3] = {0.0f, 0.0f, 1.0f};
             spawn_owned_object_via_manager(AyaObjectUnlistedSkill, 175 * facing + position_x,
-                                           position_y + 130.0, facing, 1, packet, 3);
-            packet[1] = 150.0f;
-            packet[2] = 0.0f;
+                                           position_y + 130.0, facing, 1, params, 3);
+            params[SpawnParamRadius1] = 150.0f;
+            params[SpawnParamVariant] = 0.0f;
             float n = 0.0f;
             do {
-                packet[0] = n * 45.0;
+                params[SpawnParamHeading] = n * 45.0;
                 spawn_owned_object_via_manager(AyaObjectUnlistedSkill, 175 * facing + position_x,
-                                               position_y + 130.0, facing, 1, packet, 3);
+                                               position_y + 130.0, facing, 1, params, 3);
                 n += 1.0;
             } while (n < 8.0);
             n = 0.0f;
             do {
-                packet[0] = n * 60.0 + 30.0;
-                packet[1] = 15.0f;
-                packet[2] = 2.0f;
-                if (packet[0] >= 0.0 && packet[0] <= 180.0)
+                params[SpawnParamHeading] = n * 60.0 + 30.0;
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = 2.0f;
+                if (params[SpawnParamHeading] >= 0.0 && params[SpawnParamHeading] <= 180.0)
                     spawn_owned_object_via_manager(AyaObjectUnlistedSkill,
                                                    175 * facing + position_x, position_y, facing, 1,
-                                                   packet, 3);
+                                                   params, 3);
                 else
                     spawn_owned_object_via_manager(AyaObjectUnlistedSkill,
                                                    175 * facing + position_x, position_y, facing,
-                                                   -1, packet, 3);
+                                                   -1, params, 3);
                 n += 1.0;
             } while (n < 6.0);
         }
@@ -2320,9 +2327,9 @@ void Aya::update_action()
         }
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_START(1)) {
-            float packet = 0.0f;
+            float params = 0.0f;
             spawn_owned_object_via_manager(AyaObjectShissoufuubi, position_x, position_y + 45.0,
-                                           facing, 1, &packet, 1);
+                                           facing, 1, &params, 1);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             set_velocity_polar(0.0f, 25.0f);
             consume_spirit(200, 120);
@@ -2365,9 +2372,9 @@ void Aya::update_action()
         }
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_START(1)) {
-            float packet = -45.0f;
+            float params = -45.0f;
             spawn_owned_object_via_manager(AyaObjectShissoufuubi, position_x, position_y + 45.0,
-                                           facing, 1, &packet, 1);
+                                           facing, 1, &params, 1);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             set_velocity_polar(-45.0f, 25.0f);
             consume_spirit(200, 120);
@@ -2413,9 +2420,9 @@ void Aya::update_action()
         }
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_START(1)) {
-            float packet = 0.0f;
+            float params = 0.0f;
             spawn_owned_object_via_manager(AyaObjectShissoufuubi, position_x, position_y + 45.0,
-                                           facing, 1, &packet, 1);
+                                           facing, 1, &params, 1);
             set_velocity_polar(0.0f, 25.0f);
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2466,9 +2473,9 @@ void Aya::update_action()
         }
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_START(1)) {
-            float packet = 45.0f;
+            float params = 45.0f;
             spawn_owned_object_via_manager(AyaObjectShissoufuubi, position_x, position_y + 45.0,
-                                           facing, 1, &packet, 1);
+                                           facing, 1, &params, 1);
             set_velocity_polar(45.0f, 25.0f);
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2521,9 +2528,9 @@ void Aya::update_action()
         }
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_START(1)) {
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShissouYuubi, position_x, position_y + 45.0,
-                                           facing, 1, packet, 3);
+                                           facing, 1, params, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             set_velocity_polar(0.0f, 20.0f);
             consume_spirit(200, 120);
@@ -2578,9 +2585,9 @@ void Aya::update_action()
         }
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_START(1)) {
-            float packet[3] = {-45.0f, 0.0f, 0.0f};
+            float params[3] = {-45.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShissouYuubi, position_x, position_y + 45.0,
-                                           facing, 1, packet, 3);
+                                           facing, 1, params, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             set_velocity_polar(-45.0f, 20.0f);
             consume_spirit(200, 120);
@@ -2635,9 +2642,9 @@ void Aya::update_action()
         }
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_START(1)) {
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShissouYuubi, position_x, position_y + 45.0,
-                                           facing, 1, packet, 3);
+                                           facing, 1, params, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             set_velocity_polar(0.0f, 20.0f);
             consume_spirit(200, 120);
@@ -2709,9 +2716,9 @@ void Aya::update_action()
         }
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_START(1)) {
-            float packet[3] = {45.0f, 0.0f, 0.0f};
+            float params[3] = {45.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShissouYuubi, position_x, position_y + 45.0,
-                                           facing, 1, packet, 3);
+                                           facing, 1, params, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             set_velocity_polar(45.0f, 20.0f);
             consume_spirit(200, 120);
@@ -2788,44 +2795,45 @@ void Aya::update_action()
         ADVANCE_TO(FighterStand);
         if (!sequence_time) {
             if (!frame_timer && !frame_index && sequence_index == 1) {
-                float packet[3];
+                float params[3];
                 if (state_0 == 0) {
-                    packet[0] = 0.0f;
-                    packet[1] = 80.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = 0.0f;
+                    params[SpawnParamOffsetY1] = 80.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     select_sequence(1);
                     set_velocity_polar(0.0f, 20.0f);
                 }
                 if (state_0 == 1) {
-                    packet[0] = -45.0f;
-                    packet[1] = 100.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = -45.0f;
+                    params[SpawnParamOffsetY1] = 100.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     select_sequence(4);
                     set_velocity_polar(-45.0f, 20.0f);
                 }
                 if (state_0 == 2) {
-                    packet[0] = -90.0f;
-                    packet[1] = 120.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = -90.0f;
+                    params[SpawnParamOffsetY1] = 120.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     select_sequence(10);
                     set_velocity_polar(-90.0f, 20.0f);
                 }
                 if (state_0 == -1) {
-                    packet[0] = 45.0f;
-                    packet[1] = 100.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = 45.0f;
+                    params[SpawnParamOffsetY1] = 100.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     select_sequence(7);
                     set_velocity_polar(45.0f, 20.0f);
                 }
                 if (state_0 == -2) {
-                    packet[0] = 90.0f;
-                    packet[1] = 100.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = 90.0f;
+                    params[SpawnParamOffsetY1] = 100.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     select_sequence(13);
                     set_velocity_polar(90.0f, 20.0f);
                 }
                 spawn_owned_object_via_manager(AyaObjectShissouYuubi, position_x,
-                                               packet[2] + position_y, facing, 1, packet, 3);
+                                               params[SpawnParamVariant] + position_y, facing, 1,
+                                               params, 3);
                 if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))
                     emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
                 play_character_sound(5);
@@ -2865,9 +2873,9 @@ void Aya::update_action()
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
         }
         if (AT_SEQUENCE_FRAME(2, 5)) {
-            float packet[2] = {15.0f, 30.0f};
+            float params[2] = {15.0f, 30.0f};
             spawn_owned_object_via_manager(AyaObjectTenguNameshi, position_x - (130 * facing),
-                                           position_y + 50.0, -facing, 1, packet, 3);
+                                           position_y + 50.0, -facing, 1, params, 3);
             set_velocity_polar(0.0f, 25.0f);
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2904,9 +2912,9 @@ void Aya::update_action()
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
         }
         if (AT_SEQUENCE_FRAME(2, 5)) {
-            float packet[2] = {15.0f, 30.0f};
+            float params[2] = {15.0f, 30.0f};
             spawn_owned_object_via_manager(AyaObjectTenguNameshi, position_x - (130 * facing),
-                                           position_y + 50.0, -facing, 1, packet, 3);
+                                           position_y + 50.0, -facing, 1, params, 3);
             set_velocity_polar(0.0f, 25.0f);
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2919,13 +2927,13 @@ void Aya::update_action()
     case AyaSkillTenguTachiTsumuji: {
         attack_state.skill_index = 2;
         if (AT_SEQUENCE_FRAME(0, 5)) {
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             play_character_sound(6);
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x, position_y,
-                                           facing, 1, packet, 3);
+                                           facing, 1, params, 3);
         }
         if (sequence_index == 1) {
             if (sequence_time > 60) {
@@ -2940,20 +2948,20 @@ void Aya::update_action()
                     velocity_x = 8.0;
                     velocity_y = 12.0;
                     acceleration_y = 0.5f;
-                    float packet[3] = {135.0f, 20.0f, 4.0f};
+                    float params[3] = {135.0f, 20.0f, 4.0f};
                     spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x,
-                                                   position_y, facing, 1, packet, 3);
-                    packet[2] = 5.0f;
+                                                   position_y, facing, 1, params, 3);
+                    params[SpawnParamVariant] = 5.0f;
                     spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x,
-                                                   position_y, facing, 1, packet, 3);
+                                                   position_y, facing, 1, params, 3);
                     if (skill_levels[AyaLevelTenguTachiTsumuji] >= 4) {
-                        packet[2] = 6.0f;
-                        packet[0] = 150.0f;
+                        params[SpawnParamVariant] = 6.0f;
+                        params[SpawnParamHeading] = 150.0f;
                         spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x,
-                                                       position_y, facing, 1, packet, 3);
-                        packet[0] = 120.0f;
+                                                       position_y, facing, 1, params, 3);
+                        params[SpawnParamHeading] = 120.0f;
                         spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x,
-                                                       position_y, facing, 1, packet, 3);
+                                                       position_y, facing, 1, params, 3);
                     }
                     return;
                 }
@@ -2963,20 +2971,20 @@ void Aya::update_action()
                     velocity_x = -8.0;
                     velocity_y = 12.0;
                     acceleration_y = 0.5f;
-                    float packet[3] = {45.0f, 20.0f, 4.0f};
+                    float params[3] = {45.0f, 20.0f, 4.0f};
                     spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x,
-                                                   position_y, facing, 1, packet, 3);
-                    packet[2] = 5.0f;
+                                                   position_y, facing, 1, params, 3);
+                    params[SpawnParamVariant] = 5.0f;
                     spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x,
-                                                   position_y, facing, 1, packet, 3);
+                                                   position_y, facing, 1, params, 3);
                     if (skill_levels[AyaLevelTenguTachiTsumuji] >= 4) {
-                        packet[2] = 6.0f;
-                        packet[0] = 30.0f;
+                        params[SpawnParamVariant] = 6.0f;
+                        params[SpawnParamHeading] = 30.0f;
                         spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x,
-                                                       position_y, facing, 1, packet, 3);
-                        packet[0] = 60.0f;
+                                                       position_y, facing, 1, params, 3);
+                        params[SpawnParamHeading] = 60.0f;
                         spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x,
-                                                       position_y, facing, 1, packet, 3);
+                                                       position_y, facing, 1, params, 3);
                     }
                     return;
                 }
@@ -2985,20 +2993,20 @@ void Aya::update_action()
                 velocity_x = 0.0;
                 velocity_y = 12.0;
                 acceleration_y = 0.5f;
-                float packet[3] = {90.0f, 20.0f, 4.0f};
+                float params[3] = {90.0f, 20.0f, 4.0f};
                 spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x, position_y,
-                                               facing, 1, packet, 3);
-                packet[2] = 5.0f;
+                                               facing, 1, params, 3);
+                params[SpawnParamVariant] = 5.0f;
                 spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x, position_y,
-                                               facing, 1, packet, 3);
+                                               facing, 1, params, 3);
                 if (skill_levels[AyaLevelTenguTachiTsumuji] >= 4) {
-                    packet[2] = 6.0f;
-                    packet[0] = 105.0f;
+                    params[SpawnParamVariant] = 6.0f;
+                    params[SpawnParamHeading] = 105.0f;
                     spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x,
-                                                   position_y, facing, 1, packet, 3);
-                    packet[0] = 75.0f;
+                                                   position_y, facing, 1, params, 3);
+                    params[SpawnParamHeading] = 75.0f;
                     spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x,
-                                                   position_y, facing, 1, packet, 3);
+                                                   position_y, facing, 1, params, 3);
                 }
                 return;
             }
@@ -3030,19 +3038,19 @@ void Aya::update_action()
             sequence_index < 2) {
             play_character_sound(23);
             shake_camera(5.0f);
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y, facing,
-                                           1, packet, 3);
+                                           1, params, 3);
             for (int angle = 0; angle < 360; angle += 60) {
-                packet[0] = angle + 30.0;
-                packet[1] = 15.0f;
-                packet[2] = 1.0f;
-                if (packet[0] >= 0.0f && packet[0] <= 180.0f)
+                params[SpawnParamHeading] = angle + 30.0;
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = 1.0f;
+                if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f)
                     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y,
-                                                   facing, 1, packet, 3);
+                                                   facing, 1, params, 3);
                 else
                     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y,
-                                                   facing, -1, packet, 3);
+                                                   facing, -1, params, 3);
             }
             select_sequence(2);
             position_y = stage_surface_height_at_x(this);
@@ -3055,9 +3063,9 @@ void Aya::update_action()
             charge_card_gauge(50);
             play_character_sound(15);
             set_velocity_polar(70.0f, 25.0f);
-            float packet[3] = {70.0f, 0.0f, 2.0f};
+            float params[3] = {70.0f, 0.0f, 2.0f};
             spawn_owned_object_via_manager(AyaObjectTenguDownburst, 20 * facing + position_x,
-                                           position_y, facing, 1, packet, 3);
+                                           position_y, facing, 1, params, 3);
         }
         return;
     }
@@ -3070,36 +3078,36 @@ void Aya::update_action()
             sequence_index < 2) {
             play_character_sound(23);
             shake_camera(5.0f);
-            float packet[3] = {0.0f, 0.0f, 5.0f};
+            float params[3] = {0.0f, 0.0f, 5.0f};
             spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y, facing,
-                                           -1, packet, 3);
-            packet[2] = 6.0f;
+                                           -1, params, 3);
+            params[SpawnParamVariant] = 6.0f;
             spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y, facing,
-                                           -1, packet, 3);
+                                           -1, params, 3);
             for (int angle = 0; angle < 360; angle += 60) {
-                packet[0] = angle + 30.0;
-                packet[1] = 15.0f;
-                packet[2] = 1.0f;
-                if (packet[0] >= 0.0f && packet[0] <= 180.0f)
+                params[SpawnParamHeading] = angle + 30.0;
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = 1.0f;
+                if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f)
                     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y,
-                                                   facing, 1, packet, 3);
+                                                   facing, 1, params, 3);
                 else
                     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y,
-                                                   facing, -1, packet, 3);
+                                                   facing, -1, params, 3);
             }
-            packet[0] = 0.0f;
-            packet[1] = 17.5f;
-            packet[2] = 3.0f;
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 17.5f;
+            params[SpawnParamVariant] = 3.0f;
             spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, 0.0f, facing, 1,
-                                           packet, 3);
+                                           params, 3);
             spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, 0.0f, -facing, 1,
-                                           packet, 3);
+                                           params, 3);
             if (skill_levels[AyaLevelTenguDownburst] >= 4) {
-                packet[1] = 30.0f;
+                params[SpawnParamSpeed] = 30.0f;
                 spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, 0.0f, facing, 1,
-                                               packet, 3);
+                                               params, 3);
                 spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, 0.0f, -facing,
-                                               1, packet, 3);
+                                               1, params, 3);
             }
             select_sequence(2);
             position_y = stage_surface_height_at_x(this);
@@ -3113,9 +3121,9 @@ void Aya::update_action()
             charge_card_gauge(50);
             play_character_sound(15);
             set_velocity_polar(70.0f, 25.0f);
-            float packet[3] = {70.0f, 0.0f, 2.0f};
+            float params[3] = {70.0f, 0.0f, 2.0f};
             spawn_owned_object_via_manager(AyaObjectTenguDownburst, 20 * facing + position_x,
-                                           position_y, facing, 1, packet, 3);
+                                           position_y, facing, 1, params, 3);
         }
         return;
     }
@@ -3447,17 +3455,17 @@ void Aya::update_action()
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
             sequence_index < 2) {
             shake_camera(5.0f);
-            float packet[3];
+            float params[3];
             for (int angle = 0; angle < 360; angle += 60) {
-                packet[0] = angle + 30.0;
-                packet[1] = 15.0f;
-                packet[2] = 1.0f;
-                if (packet[0] >= 0.0f && packet[0] <= 180.0f)
+                params[SpawnParamHeading] = angle + 30.0;
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = 1.0f;
+                if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f)
                     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y,
-                                                   facing, 1, packet, 3);
+                                                   facing, 1, params, 3);
                 else
                     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y,
-                                                   facing, -1, packet, 3);
+                                                   facing, -1, params, 3);
             }
             select_sequence(2);
             position_y = stage_surface_height_at_x(this);
@@ -3506,9 +3514,9 @@ void Aya::update_action()
                 angle_2 = 75.0;
             if (angle_2 < -30.0)
                 angle_2 = -30.0;
-            float packet[3] = {angle_2, 15.0f, 0.0f};
+            float params[3] = {angle_2, 15.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectTenguDrum, 47 * facing + position_x,
-                                           position_y + 106.0, facing, 1, packet, 3);
+                                           position_y + 106.0, facing, 1, params, 3);
             set_velocity_polar(0.0f, 25.0f);
             consume_spirit(200, 120);
             charge_card_gauge(25);
@@ -3526,16 +3534,16 @@ void Aya::update_action()
         attack_state.skill_index = 3;
         if (flag_0 == 1) {
             if (!(count_1 % 4) && count_1 * 0.25 <= skill_levels[AyaLevelAnyaNoTsubute] + 5) {
-                float packet[3];
-                packet[0] =
+                float params[3];
+                params[SpawnParamTargetX0] =
                     ((static_cast<unsigned>(selector_random_roll(400))) + position_x) - 200.0;
-                packet[1] = (position_y + 175.0) + 175.0;
-                packet[2] = 0.0f;
+                params[SpawnParamTargetY1] = (position_y + 175.0) + 175.0;
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(
                     AyaObjectAnyaNoTsubute, 1380.0 - 1480 * (facing == 1),
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(300))) +
                         (position_y + 300.0),
-                    facing, 1, packet, 3);
+                    facing, 1, params, 3);
             }
             ++count_1;
         }
@@ -3555,17 +3563,17 @@ void Aya::update_action()
         attack_state.skill_index = 3;
         if (flag_0 == 1) {
             if (!(count_1 % 4) && count_1 * 0.25 <= skill_levels[AyaLevelAnyaNoTsubute] + 5) {
-                float packet[3];
-                packet[0] = ((static_cast<unsigned>(selector_random_roll(400))) +
-                             attack_state.opponent->position_x) -
-                            200.0;
-                packet[1] = (attack_state.opponent->position_y + 175.0) + 175.0;
-                packet[2] = 0.0f;
+                float params[3];
+                params[SpawnParamTargetX0] = ((static_cast<unsigned>(selector_random_roll(400))) +
+                                              attack_state.opponent->position_x) -
+                                             200.0;
+                params[SpawnParamTargetY1] = (attack_state.opponent->position_y + 175.0) + 175.0;
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(
                     AyaObjectAnyaNoTsubute, 1380.0 - 1480 * (facing == 1),
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(300))) +
                         (position_y + 300.0),
-                    facing, 1, packet, 3);
+                    facing, 1, params, 3);
             }
             ++count_1;
         }
@@ -3584,12 +3592,13 @@ void Aya::update_action()
         resolve_stage_surface_landing_transition();
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_FRAME(0, 8)) {
-            float packet[3];
-            packet[0] = (position_y <= stage_surface_height_at_x(this)) ? 0.0f : 1.0f;
-            packet[1] = 0.0f;
-            packet[2] = 0.0f;
+            float params[3];
+            params[SpawnParamSelector0] =
+                (position_y <= stage_surface_height_at_x(this)) ? 0.0f : 1.0f;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectKamaitachiVeiling, position_x + 0.0,
-                                           position_y + 100.0, facing, 1, packet, 3);
+                                           position_y + 100.0, facing, 1, params, 3);
             play_character_sound(13);
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -3603,12 +3612,13 @@ void Aya::update_action()
             acceleration_y = 0.6f;
         }
         if (AT_SEQUENCE_FRAME(0, 8)) {
-            float packet[3];
-            packet[0] = (position_y <= stage_surface_height_at_x(this)) ? 0.0f : 1.0f;
-            packet[1] = 0.0f;
-            packet[2] = 0.0f;
+            float params[3];
+            params[SpawnParamSelector0] =
+                (position_y <= stage_surface_height_at_x(this)) ? 0.0f : 1.0f;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(AyaObjectKamaitachiVeiling, position_x + 0.0,
-                                           position_y + 100.0, facing, 1, packet, 3);
+                                           position_y + 100.0, facing, 1, params, 3);
             play_character_sound(13);
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -3699,9 +3709,9 @@ void Aya::update_action()
                 advance_weather_forecast();
             }
             if (!frame_timer && frame_index == 6) {
-                float packet[3] = {0.0f, 0.0f, 0.0f};
+                float params[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectNingenKinsei, position_x, position_y,
-                                               facing, 1, packet, 3);
+                                               facing, 1, params, 3);
                 play_character_sound(11);
             }
         }
@@ -3737,36 +3747,36 @@ void Aya::update_action()
         }
         if (AT_SEQUENCE_START(3)) {
             play_character_sound(24);
-            float packet[3] = {0.0f, 0.0f, 8.0f};
+            float params[3] = {0.0f, 0.0f, 8.0f};
             spawn_owned_object_via_manager(AyaObjectTenguMacroburst, position_x, position_y, facing,
-                                           1, packet, 3);
+                                           1, params, 3);
             for (int n = 0; n < 4; ++n) {
-                packet[0] =
+                params[SpawnParamHeading] =
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(60))) + 60.0;
-                packet[1] =
+                params[SpawnParamSpeed] =
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(10))) + 15.0;
-                packet[2] = 4.0f;
+                params[SpawnParamVariant] = 4.0f;
                 spawn_owned_object_via_manager(AyaObjectTenguMacroburst, position_x, position_y,
-                                               facing, 1, packet, 3);
+                                               facing, 1, params, 3);
             }
             for (int n = 0; n < 8; ++n) {
-                packet[0] =
+                params[SpawnParamHeading] =
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(100))) + 40.0;
-                packet[1] =
+                params[SpawnParamSpeed] =
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(15))) + 5.0;
-                packet[2] = 6.0f;
+                params[SpawnParamVariant] = 6.0f;
                 spawn_owned_object_via_manager(AyaObjectTenguMacroburst, position_x, position_y,
-                                               facing, 1, packet, 3);
+                                               facing, 1, params, 3);
             }
             velocity_x = 0.0;
             velocity_y = 17.5;
             acceleration_y = 0.5f;
         }
         if (AT_SEQUENCE_FRAME(0, 5)) {
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             play_character_sound(6);
             spawn_owned_object_via_manager(AyaObjectTenguMacroburst, position_x, position_y, facing,
-                                           1, packet, 3);
+                                           1, params, 3);
         }
         return;
     }
@@ -3781,36 +3791,36 @@ void Aya::update_action()
         if (count_0 > 0) {
             if (count_0 == 1) {
                 play_character_sound(2);
-                float packet[3] = {30.0f, -4.0f, 0.0f};
+                float params[3] = {30.0f, -4.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectUnlistedSpell204, 116 * facing + position_x,
-                                               position_y + 105.0, facing, 1, packet, 3);
-                packet[0] = -30.0f;
-                packet[1] = 4.0f;
-                packet[2] = 0.0f;
+                                               position_y + 105.0, facing, 1, params, 3);
+                params[SpawnParamHeading] = -30.0f;
+                params[SpawnParamTurn1] = 4.0f;
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(AyaObjectUnlistedSpell204, 116 * facing + position_x,
-                                               position_y + 105.0, facing, 1, packet, 3);
+                                               position_y + 105.0, facing, 1, params, 3);
             }
             if (count_0 == 6) {
                 play_character_sound(2);
-                float packet[3] = {45.0f, -4.0f, 0.0f};
+                float params[3] = {45.0f, -4.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectUnlistedSpell204, 116 * facing + position_x,
-                                               position_y + 105.0, facing, 1, packet, 3);
-                packet[0] = -45.0f;
-                packet[1] = 4.0f;
-                packet[2] = 0.0f;
+                                               position_y + 105.0, facing, 1, params, 3);
+                params[SpawnParamHeading] = -45.0f;
+                params[SpawnParamTurn1] = 4.0f;
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(AyaObjectUnlistedSpell204, 116 * facing + position_x,
-                                               position_y + 105.0, facing, 1, packet, 3);
+                                               position_y + 105.0, facing, 1, params, 3);
             }
             if (count_0 == 11) {
                 play_character_sound(2);
-                float packet[3] = {60.0f, -4.0f, 0.0f};
+                float params[3] = {60.0f, -4.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectUnlistedSpell204, 116 * facing + position_x,
-                                               position_y + 105.0, facing, 1, packet, 3);
-                packet[0] = -60.0f;
-                packet[1] = 4.0f;
-                packet[2] = 0.0f;
+                                               position_y + 105.0, facing, 1, params, 3);
+                params[SpawnParamHeading] = -60.0f;
+                params[SpawnParamTurn1] = 4.0f;
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(AyaObjectUnlistedSpell204, 116 * facing + position_x,
-                                               position_y + 105.0, facing, 1, packet, 3);
+                                               position_y + 105.0, facing, 1, params, 3);
             }
             ++count_0;
         }
@@ -3859,9 +3869,9 @@ void Aya::update_action()
             resolve_stage_surface_landing_transition();
         show_spell_background(2, 2);
         if (sequence_index == 1 && attack_state.collision_result == th105::CollisionHitConfirm) {
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectGensouFuubi, position_x, position_y, facing, 1,
-                                           packet, 3);
+                                           params, 3);
             select_sequence(5);
             zero_velocity_acceleration();
             force_camera_center_x(1, attack_state.opponent->position_x);
@@ -3917,34 +3927,34 @@ void Aya::update_action()
             force_camera_center_x(1, attack_state.opponent->position_x);
             force_camera_center_y(1, position_y);
             position_x = attack_state.opponent->position_x;
-            float packet[3];
+            float params[3];
             if (--delay_0 <= 0) {
                 if (!count_1 && attack_state.opponent->position_x < 640.0)
                     count_1 = 1;
                 if (position_y < 960.0) {
                     play_character_sound(22);
                     if (!(count_1 % 2)) {
-                        packet[0] = 0.0f;
-                        packet[1] = 120.0f;
-                        packet[2] = 1.0f;
+                        params[SpawnParamHeading] = 0.0f;
+                        params[SpawnParamSpeed] = 120.0f;
+                        params[SpawnParamVariant] = 1.0f;
                         spawn_owned_object_via_manager(AyaObjectGensouFuubi, 1380.0f,
                                                        (position_y + 300.0) -
                                                            static_cast<float>(static_cast<unsigned>(
                                                                selector_random_roll(400))),
-                                                       -1, 1, packet, 3);
+                                                       -1, 1, params, 3);
                         ++count_1;
                         delay_0 = 30 - count_1;
                         if (delay_0 < 15)
                             delay_0 = 15;
                     } else {
-                        packet[0] = 0.0f;
-                        packet[1] = 120.0f;
-                        packet[2] = 1.0f;
+                        params[SpawnParamHeading] = 0.0f;
+                        params[SpawnParamSpeed] = 120.0f;
+                        params[SpawnParamVariant] = 1.0f;
                         spawn_owned_object_via_manager(AyaObjectGensouFuubi, -100.0f,
                                                        (position_y + 300.0) -
                                                            static_cast<float>(static_cast<unsigned>(
                                                                selector_random_roll(400))),
-                                                       1, 1, packet, 3);
+                                                       1, 1, params, 3);
                         ++count_1;
                         delay_0 = 30 - count_1;
                         if (delay_0 < 10)
@@ -3954,23 +3964,23 @@ void Aya::update_action()
             }
             if (sequence_time >= 20 && --delay_2 <= 0 && position_y < 960.0) {
                 if (!(count_3 % 2)) {
-                    packet[0] =
+                    params[SpawnParamHeading] =
                         4.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(8)));
-                    packet[1] = count_3 + 120.0;
-                    packet[2] = 3.0f;
+                    params[SpawnParamSpeed] = count_3 + 120.0;
+                    params[SpawnParamVariant] = 3.0f;
                     spawn_owned_object_via_manager(
                         AyaObjectGensouFuubi, 1380.0f,
                         (static_cast<unsigned>(selector_random_roll(200))) + position_y, -1, 1,
-                        packet, 3);
+                        params, 3);
                 } else {
-                    packet[0] =
+                    params[SpawnParamHeading] =
                         4.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(8)));
-                    packet[1] = count_3 + 120.0;
-                    packet[2] = 3.0f;
+                    params[SpawnParamSpeed] = count_3 + 120.0;
+                    params[SpawnParamVariant] = 3.0f;
                     spawn_owned_object_via_manager(
                         AyaObjectGensouFuubi, -100.0f,
                         (static_cast<unsigned>(selector_random_roll(200))) + position_y, 1, 1,
-                        packet, 3);
+                        params, 3);
                 }
                 ++count_3;
                 delay_2 = 25 - count_3;
@@ -3979,41 +3989,41 @@ void Aya::update_action()
             }
             if (sequence_time >= 100 && !(sequence_time % 14) && position_y < 960.0) {
                 if (!(count_4 % 2)) {
-                    packet[0] =
+                    params[SpawnParamHeading] =
                         4.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(8)));
-                    packet[1] =
+                    params[SpawnParamSpeed] =
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(50))) + 150.0;
-                    packet[2] = 2.0f;
+                    params[SpawnParamVariant] = 2.0f;
                     spawn_owned_object_via_manager(
                         AyaObjectGensouFuubi, 1380.0f,
                         (static_cast<unsigned>(selector_random_roll(200))) + position_y, -1, 1,
-                        packet, 3);
+                        params, 3);
                 } else {
-                    packet[0] =
+                    params[SpawnParamHeading] =
                         4.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(8)));
-                    packet[1] =
+                    params[SpawnParamSpeed] =
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(50))) + 150.0;
-                    packet[2] = 2.0f;
+                    params[SpawnParamVariant] = 2.0f;
                     spawn_owned_object_via_manager(
                         AyaObjectGensouFuubi, -100.0f,
                         (static_cast<unsigned>(selector_random_roll(200))) + position_y, 1, 1,
-                        packet, 3);
+                        params, 3);
                 }
                 ++count_4;
             }
             if (sequence_time >= 300) {
-                packet[0] = 90.0f;
-                packet[1] = 30.0f;
-                packet[2] = 5.0f;
+                params[SpawnParamHeading] = 90.0f;
+                params[SpawnParamSpeed] = 30.0f;
+                params[SpawnParamVariant] = 5.0f;
                 spawn_owned_object_via_manager(AyaObjectGensouFuubi, 640.0f, position_y + 100.0, 1,
-                                               1, packet, 3);
-                packet[0] = -90.0f;
+                                               1, params, 3);
+                params[SpawnParamHeading] = -90.0f;
                 spawn_owned_object_via_manager(AyaObjectGensouFuubi, 640.0f, position_y + 100.0, 1,
-                                               1, packet, 3);
-                packet[2] = 4.0f;
+                                               1, params, 3);
+                params[SpawnParamVariant] = 4.0f;
                 spawn_owned_object_via_manager(AyaObjectGensouFuubi,
                                                attack_state.opponent->position_x,
-                                               position_y + 100.0, 1, 1, packet, 3);
+                                               position_y + 100.0, 1, 1, params, 3);
                 next_sequence_block();
                 return;
             }
@@ -4050,17 +4060,17 @@ void Aya::update_action()
             velocity_x = 60.0;
             velocity_y = 16.0;
             acceleration_y = 0.15f;
-            float packet[3];
+            float params[3];
             for (int angle = 0; angle < 360; angle += 36) {
-                packet[0] = angle + 30.0;
-                packet[1] = 15.0f;
-                packet[2] = 1.0f;
-                if (packet[0] >= 0.0f && packet[0] <= 180.0f)
+                params[SpawnParamHeading] = angle + 30.0;
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = 1.0f;
+                if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f)
                     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y,
-                                                   facing, 1, packet, 3);
+                                                   facing, 1, params, 3);
                 else
                     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y,
-                                                   facing, -1, packet, 3);
+                                                   facing, -1, params, 3);
             }
         }
         if (AT_SEQUENCE_START(2)) {
@@ -4099,9 +4109,9 @@ void Aya::update_action()
                 advance_weather_forecast();
             }
             if (!frame_timer && frame_index == 8) {
-                float packet[3] = {position_y == 0.0 ? 0.0f : 1.0f, 0.0f, 0.0f};
+                float params[3] = {position_y == 0.0 ? 0.0f : 1.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectKamaitachiBailing, position_x + 0.0,
-                                               position_y + 100.0, facing, 1, packet, 3);
+                                               position_y + 100.0, facing, 1, params, 3);
                 play_character_sound(13);
             }
         }
@@ -4152,9 +4162,9 @@ void Aya::update_action()
             advance_weather_forecast();
         }
         if (AT_SEQUENCE_START(1)) {
-            float packet[2] = {0.0f, 0.0f};
+            float params[2] = {0.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectSarutahikoGuidance, position_x,
-                                           position_y + 45.0, facing, 1, packet, 1);
+                                           position_y + 45.0, facing, 1, params, 1);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             set_velocity_polar(0.0f, 40.0f);
             play_character_sound(5);
@@ -4183,9 +4193,9 @@ void Aya::update_action()
                 advance_weather_forecast();
             }
             if (!frame_timer && frame_index == 8) {
-                float packet[3] = {position_y == 0.0 ? 0.0f : 1.0f, 0.0f, 0.0f};
+                float params[3] = {position_y == 0.0 ? 0.0f : 1.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectKamaitachiBailing, position_x + 0.0,
-                                               position_y + 100.0, facing, 1, packet, 3);
+                                               position_y + 100.0, facing, 1, params, 3);
                 play_character_sound(13);
             }
         }
@@ -4234,9 +4244,9 @@ void Aya::update_action()
             advance_weather_forecast();
         }
         if (AT_SEQUENCE_START(1)) {
-            float packet[2] = {0.0f, 0.0f};
+            float params[2] = {0.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectSarutahikoGuidance, position_x,
-                                           position_y + 45.0, facing, 1, packet, 2);
+                                           position_y + 45.0, facing, 1, params, 2);
             if (position_y - stage_surface_height_at_x(this) <= 150.0)
                 emit_effect(CommonEffectSmokeB, position_x, stage_surface_height_at_x(this), facing,
                             -1);
@@ -4283,10 +4293,10 @@ void Aya::update_action()
                 else {
                     position_y = attack_state.opponent->position_y;
                     facing = -facing;
-                    float packet[3] = {0.0f, 35.0f, 0.0f};
+                    float params[3] = {0.0f, 35.0f, 0.0f};
                     spawn_owned_object_via_manager(AyaStoryObjectSarutahikoGuidance,
                                                    -960 * facing + 640, position_y, facing, 1,
-                                                   packet, 3);
+                                                   params, 3);
                     play_character_sound(5);
                     state_0 = 2;
                 }
@@ -4294,10 +4304,10 @@ void Aya::update_action()
             if (state_0 == 3) {
                 velocity_x = -60.0;
                 if (classify_fighter_x_boundary() == facing) {
-                    float packet[3] = {0.0f, 0.0f, 5.0f};
+                    float params[3] = {0.0f, 0.0f, 5.0f};
                     spawn_owned_object_via_manager(AyaStoryObjectSarutahikoGuidance,
                                                    position_x - 300 * facing, position_y + 150.0,
-                                                   facing, 1, packet, 3);
+                                                   facing, 1, params, 3);
                     state_0 = 0;
                     select_sequence(3);
                     return;
@@ -4326,27 +4336,27 @@ void Aya::update_action()
         }
         if (AT_SEQUENCE_START(1)) {
             play_character_sound(5);
-            float packet[3] = {0.0f, 35.0f, 0.0f};
+            float params[3] = {0.0f, 35.0f, 0.0f};
             spawn_owned_object_via_manager(AyaStoryObjectSarutahikoGuidance, position_x, position_y,
-                                           facing, 1, packet, 3);
+                                           facing, 1, params, 3);
         }
         if (AT_SEQUENCE_FRAME(0, 2)) {
-            float packet[3] = {0.0f, 0.0f, 5.0f};
+            float params[3] = {0.0f, 0.0f, 5.0f};
             spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y, facing,
-                                           -1, packet, 3);
-            packet[2] = 6.0f;
+                                           -1, params, 3);
+            params[SpawnParamVariant] = 6.0f;
             spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y, facing,
-                                           -1, packet, 3);
+                                           -1, params, 3);
             for (int angle = 0; angle < 480; angle += 60) {
-                packet[0] = angle + 45.0;
-                packet[1] = 15.0f;
-                packet[2] = 1.0f;
-                if (packet[0] >= 0.0f && packet[0] <= 180.0f)
+                params[SpawnParamHeading] = angle + 45.0;
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = 1.0f;
+                if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f)
                     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y,
-                                                   facing, 1, packet, 3);
+                                                   facing, 1, params, 3);
                 else
                     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y,
-                                                   facing, -1, packet, 3);
+                                                   facing, -1, params, 3);
             }
         }
         return;
@@ -4359,85 +4369,85 @@ void Aya::update_action()
             return;
         }
         if (!frame_timer && frame_index == 8) {
-            float packet[3];
+            float params[3];
             float base;
             switch (g_battle_difficulty) {
             case DifficultyLunatic: {
                 base = static_cast<unsigned>(selector_random_roll(360));
                 for (float shot = 0.0f; shot < 6.0; shot += 1.0) {
-                    packet[0] = shot * 60.0 + base;
-                    packet[1] = 10.0f;
-                    packet[2] = 3.0f;
+                    params[SpawnParamHeading] = shot * 60.0 + base;
+                    params[SpawnParamSpeed] = 10.0f;
+                    params[SpawnParamVariant] = 3.0f;
                     spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x,
-                                                   position_y + 100.0, facing, 1, packet, 3);
+                                                   position_y + 100.0, facing, 1, params, 3);
                 }
                 for (float shot = 0.0f; shot < 6.0; shot += 1.0) {
-                    packet[0] = shot * 60.0 + base;
-                    packet[1] = 10.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = shot * 60.0 + base;
+                    params[SpawnParamSpeed] = 10.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x,
-                                                   position_y + 100.0, facing, 1, packet, 3);
+                                                   position_y + 100.0, facing, 1, params, 3);
                 }
                 for (float shot = 0.0f; shot < 6.0; shot += 1.0) {
-                    packet[0] = shot * 60.0 + 30.0 + base;
-                    packet[1] = 6.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = shot * 60.0 + 30.0 + base;
+                    params[SpawnParamSpeed] = 6.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x,
-                                                   position_y + 100.0, -facing, 1, packet, 3);
+                                                   position_y + 100.0, -facing, 1, params, 3);
                 }
                 break;
             }
             case DifficultyHard: {
                 base = static_cast<unsigned>(selector_random_roll(360));
                 for (float shot = 0.0f; shot < 5.0; shot += 1.0) {
-                    packet[0] = shot * 72.0 + base;
-                    packet[1] = 10.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = shot * 72.0 + base;
+                    params[SpawnParamSpeed] = 10.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x,
-                                                   position_y + 100.0, facing, 1, packet, 3);
+                                                   position_y + 100.0, facing, 1, params, 3);
                 }
                 for (float shot = 0.0f; shot < 5.0; shot += 1.0) {
-                    packet[0] = shot * 72.0 + 36.0 + base;
-                    packet[1] = 6.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = shot * 72.0 + 36.0 + base;
+                    params[SpawnParamSpeed] = 6.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x,
-                                                   position_y + 100.0, -facing, 1, packet, 3);
+                                                   position_y + 100.0, -facing, 1, params, 3);
                 }
                 break;
             }
             case DifficultyNormal: {
                 base = static_cast<unsigned>(selector_random_roll(360));
                 for (float shot = 0.0f; shot < 4.0; shot += 1.0) {
-                    packet[0] = shot * 90.0 + base;
-                    packet[1] = 10.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = shot * 90.0 + base;
+                    params[SpawnParamSpeed] = 10.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x,
-                                                   position_y + 100.0, facing, 1, packet, 3);
+                                                   position_y + 100.0, facing, 1, params, 3);
                 }
                 for (float shot = 0.0f; shot < 4.0; shot += 1.0) {
-                    packet[0] = shot * 90.0 + 45.0 + base;
-                    packet[1] = 6.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = shot * 90.0 + 45.0 + base;
+                    params[SpawnParamSpeed] = 6.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x,
-                                                   position_y + 100.0, -facing, 1, packet, 3);
+                                                   position_y + 100.0, -facing, 1, params, 3);
                 }
                 break;
             }
             case DifficultyEasy: {
                 base = static_cast<unsigned>(selector_random_roll(360));
                 for (float shot = 0.0f; shot < 3.0; shot += 1.0) {
-                    packet[0] = shot * 120.0 + base;
-                    packet[1] = 10.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = shot * 120.0 + base;
+                    params[SpawnParamSpeed] = 10.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x,
-                                                   position_y + 100.0, facing, 1, packet, 3);
+                                                   position_y + 100.0, facing, 1, params, 3);
                 }
                 for (float shot = 0.0f; shot < 3.0; shot += 1.0) {
-                    packet[0] = shot * 120.0 + 60.0 + base;
-                    packet[1] = 6.0f;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = shot * 120.0 + 60.0 + base;
+                    params[SpawnParamSpeed] = 6.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x,
-                                                   position_y + 100.0, -facing, 1, packet, 3);
+                                                   position_y + 100.0, -facing, 1, params, 3);
                 }
                 break;
             }
@@ -4478,85 +4488,85 @@ void Aya::update_action()
             zero_velocity_acceleration();
         if (sequence_index == 3 && !frame_timer) {
             if (frame_index == 8) {
-                float packet[3];
+                float params[3];
                 float base;
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic: {
                     base = static_cast<unsigned>(selector_random_roll(360));
                     for (float shot = 0.0f; shot < 6.0; shot += 1.0) {
-                        packet[0] = shot * 60.0 + base;
-                        packet[1] = 10.0f;
-                        packet[2] = 3.0f;
+                        params[SpawnParamHeading] = shot * 60.0 + base;
+                        params[SpawnParamSpeed] = 10.0f;
+                        params[SpawnParamVariant] = 3.0f;
                         spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x,
-                                                       position_y + 100.0, facing, 1, packet, 3);
+                                                       position_y + 100.0, facing, 1, params, 3);
                     }
                     for (float shot = 0.0f; shot < 6.0; shot += 1.0) {
-                        packet[0] = shot * 60.0 + base;
-                        packet[1] = 10.0f;
-                        packet[2] = 0.0f;
+                        params[SpawnParamHeading] = shot * 60.0 + base;
+                        params[SpawnParamSpeed] = 10.0f;
+                        params[SpawnParamVariant] = 0.0f;
                         spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x,
-                                                       position_y + 100.0, facing, 1, packet, 3);
+                                                       position_y + 100.0, facing, 1, params, 3);
                     }
                     for (float shot = 0.0f; shot < 6.0; shot += 1.0) {
-                        packet[0] = shot * 60.0 + 30.0 + base;
-                        packet[1] = 6.0f;
-                        packet[2] = 0.0f;
+                        params[SpawnParamHeading] = shot * 60.0 + 30.0 + base;
+                        params[SpawnParamSpeed] = 6.0f;
+                        params[SpawnParamVariant] = 0.0f;
                         spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x,
-                                                       position_y + 100.0, -facing, 1, packet, 3);
+                                                       position_y + 100.0, -facing, 1, params, 3);
                     }
                     break;
                 }
                 case DifficultyHard: {
                     base = static_cast<unsigned>(selector_random_roll(360));
                     for (float shot = 0.0f; shot < 5.0; shot += 1.0) {
-                        packet[0] = shot * 72.0 + base;
-                        packet[1] = 10.0f;
-                        packet[2] = 0.0f;
+                        params[SpawnParamHeading] = shot * 72.0 + base;
+                        params[SpawnParamSpeed] = 10.0f;
+                        params[SpawnParamVariant] = 0.0f;
                         spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x,
-                                                       position_y + 100.0, facing, 1, packet, 3);
+                                                       position_y + 100.0, facing, 1, params, 3);
                     }
                     for (float shot = 0.0f; shot < 5.0; shot += 1.0) {
-                        packet[0] = shot * 72.0 + 36.0 + base;
-                        packet[1] = 6.0f;
-                        packet[2] = 0.0f;
+                        params[SpawnParamHeading] = shot * 72.0 + 36.0 + base;
+                        params[SpawnParamSpeed] = 6.0f;
+                        params[SpawnParamVariant] = 0.0f;
                         spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x,
-                                                       position_y + 100.0, -facing, 1, packet, 3);
+                                                       position_y + 100.0, -facing, 1, params, 3);
                     }
                     break;
                 }
                 case DifficultyNormal: {
                     base = static_cast<unsigned>(selector_random_roll(360));
                     for (float shot = 0.0f; shot < 4.0; shot += 1.0) {
-                        packet[0] = shot * 90.0 + base;
-                        packet[1] = 10.0f;
-                        packet[2] = 0.0f;
+                        params[SpawnParamHeading] = shot * 90.0 + base;
+                        params[SpawnParamSpeed] = 10.0f;
+                        params[SpawnParamVariant] = 0.0f;
                         spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x,
-                                                       position_y + 100.0, facing, 1, packet, 3);
+                                                       position_y + 100.0, facing, 1, params, 3);
                     }
                     for (float shot = 0.0f; shot < 4.0; shot += 1.0) {
-                        packet[0] = shot * 90.0 + 45.0 + base;
-                        packet[1] = 6.0f;
-                        packet[2] = 0.0f;
+                        params[SpawnParamHeading] = shot * 90.0 + 45.0 + base;
+                        params[SpawnParamSpeed] = 6.0f;
+                        params[SpawnParamVariant] = 0.0f;
                         spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x,
-                                                       position_y + 100.0, -facing, 1, packet, 3);
+                                                       position_y + 100.0, -facing, 1, params, 3);
                     }
                     break;
                 }
                 case DifficultyEasy: {
                     base = static_cast<unsigned>(selector_random_roll(360));
                     for (float shot = 0.0f; shot < 3.0; shot += 1.0) {
-                        packet[0] = shot * 120.0 + base;
-                        packet[1] = 10.0f;
-                        packet[2] = 0.0f;
+                        params[SpawnParamHeading] = shot * 120.0 + base;
+                        params[SpawnParamSpeed] = 10.0f;
+                        params[SpawnParamVariant] = 0.0f;
                         spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x,
-                                                       position_y + 100.0, facing, 1, packet, 3);
+                                                       position_y + 100.0, facing, 1, params, 3);
                     }
                     for (float shot = 0.0f; shot < 3.0; shot += 1.0) {
-                        packet[0] = shot * 120.0 + 60.0 + base;
-                        packet[1] = 6.0f;
-                        packet[2] = 0.0f;
+                        params[SpawnParamHeading] = shot * 120.0 + 60.0 + base;
+                        params[SpawnParamSpeed] = 6.0f;
+                        params[SpawnParamVariant] = 0.0f;
                         spawn_owned_object_via_manager(AyaStoryObjectHyouyouSen, position_x,
-                                                       position_y + 100.0, -facing, 1, packet, 3);
+                                                       position_y + 100.0, -facing, 1, params, 3);
                     }
                     break;
                 }
@@ -4581,18 +4591,18 @@ void Aya::update_action()
                 angle_0 -= 16.0;
                 if (angle_0 <= -180.0)
                     angle_0 += 360.0;
-                float packet[3] = {angle_0, 15.0f, 1.0f};
-                if (packet[0] >= 0.0f && packet[0] <= 180.0f)
+                float params[3] = {angle_0, 15.0f, 1.0f};
+                if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f)
                     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y,
-                                                   facing, 1, packet, 3);
+                                                   facing, 1, params, 3);
                 else
                     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y,
-                                                   facing, -1, packet, 3);
+                                                   facing, -1, params, 3);
             }
             if (!frame_timer && frame_index == 6) {
-                float packet[3] = {0.0f, 15.0f, 0.0f};
+                float params[3] = {0.0f, 15.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaStoryObjectToriiTsumuji, 80 * facing + position_x,
-                                               position_y, facing, 1, packet, 3);
+                                               position_y, facing, 1, params, 3);
                 play_character_sound(10);
             }
         }
@@ -4610,31 +4620,31 @@ void Aya::update_action()
                 if (interval_4 < 10)
                     interval_4 = 10;
                 delay_2 = interval_4;
-                float packet[3];
-                packet[1] = RANDOM_FLOAT(30) + 60.0;
-                if (packet[1] >= 90.0)
-                    packet[1] = 90.0f;
-                packet[2] = 1.0f;
+                float params[3];
+                params[SpawnParamSpeed] = RANDOM_FLOAT(30) + 60.0;
+                if (params[SpawnParamSpeed] >= 90.0)
+                    params[SpawnParamSpeed] = 90.0f;
+                params[SpawnParamVariant] = 1.0f;
                 play_character_sound(22);
                 ++count_3;
                 if (!(count_3 % 2)) {
-                    JITTER_ANGLE(packet, 0);
-                    ORBIT_SPAWN(packet, 1680.0, 100, 50.0);
+                    JITTER_ANGLE(params, 0);
+                    ORBIT_SPAWN(params, 1680.0, 100, 50.0);
                 } else {
-                    JITTER_ANGLE(packet, 1);
-                    ORBIT_SPAWN(packet, 1680.0, 100, 50.0);
+                    JITTER_ANGLE(params, 1);
+                    ORBIT_SPAWN(params, 1680.0, 100, 50.0);
                 }
                 if (!(count_3 % 3)) {
-                    packet[1] = interval_4 + static_cast<double>(interval_4) + 100.0;
-                    if (packet[1] >= 100.0)
-                        packet[1] = 100.0f;
-                    packet[2] = 2.0f;
+                    params[SpawnParamSpeed] = interval_4 + static_cast<double>(interval_4) + 100.0;
+                    if (params[SpawnParamSpeed] >= 100.0)
+                        params[SpawnParamSpeed] = 100.0f;
+                    params[SpawnParamVariant] = 2.0f;
                     if (static_cast<unsigned>(selector_random_roll(100)) < 50) {
-                        JITTER_ANGLE(packet, 0);
-                        ORBIT_SPAWN(packet, 1680.0, 300, 150.0);
+                        JITTER_ANGLE(params, 0);
+                        ORBIT_SPAWN(params, 1680.0, 300, 150.0);
                     } else {
-                        JITTER_ANGLE(packet, 1);
-                        ORBIT_SPAWN(packet, 1680.0, 300, 150.0);
+                        JITTER_ANGLE(params, 1);
+                        ORBIT_SPAWN(params, 1680.0, 300, 150.0);
                     }
                 }
             }
@@ -4671,62 +4681,62 @@ void Aya::update_action()
                 break;
             }
             if (!(count_1 % 20)) {
-                float packet[3];
-                JITTER_ANGLE(packet, 0);
-                packet[1] = RANDOM_FLOAT(30) + 60.0;
-                packet[2] = 6.0f;
-                ORBIT_SPAWN(packet, 1680.0, 100, 50.0);
+                float params[3];
+                JITTER_ANGLE(params, 0);
+                params[SpawnParamSpeed] = RANDOM_FLOAT(30) + 60.0;
+                params[SpawnParamVariant] = 6.0f;
+                ORBIT_SPAWN(params, 1680.0, 100, 50.0);
             }
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
                 if (!(count_1 % 180)) {
                     play_character_sound(0);
-                    float packet[3];
-                    WIDE_ANGLE(packet, 0);
-                    packet[1] = 30.0f;
-                    packet[2] = 9.0f;
-                    ORBIT_SPAWN(packet, 600.0, 100, 50.0);
+                    float params[3];
+                    WIDE_ANGLE(params, 0);
+                    params[SpawnParamSpeed] = 30.0f;
+                    params[SpawnParamVariant] = 9.0f;
+                    ORBIT_SPAWN(params, 600.0, 100, 50.0);
                 }
                 if (count_1 % 180 == 90) {
                     play_character_sound(0);
-                    float packet[3];
-                    WIDE_ANGLE(packet, 1);
-                    packet[1] = 30.0f;
-                    packet[2] = 9.0f;
-                    ORBIT_SPAWN(packet, 600.0, 100, 50.0);
+                    float params[3];
+                    WIDE_ANGLE(params, 1);
+                    params[SpawnParamSpeed] = 30.0f;
+                    params[SpawnParamVariant] = 9.0f;
+                    ORBIT_SPAWN(params, 600.0, 100, 50.0);
                 }
                 break;
             case DifficultyHard:
                 if (!(count_1 % 360)) {
                     play_character_sound(0);
-                    float packet[3];
-                    WIDE_ANGLE(packet, 0);
-                    packet[1] = 30.0f;
-                    packet[2] = 9.0f;
-                    ORBIT_SPAWN(packet, 600.0, 100, 50.0);
+                    float params[3];
+                    WIDE_ANGLE(params, 0);
+                    params[SpawnParamSpeed] = 30.0f;
+                    params[SpawnParamVariant] = 9.0f;
+                    ORBIT_SPAWN(params, 600.0, 100, 50.0);
                 }
                 if (count_1 % 360 == 180) {
                     play_character_sound(0);
-                    float packet[3];
-                    WIDE_ANGLE(packet, 1);
-                    packet[1] = 30.0f;
-                    packet[2] = 9.0f;
-                    ORBIT_SPAWN(packet, 600.0, 100, 50.0);
+                    float params[3];
+                    WIDE_ANGLE(params, 1);
+                    params[SpawnParamSpeed] = 30.0f;
+                    params[SpawnParamVariant] = 9.0f;
+                    ORBIT_SPAWN(params, 600.0, 100, 50.0);
                 }
                 break;
             }
             if (delay_2 <= 0) {
                 delay_2 = 10;
                 play_character_sound(22);
-                float packet[3];
-                packet[1] = RANDOM_FLOAT(30) + 120.0;
-                packet[2] = 3.0f;
+                float params[3];
+                params[SpawnParamSpeed] = RANDOM_FLOAT(30) + 120.0;
+                params[SpawnParamVariant] = 3.0f;
                 if (static_cast<unsigned>(selector_random_roll(100)) < 50) {
-                    JITTER_ANGLE(packet, 0);
-                    ORBIT_SPAWN(packet, 1680.0, 300, 150.0);
+                    JITTER_ANGLE(params, 0);
+                    ORBIT_SPAWN(params, 1680.0, 300, 150.0);
                 } else {
-                    JITTER_ANGLE(packet, 1);
-                    ORBIT_SPAWN(packet, 1680.0, 300, 150.0);
+                    JITTER_ANGLE(params, 1);
+                    ORBIT_SPAWN(params, 1680.0, 300, 150.0);
                 }
             }
             if (!delay_3) {
@@ -4734,17 +4744,17 @@ void Aya::update_action()
                 if (interval_4 < 5)
                     interval_4 = 5;
                 delay_3 = interval_4;
-                float packet[3];
-                packet[1] = interval_4 + static_cast<double>(interval_4) + 100.0;
-                if (packet[1] >= 180.0)
-                    packet[1] = 180.0f;
-                packet[2] = 2.0f;
+                float params[3];
+                params[SpawnParamSpeed] = interval_4 + static_cast<double>(interval_4) + 100.0;
+                if (params[SpawnParamSpeed] >= 180.0)
+                    params[SpawnParamSpeed] = 180.0f;
+                params[SpawnParamVariant] = 2.0f;
                 if (static_cast<unsigned>(selector_random_roll(100)) < 50) {
-                    JITTER_ANGLE(packet, 0);
-                    ORBIT_SPAWN(packet, 1680.0, 300, 150.0);
+                    JITTER_ANGLE(params, 0);
+                    ORBIT_SPAWN(params, 1680.0, 300, 150.0);
                 } else {
-                    JITTER_ANGLE(packet, 1);
-                    ORBIT_SPAWN(packet, 1680.0, 300, 150.0);
+                    JITTER_ANGLE(params, 1);
+                    ORBIT_SPAWN(params, 1680.0, 300, 150.0);
                 }
             }
         }
@@ -4754,15 +4764,15 @@ void Aya::update_action()
             delay_3 = 60;
             interval_4 = 60;
             angle_1 = 0.0;
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(AyaStoryObjectGensouFuubi, position_x, position_y,
-                                           facing, 1, packet, 3);
-            packet[2] = 4.0f;
+                                           facing, 1, params, 3);
+            params[SpawnParamVariant] = 4.0f;
             spawn_owned_object_via_manager(AyaStoryObjectGensouFuubi, position_x,
-                                           position_y + 100.0, facing, 1, packet, 3);
-            packet[2] = 5.0f;
+                                           position_y + 100.0, facing, 1, params, 3);
+            params[SpawnParamVariant] = 5.0f;
             spawn_owned_object_via_manager(AyaStoryObjectGensouFuubi, position_x,
-                                           position_y + 100.0, facing, 1, packet, 3);
+                                           position_y + 100.0, facing, 1, params, 3);
             facing = -1;
             play_character_sound(21);
         }
@@ -4794,19 +4804,19 @@ void Aya::update_action()
         if (AT_SEQUENCE_START(1))
             facing = attack_state.opponent->facing;
         if (AT_SEQUENCE_START(2)) {
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(AyaStoryObjectDownburst, position_x, position_y, facing,
-                                           1, packet, 3);
+                                           1, params, 3);
             for (int angle = 0; angle < 360; angle += 60) {
-                packet[0] = angle + 30.0;
-                packet[1] = 15.0f;
-                packet[2] = 1.0f;
-                if (packet[0] >= 0.0f && packet[0] <= 180.0f)
+                params[SpawnParamHeading] = angle + 30.0;
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = 1.0f;
+                if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f)
                     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y,
-                                                   facing, 1, packet, 3);
+                                                   facing, 1, params, 3);
                 else
                     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y,
-                                                   facing, -1, packet, 3);
+                                                   facing, -1, params, 3);
             }
             play_character_sound(5);
         }
@@ -4833,20 +4843,20 @@ void Aya::update_action()
             sequence_index < 2) {
             position_x = 480.0;
             shake_camera(5.0f);
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y, facing,
-                                           1, packet, 3);
+                                           1, params, 3);
             play_character_sound(15);
             for (int angle = 0; angle < 360; angle += 60) {
-                packet[0] = angle + 30.0;
-                packet[1] = 15.0f;
-                packet[2] = 1.0f;
-                if (packet[0] >= 0.0f && packet[0] <= 180.0f)
+                params[SpawnParamHeading] = angle + 30.0;
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = 1.0f;
+                if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f)
                     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y,
-                                                   facing, 1, packet, 3);
+                                                   facing, 1, params, 3);
                 else
                     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y,
-                                                   facing, -1, packet, 3);
+                                                   facing, -1, params, 3);
             }
             select_sequence(2);
             position_y = stage_surface_height_at_x(this);
@@ -4862,20 +4872,20 @@ void Aya::update_action()
             sequence_index < 2) {
             position_x = 800.0;
             shake_camera(5.0f);
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y, facing,
-                                           1, packet, 3);
+                                           1, params, 3);
             play_character_sound(15);
             for (int angle = 0; angle < 360; angle += 60) {
-                packet[0] = angle + 30.0;
-                packet[1] = 15.0f;
-                packet[2] = 1.0f;
-                if (packet[0] >= 0.0f && packet[0] <= 180.0f)
+                params[SpawnParamHeading] = angle + 30.0;
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = 1.0f;
+                if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f)
                     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y,
-                                                   facing, 1, packet, 3);
+                                                   facing, 1, params, 3);
                 else
                     spawn_owned_object_via_manager(AyaObjectTenguDownburst, position_x, position_y,
-                                                   facing, -1, packet, 3);
+                                                   facing, -1, params, 3);
             }
             select_sequence(2);
             position_y = stage_surface_height_at_x(this);

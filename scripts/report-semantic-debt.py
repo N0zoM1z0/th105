@@ -79,6 +79,8 @@ PATTERNS = {
                                    r"|\b(?:opcode|next_scene_value\(\)|display_mode\(\)|saved_display_mode|next_scene|current_scene)"
                                    r"\s*(?:==|!=|<=|>=)\s*-?(?:0x[0-9a-f]+|\d+)\b", re.IGNORECASE),
     "domain-literal": re.compile(r"(?:(?<=[.>])buttons|\bskill_levels|\bspawn_params)\s*\[\s*\d+\s*\]"
+                                 # the arrays passed as spawn words (sizes in declarations are 3 or more)
+                                 r"|(?<!float )\b\w*params(?:_\w+)?\)?\s*\[\s*[0-2]\s*\]"
                                  r"|\b(?:current_action|previous_action)\s*(?:==|!=|<=|>=|<|>)\s*[1-9]\d*\b"
                                  r"|\bset_action\s*\(\s*[1-9]\d*\b"
                                  # effect ids, also through the macros and forwarders

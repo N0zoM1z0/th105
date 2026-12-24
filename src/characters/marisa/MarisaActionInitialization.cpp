@@ -453,17 +453,17 @@ void Marisa::finalize_action()
         return;
 
     case MarisaSpellDragonMeteor: {
-        float payload[3];
+        float params[3];
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) == 0) {
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 10.0f;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamScale1] = 0;
+            params[SpawnParamVariant] = 10.0f;
             spawn_owned_object_via_manager(MarisaObjectDragonMeteor, position_x, position_y, facing,
-                                           -1, payload, 3);
+                                           -1, params, 3);
         }
         return;
     }

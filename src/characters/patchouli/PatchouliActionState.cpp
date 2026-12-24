@@ -87,7 +87,7 @@ __forceinline void Patchouli::release_flight(int sequence)
     }
 }
 
-__forceinline void Patchouli::spawn_offset(int object, int xoff, double yoff, float *packet,
+__forceinline void Patchouli::spawn_offset(int object, int xoff, double yoff, float *params,
                                            int count)
 {
     int direction = static_cast<unsigned char>(facing);
@@ -100,23 +100,24 @@ __forceinline void Patchouli::spawn_offset(int object, int xoff, double yoff, fl
             : (xoff < 0
                    ? static_cast<float>(position_x - (-xoff * static_cast<signed char>(direction)))
                    : static_cast<float>(xoff * static_cast<signed char>(direction) + position_x));
-    spawn_owned_object_via_manager(object, x, y, direction, 1, packet, count);
+    spawn_owned_object_via_manager(object, x, y, direction, 1, params, count);
 }
 
-__forceinline void Patchouli::ring_spring_wind_ground(float *packet, int xoff)
+__forceinline void Patchouli::ring_spring_wind_ground(float *params, int xoff)
 {
     for (int angle = 0; angle < 360; angle += 45) {
-        packet[0] = static_cast<unsigned>(selector_random_roll(30)) + angle;
-        if (packet[0] < 0.0f || packet[0] < 180.0f)
+        params[SpawnParamHeading] = static_cast<unsigned>(selector_random_roll(30)) + angle;
+        if (params[SpawnParamHeading] < 0.0f || params[SpawnParamHeading] < 180.0f)
             side_0 = 1;
         else
             side_0 = -1;
         spawn_owned_object_via_manager(
             PatchouliObjectSpringWind,
-            lookup_orientation_cosine_quantized_abs(-packet[0]) * 50.0 + position_x +
-                static_cast<float>(xoff * facing),
-            lookup_orientation_sine_quantized_abs(-packet[0]) * 50.0 * 0.25 + position_y, facing,
-            side_0, packet, 3);
+            lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 50.0 +
+                position_x + static_cast<float>(xoff * facing),
+            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 50.0 * 0.25 +
+                position_y,
+            facing, side_0, params, 3);
     }
 }
 
@@ -145,8 +146,8 @@ __forceinline void Patchouli::fan_shot_4b_emit(int xoff, double height, double s
 {
     attack_state.collision_result = th105::CollisionHitConfirm;
     charge_card_gauge(10);
-    float packet[3] = {-15 * shots_1 + angle_2 + spread, 12.0f, 0.0f};
-    spawn_offset(PatchouliObjectShot4B, xoff, height, packet, 3);
+    float params[3] = {-15 * shots_1 + angle_2 + spread, 12.0f, 0.0f};
+    spawn_offset(PatchouliObjectShot4B, xoff, height, params, 3);
     play_character_sound(0);
     ++shots_1;
 }
@@ -195,24 +196,24 @@ __forceinline void Patchouli::burst_back_shot_b(int xoff, double height)
     if (flag_0 > 0) {
         flag_0 = 0;
         if (!sequence_index) {
-            float packet[3];
+            float params[3];
             float n = 0.0f;
             attack_state.collision_result = th105::CollisionHitConfirm;
             for (; n < 4.0f; n = n + 1.0) {
-                packet[0] = n * 40.0 - 60.0;
-                packet[1] = 15.0f;
-                packet[2] = 2.0f;
-                spawn_offset(PatchouliObjectShot4B, xoff, height, packet, 3);
+                params[SpawnParamHeading] = n * 40.0 - 60.0;
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = 2.0f;
+                spawn_offset(PatchouliObjectShot4B, xoff, height, params, 3);
             }
         } else {
-            float packet[3];
+            float params[3];
             float n = 0.0f;
             attack_state.collision_result = th105::CollisionHitConfirm;
             for (; n < 7.0f; n = n + 1.0) {
-                packet[0] = n * 25.0 - 75.0;
-                packet[1] = 15.0f;
-                packet[2] = 2.0f;
-                spawn_offset(PatchouliObjectShot4B, xoff, height, packet, 3);
+                params[SpawnParamHeading] = n * 25.0 - 75.0;
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = 2.0f;
+                spawn_offset(PatchouliObjectShot4B, xoff, height, params, 3);
             }
         }
     }
@@ -222,12 +223,12 @@ __forceinline void Patchouli::pair_shot_c_emit(int bound, double center, int xof
 {
     attack_state.collision_result = th105::CollisionHitConfirm;
     charge_card_gauge(5);
-    float packet[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(bound))) -
+    float params[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(bound))) -
                            center,
                        25.0f, 6.0f};
-    spawn_offset(PatchouliObjectShotC, xoff, height, packet, 3);
-    packet[2] = 7.0f;
-    spawn_offset(PatchouliObjectShotC, xoff, height, packet, 3);
+    spawn_offset(PatchouliObjectShotC, xoff, height, params, 3);
+    params[SpawnParamVariant] = 7.0f;
+    spawn_offset(PatchouliObjectShotC, xoff, height, params, 3);
     play_character_sound(2);
     ++shots_1;
 }
@@ -246,49 +247,53 @@ __forceinline void Patchouli::pair_shot_c_tick(int xoff, double height)
 
 __forceinline void Patchouli::circle_shot_c()
 {
-    float packet[3];
-    packet[1] = 5.0f;
-    packet[2] = 0.0f;
+    float params[3];
+    params[SpawnParamSpeed] = 5.0f;
+    params[SpawnParamVariant] = 0.0f;
     for (int angle = 0; angle < 315; angle += 45) {
-        packet[0] = angle;
-        spawn_offset(PatchouliObjectShotC, 100, 140.0, packet, 3);
+        params[SpawnParamHeading] = angle;
+        spawn_offset(PatchouliObjectShotC, 100, 140.0, params, 3);
     }
-    packet[2] = 2.0f;
-    spawn_offset(PatchouliObjectShotC, 100, 140.0, packet, 3);
+    params[SpawnParamVariant] = 2.0f;
+    spawn_offset(PatchouliObjectShotC, 100, 140.0, params, 3);
 }
 
 __forceinline void Patchouli::ground_summer_red_emit(float speed, float variant)
 {
-    float packet[3] = {0.0f, speed, variant};
-    spawn_offset(PatchouliObjectSummerRed, 60, 114.0, packet, 3);
+    float params[3] = {0.0f, speed, variant};
+    spawn_offset(PatchouliObjectSummerRed, 60, 114.0, params, 3);
     int direction = static_cast<unsigned char>(facing);
     emit_effect(CommonEffectSmokeA, 200 * static_cast<signed char>(direction) + position_x,
                 position_y, direction, -1);
 }
 
-__forceinline void Patchouli::ring_spring_wind_surface(float *packet)
+__forceinline void Patchouli::ring_spring_wind_surface(float *params)
 {
     for (int angle = 0; angle < 360; angle += 45) {
-        packet[0] = static_cast<unsigned>(selector_random_roll(30)) + angle;
-        if (packet[0] < 0.0f || packet[0] < 180.0f)
+        params[SpawnParamHeading] = static_cast<unsigned>(selector_random_roll(30)) + angle;
+        if (params[SpawnParamHeading] < 0.0f || params[SpawnParamHeading] < 180.0f)
             side_0 = 1;
         else
             side_0 = -1;
-        double wave = lookup_orientation_sine_quantized_abs(-packet[0]) * 75.0 * 0.25;
+        double wave =
+            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 75.0 * 0.25;
         spawn_owned_object_via_manager(
             PatchouliObjectSpringWind,
-            lookup_orientation_cosine_quantized_abs(-packet[0]) * 75.0 + position_x,
-            stage_surface_height_at_x(this) + wave, facing, side_0, packet, 3);
+            lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 75.0 + position_x,
+            stage_surface_height_at_x(this) + wave, facing, side_0, params, 3);
     }
 }
 
-__forceinline void Patchouli::orbit_autumn_edge(float *packet)
+__forceinline void Patchouli::orbit_autumn_edge(float *params)
 {
     spawn_owned_object_via_manager(
         PatchouliObjectAutumnEdge,
-        (lookup_orientation_cosine_quantized_abs(-packet[0]) * 200.0 - 100.0) * facing + position_x,
-        lookup_orientation_sine_quantized_abs(-packet[0]) * 200.0 + position_y + 100.0, facing, 1,
-        packet, 3);
+        (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 - 100.0) *
+                facing +
+            position_x,
+        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 200.0 + position_y +
+            100.0,
+        facing, 1, params, 3);
 }
 
 __forceinline void Patchouli::spell_flash(int xoff, double height, int outcome)
@@ -305,13 +310,15 @@ __forceinline void Patchouli::spell_flash(int xoff, double height, int outcome)
     advance_weather_forecast();
 }
 
-__forceinline void Patchouli::orbit_elemental_harvester(float *packet, double radius)
+__forceinline void Patchouli::orbit_elemental_harvester(float *params, double radius)
 {
     spawn_owned_object_via_manager(
         PatchouliObjectElementalHarvester,
-        lookup_orientation_cosine_quantized_abs(-packet[0]) * radius * facing + position_x,
-        lookup_orientation_sine_quantized_abs(packet[0]) * radius + (position_y + 100.0), facing, 1,
-        packet, 3);
+        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * radius * facing +
+            position_x,
+        lookup_orientation_sine_quantized_abs(params[SpawnParamHeading]) * radius +
+            (position_y + 100.0),
+        facing, 1, params, 3);
 }
 
 __forceinline bool Patchouli::entry(short seq)
@@ -319,13 +326,13 @@ __forceinline bool Patchouli::entry(short seq)
     return !sequence_time && !frame_timer && !frame_index && sequence_index == seq;
 }
 
-__forceinline void Patchouli::orbit_story_akiba_summer(float *packet, float &angle)
+__forceinline void Patchouli::orbit_story_akiba_summer(float *params, float &angle)
 {
     spawn_owned_object_via_manager(
         PatchouliStoryObjectAkibaSummer,
         lookup_orientation_cosine_quantized_abs(-angle) * 150.0 * facing + position_x,
         lookup_orientation_sine_quantized_abs(-angle) * 150.0 + (position_y + 100.0), facing, 1,
-        packet, 3);
+        params, 3);
 }
 
 void Patchouli::update_action()
@@ -401,26 +408,27 @@ void Patchouli::update_action()
             break;
         }
         if (count_2 % 2 == 0 && (velocity_y > 0.0f || (velocity_y < 0.0f && position_y >= 100.0))) {
-            float packet[3] = {(static_cast<unsigned>(selector_random_roll(10))) + angle_0 - 5.0,
+            float params[3] = {(static_cast<unsigned>(selector_random_roll(10))) + angle_0 - 5.0,
                                25.0f, 0.0f};
-            orbit_story_akiba_summer(packet, angle_0);
+            orbit_story_akiba_summer(params, angle_0);
             for (int n = 2; n; --n) {
-                packet[0] = static_cast<unsigned>(selector_random_roll(360));
-                packet[1] =
+                params[SpawnParamHeading] = static_cast<unsigned>(selector_random_roll(360));
+                params[SpawnParamSpeed] =
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(4))) + 8.0;
-                packet[2] = 4.0f;
-                orbit_story_akiba_summer(packet, angle_0);
+                params[SpawnParamVariant] = 4.0f;
+                orbit_story_akiba_summer(params, angle_0);
             }
             if (g_battle_difficulty == DifficultyLunatic || g_battle_difficulty == DifficultyHard) {
-                float second_packet[3] = {
+                float second_params[3] = {
                     (static_cast<unsigned>(selector_random_roll(10))) + angle_2 - 5.0, 25.0f, 2.0f};
-                orbit_story_akiba_summer(second_packet, angle_2);
+                orbit_story_akiba_summer(second_params, angle_2);
                 for (int n = 2; n; --n) {
-                    second_packet[0] = static_cast<unsigned>(selector_random_roll(360));
-                    second_packet[1] =
+                    second_params[SpawnParamHeading] =
+                        static_cast<unsigned>(selector_random_roll(360));
+                    second_params[SpawnParamSpeed] =
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(4))) + 8.0;
-                    second_packet[2] = 5.0f;
-                    orbit_story_akiba_summer(second_packet, angle_2);
+                    second_params[SpawnParamVariant] = 5.0f;
+                    orbit_story_akiba_summer(second_params, angle_2);
                 }
             }
         }
@@ -1272,8 +1280,8 @@ void Patchouli::update_action()
                                 position_y + 130.0, direction, 1);
                     return;
                 }
-                float packet[3] = {0.0f, 0.0f, 0.0f};
-                spawn_offset(PatchouliObjectMelee, 0, 0.0, packet, 3);
+                float params[3] = {0.0f, 0.0f, 0.0f};
+                spawn_offset(PatchouliObjectMelee, 0, 0.0, params, 3);
             }
             if (!frame_timer && frame_index == 5) {
                 play_shared_sound(SystemSoundSwingLight);
@@ -1282,8 +1290,8 @@ void Patchouli::update_action()
         }
         if (sequence_index == 1 && !frame_timer) {
             if (frame_index == 1) {
-                float packet[3] = {0.0f, 0.0f, 1.0f};
-                spawn_offset(PatchouliObjectMelee, 0, 0.0, packet, 3);
+                float params[3] = {0.0f, 0.0f, 1.0f};
+                spawn_offset(PatchouliObjectMelee, 0, 0.0, params, 3);
             }
             if (!frame_timer && frame_index == 2) {
                 play_shared_sound(SystemSoundSwingLight);
@@ -1326,10 +1334,10 @@ void Patchouli::update_action()
                 velocity_x = 13.0f;
             if (!frame_timer && frame_index == 3) {
                 play_shared_sound(SystemSoundSwingHeavy);
-                float packet[3];
-                packet[2] = 0.0f;
-                packet[1] = 12.0f;
-                ring_spring_wind_ground(packet, 77);
+                float params[3];
+                params[SpawnParamVariant] = 0.0f;
+                params[SpawnParamSpeed] = 12.0f;
+                ring_spring_wind_ground(params, 77);
             }
         }
         return;
@@ -1391,10 +1399,10 @@ void Patchouli::update_action()
                 if (velocity_x < 10.0f)
                     velocity_x = 10.0f;
                 if (sequence_time % 10 == 0) {
-                    float packet[3];
-                    packet[2] = 0.0f;
-                    packet[1] = 10.0f;
-                    ring_spring_wind_ground(packet, 77);
+                    float params[3];
+                    params[SpawnParamVariant] = 0.0f;
+                    params[SpawnParamSpeed] = 10.0f;
+                    ring_spring_wind_ground(params, 77);
                 }
             }
             if (frame_index >= 8) {
@@ -1438,8 +1446,8 @@ void Patchouli::update_action()
             if (frame_index == 1)
                 play_shared_sound(SystemSoundSwingLight);
             if (!frame_timer && frame_index == 2) {
-                float packet[3] = {0.0f, 0.0f, 6.0f};
-                spawn_offset(PatchouliObjectMelee, 63, 53.0, packet, 3);
+                float params[3] = {0.0f, 0.0f, 6.0f};
+                spawn_offset(PatchouliObjectMelee, 63, 53.0, params, 3);
             }
         }
         return;
@@ -1466,8 +1474,8 @@ void Patchouli::update_action()
             return;
         if (frame_index == 5) {
             play_character_sound(18);
-            float packet[3] = {-10.0f, 20.0f, 5.0f};
-            spawn_offset(PatchouliObjectMelee, 96, 127.0, packet, 3);
+            float params[3] = {-10.0f, 20.0f, 5.0f};
+            spawn_offset(PatchouliObjectMelee, 96, 127.0, params, 3);
         }
         if (!frame_timer && frame_index == 12)
             acceleration_y = 0.6f;
@@ -1502,8 +1510,8 @@ void Patchouli::update_action()
                 velocity_x = -4.0f;
                 velocity_y = 8.0f;
                 acceleration_y = 0.5f;
-                float packet[3] = {0.0f, 0.0f, 7.0f};
-                spawn_offset(PatchouliObjectMelee, 40, 47.0, packet, 3);
+                float params[3] = {0.0f, 0.0f, 7.0f};
+                spawn_offset(PatchouliObjectMelee, 40, 47.0, params, 3);
             }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 1) {
@@ -1511,8 +1519,8 @@ void Patchouli::update_action()
             velocity_x = -4.0f;
             velocity_y = 8.0f;
             acceleration_y = 0.5f;
-            float packet[3] = {0.0f, 1.0f, 7.0f};
-            spawn_offset(PatchouliObjectMelee, 40, 47.0, packet, 3);
+            float params[3] = {0.0f, 1.0f, 7.0f};
+            spawn_offset(PatchouliObjectMelee, 40, 47.0, params, 3);
         }
         return;
     case FighterAirAttack8A:
@@ -1532,8 +1540,8 @@ void Patchouli::update_action()
             velocity_x *= 0.5;
             velocity_y = 3.0f;
             acceleration_y = 0.0f;
-            float packet[3] = {-85.0f, 20.0f, 12.0f};
-            spawn_offset(PatchouliObjectMelee, 34, 122.0, packet, 3);
+            float params[3] = {-85.0f, 20.0f, 12.0f};
+            spawn_offset(PatchouliObjectMelee, 34, 122.0, params, 3);
         }
         if (sequence_index == 1 && sequence_time >= 30) {
             next_sequence_block();
@@ -1598,8 +1606,8 @@ void Patchouli::update_action()
                 carry_dash_momentum = 0;
             }
             if (!frame_timer && frame_index == 5) {
-                float packet[3] = {0.0f, 0.0f, 9.0f};
-                spawn_offset(PatchouliObjectMelee, 122, 133.0, packet, 3);
+                float params[3] = {0.0f, 0.0f, 9.0f};
+                spawn_offset(PatchouliObjectMelee, 122, 133.0, params, 3);
             }
         }
         return;
@@ -1621,11 +1629,11 @@ void Patchouli::update_action()
         if (!frame_timer) {
             if (frame_index == 6) {
                 play_shared_sound(SystemSoundSwingHeavy);
-                float packet[3] = {0.0f, 0.0f, 10.0f};
-                spawn_offset(PatchouliObjectMelee, 101, 111.0, packet, 3);
-                packet[2] = 0.0f;
-                packet[1] = 12.0f;
-                ring_spring_wind_ground(packet, 101);
+                float params[3] = {0.0f, 0.0f, 10.0f};
+                spawn_offset(PatchouliObjectMelee, 101, 111.0, params, 3);
+                params[SpawnParamVariant] = 0.0f;
+                params[SpawnParamSpeed] = 12.0f;
+                ring_spring_wind_ground(params, 101);
             }
             if (!frame_timer && frame_index == 7) {
                 velocity_x -= 10.0;
@@ -1647,8 +1655,8 @@ void Patchouli::update_action()
         if (!frame_timer) {
             if (frame_index == 4) {
                 velocity_x = 15.0f;
-                float packet[3] = {0.0f, 0.0f, 0.0f};
-                spawn_offset(PatchouliObjectAttackAAAA, 0, 0.0, packet, 3);
+                float params[3] = {0.0f, 0.0f, 0.0f};
+                spawn_offset(PatchouliObjectAttackAAAA, 0, 0.0, params, 3);
             }
             if (!frame_timer && frame_index == 5) {
                 play_shared_sound(SystemSoundSwingHeavy);
@@ -1815,24 +1823,24 @@ void Patchouli::update_action()
         if (flag_0 > 0) {
             flag_0 = 0;
             if (!sequence_index) {
-                float packet[3];
+                float params[3];
                 float n = 0.0f;
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 for (; n < 4.0f; n = n + 1.0) {
-                    packet[0] = n * 40.0 - 60.0;
-                    packet[1] = 15.0f;
-                    packet[2] = 2.0f;
-                    spawn_offset(PatchouliObjectShot4B, 63, 117.0, packet, 3);
+                    params[SpawnParamHeading] = n * 40.0 - 60.0;
+                    params[SpawnParamSpeed] = 15.0f;
+                    params[SpawnParamVariant] = 2.0f;
+                    spawn_offset(PatchouliObjectShot4B, 63, 117.0, params, 3);
                 }
             } else {
-                float packet[3];
+                float params[3];
                 float n = 0.0f;
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 for (; n < 7.0f; n = n + 1.0) {
-                    packet[0] = n * 25.0 - 75.0;
-                    packet[1] = 15.0f;
-                    packet[2] = 2.0f;
-                    spawn_offset(PatchouliObjectShot4B, 63, 117.0, packet, 3);
+                    params[SpawnParamHeading] = n * 25.0 - 75.0;
+                    params[SpawnParamSpeed] = 15.0f;
+                    params[SpawnParamVariant] = 2.0f;
+                    spawn_offset(PatchouliObjectShot4B, 63, 117.0, params, 3);
                 }
             }
         }
@@ -1880,8 +1888,8 @@ void Patchouli::update_action()
             set_action(FighterStand);
         if (!frame_timer && frame_index == 4) {
             play_shared_sound(SystemSoundSwingMedium);
-            float packet[3] = {-30.0f, 20.0f, 8.0f};
-            spawn_offset(PatchouliObjectMelee, 96, 127.0, packet, 3);
+            float params[3] = {-30.0f, 20.0f, 8.0f};
+            spawn_offset(PatchouliObjectMelee, 96, 127.0, params, 3);
         }
         return;
     case FighterAirShot4B:
@@ -1933,16 +1941,16 @@ void Patchouli::update_action()
             charge_card_gauge(50);
             play_character_sound(1);
             // The packets are initialized before consume_spirit.
-            float packet[3];
-            packet[1] = 5.0f;
-            packet[2] = 0.0f;
+            float params[3];
+            params[SpawnParamSpeed] = 5.0f;
+            params[SpawnParamVariant] = 0.0f;
             consume_spirit(200, 48);
             for (int angle = 0; angle < 315; angle += 45) {
-                packet[0] = angle;
-                spawn_offset(PatchouliObjectShotC, 100, 140.0, packet, 3);
+                params[SpawnParamHeading] = angle;
+                spawn_offset(PatchouliObjectShotC, 100, 140.0, params, 3);
             }
-            packet[2] = 2.0f;
-            spawn_offset(PatchouliObjectShotC, 100, 140.0, packet, 3);
+            params[SpawnParamVariant] = 2.0f;
+            spawn_offset(PatchouliObjectShotC, 100, 140.0, params, 3);
         }
         return;
     case FighterShot6C:
@@ -1977,11 +1985,11 @@ void Patchouli::update_action()
             set_action(FighterCrouch);
         if (!sequence_index && frame_index == 5 && !frame_timer) {
             play_character_sound(7);
-            float packet[3] = {10.0f, 15.0f, 9.0f};
+            float params[3] = {10.0f, 15.0f, 9.0f};
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 48);
             charge_card_gauge(50);
-            spawn_offset(PatchouliObjectShotC, 100, 56.0, packet, 3);
+            spawn_offset(PatchouliObjectShotC, 100, 56.0, params, 3);
         }
         return;
     case FighterAirShotC:
@@ -2088,15 +2096,15 @@ void Patchouli::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 48);
             charge_card_gauge(50);
-            float packet[3];
-            packet[1] = 20.0f;
-            packet[2] = 5.0f;
+            float params[3];
+            params[SpawnParamSpeed] = 20.0f;
+            params[SpawnParamVariant] = 5.0f;
             for (int angle = 30; angle < 105; angle += 15) {
-                packet[0] = angle;
-                spawn_offset(PatchouliObjectShotC, 40, 45.0, packet, 3);
+                params[SpawnParamHeading] = angle;
+                spawn_offset(PatchouliObjectShotC, 40, 45.0, params, 3);
             }
-            packet[2] = 2.0f;
-            spawn_offset(PatchouliObjectShotC, 40, 45.0, packet, 3);
+            params[SpawnParamVariant] = 2.0f;
+            spawn_offset(PatchouliObjectShotC, 40, 45.0, params, 3);
         }
         return;
     case FighterDashShotC:
@@ -2110,8 +2118,8 @@ void Patchouli::update_action()
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 4) {
-                float packet[3] = {0.0f, 0.0f, 0.0f};
-                spawn_offset(PatchouliObjectMelee, 0, 0.0, packet, 3);
+                float params[3] = {0.0f, 0.0f, 0.0f};
+                spawn_offset(PatchouliObjectMelee, 0, 0.0, params, 3);
             }
             if (!frame_timer && frame_index == 5) {
                 play_shared_sound(SystemSoundSwingHeavy);
@@ -2145,8 +2153,8 @@ void Patchouli::update_action()
             play_character_sound(3);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
-            float packet[3] = {0.0f, 15.0f, 1.0f};
-            spawn_offset(PatchouliObjectSummerRed, 60, 114.0, packet, 3);
+            float params[3] = {0.0f, 15.0f, 1.0f};
+            spawn_offset(PatchouliObjectSummerRed, 60, 114.0, params, 3);
             int direction = static_cast<unsigned char>(facing);
             emit_effect(CommonEffectSmokeA, 200 * static_cast<signed char>(direction) + position_x,
                         position_y, direction, -1);
@@ -2183,8 +2191,8 @@ void Patchouli::update_action()
             play_character_sound(3);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
-            float packet[3] = {0.0f, 25.0f, 1.0f};
-            spawn_offset(PatchouliObjectSummerRed, 60, 114.0, packet, 3);
+            float params[3] = {0.0f, 25.0f, 1.0f};
+            spawn_offset(PatchouliObjectSummerRed, 60, 114.0, params, 3);
             int direction = static_cast<unsigned char>(facing);
             emit_effect(CommonEffectSmokeA, 200 * static_cast<signed char>(direction) + position_x,
                         position_y, direction, -1);
@@ -2236,8 +2244,8 @@ void Patchouli::update_action()
             acceleration_y = 0.45f;
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 1) {
-            float packet[3] = {60.0f, 15.0f, 0.0f};
-            spawn_offset(PatchouliObjectSummerRed, 40, 45.0, packet, 3);
+            float params[3] = {60.0f, 15.0f, 0.0f};
+            spawn_offset(PatchouliObjectSummerRed, 40, 45.0, params, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
             play_character_sound(3);
@@ -2289,8 +2297,8 @@ void Patchouli::update_action()
             acceleration_y = 0.45f;
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 1) {
-            float packet[3] = {45.0f, 15.0f, 0.0f};
-            spawn_offset(PatchouliObjectSummerRed, 40, 45.0, packet, 3);
+            float params[3] = {45.0f, 15.0f, 0.0f};
+            spawn_offset(PatchouliObjectSummerRed, 40, 45.0, params, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
             play_character_sound(3);
@@ -2308,10 +2316,10 @@ void Patchouli::update_action()
             button_held = 0;
         if (sequence_index == 1) {
             if (sequence_time % 3 == 0) {
-                float packet[3] = {
+                float params[3] = {
                     lookup_orientation_sine_quantized_abs(10 * sequence_time) * 20.0 + 10.0, 18.0f,
                     0.0f};
-                spawn_offset(PatchouliObjectSummerFlame, 66, 117.0, packet, 3);
+                spawn_offset(PatchouliObjectSummerFlame, 66, 117.0, params, 3);
             }
             if (sequence_time >= 10 * (skill_levels[PatchouliLevelSummerFlame] + 4) ||
                 (sequence_time >= 20 && !button_held)) {
@@ -2335,10 +2343,10 @@ void Patchouli::update_action()
             button_held = 0;
         if (sequence_index == 1) {
             if (sequence_time % 3 == 0) {
-                float packet[3] = {
+                float params[3] = {
                     lookup_orientation_sine_quantized_abs(10 * sequence_time) * 20.0 - 45.0, 20.0f,
                     0.0f};
-                spawn_offset(PatchouliObjectSummerFlame, 66, 117.0, packet, 3);
+                spawn_offset(PatchouliObjectSummerFlame, 66, 117.0, params, 3);
             }
             if (sequence_time >= 10 * (skill_levels[PatchouliLevelSummerFlame] + 4) ||
                 (sequence_time >= 20 && !button_held)) {
@@ -2367,23 +2375,23 @@ void Patchouli::update_action()
         if (sequence_index || frame_timer || frame_index != 5)
             return;
         {
-            float packet[3] = {0.0f, 30.0f, 4.0f};
+            float params[3] = {0.0f, 30.0f, 4.0f};
             spawn_owned_object_via_manager(
                 PatchouliObjectWinterElement, attack_state.opponent->position_x,
-                stage_surface_height_at_x(attack_state.opponent), facing, 1, packet, 3);
+                stage_surface_height_at_x(attack_state.opponent), facing, 1, params, 3);
             if (skill_levels[PatchouliLevelWinterElement] >= 3) {
-                packet[1] = 40.0f;
-                packet[2] = 4.0f;
+                params[SpawnParamSpeed] = 40.0f;
+                params[SpawnParamVariant] = 4.0f;
                 spawn_owned_object_via_manager(
                     PatchouliObjectWinterElement, attack_state.opponent->position_x - 100.0,
-                    stage_surface_height_at_x(attack_state.opponent), facing, 1, packet, 3);
+                    stage_surface_height_at_x(attack_state.opponent), facing, 1, params, 3);
             }
             if (skill_levels[PatchouliLevelWinterElement] >= 4) {
-                packet[1] = 40.0f;
-                packet[2] = 4.0f;
+                params[SpawnParamSpeed] = 40.0f;
+                params[SpawnParamVariant] = 4.0f;
                 spawn_owned_object_via_manager(
                     PatchouliObjectWinterElement, attack_state.opponent->position_x + 100.0,
-                    stage_surface_height_at_x(attack_state.opponent), facing, 1, packet, 3);
+                    stage_surface_height_at_x(attack_state.opponent), facing, 1, params, 3);
             }
             consume_spirit(200, 60);
             charge_card_gauge(50);
@@ -2401,23 +2409,23 @@ void Patchouli::update_action()
         if (sequence_index || frame_timer || frame_index != 5)
             return;
         {
-            float packet[3] = {0.0f, 30.0f, 4.0f};
+            float params[3] = {0.0f, 30.0f, 4.0f};
             spawn_owned_object_via_manager(
                 PatchouliObjectWinterElement, attack_state.opponent->position_x,
-                stage_surface_height_at_x(attack_state.opponent), facing, 1, packet, 3);
+                stage_surface_height_at_x(attack_state.opponent), facing, 1, params, 3);
             if (skill_levels[PatchouliLevelWinterElement] >= 3) {
-                packet[1] = 40.0f;
-                packet[2] = 4.0f;
+                params[SpawnParamSpeed] = 40.0f;
+                params[SpawnParamVariant] = 4.0f;
                 spawn_owned_object_via_manager(
                     PatchouliObjectWinterElement, attack_state.opponent->position_x + 100.0,
-                    stage_surface_height_at_x(attack_state.opponent), facing, 1, packet, 3);
+                    stage_surface_height_at_x(attack_state.opponent), facing, 1, params, 3);
             }
             if (skill_levels[PatchouliLevelWinterElement] >= 4) {
-                packet[1] = 40.0f;
-                packet[2] = 4.0f;
+                params[SpawnParamSpeed] = 40.0f;
+                params[SpawnParamVariant] = 4.0f;
                 spawn_owned_object_via_manager(
                     PatchouliObjectWinterElement, attack_state.opponent->position_x - 100.0,
-                    stage_surface_height_at_x(attack_state.opponent), facing, 1, packet, 3);
+                    stage_surface_height_at_x(attack_state.opponent), facing, 1, params, 3);
             }
             consume_spirit(200, 60);
             charge_card_gauge(50);
@@ -2429,10 +2437,10 @@ void Patchouli::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 5) {
-            float packet[3] = {-10.0f, 5.0f, 0.0f};
+            float params[3] = {-10.0f, 5.0f, 0.0f};
             if (skill_levels[PatchouliLevelCondensedBubble] >= 4)
-                packet[2] = 3.0f;
-            spawn_offset(PatchouliObjectCondensedBubble, 62, 118.0, packet, 3);
+                params[SpawnParamVariant] = 3.0f;
+            spawn_offset(PatchouliObjectCondensedBubble, 62, 118.0, params, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
             play_character_sound(12);
@@ -2445,10 +2453,10 @@ void Patchouli::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 5) {
-            float packet[3] = {-30.0f, 5.0f, 0.0f};
+            float params[3] = {-30.0f, 5.0f, 0.0f};
             if (skill_levels[PatchouliLevelCondensedBubble] >= 4)
-                packet[2] = 3.0f;
-            spawn_offset(PatchouliObjectCondensedBubble, 62, 118.0, packet, 3);
+                params[SpawnParamVariant] = 3.0f;
+            spawn_offset(PatchouliObjectCondensedBubble, 62, 118.0, params, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
             play_character_sound(12);
@@ -2472,16 +2480,16 @@ void Patchouli::update_action()
         }
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0) {
-                float packet[3] = {0.0f, 0.0f, 1.0f};
-                spawn_offset(PatchouliObjectSpringWind, 0, 100.0, packet, 3);
+                float params[3] = {0.0f, 0.0f, 1.0f};
+                spawn_offset(PatchouliObjectSpringWind, 0, 100.0, params, 3);
             }
             if (sequence_time % 10 == 0) {
                 double y = position_y;
                 if (y - stage_surface_height_at_x(this) < 200.0) {
-                    float packet[3];
-                    packet[2] = 0.0f;
-                    packet[1] = 12.0f;
-                    ring_spring_wind_surface(packet);
+                    float params[3];
+                    params[SpawnParamVariant] = 0.0f;
+                    params[SpawnParamSpeed] = 12.0f;
+                    ring_spring_wind_surface(params);
                 }
             }
             if (sequence_time >= 34) {
@@ -2518,16 +2526,16 @@ void Patchouli::update_action()
         }
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0) {
-                float packet[3] = {0.0f, 0.0f, 1.0f};
-                spawn_offset(PatchouliObjectSpringWind, 0, 100.0, packet, 3);
+                float params[3] = {0.0f, 0.0f, 1.0f};
+                spawn_offset(PatchouliObjectSpringWind, 0, 100.0, params, 3);
             }
             if (sequence_time % 10 == 0) {
                 double y = position_y;
                 if (y - stage_surface_height_at_x(this) < 500.0) {
-                    float packet[3];
-                    packet[2] = 0.0f;
-                    packet[1] = 12.0f;
-                    ring_spring_wind_surface(packet);
+                    float params[3];
+                    params[SpawnParamVariant] = 0.0f;
+                    params[SpawnParamSpeed] = 12.0f;
+                    ring_spring_wind_surface(params);
                 }
             }
             if (sequence_time >= 34) {
@@ -2569,8 +2577,8 @@ void Patchouli::update_action()
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            float packet[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(PatchouliObjectFlashOfSpring, 100, 110.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 0.0f};
+            spawn_offset(PatchouliObjectFlashOfSpring, 100, 110.0, params, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
             play_character_sound(14);
@@ -2599,8 +2607,8 @@ void Patchouli::update_action()
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            float packet[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(PatchouliObjectFlashOfSpring, 100, 110.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 0.0f};
+            spawn_offset(PatchouliObjectFlashOfSpring, 100, 110.0, params, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
             play_character_sound(14);
@@ -2626,13 +2634,13 @@ void Patchouli::update_action()
                 if (count_1 % 7 == 0 && counter_2 <= limit) {
                     play_character_sound(count_1 % 7);
                     if (counter_2 == 0.0f) {
-                        float packet[3] = {0.0f, 40.0f, 0.0f};
-                        orbit_autumn_edge(packet);
+                        float params[3] = {0.0f, 40.0f, 0.0f};
+                        orbit_autumn_edge(params);
                     } else {
-                        float packet[3] = {counter_2 * 7.0, 40.0f, 0.0f};
-                        orbit_autumn_edge(packet);
-                        packet[0] = counter_2 * -7.0;
-                        orbit_autumn_edge(packet);
+                        float params[3] = {counter_2 * 7.0, 40.0f, 0.0f};
+                        orbit_autumn_edge(params);
+                        params[SpawnParamHeading] = counter_2 * -7.0;
+                        orbit_autumn_edge(params);
                     }
                     counter_2 += 1.0;
                 }
@@ -2676,13 +2684,13 @@ void Patchouli::update_action()
                 if (count_1 % 7 == 0 && counter_2 <= limit) {
                     play_character_sound(count_1 % 7);
                     if (counter_2 == 0.0f) {
-                        float packet[3] = {0.0f, 40.0f, 0.0f};
-                        orbit_autumn_edge(packet);
+                        float params[3] = {0.0f, 40.0f, 0.0f};
+                        orbit_autumn_edge(params);
                     } else {
-                        float packet[3] = {counter_2 * 7.0, 40.0f, 0.0f};
-                        orbit_autumn_edge(packet);
-                        packet[0] = counter_2 * -7.0;
-                        orbit_autumn_edge(packet);
+                        float params[3] = {counter_2 * 7.0, 40.0f, 0.0f};
+                        orbit_autumn_edge(params);
+                        params[SpawnParamHeading] = counter_2 * -7.0;
+                        orbit_autumn_edge(params);
                     }
                     counter_2 += 1.0;
                 }
@@ -2720,8 +2728,8 @@ void Patchouli::update_action()
         if (!sequence_index && !frame_timer && frame_index == 5) {
             play_character_sound(16);
             aim(-45.0f, 45.0f);
-            float packet[3] = {angle_2, 15.0f, 0.0f};
-            spawn_offset(PatchouliObjectAutumnBlade, 70, 110.0, packet, 3);
+            float params[3] = {angle_2, 15.0f, 0.0f};
+            spawn_offset(PatchouliObjectAutumnBlade, 70, 110.0, params, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -2741,12 +2749,12 @@ void Patchouli::update_action()
         if (!sequence_index && !frame_timer && frame_index == 5) {
             play_character_sound(16);
             aim(-45.0f, 45.0f);
-            float packet[3] = {angle_2 + 45.0, 15.0f, 0.0f};
-            spawn_offset(PatchouliObjectAutumnBlade, 70, 110.0, packet, 3);
-            packet[0] = angle_2 - 45.0;
-            packet[1] = 15.0f;
-            packet[2] = 0.0f;
-            spawn_offset(PatchouliObjectAutumnBlade, 70, 110.0, packet, 3);
+            float params[3] = {angle_2 + 45.0, 15.0f, 0.0f};
+            spawn_offset(PatchouliObjectAutumnBlade, 70, 110.0, params, 3);
+            params[SpawnParamHeading] = angle_2 - 45.0;
+            params[SpawnParamSpeed] = 15.0f;
+            params[SpawnParamVariant] = 0.0f;
+            spawn_offset(PatchouliObjectAutumnBlade, 70, 110.0, params, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
             attack_state.collision_result = th105::CollisionHitConfirm;
@@ -2777,8 +2785,8 @@ void Patchouli::update_action()
             if (frame_index == 5) {
                 play_character_sound(16);
                 aim(-45.0f, 45.0f);
-                float packet[3] = {angle_2, 15.0f, 0.0f};
-                spawn_offset(PatchouliObjectAutumnBlade, 60, 110.0, packet, 3);
+                float params[3] = {angle_2, 15.0f, 0.0f};
+                spawn_offset(PatchouliObjectAutumnBlade, 60, 110.0, params, 3);
                 consume_spirit(200, 60);
                 charge_card_gauge(50);
                 attack_state.collision_result = th105::CollisionHitConfirm;
@@ -2812,12 +2820,12 @@ void Patchouli::update_action()
             if (frame_index == 5) {
                 play_character_sound(16);
                 aim(-45.0f, 45.0f);
-                float packet[3] = {angle_2 + 45.0, 15.0f, 0.0f};
-                spawn_offset(PatchouliObjectAutumnBlade, 60, 110.0, packet, 3);
-                packet[0] = angle_2 - 45.0;
-                packet[1] = 15.0f;
-                packet[2] = 0.0f;
-                spawn_offset(PatchouliObjectAutumnBlade, 60, 110.0, packet, 3);
+                float params[3] = {angle_2 + 45.0, 15.0f, 0.0f};
+                spawn_offset(PatchouliObjectAutumnBlade, 60, 110.0, params, 3);
+                params[SpawnParamHeading] = angle_2 - 45.0;
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = 0.0f;
+                spawn_offset(PatchouliObjectAutumnBlade, 60, 110.0, params, 3);
                 consume_spirit(200, 60);
                 charge_card_gauge(50);
                 attack_state.collision_result = th105::CollisionHitConfirm;
@@ -2833,16 +2841,16 @@ void Patchouli::update_action()
             button_held = 0;
         if (!sequence_index && count_0 > 0) {
             if (count_0 % 4 == 1 && count_0 < 35) {
-                float packet[3];
-                packet[1] = 40.0f;
-                packet[2] = 0.0f;
-                packet[0] =
+                float params[3];
+                params[SpawnParamSpeed] = 40.0f;
+                params[SpawnParamVariant] = 0.0f;
+                params[SpawnParamHeading] =
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) + 15.0;
                 spawn_owned_object_via_manager(
                     PatchouliObjectUnlistedSkillSlot4,
                     (static_cast<unsigned>(selector_random_roll(300))) + position_x - 150.0,
                     (static_cast<unsigned>(selector_random_roll(75))) + position_y + 150.0, facing,
-                    1, packet, 3);
+                    1, params, 3);
             }
             ++count_0;
         }
@@ -2867,16 +2875,16 @@ void Patchouli::update_action()
             button_held = 0;
         if (!sequence_index && count_0 > 0) {
             if (count_0 % 4 == 1 && count_0 < 35) {
-                float packet[3];
-                packet[1] = 40.0f;
-                packet[2] = 0.0f;
-                packet[0] =
+                float params[3];
+                params[SpawnParamSpeed] = 40.0f;
+                params[SpawnParamVariant] = 0.0f;
+                params[SpawnParamHeading] =
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) + 15.0;
                 spawn_owned_object_via_manager(
                     PatchouliObjectUnlistedSkillSlot4,
                     (static_cast<unsigned>(selector_random_roll(300))) + position_x - 150.0,
                     (static_cast<unsigned>(selector_random_roll(75))) + position_y + 150.0, facing,
-                    1, packet, 3);
+                    1, params, 3);
             }
             ++count_0;
         }
@@ -2908,14 +2916,14 @@ void Patchouli::update_action()
             if (skill_levels[PatchouliLevelDoyouSpear] <= 0)
                 limit = 4.0f;
             if (reset_only_short_1 % 5 == 0 && counter_2 <= limit) {
-                float packet[4] = {0.0f, 0.0f, 0.0f, counter_2 * 4.0};
+                float params[4] = {0.0f, 0.0f, 0.0f, counter_2 * 4.0};
                 spawn_owned_object_via_manager(
                     PatchouliObjectDoyouSpear,
                     (lookup_orientation_cosine_quantized_abs(-counter_2 * 140.0) * 100.0 + 200.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(-counter_2 * 140.0) * 25.0, facing, 1,
-                    packet, 4);
+                    params, 4);
                 counter_2 += 1.0;
             }
         }
@@ -2948,14 +2956,14 @@ void Patchouli::update_action()
             if (skill_levels[PatchouliLevelDoyouSpear] <= 0)
                 limit = 4.0f;
             if (reset_only_short_1 % 5 == 0 && counter_2 <= limit) {
-                float packet[4] = {0.0f, 0.0f, 0.0f, counter_2 * 4.0};
+                float params[4] = {0.0f, 0.0f, 0.0f, counter_2 * 4.0};
                 spawn_owned_object_via_manager(
                     PatchouliObjectDoyouSpear,
                     (lookup_orientation_cosine_quantized_abs(-counter_2 * 140.0) * 100.0 + 450.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(-counter_2 * 140.0) * 25.0, facing, 1,
-                    packet, 4);
+                    params, 4);
                 counter_2 += 1.0;
             }
         }
@@ -2988,25 +2996,25 @@ void Patchouli::update_action()
         if (!sequence_index && !frame_timer && frame_index == 3) {
             shake_camera(5.0f);
             play_character_sound(17);
-            float packet[3];
-            packet[0] = -95.0f;
-            packet[1] = 100.0f;
+            float params[3];
+            params[SpawnParamHeading] = -95.0f;
+            params[SpawnParamSpeed] = 100.0f;
             if (skill_levels[PatchouliLevelEmeraldCity] >= 4) {
-                packet[2] = 3.0f;
-                spawn_offset(PatchouliObjectEmeraldCity, -110, -480.0, packet, 3);
+                params[SpawnParamVariant] = 3.0f;
+                spawn_offset(PatchouliObjectEmeraldCity, -110, -480.0, params, 3);
                 int direction = -facing;
                 float y = position_y - 480.0;
                 float x = 110 * facing + position_x;
                 spawn_owned_object_via_manager(PatchouliObjectEmeraldCity, x, y, direction, 1,
-                                               packet, 3);
+                                               params, 3);
             } else {
-                packet[2] = 0.0f;
-                spawn_offset(PatchouliObjectEmeraldCity, -100, -320.0, packet, 3);
+                params[SpawnParamVariant] = 0.0f;
+                spawn_offset(PatchouliObjectEmeraldCity, -100, -320.0, params, 3);
                 int direction = -facing;
                 float y = position_y - 320.0;
                 float x = 100 * facing + position_x;
                 spawn_owned_object_via_manager(PatchouliObjectEmeraldCity, x, y, direction, 1,
-                                               packet, 3);
+                                               params, 3);
             }
             consume_spirit(200, 60);
             charge_card_gauge(50);
@@ -3016,21 +3024,21 @@ void Patchouli::update_action()
     case FighterSkillActionLast:
         if (count_0 > 0 && frame_index < 7 && count_0 < 12) {
             random_2 = mt19937_next_u32() % 35u;
-            float packet[3];
-            packet[0] = -20 - random_2;
-            packet[1] = static_cast<short>(mt19937_next_u32() % 5u + 10);
-            packet[2] = 0.0f;
+            float params[3];
+            params[SpawnParamHeading] = -20 - random_2;
+            params[SpawnParamSpeed] = static_cast<short>(mt19937_next_u32() % 5u + 10);
+            params[SpawnParamVariant] = 0.0f;
             int direction = static_cast<unsigned char>(facing);
             float x = 20 * static_cast<signed char>(direction) * (count_0 + 1) + position_x;
             spawn_owned_object_via_manager(PatchouliObjectUnlistedSkill, x, position_y, direction,
-                                           1, packet, 3);
-            packet[0] = mt19937_next_u32() % 360u;
-            packet[1] = 0.0f;
-            packet[2] = 1.0f;
+                                           1, params, 3);
+            params[SpawnParamHeading] = mt19937_next_u32() % 360u;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 1.0f;
             direction = static_cast<unsigned char>(facing);
             x = 20 * static_cast<signed char>(direction) * (count_0 + 1) + position_x;
             spawn_owned_object_via_manager(PatchouliObjectShotC, x, position_y, direction, 1,
-                                           packet, 3);
+                                           params, 3);
             if (count_0 == 1) {
                 play_character_sound(0);
                 consume_spirit(200, 60);
@@ -3052,12 +3060,12 @@ void Patchouli::update_action()
                 spell_flash(-33, 170.0, 3);
             if (!frame_timer) {
                 if (frame_index == 4) {
-                    float packet[3] = {0.0f, 0.0f, 0.0f};
-                    spawn_offset(PatchouliObjectStElmoPillarB, 66, 67.0, packet, 3);
+                    float params[3] = {0.0f, 0.0f, 0.0f};
+                    spawn_offset(PatchouliObjectStElmoPillarB, 66, 67.0, params, 3);
                 }
                 if (!frame_timer && frame_index == 5) {
-                    float packet[3] = {0.0f, 0.0f, 0.0f};
-                    spawn_offset(PatchouliObjectStElmoPillarA, -55, 230.0, packet, 3);
+                    float params[3] = {0.0f, 0.0f, 0.0f};
+                    spawn_offset(PatchouliObjectStElmoPillarA, -55, 230.0, params, 3);
                     play_character_sound(50);
                 }
             }
@@ -3069,15 +3077,16 @@ void Patchouli::update_action()
             ++count_0;
             spread_0 += 0.5;
             if (count_0 % 2 == 1 && count_1 < 20) {
-                float packet[3] = {lookup_orientation_sine_quantized_abs(10 * count_0) * spread_0,
+                float params[3] = {lookup_orientation_sine_quantized_abs(10 * count_0) * spread_0,
                                    25.0f, 1.0f};
-                spawn_offset(PatchouliObjectNoachianDeluge, 63, 117.0, packet, 3);
-                packet[0] = lookup_orientation_sine_quantized_abs(10 * count_0) * -spread_0;
-                packet[1] = 25.0f;
-                packet[2] = 1.0f;
-                spawn_offset(PatchouliObjectNoachianDeluge, 63, 117.0, packet, 3);
-                packet[2] = 2.0f;
-                spawn_offset(PatchouliObjectNoachianDeluge, 63, 117.0, packet, 3);
+                spawn_offset(PatchouliObjectNoachianDeluge, 63, 117.0, params, 3);
+                params[SpawnParamHeading] =
+                    lookup_orientation_sine_quantized_abs(10 * count_0) * -spread_0;
+                params[SpawnParamSpeed] = 25.0f;
+                params[SpawnParamVariant] = 1.0f;
+                spawn_offset(PatchouliObjectNoachianDeluge, 63, 117.0, params, 3);
+                params[SpawnParamVariant] = 2.0f;
+                spawn_offset(PatchouliObjectNoachianDeluge, 63, 117.0, params, 3);
                 play_character_sound(2);
                 ++count_1;
             }
@@ -3118,8 +3127,8 @@ void Patchouli::update_action()
                 return;
             }
             if (sequence_time % 5 == 0) {
-                float packet[3] = {0.0f, 0.0f, 3.0f};
-                spawn_offset(PatchouliObjectElementalHarvester, 0, 100.0, packet, 3);
+                float params[3] = {0.0f, 0.0f, 3.0f};
+                spawn_offset(PatchouliObjectElementalHarvester, 0, 100.0, params, 3);
             }
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 next_sequence_block();
@@ -3135,26 +3144,26 @@ void Patchouli::update_action()
             velocity_x = 2.0f;
             velocity_y = 3.5f;
             acceleration_y = 0.05f;
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(PatchouliObjectElementalHarvester, position_x,
-                                           position_y + 100.0, facing, -1, packet, 3);
-            packet[0] = 30.0f;
-            packet[1] = 0.0f;
-            packet[2] = 1.0f;
-            orbit_elemental_harvester(packet, 150.0);
-            packet[0] = -90.0f;
-            packet[1] = 0.0f;
-            packet[2] = 1.0f;
-            orbit_elemental_harvester(packet, 150.0);
-            packet[0] = 150.0f;
-            packet[1] = 0.0f;
-            packet[2] = 1.0f;
-            orbit_elemental_harvester(packet, 150.0);
+                                           position_y + 100.0, facing, -1, params, 3);
+            params[SpawnParamHeading] = 30.0f;
+            params[SpawnParamRadius1] = 0.0f;
+            params[SpawnParamVariant] = 1.0f;
+            orbit_elemental_harvester(params, 150.0);
+            params[SpawnParamHeading] = -90.0f;
+            params[SpawnParamRadius1] = 0.0f;
+            params[SpawnParamVariant] = 1.0f;
+            orbit_elemental_harvester(params, 150.0);
+            params[SpawnParamHeading] = 150.0f;
+            params[SpawnParamRadius1] = 0.0f;
+            params[SpawnParamVariant] = 1.0f;
+            orbit_elemental_harvester(params, 150.0);
             for (float n = 0.0f; n < 4.0f; n = n + 1.0) {
-                packet[0] = n * 90.0 + 45.0;
-                packet[1] = 100.0f;
-                packet[2] = 2.0f;
-                orbit_elemental_harvester(packet, 100.0);
+                params[SpawnParamHeading] = n * 90.0 + 45.0;
+                params[SpawnParamRadius1] = 100.0f;
+                params[SpawnParamVariant] = 2.0f;
+                orbit_elemental_harvester(params, 100.0);
             }
         }
         return;
@@ -3177,10 +3186,10 @@ void Patchouli::update_action()
             emit_effect(CommonEffectSpellCall,
                         20 * static_cast<signed char>(direction) + position_x, position_y + 240.0,
                         direction, 1);
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             // Adds 20 in world X, not 20 * facing.
             spawn_owned_object_via_manager(PatchouliObjectRoyalFlare, position_x + 20.0,
-                                           position_y + 240.0, facing, 1, packet, 3);
+                                           position_y + 240.0, facing, 1, params, 3);
             use_hand_card(0, 5, 60);
             advance_weather_forecast();
             play_character_sound(53);
@@ -3199,13 +3208,13 @@ void Patchouli::update_action()
         if (!sequence_index && !frame_timer && frame_index == 2)
             spell_flash(-10, 85.0, 4);
         if (entry(1)) {
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(PatchouliObjectSilentSelene, position_x, position_y,
-                                           facing, -1, packet, 3);
-            packet[1] = 0.3f;
-            packet[2] = 8.0f;
+                                           facing, -1, params, 3);
+            params[SpawnParamGrowth1] = 0.3f;
+            params[SpawnParamVariant] = 8.0f;
             spawn_owned_object_via_manager(PatchouliObjectSilentSelene, position_x, position_y,
-                                           facing, -1, packet, 3);
+                                           facing, -1, params, 3);
             play_character_sound(55);
             sequence_time = 0;
         }
@@ -3222,12 +3231,12 @@ void Patchouli::update_action()
         if (entry(1)) {
             element_orb_ticks = 1200;
             play_character_sound(59);
-            float packet[3];
+            float params[3];
             for (float n = 0.0f; n < 5.0f; n = n + 1.0) {
-                packet[0] = 72.0 * n;
-                packet[1] = 0.0f;
-                packet[2] = n;
-                spawn_offset(ELEMENT_ORB, 0, 100.0, packet, 3);
+                params[SpawnParamHeading] = 72.0 * n;
+                params[SpawnParamRadius1] = 0.0f;
+                params[SpawnParamVariant] = n;
+                spawn_offset(ELEMENT_ORB, 0, 100.0, params, 3);
             }
         }
         if (!sequence_index && !frame_timer && frame_index == 4)
@@ -3245,8 +3254,8 @@ void Patchouli::update_action()
         if (!sequence_index && !frame_timer && frame_index == 4)
             spell_flash(30, 95.0, 3);
         if (entry(1)) {
-            float packet[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(PatchouliObjectJellyfishPrincess, 0, 210.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 0.0f};
+            spawn_offset(PatchouliObjectJellyfishPrincess, 0, 210.0, params, 3);
             play_character_sound(12);
         }
         return;
@@ -3259,13 +3268,13 @@ void Patchouli::update_action()
             if (frame_index == 4)
                 spell_flash(30, 100.0, 3);
             if (!frame_timer && frame_index == 9) {
-                float packet[3] = {0.0f, 0.0f, 0.0f};
+                float params[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(PatchouliObjectSatelliteHimawari, position_x,
-                                               position_y + 210.0, facing, -1, packet, 3);
-                packet[0] = 180.0f;
-                packet[2] = 1.0f;
+                                               position_y + 210.0, facing, -1, params, 3);
+                params[SpawnParamHeading] = 180.0f;
+                params[SpawnParamVariant] = 1.0f;
                 spawn_owned_object_via_manager(PatchouliObjectSatelliteHimawari, position_x,
-                                               position_y + 210.0, facing, -1, packet, 3);
+                                               position_y + 210.0, facing, -1, params, 3);
                 play_character_sound(57);
             }
         }
@@ -3280,9 +3289,9 @@ void Patchouli::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(PatchouliObjectPhotosynthesis, position_x, 0.0f, facing,
-                                           -1, packet, 3);
+                                           -1, params, 3);
             play_character_sound(58);
         }
         if (!sequence_index && !frame_timer && frame_index == 2)
@@ -3304,15 +3313,16 @@ void Patchouli::update_action()
             ++count_0;
             spread_0 += 0.5;
             if (count_0 % 2 == 1 && count_1 < 20) {
-                float packet[3] = {lookup_orientation_sine_quantized_abs(10 * count_0) * spread_0,
+                float params[3] = {lookup_orientation_sine_quantized_abs(10 * count_0) * spread_0,
                                    25.0f, 1.0f};
-                spawn_offset(PatchouliObjectNoachianDeluge, 71, 115.0, packet, 3);
-                packet[0] = lookup_orientation_sine_quantized_abs(10 * count_0) * -spread_0;
-                packet[1] = 25.0f;
-                packet[2] = 1.0f;
-                spawn_offset(PatchouliObjectNoachianDeluge, 71, 115.0, packet, 3);
-                packet[2] = 2.0f;
-                spawn_offset(PatchouliObjectNoachianDeluge, 71, 115.0, packet, 3);
+                spawn_offset(PatchouliObjectNoachianDeluge, 71, 115.0, params, 3);
+                params[SpawnParamHeading] =
+                    lookup_orientation_sine_quantized_abs(10 * count_0) * -spread_0;
+                params[SpawnParamSpeed] = 25.0f;
+                params[SpawnParamVariant] = 1.0f;
+                spawn_offset(PatchouliObjectNoachianDeluge, 71, 115.0, params, 3);
+                params[SpawnParamVariant] = 2.0f;
+                spawn_offset(PatchouliObjectNoachianDeluge, 71, 115.0, params, 3);
                 play_character_sound(2);
                 ++count_1;
             }
@@ -3367,8 +3377,8 @@ void Patchouli::update_action()
             set_action(FighterStand);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 3) {
-                float packet[3] = {0.0f, 0.0f, 0.0f};
-                spawn_offset(PatchouliObjectMelee, 0, 0.0, packet, 3);
+                float params[3] = {0.0f, 0.0f, 0.0f};
+                spawn_offset(PatchouliObjectMelee, 0, 0.0, params, 3);
             }
             if (!frame_timer && frame_index == 5) {
                 play_shared_sound(SystemSoundSwingLight);
@@ -3525,10 +3535,10 @@ void Patchouli::update_action()
                 zero_velocity_acceleration();
                 acceleration_y = 0.2f;
                 velocity_y = 4.0f;
-                float packet[3];
-                packet[2] = 0.0f;
-                packet[1] = 12.0f;
-                ring_spring_wind_surface(packet);
+                float params[3];
+                params[SpawnParamVariant] = 0.0f;
+                params[SpawnParamSpeed] = 12.0f;
+                ring_spring_wind_surface(params);
                 return;
             }
         }
@@ -3555,10 +3565,10 @@ void Patchouli::update_action()
                 zero_velocity_acceleration();
                 acceleration_y = 0.2f;
                 velocity_y = 4.0f;
-                float packet[3];
-                packet[2] = 0.0f;
-                packet[1] = 12.0f;
-                ring_spring_wind_surface(packet);
+                float params[3];
+                params[SpawnParamVariant] = 0.0f;
+                params[SpawnParamSpeed] = 12.0f;
+                ring_spring_wind_surface(params);
                 return;
             }
         }

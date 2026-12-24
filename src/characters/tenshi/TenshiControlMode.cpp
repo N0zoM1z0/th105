@@ -121,9 +121,9 @@ void Tenshi::update_control_mode()
         }
         float params[3];
         if (pillar_rain_tick % period == 0) {
-            params[0] = static_cast<float>(RANDOM_BELOW(40)) + 70.0;
-            params[1] = 6.0f;
-            params[2] = 9.0f;
+            params[SpawnParamHeading] = static_cast<float>(RANDOM_BELOW(40)) + 70.0;
+            params[SpawnParamSpeed] = 6.0f;
+            params[SpawnParamVariant] = 9.0f;
             spawn_owned_object_via_manager(TenshiStoryObjectEarthCalmingStone,
                                            static_cast<float>(RANDOM_BELOW(1000)) + 120.0, 900.0f,
                                            facing, 1, params, 3);
@@ -185,9 +185,9 @@ void Tenshi::update_control_mode()
         if (current_action == TenshiScarletWeatherRhapsodyTerrainStage && sequence_index == 1) {
             if (state_3 == 1 && attack_state.health <= 7500) {
                 remaining_4 = 2.0f;
-                params[0] = 0.0f;
-                params[1] = 0.0f;
-                params[2] = 18.0f;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 18.0f;
                 control_phase = 1;
                 state_3 = 2;
                 melee_invulnerable_time = 180;
@@ -199,9 +199,9 @@ void Tenshi::update_control_mode()
             }
             if (state_3 == 2 && attack_state.health <= 5000) {
                 remaining_4 = 2.0f;
-                params[0] = 0.0f;
-                params[1] = 0.0f;
-                params[2] = 18.0f;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 18.0f;
                 control_phase = 1;
                 state_3 = 3;
                 melee_invulnerable_time = 180;
@@ -213,9 +213,9 @@ void Tenshi::update_control_mode()
             }
             if (state_3 == 3 && attack_state.health <= 2500) {
                 remaining_4 = 2.0f;
-                params[0] = 0.0f;
-                params[1] = 0.0f;
-                params[2] = 18.0f;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 18.0f;
                 control_phase = 1;
                 state_3 = 4;
                 melee_invulnerable_time = 180;

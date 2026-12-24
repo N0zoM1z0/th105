@@ -13,9 +13,9 @@ using namespace th105;
 // 0x00657150: initial state of each TenshiObject action.
 namespace th105 {
 
-#define SPAWN_CHILD(a, x, y, l) spawn_parented_related_object(a, x, y, facing, l, payload, 3)
+#define SPAWN_CHILD(a, x, y, l) spawn_parented_related_object(a, x, y, facing, l, params, 3)
 #define SPAWN_FREE(a, l) \
-    spawn_unparented_related_object(a, position_x, position_y, facing, l, payload, 3)
+    spawn_unparented_related_object(a, position_x, position_y, facing, l, params, 3)
 
 __forceinline static float random_float(int n)
 {
@@ -43,27 +43,27 @@ void TenshiObject::finalize_action()
     work_short_4 = 0;
     switch (current_action) {
     case TenshiObjectShotB: {
-        float payload[3];
+        float params[3];
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 2;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 2;
             attack_state.remaining_hits = 1;
             SPAWN_FREE(TenshiObjectShotB, 1);
-            payload[2] = 3;
+            params[SpawnParamVariant] = 3;
             SPAWN_FREE(TenshiObjectShotB, 1);
         }
         if (sequence_index == 3)
             rotation_y = 60;
         if (sequence_index == 4) {
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 2;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 2;
             attack_state.remaining_hits = 6;
             SPAWN_FREE(TenshiObjectShotB, 1);
-            payload[2] = 3;
+            params[SpawnParamVariant] = 3;
             SPAWN_FREE(TenshiObjectShotB, 1);
         }
         return;
@@ -180,15 +180,15 @@ void TenshiObject::finalize_action()
         }
         return;
     case TenshiObjectHisouNoIkou: {
-        float payload[3];
+        float params[3];
         attack_state.skill_index = 2;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             scale_3 = 1;
             scale_x = 32;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 0;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 0;
             SPAWN_CHILD(TenshiObjectHisouNoIkou, position_x, position_y, draw_layer);
             rotation_z = spawn_params[SpawnParamHeading];
             scale_y = 0;
@@ -215,9 +215,9 @@ void TenshiObject::finalize_action()
         if (sequence_index == 5) {
             scale_x = 32;
             scale_3 = 2;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 4;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 4;
             SPAWN_CHILD(TenshiObjectHisouNoIkou, position_x, position_y, draw_layer);
             rotation_z = spawn_params[SpawnParamHeading];
             scale_y = 0;
@@ -418,7 +418,7 @@ void TenshiObject::finalize_action()
         }
         return;
     case TenshiObjectScarletWeatherRhapsody: {
-        float payload[3];
+        float params[3];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             float scale = random_float(10) * 0.1f;
@@ -433,9 +433,9 @@ void TenshiObject::finalize_action()
             rotation_z = spawn_params[SpawnParamHeading];
             attack_state.remaining_hits = 1;
             scale_y = 2;
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0;
-            payload[2] = 5;
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 5;
             SPAWN_CHILD(TenshiObjectScarletWeatherRhapsody, position_x, position_y, 1);
         }
         if (sequence_index == 6)
@@ -467,10 +467,10 @@ void TenshiObject::finalize_action()
         }
         return;
     case TenshiStoryObjectEarthCalmingStone: {
-        float payload[3];
+        float params[3];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            pillar_0 = spawn_params[SpawnParamHeading];
+            pillar_0 = spawn_params[SpawnParamOrdinal0];
             offset_0 = 200;
             attack_state.remaining_hits = 1;
             replace_auxiliary_sprite(990);
@@ -483,7 +483,7 @@ void TenshiObject::finalize_action()
         if (sequence_index == 1) {
             scale_x = 1.5f;
             scale_y = 1.5f;
-            pillar_0 = spawn_params[SpawnParamHeading];
+            pillar_0 = spawn_params[SpawnParamOrdinal0];
             attack_state.remaining_hits = 1;
             set_velocity_polar(-90, spawn_params[SpawnParamSpeed]);
             replace_auxiliary_sprite(990);
@@ -509,9 +509,9 @@ void TenshiObject::finalize_action()
         }
         if (sequence_index == 9) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 10;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 10;
             SPAWN_CHILD(TenshiStoryObjectEarthCalmingStone, position_x,
                         stage_surface_height_at_x(this), -1);
             replace_auxiliary_sprite(990);
@@ -537,7 +537,7 @@ void TenshiObject::finalize_action()
         }
         return;
     case TenshiStoryObjectScarletWeatherRhapsody: {
-        float payload[3];
+        float params[3];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             rotation_z = random_float(360);
@@ -550,19 +550,19 @@ void TenshiObject::finalize_action()
             float scale = random_float(10) * 0.1f;
             scale_y = scale_x = scale + 0.5;
             position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                             spawn_params[SpawnParamSpeed] * facing +
+                             spawn_params[SpawnParamRadius1] * facing +
                          owner_character->position_x;
             position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                             spawn_params[SpawnParamSpeed] +
+                             spawn_params[SpawnParamRadius1] +
                          owner_character->position_y;
         }
         if (sequence_index == 2) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = spawn_params[SpawnParamHeading];
             scale_y = 0.1f;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 5;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 5;
             attack_state.remaining_hits = 1;
             SPAWN_FREE(TenshiStoryObjectScarletWeatherRhapsody, 1);
         }
@@ -573,9 +573,9 @@ void TenshiObject::finalize_action()
             rotation_z = spawn_params[SpawnParamHeading];
             scale_y = 0;
             counter_0 = 1;
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0;
-            payload[2] = 6;
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 6;
             SPAWN_CHILD(TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y, 1);
         }
         if (sequence_index == 8) {
@@ -590,9 +590,9 @@ void TenshiObject::finalize_action()
         if (sequence_index == 9) {
             rotation_z = spawn_params[SpawnParamHeading];
             attack_state.remaining_hits = 1;
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0;
-            payload[2] = 11;
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 11;
             SPAWN_CHILD(TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y, 1);
         }
         if (sequence_index == 12)
@@ -600,9 +600,9 @@ void TenshiObject::finalize_action()
         if (sequence_index == 13) {
             owner_character->play_character_sound(56);
             sequence_time = 0;
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 180;
-            payload[2] = 9;
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 180;
+            params[SpawnParamVariant] = 9;
             SPAWN_CHILD(TenshiStoryObjectScarletWeatherRhapsody,
                         lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                                 100.0 * facing +
@@ -631,7 +631,7 @@ void TenshiObject::finalize_action()
         }
         return;
     case Tenshi::FINALE_TERRAIN_SEGMENT: {
-        float payload[3];
+        float params[3];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index <= 7) {
             if (g_announced_weather == WEATHER_RANDOM) {
@@ -644,18 +644,18 @@ void TenshiObject::finalize_action()
             aux_sprite->position_x = position_x;
             aux_sprite->position_y = -owner_character->terrain_backdrop_shift;
             aux_sprite->facing = facing;
-            payload[1] = 20;
-            payload[2] = 4;
+            params[SpawnParamSpeed] = 20;
+            params[SpawnParamVariant] = 4;
             for (float n = 0; n < 8; n += 1.0) {
-                payload[0] = random_float(30) + n * 45.0;
-                if (payload[0] >= 0 && payload[0] <= 180)
+                params[SpawnParamHeading] = random_float(30) + n * 45.0;
+                if (params[SpawnParamHeading] >= 0 && params[SpawnParamHeading] <= 180)
                     spawn_unparented_related_object(TenshiObjectPunishmentPillar, position_x,
                                                     stage_surface_height_at_x(this), facing, 1,
-                                                    payload, 3);
+                                                    params, 3);
                 else
                     spawn_unparented_related_object(TenshiObjectPunishmentPillar, position_x,
                                                     stage_surface_height_at_x(this), facing, -1,
-                                                    payload, 3);
+                                                    params, 3);
             }
         }
         return;

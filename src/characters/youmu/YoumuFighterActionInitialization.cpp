@@ -10,9 +10,9 @@ using namespace th105;
 void Youmu::finalize_action()
 {
     if (phantom_spawn_requested == 0) {
-        float payload[3] = {0, 0, 0};
+        float params[3] = {0, 0, 0};
         spawn_owned_object_via_manager(PHANTOM_OBJECT, position_x - facing * 600,
-                                       position_y + 100.0, facing, -1, payload, 3);
+                                       position_y + 100.0, facing, -1, params, 3);
         phantom_spawn_requested = 1;
     }
 

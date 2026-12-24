@@ -71,9 +71,9 @@ unsigned char Remilia::handle_character_event(int event_code)
 
     case StoryCommandCarriedAway: {
         set_action(FighterStoryEvent8Action);
-        float copied_words[3] = {0.0f, 0.0f, 0.0f};
+        float params[3] = {0.0f, 0.0f, 0.0f};
         spawn_owned_object_via_manager(FighterObjectStoryCarrier, position_x, position_y, 1, 1,
-                                       copied_words, 3);
+                                       params, 3);
         return false;
     }
 

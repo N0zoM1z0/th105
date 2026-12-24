@@ -87,7 +87,7 @@ __forceinline void Yuyuko::release_flight(int sequence)
     }
 }
 
-__forceinline void Yuyuko::spawn_offset(int object, int xoff, double yoff, float *packet, int count)
+__forceinline void Yuyuko::spawn_offset(int object, int xoff, double yoff, float *params, int count)
 {
     int direction = static_cast<unsigned char>(facing);
     float y = yoff == 0.0 ? position_y
@@ -100,7 +100,7 @@ __forceinline void Yuyuko::spawn_offset(int object, int xoff, double yoff, float
                    ? static_cast<float>(position_x - (-xoff * static_cast<signed char>(direction)))
                    : static_cast<float>(xoff * static_cast<signed char>(direction) +
                                         static_cast<double>(position_x)));
-    spawn_owned_object_via_manager(object, x, y, direction, 1, packet, count);
+    spawn_owned_object_via_manager(object, x, y, direction, 1, params, count);
 }
 
 __forceinline Character *Yuyuko::peer()
@@ -130,8 +130,8 @@ __forceinline void Yuyuko::decelerate(double amount, bool clear)
 
 __forceinline void Yuyuko::spawn_melee(float variant, int xoff, double height)
 {
-    float packet[3] = {0.0f, 0.0f, variant};
-    spawn_offset(YuyukoObjectMelee, xoff, height, packet, 3);
+    float params[3] = {0.0f, 0.0f, variant};
+    spawn_offset(YuyukoObjectMelee, xoff, height, params, 3);
 }
 
 __forceinline void Yuyuko::charge_flash(int xoff, double height)
@@ -161,34 +161,36 @@ __forceinline void Yuyuko::fan_charge()
     next_sequence_block();
 }
 
-__forceinline void Yuyuko::circle_shot_c(float *packet)
+__forceinline void Yuyuko::circle_shot_c(float *params)
 {
     spawn_owned_object_via_manager(
         YuyukoObjectShotC,
-        lookup_orientation_cosine_quantized_abs(-packet[0]) * 100.0 * facing + position_x,
-        lookup_orientation_sine_quantized_abs(packet[0]) * 100.0 + position_y + 100.0, facing, 1,
-        packet, 3);
+        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 100.0 * facing +
+            position_x,
+        lookup_orientation_sine_quantized_abs(params[SpawnParamHeading]) * 100.0 + position_y +
+            100.0,
+        facing, 1, params, 3);
 }
 
-__forceinline void Yuyuko::spread_yuukochou_loop(float *packet, double base, int count)
+__forceinline void Yuyuko::spread_yuukochou_loop(float *params, double base, int count)
 {
     for (int n = 0; n < count; ++n) {
-        packet[0] = base - n * 10;
-        spawn_offset(YuyukoObjectYuukochou, 38, 177.0, packet, 3);
+        params[SpawnParamHeading] = base - n * 10;
+        spawn_offset(YuyukoObjectYuukochou, 38, 177.0, params, 3);
     }
 }
 
 __forceinline void Yuyuko::spread_yuukochou(double base)
 {
-    float packet[3];
-    packet[1] = 6.0f;
-    packet[2] = 12.0f;
+    float params[3];
+    params[SpawnParamSpeed] = 6.0f;
+    params[SpawnParamVariant] = 12.0f;
     if (skill_levels[YuyukoLevelYuukochou] >= 4)
-        spread_yuukochou_loop(packet, base, 6);
+        spread_yuukochou_loop(params, base, 6);
     else if (skill_levels[YuyukoLevelYuukochou] >= 1)
-        spread_yuukochou_loop(packet, base, 5);
+        spread_yuukochou_loop(params, base, 5);
     else
-        spread_yuukochou_loop(packet, base, 4);
+        spread_yuukochou_loop(params, base, 4);
     charge_card_gauge(50);
     consume_spirit(200, 120);
     play_character_sound(10);
@@ -196,11 +198,11 @@ __forceinline void Yuyuko::spread_yuukochou(double base)
 
 __forceinline void Yuyuko::fire_koushi_no_rei(float angle)
 {
-    float packet[3];
-    packet[1] = 6.0f;
-    packet[2] = 12.0f;
-    packet[0] = angle;
-    spawn_offset(YuyukoObjectKoushiNoRei, 38, 177.0, packet, 3);
+    float params[3];
+    params[SpawnParamSpeed] = 6.0f;
+    params[SpawnParamVariant] = 12.0f;
+    params[SpawnParamHeading] = angle;
+    spawn_offset(YuyukoObjectKoushiNoRei, 38, 177.0, params, 3);
     charge_card_gauge(50);
     consume_spirit(200, 120);
     play_character_sound(6);
@@ -210,20 +212,21 @@ __forceinline void Yuyuko::arc_sphere_bloom_emit(float limit, double angle_scale
                                                  double speed_scale)
 {
     if (counter_1 < limit) {
-        float packet[4];
-        packet[0] = 80.0 - counter_1 * 9.0;
-        packet[1] =
+        float params[4];
+        params[SpawnParamHeading] = 80.0 - counter_1 * 9.0;
+        params[SpawnParamSpeed] =
             lookup_orientation_sine_quantized_abs(counter_1 * angle_scale) * speed_scale + 2.0;
-        packet[2] = 0.0f;
-        packet[3] = counter_1;
+        params[SpawnParamVariant] = 0.0f;
+        params[SpawnParamUnread3] = counter_1;
         spawn_owned_object_via_manager(
             YuyukoObjectSphereBloom,
-            (lookup_orientation_cosine_quantized_abs(-packet[0]) * 100.0 +
+            (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 100.0 +
              (counter_1 * 5.0 - 85.0)) *
                     facing +
                 position_x,
-            lookup_orientation_sine_quantized_abs(-packet[0]) * 40.0 + (position_y + 120.0), facing,
-            1, packet, 4);
+            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 40.0 +
+                (position_y + 120.0),
+            facing, 1, params, 4);
     }
     counter_1 += 1.0;
 }
@@ -231,12 +234,12 @@ __forceinline void Yuyuko::arc_sphere_bloom_emit(float limit, double angle_scale
 __forceinline void Yuyuko::spread_mishou_no_hikari(int step, double bias, bool ground_first)
 {
     attack_state.collision_result = th105::CollisionHitConfirm;
-    float packet[3] = {0.0f, 0.0f, 0.0f};
-    spawn_offset(YuyukoObjectMishouNoHikari, 95, 150.0, packet, 3);
-    packet[2] = 1.0f;
+    float params[3] = {0.0f, 0.0f, 0.0f};
+    spawn_offset(YuyukoObjectMishouNoHikari, 95, 150.0, params, 3);
+    params[SpawnParamVariant] = 1.0f;
     for (int n = 0; n < step * 5; n += step) {
-        packet[0] = n - bias;
-        spawn_offset(YuyukoObjectMishouNoHikari, 95, 150.0, packet, 3);
+        params[SpawnParamAmplitude0] = n - bias;
+        spawn_offset(YuyukoObjectMishouNoHikari, 95, 150.0, params, 3);
     }
     if (ground_first) {
         charge_card_gauge(50);
@@ -254,12 +257,12 @@ __forceinline void Yuyuko::ring_shikkai_houkou(float variant)
     consume_spirit(200, 120);
     play_character_sound(13);
     attack_state.collision_result = th105::CollisionHitConfirm;
-    float packet[3];
+    float params[3];
     int n = 0;
     for (int angle = 0; angle < 360; ++n, angle += 60) {
-        packet[0] = angle;
-        packet[1] = 300.0f;
-        packet[2] = variant;
+        params[SpawnParamAngle0] = angle;
+        params[SpawnParamRadius1] = 300.0f;
+        params[SpawnParamVariant] = variant;
         spawn_owned_object_via_manager(
             YuyukoObjectShikkaiHoukou,
             (lookup_orientation_cosine_quantized_abs(static_cast<float>(n) * 60.0) * 300.0 + 50.0) *
@@ -267,14 +270,14 @@ __forceinline void Yuyuko::ring_shikkai_houkou(float variant)
                 position_x,
             lookup_orientation_sine_quantized_abs(static_cast<float>(n) - 6.0) * 300.0 +
                 (position_y + 170.0),
-            facing, 1, packet, 3);
+            facing, 1, params, 3);
     }
 }
 
 __forceinline void Yuyuko::petal_sakasa_byoubu(int xoff, double height)
 {
-    float packet[3] = {static_cast<unsigned>(selector_random_roll(360)), 0.0f, 0.0f};
-    spawn_offset(YuyukoObjectSakasaByoubu, xoff, height, packet, 3);
+    float params[3] = {static_cast<unsigned>(selector_random_roll(360)), 0.0f, 0.0f};
+    spawn_offset(YuyukoObjectSakasaByoubu, xoff, height, params, 3);
 }
 
 __forceinline void Yuyuko::spell_flash(int xoff, double height, int outcome)
@@ -290,44 +293,48 @@ __forceinline void Yuyuko::spell_flash(int xoff, double height, int outcome)
     advance_weather_forecast();
 }
 
-__forceinline void Yuyuko::orbit_spell(int object, float *packet, bool reverse)
+__forceinline void Yuyuko::orbit_spell(int object, float *params, bool reverse)
 {
     if (reverse) {
         spawn_owned_object_via_manager(
             object,
-            position_x - lookup_orientation_cosine_quantized_abs(-packet[0]) * 100.0 * facing,
-            lookup_orientation_sine_quantized_abs(-packet[0]) * 100.0 + position_y + 100.0, -facing,
-            1, packet, 3);
+            position_x - lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                             100.0 * facing,
+            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 100.0 + position_y +
+                100.0,
+            -facing, 1, params, 3);
     } else {
         spawn_owned_object_via_manager(
             object,
-            lookup_orientation_cosine_quantized_abs(-packet[0]) * 100.0 * facing + position_x,
-            lookup_orientation_sine_quantized_abs(-packet[0]) * 100.0 + position_y + 100.0, facing,
-            1, packet, 3);
+            lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 100.0 * facing +
+                position_x,
+            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 100.0 + position_y +
+                100.0,
+            facing, 1, params, 3);
     }
 }
 
 __forceinline void Yuyuko::ring_spell(int object, bool growing)
 {
-    float packet[3];
+    float params[3];
     for (float n = 0.0f; n < 12.0f; n = n + 1.0) {
         double angle = n * 30.0;
-        packet[0] = angle;
-        packet[1] = growing ? static_cast<float>(speed_1 + 4.0) : 4.0f;
-        packet[2] = 0.0f;
-        orbit_spell(object, packet, false);
-        packet[0] = angle;
-        packet[1] = growing ? static_cast<float>(speed_1 + 4.0) : 4.0f;
-        packet[2] = 0.0f;
-        orbit_spell(object, packet, true);
-        packet[0] = angle + 15.0;
-        packet[1] = growing ? static_cast<float>(speed_1 + 7.0) : 7.0f;
-        packet[2] = 2.0f;
-        orbit_spell(object, packet, false);
-        packet[0] = angle + 15.0;
-        packet[1] = growing ? static_cast<float>(speed_1 + 7.0) : 7.0f;
-        packet[2] = 2.0f;
-        orbit_spell(object, packet, true);
+        params[SpawnParamHeading] = angle;
+        params[SpawnParamSpeed] = growing ? static_cast<float>(speed_1 + 4.0) : 4.0f;
+        params[SpawnParamVariant] = 0.0f;
+        orbit_spell(object, params, false);
+        params[SpawnParamHeading] = angle;
+        params[SpawnParamSpeed] = growing ? static_cast<float>(speed_1 + 4.0) : 4.0f;
+        params[SpawnParamVariant] = 0.0f;
+        orbit_spell(object, params, true);
+        params[SpawnParamHeading] = angle + 15.0;
+        params[SpawnParamSpeed] = growing ? static_cast<float>(speed_1 + 7.0) : 7.0f;
+        params[SpawnParamVariant] = 2.0f;
+        orbit_spell(object, params, false);
+        params[SpawnParamHeading] = angle + 15.0;
+        params[SpawnParamSpeed] = growing ? static_cast<float>(speed_1 + 7.0) : 7.0f;
+        params[SpawnParamVariant] = 2.0f;
+        orbit_spell(object, params, true);
     }
     play_character_sound(50);
 }
@@ -336,18 +343,18 @@ __forceinline void Yuyuko::pair_ageha_shisou(bool air)
 {
     float radius = static_cast<float>(static_cast<unsigned>(selector_random_roll(125))) + 50.0;
     float height = count_0 * 60.0 + 100.0;
-    float packet[3] = {5.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(10))),
+    float params[3] = {5.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(10))),
                        35.0f, 12.0f};
     spawn_owned_object_via_manager(YuyukoObjectAgehaShisou, signed_facing() * radius + position_x,
-                                   air ? (position_y + height) : height, facing, -1, packet, 3);
+                                   air ? (position_y + height) : height, facing, -1, params, 3);
     spawn_owned_object_via_manager(YuyukoObjectAgehaShisou, position_x - signed_facing() * radius,
                                    air ? static_cast<float>(position_y + height) : height, facing,
-                                   1, packet, 3);
+                                   1, params, 3);
     play_character_sound(16);
     ++count_0;
 }
 
-__forceinline void Yuyuko::difficulty_story_meikai_mystery_spot(float *packet, bool every_wave)
+__forceinline void Yuyuko::difficulty_story_meikai_mystery_spot(float *params, bool every_wave)
 {
     float phase = static_cast<unsigned>(selector_random_roll(360));
     if (!every_wave)
@@ -356,9 +363,9 @@ __forceinline void Yuyuko::difficulty_story_meikai_mystery_spot(float *packet, b
     for (int angle = 0; angle < 360; ++n, angle += 40) {
         if (every_wave)
             play_character_sound(13);
-        packet[0] = angle + phase;
-        packet[1] = 700.0f;
-        packet[2] = 0.0f;
+        params[SpawnParamHeading] = angle + phase;
+        params[SpawnParamRadius1] = 700.0f;
+        params[SpawnParamVariant] = 0.0f;
         spawn_owned_object_via_manager(
             YuyukoStoryObjectMeikaiMysterySpot,
             (lookup_orientation_cosine_quantized_abs(static_cast<float>(n) * 60.0) * 300.0 + 50.0) *
@@ -366,22 +373,22 @@ __forceinline void Yuyuko::difficulty_story_meikai_mystery_spot(float *packet, b
                 position_x,
             lookup_orientation_sine_quantized_abs(static_cast<float>(n) - 6.0) * 300.0 +
                 (position_y + 170.0),
-            facing, 1, packet, 3);
+            facing, 1, params, 3);
     }
 }
 
-__forceinline void Yuyuko::difficulty_story_chou_no_hane(float *packet, int period, double turn)
+__forceinline void Yuyuko::difficulty_story_chou_no_hane(float *params, int period, double turn)
 {
     if (!sequence_time)
         roll_1 = static_cast<unsigned>(selector_random_roll(360));
     if (sequence_time % period == 0 && counter_0 <= 100.0f) {
         play_character_sound(10);
-        packet[0] = counter_0 * turn + roll_1;
-        packet[1] = 6.0f;
-        packet[2] = 0.0f;
-        spawn_offset(YuyukoStoryObjectChouNoHane, 0, 120.0, packet, 3);
-        packet[2] = 5.0f;
-        spawn_offset(YuyukoStoryObjectChouNoHane, 0, 120.0, packet, 3);
+        params[SpawnParamHeading] = counter_0 * turn + roll_1;
+        params[SpawnParamSpeed] = 6.0f;
+        params[SpawnParamVariant] = 0.0f;
+        spawn_offset(YuyukoStoryObjectChouNoHane, 0, 120.0, params, 3);
+        params[SpawnParamVariant] = 5.0f;
+        spawn_offset(YuyukoStoryObjectChouNoHane, 0, 120.0, params, 3);
         counter_0 += 1.0;
     }
 }
@@ -1626,32 +1633,32 @@ void Yuyuko::update_action()
                     if (count_0 % 10 == 1 && count_1 < 3) {
                         attack_state.collision_result = th105::CollisionHitConfirm;
                         charge_card_gauge(10);
-                        float packet[3];
+                        float params[3];
                         for (n = 0; n < 5; ++n) {
-                            packet[0] = tilt_2 + (count_1 + 3) * n * 5 -
-                                        static_cast<float>(10 * (count_1 + 3));
-                            packet[1] = 1.0f;
-                            packet[2] = count_1;
-                            spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
+                            params[SpawnParamHeading] = tilt_2 + (count_1 + 3) * n * 5 -
+                                                        static_cast<float>(10 * (count_1 + 3));
+                            params[SpawnParamSpeed] = 1.0f;
+                            params[SpawnParamVariant] = count_1;
+                            spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
                         }
-                        packet[2] = count_1 + 16.0;
-                        spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
+                        params[SpawnParamVariant] = count_1 + 16.0;
+                        spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
                         play_character_sound(1);
                         ++count_1;
                     }
                 } else if (count_0 % 10 == 1 && count_1 < 4) {
                     attack_state.collision_result = th105::CollisionHitConfirm;
                     charge_card_gauge(10);
-                    float packet[3];
+                    float params[3];
                     for (n = 0; n < 5; ++n) {
-                        packet[0] =
+                        params[SpawnParamHeading] =
                             tilt_2 + (count_1 + 2) * n * 5 - static_cast<float>(10 * (count_1 + 2));
-                        packet[1] = 1.0f;
-                        packet[2] = count_1;
-                        spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
+                        params[SpawnParamSpeed] = 1.0f;
+                        params[SpawnParamVariant] = count_1;
+                        spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
                     }
-                    packet[2] = count_1 + 16.0;
-                    spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
+                    params[SpawnParamVariant] = count_1 + 16.0;
+                    spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
                     play_character_sound(1);
                     ++count_1;
                 }
@@ -1685,13 +1692,13 @@ void Yuyuko::update_action()
                     if (count_0 % 10 == 1 && count_1 < 3) {
                         attack_state.collision_result = th105::CollisionHitConfirm;
                         charge_card_gauge(10);
-                        float packet[3];
+                        float params[3];
                         for (n = 0; n < 5; ++n) {
-                            packet[0] = tilt_2 + (count_1 + 3) * n * 5 -
-                                        static_cast<float>(10 * (count_1 + 3));
-                            packet[1] = 1.0f;
-                            packet[2] = count_1;
-                            spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
+                            params[SpawnParamHeading] = tilt_2 + (count_1 + 3) * n * 5 -
+                                                        static_cast<float>(10 * (count_1 + 3));
+                            params[SpawnParamSpeed] = 1.0f;
+                            params[SpawnParamVariant] = count_1;
+                            spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
                         }
 
                         play_character_sound(1);
@@ -1700,13 +1707,13 @@ void Yuyuko::update_action()
                 } else if (count_0 % 10 == 1 && count_1 < 3) {
                     attack_state.collision_result = th105::CollisionHitConfirm;
                     charge_card_gauge(10);
-                    float packet[3];
+                    float params[3];
                     for (n = 0; n < 5; ++n) {
-                        packet[0] =
+                        params[SpawnParamHeading] =
                             tilt_2 + (count_1 + 2) * n * 5 - static_cast<float>(10 * (count_1 + 2));
-                        packet[1] = 1.0f;
-                        packet[2] = count_1;
-                        spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
+                        params[SpawnParamSpeed] = 1.0f;
+                        params[SpawnParamVariant] = count_1;
+                        spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
                     }
 
                     play_character_sound(1);
@@ -1743,28 +1750,28 @@ void Yuyuko::update_action()
         }
         if (flag_0 == 1) {
             if (count_1 % 3 == 0 && count_2 < 4) {
-                float packet[3];
+                float params[3];
                 for (n = 0; n < 30; n += 10) {
-                    packet[0] = -20 * count_2;
-                    packet[1] = n + 10.0;
-                    packet[2] = count_2 + 12.0;
+                    params[SpawnParamHeading] = -20 * count_2;
+                    params[SpawnParamSpeed] = n + 10.0;
+                    params[SpawnParamVariant] = count_2 + 12.0;
                     spawn_owned_object_via_manager(
                         YuyukoObjectShotB, position_x,
                         lookup_orientation_sine_quantized_abs(20 * count_2) * 150.0 + position_y +
                             50.0,
-                        facing, 1, packet, 3);
+                        facing, 1, params, 3);
                 }
                 for (n = 4; n; --n) {
-                    packet[0] = static_cast<unsigned>(selector_random_roll(360));
-                    packet[1] =
+                    params[SpawnParamHeading] = static_cast<unsigned>(selector_random_roll(360));
+                    params[SpawnParamSpeed] =
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(50))) * 0.1f +
                         5.0;
-                    packet[2] = count_2 + 4.0;
+                    params[SpawnParamVariant] = count_2 + 4.0;
                     spawn_owned_object_via_manager(
                         YuyukoObjectShotB, position_x,
                         lookup_orientation_sine_quantized_abs(20 * count_2) * 150.0 + position_y +
                             50.0,
-                        facing, 1, packet, 3);
+                        facing, 1, params, 3);
                 }
                 ++count_2;
             }
@@ -1806,32 +1813,32 @@ void Yuyuko::update_action()
                     if (count_0 % 10 == 1 && count_1 < 3) {
                         attack_state.collision_result = th105::CollisionHitConfirm;
                         charge_card_gauge(10);
-                        float packet[3];
+                        float params[3];
                         for (n = 0; n < 5; ++n) {
-                            packet[0] = tilt_2 + (count_1 + 3) * n * 5 -
-                                        static_cast<float>(10 * (count_1 + 3));
-                            packet[1] = 1.0f;
-                            packet[2] = count_1;
-                            spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
+                            params[SpawnParamHeading] = tilt_2 + (count_1 + 3) * n * 5 -
+                                                        static_cast<float>(10 * (count_1 + 3));
+                            params[SpawnParamSpeed] = 1.0f;
+                            params[SpawnParamVariant] = count_1;
+                            spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
                         }
-                        packet[2] = count_1 + 16.0;
-                        spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
+                        params[SpawnParamVariant] = count_1 + 16.0;
+                        spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
                         play_character_sound(1);
                         ++count_1;
                     }
                 } else if (count_0 % 10 == 1 && count_1 < 4) {
                     attack_state.collision_result = th105::CollisionHitConfirm;
                     charge_card_gauge(10);
-                    float packet[3];
+                    float params[3];
                     for (n = 0; n < 5; ++n) {
-                        packet[0] =
+                        params[SpawnParamHeading] =
                             tilt_2 + (count_1 + 2) * n * 5 - static_cast<float>(10 * (count_1 + 2));
-                        packet[1] = 1.0f;
-                        packet[2] = count_1;
-                        spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
+                        params[SpawnParamSpeed] = 1.0f;
+                        params[SpawnParamVariant] = count_1;
+                        spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
                     }
-                    packet[2] = count_1 + 16.0;
-                    spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
+                    params[SpawnParamVariant] = count_1 + 16.0;
+                    spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
                     play_character_sound(1);
                     ++count_1;
                 }
@@ -1886,32 +1893,32 @@ void Yuyuko::update_action()
                     if (count_0 % 10 == 1 && count_1 < 3) {
                         attack_state.collision_result = th105::CollisionHitConfirm;
                         charge_card_gauge(10);
-                        float packet[3];
+                        float params[3];
                         for (n = 0; n < 5; ++n) {
-                            packet[0] = tilt_2 + (count_1 + 3) * n * 5 -
-                                        static_cast<float>(10 * (count_1 + 3));
-                            packet[1] = 1.0f;
-                            packet[2] = count_1;
-                            spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
+                            params[SpawnParamHeading] = tilt_2 + (count_1 + 3) * n * 5 -
+                                                        static_cast<float>(10 * (count_1 + 3));
+                            params[SpawnParamSpeed] = 1.0f;
+                            params[SpawnParamVariant] = count_1;
+                            spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
                         }
-                        packet[2] = count_1 + 16.0;
-                        spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
+                        params[SpawnParamVariant] = count_1 + 16.0;
+                        spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
                         play_character_sound(1);
                         ++count_1;
                     }
                 } else if (count_0 % 10 == 1 && count_1 < 4) {
                     attack_state.collision_result = th105::CollisionHitConfirm;
                     charge_card_gauge(10);
-                    float packet[3];
+                    float params[3];
                     for (n = 0; n < 5; ++n) {
-                        packet[0] =
+                        params[SpawnParamHeading] =
                             tilt_2 + (count_1 + 2) * n * 5 - static_cast<float>(10 * (count_1 + 2));
-                        packet[1] = 1.0f;
-                        packet[2] = count_1;
-                        spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
+                        params[SpawnParamSpeed] = 1.0f;
+                        params[SpawnParamVariant] = count_1;
+                        spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
                     }
-                    packet[2] = count_1 + 16.0;
-                    spawn_offset(YuyukoObjectShotB, 60, 160.0, packet, 3);
+                    params[SpawnParamVariant] = count_1 + 16.0;
+                    spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
                     play_character_sound(1);
                     ++count_1;
                 }
@@ -1986,12 +1993,12 @@ void Yuyuko::update_action()
                 play_character_sound(2);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
-                float packet[3] = {-135 - 10 * count_2, 8.0f, 1.0f};
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
-                packet[0] = 0.0f;
-                packet[1] = 0.0f;
-                packet[2] = 0.0f;
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
+                float params[3] = {-135 - 10 * count_2, 8.0f, 1.0f};
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, params, 3);
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 0.0f;
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, params, 3);
                 ++count_2;
             }
             ++count_1;
@@ -2001,12 +2008,12 @@ void Yuyuko::update_action()
                 play_character_sound(2);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
-                float packet[3] = {-120 - 7 * count_2, 8.0f, 1.0f};
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
-                packet[0] = 0.0f;
-                packet[1] = 0.0f;
-                packet[2] = 0.0f;
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
+                float params[3] = {-120 - 7 * count_2, 8.0f, 1.0f};
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, params, 3);
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 0.0f;
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, params, 3);
                 ++count_2;
             }
             ++count_1;
@@ -2047,20 +2054,20 @@ void Yuyuko::update_action()
             play_character_sound(3);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
-            float packet[3] = {0.0f, 15.0f, 3.0f};
-            spawn_offset(YuyukoObjectShotC, 120, 150.0, packet, 3);
-            packet[0] = 0.0f;
-            packet[1] = 0.0f;
-            packet[2] = 0.0f;
-            spawn_offset(YuyukoObjectShotC, 120, 150.0, packet, 3);
+            float params[3] = {0.0f, 15.0f, 3.0f};
+            spawn_offset(YuyukoObjectShotC, 120, 150.0, params, 3);
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 0.0f;
+            spawn_offset(YuyukoObjectShotC, 120, 150.0, params, 3);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 4) {
             charge_card_gauge(50);
             play_character_sound(3);
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
-            float packet[3] = {0.0f, 15.0f, 3.0f};
-            spawn_offset(YuyukoObjectShotC, 120, 150.0, packet, 3);
+            float params[3] = {0.0f, 15.0f, 3.0f};
+            spawn_offset(YuyukoObjectShotC, 120, 150.0, params, 3);
         }
         return;
     case FighterShot2C:
@@ -2084,16 +2091,16 @@ void Yuyuko::update_action()
             }
             if (!sequence_time) {
                 if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2) {
-                    float packet[3];
+                    float params[3];
                     for (float n = 0.0f; n < 6.0f; n = n + 1.0) {
-                        packet[0] = n * 60.0;
-                        packet[1] = 6.0f;
-                        packet[2] = 1.0f;
-                        circle_shot_c(packet);
-                        packet[0] = 0.0f;
-                        packet[1] = 0.0f;
-                        packet[2] = 0.0f;
-                        circle_shot_c(packet);
+                        params[SpawnParamHeading] = n * 60.0;
+                        params[SpawnParamSpeed] = 6.0f;
+                        params[SpawnParamVariant] = 1.0f;
+                        circle_shot_c(params);
+                        params[SpawnParamHeading] = 0.0f;
+                        params[SpawnParamSpeed] = 0.0f;
+                        params[SpawnParamVariant] = 0.0f;
+                        circle_shot_c(params);
                     }
                     velocity_y *= 0.25;
                     consume_spirit(200, 60);
@@ -2128,12 +2135,12 @@ void Yuyuko::update_action()
                 play_character_sound(2);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
-                float packet[3] = {-135 - 10 * count_2, 8.0f, 1.0f};
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
-                packet[0] = 0.0f;
-                packet[1] = 0.0f;
-                packet[2] = 0.0f;
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
+                float params[3] = {-135 - 10 * count_2, 8.0f, 1.0f};
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, params, 3);
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 0.0f;
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, params, 3);
                 ++count_2;
             }
             ++count_1;
@@ -2143,12 +2150,12 @@ void Yuyuko::update_action()
                 play_character_sound(2);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
-                float packet[3] = {-120 - 7 * count_2, 8.0f, 1.0f};
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
-                packet[0] = 0.0f;
-                packet[1] = 0.0f;
-                packet[2] = 0.0f;
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
+                float params[3] = {-120 - 7 * count_2, 8.0f, 1.0f};
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, params, 3);
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 0.0f;
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, params, 3);
                 ++count_2;
             }
             ++count_1;
@@ -2214,12 +2221,12 @@ void Yuyuko::update_action()
                 play_character_sound(3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 consume_spirit(200, 60);
-                float packet[3] = {0.0f, 15.0f, 3.0f};
-                spawn_offset(YuyukoObjectShotC, 120, 150.0, packet, 3);
-                packet[0] = 0.0f;
-                packet[1] = 0.0f;
-                packet[2] = 0.0f;
-                spawn_offset(YuyukoObjectShotC, 120, 150.0, packet, 3);
+                float params[3] = {0.0f, 15.0f, 3.0f};
+                spawn_offset(YuyukoObjectShotC, 120, 150.0, params, 3);
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 0.0f;
+                spawn_offset(YuyukoObjectShotC, 120, 150.0, params, 3);
             }
             if (!frame_timer && frame_index == 15)
                 acceleration_y = 0.5f;
@@ -2230,8 +2237,8 @@ void Yuyuko::update_action()
                 play_character_sound(3);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 consume_spirit(200, 60);
-                float packet[3] = {0.0f, 15.0f, 3.0f};
-                spawn_offset(YuyukoObjectShotC, 120, 150.0, packet, 3);
+                float params[3] = {0.0f, 15.0f, 3.0f};
+                spawn_offset(YuyukoObjectShotC, 120, 150.0, params, 3);
             }
             if (!frame_timer && frame_index == 13)
                 acceleration_y = 0.5f;
@@ -2258,12 +2265,12 @@ void Yuyuko::update_action()
                 play_character_sound(2);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
-                float packet[3] = {10 * (count_2 + 12), 8.0f, 1.0f};
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
-                packet[0] = 0.0f;
-                packet[1] = 0.0f;
-                packet[2] = 0.0f;
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
+                float params[3] = {10 * (count_2 + 12), 8.0f, 1.0f};
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, params, 3);
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 0.0f;
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, params, 3);
                 ++count_2;
             }
             ++count_1;
@@ -2273,12 +2280,12 @@ void Yuyuko::update_action()
                 play_character_sound(2);
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
-                float packet[3] = {7 * (-30 - count_2), 8.0f, 1.0f};
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
-                packet[0] = 0.0f;
-                packet[1] = 0.0f;
-                packet[2] = 0.0f;
-                spawn_offset(YuyukoObjectShotC, 57, 200.0, packet, 3);
+                float params[3] = {7 * (-30 - count_2), 8.0f, 1.0f};
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, params, 3);
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 0.0f;
+                spawn_offset(YuyukoObjectShotC, 57, 200.0, params, 3);
                 ++count_2;
             }
             ++count_1;
@@ -2779,9 +2786,9 @@ void Yuyuko::update_action()
         }
         if (!sequence_index && !frame_timer && frame_index == 6) {
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float packet[3] = {0.0f, 20.0f, 12.0f};
-            spawn_offset(YuyukoObjectAgehaYari, 95, 145.0, packet, 3);
-            packet[2] = 1.0f;
+            float params[3] = {0.0f, 20.0f, 12.0f};
+            spawn_offset(YuyukoObjectAgehaYari, 95, 145.0, params, 3);
+            params[SpawnParamVariant] = 1.0f;
             play_character_sound(16);
             charge_card_gauge(50);
             consume_spirit(200, 120);
@@ -2798,9 +2805,9 @@ void Yuyuko::update_action()
         }
         if (!sequence_index && !frame_timer && frame_index == 6) {
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float packet[3] = {0.0f, 20.0f, 12.0f};
-            spawn_offset(YuyukoObjectAgehaYari, 95, 145.0, packet, 3);
-            packet[2] = 1.0f;
+            float params[3] = {0.0f, 20.0f, 12.0f};
+            spawn_offset(YuyukoObjectAgehaYari, 95, 145.0, params, 3);
+            params[SpawnParamVariant] = 1.0f;
             play_character_sound(16);
             charge_card_gauge(50);
             consume_spirit(200, 120);
@@ -2838,8 +2845,8 @@ void Yuyuko::update_action()
             consume_spirit(200, 120);
             play_character_sound(18);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float packet[3] = {0.0f, 10.0f, 0.0f};
-            spawn_offset(YuyukoObjectYuureiNoKanmitsu, 55, 180.0, packet, 3);
+            float params[3] = {0.0f, 10.0f, 0.0f};
+            spawn_offset(YuyukoObjectYuureiNoKanmitsu, 55, 180.0, params, 3);
         }
         if (sequence_index == 1) {
             int time = sequence_time;
@@ -2862,8 +2869,8 @@ void Yuyuko::update_action()
             consume_spirit(200, 120);
             play_character_sound(18);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float packet[3] = {-90.0f, 10.0f, 0.0f};
-            spawn_offset(YuyukoObjectYuureiNoKanmitsu, 55, 180.0, packet, 3);
+            float params[3] = {-90.0f, 10.0f, 0.0f};
+            spawn_offset(YuyukoObjectYuureiNoKanmitsu, 55, 180.0, params, 3);
         }
         if (sequence_index == 1) {
             int time = sequence_time;
@@ -2889,7 +2896,7 @@ void Yuyuko::update_action()
                 return;
             }
             if (sequence_time % 2 == 0) {
-                float packet[3] = {
+                float params[3] = {
                     static_cast<unsigned>(selector_random_roll(360)),
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(50))) * 0.1f +
                         5.0,
@@ -2899,14 +2906,14 @@ void Yuyuko::update_action()
                     YuyukoObjectKochouYumeNoMaiB,
                     base - static_cast<float>(static_cast<unsigned>(selector_random_roll(100))),
                     (static_cast<unsigned>(selector_random_roll(200))) + position_y, facing, 1,
-                    packet, 3);
+                    params, 3);
             }
         }
         if (sequence_index == 2) {
             decelerate(0.5, false);
             if (frame_index <= 4 && sequence_time % 4 == 0) {
-                float packet[3] = {0.0f, 0.0f, 0.0f};
-                spawn_offset(YuyukoObjectKochouYumeNoMaiB, 56, 127.0, packet, 3);
+                float params[3] = {0.0f, 0.0f, 0.0f};
+                spawn_offset(YuyukoObjectKochouYumeNoMaiB, 56, 127.0, params, 3);
             }
         }
         if (advance_animation())
@@ -2938,7 +2945,7 @@ void Yuyuko::update_action()
                 return;
             }
             if (sequence_time % 2 == 0) {
-                float packet[3] = {
+                float params[3] = {
                     static_cast<unsigned>(selector_random_roll(360)),
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(50))) * 0.1f +
                         5.0,
@@ -2948,14 +2955,14 @@ void Yuyuko::update_action()
                     YuyukoObjectKochouYumeNoMaiB,
                     base - static_cast<float>(static_cast<unsigned>(selector_random_roll(100))),
                     (static_cast<unsigned>(selector_random_roll(200))) + position_y, facing, 1,
-                    packet, 3);
+                    params, 3);
             }
         }
         if (sequence_index == 2) {
             decelerate(0.5, false);
             if (frame_index <= 4 && sequence_time % 4 == 0) {
-                float packet[3] = {0.0f, 0.0f, 0.0f};
-                spawn_offset(YuyukoObjectKochouYumeNoMaiB, 56, 127.0, packet, 3);
+                float params[3] = {0.0f, 0.0f, 0.0f};
+                spawn_offset(YuyukoObjectKochouYumeNoMaiB, 56, 127.0, params, 3);
             }
         }
         if (advance_animation())
@@ -3002,16 +3009,16 @@ void Yuyuko::update_action()
                 if (flag_4 == 1) {
                     double base = tilt_2 + 30.0;
                     float first[3];
-                    first[0] = base - static_cast<float>(mt19937_next_u32() % 60u);
-                    first[1] = 15.0f;
-                    first[2] = static_cast<unsigned>(selector_random_roll(4));
+                    first[SpawnParamHeading] = base - static_cast<float>(mt19937_next_u32() % 60u);
+                    first[SpawnParamSpeed] = 15.0f;
+                    first[SpawnParamVariant] = static_cast<unsigned>(selector_random_roll(4));
                     spawn_offset(YuyukoObjectKochouYumeNoMaiA, 44, 85.0, first, 3);
                 } else {
                     double base = tilt_2 + 30.0;
                     float second[3];
-                    second[0] = base - static_cast<float>(mt19937_next_u32() % 60u);
-                    second[1] = 15.0f;
-                    second[2] = static_cast<unsigned>(selector_random_roll(4));
+                    second[SpawnParamHeading] = base - static_cast<float>(mt19937_next_u32() % 60u);
+                    second[SpawnParamSpeed] = 15.0f;
+                    second[SpawnParamVariant] = static_cast<unsigned>(selector_random_roll(4));
                     spawn_offset(YuyukoObjectKochouYumeNoMaiA, 44, 85.0, second, 3);
                 }
             }
@@ -3029,8 +3036,8 @@ void Yuyuko::update_action()
             if (button_held == 1)
                 emit_effect(CommonEffectShockwave, position_x - (23 * signed_facing()),
                             position_y + 107.0, facing, 1);
-            float packet[3] = {0.0f, 0.0f, 4.0f};
-            spawn_offset(YuyukoObjectKochouYumeNoMaiA, -23, 107.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 4.0f};
+            spawn_offset(YuyukoObjectKochouYumeNoMaiA, -23, 107.0, params, 3);
         }
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             count_0 = 1;
@@ -3149,17 +3156,17 @@ void Yuyuko::update_action()
     case FighterSkillActionLast:
         if (count_0 > 0 && frame_index < 7 && count_0 < 12) {
             random_2 = mt19937_next_u32() % 35u;
-            float packet[3] = {-20 - random_2, static_cast<short>(mt19937_next_u32() % 5u + 10),
+            float params[3] = {-20 - random_2, static_cast<short>(mt19937_next_u32() % 5u + 10),
                                0.0f};
             spawn_owned_object_via_manager(YuyukoObjectUnlistedSkill,
                                            20 * signed_facing() * (count_0 + 1) + position_x,
-                                           position_y, facing, 1, packet, 3);
-            packet[0] = mt19937_next_u32() % 360u;
-            packet[1] = 0.0f;
-            packet[2] = 1.0f;
+                                           position_y, facing, 1, params, 3);
+            params[SpawnParamHeading] = mt19937_next_u32() % 360u;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 1.0f;
             spawn_owned_object_via_manager(YuyukoObjectShotC,
                                            20 * signed_facing() * (count_0 + 1) + position_x,
-                                           position_y, facing, 1, packet, 3);
+                                           position_y, facing, 1, params, 3);
             if (count_0 == 1) {
                 play_character_sound(0);
                 consume_spirit(200, 120);
@@ -3200,8 +3207,8 @@ void Yuyuko::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
-            float packet[3] = {0.0f, 0.0f, 4.0f};
-            spawn_offset(YuyukoObjectYomotsuHirasaka, 105, 146.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 4.0f};
+            spawn_offset(YuyukoObjectYomotsuHirasaka, 105, 146.0, params, 3);
             play_character_sound(51);
         }
         if (!sequence_index && !frame_timer && frame_index == 2)
@@ -3228,8 +3235,8 @@ void Yuyuko::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
-            float packet[3] = {0.0f, 0.0f, 4.0f};
-            spawn_offset(YuyukoObjectYomotsuHirasaka, 105, 146.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 4.0f};
+            spawn_offset(YuyukoObjectYomotsuHirasaka, 105, 146.0, params, 3);
             play_character_sound(51);
         }
         if (!sequence_index) {
@@ -3254,8 +3261,8 @@ void Yuyuko::update_action()
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 7) {
-                float packet[3] = {0.0f, 25.0f, 0.0f};
-                spawn_offset(YuyukoObjectMujuNoYume, 85, 140.0, packet, 3);
+                float params[3] = {0.0f, 25.0f, 0.0f};
+                spawn_offset(YuyukoObjectMujuNoYume, 85, 140.0, params, 3);
                 play_character_sound(52);
             }
             if (!frame_timer && frame_index == 2)
@@ -3297,9 +3304,9 @@ void Yuyuko::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
-            float packet[3] = {0.0f, 0.0f, 4.0f};
+            float params[3] = {0.0f, 0.0f, 4.0f};
             spawn_owned_object_via_manager(YuyukoObjectGensoukyouYomigaeri, peer()->position_x,
-                                           0.0f, facing, 1, packet, 3);
+                                           0.0f, facing, 1, params, 3);
             play_character_sound(54);
         }
         if (!sequence_index && !frame_timer && frame_index == 1)
@@ -3312,8 +3319,8 @@ void Yuyuko::update_action()
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 7) {
-                float packet[3] = {0.0f, 25.0f, 0.0f};
-                spawn_offset(YuyukoObjectMujuPromissoryNote, 85, 140.0, packet, 3);
+                float params[3] = {0.0f, 25.0f, 0.0f};
+                spawn_offset(YuyukoObjectMujuPromissoryNote, 85, 140.0, params, 3);
                 play_character_sound(52);
             }
             if (!frame_timer && frame_index == 2)
@@ -3335,12 +3342,12 @@ void Yuyuko::update_action()
             if (!frame_timer && frame_index == 2)
                 spell_flash(0, 125.0, 2);
             if (!frame_timer && frame_index == 4) {
-                float packet[3];
+                float params[3];
                 for (float n = 0.0f; n < 12.0f; n = n + 1.0) {
-                    packet[0] = n * 30.0;
-                    packet[1] = 4.0f;
-                    packet[2] = 12.0f;
-                    orbit_spell(YuyukoObjectChouNoHane, packet, false);
+                    params[SpawnParamHeading] = n * 30.0;
+                    params[SpawnParamSpeed] = 4.0f;
+                    params[SpawnParamVariant] = 12.0f;
+                    orbit_spell(YuyukoObjectChouNoHane, params, false);
                 }
                 play_character_sound(10);
             }
@@ -3367,10 +3374,10 @@ void Yuyuko::update_action()
             sequence_time = 0;
         if (!sequence_index && !frame_timer && frame_index == 3) {
             spell_flash(-40, 153.0, 4);
-            float packet[3] = {0.0f, 0.0f, 14.0f};
+            float params[3] = {0.0f, 0.0f, 14.0f};
             spawn_owned_object_via_manager(YuyukoObjectAgehaShisou,
                                            position_x - 20 * signed_facing(), position_y, facing,
-                                           -1, packet, 3);
+                                           -1, params, 3);
         }
         return;
     case YuyukoSpellAgehaShisou + SpellAirborne:
@@ -3405,10 +3412,10 @@ void Yuyuko::update_action()
             sequence_time = 0;
         if (!sequence_index && !frame_timer && frame_index == 3) {
             spell_flash(-40, 153.0, 4);
-            float packet[3] = {0.0f, 0.0f, 14.0f};
+            float params[3] = {0.0f, 0.0f, 14.0f};
             spawn_owned_object_via_manager(YuyukoObjectAgehaShisou,
                                            position_x - 20 * signed_facing(), position_y, facing,
-                                           -1, packet, 3);
+                                           -1, params, 3);
         }
         if (sequence_index == 3 && !frame_timer && frame_index == 2)
             acceleration_y = 0.25f;
@@ -3426,13 +3433,13 @@ void Yuyuko::update_action()
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             play_character_sound(13);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float packet[3];
+            float params[3];
             for (int angle = 0; angle < 360; angle += 40) {
-                packet[0] = angle;
-                packet[1] = 600.0f;
-                packet[2] = 1.0f;
+                params[SpawnParamAngle0] = angle;
+                params[SpawnParamRadius1] = 600.0f;
+                params[SpawnParamVariant] = 1.0f;
                 spawn_owned_object_via_manager(YuyukoObjectYuugaYuugatou, peer()->position_x,
-                                               peer()->position_y + 100.0, facing, 1, packet, 3);
+                                               peer()->position_y + 100.0, facing, 1, params, 3);
             }
         }
         if (!sequence_index && !frame_timer && frame_index == 4)
@@ -3561,11 +3568,11 @@ void Yuyuko::update_action()
         return;
     case YuyukoMeikaiMysterySpotPattern: {
         if (sequence_index == 1) {
-            float packet[3];
+            float params[3];
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
                 if (!sequence_time || sequence_time == 60 || sequence_time == 120)
-                    difficulty_story_meikai_mystery_spot(packet, false);
+                    difficulty_story_meikai_mystery_spot(params, false);
                 if (sequence_time >= 180) {
                     next_sequence_block();
                     return;
@@ -3573,7 +3580,7 @@ void Yuyuko::update_action()
                 break;
             case DifficultyHard:
                 if (!sequence_time || sequence_time == 60)
-                    difficulty_story_meikai_mystery_spot(packet, false);
+                    difficulty_story_meikai_mystery_spot(params, false);
                 if (sequence_time >= 150) {
                     next_sequence_block();
                     return;
@@ -3581,7 +3588,7 @@ void Yuyuko::update_action()
                 break;
             case DifficultyNormal:
                 if (!sequence_time)
-                    difficulty_story_meikai_mystery_spot(packet, true);
+                    difficulty_story_meikai_mystery_spot(params, true);
                 if (sequence_time >= 120) {
                     next_sequence_block();
                     return;
@@ -3589,7 +3596,7 @@ void Yuyuko::update_action()
                 break;
             case DifficultyEasy:
                 if (!sequence_time)
-                    difficulty_story_meikai_mystery_spot(packet, true);
+                    difficulty_story_meikai_mystery_spot(params, true);
                 if (sequence_time >= 90) {
                     next_sequence_block();
                     return;
@@ -3600,10 +3607,10 @@ void Yuyuko::update_action()
         if (advance_animation())
             set_action(FighterStoryIdle);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
-            float packet[3] = {0.0f, 0.0f, 4.0f};
-            spawn_offset(YuyukoStoryObjectMeikaiMysterySpot, 50, 170.0, packet, 3);
-            packet[2] = 5.0f;
-            spawn_offset(YuyukoStoryObjectMeikaiMysterySpot, 50, 170.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 4.0f};
+            spawn_offset(YuyukoStoryObjectMeikaiMysterySpot, 50, 170.0, params, 3);
+            params[SpawnParamVariant] = 5.0f;
+            spawn_offset(YuyukoStoryObjectMeikaiMysterySpot, 50, 170.0, params, 3);
         }
         return;
     }
@@ -3614,19 +3621,19 @@ void Yuyuko::update_action()
                 velocity_y = 1.0f;
         }
         if (sequence_index == 1) {
-            float packet[3];
+            float params[3];
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
-                difficulty_story_chou_no_hane(packet, 5, 10.0);
+                difficulty_story_chou_no_hane(params, 5, 10.0);
                 break;
             case DifficultyHard:
-                difficulty_story_chou_no_hane(packet, 10, 12.0);
+                difficulty_story_chou_no_hane(params, 10, 12.0);
                 break;
             case DifficultyNormal:
-                difficulty_story_chou_no_hane(packet, 15, 15.0);
+                difficulty_story_chou_no_hane(params, 15, 15.0);
                 break;
             case DifficultyEasy:
-                difficulty_story_chou_no_hane(packet, 20, 20.0);
+                difficulty_story_chou_no_hane(params, 20, 20.0);
                 break;
             default:
                 goto difficulty_story_chou_no_hane_done;
@@ -3722,16 +3729,18 @@ void Yuyuko::update_action()
         position_x = 640.0f;
         if (sequence_index == STORY_HOVER_APPEARANCE && frame_index <= 2 &&
             sequence_time % 5 == 0) {
-            float payload[3] = {
+            float params[3] = {
                 static_cast<unsigned>(selector_random_roll(360)),
                 static_cast<float>(static_cast<unsigned>(selector_random_roll(250))) + 50.0, 3.0f};
             spawn_owned_object_via_manager(
                 STORY_HOVER_AURA,
-                lookup_orientation_cosine_quantized_abs(-payload[0]) * payload[1] * facing +
+                lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                        params[SpawnParamRadius1] * facing +
                     position_x,
-                lookup_orientation_cosine_quantized_abs(-payload[0]) * payload[1] +
+                lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                        params[SpawnParamRadius1] +
                     (position_y + 100.0),
-                facing, -1, payload, 3);
+                facing, -1, params, 3);
         }
         if (sequence_index == STORY_HOVER_WINDUP && sequence_time >= 120) {
             next_sequence_block();
@@ -3749,17 +3758,17 @@ void Yuyuko::update_action()
         if (!sequence_time && !frame_timer && !frame_index &&
             sequence_index == STORY_HOVER_WINDUP) {
             finish_story_state();
-            float payload[3] = {0.0f, 0.0f, 4.0f};
-            spawn_offset(STORY_HOVER_AURA, 0, 100.0, payload, 3);
-            payload[2] = 0.0f;
+            float params[3] = {0.0f, 0.0f, 4.0f};
+            spawn_offset(STORY_HOVER_AURA, 0, 100.0, params, 3);
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(STORY_HOVER_AURA, position_x, position_y, facing, -1,
-                                           payload, 3);
+                                           params, 3);
             play_character_sound(17);
         }
         if (sequence_index == STORY_HOVER_APPEARANCE && !frame_timer && frame_index == 2) {
-            float payload[3] = {0.0f, 0.0f, 2.0f};
+            float params[3] = {0.0f, 0.0f, 2.0f};
             spawn_owned_object_via_manager(STORY_HOVER_AURA, position_x, position_y + 100.0, facing,
-                                           -1, payload, 3);
+                                           -1, params, 3);
             play_character_sound(18);
         }
         return;

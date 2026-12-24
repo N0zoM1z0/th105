@@ -16,8 +16,8 @@ public:
     __forceinline void aim_shot_b(float low, float high);
     __forceinline void aim_unbounded();
     __forceinline void air_shot_b(float low, float high, int x, double y);
-    __forceinline void burst_story_vampire_swoop(float *packet, int count, double bias);
-    __forceinline void burst_story_remilia_stalker(float *packet, int count, double bias);
+    __forceinline void burst_story_vampire_swoop(float *params, int count, double bias);
+    __forceinline void burst_story_remilia_stalker(float *params, int count, double bias);
     __forceinline void charge(int xoff, double y);
     __forceinline void contact_interval();
     __forceinline void dash_dust(bool reverse);
@@ -44,11 +44,11 @@ public:
     __forceinline void recovery_jump(float vx, float vy);
     __forceinline void ring_demon_lord_walk_a();
     __forceinline void ring_servant_flier(float speed, bool charged);
-    __forceinline void ring_story_vampire_swoop(float *packet, int count);
-    __forceinline void ring_story_remilia_stalker(float *packet, int count, double step);
+    __forceinline void ring_story_vampire_swoop(float *params, int count);
+    __forceinline void ring_story_remilia_stalker(float *params, int count, double step);
     __forceinline void fire_shot_b(float low, float high, int count, int range, double bias,
                                    double speed, int x, double y, bool air);
-    __forceinline void spawn_offset(int object, int xoff, double height, float *packet, int count);
+    __forceinline void spawn_offset(int object, int xoff, double height, float *params, int count);
     __forceinline void spell_finish();
     __forceinline void spell_flash(int xoff, double height, int outcome);
     __forceinline void start_shot_c(int x, double y, float angle);

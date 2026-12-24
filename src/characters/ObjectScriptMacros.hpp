@@ -10,21 +10,21 @@
 #define OUTSIDE_BOUNDS(max_x, min_x, max_y, min_y) \
     (position_x > (max_x) || position_x < (min_x) || position_y > (max_y) || position_y < (min_y))
 
-// Spawn a child object at this object's position and facing, passing `payload`.
+// Spawn a child object at this object's position and facing, passing `params`.
 #define SPAWN_PARENTED(action, layer, count) \
-    spawn_parented_related_object(action, position_x, position_y, facing, layer, payload, count)
+    spawn_parented_related_object(action, position_x, position_y, facing, layer, params, count)
 #define SPAWN_UNPARENTED(action, layer, count) \
-    spawn_unparented_related_object(action, position_x, position_y, facing, layer, payload, count)
+    spawn_unparented_related_object(action, position_x, position_y, facing, layer, params, count)
 
-#define SPAWN_UNPARENTED_WITH(action, layer, words) \
-    spawn_unparented_related_object(action, position_x, position_y, facing, layer, words, 3)
+#define SPAWN_UNPARENTED_WITH(action, layer, params) \
+    spawn_unparented_related_object(action, position_x, position_y, facing, layer, params, 3)
 
-// Set the three payload words passed to a spawned object.
-#define SET_PAYLOAD(payload, first, second, third) \
-    do {                                           \
-        payload[0] = first;                        \
-        payload[1] = second;                       \
-        payload[2] = third;                        \
+// Set the heading, speed and variant passed to a spawned object.
+#define SET_PAYLOAD(params, first, second, third) \
+    do {                                          \
+        params[SpawnParamHeading] = first;        \
+        params[SpawnParamSpeed] = second;         \
+        params[SpawnParamVariant] = third;        \
     } while (0)
 
 // Fade by `step` while the alpha lasts, then retire the object.
@@ -92,4 +92,4 @@
 
 #define SCALE_RANDOMLY_INLINE(n, factor, base) scale_y = scale_x = (random_float(n) * factor + base)
 
-#define SPAWN_AT(a, x, y, l, c) spawn_unparented_related_object(a, x, y, facing, l, payload, c)
+#define SPAWN_AT(a, x, y, l, c) spawn_unparented_related_object(a, x, y, facing, l, params, c)

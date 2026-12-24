@@ -99,11 +99,12 @@ void Udonge::update_control_mode()
                                                      selector_random_roll(200))) +
                                                  100.0;
                             float params[3];
-                            params[0] = static_cast<unsigned int>(selector_random_roll(360));
-                            params[1] = static_cast<float>(
-                                            static_cast<unsigned int>(selector_random_roll(8))) +
-                                        5.0;
-                            params[2] = 4.0f;
+                            params[SpawnParamHeading] =
+                                static_cast<unsigned int>(selector_random_roll(360));
+                            params[SpawnParamSpeed] = static_cast<float>(static_cast<unsigned int>(
+                                                          selector_random_roll(8))) +
+                                                      5.0;
+                            params[SpawnParamVariant] = 4.0f;
                             spawn_owned_object_via_manager(
                                 UdongeStoryObjectBluffBarrage,
                                 lookup_orientation_cosine_quantized_abs(phase) * radius +

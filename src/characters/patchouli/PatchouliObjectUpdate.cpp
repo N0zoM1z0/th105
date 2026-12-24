@@ -63,12 +63,12 @@ void PatchouliObject::update_action()
                     set_sequence_frame(2);
                     release_secondary_animation_renderer();
                     for (int count = 0; count < 6; ++count) {
-                        float packet[3];
-                        packet[0] = RANDOM_FLOAT(360);
-                        packet[1] = static_cast<float>(RANDOM_FLOAT(70) * 0.1f) + 8.0;
-                        packet[2] = 1.0f;
+                        float params[3];
+                        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                        params[SpawnParamSpeed] = static_cast<float>(RANDOM_FLOAT(70) * 0.1f) + 8.0;
+                        params[SpawnParamVariant] = 1.0f;
                         spawn_unparented_related_object(PatchouliObjectShot4B, position_x,
-                                                        position_y, facing, 1, packet, 3);
+                                                        position_y, facing, 1, params, 3);
                     }
                     return;
                 }
@@ -136,9 +136,9 @@ void PatchouliObject::update_action()
                 if (sequence_time >= 60)
                     attack_state.remaining_hits = 0;
                 if (sequence_time % 10 == 0) {
-                    float packet[3] = {rotation_z, 0.2f, 3.0f};
+                    float params[3] = {rotation_z, 0.2f, 3.0f};
                     spawn_unparented_related_object(PatchouliObjectShot4B, position_x, position_y,
-                                                    facing, 1, packet, 3);
+                                                    facing, 1, params, 3);
                 }
             }
             STEP_POSITION();
@@ -193,9 +193,9 @@ void PatchouliObject::update_action()
                 velocity_x = 0.0f;
                 velocity_y = 0.0f;
                 select_sequence(3);
-                float packet[3] = {0.0f, 0.0f, 4.0f};
+                float params[3] = {0.0f, 0.0f, 4.0f};
                 spawn_unparented_related_object(PatchouliObjectShotC, position_x, position_y,
-                                                facing, 1, packet, 3);
+                                                facing, 1, params, 3);
             }
             break;
         }
@@ -246,9 +246,9 @@ void PatchouliObject::update_action()
                 velocity_x = 0.0f;
                 velocity_y = 0.0f;
                 select_sequence(3);
-                float packet[3] = {0.0f, 0.0f, 4.0f};
+                float params[3] = {0.0f, 0.0f, 4.0f};
                 spawn_unparented_related_object(PatchouliObjectShotC, position_x, position_y,
-                                                facing, 1, packet, 3);
+                                                facing, 1, params, 3);
             }
             break;
         }
@@ -265,14 +265,14 @@ void PatchouliObject::update_action()
                     set_sequence_frame(1);
                     scale_x = 2.0f;
                     scale_y = 2.0f;
-                    float packet[3];
-                    packet[2] = 8.0f;
+                    float params[3];
+                    params[SpawnParamVariant] = 8.0f;
                     for (int count = 0; count < 3; ++count) {
-                        packet[0] = RANDOM_FLOAT(360);
+                        params[SpawnParamHeading] = RANDOM_FLOAT(360);
                         float speed = RANDOM_FLOAT(20) * 0.1f;
-                        packet[1] = speed + 4.0;
+                        params[SpawnParamSpeed] = speed + 4.0;
                         spawn_unparented_related_object(PatchouliObjectShotC, position_x,
-                                                        position_y, facing, 1, packet, 3);
+                                                        position_y, facing, 1, params, 3);
                     }
                     return;
                 }
@@ -338,12 +338,12 @@ void PatchouliObject::update_action()
                 attack_state.collision_result = 0;
             }
             if (sequence_time % 2 == 0) {
-                float packet[3];
-                packet[0] = RANDOM_FLOAT(360);
-                packet[1] = RANDOM_FLOAT(5) + 5.0;
-                packet[2] = 10.0f;
+                float params[3];
+                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 5.0;
+                params[SpawnParamVariant] = 10.0f;
                 spawn_unparented_related_object(PatchouliObjectShotC, position_x, position_y,
-                                                facing, 1, packet, 3);
+                                                facing, 1, params, 3);
             }
             break;
         case 10: {
@@ -383,13 +383,13 @@ void PatchouliObject::update_action()
                 return;
             }
             if (sequence_time % 6 == 0) {
-                float packet[3];
-                packet[0] = RANDOM_FLOAT(360);
-                packet[1] = RANDOM_FLOAT(50) * 0.1f;
-                packet[2] = 5.0f;
+                float params[3];
+                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                params[SpawnParamSpeed] = RANDOM_FLOAT(50) * 0.1f;
+                params[SpawnParamVariant] = 5.0f;
                 spawn_unparented_related_object(
                     PatchouliObjectSummerRed, RANDOM_FLOAT(100) + position_x - 50.0,
-                    RANDOM_FLOAT(100) + position_y - 50.0, facing, 1, packet, 3);
+                    RANDOM_FLOAT(100) + position_y - 50.0, facing, 1, params, 3);
             }
             count_projectile_graze(0);
             count_recoverable_clash(10);
@@ -397,12 +397,12 @@ void PatchouliObject::update_action()
             if (attack_state.collision_result != 0 ||
                 (current_y = position_y, stage_surface_height_at_x(this) >= current_y)) {
                 owner_character->play_character_sound(4);
-                float packet[3] = {0.0f, 0.0f, 2.0f};
+                float params[3] = {0.0f, 0.0f, 2.0f};
                 spawn_unparented_related_object(PatchouliObjectSummerRed, position_x, position_y,
-                                                facing, 1, packet, 3);
-                packet[2] = 3.0f;
+                                                facing, 1, params, 3);
+                params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(PatchouliObjectSummerRed, position_x, position_y,
-                                                facing, 1, packet, 3);
+                                                facing, 1, params, 3);
                 {
                     retire();
                     return;
@@ -420,12 +420,12 @@ void PatchouliObject::update_action()
             if (attack_state.collision_result != 0 ||
                 (current_y = position_y, stage_surface_height_at_x(this) >= current_y)) {
                 owner_character->play_character_sound(4);
-                float packet[3] = {0.0f, 0.0f, 2.0f};
+                float params[3] = {0.0f, 0.0f, 2.0f};
                 spawn_unparented_related_object(PatchouliObjectSummerRed, position_x, position_y,
-                                                facing, 1, packet, 3);
-                packet[2] = 3.0f;
+                                                facing, 1, params, 3);
+                params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(PatchouliObjectSummerRed, position_x, position_y,
-                                                facing, 1, packet, 3);
+                                                facing, 1, params, 3);
                 {
                     retire();
                     return;
@@ -486,34 +486,34 @@ void PatchouliObject::update_action()
             }
             if (owner_character->skill_levels[PatchouliLevelSummerRed] <= 3) {
                 if (sequence_time % 6 == 0) {
-                    float packet[3];
-                    packet[0] = RANDOM_FLOAT(360);
-                    packet[1] = RANDOM_FLOAT(50) * 0.1f;
-                    packet[2] = 5.0f;
+                    float params[3];
+                    params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(50) * 0.1f;
+                    params[SpawnParamVariant] = 5.0f;
                     spawn_unparented_related_object(
                         PatchouliObjectSummerRed, RANDOM_FLOAT(100) + position_x - 50.0,
-                        RANDOM_FLOAT(100) + position_y - 50.0, facing, 1, packet, 3);
+                        RANDOM_FLOAT(100) + position_y - 50.0, facing, 1, params, 3);
                 }
             } else if (sequence_time % 5 == 0) {
-                float packet[3];
-                packet[0] =
+                float params[3];
+                params[SpawnParamHeading] =
                     lookup_orientation_sine_quantized_abs(sequence_time * 6.0) * 70.0 - rotation_z;
-                packet[1] = 15.0f;
-                packet[2] = 7.0f;
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = 7.0f;
                 spawn_unparented_related_object(
                     PatchouliObjectSummerRed, position_x,
                     lookup_orientation_sine_quantized_abs(sequence_time * 6.0) * 50.0 + position_y,
-                    -facing, 1, packet, 3);
-                packet[0] = -packet[0] - rotation_z;
-                packet[1] = 15.0f;
-                packet[2] = 7.0f;
+                    -facing, 1, params, 3);
+                params[SpawnParamHeading] = -params[SpawnParamHeading] - rotation_z;
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = 7.0f;
                 spawn_unparented_related_object(
                     PatchouliObjectSummerRed, position_x,
                     lookup_orientation_sine_quantized_abs(
                         static_cast<float>(-static_cast<float>(sequence_time)) * 6.0f) *
                             50.0 +
                         position_y,
-                    -facing, 1, packet, 3);
+                    -facing, 1, params, 3);
             }
             count_projectile_graze(0);
             count_recoverable_clash(10);
@@ -521,12 +521,12 @@ void PatchouliObject::update_action()
             if (attack_state.collision_result != 0 ||
                 (current_y = position_y, stage_surface_height_at_x(this) >= current_y)) {
                 owner_character->play_character_sound(4);
-                float packet[3] = {0.0f, 0.0f, 2.0f};
+                float params[3] = {0.0f, 0.0f, 2.0f};
                 spawn_unparented_related_object(PatchouliObjectSummerRed, position_x, position_y,
-                                                facing, 1, packet, 3);
-                packet[2] = 3.0f;
+                                                facing, 1, params, 3);
+                params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(PatchouliObjectSummerRed, position_x, position_y,
-                                                facing, 1, packet, 3);
+                                                facing, 1, params, 3);
                 {
                     retire();
                     return;
@@ -617,13 +617,13 @@ void PatchouliObject::update_action()
                 attack_state.remaining_hits = 0;
             }
             if (sequence_time % 15 == 0) {
-                float packet[3] = {0.0f, 0.0f, 2.0f};
+                float params[3] = {0.0f, 0.0f, 2.0f};
                 spawn_unparented_related_object(PatchouliObjectWinterElement, position_x,
-                                                stage_surface_height_at_x(this), facing, 1, packet,
+                                                stage_surface_height_at_x(this), facing, 1, params,
                                                 3);
-                packet[2] = 3.0f;
+                params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(PatchouliObjectWinterElement, position_x,
-                                                stage_surface_height_at_x(this), facing, -1, packet,
+                                                stage_surface_height_at_x(this), facing, -1, params,
                                                 3);
             }
             count_projectile_graze(0);
@@ -685,24 +685,24 @@ void PatchouliObject::update_action()
             velocity_x = 0.0f;
             velocity_y = 0.0f;
             if (sequence_time % 10 == 0) {
-                float packet[3] = {0.0f, 0.0f, 3.0f};
+                float params[3] = {0.0f, 0.0f, 3.0f};
                 spawn_unparented_related_object(PatchouliObjectWinterElement, position_x,
-                                                stage_surface_height_at_x(this), facing, -1, packet,
+                                                stage_surface_height_at_x(this), facing, -1, params,
                                                 3);
             }
             if (sequence_time > spawn_params[SpawnParamSpeed]) {
                 owner_character->play_character_sound(5);
-                float packet[3] = {0.0f, 0.0f, 0.0f};
+                float params[3] = {0.0f, 0.0f, 0.0f};
                 spawn_unparented_related_object(PatchouliObjectWinterElement, position_x,
                                                 stage_surface_height_at_x(this) - 800.0, facing, -1,
-                                                packet, 3);
+                                                params, 3);
                 for (int count = 0; count < 6; ++count) {
-                    packet[0] = -60.0 - RANDOM_FLOAT(60);
-                    packet[1] = RANDOM_FLOAT(5) + 10.0;
-                    packet[2] = 5.0f;
+                    params[SpawnParamHeading] = -60.0 - RANDOM_FLOAT(60);
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 10.0;
+                    params[SpawnParamVariant] = 5.0f;
                     spawn_unparented_related_object(PatchouliObjectWinterElement, position_x,
                                                     stage_surface_height_at_x(this), facing, -1,
-                                                    packet, 3);
+                                                    params, 3);
                 }
                 {
                     retire();
@@ -748,28 +748,33 @@ void PatchouliObject::update_action()
             }
             if (frame_index == 1 && ++count_4 >= 180) {
                 owner_character->play_character_sound(13);
-                float packet[3];
+                float params[3];
                 for (float index = 0.0f; index < 12.0f; index += 1.0) {
-                    packet[0] = RANDOM_FLOAT(20) + index * 30.0;
-                    packet[1] = RANDOM_FLOAT(5) + 10.0;
-                    packet[2] = 2.0f;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(20) + index * 30.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 10.0;
+                    params[SpawnParamVariant] = 2.0f;
                     spawn_unparented_related_object(
                         PatchouliObjectCondensedBubble,
-                        lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 + position_x,
-                        lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + position_y,
-                        facing, 1, packet, 3);
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 60.0 +
+                            position_x,
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 60.0 +
+                            position_y,
+                        facing, 1, params, 3);
                 }
                 if (owner_character->skill_levels[PatchouliLevelCondensedBubble] >= 2) {
                     for (float index = 0.0f; index < 6.0f; index += 1.0) {
-                        packet[0] = RANDOM_FLOAT(40) + index * 60.0;
-                        packet[1] = RANDOM_FLOAT(15) + 10.0;
-                        packet[2] = 5.0f;
+                        params[SpawnParamHeading] = RANDOM_FLOAT(40) + index * 60.0;
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(15) + 10.0;
+                        params[SpawnParamVariant] = 5.0f;
                         spawn_unparented_related_object(
                             PatchouliObjectCondensedBubble,
-                            lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 * facing +
+                            lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                    60.0 * facing +
                                 position_x,
-                            lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + position_y,
-                            facing, 1, packet, 3);
+                            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                    60.0 +
+                                position_y,
+                            facing, 1, params, 3);
                     }
                 }
                 retire();
@@ -778,17 +783,19 @@ void PatchouliObject::update_action()
             if (attack_state.health < 0) {
                 owner_character->play_character_sound(13);
                 next_sequence_block();
-                float packet[3];
+                float params[3];
                 for (float index = 0.0f; index < 12.0f; index += 1.0) {
-                    packet[0] = RANDOM_FLOAT(20) + index * 30.0;
-                    packet[1] = RANDOM_FLOAT(5) + 3.0;
-                    packet[2] = 2.0f;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(20) + index * 30.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 3.0;
+                    params[SpawnParamVariant] = 2.0f;
                     spawn_unparented_related_object(
                         PatchouliObjectCondensedBubble,
-                        lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 * facing +
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 60.0 *
+                                facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + position_y,
-                        facing, 1, packet, 3);
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 60.0 +
+                            position_y,
+                        facing, 1, params, 3);
                 }
                 velocity_x = 0.0f;
                 velocity_y = 0.0f;
@@ -832,27 +839,31 @@ void PatchouliObject::update_action()
             }
             if (frame_index == 1 && ++count_4 >= 180) {
                 owner_character->play_character_sound(13);
-                float packet[3];
+                float params[3];
                 for (float index = 0.0f; index < 12.0f; index += 1.0) {
-                    packet[0] = RANDOM_FLOAT(20) + index * 30.0;
-                    packet[1] = RANDOM_FLOAT(5) + 10.0;
-                    packet[2] = 2.0f;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(20) + index * 30.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 10.0;
+                    params[SpawnParamVariant] = 2.0f;
                     spawn_unparented_related_object(
                         PatchouliObjectCondensedBubble,
-                        lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 + position_x,
-                        lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + position_y,
-                        facing, 1, packet, 3);
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 60.0 +
+                            position_x,
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 60.0 +
+                            position_y,
+                        facing, 1, params, 3);
                 }
                 for (float index = 0.0f; index < 8.0f; index += 1.0) {
-                    packet[0] = RANDOM_FLOAT(40) + index * 45.0;
-                    packet[1] = RANDOM_FLOAT(15) + 10.0;
-                    packet[2] = 6.0f;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(40) + index * 45.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(15) + 10.0;
+                    params[SpawnParamVariant] = 6.0f;
                     spawn_unparented_related_object(
                         PatchouliObjectCondensedBubble,
-                        lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 * facing +
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 60.0 *
+                                facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + position_y,
-                        facing, 1, packet, 3);
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 60.0 +
+                            position_y,
+                        facing, 1, params, 3);
                 }
                 {
                     retire();
@@ -862,17 +873,19 @@ void PatchouliObject::update_action()
             if (attack_state.health < 0) {
                 owner_character->play_character_sound(13);
                 next_sequence_block();
-                float packet[3];
+                float params[3];
                 for (float index = 0.0f; index < 12.0f; index += 1.0) {
-                    packet[0] = RANDOM_FLOAT(20) + index * 30.0;
-                    packet[1] = RANDOM_FLOAT(5) + 3.0;
-                    packet[2] = 2.0f;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(20) + index * 30.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 3.0;
+                    params[SpawnParamVariant] = 2.0f;
                     spawn_unparented_related_object(
                         PatchouliObjectCondensedBubble,
-                        lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 * facing +
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 60.0 *
+                                facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + position_y,
-                        facing, 1, packet, 3);
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 60.0 +
+                            position_y,
+                        facing, 1, params, 3);
                 }
                 velocity_x = 0.0f;
                 velocity_y = 0.0f;
@@ -957,16 +970,18 @@ void PatchouliObject::update_action()
             retire();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             owner_character->play_character_sound(13);
-            float packet[3];
+            float params[3];
             for (float index = 0.0f; index < 12.0f; index += 1.0) {
-                packet[0] = RANDOM_FLOAT(20) + index * 30.0;
-                packet[1] = RANDOM_FLOAT(5) + 10.0;
-                packet[2] = 2.0f;
+                params[SpawnParamHeading] = RANDOM_FLOAT(20) + index * 30.0;
+                params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 10.0;
+                params[SpawnParamVariant] = 2.0f;
                 spawn_unparented_related_object(
                     PatchouliObjectCondensedBubble,
-                    lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 + position_x,
-                    lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + position_y, facing,
-                    1, packet, 3);
+                    lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 60.0 +
+                        position_x,
+                    lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 60.0 +
+                        position_y,
+                    facing, 1, params, 3);
             }
             {
                 retire();
@@ -977,16 +992,18 @@ void PatchouliObject::update_action()
             retire();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
             owner_character->play_character_sound(13);
-            float packet[3];
+            float params[3];
             for (float index = 0.0f; index < 12.0f; index += 1.0) {
-                packet[0] = RANDOM_FLOAT(20) + index * 30.0;
-                packet[1] = RANDOM_FLOAT(5) + 10.0;
-                packet[2] = 2.0f;
+                params[SpawnParamHeading] = RANDOM_FLOAT(20) + index * 30.0;
+                params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 10.0;
+                params[SpawnParamVariant] = 2.0f;
                 spawn_unparented_related_object(
                     PatchouliObjectCondensedBubble,
-                    lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 + position_x,
-                    lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + position_y, facing,
-                    1, packet, 3);
+                    lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 60.0 +
+                        position_x,
+                    lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 60.0 +
+                        position_y,
+                    facing, 1, params, 3);
             }
             retire();
         }
@@ -1066,66 +1083,66 @@ void PatchouliObject::update_action()
             position_relative_to_owner_offsets(100, 110);
             rotation_z += 5.0;
             if (sequence_time % 5 == 0) {
-                float packet[3] = {RANDOM_FLOAT(360), 15.0f, 2.0f};
+                float params[3] = {RANDOM_FLOAT(360), 15.0f, 2.0f};
                 spawn_parented_related_object(PatchouliObjectFlashOfSpring, position_x, position_y,
-                                              facing, 1, packet, 3);
+                                              facing, 1, params, 3);
             }
             if (sequence_time % 20 == 0) {
-                float packet[3] = {sequence_time, 0.0f, 1.0f};
+                float params[3] = {sequence_time, 0.0f, 1.0f};
                 spawn_parented_related_object(PatchouliObjectFlashOfSpring, position_x, position_y,
-                                              facing, 1, packet, 3);
+                                              facing, 1, params, 3);
             }
             short action = owner_character->current_action;
             if (action == PatchouliSkillFlashOfSpring ||
                 action == PatchouliSkillFlashOfSpring + SkillStrong) {
                 if (owner_character->sequence_index == 3) {
-                    float packet[3] = {0.2f, 0.0f, 4.0f};
+                    float params[3] = {0.2f, 0.0f, 4.0f};
                     spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x,
-                                                    position_y, facing, 1, packet, 3);
+                                                    position_y, facing, 1, params, 3);
                     {
                         retire();
                         return;
                     }
                 }
             } else {
-                float packet[3] = {0.2f, 0.0f, 4.0f};
+                float params[3] = {0.2f, 0.0f, 4.0f};
                 spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x,
-                                                position_y, facing, 1, packet, 3);
+                                                position_y, facing, 1, params, 3);
                 {
                     retire();
                     return;
                 }
             }
             if (owner_character->sequence_index == 2) {
-                float packet[3] = {0.2f, 5.0f, 4.0f};
+                float params[3] = {0.2f, 5.0f, 4.0f};
                 spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x,
-                                                position_y, facing, 1, packet, 3);
-                packet[0] = 0.4f;
-                packet[1] = 7.0f;
+                                                position_y, facing, 1, params, 3);
+                params[SpawnParamGrowth0] = 0.4f;
+                params[SpawnParamSpeed] = 7.0f;
                 spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x,
-                                                position_y, facing, 1, packet, 3);
-                packet[0] = 0.6f;
-                packet[1] = 9.0f;
+                                                position_y, facing, 1, params, 3);
+                params[SpawnParamGrowth0] = 0.6f;
+                params[SpawnParamSpeed] = 9.0f;
                 spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x,
-                                                position_y, facing, 1, packet, 3);
-                packet[0] = 0.0f;
-                packet[1] = 100.0f;
-                packet[2] = 3.0f;
+                                                position_y, facing, 1, params, 3);
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 100.0f;
+                params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x,
-                                                position_y, facing, 1, packet, 3);
+                                                position_y, facing, 1, params, 3);
                 owner_character->play_character_sound(15);
                 for (float index = 0.0f; index < 8.0f; index += 1.0) {
-                    packet[0] = RANDOM_FLOAT(20) + index * 45.0;
-                    packet[1] = 15.0f;
-                    packet[2] = 7.0f;
-                    if (packet[0] <= 180.0f)
+                    params[SpawnParamHeading] = RANDOM_FLOAT(20) + index * 45.0;
+                    params[SpawnParamSpeed] = 15.0f;
+                    params[SpawnParamVariant] = 7.0f;
+                    if (params[SpawnParamHeading] <= 180.0f)
                         spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x,
                                                         stage_surface_height_at_x(this), facing, 1,
-                                                        packet, 3);
+                                                        params, 3);
                     else
                         spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x,
                                                         stage_surface_height_at_x(this), facing, -1,
-                                                        packet, 3);
+                                                        params, 3);
                 }
                 {
                     retire();
@@ -1168,37 +1185,37 @@ void PatchouliObject::update_action()
                 retire();
                 return;
             }
-            float packet[3] = {RANDOM_FLOAT(360), 2.0f, 5.0f};
+            float params[3] = {RANDOM_FLOAT(360), 2.0f, 5.0f};
             spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x, position_y,
-                                            facing, 1, packet, 3);
-            packet[0] = RANDOM_FLOAT(360);
-            packet[1] = 1.0f;
+                                            facing, 1, params, 3);
+            params[SpawnParamHeading] = RANDOM_FLOAT(360);
+            params[SpawnParamSpeed] = 1.0f;
             spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x - 50 * facing,
-                                            position_y, facing, 1, packet, 3);
+                                            position_y, facing, 1, params, 3);
             if (owner_character->skill_levels[PatchouliLevelFlashOfSpring] >= 3 &&
                 (attack_state.collision_result == th105::CollisionClashInterrupted ||
                  attack_state.collision_result == th105::CollisionClashResisted)) {
                 float burst[3] = {0.0f, 0.5f, 6.0f};
                 spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x,
                                                 position_y, facing, 1, burst, 3);
-                burst[0] = 40.0f;
-                burst[1] = 15.0f;
+                burst[SpawnParamDuration0] = 40.0f;
+                burst[SpawnParamSpeed] = 15.0f;
                 if (owner_character->skill_levels[PatchouliLevelFlashOfSpring] >= 4)
-                    burst[1] = 30.0f;
-                burst[2] = 8.0f;
+                    burst[SpawnParamSpeed] = 30.0f;
+                burst[SpawnParamVariant] = 8.0f;
                 spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x,
                                                 position_y, facing, 1, burst, 3);
                 for (float index = 0.0f; index < 3.0f; index += 1.0) {
-                    burst[1] = 3.0f;
-                    burst[2] = 9.0f;
+                    burst[SpawnParamScale1] = 3.0f;
+                    burst[SpawnParamVariant] = 9.0f;
                     spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x,
                                                     position_y, facing, 1, burst, 3);
                 }
                 for (float index = 0.0f; index < 8.0f; index += 1.0) {
-                    burst[0] = RANDOM_FLOAT(20) + index * 45.0;
-                    burst[1] = 15.0f;
-                    burst[2] = 7.0f;
-                    if (burst[0] <= 180.0f)
+                    burst[SpawnParamHeading] = RANDOM_FLOAT(20) + index * 45.0;
+                    burst[SpawnParamSpeed] = 15.0f;
+                    burst[SpawnParamVariant] = 7.0f;
+                    if (burst[SpawnParamHeading] <= 180.0f)
                         spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x,
                                                         stage_surface_height_at_x(this), facing, 1,
                                                         burst, 3);
@@ -1217,10 +1234,10 @@ void PatchouliObject::update_action()
                 spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x,
                                                 position_y, facing, 1, burst, 3);
                 for (float index = 0.0f; index < 8.0f; index += 1.0) {
-                    burst[0] = RANDOM_FLOAT(20) + index * 45.0;
-                    burst[1] = 15.0f;
-                    burst[2] = 7.0f;
-                    if (burst[0] <= 180.0f)
+                    burst[SpawnParamHeading] = RANDOM_FLOAT(20) + index * 45.0;
+                    burst[SpawnParamSpeed] = 15.0f;
+                    burst[SpawnParamVariant] = 7.0f;
+                    if (burst[SpawnParamHeading] <= 180.0f)
                         spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x,
                                                         stage_surface_height_at_x(this), facing, 1,
                                                         burst, 3);
@@ -1240,9 +1257,9 @@ void PatchouliObject::update_action()
         }
         case 4: {
             set_velocity_polar(0.0f, spawn_params[SpawnParamSpeed]);
-            scale_x = spawn_params[SpawnParamHeading] + scale_x;
+            scale_x = spawn_params[SpawnParamGrowth0] + scale_x;
             scale_y = scale_x;
-            spawn_params[SpawnParamHeading] *= 0.9f;
+            spawn_params[SpawnParamGrowth0] *= 0.9f;
             spawn_params[SpawnParamSpeed] = 0.9f * spawn_params[SpawnParamSpeed];
             if (color_alpha >= 5) {
                 color_alpha -= 5;
@@ -1266,9 +1283,9 @@ void PatchouliObject::update_action()
             break;
         case 6: {
             rotation_z += 20.0;
-            scale_x = spawn_params[SpawnParamSpeed] + scale_x;
+            scale_x = spawn_params[SpawnParamGrowth1] + scale_x;
             scale_y = scale_x;
-            spawn_params[SpawnParamSpeed] *= 0.9f;
+            spawn_params[SpawnParamGrowth1] *= 0.9f;
             if (color_alpha >= 10) {
                 color_alpha -= 10;
             } else {
@@ -1304,23 +1321,23 @@ void PatchouliObject::update_action()
                 retire();
                 return;
             }
-            if (sequence_time >= spawn_params[SpawnParamHeading]) {
+            if (sequence_time >= spawn_params[SpawnParamDuration0]) {
                 next_sequence_frame();
                 return;
             }
             if (sequence_time % 15 == 0) {
-                float packet[3] = {0.0f, 3.0f, 9.0f};
+                float params[3] = {0.0f, 3.0f, 9.0f};
                 spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x,
-                                                position_y, facing, 1, packet, 3);
+                                                position_y, facing, 1, params, 3);
             }
             count_projectile_graze(0);
             count_recoverable_clash(0);
             break;
         }
         case 9: {
-            scale_x = 4.0 - spawn_params[SpawnParamSpeed];
+            scale_x = 4.0 - spawn_params[SpawnParamScale1];
             scale_y = scale_x;
-            spawn_params[SpawnParamSpeed] *= 0.95f;
+            spawn_params[SpawnParamScale1] *= 0.95f;
             rotation_z -= 27.0;
             if (sequence_time >= 5) {
                 if (color_alpha >= 10) {
@@ -1409,9 +1426,9 @@ void PatchouliObject::update_action()
             if (action == PatchouliSkillAutumnEdge ||
                 action == PatchouliSkillAutumnEdge + SkillStrong) {
                 if (owner_character->state_0 == 2) {
-                    float packet[3] = {spawn_params[SpawnParamHeading], 0.0f, 1.0f};
+                    float params[3] = {spawn_params[SpawnParamHeading], 0.0f, 1.0f};
                     spawn_unparented_related_object(PatchouliObjectAutumnEdge, position_x,
-                                                    position_y, facing, 1, packet, 3);
+                                                    position_y, facing, 1, params, 3);
                     next_sequence_block();
                     color_alpha = 255;
                     return;
@@ -1463,9 +1480,9 @@ void PatchouliObject::update_action()
                 }
                 spawn_params[SpawnParamSpeed] *= 0.95f;
             } else {
-                float packet[3] = {spawn_params[SpawnParamHeading], 0.0f, 4.0f};
+                float params[3] = {spawn_params[SpawnParamHeading], 0.0f, 4.0f};
                 spawn_unparented_related_object(PatchouliObjectAutumnEdge, position_x, position_y,
-                                                facing, -1, packet, 3);
+                                                facing, -1, params, 3);
             }
             set_velocity_polar(
                 spawn_params[SpawnParamHeading],
@@ -1509,9 +1526,9 @@ void PatchouliObject::update_action()
             else {
                 set_velocity_polar(angle_2, speed_1);
                 speed_1 += 2.0;
-                float packet[3] = {angle_2, 0.0f, 4.0f};
+                float params[3] = {angle_2, 0.0f, 4.0f};
                 spawn_unparented_related_object(PatchouliObjectAutumnEdge, position_x, position_y,
-                                                facing, -1, packet, 3);
+                                                facing, -1, params, 3);
             }
             STEP_POSITION();
             break;
@@ -1548,9 +1565,9 @@ void PatchouliObject::update_action()
                 return;
             }
             if (sequence_time % 5 == 0) {
-                float packet[3] = {rotation_z, 0.0f, 2.0f};
+                float params[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(PatchouliObjectAutumnBlade, position_x, position_y,
-                                                facing, -1, packet, 3);
+                                                facing, -1, params, 3);
             }
             if (position_y <= 0.0f && velocity_y < 0.0f)
                 velocity_y = -velocity_y;
@@ -1720,12 +1737,12 @@ void PatchouliObject::update_action()
                 attack_state.collision_result != 0) {
                 owner_character->play_character_sound(10);
                 for (float index = 0.0f; index < 4.0f; index += 1.0) {
-                    float packet[3];
-                    packet[0] = RANDOM_FLOAT(10) - (index * 40.0 + 20.0) - 5.0;
-                    packet[1] = RANDOM_FLOAT(5) + 10.0;
-                    packet[2] = 5.0f;
+                    float params[3];
+                    params[SpawnParamHeading] = RANDOM_FLOAT(10) - (index * 40.0 + 20.0) - 5.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 10.0;
+                    params[SpawnParamVariant] = 5.0f;
                     spawn_unparented_related_object(PatchouliObjectDoyouSpear, position_x,
-                                                    position_y - 50.0, facing, 1, packet, 3);
+                                                    position_y - 50.0, facing, 1, params, 3);
                 }
                 {
                     retire();
@@ -1733,13 +1750,13 @@ void PatchouliObject::update_action()
                 }
             }
             if (static_cast<unsigned>(selector_random_roll(100)) <= 5) {
-                float packet[3];
-                packet[0] = 0.0f;
-                packet[1] = 3.0 - RANDOM_FLOAT(60) * 0.1f;
-                packet[2] = 4.0f;
+                float params[3];
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpin1] = 3.0 - RANDOM_FLOAT(60) * 0.1f;
+                params[SpawnParamVariant] = 4.0f;
                 spawn_unparented_related_object(
                     PatchouliObjectDoyouSpear, RANDOM_FLOAT(100) + position_x - 50.0,
-                    RANDOM_FLOAT(150) + position_y, facing, 1, packet, 3);
+                    RANDOM_FLOAT(150) + position_y, facing, 1, params, 3);
             }
         }
         if (sequence_index == 2) {
@@ -1749,12 +1766,12 @@ void PatchouliObject::update_action()
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) ||
                 attack_state.remaining_hits <= 0) {
                 for (float index = 0.0f; index < 4.0f; index += 1.0) {
-                    float packet[3];
-                    packet[0] = RANDOM_FLOAT(10) - (index * 40.0 + 20.0) - 5.0;
-                    packet[1] = RANDOM_FLOAT(5) + 10.0;
-                    packet[2] = 5.0f;
+                    float params[3];
+                    params[SpawnParamHeading] = RANDOM_FLOAT(10) - (index * 40.0 + 20.0) - 5.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 10.0;
+                    params[SpawnParamVariant] = 5.0f;
                     spawn_unparented_related_object(PatchouliObjectDoyouSpear, position_x,
-                                                    position_y, facing, 1, packet, 3);
+                                                    position_y, facing, 1, params, 3);
                 }
                 {
                     retire();
@@ -1775,8 +1792,8 @@ void PatchouliObject::update_action()
             velocity_y *= 0.25;
         }
         if (sequence_index == 4) {
-            rotation_z = spawn_params[SpawnParamSpeed] + rotation_z;
-            spawn_params[SpawnParamSpeed] *= 0.98f;
+            rotation_z = spawn_params[SpawnParamSpin1] + rotation_z;
+            spawn_params[SpawnParamSpin1] *= 0.98f;
             scale_x -= 0.005f;
             scale_y -= 0.005f;
             if (color_alpha > 5) {
@@ -1825,11 +1842,11 @@ void PatchouliObject::update_action()
             if (spawn_params[SpawnParamSpeed] <= 10.0f)
                 attack_state.remaining_hits = 0;
             else {
-                float packet[3] = {RANDOM_FLOAT(360), 1.0f, 2.0f};
+                float params[3] = {RANDOM_FLOAT(360), 1.0f, 2.0f};
                 double center_x = position_x + 100.0;
                 spawn_unparented_related_object(
                     PatchouliObjectEmeraldCity, center_x - RANDOM_FLOAT(200),
-                    RANDOM_FLOAT(200) + (position_y + 150.0), facing, 1, packet, 3);
+                    RANDOM_FLOAT(200) + (position_y + 150.0), facing, 1, params, 3);
             }
             count_projectile_graze(0);
             count_recoverable_clash(0);
@@ -1892,11 +1909,11 @@ void PatchouliObject::update_action()
             if (spawn_params[SpawnParamSpeed] <= 10.0f)
                 attack_state.remaining_hits = 0;
             else {
-                float packet[3] = {RANDOM_FLOAT(360), 1.0f, 2.0f};
+                float params[3] = {RANDOM_FLOAT(360), 1.0f, 2.0f};
                 double center_x = position_x + 100.0;
                 spawn_unparented_related_object(
                     PatchouliObjectEmeraldCity, center_x - RANDOM_FLOAT(200),
-                    RANDOM_FLOAT(200) + (position_y + 150.0), facing, 1, packet, 3);
+                    RANDOM_FLOAT(200) + (position_y + 150.0), facing, 1, params, 3);
             }
             count_projectile_graze(0);
             count_recoverable_clash(0);
@@ -2091,9 +2108,9 @@ void PatchouliObject::update_action()
                         if (sequence_time == 3)
                             attack_state.remaining_hits = 1;
                         if (sequence_time % 5 == 0) {
-                            float packet[3] = {0.0f, 0.0f, 13.0f};
+                            float params[3] = {0.0f, 0.0f, 13.0f};
                             spawn_unparented_related_object(PatchouliObjectMelee, position_x,
-                                                            position_y + 90.0, facing, 1, packet,
+                                                            position_y + 90.0, facing, 1, params,
                                                             3);
                         }
                     }
@@ -2161,12 +2178,12 @@ void PatchouliObject::update_action()
             break;
         case 1: {
             set_velocity_polar(spawn_params[SpawnParamHeading], 40.0f);
-            float packet[3] = {0.0f, 0.0f, 6.0f};
+            float params[3] = {0.0f, 0.0f, 6.0f};
             double center_y = position_y + 40.0;
             double center_x = position_x + 40.0;
             spawn_unparented_related_object(PatchouliObjectStElmoPillarA,
                                             center_x - RANDOM_FLOAT(80),
-                                            center_y - RANDOM_FLOAT(80), facing, 1, packet, 3);
+                                            center_y - RANDOM_FLOAT(80), facing, 1, params, 3);
             double current_y = position_y;
             if (stage_surface_height_at_x(this) >= current_y) {
                 owner_character->play_character_sound(51);
@@ -2174,22 +2191,23 @@ void PatchouliObject::update_action()
                 float burst[3] = {15.0f, 0.0f, 2.0f};
                 spawn_unparented_related_object(PatchouliObjectStElmoPillarA, position_x,
                                                 position_y, facing, 1, burst, 3);
-                burst[0] = 0.0f;
-                burst[1] = 0.0f;
-                burst[2] = 3.0f;
+                burst[SpawnParamHeading] = 0.0f;
+                burst[SpawnParamSpeed] = 0.0f;
+                burst[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(PatchouliObjectStElmoPillarA, position_x,
                                                 position_y, facing, 1, burst, 3);
                 for (int count = 0; count < 16; ++count) {
-                    burst[0] = RANDOM_FLOAT(360);
-                    burst[1] = RANDOM_FLOAT(25) + 5.0;
-                    burst[2] = 4.0f;
+                    burst[SpawnParamHeading] = RANDOM_FLOAT(360);
+                    burst[SpawnParamSpeed] = RANDOM_FLOAT(25) + 5.0;
+                    burst[SpawnParamVariant] = 4.0f;
                     spawn_unparented_related_object(PatchouliObjectStElmoPillarA, position_x,
                                                     position_y, facing, 1, burst, 3);
                 }
                 for (int angle = 0; angle < 360; angle += 45) {
-                    burst[0] = static_cast<unsigned>(angle + selector_random_roll(40));
-                    burst[1] = 22.0f;
-                    burst[2] = 5.0f;
+                    burst[SpawnParamHeading] =
+                        static_cast<unsigned>(angle + selector_random_roll(40));
+                    burst[SpawnParamSpeed] = 22.0f;
+                    burst[SpawnParamVariant] = 5.0f;
                     spawn_unparented_related_object(PatchouliObjectStElmoPillarA, position_x,
                                                     position_y, facing, 1, burst, 3);
                 }
@@ -2293,15 +2311,15 @@ void PatchouliObject::update_action()
                         set_sequence_frame(1);
                         scale_x = 2.0f;
                         scale_y = 2.0f;
-                        float packet[3];
-                        packet[2] = 3.0f;
+                        float params[3];
+                        params[SpawnParamVariant] = 3.0f;
                         for (int count = 0; count < 2; ++count) {
-                            packet[0] = RANDOM_FLOAT(360);
+                            params[SpawnParamHeading] = RANDOM_FLOAT(360);
                             float speed = RANDOM_FLOAT(20) * 0.1f;
-                            packet[1] = speed + 4.0;
+                            params[SpawnParamSpeed] = speed + 4.0;
                             spawn_unparented_related_object(PatchouliObjectNoachianDeluge,
                                                             position_x, position_y, facing, 1,
-                                                            packet, 3);
+                                                            params, 3);
                         }
                         return;
                     }
@@ -2460,21 +2478,24 @@ void PatchouliObject::update_action()
         case 0: {
             position_x = (20 * owner_character->facing) + owner_character->position_x;
             if (sequence_time % 5 == 0) {
-                float packet[3] = {RANDOM_FLOAT(360), 12.0f, 5.0f};
+                float params[3] = {RANDOM_FLOAT(360), 12.0f, 5.0f};
                 spawn_unparented_related_object(PatchouliObjectRoyalFlare, position_x, position_y,
-                                                facing, 1, packet, 3);
+                                                facing, 1, params, 3);
             }
             if (sequence_time % 3 == 0) {
-                float packet[3];
-                packet[0] = RANDOM_FLOAT(360);
-                packet[1] = RANDOM_FLOAT(200) + 60.0;
-                packet[2] = 6.0f;
+                float params[3];
+                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                params[SpawnParamRadius1] = RANDOM_FLOAT(200) + 60.0;
+                params[SpawnParamVariant] = 6.0f;
                 spawn_parented_related_object(
                     PatchouliObjectRoyalFlare,
-                    lookup_orientation_cosine_quantized_abs(-packet[0]) * packet[1] * facing +
+                    lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                            params[SpawnParamRadius1] * facing +
                         position_x,
-                    lookup_orientation_sine_quantized_abs(-packet[0]) * packet[1] + position_y,
-                    facing, 1, packet, 3);
+                    lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                            params[SpawnParamRadius1] +
+                        position_y,
+                    facing, 1, params, 3);
             }
             position_y += 0.5;
             if (owner_character->current_action != PatchouliSpellRoyalFlare) {
@@ -2486,20 +2507,20 @@ void PatchouliObject::update_action()
                 next_sequence_block();
                 attack_state.remaining_hits = 99;
                 attack_state.collision_result = 0;
-                float packet[3];
+                float params[3];
                 for (float index = 0.0f; index < 3.0f; index += 1.0) {
-                    packet[0] = RANDOM_FLOAT(40) + index * 120.0;
-                    packet[1] = 0.0f;
-                    packet[2] = 4.0f;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(40) + index * 120.0;
+                    params[SpawnParamSelector1] = 0.0f;
+                    params[SpawnParamVariant] = 4.0f;
                     spawn_parented_related_object(PatchouliObjectRoyalFlare, position_x, position_y,
-                                                  facing, 1, packet, 3);
+                                                  facing, 1, params, 3);
                 }
                 for (float index = 0.0f; index < 4.0f; index += 1.0) {
-                    packet[0] = RANDOM_FLOAT(45) + index * 90.0 + 160.0;
-                    packet[1] = 1.0f;
-                    packet[2] = 4.0f;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(45) + index * 90.0 + 160.0;
+                    params[SpawnParamSelector1] = 1.0f;
+                    params[SpawnParamVariant] = 4.0f;
                     spawn_parented_related_object(PatchouliObjectRoyalFlare, position_x, position_y,
-                                                  facing, 1, packet, 3);
+                                                  facing, 1, params, 3);
                 }
             }
             break;
@@ -2513,25 +2534,25 @@ void PatchouliObject::update_action()
                 set_attack_bounds(lower, scale_x * 70.0, scale_x * 70.0, lower, 0, 0, 0);
                 count_projectile_graze(0);
                 if (sequence_time % 2 == 0) {
-                    float packet[3];
-                    packet[0] = RANDOM_FLOAT(360);
-                    packet[1] = RANDOM_FLOAT(40) + 20.0;
-                    packet[2] = 2.0f;
+                    float params[3];
+                    params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(40) + 20.0;
+                    params[SpawnParamVariant] = 2.0f;
                     spawn_unparented_related_object(PatchouliObjectRoyalFlare, position_x,
-                                                    position_y, facing, 1, packet, 3);
+                                                    position_y, facing, 1, params, 3);
                 }
                 if (sequence_time % 2 == 0) {
-                    float packet[3];
-                    packet[0] = RANDOM_FLOAT(360);
-                    packet[1] = RANDOM_FLOAT(15) + 10.0;
-                    packet[2] = 7.0f;
+                    float params[3];
+                    params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(15) + 10.0;
+                    params[SpawnParamVariant] = 7.0f;
                     spawn_unparented_related_object(PatchouliObjectRoyalFlare, position_x,
-                                                    position_y, facing, 1, packet, 3);
+                                                    position_y, facing, 1, params, 3);
                 }
                 if (sequence_time % 15 == 0) {
-                    float packet[3] = {0.0f, 0.0f, 3.0f};
+                    float params[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(PatchouliObjectRoyalFlare, position_x,
-                                                    position_y, facing, 1, packet, 3);
+                                                    position_y, facing, 1, params, 3);
                 }
                 if (attack_state.collision_result != 0 && ++count_1 >= 3) {
                     count_1 = 0;
@@ -2639,12 +2660,12 @@ void PatchouliObject::update_action()
                 return;
             }
             position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                             spawn_params[SpawnParamSpeed] * facing +
+                             spawn_params[SpawnParamRadius1] * facing +
                          parent_object->position_x;
             position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                             spawn_params[SpawnParamSpeed] +
+                             spawn_params[SpawnParamRadius1] +
                          parent_object->position_y;
-            spawn_params[SpawnParamSpeed] *= 0.95f;
+            spawn_params[SpawnParamRadius1] *= 0.95f;
             if (flag_0 == 0) {
                 if (color_alpha <= 235) {
                     color_alpha += 20;
@@ -2708,40 +2729,40 @@ void PatchouliObject::update_action()
                 short phase = owner_character->sequence_index;
                 if (phase == 1 || phase == 2) {
                     if (sequence_time % 10 == 0) {
-                        float packet[3];
-                        packet[0] = RANDOM_FLOAT(360);
-                        packet[1] = RANDOM_FLOAT(250) + 50.0;
-                        packet[2] = 4.0f;
+                        float params[3];
+                        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                        params[SpawnParamRadius1] = RANDOM_FLOAT(250) + 50.0;
+                        params[SpawnParamVariant] = 4.0f;
                         if (count_1 % 2 == 0) {
-                            if (packet[0] <= 180.0f)
+                            if (params[SpawnParamHeading] <= 180.0f)
                                 spawn_parented_related_object(PatchouliObjectSilentSelene,
-                                                              position_x, position_y, 1, 1, packet,
+                                                              position_x, position_y, 1, 1, params,
                                                               3);
                             else
                                 spawn_parented_related_object(PatchouliObjectSilentSelene,
-                                                              position_x, position_y, 1, -1, packet,
+                                                              position_x, position_y, 1, -1, params,
                                                               3);
                         } else {
-                            if (packet[0] <= 180.0f)
+                            if (params[SpawnParamHeading] <= 180.0f)
                                 spawn_parented_related_object(PatchouliObjectSilentSelene,
-                                                              position_x, position_y, -1, 1, packet,
+                                                              position_x, position_y, -1, 1, params,
                                                               3);
                             else
                                 spawn_parented_related_object(PatchouliObjectSilentSelene,
                                                               position_x, position_y, -1, -1,
-                                                              packet, 3);
+                                                              params, 3);
                         }
                         owner_character->play_character_sound(56);
                         ++count_1;
                     }
                     if (sequence_time % 20 == 0) {
-                        float packet[3] = {RANDOM_FLOAT(360), 0.0f, 3.0f};
+                        float params[3] = {RANDOM_FLOAT(360), 0.0f, 3.0f};
                         if (count_2 % 2 == 0)
                             spawn_parented_related_object(PatchouliObjectSilentSelene, position_x,
-                                                          position_y, facing, 1, packet, 3);
+                                                          position_y, facing, 1, params, 3);
                         else
                             spawn_parented_related_object(PatchouliObjectSilentSelene, position_x,
-                                                          position_y, -facing, 1, packet, 3);
+                                                          position_y, -facing, 1, params, 3);
                         ++count_2;
                     }
                 }
@@ -2860,12 +2881,12 @@ void PatchouliObject::update_action()
                 spawn_params[SpawnParamHeading] += 3.0;
                 position_x =
                     lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamSpeed] * facing +
+                        spawn_params[SpawnParamRadius1] * facing +
                     parent_object->position_x;
                 double orbit_y =
                     lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]);
                 position_y =
-                    orbit_y * spawn_params[SpawnParamSpeed] * 0.2f + parent_object->position_y;
+                    orbit_y * spawn_params[SpawnParamRadius1] * 0.2f + parent_object->position_y;
                 draw_layer =
                     (static_cast<int>(spawn_params[SpawnParamHeading]) % 360 <= 180) ? 1 : -1;
                 count_projectile_graze(0);
@@ -2916,13 +2937,13 @@ void PatchouliObject::update_action()
         case 6:
             if (parent_object) {
                 if (sequence_time % 2 == 0 && position_y <= 960.0f) {
-                    float packet[3];
-                    packet[0] = RANDOM_FLOAT(360);
+                    float params[3];
+                    params[SpawnParamHeading] = RANDOM_FLOAT(360);
                     float speed = RANDOM_FLOAT(60) * 0.1f;
-                    packet[1] = speed + 2.0;
-                    packet[2] = 7.0f;
+                    params[SpawnParamSpeed] = speed + 2.0;
+                    params[SpawnParamVariant] = 7.0f;
                     spawn_unparented_related_object(PatchouliObjectSilentSelene, position_x,
-                                                    position_y, facing, draw_layer, packet, 3);
+                                                    position_y, facing, draw_layer, params, 3);
                 }
                 position_x = parent_object->position_x;
                 position_y = parent_object->scale_y * 32.0 + parent_object->position_y;
@@ -2956,16 +2977,16 @@ void PatchouliObject::update_action()
             break;
         case 8: {
             position_relative_to_owner_offsets(0, 0);
-            scale_x = spawn_params[SpawnParamSpeed] + scale_x;
+            scale_x = spawn_params[SpawnParamGrowth1] + scale_x;
             scale_y = scale_x;
-            spawn_params[SpawnParamSpeed] *= 0.96f;
-            if (spawn_params[SpawnParamSpeed] <= 0.05f)
-                spawn_params[SpawnParamSpeed] = 0.05f;
+            spawn_params[SpawnParamGrowth1] *= 0.96f;
+            if (spawn_params[SpawnParamGrowth1] <= 0.05f)
+                spawn_params[SpawnParamGrowth1] = 0.05f;
             rotation_z += 2.0;
             if (sequence_time % 8 == 0) {
-                float packet[4] = {rotation_z, color_alpha, 9.0f, scale_x};
+                float params[4] = {rotation_z, color_alpha, 9.0f, scale_x};
                 spawn_unparented_related_object(PatchouliObjectSilentSelene, position_x, position_y,
-                                                facing, 1, packet, 4);
+                                                facing, 1, params, 4);
             }
             if (sequence_time >= 20) {
                 if (color_alpha >= 10) {
@@ -3022,15 +3043,15 @@ void PatchouliObject::update_action()
                     draw_layer = -1;
                 else
                     draw_layer = 1;
-                spawn_params[SpawnParamSpeed] = 150.0 - ease_2 * 150.0;
+                spawn_params[SpawnParamRadius1] = 150.0 - ease_2 * 150.0;
                 ease_2 *= 0.98f;
                 double orbit_x =
                     lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]);
-                position_x =
-                    orbit_x * spawn_params[SpawnParamSpeed] * facing + owner_character->position_x;
+                position_x = orbit_x * spawn_params[SpawnParamRadius1] * facing +
+                             owner_character->position_x;
                 position_y =
                     lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamSpeed] * 0.2f +
+                        spawn_params[SpawnParamRadius1] * 0.2f +
                     (owner_character->position_y + 100.0);
             }
             if (state_0 == Patchouli::ORB_ARMED) {
@@ -3042,15 +3063,15 @@ void PatchouliObject::update_action()
                     draw_layer = -1;
                 else
                     draw_layer = 1;
-                spawn_params[SpawnParamSpeed] = 150.0 - ease_2 * 150.0;
+                spawn_params[SpawnParamRadius1] = 150.0 - ease_2 * 150.0;
                 ease_2 *= 0.95f;
                 double orbit_x =
                     lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]);
-                position_x =
-                    orbit_x * spawn_params[SpawnParamSpeed] * facing + owner_character->position_x;
+                position_x = orbit_x * spawn_params[SpawnParamRadius1] * facing +
+                             owner_character->position_x;
                 position_y =
                     lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamSpeed] * 0.2f +
+                        spawn_params[SpawnParamRadius1] * 0.2f +
                     (owner_character->position_y + 100.0);
                 if ((sequence_index == 0 &&
                      owner_character->current_action >= FighterSkillActionFirst &&
@@ -3067,26 +3088,26 @@ void PatchouliObject::update_action()
                     (sequence_index == 4 &&
                      owner_character->current_action >= PatchouliSkillDoyouSpear &&
                      owner_character->current_action <= FighterSkillActionLast)) {
-                    float packet[3];
+                    float params[3];
                     for (int count = 0; count < 8; ++count) {
-                        packet[0] = RANDOM_FLOAT(360);
-                        packet[1] = RANDOM_FLOAT(15) + 10.0;
-                        packet[2] = sequence_index + 5.0;
+                        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(15) + 10.0;
+                        params[SpawnParamVariant] = sequence_index + 5.0;
                         spawn_unparented_related_object(Patchouli::ELEMENT_ORB, position_x,
-                                                        position_y, facing, 1, packet, 3);
+                                                        position_y, facing, 1, params, 3);
                     }
-                    packet[0] = 0.0f;
-                    packet[1] = 0.25f;
-                    packet[2] = sequence_index + 10.0;
+                    params[SpawnParamHeading] = 0.0f;
+                    params[SpawnParamGrowth1] = 0.25f;
+                    params[SpawnParamVariant] = sequence_index + 10.0;
                     for (float index = 0.0f; index < 8.0f; index += 1.0) {
-                        packet[0] = index * 45.0;
-                        packet[1] = 35.0f;
-                        packet[2] = sequence_index + 15.0;
+                        params[SpawnParamHeading] = index * 45.0;
+                        params[SpawnParamSpeed] = 35.0f;
+                        params[SpawnParamVariant] = sequence_index + 15.0;
                         spawn_unparented_related_object(Patchouli::ELEMENT_ORB, position_x,
-                                                        position_y, facing, 1, packet, 3);
+                                                        position_y, facing, 1, params, 3);
                     }
                     spawn_unparented_related_object(Patchouli::ELEMENT_ORB, position_x, position_y,
-                                                    facing, 1, packet, 3);
+                                                    facing, 1, params, 3);
                     owner_character->play_character_sound(60);
                     color_alpha = 0;
                     count_1 = 0;
@@ -3100,19 +3121,19 @@ void PatchouliObject::update_action()
                 }
                 if (++count_1 >= 210) {
                     count_1 = 0;
-                    float packet[3];
+                    float params[3];
                     for (int count = 0; count < 8; ++count) {
-                        packet[0] = RANDOM_FLOAT(360);
-                        packet[1] = RANDOM_FLOAT(15) + 10.0;
-                        packet[2] = sequence_index + 5.0;
+                        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(15) + 10.0;
+                        params[SpawnParamVariant] = sequence_index + 5.0;
                         spawn_unparented_related_object(Patchouli::ELEMENT_ORB, position_x,
-                                                        position_y, facing, 1, packet, 3);
+                                                        position_y, facing, 1, params, 3);
                     }
-                    packet[0] = 0.0f;
-                    packet[1] = 0.25f;
-                    packet[2] = sequence_index + 10.0;
+                    params[SpawnParamHeading] = 0.0f;
+                    params[SpawnParamGrowth1] = 0.25f;
+                    params[SpawnParamVariant] = sequence_index + 10.0;
                     spawn_unparented_related_object(Patchouli::ELEMENT_ORB, position_x, position_y,
-                                                    facing, 1, packet, 3);
+                                                    facing, 1, params, 3);
                     color_alpha = 255;
                     state_0 = Patchouli::ORB_ARMED;
                 }
@@ -3120,31 +3141,31 @@ void PatchouliObject::update_action()
                     draw_layer = -1;
                 else
                     draw_layer = 1;
-                spawn_params[SpawnParamSpeed] = 100.0 - ease_2 * 100.0;
+                spawn_params[SpawnParamRadius1] = 100.0 - ease_2 * 100.0;
                 ease_2 *= 0.95f;
                 double orbit_x =
                     lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]);
-                position_x =
-                    orbit_x * spawn_params[SpawnParamSpeed] * facing + owner_character->position_x;
+                position_x = orbit_x * spawn_params[SpawnParamRadius1] * facing +
+                             owner_character->position_x;
                 position_y =
                     lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamSpeed] * 0.2f +
+                        spawn_params[SpawnParamRadius1] * 0.2f +
                     (owner_character->position_y + 100.0);
             }
             if (state_0 == Patchouli::ORB_EXPIRING) {
-                float packet[3];
+                float params[3];
                 for (int count = 0; count < 8; ++count) {
-                    packet[0] = RANDOM_FLOAT(360);
-                    packet[1] = RANDOM_FLOAT(15) + 10.0;
-                    packet[2] = sequence_index + 5.0;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(15) + 10.0;
+                    params[SpawnParamVariant] = sequence_index + 5.0;
                     spawn_unparented_related_object(Patchouli::ELEMENT_ORB, position_x, position_y,
-                                                    facing, 1, packet, 3);
+                                                    facing, 1, params, 3);
                 }
-                packet[0] = 0.0f;
-                packet[1] = 0.5f;
-                packet[2] = sequence_index + 10.0;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamGrowth1] = 0.5f;
+                params[SpawnParamVariant] = sequence_index + 10.0;
                 spawn_unparented_related_object(Patchouli::ELEMENT_ORB, position_x, position_y,
-                                                facing, 1, packet, 3);
+                                                facing, 1, params, 3);
                 retire();
                 return;
             }
@@ -3174,11 +3195,11 @@ void PatchouliObject::update_action()
         case 12:
         case 13:
         case 14: {
-            scale_x = spawn_params[SpawnParamSpeed] + scale_x;
+            scale_x = spawn_params[SpawnParamGrowth1] + scale_x;
             scale_y = scale_x;
-            spawn_params[SpawnParamSpeed] *= 0.95f;
-            if (spawn_params[SpawnParamSpeed] < 0.05f)
-                spawn_params[SpawnParamSpeed] = 0.05f;
+            spawn_params[SpawnParamGrowth1] *= 0.95f;
+            if (spawn_params[SpawnParamGrowth1] < 0.05f)
+                spawn_params[SpawnParamGrowth1] = 0.05f;
             if (color_alpha >= 20) {
                 color_alpha -= 20;
             } else {
@@ -3227,19 +3248,19 @@ void PatchouliObject::update_action()
                 }
             }
             if (state_0 == Patchouli::ORB_RECHARGING) {
-                float packet[3];
+                float params[3];
                 for (int count = 0; count < 4; ++count) {
-                    packet[0] = RANDOM_FLOAT(360);
-                    packet[1] = RANDOM_FLOAT(15) + 10.0;
-                    packet[2] = sequence_index + -10.0;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(15) + 10.0;
+                    params[SpawnParamVariant] = sequence_index + -10.0;
                     spawn_unparented_related_object(Patchouli::ELEMENT_ORB, position_x, position_y,
-                                                    facing, 1, packet, 3);
+                                                    facing, 1, params, 3);
                 }
-                packet[0] = 0.0f;
-                packet[1] = 0.25f;
-                packet[2] = sequence_index - 5.0;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamGrowth1] = 0.25f;
+                params[SpawnParamVariant] = sequence_index - 5.0;
                 spawn_unparented_related_object(Patchouli::ELEMENT_ORB, position_x, position_y,
-                                                facing, 1, packet, 3);
+                                                facing, 1, params, 3);
                 retire();
                 return;
             } else {
@@ -3259,17 +3280,19 @@ void PatchouliObject::update_action()
             position_y = owner_character->position_y + 100.0;
             if (owner_character->attack_state.health <= 0 ||
                 attack_state.opponent->attack_state.health <= 0 || sequence_time >= 600) {
-                float packet[3];
+                float params[3];
                 for (float index = 0.0f; index < 12.0f; index += 1.0) {
-                    packet[0] = RANDOM_FLOAT(20) + index * 30.0;
-                    packet[1] = RANDOM_FLOAT(5) + 3.0;
-                    packet[2] = 2.0f;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(20) + index * 30.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 3.0;
+                    params[SpawnParamVariant] = 2.0f;
                     spawn_unparented_related_object(
                         PatchouliObjectJellyfishPrincess,
-                        lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 * facing +
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 60.0 *
+                                facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + position_y,
-                        facing, 1, packet, 3);
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 60.0 +
+                            position_y,
+                        facing, 1, params, 3);
                 }
                 select_sequence(2);
                 return;
@@ -3309,35 +3332,39 @@ void PatchouliObject::update_action()
                     if (attack_state.health < -3000.0) {
                         owner_character->play_character_sound(13);
                         next_sequence_block();
-                        float packet[3];
+                        float params[3];
                         for (float index = 0.0f; index < 12.0f; index += 1.0) {
-                            packet[0] = RANDOM_FLOAT(20) + index * 30.0;
-                            packet[1] = RANDOM_FLOAT(5) + 3.0;
-                            packet[2] = 2.0f;
+                            params[SpawnParamHeading] = RANDOM_FLOAT(20) + index * 30.0;
+                            params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 3.0;
+                            params[SpawnParamVariant] = 2.0f;
                             spawn_unparented_related_object(
                                 PatchouliObjectJellyfishPrincess,
-                                lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
-                                        facing +
+                                lookup_orientation_cosine_quantized_abs(
+                                    -params[SpawnParamHeading]) *
+                                        60.0 * facing +
                                     position_x,
-                                lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 +
+                                lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                        60.0 +
                                     position_y,
-                                facing, 1, packet, 3);
+                                facing, 1, params, 3);
                         }
                         return;
                     }
                 }
             } else {
-                float packet[3];
+                float params[3];
                 for (float index = 0.0f; index < 12.0f; index += 1.0) {
-                    packet[0] = RANDOM_FLOAT(20) + index * 30.0;
-                    packet[1] = RANDOM_FLOAT(5) + 3.0;
-                    packet[2] = 2.0f;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(20) + index * 30.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 3.0;
+                    params[SpawnParamVariant] = 2.0f;
                     spawn_unparented_related_object(
                         PatchouliObjectJellyfishPrincess,
-                        lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 * facing +
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 60.0 *
+                                facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + position_y,
-                        facing, 1, packet, 3);
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 60.0 +
+                            position_y,
+                        facing, 1, params, 3);
                 }
                 select_sequence(2);
                 return;
@@ -3383,63 +3410,73 @@ void PatchouliObject::update_action()
                 if (owner_character->attack_state.health <= 0 ||
                     attack_state.collision_result != 0) {
                     flag_0 = 1;
-                    float packet[3];
+                    float params[3];
                     for (float index = 0.0f; index < 4.0f; index += 1.0) {
-                        packet[0] = RANDOM_FLOAT(60) + index * 90.0;
-                        packet[1] = RANDOM_FLOAT(5) + 3.0;
-                        packet[2] = 4.0f;
+                        params[SpawnParamHeading] = RANDOM_FLOAT(60) + index * 90.0;
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 3.0;
+                        params[SpawnParamVariant] = 4.0f;
                         spawn_unparented_related_object(
                             PatchouliObjectJellyfishPrincessChild,
-                            lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 * facing +
+                            lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                    60.0 * facing +
                                 position_x,
-                            lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + position_y,
-                            facing, 1, packet, 3);
+                            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                    60.0 +
+                                position_y,
+                            facing, 1, params, 3);
                     }
                 }
                 if (position_x < 0.0f || position_x > 1280.0 || position_y < 0.0f ||
                     position_y > 900.0) {
                     flag_0 = 1;
-                    float packet[3];
+                    float params[3];
                     for (float index = 0.0f; index < 4.0f; index += 1.0) {
-                        packet[0] = RANDOM_FLOAT(60) + index * 90.0;
-                        packet[1] = RANDOM_FLOAT(5) + 3.0;
-                        packet[2] = 4.0f;
+                        params[SpawnParamHeading] = RANDOM_FLOAT(60) + index * 90.0;
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 3.0;
+                        params[SpawnParamVariant] = 4.0f;
                         spawn_unparented_related_object(
                             PatchouliObjectJellyfishPrincessChild,
-                            lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 * facing +
+                            lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                    60.0 * facing +
                                 position_x,
-                            lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + position_y,
-                            facing, 1, packet, 3);
+                            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                    60.0 +
+                                position_y,
+                            facing, 1, params, 3);
                     }
                     switch (g_battle_difficulty) {
                     case DifficultyLunatic:
                         for (float index = 0.0f; index < 4.0f; index += 1.0) {
-                            packet[0] = RANDOM_FLOAT(360);
-                            packet[1] = RANDOM_FLOAT(10) + 5.0;
-                            packet[2] = 5.0f;
+                            params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                            params[SpawnParamSpeed] = RANDOM_FLOAT(10) + 5.0;
+                            params[SpawnParamVariant] = 5.0f;
                             spawn_unparented_related_object(
                                 PatchouliObjectJellyfishPrincessChild,
-                                lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
-                                        facing +
+                                lookup_orientation_cosine_quantized_abs(
+                                    -params[SpawnParamHeading]) *
+                                        60.0 * facing +
                                     position_x,
-                                lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 +
+                                lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                        60.0 +
                                     position_y,
-                                facing, 1, packet, 3);
+                                facing, 1, params, 3);
                         }
                         break;
                     case DifficultyHard:
                         for (float index = 0.0f; index < 2.0f; index += 1.0) {
-                            packet[0] = RANDOM_FLOAT(360);
-                            packet[1] = RANDOM_FLOAT(5) + 4.0;
-                            packet[2] = 5.0f;
+                            params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                            params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 4.0;
+                            params[SpawnParamVariant] = 5.0f;
                             spawn_unparented_related_object(
                                 PatchouliObjectJellyfishPrincessChild,
-                                lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
-                                        facing +
+                                lookup_orientation_cosine_quantized_abs(
+                                    -params[SpawnParamHeading]) *
+                                        60.0 * facing +
                                     position_x,
-                                lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 +
+                                lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                        60.0 +
                                     position_y,
-                                facing, 1, packet, 3);
+                                facing, 1, params, 3);
                         }
                         break;
                     }
@@ -3462,17 +3499,19 @@ void PatchouliObject::update_action()
             if (flag_0 == 0 && (owner_character->attack_state.health <= 0 ||
                                 attack_state.collision_result != 0 || sequence_time >= 120)) {
                 flag_0 = 1;
-                float packet[3];
+                float params[3];
                 for (float index = 0.0f; index < 3.0f; index += 1.0) {
-                    packet[0] = RANDOM_FLOAT(60) + index * 90.0;
-                    packet[1] = RANDOM_FLOAT(5) + 3.0;
-                    packet[2] = 4.0f;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(60) + index * 90.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 3.0;
+                    params[SpawnParamVariant] = 4.0f;
                     spawn_unparented_related_object(
                         PatchouliObjectJellyfishPrincessChild,
-                        lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 * facing +
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 60.0 *
+                                facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + position_y,
-                        facing, 1, packet, 3);
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 60.0 +
+                            position_y,
+                        facing, 1, params, 3);
                 }
             }
             if (flag_0 == 1) {
@@ -3514,46 +3553,46 @@ void PatchouliObject::update_action()
         case 0:
         case 1: {
             position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                             spawn_params[SpawnParamSpeed] * facing +
+                             spawn_params[SpawnParamRadius1] * facing +
                          saved_x_0;
             position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                             (spawn_params[SpawnParamSpeed] * 0.15f) +
+                             (spawn_params[SpawnParamRadius1] * 0.15f) +
                          saved_y_1;
             double scale = 2.0 - lookup_orientation_cosine_quantized_abs(6 * sequence_time);
             scale_x = scale;
             scale_y = scale_x;
             spawn_params[SpawnParamHeading] -= 3.0;
-            spawn_params[SpawnParamSpeed] = speed_2 + 1.7f + spawn_params[SpawnParamSpeed];
+            spawn_params[SpawnParamRadius1] = speed_2 + 1.7f + spawn_params[SpawnParamRadius1];
             saved_y_1 += 2.0;
             speed_2 *= 0.95f;
             int phase_age = sequence_time % 60;
             if (phase_age == 30 || phase_age == 33 || phase_age == 36 || phase_age == 39 ||
                 phase_age == 42 || phase_age == 45) {
-                float packet[3] = {0.0f, 7.0 - ((sequence_time % 60) - 30.0) * 0.2f,
+                float params[3] = {0.0f, 7.0 - ((sequence_time % 60) - 30.0) * 0.2f,
                                    (sequence_index == 1) + 4.0};
                 spawn_unparented_related_object(PatchouliObjectSatelliteHimawari, position_x,
-                                                position_y, facing, 1, packet, 3);
+                                                position_y, facing, 1, params, 3);
                 owner_character->play_character_sound(0);
             }
             phase_age = sequence_time % 60;
             if (phase_age == 30 || phase_age == 0) {
-                float packet[3] = {0.0f, 0.0f, 2.0f + (sequence_index == 1)};
+                float params[3] = {0.0f, 0.0f, 2.0f + (sequence_index == 1)};
                 spawn_parented_related_object(PatchouliObjectSatelliteHimawari, position_x,
-                                              position_y, facing, 1, packet, 3);
+                                              position_y, facing, 1, params, 3);
             }
             if (attack_state.opponent->attack_state.health > 0 &&
                 owner_character->attack_state.health > 0 && sequence_time < 360)
                 break;
-            float packet[3] = {0.0f, 0.0f, (sequence_index == 1) + 8.0};
+            float params[3] = {0.0f, 0.0f, (sequence_index == 1) + 8.0};
             spawn_unparented_related_object(PatchouliObjectSatelliteHimawari, position_x,
-                                            position_y, facing, 1, packet, 3);
+                                            position_y, facing, 1, params, 3);
             for (int count = 0; count < 12; ++count) {
-                packet[0] = RANDOM_FLOAT(360);
+                params[SpawnParamHeading] = RANDOM_FLOAT(360);
                 float speed = RANDOM_FLOAT(50) * 0.1f;
-                packet[1] = speed + 5.0;
-                packet[2] = (sequence_index == 1) + 10.0;
+                params[SpawnParamSpeed] = speed + 5.0;
+                params[SpawnParamVariant] = (sequence_index == 1) + 10.0;
                 spawn_unparented_related_object(PatchouliObjectSatelliteHimawari, position_x,
-                                                position_y, facing, 1, packet, 3);
+                                                position_y, facing, 1, params, 3);
             }
             {
                 retire();
@@ -3582,16 +3621,16 @@ void PatchouliObject::update_action()
             count_projectile_graze(3);
             if (!(position_y <= 0.0f) && attack_state.remaining_hits > 0 && sequence_time < 600)
                 break;
-            float packet[3] = {0.0f, 0.0f, (sequence_index == 5) + 6.0};
+            float params[3] = {0.0f, 0.0f, (sequence_index == 5) + 6.0};
             spawn_unparented_related_object(PatchouliObjectSatelliteHimawari, position_x,
-                                            position_y, facing, 1, packet, 3);
+                                            position_y, facing, 1, params, 3);
             for (int count = 0; count < 4; ++count) {
-                packet[0] = RANDOM_FLOAT(360);
+                params[SpawnParamHeading] = RANDOM_FLOAT(360);
                 float speed = RANDOM_FLOAT(40) * 0.1f;
-                packet[1] = speed + 3.0;
-                packet[2] = (sequence_index == 5) + 10.0;
+                params[SpawnParamSpeed] = speed + 3.0;
+                params[SpawnParamVariant] = (sequence_index == 5) + 10.0;
                 spawn_unparented_related_object(PatchouliObjectSatelliteHimawari, position_x,
-                                                position_y, facing, 1, packet, 3);
+                                                position_y, facing, 1, params, 3);
             }
             {
                 retire();
@@ -3773,12 +3812,13 @@ void PatchouliObject::update_action()
                 double current_y = position_y;
                 if (stage_surface_height_at_x(this) >= current_y) {
                     for (int count = 0; count < 3; ++count) {
-                        float packet[3];
-                        packet[0] = RANDOM_FLOAT(360);
-                        packet[1] = RANDOM_FLOAT(30) * 0.1f + spawn_params[SpawnParamSpeed];
-                        packet[2] = 1.0f;
+                        float params[3];
+                        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                        params[SpawnParamSpeed] =
+                            RANDOM_FLOAT(30) * 0.1f + spawn_params[SpawnParamSpeed];
+                        params[SpawnParamVariant] = 1.0f;
                         spawn_unparented_related_object(PatchouliStoryObjectAkibaSummer, position_x,
-                                                        position_y, facing, 1, packet, 3);
+                                                        position_y, facing, 1, params, 3);
                     }
                     {
                         retire();
@@ -3860,12 +3900,13 @@ void PatchouliObject::update_action()
                 double current_y = position_y;
                 if (stage_surface_height_at_x(this) >= current_y) {
                     for (int count = 0; count < 3; ++count) {
-                        float packet[3];
-                        packet[0] = RANDOM_FLOAT(360);
-                        packet[1] = RANDOM_FLOAT(30) * 0.1f + spawn_params[SpawnParamSpeed];
-                        packet[2] = 3.0f;
+                        float params[3];
+                        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                        params[SpawnParamSpeed] =
+                            RANDOM_FLOAT(30) * 0.1f + spawn_params[SpawnParamSpeed];
+                        params[SpawnParamVariant] = 3.0f;
                         spawn_unparented_related_object(PatchouliStoryObjectAkibaSummer, position_x,
-                                                        position_y, facing, 1, packet, 3);
+                                                        position_y, facing, 1, params, 3);
                     }
                     {
                         retire();
@@ -3940,17 +3981,19 @@ void PatchouliObject::update_action()
             position_x = owner_character->position_x;
             position_y = owner_character->position_y + 100.0;
             if (owner_character->attack_state.health <= 0) {
-                float packet[3];
+                float params[3];
                 for (float index = 0.0f; index < 12.0f; index += 1.0) {
-                    packet[0] = RANDOM_FLOAT(20) + index * 30.0;
-                    packet[1] = RANDOM_FLOAT(5) + 3.0;
-                    packet[2] = 2.0f;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(20) + index * 30.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 3.0;
+                    params[SpawnParamVariant] = 2.0f;
                     spawn_unparented_related_object(
                         PatchouliObjectJellyfishPrincessChild,
-                        lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 * facing +
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 60.0 *
+                                facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + position_y,
-                        facing, 1, packet, 3);
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 60.0 +
+                            position_y,
+                        facing, 1, params, 3);
                 }
             }
             if (frame_index == 0) {
@@ -4001,29 +4044,32 @@ void PatchouliObject::update_action()
                 if (attack_state.health < -500 * count_2) {
                     ++count_2;
                     for (int i = 0; i < count; ++i) {
-                        float packet[3];
-                        packet[0] = RANDOM_FLOAT(360);
-                        packet[1] = RANDOM_FLOAT(60) * 0.1f + 4.0;
-                        packet[2] = 3.0f;
+                        float params[3];
+                        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(60) * 0.1f + 4.0;
+                        params[SpawnParamVariant] = 3.0f;
                         spawn_unparented_related_object(PatchouliObjectJellyfishPrincessChild,
-                                                        position_x, position_y, facing, 1, packet,
+                                                        position_x, position_y, facing, 1, params,
                                                         3);
                     }
                 }
                 if (attack_state.health < threshold) {
                     owner_character->play_character_sound(13);
                     next_sequence_block();
-                    float packet[3];
+                    float params[3];
                     for (float index = 0.0f; index < 12.0f; index += 1.0) {
-                        packet[0] = RANDOM_FLOAT(20) + index * 30.0;
-                        packet[1] = RANDOM_FLOAT(5) + 3.0;
-                        packet[2] = 2.0f;
+                        params[SpawnParamHeading] = RANDOM_FLOAT(20) + index * 30.0;
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 3.0;
+                        params[SpawnParamVariant] = 2.0f;
                         spawn_unparented_related_object(
                             PatchouliObjectJellyfishPrincessChild,
-                            lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 * facing +
+                            lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                    60.0 * facing +
                                 position_x,
-                            lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + position_y,
-                            facing, 1, packet, 3);
+                            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                    60.0 +
+                                position_y,
+                            facing, 1, params, 3);
                     }
                 } else {
                     if (frame_index != 1)
@@ -4073,63 +4119,73 @@ void PatchouliObject::update_action()
                 if (owner_character->attack_state.health <= 0 ||
                     attack_state.collision_result != 0) {
                     flag_0 = 1;
-                    float packet[3];
+                    float params[3];
                     for (float index = 0.0f; index < 4.0f; index += 1.0) {
-                        packet[0] = RANDOM_FLOAT(60) + index * 90.0;
-                        packet[1] = RANDOM_FLOAT(5) + 3.0;
-                        packet[2] = 4.0f;
+                        params[SpawnParamHeading] = RANDOM_FLOAT(60) + index * 90.0;
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 3.0;
+                        params[SpawnParamVariant] = 4.0f;
                         spawn_unparented_related_object(
                             PatchouliObjectJellyfishPrincessChild,
-                            lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 * facing +
+                            lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                    60.0 * facing +
                                 position_x,
-                            lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + position_y,
-                            facing, 1, packet, 3);
+                            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                    60.0 +
+                                position_y,
+                            facing, 1, params, 3);
                     }
                 }
                 if (position_x < 0.0f || position_x > 1280.0 || position_y < 0.0f ||
                     position_y > 900.0) {
                     flag_0 = 1;
-                    float packet[3];
+                    float params[3];
                     for (float index = 0.0f; index < 4.0f; index += 1.0) {
-                        packet[0] = RANDOM_FLOAT(60) + index * 90.0;
-                        packet[1] = RANDOM_FLOAT(5) + 3.0;
-                        packet[2] = 4.0f;
+                        params[SpawnParamHeading] = RANDOM_FLOAT(60) + index * 90.0;
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 3.0;
+                        params[SpawnParamVariant] = 4.0f;
                         spawn_unparented_related_object(
                             PatchouliObjectJellyfishPrincessChild,
-                            lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 * facing +
+                            lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                    60.0 * facing +
                                 position_x,
-                            lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + position_y,
-                            facing, 1, packet, 3);
+                            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                    60.0 +
+                                position_y,
+                            facing, 1, params, 3);
                     }
                     switch (g_battle_difficulty) {
                     case DifficultyLunatic:
                         for (float index = 0.0f; index < 4.0f; index += 1.0) {
-                            packet[0] = RANDOM_FLOAT(360);
-                            packet[1] = RANDOM_FLOAT(10) + 5.0;
-                            packet[2] = 5.0f;
+                            params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                            params[SpawnParamSpeed] = RANDOM_FLOAT(10) + 5.0;
+                            params[SpawnParamVariant] = 5.0f;
                             spawn_unparented_related_object(
                                 PatchouliObjectJellyfishPrincessChild,
-                                lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
-                                        facing +
+                                lookup_orientation_cosine_quantized_abs(
+                                    -params[SpawnParamHeading]) *
+                                        60.0 * facing +
                                     position_x,
-                                lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 +
+                                lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                        60.0 +
                                     position_y,
-                                facing, 1, packet, 3);
+                                facing, 1, params, 3);
                         }
                         break;
                     case DifficultyHard:
                         for (float index = 0.0f; index < 2.0f; index += 1.0) {
-                            packet[0] = RANDOM_FLOAT(360);
-                            packet[1] = RANDOM_FLOAT(5) + 4.0;
-                            packet[2] = 5.0f;
+                            params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                            params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 4.0;
+                            params[SpawnParamVariant] = 5.0f;
                             spawn_unparented_related_object(
                                 PatchouliObjectJellyfishPrincessChild,
-                                lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 *
-                                        facing +
+                                lookup_orientation_cosine_quantized_abs(
+                                    -params[SpawnParamHeading]) *
+                                        60.0 * facing +
                                     position_x,
-                                lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 +
+                                lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                        60.0 +
                                     position_y,
-                                facing, 1, packet, 3);
+                                facing, 1, params, 3);
                         }
                         break;
                     }
@@ -4152,17 +4208,19 @@ void PatchouliObject::update_action()
             if (flag_0 == 0 && (owner_character->attack_state.health <= 0 ||
                                 attack_state.collision_result != 0 || sequence_time >= 120)) {
                 flag_0 = 1;
-                float packet[3];
+                float params[3];
                 for (float index = 0.0f; index < 3.0f; index += 1.0) {
-                    packet[0] = RANDOM_FLOAT(60) + index * 90.0;
-                    packet[1] = RANDOM_FLOAT(5) + 3.0;
-                    packet[2] = 4.0f;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(60) + index * 90.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 3.0;
+                    params[SpawnParamVariant] = 4.0f;
                     spawn_unparented_related_object(
                         PatchouliObjectJellyfishPrincessChild,
-                        lookup_orientation_cosine_quantized_abs(-packet[0]) * 60.0 * facing +
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 60.0 *
+                                facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(-packet[0]) * 60.0 + position_y,
-                        facing, 1, packet, 3);
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 60.0 +
+                            position_y,
+                        facing, 1, params, 3);
                 }
             }
             if (flag_0 == 1) {
@@ -4207,20 +4265,20 @@ void PatchouliObject::update_action()
                 if (rotation_y <= 1.0f) {
                     rotation_y = 0.0f;
                     state_0 = 1;
-                    float packet[3];
+                    float params[3];
                     if (spawn_params[SpawnParamSelector3] == 0.0f) {
-                        packet[0] = 0.0f;
-                        packet[1] = 0.0f;
-                        packet[2] = 1.0f;
+                        params[SpawnParamHeading] = 0.0f;
+                        params[SpawnParamSpeed] = 0.0f;
+                        params[SpawnParamVariant] = 1.0f;
                         spawn_unparented_related_object(PatchouliStoryObjectSunshineReflector,
-                                                        position_x, position_y, facing, -1, packet,
+                                                        position_x, position_y, facing, -1, params,
                                                         3);
                     } else {
-                        packet[0] = 0.0f;
-                        packet[1] = 0.0f;
-                        packet[2] = 2.0f;
+                        params[SpawnParamHeading] = 0.0f;
+                        params[SpawnParamSpeed] = 0.0f;
+                        params[SpawnParamVariant] = 2.0f;
                         spawn_unparented_related_object(PatchouliStoryObjectSunshineReflector,
-                                                        position_x, position_y, facing, -1, packet,
+                                                        position_x, position_y, facing, -1, params,
                                                         3);
                     }
                 }
@@ -4244,15 +4302,15 @@ void PatchouliObject::update_action()
         case 1:
             if (state_0 == 0) {
                 if (sequence_time >= 90 || owner_character->attack_state.health <= 0) {
-                    float packet[3] = {0.0f, 0.0f, 3.0f};
+                    float params[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(PatchouliStoryObjectSunshineReflector,
-                                                    position_x, position_y, facing, 1, packet, 3);
-                    packet[2] = 9.0f;
+                                                    position_x, position_y, facing, 1, params, 3);
+                    params[SpawnParamVariant] = 9.0f;
                     for (int count = 0; count < 6; ++count) {
-                        packet[0] = RANDOM_FLOAT(360);
-                        packet[1] = RANDOM_FLOAT(10) * 0.1f + 10.0;
+                        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(10) * 0.1f + 10.0;
                         spawn_unparented_related_object(PatchouliStoryObjectSunshineReflector,
-                                                        position_x, position_y, facing, 1, packet,
+                                                        position_x, position_y, facing, 1, params,
                                                         3);
                     }
                     owner_character->play_character_sound(62);
@@ -4262,9 +4320,9 @@ void PatchouliObject::update_action()
                     }
                 }
                 if (attack_state.health < 0) {
-                    float packet[3] = {0.0f, 0.0f, 3.0f};
+                    float params[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(PatchouliStoryObjectSunshineReflector,
-                                                    position_x, position_y, facing, 1, packet, 3);
+                                                    position_x, position_y, facing, 1, params, 3);
                     float count, speed;
                     switch (g_battle_difficulty) {
                     case DifficultyLunatic:
@@ -4284,15 +4342,15 @@ void PatchouliObject::update_action()
                         speed = 6.0f;
                         break;
                     }
-                    packet[2] = 7.0f;
+                    params[SpawnParamVariant] = 7.0f;
                     double limit = count;
                     for (int index = 0; index < limit; ++index) {
-                        packet[0] = RANDOM_FLOAT(360);
-                        packet[1] = RANDOM_FLOAT(50) * 0.1f + speed;
+                        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(50) * 0.1f + speed;
                         spawn_unparented_related_object(PatchouliStoryObjectSunshineReflector,
                                                         RANDOM_FLOAT(200) + position_x - 100.0,
                                                         RANDOM_FLOAT(200) + position_y - 100.0,
-                                                        facing, 1, packet, 3);
+                                                        facing, 1, params, 3);
                     }
                     owner_character->play_character_sound(62);
                     {
@@ -4305,9 +4363,9 @@ void PatchouliObject::update_action()
         case 2:
             if (state_0 == 0) {
                 if (sequence_time >= 90) {
-                    float packet[3] = {0.0f, 0.0f, 5.0f};
+                    float params[3] = {0.0f, 0.0f, 5.0f};
                     spawn_unparented_related_object(PatchouliStoryObjectSunshineReflector,
-                                                    position_x, position_y, facing, 1, packet, 3);
+                                                    position_x, position_y, facing, 1, params, 3);
                     float count, speed;
                     switch (g_battle_difficulty) {
                     case DifficultyLunatic:
@@ -4327,15 +4385,15 @@ void PatchouliObject::update_action()
                         speed = 6.0f;
                         break;
                     }
-                    packet[2] = 8.0f;
+                    params[SpawnParamVariant] = 8.0f;
                     double limit = count;
                     for (int index = 0; index < limit; ++index) {
-                        packet[0] = RANDOM_FLOAT(360);
-                        packet[1] = RANDOM_FLOAT(50) * 0.1f + speed;
+                        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(50) * 0.1f + speed;
                         spawn_unparented_related_object(PatchouliStoryObjectSunshineReflector,
                                                         RANDOM_FLOAT(200) + position_x - 100.0,
                                                         RANDOM_FLOAT(200) + position_y - 100.0,
-                                                        facing, 1, packet, 3);
+                                                        facing, 1, params, 3);
                     }
                     owner_character->play_character_sound(62);
                     {
@@ -4344,15 +4402,15 @@ void PatchouliObject::update_action()
                     }
                 }
                 if (attack_state.health < 0 || owner_character->attack_state.health <= 0) {
-                    float packet[3] = {0.0f, 0.0f, 5.0f};
+                    float params[3] = {0.0f, 0.0f, 5.0f};
                     spawn_unparented_related_object(PatchouliStoryObjectSunshineReflector,
-                                                    position_x, position_y, facing, 1, packet, 3);
-                    packet[2] = 10.0f;
+                                                    position_x, position_y, facing, 1, params, 3);
+                    params[SpawnParamVariant] = 10.0f;
                     for (int count = 0; count < 6; ++count) {
-                        packet[0] = RANDOM_FLOAT(360);
-                        packet[1] = RANDOM_FLOAT(10) + 10.0;
+                        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(10) + 10.0;
                         spawn_unparented_related_object(PatchouliStoryObjectSunshineReflector,
-                                                        position_x, position_y, facing, 1, packet,
+                                                        position_x, position_y, facing, 1, params,
                                                         3);
                     }
                     owner_character->play_character_sound(62);

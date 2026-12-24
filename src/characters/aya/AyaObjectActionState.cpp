@@ -16,8 +16,7 @@ namespace th105 {
 class AyaObjectSpawnWordCallView {
 public:
     void *spawn_unparented_related_object(int action_id, float x, float y, int facing,
-                                          int draw_layer, const float *copied_words,
-                                          int copied_word_count);
+                                          int draw_layer, const float *params, int param_count);
 };
 
 } // namespace th105
@@ -25,7 +24,7 @@ public:
 // 0x0061A290: per-frame behaviour of each AyaObject action.
 void AyaObject::update_action()
 {
-    float payload[3];
+    float params[3];
     float scale;
     switch (current_action) {
     case AyaObjectShotB:
@@ -75,11 +74,11 @@ void AyaObject::update_action()
                 return;
             }
             if (!(sequence_time % 2)) {
-                payload[0] = spawn_params[SpawnParamHeading];
-                payload[1] = 0.0f;
-                payload[2] = 2.0f;
+                params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+                params[SpawnParamTurn1] = 0.0f;
+                params[SpawnParamVariant] = 2.0f;
                 spawn_unparented_related_object(AyaObjectShotC, position_x, position_y, facing, 1,
-                                                payload, 3);
+                                                params, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 5) {
                 ++attack_state.remaining_hits;
@@ -175,12 +174,12 @@ void AyaObject::update_action()
                 return;
             }
             if (!(sequence_time % 5)) {
-                payload[0] = 0.0f;
-                payload[1] = 0.0f;
-                payload[2] = 1.0f;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 1.0f;
                 reinterpret_cast<Character *>(owner_character)
                     ->spawn_owned_object_via_manager(AyaObjectShot2B, position_x, position_y,
-                                                     facing, 1, payload, 3);
+                                                     facing, 1, params, 3);
             }
         }
         if (sequence_index == 1) {
@@ -259,11 +258,11 @@ void AyaObject::update_action()
                 spawn_params[SpawnParamHeading] = 0.0f;
                 spawn_params[SpawnParamSpeed] = 6.0f;
                 rotation_z = spawn_params[SpawnParamHeading];
-                payload[0] = spawn_params[SpawnParamHeading];
-                payload[1] = 0.0f;
-                payload[2] = 3.0f;
+                params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(AyaObjectShippuusen, position_x, position_y, facing,
-                                                1, payload, 3);
+                                                1, params, 3);
             }
             if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f) {
                 retire();
@@ -299,13 +298,13 @@ void AyaObject::update_action()
                 return;
             }
             if (!(sequence_time % 3)) {
-                payload[0] = spawn_params[SpawnParamHeading];
-                payload[1] = 0.0f;
-                payload[2] = 2.0f;
+                params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 2.0f;
                 reinterpret_cast<AyaObjectSpawnWordCallView *>(this)
                     ->spawn_unparented_related_object(AyaObjectReppuusen, position_x, position_y,
-                                                      static_cast<unsigned char>(facing), 1,
-                                                      payload, 3);
+                                                      static_cast<unsigned char>(facing), 1, params,
+                                                      3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 15) {
                 ++attack_state.remaining_hits;
@@ -398,7 +397,7 @@ void AyaObject::update_action()
                 degrees_0 = 90;
             spawn_params[SpawnParamHeading] += 5.0;
             radius_2 =
-                lookup_orientation_sine_quantized_abs(degrees_0) * spawn_params[SpawnParamSpeed];
+                lookup_orientation_sine_quantized_abs(degrees_0) * spawn_params[SpawnParamRadius1];
             position_x =
                 lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading] * facing) *
                     radius_2 +
@@ -512,11 +511,11 @@ void AyaObject::update_action()
                 return;
             }
             if (!(sequence_time % 2)) {
-                payload[0] = spawn_params[SpawnParamHeading];
-                payload[1] = 0.0f;
-                payload[2] = 2.0f;
+                params[SpawnParamTilt0] = spawn_params[SpawnParamHeading];
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 2.0f;
                 spawn_unparented_related_object(AyaObjectTenguNameshi, position_x, position_y,
-                                                facing, 1, payload, 3);
+                                                facing, 1, params, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 10) {
                 ++attack_state.remaining_hits;
@@ -588,11 +587,11 @@ void AyaObject::update_action()
             position_x = owner->position_x;
             position_y = owner->position_y;
             if (!(sequence_time % 5)) {
-                payload[0] = 0.0f;
-                payload[1] = 0.0f;
-                payload[2] = (mt19937_next_u32() & 1u) + 2.0f;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = (mt19937_next_u32() & 1u) + 2.0f;
                 spawn_unparented_related_object(AyaObjectTenguTachiTsumuji, position_x, position_y,
-                                                facing, 1, payload, 3);
+                                                facing, 1, params, 3);
             }
             ::Aya *const current_owner = owner_character;
             if (current_owner->current_action != AyaSkillTenguTachiTsumuji ||
@@ -785,11 +784,11 @@ void AyaObject::update_action()
                 return;
             }
             if (!(sequence_time % 2)) {
-                payload[0] = spawn_params[SpawnParamHeading];
-                payload[1] = 0.0f;
-                payload[2] = 2.0f;
+                params[SpawnParamTilt0] = spawn_params[SpawnParamHeading];
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 2.0f;
                 spawn_unparented_related_object(AyaObjectTenguDrum, position_x, position_y, facing,
-                                                1, payload, 3);
+                                                1, params, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 ++graze_count;
@@ -939,12 +938,12 @@ void AyaObject::update_action()
             ::Aya *const position_owner = owner_character;
             position_x = position_owner->position_x;
             position_y = position_owner->position_y + 100.0;
-            payload[0] = static_cast<unsigned>(selector_random_roll(100)) - 50.0f;
-            payload[1] = static_cast<unsigned>(selector_random_roll(100)) - 50.0f;
-            payload[2] = 1.0f;
+            params[SpawnParamSelector0] = static_cast<unsigned>(selector_random_roll(100)) - 50.0f;
+            params[SpawnParamSpeed] = static_cast<unsigned>(selector_random_roll(100)) - 50.0f;
+            params[SpawnParamVariant] = 1.0f;
             if (!(sequence_time % 20)) {
                 spawn_unparented_related_object(AyaObjectKamaitachiBailing, position_x, position_y,
-                                                facing, 1, payload, 3);
+                                                facing, 1, params, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 if (++graze_count >= 5) {
@@ -1058,47 +1057,47 @@ void AyaObject::update_action()
         short const sequence = sequence_index;
         if (sequence == 0) {
             if (!(sequence_time % 12)) {
-                payload[0] = 20.0f - static_cast<unsigned>(selector_random_roll(40));
-                payload[1] = static_cast<unsigned>(selector_random_roll(10)) + 50.0f;
-                payload[2] = 2.0f;
+                params[SpawnParamHeading] = 20.0f - static_cast<unsigned>(selector_random_roll(40));
+                params[SpawnParamSpeed] = static_cast<unsigned>(selector_random_roll(10)) + 50.0f;
+                params[SpawnParamVariant] = 2.0f;
                 if (facing == 1) {
                     spawn_unparented_related_object(
                         AyaObjectNingenKinsei, -100.0f,
-                        static_cast<unsigned>(selector_random_roll(640)), 1, 1, payload, 3);
+                        static_cast<unsigned>(selector_random_roll(640)), 1, 1, params, 3);
                 } else {
                     spawn_unparented_related_object(
                         AyaObjectNingenKinsei, 1380.0f,
-                        static_cast<unsigned>(selector_random_roll(640)), facing, 1, payload, 3);
+                        static_cast<unsigned>(selector_random_roll(640)), facing, 1, params, 3);
                 }
             }
             if (!(sequence_time % 40)) {
-                payload[0] = 15.0f - static_cast<unsigned>(selector_random_roll(30));
-                payload[1] = static_cast<unsigned>(selector_random_roll(10)) + 35.0f;
-                payload[2] = 3.0f;
+                params[SpawnParamHeading] = 15.0f - static_cast<unsigned>(selector_random_roll(30));
+                params[SpawnParamSpeed] = static_cast<unsigned>(selector_random_roll(10)) + 35.0f;
+                params[SpawnParamVariant] = 3.0f;
                 if (facing == 1) {
                     spawn_unparented_related_object(
                         AyaObjectNingenKinsei, -100.0f,
-                        static_cast<unsigned>(selector_random_roll(640)), 1, 1, payload, 3);
+                        static_cast<unsigned>(selector_random_roll(640)), 1, 1, params, 3);
                 } else {
                     spawn_unparented_related_object(
                         AyaObjectNingenKinsei, 1380.0f,
-                        static_cast<unsigned>(selector_random_roll(640)), facing, 1, payload, 3);
+                        static_cast<unsigned>(selector_random_roll(640)), facing, 1, params, 3);
                 }
             }
             if (!(sequence_time % 15)) {
-                payload[0] = 0.0f;
-                payload[1] = 0.0f;
-                payload[2] = 1.0f;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 1.0f;
                 if (facing == 1) {
                     spawn_unparented_related_object(
                         AyaObjectNingenKinsei,
                         -400.0f - static_cast<unsigned>(selector_random_roll(128)),
-                        selector_random_roll(640) - 180u, 1, 1, payload, 3);
+                        selector_random_roll(640) - 180u, 1, 1, params, 3);
                 } else {
                     spawn_unparented_related_object(
                         AyaObjectNingenKinsei,
                         static_cast<unsigned>(selector_random_roll(128)) + 1680.0f,
-                        selector_random_roll(640) - 180u, facing, 1, payload, 3);
+                        selector_random_roll(640) - 180u, facing, 1, params, 3);
                 }
             }
             if (sequence_time < 240) {
@@ -1169,11 +1168,11 @@ void AyaObject::update_action()
             position_x = owner->position_x;
             position_y = owner->position_y;
             if (!(sequence_time % 5)) {
-                payload[0] = 0.0f;
-                payload[1] = 0.0f;
-                payload[2] = (mt19937_next_u32() & 1u) + 2.0f;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = (mt19937_next_u32() & 1u) + 2.0f;
                 spawn_unparented_related_object(AyaObjectTenguMacroburst, position_x, position_y,
-                                                facing, 1, payload, 3);
+                                                facing, 1, params, 3);
             }
             ::Aya *const current_owner = owner_character;
             if (current_owner->current_action != AyaSpellTenguMacroburst ||
@@ -1289,11 +1288,11 @@ void AyaObject::update_action()
     case AyaObjectUnlistedSpell204: {
         if (sequence_index == 0) {
             if (!(sequence_time % 2)) {
-                payload[0] = spawn_params[SpawnParamHeading];
-                payload[1] = 0.0f;
-                payload[2] = 2.0f;
+                params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+                params[SpawnParamTurn1] = 0.0f;
+                params[SpawnParamVariant] = 2.0f;
                 spawn_unparented_related_object(AyaObjectUnlistedSpell204, position_x, position_y,
-                                                facing, 1, payload, 3);
+                                                facing, 1, params, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed) {
                 ++attack_state.remaining_hits;
@@ -1461,12 +1460,12 @@ void AyaObject::update_action()
             ::Aya *const position_owner = owner_character;
             position_x = position_owner->position_x;
             position_y = position_owner->position_y + 100.0;
-            payload[0] = static_cast<unsigned>(selector_random_roll(100)) - 50.0f;
-            payload[1] = static_cast<unsigned>(selector_random_roll(100)) - 50.0f;
-            payload[2] = 1.0f;
+            params[SpawnParamSelector0] = static_cast<unsigned>(selector_random_roll(100)) - 50.0f;
+            params[SpawnParamSpeed] = static_cast<unsigned>(selector_random_roll(100)) - 50.0f;
+            params[SpawnParamVariant] = 1.0f;
             if (!(sequence_time % 15)) {
                 spawn_unparented_related_object(AyaObjectKamaitachiBailing, position_x, position_y,
-                                                facing, 1, payload, 3);
+                                                facing, 1, params, 3);
             }
             if (attack_state.collision_result) {
                 if (++count_0 >= 6) {
@@ -1550,12 +1549,12 @@ void AyaObject::update_action()
                 case DifficultyLunatic: {
                     float i = 0.0f;
                     do {
-                        payload[0] = i * 20.0f + 120.0f;
-                        payload[1] = 6.0f;
-                        payload[2] = 3.0f;
+                        params[SpawnParamHeading] = i * 20.0f + 120.0f;
+                        params[SpawnParamSpeed] = 6.0f;
+                        params[SpawnParamVariant] = 3.0f;
                         spawn_unparented_related_object(AyaStoryObjectSarutahikoGuidance,
                                                         position_x, position_y + 100.0, facing, 1,
-                                                        payload, 3);
+                                                        params, 3);
                         i += 1.0f;
                     } while (i < 6.0f);
                     break;
@@ -1563,12 +1562,12 @@ void AyaObject::update_action()
                 case DifficultyHard: {
                     float i = 0.0f;
                     do {
-                        payload[0] = i * 20.0f + 140.0f;
-                        payload[1] = 6.0f;
-                        payload[2] = 3.0f;
+                        params[SpawnParamHeading] = i * 20.0f + 140.0f;
+                        params[SpawnParamSpeed] = 6.0f;
+                        params[SpawnParamVariant] = 3.0f;
                         spawn_unparented_related_object(AyaStoryObjectSarutahikoGuidance,
                                                         position_x, position_y + 100.0, facing, 1,
-                                                        payload, 3);
+                                                        params, 3);
                         i += 1.0f;
                     } while (i < 5.0f);
                     break;
@@ -1576,12 +1575,12 @@ void AyaObject::update_action()
                 case DifficultyNormal: {
                     float i = 0.0f;
                     do {
-                        payload[0] = i * 20.0f + 150.0f;
-                        payload[1] = 6.0f;
-                        payload[2] = 3.0f;
+                        params[SpawnParamHeading] = i * 20.0f + 150.0f;
+                        params[SpawnParamSpeed] = 6.0f;
+                        params[SpawnParamVariant] = 3.0f;
                         spawn_unparented_related_object(AyaStoryObjectSarutahikoGuidance,
                                                         position_x, position_y + 100.0, facing, 1,
-                                                        payload, 3);
+                                                        params, 3);
                         i += 1.0f;
                     } while (i < 4.0f);
                     break;
@@ -1589,12 +1588,12 @@ void AyaObject::update_action()
                 case DifficultyEasy: {
                     float i = 0.0f;
                     do {
-                        payload[0] = i * 20.0f + 170.0f;
-                        payload[1] = 6.0f;
-                        payload[2] = 3.0f;
+                        params[SpawnParamHeading] = i * 20.0f + 170.0f;
+                        params[SpawnParamSpeed] = 6.0f;
+                        params[SpawnParamVariant] = 3.0f;
                         spawn_unparented_related_object(AyaStoryObjectSarutahikoGuidance,
                                                         position_x, position_y + 100.0, facing, 1,
-                                                        payload, 3);
+                                                        params, 3);
                         i += 1.0f;
                     } while (i < 2.0f);
                     break;
@@ -1694,11 +1693,11 @@ void AyaObject::update_action()
         switch (sequence_index) {
         case 0:
             if (!(sequence_time % 10)) {
-                payload[0] = spawn_params[SpawnParamHeading];
-                payload[1] = 0.0f;
-                payload[2] = 1.0f;
+                params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 1.0f;
                 spawn_unparented_related_object(AyaStoryObjectHyouyouSen, position_x, position_y,
-                                                facing, 1, payload, 3);
+                                                facing, 1, params, 3);
             }
             spawn_params[SpawnParamHeading] = heading_0 + bend_1 - 90.0;
             bend_1 -= 2.0;
@@ -1748,11 +1747,11 @@ void AyaObject::update_action()
         }
         case 3:
             if (!(sequence_time % 10)) {
-                payload[0] = spawn_params[SpawnParamHeading];
-                payload[1] = 0.0f;
-                payload[2] = 1.0f;
+                params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 1.0f;
                 spawn_unparented_related_object(AyaStoryObjectHyouyouSen, position_x, position_y,
-                                                facing, 1, payload, 3);
+                                                facing, 1, params, 3);
             }
             if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 20) {
                 ++attack_state.remaining_hits;
@@ -1799,15 +1798,15 @@ void AyaObject::update_action()
                 angle_0 -= 16.0;
                 if (angle_0 <= -180.0f)
                     angle_0 += 360.0;
-                payload[0] = angle_0;
-                payload[1] = 15.0f;
-                payload[2] = 1.0f;
-                if (payload[0] >= 0.0f && payload[0] <= 180.0f)
+                params[SpawnParamHeading] = angle_0;
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = 1.0f;
+                if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f)
                     spawn_unparented_related_object(AyaObjectTenguDownburst, position_x, position_y,
-                                                    facing, 1, payload, 3);
+                                                    facing, 1, params, 3);
                 else
                     spawn_unparented_related_object(AyaObjectTenguDownburst, position_x, position_y,
-                                                    facing, -1, payload, 3);
+                                                    facing, -1, params, 3);
             }
         } else {
             velocity_x -= 0.2f;
@@ -2045,11 +2044,13 @@ void AyaObject::update_action()
             position_x += facing * velocity_x;
             position_y += velocity_y;
             if (!(sequence_time % 3)) {
-                payload[0] = -70.0f - static_cast<unsigned>(selector_random_roll(40));
-                payload[1] = static_cast<unsigned>(selector_random_roll(60)) * 0.1f + 4.0;
-                payload[2] = 7.0f;
+                params[SpawnParamHeading] =
+                    -70.0f - static_cast<unsigned>(selector_random_roll(40));
+                params[SpawnParamSpeed] =
+                    static_cast<unsigned>(selector_random_roll(60)) * 0.1f + 4.0;
+                params[SpawnParamVariant] = 7.0f;
                 spawn_unparented_related_object(AyaStoryObjectGensouFuubi, position_x, position_y,
-                                                facing, 1, payload, 3);
+                                                facing, 1, params, 3);
             }
             if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
                 position_y < -160.0f || sequence_time >= 60) {

@@ -15,9 +15,9 @@ namespace th105 {
     if (spawn_params[SpawnParamVariant] != 0.0f) \
     select_sequence(spawn_params[SpawnParamVariant])
 #define SPAWN_CHILD(a, x, y, layer, count) \
-    spawn_parented_related_object(a, x, y, facing, layer, payload, count)
+    spawn_parented_related_object(a, x, y, facing, layer, params, count)
 #define SPAWN_FREE(a, x, y, layer, count) \
-    spawn_unparented_related_object(a, x, y, facing, layer, payload, count)
+    spawn_unparented_related_object(a, x, y, facing, layer, params, count)
 
 __forceinline static float random_float(int n)
 {
@@ -105,7 +105,7 @@ void YukariObject::finalize_action()
         }
         return;
     case YukariObjectMiwakuNoEsa: {
-        float payload[3];
+        float params[3];
         attack_state.skill_index = 8;
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
@@ -113,9 +113,9 @@ void YukariObject::finalize_action()
             ease_0 = 1;
             scale_x = 0;
             scale_y = 0;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 5;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 5;
             SPAWN_FREE(YukariObjectMiwakuNoEsa, position_x, position_y, 1, 3);
         }
         if (sequence_index == 1)
@@ -128,9 +128,9 @@ void YukariObject::finalize_action()
             ease_0 = 1;
             scale_x = 0;
             scale_y = 0;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 5;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 5;
             SPAWN_FREE(YukariObjectMiwakuNoEsa, position_x, position_y, 1, 3);
         }
         return;
@@ -209,7 +209,7 @@ void YukariObject::finalize_action()
         }
         return;
     case YukariObjectNikutaiBunkaiKi: {
-        float payload[3];
+        float params[3];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             replace_auxiliary_sprite(992);
@@ -245,9 +245,9 @@ void YukariObject::finalize_action()
             aux_sprite->scale_x = 10;
             aux_sprite->scale_y = 2;
             aux_sprite->facing = facing;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 0;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamGrowth1] = 0;
+            params[SpawnParamVariant] = 0;
             SPAWN_CHILD(YukariObjectNikutaiBunkaiKi, position_x, position_y + 130.0, 1, 3);
         }
         if (sequence_index == 10) {
@@ -261,9 +261,9 @@ void YukariObject::finalize_action()
             aux_sprite->scale_x = 10;
             aux_sprite->scale_y = 2;
             aux_sprite->facing = facing;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 0;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamGrowth1] = 0;
+            params[SpawnParamVariant] = 0;
             SPAWN_CHILD(YukariObjectNikutaiBunkaiKi, position_x, position_y + 130.0, 1, 3);
         }
         return;
@@ -375,16 +375,16 @@ void YukariObject::finalize_action()
             growth_0 = 0.4f;
         return;
     case YukariObjectAddictiveBait: {
-        float payload[3];
+        float params[3];
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             ease_0 = 1;
             scale_x = 0;
             scale_y = 0;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 5;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 5;
             SPAWN_FREE(YukariObjectAddictiveBait, position_x, position_y, 1, 3);
         }
         if (sequence_index == 1)
@@ -397,9 +397,9 @@ void YukariObject::finalize_action()
             ease_0 = 1;
             scale_x = 0;
             scale_y = 0;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 5;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 5;
             SPAWN_FREE(YukariObjectAddictiveBait, position_x, position_y, 1, 3);
         }
         return;
@@ -461,7 +461,7 @@ void YukariObject::finalize_action()
         }
         return;
     case YukariStoryObjectSplitEverything: {
-        float payload[3];
+        float params[3];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             replace_auxiliary_sprite(992);
@@ -497,9 +497,9 @@ void YukariObject::finalize_action()
             aux_sprite->scale_x = 10;
             aux_sprite->scale_y = 2;
             aux_sprite->facing = facing;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 0;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 0;
             SPAWN_CHILD(YukariStoryObjectSplitEverything, position_x, position_y + 130.0, 1, 3);
         }
         if (sequence_index == 10) {
@@ -513,9 +513,9 @@ void YukariObject::finalize_action()
             aux_sprite->scale_x = 10;
             aux_sprite->scale_y = 2;
             aux_sprite->facing = facing;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 0;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 0;
             SPAWN_CHILD(YukariStoryObjectSplitEverything, position_x, position_y + 130.0, 1, 3);
         }
         if (sequence_index == 12) {
@@ -523,9 +523,9 @@ void YukariObject::finalize_action()
             attack_state.remaining_hits = 1;
             scale_y = scale_x = random_float(6) * 0.1f + 0.75;
             for (int n = 3; n != 0; --n) {
-                payload[0] = -10.0 - random_float(80);
-                payload[1] = random_float(8) + 5.0;
-                payload[2] = 13;
+                params[SpawnParamHeading] = -10.0 - random_float(80);
+                params[SpawnParamSpeed] = random_float(8) + 5.0;
+                params[SpawnParamVariant] = 13;
                 SPAWN_FREE(YukariStoryObjectSplitEverything, position_x, position_y, 1, 3);
             }
         }
@@ -559,16 +559,16 @@ void YukariObject::finalize_action()
             growth_0 = 0.4f;
         return;
     case Yukari::STORY_CROSSFIRE: {
-        float payload[3];
+        float params[3];
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             ease_0 = 1;
             scale_x = 0;
             scale_y = 0;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 5;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 5;
             SPAWN_FREE(Yukari::STORY_CROSSFIRE, position_x, position_y, 1, 3);
         }
         if (sequence_index == 1)
@@ -581,9 +581,9 @@ void YukariObject::finalize_action()
             ease_0 = 1;
             scale_x = 0;
             scale_y = 0;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 5;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 5;
             SPAWN_FREE(Yukari::STORY_CROSSFIRE, position_x, position_y, 1, 3);
         }
         return;

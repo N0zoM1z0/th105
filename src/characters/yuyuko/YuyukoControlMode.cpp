@@ -170,13 +170,13 @@ void Yuyuko::update_control_mode()
                     if (wave_limit > spiral_waves_emitted) {
                         float const center_x = static_cast<float>(RANDOM_BELOW(800)) + 240.0;
                         float const center_y = static_cast<float>(RANDOM_BELOW(400)) + 100.0;
-                        float payload[3];
-                        payload[1] = static_cast<float>(RANDOM_BELOW(100)) + 650.0;
+                        float params[3];
+                        params[SpawnParamRadius1] = static_cast<float>(RANDOM_BELOW(100)) + 650.0;
                         for (float index = 0.0f; index < 12.0f; index += 1.0) {
-                            payload[0] = index * 30.0;
-                            payload[2] = 0.0f;
+                            params[SpawnParamHeading] = index * 30.0;
+                            params[SpawnParamVariant] = 0.0f;
                             spawn_owned_object_via_manager(STORY_SPIRAL_EMITTER, center_x, center_y,
-                                                           facing, 1, payload, 3);
+                                                           facing, 1, params, 3);
                         }
                         ++spiral_waves_emitted;
                         play_character_sound(13);

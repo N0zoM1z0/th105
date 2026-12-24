@@ -82,9 +82,9 @@ void AliceObject::update_action()
                     return;
                 if (attack_state.collision_result != 0) {
                     next_sequence_frame();
-                    float packet[3] = {0.0f, 0.0f, sequence_index + 7};
+                    float params[3] = {0.0f, 0.0f, sequence_index + 7};
                     spawn_unparented_related_object(AliceObjectShotBChild, position_x, position_y,
-                                                    facing, 1, packet, 3);
+                                                    facing, 1, params, 3);
                     return;
                 }
                 if (is_outside_stage())
@@ -174,17 +174,17 @@ void AliceObject::update_action()
                             if (angle_2 > 20.0f)
                                 angle_2 = 20.0f;
                         }
-                        float packet[3];
-                        packet[0] = RANDOM_FLOAT(20) + angle_2 - 10.0;
-                        packet[1] = 12.5f;
-                        packet[2] = count_0 % 7;
+                        float params[3];
+                        params[SpawnParamHeading] = RANDOM_FLOAT(20) + angle_2 - 10.0;
+                        params[SpawnParamSpeed] = 12.5f;
+                        params[SpawnParamVariant] = count_0 % 7;
                         spawn_unparented_related_object(
                             AliceObjectShotBChild, static_cast<double>(20 * facing) + position_x,
-                            position_y + 5.0, facing, 1, packet, 3);
-                        packet[2] = (count_0 % 7) + 7.0;
+                            position_y + 5.0, facing, 1, params, 3);
+                        params[SpawnParamVariant] = (count_0 % 7) + 7.0;
                         spawn_unparented_related_object(
                             AliceObjectShotBChild, static_cast<double>(20 * facing) + position_x,
-                            position_y + 5.0, facing, 1, packet, 3);
+                            position_y + 5.0, facing, 1, params, 3);
                         owner_character->play_character_sound(0);
                     }
                     if (sequence_time >= 30)
@@ -253,10 +253,10 @@ void AliceObject::update_action()
                         velocity_x = 4.0f;
                     if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 &&
                         sequence_index == 9) {
-                        float packet[3] = {0.0f, 0.0f, 10.0f};
+                        float params[3] = {0.0f, 0.0f, 10.0f};
                         spawn_parented_related_object(AliceObjectShotBA,
                                                       static_cast<double>(45 * facing) + position_x,
-                                                      position_y + 5.0, facing, 1, packet, 3);
+                                                      position_y + 5.0, facing, 1, params, 3);
                     }
                     if (sequence_index == 9 && sequence_time >= 40) {
                         select_sequence(5);
@@ -385,17 +385,17 @@ void AliceObject::update_action()
                         angle_2 = -20.0f;
                     if (angle_2 > 20.0f)
                         angle_2 = 20.0f;
-                    float packet[3];
-                    packet[0] = RANDOM_FLOAT(20) + angle_2 - 10.0;
-                    packet[1] = 17.5f;
-                    packet[2] = count_0 % 7;
+                    float params[3];
+                    params[SpawnParamHeading] = RANDOM_FLOAT(20) + angle_2 - 10.0;
+                    params[SpawnParamSpeed] = 17.5f;
+                    params[SpawnParamVariant] = count_0 % 7;
                     spawn_unparented_related_object(AliceObjectShotBChild,
                                                     static_cast<double>(20 * facing) + position_x,
-                                                    position_y + 5.0, facing, 1, packet, 3);
-                    packet[2] = (count_0 % 7) + 7.0;
+                                                    position_y + 5.0, facing, 1, params, 3);
+                    params[SpawnParamVariant] = (count_0 % 7) + 7.0;
                     spawn_unparented_related_object(AliceObjectShotBChild,
                                                     static_cast<double>(20 * facing) + position_x,
-                                                    position_y + 5.0, facing, 1, packet, 3);
+                                                    position_y + 5.0, facing, 1, params, 3);
                     owner_character->play_character_sound(0);
                 }
                 if (sequence_time >= 40)
@@ -472,17 +472,17 @@ void AliceObject::update_action()
                         aim_2 = -20.0f;
                     if (aim_2 > 20.0f)
                         aim_2 = 20.0f;
-                    float packet[3];
-                    packet[0] = RANDOM_FLOAT(60) - 30.0;
-                    packet[1] = 30.0f;
-                    packet[2] = count_0 % 7;
+                    float params[3];
+                    params[SpawnParamHeading] = RANDOM_FLOAT(60) - 30.0;
+                    params[SpawnParamSpeed] = 30.0f;
+                    params[SpawnParamVariant] = count_0 % 7;
                     spawn_unparented_related_object(AliceObjectShot6BChild,
                                                     static_cast<double>(20 * facing) + position_x,
-                                                    position_y + 5.0, facing, 1, packet, 3);
-                    packet[2] += 7.0;
+                                                    position_y + 5.0, facing, 1, params, 3);
+                    params[SpawnParamVariant] += 7.0;
                     spawn_unparented_related_object(AliceObjectShotBChild,
                                                     static_cast<double>(20 * facing) + position_x,
-                                                    position_y + 5.0, facing, 1, packet, 3);
+                                                    position_y + 5.0, facing, 1, params, 3);
                     owner_character->play_character_sound(0);
                 }
                 if (sequence_time >= 30)
@@ -542,12 +542,12 @@ void AliceObject::update_action()
                     next_sequence_frame();
                     spawn_params[SpawnParamSpeed] = 0.5f;
                     for (int count = 4; count != 0; --count) {
-                        float packet[3];
-                        packet[0] = RANDOM_FLOAT(360);
-                        packet[1] = RANDOM_FLOAT(30) + 10.0;
-                        packet[2] = sequence_index + 7;
+                        float params[3];
+                        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(30) + 10.0;
+                        params[SpawnParamVariant] = sequence_index + 7;
                         spawn_unparented_related_object(AliceObjectShot6BChild, position_x,
-                                                        position_y, facing, 1, packet, 3);
+                                                        position_y, facing, 1, params, 3);
                     }
                     return;
                 }
@@ -637,10 +637,10 @@ void AliceObject::update_action()
                             angle_2 = -80.0f;
                         if (angle_2 > 80.0f)
                             angle_2 = 80.0f;
-                        float packet[3] = {angle_2, 0.0f, 0.0f};
+                        float params[3] = {angle_2, 0.0f, 0.0f};
                         spawn_parented_related_object(AliceObjectShot6BChildB,
                                                       static_cast<double>(20 * facing) + position_x,
-                                                      position_y + 5.0, facing, 1, packet, 3);
+                                                      position_y + 5.0, facing, 1, params, 3);
                     }
                     if (sequence_time >= 90)
                         next_sequence_block();
@@ -656,19 +656,19 @@ void AliceObject::update_action()
                             angle_2 = -80.0f;
                         if (angle_2 > 80.0f)
                             angle_2 = 80.0f;
-                        float packet[3];
-                        packet[0] = RANDOM_FLOAT(20) + angle_2 - 10.0;
-                        packet[1] = 12.5f;
-                        packet[2] = count_0 % 7;
+                        float params[3];
+                        params[SpawnParamHeading] = RANDOM_FLOAT(20) + angle_2 - 10.0;
+                        params[SpawnParamSpeed] = 12.5f;
+                        params[SpawnParamVariant] = count_0 % 7;
                         spawn_unparented_related_object(AliceObjectDeployableDollChild,
                                                         static_cast<double>(20 * facing) +
                                                             position_x,
-                                                        position_y + 5.0, facing, 1, packet, 3);
-                        packet[2] = (count_0 % 7) + 7.0;
+                                                        position_y + 5.0, facing, 1, params, 3);
+                        params[SpawnParamVariant] = (count_0 % 7) + 7.0;
                         spawn_unparented_related_object(AliceObjectDeployableDollChild,
                                                         static_cast<double>(20 * facing) +
                                                             position_x,
-                                                        position_y + 5.0, facing, 1, packet, 3);
+                                                        position_y + 5.0, facing, 1, params, 3);
                     }
                     if (sequence_time >= 30)
                         next_sequence_block();
@@ -789,9 +789,9 @@ void AliceObject::update_action()
                     DEACTIVATE_AND_RETURN();
                 if (attack_state.collision_result != 0 || sequence_time > 60) {
                     next_sequence_frame();
-                    float packet[3] = {0.0f, 0.0f, sequence_index + 7};
+                    float params[3] = {0.0f, 0.0f, sequence_index + 7};
                     spawn_unparented_related_object(AliceObjectDeployableDollChild, position_x,
-                                                    position_y, facing, 1, packet, 3);
+                                                    position_y, facing, 1, params, 3);
                     return;
                 }
                 if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
@@ -880,9 +880,9 @@ void AliceObject::update_action()
         }
         if (sequence_index == 1) {
             if (sequence_time == 0) {
-                float packet[3] = {0.0f, 0.0f, 5.0f};
+                float params[3] = {0.0f, 0.0f, 5.0f};
                 spawn_parented_related_object(AliceObjectNingyouSousou, position_x, position_y,
-                                              facing, 1, packet, 3);
+                                              facing, 1, params, 3);
             }
             if (sequence_time % 15 == 0)
                 owner_character->play_character_sound(4);
@@ -966,9 +966,9 @@ void AliceObject::update_action()
             if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 3) || attack_state.health <= -500)
                 select_sequence(1);
             if (sequence_time == 0) {
-                float packet[3] = {0.0f, 0.0f, 3.0f};
+                float params[3] = {0.0f, 0.0f, 3.0f};
                 spawn_parented_related_object(AliceObjectNingyouKisou, position_x, position_y,
-                                              facing, 1, packet, 3);
+                                              facing, 1, params, 3);
             }
             count_projectile_graze(0);
             if (state_0 == 0) {
@@ -1061,9 +1061,9 @@ void AliceObject::update_action()
                 attack_state.health < 0) {
                 shake_camera(5.0f);
                 next_sequence_block();
-                float packet[3] = {0.0f, 0.0f, 2.0f};
+                float params[3] = {0.0f, 0.0f, 2.0f};
                 spawn_unparented_related_object(AliceObjectNingyouMusou, position_x, position_y,
-                                                facing, 1, packet, 3);
+                                                facing, 1, params, 3);
                 owner_character->play_character_sound(6);
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = -velocity_y;
@@ -1151,9 +1151,9 @@ void AliceObject::update_action()
                     2500.0) {
                     shake_camera(5.0f);
                     next_sequence_block();
-                    float packet[3] = {0.0f, 0.0f, 2.0f};
+                    float params[3] = {0.0f, 0.0f, 2.0f};
                     spawn_unparented_related_object(AliceObjectNingyouKasou, position_x, position_y,
-                                                    facing, 1, packet, 3);
+                                                    facing, 1, params, 3);
                     owner_character->play_character_sound(6);
                     velocity_y = -velocity_y * 0.25;
                     velocity_x *= 0.2f;
@@ -1164,9 +1164,9 @@ void AliceObject::update_action()
                 position_y = stage_surface_height_at_x(this);
                 shake_camera(5.0f);
                 next_sequence_block();
-                float packet[3] = {0.0f, 0.0f, 2.0f};
+                float params[3] = {0.0f, 0.0f, 2.0f};
                 spawn_unparented_related_object(AliceObjectNingyouKasou, position_x, position_y,
-                                                facing, 1, packet, 3);
+                                                facing, 1, params, 3);
                 owner_character->play_character_sound(6);
                 velocity_y = -velocity_y * 0.25;
                 velocity_x *= 0.2f;
@@ -1233,9 +1233,9 @@ void AliceObject::update_action()
             break;
         case 5:
             if (sequence_time % 2 == 0) {
-                float packet[3] = {0.0f, 0.0f, 2.0f};
+                float params[3] = {0.0f, 0.0f, 2.0f};
                 spawn_unparented_related_object(AliceObjectNingyouKasou, position_x,
-                                                50 * sequence_time + position_y, facing, 1, packet,
+                                                50 * sequence_time + position_y, facing, 1, params,
                                                 3);
             }
             if (sequence_time == 4)
@@ -1310,9 +1310,9 @@ void AliceObject::update_action()
                 shake_camera(10.0f);
                 select_sequence(6);
                 stage_projection_enabled = 0;
-                float packet[3] = {0.0f, 0.0f, 2.0f};
+                float params[3] = {0.0f, 0.0f, 2.0f};
                 spawn_unparented_related_object(AliceObjectOoedoKarakuriDoll, position_x,
-                                                position_y, facing, 1, packet, 3);
+                                                position_y, facing, 1, params, 3);
                 owner_character->play_character_sound(6);
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = 12.0f;
@@ -1370,9 +1370,9 @@ void AliceObject::update_action()
             break;
         case 5:
             if (sequence_time % 2 == 0) {
-                float packet[3] = {0.0f, 0.0f, 2.0f};
+                float params[3] = {0.0f, 0.0f, 2.0f};
                 spawn_unparented_related_object(AliceObjectOoedoKarakuriDoll, position_x,
-                                                50 * sequence_time + position_y, facing, 1, packet,
+                                                50 * sequence_time + position_y, facing, 1, params,
                                                 3);
             }
             if (sequence_time == 4)
@@ -1411,9 +1411,9 @@ void AliceObject::update_action()
                 shake_camera(10.0f);
                 select_sequence(6);
                 stage_projection_enabled = 0;
-                float packet[3] = {0.0f, 0.0f, 2.0f};
+                float params[3] = {0.0f, 0.0f, 2.0f};
                 spawn_unparented_related_object(AliceObjectOoedoKarakuriDoll, position_x,
-                                                position_y, facing, 1, packet, 3);
+                                                position_y, facing, 1, params, 3);
                 owner_character->play_character_sound(6);
                 velocity_y = 12.0f;
                 velocity_x = -10.0f;
@@ -1437,9 +1437,9 @@ void AliceObject::update_action()
                 shake_camera(10.0f);
                 select_sequence(6);
                 stage_projection_enabled = 0;
-                float packet[3] = {0.0f, 0.0f, 2.0f};
+                float params[3] = {0.0f, 0.0f, 2.0f};
                 spawn_unparented_related_object(AliceObjectOoedoKarakuriDoll, position_x,
-                                                position_y, facing, 1, packet, 3);
+                                                position_y, facing, 1, params, 3);
                 owner_character->play_character_sound(6);
                 velocity_y = 12.0f;
                 velocity_x = -10.0f;
@@ -1513,9 +1513,9 @@ void AliceObject::update_action()
                 shake_camera(10.0f);
                 select_sequence(6);
                 stage_projection_enabled = 0;
-                float packet[3] = {0.0f, 0.0f, 2.0f};
+                float params[3] = {0.0f, 0.0f, 2.0f};
                 spawn_unparented_related_object(AliceObjectOoedoKarakuriDoll, position_x,
-                                                position_y, facing, 1, packet, 3);
+                                                position_y, facing, 1, params, 3);
                 owner_character->play_character_sound(6);
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = 12.0f;
@@ -1688,10 +1688,10 @@ void AliceObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
                 velocity_x = 25.0f;
                 owner_character->play_character_sound(12);
-                float packet[3] = {0.0f, 0.0f, 4.0f};
+                float params[3] = {0.0f, 0.0f, 4.0f};
                 spawn_unparented_related_object(AliceObjectNingyouSensou,
                                                 (130 * facing) + position_x, position_y + 4.0,
-                                                facing, draw_layer, packet, 3);
+                                                facing, draw_layer, params, 3);
             }
             return;
         }
@@ -1720,9 +1720,9 @@ void AliceObject::update_action()
                 (attack_state.opponent->position_x - static_cast<double>(position_x)) * facing);
             set_velocity_polar(angle_2, 2.0f);
             if (sequence_time == 0) {
-                float packet[3] = {0.0f, 0.0f, 5.0f};
+                float params[3] = {0.0f, 0.0f, 5.0f};
                 spawn_parented_related_object(Alice::COMMANDED_DOLL, position_x, position_y, facing,
-                                              1, packet, 3);
+                                              1, params, 3);
             }
             if (sequence_time % 15 == 0)
                 owner_character->play_character_sound(4);
@@ -1850,9 +1850,9 @@ void AliceObject::update_action()
                     --owner_character->doll_counters[Alice::PLACED_DOLL_COUNT];
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
-                    float packet[3] = {0.0f, 0.0f, 2.0f};
+                    float params[3] = {0.0f, 0.0f, 2.0f};
                     spawn_unparented_related_object(Alice::DOLL_CHAIN_PROJECTILE, position_x,
-                                                    position_y, facing, 1, packet, 3);
+                                                    position_y, facing, 1, params, 3);
                     owner_character->play_character_sound(13);
                 }
             }
@@ -1930,9 +1930,9 @@ void AliceObject::update_action()
                     --owner_character->doll_counters[Alice::PLACED_DOLL_COUNT];
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
-                    float packet[3] = {0.0f, 0.0f, 2.0f};
+                    float params[3] = {0.0f, 0.0f, 2.0f};
                     spawn_unparented_related_object(Alice::DOLL_CHAIN_PROJECTILE, position_x,
-                                                    position_y, facing, 1, packet, 3);
+                                                    position_y, facing, 1, params, 3);
                     owner_character->play_character_sound(13);
                 }
             }
@@ -2049,10 +2049,10 @@ void AliceObject::update_action()
             }
             if (sequence_index == 1) {
                 if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
-                    float packet[3] = {0.0f, 0.0f, 5.0f};
+                    float params[3] = {0.0f, 0.0f, 5.0f};
                     spawn_parented_related_object(AliceObjectOrbitDollActivation,
                                                   static_cast<double>(60 * facing) + position_x,
-                                                  position_y + 5.0, facing, 1, packet, 3);
+                                                  position_y + 5.0, facing, 1, params, 3);
                     owner_character->play_character_sound(9);
                 }
                 position_x = static_cast<double>(50 * facing) + owner_character->position_x;
@@ -2218,10 +2218,10 @@ void AliceObject::update_action()
             }
             if (sequence_index == 1) {
                 if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
-                    float packet[3] = {0.0f, 0.0f, 5.0f};
+                    float params[3] = {0.0f, 0.0f, 5.0f};
                     spawn_parented_related_object(AliceObjectOrbitDollAllActivation,
                                                   static_cast<double>(60 * facing) + position_x,
-                                                  position_y + 5.0, facing, 1, packet, 3);
+                                                  position_y + 5.0, facing, 1, params, 3);
                     owner_character->play_character_sound(9);
                 }
                 float desired_x = lookup_orientation_cosine_quantized_abs(
@@ -2386,13 +2386,13 @@ void AliceObject::update_action()
                     owner_character->attack_state.collision_result = attack_state.collision_result;
                     if (sequence_index == 2 && sequence_time % 2 == 0 && frame_index >= 1) {
                         angle_2 = RANDOM_FLOAT(90) - 45.0;
-                        float packet[3] = {angle_2, 0.0f, 5.0f};
+                        float params[3] = {angle_2, 0.0f, 5.0f};
                         spawn_unparented_related_object(
                             AliceObjectMelee,
                             lookup_orientation_cosine_quantized_abs(-angle_2) * 100.0 * facing +
                                 position_x,
                             lookup_orientation_sine_quantized_abs(-angle_2) * 100.0 + position_y,
-                            facing, 1, packet, 3);
+                            facing, 1, params, 3);
                     }
                 }
                 if (sequence_index == 3) {
@@ -2470,7 +2470,7 @@ void AliceObject::update_action()
                 }
                 if (sequence_index == 7) {
                     if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
-                        float packet[3] = {0.0f, 0.0f, 9.0f};
+                        float params[3] = {0.0f, 0.0f, 9.0f};
                         spawn_unparented_related_object(
                             AliceObjectMelee,
                             (lookup_orientation_cosine_quantized_abs(
@@ -2482,7 +2482,7 @@ void AliceObject::update_action()
                             lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) *
                                     15.0 +
                                 position_y + 3.0,
-                            facing, 1, packet, 3);
+                            facing, 1, params, 3);
                     }
                     if (parent_object) {
                         position_x =
@@ -2632,7 +2632,7 @@ void AliceObject::update_action()
                 }
                 if (sequence_index == 15) {
                     if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
-                        float packet[3] = {0.0f, 0.0f, 9.0f};
+                        float params[3] = {0.0f, 0.0f, 9.0f};
                         spawn_unparented_related_object(
                             AliceObjectMelee,
                             (lookup_orientation_cosine_quantized_abs(
@@ -2644,7 +2644,7 @@ void AliceObject::update_action()
                             lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) *
                                     15.0 +
                                 position_y + 3.0,
-                            facing, 1, packet, 3);
+                            facing, 1, params, 3);
                     }
                     if (parent_object) {
                         position_x =
@@ -2718,9 +2718,9 @@ void AliceObject::update_action()
                 }
                 if (sequence_index == 18) {
                     if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
-                        float packet[3] = {45.0f, 2.0f, 13.0f};
+                        float params[3] = {45.0f, 2.0f, 13.0f};
                         spawn_unparented_related_object(AliceObjectMelee, position_x, position_y,
-                                                        facing, 1, packet, 3);
+                                                        facing, 1, params, 3);
                         spawn_params[SpawnParamHeading] = 45.0f;
                         spawn_params[SpawnParamSpeed] = 30.0f;
                     }
@@ -2780,22 +2780,22 @@ void AliceObject::update_action()
                     owner_character->attack_state.collision_result = attack_state.collision_result;
                     if (sequence_index == 20 && sequence_time % 2 == 0 && frame_index >= 1) {
                         angle_2 = RANDOM_FLOAT(90) - 45.0;
-                        float packet[3] = {angle_2, 0.0f, 5.0f};
+                        float params[3] = {angle_2, 0.0f, 5.0f};
                         spawn_unparented_related_object(
                             AliceObjectMelee,
                             lookup_orientation_cosine_quantized_abs(-angle_2) * 100.0 * facing +
                                 position_x,
                             lookup_orientation_sine_quantized_abs(-angle_2) * 100.0 + position_y,
-                            facing, 1, packet, 3);
+                            facing, 1, params, 3);
                     }
                 }
                 break;
             }
             case 21:
                 if (sequence_time == 0) {
-                    float packet[3] = {0.0f, 0.0f, 22.0f};
+                    float params[3] = {0.0f, 0.0f, 22.0f};
                     spawn_parented_related_object(AliceObjectMelee, position_x, position_y, facing,
-                                                  1, packet, 3);
+                                                  1, params, 3);
                 }
                 {
                     if (owner_character->current_action > FighterLastBeforeHitReaction &&
@@ -2857,9 +2857,9 @@ void AliceObject::update_action()
                 break;
             case 23:
                 if (sequence_time == 0) {
-                    float packet[3] = {0.0f, 0.0f, 22.0f};
+                    float params[3] = {0.0f, 0.0f, 22.0f};
                     spawn_parented_related_object(AliceObjectMelee, position_x, position_y, facing,
-                                                  1, packet, 3);
+                                                  1, params, 3);
                 }
                 {
                     if (owner_character->current_action > FighterLastBeforeHitReaction &&
@@ -2925,9 +2925,9 @@ void AliceObject::update_action()
                 }
                 if (sequence_index == 25) {
                     if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
-                        float packet[3] = {-45.0f, 2.0f, 13.0f};
+                        float params[3] = {-45.0f, 2.0f, 13.0f};
                         spawn_unparented_related_object(AliceObjectMelee, position_x, position_y,
-                                                        facing, 1, packet, 3);
+                                                        facing, 1, params, 3);
                         spawn_params[SpawnParamHeading] = -45.0f;
                         spawn_params[SpawnParamSpeed] = 30.0f;
                     }
@@ -2980,9 +2980,9 @@ void AliceObject::update_action()
                     if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 &&
                         sequence_index == 12) {
                         owner_character->play_shared_sound(SystemSoundSwingLight);
-                        float packet[3] = {spawn_params[SpawnParamHeading], 3.0f, 13.0f};
+                        float params[3] = {spawn_params[SpawnParamHeading], 3.0f, 13.0f};
                         spawn_unparented_related_object(AliceObjectMelee, position_x, position_y,
-                                                        facing, 1, packet, 3);
+                                                        facing, 1, params, 3);
                     }
                 }
             }
@@ -2997,10 +2997,10 @@ void AliceObject::update_action()
             if (position_y + velocity_y <= stage_surface_height_at_x(this)) {
                 shake_camera(10.0f);
                 next_sequence_block();
-                float packet[3] = {0.0f, 0.0f, 2.0f};
+                float params[3] = {0.0f, 0.0f, 2.0f};
                 position_y = stage_surface_height_at_x(this);
                 spawn_unparented_related_object(AliceObjectArtfulSacrifice, position_x, position_y,
-                                                facing, 1, packet, 3);
+                                                facing, 1, params, 3);
                 owner_character->play_character_sound(21);
                 velocity_y = -velocity_y * 0.5;
                 velocity_x *= 0.2f;
@@ -3108,9 +3108,9 @@ void AliceObject::update_action()
         }
         if (sequence_index == 1) {
             if (sequence_time == 0) {
-                float packet[4] = {0.0f, 0.0f, 5.0f, 0.0f};
+                float params[4] = {0.0f, 0.0f, 5.0f, 0.0f};
                 spawn_parented_related_object(AliceObjectLittleLegion, position_x, position_y,
-                                              facing, 1, packet, 4);
+                                              facing, 1, params, 4);
             }
             count_projectile_graze(0);
             if (attack_state.collision_result != 0 && ++count_2 >= 30) {
@@ -3221,10 +3221,10 @@ void AliceObject::update_action()
             }
             if (sequence_index == 1) {
                 if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
-                    float packet[3] = {0.0f, 0.0f, 5.0f};
+                    float params[3] = {0.0f, 0.0f, 5.0f};
                     spawn_parented_related_object(AliceObjectShanghaiDoll,
                                                   static_cast<double>(60 * facing) + position_x,
-                                                  position_y + 5.0, facing, 1, packet, 3);
+                                                  position_y + 5.0, facing, 1, params, 3);
                     owner_character->play_character_sound(23);
                 }
                 position_x = static_cast<double>(50 * facing) + owner_character->position_x;
@@ -3311,11 +3311,11 @@ void AliceObject::update_action()
                 }
                 if (state_0 == 1) {
                     if (sequence_time % 2 == 0) {
-                        float packet[3] = {0.0f, 0.0f, 7.0f};
+                        float params[3] = {0.0f, 0.0f, 7.0f};
                         spawn_parented_related_object(
                             AliceObjectShanghaiDoll,
                             static_cast<double>(RANDOM_FLOAT(960)) * facing + position_x,
-                            position_y, facing, 1, packet, 3);
+                            position_y, facing, 1, params, 3);
                     }
                     if (parent_object) {
                         position_x = parent_object->position_x;
@@ -3365,10 +3365,10 @@ void AliceObject::update_action()
             if (position_y + velocity_y <= stage_surface_height_at_x(this)) {
                 shake_camera(10.0f);
                 next_sequence_block();
-                float packet[3] = {0.0f, 0.0f, 2.0f};
+                float params[3] = {0.0f, 0.0f, 2.0f};
                 position_y = stage_surface_height_at_x(this);
                 spawn_unparented_related_object(AliceObjectReturnInanimateness, position_x,
-                                                position_y, facing, 1, packet, 3);
+                                                position_y, facing, 1, params, 3);
                 owner_character->play_character_sound(25);
                 velocity_y = -velocity_y * 0.5;
                 velocity_x *= 0.2f;
@@ -3493,10 +3493,10 @@ void AliceObject::update_action()
         }
         if (sequence_index == 1) {
             if (sequence_time == 0) {
-                float packet[4] = {0.0f, 0.0f,
+                float params[4] = {0.0f, 0.0f,
                                    spawn_params[SpawnParamAngle3] < 360.0f ? 5.0f : 6.0f, 0.0f};
                 spawn_parented_related_object(AliceObjectDollsWar, position_x, position_y, facing,
-                                              1, packet, 4);
+                                              1, params, 4);
             }
             count_projectile_graze(0);
             if (attack_state.collision_result != 0 && ++count_2 >= 30) {
@@ -3616,10 +3616,10 @@ void AliceObject::update_action()
             }
             if (sequence_index == 1) {
                 if (sequence_time == 0 && frame_timer == 0 && frame_index == 0) {
-                    float packet[3] = {0.0f, 0.0f, 5.0f};
+                    float params[3] = {0.0f, 0.0f, 5.0f};
                     spawn_parented_related_object(AliceObjectHouraiDoll,
                                                   static_cast<double>(60 * facing) + position_x,
-                                                  position_y + 5.0, facing, 1, packet, 3);
+                                                  position_y + 5.0, facing, 1, params, 3);
                     owner_character->play_character_sound(27);
                 }
                 float desired_x = lookup_orientation_cosine_quantized_abs(
@@ -3761,12 +3761,12 @@ void AliceObject::update_action()
             if (sequence_index == 3) {
                 if (sequence_time == 0) {
                     owner_character->play_character_sound(29);
-                    float packet[4] = {
+                    float params[4] = {
                         (-8 * (static_cast<int>(spawn_params[SpawnParamOrdinal3]) % 4)) + 60.0,
                         0.0f, 8.0f, spawn_params[SpawnParamOrdinal3]};
                     spawn_parented_related_object(AliceObjectSeekerDolls,
                                                   static_cast<double>(20 * facing) + position_x,
-                                                  position_y + 5.0, facing, 1, packet, 4);
+                                                  position_y + 5.0, facing, 1, params, 4);
                 }
                 if (sequence_time >= 120)
                     next_sequence_block();
@@ -3878,37 +3878,37 @@ void AliceObject::update_action()
                         attack_state.opponent->position_y + 100.0 - position_y,
                         (attack_state.opponent->position_x - static_cast<double>(position_x)) *
                             facing);
-                    float packet[3] = {0.0f, 0.0f, 3.0f};
+                    float params[3] = {0.0f, 0.0f, 3.0f};
                     spawn_parented_related_object(AliceObjectHollandDoll,
                                                   static_cast<double>(40 * facing) + position_x,
-                                                  position_y + 5.0, facing, 1, packet, 3);
-                    packet[0] = angle_0;
-                    packet[1] = 0.0f;
-                    packet[2] = 2.0f;
+                                                  position_y + 5.0, facing, 1, params, 3);
+                    params[SpawnParamHeading] = angle_0;
+                    params[SpawnParamSpeed] = 0.0f;
+                    params[SpawnParamVariant] = 2.0f;
                     spawn_parented_related_object(AliceObjectHollandDoll,
                                                   static_cast<double>(40 * facing) + position_x,
-                                                  position_y + 5.0, facing, -1, packet, 3);
+                                                  position_y + 5.0, facing, -1, params, 3);
                 }
                 if (sequence_time == 20) {
                     owner_character->play_character_sound(30);
-                    float packet[3] = {angle_0 - 90.0, 0.0f, 2.0f};
+                    float params[3] = {angle_0 - 90.0, 0.0f, 2.0f};
                     spawn_parented_related_object(AliceObjectHollandDoll,
                                                   static_cast<double>(40 * facing) + position_x,
-                                                  position_y + 5.0, facing, -1, packet, 3);
+                                                  position_y + 5.0, facing, -1, params, 3);
                 }
                 if (sequence_time == 30) {
                     owner_character->play_character_sound(30);
-                    float packet[3] = {angle_0 - 180.0, 0.0f, 2.0f};
+                    float params[3] = {angle_0 - 180.0, 0.0f, 2.0f};
                     spawn_parented_related_object(AliceObjectHollandDoll,
                                                   static_cast<double>(40 * facing) + position_x,
-                                                  position_y + 5.0, facing, -1, packet, 3);
+                                                  position_y + 5.0, facing, -1, params, 3);
                 }
                 if (sequence_time == 40) {
                     owner_character->play_character_sound(30);
-                    float packet[3] = {angle_0 - 270.0, 0.0f, 2.0f};
+                    float params[3] = {angle_0 - 270.0, 0.0f, 2.0f};
                     spawn_parented_related_object(AliceObjectHollandDoll,
                                                   static_cast<double>(40 * facing) + position_x,
-                                                  position_y + 5.0, facing, -1, packet, 3);
+                                                  position_y + 5.0, facing, -1, params, 3);
                 }
                 if (sequence_time >= 150) {
                     select_sequence(8);
@@ -3975,9 +3975,9 @@ void AliceObject::update_action()
                     }
                 }
                 if (sequence_time % 15 == 0) {
-                    float packet[3] = {0.0f, 0.0f, 4.0f};
+                    float params[3] = {0.0f, 0.0f, 4.0f};
                     spawn_parented_related_object(AliceObjectHollandDoll, position_x, position_y,
-                                                  facing, 1, packet, 3);
+                                                  facing, 1, params, 3);
                 }
                 if (!parent_object)
                     state_0 = 1;
@@ -4195,13 +4195,13 @@ void AliceObject::update_action()
                     velocity_y = 0.5f;
                 if (frame_index >= 2 && sequence_time % 2 == 0 && frame_index >= 1) {
                     angle_2 = RANDOM_FLOAT(90) - 45.0;
-                    float packet[3] = {angle_2, 0.0f, 21.0f};
+                    float params[3] = {angle_2, 0.0f, 21.0f};
                     spawn_unparented_related_object(
                         AliceObjectFutureBunraku,
                         lookup_orientation_cosine_quantized_abs(-angle_2) * 100.0 * facing +
                             position_x,
                         lookup_orientation_sine_quantized_abs(-angle_2) * 100.0 + position_y,
-                        facing, 1, packet, 3);
+                        facing, 1, params, 3);
                 }
                 if (owner_character->input_a > 0 && owner_character->input_a < 4 &&
                     attack_state.collision_result != 0) {
@@ -4314,10 +4314,10 @@ void AliceObject::update_action()
                     rotation_z = 0.0f;
                     next_sequence_block();
                     owner_character->play_character_sound(7);
-                    float packet[3] = {45.0f, 25.0f, 22.0f};
+                    float params[3] = {45.0f, 25.0f, 22.0f};
                     spawn_unparented_related_object(AliceObjectFutureBunraku,
                                                     static_cast<double>(105 * facing) + position_x,
-                                                    position_y - 105.0, facing, 1, packet, 3);
+                                                    position_y - 105.0, facing, 1, params, 3);
                     spawn_params[SpawnParamHeading] = 45.0f;
                     spawn_params[SpawnParamSpeed] = 35.0f;
                     attack_state.remaining_hits = 1;
@@ -4427,9 +4427,9 @@ void AliceObject::update_action()
                 break;
             case 10: {
                 if (sequence_time == 0) {
-                    float packet[3] = {0.0f, 0.0f, 23.0f};
+                    float params[3] = {0.0f, 0.0f, 23.0f};
                     spawn_parented_related_object(AliceObjectFutureBunraku, position_x, position_y,
-                                                  facing, 1, packet, 3);
+                                                  facing, 1, params, 3);
                 }
                 if (sequence_time % 15 == 0)
                     owner_character->play_character_sound(4);
@@ -4487,17 +4487,17 @@ void AliceObject::update_action()
                         angle_2 = -30.0f;
                     if (angle_2 > 30.0f)
                         angle_2 = 30.0f;
-                    float packet[3];
-                    packet[0] = RANDOM_FLOAT(20) + angle_2 - 10.0;
-                    packet[1] = 12.5f;
-                    packet[2] = (count_0 % 7) + 26.0;
+                    float params[3];
+                    params[SpawnParamHeading] = RANDOM_FLOAT(20) + angle_2 - 10.0;
+                    params[SpawnParamSpeed] = 12.5f;
+                    params[SpawnParamVariant] = (count_0 % 7) + 26.0;
                     spawn_unparented_related_object(AliceObjectFutureBunraku,
                                                     static_cast<double>(20 * facing) + position_x,
-                                                    position_y + 5.0, facing, 1, packet, 3);
-                    packet[2] = (count_0 % 7) + 7.0;
+                                                    position_y + 5.0, facing, 1, params, 3);
+                    params[SpawnParamVariant] = (count_0 % 7) + 7.0;
                     spawn_unparented_related_object(AliceObjectShotBChild,
                                                     static_cast<double>(20 * facing) + position_x,
-                                                    position_y + 5.0, facing, 1, packet, 3);
+                                                    position_y + 5.0, facing, 1, params, 3);
                     owner_character->play_character_sound(0);
                 }
                 if (sequence_time >= 18 && owner_character->input_c > 0 &&
@@ -4560,10 +4560,10 @@ void AliceObject::update_action()
                 if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 &&
                     sequence_index == 14) {
                     owner_character->play_character_sound(9);
-                    float packet[3] = {0.0f, 0.0f, 33.0f};
+                    float params[3] = {0.0f, 0.0f, 33.0f};
                     spawn_parented_related_object(AliceObjectFutureBunraku,
                                                   static_cast<double>(20 * facing) + position_x,
-                                                  position_y + 5.0, facing, 1, packet, 3);
+                                                  position_y + 5.0, facing, 1, params, 3);
                 }
                 if (sequence_time >= 60)
                     select_sequence(0);
@@ -4665,9 +4665,9 @@ void AliceObject::update_action()
                         DEACTIVATE_AND_RETURN();
                     if (attack_state.collision_result != 0) {
                         next_sequence_frame();
-                        float packet[3] = {0.0f, 0.0f, sequence_index + 7};
+                        float params[3] = {0.0f, 0.0f, sequence_index + 7};
                         spawn_unparented_related_object(AliceObjectShotBChild, position_x,
-                                                        position_y, facing, 1, packet, 3);
+                                                        position_y, facing, 1, params, 3);
                         return;
                     }
                     if (position_x > 1380.0f || position_x < -100.0f || position_y > 1000.0f ||
@@ -4754,10 +4754,10 @@ void AliceObject::update_action()
                 return;
             }
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
-                float packet[3] = {0.0f, 0.0f, 22.0f};
+                float params[3] = {0.0f, 0.0f, 22.0f};
                 spawn_unparented_related_object(AliceObjectFutureBunraku,
                                                 (40 * facing) + position_x, position_y, facing, 1,
-                                                packet, 3);
+                                                params, 3);
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
                 owner_character->play_character_sound(29);
@@ -4827,12 +4827,12 @@ void AliceObject::update_action()
                         attack_state.collision_result = 0;
                     }
                     if (sequence_time % 3 == 0) {
-                        float packet[3];
-                        packet[0] = RANDOM_FLOAT(360);
-                        packet[1] = RANDOM_FLOAT(15) + 5.0;
-                        packet[2] = 6.0f;
+                        float params[3];
+                        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(15) + 5.0;
+                        params[SpawnParamVariant] = 6.0f;
                         spawn_unparented_related_object(Alice::SPELL_COMMANDED_DOLL, position_x,
-                                                        position_y, facing, -1, packet, 3);
+                                                        position_y, facing, -1, params, 3);
                     }
                 }
                 break;
@@ -4903,9 +4903,9 @@ void AliceObject::update_action()
             if (advance_animation())
                 --active;
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
-                float packet[3] = {0.0f, 0.0f, 5.0f};
+                float params[3] = {0.0f, 0.0f, 5.0f};
                 spawn_parented_related_object(Alice::SPELL_COMMANDED_DOLL, position_x, position_y,
-                                              facing, -1, packet, 3);
+                                              facing, -1, params, 3);
             }
             return;
         }
@@ -4944,9 +4944,9 @@ void AliceObject::update_action()
                 return;
             }
             if (sequence_time % 3 == 0) {
-                float packet[3] = {0.0f, 0.0f, 6.0f};
+                float params[3] = {0.0f, 0.0f, 6.0f};
                 spawn_unparented_related_object(AliceStoryObjectSuicideSquad, position_x,
-                                                position_y, facing, -1, packet, 3);
+                                                position_y, facing, -1, params, 3);
             }
             if (position_y + velocity_y <= stage_surface_height_at_x(this) ||
                 attack_state.health < 0 ||
@@ -4956,9 +4956,9 @@ void AliceObject::update_action()
                     2500.0) {
                 shake_camera(5.0f);
                 next_sequence_block();
-                float packet[3] = {0.0f, 0.0f, 3.0f};
+                float params[3] = {0.0f, 0.0f, 3.0f};
                 spawn_unparented_related_object(AliceStoryObjectSuicideSquad, position_x,
-                                                position_y, facing, 1, packet, 3);
+                                                position_y, facing, 1, params, 3);
                 owner_character->play_character_sound(6);
                 velocity_y = RANDOM_FLOAT(5) + 8.0;
                 velocity_x *= 0.2f;
@@ -5085,10 +5085,10 @@ void AliceObject::update_action()
             if (attack_state.health <= -500 || owner_character->attack_state.health <= 0)
                 select_sequence(1);
             if (sequence_time == 0) {
-                float packet[3] = {0.0f, 0.0f,
+                float params[3] = {0.0f, 0.0f,
                                    spawn_params[SpawnParamSelector3] == 0.0f ? 3.0f : 4.0f};
                 spawn_parented_related_object(AliceStoryObjectSoldierOfCross, position_x,
-                                              position_y, facing, 1, packet, 3);
+                                              position_y, facing, 1, params, 3);
             }
             count_projectile_graze(0);
             if (attack_state.collision_result != 0 && ++count_2 >= 3) {
@@ -5214,28 +5214,28 @@ void AliceObject::update_action()
                 rotation_z = angle;
                 if (sequence_time % 2 == 0) {
                     angle_2 = RANDOM_FLOAT(90) + spawn_params[SpawnParamHeading] - 45.0;
-                    float packet[3] = {angle_2, 0.0f, 5.0f};
+                    float params[3] = {angle_2, 0.0f, 5.0f};
                     spawn_unparented_related_object(
                         AliceStoryObjectSoullessFolkDance,
                         lookup_orientation_cosine_quantized_abs(-angle_2) * 100.0 * facing +
                             position_x,
                         lookup_orientation_sine_quantized_abs(-angle_2) * 100.0 + position_y,
-                        facing, 1, packet, 3);
+                        facing, 1, params, 3);
                 }
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
                     if (sequence_time % 6 == 0) {
                         angle_2 = RANDOM_FLOAT(20) + spawn_params[SpawnParamHeading] - 10.0;
-                        float packet[3];
-                        packet[0] = angle_2;
-                        packet[1] = RANDOM_FLOAT(60) * 0.1f + 7.0;
-                        packet[2] = count_2 % 7;
+                        float params[3];
+                        params[SpawnParamHeading] = angle_2;
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(60) * 0.1f + 7.0;
+                        params[SpawnParamVariant] = count_2 % 7;
                         spawn_unparented_related_object(
                             AliceStoryObjectSoullessFolkDanceChild,
                             lookup_orientation_cosine_quantized_abs(-angle_2) * 50.0 * facing +
                                 position_x,
                             lookup_orientation_sine_quantized_abs(-angle_2) * 50.0 + position_y,
-                            facing, 1, packet, 3);
+                            facing, 1, params, 3);
                         ++count_2;
                         owner_character->play_character_sound(0);
                     }
@@ -5243,16 +5243,16 @@ void AliceObject::update_action()
                 case DifficultyHard:
                     if (sequence_time % 6 == 0) {
                         angle_2 = RANDOM_FLOAT(20) + spawn_params[SpawnParamHeading] - 10.0;
-                        float packet[3];
-                        packet[0] = angle_2;
-                        packet[1] = RANDOM_FLOAT(60) * 0.1f + 7.0;
-                        packet[2] = count_2 % 7;
+                        float params[3];
+                        params[SpawnParamHeading] = angle_2;
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(60) * 0.1f + 7.0;
+                        params[SpawnParamVariant] = count_2 % 7;
                         spawn_unparented_related_object(
                             AliceStoryObjectSoullessFolkDanceChild,
                             lookup_orientation_cosine_quantized_abs(-angle_2) * 50.0 * facing +
                                 position_x,
                             lookup_orientation_sine_quantized_abs(-angle_2) * 50.0 + position_y,
-                            facing, 1, packet, 3);
+                            facing, 1, params, 3);
                         ++count_2;
                         owner_character->play_character_sound(0);
                     }
@@ -5260,16 +5260,16 @@ void AliceObject::update_action()
                 case DifficultyNormal:
                     if (sequence_time % 6 == 0) {
                         angle_2 = RANDOM_FLOAT(20) + spawn_params[SpawnParamHeading] - 10.0;
-                        float packet[3];
-                        packet[0] = angle_2;
-                        packet[1] = RANDOM_FLOAT(60) * 0.1f + 7.0;
-                        packet[2] = count_2 % 7;
+                        float params[3];
+                        params[SpawnParamHeading] = angle_2;
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(60) * 0.1f + 7.0;
+                        params[SpawnParamVariant] = count_2 % 7;
                         spawn_unparented_related_object(
                             AliceStoryObjectSoullessFolkDanceChild,
                             lookup_orientation_cosine_quantized_abs(-angle_2) * 50.0 * facing +
                                 position_x,
                             lookup_orientation_sine_quantized_abs(-angle_2) * 50.0 + position_y,
-                            facing, 1, packet, 3);
+                            facing, 1, params, 3);
                         ++count_2;
                         owner_character->play_character_sound(0);
                     }
@@ -5277,16 +5277,16 @@ void AliceObject::update_action()
                 case DifficultyEasy:
                     if (sequence_time % 6 == 0) {
                         angle_2 = RANDOM_FLOAT(20) + spawn_params[SpawnParamHeading] - 10.0;
-                        float packet[3];
-                        packet[0] = angle_2;
-                        packet[1] = RANDOM_FLOAT(60) * 0.1f + 7.0;
-                        packet[2] = count_2 % 7;
+                        float params[3];
+                        params[SpawnParamHeading] = angle_2;
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(60) * 0.1f + 7.0;
+                        params[SpawnParamVariant] = count_2 % 7;
                         spawn_unparented_related_object(
                             AliceStoryObjectSoullessFolkDanceChild,
                             lookup_orientation_cosine_quantized_abs(-angle_2) * 50.0 * facing +
                                 position_x,
                             lookup_orientation_sine_quantized_abs(-angle_2) * 50.0 + position_y,
-                            facing, 1, packet, 3);
+                            facing, 1, params, 3);
                         ++count_2;
                         owner_character->play_character_sound(0);
                     }

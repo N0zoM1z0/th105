@@ -24,7 +24,7 @@ namespace th105 {
 class ReimuObjectOwnerSpawnView {
 public:
     int spawn_owned_object_via_manager(int action, float x, float y, int facing, int variant,
-                                       const float *copied_words, int copied_word_count);
+                                       const float *params, int param_count);
 };
 
 static __forceinline void retire_sequence_effect(ReimuObject &object)
@@ -93,10 +93,10 @@ void ReimuObject::update_action()
         if (attack_state.collision_result != 0 && sequence_index == 0) {
             release_secondary_animation_renderer();
             next_sequence_block();
-            float copied[3] = {-rotation_z, 0.0f, 2.0f};
+            float params[3] = {-rotation_z, 0.0f, 2.0f};
             reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)
                 ->spawn_owned_object_via_manager(ReimuObjectShotB, position_x, position_y,
-                                                 static_cast<unsigned char>(facing), 1, copied, 3);
+                                                 static_cast<unsigned char>(facing), 1, params, 3);
             return;
         }
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 ||
@@ -138,9 +138,9 @@ void ReimuObject::update_action()
             if (flag_4 == 0) {
                 turn_heading_toward_related(0.0f, 2.5f, 100.0f);
                 if (sequence_time % 5 == 0) {
-                    float copied[3] = {rotation_z, 0.0f, 3.0f};
+                    float params[3] = {rotation_z, 0.0f, 3.0f};
                     spawn_unparented_related_object(ReimuObjectShotC, position_x, position_y,
-                                                    facing, 1, copied, 3);
+                                                    facing, 1, params, 3);
                 }
             } else {
                 turn_heading_toward_related(0.0f, 0.5f, 100.0f);
@@ -335,12 +335,12 @@ void ReimuObject::update_action()
             rotation_z += 5.0;
             count_projectile_graze(0);
             if (sequence_time == 5 && position_y < 960.0) {
-                float copied[3] = {0.0f, 0.0f, 0.0f};
+                float params[3] = {0.0f, 0.0f, 0.0f};
                 spawn_unparented_related_object(ReimuObjectShot2C, position_x, position_y + 80.0,
-                                                facing, 1, copied, 3);
-                copied[2] = 1.0f;
+                                                facing, 1, params, 3);
+                params[SpawnParamVariant] = 1.0f;
                 spawn_unparented_related_object(ReimuObjectShot2C, position_x, position_y + 80.0,
-                                                facing, 1, copied, 3);
+                                                facing, 1, params, 3);
             }
             if (sequence_time > 10) {
                 if (color_alpha > 15) {
@@ -423,9 +423,9 @@ void ReimuObject::update_action()
             spawn_params[SpawnParamSpeed] += 0.75;
             turn_heading_toward_related(0.0f, 2.0f, 100.0f);
             if (sequence_time % 5 == 0) {
-                float copied[3] = {rotation_z, 0.0f, 4.0f};
+                float params[3] = {rotation_z, 0.0f, 4.0f};
                 spawn_unparented_related_object(ReimuObjectHakureiAmulet, position_x, position_y,
-                                                facing, 1, copied, 3);
+                                                facing, 1, params, 3);
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (attack_state.collision_result != 0) {
@@ -498,29 +498,29 @@ void ReimuObject::update_action()
             if (count_projectile_graze(15))
                 attack_state.remaining_hits = 0;
             if (sequence_time % 4 == 0) {
-                float copied[3] = {rotation_z, 5.0f, 5.0f};
+                float params[3] = {rotation_z, 5.0f, 5.0f};
                 // Prepare facing and outgoing fields before the coordinate RNG calls.
                 spawn_unparented_related_object(
                     ReimuObjectYoukaiBuster,
                     (static_cast<unsigned int>(selector_random_roll(32))) + position_x - 16.0,
                     (static_cast<unsigned int>(selector_random_roll(32))) + position_y - 16.0,
-                    facing, 1, copied, 3);
+                    facing, 1, params, 3);
             }
             if (attack_state.remaining_hits == 0) {
                 release_secondary_animation_renderer();
                 select_sequence(2);
                 scale_y = 2.0f;
-                float copied[3] = {0.0f, 0.0f, 3.0f};
+                float params[3] = {0.0f, 0.0f, 3.0f};
                 spawn_unparented_related_object(ReimuObjectYoukaiBuster, position_x, position_y,
-                                                facing, 1, copied, 3);
-                copied[0] = static_cast<unsigned int>(selector_random_roll(360));
-                copied[2] = 4.0f;
+                                                facing, 1, params, 3);
+                params[SpawnParamHeading] = static_cast<unsigned int>(selector_random_roll(360));
+                params[SpawnParamVariant] = 4.0f;
                 spawn_unparented_related_object(ReimuObjectYoukaiBuster, position_x, position_y,
-                                                facing, 1, copied, 3);
-                copied[0] = static_cast<unsigned int>(selector_random_roll(360));
-                copied[2] = 4.0f;
+                                                facing, 1, params, 3);
+                params[SpawnParamHeading] = static_cast<unsigned int>(selector_random_roll(360));
+                params[SpawnParamVariant] = 4.0f;
                 spawn_unparented_related_object(ReimuObjectYoukaiBuster, position_x, position_y,
-                                                facing, 1, copied, 3);
+                                                facing, 1, params, 3);
                 return;
             }
             position_x += facing * velocity_x;
@@ -635,24 +635,24 @@ void ReimuObject::update_action()
                 spawn_params[SpawnParamSpeed] = 0.0f;
                 ++count_0;
                 if (sequence_time % 3 == 0) {
-                    float copied[3] = {rotation_z, 0.0f, 3.0f};
+                    float params[3] = {rotation_z, 0.0f, 3.0f};
                     spawn_unparented_related_object(ReimuObjectSpreadAmulet, position_x, position_y,
-                                                    facing, 1, copied, 3);
+                                                    facing, 1, params, 3);
                 }
                 if (count_0 > 3) {
-                    float copied[4];
-                    copied[0] = spawn_params[SpawnParamHeading];
-                    copied[1] = 0.0f;
-                    copied[2] = 3.0f;
+                    float params[4];
+                    params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+                    params[SpawnParamSpeed] = 0.0f;
+                    params[SpawnParamVariant] = 3.0f;
                     spawn_unparented_related_object(ReimuObjectSpreadAmulet, position_x, position_y,
-                                                    facing, 1, copied, 3);
+                                                    facing, 1, params, 3);
                     for (float sector = 0.0f; sector < 8.0f; sector = sector + 1.0) {
-                        copied[0] = spawn_params[SpawnParamHeading];
-                        copied[1] = 0.0f;
-                        copied[2] = 2.0f;
-                        copied[3] = sector * 45.0 + copied[0];
+                        params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+                        params[SpawnParamSpeed] = 0.0f;
+                        params[SpawnParamVariant] = 2.0f;
+                        params[SpawnParamHeading3] = sector * 45.0 + params[SpawnParamHeading];
                         spawn_unparented_related_object(ReimuObjectSpreadAmulet, position_x,
-                                                        position_y, facing, 1, copied, 4);
+                                                        position_y, facing, 1, params, 4);
                     }
                     --active;
                     return;
@@ -670,20 +670,20 @@ void ReimuObject::update_action()
         case 2:
             spawn_params[SpawnParamSpeed] += 0.5;
             if (sequence_time % 5 == 0) {
-                float copied[3] = {rotation_z, 0.0f, 4.0f};
+                float params[3] = {rotation_z, 0.0f, 4.0f};
                 spawn_unparented_related_object(ReimuObjectSpreadAmulet, position_x, position_y,
-                                                facing, 1, copied, 3);
+                                                facing, 1, params, 3);
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             velocity_x = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading3]) *
-                             this->speed_0 +
+                             speed_0 +
                          velocity_x;
-            velocity_y = lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading3]) *
-                             this->speed_0 +
-                         velocity_y;
-            this->speed_0 -= 0.25;
-            if (this->speed_0 < 0.0f)
-                this->speed_0 = 0.0f;
+            velocity_y =
+                lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading3]) * speed_0 +
+                velocity_y;
+            speed_0 -= 0.25;
+            if (speed_0 < 0.0f)
+                speed_0 = 0.0f;
             count_projectile_graze(3);
             if (attack_state.collision_result != 0) {
                 select_sequence(3);
@@ -717,10 +717,10 @@ void ReimuObject::update_action()
             return;
         }
         if (sequence_index == 0 && sequence_time == 15) {
-            float copied[3] = {0.0f, 0.0f, 4.0f};
+            float params[3] = {0.0f, 0.0f, 4.0f};
             reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)
                 ->spawn_owned_object_via_manager(ReimuObjectKeiseijin, position_x, position_y,
-                                                 static_cast<unsigned char>(facing), 1, copied, 3);
+                                                 static_cast<unsigned char>(facing), 1, params, 3);
             owner_character->play_character_sound(5);
             {
                 --active;
@@ -779,10 +779,10 @@ void ReimuObject::update_action()
             }
         }
         if (sequence_index == 4 && sequence_time == 5) {
-            float copied[3] = {0.0f, 0.0f, 3.0f};
+            float params[3] = {0.0f, 0.0f, 3.0f};
             reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)
                 ->spawn_owned_object_via_manager(ReimuObjectKeiseijin, position_x, position_y,
-                                                 static_cast<unsigned char>(facing), 1, copied, 3);
+                                                 static_cast<unsigned char>(facing), 1, params, 3);
         }
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 ||
             position_y < -120.0) {
@@ -809,9 +809,9 @@ void ReimuObject::update_action()
             if (count_0 == 0) {
                 velocity_x += 2.5;
                 if (sequence_time % 3 == 0) {
-                    float copied[3] = {0.0f, 0.0f, 3.0f};
+                    float params[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(ReimuObjectKeibakujin, position_x, position_y,
-                                                    facing, 1, copied, 3);
+                                                    facing, 1, params, 3);
                 }
                 if (velocity_x > -1.0f)
                     velocity_x = -1.0f;
@@ -842,9 +842,9 @@ void ReimuObject::update_action()
                 if (count_0 == 1) {
                     velocity_x = 0.0f;
                     ++count_0;
-                    float copied[3] = {0.0f, 0.0f, 2.0f};
+                    float params[3] = {0.0f, 0.0f, 2.0f};
                     spawn_unparented_related_object(ReimuObjectKeibakujin, position_x, position_y,
-                                                    facing, 1, copied, 3);
+                                                    facing, 1, params, 3);
                 }
                 if (color_alpha < 40) {
                     --active;
@@ -871,9 +871,9 @@ void ReimuObject::update_action()
                         velocity_y = 0.5f;
                 }
                 if (sequence_time % 3 == 0) {
-                    float copied[3] = {-rotation_z, 0.0f, 7.0f};
+                    float params[3] = {-rotation_z, 0.0f, 7.0f};
                     spawn_unparented_related_object(ReimuObjectKeibakujin, position_x, position_y,
-                                                    facing, 1, copied, 3);
+                                                    facing, 1, params, 3);
                 }
                 if (color_alpha <= 235)
                     color_alpha += 20;
@@ -909,9 +909,9 @@ void ReimuObject::update_action()
                 if (count_0 == 1) {
                     velocity_x = 0.0f;
                     ++count_0;
-                    float copied[3] = {-rotation_z, 0.0f, 6.0f};
+                    float params[3] = {-rotation_z, 0.0f, 6.0f};
                     spawn_unparented_related_object(ReimuObjectKeibakujin, position_x, position_y,
-                                                    facing, 1, copied, 3);
+                                                    facing, 1, params, 3);
                 }
                 if (color_alpha < 40) {
                     --active;
@@ -969,28 +969,30 @@ void ReimuObject::update_action()
                 const float dx = target->position_x - position_x;
                 if (fabs(dx) <= 120.0 && fabs(target->position_y - position_y) <= 10.0) {
                     select_sequence(6);
-                    float copied[3] = {0.0f, 0.0f, 4.0f};
+                    float params[3] = {0.0f, 0.0f, 4.0f};
                     spawn_parented_related_object(ReimuObjectJoochijin, position_x, position_y,
-                                                  facing, 1, copied, 3);
+                                                  facing, 1, params, 3);
                     int remaining = 14;
                     do {
-                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
-                        copied[1] = static_cast<float>(
-                                        static_cast<unsigned int>(selector_random_roll(25))) +
-                                    15.0;
-                        copied[2] = 8.0f;
+                        params[SpawnParamHeading] =
+                            static_cast<unsigned int>(selector_random_roll(360));
+                        params[SpawnParamSpeed] = static_cast<float>(static_cast<unsigned int>(
+                                                      selector_random_roll(25))) +
+                                                  15.0;
+                        params[SpawnParamVariant] = 8.0f;
                         spawn_parented_related_object(ReimuObjectJoochijin, position_x, position_y,
-                                                      facing, 1, copied, 3);
+                                                      facing, 1, params, 3);
                     } while (--remaining != 0);
                     return;
                 }
                 const int remainder = sequence_time % 30;
                 if (remainder == 0 || remainder == 2 || remainder == 4) {
-                    float copied[3];
-                    copied[0] = 45.0 - static_cast<float>(
-                                           static_cast<unsigned int>(selector_random_roll(270)));
-                    copied[1] = static_cast<unsigned int>(selector_random_roll(40));
-                    copied[2] = 3.0f;
+                    float params[3];
+                    params[SpawnParamHeading] =
+                        45.0 -
+                        static_cast<float>(static_cast<unsigned int>(selector_random_roll(270)));
+                    params[SpawnParamSpeed] = static_cast<unsigned int>(selector_random_roll(40));
+                    params[SpawnParamVariant] = 3.0f;
                     const double origin_y = position_y + 50.0;
                     const double origin_x = position_x + 100.0;
                     reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)
@@ -1000,7 +1002,7 @@ void ReimuObject::update_action()
                                            static_cast<unsigned int>(selector_random_roll(200))),
                             origin_y - static_cast<float>(
                                            static_cast<unsigned int>(selector_random_roll(100))),
-                            static_cast<unsigned char>(facing), 1, copied, 3);
+                            static_cast<unsigned char>(facing), 1, params, 3);
                 }
             }
 
@@ -1058,12 +1060,12 @@ void ReimuObject::update_action()
             spawn_params[SpawnParamHeading] += selector_random_roll(360) - 180u;
             spawn_params[SpawnParamSpeed] = selector_random_roll(60) + 40u;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            set_secondary_animation_alpha(this->alpha_0);
-            if (!(this->alpha_0 >= 5.0f)) {
+            set_secondary_animation_alpha(alpha_0);
+            if (!(alpha_0 >= 5.0f)) {
                 --active;
                 return;
             }
-            this->alpha_0 -= 5.0;
+            alpha_0 -= 5.0;
             position_x += facing * velocity_x;
             position_y += velocity_y;
             break;
@@ -1089,10 +1091,10 @@ void ReimuObject::update_action()
             } else {
                 attack_state.remaining_hits = 0;
                 scale_x *= 0.9f;
-                scale_y += this->growth_0;
-                this->growth_0 -= 0.1f;
-                if (this->growth_0 < 0.0f)
-                    this->growth_0 = 0.0f;
+                scale_y += growth_0;
+                growth_0 -= 0.1f;
+                if (growth_0 < 0.0f)
+                    growth_0 = 0.0f;
                 if (color_alpha >= 10)
                     color_alpha -= 10;
                 else
@@ -1118,24 +1120,24 @@ void ReimuObject::update_action()
             } else {
                 if (sequence_time % 10 == 0) {
                     owner_character->play_character_sound(16);
-                    float copied[3] = {0.0f, 0.0f, 1.0f};
+                    float params[3] = {0.0f, 0.0f, 1.0f};
                     reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)
                         ->spawn_owned_object_via_manager(
                             ReimuObjectJoochijin, position_x, position_y,
-                            static_cast<unsigned char>(facing), -1, copied, 3);
+                            static_cast<unsigned char>(facing), -1, params, 3);
                 }
             }
             break;
         }
         case 8: {
             spawn_params[SpawnParamSpeed] *= 0.9f;
-            rotation_z = this->spin_1 + rotation_z;
-            this->spin_1 *= 0.98f;
+            rotation_z = spin_1 + rotation_z;
+            spin_1 *= 0.98f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            const signed char decrement = this->fade_0;
+            const signed char decrement = fade_0;
             if (color_red >= decrement) {
                 color_green -= decrement;
-                color_red = color_red - static_cast<unsigned char>(this->fade_0);
+                color_red = color_red - static_cast<unsigned char>(fade_0);
             } else {
                 if (color_alpha < decrement) {
                     --active;
@@ -1158,28 +1160,30 @@ void ReimuObject::update_action()
                 if (fabs(dx) <= 120.0 &&
                     fabs(attack_state.opponent->position_y - position_y) <= 10.0) {
                     select_sequence(6);
-                    float copied[3] = {0.0f, 0.0f, 4.0f};
+                    float params[3] = {0.0f, 0.0f, 4.0f};
                     spawn_parented_related_object(ReimuObjectJoochijin, position_x, position_y,
-                                                  facing, 1, copied, 3);
+                                                  facing, 1, params, 3);
                     int remaining = 14;
                     do {
-                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
-                        copied[1] = static_cast<float>(
-                                        static_cast<unsigned int>(selector_random_roll(25))) +
-                                    15.0;
-                        copied[2] = 8.0f;
+                        params[SpawnParamHeading] =
+                            static_cast<unsigned int>(selector_random_roll(360));
+                        params[SpawnParamSpeed] = static_cast<float>(static_cast<unsigned int>(
+                                                      selector_random_roll(25))) +
+                                                  15.0;
+                        params[SpawnParamVariant] = 8.0f;
                         spawn_parented_related_object(ReimuObjectJoochijin, position_x, position_y,
-                                                      facing, 1, copied, 3);
+                                                      facing, 1, params, 3);
                     } while (--remaining != 0);
                     return;
                 }
                 const int remainder = sequence_time % 30;
                 if (remainder == 0 || remainder == 2 || remainder == 4) {
-                    float copied[3];
-                    copied[0] = 45.0 - static_cast<float>(
-                                           static_cast<unsigned int>(selector_random_roll(270)));
-                    copied[1] = static_cast<unsigned int>(selector_random_roll(40));
-                    copied[2] = 3.0f;
+                    float params[3];
+                    params[SpawnParamHeading] =
+                        45.0 -
+                        static_cast<float>(static_cast<unsigned int>(selector_random_roll(270)));
+                    params[SpawnParamSpeed] = static_cast<unsigned int>(selector_random_roll(40));
+                    params[SpawnParamVariant] = 3.0f;
                     const double origin_y = position_y + 50.0;
                     const double origin_x = position_x + 100.0;
                     reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)
@@ -1189,7 +1193,7 @@ void ReimuObject::update_action()
                                            static_cast<unsigned int>(selector_random_roll(200))),
                             origin_y - static_cast<float>(
                                            static_cast<unsigned int>(selector_random_roll(100))),
-                            static_cast<unsigned char>(facing), 1, copied, 3);
+                            static_cast<unsigned char>(facing), 1, params, 3);
                 }
             }
 
@@ -1244,9 +1248,9 @@ void ReimuObject::update_action()
             count_projectile_graze(3);
             if (attack_state.remaining_hits <= 0 &&
                 attack_state.collision_result != th105::CollisionHitConfirm) {
-                float copied[3] = {-rotation_z, 0.0f, 2.0f};
+                float params[3] = {-rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(ReimuObjectFuumaAkuuketsu, position_x, position_y,
-                                                facing, 1, copied, 3);
+                                                facing, 1, params, 3);
                 release_secondary_animation_renderer();
                 next_sequence_block();
                 velocity_x = -velocity_x * 0.5;
@@ -1256,9 +1260,9 @@ void ReimuObject::update_action()
                 return;
             }
             if (position_y <= 0.0f) {
-                float copied[3] = {-rotation_z, 0.0f, 2.0f};
+                float params[3] = {-rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(ReimuObjectFuumaAkuuketsu, position_x, position_y,
-                                                facing, 1, copied, 3);
+                                                facing, 1, params, 3);
                 release_secondary_animation_renderer();
                 next_sequence_block();
                 velocity_x *= 0.25;
@@ -1331,8 +1335,8 @@ void ReimuObject::update_action()
         return;
 
     case ReimuObjectSetsunaAkuuketsu: {
-        float packet_setsuna_akuuketsu_health[4];
-        float packet_setsuna_akuuketsu_phase[4];
+        float setsuna_akuuketsu_health_params[4];
+        float setsuna_akuuketsu_phase_params[4];
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             --active;
             return;
@@ -1340,15 +1344,15 @@ void ReimuObject::update_action()
         switch (sequence_index) {
         case 0:
             if (owner_character->attack_state.health <= 0) {
-                packet_setsuna_akuuketsu_health[0] = 0.0f;
-                packet_setsuna_akuuketsu_health[1] = 0.0f;
-                packet_setsuna_akuuketsu_health[2] = 2.0f;
-                packet_setsuna_akuuketsu_health[3] = 0.0f;
+                setsuna_akuuketsu_health_params[SpawnParamHeading] = 0.0f;
+                setsuna_akuuketsu_health_params[SpawnParamSpeed] = 0.0f;
+                setsuna_akuuketsu_health_params[SpawnParamVariant] = 2.0f;
+                setsuna_akuuketsu_health_params[SpawnParamDuration3] = 0.0f;
                 spawn_unparented_related_object(ReimuObjectSetsunaAkuuketsu, position_x, position_y,
-                                                facing, 1, packet_setsuna_akuuketsu_health, 4);
-                packet_setsuna_akuuketsu_health[2] = 3.0f;
+                                                facing, 1, setsuna_akuuketsu_health_params, 4);
+                setsuna_akuuketsu_health_params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(ReimuObjectSetsunaAkuuketsu, position_x, position_y,
-                                                facing, 1, packet_setsuna_akuuketsu_health, 4);
+                                                facing, 1, setsuna_akuuketsu_health_params, 4);
                 --active;
                 return;
             }
@@ -1370,9 +1374,9 @@ void ReimuObject::update_action()
                         15.0 + spawn_params[SpawnParamHeading];
                     spawn_params[SpawnParamHeading] = heading;
                     rotation_z = heading;
-                    float copied[4] = {heading, 0.0f, 1.0f, 0.0f};
+                    float params[4] = {heading, 0.0f, 1.0f, 0.0f};
                     spawn_parented_related_object(ReimuObjectSetsunaAkuuketsu, position_x,
-                                                  position_y, facing, -1, copied, 4);
+                                                  position_y, facing, -1, params, 4);
                     return;
                 }
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -1381,17 +1385,17 @@ void ReimuObject::update_action()
                 if (frame_timer == 0)
                     replace_secondary_animation(992, 10.0f, 10, 1, RenderBlendAdditive);
                 if (attack_state.collision_result != 0) {
-                    packet_setsuna_akuuketsu_phase[0] = 0.0f;
-                    packet_setsuna_akuuketsu_phase[1] = 0.0f;
-                    packet_setsuna_akuuketsu_phase[2] = 2.0f;
-                    packet_setsuna_akuuketsu_phase[3] = 0.0f;
+                    setsuna_akuuketsu_phase_params[SpawnParamHeading] = 0.0f;
+                    setsuna_akuuketsu_phase_params[SpawnParamSpeed] = 0.0f;
+                    setsuna_akuuketsu_phase_params[SpawnParamVariant] = 2.0f;
+                    setsuna_akuuketsu_phase_params[SpawnParamDuration3] = 0.0f;
                     spawn_unparented_related_object(ReimuObjectSetsunaAkuuketsu, position_x,
                                                     position_y, facing, 1,
-                                                    packet_setsuna_akuuketsu_phase, 4);
-                    packet_setsuna_akuuketsu_phase[2] = 3.0f;
+                                                    setsuna_akuuketsu_phase_params, 4);
+                    setsuna_akuuketsu_phase_params[SpawnParamVariant] = 3.0f;
                     spawn_unparented_related_object(ReimuObjectSetsunaAkuuketsu, position_x,
                                                     position_y, facing, 1,
-                                                    packet_setsuna_akuuketsu_phase, 4);
+                                                    setsuna_akuuketsu_phase_params, 4);
                     --active;
                     return;
                 }
@@ -1448,14 +1452,14 @@ void ReimuObject::update_action()
         case 4:
             scale_x += 0.1f;
             scale_y = scale_x;
-            rotation_z += this->spin_0;
+            rotation_z += spin_0;
             if (frame_timer == 0) {
-                // The last packet word is stored after the first RNG call.
-                float copied[4];
-                copied[0] = 0.0f;
-                copied[1] = 0.0f;
-                copied[2] = selector_random_roll(100) < 50u ? 5.0f : 6.0f;
-                copied[3] = 0.0f;
+                // The last spawn word is stored after the first RNG call.
+                float params[4];
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = selector_random_roll(100) < 50u ? 5.0f : 6.0f;
+                params[SpawnParamDuration3] = 0.0f;
                 const double origin_y = position_y + 100.0;
                 const double origin_x = position_x + 100.0;
                 // The arguments are prepared as metadata, direction, Y, X.
@@ -1465,17 +1469,17 @@ void ReimuObject::update_action()
                         static_cast<float>(static_cast<unsigned int>(selector_random_roll(200))),
                     origin_y -
                         static_cast<float>(static_cast<unsigned int>(selector_random_roll(200))),
-                    1 - 2 * (selector_random_roll(100) > 50u), 1, copied, 4);
+                    1 - 2 * (selector_random_roll(100) > 50u), 1, params, 4);
             }
-            if (this->spin_0 > 0.0f) {
-                this->spin_0 -= 0.1f;
-                if (this->spin_0 < 0.1f)
-                    this->spin_0 = 0.1f;
+            if (spin_0 > 0.0f) {
+                spin_0 -= 0.1f;
+                if (spin_0 < 0.1f)
+                    spin_0 = 0.1f;
             }
-            if (this->spin_0 < 0.0f) {
-                this->spin_0 += 0.1f;
-                if (this->spin_0 > (-0.1f))
-                    this->spin_0 = -0.1f;
+            if (spin_0 < 0.0f) {
+                spin_0 += 0.1f;
+                if (spin_0 > (-0.1f))
+                    spin_0 = -0.1f;
             }
             if (color_red < 15) {
                 --active;
@@ -1574,9 +1578,9 @@ void ReimuObject::update_action()
             if (flag_0 == 0) {
                 position_relative_to_owner_offsets(150, 65);
                 if (sequence_time % 3 == 0) {
-                    float copied[3] = {rotation_z, 0.0f, 4.0f};
+                    float params[3] = {rotation_z, 0.0f, 4.0f};
                     spawn_unparented_related_object(ReimuObjectMelee, position_x, position_y,
-                                                    facing, 1, copied, 3);
+                                                    facing, 1, params, 3);
                 }
                 if (owner_character->current_action != FighterAirAttackA) {
                     flag_0 = 1;
@@ -1652,21 +1656,21 @@ void ReimuObject::update_action()
             rotation_z = 0.0f;
             scale_x = 4.0f;
             scale_y = 4.0f;
-            float copied[3] = {0.0f, 0.0f, sequence_index};
+            float params[3] = {0.0f, 0.0f, sequence_index};
             spawn_unparented_related_object(ReimuObjectMusouFuuinB, position_x, position_y, facing,
-                                            1, copied, 3);
+                                            1, params, 3);
             for (int remaining = 4; remaining != 0; --remaining) {
-                copied[0] = mt19937_next_u32() % 360u;
+                params[SpawnParamHeading] = mt19937_next_u32() % 360u;
                 spawn_unparented_related_object(ReimuObjectMusouMyoujuChild, position_x, position_y,
-                                                facing, 1, copied, 3);
+                                                facing, 1, params, 3);
             }
             return;
         }
         if (frame_index == 0) {
-            turn_heading_toward_related(0.0f, this->turn_0 + 1.0, 100.0f);
-            this->turn_0 += 0.05f;
-            if (this->turn_0 >= 2.5f)
-                this->turn_0 = 2.5f;
+            turn_heading_toward_related(0.0f, turn_0 + 1.0, 100.0f);
+            turn_0 += 0.05f;
+            if (turn_0 >= 2.5f)
+                turn_0 = 2.5f;
             pace_1 += 15;
             scale_x += 0.1f;
             scale_y += 0.1f;
@@ -1724,11 +1728,11 @@ void ReimuObject::update_action()
         }
         if (sequence_index == 1) {
             if (sequence_time == 60) {
-                float copied = 2.0f;
+                float variant = 2.0f;
                 reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)
                     ->spawn_owned_object_via_manager(ReimuObjectUnlistedSpell204, position_x,
                                                      position_y, static_cast<unsigned char>(facing),
-                                                     1, &copied, 1);
+                                                     1, &variant, 1);
             }
             if (sequence_time > 60) {
                 attack_state.remaining_hits = 0;
@@ -1775,9 +1779,9 @@ void ReimuObject::update_action()
                 return;
             }
             if (sequence_time % 10 == 0) {
-                float copied[3] = {0.0f, 0.0f, 3.0f};
+                float params[3] = {0.0f, 0.0f, 3.0f};
                 spawn_unparented_related_object(ReimuObjectOnmyouHougyoku, position_x, position_y,
-                                                facing, 1, copied, 3);
+                                                facing, 1, params, 3);
             }
         }
         rotation_z -= 2.0;
@@ -1838,13 +1842,13 @@ void ReimuObject::update_action()
             rotation_z = 0.0f;
             scale_x = 4.0f;
             scale_y = 4.0f;
-            float copied[3] = {0.0f, 0.0f, sequence_index};
+            float params[3] = {0.0f, 0.0f, sequence_index};
             spawn_unparented_related_object(ReimuObjectMusouFuuinB, position_x, position_y, facing,
-                                            1, copied, 3);
+                                            1, params, 3);
             for (int remaining = 4; remaining != 0; --remaining) {
-                copied[0] = mt19937_next_u32() % 360u;
+                params[SpawnParamHeading] = mt19937_next_u32() % 360u;
                 spawn_unparented_related_object(ReimuObjectMusouMyoujuChild, position_x, position_y,
-                                                facing, 1, copied, 3);
+                                                facing, 1, params, 3);
             }
             return;
         }
@@ -2041,11 +2045,11 @@ void ReimuObject::update_action()
                 (owner_character->current_action != ReimuSpellHappouKibakujin &&
                  sequence_time <= 119)) {
                 sequence_time = 121;
-                float copied = 2.0f;
+                float variant = 2.0f;
                 reinterpret_cast<ReimuObjectOwnerSpawnView *>(owner_character)
                     ->spawn_owned_object_via_manager(ReimuObjectHappouKibakujin, position_x,
                                                      position_y, static_cast<unsigned char>(facing),
-                                                     1, &copied, 1);
+                                                     1, &variant, 1);
             }
             if (sequence_time > 120) {
                 attack_state.remaining_hits = 0;
@@ -2215,9 +2219,9 @@ void ReimuObject::update_action()
         }
     }
     case ReimuObjectMusouMyoujuChild: {
-        const float *const parameters = spawn_params;
-        rotation_z = parameters[0];
-        set_velocity_polar(parameters[0], parameters[1]);
+        const float *const params = spawn_params;
+        rotation_z = params[SpawnParamHeading];
+        set_velocity_polar(params[SpawnParamHeading], params[SpawnParamSpeed]);
         scale_x += 0.1f;
         scale_y *= 0.8f;
         if (color_alpha < 10) {
@@ -2264,14 +2268,14 @@ void ReimuObject::update_action()
                             scale_y += 0.005f;
                         if (owner->sequence_index == 5) {
                             if (count_2 % 30 == 0) {
-                                float copied[3];
-                                copied[2] = 2.0f;
+                                float params[3];
+                                params[SpawnParamVariant] = 2.0f;
                                 for (float beam = 0.0f; beam < 8.0f; beam += 1.0f) {
-                                    copied[0] = beam * 45.0;
-                                    copied[1] = 30.0f;
+                                    params[SpawnParamHeading] = beam * 45.0;
+                                    params[SpawnParamSpeed] = 30.0f;
                                     spawn_unparented_related_object(
                                         ReimuObjectUnlistedSpell216, position_x,
-                                        stage_surface_height_at_x(this), facing, 1, copied, 3);
+                                        stage_surface_height_at_x(this), facing, 1, params, 3);
                                 }
                             }
                             attack_state.remaining_hits = 99;
@@ -2323,8 +2327,8 @@ void ReimuObject::update_action()
         }
 
     case Reimu::SEVEN_ORB_OBJECT: {
-        float seven_orb_sequence_packet[3];
-        float seven_orb_owner_packet[3];
+        float seven_orb_sequence_params[3];
+        float seven_orb_owner_params[3];
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             --active;
             return;
@@ -2332,71 +2336,71 @@ void ReimuObject::update_action()
         switch (sequence_index) {
         case 0:
             if (owner_character->current_action == Reimu::RELEASE_SEVEN_ORB_SPELL) {
-                this->spin_3 -= 0.5;
-                if (this->spin_3 <= -15.0)
-                    this->spin_3 = -15.0f;
-                spawn_params[SpawnParamHeading] += this->spin_3;
-                this->aspect_0 += 0.05f;
-                if (this->aspect_0 >= 1.0f)
-                    this->aspect_0 = 1.0f;
+                spin_3 -= 0.5;
+                if (spin_3 <= -15.0)
+                    spin_3 = -15.0f;
+                spawn_params[SpawnParamHeading] += spin_3;
+                aspect_0 += 0.05f;
+                if (aspect_0 >= 1.0f)
+                    aspect_0 = 1.0f;
                 rotation_z =
-                    lookup_orientation_sine_quantized_abs(sequence_time * 4.0) * this->amplitude_1;
+                    lookup_orientation_sine_quantized_abs(sequence_time * 4.0) * amplitude_1;
                 position_x =
                     lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                         spawn_params[SpawnParamRadius1] +
                     owner_character->position_x;
                 position_y =
                     lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamRadius1] * this->aspect_0 +
+                        spawn_params[SpawnParamRadius1] * aspect_0 +
                     (owner_character->position_y + 100.0);
                 if (owner_character->sequence_index >= 2) {
-                    seven_orb_sequence_packet[0] = 0.0f;
-                    seven_orb_sequence_packet[1] = 0.0f;
-                    seven_orb_sequence_packet[2] = 2.0f;
+                    seven_orb_sequence_params[SpawnParamHeading] = 0.0f;
+                    seven_orb_sequence_params[SpawnParamSpeed] = 0.0f;
+                    seven_orb_sequence_params[SpawnParamVariant] = 2.0f;
                     spawn_unparented_related_object(Reimu::SEVEN_ORB_OBJECT, position_x, position_y,
-                                                    facing, 1, seven_orb_sequence_packet, 3);
+                                                    facing, 1, seven_orb_sequence_params, 3);
                     --active;
                     return;
                 }
             } else {
-                this->spin_3 = lookup_orientation_sine_quantized_abs(sequence_time) * 10.0;
-                spawn_params[SpawnParamHeading] += this->spin_3;
+                spin_3 = lookup_orientation_sine_quantized_abs(sequence_time) * 10.0;
+                spawn_params[SpawnParamHeading] += spin_3;
                 rotation_z =
-                    lookup_orientation_sine_quantized_abs(sequence_time * 4.0) * this->amplitude_1;
+                    lookup_orientation_sine_quantized_abs(sequence_time * 4.0) * amplitude_1;
                 position_x =
                     lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                         spawn_params[SpawnParamRadius1] +
                     owner_character->position_x;
                 position_y =
                     lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamRadius1] * this->aspect_0 +
+                        spawn_params[SpawnParamRadius1] * aspect_0 +
                     (owner_character->position_y + 100.0);
                 if (lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) < 0.0)
                     draw_layer = -1;
                 else
                     draw_layer = 1;
-                spawn_params[SpawnParamRadius1] += this->speed_2;
-                this->speed_2 -= 0.4f;
-                if (this->speed_2 < 0.0f)
-                    this->speed_2 = 0.0f;
+                spawn_params[SpawnParamRadius1] += speed_2;
+                speed_2 -= 0.4f;
+                if (speed_2 < 0.0f)
+                    speed_2 = 0.0f;
             }
             if (flag_0 == 0 && owner_character->orb_charges > spawn_params[SpawnParamOrdinal3]) {
                 flag_0 = 1;
-                float copied[3] = {0.0f, 0.0f, 1.0f};
+                float params[3] = {0.0f, 0.0f, 1.0f};
                 spawn_parented_related_object(Reimu::SEVEN_ORB_OBJECT, position_x, position_y,
-                                              facing, 1, copied, 3);
-                copied[2] = 2.0f;
+                                              facing, 1, params, 3);
+                params[SpawnParamVariant] = 2.0f;
                 spawn_unparented_related_object(Reimu::SEVEN_ORB_OBJECT, position_x, position_y,
-                                                facing, 1, copied, 3);
+                                                facing, 1, params, 3);
                 owner_character->play_character_sound(23);
             }
             if (owner_character->orb_charge_ticks <= 0 &&
                 owner_character->current_action != Reimu::RELEASE_SEVEN_ORB_SPELL) {
-                seven_orb_owner_packet[0] = 0.0f;
-                seven_orb_owner_packet[1] = 0.0f;
-                seven_orb_owner_packet[2] = 2.0f;
+                seven_orb_owner_params[SpawnParamHeading] = 0.0f;
+                seven_orb_owner_params[SpawnParamSpeed] = 0.0f;
+                seven_orb_owner_params[SpawnParamVariant] = 2.0f;
                 spawn_unparented_related_object(Reimu::SEVEN_ORB_OBJECT, position_x, position_y,
-                                                facing, 1, seven_orb_owner_packet, 3);
+                                                facing, 1, seven_orb_owner_params, 3);
                 --active;
                 return;
             }
@@ -2450,8 +2454,8 @@ void ReimuObject::update_action()
             }
             break;
         case 5:
-            rotation_z += this->spin_0;
-            this->spin_0 *= 0.95f;
+            rotation_z += spin_0;
+            spin_0 *= 0.95f;
             scale_x += 0.15f;
             scale_y *= 0.97f;
             if (sequence_time < 15 || color_alpha < 15) {
@@ -2475,9 +2479,9 @@ void ReimuObject::update_action()
         switch (sequence_index) {
         case 0:
             if (owner_character->attack_state.health <= 0) {
-                owner_defeated_params[0] = 0.0f;
-                owner_defeated_params[1] = 0.0f;
-                owner_defeated_params[2] = 2.0f;
+                owner_defeated_params[SpawnParamHeading] = 0.0f;
+                owner_defeated_params[SpawnParamSpeed] = 0.0f;
+                owner_defeated_params[SpawnParamVariant] = 2.0f;
                 spawn_unparented_related_object(ReimuStoryObjectYakuyokeKigan, position_x,
                                                 position_y, facing, 1, owner_defeated_params, 3);
                 --active;
@@ -2487,18 +2491,18 @@ void ReimuObject::update_action()
             count_recoverable_clash(0);
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (sequence_time >= 40) {
-                expiry_params[0] = spawn_params[SpawnParamHeading];
-                expiry_params[1] = 0.0f;
-                expiry_params[2] = 3.0f;
+                expiry_params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+                expiry_params[SpawnParamSpeed] = 0.0f;
+                expiry_params[SpawnParamVariant] = 3.0f;
                 const int difficulty = g_battle_difficulty;
                 if (difficulty == DifficultyLunatic)
-                    expiry_params[3] = 50.0f;
+                    expiry_params[SpawnParamLimit3] = 50.0f;
                 else if (difficulty == DifficultyHard)
-                    expiry_params[3] = 25.0f;
+                    expiry_params[SpawnParamLimit3] = 25.0f;
                 else if (difficulty == DifficultyNormal)
-                    expiry_params[3] = 15.0f;
+                    expiry_params[SpawnParamLimit3] = 15.0f;
                 else if (difficulty == DifficultyEasy)
-                    expiry_params[3] = 8.0f;
+                    expiry_params[SpawnParamLimit3] = 8.0f;
                 spawn_unparented_related_object(ReimuStoryObjectYakuyokeKigan, position_x,
                                                 position_y, facing, 1, expiry_params, 4);
                 --active;
@@ -2507,9 +2511,9 @@ void ReimuObject::update_action()
             break;
         case 1:
             if (attack_state.collision_result != 0 || owner_character->attack_state.health <= 0) {
-                second_owner_defeated_params[0] = 0.0f;
-                second_owner_defeated_params[1] = 0.0f;
-                second_owner_defeated_params[2] = 2.0f;
+                second_owner_defeated_params[SpawnParamHeading] = 0.0f;
+                second_owner_defeated_params[SpawnParamSpeed] = 0.0f;
+                second_owner_defeated_params[SpawnParamVariant] = 2.0f;
                 spawn_unparented_related_object(ReimuStoryObjectYakuyokeKigan, position_x,
                                                 position_y, facing, 1, second_owner_defeated_params,
                                                 3);
@@ -2543,33 +2547,35 @@ void ReimuObject::update_action()
                 return;
             }
             if (sequence_time % 6 == 0) {
-                float copied[3] = {spawn_params[SpawnParamHeading], 0.0f, 1.0f};
-                const float radius = this->counter_0 * 40.0;
-                if (this->counter_0 == 0.0f) {
+                float params[3] = {spawn_params[SpawnParamHeading], 0.0f, 1.0f};
+                const float radius = counter_0 * 40.0;
+                if (counter_0 == 0.0f) {
                     spawn_unparented_related_object(ReimuStoryObjectYakuyokeKigan, position_x,
-                                                    position_y, facing, 1, copied, 3);
+                                                    position_y, facing, 1, params, 3);
                 } else {
                     spawn_unparented_related_object(
                         ReimuStoryObjectYakuyokeKigan,
-                        lookup_orientation_cosine_quantized_abs(90.0 - copied[0]) * radius *
-                                facing +
+                        lookup_orientation_cosine_quantized_abs(90.0 - params[SpawnParamHeading]) *
+                                radius * facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(90.0 - copied[0]) * radius +
+                        lookup_orientation_sine_quantized_abs(90.0 - params[SpawnParamHeading]) *
+                                radius +
                             position_y,
-                        facing, 1, copied, 3);
+                        facing, 1, params, 3);
                     spawn_unparented_related_object(
                         ReimuStoryObjectYakuyokeKigan,
-                        lookup_orientation_cosine_quantized_abs(-copied[0] - 90.0) * radius *
-                                facing +
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading] - 90.0) *
+                                radius * facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(-copied[0] - 90.0) * radius +
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading] - 90.0) *
+                                radius +
                             position_y,
-                        facing, 1, copied, 3);
+                        facing, 1, params, 3);
                 }
-                this->counter_0 += 1.0;
+                counter_0 += 1.0;
                 owner_character->play_character_sound(0);
             }
-            if (this->counter_0 >= spawn_params[SpawnParamLimit3]) {
+            if (counter_0 >= spawn_params[SpawnParamLimit3]) {
                 --active;
                 return;
             }
@@ -2588,54 +2594,55 @@ void ReimuObject::update_action()
         switch (sequence_index) {
         case 0: {
             float *params = spawn_params;
-            params[0] += 3.0;
-            params[1] += this->speed_0;
-            this->speed_0 *= 0.9f;
-            if (lookup_orientation_sine_quantized_abs(-params[0]) > 0.0)
+            params[SpawnParamHeading] += 3.0;
+            params[SpawnParamRadius1] += speed_0;
+            speed_0 *= 0.9f;
+            if (lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) > 0.0)
                 draw_layer = -1;
             else
                 draw_layer = 1;
             if (owner_character->attack_state.health <= 0 || attack_state.health <= -1500) {
-                float copied[3] = {0.0f, 0.0f, 4.0f};
+                float params[3] = {0.0f, 0.0f, 4.0f};
                 spawn_unparented_related_object(ReimuStoryObjectOdoruOnmyouDama, position_x,
-                                                position_y, facing, 1, copied, 3);
-                copied[1] = 0.75f;
-                copied[2] = 3.0f;
+                                                position_y, facing, 1, params, 3);
+                params[SpawnParamGrowth1] = 0.75f;
+                params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(ReimuStoryObjectOdoruOnmyouDama, position_x,
-                                                position_y, facing, 1, copied, 3);
+                                                position_y, facing, 1, params, 3);
                 for (int particle = 0; particle < 8; ++particle) {
-                    copied[0] = static_cast<unsigned int>(selector_random_roll(360));
-                    copied[1] =
+                    params[SpawnParamHeading] =
+                        static_cast<unsigned int>(selector_random_roll(360));
+                    params[SpawnParamSpeed] =
                         static_cast<float>(static_cast<unsigned int>(selector_random_roll(20))) +
                         5.0;
-                    copied[2] = 5.0f;
+                    params[SpawnParamVariant] = 5.0f;
                     spawn_unparented_related_object(ReimuStoryObjectOdoruOnmyouDama, position_x,
-                                                    position_y, facing, 1, copied, 3);
+                                                    position_y, facing, 1, params, 3);
                 }
                 --active;
                 return;
             }
             rotation_z += 2.0;
             position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                             spawn_params[SpawnParamSpeed] * facing +
+                             spawn_params[SpawnParamRadius1] * facing +
                          owner_character->position_x;
             position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                             spawn_params[SpawnParamSpeed] * 0.2f +
+                             spawn_params[SpawnParamRadius1] * 0.2f +
                          (owner_character->position_y + 100.0);
             if (owner_character->flag_0 == 1) {
-                float copied[4];
-                copied[0] = 0.0f;
-                copied[1] = 0.75f;
-                copied[2] = 3.0f;
-                copied[3] = 0.0f;
+                float params[4];
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamGrowth1] = 0.75f;
+                params[SpawnParamVariant] = 3.0f;
+                params[SpawnParamLimit3] = 0.0f;
                 spawn_unparented_related_object(ReimuStoryObjectOdoruOnmyouDama, position_x,
-                                                position_y, facing, 1, copied, 3);
-                copied[0] = spawn_params[SpawnParamHeading];
-                copied[1] = attack_state.health * 0.25;
-                copied[2] = 1.0f;
-                copied[3] = spawn_params[SpawnParamLimit3];
+                                                position_y, facing, 1, params, 3);
+                params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+                params[SpawnParamHealth1] = attack_state.health * 0.25;
+                params[SpawnParamVariant] = 1.0f;
+                params[SpawnParamLimit3] = spawn_params[SpawnParamLimit3];
                 spawn_unparented_related_object(ReimuStoryObjectOdoruOnmyouDama, position_x,
-                                                position_y, facing, 1, copied, 4);
+                                                position_y, facing, 1, params, 4);
                 --active;
                 return;
             }
@@ -2656,29 +2663,30 @@ void ReimuObject::update_action()
                 attack_state.health -= 500;
             }
             if (owner_character->attack_state.health <= 0 || attack_state.health <= -1000) {
-                float health_packet[3];
-                health_packet[0] = 0.0f;
-                health_packet[1] = 0.0f;
-                health_packet[2] = 4.0f;
+                float health_params[3];
+                health_params[SpawnParamHeading] = 0.0f;
+                health_params[SpawnParamSpeed] = 0.0f;
+                health_params[SpawnParamVariant] = 4.0f;
                 spawn_unparented_related_object(ReimuStoryObjectOdoruOnmyouDama, position_x,
-                                                position_y, facing, 1, health_packet, 3);
+                                                position_y, facing, 1, health_params, 3);
                 for (int particle = 0; particle < 8; ++particle) {
-                    health_packet[0] = static_cast<unsigned int>(selector_random_roll(360));
-                    health_packet[1] =
+                    health_params[SpawnParamHeading] =
+                        static_cast<unsigned int>(selector_random_roll(360));
+                    health_params[SpawnParamSpeed] =
                         static_cast<float>(static_cast<unsigned int>(selector_random_roll(20))) +
                         5.0;
-                    health_packet[2] = 5.0f;
+                    health_params[SpawnParamVariant] = 5.0f;
                     spawn_unparented_related_object(ReimuStoryObjectOdoruOnmyouDama, position_x,
-                                                    position_y, facing, 1, health_packet, 3);
+                                                    position_y, facing, 1, health_params, 3);
                 }
-                health_packet[1] = 0.75f;
-                health_packet[2] = 3.0f;
+                health_params[SpawnParamGrowth1] = 0.75f;
+                health_params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(ReimuStoryObjectOdoruOnmyouDama, position_x,
-                                                position_y, facing, 1, health_packet, 3);
+                                                position_y, facing, 1, health_params, 3);
                 --active;
                 return;
             }
-            rotation_z += this->spin_0;
+            rotation_z += spin_0;
             if ((facing * velocity_x > 0.0 && position_x > 1240.0f) ||
                 (facing * velocity_x < 0.0 && position_x < 40.0f))
                 facing = -facing;
@@ -2691,30 +2699,32 @@ void ReimuObject::update_action()
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                     velocity_y = -velocity_y * 0.95f;
-                    float copied[3] = {0.0f, 0.0f, 6.0f};
+                    float params[3] = {0.0f, 0.0f, 6.0f};
                     spawn_unparented_related_object(ReimuStoryObjectOdoruOnmyouDama, position_x,
                                                     stage_surface_height_at_x(this), facing, 1,
-                                                    copied, 3);
+                                                    params, 3);
                 } else {
-                    float exhausted_packet[3];
-                    exhausted_packet[0] = 0.0f;
-                    exhausted_packet[1] = 0.0f;
-                    exhausted_packet[2] = 4.0f;
+                    float exhausted_params[3];
+                    exhausted_params[SpawnParamHeading] = 0.0f;
+                    exhausted_params[SpawnParamSpeed] = 0.0f;
+                    exhausted_params[SpawnParamVariant] = 4.0f;
                     spawn_unparented_related_object(ReimuStoryObjectOdoruOnmyouDama, position_x,
-                                                    position_y, facing, 1, exhausted_packet, 3);
+                                                    position_y, facing, 1, exhausted_params, 3);
                     for (int particle = 0; particle < 8; ++particle) {
-                        exhausted_packet[0] = static_cast<unsigned int>(selector_random_roll(360));
-                        exhausted_packet[1] = static_cast<float>(static_cast<unsigned int>(
-                                                  selector_random_roll(20))) +
-                                              5.0;
-                        exhausted_packet[2] = 5.0f;
+                        exhausted_params[SpawnParamHeading] =
+                            static_cast<unsigned int>(selector_random_roll(360));
+                        exhausted_params[SpawnParamSpeed] =
+                            static_cast<float>(
+                                static_cast<unsigned int>(selector_random_roll(20))) +
+                            5.0;
+                        exhausted_params[SpawnParamVariant] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectOdoruOnmyouDama, position_x,
-                                                        position_y, facing, 1, exhausted_packet, 3);
+                                                        position_y, facing, 1, exhausted_params, 3);
                     }
-                    exhausted_packet[2] = 3.0f;
-                    exhausted_packet[1] = 0.75f;
+                    exhausted_params[SpawnParamVariant] = 3.0f;
+                    exhausted_params[SpawnParamGrowth1] = 0.75f;
                     spawn_unparented_related_object(ReimuStoryObjectOdoruOnmyouDama, position_x,
-                                                    position_y, facing, 1, exhausted_packet, 3);
+                                                    position_y, facing, 1, exhausted_params, 3);
                     --active;
                     return;
                 }
@@ -2722,9 +2732,9 @@ void ReimuObject::update_action()
             break;
         }
         case 3:
-            scale_x += spawn_params[SpawnParamSpeed];
+            scale_x += spawn_params[SpawnParamGrowth1];
             scale_y = scale_x;
-            spawn_params[SpawnParamSpeed] *= 0.95f;
+            spawn_params[SpawnParamGrowth1] *= 0.95f;
             if (sequence_time >= 5) {
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
@@ -2796,11 +2806,10 @@ void ReimuObject::update_action()
             if (owner_character->attack_state.health <= 0)
                 state_0 = 2;
             if (state_0 == 0) {
-                this->pulse_1 =
-                    lookup_orientation_sine_quantized_abs(sequence_time * 3.0) * 0.2f + 5.0;
-                scale_x = (1.0 - this->ease_0) * this->pulse_1;
+                pulse_1 = lookup_orientation_sine_quantized_abs(sequence_time * 3.0) * 0.2f + 5.0;
+                scale_x = (1.0 - ease_0) * pulse_1;
                 scale_y = scale_x;
-                this->ease_0 *= 0.95f;
+                ease_0 *= 0.95f;
                 owner_character->inner_boundary_min_x = position_x - scale_x * 45.0;
                 owner_character->inner_boundary_max_x = scale_x * 45.0 + position_x;
                 owner_character->inner_boundary_max_y = scale_x * 45.0 + position_y;
@@ -2823,11 +2832,10 @@ void ReimuObject::update_action()
             if (owner_character->attack_state.health <= 0)
                 state_0 = 2;
             if (state_0 == 0) {
-                this->pulse_1 =
-                    lookup_orientation_sine_quantized_abs(sequence_time * 2.0) * 0.5 + 10.0;
-                scale_x = (1.0 - this->ease_0) * this->pulse_1;
+                pulse_1 = lookup_orientation_sine_quantized_abs(sequence_time * 2.0) * 0.5 + 10.0;
+                scale_x = (1.0 - ease_0) * pulse_1;
                 scale_y = scale_x;
-                this->ease_0 *= 0.95f;
+                ease_0 *= 0.95f;
                 owner_character->outer_boundary_min_x = position_x - scale_x * 45.0;
                 owner_character->outer_boundary_max_x = scale_x * 45.0 + position_x;
                 owner_character->outer_boundary_max_y = scale_x * 45.0 + position_y;
@@ -2848,9 +2856,9 @@ void ReimuObject::update_action()
             break;
         case Reimu::CROSSING_SHOT: {
             if (attack_state.collision_result != 0 || owner_character->attack_state.health <= 0) {
-                retirement_flash[0] = 0.0f;
-                retirement_flash[1] = 0.0f;
-                retirement_flash[2] = 3.0f;
+                retirement_flash[SpawnParamHeading] = 0.0f;
+                retirement_flash[SpawnParamSpeed] = 0.0f;
+                retirement_flash[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(Reimu::STORY_BOUNDARY_PATTERN, position_x,
                                                 position_y, facing, 1, retirement_flash, 3);
                 --active;
@@ -2987,8 +2995,8 @@ void ReimuObject::update_action()
     }
 
     case ReimuStoryObjectShinreiHouju: {
-        float packet_story_shinrei_houju_health[3];
-        float packet_story_shinrei_houju_burst[3];
+        float story_shinrei_houju_health_params[3];
+        float story_shinrei_houju_burst_params[3];
         if (attack_state.collision_result == th105::CollisionClashOverpowered) {
             --active;
             return;
@@ -3000,12 +3008,12 @@ void ReimuObject::update_action()
             count_projectile_graze(0);
             rotation_z += 10.0;
             if (owner_character->attack_state.health <= 0) {
-                packet_story_shinrei_houju_health[0] = 0.0f;
-                packet_story_shinrei_houju_health[1] = 0.0f;
-                packet_story_shinrei_houju_health[2] = sequence_index + 6.0;
+                story_shinrei_houju_health_params[SpawnParamHeading] = 0.0f;
+                story_shinrei_houju_health_params[SpawnParamGrowth1] = 0.0f;
+                story_shinrei_houju_health_params[SpawnParamVariant] = sequence_index + 6.0;
                 spawn_unparented_related_object(ReimuStoryObjectShinreiHouju, position_x,
                                                 position_y, facing, 1,
-                                                packet_story_shinrei_houju_health, 3);
+                                                story_shinrei_houju_health_params, 3);
                 --active;
                 return;
             }
@@ -3021,15 +3029,16 @@ void ReimuObject::update_action()
                     sequence_time = 0;
                 }
                 if (sequence_time % 10 == 0) {
-                    float copied[3];
-                    copied[0] = static_cast<unsigned int>(selector_random_roll(360));
-                    copied[1] =
+                    float params[3];
+                    params[SpawnParamHeading] =
+                        static_cast<unsigned int>(selector_random_roll(360));
+                    params[SpawnParamSpeed] =
                         static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) *
                             0.1f +
                         2.0;
-                    copied[2] = sequence_index + 3.0;
+                    params[SpawnParamVariant] = sequence_index + 3.0;
                     spawn_unparented_related_object(ReimuStoryObjectShinreiHouju, position_x,
-                                                    position_y, facing, 1, copied, 3);
+                                                    position_y, facing, 1, params, 3);
                 }
             }
             if (flag_0 == 1 && owner_character->current_action == ReimuShinreiHoujuPattern &&
@@ -3041,43 +3050,44 @@ void ReimuObject::update_action()
                 case DifficultyNormal:
                     for (float sector = 0.0f; sector < 2.0f; sector += 1.0f) {
                         if (axis == 0)
-                            packet_story_shinrei_houju_burst[0] = sector * 180.0 + 90.0;
+                            story_shinrei_houju_burst_params[SpawnParamHeading] =
+                                sector * 180.0 + 90.0;
                         else
-                            packet_story_shinrei_houju_burst[0] = sector * 180.0;
-                        packet_story_shinrei_houju_burst[1] = width;
-                        packet_story_shinrei_houju_burst[2] = sequence_index;
+                            story_shinrei_houju_burst_params[SpawnParamHeading] = sector * 180.0;
+                        story_shinrei_houju_burst_params[SpawnParamSpeed] = width;
+                        story_shinrei_houju_burst_params[SpawnParamVariant] = sequence_index;
                         spawn_unparented_related_object(ReimuStoryObjectShinreiHoujuChild,
                                                         position_x, position_y, facing, 1,
-                                                        packet_story_shinrei_houju_burst, 3);
+                                                        story_shinrei_houju_burst_params, 3);
                     }
                     break;
                 case DifficultyHard:
                     for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
-                        packet_story_shinrei_houju_burst[0] = sector * 90.0;
-                        packet_story_shinrei_houju_burst[1] = width;
-                        packet_story_shinrei_houju_burst[2] = sequence_index;
+                        story_shinrei_houju_burst_params[SpawnParamHeading] = sector * 90.0;
+                        story_shinrei_houju_burst_params[SpawnParamSpeed] = width;
+                        story_shinrei_houju_burst_params[SpawnParamVariant] = sequence_index;
                         spawn_unparented_related_object(ReimuStoryObjectShinreiHoujuChild,
                                                         position_x, position_y, facing, 1,
-                                                        packet_story_shinrei_houju_burst, 3);
+                                                        story_shinrei_houju_burst_params, 3);
                     }
                     break;
                 case DifficultyLunatic:
                     for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
-                        packet_story_shinrei_houju_burst[0] = sector * 90.0;
-                        packet_story_shinrei_houju_burst[1] = width;
-                        packet_story_shinrei_houju_burst[2] = sequence_index;
+                        story_shinrei_houju_burst_params[SpawnParamHeading] = sector * 90.0;
+                        story_shinrei_houju_burst_params[SpawnParamSpeed] = width;
+                        story_shinrei_houju_burst_params[SpawnParamVariant] = sequence_index;
                         spawn_unparented_related_object(ReimuStoryObjectShinreiHoujuChild,
                                                         position_x, position_y, facing, 1,
-                                                        packet_story_shinrei_houju_burst, 3);
+                                                        story_shinrei_houju_burst_params, 3);
                     }
                     break;
                 }
-                packet_story_shinrei_houju_burst[0] = 0.0f;
-                packet_story_shinrei_houju_burst[1] = 0.5f;
-                packet_story_shinrei_houju_burst[2] = sequence_index + 6.0;
+                story_shinrei_houju_burst_params[SpawnParamHeading] = 0.0f;
+                story_shinrei_houju_burst_params[SpawnParamGrowth1] = 0.5f;
+                story_shinrei_houju_burst_params[SpawnParamVariant] = sequence_index + 6.0;
                 spawn_unparented_related_object(ReimuStoryObjectShinreiHouju, position_x,
                                                 position_y, facing, 1,
-                                                packet_story_shinrei_houju_burst, 3);
+                                                story_shinrei_houju_burst_params, 3);
                 --active;
                 return;
             }
@@ -3098,9 +3108,9 @@ void ReimuObject::update_action()
         case 6:
         case 7:
         case 8:
-            scale_x += spawn_params[SpawnParamSpeed];
+            scale_x += spawn_params[SpawnParamGrowth1];
             scale_y = scale_x;
-            spawn_params[SpawnParamSpeed] *= 0.92f;
+            spawn_params[SpawnParamGrowth1] *= 0.92f;
             if (color_alpha < 10) {
                 --active;
                 return;
@@ -3134,16 +3144,17 @@ void ReimuObject::update_action()
             count_projectile_graze(0);
             rotation_z += 10.0;
             if (owner_character->attack_state.health <= 0 || attack_state.remaining_hits <= 0) {
-                float copied[3];
+                float params[3];
                 for (int particle = 0; particle < 4; ++particle) {
-                    copied[0] = static_cast<unsigned int>(selector_random_roll(360));
-                    copied[1] =
+                    params[SpawnParamHeading] =
+                        static_cast<unsigned int>(selector_random_roll(360));
+                    params[SpawnParamSpeed] =
                         static_cast<float>(static_cast<unsigned int>(selector_random_roll(100))) *
                             0.1f +
                         5.0;
-                    copied[2] = sequence_index + 3.0;
+                    params[SpawnParamVariant] = sequence_index + 3.0;
                     spawn_unparented_related_object(ReimuStoryObjectShinreiHoujuChild, position_x,
-                                                    position_y, facing, 1, copied, 3);
+                                                    position_y, facing, 1, params, 3);
                 }
                 {
                     --active;
@@ -3153,14 +3164,14 @@ void ReimuObject::update_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             spawn_params[SpawnParamSpeed] += 0.15f;
             if (sequence_time % 10 == 0) {
-                float copied[3];
-                copied[0] = static_cast<unsigned int>(selector_random_roll(360));
-                copied[1] =
+                float params[3];
+                params[SpawnParamHeading] = static_cast<unsigned int>(selector_random_roll(360));
+                params[SpawnParamSpeed] =
                     static_cast<float>(static_cast<unsigned int>(selector_random_roll(30))) * 0.1f +
                     2.0;
-                copied[2] = sequence_index + 3.0;
+                params[SpawnParamVariant] = sequence_index + 3.0;
                 spawn_unparented_related_object(ReimuStoryObjectShinreiHouju, position_x,
-                                                position_y, facing, 1, copied, 3);
+                                                position_y, facing, 1, params, 3);
             }
             break;
         case 3:
@@ -3193,23 +3204,22 @@ void ReimuObject::update_action()
     case ReimuStoryObjectKyoukaiMikoA:
         switch (sequence_index) {
         case 0:
-            rotation_z += spawn_params[SpawnParamSpeed];
+            rotation_z += spawn_params[SpawnParamSpin1];
             if (owner_character->attack_state.health <= 7500 && state_0 != 2) {
                 state_0 = 2;
-                float copied[3] = {rotation_z, 0.0f, 2.0f};
+                float params[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoA, position_x,
-                                                position_y, facing, 1, copied, 3);
-                copied[2] = 3.0f;
+                                                position_y, facing, 1, params, 3);
+                params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoA, position_x,
-                                                position_y, facing, 1, copied, 3);
+                                                position_y, facing, 1, params, 3);
                 owner_character->play_shared_sound(th105::SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
-                this->pulse_1 =
-                    lookup_orientation_sine_quantized_abs(sequence_time * 3.0) * 0.2f + 1.0;
-                scale_x = (1.0 - this->ease_0) * this->pulse_1;
+                pulse_1 = lookup_orientation_sine_quantized_abs(sequence_time * 3.0) * 0.2f + 1.0;
+                scale_x = (1.0 - ease_0) * pulse_1;
                 scale_y = scale_x;
-                this->ease_0 *= 0.95f;
+                ease_0 *= 0.95f;
                 if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
@@ -3217,58 +3227,58 @@ void ReimuObject::update_action()
             }
             if (state_0 == 1 && owner_character->state_4 == 0) {
                 // Four packets remain alive through the shared second spawn/wave.
-                float mode0_packet[3], mode1_packet[3];
-                float mode2_packet[3], mode3_packet[3];
+                float mode_0_params[3], mode_1_params[3];
+                float mode_2_params[3], mode_3_params[3];
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
                     if (sequence_time % 150 == 0) {
-                        mode3_packet[0] = rotation_z;
-                        mode3_packet[1] = 2.0f;
-                        mode3_packet[2] = 4.0f;
+                        mode_3_params[SpawnParamHeading] = rotation_z;
+                        mode_3_params[SpawnParamSpeed] = 2.0f;
+                        mode_3_params[SpawnParamVariant] = 4.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoA, position_x,
-                                                        position_y, facing, 1, mode3_packet, 3);
-                        mode3_packet[2] = 5.0f;
+                                                        position_y, facing, 1, mode_3_params, 3);
+                        mode_3_params[SpawnParamVariant] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoA, position_x,
-                                                        position_y, facing, 1, mode3_packet, 3);
+                                                        position_y, facing, 1, mode_3_params, 3);
                         owner_character->play_character_sound(19);
                     }
                     break;
                 case DifficultyHard:
                     if (sequence_time % 210 == 0) {
-                        mode2_packet[0] = rotation_z;
-                        mode2_packet[1] = 2.0f;
-                        mode2_packet[2] = 4.0f;
+                        mode_2_params[SpawnParamHeading] = rotation_z;
+                        mode_2_params[SpawnParamSpeed] = 2.0f;
+                        mode_2_params[SpawnParamVariant] = 4.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoA, position_x,
-                                                        position_y, facing, 1, mode2_packet, 3);
-                        mode2_packet[2] = 5.0f;
+                                                        position_y, facing, 1, mode_2_params, 3);
+                        mode_2_params[SpawnParamVariant] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoA, position_x,
-                                                        position_y, facing, 1, mode2_packet, 3);
+                                                        position_y, facing, 1, mode_2_params, 3);
                         owner_character->play_character_sound(19);
                     }
                     break;
                 case DifficultyNormal:
                     if (sequence_time % 240 == 0) {
-                        mode1_packet[0] = rotation_z;
-                        mode1_packet[1] = 2.0f;
-                        mode1_packet[2] = 4.0f;
+                        mode_1_params[SpawnParamHeading] = rotation_z;
+                        mode_1_params[SpawnParamSpeed] = 2.0f;
+                        mode_1_params[SpawnParamVariant] = 4.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoA, position_x,
-                                                        position_y, facing, 1, mode1_packet, 3);
-                        mode1_packet[2] = 5.0f;
+                                                        position_y, facing, 1, mode_1_params, 3);
+                        mode_1_params[SpawnParamVariant] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoA, position_x,
-                                                        position_y, facing, 1, mode1_packet, 3);
+                                                        position_y, facing, 1, mode_1_params, 3);
                         owner_character->play_character_sound(19);
                     }
                     break;
                 case DifficultyEasy:
                     if (sequence_time % 270 == 0) {
-                        mode0_packet[0] = rotation_z;
-                        mode0_packet[1] = 2.0f;
-                        mode0_packet[2] = 4.0f;
+                        mode_0_params[SpawnParamHeading] = rotation_z;
+                        mode_0_params[SpawnParamSpeed] = 2.0f;
+                        mode_0_params[SpawnParamVariant] = 4.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoA, position_x,
-                                                        position_y, facing, 1, mode0_packet, 3);
-                        mode0_packet[2] = 5.0f;
+                                                        position_y, facing, 1, mode_0_params, 3);
+                        mode_0_params[SpawnParamVariant] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoA, position_x,
-                                                        position_y, facing, 1, mode0_packet, 3);
+                                                        position_y, facing, 1, mode_0_params, 3);
                         owner_character->play_character_sound(19);
                     }
                     break;
@@ -3360,23 +3370,22 @@ void ReimuObject::update_action()
     case ReimuStoryObjectKyoukaiMikoB:
         switch (sequence_index) {
         case 0:
-            rotation_z += spawn_params[SpawnParamSpeed];
+            rotation_z += spawn_params[SpawnParamSpin1];
             if (owner_character->attack_state.health <= 5000 && state_0 != 2) {
                 state_0 = 2;
-                float copied[3] = {rotation_z, 0.0f, 2.0f};
+                float params[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoB, position_x,
-                                                position_y, facing, 1, copied, 3);
-                copied[2] = 3.0f;
+                                                position_y, facing, 1, params, 3);
+                params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoB, position_x,
-                                                position_y, facing, 1, copied, 3);
+                                                position_y, facing, 1, params, 3);
                 owner_character->play_shared_sound(th105::SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
-                this->pulse_1 =
-                    lookup_orientation_sine_quantized_abs(sequence_time * 3.0) * 0.2f + 1.0;
-                scale_x = (1.0 - this->ease_0) * this->pulse_1;
+                pulse_1 = lookup_orientation_sine_quantized_abs(sequence_time * 3.0) * 0.2f + 1.0;
+                scale_x = (1.0 - ease_0) * pulse_1;
                 scale_y = scale_x;
-                this->ease_0 *= 0.95f;
+                ease_0 *= 0.95f;
                 if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
@@ -3386,73 +3395,73 @@ void ReimuObject::update_action()
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
                     if (sequence_time % 135 == 0) {
-                        float copied[3];
+                        float params[3];
                         for (float sector = 0.0f; sector < 8.0f; sector += 1.0f) {
-                            copied[0] = sector * 45.0 + rotation_z;
-                            copied[1] = 10.0f;
-                            copied[2] = 4.0f;
+                            params[SpawnParamHeading] = sector * 45.0 + rotation_z;
+                            params[SpawnParamSpeed] = 10.0f;
+                            params[SpawnParamVariant] = 4.0f;
                             spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoB,
                                                             position_x, position_y, facing, 1,
-                                                            copied, 3);
+                                                            params, 3);
                         }
-                        copied[0] = rotation_z;
-                        copied[2] = 5.0f;
+                        params[SpawnParamHeading] = rotation_z;
+                        params[SpawnParamVariant] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoB, position_x,
-                                                        position_y, facing, 1, copied, 3);
+                                                        position_y, facing, 1, params, 3);
                         owner_character->play_character_sound(19);
                     }
                     break;
                 case DifficultyHard:
                     if (sequence_time % 165 == 0) {
-                        float copied[3];
+                        float params[3];
                         for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
-                            copied[0] = sector * 90.0 + rotation_z;
-                            copied[1] = 10.0f;
-                            copied[2] = 4.0f;
+                            params[SpawnParamHeading] = sector * 90.0 + rotation_z;
+                            params[SpawnParamSpeed] = 10.0f;
+                            params[SpawnParamVariant] = 4.0f;
                             spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoB,
                                                             position_x, position_y, facing, 1,
-                                                            copied, 3);
+                                                            params, 3);
                         }
-                        copied[0] = rotation_z;
-                        copied[2] = 5.0f;
+                        params[SpawnParamHeading] = rotation_z;
+                        params[SpawnParamVariant] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoB, position_x,
-                                                        position_y, facing, 1, copied, 3);
+                                                        position_y, facing, 1, params, 3);
                         owner_character->play_character_sound(19);
                     }
                     break;
                 case DifficultyNormal:
                     if (sequence_time % 195 == 0) {
-                        float copied[3];
+                        float params[3];
                         for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
-                            copied[0] = sector * 90.0 + rotation_z;
-                            copied[1] = 10.0f;
-                            copied[2] = 4.0f;
+                            params[SpawnParamHeading] = sector * 90.0 + rotation_z;
+                            params[SpawnParamSpeed] = 10.0f;
+                            params[SpawnParamVariant] = 4.0f;
                             spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoB,
                                                             position_x, position_y, facing, 1,
-                                                            copied, 3);
+                                                            params, 3);
                         }
-                        copied[0] = rotation_z;
-                        copied[2] = 5.0f;
+                        params[SpawnParamHeading] = rotation_z;
+                        params[SpawnParamVariant] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoB, position_x,
-                                                        position_y, facing, 1, copied, 3);
+                                                        position_y, facing, 1, params, 3);
                         owner_character->play_character_sound(19);
                     }
                     break;
                 case DifficultyEasy:
                     if (sequence_time % 225 == 0) {
-                        float copied[3];
+                        float params[3];
                         for (float sector = 0.0f; sector < 2.0f; sector += 1.0f) {
-                            copied[0] = sector * 180.0 + rotation_z;
-                            copied[1] = 10.0f;
-                            copied[2] = 4.0f;
+                            params[SpawnParamHeading] = sector * 180.0 + rotation_z;
+                            params[SpawnParamSpeed] = 10.0f;
+                            params[SpawnParamVariant] = 4.0f;
                             spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoB,
                                                             position_x, position_y, facing, 1,
-                                                            copied, 3);
+                                                            params, 3);
                         }
-                        copied[0] = rotation_z;
-                        copied[2] = 5.0f;
+                        params[SpawnParamHeading] = rotation_z;
+                        params[SpawnParamVariant] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoB, position_x,
-                                                        position_y, facing, 1, copied, 3);
+                                                        position_y, facing, 1, params, 3);
                         owner_character->play_character_sound(19);
                     }
                     break;
@@ -3558,20 +3567,19 @@ void ReimuObject::update_action()
             rotation_z += spawn_params[SpawnParamSpin1];
             if (owner_character->attack_state.health <= 2500 && state_0 != 2) {
                 state_0 = 2;
-                float copied[3] = {rotation_z, 0.0f, 2.0f};
+                float params[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoC, position_x,
-                                                position_y, facing, 1, copied, 3);
-                copied[2] = 3.0f;
+                                                position_y, facing, 1, params, 3);
+                params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoC, position_x,
-                                                position_y, facing, 1, copied, 3);
+                                                position_y, facing, 1, params, 3);
                 owner_character->play_shared_sound(th105::SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
-                this->pulse_1 =
-                    lookup_orientation_sine_quantized_abs(sequence_time * 3.0) * 0.2f + 1.0;
-                scale_x = (1.0 - this->ease_0) * this->pulse_1;
+                pulse_1 = lookup_orientation_sine_quantized_abs(sequence_time * 3.0) * 0.2f + 1.0;
+                scale_x = (1.0 - ease_0) * pulse_1;
                 scale_y = scale_x;
-                this->ease_0 *= 0.95f;
+                ease_0 *= 0.95f;
                 if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
@@ -3585,14 +3593,14 @@ void ReimuObject::update_action()
                         const float base_angle =
                             -atan2_degrees(followed->position_y + 100.0 - position_y,
                                            (followed->position_x - position_x) * facing);
-                        float copied[3];
+                        float params[3];
                         for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
-                            copied[0] = sector * 90.0 + base_angle;
-                            copied[1] = 6.0f;
-                            copied[2] = 4.0f;
+                            params[SpawnParamHeading] = sector * 90.0 + base_angle;
+                            params[SpawnParamSpeed] = 6.0f;
+                            params[SpawnParamVariant] = 4.0f;
                             spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoC,
                                                             position_x, position_y, facing, 1,
-                                                            copied, 3);
+                                                            params, 3);
                         }
                         owner_character->play_character_sound(19);
                     }
@@ -3603,14 +3611,14 @@ void ReimuObject::update_action()
                         const float base_angle =
                             -atan2_degrees(followed->position_y + 100.0 - position_y,
                                            (followed->position_x - position_x) * facing);
-                        float copied[3];
+                        float params[3];
                         for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
-                            copied[0] = sector * 90.0 + base_angle - 90.0;
-                            copied[1] = 6.0f;
-                            copied[2] = 4.0f;
+                            params[SpawnParamHeading] = sector * 90.0 + base_angle - 90.0;
+                            params[SpawnParamSpeed] = 6.0f;
+                            params[SpawnParamVariant] = 4.0f;
                             spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoC,
                                                             position_x, position_y, facing, 1,
-                                                            copied, 3);
+                                                            params, 3);
                         }
                         owner_character->play_character_sound(19);
                     }
@@ -3620,14 +3628,14 @@ void ReimuObject::update_action()
                         const Character *const followed = attack_state.opponent;
                         atan2_degrees(followed->position_y + 100.0 - position_y,
                                       (followed->position_x - position_x) * facing);
-                        float copied[3];
+                        float params[3];
                         for (float sector = 0.0f; sector < 2.0f; sector += 1.0f) {
-                            copied[0] = sector * 180.0 + rotation_z;
-                            copied[1] = 6.0f;
-                            copied[2] = 4.0f;
+                            params[SpawnParamHeading] = sector * 180.0 + rotation_z;
+                            params[SpawnParamSpeed] = 6.0f;
+                            params[SpawnParamVariant] = 4.0f;
                             spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoC,
                                                             position_x, position_y, facing, 1,
-                                                            copied, 3);
+                                                            params, 3);
                         }
                         owner_character->play_character_sound(19);
                     }
@@ -3638,14 +3646,14 @@ void ReimuObject::update_action()
                         const float base_angle =
                             -atan2_degrees(followed->position_y + 100.0 - position_y,
                                            (followed->position_x - position_x) * facing);
-                        float copied[3];
+                        float params[3];
                         for (float sector = 0.0f; sector < 1.0f; sector += 1.0f) {
-                            copied[0] = base_angle;
-                            copied[1] = 6.0f;
-                            copied[2] = 4.0f;
+                            params[SpawnParamHeading] = base_angle;
+                            params[SpawnParamSpeed] = 6.0f;
+                            params[SpawnParamVariant] = 4.0f;
                             spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoC,
                                                             position_x, position_y, facing, 1,
-                                                            copied, 3);
+                                                            params, 3);
                         }
                         owner_character->play_character_sound(19);
                     }
@@ -3783,27 +3791,26 @@ void ReimuObject::update_action()
         }
 
     case ReimuStoryObjectKyoukaiMikoD: {
-        float packet_story_kyoukai_miko_d_sequence_6[3];
-        float packet_story_kyoukai_miko_d_sequence_7[3];
+        float story_kyoukai_miko_d_sequence_6_params[3];
+        float story_kyoukai_miko_d_sequence_7_params[3];
         switch (sequence_index) {
         case 0:
-            rotation_z += spawn_params[SpawnParamSpeed];
+            rotation_z += spawn_params[SpawnParamSpin1];
             if (owner_character->attack_state.health <= 0 && state_0 != 2) {
                 state_0 = 2;
-                float copied[3] = {rotation_z, 0.0f, 2.0f};
+                float params[3] = {rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
-                                                position_y, facing, 1, copied, 3);
-                copied[2] = 3.0f;
+                                                position_y, facing, 1, params, 3);
+                params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
-                                                position_y, facing, 1, copied, 3);
+                                                position_y, facing, 1, params, 3);
                 owner_character->play_shared_sound(th105::SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
-                this->pulse_1 =
-                    lookup_orientation_sine_quantized_abs(sequence_time * 3.0) * 0.2f + 1.0;
-                scale_x = (1.0 - this->ease_0) * this->pulse_1;
+                pulse_1 = lookup_orientation_sine_quantized_abs(sequence_time * 3.0) * 0.2f + 1.0;
+                scale_x = (1.0 - ease_0) * pulse_1;
                 scale_y = scale_x;
-                this->ease_0 *= 0.95f;
+                ease_0 *= 0.95f;
                 if (owner_character->delay_3 == 0) {
                     sequence_time = 0;
                     state_0 = 1;
@@ -3812,20 +3819,20 @@ void ReimuObject::update_action()
             if (state_0 == 1 && owner_character->state_4 == 3) {
                 if (shake_1 > 0) {
                     if (shake_1 % 2 == 0) {
-                        float copied[3] = {this->aim_1, 4.0f, 6.0f};
+                        float params[3] = {aim_1, 4.0f, 6.0f};
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
-                                                        position_y, facing, 1, copied, 3);
+                                                        position_y, facing, 1, params, 3);
                         owner_character->play_character_sound(1);
-                        this->aim_1 += shake_1;
+                        aim_1 += shake_1;
                     }
                     --shake_1;
                 }
                 if (shake_2 > 0) {
                     if (shake_2 % 2 == 1) {
-                        float copied[3] = {this->aim_2, 4.0f, 7.0f};
+                        float params[3] = {aim_2, 4.0f, 7.0f};
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
-                                                        position_y, facing, 1, copied, 3);
-                        this->aim_2 -= shake_2;
+                                                        position_y, facing, 1, params, 3);
+                        aim_2 -= shake_2;
                     }
                     --shake_2;
                 }
@@ -3833,115 +3840,123 @@ void ReimuObject::update_action()
                 case DifficultyLunatic:
                     if (sequence_time % 240 == 60 || sequence_time % 240 == 80 ||
                         sequence_time % 240 == 100 || sequence_time % 240 == 120) {
-                        float copied[3];
-                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
-                        copied[1] =
+                        float params[3];
+                        params[SpawnParamHeading] =
+                            static_cast<unsigned int>(selector_random_roll(360));
+                        params[SpawnParamSpeed] =
                             static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) +
                             3.0;
-                        copied[2] = 4.0f;
+                        params[SpawnParamVariant] = 4.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
-                                                        position_y, facing, 1, copied, 3);
+                                                        position_y, facing, 1, params, 3);
                         owner_character->play_character_sound(19);
                     }
                     if (sequence_time % 240 == 70 || sequence_time % 240 == 90 ||
                         sequence_time % 240 == 110 || sequence_time % 240 == 130) {
-                        float copied[3];
-                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
-                        copied[1] =
+                        float params[3];
+                        params[SpawnParamHeading] =
+                            static_cast<unsigned int>(selector_random_roll(360));
+                        params[SpawnParamSpeed] =
                             static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) +
                             2.0;
-                        copied[2] = 5.0f;
+                        params[SpawnParamVariant] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
-                                                        position_y, facing, 1, copied, 3);
+                                                        position_y, facing, 1, params, 3);
                         owner_character->play_character_sound(19);
                     }
                     if (sequence_time % 150 == 0) {
                         shake_1 = 60;
                         shake_2 = 60;
-                        this->aim_1 = static_cast<unsigned int>(selector_random_roll(360));
-                        this->aim_2 = static_cast<unsigned int>(selector_random_roll(360));
+                        aim_1 = static_cast<unsigned int>(selector_random_roll(360));
+                        aim_2 = static_cast<unsigned int>(selector_random_roll(360));
                     }
                     break;
                 case DifficultyHard:
                     if (sequence_time % 240 == 60 || sequence_time % 240 == 80 ||
                         sequence_time % 240 == 100) {
-                        float copied[3];
-                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
-                        copied[1] =
+                        float params[3];
+                        params[SpawnParamHeading] =
+                            static_cast<unsigned int>(selector_random_roll(360));
+                        params[SpawnParamSpeed] =
                             static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) +
                             3.0;
-                        copied[2] = 4.0f;
+                        params[SpawnParamVariant] = 4.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
-                                                        position_y, facing, 1, copied, 3);
+                                                        position_y, facing, 1, params, 3);
                         owner_character->play_character_sound(19);
                     }
                     if (sequence_time % 240 == 70 || sequence_time % 240 == 90 ||
                         sequence_time % 240 == 110) {
-                        float copied[3];
-                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
-                        copied[1] =
+                        float params[3];
+                        params[SpawnParamHeading] =
+                            static_cast<unsigned int>(selector_random_roll(360));
+                        params[SpawnParamSpeed] =
                             static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) +
                             2.0;
-                        copied[2] = 5.0f;
+                        params[SpawnParamVariant] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
-                                                        position_y, facing, 1, copied, 3);
+                                                        position_y, facing, 1, params, 3);
                         owner_character->play_character_sound(19);
                     }
                     if (sequence_time % 150 == 0) {
                         shake_1 = 60;
-                        this->aim_1 = static_cast<unsigned int>(selector_random_roll(360));
+                        aim_1 = static_cast<unsigned int>(selector_random_roll(360));
                     }
                     break;
                 case DifficultyNormal:
                     if (sequence_time % 240 == 60 || sequence_time % 240 == 80 ||
                         sequence_time % 240 == 100) {
-                        float copied[3];
-                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
-                        copied[1] =
+                        float params[3];
+                        params[SpawnParamHeading] =
+                            static_cast<unsigned int>(selector_random_roll(360));
+                        params[SpawnParamSpeed] =
                             static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) +
                             3.0;
-                        copied[2] = 4.0f;
+                        params[SpawnParamVariant] = 4.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
-                                                        position_y, facing, 1, copied, 3);
+                                                        position_y, facing, 1, params, 3);
                         owner_character->play_character_sound(19);
                     }
                     if (sequence_time % 240 == 70 || sequence_time % 240 == 90) {
-                        float copied[3];
-                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
-                        copied[1] =
+                        float params[3];
+                        params[SpawnParamHeading] =
+                            static_cast<unsigned int>(selector_random_roll(360));
+                        params[SpawnParamSpeed] =
                             static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) +
                             2.0;
-                        copied[2] = 5.0f;
+                        params[SpawnParamVariant] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
-                                                        position_y, facing, 1, copied, 3);
+                                                        position_y, facing, 1, params, 3);
                         owner_character->play_character_sound(19);
                     }
                     if (sequence_time % 240 == 0) {
                         shake_1 = 60;
-                        this->aim_1 = static_cast<unsigned int>(selector_random_roll(360));
+                        aim_1 = static_cast<unsigned int>(selector_random_roll(360));
                     }
                     break;
                 case DifficultyEasy:
                     if (sequence_time % 240 == 60 || sequence_time % 240 == 80) {
-                        float copied[3];
-                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
-                        copied[1] =
+                        float params[3];
+                        params[SpawnParamHeading] =
+                            static_cast<unsigned int>(selector_random_roll(360));
+                        params[SpawnParamSpeed] =
                             static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) +
                             3.0;
-                        copied[2] = 4.0f;
+                        params[SpawnParamVariant] = 4.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
-                                                        position_y, facing, 1, copied, 3);
+                                                        position_y, facing, 1, params, 3);
                         owner_character->play_character_sound(19);
                     }
                     if (sequence_time % 240 == 70 || sequence_time % 240 == 90) {
-                        float copied[3];
-                        copied[0] = static_cast<unsigned int>(selector_random_roll(360));
-                        copied[1] =
+                        float params[3];
+                        params[SpawnParamHeading] =
+                            static_cast<unsigned int>(selector_random_roll(360));
+                        params[SpawnParamSpeed] =
                             static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) +
                             2.0;
-                        copied[2] = 5.0f;
+                        params[SpawnParamVariant] = 5.0f;
                         spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
-                                                        position_y, facing, 1, copied, 3);
+                                                        position_y, facing, 1, params, 3);
                         owner_character->play_character_sound(19);
                     }
                     break;
@@ -4040,12 +4055,12 @@ void ReimuObject::update_action()
             if (attack_state.remaining_hits <= 0)
                 state_0 = 1;
             if (state_0 == 1) {
-                packet_story_kyoukai_miko_d_sequence_6[0] = rotation_z;
-                packet_story_kyoukai_miko_d_sequence_6[1] = 0.5f;
-                packet_story_kyoukai_miko_d_sequence_6[2] = 8.0f;
+                story_kyoukai_miko_d_sequence_6_params[SpawnParamHeading] = rotation_z;
+                story_kyoukai_miko_d_sequence_6_params[SpawnParamGrowth1] = 0.5f;
+                story_kyoukai_miko_d_sequence_6_params[SpawnParamVariant] = 8.0f;
                 spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
                                                 position_y, facing, 1,
-                                                packet_story_kyoukai_miko_d_sequence_6, 3);
+                                                story_kyoukai_miko_d_sequence_6_params, 3);
                 --active;
                 return;
             }
@@ -4065,12 +4080,12 @@ void ReimuObject::update_action()
             if (attack_state.remaining_hits <= 0)
                 state_0 = 1;
             if (state_0 == 1) {
-                packet_story_kyoukai_miko_d_sequence_7[0] = rotation_z;
-                packet_story_kyoukai_miko_d_sequence_7[1] = 0.5f;
-                packet_story_kyoukai_miko_d_sequence_7[2] = 9.0f;
+                story_kyoukai_miko_d_sequence_7_params[SpawnParamHeading] = rotation_z;
+                story_kyoukai_miko_d_sequence_7_params[SpawnParamGrowth1] = 0.5f;
+                story_kyoukai_miko_d_sequence_7_params[SpawnParamVariant] = 9.0f;
                 spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
                                                 position_y, facing, 1,
-                                                packet_story_kyoukai_miko_d_sequence_7, 3);
+                                                story_kyoukai_miko_d_sequence_7_params, 3);
                 --active;
                 return;
             }
@@ -4082,9 +4097,9 @@ void ReimuObject::update_action()
             break;
         case 8:
             rotation_z += 10.0;
-            scale_x += spawn_params[SpawnParamSpeed];
+            scale_x += spawn_params[SpawnParamGrowth1];
             scale_y = scale_x;
-            spawn_params[SpawnParamSpeed] *= 0.9f;
+            spawn_params[SpawnParamGrowth1] *= 0.9f;
             if (color_alpha >= 10) {
                 color_alpha -= 10;
             } else {
@@ -4094,9 +4109,9 @@ void ReimuObject::update_action()
             break;
         case 9:
             rotation_z -= 10.0;
-            scale_x += spawn_params[SpawnParamSpeed];
+            scale_x += spawn_params[SpawnParamGrowth1];
             scale_y = scale_x;
-            spawn_params[SpawnParamSpeed] *= 0.9f;
+            spawn_params[SpawnParamGrowth1] *= 0.9f;
             if (color_alpha >= 10) {
                 color_alpha -= 10;
             } else {

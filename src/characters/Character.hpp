@@ -10,6 +10,7 @@
 #include "battle/fighter/FighterInputSnapshot.hpp"
 #include "battle/spell/SpellData.hpp"
 #include "characters/FighterCommandBits.hpp"
+#include "characters/SpawnParams.hpp"
 
 #include <deque>
 #include <map>
@@ -179,7 +180,7 @@ public:
     char force_camera_scale(char enabled, float target);
     CharacterObject *spawn_owned_object_via_manager(int action, float x, float y,
                                                     signed char facing, signed char group,
-                                                    const float *words, int word_count);
+                                                    const float *params, int param_count);
     void face_opponent_and_flip_horizontal_velocity();
     unsigned char resolve_stage_surface_landing_transition();
     void show_spell_background(signed char spell_background_index, short duration);

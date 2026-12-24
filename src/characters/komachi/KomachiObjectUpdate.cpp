@@ -31,50 +31,51 @@ namespace th105 {
         else                         \
             DEACTIVATE_AND_RETURN(); \
     }
-#define BURST(a, r, base, kind)                      \
-    {                                                \
-        for (float n = 0; n < 8.0f; n += 1.0) {      \
-            float pkt[3];                            \
-            pkt[0] = n * 45.0 + RANDOM_FLOAT(40);    \
-            pkt[1] = RANDOM_FLOAT(r) * 0.01f + base; \
-            pkt[2] = kind;                           \
-            SPAWN_UNPARENTED_WITH(a, 1, pkt);        \
-        }                                            \
+#define BURST(a, r, base, kind)                                       \
+    {                                                                 \
+        for (float n = 0; n < 8.0f; n += 1.0) {                       \
+            float params[3];                                          \
+            params[SpawnParamHeading] = n * 45.0 + RANDOM_FLOAT(40);  \
+            params[SpawnParamSpeed] = RANDOM_FLOAT(r) * 0.01f + base; \
+            params[SpawnParamVariant] = kind;                         \
+            SPAWN_UNPARENTED_WITH(a, 1, params);                      \
+        }                                                             \
     }
-#define BURST_AND_VEL(a, r, base, kind)                        \
-    {                                                          \
-        float pkt[3];                                          \
-        for (float n = 0; n < 8.0f; n += 1.0) {                \
-            pkt[0] = n * 45.0 + RANDOM_FLOAT(40);              \
-            pkt[1] = RANDOM_FLOAT(r) * 0.01f + base;           \
-            pkt[2] = kind;                                     \
-            SPAWN_UNPARENTED_WITH(a, 1, pkt);                  \
-        }                                                      \
-        pkt[0] = velocity_x;                                   \
-        pkt[1] = velocity_y;                                   \
-        pkt[2] = Komachi::ORB_DRIFT;                           \
-        SPAWN_UNPARENTED_WITH(Komachi::BURSTABLE_ORB, 1, pkt); \
+#define BURST_AND_VEL(a, r, base, kind)                               \
+    {                                                                 \
+        float params[3];                                              \
+        for (float n = 0; n < 8.0f; n += 1.0) {                       \
+            params[SpawnParamHeading] = n * 45.0 + RANDOM_FLOAT(40);  \
+            params[SpawnParamSpeed] = RANDOM_FLOAT(r) * 0.01f + base; \
+            params[SpawnParamVariant] = kind;                         \
+            SPAWN_UNPARENTED_WITH(a, 1, params);                      \
+        }                                                             \
+        params[SpawnParamVelocityX0] = velocity_x;                    \
+        params[SpawnParamVelocityY1] = velocity_y;                    \
+        params[SpawnParamVariant] = Komachi::ORB_DRIFT;               \
+        SPAWN_UNPARENTED_WITH(Komachi::BURSTABLE_ORB, 1, params);     \
     }
 #define TRAIL(a, kind)                                                                           \
     {                                                                                            \
-        float pkt[3];                                                                            \
-        pkt[0] = RANDOM_FLOAT(360);                                                              \
-        pkt[1] = RANDOM_FLOAT(20) * 0.1f;                                                        \
-        pkt[2] = kind;                                                                           \
+        float params[3];                                                                         \
+        params[SpawnParamHeading] = RANDOM_FLOAT(360);                                           \
+        params[SpawnParamSpeed] = RANDOM_FLOAT(20) * 0.1f;                                       \
+        params[SpawnParamVariant] = kind;                                                        \
         spawn_unparented_related_object(a, RND_OFFSET(100, 50) + position_x, position_y, facing, \
-                                        1, pkt, 3);                                              \
+                                        1, params, 3);                                           \
     }
-#define TRAIL_Y(a, kind)                                                                          \
-    {                                                                                             \
-        float pkt[3];                                                                             \
-        pkt[0] = RANDOM_FLOAT(360);                                                               \
-        pkt[1] = RANDOM_FLOAT(20) * 0.1f;                                                         \
-        pkt[2] = kind;                                                                            \
-        spawn_unparented_related_object(a, RND_OFFSET(100, 50) + position_x,                      \
-                                        position_y + 25.0 - RANDOM_FLOAT(50), facing, 1, pkt, 3); \
+#define TRAIL_Y(a, kind)                                                                         \
+    {                                                                                            \
+        float params[3];                                                                         \
+        params[SpawnParamHeading] = RANDOM_FLOAT(360);                                           \
+        params[SpawnParamSpeed] = RANDOM_FLOAT(20) * 0.1f;                                       \
+        params[SpawnParamVariant] = kind;                                                        \
+        spawn_unparented_related_object(a, RND_OFFSET(100, 50) + position_x,                     \
+                                        position_y + 25.0 - RANDOM_FLOAT(50), facing, 1, params, \
+                                        3);                                                      \
     }
-#define RETURN_ON_ENTRY_PHASE(packet) \
-    (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == packet)
+#define RETURN_ON_ENTRY_PHASE(sequence) \
+    (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == sequence)
 #define CURVED_FADE_VALUES()                                                                \
     {                                                                                       \
         if (sequence_time >= delay_0)                                                       \
@@ -212,7 +213,7 @@ void KomachiObject::update_action()
             CURVED_FADE();
             break;
         case 2: {
-            float pkt[3];
+            float params[3];
             if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5))
                 DEACTIVATE_AND_RETURN();
             rotation_z -= 40.0;
@@ -227,10 +228,10 @@ void KomachiObject::update_action()
                     return;
                 }
                 if (sequence_time % 6 == 1) {
-                    pkt[0] = rotation_z;
-                    pkt[1] = 0;
-                    pkt[2] = 3;
-                    SPAWN_UNPARENTED_WITH(KomachiObjectShotC, 1, pkt);
+                    params[SpawnParamHeading] = rotation_z;
+                    params[SpawnParamSpeed] = 0;
+                    params[SpawnParamVariant] = 3;
+                    SPAWN_UNPARENTED_WITH(KomachiObjectShotC, 1, params);
                 }
             }
             if (frame_index == 1) {
@@ -280,36 +281,36 @@ void KomachiObject::update_action()
             if ((fabsf(position_x - attack_state.opponent->position_x) < 60.0 &&
                  attack_state.opponent->position_y > position_y) ||
                 position_y != stage_surface_height_at_x(this)) {
-                float pkt[3];
+                float params[3];
                 if (owner_character->skill_levels[KomachiLevelMayowazuIkitaHitodama] <= 2) {
-                    pkt[0] = -90;
-                    pkt[1] = 0;
-                    pkt[2] = 1;
-                    SPAWN_UNPARENTED_WITH(KomachiObjectMayowazuIkitaHitodama, 1, pkt);
+                    params[SpawnParamHeading] = -90;
+                    params[SpawnParamSpeed] = 0;
+                    params[SpawnParamVariant] = 1;
+                    SPAWN_UNPARENTED_WITH(KomachiObjectMayowazuIkitaHitodama, 1, params);
                 }
                 if (owner_character->skill_levels[KomachiLevelMayowazuIkitaHitodama] == 3) {
-                    pkt[0] = -70;
-                    pkt[1] = 0;
-                    pkt[2] = 4;
-                    SPAWN_UNPARENTED_WITH(KomachiObjectMayowazuIkitaHitodama, 1, pkt);
-                    pkt[0] = -110;
-                    pkt[2] = 4;
-                    SPAWN_UNPARENTED_WITH(KomachiObjectMayowazuIkitaHitodama, 1, pkt);
+                    params[SpawnParamHeading] = -70;
+                    params[SpawnParamSpeed] = 0;
+                    params[SpawnParamVariant] = 4;
+                    SPAWN_UNPARENTED_WITH(KomachiObjectMayowazuIkitaHitodama, 1, params);
+                    params[SpawnParamHeading] = -110;
+                    params[SpawnParamVariant] = 4;
+                    SPAWN_UNPARENTED_WITH(KomachiObjectMayowazuIkitaHitodama, 1, params);
                 }
                 if (owner_character->skill_levels[KomachiLevelMayowazuIkitaHitodama] == 4) {
-                    pkt[0] = -70;
-                    pkt[1] = 0;
-                    pkt[2] = 4;
-                    SPAWN_UNPARENTED_WITH(KomachiObjectMayowazuIkitaHitodama, 1, pkt);
-                    pkt[0] = -110;
-                    pkt[2] = 4;
-                    SPAWN_UNPARENTED_WITH(KomachiObjectMayowazuIkitaHitodama, 1, pkt);
-                    pkt[0] = -50;
-                    pkt[2] = 4;
-                    SPAWN_UNPARENTED_WITH(KomachiObjectMayowazuIkitaHitodama, 1, pkt);
-                    pkt[0] = -130;
-                    pkt[2] = 4;
-                    SPAWN_UNPARENTED_WITH(KomachiObjectMayowazuIkitaHitodama, 1, pkt);
+                    params[SpawnParamHeading] = -70;
+                    params[SpawnParamSpeed] = 0;
+                    params[SpawnParamVariant] = 4;
+                    SPAWN_UNPARENTED_WITH(KomachiObjectMayowazuIkitaHitodama, 1, params);
+                    params[SpawnParamHeading] = -110;
+                    params[SpawnParamVariant] = 4;
+                    SPAWN_UNPARENTED_WITH(KomachiObjectMayowazuIkitaHitodama, 1, params);
+                    params[SpawnParamHeading] = -50;
+                    params[SpawnParamVariant] = 4;
+                    SPAWN_UNPARENTED_WITH(KomachiObjectMayowazuIkitaHitodama, 1, params);
+                    params[SpawnParamHeading] = -130;
+                    params[SpawnParamVariant] = 4;
+                    SPAWN_UNPARENTED_WITH(KomachiObjectMayowazuIkitaHitodama, 1, params);
                 }
                 DEACTIVATE_AND_RETURN();
             }
@@ -591,13 +592,13 @@ void KomachiObject::update_action()
             break;
         case 4: {
             if (sequence_time % 10 == 0) {
-                float pkt[3];
-                pkt[0] = 0;
-                pkt[1] = 0;
-                pkt[2] = 5;
+                float params[3];
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 5;
                 spawn_unparented_related_object(
                     KomachiObjectDakkonNoGiB, (RANDOM_FLOAT(50) - 25.0) + position_x,
-                    (RANDOM_FLOAT(50) - 25.0) + position_y, facing, -1, pkt, 3);
+                    (RANDOM_FLOAT(50) - 25.0) + position_y, facing, -1, params, 3);
             }
             if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 1)) {
                 BURST(KomachiObjectJibakurei, 50, 5.0, 2);
@@ -627,21 +628,21 @@ void KomachiObject::update_action()
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
-            float pkt[3];
+            float params[3];
             SET_SCALE(scale_x * 0.9f);
             if (sequence_time >= 15) {
                 if (sequence_time == 15) {
-                    pkt[0] = spawn_params[SpawnParamScale0];
-                    pkt[1] = 0;
-                    pkt[2] = 1;
-                    SPAWN_UNPARENTED_WITH(KomachiObjectMugenNoMichi, 1, pkt);
+                    params[SpawnParamScale0] = spawn_params[SpawnParamScale0];
+                    params[SpawnParamSpeed] = 0;
+                    params[SpawnParamVariant] = 1;
+                    SPAWN_UNPARENTED_WITH(KomachiObjectMugenNoMichi, 1, params);
                 }
                 FADE_GE(10);
             }
             break;
         }
         case 1: {
-            float pkt[3];
+            float params[3];
             count_projectile_graze(0);
             if (sequence_time >= 4)
                 attack_state.remaining_hits = 0;
@@ -650,12 +651,12 @@ void KomachiObject::update_action()
                 ease_0 *= 0.75;
                 if (ease_0 <= 0.01f) {
                     ease_0 = 0;
-                    pkt[0] = spawn_params[SpawnParamScale0];
-                    pkt[1] = 0;
-                    pkt[2] = 2;
-                    SPAWN_UNPARENTED_WITH(KomachiObjectMugenNoMichi, 1, pkt);
-                    pkt[2] = 3;
-                    SPAWN_UNPARENTED_WITH(KomachiObjectMugenNoMichi, 1, pkt);
+                    params[SpawnParamScale0] = spawn_params[SpawnParamScale0];
+                    params[SpawnParamSpeed] = 0;
+                    params[SpawnParamVariant] = 2;
+                    SPAWN_UNPARENTED_WITH(KomachiObjectMugenNoMichi, 1, params);
+                    params[SpawnParamVariant] = 3;
+                    SPAWN_UNPARENTED_WITH(KomachiObjectMugenNoMichi, 1, params);
                 }
             } else {
                 FADE_GE(10);
@@ -767,7 +768,7 @@ void KomachiObject::update_action()
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case Komachi::ORB_DRIFT: {
-            float pkt[3];
+            float params[3];
             if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 0))
                 DEACTIVATE_AND_RETURN();
             if (sequence_time >= 90) {
@@ -775,10 +776,10 @@ void KomachiObject::update_action()
             } else {
                 if (owner_character->orb_burst_ticks != 0) {
                     select_sequence(Komachi::ORB_BURST);
-                    pkt[0] = 0;
-                    pkt[1] = 0;
-                    pkt[2] = Komachi::ORB_BURST_FLASH;
-                    SPAWN_UNPARENTED_WITH(Komachi::BURSTABLE_ORB, 1, pkt);
+                    params[SpawnParamHeading] = 0;
+                    params[SpawnParamSpeed] = 0;
+                    params[SpawnParamVariant] = Komachi::ORB_BURST_FLASH;
+                    SPAWN_UNPARENTED_WITH(Komachi::BURSTABLE_ORB, 1, params);
                     RESET_MOTION_RETURN();
                 }
             }
@@ -912,18 +913,18 @@ void KomachiObject::update_action()
     case KomachiObjectYaegiriFerry: {
         switch (sequence_index) {
         case 0: {
-            float pkt[3];
+            float params[3];
             velocity_x += 0.1f;
             velocity_y = lookup_orientation_sine_quantized_abs(sequence_time * 3) *
                          spawn_params[SpawnParamAmplitude1];
             count_projectile_graze(0);
             if (sequence_time % 3 == 0) {
-                pkt[0] = 0;
-                pkt[1] = 0;
-                pkt[2] = 1;
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 1;
                 spawn_unparented_related_object(
                     KomachiObjectYaegiriFerry, (RANDOM_FLOAT(50) - 25.0) + position_x,
-                    (RANDOM_FLOAT(50) - 25.0) + position_y, facing, -1, pkt, 3);
+                    (RANDOM_FLOAT(50) - 25.0) + position_y, facing, -1, params, 3);
             }
             break;
         }
@@ -956,11 +957,11 @@ void KomachiObject::update_action()
                 spawn_params[SpawnParamHeading] += 2.0;
                 position_x =
                     lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamSpeed] * facing +
+                        spawn_params[SpawnParamRadius1] * facing +
                     owner_character->position_x;
                 position_y =
                     (lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                         spawn_params[SpawnParamSpeed] +
+                         spawn_params[SpawnParamRadius1] +
                      owner_character->position_y) *
                         0.2f +
                     100.0 + offset_0;
@@ -970,7 +971,7 @@ void KomachiObject::update_action()
                     draw_layer = 1;
                 {
                     float *params = spawn_params;
-                    params[1] += speed_1;
+                    params[SpawnParamRadius1] += speed_1;
                 }
                 speed_1 *= 0.95f;
                 offset_0 = velocity_y + offset_0;
@@ -986,11 +987,11 @@ void KomachiObject::update_action()
                 spawn_params[SpawnParamHeading] += 2.0;
                 position_x =
                     lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamSpeed] * facing +
+                        spawn_params[SpawnParamRadius1] * facing +
                     owner_character->position_x;
                 position_y =
                     (lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                         spawn_params[SpawnParamSpeed] +
+                         spawn_params[SpawnParamRadius1] +
                      owner_character->position_y) *
                         0.2f +
                     100.0 + offset_0;
@@ -1005,21 +1006,21 @@ void KomachiObject::update_action()
                 }
             }
             if (state_0 == 2) {
-                spawn_params[SpawnParamSpeed] -= 10.0;
-                if (spawn_params[SpawnParamSpeed] < 0.0)
-                    spawn_params[SpawnParamSpeed] = 0;
+                spawn_params[SpawnParamRadius1] -= 10.0;
+                if (spawn_params[SpawnParamRadius1] < 0.0)
+                    spawn_params[SpawnParamRadius1] = 0;
                 position_x =
                     lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamSpeed] * facing +
+                        spawn_params[SpawnParamRadius1] * facing +
                     owner_character->position_x;
                 position_y =
                     (lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                         spawn_params[SpawnParamSpeed] +
+                         spawn_params[SpawnParamRadius1] +
                      owner_character->position_y) *
                         0.2f +
                     100.0 + offset_0;
                 draw_layer = 1;
-                if (spawn_params[SpawnParamSpeed] == 0.0)
+                if (spawn_params[SpawnParamRadius1] == 0.0)
                     state_0 = 3;
             }
             if (state_0 == 3) {
@@ -1044,11 +1045,11 @@ void KomachiObject::update_action()
                 spawn_params[SpawnParamHeading] -= 2.0;
                 position_x =
                     lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamSpeed] * facing +
+                        spawn_params[SpawnParamRadius1] * facing +
                     attack_state.opponent->position_x;
                 position_y =
                     (lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                         spawn_params[SpawnParamSpeed] +
+                         spawn_params[SpawnParamRadius1] +
                      owner_character->position_y) *
                         0.2f +
                     100.0 + offset_0;
@@ -1058,7 +1059,7 @@ void KomachiObject::update_action()
                     draw_layer = 1;
                 {
                     float *params = spawn_params;
-                    params[1] += speed_1;
+                    params[SpawnParamRadius1] += speed_1;
                 }
                 speed_1 *= 0.95f;
                 offset_0 = velocity_y + offset_0;
@@ -1074,11 +1075,11 @@ void KomachiObject::update_action()
                 spawn_params[SpawnParamHeading] -= 2.0;
                 position_x =
                     lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamSpeed] * facing +
+                        spawn_params[SpawnParamRadius1] * facing +
                     attack_state.opponent->position_x;
                 position_y =
                     (lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                         spawn_params[SpawnParamSpeed] +
+                         spawn_params[SpawnParamRadius1] +
                      owner_character->position_y) *
                         0.2f +
                     100.0 + offset_0;
@@ -1093,16 +1094,16 @@ void KomachiObject::update_action()
                 }
             }
             if (state_0 == 2) {
-                spawn_params[SpawnParamSpeed] -= 10.0;
-                if (spawn_params[SpawnParamSpeed] < 0.0)
-                    spawn_params[SpawnParamSpeed] = 0;
+                spawn_params[SpawnParamRadius1] -= 10.0;
+                if (spawn_params[SpawnParamRadius1] < 0.0)
+                    spawn_params[SpawnParamRadius1] = 0;
                 position_x =
                     lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamSpeed] * facing +
+                        spawn_params[SpawnParamRadius1] * facing +
                     attack_state.opponent->position_x;
                 position_y =
                     (lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                         spawn_params[SpawnParamSpeed] +
+                         spawn_params[SpawnParamRadius1] +
                      owner_character->position_y) *
                         0.2f +
                     100.0 + offset_0;
@@ -1110,7 +1111,7 @@ void KomachiObject::update_action()
                     draw_layer = -1;
                 else
                     draw_layer = 1;
-                if (spawn_params[SpawnParamSpeed] == 0.0)
+                if (spawn_params[SpawnParamRadius1] == 0.0)
                     state_0 = 3;
             }
             if (state_0 == 3) {
@@ -1208,20 +1209,20 @@ void KomachiObject::update_action()
         switch (sequence_index) {
         case 0: {
             {
-                float pkt[3];
-                pkt[0] = RANDOM_FLOAT(360);
-                pkt[1] = RANDOM_FLOAT(50) * 0.01f + 5.0;
-                pkt[2] = 1;
+                float params[3];
+                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                params[SpawnParamSpeed] = RANDOM_FLOAT(50) * 0.01f + 5.0;
+                params[SpawnParamVariant] = 1;
                 spawn_unparented_related_object(
                     KomachiObjectSenbetsuScythe, (30.0 + position_x) - RANDOM_FLOAT(60),
-                    (position_y + 30.0) - RANDOM_FLOAT(60), facing, 1, pkt, 3);
+                    (position_y + 30.0) - RANDOM_FLOAT(60), facing, 1, params, 3);
             }
             if (sequence_time % 2 == 0) {
-                float pkt[3];
-                pkt[0] = spawn_params[SpawnParamHeading];
-                pkt[1] = 0;
-                pkt[2] = 4;
-                SPAWN_UNPARENTED_WITH(KomachiObjectSenbetsuScythe, 1, pkt);
+                float params[3];
+                params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 4;
+                SPAWN_UNPARENTED_WITH(KomachiObjectSenbetsuScythe, 1, params);
             }
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) == 0) {
                 position_y += velocity_y;
@@ -1230,17 +1231,17 @@ void KomachiObject::update_action()
             owner_character->shake_camera(5);
             owner_character->play_character_sound(54);
             {
-                float packet[3];
+                float params[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
-                    packet[0] = -RANDOM_FLOAT(160) - 10.0;
-                    packet[1] = RANDOM_FLOAT(200) * 0.01f + 20.0;
-                    packet[2] = 1;
-                    SPAWN_UNPARENTED_WITH(KomachiObjectSenbetsuScythe, 1, packet);
+                    params[SpawnParamHeading] = -RANDOM_FLOAT(160) - 10.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(200) * 0.01f + 20.0;
+                    params[SpawnParamVariant] = 1;
+                    SPAWN_UNPARENTED_WITH(KomachiObjectSenbetsuScythe, 1, params);
                 }
-                packet[0] = 0;
-                packet[1] = 0;
-                packet[2] = 2;
-                SPAWN_UNPARENTED_WITH(KomachiObjectSenbetsuScythe, -1, packet);
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 2;
+                SPAWN_UNPARENTED_WITH(KomachiObjectSenbetsuScythe, -1, params);
             }
             DEACTIVATE_AND_RETURN();
         }
@@ -1274,21 +1275,21 @@ void KomachiObject::update_action()
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
-            float pkt[3];
+            float params[3];
             SET_SCALE(scale_x * 0.9f);
             if (sequence_time >= 15) {
                 if (sequence_time == 15) {
-                    pkt[0] = 0;
-                    pkt[1] = 0;
-                    pkt[2] = 1;
-                    SPAWN_UNPARENTED_WITH(KomachiObjectMugenNoHazama, 1, pkt);
+                    params[SpawnParamHeading] = 0;
+                    params[SpawnParamSpeed] = 0;
+                    params[SpawnParamVariant] = 1;
+                    SPAWN_UNPARENTED_WITH(KomachiObjectMugenNoHazama, 1, params);
                 }
                 FADE_GE(10);
             }
             break;
         }
         case 1: {
-            float pkt[3];
+            float params[3];
             count_projectile_graze(0);
             if (sequence_time >= 4)
                 attack_state.remaining_hits = 0;
@@ -1297,12 +1298,12 @@ void KomachiObject::update_action()
                 ease_0 *= 0.75;
                 if (ease_0 <= 0.01f) {
                     ease_0 = 0;
-                    pkt[0] = 0;
-                    pkt[1] = 0;
-                    pkt[2] = 2;
-                    SPAWN_UNPARENTED_WITH(KomachiObjectMugenNoHazama, 1, pkt);
-                    pkt[2] = 3;
-                    SPAWN_UNPARENTED_WITH(KomachiObjectMugenNoHazama, 1, pkt);
+                    params[SpawnParamHeading] = 0;
+                    params[SpawnParamSpeed] = 0;
+                    params[SpawnParamVariant] = 2;
+                    SPAWN_UNPARENTED_WITH(KomachiObjectMugenNoHazama, 1, params);
+                    params[SpawnParamVariant] = 3;
+                    SPAWN_UNPARENTED_WITH(KomachiObjectMugenNoHazama, 1, params);
                 }
             } else {
                 FADE_GE(10);
@@ -1346,12 +1347,12 @@ void KomachiObject::update_action()
         switch (sequence_index) {
         case 0: {
             if (owner_character->attack_state.health <= 0) {
-                float pkt[3];
+                float params[3];
                 for (float n = 0; n < 4.0f; n += 1.0) {
-                    pkt[0] = RANDOM_FLOAT(360);
-                    pkt[1] = RANDOM_FLOAT(10) + 6.0;
-                    pkt[2] = 1;
-                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectAwakenedJibakurei, 1, pkt);
+                    params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(10) + 6.0;
+                    params[SpawnParamVariant] = 1;
+                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectAwakenedJibakurei, 1, params);
                 }
                 DEACTIVATE_AND_RETURN();
             }
@@ -1374,18 +1375,18 @@ void KomachiObject::update_action()
                 if (count_1 >= spawn_params[SpawnParamSpeed] * 2.0f) {
                     attack_state.remaining_hits = 1;
                     select_sequence(2);
-                    float pkt[3];
-                    pkt[0] = 0;
-                    pkt[1] = 0;
-                    pkt[2] = 3;
+                    float params[3];
+                    params[SpawnParamHeading] = 0;
+                    params[SpawnParamSpeed] = 0;
+                    params[SpawnParamVariant] = 3;
                     color_alpha = 255;
-                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectAwakenedJibakurei, 1, pkt);
+                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectAwakenedJibakurei, 1, params);
                     if (g_battle_difficulty == DifficultyLunatic) {
                         for (float n = 0; n < 4.0f; n += 1.0) {
-                            pkt[0] = RANDOM_FLOAT(360);
-                            pkt[1] = RANDOM_FLOAT(16) + 6.0;
-                            pkt[2] = 4;
-                            SPAWN_UNPARENTED_WITH(KomachiStoryObjectAwakenedJibakurei, 1, pkt);
+                            params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                            params[SpawnParamSpeed] = RANDOM_FLOAT(16) + 6.0;
+                            params[SpawnParamVariant] = 4;
+                            SPAWN_UNPARENTED_WITH(KomachiStoryObjectAwakenedJibakurei, 1, params);
                         }
                     }
                     RESET_MOTION_RETURN();
@@ -1453,21 +1454,21 @@ void KomachiObject::update_action()
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
-            float pkt[3];
+            float params[3];
             SET_SCALE(scale_x * 0.9f);
             if (sequence_time >= 15) {
                 if (sequence_time == 15) {
-                    pkt[0] = 0;
-                    pkt[1] = 0;
-                    pkt[2] = 1;
-                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, pkt);
+                    params[SpawnParamHeading] = 0;
+                    params[SpawnParamSpeed] = 0;
+                    params[SpawnParamVariant] = 1;
+                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, params);
                 }
                 FADE_GE(10);
             }
             break;
         }
         case 1: {
-            float pkt[3];
+            float params[3];
             count_projectile_graze(0);
             if (sequence_time >= 4)
                 attack_state.remaining_hits = 0;
@@ -1476,12 +1477,12 @@ void KomachiObject::update_action()
                 ease_0 *= 0.75;
                 if (ease_0 <= 0.01f) {
                     ease_0 = 0;
-                    pkt[0] = 0;
-                    pkt[1] = 0;
-                    pkt[2] = 2;
-                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, pkt);
-                    pkt[2] = 3;
-                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, pkt);
+                    params[SpawnParamHeading] = 0;
+                    params[SpawnParamSpeed] = 0;
+                    params[SpawnParamVariant] = 2;
+                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, params);
+                    params[SpawnParamVariant] = 3;
+                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, params);
                 }
             } else {
                 FADE_GE(10);
@@ -1549,104 +1550,104 @@ void KomachiObject::update_action()
                 FADE_GT(5);
             break;
         case 10: {
-            float pkt[3];
-            pkt[0] = RANDOM_FLOAT(360);
-            pkt[1] = RANDOM_FLOAT(50) * 0.01f + 5.0;
-            pkt[2] = 6;
-            SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, pkt);
+            float params[3];
+            params[SpawnParamHeading] = RANDOM_FLOAT(360);
+            params[SpawnParamSpeed] = RANDOM_FLOAT(50) * 0.01f + 5.0;
+            params[SpawnParamVariant] = 6;
+            SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, params);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
                 owner_character->play_character_sound(54);
-                float packet[3];
+                float params[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
-                    packet[0] = -RANDOM_FLOAT(160) - 10.0;
-                    packet[1] = RANDOM_FLOAT(200) * 0.01f + 20.0;
-                    packet[2] = 7;
-                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, packet);
+                    params[SpawnParamHeading] = -RANDOM_FLOAT(160) - 10.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(200) * 0.01f + 20.0;
+                    params[SpawnParamVariant] = 7;
+                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, params);
                 }
-                packet[0] = 0;
-                packet[1] = 0;
-                packet[2] = 8;
-                SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, packet);
-                packet[2] = 9;
-                SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, packet);
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 8;
+                SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, params);
+                params[SpawnParamVariant] = 9;
+                SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, params);
                 DEACTIVATE_AND_RETURN();
             }
             position_y += velocity_y;
             break;
         }
         case 11: {
-            float pkt[3];
-            pkt[0] = RANDOM_FLOAT(360);
-            pkt[1] = RANDOM_FLOAT(50) * 0.01f + 5.0;
-            pkt[2] = 6;
-            SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, pkt);
+            float params[3];
+            params[SpawnParamHeading] = RANDOM_FLOAT(360);
+            params[SpawnParamSpeed] = RANDOM_FLOAT(50) * 0.01f + 5.0;
+            params[SpawnParamVariant] = 6;
+            SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, params);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
                 owner_character->play_character_sound(54);
-                float packet[3];
+                float params[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
-                    packet[0] = -RANDOM_FLOAT(160) - 10.0;
-                    packet[1] = RANDOM_FLOAT(200) * 0.01f + 20.0;
-                    packet[2] = 7;
-                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, packet);
+                    params[SpawnParamHeading] = -RANDOM_FLOAT(160) - 10.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(200) * 0.01f + 20.0;
+                    params[SpawnParamVariant] = 7;
+                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, params);
                 }
-                packet[0] = 0;
-                packet[1] = 0;
-                packet[2] = 8;
-                SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, packet);
-                packet[2] = 9;
-                SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, packet);
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 8;
+                SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, params);
+                params[SpawnParamVariant] = 9;
+                SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, params);
                 DEACTIVATE_AND_RETURN();
             }
             position_y += velocity_y;
             break;
         }
         case 12: {
-            float pkt[3];
-            pkt[0] = RANDOM_FLOAT(360);
-            pkt[1] = RANDOM_FLOAT(50) * 0.01f + 5.0;
-            pkt[2] = 6;
-            SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, pkt);
+            float params[3];
+            params[SpawnParamHeading] = RANDOM_FLOAT(360);
+            params[SpawnParamSpeed] = RANDOM_FLOAT(50) * 0.01f + 5.0;
+            params[SpawnParamVariant] = 6;
+            SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, params);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
                 owner_character->play_character_sound(54);
-                float packet[3];
+                float params[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
-                    packet[0] = -RANDOM_FLOAT(160) - 10.0;
-                    packet[1] = RANDOM_FLOAT(200) * 0.01f + 20.0;
-                    packet[2] = 7;
-                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, packet);
+                    params[SpawnParamHeading] = -RANDOM_FLOAT(160) - 10.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(200) * 0.01f + 20.0;
+                    params[SpawnParamVariant] = 7;
+                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, params);
                 }
-                packet[0] = 0;
-                packet[1] = 0;
-                packet[2] = 8;
-                SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, packet);
-                packet[2] = 9;
-                SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, packet);
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 8;
+                SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, params);
+                params[SpawnParamVariant] = 9;
+                SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, params);
                 DEACTIVATE_AND_RETURN();
             }
             position_y += velocity_y;
             break;
         }
         case 13: {
-            float pkt[3];
-            pkt[0] = RANDOM_FLOAT(360);
-            pkt[1] = RANDOM_FLOAT(50) * 0.01f + 5.0;
-            pkt[2] = 6;
-            SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, pkt);
+            float params[3];
+            params[SpawnParamHeading] = RANDOM_FLOAT(360);
+            params[SpawnParamSpeed] = RANDOM_FLOAT(50) * 0.01f + 5.0;
+            params[SpawnParamVariant] = 6;
+            SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, params);
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
                 owner_character->play_character_sound(54);
-                float packet[3];
+                float params[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
-                    packet[0] = -RANDOM_FLOAT(160) - 10.0;
-                    packet[1] = RANDOM_FLOAT(200) * 0.01f + 20.0;
-                    packet[2] = 7;
-                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, packet);
+                    params[SpawnParamHeading] = -RANDOM_FLOAT(160) - 10.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(200) * 0.01f + 20.0;
+                    params[SpawnParamVariant] = 7;
+                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, params);
                 }
-                packet[0] = 0;
-                packet[1] = 0;
-                packet[2] = 8;
-                SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, packet);
-                packet[2] = 9;
-                SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, packet);
+                params[SpawnParamHeading] = 0;
+                params[SpawnParamSpeed] = 0;
+                params[SpawnParamVariant] = 8;
+                SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, params);
+                params[SpawnParamVariant] = 9;
+                SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, -1, params);
                 DEACTIVATE_AND_RETURN();
             }
             position_y += velocity_y;
@@ -1664,12 +1665,12 @@ void KomachiObject::update_action()
             count_recoverable_clash(1);
             if (attack_state.remaining_hits <= 0 || owner_character->attack_state.health <= 0 ||
                 sequence_time >= delay_0) {
-                float pkt[3];
+                float params[3];
                 for (float n = 0; n < 4.0f; n += 1.0) {
-                    pkt[0] = n * 90.0 + RANDOM_FLOAT(40);
-                    pkt[1] = RANDOM_FLOAT(150) * 0.01f + 15.0;
-                    pkt[2] = 1;
-                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectSoulGameA, 1, pkt);
+                    params[SpawnParamHeading] = n * 90.0 + RANDOM_FLOAT(40);
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(150) * 0.01f + 15.0;
+                    params[SpawnParamVariant] = 1;
+                    SPAWN_UNPARENTED_WITH(KomachiStoryObjectSoulGameA, 1, params);
                 }
                 DEACTIVATE_AND_RETURN();
             }

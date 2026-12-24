@@ -252,18 +252,18 @@ void Udonge::choose_input_action()
             if (attack_state.collision_result != 0 &&
                 attack_state.collision_result != th105::CollisionReversalContact) {
                 if (current_action == FighterAttackAAA) {
-                    float parameters[3] = {0.0f, frame_index, 2.0f};
+                    float params[3] = {0.0f, frame_index, 2.0f};
                     spawn_owned_object_via_manager(UdongeObjectMeleeA, position_x, position_y,
-                                                   facing, 1, parameters, 3);
+                                                   facing, 1, params, 3);
                     set_action(FighterAttackAAAA);
                     reset_input_snapshot();
                     opacity = 0;
                     return;
                 }
                 if (current_action == FighterAttackAA) {
-                    float parameters[3] = {0.0f, frame_index, 1.0f};
+                    float params[3] = {0.0f, frame_index, 1.0f};
                     spawn_owned_object_via_manager(UdongeObjectMeleeA, position_x, position_y,
-                                                   facing, 1, parameters, 3);
+                                                   facing, 1, params, 3);
                     set_action(FighterAttackAAA);
                     reset_input_snapshot();
                     opacity = 0;

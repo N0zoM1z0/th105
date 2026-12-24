@@ -9,7 +9,7 @@
 template <typename FighterType, typename ObjectType>
 CharacterObject *CharacterObjectManager<FighterType, ObjectType>::spawn_object(
     CharacterObject *parent, th105::Character *credited_fighter, int action_id, float x, float y,
-    signed char facing, unsigned char draw_layer, const float *copied_words, int copied_word_count)
+    signed char facing, unsigned char draw_layer, const float *params, int param_count)
 {
     ObjectType *object = this->acquire_and_link_object();
 
@@ -26,10 +26,10 @@ CharacterObject *CharacterObjectManager<FighterType, ObjectType>::spawn_object(
         original_parent->child_objects.push_back(static_cast<ObjectType *>(parent));
     }
 
-    if (copied_word_count > 0) {
-        object->spawn_params = new float[copied_word_count];
-        if (copied_words != 0) {
-            memcpy(object->spawn_params, copied_words, copied_word_count * sizeof(unsigned));
+    if (param_count > 0) {
+        object->spawn_params = new float[param_count];
+        if (params != 0) {
+            memcpy(object->spawn_params, params, param_count * sizeof(unsigned));
         }
     }
 

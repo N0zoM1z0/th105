@@ -96,72 +96,77 @@ __forceinline void Tenshi::aim(float low, float high)
 
 __forceinline void Tenshi::spawn_object_ring(double height)
 {
-    float packet[4];
+    float params[4];
     for (float n = 0.0f; n < 10.0f; n = n + 1.0) {
-        packet[3] = n * 36.0 + 18.0;
-        packet[0] = packet[3] + 90.0;
-        packet[1] = 15.0f;
-        packet[2] = 0.0f;
+        params[RingAngle] = n * 36.0 + 18.0;
+        params[SpawnParamHeading] = params[RingAngle] + 90.0;
+        params[SpawnParamSpeed] = 15.0f;
+        params[SpawnParamVariant] = 0.0f;
         {
             spawn_owned_object_via_manager(
                 TenshiObjectShotC,
-                lookup_orientation_cosine_quantized_abs(-packet[3]) * 80.0 * facing + position_x,
-                lookup_orientation_sine_quantized_abs(-packet[3]) * 80.0 + position_y + height,
-                facing, 1, packet, 3);
+                lookup_orientation_cosine_quantized_abs(-params[RingAngle]) * 80.0 * facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(-params[RingAngle]) * 80.0 + position_y +
+                    height,
+                facing, 1, params, 3);
         }
-        packet[2] = 2.0f;
+        params[SpawnParamVariant] = 2.0f;
         {
             spawn_owned_object_via_manager(
                 TenshiObjectShotC,
-                lookup_orientation_cosine_quantized_abs(-packet[3]) * 80.0 * facing + position_x,
-                lookup_orientation_sine_quantized_abs(-packet[3]) * 80.0 + position_y + height,
-                facing, 1, packet, 3);
+                lookup_orientation_cosine_quantized_abs(-params[RingAngle]) * 80.0 * facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(-params[RingAngle]) * 80.0 + position_y +
+                    height,
+                facing, 1, params, 3);
         }
     }
 }
 
 __forceinline void Tenshi::spawn_vertical_pair()
 {
-    float packet[3] = {0.0f, 1.0f, 1.0f};
+    float params[3] = {0.0f, 1.0f, 1.0f};
     spawn_owned_object_via_manager(TenshiObjectHeavenEarthPress, position_x, position_y + 200.0,
-                                   facing, 1, packet, 3);
-    packet[1] = -1.0f;
-    packet[2] = 1.0f;
+                                   facing, 1, params, 3);
+    params[SpawnParamSide1] = -1.0f;
+    params[SpawnParamVariant] = 1.0f;
     spawn_owned_object_via_manager(TenshiObjectHeavenEarthPress, position_x, position_y - 100.0,
-                                   facing, 1, packet, 3);
+                                   facing, 1, params, 3);
     consume_spirit(200, 120);
     charge_card_gauge(50);
 }
 
 __forceinline void Tenshi::burst_hisou_no_ken_b(int offset, float variant)
 {
-    float packet[3] = {0.0f, 20.0f, variant};
+    float params[3] = {0.0f, 20.0f, variant};
     for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
-        packet[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) + n * 45.0;
-        if (packet[0] >= 0.0f && packet[0] <= 180.0f) {
+        params[SpawnParamHeading] =
+            static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) + n * 45.0;
+        if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f) {
             int direction = static_cast<unsigned char>(facing);
             float y = position_y;
             float x = offset * static_cast<signed char>(direction) + position_x;
-            spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, x, y, direction, 1, packet, 3);
+            spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, x, y, direction, 1, params, 3);
         } else {
             int direction = static_cast<unsigned char>(facing);
             float y = position_y;
             float x = offset * static_cast<signed char>(direction) + position_x;
-            spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, x, y, direction, -1, packet, 3);
+            spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, x, y, direction, -1, params, 3);
         }
     }
 }
 
 __forceinline void Tenshi::dash_hisou_no_ken_a()
 {
-    float packet[3];
-    packet[0] = static_cast<unsigned>(selector_random_roll(360));
-    packet[1] = static_cast<unsigned>(selector_random_roll(6));
-    packet[2] = 0.0f;
+    float params[3];
+    params[SpawnParamHeading] = static_cast<unsigned>(selector_random_roll(360));
+    params[SpawnParamSpeed] = static_cast<unsigned>(selector_random_roll(6));
+    params[SpawnParamVariant] = 0.0f;
     int direction = static_cast<unsigned char>(facing);
     float y = position_y + 112.0;
     float x = 36 * static_cast<signed char>(direction) + position_x;
-    spawn_owned_object_via_manager(TenshiObjectHisouNoKenA, x, y, direction, -1, packet, 3);
+    spawn_owned_object_via_manager(TenshiObjectHisouNoKenA, x, y, direction, -1, params, 3);
 }
 
 __forceinline void Tenshi::spell_flash(int xoff, double yoff, int outcome)
@@ -176,25 +181,27 @@ __forceinline void Tenshi::spell_flash(int xoff, double yoff, int outcome)
     advance_weather_forecast();
 }
 
-__forceinline void Tenshi::burst_payload(float *packet, float count, double step, int xoff,
-                                         double yoff, bool surface, int object)
+__forceinline void Tenshi::spawn_random_heading_ring(float *params, float count, double step,
+                                                     int xoff, double yoff, bool surface,
+                                                     int object)
 {
     for (float n = 0.0f; n < count; n = n + 1.0) {
-        packet[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) + n * step;
-        if (packet[0] >= 0.0f && packet[0] <= 180.0f) {
+        params[SpawnParamHeading] =
+            static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) + n * step;
+        if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f) {
             int direction = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
                 object, xoff == 0 ? position_x : static_cast<float>(xoff * facing + position_x),
                 surface ? stage_surface_height_at_x(this)
                         : (yoff == 0.0 ? position_y : static_cast<float>(position_y + yoff)),
-                direction, 1, packet, 3);
+                direction, 1, params, 3);
         } else {
             int direction = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
                 object, xoff == 0 ? position_x : static_cast<float>(xoff * facing + position_x),
                 surface ? stage_surface_height_at_x(this)
                         : (yoff == 0.0 ? position_y : static_cast<float>(position_y + yoff)),
-                direction, -1, packet, 3);
+                direction, -1, params, 3);
         }
     }
 }
@@ -241,9 +248,9 @@ void Tenshi::update_action()
         finale_intro_state == FINALE_INTRO_NOT_SPAWNED && attack_state.health <= 0) {
         if (current_card_id() >= 16 && current_card_id() <= 19) {
             finale_intro_state = FINALE_INTRO_FALLING;
-            float payload[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(FINALE_INTRO_EFFECT, position_x, position_y + 100.0,
-                                           facing, 1, payload, 3);
+                                           facing, 1, params, 3);
             set_bgm_volume(2000, 0);
         }
     }
@@ -398,11 +405,11 @@ void Tenshi::update_action()
                 shake_camera(10.0f);
                 play_character_sound(54);
                 count_0 = 0;
-                float payload[3] = {0.0f, 0.0f, 0.0f};
+                float params[3] = {0.0f, 0.0f, 0.0f};
                 for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
-                    payload[2] = n;
+                    params[SpawnParamVariant] = n;
                     spawn_owned_object_via_manager(FINALE_TERRAIN_SEGMENT, n * 160.0 + 80.0, 0.0f,
-                                                   1, -1, payload, 3);
+                                                   1, -1, params, 3);
                 }
                 next_sequence_block();
                 count_0 = 0;
@@ -1350,15 +1357,15 @@ void Tenshi::update_action()
             return;
         }
         if (sequence_index == 0 && !frame_timer && frame_index == 3) {
-            float payload[4] = {0.0f, 150.0f, 0.0f, 0.0f};
+            float params[4] = {0.0f, 150.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y, facing,
-                                           1, payload, 4);
-            payload[0] = 120.0f;
+                                           1, params, 4);
+            params[SpawnParamAngle0] = 120.0f;
             spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y, facing,
-                                           1, payload, 4);
-            payload[0] = 240.0f;
+                                           1, params, 4);
+            params[SpawnParamAngle0] = 240.0f;
             spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y, facing,
-                                           1, payload, 4);
+                                           1, params, 4);
             velocity_x = 15.0f;
             velocity_y = 8.0f;
             acceleration_y = 0.5f;
@@ -1376,16 +1383,16 @@ void Tenshi::update_action()
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             shake_camera(5.0f);
-            float payload[3] = {0.0f, 20.0f, 1.0f};
+            float params[3] = {0.0f, 20.0f, 1.0f};
             for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
-                payload[0] =
+                params[SpawnParamHeading] =
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) + n * 45.0;
-                if (payload[0] >= 0.0f && payload[0] <= 180.0f)
+                if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f)
                     spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
-                                                   facing, 1, payload, 3);
+                                                   facing, 1, params, 3);
                 else
                     spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y,
-                                                   facing, -1, payload, 3);
+                                                   facing, -1, params, 3);
             }
             play_character_sound(2);
         }
@@ -1490,11 +1497,11 @@ void Tenshi::update_action()
         if (!sequence_index && !frame_timer && frame_index == 6) {
             aim(-20.0f, 20.0f);
             flag_0 = 1;
-            float packet[3] = {angle_2, 17.5f, 4.0f};
+            float params[3] = {angle_2, 17.5f, 4.0f};
             int direction = static_cast<unsigned char>(facing);
             float y = position_y + 110.0;
             float x = 50 * static_cast<signed char>(direction) + static_cast<double>(position_x);
-            spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, packet, 3);
+            spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, params, 3);
             charge_card_gauge(30);
             attack_state.collision_result = th105::CollisionHitConfirm;
             play_character_sound(0);
@@ -1514,11 +1521,11 @@ void Tenshi::update_action()
         if (!sequence_index && !frame_timer && frame_index == 6) {
             aim(-20.0f, 20.0f);
             flag_0 = 1;
-            float packet[3] = {angle_2, 17.5f, 4.0f};
+            float params[3] = {angle_2, 17.5f, 4.0f};
             int direction = static_cast<unsigned char>(facing);
             float y = position_y + 110.0;
             float x = 50 * static_cast<signed char>(direction) + static_cast<double>(position_x);
-            spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, packet, 3);
+            spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, params, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
             play_character_sound(0);
             consume_spirit(200, 45);
@@ -1535,11 +1542,11 @@ void Tenshi::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             aim(-70.0f, -45.0f);
             flag_0 = 1;
-            float packet[3] = {angle_2, 17.5f, 4.0f};
+            float params[3] = {angle_2, 17.5f, 4.0f};
             int direction = static_cast<unsigned char>(facing);
             float y = position_y + 50.0;
             float x = 70 * static_cast<signed char>(direction) + static_cast<double>(position_x);
-            spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, packet, 3);
+            spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, params, 3);
             attack_state.collision_result = th105::CollisionHitConfirm;
             play_character_sound(0);
             consume_spirit(200, 45);
@@ -1574,12 +1581,12 @@ void Tenshi::update_action()
             if (frame_index == 6) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 aim(-10.0f, 10.0f);
-                float packet[3] = {angle_2, 17.5f, 4.0f};
+                float params[3] = {angle_2, 17.5f, 4.0f};
                 int direction = static_cast<unsigned char>(facing);
                 float y = position_y + 115.0;
                 float x =
                     70 * static_cast<signed char>(direction) + static_cast<double>(position_x);
-                spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, packet, 3);
+                spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, params, 3);
                 play_character_sound(0);
                 consume_spirit(200, 45);
                 charge_card_gauge(30);
@@ -1618,12 +1625,12 @@ void Tenshi::update_action()
             if (frame_index == 6) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 aim(-20.0f, 20.0f);
-                float packet[3] = {angle_2, 17.5f, 4.0f};
+                float params[3] = {angle_2, 17.5f, 4.0f};
                 int direction = static_cast<unsigned char>(facing);
                 float y = position_y + 115.0;
                 float x =
                     70 * static_cast<signed char>(direction) + static_cast<double>(position_x);
-                spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, packet, 3);
+                spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, params, 3);
                 play_character_sound(0);
                 consume_spirit(200, 45);
                 charge_card_gauge(30);
@@ -1662,12 +1669,12 @@ void Tenshi::update_action()
             if (frame_index == 6) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 aim(25.0f, 45.0f);
-                float packet[3] = {angle_2, 17.5f, 4.0f};
+                float params[3] = {angle_2, 17.5f, 4.0f};
                 int direction = static_cast<unsigned char>(facing);
                 float y = position_y + 115.0;
                 float x =
                     70 * static_cast<signed char>(direction) + static_cast<double>(position_x);
-                spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, packet, 3);
+                spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, params, 3);
                 play_character_sound(0);
                 consume_spirit(200, 45);
                 charge_card_gauge(30);
@@ -1717,11 +1724,11 @@ void Tenshi::update_action()
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8) {
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float packet[3] = {-10.0f, 20.0f, 4.0f};
+            float params[3] = {-10.0f, 20.0f, 4.0f};
             int direction = facing;
             float y = position_y + 115.0;
             float x = 70 * facing + position_x;
-            spawn_owned_object_via_manager(TenshiObjectShotC, x, y, direction, 1, packet, 3);
+            spawn_owned_object_via_manager(TenshiObjectShotC, x, y, direction, 1, params, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
         }
@@ -1737,11 +1744,11 @@ void Tenshi::update_action()
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8) {
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float packet[3] = {-10.0f, 20.0f, 4.0f};
+            float params[3] = {-10.0f, 20.0f, 4.0f};
             int direction = facing;
             float y = position_y + 115.0;
             float x = 70 * facing + position_x;
-            spawn_owned_object_via_manager(TenshiObjectShotC, x, y, direction, 1, packet, 3);
+            spawn_owned_object_via_manager(TenshiObjectShotC, x, y, direction, 1, params, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
         }
@@ -1783,11 +1790,11 @@ void Tenshi::update_action()
         }
         if (!sequence_index && !frame_timer && frame_index == 8) {
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float packet[3] = {-10.0f, 20.0f, 4.0f};
+            float params[3] = {-10.0f, 20.0f, 4.0f};
             int direction = facing;
             float y = position_y + 115.0;
             float x = 70 * facing + position_x;
-            spawn_owned_object_via_manager(TenshiObjectShotC, x, y, direction, 1, packet, 3);
+            spawn_owned_object_via_manager(TenshiObjectShotC, x, y, direction, 1, params, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
         }
@@ -1821,11 +1828,11 @@ void Tenshi::update_action()
         }
         if (!sequence_index && !frame_timer && frame_index == 8) {
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float packet[3] = {-10.0f, 20.0f, 4.0f};
+            float params[3] = {-10.0f, 20.0f, 4.0f};
             int direction = facing;
             float y = position_y + 115.0;
             float x = 70 * facing + static_cast<double>(position_x);
-            spawn_owned_object_via_manager(TenshiObjectShotC, x, y, direction, 1, packet, 3);
+            spawn_owned_object_via_manager(TenshiObjectShotC, x, y, direction, 1, params, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
         }
@@ -1886,11 +1893,11 @@ void Tenshi::update_action()
             set_action(FighterStand);
         if (sequence_index || frame_timer || frame_index != 10)
             return;
-        float packet[3] = {0.0f, 15.0f, 0.0f};
+        float params[3] = {0.0f, 15.0f, 0.0f};
         spawn_owned_object_via_manager(TenshiObjectKongiNoKen, position_x, position_y, facing, 1,
-                                       packet, 3);
+                                       params, 3);
         spawn_owned_object_via_manager(TenshiObjectKongiNoKen, position_x, position_y, -facing, 1,
-                                       packet, 3);
+                                       params, 3);
         emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
         emit_effect(CommonEffectSmokeB, position_x, position_y, -facing, -1);
         consume_spirit(200, 120);
@@ -1907,11 +1914,11 @@ void Tenshi::update_action()
             set_action(FighterStand);
         if (sequence_index || frame_timer || frame_index != 10)
             return;
-        float packet[3] = {0.0f, 30.0f, 0.0f};
+        float params[3] = {0.0f, 30.0f, 0.0f};
         spawn_owned_object_via_manager(TenshiObjectKongiNoKen, position_x, position_y, facing, 1,
-                                       packet, 3);
+                                       params, 3);
         spawn_owned_object_via_manager(TenshiObjectKongiNoKen, position_x, position_y, -facing, 1,
-                                       packet, 3);
+                                       params, 3);
         emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
         emit_effect(CommonEffectSmokeB, position_x, position_y, -facing, -1);
         consume_spirit(200, 120);
@@ -1930,63 +1937,63 @@ void Tenshi::update_action()
         if (sequence_index || frame_timer || frame_index != 10)
             return;
         {
-            float packet[3];
+            float params[3];
             double peer_y = attack_state.opponent->position_y;
             if (stage_surface_height_at_x(attack_state.opponent) >= peer_y) {
-                packet[0] = 0.0f;
-                packet[1] = 0.0f;
-                packet[2] = 6.0f;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 6.0f;
                 spawn_owned_object_via_manager(
                     TenshiObjectSixQuakes, attack_state.opponent->position_x,
-                    attack_state.opponent->position_y, facing, 1, packet, 3);
+                    attack_state.opponent->position_y, facing, 1, params, 3);
             }
             for (float n = 0.0f; n < 22.0f; n = n + 1.0) {
-                packet[0] = static_cast<unsigned>(selector_random_roll(360));
-                packet[1] = 20.0f;
-                packet[2] = 5.0f;
+                params[SpawnParamHeading] = static_cast<unsigned>(selector_random_roll(360));
+                params[SpawnParamSpeed] = 20.0f;
+                params[SpawnParamVariant] = 5.0f;
                 spawn_owned_object_via_manager(
                     TenshiObjectSixQuakes,
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(40))) + n * 60.0,
                     20.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(40))),
-                    facing, 1, packet, 3);
+                    facing, 1, params, 3);
             }
             for (float n = 0.0f; n < 14.0f; n = n + 1.0) {
-                packet[0] =
+                params[SpawnParamHeading] =
                     -static_cast<float>(static_cast<unsigned>(selector_random_roll(90))) - 45.0;
-                packet[1] =
+                params[SpawnParamSpeed] =
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(10))) + 5.0;
-                packet[2] = 2.0f;
+                params[SpawnParamVariant] = 2.0f;
                 spawn_owned_object_via_manager(
                     TenshiObjectSixQuakes,
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(60))) + n * 90.0,
                     20.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(40))),
-                    facing, 1, packet, 3);
+                    facing, 1, params, 3);
             }
             for (float n = 0.0f; n < 10.0f; n = n + 1.0) {
-                packet[0] =
+                params[SpawnParamHeading] =
                     -static_cast<float>(static_cast<unsigned>(selector_random_roll(90))) - 45.0;
-                packet[1] =
+                params[SpawnParamSpeed] =
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(8))) + 4.0;
-                packet[2] = 3.0f;
+                params[SpawnParamVariant] = 3.0f;
                 spawn_owned_object_via_manager(
                     TenshiObjectSixQuakes,
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(100))) +
                         n * 120.0,
                     20.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(40))),
-                    facing, 1, packet, 3);
+                    facing, 1, params, 3);
             }
             for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
-                packet[0] =
+                params[SpawnParamHeading] =
                     -static_cast<float>(static_cast<unsigned>(selector_random_roll(90))) - 45.0;
-                packet[1] =
+                params[SpawnParamSpeed] =
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(6))) + 3.0;
-                packet[2] = 4.0f;
+                params[SpawnParamVariant] = 4.0f;
                 spawn_owned_object_via_manager(
                     TenshiObjectSixQuakes,
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(120))) +
                         n * 160.0,
                     20.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(40))),
-                    facing, 1, packet, 3);
+                    facing, 1, params, 3);
             }
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             emit_effect(CommonEffectSmokeB, position_x, position_y, -facing, -1);
@@ -2004,16 +2011,16 @@ void Tenshi::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 6) {
-            float packet[3] = {90.0f, 30.0f, 0.0f};
+            float params[3] = {90.0f, 30.0f, 0.0f};
             spawn_owned_object_via_manager(TenshiObjectPunishmentPillar,
-                                           position_x - (150 * facing), 1000.0f, facing, 1, packet,
+                                           position_x - (150 * facing), 1000.0f, facing, 1, params,
                                            3);
             if (skill_levels[TenshiLevelPunishmentPillar] >= 4) {
                 int direction = static_cast<unsigned char>(facing);
                 float x =
                     150 * static_cast<signed char>(direction) + static_cast<double>(position_x);
                 spawn_owned_object_via_manager(TenshiObjectPunishmentPillar, x, 1000.0f, direction,
-                                               1, packet, 3);
+                                               1, params, 3);
             }
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2028,15 +2035,15 @@ void Tenshi::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 6) {
-            float packet[3] = {90.0f, 30.0f, 0.0f};
+            float params[3] = {90.0f, 30.0f, 0.0f};
             spawn_owned_object_via_manager(TenshiObjectPunishmentPillar,
-                                           (150 * facing) + position_x, 1000.0f, facing, 1, packet,
+                                           (150 * facing) + position_x, 1000.0f, facing, 1, params,
                                            3);
             if (skill_levels[TenshiLevelPunishmentPillar] >= 4) {
                 int direction = static_cast<unsigned char>(facing);
                 float x = position_x - (150 * static_cast<signed char>(direction));
                 spawn_owned_object_via_manager(TenshiObjectPunishmentPillar, x, 1000.0f, direction,
-                                               1, packet, 3);
+                                               1, params, 3);
             }
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2051,18 +2058,20 @@ void Tenshi::update_action()
         if (sequence_index != 0)
             return;
         if (!frame_timer && frame_index == 6) {
-            float packet[3];
+            float params[3];
             for (float n = 0.0f; n < 4.0f; n = n + 1.0) {
-                packet[0] = -n * 90.0;
-                packet[1] = 100.0f;
-                packet[2] = ORBITER_ATTACHED;
+                params[SpawnParamHeading] = -n * 90.0;
+                params[SpawnParamRadius1] = 100.0f;
+                params[SpawnParamVariant] = ORBITER_ATTACHED;
                 spawn_owned_object_via_manager(
                     SKILL_ORBITER,
-                    lookup_orientation_cosine_quantized_abs(-packet[0]) * packet[1] * facing +
+                    lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                            params[SpawnParamRadius1] * facing +
                         position_x,
-                    lookup_orientation_sine_quantized_abs(-packet[0]) * (packet[1] * 0.25) +
+                    lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                            (params[SpawnParamRadius1] * 0.25) +
                         position_y,
-                    facing, 1, packet, 3);
+                    facing, 1, params, 3);
                 ++held_orbiter_count;
             }
             orbiter_window_ticks = 60 * (skill_levels[TenshiLevelGuardianKeystone] + 2);
@@ -2107,11 +2116,11 @@ void Tenshi::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8) {
-            float packet[3] = {-10.0f, 20.0f, 3.0f};
+            float params[3] = {-10.0f, 20.0f, 3.0f};
             int direction = static_cast<unsigned char>(facing);
             float y = position_y + 115.0;
             float x = 70 * static_cast<signed char>(direction) + position_x;
-            spawn_owned_object_via_manager(TenshiObjectHisouNoIkou, x, y, direction, 1, packet, 3);
+            spawn_owned_object_via_manager(TenshiObjectHisouNoIkou, x, y, direction, 1, params, 3);
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2129,11 +2138,11 @@ void Tenshi::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8) {
-            float packet[3] = {-10.0f, 20.0f, 3.0f};
+            float params[3] = {-10.0f, 20.0f, 3.0f};
             int direction = static_cast<unsigned char>(facing);
             float y = position_y + 115.0;
             float x = 70 * static_cast<signed char>(direction) + static_cast<double>(position_x);
-            spawn_owned_object_via_manager(TenshiObjectHisouNoIkou, x, y, direction, 1, packet, 3);
+            spawn_owned_object_via_manager(TenshiObjectHisouNoIkou, x, y, direction, 1, params, 3);
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2318,27 +2327,27 @@ void Tenshi::update_action()
             if (frame_index == 1)
                 play_character_sound(14);
             if (!frame_timer && frame_index == 2 && skill_levels[TenshiLevelHisouNoKen] >= 4) {
-                float packet[3];
-                packet[1] = 20.0f;
-                packet[2] = 3.0f;
+                float params[3];
+                params[SpawnParamSpeed] = 20.0f;
+                params[SpawnParamVariant] = 3.0f;
                 for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
-                    packet[0] =
+                    params[SpawnParamHeading] =
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) +
                         n * 45.0;
-                    if (packet[0] >= 0.0f && packet[0] <= 180.0f) {
+                    if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f) {
                         int direction = static_cast<unsigned char>(facing);
                         float y = position_y;
                         float x = 150 * static_cast<signed char>(direction) +
                                   static_cast<double>(position_x);
                         spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, x, y, direction, 1,
-                                                       packet, 3);
+                                                       params, 3);
                     } else {
                         int direction = static_cast<unsigned char>(facing);
                         float y = position_y;
                         float x = 150 * static_cast<signed char>(direction) +
                                   static_cast<double>(position_x);
                         spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, x, y, direction, -1,
-                                                       packet, 3);
+                                                       params, 3);
                     }
                 }
             }
@@ -2396,27 +2405,27 @@ void Tenshi::update_action()
             if (frame_index == 1)
                 play_character_sound(14);
             if (!frame_timer && frame_index == 2 && skill_levels[TenshiLevelHisouNoKen] >= 4) {
-                float packet[3];
-                packet[1] = 20.0f;
-                packet[2] = 3.0f;
+                float params[3];
+                params[SpawnParamSpeed] = 20.0f;
+                params[SpawnParamVariant] = 3.0f;
                 for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
-                    packet[0] =
+                    params[SpawnParamHeading] =
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) +
                         n * 45.0;
-                    if (packet[0] >= 0.0f && packet[0] <= 180.0f) {
+                    if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f) {
                         int direction = static_cast<unsigned char>(facing);
                         float y = position_y;
                         float x = 150 * static_cast<signed char>(direction) +
                                   static_cast<double>(position_x);
                         spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, x, y, direction, 1,
-                                                       packet, 3);
+                                                       params, 3);
                     } else {
                         int direction = static_cast<unsigned char>(facing);
                         float y = position_y;
                         float x = 150 * static_cast<signed char>(direction) +
                                   static_cast<double>(position_x);
                         spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, x, y, direction, -1,
-                                                       packet, 3);
+                                                       params, 3);
                     }
                 }
             }
@@ -2507,25 +2516,25 @@ void Tenshi::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             if (flag_4 == 1)
                 spawn_owned_object_via_manager(TenshiObjectScarletThoughtSword,
                                                48 * facing + position_x, position_y + 104.0, facing,
-                                               1, packet, 3);
+                                               1, params, 3);
             else
                 spawn_owned_object_via_manager(TenshiObjectScarletThoughtSword,
                                                position_x + 48 * facing, position_y + 104.0, facing,
-                                               1, packet, 3);
+                                               1, params, 3);
         }
         if (advance_animation())
             set_action(FighterStand);
         if (AT_SEQUENCE_START(1)) {
-            float packet[3] = {0.0f, 0.0f, 4.0f};
+            float params[3] = {0.0f, 0.0f, 4.0f};
             int direction = static_cast<unsigned char>(facing);
             float y = position_y + 104.0;
             float x = position_x - (48 * static_cast<signed char>(direction));
             spawn_owned_object_via_manager(TenshiObjectScarletThoughtSword, x, y, direction, 1,
-                                           packet, 3);
+                                           params, 3);
         }
         if (AT_SEQUENCE_START(5)) {
             set_action(FighterFall);
@@ -2542,21 +2551,21 @@ void Tenshi::update_action()
     case FighterSkillActionLast:
         if (count_0 > 0 && frame_index < 7 && count_0 < 12) {
             random_2 = mt19937_next_u32() % 35u;
-            float packet[3];
-            packet[0] = -20 - random_2;
-            packet[1] = static_cast<short>(mt19937_next_u32() % 5u + 10u);
-            packet[2] = 0.0f;
+            float params[3];
+            params[SpawnParamHeading] = -20 - random_2;
+            params[SpawnParamSpeed] = static_cast<short>(mt19937_next_u32() % 5u + 10u);
+            params[SpawnParamVariant] = 0.0f;
             int direction = static_cast<unsigned char>(facing);
             float x = 20 * static_cast<signed char>(direction) * (count_0 + 1) + position_x;
             spawn_owned_object_via_manager(TenshiObjectUnlistedSkill, x, position_y, direction, 1,
-                                           packet, 3);
-            packet[0] = mt19937_next_u32() % 360u;
-            packet[1] = 0.0f;
-            packet[2] = 1.0f;
+                                           params, 3);
+            params[SpawnParamHeading] = mt19937_next_u32() % 360u;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 1.0f;
             direction = static_cast<unsigned char>(facing);
             x = 20 * static_cast<signed char>(direction) * (count_0 + 1) +
                 static_cast<double>(position_x);
-            spawn_owned_object_via_manager(TenshiObjectShotC, x, position_y, direction, 1, packet,
+            spawn_owned_object_via_manager(TenshiObjectShotC, x, position_y, direction, 1, params,
                                            3);
             if (count_0 == 1) {
                 play_character_sound(0);
@@ -2578,11 +2587,11 @@ void Tenshi::update_action()
             if (frame_index == 8)
                 spell_flash(0, 190.0, 2);
             if (!frame_timer && frame_index == 10) {
-                float packet[3] = {0.0f, 10.0f, 0.0f};
+                float params[3] = {0.0f, 10.0f, 0.0f};
                 spawn_owned_object_via_manager(TenshiObjectFujouDojouNoKen, position_x, position_y,
-                                               facing, 1, packet, 3);
+                                               facing, 1, params, 3);
                 spawn_owned_object_via_manager(TenshiObjectFujouDojouNoKen, position_x, position_y,
-                                               -facing, 1, packet, 3);
+                                               -facing, 1, params, 3);
                 smoke_b_pair();
                 shake_camera(10.0f);
             }
@@ -2595,10 +2604,10 @@ void Tenshi::update_action()
             attack_state.opponent->set_action(FighterHeldDoubledOver);
             attack_state.opponent->zero_velocity_acceleration();
             next_sequence_block();
-            float packet[3] = {0.0f, 4.0f, 0.0f};
+            float params[3] = {0.0f, 4.0f, 0.0f};
             float y = attack_state.opponent->position_y + 100.0;
             spawn_owned_object_via_manager(TenshiObjectHisouHiHisouNoKen,
-                                           attack_state.opponent->position_x, y, 1, 1, packet, 3);
+                                           attack_state.opponent->position_x, y, 1, 1, params, 3);
             play_character_sound(51);
             return;
         }
@@ -2610,8 +2619,9 @@ void Tenshi::update_action()
             if (frame_index == 3)
                 spell_flash(50, 110.0, 2);
             if (!frame_timer && frame_index == 6) {
-                float packet[3] = {0.0f, 20.0f, 3.0f};
-                burst_payload(packet, 12.0f, 30.0, 110, 0.0, false, TenshiObjectHisouNoKenB);
+                float params[3] = {0.0f, 20.0f, 3.0f};
+                spawn_random_heading_ring(params, 12.0f, 30.0, 110, 0.0, false,
+                                          TenshiObjectHisouNoKenB);
             }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) {
@@ -2629,23 +2639,25 @@ void Tenshi::update_action()
         if ((!sequence_index && frame_index <= 3) || sequence_index == 4)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 1) {
-            float packet[3];
-            packet[0] = static_cast<float>(static_cast<unsigned>(selector_random_roll(60))) + 80.0;
-            packet[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(10))) + 5.0;
-            packet[2] = 2.0f;
+            float params[3];
+            params[SpawnParamHeading] =
+                static_cast<float>(static_cast<unsigned>(selector_random_roll(60))) + 80.0;
+            params[SpawnParamSpeed] =
+                static_cast<float>(static_cast<unsigned>(selector_random_roll(10))) + 5.0;
+            params[SpawnParamVariant] = 2.0f;
             int direction = static_cast<unsigned char>(facing);
             float y = position_y + 166.0;
             float x = 45 * static_cast<signed char>(direction) + position_x;
-            spawn_owned_object_via_manager(TenshiObjectTendouZehiNoKen, x, y, direction, 1, packet,
+            spawn_owned_object_via_manager(TenshiObjectTendouZehiNoKen, x, y, direction, 1, params,
                                            3);
             if (sequence_time % 2 == 0) {
-                packet[1] = 0.5f;
-                packet[2] = 3.0f;
+                params[SpawnParamGrowth1] = 0.5f;
+                params[SpawnParamVariant] = 3.0f;
                 direction = static_cast<unsigned char>(facing);
                 y = position_y + 166.0;
                 x = 45 * static_cast<signed char>(direction) + static_cast<double>(position_x);
                 spawn_owned_object_via_manager(TenshiObjectTendouZehiNoKen, x, y, direction, 1,
-                                               packet, 3);
+                                               params, 3);
             }
             if (sequence_time >= 20) {
                 next_sequence_block();
@@ -2672,15 +2684,16 @@ void Tenshi::update_action()
             if (frame_index == 2)
                 spell_flash(-25, 160.0, 3);
             if (!frame_timer && frame_index == 9) {
-                float packet[3] = {0.0f, 25.0f, 3.0f};
-                burst_payload(packet, 18.0f, 20.0, 100, 0.0, false, TenshiObjectHisouNoKenB);
+                float params[3] = {0.0f, 25.0f, 3.0f};
+                spawn_random_heading_ring(params, 18.0f, 20.0, 100, 0.0, false,
+                                          TenshiObjectHisouNoKenB);
                 velocity_x = 15.0f;
                 velocity_y = 35.0f;
                 acceleration_y = 0.5f;
                 play_character_sound(50);
-                packet[2] = 4.0f;
+                params[SpawnParamVariant] = 4.0f;
                 spawn_owned_object_via_manager(TenshiObjectTendouZehiNoKen, position_x, position_y,
-                                               facing, -1, packet, 3);
+                                               facing, -1, params, 3);
             }
         }
         return;
@@ -2693,15 +2706,16 @@ void Tenshi::update_action()
             if (frame_index == 8)
                 spell_flash(0, 190.0, 5);
             if (!frame_timer && frame_index == 11) {
-                float packet[3] = {0.0f, 10.0f, 0.0f};
+                float params[3] = {0.0f, 10.0f, 0.0f};
                 spawn_owned_object_via_manager(TenshiObjectSenyuuKourakuNoKen, position_x,
-                                               position_y, facing, 1, packet, 3);
+                                               position_y, facing, 1, params, 3);
                 smoke_b_pair();
                 shake_camera(3.0f);
                 play_character_sound(10);
-                packet[1] = 20.0f;
-                packet[2] = 1.0f;
-                burst_payload(packet, 8.0f, 45.0, 0, 0.0, false, TenshiObjectHisouNoKenB);
+                params[SpawnParamSpeed] = 20.0f;
+                params[SpawnParamVariant] = 1.0f;
+                spawn_random_heading_ring(params, 8.0f, 45.0, 0, 0.0, false,
+                                          TenshiObjectHisouNoKenB);
             }
         }
         return;
@@ -2710,9 +2724,9 @@ void Tenshi::update_action()
         show_spell_background(2, 2);
         if (flag_0 == 1) {
             roll_0 = static_cast<unsigned>(selector_random_roll(360));
-            float packet[3] = {roll_0 + 180.0, 300.0f, 3.0f};
+            float params[3] = {roll_0 + 180.0, 300.0f, 3.0f};
             spawn_owned_object_via_manager(TenshiObjectTenkeiKishouNoKen, position_x,
-                                           position_y + 100.0, facing, 1, packet, 3);
+                                           position_y + 100.0, facing, 1, params, 3);
         }
         if (advance_animation())
             set_action(FighterStand);
@@ -2728,51 +2742,52 @@ void Tenshi::update_action()
                     flag_0 = 0;
                 if (!frame_timer && frame_index == 6) {
                     if (g_weather == WEATHER_NONE) {
-                        float packet[3] = {0.0f, 40.0f, 0.0f};
+                        float params[3] = {0.0f, 40.0f, 0.0f};
                         int direction = static_cast<unsigned char>(facing);
                         float y = position_y + 90.0;
                         float x = 120 * static_cast<signed char>(direction) +
                                   static_cast<double>(position_x);
                         spawn_owned_object_via_manager(TenshiObjectTenkeiKishouNoKen, x, y,
-                                                       direction, 1, packet, 3);
+                                                       direction, 1, params, 3);
                     } else {
-                        float packet[3];
-                        packet[0] = 0.0f;
+                        float params[3];
+                        params[SpawnParamHeading] = 0.0f;
                         g_weather_timer = 0;
-                        packet[1] = 60.0f;
-                        packet[2] = 6.0f;
+                        params[SpawnParamSpeed] = 60.0f;
+                        params[SpawnParamVariant] = 6.0f;
                         int direction = static_cast<unsigned char>(facing);
                         float y = position_y + 90.0;
                         float x = 120 * static_cast<signed char>(direction) + position_x;
                         spawn_owned_object_via_manager(TenshiObjectTenkeiKishouNoKen, x, y,
-                                                       direction, 1, packet, 3);
+                                                       direction, 1, params, 3);
                         for (int n = 0; n < 4; ++n) {
-                            packet[0] = static_cast<unsigned>(selector_random_roll(360));
-                            packet[1] =
+                            params[SpawnParamHeading] =
+                                static_cast<unsigned>(selector_random_roll(360));
+                            params[SpawnParamSpeed] =
                                 static_cast<float>(static_cast<unsigned>(selector_random_roll(5))) +
                                 5.0;
-                            packet[2] = 7.0f;
+                            params[SpawnParamVariant] = 7.0f;
                             direction = static_cast<unsigned char>(facing);
                             y = position_y + 90.0;
                             x = 120 * static_cast<signed char>(direction) +
                                 static_cast<double>(position_x);
                             spawn_owned_object_via_manager(TenshiObjectTenkeiKishouNoKen, x, y,
-                                                           direction, 1, packet, 3);
+                                                           direction, 1, params, 3);
                         }
                     }
                     // Mode 1 writes only slot 2; slots 0 and 1 are not initialized.
-                    float packet[3];
-                    packet[2] = 1.0f;
+                    float params[3];
+                    params[SpawnParamVariant] = 1.0f;
                     int direction = static_cast<unsigned char>(facing);
                     float y = position_y + 90.0;
                     float x =
                         120 * static_cast<signed char>(direction) + static_cast<double>(position_x);
                     spawn_owned_object_via_manager(TenshiObjectTenkeiKishouNoKen, x, y, direction,
-                                                   1, packet, 3);
-                    packet[1] = 20.0f;
-                    packet[2] = 5.0f;
-                    burst_payload(packet, 12.0f, 30.0, 120, 90.0, false,
-                                  TenshiObjectTenkeiKishouNoKen);
+                                                   1, params, 3);
+                    params[SpawnParamSpeed] = 20.0f;
+                    params[SpawnParamVariant] = 5.0f;
+                    spawn_random_heading_ring(params, 12.0f, 30.0, 120, 90.0, false,
+                                              TenshiObjectTenkeiKishouNoKen);
                     play_character_sound(55);
                 }
             }
@@ -2799,9 +2814,9 @@ void Tenshi::update_action()
             velocity_y = -50.0f;
             attack_state.remaining_hits = 1;
             play_character_sound(53);
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(TenshiObjectKanameishiPress, position_x, position_y,
-                                           facing, -1, packet, 3);
+                                           facing, -1, params, 3);
             return;
         }
         if (sequence_index == 3) {
@@ -2812,19 +2827,19 @@ void Tenshi::update_action()
                 shake_camera(20.0f);
                 select_sequence(4);
                 position_y = stage_surface_height_at_x(this) + 150.0;
-                float packet[3] = {0.0f, 25.0f, 1.0f};
+                float params[3] = {0.0f, 25.0f, 1.0f};
                 for (float n = 0.0f; n < 18.0f; n = n + 1.0) {
-                    packet[0] =
+                    params[SpawnParamHeading] =
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(30))) +
                         n * 20.0;
-                    if (packet[0] >= 0.0f && packet[0] <= 180.0f)
+                    if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f)
                         spawn_owned_object_via_manager(
                             TenshiObjectHisouNoKenB, 100 * facing + position_x,
-                            stage_surface_height_at_x(this), facing, 1, packet, 3);
+                            stage_surface_height_at_x(this), facing, 1, params, 3);
                     else
                         spawn_owned_object_via_manager(
                             TenshiObjectHisouNoKenB, 100 * facing + static_cast<double>(position_x),
-                            stage_surface_height_at_x(this), facing, -1, packet, 3);
+                            stage_surface_height_at_x(this), facing, -1, params, 3);
                 }
                 play_character_sound(54);
                 return;
@@ -2847,8 +2862,9 @@ void Tenshi::update_action()
             if (frame_index == 2)
                 spell_flash(-25, 160.0, 3);
             if (!frame_timer && frame_index == 9) {
-                float packet[3] = {0.0f, 25.0f, 3.0f};
-                burst_payload(packet, 18.0f, 20.0, 100, 0.0, false, TenshiObjectHisouNoKenB);
+                float params[3] = {0.0f, 25.0f, 3.0f};
+                spawn_random_heading_ring(params, 18.0f, 20.0, 100, 0.0, false,
+                                          TenshiObjectHisouNoKenB);
                 velocity_x = 7.0f;
                 velocity_y = 35.0f;
                 acceleration_y = 0.5f;
@@ -2873,29 +2889,29 @@ void Tenshi::update_action()
         if (AT_SEQUENCE_START(1)) {
             shake_camera(10.0f);
             play_character_sound(57);
-            float packet[3];
+            float params[3];
             for (float n = 0.0f; n < 12.0f; n = n + 1.0) {
-                packet[0] = n * 30.0;
-                packet[1] = 30.0f;
-                packet[2] = 1.0f;
-                if (std::sin(packet[0]) > 0.0)
+                params[SpawnParamHeading] = n * 30.0;
+                params[SpawnParamSpeed] = 30.0f;
+                params[SpawnParamVariant] = 1.0f;
+                if (std::sin(params[SpawnParamHeading]) > 0.0)
                     spawn_owned_object_via_manager(TenshiObjectMunenMusou, position_x, position_y,
-                                                   facing, -1, packet, 3);
+                                                   facing, -1, params, 3);
                 else
                     spawn_owned_object_via_manager(TenshiObjectMunenMusou, position_x, position_y,
-                                                   facing, 1, packet, 3);
+                                                   facing, 1, params, 3);
             }
-            packet[0] = 0.0f;
-            packet[1] = 0.0f;
-            packet[2] = 0.0f;
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(TenshiObjectMunenMusou, position_x, position_y, facing,
-                                           1, packet, 3);
-            packet[2] = 2.0f;
+                                           1, params, 3);
+            params[SpawnParamVariant] = 2.0f;
             spawn_owned_object_via_manager(TenshiObjectMunenMusou, position_x, position_y + 100.0,
-                                           facing, -1, packet, 3);
-            packet[2] = 3.0f;
+                                           facing, -1, params, 3);
+            params[SpawnParamVariant] = 3.0f;
             spawn_owned_object_via_manager(TenshiObjectMunenMusou, position_x, position_y + 100.0,
-                                           facing, 1, packet, 3);
+                                           facing, 1, params, 3);
         }
         if (!sequence_index && !frame_timer && frame_index == 3)
             spell_flash(-72, 178.0, 4);
@@ -2921,12 +2937,12 @@ void Tenshi::update_action()
         if (AT_SEQUENCE_START(1)) {
             shake_camera(10.0f);
             play_character_sound(56);
-            float packet[3] = {15.0f, 0.0f, 3.0f};
+            float params[3] = {15.0f, 0.0f, 3.0f};
             int direction = static_cast<unsigned char>(facing);
             float y = position_y + 130.0;
             float x = 90 * static_cast<signed char>(direction) + static_cast<double>(position_x);
             spawn_owned_object_via_manager(TenshiObjectScarletWeatherRhapsody, x, y, direction, 1,
-                                           packet, 3);
+                                           params, 3);
         }
         if (!sequence_index && !frame_timer && frame_index == 8)
             spell_flash(-55, 220.0, 5);
@@ -2959,12 +2975,12 @@ void Tenshi::update_action()
         if (AT_SEQUENCE_START(1)) {
             shake_camera(10.0f);
             play_character_sound(56);
-            float packet[3] = {15.0f, 0.0f, 3.0f};
+            float params[3] = {15.0f, 0.0f, 3.0f};
             int direction = static_cast<unsigned char>(facing);
             float y = position_y + 130.0;
             float x = 90 * static_cast<signed char>(direction) + static_cast<double>(position_x);
             spawn_owned_object_via_manager(TenshiObjectScarletWeatherRhapsody, x, y, direction, 1,
-                                           packet, 3);
+                                           params, 3);
         }
         if (!sequence_index && !frame_timer && frame_index == 8)
             spell_flash(-55, 220.0, 5);
@@ -3012,11 +3028,11 @@ void Tenshi::update_action()
         if (advance_animation())
             set_action(FighterStoryIdle);
         if (AT_SEQUENCE_START(1)) {
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             int direction = static_cast<unsigned char>(facing);
             float y = position_y + 115.0;
             float x = 80 * static_cast<signed char>(direction) + static_cast<double>(position_x);
-            spawn_owned_object_via_manager(TenshiStoryObjectSkyStone, x, y, direction, 1, packet,
+            spawn_owned_object_via_manager(TenshiStoryObjectSkyStone, x, y, direction, 1, params,
                                            3);
         }
         return;
@@ -3039,18 +3055,19 @@ void Tenshi::update_action()
                 segment_2 = position_x / 160.0;
                 if (!terrain_targets_active) {
                     terrain_targets_active = 1;
-                    float packet[3] = {0.0f, 0.0f, 0.0f};
+                    float params[3] = {0.0f, 0.0f, 0.0f};
                     for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
-                        packet[2] = n;
+                        params[SpawnParamVariant] = n;
                         spawn_owned_object_via_manager(QUAKE_TERRAIN_SEGMENT, n * 160.0 + 80.0,
-                                                       0.0f, 1, -1, packet, 3);
+                                                       0.0f, 1, -1, params, 3);
                     }
                 }
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 shake_camera(5.0f);
-                float packet[3] = {0.0f, 20.0f, 1.0f};
-                burst_payload(packet, 8.0f, 45.0, 0, 0.0, false, TenshiObjectHisouNoKenB);
+                float params[3] = {0.0f, 20.0f, 1.0f};
+                spawn_random_heading_ring(params, 8.0f, 45.0, 0, 0.0, false,
+                                          TenshiObjectHisouNoKenB);
                 next_sequence_block();
             }
             break;
@@ -3125,7 +3142,7 @@ void Tenshi::update_action()
     case TenshiEarthCalmingStoneAlternatePattern:
         if (sequence_index == 1) {
             if (count_0 % 5 == 0 && counter_0 <= 5.0f) {
-                float packet[3] = {counter_0, 0.0f, 0.0f};
+                float params[3] = {counter_0, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(
                     TenshiStoryObjectEarthCalmingStone,
                     (static_cast<double>(
@@ -3133,17 +3150,17 @@ void Tenshi::update_action()
                      200.0 + 200.0 * counter_0) *
                             facing +
                         position_x,
-                    -100.0f, facing, 1, packet, 3);
-                packet[0] = counter_0 + 6.0;
-                packet[1] = 0.0f;
-                packet[2] = 0.0f;
+                    -100.0f, facing, 1, params, 3);
+                params[SpawnParamOrdinal0] = counter_0 + 6.0;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(
                     TenshiStoryObjectEarthCalmingStone,
                     position_x - (static_cast<double>(static_cast<float>(
                                       static_cast<unsigned>(selector_random_roll(100)))) +
                                   200.0 + 200.0 * counter_0) *
                                      facing,
-                    -100.0f, facing, 1, packet, 3);
+                    -100.0f, facing, 1, params, 3);
                 counter_0 += 1.0;
             }
             if (count_0 >= 120) {
@@ -3179,12 +3196,12 @@ void Tenshi::update_action()
             policy_scale = 0.6f;
         }
         if (!sequence_index && !frame_timer && frame_index == 8) {
-            float packet[3] = {-10.0f, 20.0f, 8.0f};
+            float params[3] = {-10.0f, 20.0f, 8.0f};
             int direction = static_cast<unsigned char>(facing);
             float y = position_y + 115.0;
             float x = 70 * static_cast<signed char>(direction) + static_cast<double>(position_x);
             spawn_owned_object_via_manager(TenshiStoryObjectEarthCalmingStone, x, y, direction, 1,
-                                           packet, 3);
+                                           params, 3);
         }
         if ((sequence_index == 1 && sequence_time >= 180) ||
             (sequence_index == 2 && sequence_time >= 120))
@@ -3202,11 +3219,11 @@ void Tenshi::update_action()
             play_character_sound(10);
             if (!terrain_targets_active) {
                 terrain_targets_active = 1;
-                float packet[3] = {0.0f, 0.0f, 0.0f};
+                float params[3] = {0.0f, 0.0f, 0.0f};
                 for (float n = 0.0f; n < 8.0f; n = n + 1.0) {
-                    packet[2] = n;
+                    params[SpawnParamVariant] = n;
                     spawn_owned_object_via_manager(BACKDROP_TERRAIN_SEGMENT, n * 160.0 + 80.0, 0.0f,
-                                                   1, -1, packet, 3);
+                                                   1, -1, params, 3);
                 }
             }
             int start_index = position_x / 160.0;
@@ -3280,22 +3297,22 @@ void Tenshi::update_action()
             if (sequence_time % interval == 0) {
                 play_character_sound(1);
                 angle_0 += 20.0;
-                float packet[3];
-                packet[0] = angle_0;
-                packet[1] = (static_cast<unsigned>(selector_random_roll(4))) + speed;
-                packet[2] = 0.0f;
+                float params[3];
+                params[SpawnParamHeading] = angle_0;
+                params[SpawnParamSpeed] = (static_cast<unsigned>(selector_random_roll(4))) + speed;
+                params[SpawnParamVariant] = 0.0f;
                 int direction = static_cast<unsigned char>(facing);
                 float y = position_y + 290.0;
                 float x = 40 * static_cast<signed char>(direction) + position_x;
                 spawn_owned_object_via_manager(TenshiStoryObjectWorldOverlook, x, y, direction, 1,
-                                               packet, 3);
-                packet[0] = angle_0 + 180.0;
-                packet[1] = (static_cast<unsigned>(selector_random_roll(4))) + speed;
+                                               params, 3);
+                params[SpawnParamHeading] = angle_0 + 180.0;
+                params[SpawnParamSpeed] = (static_cast<unsigned>(selector_random_roll(4))) + speed;
                 direction = static_cast<unsigned char>(facing);
                 y = position_y + 290.0;
                 x = 40 * static_cast<signed char>(direction) + position_x;
                 spawn_owned_object_via_manager(TenshiStoryObjectWorldOverlook, x, y, direction, 1,
-                                               packet, 3);
+                                               params, 3);
             }
             if (sequence_time >= duration) {
                 next_sequence_block();
@@ -3457,9 +3474,10 @@ void Tenshi::update_action()
             velocity_y = -5.0f;
             if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                 shake_camera(5.0f);
-                float packet[3] = {0.0f, 20.0f, 1.0f};
+                float params[3] = {0.0f, 20.0f, 1.0f};
                 play_character_sound(2);
-                burst_payload(packet, 8.0f, 45.0, 0, 0.0, false, TenshiObjectHisouNoKenB);
+                spawn_random_heading_ring(params, 8.0f, 45.0, 0, 0.0, false,
+                                          TenshiObjectHisouNoKenB);
                 next_sequence_block();
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -3514,8 +3532,9 @@ void Tenshi::update_action()
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 shake_camera(5.0f);
-                float packet[3] = {0.0f, 20.0f, 1.0f};
-                burst_payload(packet, 8.0f, 45.0, 0, 0.0, false, TenshiObjectHisouNoKenB);
+                float params[3] = {0.0f, 20.0f, 1.0f};
+                spawn_random_heading_ring(params, 8.0f, 45.0, 0, 0.0, false,
+                                          TenshiObjectHisouNoKenB);
                 play_character_sound(2);
             }
         }
@@ -3545,8 +3564,9 @@ void Tenshi::update_action()
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 shake_camera(5.0f);
-                float packet[3] = {0.0f, 20.0f, 1.0f};
-                burst_payload(packet, 8.0f, 45.0, 0, 0.0, false, TenshiObjectHisouNoKenB);
+                float params[3] = {0.0f, 20.0f, 1.0f};
+                spawn_random_heading_ring(params, 8.0f, 45.0, 0, 0.0, false,
+                                          TenshiObjectHisouNoKenB);
                 play_character_sound(2);
             }
         }
@@ -3577,8 +3597,9 @@ void Tenshi::update_action()
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 shake_camera(5.0f);
-                float packet[3] = {0.0f, 20.0f, 1.0f};
-                burst_payload(packet, 8.0f, 45.0, 0, 0.0, false, TenshiObjectHisouNoKenB);
+                float params[3] = {0.0f, 20.0f, 1.0f};
+                spawn_random_heading_ring(params, 8.0f, 45.0, 0, 0.0, false,
+                                          TenshiObjectHisouNoKenB);
                 play_character_sound(2);
             }
         }

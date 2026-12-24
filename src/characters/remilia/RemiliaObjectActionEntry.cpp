@@ -40,12 +40,12 @@ void RemiliaObject::finalize_action()
             attack_state.remaining_hits = 1;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = spawn_params[SpawnParamHeading];
-            float payload[3];
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0.0f;
-            payload[2] = 1.0f;
+            float params[3];
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 1.0f;
             spawn_parented_related_object(RemiliaObjectShotB, position_x, position_y, facing, -1,
-                                          payload, 3);
+                                          params, 3);
         }
         if (sequence_index == 1)
             rotation_z = spawn_params[SpawnParamHeading];
@@ -239,12 +239,12 @@ void RemiliaObject::finalize_action()
         if (sequence_index == 2) {
             rotation_z = spawn_params[SpawnParamHeading];
             attack_state.remaining_hits = 5;
-            float payload[3];
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0.0f;
-            payload[2] = 6.0f;
+            float params[3];
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 6.0f;
             spawn_parented_related_object(RemiliaObjectSpearTheGungnir, position_x, position_y,
-                                          facing, 1, payload, 3);
+                                          facing, 1, params, 3);
         }
         if (sequence_index == 3)
             rotation_z = spawn_params[SpawnParamHeading];

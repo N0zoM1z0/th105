@@ -61,9 +61,8 @@ void AyaObject::finalize_action()
 
     // No move creates this object.
     case 803: {
-        float *const heading = spawn_params;
         attack_state.remaining_hits = 1;
-        select_sequence(heading[2]);
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             attack_state.remaining_hits = 3;
         return;
@@ -79,9 +78,8 @@ void AyaObject::finalize_action()
         scale_x = 2.0f;
         scale_y = 2.0f;
         rotation_z = unsigned_mt_mod_as_float(360);
-        float *const heading = spawn_params;
         rotation_x = 65.0f;
-        set_velocity_polar(heading[0], heading[1]);
+        set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         select_sequence(spawn_params[SpawnParamVariant]);
         return;
     }
@@ -132,9 +130,8 @@ void AyaObject::finalize_action()
 
     case AyaObjectTenguNameshi: {
         {
-            float *const heading = spawn_params;
             attack_state.skill_index = 9;
-            select_sequence(heading[2]);
+            select_sequence(spawn_params[SpawnParamVariant]);
         }
         int const sequence = sequence_index;
         switch (sequence) {
@@ -149,12 +146,11 @@ void AyaObject::finalize_action()
             return;
         }
         case 0: {
-            float *const heading = spawn_params;
             attack_state.remaining_hits = 1;
-            rotation_z = heading[0];
-            float payload[3] = {0.0f, 0.0f, 1.0f};
+            rotation_z = spawn_params[SpawnParamHeading];
+            float child_params[3] = {0.0f, 0.0f, 1.0f};
             spawn_unparented_related_object(AyaObjectTenguNameshi, position_x, position_y, facing,
-                                            1, payload, 3);
+                                            1, child_params, 3);
             return;
         }
         }
@@ -175,19 +171,17 @@ void AyaObject::finalize_action()
             rotation_z = unsigned_mt_mod_as_float(360);
         }
         if (sequence_index == 4 || sequence_index == 5 || sequence_index == 6) {
-            float *const heading = spawn_params;
-            rotation_z = heading[0];
+            rotation_z = spawn_params[SpawnParamHeading];
         }
         return;
     }
 
     case AyaObjectTenguDownburst: {
         {
-            float *const heading = spawn_params;
             attack_state.skill_index = 6;
             attack_state.remaining_hits = 1;
-            rotation_z = heading[0];
-            select_sequence(heading[2]);
+            rotation_z = spawn_params[SpawnParamHeading];
+            select_sequence(spawn_params[SpawnParamVariant]);
         }
         if (sequence_index == 1) {
             if (selector_random_roll(100) <= 49u)
@@ -196,8 +190,7 @@ void AyaObject::finalize_action()
                 rate_1 = -1.0f;
         }
         if (sequence_index == 3) {
-            float *const heading = spawn_params;
-            velocity_x = heading[1];
+            velocity_x = spawn_params[SpawnParamSpeed];
             velocity_y = 0.0f;
         }
         if (sequence_index == 5)
@@ -211,9 +204,8 @@ void AyaObject::finalize_action()
 
     case AyaObjectTenguDrum: {
         {
-            float *const heading = spawn_params;
             attack_state.skill_index = 10;
-            select_sequence(heading[2]);
+            select_sequence(spawn_params[SpawnParamVariant]);
         }
         int const sequence = sequence_index;
         switch (sequence) {
@@ -228,12 +220,11 @@ void AyaObject::finalize_action()
             return;
         }
         case 0: {
-            float *const heading = spawn_params;
             attack_state.remaining_hits = 1;
-            rotation_z = heading[0];
-            float payload[3] = {0.0f, 0.0f, 1.0f};
+            rotation_z = spawn_params[SpawnParamHeading];
+            float child_params[3] = {0.0f, 0.0f, 1.0f};
             spawn_unparented_related_object(AyaObjectTenguDrum, position_x, position_y, facing, 1,
-                                            payload, 3);
+                                            child_params, 3);
             return;
         }
         }
@@ -367,28 +358,26 @@ void AyaObject::finalize_action()
             scale_y = 0.25f;
             select_sequence(spawn_params[SpawnParamVariant]);
             if (sequence_index == 1) {
-                float *const heading = spawn_params;
-                rotation_x = heading[0];
-                rotation_y = heading[1];
+                rotation_x = spawn_params[SpawnParamTilt0];
+                rotation_y = spawn_params[SpawnParamTilt1];
             }
             return;
         }
 
     case AyaObjectSarutahikoGuidance: {
-        float *const heading = spawn_params;
         scale_x = 3.0f;
         scale_y = 2.0f;
-        rotation_z = heading[0];
-        select_sequence(heading[1]);
+        rotation_z = spawn_params[SpawnParamHeading];
+        select_sequence(spawn_params[SpawnParamSelector1]);
         return;
     }
 
     case AyaStoryObjectSarutahikoGuidance: {
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            float payload[3] = {0.0f, 0.0f, 1.0f};
+            float params[3] = {0.0f, 0.0f, 1.0f};
             spawn_parented_related_object(AyaStoryObjectSarutahikoGuidance, position_x,
-                                          position_y + 100.0f, facing, 1, payload, 3);
+                                          position_y + 100.0f, facing, 1, params, 3);
             attack_state.remaining_hits = 1;
         }
         if (sequence_index == 1) {

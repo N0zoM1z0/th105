@@ -13,15 +13,15 @@ namespace th105 {
 
 __forceinline static void select_requested_sequence(::SakuyaObject *entry)
 {
-    if (entry->spawn_params[CharacterObject::SpawnParamVariant] > 0.0f)
-        entry->select_sequence(entry->spawn_params[CharacterObject::SpawnParamVariant]);
+    if (entry->spawn_params[SpawnParamVariant] > 0.0f)
+        entry->select_sequence(entry->spawn_params[SpawnParamVariant]);
 }
 
-__forceinline static void spawn_entry_child(::SakuyaObject *entry, int action, const float *payload,
+__forceinline static void spawn_entry_child(::SakuyaObject *entry, int action, const float *params,
                                             int count)
 {
     entry->spawn_parented_related_object(action, entry->position_x, entry->position_y,
-                                         entry->facing, -1, payload, count);
+                                         entry->facing, -1, params, count);
 }
 
 __forceinline static float random_float(int n)
@@ -49,37 +49,37 @@ void SakuyaObject::finalize_action()
     work_short_4 = 0;
     switch (current_action) {
     case SakuyaObjectShot6B: {
-        float payload[4];
+        float params[4];
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         select_requested_sequence(this);
         if (sequence_index <= 2) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0.0f;
-            payload[2] = 3.0f;
-            spawn_entry_child(this, SakuyaObjectShot6B, payload, 3);
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 3.0f;
+            spawn_entry_child(this, SakuyaObjectShot6B, params, 3);
         }
         if (sequence_index >= 4 && sequence_index <= 6) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0.0f;
-            payload[2] = 7.0f;
-            spawn_entry_child(this, SakuyaObjectShot6B, payload, 3);
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 7.0f;
+            spawn_entry_child(this, SakuyaObjectShot6B, params, 3);
         }
         return;
     }
     case SakuyaObjectShotCA: {
-        float payload[4];
+        float params[4];
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         select_requested_sequence(this);
         if (sequence_index <= 2) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0.0f;
-            payload[2] = 3.0f;
-            spawn_entry_child(this, SakuyaObjectShotCA, payload, 3);
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 3.0f;
+            spawn_entry_child(this, SakuyaObjectShotCA, params, 3);
         }
         return;
     }
@@ -91,17 +91,17 @@ void SakuyaObject::finalize_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         return;
     case SakuyaObjectShotCB: {
-        float payload[4];
+        float params[4];
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         alpha_1 = 255.0f;
         select_requested_sequence(this);
         if (sequence_index == 0 || sequence_index == 3) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            payload[0] = rotation_z;
-            payload[1] = 0.0f;
-            payload[2] = 2.0f;
-            spawn_entry_child(this, SakuyaObjectShotCB, payload, 3);
+            params[SpawnParamHeading] = rotation_z;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 2.0f;
+            spawn_entry_child(this, SakuyaObjectShotCB, params, 3);
         }
         return;
     }
@@ -124,31 +124,31 @@ void SakuyaObject::finalize_action()
         select_requested_sequence(this);
         return;
     case SakuyaObjectBounceNoBounce: {
-        float payload[4];
+        float params[4];
         attack_state.skill_index = 1;
         attack_state.remaining_hits = 3;
         select_requested_sequence(this);
         if (sequence_index == 0) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = -atan2_degrees(velocity_y, velocity_x);
-            payload[0] = rotation_z;
-            payload[1] = 0.0f;
-            payload[2] = 3.0f;
-            spawn_entry_child(this, SakuyaObjectBounceNoBounce, payload, 3);
+            params[SpawnParamHeading] = rotation_z;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 3.0f;
+            spawn_entry_child(this, SakuyaObjectBounceNoBounce, params, 3);
         }
         return;
     }
     case SakuyaObjectMagicStarSword: {
-        float payload[4];
+        float params[4];
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         select_requested_sequence(this);
         if (sequence_index == 0) {
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0.0f;
-            payload[2] = 1.0f;
-            spawn_entry_child(this, SakuyaObjectMagicStarSword, payload, 3);
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 1.0f;
+            spawn_entry_child(this, SakuyaObjectMagicStarSword, params, 3);
         }
         return;
     }
@@ -191,7 +191,7 @@ void SakuyaObject::finalize_action()
             radius_0 = 0.6f;
         return;
     case SakuyaObjectSquareRicochet: {
-        float payload[4];
+        float params[4];
         attack_state.skill_index = 5;
         if (owner_character->skill_levels[SakuyaLevelSquareRicochet] == 4) {
             attack_state.remaining_hits = 6;
@@ -207,10 +207,10 @@ void SakuyaObject::finalize_action()
         if (sequence_index == 0) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = -atan2_degrees(velocity_y, velocity_x);
-            payload[0] = rotation_z;
-            payload[1] = 0.0f;
-            payload[2] = 3.0f;
-            spawn_entry_child(this, SakuyaObjectSquareRicochet, payload, 3);
+            params[SpawnParamHeading] = rotation_z;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 3.0f;
+            spawn_entry_child(this, SakuyaObjectSquareRicochet, params, 3);
         }
         return;
     }
@@ -268,18 +268,18 @@ void SakuyaObject::finalize_action()
         return;
     }
     case SakuyaObjectNightMistMurderer: {
-        float payload[4];
+        float params[4];
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         select_requested_sequence(this);
         if (sequence_index == 1) {
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0.0f;
-            payload[2] = 4.0f;
-            payload[3] = 0.0f;
-            spawn_entry_child(this, SakuyaObjectNightMistMurderer, payload, 4);
-            payload[2] = 5.0f;
-            spawn_entry_child(this, SakuyaObjectNightMistMurderer, payload, 4);
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 4.0f;
+            params[SpawnParamDuration3] = 0.0f;
+            spawn_entry_child(this, SakuyaObjectNightMistMurderer, params, 4);
+            params[SpawnParamVariant] = 5.0f;
+            spawn_entry_child(this, SakuyaObjectNightMistMurderer, params, 4);
         }
         return;
     }
@@ -311,82 +311,82 @@ void SakuyaObject::finalize_action()
         }
         return;
     case SakuyaObjectSilverBound: {
-        float payload[4];
+        float params[4];
         attack_state.remaining_hits = 1;
         select_requested_sequence(this);
         if (sequence_index == 0) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = -atan2_degrees(velocity_y, velocity_x);
-            payload[0] = rotation_z;
-            payload[1] = 0.0f;
-            payload[2] = 3.0f;
-            spawn_entry_child(this, SakuyaObjectSilverBound, payload, 3);
+            params[SpawnParamHeading] = rotation_z;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 3.0f;
+            spawn_entry_child(this, SakuyaObjectSilverBound, params, 3);
         }
         return;
     }
     case SakuyaObjectEternalMeek: {
-        float payload[4];
+        float params[4];
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         select_requested_sequence(this);
         if (sequence_index == 0 || sequence_index == 1) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (sequence_index == 0) {
-                payload[0] = spawn_params[SpawnParamHeading];
-                payload[1] = 0.0f;
-                payload[2] = 2.0f;
-                spawn_entry_child(this, SakuyaObjectEternalMeek, payload, 3);
+                params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 2.0f;
+                spawn_entry_child(this, SakuyaObjectEternalMeek, params, 3);
             }
             if (sequence_index == 1) {
-                payload[0] = spawn_params[SpawnParamHeading];
-                payload[1] = 0.0f;
-                payload[2] = 3.0f;
-                spawn_entry_child(this, SakuyaObjectEternalMeek, payload, 3);
+                params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 3.0f;
+                spawn_entry_child(this, SakuyaObjectEternalMeek, params, 3);
             }
         }
         return;
     }
     case SakuyaObjectLuminesRicochet: {
-        float payload[4];
+        float params[4];
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         select_requested_sequence(this);
         if (sequence_index == 0) {
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0.0f;
-            payload[2] = 1.0f;
-            payload[3] = 0.0f;
-            spawn_entry_child(this, SakuyaObjectLuminesRicochet, payload, 3);
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 1.0f;
+            params[SpawnParamUnread3] = 0.0f;
+            spawn_entry_child(this, SakuyaObjectLuminesRicochet, params, 3);
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 2) {
-            payload[0] = 0.0f;
-            payload[1] = 0.0f;
-            payload[2] = 3.0f;
-            payload[3] = 0.0f;
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 3.0f;
+            params[SpawnParamUnread3] = 0.0f;
             spawn_unparented_related_object(SakuyaObjectLuminesRicochet, position_x, position_y,
-                                            facing, 1, payload, 4);
+                                            facing, 1, params, 4);
         }
         return;
     }
     case SakuyaObjectStopwatch: {
-        float payload[4];
+        float params[4];
         select_requested_sequence(this);
         if (sequence_index == 0) {
             scale_x = 0.0f;
             scale_y = 0.0f;
             color_alpha = 128;
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0.0f;
-            payload[2] = 1.0f;
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 1.0f;
             spawn_parented_related_object(SakuyaObjectStopwatch, position_x, position_y, 1, -1,
-                                          payload, 3);
-            payload[2] = 2.0f;
+                                          params, 3);
+            params[SpawnParamVariant] = 2.0f;
             spawn_parented_related_object(SakuyaObjectStopwatch, position_x, position_y, 1, -1,
-                                          payload, 3);
-            payload[2] = 3.0f;
+                                          params, 3);
+            params[SpawnParamVariant] = 3.0f;
             spawn_parented_related_object(SakuyaObjectStopwatch, position_x, position_y, 1, -1,
-                                          payload, 3);
+                                          params, 3);
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 1) {
@@ -412,37 +412,37 @@ void SakuyaObject::finalize_action()
         return;
     }
     case SakuyaStoryObjectSilverBound: {
-        float payload[4];
+        float params[4];
         attack_state.remaining_hits = 1;
         select_requested_sequence(this);
         if (sequence_index == 0) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             rotation_z = -atan2_degrees(velocity_y, velocity_x);
-            payload[0] = rotation_z;
-            payload[1] = 0.0f;
-            payload[2] = 3.0f;
-            spawn_entry_child(this, SakuyaObjectSilverBound, payload, 3);
+            params[SpawnParamHeading] = rotation_z;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 3.0f;
+            spawn_entry_child(this, SakuyaObjectSilverBound, params, 3);
         }
         return;
     }
     case SakuyaStoryObjectStopwatch: {
-        float payload[4];
+        float params[4];
         select_requested_sequence(this);
         if (sequence_index == 0) {
             scale_x = 0.0f;
             scale_y = 0.0f;
             color_alpha = 128;
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0.0f;
-            payload[2] = 1.0f;
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 1.0f;
             spawn_parented_related_object(SakuyaStoryObjectStopwatch, position_x, position_y, 1, -1,
-                                          payload, 3);
-            payload[2] = 2.0f;
+                                          params, 3);
+            params[SpawnParamVariant] = 2.0f;
             spawn_parented_related_object(SakuyaStoryObjectStopwatch, position_x, position_y, 1, -1,
-                                          payload, 3);
-            payload[2] = 3.0f;
+                                          params, 3);
+            params[SpawnParamVariant] = 3.0f;
             spawn_parented_related_object(SakuyaStoryObjectStopwatch, position_x, position_y, 1, -1,
-                                          payload, 3);
+                                          params, 3);
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
         if (sequence_index == 1) {
@@ -470,17 +470,17 @@ void SakuyaObject::finalize_action()
             attack_state.remaining_hits = 1;
             rotation_z = heading;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0.0f;
-            payload[2] = 8.0f;
-            spawn_entry_child(this, SakuyaStoryObjectStopwatch, payload, 3);
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 8.0f;
+            spawn_entry_child(this, SakuyaStoryObjectStopwatch, params, 3);
         }
         if (sequence_index == 8)
             rotation_z = spawn_params[SpawnParamHeading];
         return;
     }
     case Sakuya::TIME_STOP_KNIFE_VOLLEY: {
-        float payload[4];
+        float params[4];
         rotation_z = spawn_params[SpawnParamHeading];
         select_requested_sequence(this);
         if (sequence_index <= 1) {
@@ -491,18 +491,18 @@ void SakuyaObject::finalize_action()
             attack_state.remaining_hits = 1;
             ignores_time_stop = 1;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0.0f;
-            payload[2] = 3.0f;
-            spawn_entry_child(this, Sakuya::TIME_STOP_KNIFE_VOLLEY, payload, 3);
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 3.0f;
+            spawn_entry_child(this, Sakuya::TIME_STOP_KNIFE_VOLLEY, params, 3);
         }
         if (sequence_index == 2) {
             attack_state.remaining_hits = 1;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0.0f;
-            payload[2] = 3.0f;
-            spawn_entry_child(this, Sakuya::TIME_STOP_KNIFE_VOLLEY, payload, 3);
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 3.0f;
+            spawn_entry_child(this, Sakuya::TIME_STOP_KNIFE_VOLLEY, params, 3);
         }
         if (sequence_index == 3) {
             ignores_time_stop = 1;
@@ -511,7 +511,7 @@ void SakuyaObject::finalize_action()
         return;
     }
     case Sakuya::TIME_STOP_KNIFE_RING: {
-        float payload[4];
+        float params[4];
         rotation_z = spawn_params[SpawnParamHeading];
         select_requested_sequence(this);
         if (sequence_index <= 1) {
@@ -522,18 +522,18 @@ void SakuyaObject::finalize_action()
             attack_state.remaining_hits = 1;
             ignores_time_stop = 1;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0.0f;
-            payload[2] = 3.0f;
-            spawn_entry_child(this, Sakuya::TIME_STOP_KNIFE_RING, payload, 3);
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 3.0f;
+            spawn_entry_child(this, Sakuya::TIME_STOP_KNIFE_RING, params, 3);
         }
         if (sequence_index == 2) {
             attack_state.remaining_hits = 1;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0.0f;
-            payload[2] = 3.0f;
-            spawn_entry_child(this, Sakuya::TIME_STOP_KNIFE_RING, payload, 3);
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 3.0f;
+            spawn_entry_child(this, Sakuya::TIME_STOP_KNIFE_RING, params, 3);
         }
         if (sequence_index == 3) {
             ignores_time_stop = 1;

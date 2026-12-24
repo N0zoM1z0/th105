@@ -128,3 +128,7 @@ enum TenshiStoryCommand {
 };
 
 } // namespace th105
+
+// The Shot C ring keeps each stone's angle on the ring in a fourth float after
+// the three spawn words. The spawner uses it and does not pass it on.
+enum { RingAngle = 3 };

@@ -194,26 +194,26 @@ void Iku::update_control_mode()
             play_character_sound(0);
             float const phase = RANDOM_BELOW(30);
             for (float n = 0.0f; n < count; n += 1.0) {
-                params[0] = n * (360.0 / count) + phase;
-                params[1] = 4.0f;
-                params[2] = 0.0f;
+                params[SpawnParamHeading] = n * (360.0 / count) + phase;
+                params[SpawnParamSpeed] = 4.0f;
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(IkuStoryObjectThunderGarden, position_x,
                                                position_y + 100.0, facing, 1, params, 3);
             }
             if (g_battle_difficulty == DifficultyLunatic) {
                 for (float n = 0.0f; n < count; n += 1.0) {
-                    params[0] = n * (360.0 / count) + phase + 180.0 / count;
-                    params[1] = 6.0f;
-                    params[2] = 0.0f;
+                    params[SpawnParamHeading] = n * (360.0 / count) + phase + 180.0 / count;
+                    params[SpawnParamSpeed] = 6.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(IkuStoryObjectThunderGarden, position_x,
                                                    position_y + 100.0, facing, 1, params, 3);
                 }
             }
         }
         if (story_storm_tick % burst_period == 60) {
-            params[0] = 0.0f;
-            params[1] = 0.0f;
-            params[2] = 4.0f;
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 4.0f;
             storm_burst_next_shot = 1;
             storm_burst_tick = 0;
             spawn_owned_object_via_manager(IkuStoryObjectThunderGarden, position_x,
@@ -236,15 +236,17 @@ void Iku::update_control_mode()
                 break;
             }
             if (storm_burst_tick % 4 == 0) {
-                params[0] = RANDOM_BELOW(360);
-                params[1] = static_cast<float>(RANDOM_BELOW(480)) + 20.0;
-                params[2] = 2.0f;
+                params[SpawnParamHeading] = RANDOM_BELOW(360);
+                params[SpawnParamSpeed] = static_cast<float>(RANDOM_BELOW(480)) + 20.0;
+                params[SpawnParamVariant] = 2.0f;
                 spawn_owned_object_via_manager(
                     IkuStoryObjectThunderGarden,
-                    lookup_orientation_cosine_quantized_abs(-params[0]) * params[1] * facing +
+                    lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                            params[SpawnParamSpeed] * facing +
                         position_x,
-                    lookup_orientation_cosine_quantized_abs(-params[0]) * params[1] + position_y +
-                        100.0,
+                    lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                            params[SpawnParamSpeed] +
+                        position_y + 100.0,
                     facing, 1, params, 3);
                 ++storm_burst_next_shot;
             }

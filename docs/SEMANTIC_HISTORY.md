@@ -8543,7 +8543,7 @@ The earlier scans missed three forms: slots read inside `#define` action bodies
 (they skipped preprocessor lines), numeric spawn-parameter indices, and effect
 ids passed through macros or forwarders. The macro slots now carry their
 handlers' aliases. Spawn parameters have role constants in
-`CharacterObject::SpawnParam` (position offset, velocity, radius, scale, growth,
+`SpawnParam` (`characters/SpawnParams.hpp`; position offset, velocity, radius, scale, growth,
 spin, ordinal, duration, limit, selector and so on, suffixed with the word
 index), and the common effect ids use `EffectIds.hpp`. One wrong alias surfaced
 on the way: the tether petals of `YuyukoObjectKoushiNoRei` read a saved X, not a
@@ -8833,3 +8833,19 @@ The six closures of TH08's semantic playbook, for this tree:
    earlier removal of pointer aliases, now named.
 6. **Memory.** This record and `report-semantic-debt.py --fail`. A scanner can
    reject a placeholder, not a plausible wrong name; that takes reading bodies.
+
+## Second census: what the scanners do not see
+
+A later read of the zero-debt tree found forms no category matched.
+
+**Spawn words at the producers.** Handlers named the words they read, but about
+5,500 stores into the arrays passed at the spawn still used `[0]`, `[1]`, `[2]`.
+Each store now uses the constant that the spawned action's handler uses for that
+word in the sequence it starts in. 178 handler reads were wrong as well: a word
+read as an orbit radius, a scale or a growth step was called `Speed` or
+`Heading`. The constants moved to `characters/SpawnParams.hpp` because fighters
+and objects share them, and the arrays are all called `params`; they had been
+`packet`, `payload`, `request`, `copied` and so on. Eleven `heading` aliases of
+`spawn_params` in Aya's object entry were unnecessary and are gone. The aliases
+left in Reimu's, Komachi's and Sakuya's objects change register use and stay.
+`report-semantic-debt.py` now reports numeric indices of these arrays.

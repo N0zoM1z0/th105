@@ -28,7 +28,7 @@ public:
     __forceinline void dash_dust(bool reverse);
     __forceinline void dash_effects(bool reverse, double height, bool ahead);
     __forceinline void decelerate(double amount, bool clear);
-    __forceinline void emit_shot_c(float *packet, double xoff, double yoff);
+    __forceinline void emit_shot_c(float *params, double xoff, double yoff);
     __forceinline bool at_sequence_start(short seq);
     __forceinline void face_peer();
     __forceinline void fan_shot_c(double spread, double second, float second_speed, double xoff,
@@ -52,12 +52,12 @@ public:
     __forceinline void push_peer_away();
     __forceinline void recovery_jump(float vx);
     __forceinline void ring_dakkon_no_gi_a();
-    __forceinline void ring_dakkon_no_gi_a_at(float *packet, int xoff);
+    __forceinline void ring_dakkon_no_gi_a_at(float *params, int xoff);
     __forceinline void fire_reaper_scythe(float variant, float upgraded_variant);
     __forceinline int signed_facing();
     __forceinline void skill_cost(int wave);
-    __forceinline void spawn_offset(int object, int xoff, double height, float *packet, int count);
-    __forceinline void spawn_ring_dakkon_no_gi_a(float *packet, int xoff);
+    __forceinline void spawn_offset(int object, int xoff, double height, float *params, int count);
+    __forceinline void spawn_ring_dakkon_no_gi_a(float *params, int xoff);
     __forceinline void spell_flash(int xoff, double height, int outcome);
     __forceinline void spell_ground_particles(int object, int random_range, double bias,
                                               double speed, float variant);

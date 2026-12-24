@@ -73,15 +73,15 @@ void PatchouliObject::finalize_action()
             SCALE_RANDOMLY(50, 0.01f, 1.0);
         return;
     case PatchouliObjectSummerRed: {
-        float payload[3];
+        float params[3];
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         attack_state.skill_index = 0;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 6) {
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 0;
-            payload[2] = 4;
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 4;
             SPAWN_UNPARENTED(PatchouliObjectSummerRed, 1, 3);
         }
         if (sequence_index == 0 || sequence_index == 1 || sequence_index == 6)
@@ -189,7 +189,7 @@ void PatchouliObject::finalize_action()
         }
         return;
     case PatchouliObjectAutumnEdge: {
-        float payload[3];
+        float params[3];
         rotation_z = spawn_params[SpawnParamHeading];
         attack_state.skill_index = 3;
         select_sequence(spawn_params[SpawnParamVariant]);
@@ -197,9 +197,9 @@ void PatchouliObject::finalize_action()
             color_alpha = 0;
             offset_0 = position_x - owner_character->position_x;
             offset_1 = position_y - owner_character->position_y;
-            payload[0] = spawn_params[SpawnParamHeading];
-            payload[1] = 40;
-            payload[2] = 2;
+            params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
+            params[SpawnParamSpeed] = 40;
+            params[SpawnParamVariant] = 2;
             SPAWN_UNPARENTED(PatchouliObjectAutumnEdge, 1, 3);
         }
         if (sequence_index == 2) {
@@ -211,7 +211,7 @@ void PatchouliObject::finalize_action()
         return;
     }
     case PatchouliObjectAutumnBlade: {
-        float payload[3];
+        float params[3];
         attack_state.skill_index = 8;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
@@ -221,9 +221,9 @@ void PatchouliObject::finalize_action()
                 attack_state.remaining_hits = 4;
             if (owner_character->skill_levels[PatchouliLevelAutumnBlade] >= 4)
                 attack_state.remaining_hits = 5;
-            payload[0] = rotation_z;
-            payload[1] = 0;
-            payload[2] = 1;
+            params[SpawnParamHeading] = rotation_z;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 1;
             SPAWN_PARENTED(PatchouliObjectAutumnBlade, 1, 3);
         }
         if (sequence_index == 2)
@@ -231,15 +231,15 @@ void PatchouliObject::finalize_action()
         return;
     }
     case PatchouliObjectUnlistedSkillSlot4: {
-        float payload[3];
+        float params[3];
         rotation_z = spawn_params[SpawnParamHeading];
         attack_state.skill_index = 13;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             velocity_y = 5;
-            payload[0] = rotation_z;
-            payload[1] = 0;
-            payload[2] = 3;
+            params[SpawnParamHeading] = rotation_z;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 3;
             attack_state.remaining_hits = 1;
             SPAWN_PARENTED(PatchouliObjectUnlistedSkillSlot4, 1, 3);
             replace_auxiliary_sprite(990);
@@ -252,7 +252,7 @@ void PatchouliObject::finalize_action()
         return;
     }
     case PatchouliObjectDoyouSpear: {
-        float payload[4];
+        float params[4];
         attack_state.skill_index = 4;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
@@ -262,11 +262,11 @@ void PatchouliObject::finalize_action()
             aux_sprite->facing = facing;
             velocity_y = 60;
             attack_state.remaining_hits = 1;
-            payload[1] = 15;
-            payload[2] = 3;
-            payload[3] = 0;
+            params[SpawnParamSpeed] = 15;
+            params[SpawnParamVariant] = 3;
+            params[SpawnParamDelay3] = 0;
             for (float n = 0; n < 6; n += 1.0) {
-                payload[0] =
+                params[SpawnParamHeading] =
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) +
                     n * 60.0;
                 SPAWN_UNPARENTED(PatchouliObjectDoyouSpear, 1, 4);
@@ -296,7 +296,7 @@ void PatchouliObject::finalize_action()
         return;
     }
     case PatchouliObjectEmeraldCity: {
-        float payload[3];
+        float params[3];
         attack_state.skill_index = 9;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
@@ -308,14 +308,14 @@ void PatchouliObject::finalize_action()
             aux_sprite->scale_y = 2;
             aux_sprite->facing = facing;
             velocity_y = 80;
-            payload[1] = 15;
-            payload[2] = 1;
+            params[SpawnParamSpeed] = 15;
+            params[SpawnParamVariant] = 1;
             for (float n = 0; n < 6; n += 1.0) {
-                payload[0] =
+                params[SpawnParamHeading] =
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) +
                     n * 60.0;
                 spawn_unparented_related_object(PatchouliObjectEmeraldCity, position_x,
-                                                position_y + 320.0, facing, 1, payload, 3);
+                                                position_y + 320.0, facing, 1, params, 3);
             }
         }
         if (sequence_index == 1) {
@@ -337,14 +337,14 @@ void PatchouliObject::finalize_action()
             aux_sprite->scale_y = 3;
             aux_sprite->facing = facing;
             velocity_y = 80;
-            payload[1] = 15;
-            payload[2] = 1;
+            params[SpawnParamSpeed] = 15;
+            params[SpawnParamVariant] = 1;
             for (float n = 0; n < 6; n += 1.0) {
-                payload[0] =
+                params[SpawnParamHeading] =
                     static_cast<float>(static_cast<unsigned>(selector_random_roll(40) - 20)) +
                     n * 60.0;
                 spawn_unparented_related_object(PatchouliObjectEmeraldCity, position_x,
-                                                position_y + 480.0, facing, 1, payload, 3);
+                                                position_y + 480.0, facing, 1, params, 3);
             }
         }
         return;
@@ -363,7 +363,7 @@ void PatchouliObject::finalize_action()
         scale_y = scale_x = 2;
         return;
     case PatchouliObjectMelee: {
-        float payload[3];
+        float params[3];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 5) {
             scale_y = scale_x = 0.2f;
@@ -384,9 +384,9 @@ void PatchouliObject::finalize_action()
             flag_0 = 1;
         if (sequence_index == 10) {
             flag_0 = 1;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 11;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSelector1] = 0;
+            params[SpawnParamVariant] = 11;
             SPAWN_UNPARENTED(PatchouliObjectMelee, 1, 3);
         }
         if (sequence_index == 11) {
@@ -481,17 +481,17 @@ void PatchouliObject::finalize_action()
             SCALE_RANDOMLY(125, 0.01f, 0.75);
         return;
     case PatchouliObjectSilentSelene: {
-        float payload[3];
+        float params[3];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             ease_0 = 1;
             scale_y = scale_x = 0;
             ignores_time_stop = 1;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 1;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 1;
             SPAWN_PARENTED(PatchouliObjectSilentSelene, -1, 3);
-            payload[2] = 2;
+            params[SpawnParamVariant] = 2;
             SPAWN_PARENTED(PatchouliObjectSilentSelene, -1, 3);
             rotation_x = 75;
         }
@@ -532,12 +532,12 @@ void PatchouliObject::finalize_action()
             }
             scale_y = 0.01f;
             scale_x = 0.01f;
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 5;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 5;
             attack_state.remaining_hits = 99;
             SPAWN_PARENTED(PatchouliObjectSilentSelene, draw_layer, 3);
-            payload[2] = 6;
+            params[SpawnParamVariant] = 6;
             SPAWN_PARENTED(PatchouliObjectSilentSelene, draw_layer, 3);
         }
         if (sequence_index == 5 || sequence_index == 6)
@@ -549,10 +549,10 @@ void PatchouliObject::finalize_action()
             attack_state.remaining_hits = 1;
         }
         if (sequence_index == 9) {
-            color_alpha = spawn_params[SpawnParamRadius1];
-            color_red = spawn_params[SpawnParamRadius1];
-            color_green = spawn_params[SpawnParamRadius1];
-            color_blue = spawn_params[SpawnParamRadius1];
+            color_alpha = spawn_params[SpawnParamColor1];
+            color_red = spawn_params[SpawnParamColor1];
+            color_green = spawn_params[SpawnParamColor1];
+            color_blue = spawn_params[SpawnParamColor1];
             scale_y = scale_x = spawn_params[SpawnParamScale3];
             rotation_x = 75;
         }

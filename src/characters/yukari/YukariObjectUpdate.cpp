@@ -184,11 +184,11 @@ void YukariObject::update_action()
                 velocity_y = velocity_x = 0;
                 SET_PAYLOAD(shot_c_params, RANDOM_FLOAT(360), 0, 3);
                 SPAWN_UNPARENTED_WITH(YukariObjectShotC, 1, shot_c_params);
-                shot_c_params[2] = 4;
+                shot_c_params[SpawnParamVariant] = 4;
                 float n = 0;
                 do {
-                    shot_c_params[0] = RANDOM_FLOAT(360);
-                    shot_c_params[1] = RANDOM_FLOAT(20) + 10.0;
+                    shot_c_params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                    shot_c_params[SpawnParamSpeed] = RANDOM_FLOAT(20) + 10.0;
                     SPAWN_UNPARENTED_WITH(YukariObjectShotC, 1, shot_c_params);
                     n += 1.0;
                 } while (n < 8.0f);
@@ -273,11 +273,11 @@ void YukariObject::update_action()
                 velocity_y = velocity_x = 0;
                 SET_PAYLOAD(shot_c_params_2, RANDOM_FLOAT(360), 0, 3);
                 SPAWN_UNPARENTED_WITH(YukariObjectShotC, 1, shot_c_params_2);
-                shot_c_params_2[2] = 4;
+                shot_c_params_2[SpawnParamVariant] = 4;
                 float n = 0;
                 do {
-                    shot_c_params_2[0] = RANDOM_FLOAT(360);
-                    shot_c_params_2[1] = RANDOM_FLOAT(20) + 10.0;
+                    shot_c_params_2[SpawnParamHeading] = RANDOM_FLOAT(360);
+                    shot_c_params_2[SpawnParamSpeed] = RANDOM_FLOAT(20) + 10.0;
                     SPAWN_UNPARENTED_WITH(YukariObjectShotC, 1, shot_c_params_2);
                     n += 1.0;
                 } while (n < 8.0f);
@@ -307,11 +307,11 @@ void YukariObject::update_action()
                 velocity_y = velocity_x = 0;
                 SET_PAYLOAD(shot_c_params_3, RANDOM_FLOAT(360), 0, 3);
                 SPAWN_UNPARENTED_WITH(YukariObjectShotC, 1, shot_c_params_3);
-                shot_c_params_3[2] = 4;
+                shot_c_params_3[SpawnParamVariant] = 4;
                 float n = 0;
                 do {
-                    shot_c_params_3[0] = RANDOM_FLOAT(360);
-                    shot_c_params_3[1] = RANDOM_FLOAT(20) + 10.0;
+                    shot_c_params_3[SpawnParamHeading] = RANDOM_FLOAT(360);
+                    shot_c_params_3[SpawnParamSpeed] = RANDOM_FLOAT(20) + 10.0;
                     SPAWN_UNPARENTED_WITH(YukariObjectShotC, 1, shot_c_params_3);
                     n += 1.0;
                 } while (n < 8.0f);
@@ -364,12 +364,13 @@ void YukariObject::update_action()
                     next_sequence_frame();
                     owner_character->shake_camera(5);
                     owner_character->play_character_sound(11);
-                    tamatebako_params_2[2] = 4;
+                    tamatebako_params_2[SpawnParamVariant] = 4;
                     float n = 0;
                     do {
-                        tamatebako_params_2[0] = n * 60.0 - 20.0 + RANDOM_FLOAT(40);
-                        tamatebako_params_2[1] = RANDOM_FLOAT(8) + 20.0;
-                        if (tamatebako_params_2[0] < 0.0 || tamatebako_params_2[0] > 180.0f)
+                        tamatebako_params_2[SpawnParamHeading] = n * 60.0 - 20.0 + RANDOM_FLOAT(40);
+                        tamatebako_params_2[SpawnParamSpeed] = RANDOM_FLOAT(8) + 20.0;
+                        if (tamatebako_params_2[SpawnParamHeading] < 0.0 ||
+                            tamatebako_params_2[SpawnParamHeading] > 180.0f)
                             side_0 = -1;
                         else
                             side_0 = 1;
@@ -415,11 +416,12 @@ void YukariObject::update_action()
                         spawn_unparented_related_object(
                             YukariObjectItarutokoroSeizan,
                             facing * (lookup_orientation_cosine_quantized_abs(
-                                          -itarutokoro_seizan_params[0]) *
+                                          -itarutokoro_seizan_params[SpawnParamHeading]) *
                                           100.0 -
                                       100.0) +
                                 position_x,
-                            lookup_orientation_sine_quantized_abs(-itarutokoro_seizan_params[0]) *
+                            lookup_orientation_sine_quantized_abs(
+                                -itarutokoro_seizan_params[SpawnParamHeading]) *
                                     100.0 +
                                 position_y,
                             facing, 1, itarutokoro_seizan_params, 3);
@@ -524,11 +526,12 @@ void YukariObject::update_action()
                     SET_PAYLOAD(miwaku_no_esa_params_2, RANDOM_FLOAT(360), 80.0 - sequence_time, 1);
                     spawn_unparented_related_object(
                         YukariObjectMiwakuNoEsa,
-                        lookup_orientation_cosine_quantized_abs(180.0f -
-                                                                miwaku_no_esa_params_2[0]) *
+                        lookup_orientation_cosine_quantized_abs(
+                            180.0f - miwaku_no_esa_params_2[SpawnParamHeading]) *
                                 1280.0 * facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(180.0f - miwaku_no_esa_params_2[0]) *
+                        lookup_orientation_sine_quantized_abs(
+                            180.0f - miwaku_no_esa_params_2[SpawnParamHeading]) *
                                 1280.0 +
                             position_y,
                         facing, 1, miwaku_no_esa_params_2, 3);
@@ -596,11 +599,12 @@ void YukariObject::update_action()
                     SET_PAYLOAD(miwaku_no_esa_params_7, RANDOM_FLOAT(360), 80.0 - sequence_time, 1);
                     spawn_unparented_related_object(
                         YukariObjectMiwakuNoEsa,
-                        lookup_orientation_cosine_quantized_abs(180.0f -
-                                                                miwaku_no_esa_params_7[0]) *
+                        lookup_orientation_cosine_quantized_abs(
+                            180.0f - miwaku_no_esa_params_7[SpawnParamHeading]) *
                                 1280.0 * facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(180.0f - miwaku_no_esa_params_7[0]) *
+                        lookup_orientation_sine_quantized_abs(
+                            180.0f - miwaku_no_esa_params_7[SpawnParamHeading]) *
                                 1280.0 +
                             position_y,
                         facing, 1, miwaku_no_esa_params_7, 3);
@@ -999,7 +1003,7 @@ void YukariObject::update_action()
             break;
         case 4:
             SET_SCALE(scale_x + 0.01f);
-            rotation_z += spawn_params[SpawnParamSpeed];
+            rotation_z += spawn_params[SpawnParamSpin1];
             if (parent_object == 0) {
                 retire();
                 return;
@@ -1020,7 +1024,7 @@ void YukariObject::update_action()
         case 6:
             SET_SCALE(growth_0 + scale_x);
             growth_0 *= 0.95f;
-            rotation_z += spawn_params[SpawnParamSpeed];
+            rotation_z += spawn_params[SpawnParamSpin1];
             FADE_ABOVE_OR_RETIRE(10, 10);
             break;
         }
@@ -1574,7 +1578,7 @@ void YukariObject::update_action()
                     SET_PAYLOAD(charming_shijuu_kekkai_params, rotation_z, scale_x, 2);
                     SPAWN_UNPARENTED_WITH(YukariObjectCharmingShijuuKekkai, 1,
                                           charming_shijuu_kekkai_params);
-                    charming_shijuu_kekkai_params[2] = 3;
+                    charming_shijuu_kekkai_params[SpawnParamVariant] = 3;
                     SPAWN_UNPARENTED_WITH(YukariObjectCharmingShijuuKekkai, 1,
                                           charming_shijuu_kekkai_params);
                 }
@@ -1764,11 +1768,11 @@ void YukariObject::update_action()
             if (position_x >= g_battle_camera.viewport_right &&
                 spawn_params[SpawnParamHeading] == 0.0) {
                 SET_PAYLOAD(kyakkan_kekkai_params_2, 90, 6, 3);
-                kyakkan_kekkai_params_2[3] = 1;
+                kyakkan_kekkai_params_2[SpawnParamSelector3] = 1;
                 spawn_unparented_related_object(YukariObjectKyakkanKekkai,
                                                 g_battle_camera.viewport_right, position_y, 1, 1,
                                                 kyakkan_kekkai_params_2, 4);
-                kyakkan_kekkai_params_2[0] = -90;
+                kyakkan_kekkai_params_2[SpawnParamHeading] = -90;
                 spawn_unparented_related_object(YukariObjectKyakkanKekkai,
                                                 g_battle_camera.viewport_right, position_y, 1, 1,
                                                 kyakkan_kekkai_params_2, 4);
@@ -1780,11 +1784,11 @@ void YukariObject::update_action()
             if (position_x <= g_battle_camera.viewport_left &&
                 spawn_params[SpawnParamHeading] == 180.0f) {
                 SET_PAYLOAD(kyakkan_kekkai_params_3, 90, 6, 3);
-                kyakkan_kekkai_params_3[3] = -1;
+                kyakkan_kekkai_params_3[SpawnParamSelector3] = -1;
                 spawn_unparented_related_object(YukariObjectKyakkanKekkai,
                                                 g_battle_camera.viewport_left, position_y, 1, 1,
                                                 kyakkan_kekkai_params_3, 4);
-                kyakkan_kekkai_params_3[0] = -90;
+                kyakkan_kekkai_params_3[SpawnParamHeading] = -90;
                 spawn_unparented_related_object(YukariObjectKyakkanKekkai,
                                                 g_battle_camera.viewport_left, position_y, 1, 1,
                                                 kyakkan_kekkai_params_3, 4);
@@ -1796,11 +1800,11 @@ void YukariObject::update_action()
             if (position_y >= g_battle_camera.viewport_top &&
                 spawn_params[SpawnParamHeading] == -90.0f) {
                 SET_PAYLOAD(kyakkan_kekkai_params_4, 0, 6, 3);
-                kyakkan_kekkai_params_4[3] = 2;
+                kyakkan_kekkai_params_4[SpawnParamSelector3] = 2;
                 spawn_unparented_related_object(YukariObjectKyakkanKekkai, position_x,
                                                 g_battle_camera.viewport_top, 1, 1,
                                                 kyakkan_kekkai_params_4, 4);
-                kyakkan_kekkai_params_4[0] = 180;
+                kyakkan_kekkai_params_4[SpawnParamHeading] = 180;
                 spawn_unparented_related_object(YukariObjectKyakkanKekkai, position_x,
                                                 g_battle_camera.viewport_top, 1, 1,
                                                 kyakkan_kekkai_params_4, 4);
@@ -1811,10 +1815,10 @@ void YukariObject::update_action()
             }
             if (position_y <= 0.0 && spawn_params[SpawnParamHeading] == 90.0f) {
                 SET_PAYLOAD(kyakkan_kekkai_params_5, 0, 6, 3);
-                kyakkan_kekkai_params_5[3] = -2;
+                kyakkan_kekkai_params_5[SpawnParamSelector3] = -2;
                 spawn_unparented_related_object(YukariObjectKyakkanKekkai, position_x, 0, 1, 1,
                                                 kyakkan_kekkai_params_5, 4);
-                kyakkan_kekkai_params_5[0] = 180;
+                kyakkan_kekkai_params_5[SpawnParamHeading] = 180;
                 spawn_unparented_related_object(YukariObjectKyakkanKekkai, position_x, 0, 1, 1,
                                                 kyakkan_kekkai_params_5, 4);
                 {
@@ -1844,15 +1848,15 @@ void YukariObject::update_action()
             STEP_POSITION();
             if (sequence_time % 5 == 0) {
                 if (spawn_params[SpawnParamSelector3] == -2.0f)
-                    kyakkan_kekkai_params_7[0] = 0;
+                    kyakkan_kekkai_params_7[SpawnParamHeading] = 0;
                 if (spawn_params[SpawnParamSelector3] == 2.0f)
-                    kyakkan_kekkai_params_7[0] = 180;
+                    kyakkan_kekkai_params_7[SpawnParamHeading] = 180;
                 if (spawn_params[SpawnParamSelector3] == -1.0f)
-                    kyakkan_kekkai_params_7[0] = 90;
+                    kyakkan_kekkai_params_7[SpawnParamHeading] = 90;
                 if (spawn_params[SpawnParamSelector3] == 1.0)
-                    kyakkan_kekkai_params_7[0] = -90;
-                kyakkan_kekkai_params_7[1] = 0;
-                kyakkan_kekkai_params_7[2] = 4;
+                    kyakkan_kekkai_params_7[SpawnParamHeading] = -90;
+                kyakkan_kekkai_params_7[SpawnParamSpeed] = 0;
+                kyakkan_kekkai_params_7[SpawnParamVariant] = 4;
                 SPAWN_UNPARENTED_WITH(YukariObjectKyakkanKekkai, 1, kyakkan_kekkai_params_7);
             }
             if (spawn_params[SpawnParamSelector3] == -2.0f) {
@@ -1949,7 +1953,7 @@ void YukariObject::update_action()
                     SET_PAYLOAD(hikouchuu_nest_params, RANDOM_FLOAT(14) - 7.0,
                                 RANDOM_FLOAT(15) + 60.0, 1);
                     SPAWN_UNPARENTED_WITH(YukariObjectHikouchuuNest, 1, hikouchuu_nest_params);
-                    hikouchuu_nest_params[2] = 2;
+                    hikouchuu_nest_params[SpawnParamVariant] = 2;
                     SPAWN_UNPARENTED_WITH(YukariObjectHikouchuuNest, 1, hikouchuu_nest_params);
                     owner_character->play_character_sound(2);
                     flag_0 = 1;
@@ -2012,11 +2016,12 @@ void YukariObject::update_action()
                                 1);
                     spawn_unparented_related_object(
                         YukariObjectAddictiveBait,
-                        lookup_orientation_cosine_quantized_abs(180.0f -
-                                                                addictive_bait_params_2[0]) *
+                        lookup_orientation_cosine_quantized_abs(
+                            180.0f - addictive_bait_params_2[SpawnParamHeading]) *
                                 1280.0 * facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(180.0f - addictive_bait_params_2[0]) *
+                        lookup_orientation_sine_quantized_abs(
+                            180.0f - addictive_bait_params_2[SpawnParamHeading]) *
                                 1280.0 +
                             position_y,
                         facing, 1, addictive_bait_params_2, 3);
@@ -2481,7 +2486,7 @@ void YukariObject::update_action()
                 if (sequence_time == 60) {
                     SET_PAYLOAD(story_ambush_gap_params, 0, RANDOM_FLOAT(10) + 30.0, 1);
                     SPAWN_UNPARENTED_WITH(Yukari::STORY_AMBUSH_GAP, 1, story_ambush_gap_params);
-                    story_ambush_gap_params[2] = 2;
+                    story_ambush_gap_params[SpawnParamVariant] = 2;
                     SPAWN_UNPARENTED_WITH(Yukari::STORY_AMBUSH_GAP, 1, story_ambush_gap_params);
                     owner_character->play_character_sound(2);
                 }
@@ -2540,16 +2545,17 @@ void YukariObject::update_action()
                     if (sequence_time == 40 || sequence_time == 45 || sequence_time == 50) {
                         SET_PAYLOAD(story_crossfire_params_4, RANDOM_FLOAT(360),
                                     80.0 - sequence_time, 1);
-                        spawn_unparented_related_object(Yukari::STORY_CROSSFIRE,
-                                                        lookup_orientation_cosine_quantized_abs(
-                                                            180.0f - story_crossfire_params_4[0]) *
-                                                                1280.0 * facing +
-                                                            position_x,
-                                                        lookup_orientation_sine_quantized_abs(
-                                                            180.0f - story_crossfire_params_4[0]) *
-                                                                1280.0 +
-                                                            position_y,
-                                                        facing, 1, story_crossfire_params_4, 3);
+                        spawn_unparented_related_object(
+                            Yukari::STORY_CROSSFIRE,
+                            lookup_orientation_cosine_quantized_abs(
+                                180.0f - story_crossfire_params_4[SpawnParamHeading]) *
+                                    1280.0 * facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(
+                                180.0f - story_crossfire_params_4[SpawnParamHeading]) *
+                                    1280.0 +
+                                position_y,
+                            facing, 1, story_crossfire_params_4, 3);
                         owner_character->play_character_sound(22);
                     }
                     break;
@@ -2557,16 +2563,17 @@ void YukariObject::update_action()
                     if (sequence_time == 40 || sequence_time == 45 || sequence_time == 50) {
                         SET_PAYLOAD(story_crossfire_params_5, RANDOM_FLOAT(360),
                                     80.0 - sequence_time, 1);
-                        spawn_unparented_related_object(Yukari::STORY_CROSSFIRE,
-                                                        lookup_orientation_cosine_quantized_abs(
-                                                            180.0f - story_crossfire_params_5[0]) *
-                                                                1280.0 * facing +
-                                                            position_x,
-                                                        lookup_orientation_sine_quantized_abs(
-                                                            180.0f - story_crossfire_params_5[0]) *
-                                                                1280.0 +
-                                                            position_y,
-                                                        facing, 1, story_crossfire_params_5, 3);
+                        spawn_unparented_related_object(
+                            Yukari::STORY_CROSSFIRE,
+                            lookup_orientation_cosine_quantized_abs(
+                                180.0f - story_crossfire_params_5[SpawnParamHeading]) *
+                                    1280.0 * facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(
+                                180.0f - story_crossfire_params_5[SpawnParamHeading]) *
+                                    1280.0 +
+                                position_y,
+                            facing, 1, story_crossfire_params_5, 3);
                         owner_character->play_character_sound(22);
                     }
                     break;
@@ -2574,16 +2581,17 @@ void YukariObject::update_action()
                     if (sequence_time == 45 || sequence_time == 50) {
                         SET_PAYLOAD(story_crossfire_params_6, RANDOM_FLOAT(360),
                                     80.0 - sequence_time, 1);
-                        spawn_unparented_related_object(Yukari::STORY_CROSSFIRE,
-                                                        lookup_orientation_cosine_quantized_abs(
-                                                            180.0f - story_crossfire_params_6[0]) *
-                                                                1280.0 * facing +
-                                                            position_x,
-                                                        lookup_orientation_sine_quantized_abs(
-                                                            180.0f - story_crossfire_params_6[0]) *
-                                                                1280.0 +
-                                                            position_y,
-                                                        facing, 1, story_crossfire_params_6, 3);
+                        spawn_unparented_related_object(
+                            Yukari::STORY_CROSSFIRE,
+                            lookup_orientation_cosine_quantized_abs(
+                                180.0f - story_crossfire_params_6[SpawnParamHeading]) *
+                                    1280.0 * facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(
+                                180.0f - story_crossfire_params_6[SpawnParamHeading]) *
+                                    1280.0 +
+                                position_y,
+                            facing, 1, story_crossfire_params_6, 3);
                         owner_character->play_character_sound(22);
                     }
                     break;
@@ -2591,16 +2599,17 @@ void YukariObject::update_action()
                     if (sequence_time == 50) {
                         SET_PAYLOAD(story_crossfire_params_2, RANDOM_FLOAT(360),
                                     80.0 - sequence_time, 1);
-                        spawn_unparented_related_object(Yukari::STORY_CROSSFIRE,
-                                                        lookup_orientation_cosine_quantized_abs(
-                                                            180.0f - story_crossfire_params_2[0]) *
-                                                                1280.0 * facing +
-                                                            position_x,
-                                                        lookup_orientation_sine_quantized_abs(
-                                                            180.0f - story_crossfire_params_2[0]) *
-                                                                1280.0 +
-                                                            position_y,
-                                                        facing, 1, story_crossfire_params_2, 3);
+                        spawn_unparented_related_object(
+                            Yukari::STORY_CROSSFIRE,
+                            lookup_orientation_cosine_quantized_abs(
+                                180.0f - story_crossfire_params_2[SpawnParamHeading]) *
+                                    1280.0 * facing +
+                                position_x,
+                            lookup_orientation_sine_quantized_abs(
+                                180.0f - story_crossfire_params_2[SpawnParamHeading]) *
+                                    1280.0 +
+                                position_y,
+                            facing, 1, story_crossfire_params_2, 3);
                         owner_character->play_character_sound(22);
                     }
                     break;
@@ -2677,11 +2686,12 @@ void YukariObject::update_action()
                     SET_PAYLOAD(miwaku_no_esa_params_6, RANDOM_FLOAT(360), 80.0 - sequence_time, 1);
                     spawn_unparented_related_object(
                         YukariObjectMiwakuNoEsa,
-                        lookup_orientation_cosine_quantized_abs(180.0f -
-                                                                miwaku_no_esa_params_6[0]) *
+                        lookup_orientation_cosine_quantized_abs(
+                            180.0f - miwaku_no_esa_params_6[SpawnParamHeading]) *
                                 1280.0 * facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(180.0f - miwaku_no_esa_params_6[0]) *
+                        lookup_orientation_sine_quantized_abs(
+                            180.0f - miwaku_no_esa_params_6[SpawnParamHeading]) *
                                 1280.0 +
                             position_y,
                         facing, 1, miwaku_no_esa_params_6, 3);
@@ -2778,7 +2788,7 @@ void YukariObject::update_action()
                                 lookup_orientation_sine_quantized_abs(-rotation_z) * radius +
                                     position_y,
                                 facing, 1, story_finale_ring_params, 3);
-                            story_finale_ring_params[0] =
+                            story_finale_ring_params[SpawnParamHeading] =
                                 (rotation_z - 90.0) - spawn_params[SpawnParamSpread1] * 0.5;
                             spawn_unparented_related_object(
                                 Yukari::STORY_FINALE_RING,

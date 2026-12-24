@@ -12,7 +12,7 @@ using namespace th105;
 namespace th105 {
 
 #define SPAWN_CHILD(a, l) \
-    spawn_unparented_related_object(a, position_x, position_y, facing, l, payload, 3)
+    spawn_unparented_related_object(a, position_x, position_y, facing, l, params, 3)
 
 __forceinline static float random_float(int n)
 {
@@ -43,8 +43,8 @@ void SuikaObject::finalize_action()
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            velocity_x = spawn_params[SpawnParamHeading];
-            velocity_y = spawn_params[SpawnParamSpeed];
+            velocity_x = spawn_params[SpawnParamVelocityX0];
+            velocity_y = spawn_params[SpawnParamVelocityY1];
         }
         if (sequence_index == 3)
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -58,8 +58,8 @@ void SuikaObject::finalize_action()
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            velocity_x = spawn_params[SpawnParamHeading];
-            velocity_y = spawn_params[SpawnParamSpeed];
+            velocity_x = spawn_params[SpawnParamVelocityX0];
+            velocity_y = spawn_params[SpawnParamVelocityY1];
         }
         if (sequence_index == 1)
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -67,17 +67,17 @@ void SuikaObject::finalize_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         return;
     case SuikaObjectYoukiMitsu: {
-        float payload[3];
+        float params[3];
         attack_state.skill_index = 0;
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1 || sequence_index == 5) {
-            payload[2] = 3;
+            params[SpawnParamVariant] = 3;
             for (float n = 0; n < 4; n += 1.0) {
-                payload[0] = random_float(360);
-                payload[1] = random_float(8) + 4.0;
+                params[SpawnParamHeading] = random_float(360);
+                params[SpawnParamSpeed] = random_float(8) + 4.0;
                 SPAWN_CHILD(SuikaObjectYoukiMitsu, 1);
             }
         }
@@ -130,8 +130,8 @@ void SuikaObject::finalize_action()
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            velocity_x = spawn_params[SpawnParamHeading];
-            velocity_y = spawn_params[SpawnParamSpeed];
+            velocity_x = spawn_params[SpawnParamVelocityX0];
+            velocity_y = spawn_params[SpawnParamVelocityY1];
             if (velocity_y > 0)
                 rate_0 = -0.1f;
             else
@@ -179,11 +179,11 @@ void SuikaObject::finalize_action()
             if (parent_object) {
                 position_x =
                     lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamSpeed] +
+                        spawn_params[SpawnParamRadius1] +
                     parent_object->position_x;
                 position_y =
                     lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamSpeed] +
+                        spawn_params[SpawnParamRadius1] +
                     parent_object->position_y;
             }
         }
@@ -228,8 +228,8 @@ void SuikaObject::finalize_action()
         attack_state.skill_index = 7;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 3) {
-            velocity_x = spawn_params[SpawnParamHeading];
-            velocity_y = spawn_params[SpawnParamSpeed];
+            velocity_x = spawn_params[SpawnParamVelocityX0];
+            velocity_y = spawn_params[SpawnParamVelocityY1];
         }
         if (sequence_index == 2 || sequence_index == 5)
             rotation_z = random_float(360);
@@ -240,15 +240,15 @@ void SuikaObject::finalize_action()
         }
         return;
     case SuikaObjectHiOni: {
-        float payload[3];
+        float params[3];
         attack_state.skill_index = 9;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 1;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 1;
             SPAWN_CHILD(SuikaObjectHiOni, -1);
         }
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 8) {
@@ -320,7 +320,7 @@ void SuikaObject::finalize_action()
         }
         return;
     case SuikaStoryObjectMissingPurplePowerA: {
-        float payload[3];
+        float params[3];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             rotation_z = random_float(360);
@@ -343,10 +343,10 @@ void SuikaObject::finalize_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         if (sequence_index == 6) {
             attack_state.remaining_hits = 1;
-            payload[2] = 8;
+            params[SpawnParamVariant] = 8;
             for (float n = 0; n < 4; n += 1.0) {
-                payload[0] = random_float(360);
-                payload[1] = random_float(8) + 4.0;
+                params[SpawnParamHeading] = random_float(360);
+                params[SpawnParamSpeed] = random_float(8) + 4.0;
                 SPAWN_CHILD(SuikaStoryObjectMissingPurplePowerA, 1);
             }
         }
@@ -382,14 +382,14 @@ void SuikaObject::finalize_action()
         }
         return;
     case SuikaObjectRinkaJutsu: {
-        float payload[3];
+        float params[3];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 9) {
             attack_state.remaining_hits = 1;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 1;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 1;
             SPAWN_CHILD(SuikaObjectRinkaJutsu, -1);
         }
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 8) {
@@ -453,14 +453,14 @@ void SuikaObject::finalize_action()
         }
         return;
     case SuikaStoryObjectActiveJirei: {
-        float payload[3];
+        float params[3];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 1;
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 1;
             SPAWN_CHILD(SuikaStoryObjectActiveJirei, -1);
         }
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 8) {
@@ -493,16 +493,16 @@ void SuikaObject::finalize_action()
         }
         return;
     case SuikaStoryObjectMissingPurplePowerC: {
-        float payload[3];
+        float params[3];
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
-            payload[2] = 3;
+            params[SpawnParamVariant] = 3;
             for (float n = 0; n < 4; n += 1.0) {
-                payload[0] = random_float(360);
-                payload[1] = random_float(8) + 4.0;
+                params[SpawnParamHeading] = random_float(360);
+                params[SpawnParamSpeed] = random_float(8) + 4.0;
                 SPAWN_CHILD(SuikaStoryObjectMissingPurplePowerC, 1);
             }
         }
@@ -567,11 +567,11 @@ void SuikaObject::finalize_action()
             if (parent_object) {
                 position_x =
                     lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamSpeed] +
+                        spawn_params[SpawnParamRadius1] +
                     parent_object->position_x;
                 position_y =
                     lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamSpeed] +
+                        spawn_params[SpawnParamRadius1] +
                     parent_object->position_y;
             }
         }

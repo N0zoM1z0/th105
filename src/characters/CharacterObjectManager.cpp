@@ -29,51 +29,51 @@ void CharacterObject::replace_opponent(th105::Character *old_opponent,
 template <typename FighterType, typename ObjectType>
 void CharacterObjectManager<FighterType, ObjectType>::release_all()
 {
-    this->release_all_tracked_objects();
+    release_all_tracked_objects();
 }
 
 template <typename FighterType, typename ObjectType>
 void CharacterObjectManager<FighterType, ObjectType>::run_manager_callbacks()
 {
-    this->invoke_each(&CharacterObject::on_manager_callback);
+    invoke_each(&CharacterObject::on_manager_callback);
 }
 
 template <typename FighterType, typename ObjectType>
 void CharacterObjectManager<FighterType, ObjectType>::update_objects()
 {
     if (owner_fighter->attack_state.opponent->time_stop == 0)
-        this->update_and_prune(&CharacterObject::update_for_manager);
+        update_and_prune(&CharacterObject::update_for_manager);
 }
 
 template <typename FighterType, typename ObjectType>
 void CharacterObjectManager<FighterType, ObjectType>::render_group_each(signed char group)
 {
-    this->invoke_each(&CharacterObject::render_group_callback, group);
+    invoke_each(&CharacterObject::render_group_callback, group);
 }
 
 template <typename FighterType, typename ObjectType>
 void CharacterObjectManager<FighterType, ObjectType>::render_stage_projections_each()
 {
-    this->invoke_each(&CharacterObject::render_stage_projection);
+    invoke_each(&CharacterObject::render_stage_projection);
 }
 
 template <typename FighterType, typename ObjectType>
 void CharacterObjectManager<FighterType, ObjectType>::render_each()
 {
-    this->invoke_each(&CharacterObject::render_debug_geometry);
+    invoke_each(&CharacterObject::render_debug_geometry);
 }
 
 template <typename FighterType, typename ObjectType>
 void CharacterObjectManager<FighterType, ObjectType>::replace_opponent_each(
     th105::Character *old_opponent, th105::Character *new_opponent)
 {
-    this->invoke_each(&CharacterObject::replace_opponent, old_opponent, new_opponent);
+    invoke_each(&CharacterObject::replace_opponent, old_opponent, new_opponent);
 }
 
 template <typename FighterType, typename ObjectType>
 std::list<CharacterObject *> &CharacterObjectManager<FighterType, ObjectType>::objects()
 {
-    return this->linked_objects;
+    return linked_objects;
 }
 
 #define TH105_INSTANTIATE_MANAGER_RUNTIME(Fighter)                                           \

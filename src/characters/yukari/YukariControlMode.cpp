@@ -121,9 +121,9 @@ void Yukari::update_control_mode()
                 break;
             }
             if (story_ambush_ticks % period == 0) {
-                params[0] = 0.0f;
-                params[1] = 0.0f;
-                params[2] = 0.0f;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(
                     STORY_AMBUSH_GAP,
                     position_x + (100.0 - static_cast<float>(RANDOM_BELOW(300))) * facing,
@@ -258,9 +258,9 @@ void Yukari::update_control_mode()
                     story_crossfire_cooldown = 70;
                     break;
                 }
-                params[0] = 0.0f;
-                params[1] = 0.0f;
-                params[2] = 0.0f;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(STORY_CROSSFIRE, attack_state.opponent->position_x,
                                                attack_state.opponent->position_y + 100.0, facing, 1,
                                                params, 3);
@@ -271,9 +271,9 @@ void Yukari::update_control_mode()
             if (story_edge_barrage_ticks % 10 == 0) {
                 play_character_sound(22);
                 float burst[3];
-                burst[0] = 0.0f;
-                burst[1] = 40.0f;
-                burst[2] = 1.0f;
+                burst[SpawnParamHeading] = 0.0f;
+                burst[SpawnParamSpeed] = 40.0f;
+                burst[SpawnParamVariant] = 1.0f;
                 if (story_edge_barrage_row == 0) {
                     spawn_owned_object_via_manager(STORY_CROSSFIRE, (facing == -1) * 1280.0,
                                                    position_y + 100.0, facing, 1, burst, 3);
@@ -397,13 +397,13 @@ void Yukari::update_control_mode()
                 }
                 float const phase = RANDOM_BELOW(360);
                 for (float n = 0.0f; n < count; n += 1.0) {
-                    params[0] = n * (360.0 / count) + phase;
-                    params[1] = 360.0 / count;
-                    params[2] = 1.0f;
+                    params[SpawnParamAngle0] = n * (360.0 / count) + phase;
+                    params[SpawnParamSpeed] = 360.0 / count;
+                    params[SpawnParamVariant] = 1.0f;
                     spawn_owned_object_via_manager(STORY_FINALE_RING, position_x,
                                                    position_y + 100.0, facing, 1, params, 3);
                 }
-                params[2] = 5.0f;
+                params[SpawnParamVariant] = 5.0f;
                 spawn_owned_object_via_manager(STORY_FINALE_RING, position_x, position_y + 100.0,
                                                facing, 1, params, 3);
                 play_character_sound(53);

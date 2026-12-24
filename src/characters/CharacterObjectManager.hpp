@@ -14,7 +14,7 @@ public:
     virtual CharacterObject *spawn_object(CharacterObject *parent,
                                           th105::Character *credited_fighter, int action, float x,
                                           float y, signed char facing, unsigned char group,
-                                          const float *words, int word_count) = 0;
+                                          const float *params, int param_count) = 0;
     virtual void release_all() = 0;
     virtual void run_manager_callbacks() = 0;
     virtual void update_objects() = 0;
@@ -36,7 +36,7 @@ public:
     virtual CharacterObject *spawn_object(CharacterObject *parent,
                                           th105::Character *credited_fighter, int action, float x,
                                           float y, signed char facing, unsigned char group,
-                                          const float *words, int word_count);
+                                          const float *params, int param_count);
     virtual void release_all();
     virtual void run_manager_callbacks();
     virtual void update_objects();

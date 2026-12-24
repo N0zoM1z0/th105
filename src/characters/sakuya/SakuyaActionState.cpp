@@ -35,21 +35,25 @@ __forceinline void Sakuya::idle_motion()
 }
 
 namespace th105 {
-#define KNIFE(packet, r, yoff, xoff)                                                               \
+#define KNIFE(params, r, yoff, xoff)                                                               \
     do {                                                                                           \
         if (xoff == 0.0)                                                                           \
             spawn_owned_object_via_manager(                                                        \
-                800,                                                                               \
-                lookup_orientation_cosine_quantized_abs(-packet[0]) * r * facing + position_x,     \
-                lookup_orientation_sine_quantized_abs(-packet[0]) * r + position_y + yoff, facing, \
-                1, packet, 3);                                                                     \
+                SakuyaObjectShot6B,                                                                \
+                lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * r * facing + \
+                    position_x,                                                                    \
+                lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * r +            \
+                    position_y + yoff,                                                             \
+                facing, 1, params, 3);                                                             \
         else                                                                                       \
             spawn_owned_object_via_manager(                                                        \
-                800,                                                                               \
-                (lookup_orientation_cosine_quantized_abs(-packet[0]) * r + xoff) * facing +        \
+                SakuyaObjectShot6B,                                                                \
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * r + xoff) * \
+                        facing +                                                                   \
                     position_x,                                                                    \
-                lookup_orientation_sine_quantized_abs(-packet[0]) * r + position_y + yoff, facing, \
-                1, packet, 3);                                                                     \
+                lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * r +            \
+                    position_y + yoff,                                                             \
+                facing, 1, params, 3);                                                             \
     } while (0)
 #define AIM_KNIVES()                                                                \
     do {                                                                            \
@@ -1137,9 +1141,9 @@ void Sakuya::update_action()
         }
         if (sequence_index == 1 && !frame_timer) {
             if (frame_index == 1) {
-                float request[3] = {0.0f, 1.0f, 1.0f};
+                float params[3] = {0.0f, 1.0f, 1.0f};
                 spawn_owned_object_via_manager(SakuyaObjectMelee, position_x, position_y, facing, 1,
-                                               request, 3);
+                                               params, 3);
             }
             if (!frame_timer) {
                 if (frame_index == 2)
@@ -1151,9 +1155,9 @@ void Sakuya::update_action()
         if (sequence_index != 5)
             return;
         if (!frame_timer && frame_index == 1) {
-            float request[3] = {0.0f, 1.0f, 1.0f};
+            float params[3] = {0.0f, 1.0f, 1.0f};
             spawn_owned_object_via_manager(SakuyaObjectMelee, position_x, position_y, facing, 1,
-                                           request, 3);
+                                           params, 3);
         }
         if (frame_timer)
             return;
@@ -1210,9 +1214,9 @@ void Sakuya::update_action()
             return;
         if (frame_index == 6) {
             play_shared_sound(SystemSoundSwingMedium);
-            float request[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(SakuyaObjectMelee, position_x, position_y, facing, 1,
-                                           request, 3);
+                                           params, 3);
         }
         if (!frame_timer && frame_index == 9)
             acceleration_y = 0.6f;
@@ -1236,9 +1240,9 @@ void Sakuya::update_action()
         if (frame_timer)
             return;
         if (frame_index == 4) {
-            float request[3] = {0.0f, 0.0f, 1.0f};
+            float params[3] = {0.0f, 0.0f, 1.0f};
             spawn_owned_object_via_manager(SakuyaObjectMelee, position_x, position_y, facing, 1,
-                                           request, 3);
+                                           params, 3);
         }
         if (!frame_timer && frame_index == 5)
             play_shared_sound(SystemSoundSwingHeavy);
@@ -1343,11 +1347,11 @@ void Sakuya::update_action()
                 if (!(count_1 % 3) && count_2 < 5) {
                     attack_state.collision_result = th105::CollisionHitConfirm;
                     for (int i = 0; i < 15; i += 5) {
-                        float request[3];
-                        request[0] = aim_2 - 4.0 + count_2 * 2 + i - 5.0;
-                        request[1] = 5.0f;
-                        request[2] = 0.0f;
-                        KNIFE(request, 40.0, 125.0, 0.0);
+                        float params[3];
+                        params[SpawnParamHeading] = aim_2 - 4.0 + count_2 * 2 + i - 5.0;
+                        params[SpawnParamSpeed] = 5.0f;
+                        params[SpawnParamVariant] = 0.0f;
+                        KNIFE(params, 40.0, 125.0, 0.0);
                     }
                     charge_card_gauge(10);
                     play_character_sound(0);
@@ -1356,11 +1360,11 @@ void Sakuya::update_action()
             } else if (!(count_1 % 3) && count_2 < 7) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 for (int i = 0; i < 15; i += 5) {
-                    float request[3];
-                    request[0] = aim_2 - 4.0 + count_2 * 2 + i - 5.0;
-                    request[1] = 5.0f;
-                    request[2] = 0.0f;
-                    KNIFE(request, 40.0, 125.0, 0.0);
+                    float params[3];
+                    params[SpawnParamHeading] = aim_2 - 4.0 + count_2 * 2 + i - 5.0;
+                    params[SpawnParamSpeed] = 5.0f;
+                    params[SpawnParamVariant] = 0.0f;
+                    KNIFE(params, 40.0, 125.0, 0.0);
                 }
                 charge_card_gauge(10);
                 play_character_sound(0);
@@ -1409,12 +1413,12 @@ void Sakuya::update_action()
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(50);
                 for (int i = 0, y = 0; y < 100; ++i, y += 20) {
-                    float request[3];
-                    request[0] = 2.0 - i;
-                    request[1] = 25.0f;
-                    request[2] = 4.0f;
+                    float params[3];
+                    params[SpawnParamHeading] = 2.0 - i;
+                    params[SpawnParamSpeed] = 25.0f;
+                    params[SpawnParamVariant] = 4.0f;
                     spawn_owned_object_via_manager(SakuyaObjectShot6B, 77 * facing + position_x,
-                                                   position_y + 40.0 + y, facing, 1, request, 3);
+                                                   position_y + 40.0 + y, facing, 1, params, 3);
                 }
             }
         }
@@ -1424,12 +1428,12 @@ void Sakuya::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             for (int i = 0, y = 0; y < 105; ++i, y += 15) {
-                float request[3];
-                request[0] = 3.0 - i;
-                request[1] = 25.0f;
-                request[2] = 4.0f;
+                float params[3];
+                params[SpawnParamHeading] = 3.0 - i;
+                params[SpawnParamSpeed] = 25.0f;
+                params[SpawnParamVariant] = 4.0f;
                 spawn_owned_object_via_manager(SakuyaObjectShot6B, 77 * facing + position_x,
-                                               position_y + 25.0 + y, facing, 1, request, 3);
+                                               position_y + 25.0 + y, facing, 1, params, 3);
             }
         }
         return;
@@ -1443,11 +1447,11 @@ void Sakuya::update_action()
                 if (!(count_1 % 3) && count_2 < 5) {
                     attack_state.collision_result = th105::CollisionHitConfirm;
                     for (int i = -50; i < -35; i += 5) {
-                        float request[3];
-                        request[0] = i - count_2 * 6;
-                        request[1] = 5.0f;
-                        request[2] = 0.0f;
-                        KNIFE(request, 70.0, 75.0, 50.0);
+                        float params[3];
+                        params[SpawnParamHeading] = i - count_2 * 6;
+                        params[SpawnParamSpeed] = 5.0f;
+                        params[SpawnParamVariant] = 0.0f;
+                        KNIFE(params, 70.0, 75.0, 50.0);
                     }
                     charge_card_gauge(10);
                     play_character_sound(0);
@@ -1456,11 +1460,11 @@ void Sakuya::update_action()
             } else if (!(count_1 % 3) && count_2 < 5) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 for (int i = 0; i < 15; i += 5) {
-                    float request[3];
-                    request[0] = aim_2 - 4.0 + count_2 * 2 + i - 5.0;
-                    request[1] = 5.0f;
-                    request[2] = 0.0f;
-                    KNIFE(request, 40.0, 125.0, 0.0);
+                    float params[3];
+                    params[SpawnParamHeading] = aim_2 - 4.0 + count_2 * 2 + i - 5.0;
+                    params[SpawnParamSpeed] = 5.0f;
+                    params[SpawnParamVariant] = 0.0f;
+                    KNIFE(params, 40.0, 125.0, 0.0);
                 }
                 charge_card_gauge(10);
                 play_character_sound(0);
@@ -1498,11 +1502,12 @@ void Sakuya::update_action()
                 if (!(count_1 % 3) && count_2 < 5) {
                     attack_state.collision_result = th105::CollisionHitConfirm;
                     for (int i = 0; i < 15; i += 5) {
-                        float request[3];
-                        request[0] = aim_2 + 4.0 - static_cast<float>(count_2 * 2) + i - 5.0;
-                        request[1] = 5.0f;
-                        request[2] = 0.0f;
-                        KNIFE(request, 80.0, 100.0, 0.0);
+                        float params[3];
+                        params[SpawnParamHeading] =
+                            aim_2 + 4.0 - static_cast<float>(count_2 * 2) + i - 5.0;
+                        params[SpawnParamSpeed] = 5.0f;
+                        params[SpawnParamVariant] = 0.0f;
+                        KNIFE(params, 80.0, 100.0, 0.0);
                     }
                     charge_card_gauge(10);
                     play_character_sound(0);
@@ -1511,11 +1516,12 @@ void Sakuya::update_action()
             } else if (sequence_index == 1 && !(count_1 % 3) && count_2 < 7) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 for (int i = 0; i < 15; i += 5) {
-                    float request[3];
-                    request[0] = aim_2 + 4.0 - static_cast<float>(count_2 * 2) + i - 5.0;
-                    request[1] = 5.0f;
-                    request[2] = 0.0f;
-                    KNIFE(request, 80.0, 100.0, 0.0);
+                    float params[3];
+                    params[SpawnParamHeading] =
+                        aim_2 + 4.0 - static_cast<float>(count_2 * 2) + i - 5.0;
+                    params[SpawnParamSpeed] = 5.0f;
+                    params[SpawnParamVariant] = 0.0f;
+                    KNIFE(params, 80.0, 100.0, 0.0);
                 }
                 charge_card_gauge(10);
                 play_character_sound(0);
@@ -1572,11 +1578,12 @@ void Sakuya::update_action()
                 if (!(count_1 % 3) && count_2 < 5) {
                     attack_state.collision_result = th105::CollisionHitConfirm;
                     for (int i = 0; i < 15; i += 5) {
-                        float request[3];
-                        request[0] = aim_2 + 4.0 - static_cast<float>(count_2 * 2) + i - 5.0;
-                        request[1] = 5.0f;
-                        request[2] = 0.0f;
-                        KNIFE(request, 80.0, 100.0, 0.0);
+                        float params[3];
+                        params[SpawnParamHeading] =
+                            aim_2 + 4.0 - static_cast<float>(count_2 * 2) + i - 5.0;
+                        params[SpawnParamSpeed] = 5.0f;
+                        params[SpawnParamVariant] = 0.0f;
+                        KNIFE(params, 80.0, 100.0, 0.0);
                     }
                     charge_card_gauge(10);
                     play_character_sound(0);
@@ -1585,11 +1592,12 @@ void Sakuya::update_action()
             } else if (!(count_1 % 3) && count_2 < 5) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 for (int i = 0; i < 15; i += 5) {
-                    float request[3];
-                    request[0] = aim_2 + 4.0 - static_cast<float>(count_2 * 2) + i - 5.0;
-                    request[1] = 5.0f;
-                    request[2] = 0.0f;
-                    KNIFE(request, 80.0, 100.0, 0.0);
+                    float params[3];
+                    params[SpawnParamHeading] =
+                        aim_2 + 4.0 - static_cast<float>(count_2 * 2) + i - 5.0;
+                    params[SpawnParamSpeed] = 5.0f;
+                    params[SpawnParamVariant] = 0.0f;
+                    KNIFE(params, 80.0, 100.0, 0.0);
                 }
                 charge_card_gauge(10);
                 play_character_sound(0);
@@ -1646,11 +1654,12 @@ void Sakuya::update_action()
                 if (!(count_1 % 3) && count_2 < 5) {
                     attack_state.collision_result = th105::CollisionHitConfirm;
                     for (int i = 0; i < 15; i += 5) {
-                        float request[3];
-                        request[0] = aim_2 + 4.0 - static_cast<float>(count_2 * 2) + i - 5.0;
-                        request[1] = 5.0f;
-                        request[2] = 0.0f;
-                        KNIFE(request, 80.0, 100.0, 0.0);
+                        float params[3];
+                        params[SpawnParamHeading] =
+                            aim_2 + 4.0 - static_cast<float>(count_2 * 2) + i - 5.0;
+                        params[SpawnParamSpeed] = 5.0f;
+                        params[SpawnParamVariant] = 0.0f;
+                        KNIFE(params, 80.0, 100.0, 0.0);
                     }
                     charge_card_gauge(10);
                     play_character_sound(0);
@@ -1659,11 +1668,12 @@ void Sakuya::update_action()
             } else if (sequence_index == 1 && !(count_1 % 3) && count_2 < 7) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 for (int i = 0; i < 15; i += 5) {
-                    float request[3];
-                    request[0] = aim_2 + 4.0 - static_cast<float>(count_2 * 2) + i - 5.0;
-                    request[1] = 5.0f;
-                    request[2] = 0.0f;
-                    KNIFE(request, 80.0, 100.0, 0.0);
+                    float params[3];
+                    params[SpawnParamHeading] =
+                        aim_2 + 4.0 - static_cast<float>(count_2 * 2) + i - 5.0;
+                    params[SpawnParamSpeed] = 5.0f;
+                    params[SpawnParamVariant] = 0.0f;
+                    KNIFE(params, 80.0, 100.0, 0.0);
                 }
                 charge_card_gauge(10);
                 play_character_sound(0);
@@ -1745,16 +1755,18 @@ void Sakuya::update_action()
             if (count_0 % 2 == 1 && count_0 <= 13) {
                 angle_0 += 3.0;
                 play_character_sound(1);
-                float request[3];
-                request[0] = 30.0 - angle_0;
-                request[1] = 20.0f;
-                request[2] = 0.0f;
+                float params[3];
+                params[SpawnParamHeading] = 30.0 - angle_0;
+                params[SpawnParamSpeed] = 20.0f;
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(
                     SakuyaObjectShotCB,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 80.0 + 20.0) * facing +
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 80.0 +
+                     20.0) * facing +
                         position_x,
-                    lookup_orientation_sine_quantized_abs(-request[0]) * 80.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 80.0 +
+                        position_y + 100.0,
+                    facing, 1, params, 3);
             }
             ++count_0;
         }
@@ -1775,13 +1787,13 @@ void Sakuya::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             for (float i = 0.0f; i < 7.0; i += 1.0) {
-                float request[3];
-                request[0] = 3.0 - i;
-                request[1] = absolute_scalar_float(i - 3.0);
-                request[1] = 35.0 - request[1];
-                request[2] = 0.0f;
+                float params[3];
+                params[SpawnParamHeading] = 3.0 - i;
+                params[SpawnParamSpeed] = absolute_scalar_float(i - 3.0);
+                params[SpawnParamSpeed] = 35.0 - params[SpawnParamSpeed];
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(SakuyaObjectShotCA, 77 * facing + position_x,
-                                               position_y + 25.0 + i * 15.0, facing, 1, request, 3);
+                                               position_y + 25.0 + i * 15.0, facing, 1, params, 3);
             }
         }
         return;
@@ -1807,12 +1819,12 @@ void Sakuya::update_action()
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(50);
                 for (float i = 0.0f; i < 5.0f; i += 1.0) {
-                    float request[3];
-                    request[0] = 2.0 - i;
-                    request[1] = 30.0 - absolute_scalar_float(2.0 - i) * 2.0;
-                    request[2] = 0.0f;
+                    float params[3];
+                    params[SpawnParamHeading] = 2.0 - i;
+                    params[SpawnParamSpeed] = 30.0 - absolute_scalar_float(2.0 - i) * 2.0;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(SakuyaObjectShotCA, 77 * facing + position_x,
-                                                   position_y + 40.0 + i * 20.0, facing, 1, request,
+                                                   position_y + 40.0 + i * 20.0, facing, 1, params,
                                                    3);
                 }
             }
@@ -1823,13 +1835,13 @@ void Sakuya::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             for (float i = 0.0f; i < 7.0; i += 1.0) {
-                float request[3];
-                request[0] = 3.0 - i;
-                request[1] = absolute_scalar_float(i - 3.0);
-                request[1] = 35.0 - request[1];
-                request[2] = 0.0f;
+                float params[3];
+                params[SpawnParamHeading] = 3.0 - i;
+                params[SpawnParamSpeed] = absolute_scalar_float(i - 3.0);
+                params[SpawnParamSpeed] = 35.0 - params[SpawnParamSpeed];
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(SakuyaObjectShotCA, 77 * facing + position_x,
-                                               position_y + 25.0 + i * 15.0, facing, 1, request, 3);
+                                               position_y + 25.0 + i * 15.0, facing, 1, params, 3);
             }
         }
         return;
@@ -1848,13 +1860,13 @@ void Sakuya::update_action()
         consume_spirit(200, 60);
         charge_card_gauge(50);
         for (float i = 0.0f; i < 5.0f; i += 1.0) {
-            float request[3];
-            request[0] = 0.0f;
-            request[1] = absolute_scalar_float(2.0 - i);
-            request[1] = 40.0 - request[1];
-            request[2] = 0.0f;
+            float params[3];
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = absolute_scalar_float(2.0 - i);
+            params[SpawnParamSpeed] = 40.0 - params[SpawnParamSpeed];
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(SakuyaObjectShot2C, 100 * facing + position_x,
-                                           20.0 + position_y + i * 20.0, facing, 1, request, 3);
+                                           20.0 + position_y + i * 20.0, facing, 1, params, 3);
         }
         return;
     }
@@ -1876,16 +1888,18 @@ void Sakuya::update_action()
             if (count_0 % 2 == 1 && count_0 <= 13) {
                 angle_0 += 3.0;
                 play_character_sound(1);
-                float request[3];
-                request[0] = angle_0 + 5.0;
-                request[1] = 20.0f;
-                request[2] = 3.0f;
+                float params[3];
+                params[SpawnParamHeading] = angle_0 + 5.0;
+                params[SpawnParamSpeed] = 20.0f;
+                params[SpawnParamVariant] = 3.0f;
                 spawn_owned_object_via_manager(
                     SakuyaObjectShotCB,
-                    lookup_orientation_cosine_quantized_abs(-request[0]) * 80.0 * facing +
+                    lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 80.0 *
+                            facing +
                         position_x,
-                    lookup_orientation_sine_quantized_abs(-request[0]) * 80.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 80.0 +
+                        position_y + 100.0,
+                    facing, 1, params, 3);
             }
             ++count_0;
         }
@@ -1956,13 +1970,13 @@ void Sakuya::update_action()
                     attack_state.collision_result = th105::CollisionHitConfirm;
                     charge_card_gauge(50);
                     for (float i = 0.0f; i < 5.0f; i += 1.0) {
-                        float request[3];
-                        request[0] = 2.0 - i;
-                        request[1] = 30.0 - absolute_scalar_float(2.0 - i) * 2.0;
-                        request[2] = 0.0f;
+                        float params[3];
+                        params[SpawnParamHeading] = 2.0 - i;
+                        params[SpawnParamSpeed] = 30.0 - absolute_scalar_float(2.0 - i) * 2.0;
+                        params[SpawnParamVariant] = 0.0f;
                         spawn_owned_object_via_manager(SakuyaObjectShotCA, 80 * facing + position_x,
                                                        position_y + 60.0 + i * 20.0, facing, 1,
-                                                       request, 3);
+                                                       params, 3);
                     }
                 }
                 if (!frame_timer && frame_index == 7)
@@ -1977,13 +1991,13 @@ void Sakuya::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             for (float i = 0.0f; i < 7.0; i += 1.0) {
-                float request[3];
-                request[0] = 3.0 - i;
-                request[1] = absolute_scalar_float(i - 3.0);
-                request[1] = 35.0 - request[1];
-                request[2] = 0.0f;
+                float params[3];
+                params[SpawnParamHeading] = 3.0 - i;
+                params[SpawnParamSpeed] = absolute_scalar_float(i - 3.0);
+                params[SpawnParamSpeed] = 35.0 - params[SpawnParamSpeed];
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(SakuyaObjectShotCA, 80 * facing + position_x,
-                                               position_y + 60.0 + i * 20.0, facing, 1, request, 3);
+                                               position_y + 60.0 + i * 20.0, facing, 1, params, 3);
             }
         }
         if (!frame_timer && frame_index == 4)
@@ -2025,13 +2039,13 @@ void Sakuya::update_action()
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(50);
                 for (float i = 0.0f; i < 5.0f; i += 1.0) {
-                    float request[3];
-                    request[0] = 60.0 - i * 2.0;
-                    request[1] = 30.0 - absolute_scalar_float(2.0 - i) * 2.0;
-                    request[2] = 0.0f;
+                    float params[3];
+                    params[SpawnParamHeading] = 60.0 - i * 2.0;
+                    params[SpawnParamSpeed] = 30.0 - absolute_scalar_float(2.0 - i) * 2.0;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(
                         SakuyaObjectShotCA, (i * 20.0 + 10.0) * facing + position_x,
-                        30.0 + position_y + i * 6.0, facing, 1, request, 3);
+                        30.0 + position_y + i * 6.0, facing, 1, params, 3);
                 }
                 velocity_x = -5.0;
                 velocity_y = 10.0;
@@ -2044,13 +2058,13 @@ void Sakuya::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             for (float i = 0.0f; i < 7.0; i += 1.0) {
-                float request[3];
-                request[0] = 60.0 - i * 2.0;
-                request[1] = 30.0 - absolute_scalar_float(2.0 - i) * 2.0;
-                request[2] = 0.0f;
+                float params[3];
+                params[SpawnParamHeading] = 60.0 - i * 2.0;
+                params[SpawnParamSpeed] = 30.0 - absolute_scalar_float(2.0 - i) * 2.0;
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(SakuyaObjectShotCA,
                                                (i * 20.0 + 10.0) * facing + position_x,
-                                               30.0 + position_y + i * 6.0, facing, 1, request, 3);
+                                               30.0 + position_y + i * 6.0, facing, 1, params, 3);
             }
             velocity_x = -5.0;
             velocity_y = 10.0;
@@ -2107,15 +2121,15 @@ void Sakuya::update_action()
         if (!AT_SEQUENCE_START(1))
             return;
         for (float i = 0.0f; i < 6.0f; i += 1.0) {
-            float request[3];
-            request[0] = i * 60.0;
-            request[1] = 150.0f;
-            request[2] = 2.0f;
+            float params[3];
+            params[SpawnParamHeading] = i * 60.0;
+            params[SpawnParamRadius1] = 150.0f;
+            params[SpawnParamVariant] = 2.0f;
             spawn_owned_object_via_manager(SakuyaObjectCloseUpMagic, position_x, position_y + 118.0,
-                                           facing, 1, request, 3);
-            request[2] = 3.0f;
+                                           facing, 1, params, 3);
+            params[SpawnParamVariant] = 3.0f;
             spawn_owned_object_via_manager(SakuyaObjectCloseUpMagic, position_x, position_y + 118.0,
-                                           facing, 1, request, 3);
+                                           facing, 1, params, 3);
         }
         emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
         consume_spirit(200, 120);
@@ -2159,15 +2173,15 @@ void Sakuya::update_action()
         if (!AT_SEQUENCE_START(1))
             return;
         for (float i = 0.0f; i < 6.0f; i += 1.0) {
-            float request[3];
-            request[0] = i * 60.0;
-            request[1] = 200.0f;
-            request[2] = 2.0f;
+            float params[3];
+            params[SpawnParamHeading] = i * 60.0;
+            params[SpawnParamRadius1] = 200.0f;
+            params[SpawnParamVariant] = 2.0f;
             spawn_owned_object_via_manager(SakuyaObjectCloseUpMagic, position_x, position_y + 118.0,
-                                           facing, 1, request, 3);
-            request[2] = 3.0f;
+                                           facing, 1, params, 3);
+            params[SpawnParamVariant] = 3.0f;
             spawn_owned_object_via_manager(SakuyaObjectCloseUpMagic, position_x, position_y + 118.0,
-                                           facing, 1, request, 3);
+                                           facing, 1, params, 3);
         }
         emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
         consume_spirit(200, 120);
@@ -2211,15 +2225,15 @@ void Sakuya::update_action()
         if (!AT_SEQUENCE_START(1))
             return;
         for (float i = 0.0f; i < 6.0f; i += 1.0) {
-            float request[3];
-            request[0] = i * 60.0;
-            request[1] = 150.0f;
-            request[2] = 2.0f;
+            float params[3];
+            params[SpawnParamHeading] = i * 60.0;
+            params[SpawnParamRadius1] = 150.0f;
+            params[SpawnParamVariant] = 2.0f;
             spawn_owned_object_via_manager(SakuyaObjectCloseUpMagic, position_x, position_y + 118.0,
-                                           facing, 1, request, 3);
-            request[2] = 3.0f;
+                                           facing, 1, params, 3);
+            params[SpawnParamVariant] = 3.0f;
             spawn_owned_object_via_manager(SakuyaObjectCloseUpMagic, position_x, position_y + 118.0,
-                                           facing, 1, request, 3);
+                                           facing, 1, params, 3);
         }
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()))
             emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
@@ -2262,15 +2276,15 @@ void Sakuya::update_action()
         if (!AT_SEQUENCE_START(1))
             return;
         for (float i = 0.0f; i < 6.0f; i += 1.0) {
-            float request[3];
-            request[0] = i * 60.0;
-            request[1] = 150.0f;
-            request[2] = 2.0f;
+            float params[3];
+            params[SpawnParamHeading] = i * 60.0;
+            params[SpawnParamRadius1] = 150.0f;
+            params[SpawnParamVariant] = 2.0f;
             spawn_owned_object_via_manager(SakuyaObjectCloseUpMagic, position_x, position_y + 118.0,
-                                           facing, 1, request, 3);
-            request[2] = 3.0f;
+                                           facing, 1, params, 3);
+            params[SpawnParamVariant] = 3.0f;
             spawn_owned_object_via_manager(SakuyaObjectCloseUpMagic, position_x, position_y + 118.0,
-                                           facing, 1, request, 3);
+                                           facing, 1, params, 3);
         }
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()))
             emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
@@ -2286,34 +2300,34 @@ void Sakuya::update_action()
         ADVANCE_TO(FighterStand);
         if (!AT_SEQUENCE_START(1))
             return;
-        float request[3];
+        float params[3];
         for (float i = 0.0f; i < 3.0f; i += 1.0) {
-            request[0] = i * 120.0;
-            request[1] = 14.0f;
-            request[2] = 0.0f;
+            params[SpawnParamHeading] = i * 120.0;
+            params[SpawnParamSpin1] = 14.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x,
-                                           position_y + 118.0, facing, 1, request, 3);
+                                           position_y + 118.0, facing, 1, params, 3);
         }
         for (float i = 0.0f; i < 3.0f; i += 1.0) {
-            request[0] = i * 120.0 + 60.0;
-            request[1] = 14.0f;
-            request[2] = 0.0f;
+            params[SpawnParamHeading] = i * 120.0 + 60.0;
+            params[SpawnParamSpin1] = 14.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x,
-                                           position_y + 118.0, -facing, 1, request, 3);
+                                           position_y + 118.0, -facing, 1, params, 3);
         }
-        request[0] = RANDOM_FLOAT(360);
-        request[1] = 15.0f;
-        request[2] = 2.0f;
+        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+        params[SpawnParamSpin1] = 15.0f;
+        params[SpawnParamVariant] = 2.0f;
         spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x, position_y + 118.0,
-                                       facing, 1, request, 3);
-        request[1] = 15.0f;
-        request[2] = 3.0f;
+                                       facing, 1, params, 3);
+        params[SpawnParamSpin1] = 15.0f;
+        params[SpawnParamVariant] = 3.0f;
         spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x, position_y + 118.0,
-                                       facing, 1, request, 3);
-        request[1] = -15.0f;
-        request[2] = 4.0f;
+                                       facing, 1, params, 3);
+        params[SpawnParamSpin1] = -15.0f;
+        params[SpawnParamVariant] = 4.0f;
         spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x, position_y + 118.0,
-                                       facing, 1, request, 3);
+                                       facing, 1, params, 3);
         emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
         consume_spirit(200, 120);
         charge_card_gauge(50);
@@ -2326,34 +2340,34 @@ void Sakuya::update_action()
         ADVANCE_TO(FighterStand);
         if (!AT_SEQUENCE_START(1))
             return;
-        float request[3];
+        float params[3];
         for (float i = 0.0f; i < 4.0f; i += 1.0) {
-            request[0] = i * 90.0;
-            request[1] = 15.0f;
-            request[2] = 0.0f;
+            params[SpawnParamHeading] = i * 90.0;
+            params[SpawnParamSpin1] = 15.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x,
-                                           position_y + 118.0, facing, 1, request, 3);
+                                           position_y + 118.0, facing, 1, params, 3);
         }
         for (float i = 0.0f; i < 4.0f; i += 1.0) {
-            request[0] = i * 90.0 + 45.0;
-            request[1] = 15.0f;
-            request[2] = 0.0f;
+            params[SpawnParamHeading] = i * 90.0 + 45.0;
+            params[SpawnParamSpin1] = 15.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x,
-                                           position_y + 118.0, -facing, 1, request, 3);
+                                           position_y + 118.0, -facing, 1, params, 3);
         }
-        request[0] = RANDOM_FLOAT(360);
-        request[1] = 15.0f;
-        request[2] = 2.0f;
+        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+        params[SpawnParamSpin1] = 15.0f;
+        params[SpawnParamVariant] = 2.0f;
         spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x, position_y + 118.0,
-                                       facing, 1, request, 3);
-        request[1] = 15.0f;
-        request[2] = 3.0f;
+                                       facing, 1, params, 3);
+        params[SpawnParamSpin1] = 15.0f;
+        params[SpawnParamVariant] = 3.0f;
         spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x, position_y + 118.0,
-                                       facing, 1, request, 3);
-        request[1] = -15.0f;
-        request[2] = 4.0f;
+                                       facing, 1, params, 3);
+        params[SpawnParamSpin1] = -15.0f;
+        params[SpawnParamVariant] = 4.0f;
         spawn_owned_object_via_manager(SakuyaObjectPropellingSilver, position_x, position_y + 118.0,
-                                       facing, 1, request, 3);
+                                       facing, 1, params, 3);
         emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
         consume_spirit(200, 120);
         charge_card_gauge(50);
@@ -2374,19 +2388,20 @@ void Sakuya::update_action()
             if (skill_levels[SakuyaLevelBounceNoBounce] >= 4)
                 limit = 5.0f;
             if (!(count_1 % 2) && (counter_0 < limit)) {
-                float request[3];
-                request[1] = 14.0 - counter_0;
-                request[2] = 0.0f;
+                float params[3];
+                params[SpawnParamSpeed] = 14.0 - counter_0;
+                params[SpawnParamVariant] = 0.0f;
                 for (float i = 0.0f; i < 3.0f; i += 1.0) {
-                    request[0] = i * 5.0 - 5.0 - 70.0 - counter_0 * 3.0;
+                    params[SpawnParamHeading] = i * 5.0 - 5.0 - 70.0 - counter_0 * 3.0;
                     spawn_owned_object_via_manager(
                         SakuyaObjectBounceNoBounce,
-                        (lookup_orientation_cosine_quantized_abs(-request[0]) * 70.0 + 15.0) *
-                                facing +
+                        (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                             70.0 +
+                         15.0) * facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(-request[0]) * 70.0 + position_y +
-                            100.0,
-                        facing, 1, request, 3);
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 70.0 +
+                            position_y + 100.0,
+                        facing, 1, params, 3);
                 }
                 counter_0 += 1.0;
             }
@@ -2401,19 +2416,20 @@ void Sakuya::update_action()
             if (skill_levels[SakuyaLevelBounceNoBounce] >= 4)
                 limit = 5.0f;
             if (!(count_1 % 2) && (counter_0 < limit)) {
-                float request[3];
+                float params[3];
                 for (float i = 0.0f; i < 4.0f; i += 1.0) {
-                    request[0] = -70.0 - counter_0 * 3.0 - i * 5.0;
-                    request[1] = 14.0 - counter_0;
-                    request[2] = 0.0f;
+                    params[SpawnParamHeading] = -70.0 - counter_0 * 3.0 - i * 5.0;
+                    params[SpawnParamSpeed] = 14.0 - counter_0;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(
                         SakuyaObjectBounceNoBounce,
-                        (lookup_orientation_cosine_quantized_abs(-request[0]) * 70.0 + 15.0) *
-                                facing +
+                        (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                             70.0 +
+                         15.0) * facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(-request[0]) * 70.0 + position_y +
-                            100.0,
-                        facing, 1, request, 3);
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 70.0 +
+                            position_y + 100.0,
+                        facing, 1, params, 3);
                 }
                 counter_0 += 1.0;
             }
@@ -2460,19 +2476,20 @@ void Sakuya::update_action()
             if (skill_levels[SakuyaLevelBounceNoBounce] >= 4)
                 limit = 5.0f;
             if (!(count_1 % 2) && (counter_0 < limit)) {
-                float request[3];
-                request[1] = 14.0 - counter_0;
-                request[2] = 0.0f;
+                float params[3];
+                params[SpawnParamSpeed] = 14.0 - counter_0;
+                params[SpawnParamVariant] = 0.0f;
                 for (float i = 0.0f; i < 3.0f; i += 1.0) {
-                    request[0] = i * 5.0 - 5.0 - 135.0 - counter_0 * 3.0;
+                    params[SpawnParamHeading] = i * 5.0 - 5.0 - 135.0 - counter_0 * 3.0;
                     spawn_owned_object_via_manager(
                         SakuyaObjectBounceNoBounce,
-                        (lookup_orientation_cosine_quantized_abs(-request[0]) * 70.0 - 20.0) *
-                                facing +
+                        (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                             70.0 -
+                         20.0) * facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(-request[0]) * 70.0 + position_y +
-                            100.0,
-                        facing, 1, request, 3);
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 70.0 +
+                            position_y + 100.0,
+                        facing, 1, params, 3);
                 }
                 counter_0 += 1.0;
             }
@@ -2487,19 +2504,20 @@ void Sakuya::update_action()
             if (skill_levels[SakuyaLevelBounceNoBounce] >= 4)
                 limit = 5.0f;
             if (!(count_1 % 2) && (counter_0 < limit)) {
-                float request[3];
-                request[1] = 14.0 - counter_0;
-                request[2] = 0.0f;
+                float params[3];
+                params[SpawnParamSpeed] = 14.0 - counter_0;
+                params[SpawnParamVariant] = 0.0f;
                 for (float i = 0.0f; i < 4.0f; i += 1.0) {
-                    request[0] = i * 5.0 - 5.0 - 135.0 - counter_0 * 3.0;
+                    params[SpawnParamHeading] = i * 5.0 - 5.0 - 135.0 - counter_0 * 3.0;
                     spawn_owned_object_via_manager(
                         SakuyaObjectBounceNoBounce,
-                        (lookup_orientation_cosine_quantized_abs(-request[0]) * 70.0 - 20.0) *
-                                facing +
+                        (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                             70.0 -
+                         20.0) * facing +
                             position_x,
-                        lookup_orientation_sine_quantized_abs(-request[0]) * 70.0 + position_y +
-                            100.0,
-                        facing, 1, request, 3);
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 70.0 +
+                            position_y + 100.0,
+                        facing, 1, params, 3);
                 }
                 counter_0 += 1.0;
             }
@@ -2550,26 +2568,28 @@ void Sakuya::update_action()
                 return;
             }
             if (!frame_timer && frame_index == 5) {
-                float request[4] = {-45.0f, 15.0f, 0.0f, 0.0f};
+                float params[4] = {-45.0f, 15.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(
                     SakuyaObjectSquareRicochet,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 70.0 - 20.0) * facing +
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 70.0 -
+                     20.0) * facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(45.0f) * 70.0 + position_y + 100.0,
-                    facing, 1, request, 4);
+                    facing, 1, params, 4);
                 play_character_sound(11);
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
             }
         }
         if (AT_SEQUENCE_FRAME(1, 2)) {
-            float request[4] = {-45.0f, 15.0f, 0.0f, 1.0f};
+            float params[4] = {-45.0f, 15.0f, 0.0f, 1.0f};
             spawn_owned_object_via_manager(
                 SakuyaObjectSquareRicochet,
-                (lookup_orientation_cosine_quantized_abs(-request[0]) * 70.0 - 20.0) * facing +
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 70.0 -
+                 20.0) * facing +
                     position_x,
                 lookup_orientation_sine_quantized_abs(45.0f) * 70.0 + position_y + 100.0, facing, 1,
-                request, 4);
+                params, 4);
             play_character_sound(11);
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2594,26 +2614,28 @@ void Sakuya::update_action()
                 return;
             }
             if (!frame_timer && frame_index == 5) {
-                float request[4] = {-135.0f, 15.0f, 0.0f, 0.0f};
+                float params[4] = {-135.0f, 15.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(
                     SakuyaObjectSquareRicochet,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 70.0 + 15.0) * facing +
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 70.0 +
+                     15.0) * facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(135.0f) * 70.0 + position_y + 100.0,
-                    facing, 1, request, 4);
+                    facing, 1, params, 4);
                 play_character_sound(11);
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
             }
         }
         if (AT_SEQUENCE_FRAME(1, 2)) {
-            float request[4] = {-135.0f, 15.0f, 0.0f, 1.0f};
+            float params[4] = {-135.0f, 15.0f, 0.0f, 1.0f};
             spawn_owned_object_via_manager(
                 SakuyaObjectSquareRicochet,
-                (lookup_orientation_cosine_quantized_abs(-request[0]) * 70.0 + 15.0) * facing +
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 70.0 +
+                 15.0) * facing +
                     position_x,
                 lookup_orientation_sine_quantized_abs(135.0f) * 70.0 + position_y + 100.0, facing,
-                1, request, 4);
+                1, params, 4);
             play_character_sound(11);
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2634,99 +2656,107 @@ void Sakuya::update_action()
             charge_card_gauge(50);
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float request[3];
-            request[2] = 0.0f;
+            float params[3];
+            params[SpawnParamVariant] = 0.0f;
             if (skill_levels[SakuyaLevelMagicStarSword] >= 4)
                 factor_0 = 1.15f;
             else
                 factor_0 = 1.0f;
             {
-                request[0] = 2.0f;
-                request[1] = factor_0 * 30.0;
+                params[SpawnParamHeading] = 2.0f;
+                params[SpawnParamSpeed] = factor_0 * 30.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(-2.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = 5.0f;
-                request[1] = factor_0 * 27.0;
+                params[SpawnParamHeading] = 5.0f;
+                params[SpawnParamSpeed] = factor_0 * 27.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(-5.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = 5.5f;
-                request[1] = factor_0 * 24.0;
+                params[SpawnParamHeading] = 5.5f;
+                params[SpawnParamSpeed] = factor_0 * 24.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(-5.5f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = 4.0f;
-                request[1] = factor_0 * 21.0;
+                params[SpawnParamHeading] = 4.0f;
+                params[SpawnParamSpeed] = factor_0 * 21.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(-4.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = -2.0f;
-                request[1] = factor_0 * 30.0;
+                params[SpawnParamHeading] = -2.0f;
+                params[SpawnParamSpeed] = factor_0 * 30.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(2.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = -5.0f;
-                request[1] = factor_0 * 27.0;
+                params[SpawnParamHeading] = -5.0f;
+                params[SpawnParamSpeed] = factor_0 * 27.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(5.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = -5.5f;
-                request[1] = factor_0 * 24.0;
+                params[SpawnParamHeading] = -5.5f;
+                params[SpawnParamSpeed] = factor_0 * 24.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(5.5f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = -4.0f;
-                request[1] = factor_0 * 21.0;
+                params[SpawnParamHeading] = -4.0f;
+                params[SpawnParamSpeed] = factor_0 * 21.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(4.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             play_character_sound(12);
         }
@@ -2750,99 +2780,107 @@ void Sakuya::update_action()
             charge_card_gauge(50);
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float request[3];
-            request[2] = 0.0f;
+            float params[3];
+            params[SpawnParamVariant] = 0.0f;
             if (skill_levels[SakuyaLevelMagicStarSword] >= 4)
                 factor_0 = 1.15f;
             else
                 factor_0 = 1.0f;
             {
-                request[0] = 3.0f;
-                request[1] = factor_0 * 30.0;
+                params[SpawnParamHeading] = 3.0f;
+                params[SpawnParamSpeed] = factor_0 * 30.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(-3.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = 8.0f;
-                request[1] = factor_0 * 27.0;
+                params[SpawnParamHeading] = 8.0f;
+                params[SpawnParamSpeed] = factor_0 * 27.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(-8.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = 10.0f;
-                request[1] = factor_0 * 24.0;
+                params[SpawnParamHeading] = 10.0f;
+                params[SpawnParamSpeed] = factor_0 * 24.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(-10.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = 11.0f;
-                request[1] = factor_0 * 21.0;
+                params[SpawnParamHeading] = 11.0f;
+                params[SpawnParamSpeed] = factor_0 * 21.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(-11.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = -3.0f;
-                request[1] = factor_0 * 30.0;
+                params[SpawnParamHeading] = -3.0f;
+                params[SpawnParamSpeed] = factor_0 * 30.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(3.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = -8.0f;
-                request[1] = factor_0 * 27.0;
+                params[SpawnParamHeading] = -8.0f;
+                params[SpawnParamSpeed] = factor_0 * 27.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(8.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = -10.0f;
-                request[1] = factor_0 * 24.0;
+                params[SpawnParamHeading] = -10.0f;
+                params[SpawnParamSpeed] = factor_0 * 24.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(10.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = -11.0f;
-                request[1] = factor_0 * 21.0;
+                params[SpawnParamHeading] = -11.0f;
+                params[SpawnParamSpeed] = factor_0 * 21.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(11.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             play_character_sound(12);
         }
@@ -2877,99 +2915,107 @@ void Sakuya::update_action()
             charge_card_gauge(50);
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float request[3];
-            request[2] = 0.0f;
+            float params[3];
+            params[SpawnParamVariant] = 0.0f;
             if (skill_levels[SakuyaLevelMagicStarSword] >= 4)
                 factor_0 = 1.15f;
             else
                 factor_0 = 1.0f;
             {
-                request[0] = 2.0f;
-                request[1] = factor_0 * 30.0;
+                params[SpawnParamHeading] = 2.0f;
+                params[SpawnParamSpeed] = factor_0 * 30.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(-2.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = 5.0f;
-                request[1] = factor_0 * 27.0;
+                params[SpawnParamHeading] = 5.0f;
+                params[SpawnParamSpeed] = factor_0 * 27.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(-5.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = 5.5f;
-                request[1] = factor_0 * 24.0;
+                params[SpawnParamHeading] = 5.5f;
+                params[SpawnParamSpeed] = factor_0 * 24.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(-5.5f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = 4.0f;
-                request[1] = factor_0 * 21.0;
+                params[SpawnParamHeading] = 4.0f;
+                params[SpawnParamSpeed] = factor_0 * 21.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(-4.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = -2.0f;
-                request[1] = factor_0 * 30.0;
+                params[SpawnParamHeading] = -2.0f;
+                params[SpawnParamSpeed] = factor_0 * 30.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(2.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = -5.0f;
-                request[1] = factor_0 * 27.0;
+                params[SpawnParamHeading] = -5.0f;
+                params[SpawnParamSpeed] = factor_0 * 27.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(5.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = -5.5f;
-                request[1] = factor_0 * 24.0;
+                params[SpawnParamHeading] = -5.5f;
+                params[SpawnParamSpeed] = factor_0 * 24.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(5.5f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = -4.0f;
-                request[1] = factor_0 * 21.0;
+                params[SpawnParamHeading] = -4.0f;
+                params[SpawnParamSpeed] = factor_0 * 21.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(4.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             play_character_sound(12);
         }
@@ -3002,99 +3048,107 @@ void Sakuya::update_action()
             charge_card_gauge(50);
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float request[3];
-            request[2] = 0.0f;
+            float params[3];
+            params[SpawnParamVariant] = 0.0f;
             if (skill_levels[SakuyaLevelMagicStarSword] >= 4)
                 factor_0 = 1.15f;
             else
                 factor_0 = 1.0f;
             {
-                request[0] = 3.0f;
-                request[1] = factor_0 * 30.0;
+                params[SpawnParamHeading] = 3.0f;
+                params[SpawnParamSpeed] = factor_0 * 30.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(-3.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = 8.0f;
-                request[1] = factor_0 * 27.0;
+                params[SpawnParamHeading] = 8.0f;
+                params[SpawnParamSpeed] = factor_0 * 27.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(-8.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = 10.0f;
-                request[1] = factor_0 * 24.0;
+                params[SpawnParamHeading] = 10.0f;
+                params[SpawnParamSpeed] = factor_0 * 24.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(-10.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = 11.0f;
-                request[1] = factor_0 * 21.0;
+                params[SpawnParamHeading] = 11.0f;
+                params[SpawnParamSpeed] = factor_0 * 21.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(-11.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = -3.0f;
-                request[1] = factor_0 * 30.0;
+                params[SpawnParamHeading] = -3.0f;
+                params[SpawnParamSpeed] = factor_0 * 30.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(3.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = -8.0f;
-                request[1] = factor_0 * 27.0;
+                params[SpawnParamHeading] = -8.0f;
+                params[SpawnParamSpeed] = factor_0 * 27.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(8.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = -10.0f;
-                request[1] = factor_0 * 24.0;
+                params[SpawnParamHeading] = -10.0f;
+                params[SpawnParamSpeed] = factor_0 * 24.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(10.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             {
-                request[0] = -11.0f;
-                request[1] = factor_0 * 21.0;
+                params[SpawnParamHeading] = -11.0f;
+                params[SpawnParamSpeed] = factor_0 * 21.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
                     lookup_orientation_sine_quantized_abs(11.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             play_character_sound(12);
         }
@@ -3113,7 +3167,7 @@ void Sakuya::update_action()
         charge_card_gauge(50);
         consume_spirit(200, 120);
         attack_state.collision_result = th105::CollisionHitConfirm;
-        float request[3] = {0.0f, 15.0f, 0.0f};
+        float params[3] = {0.0f, 15.0f, 0.0f};
         switch (skill_levels[SakuyaLevelRikenNoKen]) {
         case 1: {
             for (float i = 0.0f; i < 3.0f; i += 1.0) {
@@ -3122,12 +3176,12 @@ void Sakuya::update_action()
                     (lookup_orientation_sine_quantized_abs(i * 45.0 + 45.0) * 150.0 - 50.0) *
                             facing +
                         position_x,
-                    i * 40.0 + position_y + 60.0, facing, 1, request, 3);
+                    i * 40.0 + position_y + 60.0, facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 2.0f; i += 1.0) {
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen, (RANDOM_FLOAT(100) + 50.0 + 0.0) * facing + position_x,
-                    RANDOM_FLOAT(250) + position_y, facing, 1, request, 3);
+                    RANDOM_FLOAT(250) + position_y, facing, 1, params, 3);
             }
             break;
         }
@@ -3138,12 +3192,12 @@ void Sakuya::update_action()
                     (lookup_orientation_sine_quantized_abs(i * 45.0 + 22.5) * 150.0 - 50.0) *
                             facing +
                         position_x,
-                    i * 40.0 + position_y + 40.0, facing, 1, request, 3);
+                    i * 40.0 + position_y + 40.0, facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 3.0f; i += 1.0) {
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen, (RANDOM_FLOAT(100) + 50.0 + 0.0) * facing + position_x,
-                    RANDOM_FLOAT(250) + position_y, facing, 1, request, 3);
+                    RANDOM_FLOAT(250) + position_y, facing, 1, params, 3);
             }
             break;
         }
@@ -3153,12 +3207,12 @@ void Sakuya::update_action()
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(i * 45.0) * 150.0 - 50.0) * facing +
                         position_x,
-                    i * 40.0 + position_y, facing, 1, request, 3);
+                    i * 40.0 + position_y, facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 4.0f; i += 1.0) {
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen, (RANDOM_FLOAT(100) + 50.0 + 0.0) * facing + position_x,
-                    RANDOM_FLOAT(250) + position_y, facing, 1, request, 3);
+                    RANDOM_FLOAT(250) + position_y, facing, 1, params, 3);
             }
             break;
         }
@@ -3168,12 +3222,12 @@ void Sakuya::update_action()
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(i * 30.0) * 150.0 - 50.0) * facing +
                         position_x,
-                    (i * 40.0 + position_y) - 20.0, facing, 1, request, 3);
+                    (i * 40.0 + position_y) - 20.0, facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 5.0f; i += 1.0) {
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen, (RANDOM_FLOAT(100) + 50.0 + 0.0) * facing + position_x,
-                    RANDOM_FLOAT(250) + position_y, facing, 1, request, 3);
+                    RANDOM_FLOAT(250) + position_y, facing, 1, params, 3);
             }
             break;
         }
@@ -3192,83 +3246,83 @@ void Sakuya::update_action()
         charge_card_gauge(50);
         consume_spirit(200, 120);
         attack_state.collision_result = th105::CollisionHitConfirm;
-        float request[3] = {0.0f, 15.0f, 0.0f};
+        float params[3] = {0.0f, 15.0f, 0.0f};
         switch (skill_levels[SakuyaLevelRikenNoKen]) {
         case 1: {
             for (float i = 0.0f; i < 4.0; i += 1.0) {
-                request[0] = 45.0 - 30.0 * i;
+                params[SpawnParamHeading] = 45.0 - 30.0 * i;
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(i * 45.0 + 22.5) * 150.0 - 50.0) *
                             facing +
                         position_x,
-                    i * 40.0 + position_y + 40.0, facing, 1, request, 3);
+                    i * 40.0 + position_y + 40.0, facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 3.0; i += 1.0) {
-                request[0] = 30.0 - i * 30.0;
+                params[SpawnParamHeading] = 30.0 - i * 30.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(30.0 + 60.0 * i) * 120.0 - 50.0) *
                             facing +
                         position_x,
-                    i * 40.0 + position_y + 60.0, facing, 1, request, 3);
+                    i * 40.0 + position_y + 60.0, facing, 1, params, 3);
             }
             break;
         }
         case 2: {
             for (float i = 0.0f; i < 5.0; i += 1.0) {
-                request[0] = 60.0 - 30.0 * i;
+                params[SpawnParamHeading] = 60.0 - 30.0 * i;
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(i * 45.0) * 150.0 - 50.0) * facing +
                         position_x,
-                    i * 40.0 + position_y + 20.0, facing, 1, request, 3);
+                    i * 40.0 + position_y + 20.0, facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 4.0; i += 1.0) {
-                request[0] = 45.0 - 30.0 * i;
+                params[SpawnParamHeading] = 45.0 - 30.0 * i;
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(i * 60.0) * 120.0 - 50.0) * facing +
                         position_x,
-                    i * 40.0 + position_y + 40.0, facing, 1, request, 3);
+                    i * 40.0 + position_y + 40.0, facing, 1, params, 3);
             }
             break;
         }
         case 3: {
             for (float i = 0.0f; i < 6.0; i += 1.0) {
-                request[0] = 75.0 - 30.0 * i;
+                params[SpawnParamHeading] = 75.0 - 30.0 * i;
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(i * 36.0) * 150.0 - 50.0) * facing +
                         position_x,
-                    i * 40.0 + position_y, facing, 1, request, 3);
+                    i * 40.0 + position_y, facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 5.0; i += 1.0) {
-                request[0] = 60.0 - 30.0 * i;
+                params[SpawnParamHeading] = 60.0 - 30.0 * i;
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(i * 45.0) * 120.0 - 50.0) * facing +
                         position_x,
-                    i * 40.0 + position_y + 20.0, facing, 1, request, 3);
+                    i * 40.0 + position_y + 20.0, facing, 1, params, 3);
             }
             break;
         }
         case 4: {
             for (float i = 0.0f; i < 7.0; i += 1.0) {
-                request[0] = 90.0 - 30.0 * i;
+                params[SpawnParamHeading] = 90.0 - 30.0 * i;
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(30.0 * i) * 150.0 - 50.0) * facing +
                         position_x,
-                    (i * 40.0 + position_y) - 20.0, facing, 1, request, 3);
+                    (i * 40.0 + position_y) - 20.0, facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 6.0; i += 1.0) {
-                request[0] = 75.0 - 30.0 * i;
+                params[SpawnParamHeading] = 75.0 - 30.0 * i;
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(i * 36.0) * 120.0 - 50.0) * facing +
                         position_x,
-                    i * 40.0 + position_y, facing, 1, request, 3);
+                    i * 40.0 + position_y, facing, 1, params, 3);
             }
             break;
         }
@@ -3304,7 +3358,7 @@ void Sakuya::update_action()
         charge_card_gauge(50);
         consume_spirit(200, 120);
         attack_state.collision_result = th105::CollisionHitConfirm;
-        float request[3] = {0.0f, 15.0f, 0.0f};
+        float params[3] = {0.0f, 15.0f, 0.0f};
         switch (skill_levels[SakuyaLevelRikenNoKen]) {
         case 1: {
             for (float i = 0.0f; i < 3.0f; i += 1.0) {
@@ -3313,12 +3367,12 @@ void Sakuya::update_action()
                     (lookup_orientation_sine_quantized_abs(i * 45.0 + 45.0) * 150.0 - 50.0) *
                             facing +
                         position_x,
-                    i * 40.0 + position_y + 60.0, facing, 1, request, 3);
+                    i * 40.0 + position_y + 60.0, facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 2.0f; i += 1.0) {
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen, (RANDOM_FLOAT(100) + 50.0 + 0.0) * facing + position_x,
-                    RANDOM_FLOAT(250) + position_y, facing, 1, request, 3);
+                    RANDOM_FLOAT(250) + position_y, facing, 1, params, 3);
             }
             break;
         }
@@ -3329,12 +3383,12 @@ void Sakuya::update_action()
                     (lookup_orientation_sine_quantized_abs(i * 45.0 + 22.5) * 150.0 - 50.0) *
                             facing +
                         position_x,
-                    i * 40.0 + position_y + 40.0, facing, 1, request, 3);
+                    i * 40.0 + position_y + 40.0, facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 3.0f; i += 1.0) {
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen, (RANDOM_FLOAT(100) + 50.0 + 0.0) * facing + position_x,
-                    RANDOM_FLOAT(250) + position_y, facing, 1, request, 3);
+                    RANDOM_FLOAT(250) + position_y, facing, 1, params, 3);
             }
             break;
         }
@@ -3344,12 +3398,12 @@ void Sakuya::update_action()
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(i * 45.0) * 150.0 - 50.0) * facing +
                         position_x,
-                    i * 40.0 + position_y, facing, 1, request, 3);
+                    i * 40.0 + position_y, facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 4.0f; i += 1.0) {
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen, (RANDOM_FLOAT(100) + 50.0 + 0.0) * facing + position_x,
-                    RANDOM_FLOAT(250) + position_y, facing, 1, request, 3);
+                    RANDOM_FLOAT(250) + position_y, facing, 1, params, 3);
             }
             break;
         }
@@ -3359,12 +3413,12 @@ void Sakuya::update_action()
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(i * 30.0) * 150.0 - 50.0) * facing +
                         position_x,
-                    (i * 40.0 + position_y) - 20.0, facing, 1, request, 3);
+                    (i * 40.0 + position_y) - 20.0, facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 5.0f; i += 1.0) {
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen, (RANDOM_FLOAT(100) + 50.0 + 0.0) * facing + position_x,
-                    RANDOM_FLOAT(250) + position_y, facing, 1, request, 3);
+                    RANDOM_FLOAT(250) + position_y, facing, 1, params, 3);
             }
             break;
         }
@@ -3400,83 +3454,83 @@ void Sakuya::update_action()
         charge_card_gauge(50);
         consume_spirit(200, 120);
         attack_state.collision_result = th105::CollisionHitConfirm;
-        float request[3] = {0.0f, 15.0f, 0.0f};
+        float params[3] = {0.0f, 15.0f, 0.0f};
         switch (skill_levels[SakuyaLevelRikenNoKen]) {
         case 1: {
             for (float i = 0.0f; i < 4.0; i += 1.0) {
-                request[0] = 45.0 - 30.0 * i;
+                params[SpawnParamHeading] = 45.0 - 30.0 * i;
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(i * 45.0 + 22.5) * 150.0 - 50.0) *
                             facing +
                         position_x,
-                    i * 40.0 + position_y + 40.0, facing, 1, request, 3);
+                    i * 40.0 + position_y + 40.0, facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 3.0; i += 1.0) {
-                request[0] = 30.0 - i * 30.0;
+                params[SpawnParamHeading] = 30.0 - i * 30.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(30.0 + 60.0 * i) * 120.0 - 50.0) *
                             facing +
                         position_x,
-                    i * 40.0 + position_y + 60.0, facing, 1, request, 3);
+                    i * 40.0 + position_y + 60.0, facing, 1, params, 3);
             }
             break;
         }
         case 2: {
             for (float i = 0.0f; i < 5.0; i += 1.0) {
-                request[0] = 60.0 - 30.0 * i;
+                params[SpawnParamHeading] = 60.0 - 30.0 * i;
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(i * 45.0) * 150.0 - 50.0) * facing +
                         position_x,
-                    i * 40.0 + position_y + 20.0, facing, 1, request, 3);
+                    i * 40.0 + position_y + 20.0, facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 4.0; i += 1.0) {
-                request[0] = 45.0 - 30.0 * i;
+                params[SpawnParamHeading] = 45.0 - 30.0 * i;
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(i * 60.0) * 120.0 - 50.0) * facing +
                         position_x,
-                    i * 40.0 + position_y + 40.0, facing, 1, request, 3);
+                    i * 40.0 + position_y + 40.0, facing, 1, params, 3);
             }
             break;
         }
         case 3: {
             for (float i = 0.0f; i < 6.0; i += 1.0) {
-                request[0] = 75.0 - 30.0 * i;
+                params[SpawnParamHeading] = 75.0 - 30.0 * i;
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(i * 36.0) * 150.0 - 50.0) * facing +
                         position_x,
-                    i * 40.0 + position_y, facing, 1, request, 3);
+                    i * 40.0 + position_y, facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 5.0; i += 1.0) {
-                request[0] = 60.0 - 30.0 * i;
+                params[SpawnParamHeading] = 60.0 - 30.0 * i;
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(i * 45.0) * 120.0 - 50.0) * facing +
                         position_x,
-                    i * 40.0 + position_y + 20.0, facing, 1, request, 3);
+                    i * 40.0 + position_y + 20.0, facing, 1, params, 3);
             }
             break;
         }
         case 4: {
             for (float i = 0.0f; i < 7.0; i += 1.0) {
-                request[0] = 90.0 - 30.0 * i;
+                params[SpawnParamHeading] = 90.0 - 30.0 * i;
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(30.0 * i) * 150.0 - 50.0) * facing +
                         position_x,
-                    (i * 40.0 + position_y) - 20.0, facing, 1, request, 3);
+                    (i * 40.0 + position_y) - 20.0, facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 6.0; i += 1.0) {
-                request[0] = 75.0 - 30.0 * i;
+                params[SpawnParamHeading] = 75.0 - 30.0 * i;
                 spawn_owned_object_via_manager(
                     SakuyaObjectRikenNoKen,
                     (lookup_orientation_sine_quantized_abs(i * 36.0) * 120.0 - 50.0) * facing +
                         position_x,
-                    i * 40.0 + position_y, facing, 1, request, 3);
+                    i * 40.0 + position_y, facing, 1, params, 3);
             }
             break;
         }
@@ -3493,13 +3547,13 @@ void Sakuya::update_action()
             velocity_y = 0.0;
         }
         if (sequence_index == 1 && sequence_time >= 10) {
-            float request[3] = {10.0f, 0.0f, 6.0f};
+            float params[3] = {10.0f, 0.0f, 6.0f};
             spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x, position_y,
-                                           facing, 1, request, 3);
-            request[0] = -10.0f;
-            request[2] = 7.0f;
+                                           facing, 1, params, 3);
+            params[SpawnParamVelocityX0] = -10.0f;
+            params[SpawnParamVariant] = 7.0f;
             spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x, position_y,
-                                           facing, 1, request, 3);
+                                           facing, 1, params, 3);
             next_sequence_block();
             velocity_x = 750.0;
             velocity_y = 30.0;
@@ -3521,26 +3575,26 @@ void Sakuya::update_action()
         ADVANCE_TO(FighterStand);
         if (!sequence_time) {
             if (AT_SEQUENCE_START(3)) {
-                float request[3] = {0.0f, 0.0f, 8.0f};
+                float params[3] = {0.0f, 0.0f, 8.0f};
                 spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x,
-                                               position_y + 100.0, facing, 1, request, 3);
-                request[0] = 10.0f;
-                request[2] = 9.0f;
+                                               position_y + 100.0, facing, 1, params, 3);
+                params[SpawnParamVelocityX0] = 10.0f;
+                params[SpawnParamVariant] = 9.0f;
                 spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x,
-                                               position_y, facing, 1, request, 3);
-                request[0] = -10.0f;
-                request[2] = 10.0f;
+                                               position_y, facing, 1, params, 3);
+                params[SpawnParamVelocityX0] = -10.0f;
+                params[SpawnParamVariant] = 10.0f;
                 spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x,
-                                               position_y, facing, 1, request, 3);
+                                               position_y, facing, 1, params, 3);
             }
             if (AT_SEQUENCE_START(1)) {
                 charge_card_gauge(50);
                 consume_spirit(200, 120);
                 for (float i = 0.0f; i < 6.0f; i += 1.0) {
-                    float request[3] = {0.0f, 0.0f, i};
+                    float params[3] = {0.0f, 0.0f, i};
                     spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB,
                                                    position_x - 8 * facing, position_y + 115.0,
-                                                   facing, 1, request, 3);
+                                                   facing, 1, params, 3);
                 }
             }
         }
@@ -3557,13 +3611,13 @@ void Sakuya::update_action()
             velocity_y = 0.0;
         }
         if (sequence_index == 1 && sequence_time >= 10) {
-            float request[3] = {10.0f, 0.0f, 6.0f};
+            float params[3] = {10.0f, 0.0f, 6.0f};
             spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x, position_y,
-                                           facing, 1, request, 3);
-            request[0] = -10.0f;
-            request[2] = 7.0f;
+                                           facing, 1, params, 3);
+            params[SpawnParamVelocityX0] = -10.0f;
+            params[SpawnParamVariant] = 7.0f;
             spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x, position_y,
-                                           facing, 1, request, 3);
+                                           facing, 1, params, 3);
             next_sequence_block();
             velocity_x = -750.0;
             velocity_y = 30.0;
@@ -3585,26 +3639,26 @@ void Sakuya::update_action()
         ADVANCE_TO(FighterStand);
         if (!sequence_time) {
             if (AT_SEQUENCE_START(3)) {
-                float request[3] = {0.0f, 0.0f, 8.0f};
+                float params[3] = {0.0f, 0.0f, 8.0f};
                 spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x,
-                                               position_y + 100.0, facing, 1, request, 3);
-                request[0] = 10.0f;
-                request[2] = 9.0f;
+                                               position_y + 100.0, facing, 1, params, 3);
+                params[SpawnParamVelocityX0] = 10.0f;
+                params[SpawnParamVariant] = 9.0f;
                 spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x,
-                                               position_y, facing, 1, request, 3);
-                request[0] = -10.0f;
-                request[2] = 10.0f;
+                                               position_y, facing, 1, params, 3);
+                params[SpawnParamVelocityX0] = -10.0f;
+                params[SpawnParamVariant] = 10.0f;
                 spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x,
-                                               position_y, facing, 1, request, 3);
+                                               position_y, facing, 1, params, 3);
             }
             if (AT_SEQUENCE_START(1)) {
                 charge_card_gauge(50);
                 consume_spirit(200, 120);
                 for (float i = 0.0f; i < 6.0f; i += 1.0) {
-                    float request[3] = {0.0f, 0.0f, i};
+                    float params[3] = {0.0f, 0.0f, i};
                     spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB,
                                                    position_x - 8 * facing, position_y + 115.0,
-                                                   facing, 1, request, 3);
+                                                   facing, 1, params, 3);
                 }
             }
         }
@@ -3643,23 +3697,25 @@ void Sakuya::update_action()
                 }
                 play_character_sound(9);
                 if (flag_4 == 1) {
-                    float request[3];
+                    float params[3];
                     double angle = tilt_2 + 30.0;
-                    request[0] = angle - static_cast<float>(mt19937_next_u32() % 60u);
-                    request[1] = 15.0f;
-                    request[2] = RANDOM_FLOAT(4);
+                    params[SpawnParamHeading] =
+                        angle - static_cast<float>(mt19937_next_u32() % 60u);
+                    params[SpawnParamSpeed] = 15.0f;
+                    params[SpawnParamVariant] = RANDOM_FLOAT(4);
                     spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingA,
                                                    44 * facing + position_x, position_y + 85.0,
-                                                   facing, 1, request, 3);
+                                                   facing, 1, params, 3);
                 } else {
-                    float request[3];
+                    float params[3];
                     double angle = tilt_2 + 30.0;
-                    request[0] = angle - static_cast<float>(mt19937_next_u32() % 60u);
-                    request[1] = 15.0f;
-                    request[2] = RANDOM_FLOAT(4);
+                    params[SpawnParamHeading] =
+                        angle - static_cast<float>(mt19937_next_u32() % 60u);
+                    params[SpawnParamSpeed] = 15.0f;
+                    params[SpawnParamVariant] = RANDOM_FLOAT(4);
                     spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingA,
                                                    44 * facing + position_x, position_y + 85.0,
-                                                   facing, 1, request, 3);
+                                                   facing, 1, params, 3);
                 }
             }
             ++count_0;
@@ -3675,10 +3731,10 @@ void Sakuya::update_action()
             if (button_held == 1)
                 emit_effect(CommonEffectShockwave, position_x - 23 * facing, position_y + 107.0,
                             facing, 1);
-            float request[3] = {0.0f, 0.0f, 4.0f};
+            float params[3] = {0.0f, 0.0f, 4.0f};
             spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingA,
                                            position_x - 23 * facing, position_y + 107.0, facing, 1,
-                                           request, 3);
+                                           params, 3);
         }
         if (sequence_index == 2 && frame_index == 2 && frame_timer == 0) {
             count_0 = 1;
@@ -3694,9 +3750,9 @@ void Sakuya::update_action()
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 7;
         if (!sequence_index && attack_state.collision_result == th105::CollisionReversalContact) {
-            float request[3] = {0.0f, 20.0f, 2.0f};
+            float params[3] = {0.0f, 20.0f, 2.0f};
             spawn_owned_object_via_manager(SakuyaObjectPerfectMaidA, position_x, position_y + 200.0,
-                                           1, 1, request, 3);
+                                           1, 1, params, 3);
             pending_time_stop = 60;
             next_sequence_block();
             play_character_sound(16);
@@ -3707,11 +3763,11 @@ void Sakuya::update_action()
             return;
         }
         if (AT_SEQUENCE_START(2)) {
-            float request[3];
-            request[1] = 20.0f;
-            request[2] = 0.0f;
+            float params[3];
+            params[SpawnParamSpeed] = 20.0f;
+            params[SpawnParamVariant] = 0.0f;
             for (float i = 0.0f; i < 20.0f; i += 1.0) {
-                request[0] = i * 18.0 + 176.0;
+                params[SpawnParamHeading] = i * 18.0 + 176.0;
                 float angle = -i * 18.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectPerfectMaidA,
@@ -3719,10 +3775,10 @@ void Sakuya::update_action()
                         attack_state.opponent->position_x,
                     lookup_orientation_sine_quantized_abs(angle) * 300.0 +
                         attack_state.opponent->position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 20.0f; i += 1.0) {
-                request[0] = i * 18.0 + 184.0;
+                params[SpawnParamHeading] = i * 18.0 + 184.0;
                 float angle = -i * 18.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectPerfectMaidA,
@@ -3730,7 +3786,7 @@ void Sakuya::update_action()
                         attack_state.opponent->position_x,
                     lookup_orientation_sine_quantized_abs(angle) * 400.0 +
                         attack_state.opponent->position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             play_character_sound(2);
             position_x = 150 * facing + attack_state.opponent->position_x;
@@ -3746,9 +3802,9 @@ void Sakuya::update_action()
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 7;
         if (!sequence_index && attack_state.collision_result == th105::CollisionReversalContact) {
-            float request[3] = {0.0f, 20.0f, 2.0f};
+            float params[3] = {0.0f, 20.0f, 2.0f};
             spawn_owned_object_via_manager(SakuyaObjectPerfectMaidA, position_x, position_y + 200.0,
-                                           1, 1, request, 3);
+                                           1, 1, params, 3);
             pending_time_stop = 60;
             next_sequence_block();
             play_character_sound(16);
@@ -3759,11 +3815,11 @@ void Sakuya::update_action()
             return;
         }
         if (AT_SEQUENCE_START(2)) {
-            float request[3];
-            request[1] = 20.0f;
-            request[2] = 0.0f;
+            float params[3];
+            params[SpawnParamSpeed] = 20.0f;
+            params[SpawnParamVariant] = 0.0f;
             for (float i = 0.0f; i < 20.0f; i += 1.0) {
-                request[0] = i * 18.0 + 176.0;
+                params[SpawnParamHeading] = i * 18.0 + 176.0;
                 float angle = -i * 18.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectPerfectMaidA,
@@ -3771,10 +3827,10 @@ void Sakuya::update_action()
                         attack_state.opponent->position_x,
                     lookup_orientation_sine_quantized_abs(angle) * 300.0 +
                         attack_state.opponent->position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 20.0f; i += 1.0) {
-                request[0] = i * 18.0 + 184.0;
+                params[SpawnParamHeading] = i * 18.0 + 184.0;
                 float angle = -i * 18.0;
                 spawn_owned_object_via_manager(
                     SakuyaObjectPerfectMaidA,
@@ -3782,7 +3838,7 @@ void Sakuya::update_action()
                         attack_state.opponent->position_x,
                     lookup_orientation_sine_quantized_abs(angle) * 400.0 +
                         attack_state.opponent->position_y + 100.0,
-                    facing, 1, request, 3);
+                    facing, 1, params, 3);
             }
             play_character_sound(2);
             position_x = 150 * facing + attack_state.opponent->position_x;
@@ -3824,19 +3880,19 @@ void Sakuya::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            float request[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             if (flag_4 == 1)
                 spawn_owned_object_via_manager(SakuyaObjectPerfectMaidB, 48 * facing + position_x,
-                                               position_y + 104.0, facing, 1, request, 3);
+                                               position_y + 104.0, facing, 1, params, 3);
             else
                 spawn_owned_object_via_manager(SakuyaObjectPerfectMaidB, 48 * facing + position_x,
-                                               position_y + 104.0, facing, 1, request, 3);
+                                               position_y + 104.0, facing, 1, params, 3);
         }
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_START(1)) {
-            float request[3] = {0.0f, 0.0f, 4.0f};
+            float params[3] = {0.0f, 0.0f, 4.0f};
             spawn_owned_object_via_manager(SakuyaObjectPerfectMaidB, position_x - 48 * facing,
-                                           position_y + 104.0, facing, 1, request, 3);
+                                           position_y + 104.0, facing, 1, params, 3);
         }
         if (AT_SEQUENCE_START(5)) {
             set_action(FighterFall);
@@ -3853,19 +3909,19 @@ void Sakuya::update_action()
     case FighterSkillActionLast: {
         if (count_0 > 0 && frame_index < 7 && count_0 < 12) {
             random_2 = mt19937_next_u32() % 35u;
-            float request[3];
-            request[0] = -20 - random_2;
-            request[1] = static_cast<short>(mt19937_next_u32() % 5u + 10);
-            request[2] = 0.0f;
+            float params[3];
+            params[SpawnParamHeading] = -20 - random_2;
+            params[SpawnParamSpeed] = static_cast<short>(mt19937_next_u32() % 5u + 10);
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(SakuyaObjectUnlistedSkill,
                                            (count_0 + 1) * facing * 20 + position_x, position_y,
-                                           facing, 1, request, 3);
-            request[0] = mt19937_next_u32() % 360u;
-            request[1] = 0.0f;
-            request[2] = 1.0f;
+                                           facing, 1, params, 3);
+            params[SpawnParamHeading] = mt19937_next_u32() % 360u;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 1.0f;
             spawn_owned_object_via_manager(SakuyaObjectShotCA,
                                            (count_0 + 1) * facing * 20 + position_x, position_y,
-                                           facing, 1, request, 3);
+                                           facing, 1, params, 3);
             if (count_0 == 1) {
                 play_character_sound(0);
                 consume_spirit(200, 120);
@@ -3886,29 +3942,33 @@ void Sakuya::update_action()
                 return;
             }
             if (!(sequence_time % 2) && sequence_time <= 30) {
-                float request[4];
-                request[0] = sequence_time * 12 + 90.0;
-                request[1] = 15.0f;
-                request[2] = 0.0f;
-                request[3] = 90.0f;
+                float params[4];
+                params[SpawnParamHeading] = sequence_time * 12 + 90.0;
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = 0.0f;
+                params[SpawnParamDuration3] = 90.0f;
                 {
                     spawn_owned_object_via_manager(
                         SakuyaObjectKillingDoll,
-                        lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 * facing +
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                100.0 * facing +
                             position_x,
                         position_y + 150.0 +
-                            lookup_orientation_sine_quantized_abs(-request[0]) * 100.0,
-                        facing, 1, request, 4);
+                            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                100.0,
+                        facing, 1, params, 4);
                 }
-                request[0] = sequence_time * 12 + 270.0;
+                params[SpawnParamHeading] = sequence_time * 12 + 270.0;
                 {
                     spawn_owned_object_via_manager(
                         SakuyaObjectKillingDoll,
-                        lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 * facing +
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                100.0 * facing +
                             position_x,
                         position_y + 150.0 +
-                            lookup_orientation_sine_quantized_abs(-request[0]) * 100.0,
-                        facing, 1, request, 4);
+                            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                100.0,
+                        facing, 1, params, 4);
                 }
             }
         }
@@ -3930,9 +3990,9 @@ void Sakuya::update_action()
             SPELL_FLASH(26 * facing + position_x, position_y + 88.0, 3);
         }
         if (AT_SEQUENCE_START(4)) {
-            float request[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(ALTERNATING_STOP_SCREEN_EFFECT, 640.0f, 480.0f, 1, -2,
-                                           request, 3);
+                                           params, 3);
             play_character_sound(52);
             alternating_time_stop_ticks = 300;
         }
@@ -3944,14 +4004,14 @@ void Sakuya::update_action()
         show_spell_background(5, 2);
         if (sequence_index == 1) {
             if (!(sequence_time % 4)) {
-                float request[3] = {0.0f, 0.0f, 0.0f};
+                float params[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(SakuyaObjectInscribeRedSoul,
                                                60 * facing + position_x, position_y + 130.0, facing,
-                                               1, request, 3);
-                request[2] = 1.0f;
+                                               1, params, 3);
+                params[SpawnParamVariant] = 1.0f;
                 spawn_owned_object_via_manager(SakuyaObjectInscribeRedSoul,
                                                60 * facing + position_x, position_y + 130.0, facing,
-                                               1, request, 3);
+                                               1, params, 3);
                 play_character_sound(54);
             }
             if (sequence_time > 90) {
@@ -3994,18 +4054,21 @@ void Sakuya::update_action()
         }
         if (!AT_SEQUENCE_START(1))
             return;
-        float request[4];
-        request[1] = 15.0f;
-        request[2] = 0.0f;
+        float params[4];
+        params[SpawnParamSpeed] = 15.0f;
+        params[SpawnParamVariant] = 0.0f;
         for (float i = 0.0f; i < 12.0f; i += 1.0) {
             float angle = 30.0 * i;
-            request[0] = angle + 15.0;
-            request[3] = i * 4.0 + 60.0;
+            params[SpawnParamHeading] = angle + 15.0;
+            params[SpawnParamDuration3] = i * 4.0 + 60.0;
             spawn_owned_object_via_manager(
                 SakuyaObjectNightMistMurderer,
-                lookup_orientation_cosine_quantized_abs(-request[0]) * 20.0 * facing + position_x,
-                position_y + 150.0 + lookup_orientation_sine_quantized_abs(-request[0]) * 20.0,
-                facing, 1, request, 4);
+                lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 20.0 *
+                        facing +
+                    position_x,
+                position_y + 150.0 +
+                    lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 20.0,
+                facing, 1, params, 4);
         }
         return;
     }
@@ -4020,9 +4083,9 @@ void Sakuya::update_action()
             next_sequence_block();
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_START(4)) {
-            float request[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(CONTINUOUS_STOP_SCREEN_EFFECT, 640.0f, 480.0f, 1, -2,
-                                           request, 3);
+                                           params, 3);
             play_character_sound(53);
             pending_time_stop = 40;
             continuous_time_stop_ticks = 300;
@@ -4035,16 +4098,16 @@ void Sakuya::update_action()
         show_spell_background(5, 2);
         if (sequence_index == 1) {
             if (!(sequence_time % 4)) {
-                float request[3] = {0.0f, 0.0f, 0.0f};
+                float params[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(SakuyaObjectSoulSculpture, 60 * facing + position_x,
-                                               position_y + 130.0, facing, 1, request, 3);
-                request[2] = 1.0f;
+                                               position_y + 130.0, facing, 1, params, 3);
+                params[SpawnParamVariant] = 1.0f;
                 spawn_owned_object_via_manager(SakuyaObjectSoulSculpture, position_x - 640 * facing,
                                                position_y + 300.0 - RANDOM_FLOAT(400), facing, 1,
-                                               request, 3);
-                request[2] = 2.0f;
+                                               params, 3);
+                params[SpawnParamVariant] = 2.0f;
                 spawn_owned_object_via_manager(SakuyaObjectSoulSculpture, 60 * facing + position_x,
-                                               position_y + 130.0, facing, 1, request, 3);
+                                               position_y + 130.0, facing, 1, params, 3);
                 play_character_sound(54);
             }
             if (sequence_time > 90) {
@@ -4089,15 +4152,18 @@ void Sakuya::update_action()
             return;
         play_character_sound(15);
         for (float i = 0.0f; i < 30.0; i += 1.0) {
-            float request[4];
-            request[0] = i * 12.0;
-            request[1] = 6.0f;
-            request[2] = 0.0f;
+            float params[4];
+            params[SpawnParamHeading] = i * 12.0;
+            params[SpawnParamSpeed] = 6.0f;
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(
                 SakuyaObjectSilverBound,
-                lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 * facing + position_x,
-                position_y + 150.0 + lookup_orientation_sine_quantized_abs(-request[0]) * 100.0,
-                facing, 1, request, 3);
+                lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 100.0 *
+                        facing +
+                    position_x,
+                position_y + 150.0 +
+                    lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 100.0,
+                facing, 1, params, 3);
         }
         return;
     }
@@ -4107,24 +4173,26 @@ void Sakuya::update_action()
         show_spell_background(5, 2);
         if (sequence_index == 1) {
             if (!(sequence_time % 2)) {
-                float request[3];
-                request[0] = RANDOM_FLOAT(60);
-                request[0] -= 30.0;
+                float params[3];
+                params[SpawnParamHeading] = RANDOM_FLOAT(60);
+                params[SpawnParamHeading] -= 30.0;
                 if (!(sequence_time % 10)) {
-                    request[1] = RANDOM_FLOAT(50) * 0.1f + 15.0;
-                    request[2] = 1.0f;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(50) * 0.1f + 15.0;
+                    params[SpawnParamVariant] = 1.0f;
                     play_character_sound(2);
                 } else {
-                    request[1] = RANDOM_FLOAT(50) * 0.1f + 10.0;
-                    request[2] = 0.0f;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(50) * 0.1f + 10.0;
+                    params[SpawnParamVariant] = 0.0f;
                 }
                 spawn_owned_object_via_manager(
                     SakuyaObjectEternalMeek,
-                    (lookup_orientation_cosine_quantized_abs(-request[0]) * 200.0 - 100.0) *
+                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                     100.0) *
                             facing +
                         position_x,
-                    position_y + 110.0 + lookup_orientation_sine_quantized_abs(-request[0]) * 200.0,
-                    facing, 1, request, 3);
+                    position_y + 110.0 +
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 200.0,
+                    facing, 1, params, 3);
             }
             if (sequence_time > 90) {
                 next_sequence_block();
@@ -4162,15 +4230,15 @@ void Sakuya::update_action()
         }
         if (frame_timer || frame_index != 6)
             return;
-        float request[4];
-        request[0] = 2.0f;
+        float params[4];
+        params[SpawnParamHeading] = 2.0f;
         if (input_vertical)
-            request[0] = 88.0f;
-        request[1] = 100.0f;
-        request[2] = 0.0f;
-        request[3] = 14.0f;
+            params[SpawnParamHeading] = 88.0f;
+        params[SpawnParamSpeed] = 100.0f;
+        params[SpawnParamVariant] = 0.0f;
+        params[SpawnParamUnread3] = 14.0f;
         spawn_owned_object_via_manager(SakuyaObjectLuminesRicochet, 100 * facing + position_x,
-                                       position_y + 110.0, facing, 1, request, 4);
+                                       position_y + 110.0, facing, 1, params, 4);
         play_character_sound(15);
         return;
     }
@@ -4196,57 +4264,57 @@ void Sakuya::update_action()
         }
         if (!AT_SEQUENCE_START(4))
             return;
-        float request[3] = {0.0f, 25.0f, 0.0f};
+        float params[3] = {0.0f, 25.0f, 0.0f};
         spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0, 1, -1,
-                                       request, 3);
-        request[0] = -180.0f;
+                                       params, 3);
+        params[SpawnParamHeading] = -180.0f;
         spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0, 1, -1,
-                                       request, 3);
-        request[0] = -60.0f;
+                                       params, 3);
+        params[SpawnParamHeading] = -60.0f;
         spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0, 1, -1,
-                                       request, 3);
-        request[0] = -120.0f;
+                                       params, 3);
+        params[SpawnParamHeading] = -120.0f;
         spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0, 1, -1,
-                                       request, 3);
-        request[0] = 60.0f;
+                                       params, 3);
+        params[SpawnParamHeading] = 60.0f;
         spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0, 1, -1,
-                                       request, 3);
-        request[0] = 120.0f;
+                                       params, 3);
+        params[SpawnParamHeading] = 120.0f;
         spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0, 1, -1,
-                                       request, 3);
-        request[0] = 30.0f;
-        request[1] = 5.0f;
-        request[2] = 0.0f;
+                                       params, 3);
+        params[SpawnParamHeading] = 30.0f;
+        params[SpawnParamSpeed] = 5.0f;
+        params[SpawnParamVariant] = 0.0f;
         spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0, 1, -1,
-                                       request, 3);
-        request[0] = -150.0f;
+                                       params, 3);
+        params[SpawnParamHeading] = -150.0f;
         spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0, 1, -1,
-                                       request, 3);
-        request[0] = -30.0f;
+                                       params, 3);
+        params[SpawnParamHeading] = -30.0f;
         spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0, 1, -1,
-                                       request, 3);
-        request[0] = -90.0f;
+                                       params, 3);
+        params[SpawnParamHeading] = -90.0f;
         spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0, 1, -1,
-                                       request, 3);
-        request[0] = 90.0f;
+                                       params, 3);
+        params[SpawnParamHeading] = 90.0f;
         spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0, 1, -1,
-                                       request, 3);
-        request[0] = 150.0f;
+                                       params, 3);
+        params[SpawnParamHeading] = 150.0f;
         spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0, 1, -1,
-                                       request, 3);
-        request[0] = RANDOM_FLOAT(360);
-        request[1] = 15.0f;
-        request[2] = 4.0f;
+                                       params, 3);
+        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+        params[SpawnParamSpeed] = 15.0f;
+        params[SpawnParamVariant] = 4.0f;
         spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0,
-                                       facing, 1, request, 3);
-        request[1] = 15.0f;
-        request[2] = 5.0f;
+                                       facing, 1, params, 3);
+        params[SpawnParamSpin1] = 15.0f;
+        params[SpawnParamVariant] = 5.0f;
         spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0,
-                                       facing, 1, request, 3);
-        request[1] = -15.0f;
-        request[2] = 6.0f;
+                                       facing, 1, params, 3);
+        params[SpawnParamSpin1] = -15.0f;
+        params[SpawnParamVariant] = 6.0f;
         spawn_owned_object_via_manager(SakuyaObjectStopwatch, position_x, position_y + 130.0,
-                                       facing, 1, request, 3);
+                                       facing, 1, params, 3);
         emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
         play_character_sound(53);
         return;
@@ -4277,17 +4345,19 @@ void Sakuya::update_action()
             }
             if (!frame_timer && frame_index == 8) {
                 for (float i = 0.0f; i < 30.0; i += 1.0) {
-                    float request[4];
-                    request[0] = i * 12.0;
-                    request[1] = 6.0f;
-                    request[2] = 0.0f;
+                    float params[4];
+                    params[SpawnParamHeading] = i * 12.0;
+                    params[SpawnParamSpeed] = 6.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(
                         SakuyaObjectSilverBound,
-                        lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 * facing +
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                100.0 * facing +
                             position_x,
                         position_y + 150.0 +
-                            lookup_orientation_sine_quantized_abs(-request[0]) * 100.0,
-                        facing, 1, request, 3);
+                            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                100.0,
+                        facing, 1, params, 3);
                 }
             }
         }
@@ -4401,73 +4471,83 @@ void Sakuya::update_action()
         switch (g_battle_difficulty) {
         case DifficultyLunatic: {
             for (float i = 0.0f; i < 30.0; i += 1.0) {
-                float request[4];
-                request[0] = i * 12.0;
-                request[1] = 8.0f;
-                request[2] = 0.0f;
+                float params[4];
+                params[SpawnParamHeading] = i * 12.0;
+                params[SpawnParamSpeed] = 8.0f;
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(
                     SakuyaStoryObjectSilverBound,
-                    lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 * facing +
+                    lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 100.0 *
+                            facing +
                         position_x,
-                    position_y + 150.0 + lookup_orientation_sine_quantized_abs(-request[0]) * 100.0,
-                    facing, 1, request, 3);
+                    position_y + 150.0 +
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 100.0,
+                    facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 10.0; i += 1.0) {
-                float request[4];
-                request[0] = i * 12.0;
-                request[1] = 6.0f;
-                request[2] = 0.0f;
+                float params[4];
+                params[SpawnParamHeading] = i * 12.0;
+                params[SpawnParamSpeed] = 6.0f;
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(
                     SakuyaStoryObjectSilverBound,
-                    lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 * facing +
+                    lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 100.0 *
+                            facing +
                         position_x,
-                    position_y + 150.0 + lookup_orientation_sine_quantized_abs(-request[0]) * 100.0,
-                    facing, 1, request, 3);
+                    position_y + 150.0 +
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 100.0,
+                    facing, 1, params, 3);
             }
             break;
         }
         case DifficultyHard: {
             for (float i = 0.0f; i < 30.0; i += 1.0) {
-                float request[4];
-                request[0] = i * 12.0;
-                request[1] = 8.0f;
-                request[2] = 0.0f;
+                float params[4];
+                params[SpawnParamHeading] = i * 12.0;
+                params[SpawnParamSpeed] = 8.0f;
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(
                     SakuyaStoryObjectSilverBound,
-                    lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 * facing +
+                    lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 100.0 *
+                            facing +
                         position_x,
-                    position_y + 150.0 + lookup_orientation_sine_quantized_abs(-request[0]) * 100.0,
-                    facing, 1, request, 3);
+                    position_y + 150.0 +
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 100.0,
+                    facing, 1, params, 3);
             }
             break;
         }
         case DifficultyNormal: {
             for (float i = 0.0f; i < 20.0; i += 1.0) {
-                float request[4];
-                request[0] = i * 18.0;
-                request[1] = 8.0f;
-                request[2] = 0.0f;
+                float params[4];
+                params[SpawnParamHeading] = i * 18.0;
+                params[SpawnParamSpeed] = 8.0f;
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(
                     SakuyaStoryObjectSilverBound,
-                    lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 * facing +
+                    lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 100.0 *
+                            facing +
                         position_x,
-                    position_y + 150.0 + lookup_orientation_sine_quantized_abs(-request[0]) * 100.0,
-                    facing, 1, request, 3);
+                    position_y + 150.0 +
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 100.0,
+                    facing, 1, params, 3);
             }
             break;
         }
         case DifficultyEasy: {
             for (float i = 0.0f; i < 15.0; i += 1.0) {
-                float request[4];
-                request[0] = i * 24.0;
-                request[1] = 6.0f;
-                request[2] = 0.0f;
+                float params[4];
+                params[SpawnParamHeading] = i * 24.0;
+                params[SpawnParamSpeed] = 6.0f;
+                params[SpawnParamVariant] = 0.0f;
                 spawn_owned_object_via_manager(
                     SakuyaStoryObjectSilverBound,
-                    lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 * facing +
+                    lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 100.0 *
+                            facing +
                         position_x,
-                    position_y + 150.0 + lookup_orientation_sine_quantized_abs(-request[0]) * 100.0,
-                    facing, 1, request, 3);
+                    position_y + 150.0 +
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 100.0,
+                    facing, 1, params, 3);
             }
             break;
         }
@@ -4508,78 +4588,88 @@ void Sakuya::update_action()
             switch (g_battle_difficulty) {
             case DifficultyLunatic: {
                 for (float i = 0.0f; i < 30.0; i += 1.0) {
-                    float request[4];
-                    request[0] = i * 12.0;
-                    request[1] = 8.0f;
-                    request[2] = 0.0f;
+                    float params[4];
+                    params[SpawnParamHeading] = i * 12.0;
+                    params[SpawnParamSpeed] = 8.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(
                         SakuyaStoryObjectSilverBound,
-                        lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 * facing +
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                100.0 * facing +
                             position_x,
                         position_y + 150.0 +
-                            lookup_orientation_sine_quantized_abs(-request[0]) * 100.0,
-                        facing, 1, request, 3);
+                            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                100.0,
+                        facing, 1, params, 3);
                 }
                 for (float i = 0.0f; i < 10.0; i += 1.0) {
-                    float request[4];
-                    request[0] = i * 12.0;
-                    request[1] = 6.0f;
-                    request[2] = 0.0f;
+                    float params[4];
+                    params[SpawnParamHeading] = i * 12.0;
+                    params[SpawnParamSpeed] = 6.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(
                         SakuyaStoryObjectSilverBound,
-                        lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 * facing +
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                100.0 * facing +
                             position_x,
                         position_y + 150.0 +
-                            lookup_orientation_sine_quantized_abs(-request[0]) * 100.0,
-                        facing, 1, request, 3);
+                            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                100.0,
+                        facing, 1, params, 3);
                 }
                 break;
             }
             case DifficultyHard: {
                 for (float i = 0.0f; i < 30.0; i += 1.0) {
-                    float request[4];
-                    request[0] = i * 12.0;
-                    request[1] = 8.0f;
-                    request[2] = 0.0f;
+                    float params[4];
+                    params[SpawnParamHeading] = i * 12.0;
+                    params[SpawnParamSpeed] = 8.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(
                         SakuyaStoryObjectSilverBound,
-                        lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 * facing +
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                100.0 * facing +
                             position_x,
                         position_y + 150.0 +
-                            lookup_orientation_sine_quantized_abs(-request[0]) * 100.0,
-                        facing, 1, request, 3);
+                            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                100.0,
+                        facing, 1, params, 3);
                 }
                 break;
             }
             case DifficultyNormal: {
                 for (float i = 0.0f; i < 20.0; i += 1.0) {
-                    float request[4];
-                    request[0] = i * 18.0;
-                    request[1] = 8.0f;
-                    request[2] = 0.0f;
+                    float params[4];
+                    params[SpawnParamHeading] = i * 18.0;
+                    params[SpawnParamSpeed] = 8.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(
                         SakuyaStoryObjectSilverBound,
-                        lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 * facing +
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                100.0 * facing +
                             position_x,
                         position_y + 150.0 +
-                            lookup_orientation_sine_quantized_abs(-request[0]) * 100.0,
-                        facing, 1, request, 3);
+                            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                100.0,
+                        facing, 1, params, 3);
                 }
                 break;
             }
             case DifficultyEasy: {
                 for (float i = 0.0f; i < 15.0; i += 1.0) {
-                    float request[4];
-                    request[0] = i * 24.0;
-                    request[1] = 6.0f;
-                    request[2] = 0.0f;
+                    float params[4];
+                    params[SpawnParamHeading] = i * 24.0;
+                    params[SpawnParamSpeed] = 6.0f;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_owned_object_via_manager(
                         SakuyaStoryObjectSilverBound,
-                        lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 * facing +
+                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                100.0 * facing +
                             position_x,
                         position_y + 150.0 +
-                            lookup_orientation_sine_quantized_abs(-request[0]) * 100.0,
-                        facing, 1, request, 3);
+                            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                100.0,
+                        facing, 1, params, 3);
                 }
                 break;
             }
@@ -4599,60 +4689,60 @@ void Sakuya::update_action()
         if (!AT_SEQUENCE_START(3))
             return;
         play_character_sound(53);
-        float request[3] = {RANDOM_FLOAT(360), 15.0f, 4.0f};
+        float params[3] = {RANDOM_FLOAT(360), 15.0f, 4.0f};
         spawn_owned_object_via_manager(SakuyaStoryObjectStopwatch, position_x, position_y + 130.0,
-                                       facing, 1, request, 3);
-        request[1] = 15.0f;
-        request[2] = 5.0f;
+                                       facing, 1, params, 3);
+        params[SpawnParamSpin1] = 15.0f;
+        params[SpawnParamVariant] = 5.0f;
         spawn_owned_object_via_manager(SakuyaStoryObjectStopwatch, position_x, position_y + 130.0,
-                                       facing, 1, request, 3);
-        request[1] = -15.0f;
-        request[2] = 6.0f;
+                                       facing, 1, params, 3);
+        params[SpawnParamSpin1] = -15.0f;
+        params[SpawnParamVariant] = 6.0f;
         spawn_owned_object_via_manager(SakuyaStoryObjectStopwatch, position_x, position_y + 130.0,
-                                       facing, 1, request, 3);
+                                       facing, 1, params, 3);
         float angle;
         switch (g_battle_difficulty) {
         case DifficultyLunatic: {
-            request[1] = 15.0f;
-            request[2] = 0.0f;
+            params[SpawnParamSpeed] = 15.0f;
+            params[SpawnParamVariant] = 0.0f;
             angle = RANDOM_FLOAT(360);
             for (float i = 0.0f; i < 8.0f; i += 1.0) {
-                request[0] = i * 45.0 + angle;
+                params[SpawnParamHeading] = i * 45.0 + angle;
                 spawn_owned_object_via_manager(SakuyaStoryObjectStopwatch, position_x,
-                                               position_y + 130.0, 1, -1, request, 3);
+                                               position_y + 130.0, 1, -1, params, 3);
             }
             return;
         }
         case DifficultyHard: {
-            request[1] = 15.0f;
-            request[2] = 0.0f;
+            params[SpawnParamSpeed] = 15.0f;
+            params[SpawnParamVariant] = 0.0f;
             angle = RANDOM_FLOAT(360);
             for (float i = 0.0f; i < 6.0f; i += 1.0) {
-                request[0] = i * 60.0 + angle;
+                params[SpawnParamHeading] = i * 60.0 + angle;
                 spawn_owned_object_via_manager(SakuyaStoryObjectStopwatch, position_x,
-                                               position_y + 130.0, 1, -1, request, 3);
+                                               position_y + 130.0, 1, -1, params, 3);
             }
             return;
         }
         case DifficultyNormal: {
-            request[1] = 15.0f;
-            request[2] = 0.0f;
+            params[SpawnParamSpeed] = 15.0f;
+            params[SpawnParamVariant] = 0.0f;
             angle = RANDOM_FLOAT(360);
             for (float i = 0.0f; i < 5.0f; i += 1.0) {
-                request[0] = i * 72.0 + angle;
+                params[SpawnParamHeading] = i * 72.0 + angle;
                 spawn_owned_object_via_manager(SakuyaStoryObjectStopwatch, position_x,
-                                               position_y + 130.0, 1, -1, request, 3);
+                                               position_y + 130.0, 1, -1, params, 3);
             }
             return;
         }
         case DifficultyEasy: {
-            request[1] = 15.0f;
-            request[2] = 0.0f;
+            params[SpawnParamSpeed] = 15.0f;
+            params[SpawnParamVariant] = 0.0f;
             angle = RANDOM_FLOAT(360);
             for (float i = 0.0f; i < 4.0f; i += 1.0) {
-                request[0] = i * 90.0 + angle;
+                params[SpawnParamHeading] = i * 90.0 + angle;
                 spawn_owned_object_via_manager(SakuyaStoryObjectStopwatch, position_x,
-                                               position_y + 130.0, 1, -1, request, 3);
+                                               position_y + 130.0, 1, -1, params, 3);
             }
             return;
         }
@@ -4678,7 +4768,7 @@ void Sakuya::update_action()
             }
         }
         if (flag_0 == 1 && !(sequence_time % 4)) {
-            float request[3];
+            float params[3];
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
                 if (counter_1 < 10.0f) {
@@ -4686,16 +4776,18 @@ void Sakuya::update_action()
                     angle_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx);
                     for (float i = 0.0f; i < 3.0f; i += 1.0) {
                         double offset = i * 15.0;
-                        request[0] = offset + (angle_2 - 15.0);
-                        request[1] = 15.0 - counter_1;
-                        request[2] = 7.0f;
+                        params[SpawnParamHeading] = offset + (angle_2 - 15.0);
+                        params[SpawnParamSpeed] = 15.0 - counter_1;
+                        params[SpawnParamVariant] = 7.0f;
                         spawn_owned_object_via_manager(
                             SakuyaStoryObjectStopwatch,
-                            lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 * facing +
+                            lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                    100.0 * facing +
                                 position_x,
                             position_y + 150.0 +
-                                lookup_orientation_sine_quantized_abs(-request[0]) * 100.0,
-                            facing, 1, request, 3);
+                                lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                    100.0,
+                            facing, 1, params, 3);
                     }
                     counter_1 += 1.0;
                 }
@@ -4705,16 +4797,18 @@ void Sakuya::update_action()
                     float dx = (attack_state.opponent->position_x - position_x) * facing;
                     angle_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx);
                     for (float i = 0.0f; i < 3.0f; i += 1.0) {
-                        request[0] = i * 15.0 + (angle_2 - 15.0);
-                        request[1] = 15.0 - counter_1;
-                        request[2] = 7.0f;
+                        params[SpawnParamHeading] = i * 15.0 + (angle_2 - 15.0);
+                        params[SpawnParamSpeed] = 15.0 - counter_1;
+                        params[SpawnParamVariant] = 7.0f;
                         spawn_owned_object_via_manager(
                             SakuyaStoryObjectStopwatch,
-                            lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 * facing +
+                            lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                    100.0 * facing +
                                 position_x,
                             position_y + 150.0 +
-                                lookup_orientation_sine_quantized_abs(-request[0]) * 100.0,
-                            facing, 1, request, 3);
+                                lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                    100.0,
+                            facing, 1, params, 3);
                     }
                     counter_1 += 1.0;
                 }
@@ -4724,16 +4818,18 @@ void Sakuya::update_action()
                     float dx = (attack_state.opponent->position_x - position_x) * facing;
                     angle_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx);
                     for (float i = 0.0f; i < 3.0f; i += 1.0) {
-                        request[0] = i * 15.0 + (angle_2 - 15.0);
-                        request[1] = 15.0 - counter_1;
-                        request[2] = 7.0f;
+                        params[SpawnParamHeading] = i * 15.0 + (angle_2 - 15.0);
+                        params[SpawnParamSpeed] = 15.0 - counter_1;
+                        params[SpawnParamVariant] = 7.0f;
                         spawn_owned_object_via_manager(
                             SakuyaStoryObjectStopwatch,
-                            lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 * facing +
+                            lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                    100.0 * facing +
                                 position_x,
                             position_y + 150.0 +
-                                lookup_orientation_sine_quantized_abs(-request[0]) * 100.0,
-                            facing, 1, request, 3);
+                                lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                    100.0,
+                            facing, 1, params, 3);
                     }
                     counter_1 += 1.0;
                 }
@@ -4743,16 +4839,18 @@ void Sakuya::update_action()
                     float dx = (attack_state.opponent->position_x - position_x) * facing;
                     angle_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx);
                     for (float i = 0.0f; i < 3.0f; i += 1.0) {
-                        request[0] = i * 15.0 + (angle_2 - 15.0);
-                        request[1] = 15.0 - counter_1;
-                        request[2] = 7.0f;
+                        params[SpawnParamHeading] = i * 15.0 + (angle_2 - 15.0);
+                        params[SpawnParamSpeed] = 15.0 - counter_1;
+                        params[SpawnParamVariant] = 7.0f;
                         spawn_owned_object_via_manager(
                             SakuyaStoryObjectStopwatch,
-                            lookup_orientation_cosine_quantized_abs(-request[0]) * 100.0 * facing +
+                            lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                    100.0 * facing +
                                 position_x,
                             position_y + 150.0 +
-                                lookup_orientation_sine_quantized_abs(-request[0]) * 100.0,
-                            facing, 1, request, 3);
+                                lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                    100.0,
+                            facing, 1, params, 3);
                     }
                     counter_1 += 1.0;
                 }
@@ -4786,13 +4884,13 @@ void Sakuya::update_action()
             velocity_y = 0.0;
         }
         if (sequence_index == 1 && sequence_time >= 10) {
-            float request[3] = {10.0f, 0.0f, 6.0f};
+            float params[3] = {10.0f, 0.0f, 6.0f};
             spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x, position_y,
-                                           facing, 1, request, 3);
-            request[0] = -10.0f;
-            request[2] = 7.0f;
+                                           facing, 1, params, 3);
+            params[SpawnParamVelocityX0] = -10.0f;
+            params[SpawnParamVariant] = 7.0f;
             spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x, position_y,
-                                           facing, 1, request, 3);
+                                           facing, 1, params, 3);
             next_sequence_block();
             if (facing == 1) {
                 if (position_x > 640.0)
@@ -4822,24 +4920,24 @@ void Sakuya::update_action()
         ADVANCE_TO(FighterStoryIdle);
         if (!sequence_time) {
             if (AT_SEQUENCE_START(3)) {
-                float request[3] = {0.0f, 0.0f, 8.0f};
+                float params[3] = {0.0f, 0.0f, 8.0f};
                 spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x,
-                                               position_y + 100.0, facing, 1, request, 3);
-                request[0] = 10.0f;
-                request[2] = 9.0f;
+                                               position_y + 100.0, facing, 1, params, 3);
+                params[SpawnParamVelocityX0] = 10.0f;
+                params[SpawnParamVariant] = 9.0f;
                 spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x,
-                                               position_y, facing, 1, request, 3);
-                request[0] = -10.0f;
-                request[2] = 10.0f;
+                                               position_y, facing, 1, params, 3);
+                params[SpawnParamVelocityX0] = -10.0f;
+                params[SpawnParamVariant] = 10.0f;
                 spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x,
-                                               position_y, facing, 1, request, 3);
+                                               position_y, facing, 1, params, 3);
             }
             if (AT_SEQUENCE_START(1)) {
                 for (float i = 0.0f; i < 6.0f; i += 1.0) {
-                    float request[3] = {0.0f, 0.0f, i};
+                    float params[3] = {0.0f, 0.0f, i};
                     spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB,
                                                    position_x - 8 * facing, position_y + 115.0,
-                                                   facing, 1, request, 3);
+                                                   facing, 1, params, 3);
                 }
             }
         }
@@ -4852,9 +4950,9 @@ void Sakuya::update_action()
                 play_character_sound(53);
                 continuous_time_stop_ticks = 60;
                 attack_state.opponent->color_mode = ColorModeGrayscale;
-                float request[3] = {0.0f, 0.0f, 0.0f};
+                float params[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(CONTINUOUS_STOP_SCREEN_EFFECT, 640.0f, 480.0f, 1, -2,
-                                               request, 3);
+                                               params, 3);
             }
             if (sequence_time >= 100) {
                 next_sequence_block();
@@ -4866,78 +4964,78 @@ void Sakuya::update_action()
         ADVANCE_TO(FighterStoryIdle);
         if (!AT_SEQUENCE_START(3))
             return;
-        float request[3];
-        request[0] = 0.0f;
+        float params[3];
+        params[SpawnParamHeading] = 0.0f;
         switch (g_battle_difficulty) {
         case DifficultyLunatic: {
-            request[2] = 0.0f;
+            params[SpawnParamVariant] = 0.0f;
             for (float i = 0.0f; i < 8.0; i += 1.0) {
-                request[1] = RANDOM_FLOAT(30) * 0.1f + 3.0;
+                params[SpawnParamSpeed] = RANDOM_FLOAT(30) * 0.1f + 3.0;
                 spawn_owned_object_via_manager(
                     TIME_STOP_KNIFE_VOLLEY, (RANDOM_FLOAT(200) + position_x) - 100.0,
-                    (i * 30.0 + (position_y - 20.0) + RANDOM_FLOAT(20)) - 10.0, facing, 1, request,
+                    (i * 30.0 + (position_y - 20.0) + RANDOM_FLOAT(20)) - 10.0, facing, 1, params,
                     3);
             }
             for (float i = 0.0f; i < 7.0; i += 1.0) {
-                request[1] = RANDOM_FLOAT(30) * 0.1f + 3.0;
+                params[SpawnParamSpeed] = RANDOM_FLOAT(30) * 0.1f + 3.0;
                 spawn_owned_object_via_manager(
                     TIME_STOP_KNIFE_VOLLEY, (RANDOM_FLOAT(200) + position_x) - 50.0,
-                    (i * 30.0 + (position_y - 5.0) + RANDOM_FLOAT(20)) - 10.0, facing, 1, request,
+                    (i * 30.0 + (position_y - 5.0) + RANDOM_FLOAT(20)) - 10.0, facing, 1, params,
                     3);
             }
             break;
         }
         case DifficultyHard: {
-            request[2] = 1.0f;
+            params[SpawnParamVariant] = 1.0f;
             for (float i = 0.0f; i < 8.0; i += 1.0) {
-                request[1] = RANDOM_FLOAT(30) * 0.1f + 3.0;
+                params[SpawnParamSpeed] = RANDOM_FLOAT(30) * 0.1f + 3.0;
                 spawn_owned_object_via_manager(
                     TIME_STOP_KNIFE_VOLLEY, (RANDOM_FLOAT(200) + position_x) - 100.0,
-                    (i * 30.0 + (position_y - 20.0) + RANDOM_FLOAT(20)) - 10.0, facing, 1, request,
+                    (i * 30.0 + (position_y - 20.0) + RANDOM_FLOAT(20)) - 10.0, facing, 1, params,
                     3);
             }
             for (float i = 0.0f; i < 7.0; i += 1.0) {
-                request[1] = RANDOM_FLOAT(30) * 0.1f + 3.0;
+                params[SpawnParamSpeed] = RANDOM_FLOAT(30) * 0.1f + 3.0;
                 spawn_owned_object_via_manager(
                     TIME_STOP_KNIFE_VOLLEY, (RANDOM_FLOAT(200) + position_x) - 50.0,
-                    (i * 30.0 + (position_y - 5.0) + RANDOM_FLOAT(20)) - 10.0, facing, 1, request,
+                    (i * 30.0 + (position_y - 5.0) + RANDOM_FLOAT(20)) - 10.0, facing, 1, params,
                     3);
             }
             break;
         }
         case DifficultyNormal: {
-            request[2] = 1.0f;
+            params[SpawnParamVariant] = 1.0f;
             for (float i = 0.0f; i < 6.0; i += 1.0) {
-                request[1] = RANDOM_FLOAT(30) * 0.1f + 3.0;
+                params[SpawnParamSpeed] = RANDOM_FLOAT(30) * 0.1f + 3.0;
                 spawn_owned_object_via_manager(
                     TIME_STOP_KNIFE_VOLLEY, (RANDOM_FLOAT(200) + position_x) - 100.0,
-                    (i * 30.0 + (position_y + 10.0) + RANDOM_FLOAT(20)) - 10.0, facing, 1, request,
+                    (i * 30.0 + (position_y + 10.0) + RANDOM_FLOAT(20)) - 10.0, facing, 1, params,
                     3);
             }
             for (float i = 0.0f; i < 5.0; i += 1.0) {
-                request[1] = RANDOM_FLOAT(30) * 0.1f + 3.0;
+                params[SpawnParamSpeed] = RANDOM_FLOAT(30) * 0.1f + 3.0;
                 spawn_owned_object_via_manager(
                     TIME_STOP_KNIFE_VOLLEY, (RANDOM_FLOAT(200) + position_x) - 50.0,
-                    (i * 30.0 + (position_y + 25.0) + RANDOM_FLOAT(20)) - 10.0, facing, 1, request,
+                    (i * 30.0 + (position_y + 25.0) + RANDOM_FLOAT(20)) - 10.0, facing, 1, params,
                     3);
             }
             break;
         }
         case DifficultyEasy: {
-            request[2] = 1.0f;
+            params[SpawnParamVariant] = 1.0f;
             for (float i = 0.0f; i < 6.0; i += 1.0) {
-                request[1] = RANDOM_FLOAT(30) * 0.1f + 3.0;
+                params[SpawnParamSpeed] = RANDOM_FLOAT(30) * 0.1f + 3.0;
                 double row = i * 30.0;
                 spawn_owned_object_via_manager(
                     TIME_STOP_KNIFE_VOLLEY, (RANDOM_FLOAT(200) + position_x) - 100.0,
-                    RANDOM_FLOAT(20) + (position_y + 10.0 + row) - 10.0, facing, 1, request, 3);
+                    RANDOM_FLOAT(20) + (position_y + 10.0 + row) - 10.0, facing, 1, params, 3);
             }
             for (float i = 0.0f; i < 5.0; i += 1.0) {
-                request[1] = RANDOM_FLOAT(30) * 0.1f + 3.0;
+                params[SpawnParamSpeed] = RANDOM_FLOAT(30) * 0.1f + 3.0;
                 double row = i * 30.0;
                 spawn_owned_object_via_manager(
                     TIME_STOP_KNIFE_VOLLEY, (RANDOM_FLOAT(200) + position_x) - 50.0,
-                    (position_y + 25.0 + row + RANDOM_FLOAT(20)) - 10.0, facing, 1, request, 3);
+                    (position_y + 25.0 + row + RANDOM_FLOAT(20)) - 10.0, facing, 1, params, 3);
             }
             break;
         }
@@ -4967,9 +5065,9 @@ void Sakuya::update_action()
                 play_character_sound(53);
                 continuous_time_stop_ticks = 60;
                 attack_state.opponent->color_mode = ColorModeGrayscale;
-                float request[3] = {0.0f, 0.0f, 0.0f};
+                float params[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(CONTINUOUS_STOP_SCREEN_EFFECT, 640.0f, 480.0f, 1, -2,
-                                               request, 3);
+                                               params, 3);
                 return;
             }
         }
@@ -4992,35 +5090,37 @@ void Sakuya::update_action()
                     variant = 2.0f;
                     break;
                 }
-                float request[3];
-                request[0] = counter_0 * 18.0;
-                request[1] = 3.0f;
-                request[2] = variant;
+                float params[3];
+                params[SpawnParamHeading] = counter_0 * 18.0;
+                params[SpawnParamSpeed] = 3.0f;
+                params[SpawnParamVariant] = variant;
                 {
                     spawn_owned_object_via_manager(
                         TIME_STOP_KNIFE_RING,
-                        lookup_orientation_cosine_quantized_abs(180.0 - request[0]) * 350.0 *
-                                facing +
+                        lookup_orientation_cosine_quantized_abs(180.0 - params[SpawnParamHeading]) *
+                                350.0 * facing +
                             attack_state.opponent->position_x,
-                        lookup_orientation_sine_quantized_abs(180.0 - request[0]) * 350.0 +
+                        lookup_orientation_sine_quantized_abs(180.0 - params[SpawnParamHeading]) *
+                                350.0 +
                             attack_state.opponent->position_y + 100.0,
-                        facing, 1, request, 3);
+                        facing, 1, params, 3);
                 }
                 play_character_sound(0);
                 switch (g_battle_difficulty) {
                 case DifficultyHard:
                 case DifficultyLunatic: {
-                    request[0] = counter_0 * 18.0 + 9.0;
-                    request[1] = 3.0f;
-                    request[2] = variant;
+                    params[SpawnParamHeading] = counter_0 * 18.0 + 9.0;
+                    params[SpawnParamSpeed] = 3.0f;
+                    params[SpawnParamVariant] = variant;
                     spawn_owned_object_via_manager(
                         TIME_STOP_KNIFE_RING,
-                        lookup_orientation_cosine_quantized_abs(180.0 - request[0]) * 400.0 *
-                                facing +
+                        lookup_orientation_cosine_quantized_abs(180.0 - params[SpawnParamHeading]) *
+                                400.0 * facing +
                             attack_state.opponent->position_x,
-                        lookup_orientation_sine_quantized_abs(180.0 - request[0]) * 400.0 +
+                        lookup_orientation_sine_quantized_abs(180.0 - params[SpawnParamHeading]) *
+                                400.0 +
                             attack_state.opponent->position_y + 100.0,
-                        facing, 1, request, 3);
+                        facing, 1, params, 3);
                     break;
                 }
                 }
@@ -5087,13 +5187,13 @@ void Sakuya::update_action()
             return;
         }
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 1) {
-            float request[3] = {10.0f, 0.0f, 6.0f};
+            float params[3] = {10.0f, 0.0f, 6.0f};
             spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x, position_y,
-                                           facing, 1, request, 3);
-            request[0] = -10.0f;
-            request[2] = 7.0f;
+                                           facing, 1, params, 3);
+            params[SpawnParamVelocityX0] = -10.0f;
+            params[SpawnParamVariant] = 7.0f;
             spawn_owned_object_via_manager(SakuyaObjectVanishingEverythingB, position_x, position_y,
-                                           facing, 1, request, 3);
+                                           facing, 1, params, 3);
             play_character_sound(13);
         }
         return;

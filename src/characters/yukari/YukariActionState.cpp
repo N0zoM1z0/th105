@@ -107,14 +107,14 @@ __forceinline void Yukari::normal_jump(float vx)
     }
 }
 
-__forceinline void Yukari::spawn_offset(int object, int xoff, double height, float *packet,
+__forceinline void Yukari::spawn_offset(int object, int xoff, double height, float *params,
                                         int count)
 {
     spawn_owned_object_via_manager(
         object,
         xoff == 0 ? position_x
                   : static_cast<float>(xoff * facing + static_cast<double>(position_x)),
-        position_y + height, facing, 1, packet, count);
+        position_y + height, facing, 1, params, count);
 }
 
 __forceinline void Yukari::ensure_recovery_object()
@@ -162,18 +162,18 @@ __forceinline bool Yukari::recovery_entry_sequence()
 
 __forceinline void Yukari::spawn_recovery(float variant)
 {
-    float packet[3] = {0.0f, 0.0f, variant};
-    spawn_owned_object_via_manager(YukariObjectRecovery, position_x, position_y, facing, -1, packet,
+    float params[3] = {0.0f, 0.0f, variant};
+    spawn_owned_object_via_manager(YukariObjectRecovery, position_x, position_y, facing, -1, params,
                                    3);
 }
 
 __forceinline void Yukari::spawn_recovery_pair()
 {
-    float packet[3] = {0.0f, 0.0f, 0.0f};
-    spawn_owned_object_via_manager(YukariObjectRecovery, position_x, position_y, facing, -1, packet,
+    float params[3] = {0.0f, 0.0f, 0.0f};
+    spawn_owned_object_via_manager(YukariObjectRecovery, position_x, position_y, facing, -1, params,
                                    3);
-    packet[2] = 6.0f;
-    spawn_owned_object_via_manager(YukariObjectRecovery, position_x, position_y, facing, -1, packet,
+    params[SpawnParamVariant] = 6.0f;
+    spawn_owned_object_via_manager(YukariObjectRecovery, position_x, position_y, facing, -1, params,
                                    3);
 }
 
@@ -205,8 +205,8 @@ __forceinline void Yukari::decelerate(double amount, bool clear)
 
 __forceinline void Yukari::spawn_melee(float variant, int layer)
 {
-    float packet[3] = {0.0f, 0.0f, variant};
-    spawn_owned_object_via_manager(YukariObjectMelee, position_x, position_y, facing, layer, packet,
+    float params[3] = {0.0f, 0.0f, variant};
+    spawn_owned_object_via_manager(YukariObjectMelee, position_x, position_y, facing, layer, params,
                                    3);
 }
 
@@ -235,12 +235,12 @@ __forceinline void Yukari::fan_shot_b(double height, bool air)
             attack_state.collision_result = th105::CollisionHitConfirm;
             if (air && !count_2)
                 consume_spirit(200, 45);
-            float packet[3];
+            float params[3];
             for (int n = 0; n < 45; n += 15) {
-                packet[0] = (angle_2 - 20.0) + 10 * count_2 + n - 15.0;
-                packet[1] = 10.0f;
-                packet[2] = 0.0f;
-                spawn_offset(YukariObjectShotB, 82, height, packet, 3);
+                params[SpawnParamHeading] = (angle_2 - 20.0) + 10 * count_2 + n - 15.0;
+                params[SpawnParamSpeed] = 10.0f;
+                params[SpawnParamVariant] = 0.0f;
+                spawn_offset(YukariObjectShotB, 82, height, params, 3);
             }
             charge_card_gauge(10);
             play_character_sound(2);
@@ -251,12 +251,12 @@ __forceinline void Yukari::fan_shot_b(double height, bool air)
             attack_state.collision_result = th105::CollisionHitConfirm;
             if (air && !count_2)
                 consume_spirit(200, 45);
-            float packet[3];
+            float params[3];
             for (int n = 0; n < 75; n += 15) {
-                packet[0] = (angle_2 - 20.0) + 10 * count_2 + n - 30.0;
-                packet[1] = 10.0f;
-                packet[2] = 0.0f;
-                spawn_offset(YukariObjectShotB, 82, height, packet, 3);
+                params[SpawnParamHeading] = (angle_2 - 20.0) + 10 * count_2 + n - 30.0;
+                params[SpawnParamSpeed] = 10.0f;
+                params[SpawnParamVariant] = 0.0f;
+                spawn_offset(YukariObjectShotB, 82, height, params, 3);
             }
             charge_card_gauge(10);
             play_character_sound(2);
@@ -303,44 +303,44 @@ __forceinline void Yukari::ground_shot_b()
 
 __forceinline void Yukari::fan_shot_c(int x, double y, float angle)
 {
-    float packet[4];
+    float params[4];
     for (float n = 0.0f; n < 2.0f; n = n + 1.0) {
-        packet[0] = angle;
-        packet[1] = 10.0f;
-        packet[2] = 0.0f;
-        packet[3] = 5.0 + n * 5.0;
-        spawn_offset(YukariObjectShotC, x, y, packet, 4);
+        params[SpawnParamHeading] = angle;
+        params[SpawnParamSpeed] = 10.0f;
+        params[SpawnParamVariant] = 0.0f;
+        params[SpawnParamDuration3] = 5.0 + n * 5.0;
+        spawn_offset(YukariObjectShotC, x, y, params, 4);
     }
     for (float n = 0.0f; n < 2.0f; n = n + 1.0) {
-        packet[0] = angle;
-        packet[1] = -10.0f;
-        packet[2] = 0.0f;
-        packet[3] = n * 5.0 + 5.0;
-        spawn_offset(YukariObjectShotC, x, y, packet, 4);
+        params[SpawnParamHeading] = angle;
+        params[SpawnParamSpeed] = -10.0f;
+        params[SpawnParamVariant] = 0.0f;
+        params[SpawnParamDuration3] = n * 5.0 + 5.0;
+        spawn_offset(YukariObjectShotC, x, y, params, 4);
     }
-    packet[0] = angle;
-    packet[1] = 0.0f;
-    packet[2] = 0.0f;
-    packet[3] = 0.0f;
-    spawn_offset(YukariObjectShotC, x, y, packet, 4);
+    params[SpawnParamHeading] = angle;
+    params[SpawnParamSpeed] = 0.0f;
+    params[SpawnParamVariant] = 0.0f;
+    params[SpawnParamDuration3] = 0.0f;
+    spawn_offset(YukariObjectShotC, x, y, params, 4);
 }
 
 __forceinline void Yukari::split_shot_c(int x, double y)
 {
-    float packet[4];
+    float params[4];
     for (float n = 0.0f; n < 3.0f; n = n + 1.0) {
-        packet[0] = -90.0f;
-        packet[1] = 10.0f;
-        packet[2] = 5.0f;
-        packet[3] = n * 5.0 + 10.0;
-        spawn_offset(YukariObjectShotC, x, y, packet, 4);
+        params[SpawnParamHeading] = -90.0f;
+        params[SpawnParamSpeed] = 10.0f;
+        params[SpawnParamVariant] = 5.0f;
+        params[SpawnParamDuration3] = n * 5.0 + 10.0;
+        spawn_offset(YukariObjectShotC, x, y, params, 4);
     }
     for (float n = 0.0f; n < 3.0f; n = n + 1.0) {
-        packet[0] = 90.0f;
-        packet[1] = 10.0f;
-        packet[2] = 6.0f;
-        packet[3] = n * 5.0 + 10.0;
-        spawn_offset(YukariObjectShotC, x, y, packet, 4);
+        params[SpawnParamHeading] = 90.0f;
+        params[SpawnParamSpeed] = 10.0f;
+        params[SpawnParamVariant] = 6.0f;
+        params[SpawnParamDuration3] = n * 5.0 + 10.0;
+        spawn_offset(YukariObjectShotC, x, y, params, 4);
     }
 }
 
@@ -360,9 +360,9 @@ __forceinline void Yukari::ground_tamatebako(unsigned &control, int frame, int x
         attack_state.collision_result = th105::CollisionHitConfirm;
         consume_spirit(200, 120);
         charge_card_gauge(50);
-        float packet[3] = {0.0f, 0.0f, 0.0f};
+        float params[3] = {0.0f, 0.0f, 0.0f};
         spawn_owned_object_via_manager(YukariObjectTamatebako, x * facing + position_x, 0.0f,
-                                       facing, 1, packet, 3);
+                                       facing, 1, params, 3);
         play_character_sound(10);
     }
 }
@@ -385,9 +385,9 @@ __forceinline void Yukari::air_tamatebako(unsigned &control, int x)
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(YukariObjectTamatebako, x * facing + position_x, 640.0f,
-                                           facing, 1, packet, 3);
+                                           facing, 1, params, 3);
             play_character_sound(10);
         }
         if (!frame_timer && frame_index == 7)
@@ -410,8 +410,8 @@ __forceinline void Yukari::ground_itarutokoro_seizan(unsigned &control)
     if (!sequence_index && !frame_timer && frame_index == 5) {
         consume_spirit(200, 120);
         charge_card_gauge(50);
-        float packet[3] = {0.0f, 0.0f, 0.0f};
-        spawn_offset(YukariObjectItarutokoroSeizan, 100, 145.0, packet, 3);
+        float params[3] = {0.0f, 0.0f, 0.0f};
+        spawn_offset(YukariObjectItarutokoroSeizan, 100, 145.0, params, 3);
         play_character_sound(17);
     }
 }
@@ -438,16 +438,16 @@ __forceinline void Yukari::ground_miwaku_no_esa(unsigned &control, int x, double
         if (!frame_timer && frame_index == 5) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float packet[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(YukariObjectMiwakuNoEsa, x, y, packet, 3);
+            float params[3] = {0.0f, 0.0f, 0.0f};
+            spawn_offset(YukariObjectMiwakuNoEsa, x, y, params, 3);
             play_character_sound(21);
         }
     }
     if (sequence_index == 1 && !frame_timer && frame_index == 2) {
         consume_spirit(200, 120);
         charge_card_gauge(50);
-        float packet[3] = {0.0f, 0.0f, 4.0f};
-        spawn_offset(YukariObjectMiwakuNoEsa, x, y, packet, 3);
+        float params[3] = {0.0f, 0.0f, 4.0f};
+        spawn_offset(YukariObjectMiwakuNoEsa, x, y, params, 3);
         play_character_sound(21);
     }
 }
@@ -475,23 +475,23 @@ __forceinline void Yukari::air_zenji_youchou_a(float speed, float first_x, float
         consume_spirit(200, 120);
         attack_state.collision_result = th105::CollisionHitConfirm;
         charge_card_gauge(50);
-        float packet[3] = {0.0f, speed, 0.0f};
-        spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, packet, 3);
-        packet[0] = atan2_degrees(135.0f, first_x);
+        float params[3] = {0.0f, speed, 0.0f};
+        spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, params, 3);
+        params[SpawnParamHeading] = atan2_degrees(135.0f, first_x);
         float first_speed = sqrt_float_value(first_square) / 15.0;
-        packet[1] = first_speed;
-        packet[2] = 2.0f;
-        spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, packet, 3);
-        packet[0] = atan2_degrees(-135.0f, first_x);
-        packet[1] = first_speed;
-        spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, packet, 3);
-        packet[0] = atan2_degrees(-115.0f, second_x);
+        params[SpawnParamSpeed] = first_speed;
+        params[SpawnParamVariant] = 2.0f;
+        spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, params, 3);
+        params[SpawnParamHeading] = atan2_degrees(-135.0f, first_x);
+        params[SpawnParamSpeed] = first_speed;
+        spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, params, 3);
+        params[SpawnParamHeading] = atan2_degrees(-115.0f, second_x);
         float second_speed = sqrt_float_value(second_square) / 15.0;
-        packet[1] = second_speed;
-        spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, packet, 3);
-        packet[0] = atan2_degrees(115.0f, second_x);
-        packet[1] = second_speed;
-        spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, packet, 3);
+        params[SpawnParamSpeed] = second_speed;
+        spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, params, 3);
+        params[SpawnParamHeading] = atan2_degrees(115.0f, second_x);
+        params[SpawnParamSpeed] = second_speed;
+        spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, params, 3);
     }
     if (advance_animation())
         set_action(FighterStand);
@@ -523,10 +523,10 @@ __forceinline void Yukari::hold_gensou_manji_gasa(unsigned &control, float angle
     if (entry(1) && !count_0) {
         consume_spirit(200, 120);
         charge_card_gauge(50);
-        float packet[3] = {angle, 15.0f, 0.0f};
+        float params[3] = {angle, 15.0f, 0.0f};
         if (skill_levels[YukariLevelGensouManjiGasa] >= 4)
-            packet[2] = 2.0f;
-        spawn_offset(YukariObjectGensouManjiGasa, 0, 135.0, packet, 3);
+            params[SpawnParamVariant] = 2.0f;
+        spawn_offset(YukariObjectGensouManjiGasa, 0, 135.0, params, 3);
         center_x = 0.0f;
         center_y = 135.0f;
         play_character_sound(12);
@@ -563,8 +563,8 @@ __forceinline void Yukari::open_shot_stockpile_gap(bool air, StockpileGapSequenc
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(25);
-            float payload[3] = {0.0f, 0.0f, sequence};
-            spawn_offset(SHOT_STOCKPILE_GAP, 65, 100.0, payload, 3);
+            float params[3] = {0.0f, 0.0f, sequence};
+            spawn_offset(SHOT_STOCKPILE_GAP, 65, 100.0, params, 3);
             play_character_sound(wave);
         }
         if (air && !frame_timer && frame_index == 14)
@@ -598,8 +598,8 @@ __forceinline void Yukari::cast_paired_orb(bool air)
             consume_spirit(200, 120);
             charge_card_gauge(50);
             ++paired_orb_count;
-            float payload[3] = {0.0f, paired_orb_count, 0.0f};
-            spawn_offset(PAIRED_ORB, 65, 100.0, payload, 3);
+            float params[3] = {0.0f, paired_orb_count, 0.0f};
+            spawn_offset(PAIRED_ORB, 65, 100.0, params, 3);
             play_character_sound(19);
         }
         if (air && !frame_timer && frame_index == 14)
@@ -617,9 +617,9 @@ __forceinline void Yukari::vanish_gensou_kyousou_ana()
 __forceinline void Yukari::opening_gensou_kyousou_ana()
 {
     play_character_sound(15);
-    float packet[3] = {0.0f, 0.0f, 0.0f};
+    float params[3] = {0.0f, 0.0f, 0.0f};
     spawn_owned_object_via_manager(YukariObjectGensouKyousouAna, position_x, position_y + 100.0,
-                                   facing, -1, packet, 3);
+                                   facing, -1, params, 3);
 }
 
 __forceinline void Yukari::ground_gensou_kyousou_ana()
@@ -666,9 +666,9 @@ __forceinline void Yukari::ground_gensou_kyousou_ana()
     if (entry(1)) {
         if (!count_0) {
             play_character_sound(16);
-            float packet[3] = {0.0f, 0.0f, 1.0f};
+            float params[3] = {0.0f, 0.0f, 1.0f};
             spawn_owned_object_via_manager(YukariObjectGensouKyousouAna, 70 * facing + position_x,
-                                           position_y + 100.0, facing, -1, packet, 3);
+                                           position_y + 100.0, facing, -1, params, 3);
             sequence_time = 0;
             scale_x = 1.0f;
             velocity_x = 20.0f;
@@ -729,9 +729,9 @@ __forceinline void Yukari::diving_gensou_kyousou_ana()
     if (entry(1)) {
         if (!count_0) {
             play_character_sound(16);
-            float packet[3] = {0.0f, 0.0f, 2.0f};
+            float params[3] = {0.0f, 0.0f, 2.0f};
             spawn_owned_object_via_manager(YukariObjectGensouKyousouAna, position_x, position_y,
-                                           facing, -1, packet, 3);
+                                           facing, -1, params, 3);
             sequence_time = 0;
             scale_x = 1.0f;
             velocity_x = 0.0f;
@@ -748,17 +748,17 @@ __forceinline void Yukari::opening_nikutai_bunkai_ki()
 {
     center_x = 0.0f;
     center_y = 135.0f;
-    float packet[3] = {0.0f, 0.0f, 1.0f};
+    float params[3] = {0.0f, 0.0f, 1.0f};
     spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y, facing, -1,
-                                   packet, 3);
-    packet[1] = 0.5f;
-    packet[2] = 4.0f;
+                                   params, 3);
+    params[SpawnParamGrowth1] = 0.5f;
+    params[SpawnParamVariant] = 4.0f;
     spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y, facing, -1,
-                                   packet, 3);
-    packet[2] = 4.0f;
-    packet[1] = 0.25f;
+                                   params, 3);
+    params[SpawnParamVariant] = 4.0f;
+    params[SpawnParamGrowth1] = 0.25f;
     spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y, facing, -1,
-                                   packet, 3);
+                                   params, 3);
     play_character_sound(1);
     consume_spirit(200, 120);
     charge_card_gauge(50);
@@ -766,24 +766,24 @@ __forceinline void Yukari::opening_nikutai_bunkai_ki()
 
 __forceinline void Yukari::spawn_nikutai_bunkai_ki(float variant)
 {
-    float packet[3] = {0.0f, 0.0f, variant};
+    float params[3] = {0.0f, 0.0f, variant};
     spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y, facing, 1,
-                                   packet, 3);
+                                   params, 3);
 }
 
 __forceinline void Yukari::launch_nikutai_bunkai_ki(float variant)
 {
     velocity_x = 6.0f;
-    float packet[3] = {0.0f, 0.5f, 4.0f};
+    float params[3] = {0.0f, 0.5f, 4.0f};
     spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y, facing, -1,
-                                   packet, 3);
-    packet[2] = 4.0f;
-    packet[1] = 0.25f;
+                                   params, 3);
+    params[SpawnParamVariant] = 4.0f;
+    params[SpawnParamGrowth1] = 0.25f;
     spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y, facing, -1,
-                                   packet, 3);
-    packet[2] = variant;
+                                   params, 3);
+    params[SpawnParamVariant] = variant;
     spawn_owned_object_via_manager(YukariObjectNikutaiBunkaiKi, position_x, position_y - 250.0,
-                                   facing, 1, packet, 3);
+                                   facing, 1, params, 3);
     play_character_sound(1);
 }
 
@@ -835,8 +835,8 @@ __forceinline void Yukari::simple_spell(int object, int flash_frame, int flash_x
         if (!frame_timer && frame_index == flash_frame)
             spell_flash(flash_x, flash_y, window);
         if (!frame_timer && frame_index == shot_frame) {
-            float packet[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(object, shot_x, shot_y, packet, 3);
+            float params[3] = {0.0f, 0.0f, 0.0f};
+            spawn_offset(object, shot_x, shot_y, params, 3);
             play_character_sound(wave);
         }
     }
@@ -849,7 +849,7 @@ __forceinline void Yukari::shower_hikouchuu_nest()
         return;
     if (tick % 2 == 0 && tick <= 60) {
         play_character_sound(21);
-        float packet[3] = {0.0f, speed_0, 0.0f};
+        float params[3] = {0.0f, speed_0, 0.0f};
         double base_y = position_y + 350.0;
         spawn_owned_object_via_manager(
             YukariObjectHikouchuuNest,
@@ -857,7 +857,7 @@ __forceinline void Yukari::shower_hikouchuu_nest()
                     facing +
                 position_x,
             base_y - (static_cast<float>(static_cast<unsigned>(selector_random_roll(400)))), facing,
-            -1, packet, 3);
+            -1, params, 3);
         speed_0 += 1.0;
     }
     ++count_0;
@@ -868,28 +868,28 @@ __forceinline void Yukari::difficulty_story_doppler_effect(int period, int extra
     if (count_1 % period)
         return;
     play_character_sound(2);
-    float packet[3];
-    packet[1] = 0.0f;
-    packet[2] = 0.0f;
+    float params[3];
+    params[SpawnParamRadius1] = 0.0f;
+    params[SpawnParamVariant] = 0.0f;
     for (float n = 0.0f; n < 12.0f; n = n + 1.0) {
-        packet[0] = n * 30.0;
+        params[SpawnParamHeading] = n * 30.0;
         if (count_2 % 2 == 0)
             spawn_owned_object_via_manager(YukariStoryObjectDopplerEffect, position_x,
-                                           100.0 + position_y, facing, 1, packet, 3);
+                                           100.0 + position_y, facing, 1, params, 3);
         else
             spawn_owned_object_via_manager(YukariStoryObjectDopplerEffect, position_x,
-                                           100.0 + position_y, -facing, 1, packet, 3);
+                                           100.0 + position_y, -facing, 1, params, 3);
     }
     if (extra_modulus && count_2 % extra_modulus == 0) {
-        packet[2] = 1.0f;
+        params[SpawnParamVariant] = 1.0f;
         for (float n = 0.0f; n < 12.0f; n = n + 1.0) {
-            packet[0] = n * 30.0;
+            params[SpawnParamHeading] = n * 30.0;
             if (count_2 % 4 == 0)
                 spawn_owned_object_via_manager(YukariStoryObjectDopplerEffect, position_x,
-                                               position_y + 100.0, facing, 1, packet, 3);
+                                               position_y + 100.0, facing, 1, params, 3);
             else
                 spawn_owned_object_via_manager(YukariStoryObjectDopplerEffect, position_x,
-                                               position_y + 100.0, -facing, 1, packet, 3);
+                                               position_y + 100.0, -facing, 1, params, 3);
         }
     }
     ++count_2;
@@ -899,58 +899,59 @@ __forceinline void Yukari::opening_story_split_everything()
 {
     center_x = 0.0f;
     center_y = 135.0f;
-    float packet[3] = {0.0f, 0.0f, 1.0f};
+    float params[3] = {0.0f, 0.0f, 1.0f};
     spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y, facing,
-                                   -1, packet, 3);
-    packet[1] = 0.5f;
-    packet[2] = 4.0f;
+                                   -1, params, 3);
+    params[SpawnParamGrowth1] = 0.5f;
+    params[SpawnParamVariant] = 4.0f;
     spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y, facing,
-                                   -1, packet, 3);
-    packet[2] = 4.0f;
-    packet[1] = 0.25f;
+                                   -1, params, 3);
+    params[SpawnParamVariant] = 4.0f;
+    params[SpawnParamGrowth1] = 0.25f;
     spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y, facing,
-                                   -1, packet, 3);
+                                   -1, params, 3);
     play_character_sound(1);
 }
 
 __forceinline void Yukari::spawn_story_split_everything(float variant)
 {
-    float packet[3] = {0.0f, 0.0f, variant};
+    float params[3] = {0.0f, 0.0f, variant};
     spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y, facing,
-                                   1, packet, 3);
+                                   1, params, 3);
 }
 
 __forceinline void Yukari::launch_story_split_everything(float variant, float vx)
 {
     velocity_x = vx;
-    float packet[3] = {0.0f, 0.5f, 4.0f};
+    float params[3] = {0.0f, 0.5f, 4.0f};
     spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y, facing,
-                                   -1, packet, 3);
-    packet[2] = 4.0f;
-    packet[1] = 0.25f;
+                                   -1, params, 3);
+    params[SpawnParamVariant] = 4.0f;
+    params[SpawnParamGrowth1] = 0.25f;
     spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y, facing,
-                                   -1, packet, 3);
-    packet[2] = variant;
+                                   -1, params, 3);
+    params[SpawnParamVariant] = variant;
     spawn_owned_object_via_manager(YukariStoryObjectSplitEverything, position_x, position_y - 250.0,
-                                   facing, 1, packet, 3);
+                                   facing, 1, params, 3);
     play_character_sound(1);
 }
 
-__forceinline void Yukari::burst_story_split_everything(float *packet, int count, double angle,
+__forceinline void Yukari::burst_story_split_everything(float *params, int count, double angle,
                                                         int range, int speed_range, double speed)
 {
     flag_4 = 1;
     for (int i = 0; i < count; ++i) {
-        packet[0] = angle - static_cast<float>(static_cast<unsigned>(selector_random_roll(range)));
-        packet[1] =
+        params[SpawnParamHeading] =
+            angle - static_cast<float>(static_cast<unsigned>(selector_random_roll(range)));
+        params[SpawnParamSpeed] =
             static_cast<float>(static_cast<unsigned>(selector_random_roll(speed_range))) * 0.1f +
             speed;
-        packet[2] = 12.0f;
+        params[SpawnParamVariant] = 12.0f;
         double base = position_x + 100.0;
         spawn_owned_object_via_manager(
             YukariStoryObjectSplitEverything,
             base - static_cast<float>(static_cast<unsigned>(selector_random_roll(200))),
-            attack_state.owner_fighter->position_y, facing, 1, packet, 3);
+            attack_state.owner_fighter->position_y, facing, 1, params, 3);
     }
 }
 
@@ -975,25 +976,25 @@ void Yukari::update_action()
     if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 &&
         !guard_barrier_spawned) {
         guard_barrier_spawned = 1;
-        float packet[1];
+        float params[1];
         if (current_action > FighterHitReactionLast &&
             current_action < FighterCrouchingGuardFirst) {
-            packet[0] = 10.0f;
-            spawn_offset(FighterObjectGuardBarrier, 80, 130.0, packet, 1);
-            packet[0] = -10.0f;
-            spawn_offset(FighterObjectGuardBarrier, 80, 130.0, packet, 1);
+            params[SpawnParamSpin0] = 10.0f;
+            spawn_offset(FighterObjectGuardBarrier, 80, 130.0, params, 1);
+            params[SpawnParamSpin0] = -10.0f;
+            spawn_offset(FighterObjectGuardBarrier, 80, 130.0, params, 1);
         }
         if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard) {
-            packet[0] = 10.0f;
-            spawn_offset(FighterObjectGuardBarrier, 60, 80.0, packet, 1);
-            packet[0] = -10.0f;
-            spawn_offset(FighterObjectGuardBarrier, 60, 80.0, packet, 1);
+            params[SpawnParamSpin0] = 10.0f;
+            spawn_offset(FighterObjectGuardBarrier, 60, 80.0, params, 1);
+            params[SpawnParamSpin0] = -10.0f;
+            spawn_offset(FighterObjectGuardBarrier, 60, 80.0, params, 1);
         }
         if (current_action == FighterAirGuard) {
-            packet[0] = 10.0f;
-            spawn_offset(FighterObjectGuardBarrier, 75, 140.0, packet, 1);
-            packet[0] = -10.0f;
-            spawn_offset(FighterObjectGuardBarrier, 75, 140.0, packet, 1);
+            params[SpawnParamSpin0] = 10.0f;
+            spawn_offset(FighterObjectGuardBarrier, 75, 140.0, params, 1);
+            params[SpawnParamSpin0] = -10.0f;
+            spawn_offset(FighterObjectGuardBarrier, 75, 140.0, params, 1);
         }
     }
     if (attack_state.hit_stop || attack_state.opponent->time_stop)
@@ -1380,10 +1381,10 @@ void Yukari::update_action()
                 position_y = stage_surface_height_at_x(this);
             }
             if (sequence_time == 70) {
-                float packet[3] = {0.0f, 0.0f, 1.0f};
+                float params[3] = {0.0f, 0.0f, 1.0f};
                 spawn_owned_object_via_manager(YukariObjectFightergrounddashback,
                                                200 * facing + position_x, position_y + 70.0,
-                                               -facing, -1, packet, 3);
+                                               -facing, -1, params, 3);
             }
         }
         if (advance_animation()) {
@@ -1407,9 +1408,9 @@ void Yukari::update_action()
                 play_character_sound(4);
             else
                 play_character_sound(5);
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(YukariObjectFightergrounddashback, position_x,
-                                           position_y, facing, -1, packet, 3);
+                                           position_y, facing, -1, params, 3);
         }
         return;
     case FighterAirDashForward:
@@ -2237,22 +2238,22 @@ void Yukari::update_action()
         if (!input_b)
             button_held = 0;
         if (entry(0)) {
-            float packet[3] = {0.0f, 0.0f, 3.0f};
+            float params[3] = {0.0f, 0.0f, 3.0f};
             spawn_owned_object_via_manager(YukariObjectShotB, position_x, position_y, facing, -1,
-                                           packet, 3);
+                                           params, 3);
         }
         if (flag_0 == 1) {
             if (!sequence_index && count_1 % 3 == 0 && counter_1 < 5.0f) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                float packet[3];
+                float params[3];
                 for (float n = 0.0f; n < 3.0f; n = n + 1.0) {
                     double sweep_angle = counter_1 * 5.0;
-                    packet[0] = sweep_angle + (angle_2 - 20.0) + n * 10.0 - 10.0;
-                    packet[1] = 10.0f;
-                    packet[2] = 1.0f;
+                    params[SpawnParamHeading] = sweep_angle + (angle_2 - 20.0) + n * 10.0 - 10.0;
+                    params[SpawnParamSpeed] = 10.0f;
+                    params[SpawnParamVariant] = 1.0f;
                     spawn_owned_object_via_manager(YukariObjectShotB,
                                                    (20.0 + counter_1 * 15.0) * facing + position_x,
-                                                   position_y - 20.0, facing, 1, packet, 3);
+                                                   position_y - 20.0, facing, 1, params, 3);
                 }
                 charge_card_gauge(10);
                 play_character_sound(2);
@@ -2339,9 +2340,9 @@ void Yukari::update_action()
             return;
         }
         if (entry(0)) {
-            float packet[3] = {0.0f, 0.0f, 3.0f};
+            float params[3] = {0.0f, 0.0f, 3.0f};
             spawn_owned_object_via_manager(YukariObjectShotB, position_x, position_y + 30.0, facing,
-                                           -1, packet, 3);
+                                           -1, params, 3);
         }
         if (!input_b)
             button_held = 0;
@@ -2350,14 +2351,14 @@ void Yukari::update_action()
                 if (counter_1 == 0.0f)
                     consume_spirit(200, 45);
                 attack_state.collision_result = th105::CollisionHitConfirm;
-                float packet[3];
+                float params[3];
                 for (float n = 0.0f; n < 3.0f; n = n + 1.0) {
-                    packet[0] = angle_2 - counter_1 * 10.0 + n * 10.0 - 10.0;
-                    packet[1] = 10.0f;
-                    packet[2] = 2.0f;
+                    params[SpawnParamHeading] = angle_2 - counter_1 * 10.0 + n * 10.0 - 10.0;
+                    params[SpawnParamSpeed] = 10.0f;
+                    params[SpawnParamVariant] = 2.0f;
                     spawn_owned_object_via_manager(YukariObjectShotB,
                                                    (counter_1 * 15.0 + 20.0) * facing + position_x,
-                                                   position_y + 40.0, facing, 1, packet, 3);
+                                                   position_y + 40.0, facing, 1, params, 3);
                 }
                 charge_card_gauge(10);
                 play_character_sound(2);
@@ -2446,13 +2447,13 @@ void Yukari::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(3);
-            float packet[4];
+            float params[4];
             for (float n = 0.0f; n < 5.0f; n = n + 1.0) {
-                packet[0] = 0.0f;
-                packet[1] = 10.0f;
-                packet[2] = packet[0];
-                packet[3] = n * 5.0 + 10.0;
-                spawn_offset(YukariObjectShotC, 75, 50.0, packet, 4);
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 10.0f;
+                params[SpawnParamVariant] = params[SpawnParamHeading];
+                params[SpawnParamDuration3] = n * 5.0 + 10.0;
+                spawn_offset(YukariObjectShotC, 75, 50.0, params, 4);
             }
         }
         if (sequence_index == 1 && sequence_time > 20)
@@ -2642,8 +2643,8 @@ void Yukari::update_action()
             center_y = 135.0f;
             if (skill_levels[YukariLevelZenjiYouchou] >= 4)
                 melee_invulnerable_time = 5;
-            float packet[3] = {0.0f, 0.0f, 1.0f};
-            spawn_offset(YukariObjectZenjiYouchouB, 0, 135.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 1.0f};
+            spawn_offset(YukariObjectZenjiYouchouB, 0, 135.0, params, 3);
             velocity_y = 20.0f;
             acceleration_y = 0.75f;
             play_character_sound(12);
@@ -2669,8 +2670,8 @@ void Yukari::update_action()
         if (entry(1)) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            float packet[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(YukariObjectZenjiYouchouB, 0, 135.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 0.0f};
+            spawn_offset(YukariObjectZenjiYouchouB, 0, 135.0, params, 3);
             center_x = 0.0f;
             center_y = 135.0f;
             velocity_x = 20.0f;
@@ -2831,16 +2832,16 @@ void Yukari::update_action()
                 return;
             }
             if (!frame_timer && frame_index == 6) {
-                float packet[3] = {0.0f, 14.0f, 0.0f};
+                float params[3] = {0.0f, 14.0f, 0.0f};
                 spawn_owned_object_via_manager(YukariObjectDimensionBoundary, position_x, 0.0f,
-                                               facing, 1, packet, 3);
+                                               facing, 1, params, 3);
                 play_character_sound(56);
             }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
-            float packet[3] = {0.0f, 14.0f, 0.0f};
+            float params[3] = {0.0f, 14.0f, 0.0f};
             spawn_owned_object_via_manager(YukariObjectDimensionBoundary, position_x, 0.0f, -facing,
-                                           1, packet, 3);
+                                           1, params, 3);
             play_character_sound(56);
         }
         return;
@@ -2863,18 +2864,18 @@ void Yukari::update_action()
             if (!frame_timer && frame_index == 2)
                 spell_flash(34, 152.0, 3);
             if (!frame_timer && frame_index == 6) {
-                float packet[3] = {0.0f, 20.0f, 0.0f};
+                float params[3] = {0.0f, 20.0f, 0.0f};
                 spawn_owned_object_via_manager(YukariObjectKyakkanKekkai, 100 * facing + position_x,
-                                               position_y + 115.0, 1, 1, packet, 3);
-                packet[0] = 90.0f;
+                                               position_y + 115.0, 1, 1, params, 3);
+                params[SpawnParamHeading] = 90.0f;
                 spawn_owned_object_via_manager(YukariObjectKyakkanKekkai, 100 * facing + position_x,
-                                               position_y + 115.0, 1, 1, packet, 3);
-                packet[0] = -90.0f;
+                                               position_y + 115.0, 1, 1, params, 3);
+                params[SpawnParamHeading] = -90.0f;
                 spawn_owned_object_via_manager(YukariObjectKyakkanKekkai, 100 * facing + position_x,
-                                               position_y + 115.0, 1, 1, packet, 3);
-                packet[0] = 180.0f;
+                                               position_y + 115.0, 1, 1, params, 3);
+                params[SpawnParamHeading] = 180.0f;
                 spawn_owned_object_via_manager(YukariObjectKyakkanKekkai, 100 * facing + position_x,
-                                               position_y + 115.0, 1, 1, packet, 3);
+                                               position_y + 115.0, 1, 1, params, 3);
                 play_character_sound(56);
             }
         }
@@ -2946,11 +2947,11 @@ void Yukari::update_action()
             if (count_1 % 5 == 0) {
                 if (count_2 < 4) {
                     play_character_sound(21);
-                    float packet[3] = {0.0f, 0.0f, 0.0f};
+                    float params[3] = {0.0f, 0.0f, 0.0f};
                     if (!count_2)
                         spawn_owned_object_via_manager(
                             YukariObjectAddictiveBait, attack_state.opponent->position_x,
-                            attack_state.opponent->position_y + 100.0, facing, 1, packet, 3);
+                            attack_state.opponent->position_y + 100.0, facing, 1, params, 3);
                     else {
                         float x = (static_cast<unsigned>(selector_random_roll(640))) +
                                   attack_state.opponent->position_x;
@@ -2966,7 +2967,7 @@ void Yukari::update_action()
                         else if (y > 680.0f)
                             y = 680.0f;
                         spawn_owned_object_via_manager(YukariObjectAddictiveBait, x, y, facing, 1,
-                                                       packet, 3);
+                                                       params, 3);
                     }
                 }
                 ++count_2;
@@ -2989,10 +2990,10 @@ void Yukari::update_action()
             if (!frame_timer && frame_index == 3)
                 spell_flash(-43, 150.0, 5);
             if (!frame_timer && frame_index == 6) {
-                float packet[3] = {0.0f, 0.0f, 0.0f};
+                float params[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(YukariObjectAbandonedStation,
                                                position_x - 150 * facing, 200.0f, facing, -2,
-                                               packet, 3);
+                                               params, 3);
                 play_character_sound(53);
             }
         }
@@ -3134,16 +3135,16 @@ void Yukari::update_action()
         }
         if (sequence_index == 2) {
             if (!flag_4) {
-                float packet[3];
+                float params[3];
                 switch (g_battle_difficulty) {
                 case DifficultyNormal:
-                    burst_story_split_everything(packet, 13, -60.0, 60, 70, 5.0);
+                    burst_story_split_everything(params, 13, -60.0, 60, 70, 5.0);
                     break;
                 case DifficultyHard:
-                    burst_story_split_everything(packet, 18, -50.0, 80, 80, 8.0);
+                    burst_story_split_everything(params, 18, -50.0, 80, 80, 8.0);
                     break;
                 case DifficultyLunatic:
-                    burst_story_split_everything(packet, 23, -40.0, 100, 100, 10.0);
+                    burst_story_split_everything(params, 23, -40.0, 100, 100, 10.0);
                     break;
                 }
             }
@@ -3250,11 +3251,11 @@ void Yukari::update_action()
                 // An invalid difficulty reads an uninitialized local (0x00588718).
                 if (count_2 < static_cast<short>(limit)) {
                     play_character_sound(21);
-                    float packet[3] = {0.0f, 0.0f, 0.0f};
+                    float params[3] = {0.0f, 0.0f, 0.0f};
                     if (!count_2)
                         spawn_owned_object_via_manager(
                             STORY_CROSSFIRE, attack_state.opponent->position_x,
-                            attack_state.opponent->position_y + 100.0, facing, 1, packet, 3);
+                            attack_state.opponent->position_y + 100.0, facing, 1, params, 3);
                     else {
                         float x = (static_cast<unsigned>(selector_random_roll(640))) +
                                   attack_state.opponent->position_x;
@@ -3269,7 +3270,7 @@ void Yukari::update_action()
                             y = -50.0f;
                         else if (y > 680.0f)
                             y = 680.0f;
-                        spawn_owned_object_via_manager(STORY_CROSSFIRE, x, y, facing, 1, packet, 3);
+                        spawn_owned_object_via_manager(STORY_CROSSFIRE, x, y, facing, 1, params, 3);
                     }
                 }
                 ++count_2;
@@ -3355,23 +3356,23 @@ void Yukari::update_action()
             set_action(FighterStoryIdle);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 4) {
-                float packet[3] = {0.0f, 0.0f, 1.0f};
+                float params[3] = {0.0f, 0.0f, 1.0f};
                 spawn_owned_object_via_manager(YukariStoryObjectEntrance, position_x, position_y,
-                                               facing, -1, packet, 3);
-                packet[1] = 0.5f;
-                packet[2] = 4.0f;
+                                               facing, -1, params, 3);
+                params[SpawnParamGrowth1] = 0.5f;
+                params[SpawnParamVariant] = 4.0f;
                 spawn_owned_object_via_manager(YukariStoryObjectEntrance, position_x, position_y,
-                                               facing, -1, packet, 3);
-                packet[2] = 4.0f;
-                packet[1] = 0.25f;
+                                               facing, -1, params, 3);
+                params[SpawnParamVariant] = 4.0f;
+                params[SpawnParamGrowth1] = 0.25f;
                 spawn_owned_object_via_manager(YukariStoryObjectEntrance, position_x, position_y,
-                                               facing, -1, packet, 3);
+                                               facing, -1, params, 3);
                 play_character_sound(1);
             }
             if (!frame_timer && frame_index == 6) {
-                float packet[3] = {0.0f, 0.0f, 5.0f};
+                float params[3] = {0.0f, 0.0f, 5.0f};
                 spawn_owned_object_via_manager(YukariStoryObjectEntrance, position_x, position_y,
-                                               facing, 1, packet, 3);
+                                               facing, 1, params, 3);
                 play_character_sound(5);
             }
         }

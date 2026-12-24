@@ -18,17 +18,17 @@ namespace th105 {
 unsigned char KomachiObject::spawn_burst_if_ordered()
 {
     if (owner_character->orb_burst_ticks) {
-        float payload[3];
-        payload[0] = 0.0f;
-        payload[1] = 1.0f;
-        payload[2] = Komachi::ORB_BURST;
+        float params[3];
+        params[SpawnParamHeading] = 0.0f;
+        params[SpawnParamSpeed] = 1.0f;
+        params[SpawnParamVariant] = Komachi::ORB_BURST;
         owner_character->object_manager->spawn_object(0, attack_state.credited_fighter,
                                                       Komachi::BURSTABLE_ORB, position_x,
-                                                      position_y, facing, 1, payload, 3);
-        payload[2] = Komachi::ORB_BURST_FLASH;
+                                                      position_y, facing, 1, params, 3);
+        params[SpawnParamVariant] = Komachi::ORB_BURST_FLASH;
         owner_character->object_manager->spawn_object(0, attack_state.credited_fighter,
                                                       Komachi::BURSTABLE_ORB, position_x,
-                                                      position_y, facing, 1, payload, 3);
+                                                      position_y, facing, 1, params, 3);
         return 1;
     }
     return 0;
@@ -88,21 +88,21 @@ void CharacterObject::release_secondary_animation_renderer()
 template <typename FighterType, typename ObjectType>
 void *CharacterObjectEx<FighterType, ObjectType>::spawn_unparented_related_object(
     int action_id, float x, float y, signed char facing_value, signed char draw_layer,
-    const float *copied_words, int copied_word_count)
+    const float *params, int param_count)
 {
     return owner_character->object_manager->spawn_object(0, attack_state.credited_fighter,
                                                          action_id, x, y, facing_value, draw_layer,
-                                                         copied_words, copied_word_count);
+                                                         params, param_count);
 }
 
 template <typename FighterType, typename ObjectType>
 void *CharacterObjectEx<FighterType, ObjectType>::spawn_parented_related_object(
     int action_id, float x, float y, signed char facing_value, signed char draw_layer,
-    const float *copied_words, int copied_word_count)
+    const float *params, int param_count)
 {
     return owner_character->object_manager->spawn_object(this, attack_state.credited_fighter,
                                                          action_id, x, y, facing_value, draw_layer,
-                                                         copied_words, copied_word_count);
+                                                         params, param_count);
 }
 
 template <typename FighterType, typename ObjectType>
@@ -120,7 +120,7 @@ CharacterObjectEx<FighterType, ObjectType>::position_relative_to_owner_offsets(i
 template <typename FighterType, typename ObjectType>
 void CharacterObjectEx<FighterType, ObjectType>::update_ping_pong_motion_and_periodic_spawn()
 {
-    float copied_words[3];
+    float params[3];
 
     switch (sequence_index) {
     case 1: {
@@ -171,11 +171,11 @@ void CharacterObjectEx<FighterType, ObjectType>::update_ping_pong_motion_and_per
         return;
     }
     if (sequence_time % 2 == 0) {
-        copied_words[0] = time * rate_1 + offset_0;
-        copied_words[1] = 1.0f;
-        copied_words[2] = 1.0f;
+        params[SpawnParamHeading] = time * rate_1 + offset_0;
+        params[SpawnParamSpeed] = 1.0f;
+        params[SpawnParamVariant] = 1.0f;
         spawn_unparented_related_object(FighterObjectParticle, position_x, position_y, facing,
-                                        draw_layer, copied_words, 3);
+                                        draw_layer, params, 3);
     }
 }
 

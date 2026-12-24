@@ -42,15 +42,15 @@ void ReimuObject::finalize_action()
     work_short_3 = 0;
     work_short_4 = 0;
 
-    float *shared_parameters;
+    float *params;
     switch (current_action) {
     case ReimuObjectShotB:
         attack_state.remaining_hits = 1;
         goto angle_and_positive_sequence;
     case ReimuObjectShotC:
-        shared_parameters = spawn_params;
+        params = spawn_params;
         attack_state.remaining_hits = 3;
-        if (shared_parameters[3] != 0.0f)
+        if (params[SpawnParamSelector3] != 0.0f)
             attack_state.remaining_hits = 6;
         goto zero_scales_angle_and_positive_sequence;
     // No move creates this object.
@@ -80,15 +80,15 @@ void ReimuObject::finalize_action()
             select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case ReimuObjectHakureiAmulet:
-        shared_parameters = spawn_params;
+        params = spawn_params;
         attack_state.skill_index = 0;
         attack_state.remaining_hits = 2;
     zero_scales_angle_and_positive_sequence:
         scale_x = 0.0f;
         scale_y = 0.0f;
-        rotation_z = shared_parameters[0];
-        if (shared_parameters[2] > 0.0f) {
-            select_sequence(shared_parameters[2]);
+        rotation_z = params[SpawnParamHeading];
+        if (params[SpawnParamVariant] > 0.0f) {
+            select_sequence(params[SpawnParamVariant]);
             scale_x = 1.0f;
             scale_y = 1.0f;
         }
@@ -100,9 +100,9 @@ void ReimuObject::finalize_action()
         if (spawn_params[SpawnParamVariant] > 0.0f)
             select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            float payload[3] = {rotation_z, 0.0f, 1.0f};
+            float params[3] = {rotation_z, 0.0f, 1.0f};
             spawn_parented_related_object(ReimuObjectYoukaiBuster, position_x, position_y, facing,
-                                          1, payload, 3);
+                                          1, params, 3);
         }
         if (sequence_index == 4) {
             scale_x = unsigned_random_as_float(20) * 0.01f + 1.0f;
@@ -155,9 +155,9 @@ void ReimuObject::finalize_action()
         if (spawn_params[SpawnParamVariant] > 0.0f)
             select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
-            float payload[3] = {0.0f, 0.0f, 2.0f};
+            float params[3] = {0.0f, 0.0f, 2.0f};
             spawn_parented_related_object(ReimuObjectJoochijin, position_x, position_y, facing, 1,
-                                          payload, 3);
+                                          params, 3);
         }
         if (sequence_index == 3)
             alpha_0 = 255.0f;
@@ -178,9 +178,9 @@ void ReimuObject::finalize_action()
         }
         if (sequence_index == 9) {
             velocity_x = spawn_params[SpawnParamVelocityX1];
-            float payload[3] = {0.0f, 0.0f, 2.0f};
+            float params[3] = {0.0f, 0.0f, 2.0f};
             spawn_parented_related_object(ReimuObjectJoochijin, position_x, position_y, facing, 1,
-                                          payload, 3);
+                                          params, 3);
         }
         return;
     case ReimuObjectFuumaAkuuketsu:
@@ -345,10 +345,10 @@ void ReimuObject::finalize_action()
         case 0:
         case 1: {
             rotation_z = spawn_params[SpawnParamHeading];
-            float payload[3] = {0.0f, 0.0f, 2.0f};
+            float params[3] = {0.0f, 0.0f, 2.0f};
             attack_state.remaining_hits = 1;
             spawn_unparented_related_object(ReimuStoryObjectYakuyokeKigan, position_x, position_y,
-                                            facing, 1, payload, 3);
+                                            facing, 1, params, 3);
             break;
         }
         }
@@ -391,10 +391,10 @@ void ReimuObject::finalize_action()
         case Reimu::CROSSING_SHOT: {
             rotation_z = spawn_params[SpawnParamHeading];
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            float payload[3] = {0.0f, 0.0f, Reimu::EDGE_FLASH};
+            float params[3] = {0.0f, 0.0f, Reimu::EDGE_FLASH};
             attack_state.remaining_hits = 1;
             spawn_unparented_related_object(Reimu::STORY_BOUNDARY_PATTERN, position_x, position_y,
-                                            facing, 1, payload, 3);
+                                            facing, 1, params, 3);
             break;
         }
         }

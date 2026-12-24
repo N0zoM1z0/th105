@@ -9,7 +9,7 @@ using namespace th105;
 
 void Tenshi::finalize_action()
 {
-    float hisou_no_ken_payload[3];
+    float hisou_no_ken_params[3];
     switch (current_action) {
     case FighterWalkForward:
         velocity_x = 4.5f;
@@ -142,16 +142,16 @@ void Tenshi::finalize_action()
         work_short_3 = 0;
         button_held = 1;
         velocity_y *= 0.2f;
-        hisou_no_ken_payload[0] = 0;
-        hisou_no_ken_payload[1] = 0;
-        hisou_no_ken_payload[2] = 2;
+        hisou_no_ken_params[SpawnParamHeading] = 0;
+        hisou_no_ken_params[SpawnParamSpeed] = 0;
+        hisou_no_ken_params[SpawnParamVariant] = 2;
         spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y, facing, -1,
-                                       hisou_no_ken_payload, 3);
+                                       hisou_no_ken_params, 3);
         return;
     }
 
     case FighterAirShot2B: {
-        float payload[3];
+        float params[3];
         acceleration_y = 0;
         attack_state.collision_result = 0;
         velocity_x *= 0.2f;
@@ -160,11 +160,11 @@ void Tenshi::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         button_held = 1;
-        payload[0] = 0;
-        payload[1] = 0;
-        payload[2] = 2;
+        params[SpawnParamHeading] = 0;
+        params[SpawnParamSpeed] = 0;
+        params[SpawnParamVariant] = 2;
         spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y, facing, -1,
-                                       payload, 3);
+                                       params, 3);
         return;
     }
 
@@ -198,32 +198,32 @@ void Tenshi::finalize_action()
         return;
 
     case FighterAirShotC: {
-        float payload[3];
+        float params[3];
         acceleration_y = 0;
         attack_state.collision_result = 0;
         velocity_x *= 0.2f;
         button_held = 1;
         velocity_y *= 0.2f;
-        payload[0] = 0;
-        payload[1] = 0;
-        payload[2] = 2;
+        params[SpawnParamHeading] = 0;
+        params[SpawnParamSpeed] = 0;
+        params[SpawnParamVariant] = 2;
         spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y, facing, -1,
-                                       payload, 3);
+                                       params, 3);
         return;
     }
 
     case FighterAirShot6C: {
-        float payload[3];
+        float params[3];
         attack_state.collision_result = 0;
         acceleration_y = 0;
         button_held = 1;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
-        payload[0] = 0;
-        payload[1] = 0;
-        payload[2] = 2;
+        params[SpawnParamHeading] = 0;
+        params[SpawnParamSpeed] = 0;
+        params[SpawnParamVariant] = 2;
         spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y, facing, -1,
-                                       payload, 3);
+                                       params, 3);
         return;
     }
 
@@ -312,12 +312,12 @@ void Tenshi::finalize_action()
         button_held = 1;
         if (current_action == TenshiSkillHeavenEarthPress + SkillAirborne ||
             current_action == TenshiSkillHeavenEarthPress + SkillAirborneStrong) {
-            float payload[3];
-            payload[0] = 0;
-            payload[1] = 0;
-            payload[2] = 2;
+            float params[3];
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 2;
             spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y, facing,
-                                           -1, payload, 3);
+                                           -1, params, 3);
         }
         return;
     }
@@ -429,11 +429,11 @@ void Tenshi::finalize_action()
         return;
 
     case TenshiScarletWeatherRhapsodyTerrainStage: {
-        float payload[3];
+        float params[3];
         remaining_4 = 0;
-        payload[0] = 0;
-        payload[1] = 0;
-        payload[2] = 0;
+        params[SpawnParamHeading] = 0;
+        params[SpawnParamSpeed] = 0;
+        params[SpawnParamVariant] = 0;
         count_0 = 0;
         work_short_1 = 0;
         work_short_2 = 0;
@@ -441,7 +441,7 @@ void Tenshi::finalize_action()
         state_4 = 0;
         spawn_owned_object_via_manager(TenshiStoryObjectScarletWeatherRhapsody,
                                        position_x + facing * 30, position_y + 120.0, facing, 1,
-                                       payload, 3);
+                                       params, 3);
         return;
     }
 

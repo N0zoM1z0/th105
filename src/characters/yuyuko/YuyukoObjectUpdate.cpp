@@ -478,9 +478,9 @@ void YuyukoObject::update_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             velocity_y *= 0.25;
             if (sequence_time >= 90) {
-                sphere_bloom_params[0] = 0;
-                sphere_bloom_params[1] = 0;
-                sphere_bloom_params[2] =
+                sphere_bloom_params[SpawnParamHeading] = 0;
+                sphere_bloom_params[SpawnParamSpeed] = 0;
+                sphere_bloom_params[SpawnParamVariant] =
                     owner_character->skill_levels[YuyukoLevelSphereBloom] >= 4   ? 5.0f
                     : owner_character->skill_levels[YuyukoLevelSphereBloom] >= 3 ? 4.0f
                                                                                  : 1.0f;
@@ -815,10 +815,10 @@ void YuyukoObject::update_action()
                 FADE_OR_RETIRE(10, 10);
             break;
         case 14:
-            SET_SCALE(scale_x + spawn_params[SpawnParamSpeed]);
-            spawn_params[SpawnParamSpeed] *= 0.85f;
-            if (spawn_params[SpawnParamSpeed] <= 0.05f)
-                spawn_params[SpawnParamSpeed] = 0.05f;
+            SET_SCALE(scale_x + spawn_params[SpawnParamGrowth1]);
+            spawn_params[SpawnParamGrowth1] *= 0.85f;
+            if (spawn_params[SpawnParamGrowth1] <= 0.05f)
+                spawn_params[SpawnParamGrowth1] = 0.05f;
             if (sequence_time >= 10)
                 FADE_OR_RETIRE(10, 10);
             break;
@@ -1543,12 +1543,12 @@ void YuyukoObject::update_action()
             angle_0 += spin_1;
             if (parent_object != 0) {
                 position_x = lookup_orientation_cosine_quantized_abs(-angle_0) *
-                                 spawn_params[SpawnParamHeading] * facing +
+                                 spawn_params[SpawnParamRadius0] * facing +
                              attack_state.opponent->position_x;
                 position_y = (lookup_orientation_sine_quantized_abs(-angle_0) *
-                                  spawn_params[SpawnParamHeading] * 0.2f +
+                                  spawn_params[SpawnParamRadius0] * 0.2f +
                               attack_state.opponent->position_y) +
-                             spawn_params[SpawnParamSpeed];
+                             spawn_params[SpawnParamOffsetY1];
                 if (angle_0 >= 0.0) {
                     int angle = static_cast<int>(angle_0) % 360;
                     if (angle >= 180)
@@ -1743,8 +1743,8 @@ void YuyukoObject::update_action()
                     SET_PAYLOAD(gensoukyou_yomigaeri_params,
                                 static_cast<unsigned>(selector_random_roll(6) + sequence_time * 5),
                                 25, 3);
-                    if (gensoukyou_yomigaeri_params[0] >= 0.0 &&
-                        gensoukyou_yomigaeri_params[0] <= 180.0f)
+                    if (gensoukyou_yomigaeri_params[SpawnParamHeading] >= 0.0 &&
+                        gensoukyou_yomigaeri_params[SpawnParamHeading] <= 180.0f)
                         SPAWN_UNPARENTED_WITH(YuyukoObjectGensoukyouYomigaeri, 1,
                                               gensoukyou_yomigaeri_params);
                     else
@@ -1888,7 +1888,7 @@ void YuyukoObject::update_action()
                     SET_PAYLOAD(muju_promissory_note_params_5, 0, 0, 7);
                     SPAWN_UNPARENTED_WITH(YuyukoObjectMujuPromissoryNote, 1,
                                           muju_promissory_note_params_5);
-                    muju_promissory_note_params_5[2] = 8;
+                    muju_promissory_note_params_5[SpawnParamVariant] = 8;
                     SPAWN_UNPARENTED_WITH(YuyukoObjectMujuPromissoryNote, 1,
                                           muju_promissory_note_params_5);
                     for (int count = 0; count < 16; ++count) {
@@ -2146,10 +2146,10 @@ void YuyukoObject::update_action()
             }
             break;
         case 15:
-            SET_SCALE(scale_x + spawn_params[SpawnParamSpeed]);
-            spawn_params[SpawnParamSpeed] *= 0.85f;
-            if (spawn_params[SpawnParamSpeed] <= 0.05f)
-                spawn_params[SpawnParamSpeed] = 0.05f;
+            SET_SCALE(scale_x + spawn_params[SpawnParamGrowth1]);
+            spawn_params[SpawnParamGrowth1] *= 0.85f;
+            if (spawn_params[SpawnParamGrowth1] <= 0.05f)
+                spawn_params[SpawnParamGrowth1] = 0.05f;
             if (sequence_time >= 10)
                 FADE_OR_RETIRE(10, 10);
             break;
@@ -2389,10 +2389,10 @@ void YuyukoObject::update_action()
                                           story_chou_no_hane_child_params_3);
                     n += 15;
                 } while (n < 45);
-                story_chou_no_hane_child_params_3[2] = 5;
+                story_chou_no_hane_child_params_3[SpawnParamVariant] = 5;
                 SPAWN_UNPARENTED_WITH(YuyukoStoryObjectChouNoHane, 1,
                                       story_chou_no_hane_child_params_3);
-                story_chou_no_hane_child_params_3[2] = 4;
+                story_chou_no_hane_child_params_3[SpawnParamVariant] = 4;
                 SPAWN_UNPARENTED_WITH(YuyukoStoryObjectChouNoHane, 1,
                                       story_chou_no_hane_child_params_3);
                 retire();

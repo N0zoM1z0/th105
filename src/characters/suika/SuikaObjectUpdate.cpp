@@ -48,12 +48,12 @@ void SuikaObject::update_action()
             count_recoverable_clash(3);
             count_projectile_graze(0);
             if (attack_state.collision_result != 0) {
-                float packet[3] = {0.0f, 0.0f, 1.0f};
+                float params[3] = {0.0f, 0.0f, 1.0f};
                 spawn_unparented_related_object(SuikaObjectShotB, position_x, position_y, facing, 1,
-                                                packet, 3);
-                packet[2] = 2.0f;
+                                                params, 3);
+                params[SpawnParamVariant] = 2.0f;
                 spawn_unparented_related_object(SuikaObjectShotB, position_x, position_y, facing, 1,
-                                                packet, 3);
+                                                params, 3);
                 {
                     retire();
                     return;
@@ -89,19 +89,19 @@ void SuikaObject::update_action()
             }
             if (attack_state.collision_result != 0) {
                 owner_character->play_character_sound(4);
-                float packet[3] = {0.0f, 0.0f, 4.0f};
+                float params[3] = {0.0f, 0.0f, 4.0f};
                 spawn_unparented_related_object(SuikaObjectShotB, position_x, position_y, facing, 1,
-                                                packet, 3);
-                packet[2] = 5.0f;
+                                                params, 3);
+                params[SpawnParamVariant] = 5.0f;
                 for (int count = 6; count != 0; --count) {
-                    packet[0] = RANDOM_FLOAT(360);
-                    packet[1] = RANDOM_FLOAT(10) + 5.0;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(10) + 5.0;
                     spawn_unparented_related_object(SuikaObjectShotB, position_x, position_y,
-                                                    facing, 1, packet, 3);
+                                                    facing, 1, params, 3);
                 }
-                packet[2] = 6.0f;
+                params[SpawnParamVariant] = 6.0f;
                 spawn_unparented_related_object(SuikaObjectShotB, position_x, position_y, facing, 1,
-                                                packet, 3);
+                                                params, 3);
                 {
                     retire();
                     return;
@@ -184,22 +184,22 @@ void SuikaObject::update_action()
             else
                 velocity_x = 2.5f;
             velocity_y -= 0.6f;
-            float packet[3] = {RANDOM_FLOAT(360), 10.0f, 4.0f};
+            float params[3] = {RANDOM_FLOAT(360), 10.0f, 4.0f};
             spawn_unparented_related_object(SuikaObjectShotC, position_x, position_y, facing, 1,
-                                            packet, 3);
+                                            params, 3);
             if (sequence_time >= 30) {
                 owner_character->play_character_sound(5);
                 float burst[3];
                 int angle = 0;
                 do {
-                    burst[0] = angle;
-                    burst[1] = 17.0f;
-                    burst[2] = 1.0f;
+                    burst[SpawnParamHeading] = angle;
+                    burst[SpawnParamSpeed] = 17.0f;
+                    burst[SpawnParamVariant] = 1.0f;
                     spawn_unparented_related_object(SuikaObjectShotC, position_x, position_y,
                                                     facing, 1, burst, 3);
                     angle += 20;
                 } while (angle < 360);
-                burst[2] = 3.0f;
+                burst[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(SuikaObjectShotC, position_x, position_y, facing, 1,
                                                 burst, 3);
                 {
@@ -268,12 +268,12 @@ void SuikaObject::update_action()
                 return;
             }
             if (sequence_time % 5 == 0) {
-                float packet[4] = {0.0f, 0.0f, 1.0f, 0.0f};
+                float params[4] = {0.0f, 0.0f, 1.0f, 0.0f};
                 spawn_unparented_related_object(SuikaObjectYoukiMitsu, position_x, position_y,
-                                                facing, 1, packet, 4);
-                packet[2] = 2.0f;
+                                                facing, 1, params, 4);
+                params[SpawnParamVariant] = 2.0f;
                 spawn_unparented_related_object(SuikaObjectYoukiMitsu, position_x, position_y,
-                                                facing, 1, packet, 4);
+                                                facing, 1, params, 4);
             }
             if (sequence_time >= spawn_params[SpawnParamDuration3]) {
                 retire();
@@ -323,12 +323,12 @@ void SuikaObject::update_action()
                 return;
             }
             if (sequence_time % 5 == 0) {
-                float packet[4] = {0.0f, 0.0f, 5.0f, 0.0f};
+                float params[4] = {0.0f, 0.0f, 5.0f, 0.0f};
                 spawn_unparented_related_object(SuikaObjectYoukiMitsu, position_x, position_y,
-                                                facing, 1, packet, 4);
-                packet[2] = 2.0f;
+                                                facing, 1, params, 4);
+                params[SpawnParamVariant] = 2.0f;
                 spawn_unparented_related_object(SuikaObjectYoukiMitsu, position_x, position_y,
-                                                facing, 1, packet, 4);
+                                                facing, 1, params, 4);
             }
             if (sequence_time >= spawn_params[SpawnParamDuration3]) {
                 retire();
@@ -378,10 +378,10 @@ void SuikaObject::update_action()
                 }
                 if (sequence_time == 6 &&
                     owner_character->skill_levels[SuikaLevelJireiMitsu] >= 4) {
-                    float packet[3] = {0.0f, 0.0f, 3.0f};
+                    float params[3] = {0.0f, 0.0f, 3.0f};
                     spawn_unparented_related_object(SuikaObjectJireiMitsu,
                                                     (100 * facing) + position_x, position_y, facing,
-                                                    1, packet, 3);
+                                                    1, params, 3);
                 }
             }
             if (sequence_index == 1) {
@@ -419,10 +419,10 @@ void SuikaObject::update_action()
                 }
                 if (sequence_time == 6 &&
                     owner_character->skill_levels[SuikaLevelJireiMitsu] >= 4) {
-                    float packet[3] = {0.0f, 0.0f, 4.0f};
+                    float params[3] = {0.0f, 0.0f, 4.0f};
                     spawn_unparented_related_object(SuikaObjectJireiMitsu,
                                                     (100 * facing) + position_x, position_y, facing,
-                                                    1, packet, 3);
+                                                    1, params, 3);
                 }
             }
             if (sequence_index == 4) {
@@ -603,9 +603,9 @@ void SuikaObject::update_action()
                     scale_y = scale_x;
                 }
                 if (sequence_time % 10 == 0) {
-                    float packet[3] = {0.0f, 0.0f, 2.0f};
+                    float params[3] = {0.0f, 0.0f, 2.0f};
                     spawn_unparented_related_object(SuikaObjectSuikiB, position_x, position_y,
-                                                    facing, 1, packet, 3);
+                                                    facing, 1, params, 3);
                 }
                 push_0 += 0.25;
                 if (push_0 > 7.0f)
@@ -681,9 +681,9 @@ void SuikaObject::update_action()
                     count_0 = 0;
                 }
                 if (sequence_time % 10 == 0) {
-                    float packet[3] = {0.0f, 0.0f, 2.0f};
+                    float params[3] = {0.0f, 0.0f, 2.0f};
                     spawn_unparented_related_object(SuikaObjectSuikiB, position_x, position_y,
-                                                    facing, 1, packet, 3);
+                                                    facing, 1, params, 3);
                 }
                 push_0 += 0.25;
                 if (push_0 > 7.0f)
@@ -726,10 +726,10 @@ void SuikaObject::update_action()
                 return;
             }
             if (sequence_time % 3 == 0) {
-                float packet[4] = {0.0f, 0.0f, 5.0f, 1.0f};
+                float params[4] = {0.0f, 0.0f, 5.0f, 1.0f};
                 spawn_unparented_related_object(
                     SuikaObjectGanKiDama, RANDOM_FLOAT(100) + position_x - 50.0,
-                    RANDOM_FLOAT(100) + position_y - 50.0, facing, 1, packet, 4);
+                    RANDOM_FLOAT(100) + position_y - 50.0, facing, 1, params, 4);
             }
             count_projectile_graze(5);
             if (attack_state.collision_result == 0) {
@@ -739,15 +739,15 @@ void SuikaObject::update_action()
             }
             owner_character->shake_camera(4.0f);
             owner_character->play_character_sound(12);
-            float packet[4] = {0.0f, 0.0f, 3.0f, 1.0f};
+            float params[4] = {0.0f, 0.0f, 3.0f, 1.0f};
             spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing, 1,
-                                            packet, 4);
-            packet[2] = 4.0f;
+                                            params, 4);
+            params[SpawnParamVariant] = 4.0f;
             for (float index = 0.0f; index < 6.0f; index += 1.0) {
-                packet[0] = RANDOM_FLOAT(40) + (index * 60.0 - 20.0);
-                packet[1] = RANDOM_FLOAT(20) + 10.0;
+                params[SpawnParamHeading] = RANDOM_FLOAT(40) + (index * 60.0 - 20.0);
+                params[SpawnParamSpeed] = RANDOM_FLOAT(20) + 10.0;
                 spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y,
-                                                facing, 1, packet, 4);
+                                                facing, 1, params, 4);
             }
             {
                 retire();
@@ -763,10 +763,10 @@ void SuikaObject::update_action()
             count_projectile_graze(10);
             count_recoverable_clash(3);
             if (sequence_time % 3 == 0) {
-                float packet[4] = {0.0f, 0.0f, 5.0f, 1.5f};
+                float params[4] = {0.0f, 0.0f, 5.0f, 1.5f};
                 spawn_unparented_related_object(
                     SuikaObjectGanKiDama, RANDOM_FLOAT(150) + position_x - 75.0,
-                    RANDOM_FLOAT(150) + position_y - 75.0, facing, 1, packet, 4);
+                    RANDOM_FLOAT(150) + position_y - 75.0, facing, 1, params, 4);
             }
             if (attack_state.collision_result == 0) {
                 double current_y = position_y;
@@ -775,15 +775,15 @@ void SuikaObject::update_action()
             }
             owner_character->shake_camera(4.0f);
             owner_character->play_character_sound(12);
-            float packet[4] = {0.0f, 0.0f, 3.0f, 1.5f};
+            float params[4] = {0.0f, 0.0f, 3.0f, 1.5f};
             spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing, 1,
-                                            packet, 4);
-            packet[2] = 4.0f;
+                                            params, 4);
+            params[SpawnParamVariant] = 4.0f;
             for (float index = 0.0f; index < 8.0f; index += 1.0) {
-                packet[0] = RANDOM_FLOAT(40) + (index * 45.0 - 20.0);
-                packet[1] = RANDOM_FLOAT(25) + 10.0;
+                params[SpawnParamHeading] = RANDOM_FLOAT(40) + (index * 45.0 - 20.0);
+                params[SpawnParamSpeed] = RANDOM_FLOAT(25) + 10.0;
                 spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y,
-                                                facing, 1, packet, 4);
+                                                facing, 1, params, 4);
             }
             {
                 retire();
@@ -799,10 +799,10 @@ void SuikaObject::update_action()
             count_projectile_graze(0);
             count_recoverable_clash(10);
             if (sequence_time % 3 == 0) {
-                float packet[4] = {0.0f, 0.0f, 5.0f, 2.0f};
+                float params[4] = {0.0f, 0.0f, 5.0f, 2.0f};
                 spawn_unparented_related_object(
                     SuikaObjectGanKiDama, RANDOM_FLOAT(200) + position_x - 100.0,
-                    RANDOM_FLOAT(200) + position_y - 100.0, facing, 1, packet, 4);
+                    RANDOM_FLOAT(200) + position_y - 100.0, facing, 1, params, 4);
             }
             if (attack_state.collision_result == 0) {
                 double current_y = position_y;
@@ -811,15 +811,15 @@ void SuikaObject::update_action()
             }
             owner_character->shake_camera(4.0f);
             owner_character->play_character_sound(12);
-            float packet[4] = {0.0f, 0.0f, 3.0f, 2.0f};
+            float params[4] = {0.0f, 0.0f, 3.0f, 2.0f};
             spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing, 1,
-                                            packet, 4);
-            packet[2] = 4.0f;
+                                            params, 4);
+            params[SpawnParamVariant] = 4.0f;
             for (float index = 0.0f; index < 10.0f; index += 1.0) {
-                packet[0] = RANDOM_FLOAT(40) + (index * 36.0 - 20.0);
-                packet[1] = RANDOM_FLOAT(30) + 10.0;
+                params[SpawnParamHeading] = RANDOM_FLOAT(40) + (index * 36.0 - 20.0);
+                params[SpawnParamSpeed] = RANDOM_FLOAT(30) + 10.0;
                 spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y,
-                                                facing, 1, packet, 4);
+                                                facing, 1, params, 4);
             }
             {
                 retire();
@@ -904,42 +904,43 @@ void SuikaObject::update_action()
             position_x = owner_character->position_x - 10 * owner_character->facing;
             position_y = owner_character->position_y + 250.0;
             if (sequence_time % 2 == 0) {
-                float packet[3];
-                packet[0] = RANDOM_FLOAT(360);
-                packet[1] = RANDOM_FLOAT(200) + 50.0;
-                packet[2] = 10.0f;
+                float params[3];
+                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                params[SpawnParamRadius1] = RANDOM_FLOAT(200) + 50.0;
+                params[SpawnParamVariant] = 10.0f;
                 spawn_parented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing,
-                                              1, packet, 3);
+                                              1, params, 3);
             }
             if (sequence_time % 8 == 0) {
-                float packet[3] = {RANDOM_FLOAT(360), 15.0f, 11.0f};
+                float params[3] = {RANDOM_FLOAT(360), 15.0f, 11.0f};
                 spawn_parented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing,
-                                              1, packet, 3);
+                                              1, params, 3);
             }
             if (sequence_time >=
                 15 * (3 - (owner_character->skill_levels[SuikaLevelGanKiDama] >= 4))) {
-                float packet[3] = {0.0f, 0.0f, 12.0f};
+                float params[3] = {0.0f, 0.0f, 12.0f};
                 spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y,
-                                                facing, 1, packet, 3);
-                packet[2] = 13.0f;
+                                                facing, 1, params, 3);
+                params[SpawnParamVariant] = 13.0f;
                 spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y,
-                                                facing, 1, packet, 3);
+                                                facing, 1, params, 3);
                 next_sequence_block();
                 return;
             }
             if (owner_character->flag_1 != 1)
                 break;
-            float packet[3];
-            packet[1] = 30.0f;
-            packet[2] = 0.0f;
+            float params[3];
+            params[SpawnParamSpeed] = 30.0f;
+            params[SpawnParamVariant] = 0.0f;
             float dx = (attack_state.opponent->position_x - position_x) * facing;
-            packet[0] = -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y, dx);
-            if (packet[0] < 0.0f)
-                packet[0] = 0.0f;
-            if (packet[0] > 60.0f)
-                packet[0] = 60.0f;
+            params[SpawnParamHeading] =
+                -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y, dx);
+            if (params[SpawnParamHeading] < 0.0f)
+                params[SpawnParamHeading] = 0.0f;
+            if (params[SpawnParamHeading] > 60.0f)
+                params[SpawnParamHeading] = 60.0f;
             spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing, 1,
-                                            packet, 3);
+                                            params, 3);
             owner_character->play_character_sound(17);
             {
                 retire();
@@ -961,42 +962,43 @@ void SuikaObject::update_action()
             position_x = owner_character->position_x - 10 * owner_character->facing;
             position_y = owner_character->position_y + 250.0;
             if (sequence_time % 2 == 0) {
-                float packet[3];
-                packet[0] = RANDOM_FLOAT(360);
-                packet[1] = RANDOM_FLOAT(200) + 75.0;
-                packet[2] = 10.0f;
+                float params[3];
+                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                params[SpawnParamRadius1] = RANDOM_FLOAT(200) + 75.0;
+                params[SpawnParamVariant] = 10.0f;
                 spawn_parented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing,
-                                              1, packet, 3);
+                                              1, params, 3);
             }
             if (sequence_time % 4 == 0) {
-                float packet[3] = {RANDOM_FLOAT(360), 17.0f, 11.0f};
+                float params[3] = {RANDOM_FLOAT(360), 17.0f, 11.0f};
                 spawn_parented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing,
-                                              1, packet, 3);
+                                              1, params, 3);
             }
             if (sequence_time >=
                 20 * (3 - (owner_character->skill_levels[SuikaLevelGanKiDama] >= 4))) {
-                float packet[3] = {0.0f, 0.0f, 12.0f};
+                float params[3] = {0.0f, 0.0f, 12.0f};
                 spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y,
-                                                facing, 1, packet, 3);
-                packet[2] = 13.0f;
+                                                facing, 1, params, 3);
+                params[SpawnParamVariant] = 13.0f;
                 spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y,
-                                                facing, 1, packet, 3);
+                                                facing, 1, params, 3);
                 next_sequence_block();
                 return;
             }
             if (owner_character->flag_1 != 1)
                 break;
-            float packet[3];
-            packet[1] = 30.0f;
-            packet[2] = 1.0f;
+            float params[3];
+            params[SpawnParamSpeed] = 30.0f;
+            params[SpawnParamVariant] = 1.0f;
             float dx = (attack_state.opponent->position_x - position_x) * facing;
-            packet[0] = -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y, dx);
-            if (packet[0] < 0.0f)
-                packet[0] = 0.0f;
-            if (packet[0] > 60.0f)
-                packet[0] = 60.0f;
+            params[SpawnParamHeading] =
+                -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y, dx);
+            if (params[SpawnParamHeading] < 0.0f)
+                params[SpawnParamHeading] = 0.0f;
+            if (params[SpawnParamHeading] > 60.0f)
+                params[SpawnParamHeading] = 60.0f;
             spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing, 1,
-                                            packet, 3);
+                                            params, 3);
             owner_character->play_character_sound(17);
             {
                 retire();
@@ -1018,33 +1020,34 @@ void SuikaObject::update_action()
             position_x = owner_character->position_x - 10 * owner_character->facing;
             position_y = owner_character->position_y + 250.0;
             if (sequence_time % 2 == 0) {
-                float packet[3];
-                packet[0] = RANDOM_FLOAT(360);
-                packet[1] = RANDOM_FLOAT(200) + 100.0;
-                packet[2] = 10.0f;
+                float params[3];
+                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                params[SpawnParamRadius1] = RANDOM_FLOAT(200) + 100.0;
+                params[SpawnParamVariant] = 10.0f;
                 double center_y = position_y + 200.0;
                 double center_x = position_x + 200.0;
                 spawn_parented_related_object(SuikaObjectGanKiDama, center_x - RANDOM_FLOAT(400),
-                                              center_y - RANDOM_FLOAT(400), facing, 1, packet, 3);
+                                              center_y - RANDOM_FLOAT(400), facing, 1, params, 3);
             }
             if (sequence_time % 2 == 0) {
-                float packet[3] = {RANDOM_FLOAT(360), 19.0f, 11.0f};
+                float params[3] = {RANDOM_FLOAT(360), 19.0f, 11.0f};
                 spawn_parented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing,
-                                              1, packet, 3);
+                                              1, params, 3);
             }
             if (owner_character->flag_1 != 1)
                 break;
-            float packet[3];
-            packet[1] = 30.0f;
-            packet[2] = 2.0f;
+            float params[3];
+            params[SpawnParamSpeed] = 30.0f;
+            params[SpawnParamVariant] = 2.0f;
             float dx = (attack_state.opponent->position_x - position_x) * facing;
-            packet[0] = -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y, dx);
-            if (packet[0] < 0.0f)
-                packet[0] = 0.0f;
-            if (packet[0] > 60.0f)
-                packet[0] = 60.0f;
+            params[SpawnParamHeading] =
+                -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y, dx);
+            if (params[SpawnParamHeading] < 0.0f)
+                params[SpawnParamHeading] = 0.0f;
+            if (params[SpawnParamHeading] > 60.0f)
+                params[SpawnParamHeading] = 60.0f;
             spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing, 1,
-                                            packet, 3);
+                                            params, 3);
             owner_character->play_character_sound(17);
             {
                 retire();
@@ -1056,12 +1059,12 @@ void SuikaObject::update_action()
                 retire();
                 return;
             }
-            spawn_params[SpawnParamSpeed] *= 0.9f;
+            spawn_params[SpawnParamRadius1] *= 0.9f;
             double x = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]);
             spawn_params = spawn_params;
-            position_x = x * spawn_params[SpawnParamSpeed] + parent_object->position_x;
+            position_x = x * spawn_params[SpawnParamRadius1] + parent_object->position_x;
             position_y = lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) *
-                             spawn_params[SpawnParamSpeed] +
+                             spawn_params[SpawnParamRadius1] +
                          parent_object->position_y;
             if (color_green >= 20) {
                 color_green -= 20;
@@ -1169,10 +1172,10 @@ void SuikaObject::update_action()
                     return;
                 }
                 if (sequence_time % 10 == 0) {
-                    float packet[3] = {0.0f, 0.0f, 1.0f};
+                    float params[3] = {0.0f, 0.0f, 1.0f};
                     spawn_unparented_related_object(
                         SuikaObjectJireiSo, RANDOM_FLOAT(50) - 25.0 + position_x,
-                        RANDOM_FLOAT(50) - 25.0 + position_y, facing, -1, packet, 3);
+                        RANDOM_FLOAT(50) - 25.0 + position_y, facing, -1, params, 3);
                 }
                 if (sequence_time >= 90) {
                     flag_0 = 1;
@@ -1255,12 +1258,12 @@ void SuikaObject::update_action()
                              owner_character->distance_0 +
                          owner_character->position_y + 100.0;
             if (sequence_time % 8 == 0) {
-                float packet[3];
-                packet[0] = RANDOM_FLOAT(360);
-                packet[1] = RANDOM_FLOAT(5) + 5.0;
-                packet[2] = 1.0f;
+                float params[3];
+                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 5.0;
+                params[SpawnParamVariant] = 1.0f;
                 spawn_unparented_related_object(SuikaObjectEnmu, position_x, position_y, facing, 1,
-                                                packet, 3);
+                                                params, 3);
             }
             if (owner_character->distance_0 <= 0.0f) {
                 retire();
@@ -1307,12 +1310,12 @@ void SuikaObject::update_action()
                 return;
             }
             if (sequence_time % 2 == 0) {
-                float packet[3];
-                packet[0] = RANDOM_FLOAT(360);
-                packet[1] = RANDOM_FLOAT(5) + 2.0;
-                packet[2] = 4.0f;
+                float params[3];
+                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 2.0;
+                params[SpawnParamVariant] = 4.0f;
                 spawn_unparented_related_object(SuikaObjectEnmu, position_x, position_y, facing, 1,
-                                                packet, 3);
+                                                params, 3);
             }
             STEP_POSITION();
             break;
@@ -1412,36 +1415,39 @@ void SuikaObject::update_action()
                     scale_y = scale_x;
                 }
                 if (sequence_time % 10 == 0) {
-                    float packet[3] = {0.0f, 0.0f, 2.0f};
+                    float params[3] = {0.0f, 0.0f, 2.0f};
                     spawn_unparented_related_object(SuikaObjectSoki, position_x, position_y, facing,
-                                                    1, packet, 3);
+                                                    1, params, 3);
                 }
                 signed char level = owner_character->skill_levels[SuikaLevelSoki];
                 if (level <= 2) {
                     if (sequence_time % 5 == 0) {
-                        float packet[3];
-                        packet[0] = RANDOM_FLOAT(360);
-                        packet[1] = owner_character->skill_levels[SuikaLevelSoki] * 1.5 + 13.0;
-                        packet[2] = 7.0f;
+                        float params[3];
+                        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                        params[SpawnParamSpeed] =
+                            owner_character->skill_levels[SuikaLevelSoki] * 1.5 + 13.0;
+                        params[SpawnParamVariant] = 7.0f;
                         spawn_unparented_related_object(SuikaObjectSoki, position_x, position_y,
-                                                        facing, 1, packet, 3);
+                                                        facing, 1, params, 3);
                     }
                 } else if (level <= 3) {
                     if (sequence_time % 4 == 0) {
-                        float packet[3];
-                        packet[0] = RANDOM_FLOAT(360);
-                        packet[1] = owner_character->skill_levels[SuikaLevelSoki] * 1.5 + 13.0;
-                        packet[2] = 7.0f;
+                        float params[3];
+                        params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                        params[SpawnParamSpeed] =
+                            owner_character->skill_levels[SuikaLevelSoki] * 1.5 + 13.0;
+                        params[SpawnParamVariant] = 7.0f;
                         spawn_unparented_related_object(SuikaObjectSoki, position_x, position_y,
-                                                        facing, 1, packet, 3);
+                                                        facing, 1, params, 3);
                     }
                 } else if (sequence_time % 3 == 0) {
-                    float packet[3];
-                    packet[0] = RANDOM_FLOAT(360);
-                    packet[1] = owner_character->skill_levels[SuikaLevelSoki] * 1.5 + 13.0;
-                    packet[2] = 7.0f;
+                    float params[3];
+                    params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                    params[SpawnParamSpeed] =
+                        owner_character->skill_levels[SuikaLevelSoki] * 1.5 + 13.0;
+                    params[SpawnParamVariant] = 7.0f;
                     spawn_unparented_related_object(SuikaObjectSoki, position_x, position_y, facing,
-                                                    1, packet, 3);
+                                                    1, params, 3);
                 }
             } else {
                 scale_x -= 0.1f;
@@ -1508,9 +1514,9 @@ void SuikaObject::update_action()
                     count_0 = 0;
                 }
                 if (sequence_time % 10 == 0) {
-                    float packet[3] = {0.0f, 0.0f, 2.0f};
+                    float params[3] = {0.0f, 0.0f, 2.0f};
                     spawn_unparented_related_object(SuikaObjectSoki, position_x, position_y, facing,
-                                                    1, packet, 3);
+                                                    1, params, 3);
                 }
                 push_0 += 0.25;
                 if (push_0 > 7.0f)
@@ -1579,11 +1585,11 @@ void SuikaObject::update_action()
             count_projectile_graze(0);
             count_recoverable_clash(1);
             if (sequence_time % 5 == 0) {
-                float packet[3] = {RANDOM_FLOAT(360), 0.0f, 2.0f};
+                float params[3] = {RANDOM_FLOAT(360), 0.0f, 2.0f};
                 double center_y = position_y + 100.0;
                 double center_x = position_x + 100.0;
                 spawn_unparented_related_object(SuikaObjectHiOni, center_x - RANDOM_FLOAT(200),
-                                                center_y - RANDOM_FLOAT(200), facing, 1, packet, 3);
+                                                center_y - RANDOM_FLOAT(200), facing, 1, params, 3);
             }
             velocity_y -= 0.8f;
             double next_y = velocity_y + position_y;
@@ -1593,65 +1599,65 @@ void SuikaObject::update_action()
                 break;
             }
             owner_character->play_character_sound(24);
-            float packet[3];
+            float params[3];
             int count = 7;
             do {
-                packet[0] = -RANDOM_FLOAT(180);
-                packet[1] = RANDOM_FLOAT(3) + 10.0;
-                packet[2] = 3.0f;
+                params[SpawnParamHeading] = -RANDOM_FLOAT(180);
+                params[SpawnParamSpeed] = RANDOM_FLOAT(3) + 10.0;
+                params[SpawnParamVariant] = 3.0f;
                 double center_x = position_x + 100.0;
                 spawn_unparented_related_object(SuikaObjectHiOni, center_x - RANDOM_FLOAT(200),
-                                                position_y, facing, 1, packet, 3);
+                                                position_y, facing, 1, params, 3);
             } while (--count);
             do {
-                packet[0] = count + 30.0;
-                packet[1] = RANDOM_FLOAT(5) + 10.0;
-                packet[2] = 4.0f;
-                if (packet[0] >= 0.0f && packet[0] <= 180.0f)
+                params[SpawnParamHeading] = count + 30.0;
+                params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 10.0;
+                params[SpawnParamVariant] = 4.0f;
+                if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f)
                     spawn_unparented_related_object(SuikaObjectHiOni, position_x, position_y,
-                                                    facing, 1, packet, 3);
+                                                    facing, 1, params, 3);
                 else
                     spawn_unparented_related_object(SuikaObjectHiOni, position_x, position_y,
-                                                    facing, -1, packet, 3);
+                                                    facing, -1, params, 3);
                 count += 60;
             } while (count < 360);
-            packet[0] = -RANDOM_FLOAT(180);
-            packet[1] = RANDOM_FLOAT(3) + 10.0;
-            packet[2] = 3.0f;
+            params[SpawnParamHeading] = -RANDOM_FLOAT(180);
+            params[SpawnParamSpeed] = RANDOM_FLOAT(3) + 10.0;
+            params[SpawnParamVariant] = 3.0f;
             double center_x = position_x + 100.0;
             spawn_unparented_related_object(SuikaObjectHiOni, center_x - RANDOM_FLOAT(200),
-                                            position_y, facing, 1, packet, 3);
-            packet[0] = 0.0f;
-            packet[1] = 0.0f;
-            packet[2] = 5.0f;
+                                            position_y, facing, 1, params, 3);
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 5.0f;
             spawn_unparented_related_object(SuikaObjectHiOni, position_x, position_y, facing, 1,
-                                            packet, 3);
-            packet[0] = -50.0f;
-            packet[1] = 12.0f;
-            packet[2] = 6.0f;
+                                            params, 3);
+            params[SpawnParamHeading] = -50.0f;
+            params[SpawnParamSpeed] = 12.0f;
+            params[SpawnParamVariant] = 6.0f;
             spawn_unparented_related_object(SuikaObjectHiOni, position_x, position_y, facing, 1,
-                                            packet, 3);
-            packet[0] = -70.0f;
-            packet[1] = 13.0f;
+                                            params, 3);
+            params[SpawnParamHeading] = -70.0f;
+            params[SpawnParamSpeed] = 13.0f;
             spawn_unparented_related_object(SuikaObjectHiOni, position_x, position_y, facing, 1,
-                                            packet, 3);
-            packet[0] = -110.0f;
-            packet[1] = 13.0f;
+                                            params, 3);
+            params[SpawnParamHeading] = -110.0f;
+            params[SpawnParamSpeed] = 13.0f;
             spawn_unparented_related_object(SuikaObjectHiOni, position_x, position_y, facing, 1,
-                                            packet, 3);
-            packet[0] = -130.0f;
-            packet[1] = 12.0f;
+                                            params, 3);
+            params[SpawnParamHeading] = -130.0f;
+            params[SpawnParamSpeed] = 12.0f;
             spawn_unparented_related_object(SuikaObjectHiOni, position_x, position_y, facing, 1,
-                                            packet, 3);
+                                            params, 3);
             if (owner_character->skill_levels[SuikaLevelHiOni] >= 4) {
-                packet[0] = -150.0f;
-                packet[1] = 11.0f;
+                params[SpawnParamHeading] = -150.0f;
+                params[SpawnParamSpeed] = 11.0f;
                 spawn_unparented_related_object(SuikaObjectHiOni, position_x, position_y, facing, 1,
-                                                packet, 3);
-                packet[0] = -30.0f;
-                packet[1] = 11.0f;
+                                                params, 3);
+                params[SpawnParamHeading] = -30.0f;
+                params[SpawnParamSpeed] = 11.0f;
                 spawn_unparented_related_object(SuikaObjectHiOni, position_x, position_y, facing, 1,
-                                                packet, 3);
+                                                params, 3);
             }
             {
                 retire();
@@ -1754,26 +1760,26 @@ void SuikaObject::update_action()
             count_projectile_graze(3);
             count_recoverable_clash(1);
             if (attack_state.remaining_hits <= 0) {
-                float packet[3];
+                float params[3];
                 for (int count = 4; count != 0; --count) {
-                    packet[0] = -RANDOM_FLOAT(180);
-                    packet[1] = RANDOM_FLOAT(3) + 5.0;
-                    packet[2] = 3.0f;
+                    params[SpawnParamHeading] = -RANDOM_FLOAT(180);
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(3) + 5.0;
+                    params[SpawnParamVariant] = 3.0f;
                     double center_y = position_y + 10.0;
                     double center_x = position_x + 10.0;
                     spawn_unparented_related_object(SuikaObjectHiOni, center_x - RANDOM_FLOAT(20),
-                                                    center_y - RANDOM_FLOAT(20), facing, 1, packet,
+                                                    center_y - RANDOM_FLOAT(20), facing, 1, params,
                                                     3);
                 }
                 retire();
                 return;
             }
             if (sequence_time % 10 == 0) {
-                float packet[3] = {RANDOM_FLOAT(360), 0.0f, 7.0f};
+                float params[3] = {RANDOM_FLOAT(360), 0.0f, 7.0f};
                 double center_y = position_y + 20.0;
                 double center_x = position_x + 20.0;
                 spawn_unparented_related_object(SuikaObjectHiOni, center_x - RANDOM_FLOAT(40),
-                                                center_y - RANDOM_FLOAT(40), facing, 1, packet, 3);
+                                                center_y - RANDOM_FLOAT(40), facing, 1, params, 3);
             }
             velocity_y -= 0.5;
             double next_y = velocity_y + position_y;
@@ -1783,17 +1789,17 @@ void SuikaObject::update_action()
                 break;
             }
             owner_character->play_character_sound(24);
-            float packet[3] = {0.0f, 0.0f, 8.0f};
+            float params[3] = {0.0f, 0.0f, 8.0f};
             spawn_unparented_related_object(SuikaObjectHiOni, position_x, position_y, facing, 1,
-                                            packet, 3);
+                                            params, 3);
             for (int count = 4; count != 0; --count) {
-                packet[0] = -RANDOM_FLOAT(180);
-                packet[1] = RANDOM_FLOAT(3) + 5.0;
-                packet[2] = 3.0f;
+                params[SpawnParamHeading] = -RANDOM_FLOAT(180);
+                params[SpawnParamSpeed] = RANDOM_FLOAT(3) + 5.0;
+                params[SpawnParamVariant] = 3.0f;
                 double center_y = position_y + 10.0;
                 double center_x = position_x + 10.0;
                 spawn_unparented_related_object(SuikaObjectHiOni, center_x - RANDOM_FLOAT(20),
-                                                center_y - RANDOM_FLOAT(20), facing, 1, packet, 3);
+                                                center_y - RANDOM_FLOAT(20), facing, 1, params, 3);
             }
             retire();
             return;
@@ -1936,18 +1942,20 @@ void SuikaObject::update_action()
                             position_y = owner_character->position_y + 155.0;
                         }
                         if (sequence_time % 3 == 0 && owner_character->count_0 <= 50) {
-                            float packet[3];
-                            packet[0] = RANDOM_FLOAT(360);
-                            packet[1] = RANDOM_FLOAT(20) + 80.0;
-                            packet[2] = 1.0f;
-                            spawn_parented_related_object(
-                                SuikaObjectTogakushiyamaNage,
-                                lookup_orientation_cosine_quantized_abs(180.0 - packet[0]) * 960.0 *
-                                        facing +
-                                    position_x,
-                                lookup_orientation_sine_quantized_abs(180.0 - packet[0]) * 960.0 +
-                                    position_y,
-                                facing, -1, packet, 3);
+                            float params[3];
+                            params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                            params[SpawnParamSpeed] = RANDOM_FLOAT(20) + 80.0;
+                            params[SpawnParamVariant] = 1.0f;
+                            spawn_parented_related_object(SuikaObjectTogakushiyamaNage,
+                                                          lookup_orientation_cosine_quantized_abs(
+                                                              180.0 - params[SpawnParamHeading]) *
+                                                                  960.0 * facing +
+                                                              position_x,
+                                                          lookup_orientation_sine_quantized_abs(
+                                                              180.0 - params[SpawnParamHeading]) *
+                                                                  960.0 +
+                                                              position_y,
+                                                          facing, -1, params, 3);
                         }
                     }
                     if (owner_character->sequence_index == 3) {
@@ -2140,18 +2148,20 @@ void SuikaObject::update_action()
                             position_y = owner_character->position_y + 210.0;
                         }
                         if (sequence_time % 3 == 0 && owner_character->count_0 <= 100) {
-                            float packet[3];
-                            packet[0] = RANDOM_FLOAT(360);
-                            packet[1] = RANDOM_FLOAT(20) + 80.0;
-                            packet[2] = 1.0f;
-                            spawn_parented_related_object(
-                                SuikaObjectTajikaraNage,
-                                lookup_orientation_cosine_quantized_abs(180.0 - packet[0]) * 960.0 *
-                                        facing +
-                                    position_x,
-                                lookup_orientation_sine_quantized_abs(180.0 - packet[0]) * 960.0 +
-                                    position_y,
-                                facing, 1, packet, 3);
+                            float params[3];
+                            params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                            params[SpawnParamSpeed] = RANDOM_FLOAT(20) + 80.0;
+                            params[SpawnParamVariant] = 1.0f;
+                            spawn_parented_related_object(SuikaObjectTajikaraNage,
+                                                          lookup_orientation_cosine_quantized_abs(
+                                                              180.0 - params[SpawnParamHeading]) *
+                                                                  960.0 * facing +
+                                                              position_x,
+                                                          lookup_orientation_sine_quantized_abs(
+                                                              180.0 - params[SpawnParamHeading]) *
+                                                                  960.0 +
+                                                              position_y,
+                                                          facing, 1, params, 3);
                         }
                     }
                     if (owner_character->sequence_index == 5) {
@@ -2336,27 +2346,27 @@ void SuikaObject::update_action()
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
                 }
-                float packet[3] = {0.0f, 0.0f, 4.0f};
+                float params[3] = {0.0f, 0.0f, 4.0f};
                 spawn_unparented_related_object(SuikaStoryObjectMissingPurplePowerA, position_x,
-                                                position_y, facing, 1, packet, 3);
+                                                position_y, facing, 1, params, 3);
                 for (float index = 0.0f; index < 6.0f; index += 1.0) {
-                    packet[0] = RANDOM_FLOAT(60) + (index * 60.0 - 30.0);
-                    packet[1] = 30.0f;
-                    packet[2] = 2.0f;
-                    if (packet[0] < 0.0f || packet[0] > 180.0f)
+                    params[SpawnParamHeading] = RANDOM_FLOAT(60) + (index * 60.0 - 30.0);
+                    params[SpawnParamSpeed] = 30.0f;
+                    params[SpawnParamVariant] = 2.0f;
+                    if (params[SpawnParamHeading] < 0.0f || params[SpawnParamHeading] > 180.0f)
                         side_0 = -1;
                     else
                         side_0 = 1;
                     spawn_unparented_related_object(SuikaStoryObjectMissingPurplePowerA, position_x,
-                                                    position_y, facing, side_0, packet, 3);
+                                                    position_y, facing, side_0, params, 3);
                 }
                 for (float index = 0.0f; index < 6.0f; index += 1.0) {
-                    packet[0] = RANDOM_FLOAT(60) - 120.0;
-                    packet[1] = RANDOM_FLOAT(10) + 10.0;
-                    packet[2] = 1.0f;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(60) - 120.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(10) + 10.0;
+                    params[SpawnParamVariant] = 1.0f;
                     spawn_unparented_related_object(SuikaStoryObjectMissingPurplePowerA,
                                                     RANDOM_FLOAT(300) + (position_x - 150.0),
-                                                    position_y, facing, side_0, packet, 3);
+                                                    position_y, facing, side_0, params, 3);
                 }
             }
             if (position_x > 1480.0f || position_x < -200.0) {
@@ -2388,12 +2398,12 @@ void SuikaObject::update_action()
                 return;
             }
             if (sequence_time % 5 == 0) {
-                float packet[4] = {0.0f, 0.0f, 6.0f, 0.0f};
+                float params[4] = {0.0f, 0.0f, 6.0f, 0.0f};
                 spawn_unparented_related_object(SuikaStoryObjectMissingPurplePowerA, position_x,
-                                                position_y, facing, 1, packet, 4);
-                packet[2] = 7.0f;
+                                                position_y, facing, 1, params, 4);
+                params[SpawnParamVariant] = 7.0f;
                 spawn_unparented_related_object(SuikaStoryObjectMissingPurplePowerA, position_x,
-                                                position_y, facing, 1, packet, 4);
+                                                position_y, facing, 1, params, 4);
             }
             if (sequence_time >= spawn_params[SpawnParamDuration3]) {
                 retire();
@@ -2471,18 +2481,20 @@ void SuikaObject::update_action()
                 return;
             }
             if (sequence_time % 2 == 0) {
-                float packet[3];
-                packet[0] = RANDOM_FLOAT(360);
+                float params[3];
+                params[SpawnParamHeading] = RANDOM_FLOAT(360);
                 float speed = RANDOM_FLOAT(60) * 0.1f;
-                packet[1] = speed + 0.5;
-                packet[2] = 2.0f;
+                params[SpawnParamSpeed] = speed + 0.5;
+                params[SpawnParamVariant] = 2.0f;
                 radius_0 = RANDOM_FLOAT(50) + 25.0;
                 spawn_unparented_related_object(
                     SuikaObjectUnshuuMusan,
-                    lookup_orientation_cosine_quantized_abs(-packet[0]) * radius_0 * facing +
+                    lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * radius_0 *
+                            facing +
                         position_x,
-                    lookup_orientation_sine_quantized_abs(-packet[0]) * radius_0 + position_y,
-                    facing, 1, packet, 3);
+                    lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * radius_0 +
+                        position_y,
+                    facing, 1, params, 3);
             }
             STEP_POSITION();
             break;
@@ -2540,11 +2552,11 @@ void SuikaObject::update_action()
             count_projectile_graze(0);
             count_recoverable_clash(5);
             if (sequence_time % 5 == 0) {
-                float packet[3] = {RANDOM_FLOAT(360), 0.0f, 2.0f};
+                float params[3] = {RANDOM_FLOAT(360), 0.0f, 2.0f};
                 double center_y = position_y + 100.0;
                 double center_x = position_x + 100.0;
                 spawn_unparented_related_object(SuikaObjectRinkaJutsu, center_x - RANDOM_FLOAT(200),
-                                                center_y - RANDOM_FLOAT(200), facing, 1, packet, 3);
+                                                center_y - RANDOM_FLOAT(200), facing, 1, params, 3);
             }
             velocity_y -= 0.8f;
             double next_y = velocity_y + position_y;
@@ -2554,56 +2566,56 @@ void SuikaObject::update_action()
                 break;
             }
             owner_character->play_character_sound(24);
-            float packet[3];
+            float params[3];
             int count = 7;
             do {
-                packet[0] = -RANDOM_FLOAT(180);
-                packet[1] = RANDOM_FLOAT(3) + 10.0;
-                packet[2] = 3.0f;
+                params[SpawnParamHeading] = -RANDOM_FLOAT(180);
+                params[SpawnParamSpeed] = RANDOM_FLOAT(3) + 10.0;
+                params[SpawnParamVariant] = 3.0f;
                 double center_x = position_x + 100.0;
                 spawn_unparented_related_object(SuikaObjectRinkaJutsu, center_x - RANDOM_FLOAT(200),
-                                                position_y, facing, 1, packet, 3);
+                                                position_y, facing, 1, params, 3);
             } while (--count);
             do {
-                packet[0] = count + 30.0;
-                packet[1] = RANDOM_FLOAT(5) + 10.0;
-                packet[2] = 4.0f;
-                if (packet[0] >= 0.0f && packet[0] <= 180.0f)
+                params[SpawnParamHeading] = count + 30.0;
+                params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 10.0;
+                params[SpawnParamVariant] = 4.0f;
+                if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f)
                     spawn_unparented_related_object(SuikaObjectRinkaJutsu, position_x, position_y,
-                                                    facing, 1, packet, 3);
+                                                    facing, 1, params, 3);
                 else
                     spawn_unparented_related_object(SuikaObjectRinkaJutsu, position_x, position_y,
-                                                    facing, -1, packet, 3);
+                                                    facing, -1, params, 3);
                 count += 60;
             } while (count < 360);
-            packet[0] = -RANDOM_FLOAT(180);
-            packet[1] = RANDOM_FLOAT(3) + 10.0;
-            packet[2] = 3.0f;
+            params[SpawnParamHeading] = -RANDOM_FLOAT(180);
+            params[SpawnParamSpeed] = RANDOM_FLOAT(3) + 10.0;
+            params[SpawnParamVariant] = 3.0f;
             double center_x = position_x + 100.0;
             spawn_unparented_related_object(SuikaObjectRinkaJutsu, center_x - RANDOM_FLOAT(200),
-                                            position_y, facing, 1, packet, 3);
-            packet[0] = 0.0f;
-            packet[1] = 0.0f;
-            packet[2] = 5.0f;
+                                            position_y, facing, 1, params, 3);
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 5.0f;
             spawn_unparented_related_object(SuikaObjectRinkaJutsu, position_x, position_y, facing,
-                                            1, packet, 3);
-            packet[2] = 9.0f;
-            packet[0] = -80.0f;
-            packet[1] = 22.0f;
+                                            1, params, 3);
+            params[SpawnParamVariant] = 9.0f;
+            params[SpawnParamHeading] = -80.0f;
+            params[SpawnParamSpeed] = 22.0f;
             spawn_unparented_related_object(SuikaObjectRinkaJutsu, position_x, position_y, facing,
-                                            1, packet, 3);
-            packet[0] = -100.0f;
-            packet[1] = 22.0f;
+                                            1, params, 3);
+            params[SpawnParamHeading] = -100.0f;
+            params[SpawnParamSpeed] = 22.0f;
             spawn_unparented_related_object(SuikaObjectRinkaJutsu, position_x, position_y, facing,
-                                            1, packet, 3);
-            packet[0] = -60.0f;
-            packet[1] = 22.0f;
+                                            1, params, 3);
+            params[SpawnParamHeading] = -60.0f;
+            params[SpawnParamSpeed] = 22.0f;
             spawn_unparented_related_object(SuikaObjectRinkaJutsu, position_x, position_y, facing,
-                                            1, packet, 3);
-            packet[0] = -120.0f;
-            packet[1] = 22.0f;
+                                            1, params, 3);
+            params[SpawnParamHeading] = -120.0f;
+            params[SpawnParamSpeed] = 22.0f;
             spawn_unparented_related_object(SuikaObjectRinkaJutsu, position_x, position_y, facing,
-                                            1, packet, 3);
+                                            1, params, 3);
             {
                 retire();
                 return;
@@ -2702,26 +2714,26 @@ void SuikaObject::update_action()
             count_projectile_graze(3);
             count_recoverable_clash(1);
             if (attack_state.remaining_hits <= 0) {
-                float packet[3];
+                float params[3];
                 for (int count = 4; count != 0; --count) {
-                    packet[0] = -RANDOM_FLOAT(180);
-                    packet[1] = RANDOM_FLOAT(3) + 5.0;
-                    packet[2] = 3.0f;
+                    params[SpawnParamHeading] = -RANDOM_FLOAT(180);
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(3) + 5.0;
+                    params[SpawnParamVariant] = 3.0f;
                     double center_y = position_y + 10.0;
                     double center_x = position_x + 10.0;
                     spawn_unparented_related_object(
                         SuikaObjectRinkaJutsu, center_x - RANDOM_FLOAT(20),
-                        center_y - RANDOM_FLOAT(20), facing, 1, packet, 3);
+                        center_y - RANDOM_FLOAT(20), facing, 1, params, 3);
                 }
                 retire();
                 return;
             }
             if (sequence_time % 10 == 0) {
-                float packet[3] = {RANDOM_FLOAT(360), 0.0f, 7.0f};
+                float params[3] = {RANDOM_FLOAT(360), 0.0f, 7.0f};
                 double center_y = position_y + 20.0;
                 double center_x = position_x + 20.0;
                 spawn_unparented_related_object(SuikaObjectRinkaJutsu, center_x - RANDOM_FLOAT(40),
-                                                center_y - RANDOM_FLOAT(40), facing, 1, packet, 3);
+                                                center_y - RANDOM_FLOAT(40), facing, 1, params, 3);
             }
             velocity_y -= 0.25;
             double next_y = velocity_y + position_y;
@@ -2731,17 +2743,17 @@ void SuikaObject::update_action()
                 break;
             }
             owner_character->play_character_sound(24);
-            float packet[3] = {0.0f, 0.0f, 8.0f};
+            float params[3] = {0.0f, 0.0f, 8.0f};
             spawn_unparented_related_object(SuikaObjectRinkaJutsu, position_x, position_y, facing,
-                                            1, packet, 3);
+                                            1, params, 3);
             for (int count = 4; count != 0; --count) {
-                packet[0] = -RANDOM_FLOAT(180);
-                packet[1] = RANDOM_FLOAT(3) + 5.0;
-                packet[2] = 3.0f;
+                params[SpawnParamHeading] = -RANDOM_FLOAT(180);
+                params[SpawnParamSpeed] = RANDOM_FLOAT(3) + 5.0;
+                params[SpawnParamVariant] = 3.0f;
                 double center_y = position_y + 10.0;
                 double center_x = position_x + 10.0;
                 spawn_unparented_related_object(SuikaObjectRinkaJutsu, center_x - RANDOM_FLOAT(20),
-                                                center_y - RANDOM_FLOAT(20), facing, 1, packet, 3);
+                                                center_y - RANDOM_FLOAT(20), facing, 1, params, 3);
             }
             retire();
             return;
@@ -2751,11 +2763,11 @@ void SuikaObject::update_action()
             count_projectile_graze(0);
             count_recoverable_clash(5);
             if (sequence_time % 5 == 0) {
-                float packet[3] = {RANDOM_FLOAT(360), 0.0f, 2.0f};
+                float params[3] = {RANDOM_FLOAT(360), 0.0f, 2.0f};
                 double center_y = position_y + 100.0;
                 double center_x = position_x + 100.0;
                 spawn_unparented_related_object(SuikaObjectRinkaJutsu, center_x - RANDOM_FLOAT(200),
-                                                center_y - RANDOM_FLOAT(200), facing, 1, packet, 3);
+                                                center_y - RANDOM_FLOAT(200), facing, 1, params, 3);
             }
             velocity_y -= 0.5;
             double next_y = velocity_y + position_y;
@@ -2765,56 +2777,56 @@ void SuikaObject::update_action()
                 break;
             }
             owner_character->play_character_sound(24);
-            float packet[3];
+            float params[3];
             int count = 7;
             do {
-                packet[0] = -RANDOM_FLOAT(180);
-                packet[1] = RANDOM_FLOAT(3) + 10.0;
-                packet[2] = 3.0f;
+                params[SpawnParamHeading] = -RANDOM_FLOAT(180);
+                params[SpawnParamSpeed] = RANDOM_FLOAT(3) + 10.0;
+                params[SpawnParamVariant] = 3.0f;
                 double center_x = position_x + 100.0;
                 spawn_unparented_related_object(SuikaObjectRinkaJutsu, center_x - RANDOM_FLOAT(200),
-                                                position_y, facing, 1, packet, 3);
+                                                position_y, facing, 1, params, 3);
             } while (--count);
             do {
-                packet[0] = count + 30.0;
-                packet[1] = RANDOM_FLOAT(5) + 10.0;
-                packet[2] = 4.0f;
-                if (packet[0] >= 0.0f && packet[0] <= 180.0f)
+                params[SpawnParamHeading] = count + 30.0;
+                params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 10.0;
+                params[SpawnParamVariant] = 4.0f;
+                if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f)
                     spawn_unparented_related_object(SuikaObjectRinkaJutsu, position_x, position_y,
-                                                    facing, 1, packet, 3);
+                                                    facing, 1, params, 3);
                 else
                     spawn_unparented_related_object(SuikaObjectRinkaJutsu, position_x, position_y,
-                                                    facing, -1, packet, 3);
+                                                    facing, -1, params, 3);
                 count += 60;
             } while (count < 360);
-            packet[0] = -RANDOM_FLOAT(180);
-            packet[1] = RANDOM_FLOAT(3) + 10.0;
-            packet[2] = 3.0f;
+            params[SpawnParamHeading] = -RANDOM_FLOAT(180);
+            params[SpawnParamSpeed] = RANDOM_FLOAT(3) + 10.0;
+            params[SpawnParamVariant] = 3.0f;
             double center_x = position_x + 100.0;
             spawn_unparented_related_object(SuikaObjectRinkaJutsu, center_x - RANDOM_FLOAT(200),
-                                            position_y, facing, 1, packet, 3);
-            packet[0] = 0.0f;
-            packet[1] = 0.0f;
-            packet[2] = 10.0f;
+                                            position_y, facing, 1, params, 3);
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 10.0f;
             spawn_unparented_related_object(SuikaObjectRinkaJutsu, position_x, position_y, facing,
-                                            1, packet, 3);
-            packet[0] = -70.0f;
-            packet[1] = 10.0f;
-            packet[2] = 6.0f;
+                                            1, params, 3);
+            params[SpawnParamHeading] = -70.0f;
+            params[SpawnParamSpeed] = 10.0f;
+            params[SpawnParamVariant] = 6.0f;
             spawn_unparented_related_object(SuikaObjectRinkaJutsu, position_x, position_y, facing,
-                                            1, packet, 3);
-            packet[0] = -80.0f;
-            packet[1] = 11.0f;
+                                            1, params, 3);
+            params[SpawnParamHeading] = -80.0f;
+            params[SpawnParamSpeed] = 11.0f;
             spawn_unparented_related_object(SuikaObjectRinkaJutsu, position_x, position_y, facing,
-                                            1, packet, 3);
-            packet[0] = -100.0f;
-            packet[1] = 11.0f;
+                                            1, params, 3);
+            params[SpawnParamHeading] = -100.0f;
+            params[SpawnParamSpeed] = 11.0f;
             spawn_unparented_related_object(SuikaObjectRinkaJutsu, position_x, position_y, facing,
-                                            1, packet, 3);
-            packet[0] = -110.0f;
-            packet[1] = 10.0f;
+                                            1, params, 3);
+            params[SpawnParamHeading] = -110.0f;
+            params[SpawnParamSpeed] = 10.0f;
             spawn_unparented_related_object(SuikaObjectRinkaJutsu, position_x, position_y, facing,
-                                            1, packet, 3);
+                                            1, params, 3);
             {
                 retire();
                 return;
@@ -2877,9 +2889,9 @@ void SuikaObject::update_action()
             break;
         case 3:
             if (sequence_time % 3 == 0) {
-                float packet[3] = {RANDOM_FLOAT(360), RANDOM_FLOAT(5), 0.0f};
+                float params[3] = {RANDOM_FLOAT(360), RANDOM_FLOAT(5), 0.0f};
                 spawn_unparented_related_object(SuikaObjectOoeyamaMinagoroshi, position_x,
-                                                position_y, facing, 1, packet, 3);
+                                                position_y, facing, 1, params, 3);
             }
             if (sequence_time >= 36) {
                 retire();
@@ -2934,70 +2946,78 @@ void SuikaObject::update_action()
                         switch (g_battle_difficulty) {
                         case DifficultyLunatic:
                             if (sequence_time % 2 == 0) {
-                                float packet[3];
-                                packet[0] = RANDOM_FLOAT(360);
-                                packet[1] = RANDOM_FLOAT(15) + 20.0;
-                                packet[2] = 2.0f;
+                                float params[3];
+                                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                                params[SpawnParamSpeed] = RANDOM_FLOAT(15) + 20.0;
+                                params[SpawnParamVariant] = 2.0f;
                                 spawn_unparented_related_object(
                                     SuikaStoryObjectOniDeepBreathA,
-                                    lookup_orientation_cosine_quantized_abs(180.0 - packet[0]) *
-                                            (packet[1] * 60.0) * facing +
+                                    lookup_orientation_cosine_quantized_abs(
+                                        180.0 - params[SpawnParamHeading]) *
+                                            (params[SpawnParamSpeed] * 60.0) * facing +
                                         position_x,
-                                    lookup_orientation_sine_quantized_abs(180.0 - packet[0]) *
-                                            (packet[1] * 60.0) +
+                                    lookup_orientation_sine_quantized_abs(
+                                        180.0 - params[SpawnParamHeading]) *
+                                            (params[SpawnParamSpeed] * 60.0) +
                                         position_y,
-                                    facing, 1, packet, 3);
+                                    facing, 1, params, 3);
                             }
                             break;
                         case DifficultyHard:
                             if (sequence_time % 4 == 0) {
-                                float packet[3];
-                                packet[0] = RANDOM_FLOAT(360);
-                                packet[1] = RANDOM_FLOAT(15) + 20.0;
-                                packet[2] = 2.0f;
+                                float params[3];
+                                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                                params[SpawnParamSpeed] = RANDOM_FLOAT(15) + 20.0;
+                                params[SpawnParamVariant] = 2.0f;
                                 spawn_unparented_related_object(
                                     SuikaStoryObjectOniDeepBreathA,
-                                    lookup_orientation_cosine_quantized_abs(180.0 - packet[0]) *
-                                            (packet[1] * 60.0) * facing +
+                                    lookup_orientation_cosine_quantized_abs(
+                                        180.0 - params[SpawnParamHeading]) *
+                                            (params[SpawnParamSpeed] * 60.0) * facing +
                                         position_x,
-                                    lookup_orientation_sine_quantized_abs(180.0 - packet[0]) *
-                                            (packet[1] * 60.0) +
+                                    lookup_orientation_sine_quantized_abs(
+                                        180.0 - params[SpawnParamHeading]) *
+                                            (params[SpawnParamSpeed] * 60.0) +
                                         position_y,
-                                    facing, 1, packet, 3);
+                                    facing, 1, params, 3);
                             }
                             break;
                         case DifficultyNormal:
                             if (sequence_time % 10 == 0) {
-                                float packet[3];
-                                packet[0] = RANDOM_FLOAT(360);
-                                packet[1] = RANDOM_FLOAT(15) + 20.0;
-                                packet[2] = 2.0f;
+                                float params[3];
+                                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                                params[SpawnParamSpeed] = RANDOM_FLOAT(15) + 20.0;
+                                params[SpawnParamVariant] = 2.0f;
                                 spawn_unparented_related_object(
                                     SuikaStoryObjectOniDeepBreathA,
-                                    lookup_orientation_cosine_quantized_abs(180.0 - packet[0]) *
-                                            (packet[1] * 60.0) * facing +
+                                    lookup_orientation_cosine_quantized_abs(
+                                        180.0 - params[SpawnParamHeading]) *
+                                            (params[SpawnParamSpeed] * 60.0) * facing +
                                         position_x,
-                                    lookup_orientation_sine_quantized_abs(180.0 - packet[0]) *
-                                            (packet[1] * 60.0) +
+                                    lookup_orientation_sine_quantized_abs(
+                                        180.0 - params[SpawnParamHeading]) *
+                                            (params[SpawnParamSpeed] * 60.0) +
                                         position_y,
-                                    facing, 1, packet, 3);
+                                    facing, 1, params, 3);
                             }
                             break;
                         case DifficultyEasy:
                             if (sequence_time % 20 == 0) {
-                                float packet[3];
-                                packet[0] = RANDOM_FLOAT(360);
-                                packet[1] = RANDOM_FLOAT(15) + 20.0;
-                                packet[2] = 2.0f;
+                                float params[3];
+                                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                                params[SpawnParamSpeed] = RANDOM_FLOAT(15) + 20.0;
+                                params[SpawnParamVariant] = 2.0f;
                                 spawn_unparented_related_object(
                                     SuikaStoryObjectOniDeepBreathA,
-                                    lookup_orientation_cosine_quantized_abs(180.0 - packet[0]) *
-                                            (packet[1] * 60.0) * facing +
+                                    lookup_orientation_cosine_quantized_abs(
+                                        180.0 - params[SpawnParamHeading]) *
+                                            (params[SpawnParamSpeed] * 60.0) * facing +
                                         position_x,
-                                    lookup_orientation_sine_quantized_abs(180.0 - packet[0]) *
-                                            (packet[1] * 60.0) +
+                                    lookup_orientation_sine_quantized_abs(
+                                        180.0 - params[SpawnParamHeading]) *
+                                            (params[SpawnParamSpeed] * 60.0) +
                                         position_y,
-                                    facing, 1, packet, 3);
+                                    facing, 1, params, 3);
                             }
                             break;
                         }
@@ -3009,9 +3029,9 @@ void SuikaObject::update_action()
                         attack_state.collision_result = 0;
                     }
                     if (sequence_time % 10 == 0) {
-                        float packet[3] = {0.0f, 0.0f, 1.0f};
+                        float params[3] = {0.0f, 0.0f, 1.0f};
                         spawn_unparented_related_object(SuikaStoryObjectOniDeepBreathA, position_x,
-                                                        position_y, facing, 1, packet, 3);
+                                                        position_y, facing, 1, params, 3);
                     }
                     push_0 += 0.05f;
                     if (push_0 > 8.0f)
@@ -3112,45 +3132,45 @@ void SuikaObject::update_action()
                     } else {
                         switch (g_battle_difficulty) {
                         case DifficultyLunatic: {
-                            float packet[3];
-                            packet[0] = RANDOM_FLOAT(360);
-                            packet[1] = RANDOM_FLOAT(25) + 15.0;
-                            packet[2] = 2.0f;
+                            float params[3];
+                            params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                            params[SpawnParamSpeed] = RANDOM_FLOAT(25) + 15.0;
+                            params[SpawnParamVariant] = 2.0f;
                             spawn_unparented_related_object(SuikaStoryObjectOniDeepBreathB,
                                                             position_x, position_y, facing, 1,
-                                                            packet, 3);
+                                                            params, 3);
                         } break;
                         case DifficultyHard:
                             if (sequence_time % 3 == 0) {
-                                float packet[3];
-                                packet[0] = RANDOM_FLOAT(360);
-                                packet[1] = RANDOM_FLOAT(25) + 15.0;
-                                packet[2] = 2.0f;
+                                float params[3];
+                                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                                params[SpawnParamSpeed] = RANDOM_FLOAT(25) + 15.0;
+                                params[SpawnParamVariant] = 2.0f;
                                 spawn_unparented_related_object(SuikaStoryObjectOniDeepBreathB,
                                                                 position_x, position_y, facing, 1,
-                                                                packet, 3);
+                                                                params, 3);
                             }
                             break;
                         case DifficultyNormal:
                             if (sequence_time % 7 == 0) {
-                                float packet[3];
-                                packet[0] = RANDOM_FLOAT(360);
-                                packet[1] = RANDOM_FLOAT(25) + 15.0;
-                                packet[2] = 2.0f;
+                                float params[3];
+                                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                                params[SpawnParamSpeed] = RANDOM_FLOAT(25) + 15.0;
+                                params[SpawnParamVariant] = 2.0f;
                                 spawn_unparented_related_object(SuikaStoryObjectOniDeepBreathB,
                                                                 position_x, position_y, facing, 1,
-                                                                packet, 3);
+                                                                params, 3);
                             }
                             break;
                         case DifficultyEasy:
                             if (sequence_time % 12 == 0) {
-                                float packet[3];
-                                packet[0] = RANDOM_FLOAT(360);
-                                packet[1] = RANDOM_FLOAT(25) + 15.0;
-                                packet[2] = 2.0f;
+                                float params[3];
+                                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                                params[SpawnParamSpeed] = RANDOM_FLOAT(25) + 15.0;
+                                params[SpawnParamVariant] = 2.0f;
                                 spawn_unparented_related_object(SuikaStoryObjectOniDeepBreathB,
                                                                 position_x, position_y, facing, 1,
-                                                                packet, 3);
+                                                                params, 3);
                             }
                             break;
                         }
@@ -3162,9 +3182,9 @@ void SuikaObject::update_action()
                         attack_state.collision_result = 0;
                     }
                     if (sequence_time % 10 == 0) {
-                        float packet[3] = {0.0f, 0.0f, 1.0f};
+                        float params[3] = {0.0f, 0.0f, 1.0f};
                         spawn_unparented_related_object(SuikaStoryObjectOniDeepBreathB, position_x,
-                                                        position_y, facing, 1, packet, 3);
+                                                        position_y, facing, 1, params, 3);
                     }
                     push_0 += 0.25;
                     if (push_0 > 5.0f)
@@ -3238,15 +3258,15 @@ void SuikaObject::update_action()
         case 0: {
             rotation_z -= 2.0;
             if (owner_character->attack_state.health <= 0) {
-                float packet[3];
+                float params[3];
                 for (int count = 5; count != 0; --count) {
-                    packet[0] = -RANDOM_FLOAT(180);
-                    packet[1] = RANDOM_FLOAT(3) + 10.0;
-                    packet[2] = 3.0f;
+                    params[SpawnParamHeading] = -RANDOM_FLOAT(180);
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(3) + 10.0;
+                    params[SpawnParamVariant] = 3.0f;
                     double center_x = position_x + 100.0;
                     spawn_unparented_related_object(SuikaStoryObjectActiveJirei,
                                                     center_x - RANDOM_FLOAT(200), position_y,
-                                                    facing, 1, packet, 3);
+                                                    facing, 1, params, 3);
                 }
                 {
                     retire();
@@ -3256,12 +3276,12 @@ void SuikaObject::update_action()
             count_projectile_graze(0);
             count_recoverable_clash(0);
             if (sequence_time % 10 == 0) {
-                float packet[3] = {RANDOM_FLOAT(360), 0.0f, 2.0f};
+                float params[3] = {RANDOM_FLOAT(360), 0.0f, 2.0f};
                 double center_y = position_y + 100.0;
                 double center_x = position_x + 100.0;
                 spawn_unparented_related_object(SuikaStoryObjectActiveJirei,
                                                 center_x - RANDOM_FLOAT(200),
-                                                center_y - RANDOM_FLOAT(200), facing, 1, packet, 3);
+                                                center_y - RANDOM_FLOAT(200), facing, 1, params, 3);
             }
             velocity_y -= 0.8f;
             double next_y = velocity_y + position_y;
@@ -3271,60 +3291,60 @@ void SuikaObject::update_action()
                 break;
             }
             owner_character->play_character_sound(24);
-            float packet[3];
+            float params[3];
             int count = 4;
             do {
-                packet[0] = -RANDOM_FLOAT(180);
-                packet[1] = RANDOM_FLOAT(3) + 10.0;
-                packet[2] = 3.0f;
+                params[SpawnParamHeading] = -RANDOM_FLOAT(180);
+                params[SpawnParamSpeed] = RANDOM_FLOAT(3) + 10.0;
+                params[SpawnParamVariant] = 3.0f;
                 double center_x = position_x + 100.0;
                 spawn_unparented_related_object(SuikaStoryObjectActiveJirei,
                                                 center_x - RANDOM_FLOAT(200), position_y, facing, 1,
-                                                packet, 3);
+                                                params, 3);
             } while (--count);
             do {
-                packet[0] = count + 30.0;
-                packet[1] = RANDOM_FLOAT(5) + 10.0;
-                packet[2] = 4.0f;
-                if (packet[0] >= 0.0f && packet[0] <= 180.0f)
+                params[SpawnParamHeading] = count + 30.0;
+                params[SpawnParamSpeed] = RANDOM_FLOAT(5) + 10.0;
+                params[SpawnParamVariant] = 4.0f;
+                if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f)
                     spawn_unparented_related_object(SuikaStoryObjectActiveJirei, position_x,
-                                                    position_y, facing, 1, packet, 3);
+                                                    position_y, facing, 1, params, 3);
                 else
                     spawn_unparented_related_object(SuikaStoryObjectActiveJirei, position_x,
-                                                    position_y, facing, -1, packet, 3);
+                                                    position_y, facing, -1, params, 3);
                 count += 60;
             } while (count < 180);
-            packet[0] = -RANDOM_FLOAT(180);
-            packet[1] = RANDOM_FLOAT(3) + 10.0;
-            packet[2] = 3.0f;
+            params[SpawnParamHeading] = -RANDOM_FLOAT(180);
+            params[SpawnParamSpeed] = RANDOM_FLOAT(3) + 10.0;
+            params[SpawnParamVariant] = 3.0f;
             double center_x = position_x + 100.0;
             spawn_unparented_related_object(SuikaStoryObjectActiveJirei,
                                             center_x - RANDOM_FLOAT(200), position_y, facing, 1,
-                                            packet, 3);
-            packet[0] = 0.0f;
-            packet[1] = 0.0f;
-            packet[2] = 5.0f;
+                                            params, 3);
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 5.0f;
             spawn_unparented_related_object(SuikaStoryObjectActiveJirei, position_x, position_y,
-                                            facing, 1, packet, 3);
+                                            facing, 1, params, 3);
             if (g_battle_difficulty == DifficultyNormal || g_battle_difficulty == DifficultyHard ||
                 g_battle_difficulty == DifficultyLunatic) {
-                packet[0] = -50.0f;
-                packet[1] = 12.0f;
-                packet[2] = 6.0f;
+                params[SpawnParamHeading] = -50.0f;
+                params[SpawnParamSpeed] = 12.0f;
+                params[SpawnParamVariant] = 6.0f;
                 spawn_unparented_related_object(SuikaStoryObjectActiveJirei, position_x, position_y,
-                                                facing, 1, packet, 3);
-                packet[0] = -70.0f;
-                packet[1] = 13.0f;
+                                                facing, 1, params, 3);
+                params[SpawnParamHeading] = -70.0f;
+                params[SpawnParamSpeed] = 13.0f;
                 spawn_unparented_related_object(SuikaStoryObjectActiveJirei, position_x, position_y,
-                                                facing, 1, packet, 3);
-                packet[0] = -110.0f;
-                packet[1] = 13.0f;
+                                                facing, 1, params, 3);
+                params[SpawnParamHeading] = -110.0f;
+                params[SpawnParamSpeed] = 13.0f;
                 spawn_unparented_related_object(SuikaStoryObjectActiveJirei, position_x, position_y,
-                                                facing, 1, packet, 3);
-                packet[0] = -130.0f;
-                packet[1] = 12.0f;
+                                                facing, 1, params, 3);
+                params[SpawnParamHeading] = -130.0f;
+                params[SpawnParamSpeed] = 12.0f;
                 spawn_unparented_related_object(SuikaStoryObjectActiveJirei, position_x, position_y,
-                                                facing, 1, packet, 3);
+                                                facing, 1, params, 3);
             }
             {
                 retire();
@@ -3423,16 +3443,16 @@ void SuikaObject::update_action()
             break;
         case 6: {
             if (owner_character->attack_state.health <= 0) {
-                float packet[3];
+                float params[3];
                 for (int count = 3; count != 0; --count) {
-                    packet[0] = -RANDOM_FLOAT(180);
-                    packet[1] = RANDOM_FLOAT(3) + 5.0;
-                    packet[2] = 3.0f;
+                    params[SpawnParamHeading] = -RANDOM_FLOAT(180);
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(3) + 5.0;
+                    params[SpawnParamVariant] = 3.0f;
                     double center_y = position_y + 10.0;
                     double center_x = position_x + 10.0;
                     spawn_unparented_related_object(
                         SuikaStoryObjectActiveJirei, center_x - RANDOM_FLOAT(20),
-                        center_y - RANDOM_FLOAT(20), facing, 1, packet, 3);
+                        center_y - RANDOM_FLOAT(20), facing, 1, params, 3);
                 }
                 retire();
                 return;
@@ -3440,27 +3460,27 @@ void SuikaObject::update_action()
             count_projectile_graze(5);
             count_recoverable_clash(1);
             if (attack_state.remaining_hits <= 0) {
-                float packet[3];
+                float params[3];
                 for (int count = 3; count != 0; --count) {
-                    packet[0] = -RANDOM_FLOAT(180);
-                    packet[1] = RANDOM_FLOAT(3) + 5.0;
-                    packet[2] = 3.0f;
+                    params[SpawnParamHeading] = -RANDOM_FLOAT(180);
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(3) + 5.0;
+                    params[SpawnParamVariant] = 3.0f;
                     double center_y = position_y + 10.0;
                     double center_x = position_x + 10.0;
                     spawn_unparented_related_object(
                         SuikaStoryObjectActiveJirei, center_x - RANDOM_FLOAT(20),
-                        center_y - RANDOM_FLOAT(20), facing, 1, packet, 3);
+                        center_y - RANDOM_FLOAT(20), facing, 1, params, 3);
                 }
                 retire();
                 return;
             }
             if (sequence_time % 10 == 0) {
-                float packet[3] = {RANDOM_FLOAT(360), 0.0f, 7.0f};
+                float params[3] = {RANDOM_FLOAT(360), 0.0f, 7.0f};
                 double center_y = position_y + 20.0;
                 double center_x = position_x + 20.0;
                 spawn_unparented_related_object(SuikaStoryObjectActiveJirei,
                                                 center_x - RANDOM_FLOAT(40),
-                                                center_y - RANDOM_FLOAT(40), facing, 1, packet, 3);
+                                                center_y - RANDOM_FLOAT(40), facing, 1, params, 3);
             }
             velocity_y -= 0.5;
             double next_y = velocity_y + position_y;
@@ -3470,18 +3490,18 @@ void SuikaObject::update_action()
                 break;
             }
             owner_character->play_character_sound(24);
-            float packet[3] = {0.0f, 0.0f, 8.0f};
+            float params[3] = {0.0f, 0.0f, 8.0f};
             spawn_unparented_related_object(SuikaStoryObjectActiveJirei, position_x, position_y,
-                                            facing, 1, packet, 3);
+                                            facing, 1, params, 3);
             for (int count = 3; count != 0; --count) {
-                packet[0] = -RANDOM_FLOAT(180);
-                packet[1] = RANDOM_FLOAT(3) + 5.0;
-                packet[2] = 3.0f;
+                params[SpawnParamHeading] = -RANDOM_FLOAT(180);
+                params[SpawnParamSpeed] = RANDOM_FLOAT(3) + 5.0;
+                params[SpawnParamVariant] = 3.0f;
                 double center_y = position_y + 10.0;
                 double center_x = position_x + 10.0;
                 spawn_unparented_related_object(SuikaStoryObjectActiveJirei,
                                                 center_x - RANDOM_FLOAT(20),
-                                                center_y - RANDOM_FLOAT(20), facing, 1, packet, 3);
+                                                center_y - RANDOM_FLOAT(20), facing, 1, params, 3);
             }
             retire();
             return;
@@ -3494,35 +3514,35 @@ void SuikaObject::update_action()
             }
             set_velocity_polar(0.0f, spawn_params[SpawnParamSpeed]);
             if (sequence_time % 20 == 0) {
-                float packet[3];
+                float params[3];
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
-                    packet[0] = RANDOM_FLOAT(10) - 95.0;
-                    packet[1] = RANDOM_FLOAT(50) * 0.1f + 25.0;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(10) - 95.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(50) * 0.1f + 25.0;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_unparented_related_object(SuikaStoryObjectActiveJirei, position_x,
-                                                    position_y, facing, 1, packet, 3);
+                                                    position_y, facing, 1, params, 3);
                     break;
                 case DifficultyHard:
-                    packet[0] = RANDOM_FLOAT(10) - 95.0;
-                    packet[1] = RANDOM_FLOAT(50) * 0.1f + 20.0;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(10) - 95.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(50) * 0.1f + 20.0;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_unparented_related_object(SuikaStoryObjectActiveJirei, position_x,
-                                                    position_y, facing, 1, packet, 3);
+                                                    position_y, facing, 1, params, 3);
                     break;
                 case DifficultyNormal:
-                    packet[0] = RANDOM_FLOAT(6) - 93.0;
-                    packet[1] = RANDOM_FLOAT(50) * 0.1f + 15.0;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = RANDOM_FLOAT(6) - 93.0;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(50) * 0.1f + 15.0;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_unparented_related_object(SuikaStoryObjectActiveJirei, position_x,
-                                                    position_y, facing, 1, packet, 3);
+                                                    position_y, facing, 1, params, 3);
                     break;
                 case DifficultyEasy:
-                    packet[0] = -90.0f;
-                    packet[1] = RANDOM_FLOAT(50) * 0.1f + 10.0;
-                    packet[2] = 0.0f;
+                    params[SpawnParamHeading] = -90.0f;
+                    params[SpawnParamSpeed] = RANDOM_FLOAT(50) * 0.1f + 10.0;
+                    params[SpawnParamVariant] = 0.0f;
                     spawn_unparented_related_object(SuikaStoryObjectActiveJirei, position_x,
-                                                    position_y, facing, 1, packet, 3);
+                                                    position_y, facing, 1, params, 3);
                     break;
                 }
                 owner_character->play_character_sound(23);
@@ -3597,12 +3617,12 @@ void SuikaObject::update_action()
                 return;
             }
             if (sequence_time % 5 == 0) {
-                float packet[4] = {0.0f, 0.0f, 1.0f, 0.0f};
+                float params[4] = {0.0f, 0.0f, 1.0f, 0.0f};
                 spawn_unparented_related_object(SuikaStoryObjectMissingPurplePowerC, position_x,
-                                                position_y, facing, 1, packet, 4);
-                packet[2] = 2.0f;
+                                                position_y, facing, 1, params, 4);
+                params[SpawnParamVariant] = 2.0f;
                 spawn_unparented_related_object(SuikaStoryObjectMissingPurplePowerC, position_x,
-                                                position_y, facing, 1, packet, 4);
+                                                position_y, facing, 1, params, 4);
             }
             if (sequence_time >= spawn_params[SpawnParamDuration3]) {
                 retire();
@@ -3752,17 +3772,19 @@ void SuikaObject::update_action()
         }
         case 3:
             if (sequence_time % 3 == 0) {
-                float packet[3];
-                packet[0] = RANDOM_FLOAT(360);
-                packet[1] = RANDOM_FLOAT(7) + 3.0;
-                packet[2] = 2.0f;
+                float params[3];
+                params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                params[SpawnParamSpeed] = RANDOM_FLOAT(7) + 3.0;
+                params[SpawnParamVariant] = 2.0f;
                 spawn_unparented_related_object(
                     SuikaStoryObjectMouMouMeiMu,
-                    lookup_orientation_cosine_quantized_abs(-packet[0]) * (packet[1] * 5.0) +
+                    lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                            (params[SpawnParamSpeed] * 5.0) +
                         position_x,
-                    lookup_orientation_sine_quantized_abs(-packet[0]) * (packet[1] * 5.0) +
+                    lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                            (params[SpawnParamSpeed] * 5.0) +
                         position_y,
-                    facing, 1, packet, 3);
+                    facing, 1, params, 3);
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             spawn_params[SpawnParamSpeed] *= 0.96f;
@@ -3875,10 +3897,10 @@ void SuikaObject::update_action()
                         return;
                     }
                     if (sequence_time % 4 == 0) {
-                        float packet[4] = {0.0f, 0.0f, 5.0f, 1.0f};
+                        float params[4] = {0.0f, 0.0f, 5.0f, 1.0f};
                         spawn_unparented_related_object(
                             SuikaStoryObjectMillionOni, RANDOM_FLOAT(100) + position_x - 50.0,
-                            RANDOM_FLOAT(100) + position_y - 50.0, facing, 1, packet, 4);
+                            RANDOM_FLOAT(100) + position_y - 50.0, facing, 1, params, 4);
                     }
                     count_projectile_graze(0);
                     count_recoverable_clash(0);
@@ -3893,25 +3915,25 @@ void SuikaObject::update_action()
                         break;
                     owner_character->shake_camera(4.0f);
                     owner_character->play_character_sound(12);
-                    float packet[4] = {0.0f, 0.0f, 14.0f, 90.0f};
+                    float params[4] = {0.0f, 0.0f, 14.0f, 90.0f};
                     if (g_battle_difficulty == DifficultyNormal)
-                        packet[3] = 150.0f;
+                        params[SpawnParamDuration3] = 150.0f;
                     spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x,
-                                                    position_y, facing, 1, packet, 4);
-                    packet[2] = 15.0f;
-                    packet[3] = 1.0f;
+                                                    position_y, facing, 1, params, 4);
+                    params[SpawnParamVariant] = 15.0f;
+                    params[SpawnParamUnread3] = 1.0f;
                     spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x,
-                                                    position_y, facing, 1, packet, 4);
-                    packet[2] = 16.0f;
-                    packet[3] = 1.0f;
+                                                    position_y, facing, 1, params, 4);
+                    params[SpawnParamVariant] = 16.0f;
+                    params[SpawnParamScale3] = 1.0f;
                     spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x,
-                                                    position_y, facing, 1, packet, 4);
-                    packet[2] = 4.0f;
+                                                    position_y, facing, 1, params, 4);
+                    params[SpawnParamVariant] = 4.0f;
                     for (float index = 0.0f; index < 6.0f; index += 1.0) {
-                        packet[0] = RANDOM_FLOAT(40) + (index * 60.0 - 20.0);
-                        packet[1] = RANDOM_FLOAT(20) + 10.0;
+                        params[SpawnParamHeading] = RANDOM_FLOAT(40) + (index * 60.0 - 20.0);
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(20) + 10.0;
                         spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x,
-                                                        position_y, facing, 1, packet, 4);
+                                                        position_y, facing, 1, params, 4);
                     }
                     {
                         retire();
@@ -3945,10 +3967,10 @@ void SuikaObject::update_action()
                         return;
                     }
                     if (sequence_time % 4 == 0) {
-                        float packet[4] = {0.0f, 0.0f, 5.0f, 1.0f};
+                        float params[4] = {0.0f, 0.0f, 5.0f, 1.0f};
                         spawn_unparented_related_object(
                             SuikaStoryObjectMillionOni, RANDOM_FLOAT(200) + position_x - 100.0,
-                            RANDOM_FLOAT(200) + position_y - 100.0, facing, 1, packet, 4);
+                            RANDOM_FLOAT(200) + position_y - 100.0, facing, 1, params, 4);
                     }
                     count_projectile_graze(0);
                     count_recoverable_clash(0);
@@ -3963,23 +3985,23 @@ void SuikaObject::update_action()
                         break;
                     owner_character->shake_camera(4.0f);
                     owner_character->play_character_sound(12);
-                    float packet[4] = {0.0f, 0.0f, 14.0f, 180.0f};
+                    float params[4] = {0.0f, 0.0f, 14.0f, 180.0f};
                     spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x,
-                                                    position_y, facing, 1, packet, 4);
-                    packet[2] = 15.0f;
-                    packet[3] = 1.0f;
+                                                    position_y, facing, 1, params, 4);
+                    params[SpawnParamVariant] = 15.0f;
+                    params[SpawnParamUnread3] = 1.0f;
                     spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x,
-                                                    position_y, facing, 1, packet, 4);
-                    packet[2] = 16.0f;
-                    packet[3] = 1.0f;
+                                                    position_y, facing, 1, params, 4);
+                    params[SpawnParamVariant] = 16.0f;
+                    params[SpawnParamScale3] = 1.0f;
                     spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x,
-                                                    position_y, facing, 1, packet, 4);
-                    packet[2] = 4.0f;
+                                                    position_y, facing, 1, params, 4);
+                    params[SpawnParamVariant] = 4.0f;
                     for (float index = 0.0f; index < 6.0f; index += 1.0) {
-                        packet[0] = RANDOM_FLOAT(40) + (index * 60.0 - 20.0);
-                        packet[1] = RANDOM_FLOAT(20) + 10.0;
+                        params[SpawnParamHeading] = RANDOM_FLOAT(40) + (index * 60.0 - 20.0);
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(20) + 10.0;
                         spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x,
-                                                        position_y, facing, 1, packet, 4);
+                                                        position_y, facing, 1, params, 4);
                     }
                     {
                         retire();
@@ -4013,10 +4035,10 @@ void SuikaObject::update_action()
                         return;
                     }
                     if (sequence_time % 4 == 0) {
-                        float packet[4] = {0.0f, 0.0f, 5.0f, 1.0f};
+                        float params[4] = {0.0f, 0.0f, 5.0f, 1.0f};
                         spawn_unparented_related_object(
                             SuikaStoryObjectMillionOni, RANDOM_FLOAT(300) + position_x - 150.0,
-                            RANDOM_FLOAT(300) + position_y - 150.0, facing, 1, packet, 4);
+                            RANDOM_FLOAT(300) + position_y - 150.0, facing, 1, params, 4);
                     }
                     count_projectile_graze(0);
                     count_recoverable_clash(0);
@@ -4031,23 +4053,23 @@ void SuikaObject::update_action()
                         break;
                     owner_character->shake_camera(4.0f);
                     owner_character->play_character_sound(12);
-                    float packet[4] = {0.0f, 0.0f, 14.0f, 210.0f};
+                    float params[4] = {0.0f, 0.0f, 14.0f, 210.0f};
                     spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x,
-                                                    position_y, facing, 1, packet, 4);
-                    packet[2] = 15.0f;
-                    packet[3] = 1.0f;
+                                                    position_y, facing, 1, params, 4);
+                    params[SpawnParamVariant] = 15.0f;
+                    params[SpawnParamUnread3] = 1.0f;
                     spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x,
-                                                    position_y, facing, 1, packet, 4);
-                    packet[2] = 16.0f;
-                    packet[3] = 1.0f;
+                                                    position_y, facing, 1, params, 4);
+                    params[SpawnParamVariant] = 16.0f;
+                    params[SpawnParamScale3] = 1.0f;
                     spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x,
-                                                    position_y, facing, 1, packet, 4);
-                    packet[2] = 4.0f;
+                                                    position_y, facing, 1, params, 4);
+                    params[SpawnParamVariant] = 4.0f;
                     for (float index = 0.0f; index < 6.0f; index += 1.0) {
-                        packet[0] = RANDOM_FLOAT(40) + (index * 60.0 - 20.0);
-                        packet[1] = RANDOM_FLOAT(20) + 10.0;
+                        params[SpawnParamHeading] = RANDOM_FLOAT(40) + (index * 60.0 - 20.0);
+                        params[SpawnParamSpeed] = RANDOM_FLOAT(20) + 10.0;
                         spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x,
-                                                        position_y, facing, 1, packet, 4);
+                                                        position_y, facing, 1, params, 4);
                     }
                     {
                         retire();
@@ -4141,70 +4163,74 @@ void SuikaObject::update_action()
                 position_x = owner_character->position_x - 10 * owner_character->facing;
                 position_y = owner_character->position_y + 250.0;
                 if (sequence_time % 2 == 0) {
-                    float packet[3];
-                    packet[0] = RANDOM_FLOAT(360);
-                    packet[1] = RANDOM_FLOAT(200) + 50.0;
-                    packet[2] = 10.0f;
+                    float params[3];
+                    params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                    params[SpawnParamRadius1] = RANDOM_FLOAT(200) + 50.0;
+                    params[SpawnParamVariant] = 10.0f;
                     spawn_parented_related_object(SuikaStoryObjectMillionOni, position_x,
-                                                  position_y, facing, 1, packet, 3);
+                                                  position_y, facing, 1, params, 3);
                 }
                 switch (g_battle_difficulty) {
                 case DifficultyEasy:
                     if (sequence_time % 4 == 0) {
-                        float packet[3];
+                        float params[3];
                         for (float index = 0.0f; index < 3.0f; index += 1.0) {
-                            packet[0] = index * 120.0 + angle_0;
-                            packet[1] = 30.0f;
-                            packet[2] = 17.0f;
-                            spawn_parented_related_object(
-                                SuikaStoryObjectMillionOni,
-                                lookup_orientation_cosine_quantized_abs(180.0 - packet[0]) *
-                                        (packet[1] * 60.0) * facing +
-                                    position_x,
-                                lookup_orientation_sine_quantized_abs(180.0 - packet[0]) *
-                                        (packet[1] * 60.0) +
-                                    position_y,
-                                facing, 1, packet, 3);
+                            params[SpawnParamHeading] = index * 120.0 + angle_0;
+                            params[SpawnParamSpeed] = 30.0f;
+                            params[SpawnParamVariant] = 17.0f;
+                            spawn_parented_related_object(SuikaStoryObjectMillionOni,
+                                                          lookup_orientation_cosine_quantized_abs(
+                                                              180.0 - params[SpawnParamHeading]) *
+                                                                  (params[SpawnParamSpeed] * 60.0) *
+                                                                  facing +
+                                                              position_x,
+                                                          lookup_orientation_sine_quantized_abs(
+                                                              180.0 - params[SpawnParamHeading]) *
+                                                                  (params[SpawnParamSpeed] * 60.0) +
+                                                              position_y,
+                                                          facing, 1, params, 3);
                         }
                         angle_0 += 3.0;
                     }
                     break;
                 case DifficultyNormal:
                     if (sequence_time % 4 == 0) {
-                        float packet[3];
+                        float params[3];
                         for (float index = 0.0f; index < 4.0f; index += 1.0) {
-                            packet[0] = index * 90.0 + angle_0;
-                            packet[1] = 30.0f;
-                            packet[2] = 17.0f;
-                            spawn_parented_related_object(
-                                SuikaStoryObjectMillionOni,
-                                lookup_orientation_cosine_quantized_abs(180.0 - packet[0]) *
-                                        (packet[1] * 60.0) * facing +
-                                    position_x,
-                                lookup_orientation_sine_quantized_abs(180.0 - packet[0]) *
-                                        (packet[1] * 60.0) +
-                                    position_y,
-                                facing, 1, packet, 3);
+                            params[SpawnParamHeading] = index * 90.0 + angle_0;
+                            params[SpawnParamSpeed] = 30.0f;
+                            params[SpawnParamVariant] = 17.0f;
+                            spawn_parented_related_object(SuikaStoryObjectMillionOni,
+                                                          lookup_orientation_cosine_quantized_abs(
+                                                              180.0 - params[SpawnParamHeading]) *
+                                                                  (params[SpawnParamSpeed] * 60.0) *
+                                                                  facing +
+                                                              position_x,
+                                                          lookup_orientation_sine_quantized_abs(
+                                                              180.0 - params[SpawnParamHeading]) *
+                                                                  (params[SpawnParamSpeed] * 60.0) +
+                                                              position_y,
+                                                          facing, 1, params, 3);
                         }
                         angle_0 += 3.0;
                     }
                     break;
                 }
                 if (sequence_time % 8 == 0) {
-                    float packet[3] = {RANDOM_FLOAT(360), 15.0f, 11.0f};
+                    float params[3] = {RANDOM_FLOAT(360), 15.0f, 11.0f};
                     spawn_parented_related_object(SuikaStoryObjectMillionOni, position_x,
-                                                  position_y, facing, 1, packet, 3);
+                                                  position_y, facing, 1, params, 3);
                 }
                 if (owner_character->sequence_index != 2 || owner_character->frame_index < 1)
                     break;
-                float packet[3];
-                packet[1] = 7.0f;
-                packet[2] = 0.0f;
+                float params[3];
+                params[SpawnParamSpeed] = 7.0f;
+                params[SpawnParamVariant] = 0.0f;
                 float dx = (attack_state.opponent->position_x - position_x) * facing;
-                packet[0] =
+                params[SpawnParamHeading] =
                     -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y, dx);
                 spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x, position_y,
-                                                facing, 1, packet, 3);
+                                                facing, 1, params, 3);
                 owner_character->play_character_sound(17);
                 {
                     retire();
@@ -4222,46 +4248,48 @@ void SuikaObject::update_action()
                 position_x = owner_character->position_x - 10 * owner_character->facing;
                 position_y = owner_character->position_y + 250.0;
                 if (sequence_time % 2 == 0) {
-                    float packet[3];
-                    packet[0] = RANDOM_FLOAT(360);
-                    packet[1] = RANDOM_FLOAT(300) + 200.0;
-                    packet[2] = 10.0f;
+                    float params[3];
+                    params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                    params[SpawnParamRadius1] = RANDOM_FLOAT(300) + 200.0;
+                    params[SpawnParamVariant] = 10.0f;
                     spawn_parented_related_object(SuikaStoryObjectMillionOni, position_x,
-                                                  position_y, facing, 1, packet, 3);
+                                                  position_y, facing, 1, params, 3);
                 }
                 if (sequence_time % 4 == 0) {
-                    float packet[3];
+                    float params[3];
                     for (float index = 0.0f; index < 5.0f; index += 1.0) {
-                        packet[0] = index * 72.0 + angle_0;
-                        packet[1] = 30.0f;
-                        packet[2] = 17.0f;
-                        spawn_parented_related_object(
-                            SuikaStoryObjectMillionOni,
-                            lookup_orientation_cosine_quantized_abs(180.0 - packet[0]) *
-                                    (packet[1] * 60.0) * facing +
-                                position_x,
-                            lookup_orientation_sine_quantized_abs(180.0 - packet[0]) *
-                                    (packet[1] * 60.0) +
-                                position_y,
-                            facing, 1, packet, 3);
+                        params[SpawnParamHeading] = index * 72.0 + angle_0;
+                        params[SpawnParamSpeed] = 30.0f;
+                        params[SpawnParamVariant] = 17.0f;
+                        spawn_parented_related_object(SuikaStoryObjectMillionOni,
+                                                      lookup_orientation_cosine_quantized_abs(
+                                                          180.0 - params[SpawnParamHeading]) *
+                                                              (params[SpawnParamSpeed] * 60.0) *
+                                                              facing +
+                                                          position_x,
+                                                      lookup_orientation_sine_quantized_abs(
+                                                          180.0 - params[SpawnParamHeading]) *
+                                                              (params[SpawnParamSpeed] * 60.0) +
+                                                          position_y,
+                                                      facing, 1, params, 3);
                     }
                     angle_0 += 3.0;
                 }
                 if (sequence_time % 8 == 0) {
-                    float packet[3] = {RANDOM_FLOAT(360), 15.0f, 11.0f};
+                    float params[3] = {RANDOM_FLOAT(360), 15.0f, 11.0f};
                     spawn_parented_related_object(SuikaStoryObjectMillionOni, position_x,
-                                                  position_y, facing, 1, packet, 3);
+                                                  position_y, facing, 1, params, 3);
                 }
                 if (owner_character->sequence_index != 2 || owner_character->frame_index < 1)
                     break;
-                float packet[3];
-                packet[1] = 8.5f;
-                packet[2] = 1.0f;
+                float params[3];
+                params[SpawnParamSpeed] = 8.5f;
+                params[SpawnParamVariant] = 1.0f;
                 float dx = (attack_state.opponent->position_x - position_x) * facing;
-                packet[0] =
+                params[SpawnParamHeading] =
                     -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y, dx);
                 spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x, position_y,
-                                                facing, 1, packet, 3);
+                                                facing, 1, params, 3);
                 owner_character->play_character_sound(17);
                 {
                     retire();
@@ -4279,46 +4307,48 @@ void SuikaObject::update_action()
                 position_x = owner_character->position_x - 10 * owner_character->facing;
                 position_y = owner_character->position_y + 250.0;
                 if (sequence_time % 2 == 0) {
-                    float packet[3];
-                    packet[0] = RANDOM_FLOAT(360);
-                    packet[1] = RANDOM_FLOAT(200) + 50.0;
-                    packet[2] = 10.0f;
+                    float params[3];
+                    params[SpawnParamHeading] = RANDOM_FLOAT(360);
+                    params[SpawnParamRadius1] = RANDOM_FLOAT(200) + 50.0;
+                    params[SpawnParamVariant] = 10.0f;
                     spawn_parented_related_object(SuikaStoryObjectMillionOni, position_x,
-                                                  position_y, facing, 1, packet, 3);
+                                                  position_y, facing, 1, params, 3);
                 }
                 if (sequence_time % 4 == 0) {
-                    float packet[3];
+                    float params[3];
                     for (float index = 0.0f; index < 6.0f; index += 1.0) {
-                        packet[0] = index * 60.0 + angle_0;
-                        packet[1] = 30.0f;
-                        packet[2] = 17.0f;
-                        spawn_parented_related_object(
-                            SuikaStoryObjectMillionOni,
-                            lookup_orientation_cosine_quantized_abs(180.0 - packet[0]) *
-                                    (packet[1] * 60.0) * facing +
-                                position_x,
-                            lookup_orientation_sine_quantized_abs(180.0 - packet[0]) *
-                                    (packet[1] * 60.0) +
-                                position_y,
-                            facing, 1, packet, 3);
+                        params[SpawnParamHeading] = index * 60.0 + angle_0;
+                        params[SpawnParamSpeed] = 30.0f;
+                        params[SpawnParamVariant] = 17.0f;
+                        spawn_parented_related_object(SuikaStoryObjectMillionOni,
+                                                      lookup_orientation_cosine_quantized_abs(
+                                                          180.0 - params[SpawnParamHeading]) *
+                                                              (params[SpawnParamSpeed] * 60.0) *
+                                                              facing +
+                                                          position_x,
+                                                      lookup_orientation_sine_quantized_abs(
+                                                          180.0 - params[SpawnParamHeading]) *
+                                                              (params[SpawnParamSpeed] * 60.0) +
+                                                          position_y,
+                                                      facing, 1, params, 3);
                     }
                     angle_0 += 3.0;
                 }
                 if (sequence_time % 8 == 0) {
-                    float packet[3] = {RANDOM_FLOAT(360), 15.0f, 11.0f};
+                    float params[3] = {RANDOM_FLOAT(360), 15.0f, 11.0f};
                     spawn_parented_related_object(SuikaStoryObjectMillionOni, position_x,
-                                                  position_y, facing, 1, packet, 3);
+                                                  position_y, facing, 1, params, 3);
                 }
                 if (owner_character->sequence_index != 2 || owner_character->frame_index < 1)
                     break;
-                float packet[3];
-                packet[1] = 10.0f;
-                packet[2] = 2.0f;
+                float params[3];
+                params[SpawnParamSpeed] = 10.0f;
+                params[SpawnParamVariant] = 2.0f;
                 float dx = (attack_state.opponent->position_x - position_x) * facing;
-                packet[0] =
+                params[SpawnParamHeading] =
                     -atan2_degrees(attack_state.opponent->position_y + 100.0 - position_y, dx);
                 spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x, position_y,
-                                                facing, 1, packet, 3);
+                                                facing, 1, params, 3);
                 owner_character->play_character_sound(17);
                 {
                     retire();
@@ -4330,13 +4360,13 @@ void SuikaObject::update_action()
                     retire();
                     return;
                 }
-                spawn_params[SpawnParamSpeed] *= 0.9f;
+                spawn_params[SpawnParamRadius1] *= 0.9f;
                 double x = lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]);
                 spawn_params = spawn_params;
-                position_x = x * spawn_params[SpawnParamSpeed] + parent_object->position_x;
+                position_x = x * spawn_params[SpawnParamRadius1] + parent_object->position_x;
                 position_y =
                     lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamSpeed] +
+                        spawn_params[SpawnParamRadius1] +
                     parent_object->position_y;
                 if (color_green >= 20) {
                     color_green -= 20;

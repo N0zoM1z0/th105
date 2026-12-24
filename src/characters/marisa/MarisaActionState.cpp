@@ -58,7 +58,7 @@ __forceinline void Marisa::decelerate(double step, bool clear)
     }
 }
 
-__forceinline void Marisa::spawn_offset(int object, int xoff, double height, float *packet,
+__forceinline void Marisa::spawn_offset(int object, int xoff, double height, float *params,
                                         int count)
 {
     spawn_owned_object_via_manager(
@@ -69,21 +69,21 @@ __forceinline void Marisa::spawn_offset(int object, int xoff, double height, flo
         height == 0.0  ? position_y
         : height < 0.0 ? static_cast<float>(position_y - (-height))
                        : static_cast<float>(position_y + height),
-        facing, 1, packet, count);
+        facing, 1, params, count);
 }
 
 __forceinline void Marisa::aimed_story_polaris_unique(int xoff, double height)
 {
     face_opponent_and_flip_horizontal_velocity();
     float dx = (peer()->position_x - position_x) * signed_facing();
-    float packet[3];
+    float params[3];
     angle_2 = -atan2_degrees(peer()->position_y - position_y, dx);
-    packet[0] = angle_2;
-    packet[1] = 15.0f;
-    packet[2] = static_cast<unsigned>(selector_random_roll(4));
-    spawn_offset(MarisaStoryObjectPolarisUnique, xoff, height, packet, 3);
-    packet[2] = 4.0f;
-    spawn_offset(MarisaStoryObjectPolarisUnique, xoff, height, packet, 3);
+    params[SpawnParamHeading] = angle_2;
+    params[SpawnParamSpeed] = 15.0f;
+    params[SpawnParamVariant] = static_cast<unsigned>(selector_random_roll(4));
+    spawn_offset(MarisaStoryObjectPolarisUnique, xoff, height, params, 3);
+    params[SpawnParamVariant] = 4.0f;
+    spawn_offset(MarisaStoryObjectPolarisUnique, xoff, height, params, 3);
     play_character_sound(0);
 }
 
@@ -112,18 +112,18 @@ __forceinline void Marisa::meteonic_debris_burst(bool air, bool phase)
                 emit_effect(CommonEffectSmokeD, position_x, position_y, facing, -1);
             if (air ? flag_4 == 1 : button_held == 1) {
                 double base = tilt_2 + 30.0;
-                float packet[3];
-                packet[0] = base - static_cast<float>(mt19937_next_u32() % 60u);
-                packet[1] = 15.0f;
-                packet[2] = static_cast<unsigned>(selector_random_roll(4));
-                spawn_offset(MarisaObjectMeteonicDebris, 44, 85.0, packet, 3);
+                float params[3];
+                params[SpawnParamHeading] = base - static_cast<float>(mt19937_next_u32() % 60u);
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = static_cast<unsigned>(selector_random_roll(4));
+                spawn_offset(MarisaObjectMeteonicDebris, 44, 85.0, params, 3);
             } else {
                 double base = tilt_2 + 30.0;
-                float packet[3];
-                packet[0] = base - static_cast<float>(mt19937_next_u32() % 60u);
-                packet[1] = 15.0f;
-                packet[2] = static_cast<unsigned>(selector_random_roll(4));
-                spawn_offset(MarisaObjectMeteonicDebris, 44, 85.0, packet, 3);
+                float params[3];
+                params[SpawnParamHeading] = base - static_cast<float>(mt19937_next_u32() % 60u);
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = static_cast<unsigned>(selector_random_roll(4));
+                spawn_offset(MarisaObjectMeteonicDebris, 44, 85.0, params, 3);
             }
         }
         ++count_0;
@@ -132,12 +132,12 @@ __forceinline void Marisa::meteonic_debris_burst(bool air, bool phase)
 
 __forceinline void Marisa::rising_trail()
 {
-    float packet[3];
-    packet[0] = static_cast<float>(mt19937_next_u32() % 60u) + 95.0 - 30.0;
+    float params[3];
+    params[SpawnParamHeading] = static_cast<float>(mt19937_next_u32() % 60u) + 95.0 - 30.0;
     float speed = (static_cast<float>(static_cast<unsigned>(selector_random_roll(100)))) * 0.1f;
-    packet[1] = speed + 10.0;
-    packet[2] = mt19937_next_u32() & 3u;
-    spawn_offset(MarisaObjectWitchLeyLineA, 40, 51.0, packet, 3);
+    params[SpawnParamSpeed] = speed + 10.0;
+    params[SpawnParamVariant] = mt19937_next_u32() & 3u;
+    spawn_offset(MarisaObjectWitchLeyLineA, 40, 51.0, params, 3);
 }
 
 __forceinline void Marisa::aim_short(short low, short high)
@@ -158,8 +158,8 @@ __forceinline void Marisa::shot_b_fan(int xoff, double height, int angle_step)
             if (count_0 % 3 == 1 && count_1 < 3) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
-                float packet[3] = {tilt_2 + angle_step * count_1, 2.0f, 0.0f};
-                spawn_offset(MarisaObjectShotB, xoff, height, packet, 3);
+                float params[3] = {tilt_2 + angle_step * count_1, 2.0f, 0.0f};
+                spawn_offset(MarisaObjectShotB, xoff, height, params, 3);
                 play_character_sound(0);
                 ++count_1;
             }
@@ -167,8 +167,8 @@ __forceinline void Marisa::shot_b_fan(int xoff, double height, int angle_step)
             if (count_0 % 3 == 1 && count_1 < 5) {
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 charge_card_gauge(10);
-                float packet[3] = {tilt_2 + angle_step * count_1, 2.0f, 0.0f};
-                spawn_offset(MarisaObjectShotB, xoff, height, packet, 3);
+                float params[3] = {tilt_2 + angle_step * count_1, 2.0f, 0.0f};
+                spawn_offset(MarisaObjectShotB, xoff, height, params, 3);
                 play_character_sound(0);
                 ++count_1;
             }
@@ -1280,8 +1280,8 @@ void Marisa::update_action()
                 velocity_x = -8.0f;
                 velocity_y = 7.0f;
                 acceleration_y = 0.5f;
-                float packet[3] = {0.0f, 0.0f, 1.0f};
-                spawn_offset(MarisaObjectMeleeB, 67, 110.0, packet, 3);
+                float params[3] = {0.0f, 0.0f, 1.0f};
+                spawn_offset(MarisaObjectMeleeB, 67, 110.0, params, 3);
             }
         }
         if (sequence_index == 1) {
@@ -1301,10 +1301,10 @@ void Marisa::update_action()
                 velocity_y = 7.0f;
                 acceleration_y = 0.5f;
                 // Only slots 0 and 1 are written, but the count is 3.
-                float packet[3];
-                packet[0] = 0.0f;
-                packet[1] = 20.0f;
-                spawn_offset(MarisaObjectMeleeA, 67, 110.0, packet, 3);
+                float params[3];
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 20.0f;
+                spawn_offset(MarisaObjectMeleeA, 67, 110.0, params, 3);
             }
         }
         return;
@@ -1334,8 +1334,8 @@ void Marisa::update_action()
                 velocity_x = -4.0f;
                 velocity_y = 8.0f;
                 acceleration_y = 0.5f;
-                float packet[3] = {60.0f, 1.0f, 1.0f};
-                spawn_offset(MarisaObjectMeleeB, 30, 30.0, packet, 3);
+                float params[3] = {60.0f, 1.0f, 1.0f};
+                spawn_offset(MarisaObjectMeleeB, 30, 30.0, params, 3);
             }
         }
         if (sequence_index == 1) {
@@ -1355,10 +1355,10 @@ void Marisa::update_action()
                 velocity_y = 8.0f;
                 acceleration_y = 0.5f;
                 // Only slots 0 and 1 are written, but the count is 3.
-                float packet[3];
-                packet[0] = 60.0f;
-                packet[1] = 20.0f;
-                spawn_offset(MarisaObjectMeleeA, 30, 30.0, packet, 3);
+                float params[3];
+                params[SpawnParamHeading] = 60.0f;
+                params[SpawnParamSpeed] = 20.0f;
+                spawn_offset(MarisaObjectMeleeA, 30, 30.0, params, 3);
             }
         }
         return;
@@ -1446,9 +1446,9 @@ void Marisa::update_action()
         if (!frame_timer) {
             if (frame_index == 4) {
                 velocity_x = 15.0f;
-                float packet[3] = {0.0f, 0.0f, 0.0f};
+                float params[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(MarisaObjectMeleeB, position_x, position_y, facing,
-                                               1, packet, 3);
+                                               1, params, 3);
             }
             if (!frame_timer && frame_index == 5) {
                 play_shared_sound(SystemSoundSwingHeavy);
@@ -1510,11 +1510,11 @@ void Marisa::update_action()
                 attack_state.collision_result = th105::CollisionHitConfirm;
                 play_character_sound(0);
                 charge_card_gauge(5);
-                float packet[3];
-                packet[0] = static_cast<float>(mt19937_next_u32() % 30u) - 15.0;
-                packet[1] = 15 + 2 * count_1;
-                packet[2] = static_cast<float>(mt19937_next_u32() & 3u) + 2.0;
-                spawn_offset(MarisaObjectShotB, 87, 67.0, packet, 3);
+                float params[3];
+                params[SpawnParamHeading] = static_cast<float>(mt19937_next_u32() % 30u) - 15.0;
+                params[SpawnParamSpeed] = 15 + 2 * count_1;
+                params[SpawnParamVariant] = static_cast<float>(mt19937_next_u32() & 3u) + 2.0;
+                spawn_offset(MarisaObjectShotB, 87, 67.0, params, 3);
                 count_0 = 4;
                 ++count_1;
             }
@@ -1613,8 +1613,8 @@ void Marisa::update_action()
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 6) {
             play_character_sound(1);
-            float packet[3] = {0.0f, 2.0f, 1.0f};
-            spawn_offset(MarisaObjectMeleeB, 106, 103.0, packet, 3);
+            float params[3] = {0.0f, 2.0f, 1.0f};
+            spawn_offset(MarisaObjectMeleeB, 106, 103.0, params, 3);
         }
         return;
     case FighterAirShot4B:
@@ -1639,11 +1639,11 @@ void Marisa::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             charge_card_gauge(50);
             if (flag_4) {
-                float packet[3] = {tilt_2, 5.0f, 1.0f};
-                spawn_offset(MarisaObjectShotC, 44, 85.0, packet, 3);
+                float params[3] = {tilt_2, 5.0f, 1.0f};
+                spawn_offset(MarisaObjectShotC, 44, 85.0, params, 3);
             } else {
-                float packet[3] = {tilt_2, 5.0f, 0.0f};
-                spawn_offset(MarisaObjectShotC, 44, 85.0, packet, 3);
+                float params[3] = {tilt_2, 5.0f, 0.0f};
+                spawn_offset(MarisaObjectShotC, 44, 85.0, params, 3);
             }
         }
         if (advance_animation())
@@ -1689,14 +1689,14 @@ void Marisa::update_action()
             flag_4 = 1;
         if (sequence_index == 2 && frame_index == 1 && !frame_timer) {
             play_character_sound(7);
-            float packet[3] = {0.0f, 0.0f, 0.0f};
+            float params[3] = {0.0f, 0.0f, 0.0f};
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
             if (flag_4 == 1)
-                spawn_offset(MarisaObjectShot2C, 70, 162.0, packet, 3);
+                spawn_offset(MarisaObjectShot2C, 70, 162.0, params, 3);
             else
-                spawn_offset(MarisaObjectShot2C, 70, 162.0, packet, 3);
+                spawn_offset(MarisaObjectShot2C, 70, 162.0, params, 3);
         }
         if (advance_animation())
             set_action(FighterStand);
@@ -1724,11 +1724,11 @@ void Marisa::update_action()
             aim_short(-40, 40);
             play_character_sound(2);
             if (flag_4) {
-                float packet[3] = {tilt_2, 0.0f, 1.0f};
-                spawn_offset(MarisaObjectShotC, 48, 104.0, packet, 3);
+                float params[3] = {tilt_2, 0.0f, 1.0f};
+                spawn_offset(MarisaObjectShotC, 48, 104.0, params, 3);
             } else {
-                float packet[3] = {tilt_2, 0.0f, 0.0f};
-                spawn_offset(MarisaObjectShotC, 48, 104.0, packet, 3);
+                float params[3] = {tilt_2, 0.0f, 0.0f};
+                spawn_offset(MarisaObjectShotC, 48, 104.0, params, 3);
             }
         }
         if (advance_animation())
@@ -1777,11 +1777,11 @@ void Marisa::update_action()
             consume_spirit(200, 60);
             charge_card_gauge(50);
             if (flag_4 == 1) {
-                float packet[3] = {tilt_2, 2.0f, 0.0f};
-                spawn_offset(MarisaObjectShot6C, 48, 104.0, packet, 3);
+                float params[3] = {tilt_2, 2.0f, 0.0f};
+                spawn_offset(MarisaObjectShot6C, 48, 104.0, params, 3);
             } else {
-                float packet[3] = {tilt_2, 2.0f, 0.0f};
-                spawn_offset(MarisaObjectShot6C, 48, 104.0, packet, 3);
+                float params[3] = {tilt_2, 2.0f, 0.0f};
+                spawn_offset(MarisaObjectShot6C, 48, 104.0, params, 3);
             }
         }
         if (advance_animation())
@@ -1821,11 +1821,11 @@ void Marisa::update_action()
             velocity_x = -4.0f;
             velocity_y = 8.0f;
             acceleration_y = 0.5f;
-            float packet[3] = {60.0f, 0.0f, 0.0f};
+            float params[3] = {60.0f, 0.0f, 0.0f};
             attack_state.collision_result = th105::CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            spawn_offset(MarisaObjectShotC, 30, 30.0, packet, 3);
+            spawn_offset(MarisaObjectShotC, 30, 30.0, params, 3);
         }
         return;
     case FighterDashShotC:
@@ -1835,8 +1835,8 @@ void Marisa::update_action()
             set_action(FighterStand);
         if (!frame_timer) {
             if (frame_index == 4) {
-                float packet[3] = {0.0f, 0.0f, 0.0f};
-                spawn_offset(MarisaObjectMeleeB, 0, 0.0, packet, 3);
+                float params[3] = {0.0f, 0.0f, 0.0f};
+                spawn_offset(MarisaObjectMeleeB, 0, 0.0, params, 3);
             }
             if (!frame_timer && frame_index == 5) {
                 play_shared_sound(SystemSoundSwingHeavy);
@@ -1983,11 +1983,12 @@ void Marisa::update_action()
                 return;
             }
             if (sequence_time % 3 == 0) {
-                float packet[3];
-                packet[0] = static_cast<float>(mt19937_next_u32() % 60u) + 180.0 - 30.0;
-                packet[1] = 15.0f;
-                packet[2] = mt19937_next_u32() & 3u;
-                spawn_offset(MarisaObjectWitchLeyLineA, -95, 100.0, packet, 3);
+                float params[3];
+                params[SpawnParamHeading] =
+                    static_cast<float>(mt19937_next_u32() % 60u) + 180.0 - 30.0;
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = mt19937_next_u32() & 3u;
+                spawn_offset(MarisaObjectWitchLeyLineA, -95, 100.0, params, 3);
             }
             if (attack_state.collision_result != 0 &&
                 attack_state.collision_result != th105::CollisionHitConfirm &&
@@ -2013,8 +2014,8 @@ void Marisa::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
-            float packet[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(MarisaObjectWitchLeyLineB, 109, 84.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 0.0f};
+            spawn_offset(MarisaObjectWitchLeyLineB, 109, 84.0, params, 3);
             double y = position_y;
             if (stage_surface_height_at_x(this) == y)
                 emit_effect(CommonEffectSmokeA, 200 * signed_facing() + position_x, position_y,
@@ -2057,8 +2058,8 @@ void Marisa::update_action()
         if (entry(1)) {
             charge_card_gauge(50);
             // Four stores, while the requested count is three.
-            float packet[4] = {0.0f, 27.5f, 0.0f, 0.0f};
-            spawn_offset(MarisaObjectRadialStrike, 109, 84.0, packet, 3);
+            float params[4] = {0.0f, 27.5f, 0.0f, 0.0f};
+            spawn_offset(MarisaObjectRadialStrike, 109, 84.0, params, 3);
             emit_effect(CommonEffectSmokeB, 200 * signed_facing() + position_x, position_y, facing,
                         -1);
             velocity_x = -7.5f;
@@ -2084,8 +2085,8 @@ void Marisa::update_action()
             set_action(FighterStand);
         if (entry(1)) {
             charge_card_gauge(50);
-            float packet[4] = {-30.0f, 27.5f, 0.0f, 0.0f};
-            spawn_offset(MarisaObjectRadialStrike, 109, 84.0, packet, 3);
+            float params[4] = {-30.0f, 27.5f, 0.0f, 0.0f};
+            spawn_offset(MarisaObjectRadialStrike, 109, 84.0, params, 3);
             emit_effect(CommonEffectSmokeB, 200 * signed_facing() + position_x, position_y, facing,
                         -1);
             velocity_x = -7.5f;
@@ -2128,10 +2129,10 @@ void Marisa::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
-            float packet[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(MarisaObjectUpSweep, 50, 50.0, packet, 3);
-            packet[2] = 1.0f;
-            spawn_offset(MarisaObjectUpSweep, 50, 50.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 0.0f};
+            spawn_offset(MarisaObjectUpSweep, 50, 50.0, params, 3);
+            params[SpawnParamVariant] = 1.0f;
+            spawn_offset(MarisaObjectUpSweep, 50, 50.0, params, 3);
             velocity_x = 17.5f;
             velocity_y = 12.5f;
             acceleration_y = 0.45f;
@@ -2165,8 +2166,8 @@ void Marisa::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
-            float packet[3] = {-85.0f, 0.0f, 1.0f};
-            spawn_offset(MarisaObjectWitchLeyLineB, 61, 232.0, packet, 3);
+            float params[3] = {-85.0f, 0.0f, 1.0f};
+            spawn_offset(MarisaObjectWitchLeyLineB, 61, 232.0, params, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             play_character_sound(5);
             consume_spirit(200, 120);
@@ -2199,8 +2200,8 @@ void Marisa::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
-            float packet[3] = {-85.0f, 0.0f, 1.0f};
-            spawn_offset(MarisaObjectWitchLeyLineB, 61, 232.0, packet, 3);
+            float params[3] = {-85.0f, 0.0f, 1.0f};
+            spawn_offset(MarisaObjectWitchLeyLineB, 61, 232.0, params, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             play_character_sound(5);
             consume_spirit(200, 120);
@@ -2235,16 +2236,16 @@ void Marisa::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
-            float packet[3];
-            packet[0] = -85.0f;
-            packet[1] = 0.0f;
+            float params[3];
+            params[SpawnParamHeading] = -85.0f;
+            params[SpawnParamSpeed] = 0.0f;
             if (skill_levels[MarisaLevelBaskySweeper] >= 4)
-                packet[2] = 5.0f;
+                params[SpawnParamVariant] = 5.0f;
             if (skill_levels[MarisaLevelBaskySweeper] <= 3)
-                packet[2] = 4.0f;
+                params[SpawnParamVariant] = 4.0f;
             if (skill_levels[MarisaLevelBaskySweeper] <= 1)
-                packet[2] = 3.0f;
-            spawn_offset(MarisaObjectWitchLeyLineB, 61, 232.0, packet, 3);
+                params[SpawnParamVariant] = 3.0f;
+            spawn_offset(MarisaObjectWitchLeyLineB, 61, 232.0, params, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             play_character_sound(28);
             consume_spirit(200, 120);
@@ -2280,8 +2281,8 @@ void Marisa::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
-            float packet[3] = {-85.0f, 0.0f, 3.0f};
-            spawn_offset(MarisaObjectWitchLeyLineB, 61, 232.0, packet, 3);
+            float params[3] = {-85.0f, 0.0f, 3.0f};
+            spawn_offset(MarisaObjectWitchLeyLineB, 61, 232.0, params, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             play_character_sound(28);
             consume_spirit(200, 120);
@@ -2300,8 +2301,8 @@ void Marisa::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 5) {
-            float packet[3] = {-70.0f, 30.0f, 0.0f};
-            spawn_offset(MarisaObjectStellarMissile, 18, 164.0, packet, 3);
+            float params[3] = {-70.0f, 30.0f, 0.0f};
+            spawn_offset(MarisaObjectStellarMissile, 18, 164.0, params, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             play_character_sound(30);
             consume_spirit(200, 120);
@@ -2315,8 +2316,8 @@ void Marisa::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 5) {
-            float packet[3] = {-70.0f, 50.0f, 0.0f};
-            spawn_offset(MarisaObjectStellarMissile, 18, 164.0, packet, 3);
+            float params[3] = {-70.0f, 50.0f, 0.0f};
+            spawn_offset(MarisaObjectStellarMissile, 18, 164.0, params, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             play_character_sound(30);
             consume_spirit(200, 120);
@@ -2339,8 +2340,8 @@ void Marisa::update_action()
             charge_card_gauge(50);
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float packet[3] = {4.0f, 0.0f, 0.0f};
-            spawn_offset(MarisaObjectGroundStardust, 70, 165.0, packet, 3);
+            float params[3] = {4.0f, 0.0f, 0.0f};
+            spawn_offset(MarisaObjectGroundStardust, 70, 165.0, params, 3);
             play_character_sound(7);
         }
         if (sequence_index == 1 && !frame_index && !button_held) {
@@ -2363,8 +2364,8 @@ void Marisa::update_action()
             charge_card_gauge(50);
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float packet[3] = {10.0f, 0.0f, 0.0f};
-            spawn_offset(MarisaObjectGroundStardust, 70, 165.0, packet, 3);
+            float params[3] = {10.0f, 0.0f, 0.0f};
+            spawn_offset(MarisaObjectGroundStardust, 70, 165.0, params, 3);
             play_character_sound(7);
         }
         if (sequence_index == 1 && !frame_index && !button_held) {
@@ -2399,8 +2400,8 @@ void Marisa::update_action()
             velocity_y = 8.0f;
             acceleration_y = 0.5f;
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float packet[3] = {0.0f, 0.0f, 1.0f};
-            spawn_offset(MarisaObjectGroundStardust, 30, 62.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 1.0f};
+            spawn_offset(MarisaObjectGroundStardust, 30, 62.0, params, 3);
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2420,8 +2421,8 @@ void Marisa::update_action()
             charge_card_gauge(50);
             consume_spirit(200, 120);
             attack_state.collision_result = th105::CollisionHitConfirm;
-            float packet = 0.0f;
-            spawn_offset(MarisaObjectDevildomTorchB, 70, 165.0, &packet, 1);
+            float params = 0.0f;
+            spawn_offset(MarisaObjectDevildomTorchB, 70, 165.0, &params, 1);
             play_character_sound(7);
         }
         if (sequence_index == 1 && !frame_index && !button_held) {
@@ -2473,11 +2474,11 @@ void Marisa::update_action()
         if (advance_animation())
             set_action(FighterFall);
         if (!frame_timer && frame_index == 5) {
-            float packet[3];
-            packet[0] = -90.0f;
-            packet[1] = 20.0f;
-            packet[2] = static_cast<unsigned>(selector_random_roll(6));
-            spawn_offset(MarisaObjectUnlistedSkillSlot3, 53, 124.0, packet, 3);
+            float params[3];
+            params[SpawnParamHeading] = -90.0f;
+            params[SpawnParamSpeed] = 20.0f;
+            params[SpawnParamVariant] = static_cast<unsigned>(selector_random_roll(6));
+            spawn_offset(MarisaObjectUnlistedSkillSlot3, 53, 124.0, params, 3);
         }
         return;
     case FighterSkillSlot3First + 11:
@@ -2486,11 +2487,11 @@ void Marisa::update_action()
         if (advance_animation())
             set_action(FighterFall);
         if (!frame_timer && frame_index == 5) {
-            float packet[3];
-            packet[0] = 180.0f;
-            packet[1] = 20.0f;
-            packet[2] = static_cast<unsigned>(selector_random_roll(6));
-            spawn_offset(MarisaObjectUnlistedSkillSlot3, 53, 124.0, packet, 3);
+            float params[3];
+            params[SpawnParamHeading] = 180.0f;
+            params[SpawnParamSpeed] = 20.0f;
+            params[SpawnParamVariant] = static_cast<unsigned>(selector_random_roll(6));
+            spawn_offset(MarisaObjectUnlistedSkillSlot3, 53, 124.0, params, 3);
         }
         return;
     case MarisaSkillMeteonicDebris: {
@@ -2517,8 +2518,8 @@ void Marisa::update_action()
             }
         }
         if (entry(1)) {
-            float packet[3] = {0.0f, 0.0f, 4.0f};
-            spawn_offset(MarisaObjectMeteonicDebris, -24, 95.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 4.0f};
+            spawn_offset(MarisaObjectMeteonicDebris, -24, 95.0, params, 3);
         }
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             count_0 = 1;
@@ -2555,8 +2556,8 @@ void Marisa::update_action()
             }
         }
         if (entry(1)) {
-            float packet[3] = {0.0f, 0.0f, 4.0f};
-            spawn_offset(MarisaObjectMeteonicDebris, -24, 95.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 4.0f};
+            spawn_offset(MarisaObjectMeteonicDebris, -24, 95.0, params, 3);
         }
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             count_0 = 1;
@@ -2608,8 +2609,8 @@ void Marisa::update_action()
             }
         }
         if (entry(1)) {
-            float packet[3] = {0.0f, 0.0f, 4.0f};
-            spawn_offset(MarisaObjectMeteonicDebris, -23, 107.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 4.0f};
+            spawn_offset(MarisaObjectMeteonicDebris, -23, 107.0, params, 3);
         }
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             count_0 = 1;
@@ -2662,8 +2663,8 @@ void Marisa::update_action()
             }
         }
         if (entry(1)) {
-            float packet[3] = {0.0f, 0.0f, 4.0f};
-            spawn_offset(MarisaObjectMeteonicDebris, -23, 107.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 4.0f};
+            spawn_offset(MarisaObjectMeteonicDebris, -23, 107.0, params, 3);
         }
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             count_0 = 1;
@@ -2690,30 +2691,30 @@ void Marisa::update_action()
             aim_short(-10, 10);
             play_character_sound(4);
             consume_spirit(200, 60);
-            float packet[3];
-            packet[0] = 0.0f;
-            packet[1] = 0.0f;
+            float params[3];
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 0.0f;
             if (skill_levels[MarisaLevelNarrowSpark] <= 3)
-                packet[2] = 0.0f;
+                params[SpawnParamVariant] = 0.0f;
             else
-                packet[2] = 6.0f;
+                params[SpawnParamVariant] = 6.0f;
             // Direction and Y are captured before either request.
             int direction = static_cast<unsigned char>(facing);
             double y = position_y + 85.0;
             if (flag_4 == 1)
                 spawn_owned_object_via_manager(
                     MarisaObjectNarrowSpark, 44 * static_cast<signed char>(direction) + position_x,
-                    y, direction, 1, packet, 3);
+                    y, direction, 1, params, 3);
             else
                 spawn_owned_object_via_manager(
                     MarisaObjectNarrowSpark, 44 * static_cast<signed char>(direction) + position_x,
-                    y, direction, 1, packet, 3);
+                    y, direction, 1, params, 3);
         }
         if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
-            float packet[3] = {0.0f, 0.0f, 4.0f};
-            spawn_offset(MarisaObjectNarrowSpark, -24, 95.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 4.0f};
+            spawn_offset(MarisaObjectNarrowSpark, -24, 95.0, params, 3);
         }
         if (sequence_index == 1 && sequence_time > 10 && (!button_held || sequence_time > 25))
             next_sequence_block();
@@ -2735,30 +2736,30 @@ void Marisa::update_action()
             aim_short(-10, 10);
             play_character_sound(4);
             consume_spirit(200, 60);
-            float packet[3];
-            packet[0] = 0.0f;
-            packet[1] = 0.0f;
+            float params[3];
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 0.0f;
             if (skill_levels[MarisaLevelNarrowSpark] <= 3)
-                packet[2] = 0.0f;
+                params[SpawnParamVariant] = 0.0f;
             else
-                packet[2] = 6.0f;
+                params[SpawnParamVariant] = 6.0f;
             // Direction and Y are captured before either request.
             int direction = static_cast<unsigned char>(facing);
             double y = position_y + 85.0;
             if (flag_4 == 1)
                 spawn_owned_object_via_manager(
                     MarisaObjectNarrowSpark, 44 * static_cast<signed char>(direction) + position_x,
-                    y, direction, 1, packet, 3);
+                    y, direction, 1, params, 3);
             else
                 spawn_owned_object_via_manager(
                     MarisaObjectNarrowSpark, 44 * static_cast<signed char>(direction) + position_x,
-                    y, direction, 1, packet, 3);
+                    y, direction, 1, params, 3);
         }
         if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
-            float packet[3] = {0.0f, 0.0f, 4.0f};
-            spawn_offset(MarisaObjectNarrowSpark, -24, 95.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 4.0f};
+            spawn_offset(MarisaObjectNarrowSpark, -24, 95.0, params, 3);
         }
         if (sequence_index == 1 && sequence_time > 10 && (!button_held || sequence_time > 25))
             next_sequence_block();
@@ -2791,30 +2792,30 @@ void Marisa::update_action()
             }
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            float packet[3];
-            packet[0] = 0.0f;
-            packet[1] = 0.0f;
+            float params[3];
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 0.0f;
             if (skill_levels[MarisaLevelNarrowSpark] <= 3)
-                packet[2] = 0.0f;
+                params[SpawnParamVariant] = 0.0f;
             else
-                packet[2] = 6.0f;
+                params[SpawnParamVariant] = 6.0f;
             // Direction and Y are captured before either request.
             int direction = static_cast<unsigned char>(facing);
             double y = position_y + 104.0;
             if (flag_4 == 1)
                 spawn_owned_object_via_manager(
                     MarisaObjectNarrowSpark, 48 * static_cast<signed char>(direction) + position_x,
-                    y, direction, 1, packet, 3);
+                    y, direction, 1, params, 3);
             else
                 spawn_owned_object_via_manager(
                     MarisaObjectNarrowSpark, 48 * static_cast<signed char>(direction) + position_x,
-                    y, direction, 1, packet, 3);
+                    y, direction, 1, params, 3);
         }
         if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
-            float packet[3] = {0.0f, 0.0f, 4.0f};
-            spawn_offset(MarisaObjectNarrowSpark, -48, 104.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 4.0f};
+            spawn_offset(MarisaObjectNarrowSpark, -48, 104.0, params, 3);
         }
         if (entry(5)) {
             set_action(FighterFall);
@@ -2853,30 +2854,30 @@ void Marisa::update_action()
             }
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            float packet[3];
-            packet[0] = 0.0f;
-            packet[1] = 0.0f;
+            float params[3];
+            params[SpawnParamHeading] = 0.0f;
+            params[SpawnParamSpeed] = 0.0f;
             if (skill_levels[MarisaLevelNarrowSpark] <= 3)
-                packet[2] = 0.0f;
+                params[SpawnParamVariant] = 0.0f;
             else
-                packet[2] = 6.0f;
+                params[SpawnParamVariant] = 6.0f;
             // Direction and Y are captured before either request.
             int direction = static_cast<unsigned char>(facing);
             double y = position_y + 104.0;
             if (flag_4 == 1)
                 spawn_owned_object_via_manager(
                     MarisaObjectNarrowSpark, 48 * static_cast<signed char>(direction) + position_x,
-                    y, direction, 1, packet, 3);
+                    y, direction, 1, params, 3);
             else
                 spawn_owned_object_via_manager(
                     MarisaObjectNarrowSpark, 48 * static_cast<signed char>(direction) + position_x,
-                    y, direction, 1, packet, 3);
+                    y, direction, 1, params, 3);
         }
         if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
-            float packet[3] = {0.0f, 0.0f, 4.0f};
-            spawn_offset(MarisaObjectNarrowSpark, -48, 104.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 4.0f};
+            spawn_offset(MarisaObjectNarrowSpark, -48, 104.0, params, 3);
         }
         if (entry(5)) {
             set_action(FighterFall);
@@ -2900,56 +2901,56 @@ void Marisa::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             play_character_sound(34);
             consume_spirit(200, 60);
-            float packet[3] = {30.0f, 0.0f, 4.0f};
+            float params[3] = {30.0f, 0.0f, 4.0f};
             if (flag_4 == 1) {
-                spawn_offset(MarisaObjectGreenSpread, 44, 85.0, packet, 3);
+                spawn_offset(MarisaObjectGreenSpread, 44, 85.0, params, 3);
                 {
                     float n = 0.0f;
                     do {
-                        packet[1] = n * 5.0 + 10.0;
+                        params[SpawnParamAmplitude1] = n * 5.0 + 10.0;
                         if (skill_levels[MarisaLevelGreenSpread] <= 3)
-                            packet[2] = 0.0f;
+                            params[SpawnParamVariant] = 0.0f;
                         else
-                            packet[2] = 6.0f;
-                        spawn_offset(MarisaObjectGreenSpread, 44, 85.0, packet, 3);
+                            params[SpawnParamVariant] = 6.0f;
+                        spawn_offset(MarisaObjectGreenSpread, 44, 85.0, params, 3);
                         n += 1.0;
                     } while (n < 3.0f);
                 }
                 {
                     float n = 0.0f;
                     do {
-                        packet[1] = -n * 5.0 - 10.0;
+                        params[SpawnParamAmplitude1] = -n * 5.0 - 10.0;
                         if (skill_levels[MarisaLevelGreenSpread] <= 3)
-                            packet[2] = 0.0f;
+                            params[SpawnParamVariant] = 0.0f;
                         else
-                            packet[2] = 6.0f;
-                        spawn_offset(MarisaObjectGreenSpread, 44, 85.0, packet, 3);
+                            params[SpawnParamVariant] = 6.0f;
+                        spawn_offset(MarisaObjectGreenSpread, 44, 85.0, params, 3);
                         n += 1.0;
                     } while (n < 3.0f);
                 }
             } else {
-                spawn_offset(MarisaObjectGreenSpread, 44, 85.0, packet, 3);
+                spawn_offset(MarisaObjectGreenSpread, 44, 85.0, params, 3);
                 {
                     float n = 0.0f;
                     do {
-                        packet[1] = n * 5.0 + 10.0;
+                        params[SpawnParamAmplitude1] = n * 5.0 + 10.0;
                         if (skill_levels[MarisaLevelGreenSpread] <= 3)
-                            packet[2] = 0.0f;
+                            params[SpawnParamVariant] = 0.0f;
                         else
-                            packet[2] = 6.0f;
-                        spawn_offset(MarisaObjectGreenSpread, 44, 85.0, packet, 3);
+                            params[SpawnParamVariant] = 6.0f;
+                        spawn_offset(MarisaObjectGreenSpread, 44, 85.0, params, 3);
                         n += 1.0;
                     } while (n < 3.0f);
                 }
                 {
                     float n = 0.0f;
                     do {
-                        packet[1] = -n * 5.0 - 10.0;
+                        params[SpawnParamAmplitude1] = -n * 5.0 - 10.0;
                         if (skill_levels[MarisaLevelGreenSpread] <= 3)
-                            packet[2] = 0.0f;
+                            params[SpawnParamVariant] = 0.0f;
                         else
-                            packet[2] = 6.0f;
-                        spawn_offset(MarisaObjectGreenSpread, 44, 85.0, packet, 3);
+                            params[SpawnParamVariant] = 6.0f;
+                        spawn_offset(MarisaObjectGreenSpread, 44, 85.0, params, 3);
                         n += 1.0;
                     } while (n < 3.0f);
                 }
@@ -2973,56 +2974,56 @@ void Marisa::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             play_character_sound(34);
             consume_spirit(200, 60);
-            float packet[3] = {45.0f, 0.0f, 4.0f};
+            float params[3] = {45.0f, 0.0f, 4.0f};
             if (flag_4 == 1) {
-                spawn_offset(MarisaObjectGreenSpread, 44, 85.0, packet, 3);
+                spawn_offset(MarisaObjectGreenSpread, 44, 85.0, params, 3);
                 {
                     float n = 0.0f;
                     do {
-                        packet[1] = n * 5.0 + 20.0;
+                        params[SpawnParamAmplitude1] = n * 5.0 + 20.0;
                         if (skill_levels[MarisaLevelGreenSpread] <= 3)
-                            packet[2] = 0.0f;
+                            params[SpawnParamVariant] = 0.0f;
                         else
-                            packet[2] = 6.0f;
-                        spawn_offset(MarisaObjectGreenSpread, 44, 85.0, packet, 3);
+                            params[SpawnParamVariant] = 6.0f;
+                        spawn_offset(MarisaObjectGreenSpread, 44, 85.0, params, 3);
                         n += 1.0;
                     } while (n < 3.0f);
                 }
                 {
                     float n = 0.0f;
                     do {
-                        packet[1] = -n * 5.0 - 20.0;
+                        params[SpawnParamAmplitude1] = -n * 5.0 - 20.0;
                         if (skill_levels[MarisaLevelGreenSpread] <= 3)
-                            packet[2] = 0.0f;
+                            params[SpawnParamVariant] = 0.0f;
                         else
-                            packet[2] = 6.0f;
-                        spawn_offset(MarisaObjectGreenSpread, 44, 85.0, packet, 3);
+                            params[SpawnParamVariant] = 6.0f;
+                        spawn_offset(MarisaObjectGreenSpread, 44, 85.0, params, 3);
                         n += 1.0;
                     } while (n < 3.0f);
                 }
             } else {
-                spawn_offset(MarisaObjectGreenSpread, 44, 85.0, packet, 3);
+                spawn_offset(MarisaObjectGreenSpread, 44, 85.0, params, 3);
                 {
                     float n = 0.0f;
                     do {
-                        packet[1] = n * 5.0 + 20.0;
+                        params[SpawnParamAmplitude1] = n * 5.0 + 20.0;
                         if (skill_levels[MarisaLevelGreenSpread] <= 3)
-                            packet[2] = 0.0f;
+                            params[SpawnParamVariant] = 0.0f;
                         else
-                            packet[2] = 6.0f;
-                        spawn_offset(MarisaObjectGreenSpread, 44, 85.0, packet, 3);
+                            params[SpawnParamVariant] = 6.0f;
+                        spawn_offset(MarisaObjectGreenSpread, 44, 85.0, params, 3);
                         n += 1.0;
                     } while (n < 3.0f);
                 }
                 {
                     float n = 0.0f;
                     do {
-                        packet[1] = -n * 5.0 - 20.0;
+                        params[SpawnParamAmplitude1] = -n * 5.0 - 20.0;
                         if (skill_levels[MarisaLevelGreenSpread] <= 3)
-                            packet[2] = 0.0f;
+                            params[SpawnParamVariant] = 0.0f;
                         else
-                            packet[2] = 6.0f;
-                        spawn_offset(MarisaObjectGreenSpread, 44, 85.0, packet, 3);
+                            params[SpawnParamVariant] = 6.0f;
+                        spawn_offset(MarisaObjectGreenSpread, 44, 85.0, params, 3);
                         n += 1.0;
                     } while (n < 3.0f);
                 }
@@ -3058,56 +3059,56 @@ void Marisa::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             play_character_sound(34);
             consume_spirit(200, 60);
-            float packet[3] = {30.0f, 0.0f, 4.0f};
+            float params[3] = {30.0f, 0.0f, 4.0f};
             if (flag_4 == 1) {
-                spawn_offset(MarisaObjectGreenSpread, 44, 85.0, packet, 3);
+                spawn_offset(MarisaObjectGreenSpread, 44, 85.0, params, 3);
                 {
                     float n = 0.0f;
                     do {
-                        packet[1] = n * 5.0 + 10.0;
+                        params[SpawnParamAmplitude1] = n * 5.0 + 10.0;
                         if (skill_levels[MarisaLevelGreenSpread] <= 3)
-                            packet[2] = 0.0f;
+                            params[SpawnParamVariant] = 0.0f;
                         else
-                            packet[2] = 6.0f;
-                        spawn_offset(MarisaObjectGreenSpread, 48, 104.0, packet, 3);
+                            params[SpawnParamVariant] = 6.0f;
+                        spawn_offset(MarisaObjectGreenSpread, 48, 104.0, params, 3);
                         n += 1.0;
                     } while (n < 3.0f);
                 }
                 {
                     float n = 0.0f;
                     do {
-                        packet[1] = -n * 5.0 - 10.0;
+                        params[SpawnParamAmplitude1] = -n * 5.0 - 10.0;
                         if (skill_levels[MarisaLevelGreenSpread] <= 3)
-                            packet[2] = 0.0f;
+                            params[SpawnParamVariant] = 0.0f;
                         else
-                            packet[2] = 6.0f;
-                        spawn_offset(MarisaObjectGreenSpread, 48, 104.0, packet, 3);
+                            params[SpawnParamVariant] = 6.0f;
+                        spawn_offset(MarisaObjectGreenSpread, 48, 104.0, params, 3);
                         n += 1.0;
                     } while (n < 3.0f);
                 }
             } else {
-                spawn_offset(MarisaObjectGreenSpread, 44, 85.0, packet, 3);
+                spawn_offset(MarisaObjectGreenSpread, 44, 85.0, params, 3);
                 {
                     float n = 0.0f;
                     do {
-                        packet[1] = n * 5.0 + 10.0;
+                        params[SpawnParamAmplitude1] = n * 5.0 + 10.0;
                         if (skill_levels[MarisaLevelGreenSpread] <= 3)
-                            packet[2] = 0.0f;
+                            params[SpawnParamVariant] = 0.0f;
                         else
-                            packet[2] = 6.0f;
-                        spawn_offset(MarisaObjectGreenSpread, 48, 104.0, packet, 3);
+                            params[SpawnParamVariant] = 6.0f;
+                        spawn_offset(MarisaObjectGreenSpread, 48, 104.0, params, 3);
                         n += 1.0;
                     } while (n < 3.0f);
                 }
                 {
                     float n = 0.0f;
                     do {
-                        packet[1] = -n * 5.0 - 10.0;
+                        params[SpawnParamAmplitude1] = -n * 5.0 - 10.0;
                         if (skill_levels[MarisaLevelGreenSpread] <= 3)
-                            packet[2] = 0.0f;
+                            params[SpawnParamVariant] = 0.0f;
                         else
-                            packet[2] = 6.0f;
-                        spawn_offset(MarisaObjectGreenSpread, 48, 104.0, packet, 3);
+                            params[SpawnParamVariant] = 6.0f;
+                        spawn_offset(MarisaObjectGreenSpread, 48, 104.0, params, 3);
                         n += 1.0;
                     } while (n < 3.0f);
                 }
@@ -3149,56 +3150,56 @@ void Marisa::update_action()
             attack_state.collision_result = th105::CollisionHitConfirm;
             play_character_sound(34);
             consume_spirit(200, 60);
-            float packet[3] = {45.0f, 0.0f, 4.0f};
+            float params[3] = {45.0f, 0.0f, 4.0f};
             if (flag_4 == 1) {
-                spawn_offset(MarisaObjectGreenSpread, 44, 85.0, packet, 3);
+                spawn_offset(MarisaObjectGreenSpread, 44, 85.0, params, 3);
                 {
                     float n = 0.0f;
                     do {
-                        packet[1] = n * 5.0 + 20.0;
+                        params[SpawnParamAmplitude1] = n * 5.0 + 20.0;
                         if (skill_levels[MarisaLevelGreenSpread] <= 3)
-                            packet[2] = 0.0f;
+                            params[SpawnParamVariant] = 0.0f;
                         else
-                            packet[2] = 6.0f;
-                        spawn_offset(MarisaObjectGreenSpread, 48, 104.0, packet, 3);
+                            params[SpawnParamVariant] = 6.0f;
+                        spawn_offset(MarisaObjectGreenSpread, 48, 104.0, params, 3);
                         n += 1.0;
                     } while (n < 3.0f);
                 }
                 {
                     float n = 0.0f;
                     do {
-                        packet[1] = -n * 5.0 - 20.0;
+                        params[SpawnParamAmplitude1] = -n * 5.0 - 20.0;
                         if (skill_levels[MarisaLevelGreenSpread] <= 3)
-                            packet[2] = 0.0f;
+                            params[SpawnParamVariant] = 0.0f;
                         else
-                            packet[2] = 6.0f;
-                        spawn_offset(MarisaObjectGreenSpread, 48, 104.0, packet, 3);
+                            params[SpawnParamVariant] = 6.0f;
+                        spawn_offset(MarisaObjectGreenSpread, 48, 104.0, params, 3);
                         n += 1.0;
                     } while (n < 3.0f);
                 }
             } else {
-                spawn_offset(MarisaObjectGreenSpread, 44, 85.0, packet, 3);
+                spawn_offset(MarisaObjectGreenSpread, 44, 85.0, params, 3);
                 {
                     float n = 0.0f;
                     do {
-                        packet[1] = n * 5.0 + 20.0;
+                        params[SpawnParamAmplitude1] = n * 5.0 + 20.0;
                         if (skill_levels[MarisaLevelGreenSpread] <= 3)
-                            packet[2] = 0.0f;
+                            params[SpawnParamVariant] = 0.0f;
                         else
-                            packet[2] = 6.0f;
-                        spawn_offset(MarisaObjectGreenSpread, 48, 104.0, packet, 3);
+                            params[SpawnParamVariant] = 6.0f;
+                        spawn_offset(MarisaObjectGreenSpread, 48, 104.0, params, 3);
                         n += 1.0;
                     } while (n < 3.0f);
                 }
                 {
                     float n = 0.0f;
                     do {
-                        packet[1] = -n * 5.0 - 20.0;
+                        params[SpawnParamAmplitude1] = -n * 5.0 - 20.0;
                         if (skill_levels[MarisaLevelGreenSpread] <= 3)
-                            packet[2] = 0.0f;
+                            params[SpawnParamVariant] = 0.0f;
                         else
-                            packet[2] = 6.0f;
-                        spawn_offset(MarisaObjectGreenSpread, 48, 104.0, packet, 3);
+                            params[SpawnParamVariant] = 6.0f;
+                        spawn_offset(MarisaObjectGreenSpread, 48, 104.0, params, 3);
                         n += 1.0;
                     } while (n < 3.0f);
                 }
@@ -3221,19 +3222,19 @@ void Marisa::update_action()
     case FighterSkillActionLast:
         if (count_0 > 0 && frame_index < 7 && count_0 < 12) {
             random_2 = mt19937_next_u32() % 35u;
-            float packet[3];
-            packet[0] = -20 - random_2;
-            packet[1] = static_cast<short>((mt19937_next_u32() % 5u) + 10);
-            packet[2] = 0.0f;
+            float params[3];
+            params[SpawnParamHeading] = -20 - random_2;
+            params[SpawnParamSpeed] = static_cast<short>((mt19937_next_u32() % 5u) + 10);
+            params[SpawnParamVariant] = 0.0f;
             spawn_owned_object_via_manager(MarisaObjectUnlistedSkill,
                                            (count_0 + 1) * signed_facing() * 20 + position_x,
-                                           position_y, facing, 1, packet, 3);
-            packet[0] = mt19937_next_u32() % 360u;
-            packet[1] = 0.0f;
-            packet[2] = 1.0f;
+                                           position_y, facing, 1, params, 3);
+            params[SpawnParamHeading] = mt19937_next_u32() % 360u;
+            params[SpawnParamSpeed] = 0.0f;
+            params[SpawnParamVariant] = 1.0f;
             spawn_owned_object_via_manager(MarisaObjectShotC,
                                            (count_0 + 1) * signed_facing() * 20 + position_x,
-                                           position_y, facing, 1, packet, 3);
+                                           position_y, facing, 1, params, 3);
             if (count_0 == 1) {
                 play_character_sound(0);
                 consume_spirit(200, 120);
@@ -3264,12 +3265,12 @@ void Marisa::update_action()
         if (entry(1)) {
             spawn_offset(MarisaObjectSparkCharge, -80, 130.0, 0, 0);
             play_character_sound(10);
-            float packet[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(MarisaObjectMasterSpark, 25, 87.0, packet, 3);
-            packet[2] = 2.0f;
-            spawn_offset(MarisaObjectMasterSpark, 25, 87.0, packet, 3);
-            packet[2] = 4.0f;
-            spawn_offset(MarisaObjectMasterSpark, 25, 87.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 0.0f};
+            spawn_offset(MarisaObjectMasterSpark, 25, 87.0, params, 3);
+            params[SpawnParamVariant] = 2.0f;
+            spawn_offset(MarisaObjectMasterSpark, 25, 87.0, params, 3);
+            params[SpawnParamVariant] = 4.0f;
+            spawn_offset(MarisaObjectMasterSpark, 25, 87.0, params, 3);
         }
         return;
     case FighterSpellActionFirst + 1:
@@ -3291,13 +3292,13 @@ void Marisa::update_action()
         if (entry(1)) {
             spawn_offset(MarisaObjectSparkCharge, -80, 130.0, 0, 0);
             play_character_sound(10);
-            float packet[3] = {0.0f, 2.0f, 0.0f};
-            spawn_offset(MarisaObjectUnlistedSpell201, 25, 87.0, packet, 3);
-            packet[1] = -2.0f;
-            spawn_offset(MarisaObjectUnlistedSpell201, 25, 87.0, packet, 3);
-            packet[1] = 0.0f;
-            packet[2] = 2.0f;
-            spawn_offset(MarisaObjectUnlistedSpell201, 25, 87.0, packet, 3);
+            float params[3] = {0.0f, 2.0f, 0.0f};
+            spawn_offset(MarisaObjectUnlistedSpell201, 25, 87.0, params, 3);
+            params[SpawnParamSpin1] = -2.0f;
+            spawn_offset(MarisaObjectUnlistedSpell201, 25, 87.0, params, 3);
+            params[SpawnParamSpin1] = 0.0f;
+            params[SpawnParamVariant] = 2.0f;
+            spawn_offset(MarisaObjectUnlistedSpell201, 25, 87.0, params, 3);
         }
         return;
     case MarisaSpellFinalSpark:
@@ -3305,8 +3306,8 @@ void Marisa::update_action()
         show_spell_background(5, 2);
         if (sequence_index == 1) {
             if (sequence_time % 10 == 0 && sequence_time <= 90) {
-                float packet[3] = {0.0f, 0.0f, 5.0f};
-                spawn_offset(MarisaObjectFinalSpark, 25, 150.0, packet, 3);
+                float params[3] = {0.0f, 0.0f, 5.0f};
+                spawn_offset(MarisaObjectFinalSpark, 25, 150.0, params, 3);
                 emit_effect(CommonEffectSmokeB, position_x - (100 * signed_facing()), position_y,
                             facing, -1);
             }
@@ -3322,12 +3323,12 @@ void Marisa::update_action()
         if (entry(1)) {
             spawn_offset(MarisaObjectSparkCharge, -80, 130.0, 0, 0);
             play_character_sound(11);
-            float packet[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(MarisaObjectFinalSpark, 25, 150.0, packet, 3);
-            packet[2] = 2.0f;
-            spawn_offset(MarisaObjectFinalSpark, 25, 150.0, packet, 3);
-            packet[2] = 4.0f;
-            spawn_offset(MarisaObjectFinalSpark, 25, 150.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 0.0f};
+            spawn_offset(MarisaObjectFinalSpark, 25, 150.0, params, 3);
+            params[SpawnParamVariant] = 2.0f;
+            spawn_offset(MarisaObjectFinalSpark, 25, 150.0, params, 3);
+            params[SpawnParamVariant] = 4.0f;
+            spawn_offset(MarisaObjectFinalSpark, 25, 150.0, params, 3);
         }
         return;
     case MarisaSpellDragonMeteor:
@@ -3338,8 +3339,8 @@ void Marisa::update_action()
             velocity_y -= acceleration_y;
         if (sequence_index == 3) {
             if (sequence_time % 10 == 0 && sequence_time <= 90) {
-                float packet[3] = {aim_0, 0.0f, 5.0f};
-                spawn_offset(MarisaObjectDragonMeteor, 30, 53.0, packet, 3);
+                float params[3] = {aim_0, 0.0f, 5.0f};
+                spawn_offset(MarisaObjectDragonMeteor, 30, 53.0, params, 3);
             }
             if (signed_facing() * input_horizontal > 0 || input_vertical < 0)
                 aim_0 -= 0.2f;
@@ -3380,16 +3381,16 @@ void Marisa::update_action()
         }
         if (sequence_index == 2 && !frame_timer && frame_index == 2) {
             play_character_sound(11);
-            float packet[3];
+            float params[3];
             aim_0 = 60.0f;
-            packet[0] = aim_0;
-            packet[1] = 0.0f;
-            packet[2] = 0.0f;
-            spawn_offset(MarisaObjectDragonMeteor, 30, 53.0, packet, 3);
-            packet[2] = 2.0f;
-            spawn_offset(MarisaObjectDragonMeteor, 30, 53.0, packet, 3);
-            packet[2] = 4.0f;
-            spawn_offset(MarisaObjectDragonMeteor, 30, 53.0, packet, 3);
+            params[SpawnParamHeading] = aim_0;
+            params[SpawnParamScale1] = 0.0f;
+            params[SpawnParamVariant] = 0.0f;
+            spawn_offset(MarisaObjectDragonMeteor, 30, 53.0, params, 3);
+            params[SpawnParamVariant] = 2.0f;
+            spawn_offset(MarisaObjectDragonMeteor, 30, 53.0, params, 3);
+            params[SpawnParamVariant] = 4.0f;
+            spawn_offset(MarisaObjectDragonMeteor, 30, 53.0, params, 3);
         }
         if (sequence_index == 4 && !frame_timer && frame_index == 1)
             acceleration_y = 0.5f;
@@ -3403,14 +3404,14 @@ void Marisa::update_action()
         }
         if (entry(1)) {
             play_character_sound(10);
-            float packet = 0.0f;
-            spawn_offset(MarisaObjectDragonMeteor, -25, 150.0, &packet, 1);
-            packet = 90.0f;
-            spawn_offset(MarisaObjectDragonMeteor, -25, 150.0, &packet, 1);
-            packet = 180.0f;
-            spawn_offset(MarisaObjectDragonMeteor, -25, 150.0, &packet, 1);
-            packet = 270.0f;
-            spawn_offset(MarisaObjectDragonMeteor, -25, 150.0, &packet, 1);
+            float params = 0.0f;
+            spawn_offset(MarisaObjectDragonMeteor, -25, 150.0, &params, 1);
+            params = 90.0f;
+            spawn_offset(MarisaObjectDragonMeteor, -25, 150.0, &params, 1);
+            params = 180.0f;
+            spawn_offset(MarisaObjectDragonMeteor, -25, 150.0, &params, 1);
+            params = 270.0f;
+            spawn_offset(MarisaObjectDragonMeteor, -25, 150.0, &params, 1);
         }
         if (advance_animation())
             set_action(FighterStand);
@@ -3437,13 +3438,13 @@ void Marisa::update_action()
                 velocity_y = 15.0f;
                 acceleration_y = 0.5f;
             }
-            float packet[3];
-            packet[0] = static_cast<float>(mt19937_next_u32() % 60u) - 30.0;
-            packet[1] = mt19937_next_u32() % 10u + 15u;
-            packet[2] = 2.0f;
+            float params[3];
+            params[SpawnParamHeading] = static_cast<float>(mt19937_next_u32() % 60u) - 30.0;
+            params[SpawnParamSpeed] = mt19937_next_u32() % 10u + 15u;
+            params[SpawnParamVariant] = 2.0f;
             spawn_owned_object_via_manager(MarisaObjectWitchLeyLineA,
                                            position_x - (90 * signed_facing()), position_y + 95.0,
-                                           -facing, 1, packet, 3);
+                                           -facing, 1, params, 3);
         }
         if (sequence_index == 2 || sequence_index == 3) {
             velocity_y -= acceleration_y;
@@ -3467,8 +3468,8 @@ void Marisa::update_action()
             attack_state.remaining_hits = 20;
             velocity_x = 30.0f;
             play_character_sound(13);
-            float packet[3] = {0.0f, 0.0f, 0.0f};
-            spawn_offset(MarisaObjectStardustReverie, 0, 0.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 0.0f};
+            spawn_offset(MarisaObjectStardustReverie, 0, 0.0, params, 3);
             if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))
                 emit_effect(CommonEffectSmokeB, position_x, 0.0f, facing, 1);
         }
@@ -3490,11 +3491,12 @@ void Marisa::update_action()
             if (sequence_time > 40)
                 next_sequence_block();
             if (sequence_time % 3 == 0) {
-                float packet[3];
-                packet[0] = static_cast<float>(mt19937_next_u32() % 60u) + 95.0 - 30.0;
-                packet[1] = 15.0f;
-                packet[2] = mt19937_next_u32() & 3u;
-                spawn_offset(MarisaObjectWitchLeyLineA, 40, 51.0, packet, 3);
+                float params[3];
+                params[SpawnParamHeading] =
+                    static_cast<float>(mt19937_next_u32() % 60u) + 95.0 - 30.0;
+                params[SpawnParamSpeed] = 15.0f;
+                params[SpawnParamVariant] = mt19937_next_u32() & 3u;
+                spawn_offset(MarisaObjectWitchLeyLineA, 40, 51.0, params, 3);
             }
             if (attack_state.collision_result) {
                 ++count_0;
@@ -3525,8 +3527,8 @@ void Marisa::update_action()
                         facing, 1);
         }
         if (entry(1)) {
-            float packet[3] = {-80.0f, 0.0f, 2.0f};
-            spawn_offset(MarisaObjectWitchLeyLineB, 61, 232.0, packet, 3);
+            float params[3] = {-80.0f, 0.0f, 2.0f};
+            spawn_offset(MarisaObjectWitchLeyLineB, 61, 232.0, params, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
             play_character_sound(15);
             velocity_x = 15.0f;
@@ -3542,10 +3544,10 @@ void Marisa::update_action()
         if (sequence_index == 1 && sequence_time > 60) {
             next_sequence_block();
             play_character_sound(16);
-            float packet[3] = {0.0f, 0.0f, 3.0f};
-            spawn_offset(MarisaObjectBlazingStar, -200, 275.0, packet, 3);
-            packet[2] = 4.0f;
-            spawn_offset(MarisaObjectBlazingStar, -200, 275.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 3.0f};
+            spawn_offset(MarisaObjectBlazingStar, -200, 275.0, params, 3);
+            params[SpawnParamVariant] = 4.0f;
+            spawn_offset(MarisaObjectBlazingStar, -200, 275.0, params, 3);
         }
         if (sequence_index == 2 && flag_0 == 1) {
             next_sequence_block();
@@ -3564,8 +3566,8 @@ void Marisa::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
-            float packet[3] = {0.0f, 0.0f, 1.0f};
-            spawn_offset(MarisaObjectBlazingStar, 0, 0.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 1.0f};
+            spawn_offset(MarisaObjectBlazingStar, 0, 0.0, params, 3);
             pending_time_stop = 40;
             play_shared_sound(SystemSoundSpellDeclare);
             use_hand_card(0, 5, 60);
@@ -3581,13 +3583,13 @@ void Marisa::update_action()
         if (sequence_index < 5 && count_0 > 0) {
             if (sequence_index <= 3 && count_0 % 4 == 1) {
                 play_character_sound(19);
-                float packet[4];
-                packet[0] =
+                float params[4];
+                params[SpawnParamHeading] =
                     (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) - 20.0;
-                packet[1] = 10.0f;
-                packet[2] = static_cast<unsigned>(selector_random_roll(4));
-                packet[3] = 0.0f;
-                spawn_offset(MarisaObjectMeteonicShower, 25, 87.0, packet, 4);
+                params[SpawnParamSpeed] = 10.0f;
+                params[SpawnParamVariant] = static_cast<unsigned>(selector_random_roll(4));
+                params[SpawnParamFrame3] = 0.0f;
+                spawn_offset(MarisaObjectMeteonicShower, 25, 87.0, params, 4);
             }
             ++count_0;
         }
@@ -3622,13 +3624,13 @@ void Marisa::update_action()
         if (count_0 > 0) {
             if (sequence_index <= 3 && count_0 % 4 == 1) {
                 play_character_sound(19);
-                float packet[4];
-                packet[0] =
+                float params[4];
+                params[SpawnParamHeading] =
                     (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) - 20.0;
-                packet[1] = 10.0f;
-                packet[2] = static_cast<unsigned>(selector_random_roll(4));
-                packet[3] = 0.0f;
-                spawn_offset(MarisaObjectMeteonicShower, 25, 107.0, packet, 4);
+                params[SpawnParamSpeed] = 10.0f;
+                params[SpawnParamVariant] = static_cast<unsigned>(selector_random_roll(4));
+                params[SpawnParamFrame3] = 0.0f;
+                spawn_offset(MarisaObjectMeteonicShower, 25, 107.0, params, 4);
             }
             ++count_0;
         }
@@ -3685,11 +3687,11 @@ void Marisa::update_action()
             spell_flash(-23, 94.0, 2);
         if (entry(1)) {
             play_character_sound(20);
-            float packet[4] = {0.0f, 25.0f, 0.0f, 0.0f};
+            float params[4] = {0.0f, 25.0f, 0.0f, 0.0f};
             velocity_x = -25.0f;
             velocity_y = 10.0f;
             acceleration_y = 0.5f;
-            spawn_offset(MarisaObjectLuminousStrike, 73, 95.0, packet, 4);
+            spawn_offset(MarisaObjectLuminousStrike, 73, 95.0, params, 4);
             emit_effect(CommonEffectSmokeB, 200 * signed_facing() + position_x, position_y, facing,
                         -1);
         }
@@ -3697,8 +3699,8 @@ void Marisa::update_action()
     case FighterSpellActionFirst + 10:
         resolve_stage_surface_landing_transition();
         if (sequence_index == 1) {
-            float packet[4] = {(15 * count_1 + count_0) * 6, 10.0f, count_1 % 4, 0.0f};
-            spawn_offset(MarisaObjectUnlistedSpell210, 28, 185.0, packet, 4);
+            float params[4] = {(15 * count_1 + count_0) * 6, 10.0f, count_1 % 4, 0.0f};
+            spawn_offset(MarisaObjectUnlistedSpell210, 28, 185.0, params, 4);
             ++count_1;
             ++count_0;
             if (sequence_index == 1 && sequence_time > 60) {
@@ -3723,11 +3725,11 @@ void Marisa::update_action()
             spell_flash(-25, 106.0, 4);
         if (!sequence_index && frame_index == 5 && !frame_timer) {
             count_0 = 1;
-            float packet[4] = {0.0f, 0.0f, 4.0f, 0.0f};
-            spawn_offset(MarisaObjectUnlistedSpell210, 28, 185.0, packet, 4);
-            packet[2] = 5.0f;
-            packet[3] = 0.0f;
-            spawn_offset(MarisaObjectUnlistedSpell210, 28, 185.0, packet, 4);
+            float params[4] = {0.0f, 0.0f, 4.0f, 0.0f};
+            spawn_offset(MarisaObjectUnlistedSpell210, 28, 185.0, params, 4);
+            params[SpawnParamVariant] = 5.0f;
+            params[SpawnParamFrame3] = 0.0f;
+            spawn_offset(MarisaObjectUnlistedSpell210, 28, 185.0, params, 4);
         }
         if (sequence_index == 7 && frame_index == 2 && !frame_timer)
             count_0 = 1;
@@ -3738,8 +3740,8 @@ void Marisa::update_action()
             set_action(FighterStand);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 5) {
-                float packet[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-                spawn_offset(MarisaObjectUnlistedSpell212, 70, 165.0, packet, 4);
+                float params[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                spawn_offset(MarisaObjectUnlistedSpell212, 70, 165.0, params, 4);
                 play_character_sound(7);
             }
             if (!sequence_index && frame_index == 3 && !frame_timer) {
@@ -3781,8 +3783,8 @@ void Marisa::update_action()
                 velocity_x = -4.0f;
                 velocity_y = 8.0f;
                 acceleration_y = 0.5f;
-                float packet[4] = {0.0f, 0.0f, 1.0f, 0.0f};
-                spawn_offset(MarisaObjectUnlistedSpell212, 30, 62.0, packet, 4);
+                float params[4] = {0.0f, 0.0f, 1.0f, 0.0f};
+                spawn_offset(MarisaObjectUnlistedSpell212, 30, 62.0, params, 4);
             }
         }
         return;
@@ -3796,28 +3798,28 @@ void Marisa::update_action()
                 play_character_sound(24);
                 orbit_lifetime_ticks = 600;
                 orbit_command = ORBIT_IDLE;
-                float packet[3];
+                float params[3];
                 float n = 0.0f;
                 do {
-                    packet[0] = 90.0 * n;
-                    packet[1] = 0.0f;
-                    packet[2] = n + 0.0;
+                    params[SpawnParamHeading] = 90.0 * n;
+                    params[SpawnParamRadius1] = 0.0f;
+                    params[SpawnParamVariant] = n + 0.0;
                     spawn_owned_object_via_manager(ORBITER_OBJECT, position_x, position_y + 100.0,
-                                                   facing, -1, packet, 3);
+                                                   facing, -1, params, 3);
                     n += 1.0;
                 } while (n < 4.0f);
                 for (int angle = 0; angle < 360; angle += 45) {
-                    packet[0] =
+                    params[SpawnParamHeading] =
                         angle + 30.0 +
                         (static_cast<float>(static_cast<unsigned>(selector_random_roll(40))));
-                    packet[1] = 13.0f;
-                    packet[2] = 2.0f;
-                    if (packet[0] >= 0.0f && packet[0] <= 180.0f)
+                    params[SpawnParamSpeed] = 13.0f;
+                    params[SpawnParamVariant] = 2.0f;
+                    if (params[SpawnParamHeading] >= 0.0f && params[SpawnParamHeading] <= 180.0f)
                         spawn_owned_object_via_manager(MarisaObjectMeleeB, position_x, position_y,
-                                                       facing, 1, packet, 3);
+                                                       facing, 1, params, 3);
                     else
                         spawn_owned_object_via_manager(MarisaObjectMeleeB, position_x, position_y,
-                                                       facing, -1, packet, 3);
+                                                       facing, -1, params, 3);
                 }
             }
             if (!sequence_index && frame_index == 3 && !frame_timer)
@@ -3841,8 +3843,8 @@ void Marisa::update_action()
             if (frame_index == 3)
                 spell_flash(-16, 100.0, 5);
             if (!frame_timer && frame_index == 5) {
-                float packet[3] = {0.0f, 0.0f, 11.0f};
-                spawn_offset(MarisaObjectFruitfulMasterSpark, 100, 105.0, packet, 3);
+                float params[3] = {0.0f, 0.0f, 11.0f};
+                spawn_offset(MarisaObjectFruitfulMasterSpark, 100, 105.0, params, 3);
                 play_character_sound(10);
                 ++count_1;
             }
@@ -3871,8 +3873,8 @@ void Marisa::update_action()
         if (!frame_timer) {
             if (frame_index == 4) {
                 velocity_x = 15.0f;
-                float packet[3] = {0.0f, 0.0f, 0.0f};
-                spawn_offset(MarisaObjectMeleeB, 0, 0.0, packet, 3);
+                float params[3] = {0.0f, 0.0f, 0.0f};
+                spawn_offset(MarisaObjectMeleeB, 0, 0.0, params, 3);
             }
             if (!frame_timer && frame_index == 5) {
                 play_shared_sound(SystemSoundSwingHeavy);
@@ -4034,38 +4036,38 @@ void Marisa::update_action()
             acceleration_y = 0.3f;
         }
         if (entry(1)) {
-            float packet[3];
+            float params[3];
             switch (g_battle_difficulty) {
             case DifficultyLunatic: {
                 for (float n = 0.0f; n < 6.0f; n = n + 1.0) {
-                    packet[0] = 60.0 * n;
-                    packet[1] = 0.0f;
-                    packet[2] = n;
-                    spawn_offset(MarisaStoryObjectOrrerysUniverse, 0, 100.0, packet, 3);
+                    params[SpawnParamHeading] = 60.0 * n;
+                    params[SpawnParamSpeed] = 0.0f;
+                    params[SpawnParamVariant] = n;
+                    spawn_offset(MarisaStoryObjectOrrerysUniverse, 0, 100.0, params, 3);
                 }
             } break;
             case DifficultyHard: {
                 for (float n = 0.0f; n < 5.0f; n = n + 1.0) {
-                    packet[0] = 72.0 * n;
-                    packet[1] = 0.0f;
-                    packet[2] = n;
-                    spawn_offset(MarisaStoryObjectOrrerysUniverse, 0, 100.0, packet, 3);
+                    params[SpawnParamHeading] = 72.0 * n;
+                    params[SpawnParamSpeed] = 0.0f;
+                    params[SpawnParamVariant] = n;
+                    spawn_offset(MarisaStoryObjectOrrerysUniverse, 0, 100.0, params, 3);
                 }
             } break;
             case DifficultyNormal: {
                 for (float n = 0.0f; n < 4.0f; n = n + 1.0) {
-                    packet[0] = 90.0 * n;
-                    packet[1] = 0.0f;
-                    packet[2] = n;
-                    spawn_offset(MarisaStoryObjectOrrerysUniverse, 0, 100.0, packet, 3);
+                    params[SpawnParamHeading] = 90.0 * n;
+                    params[SpawnParamSpeed] = 0.0f;
+                    params[SpawnParamVariant] = n;
+                    spawn_offset(MarisaStoryObjectOrrerysUniverse, 0, 100.0, params, 3);
                 }
             } break;
             case DifficultyEasy: {
                 for (float n = 0.0f; n < 3.0f; n = n + 1.0) {
-                    packet[0] = 120.0 * n;
-                    packet[1] = 0.0f;
-                    packet[2] = n;
-                    spawn_offset(MarisaStoryObjectOrrerysUniverse, 0, 100.0, packet, 3);
+                    params[SpawnParamHeading] = 120.0 * n;
+                    params[SpawnParamSpeed] = 0.0f;
+                    params[SpawnParamVariant] = n;
+                    spawn_offset(MarisaStoryObjectOrrerysUniverse, 0, 100.0, params, 3);
                 }
             } break;
             }
@@ -4085,8 +4087,8 @@ void Marisa::update_action()
         if (advance_animation())
             set_action(MarisaFruitfulMasterSparkFollowUpA);
         if (!sequence_index && !frame_timer && frame_index == 5) {
-            float packet[3] = {0.0f, 0.0f, 11.0f};
-            spawn_offset(MarisaStoryObjectFruitfulMasterSpark, 100, 105.0, packet, 3);
+            float params[3] = {0.0f, 0.0f, 11.0f};
+            spawn_offset(MarisaStoryObjectFruitfulMasterSpark, 100, 105.0, params, 3);
             play_character_sound(10);
             ++count_1;
         }
@@ -4160,8 +4162,8 @@ void Marisa::update_action()
         if (advance_animation())
             set_action(MarisaFruitfulMasterSparkFollowUpB);
         if (!sequence_index && !frame_timer && frame_index == 5) {
-            float packet[3] = {-35.0f, 0.0f, 11.0f};
-            spawn_offset(MarisaStoryObjectFruitfulMasterSpark, 90, 130.0, packet, 3);
+            float params[3] = {-35.0f, 0.0f, 11.0f};
+            spawn_offset(MarisaStoryObjectFruitfulMasterSpark, 90, 130.0, params, 3);
             play_character_sound(10);
             ++count_1;
         }

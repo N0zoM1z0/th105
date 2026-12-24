@@ -78,9 +78,9 @@ void Patchouli::update_control_mode()
             if (story_target_respawn_ticks > 0)
                 --story_target_respawn_ticks;
             if (story_target_respawn_ticks == 0) {
-                params[0] = 0.0f;
-                params[1] = 0.0f;
-                params[2] = 0.0f;
+                params[SpawnParamHeading] = 0.0f;
+                params[SpawnParamSpeed] = 0.0f;
+                params[SpawnParamVariant] = 0.0f;
                 story_target_respawn_ticks = -1;
                 spawn_owned_object_via_manager(PatchouliObjectJellyfishPrincessChild, position_x,
                                                position_y + 100.0, facing, 1, params, 3);
@@ -94,9 +94,9 @@ void Patchouli::update_control_mode()
                 case DifficultyLunatic:
                     story_ring_cooldown_ticks = 300;
                     for (float n = 0.0f; n < 12.0f; n += 1.0) {
-                        params[0] = n * 30.0 + phase;
-                        params[1] = 6.0f;
-                        params[2] = 3.0f;
+                        params[SpawnParamHeading] = n * 30.0 + phase;
+                        params[SpawnParamSpeed] = 6.0f;
+                        params[SpawnParamVariant] = 3.0f;
                         spawn_owned_object_via_manager(PatchouliObjectJellyfishPrincessChild,
                                                        position_x, position_y + 100.0, facing, 1,
                                                        params, 3);
@@ -105,9 +105,9 @@ void Patchouli::update_control_mode()
                 case DifficultyHard:
                     story_ring_cooldown_ticks = 300;
                     for (float n = 0.0f; n < 9.0f; n += 1.0) {
-                        params[0] = n * 40.0 + phase;
-                        params[1] = 6.0f;
-                        params[2] = 3.0f;
+                        params[SpawnParamHeading] = n * 40.0 + phase;
+                        params[SpawnParamSpeed] = 6.0f;
+                        params[SpawnParamVariant] = 3.0f;
                         spawn_owned_object_via_manager(PatchouliObjectJellyfishPrincessChild,
                                                        position_x, position_y + 100.0, facing, 1,
                                                        params, 3);
@@ -116,9 +116,9 @@ void Patchouli::update_control_mode()
                 case DifficultyNormal:
                     story_ring_cooldown_ticks = 300;
                     for (float n = 0.0f; n < 8.0f; n += 1.0) {
-                        params[0] = n * 45.0 + phase;
-                        params[1] = 6.0f;
-                        params[2] = 3.0f;
+                        params[SpawnParamHeading] = n * 45.0 + phase;
+                        params[SpawnParamSpeed] = 6.0f;
+                        params[SpawnParamVariant] = 3.0f;
                         spawn_owned_object_via_manager(PatchouliObjectJellyfishPrincessChild,
                                                        position_x, position_y + 100.0, facing, 1,
                                                        params, 3);
@@ -127,9 +127,9 @@ void Patchouli::update_control_mode()
                 case DifficultyEasy:
                     story_ring_cooldown_ticks = 360;
                     for (float n = 0.0f; n < 6.0f; n += 1.0) {
-                        params[0] = n * 60.0 + phase;
-                        params[1] = 6.0f;
-                        params[2] = 3.0f;
+                        params[SpawnParamHeading] = n * 60.0 + phase;
+                        params[SpawnParamSpeed] = 6.0f;
+                        params[SpawnParamVariant] = 3.0f;
                         spawn_owned_object_via_manager(PatchouliObjectJellyfishPrincessChild,
                                                        position_x, position_y + 100.0, facing, 1,
                                                        params, 3);
@@ -220,32 +220,39 @@ void Patchouli::update_control_mode()
                     float const selected = RANDOM_BELOW(6);
                     float params[4];
                     for (float n = 0.0f; n < 6.0f; n += 1.0) {
-                        params[0] = n * 60.0;
-                        params[1] = (story_lattice_ring + 1) * 200.0;
-                        params[2] = 0.0f;
-                        params[3] = 0.0f;
+                        params[SpawnParamHeading] = n * 60.0;
+                        params[SpawnParamSpeed] = (story_lattice_ring + 1) * 200.0;
+                        params[SpawnParamVariant] = 0.0f;
+                        params[SpawnParamSelector3] = 0.0f;
                         if (n == selected)
-                            params[3] = 1.0f;
+                            params[SpawnParamSelector3] = 1.0f;
                         float const x =
-                            lookup_orientation_cosine_quantized_abs(-params[0]) * params[1] +
+                            lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
+                                params[SpawnParamSpeed] +
                             saved_x_0;
                         float const y =
-                            lookup_orientation_sine_quantized_abs(-params[0]) * params[1] +
+                            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
+                                params[SpawnParamSpeed] +
                             anchor_y_1;
                         spawn_owned_object_via_manager(PatchouliStoryObjectSunshineReflector, x, y,
                                                        facing, -1, params, 4);
                         if (story_lattice_ring >= 1) {
                             for (float j = 0.0f; j < story_lattice_ring; j += 1.0) {
                                 float child[4];
-                                child[0] = params[0] - 120.0;
-                                child[1] = (j + 1.0) * 200.0;
+                                child[SpawnParamHeading] = params[SpawnParamHeading] - 120.0;
+                                child[SpawnParamRadius1] = (j + 1.0) * 200.0;
                                 if (RANDOM_BELOW(100) <= chance)
-                                    params[3] = 1.0f;
+                                    params[SpawnParamSelector3] = 1.0f;
                                 spawn_owned_object_via_manager(
                                     PatchouliStoryObjectSunshineReflector,
-                                    lookup_orientation_cosine_quantized_abs(-child[0]) * child[1] +
+                                    lookup_orientation_cosine_quantized_abs(
+                                        -child[SpawnParamHeading]) *
+                                            child[SpawnParamRadius1] +
                                         x,
-                                    lookup_orientation_sine_quantized_abs(-child[0]) * child[1] + y,
+                                    lookup_orientation_sine_quantized_abs(
+                                        -child[SpawnParamHeading]) *
+                                            child[SpawnParamRadius1] +
+                                        y,
                                     facing, -1, params, 4);
                             }
                         }

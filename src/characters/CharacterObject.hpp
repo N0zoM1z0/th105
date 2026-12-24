@@ -1,6 +1,7 @@
 #pragma once
 
 #include "battle/animation/AttackObject.hpp"
+#include "characters/SpawnParams.hpp"
 #include "engine/RenderBlendModes.hpp"
 
 #include <stddef.h>
@@ -61,54 +62,7 @@ public:
 
     th105::SecondaryAnimation *secondary_renderer;
     signed char draw_layer;
-    // The spawner's parameter words. Most objects read the first three in
-    // this order; the others name the role an object's handlers give a word.
-    enum SpawnParam {
-        SpawnParamHeading = 0,
-        SpawnParamSpeed = 1,
-        SpawnParamVariant = 2,
-        SpawnParamAmplitude0 = 0,
-        SpawnParamAngle0 = 0,
-        SpawnParamOffsetX0 = 0,
-        SpawnParamScale0 = 0,
-        SpawnParamSelector0 = 0,
-        SpawnParamSpin0 = 0,
-        SpawnParamTargetX0 = 0,
-        SpawnParamTilt0 = 0,
-        SpawnParamVariant0 = 0,
-        SpawnParamVelocityX0 = 0,
-        SpawnParamAmplitude1 = 1,
-        SpawnParamAngle1 = 1,
-        SpawnParamDuration1 = 1,
-        SpawnParamFrame1 = 1,
-        SpawnParamGrowth1 = 1,
-        SpawnParamHealth1 = 1,
-        SpawnParamLimit1 = 1,
-        SpawnParamOffsetY1 = 1,
-        SpawnParamRadius1 = 1,
-        SpawnParamScale1 = 1,
-        SpawnParamSelector1 = 1,
-        SpawnParamSpin1 = 1,
-        SpawnParamSpread1 = 1,
-        SpawnParamTargetY1 = 1,
-        SpawnParamTurn1 = 1,
-        SpawnParamVelocityX1 = 1,
-        SpawnParamVelocityY1 = 1,
-        SpawnParamOrdinal2 = 2,
-        SpawnParamAngle3 = 3,
-        SpawnParamDelay3 = 3,
-        SpawnParamDuration3 = 3,
-        SpawnParamFrame3 = 3,
-        SpawnParamGrowth3 = 3,
-        SpawnParamHeading3 = 3,
-        SpawnParamLimit3 = 3,
-        SpawnParamOrdinal3 = 3,
-        SpawnParamScale3 = 3,
-        SpawnParamSelector3 = 3,
-        SpawnParamSpin3 = 3,
-        SpawnParamDuration4 = 4,
-        SpawnParamHeading4 = 4
-    };
+    // The spawner's parameter words, indexed by SpawnParam.
     float *spawn_params;
     short ignores_time_stop;
     short unused_constructor_word;

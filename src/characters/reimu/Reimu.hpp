@@ -21,7 +21,7 @@ public:
         RELEASE_SEVEN_ORB_SPELL = 669,
         SEVEN_ORB_OBJECT = 869
     };
-    // Object 902 selects these sequences using the third float of its spawn packet.
+    // Object 902 selects these sequences using the third spawn word.
     enum BoundarySequence {
         INNER_BOUNDARY = 0,
         OUTER_BOUNDARY = 1,
