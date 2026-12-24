@@ -87,7 +87,8 @@ bool CMenuSelect::update_primary_selection()
         case SelectMenuClose:
             return false;
         }
-    } else if (input->buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape, 0, 0, 0)) {
+    } else if (input->buttons[InputButtonB] == 1 ||
+               is_menu_initial_press(ScanEscape, false, false, false)) {
         play_system_sound(SystemSoundCancel);
         return false;
     }

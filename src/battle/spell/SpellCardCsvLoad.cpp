@@ -4,8 +4,8 @@
 
 namespace th105 {
 
-bool SpellCardResources::load_character_card_resources(int character_key, signed char story_mode,
-                                                       unsigned char load_textures)
+bool SpellCardResources::load_character_card_resources(int character_key, bool story_mode,
+                                                       bool load_textures)
 {
     char path[260];
     clear_spell_entries();

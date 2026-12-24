@@ -14,7 +14,7 @@ signed char ProfileEditor::update_selection()
             if (edit_texture)
                 g_title_resource_manager.release_texture(edit_texture);
             caret_blink_tick = 0;
-            g_profile_menu_controller.set_editing(0);
+            g_profile_menu_controller.set_editing(false);
             return 1;
         }
         char *edit_text = g_profile_menu_controller.read_edit_text();

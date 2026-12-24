@@ -17,10 +17,10 @@ unsigned char CharacterEx::handle_system_command(int command)
         set_action(FighterStoryIdle);
         return 0;
     case ScenarioReturnFromRight: {
-        g_battle_camera.force_center_x(1, 640.0f);
+        g_battle_camera.force_center_x(true, 640.0f);
         float value = camera_y_0;
-        force_camera_center_y(1, value);
-        g_battle_camera.force_scale(1, 1.0f);
+        force_camera_center_y(true, value);
+        g_battle_camera.force_scale(true, 1.0f);
         set_action(FighterStoryReturnLeft);
         return 0;
     }

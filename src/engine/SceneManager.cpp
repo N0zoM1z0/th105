@@ -32,7 +32,7 @@ void CSceneManager::initialize()
     using namespace th105;
     g_renderer.set_sampler_filter(D3DFilterPoint);
     g_renderer.set_cull_mode(D3DCullNone);
-    g_renderer.set_depth_state(0, 0);
+    g_renderer.set_depth_state(false, false);
     g_renderer.set_alpha_state(1, 1);
     g_renderer.set_blend_mode(RenderBlendAlpha);
     g_renderer.set_sampler_state(0, D3DSamplerAddressU, D3DAddressWrap);

@@ -201,7 +201,7 @@ void IkuObject::update_action()
                     retire();
                     return;
                 }
-                set_secondary_animation_sampling(0, 1);
+                set_secondary_animation_sampling(false, true);
                 set_secondary_animation_alpha(opacity_0);
             }
             break;
@@ -1168,7 +1168,7 @@ void IkuObject::update_action()
                     retire();
                     return;
                 }
-                set_secondary_animation_sampling(0, 1);
+                set_secondary_animation_sampling(false, true);
                 set_secondary_animation_alpha(opacity_0);
             }
             break;

@@ -37,7 +37,7 @@ bool CMenuReplay::update_delete_state()
                 replay_list.enter_directory(file_cursor.selection);
             } else {
                 if (replay_list.row_at(file_cursor.selection)) {
-                    show_profile_message(replay_delete_prompt, 0);
+                    show_profile_message(replay_delete_prompt, false);
                     delete_phase = CONFIRM_DELETE;
                 }
                 return 1;

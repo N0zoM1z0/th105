@@ -18,10 +18,10 @@ bool CSelect::render()
     character_backdrop.render(0.0f, 0.0f);
     for (int i = 0; i < 16; ++i) {
         if (character_cell_anchors[i]->enabled) {
-            g_renderer.draw_rect(character_cell_anchors[i]->position_x,
-                                 character_cell_anchors[i]->position_y + 95.0,
-                                 character_cell_anchors[i]->position_x + 47.0,
-                                 character_cell_anchors[i]->position_y + 95.0 + 5.0, 0x60000000, 1);
+            g_renderer.draw_rect(
+                character_cell_anchors[i]->position_x, character_cell_anchors[i]->position_y + 95.0,
+                character_cell_anchors[i]->position_x + 47.0,
+                character_cell_anchors[i]->position_y + 95.0 + 5.0, 0x60000000, true);
         }
     }
     character_design.render_through(CharacterDesignBeforePortraits);
@@ -60,7 +60,7 @@ bool CSelect::render()
         draw_profile_overlay(stage_panel_alpha);
         g_renderer.draw_rect(0.0f, stage_preview_anchor->position_y - 6.0, 640.0f,
                              stage_preview_anchor->position_y + 80.0 - 6.0,
-                             (stage_panel_alpha << 23) | 0xFFFFFF, 1);
+                             (stage_panel_alpha << 23) | 0xFFFFFF, true);
         stage_design.set_color((stage_panel_alpha << 24) | 0xFFFFFF);
         for (int row = 0; row < 7; ++row) {
             int count = stage_choice_count;

@@ -30,7 +30,8 @@ bool CMenuPractice::update()
             battle->scene_result = BattleFrameQuit;
         else
             return false;
-    } else if (input->buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape, 0, 0, 0)) {
+    } else if (input->buttons[InputButtonB] == 1 ||
+               is_menu_initial_press(ScanEscape, false, false, false)) {
         play_system_sound(SystemSoundCancel);
         return false;
     }

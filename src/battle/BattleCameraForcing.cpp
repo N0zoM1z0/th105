@@ -2,21 +2,21 @@
 
 namespace th105 {
 
-char BattleCamera::force_center_x(char enabled, float target)
+bool BattleCamera::force_center_x(bool enabled, float target)
 {
     forced_center_x = target;
     center_x_forced = enabled;
     return enabled;
 }
 
-char BattleCamera::force_center_y(char enabled, float target)
+bool BattleCamera::force_center_y(bool enabled, float target)
 {
     forced_center_y = target;
     center_y_forced = enabled;
     return enabled;
 }
 
-char BattleCamera::force_scale(char enabled, float target)
+bool BattleCamera::force_scale(bool enabled, float target)
 {
     forced_scale = target;
     scale_forced = enabled;

@@ -17,30 +17,30 @@ unsigned char Sakuya::handle_character_event(int event_code)
         camera_y_0 = 640;
         position_x = 100.0f;
         work_short_1 = 0;
-        g_battle_camera.force_center_x(1, 640.0f);
-        g_battle_camera.force_center_y(1, 0.0f);
-        g_battle_camera.force_scale(1, 1.0f);
+        g_battle_camera.force_center_x(true, 640.0f);
+        g_battle_camera.force_center_y(true, 0.0f);
+        g_battle_camera.force_scale(true, 1.0f);
         g_battle_camera.snap_to_target();
         return 0;
 
     case StoryCommandOpeningCameraDescend:
     case StoryCommandSnapCamera:
-        g_battle_camera.force_center_x(1, 640.0f);
-        g_battle_camera.force_center_y(1, 0.0f);
-        g_battle_camera.force_scale(1, 1.0f);
+        g_battle_camera.force_center_x(true, 640.0f);
+        g_battle_camera.force_center_y(true, 0.0f);
+        g_battle_camera.force_scale(true, 1.0f);
         g_battle_camera.snap_to_target();
         return 0;
 
     case StoryCommandReleaseCamera:
-        g_battle_camera.force_center_x(0, 640.0f);
-        g_battle_camera.force_center_y(0, 0.0f);
-        g_battle_camera.force_scale(0, 1.0f);
+        g_battle_camera.force_center_x(false, 640.0f);
+        g_battle_camera.force_center_y(false, 0.0f);
+        g_battle_camera.force_scale(false, 1.0f);
         return 0;
 
     case StoryCommandCenterCamera:
-        g_battle_camera.force_center_x(1, 640.0f);
-        g_battle_camera.force_center_y(1, 0.0f);
-        g_battle_camera.force_scale(1, 1.0f);
+        g_battle_camera.force_center_x(true, 640.0f);
+        g_battle_camera.force_center_y(true, 0.0f);
+        g_battle_camera.force_scale(true, 1.0f);
         return 0;
 
     case StoryCommandResetFighter:

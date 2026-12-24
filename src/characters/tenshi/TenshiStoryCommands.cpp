@@ -17,15 +17,15 @@ unsigned char Tenshi::handle_character_event(int event_code)
         position_x = 100.0f;
         camera_y_0 = 640;
         count_1 = 0;
-        g_battle_camera.force_center_x(1, 640.0f);
-        force_camera_center_y(1, camera_y_0);
-        g_battle_camera.force_scale(1, 1.0f);
+        g_battle_camera.force_center_x(true, 640.0f);
+        force_camera_center_y(true, camera_y_0);
+        g_battle_camera.force_scale(true, 1.0f);
         g_battle_camera.snap_to_target();
         return false;
     case StoryCommandOpeningCameraDescend:
-        g_battle_camera.force_center_x(1, 640.0f);
-        force_camera_center_y(1, camera_y_0);
-        g_battle_camera.force_scale(1, 1.0f);
+        g_battle_camera.force_center_x(true, 640.0f);
+        force_camera_center_y(true, camera_y_0);
+        g_battle_camera.force_scale(true, 1.0f);
         camera_y_0 -= 5;
         if (camera_y_0 <= 0) {
             ++count_1;
@@ -35,14 +35,14 @@ unsigned char Tenshi::handle_character_event(int event_code)
         }
         return true;
     case StoryCommandReleaseCamera:
-        g_battle_camera.force_center_x(0, 640.0f);
-        g_battle_camera.force_center_y(0, 0.0f);
-        g_battle_camera.force_scale(0, 1.0f);
+        g_battle_camera.force_center_x(false, 640.0f);
+        g_battle_camera.force_center_y(false, 0.0f);
+        g_battle_camera.force_scale(false, 1.0f);
         return false;
     case StoryCommandCenterCamera:
-        g_battle_camera.force_center_x(1, 640.0f);
-        g_battle_camera.force_center_y(1, 0.0f);
-        g_battle_camera.force_scale(1, 1.0f);
+        g_battle_camera.force_center_x(true, 640.0f);
+        g_battle_camera.force_center_y(true, 0.0f);
+        g_battle_camera.force_scale(true, 1.0f);
         return false;
     case StoryCommandResetFighter:
         position_x = 0.0f;
@@ -79,9 +79,9 @@ unsigned char Tenshi::handle_character_event(int event_code)
         set_action(FighterStoryEntrance);
         return false;
     case StoryCommandSnapCamera:
-        g_battle_camera.force_center_x(1, 640.0f);
-        g_battle_camera.force_center_y(1, 0.0f);
-        g_battle_camera.force_scale(1, 1.0f);
+        g_battle_camera.force_center_x(true, 640.0f);
+        g_battle_camera.force_center_y(true, 0.0f);
+        g_battle_camera.force_scale(true, 1.0f);
         g_battle_camera.snap_to_target();
         return false;
     case StoryCommandAppear:
@@ -123,14 +123,14 @@ unsigned char Tenshi::handle_character_event(int event_code)
     case TenshiStoryCommandLowCameraStart:
         camera_y_0 = 180;
         count_1 = 0;
-        g_battle_camera.force_center_x(1, 640.0f);
-        force_camera_center_y(1, camera_y_0);
-        g_battle_camera.force_scale(1, 1.0f);
+        g_battle_camera.force_center_x(true, 640.0f);
+        force_camera_center_y(true, camera_y_0);
+        g_battle_camera.force_scale(true, 1.0f);
         g_battle_camera.snap_to_target();
         return false;
     case TenshiStoryCommandWaitLowCamera:
-        g_battle_camera.force_center_x(1, 640.0f);
-        force_camera_center_y(1, camera_y_0);
+        g_battle_camera.force_center_x(true, 640.0f);
+        force_camera_center_y(true, camera_y_0);
         g_battle_camera.snap_to_target();
         return --camera_y_0 > 0;
     case TenshiStoryCommandCameraRise:
@@ -143,8 +143,8 @@ unsigned char Tenshi::handle_character_event(int event_code)
         set_action(TenshiStoryCrashLanding);
         position_x = 800.0f;
         position_y = 100.0f;
-        g_battle_camera.force_center_x(1, 640.0f);
-        g_battle_camera.force_center_y(1, 0.0f);
+        g_battle_camera.force_center_x(true, 640.0f);
+        g_battle_camera.force_center_y(true, 0.0f);
         shake_camera(25.0f);
         return false;
     case TenshiStoryCommandQuakeStrike:

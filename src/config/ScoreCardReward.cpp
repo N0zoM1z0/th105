@@ -50,7 +50,7 @@ bool ScoreData::grant_card_reward(int character_key, std::string *name_out)
         if (common_counts.find(card_id)->second++ == 0)
             name_out->append("<color FF8080> new</color>", 26);
     } else {
-        resources.load_character_card_resources(reward_pool, 0, 0);
+        resources.load_character_card_resources(reward_pool, false, false);
         for (it = resources.local_records.begin(); it != resources.local_records.end(); ++it)
             if (it->second.reward_tier == tier)
                 eligible_cards.push_back(it->first);

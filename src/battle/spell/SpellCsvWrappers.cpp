@@ -4,7 +4,7 @@
 
 namespace th105 {
 
-bool SpellDeck::load_spell_csv(int character_key, signed char story_mode,
+bool SpellDeck::load_spell_csv(int character_key, bool story_mode,
                                std::deque<short> *selected_spell_ids)
 {
     char path[260];

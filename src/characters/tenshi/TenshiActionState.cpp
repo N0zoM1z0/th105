@@ -1133,7 +1133,7 @@ void Tenshi::update_action()
 
     case FighterAttackA:
         resolve_stage_surface_landing_transition();
-        if (!try_directional_high_jump(0)) {
+        if (!try_directional_high_jump(HighJumpBeforeContact)) {
             if (carry_dash_momentum) {
                 velocity_x -= 0.5;
                 if (velocity_x < 0.0f) {
@@ -1151,7 +1151,7 @@ void Tenshi::update_action()
         return;
     case FighterAttackFarA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum) {
             velocity_x -= 0.5;
@@ -1185,7 +1185,7 @@ void Tenshi::update_action()
     case FighterAttack6A:
         if ((sequence_index == 0 && (frame_index <= 3 || frame_index >= 8)) || sequence_index == 1)
             resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (carry_dash_momentum) {
             velocity_x -= 0.5;
@@ -1240,7 +1240,7 @@ void Tenshi::update_action()
         return;
     case FighterAttack2A:
         resolve_stage_surface_landing_transition();
-        if (!try_directional_high_jump(0)) {
+        if (!try_directional_high_jump(HighJumpBeforeContact)) {
             if (carry_dash_momentum > 0) {
                 velocity_x -= 0.6f;
                 if (velocity_x < 0.0f) {
@@ -1256,7 +1256,7 @@ void Tenshi::update_action()
         return;
     case FighterAttack3A:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (velocity_x > 0.0f) {
             velocity_x -= 2.0;
@@ -1285,7 +1285,7 @@ void Tenshi::update_action()
         return;
     case FighterDashAttackA:
         resolve_stage_surface_landing_transition();
-        if (!try_directional_high_jump(1)) {
+        if (!try_directional_high_jump(HighJumpAfterHit)) {
             if (frame_index > 4) {
                 velocity_x -= 1.0;
                 if (velocity_x < 0.0f)
@@ -1426,7 +1426,7 @@ void Tenshi::update_action()
 
     case FighterAttackAA:
         resolve_stage_surface_landing_transition();
-        if (!try_directional_high_jump(0)) {
+        if (!try_directional_high_jump(HighJumpBeforeContact)) {
             if (frame_index >= 2) {
                 velocity_x -= 3.0;
                 if (velocity_x < 0.0f)
@@ -1446,7 +1446,7 @@ void Tenshi::update_action()
         return;
     case FighterAttackAAA:
         resolve_stage_surface_landing_transition();
-        if (!try_directional_high_jump(1)) {
+        if (!try_directional_high_jump(HighJumpAfterHit)) {
             if (frame_index >= 3) {
                 velocity_x -= 1.0;
                 if (velocity_x < 0.0f)
@@ -2602,7 +2602,7 @@ void Tenshi::update_action()
             }
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) {
-            deal_direct_damage(1750, 800, 1, 1);
+            deal_direct_damage(1750, 800, 1, true);
             attack_state.opponent->attack_state.hit_velocity_x = 24.0f;
             attack_state.opponent->attack_state.hit_velocity_y = 15.0f;
             attack_state.opponent->set_action(FighterAirHitLaunchedWallBounce);
@@ -3367,7 +3367,7 @@ void Tenshi::update_action()
             if (!sequence_time) {
                 set_story_card_banner(-1);
                 story_spell_result_eligible = 1;
-                set_weather(WEATHER_TENSHI_FINALE, 1);
+                set_weather(WEATHER_TENSHI_FINALE, true);
                 restore_health_to_max();
                 control_phase = 1;
                 control_step = 0;
@@ -3493,8 +3493,8 @@ void Tenshi::update_action()
         }
         return;
     case TenshiStoryCameraRise:
-        force_camera_center_x(1, 640.0f);
-        force_camera_center_y(1, camera_y_0);
+        force_camera_center_x(true, 640.0f);
+        force_camera_center_y(true, camera_y_0);
         camera_y_0 += 4;
         if (camera_y_0 >= 480) {
             camera_y_0 = 480;

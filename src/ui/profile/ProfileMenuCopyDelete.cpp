@@ -19,7 +19,7 @@ bool CProfileMenu::update_copy()
         switch (select_profile(&selected_filename, &selected_stem)) {
         case MenuEditConfirmed:
             message_text.assign(std::operator+(selected_stem, profile_copy_prompt_suffix));
-            show_profile_message(message_text.c_str(), 0);
+            show_profile_message(message_text.c_str(), false);
             phase = PHASE_CONFIRM;
             return true;
         case MenuEditCancelled:
@@ -59,7 +59,7 @@ bool CProfileMenu::update_delete()
         switch (select_profile(&selected_filename, &selected_stem)) {
         case MenuEditConfirmed:
             message_text.assign(std::operator+(selected_stem, profile_delete_prompt_suffix));
-            show_profile_message(message_text.c_str(), 0);
+            show_profile_message(message_text.c_str(), false);
             phase = PHASE_CONFIRM;
             return true;
         case MenuEditCancelled:

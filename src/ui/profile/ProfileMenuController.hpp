@@ -20,7 +20,7 @@ struct ProfileMenuController {
     unsigned char editing;
     int cursor_byte;
 
-    void set_editing(unsigned char enabled);
+    void set_editing(bool enabled);
     char *read_edit_text();
     char *take_composition_update();
     void set_edit_text(const char *text);

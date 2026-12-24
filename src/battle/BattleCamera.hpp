@@ -58,9 +58,9 @@ struct BattleCamera {
     // 0x00427200: place a background layer moving at the given parallax.
     void place_background_sprite(CSpriteEx *sprite, float x_parallax, float y_parallax);
     void start_shake(float amplitude);
-    char force_center_x(char enabled, float target);
-    char force_center_y(char enabled, float target);
-    char force_scale(char enabled, float target);
+    bool force_center_x(bool enabled, float target);
+    bool force_center_y(bool enabled, float target);
+    bool force_scale(bool enabled, float target);
     // Jump to the target without easing.
     void snap_to_target();
 };

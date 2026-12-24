@@ -72,11 +72,12 @@ void AttackObject::render_debug_geometry()
         int width = owner->untech_time * facing;
         if (width >= 300)
             width = 300;
-        g_renderer.draw_rect(
-            (position_x + g_battle_camera.offset_x) * g_battle_camera.scale,
-            (g_battle_camera.offset_y - position_y) * g_battle_camera.scale,
-            (width + position_x + g_battle_camera.offset_x) * g_battle_camera.scale,
-            (4.0 - position_y + g_battle_camera.offset_y) * g_battle_camera.scale, 0xFFFF0000u, 1);
+        g_renderer.draw_rect((position_x + g_battle_camera.offset_x) * g_battle_camera.scale,
+                             (g_battle_camera.offset_y - position_y) * g_battle_camera.scale,
+                             (width + position_x + g_battle_camera.offset_x) *
+                                 g_battle_camera.scale,
+                             (4.0 - position_y + g_battle_camera.offset_y) * g_battle_camera.scale,
+                             0xFFFF0000u, true);
     }
 }
 #undef LINE

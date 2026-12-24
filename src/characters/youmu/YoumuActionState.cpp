@@ -939,7 +939,7 @@ void Youmu::update_action()
         }
     case FighterAttackA:
         resolve_stage_surface_landing_transition();
-        if (!try_directional_high_jump(0)) {
+        if (!try_directional_high_jump(HighJumpBeforeContact)) {
             if (carry_dash_momentum) {
                 velocity_x -= 0.5;
                 if (velocity_x < 0.0) {
@@ -958,7 +958,7 @@ void Youmu::update_action()
 
     case FighterAttackFarA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum) {
             velocity_x -= 0.5;
@@ -989,7 +989,7 @@ void Youmu::update_action()
         return;
     case FighterAttack6A:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (!input_a)
             button_held = 0;
@@ -1053,7 +1053,7 @@ void Youmu::update_action()
         return;
     case FighterAttack2A:
         resolve_stage_surface_landing_transition();
-        if (!try_directional_high_jump(0)) {
+        if (!try_directional_high_jump(HighJumpBeforeContact)) {
             if ((signed char)carry_dash_momentum > 0) {
                 velocity_x -= 0.6000000238418579;
                 if (velocity_x < 0.0) {
@@ -1069,7 +1069,7 @@ void Youmu::update_action()
         return;
     case FighterAttack3A:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (!input_a)
             button_held = 0;
@@ -1135,7 +1135,7 @@ void Youmu::update_action()
         return;
     case FighterDashAttackA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (AT_SEQUENCE_START(0)) {
             velocity_y = 0.0;
@@ -1315,7 +1315,7 @@ void Youmu::update_action()
         return;
     case YoumuAttackFar2A:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if ((signed char)carry_dash_momentum > 0) {
             velocity_x -= 0.6000000238418579;
@@ -1338,7 +1338,7 @@ void Youmu::update_action()
         return;
     case FighterAttackAA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (frame_index > 1) {
             velocity_x -= 2.0;
@@ -1354,7 +1354,7 @@ void Youmu::update_action()
         return;
     case FighterAttackAAA:
         resolve_stage_surface_landing_transition();
-        if (!try_directional_high_jump(1)) {
+        if (!try_directional_high_jump(HighJumpAfterHit)) {
             if (frame_index > 3) {
                 velocity_x -= 0.5;
                 if (velocity_x < 0.0)
@@ -1371,7 +1371,7 @@ void Youmu::update_action()
         return;
     case FighterAttackAAAA:
         resolve_stage_surface_landing_transition();
-        if (!try_directional_high_jump(1)) {
+        if (!try_directional_high_jump(HighJumpAfterHit)) {
             if (frame_index > 5) {
                 velocity_x -= 3.0;
                 if (velocity_x < 0.0)
@@ -1391,7 +1391,7 @@ void Youmu::update_action()
         return;
     case YoumuAttackAAAAA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (frame_index > 3) {
             velocity_x -= 3.0;

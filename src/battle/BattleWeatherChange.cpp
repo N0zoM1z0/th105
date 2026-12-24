@@ -9,7 +9,7 @@
 
 using namespace th105;
 
-void Environment::set_weather(int weather_id, unsigned char announce)
+void Environment::set_weather(int weather_id, bool announce)
 {
     if (announce)
         announce_weather(weather_id);

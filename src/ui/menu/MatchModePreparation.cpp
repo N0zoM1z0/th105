@@ -29,7 +29,7 @@ void __cdecl prepare_title_match_mode(int mode, int option)
     g_selected_input_sources[0] = -2;
     g_selected_inputs[1] = 0;
     g_selected_input_sources[1] = -2;
-    rebind_selected_input(0, 0);
+    rebind_selected_input(0, false);
     switch (g_game_mode) {
     case GAME_MODE_NETWORK_SERVER:
     case GAME_MODE_NETWORK_CLIENT:

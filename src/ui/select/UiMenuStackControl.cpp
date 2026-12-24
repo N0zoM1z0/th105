@@ -8,7 +8,7 @@ extern "C" bool __cdecl has_menu_above_suspended()
     return g_ui_menu_stack.size() - g_ui_suspended_menu_count > 0;
 }
 
-extern "C" void __cdecl set_menu_stack_suspended(char enabled)
+extern "C" void __cdecl set_menu_stack_suspended(bool enabled)
 {
     if (enabled) {
         g_ui_suspended_menu_count = g_ui_menu_stack.size();

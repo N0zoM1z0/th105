@@ -16,7 +16,7 @@ int CBattleManagerStory::update_frame()
         return scene_result;
     }
 
-    if (is_menu_initial_press(ScanEscape, 0, 0, 0)) {
+    if (is_menu_initial_press(ScanEscape, false, false, false)) {
         if (get_session_replay_option() != SESSION_REPLAY_PLAYBACK) {
             play_system_sound(SystemSoundCancel);
             CMenuBattle *transition = new CMenuBattle(this);

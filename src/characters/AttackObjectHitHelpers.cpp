@@ -11,7 +11,7 @@ void AttackObject::play_character_sound(unsigned index)
 }
 
 void AttackObject::deal_direct_damage(int base_damage, int combo_rate_per_thousand,
-                                      short combo_hit_delta, signed char use_live_damage_scale)
+                                      short combo_hit_delta, bool use_live_damage_scale)
 {
     th105::g_scene_renderer->apply_direct_damage(
         static_cast< ::AttackObject *>(this), attack_state.opponent, base_damage,

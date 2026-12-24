@@ -61,7 +61,7 @@ int CSelectScenario::update()
         return SceneSelectScenario;
     }
 
-    if (is_menu_initial_press(ScanEscape, 0, 0, 0))
+    if (is_menu_initial_press(ScanEscape, false, false, false))
         return SceneTitle;
     return update_selection();
 }

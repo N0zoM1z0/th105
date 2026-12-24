@@ -6,8 +6,7 @@ static void add_fighter_health(Character *owner, short amount);
 
 void CBattleManagerBase::apply_direct_damage(::AttackObject *candidate, Character *fighter,
                                              int base_damage, int combo_rate_per_thousand,
-                                             short combo_hit_delta,
-                                             signed char use_live_damage_scale)
+                                             short combo_hit_delta, bool use_live_damage_scale)
 {
     if (is_in_hit_reaction(fighter) == 0 && fighter->hit_exchange_hold_frames == 0) {
         reset_hit_exchange_scratch(candidate->attack_state.credited_fighter, fighter);

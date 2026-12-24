@@ -1442,7 +1442,7 @@ void Komachi::update_action()
 
     case FighterAttackA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum)
             decelerate(0.5, true);
@@ -1457,12 +1457,12 @@ void Komachi::update_action()
         return;
     case FighterAttackFarA:
         resolve_stage_surface_landing_transition();
-        if (!try_directional_high_jump(0))
+        if (!try_directional_high_jump(HighJumpBeforeContact))
             attack_far_a();
         return;
     case FighterAttack6A:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (!input_a)
             button_held = 0;
@@ -1494,7 +1494,7 @@ void Komachi::update_action()
         return;
     case FighterAttack2A:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum > 0)
             decelerate(0.6f, true);
@@ -1505,7 +1505,7 @@ void Komachi::update_action()
         return;
     case FighterAttack3A:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (!input_a)
             button_held = 0;
@@ -1529,7 +1529,7 @@ void Komachi::update_action()
         return;
     case FighterDashAttackA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (frame_index >= 2)
             decelerate(0.75, false);
@@ -1626,7 +1626,7 @@ void Komachi::update_action()
         return;
     case FighterAttackAA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (frame_index >= 7)
             velocity_x -= 0.5;
@@ -1649,7 +1649,7 @@ void Komachi::update_action()
         return;
     case FighterAttackAAA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (advance_animation())
             set_action(FighterStand);
@@ -1662,7 +1662,7 @@ void Komachi::update_action()
         return;
     case FighterAttackAAAA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (carry_dash_momentum)
             decelerate(0.5, true);
@@ -2838,7 +2838,7 @@ void Komachi::update_action()
                 damage_0 = peer()->attack_state.health * 0.5;
                 if (damage_0 <= 1.0f)
                     damage_0 = 0.0f;
-                deal_direct_damage(damage_0, 850, 1, 0);
+                deal_direct_damage(damage_0, 850, 1, false);
                 peer()->attack_state.hit_velocity_x = 24.0f;
                 peer()->attack_state.hit_velocity_y = 15.0f;
                 peer()->set_action(FighterAirHitLaunchedWallBounce);

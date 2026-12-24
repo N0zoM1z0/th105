@@ -13,10 +13,10 @@ void ComboDisplay::render_combo(float x, float y, Character *fighter,
 
     float item_y = 0.0f;
     for (int i = 0; i < ComboModifierSlotCount; ++i)
-        labels[i]->enabled = 0;
+        labels[i]->enabled = false;
 
     for (std::deque<ComboLabel>::iterator it = entries->begin(); it != entries->end(); ++it) {
-        labels[it->modifier_slot]->enabled = 1;
+        labels[it->modifier_slot]->enabled = true;
         labels[it->modifier_slot]->origin_x = it->offset_x;
         labels[it->modifier_slot]->origin_y = item_y;
         item_y += 12.0f;

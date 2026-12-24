@@ -16,16 +16,16 @@ unsigned char Remilia::handle_character_event(int event_code)
     case StoryCommandOpeningCameraStart:
         camera_y_0 = 640;
         count_1 = 0;
-        g_battle_camera.force_center_x(1, 640.0f);
-        force_camera_center_y(1, camera_y_0);
-        g_battle_camera.force_scale(1, 1.0f);
+        g_battle_camera.force_center_x(true, 640.0f);
+        force_camera_center_y(true, camera_y_0);
+        g_battle_camera.force_scale(true, 1.0f);
         g_battle_camera.snap_to_target();
         return false;
 
     case StoryCommandOpeningCameraDescend:
-        g_battle_camera.force_center_x(1, 640.0f);
-        force_camera_center_y(1, camera_y_0);
-        g_battle_camera.force_scale(1, 1.0f);
+        g_battle_camera.force_center_x(true, 640.0f);
+        force_camera_center_y(true, camera_y_0);
+        g_battle_camera.force_scale(true, 1.0f);
         camera_y_0 -= 5;
         if (camera_y_0 <= 0) {
             ++count_1;
@@ -36,15 +36,15 @@ unsigned char Remilia::handle_character_event(int event_code)
         return true;
 
     case StoryCommandReleaseCamera:
-        g_battle_camera.force_center_x(0, 640.0f);
-        g_battle_camera.force_center_y(0, 0.0f);
-        g_battle_camera.force_scale(0, 1.0f);
+        g_battle_camera.force_center_x(false, 640.0f);
+        g_battle_camera.force_center_y(false, 0.0f);
+        g_battle_camera.force_scale(false, 1.0f);
         return false;
 
     case StoryCommandCenterCamera:
-        g_battle_camera.force_center_x(1, 640.0f);
-        g_battle_camera.force_center_y(1, 0.0f);
-        g_battle_camera.force_scale(1, 1.0f);
+        g_battle_camera.force_center_x(true, 640.0f);
+        g_battle_camera.force_center_y(true, 0.0f);
+        g_battle_camera.force_scale(true, 1.0f);
         return false;
 
     case StoryCommandResetFighter:
@@ -87,9 +87,9 @@ unsigned char Remilia::handle_character_event(int event_code)
         return false;
 
     case StoryCommandSnapCamera:
-        g_battle_camera.force_center_x(1, 640.0f);
-        g_battle_camera.force_center_y(1, 0.0f);
-        g_battle_camera.force_scale(1, 1.0f);
+        g_battle_camera.force_center_x(true, 640.0f);
+        g_battle_camera.force_center_y(true, 0.0f);
+        g_battle_camera.force_scale(true, 1.0f);
         g_battle_camera.snap_to_target();
         return false;
 

@@ -42,12 +42,12 @@ int CSelect::update()
             character_confirmed[1] = 0;
         }
     } else if (retry_second_input_binding) {
-        rebind_selected_input(1, 1);
+        rebind_selected_input(1, true);
         CInputManager *second = get_selected_input(1);
         if (second) {
             inputs[0] = get_selected_input(0);
             inputs[1] = second;
-            retry_second_input_binding = 0;
+            retry_second_input_binding = false;
         } else if (get_selected_input_source(0) == -1) {
             if (character_confirmed[1] == 0)
                 inputs[0] = get_selected_input(0);
@@ -65,7 +65,7 @@ int CSelect::update()
         inputs[0] = get_selected_input(0);
         inputs[1] = get_selected_input(1);
         if (!inputs[1])
-            retry_second_input_binding = 1;
+            retry_second_input_binding = true;
     }
     if (inputs[0])
         character_cursors[0].horizontal.input_counter = &inputs[0]->hold.horizontal;

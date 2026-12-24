@@ -42,9 +42,9 @@ bool ReplayStorage::load(const char *path)
         if (!slots[slot].read(&reader))
             return false;
     }
-    injected[0].use_injected_input = 1;
+    injected[0].use_injected_input = true;
     injected[0].injected_mask = 0;
-    injected[1].use_injected_input = 1;
+    injected[1].use_injected_input = true;
     injected[1].injected_mask = 0;
     return true;
 }

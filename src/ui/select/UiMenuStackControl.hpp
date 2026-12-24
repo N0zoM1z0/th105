@@ -21,5 +21,5 @@ extern unsigned char g_ui_suspended_menu_count;
 extern unsigned char g_ui_menu_fade;
 
 extern "C" bool __cdecl has_menu_above_suspended();
-extern "C" void __cdecl set_menu_stack_suspended(char enabled);
+extern "C" void __cdecl set_menu_stack_suspended(bool enabled);
 } // namespace th105

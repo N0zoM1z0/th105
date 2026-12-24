@@ -17,7 +17,7 @@ public:
     th105::BattleObjectManager *set_background_offset(float x, float y);
     // 0x00435CE0: set the weather (14 picks one at random), announcing it
     // when publish is set.
-    void set_weather(int weather_id, unsigned char announce);
+    void set_weather(int weather_id, bool announce);
     // 0x00434EE0: set the stage surface height over [begin_x, end_x].
     void fill_stage_surface_range(float begin_x, float end_x, float height);
 };

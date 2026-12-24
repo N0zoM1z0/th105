@@ -20,22 +20,22 @@ unsigned char Yuyuko::handle_character_event(int event_code)
         work_short_1 = 0;
     case StoryCommandOpeningCameraDescend:
     case StoryCommandSnapCamera:
-        g_battle_camera.force_center_x(1, 640.0f);
-        g_battle_camera.force_center_y(1, 0.0f);
-        g_battle_camera.force_scale(1, 1.0f);
+        g_battle_camera.force_center_x(true, 640.0f);
+        g_battle_camera.force_center_y(true, 0.0f);
+        g_battle_camera.force_scale(true, 1.0f);
         g_battle_camera.snap_to_target();
         result = 0;
         break;
     case StoryCommandReleaseCamera:
-        g_battle_camera.force_center_x(0, 640.0f);
-        g_battle_camera.force_center_y(0, 0.0f);
-        g_battle_camera.force_scale(0, 1.0f);
+        g_battle_camera.force_center_x(false, 640.0f);
+        g_battle_camera.force_center_y(false, 0.0f);
+        g_battle_camera.force_scale(false, 1.0f);
         result = 0;
         break;
     case StoryCommandCenterCamera:
-        g_battle_camera.force_center_x(1, 640.0f);
-        g_battle_camera.force_center_y(1, 0.0f);
-        g_battle_camera.force_scale(1, 1.0f);
+        g_battle_camera.force_center_x(true, 640.0f);
+        g_battle_camera.force_center_y(true, 0.0f);
+        g_battle_camera.force_scale(true, 1.0f);
         result = 0;
         break;
     case StoryCommandResetFighter:

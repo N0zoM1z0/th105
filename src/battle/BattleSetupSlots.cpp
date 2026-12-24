@@ -94,11 +94,11 @@ void ReplayStorage::configure_watch_player(signed char slot, MatchSetup *setup)
     header.link_mask =
         2 * (setup->sides[1].transition_link != 0) + (setup->sides[0].transition_link != 0);
     save_setup_slot(slot, setup);
-    injected[0].use_injected_input = 1;
+    injected[0].use_injected_input = true;
     injected[0].injected_mask = 0;
     rebind_link(setup->sides[0].transition_link, links[0].direct_combo_buttons, &links[0],
                 setup->sides[0].transition_link);
-    injected[1].use_injected_input = 1;
+    injected[1].use_injected_input = true;
     injected[1].injected_mask = 0;
     // The second side copies its buttons from the already rebound first link.
     rebind_link(setup->sides[1].transition_link, links[1].direct_combo_buttons, &links[1],

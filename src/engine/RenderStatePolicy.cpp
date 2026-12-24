@@ -72,7 +72,7 @@ void CRenderer::set_blend_mode(int mode)
     render_state.blend_mode = mode;
 }
 
-int CRenderer::set_depth_state(unsigned char test_enable, unsigned char write_enable)
+int CRenderer::set_depth_state(bool test_enable, bool write_enable)
 {
     device->SetRenderState(D3DStateDepthEnable, test_enable);
     int result = device->SetRenderState(D3DStateDepthWriteEnable, write_enable);

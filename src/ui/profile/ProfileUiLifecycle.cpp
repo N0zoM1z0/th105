@@ -21,7 +21,7 @@ struct CNetworkBase;
 
 void draw_profile_overlay(unsigned char alpha)
 {
-    g_renderer.draw_rect(0.0f, 0.0f, 640.0f, 480.0f, (3 * alpha / 4) << 24, 1);
+    g_renderer.draw_rect(0.0f, 0.0f, 640.0f, 480.0f, (3 * alpha / 4) << 24, true);
     g_profile_back_design.CDesignBase::set_color((alpha << 24) | 0x00ffffffu);
     g_profile_back_design.CDesignBase::render();
 }

@@ -878,7 +878,7 @@ void CharacterEx::update_common_action_state()
             if (g_weather == WEATHER_NONE) {
                 g_weather_timer = 999;
                 if (g_weather_forecast != WEATHER_NONE)
-                    set_weather(g_weather_forecast, 1);
+                    set_weather(g_weather_forecast, true);
             } else {
                 weather_card_drain_active = 1;
             }

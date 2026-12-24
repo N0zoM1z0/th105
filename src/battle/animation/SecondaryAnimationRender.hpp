@@ -66,7 +66,7 @@ public:
     void update_secondary();
     void render_secondary();
     void set_vertex_color(unsigned int color);
-    void set_sampling(unsigned char append, unsigned char expire)
+    void set_sampling(bool append, bool expire)
     {
         append_samples = append;
         span_expiry_step = static_cast<signed char>(expire);

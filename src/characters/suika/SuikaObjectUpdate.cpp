@@ -2157,9 +2157,9 @@ void SuikaObject::update_action()
                 position_y = attack_state.opponent->position_y + 100.0;
                 if (attack_state.opponent->current_action != FighterAirHitBlownBackGroundBounce) {
                     if (owner_weather == WEATHER_DRIZZLE && owner_character->weather_seal_time == 0)
-                        deal_direct_damage(6250, 700, 1, 1);
+                        deal_direct_damage(6250, 700, 1, true);
                     else
-                        deal_direct_damage(5000, 700, 1, 1);
+                        deal_direct_damage(5000, 700, 1, true);
                     owner_character->shake_camera(10.0f);
                     owner_character->play_character_sound(52);
                     retire();

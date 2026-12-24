@@ -88,7 +88,7 @@ bool CMenuConnect::update_join()
             break;
         }
         if (g_active_menu_input->hold.buttons[InputButtonB] == 1 ||
-            is_menu_initial_press(ScanEscape, 0, 0, 0)) {
+            is_menu_initial_press(ScanEscape, false, false, false)) {
             play_system_sound(SystemSoundCancel);
             state = ConnectMain;
             hide_profile_message();
@@ -152,7 +152,7 @@ bool CMenuConnect::update_join()
             break;
         }
         if (g_active_menu_input->hold.buttons[InputButtonB] == 1 ||
-            is_menu_initial_press(ScanEscape, 0, 0, 0)) {
+            is_menu_initial_press(ScanEscape, false, false, false)) {
             play_system_sound(SystemSoundCancel);
             state = ConnectMain;
             hide_profile_message();

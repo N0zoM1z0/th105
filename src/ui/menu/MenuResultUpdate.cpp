@@ -55,7 +55,8 @@ bool CMenuResult::update_active()
         CProfileMenu *menu;
         menu = new CProfileMenu;
         install_menu_object(menu);
-    } else if (input->buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape, 0, 0, 0)) {
+    } else if (input->buttons[InputButtonB] == 1 ||
+               is_menu_initial_press(ScanEscape, false, false, false)) {
         play_system_sound(SystemSoundCancel);
         return false;
     }

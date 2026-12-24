@@ -43,7 +43,7 @@ ProfileMenuController *__cdecl initialize_profile_menu_controller()
     return &g_profile_menu_controller;
 }
 
-void ProfileMenuController::set_editing(unsigned char enabled)
+void ProfileMenuController::set_editing(bool enabled)
 {
     if (editing == enabled)
         return;

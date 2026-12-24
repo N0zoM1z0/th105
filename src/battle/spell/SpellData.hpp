@@ -96,8 +96,7 @@ struct SpellCardResources : SpellCardCsvLoader {
     ~SpellCardResources();
     void clear_spell_entries();
     SpellCardRecord *find_local_then_common_spell_record(int key);
-    bool load_character_card_resources(int character_key, signed char story_mode,
-                                       unsigned char load_textures);
+    bool load_character_card_resources(int character_key, bool story_mode, bool load_textures);
 };
 
 typedef char SpellResourceGroupSize[sizeof(SpellCardResources) == 0x20 ? 1 : -1];
@@ -119,11 +118,10 @@ struct SpellDeck : SpellCardResources {
                          std::deque<short> *selected_spell_ids);
     void finalize_loaded_spell_data();
     void shuffle_draw_queue();
-    void reset_draw_queue(unsigned char shuffle);
+    void reset_draw_queue(bool shuffle);
     short draw_next_card_id(); // -1 when the queue is empty.
-    bool load_spell_data(int character_key, signed char story_mode, unsigned char alternate_loader);
-    bool load_spell_csv(int character_key, signed char story_mode,
-                        std::deque<short> *selected_spell_ids);
+    bool load_spell_data(int character_key, bool story_mode, bool alternate_loader);
+    bool load_spell_csv(int character_key, bool story_mode, std::deque<short> *selected_spell_ids);
 };
 
 typedef char SpellDataOwnerIds[offsetof(SpellDeck, starting_card_ids) == 0x20 &&

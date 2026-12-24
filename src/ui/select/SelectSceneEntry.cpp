@@ -49,7 +49,7 @@ void CSelect::on_scene_enter(int previous_scene)
         bind_cursor(&cursors[side].vertical, bound, 4, true);
     }
     ::CDesignObjectBase *primary = player_info_anchors[0];
-    retry_second_input_binding = 1;
+    retry_second_input_binding = true;
     primary->enabled = show_character_panel[0];
     player_info_anchors[1]->enabled =
         show_character_panel[1] &

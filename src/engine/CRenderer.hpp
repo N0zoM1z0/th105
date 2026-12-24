@@ -57,12 +57,11 @@ struct CRenderer : IRestore {
                                          unsigned primitive_type, unsigned primitive_count,
                                          const void *vertices, unsigned stride, unsigned fvf);
     int draw_line(float x1, float y1, float x2, float y2, unsigned color);
-    int draw_rect(float left, float top, float right, float bottom, unsigned color,
-                  unsigned char filled);
-    int draw_rect_int(const int *rect, unsigned color, unsigned char filled);
+    int draw_rect(float left, float top, float right, float bottom, unsigned color, bool filled);
+    int draw_rect_int(const int *rect, unsigned color, bool filled);
     void set_blend_mode(int mode);
     void set_alpha_state(unsigned char blend_enable, unsigned char test_enable);
-    int set_depth_state(unsigned char test_enable, unsigned char write_enable);
+    int set_depth_state(bool test_enable, bool write_enable);
     int set_depth_compare(int compare);
     void set_cull_mode(int mode);
     int apply_stencil_pass(int pass, unsigned char argument);

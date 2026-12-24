@@ -13,7 +13,7 @@ extern "C" void __cdecl clear_menu_objects()
     trim_profile_ui_menu_stack();
 }
 
-void __cdecl set_scene_menus_suspended(char enabled)
+void __cdecl set_scene_menus_suspended(bool enabled)
 {
     set_menu_stack_suspended(enabled);
 }

@@ -60,7 +60,7 @@ bool CMenuConnect::update_host()
             return true;
         }
         if (g_active_menu_input->hold.buttons[InputButtonB] == 1 ||
-            is_menu_initial_press(ScanEscape, 0, 0, 0)) {
+            is_menu_initial_press(ScanEscape, false, false, false)) {
             play_system_sound(SystemSoundCancel);
             hide_profile_message();
             clear_network_session();

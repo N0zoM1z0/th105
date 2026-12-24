@@ -1094,7 +1094,7 @@ void Udonge::update_action()
         return;
     case FighterAttackA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum) {
             velocity_x -= 0.5;
@@ -1112,7 +1112,7 @@ void Udonge::update_action()
         return;
     case FighterAttackFarA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum || frame_index >= 4) {
             velocity_x -= 0.5;
@@ -1136,7 +1136,7 @@ void Udonge::update_action()
         return;
     case FighterAttack6A:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (!input_a)
             button_held = 0;
@@ -1203,7 +1203,7 @@ void Udonge::update_action()
         return;
     case FighterAttack2A:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (at_sequence_start(0)) {
             if (!carry_dash_momentum)
@@ -1225,7 +1225,7 @@ void Udonge::update_action()
         return;
     case FighterAttack3A:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (at_sequence_start(0)) {
             carry_dash_momentum = 0;
@@ -1280,7 +1280,7 @@ void Udonge::update_action()
         return;
     case FighterDashAttackA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (frame_index > 5) {
             velocity_x -= 0.5;
@@ -1441,7 +1441,7 @@ void Udonge::update_action()
         return;
     case FighterAttackAA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (!frame_timer && !frame_index) {
             carry_dash_momentum = 0;
@@ -1457,7 +1457,7 @@ void Udonge::update_action()
         return;
     case FighterAttackAAA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (!frame_timer && !frame_index) {
             if (!carry_dash_momentum)
@@ -1486,7 +1486,7 @@ void Udonge::update_action()
         return;
     case FighterAttackAAAA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (!frame_timer && !frame_index) {
             if (!carry_dash_momentum)

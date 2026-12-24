@@ -28,7 +28,7 @@ bool CProfileMenu::update_create()
                 requested_filename.assign(std::operator+(entered_stem, profile_file_extension));
                 if (g_profile_list.contains(&requested_filename)) {
                     message_text.assign(std::operator+(entered_stem, profile_copy_suffix));
-                    show_profile_message(message_text.c_str(), 0);
+                    show_profile_message(message_text.c_str(), false);
                     phase = PHASE_CONFIRM;
                 } else {
                     phase = commit_create() ? PHASE_SUCCESS_NOTICE : PHASE_FAILURE_NOTICE;

@@ -65,7 +65,7 @@ void CharacterObject::set_secondary_animation_alpha(unsigned char alpha)
         secondary_renderer->set_vertex_color((alpha << 24) | 0x00ffffffu);
 }
 
-void CharacterObject::set_secondary_animation_sampling(unsigned char append, unsigned char expire)
+void CharacterObject::set_secondary_animation_sampling(bool append, bool expire)
 {
     SecondaryAnimation *const renderer = secondary_renderer;
     if (renderer)

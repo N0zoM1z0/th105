@@ -44,7 +44,7 @@ void WeatherScenery::render_background_effects()
             sprite->set_color((it->alpha << 24) | 0x00ffffffu);
             sprite->finalize_render();
         } else if (it != sky_layers.begin()) {
-            g_renderer.draw_rect(0.0f, 0.0f, 640.0f, 480.0f, it->alpha << 24, 1);
+            g_renderer.draw_rect(0.0f, 0.0f, 640.0f, 480.0f, it->alpha << 24, true);
         }
     }
 

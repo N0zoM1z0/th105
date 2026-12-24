@@ -1233,7 +1233,7 @@ void Patchouli::update_action()
 
     case FighterAttackA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum) {
             velocity_x -= 0.5;
@@ -1251,7 +1251,7 @@ void Patchouli::update_action()
         return;
     case FighterAttackFarA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum) {
             velocity_x -= 0.5;
@@ -1299,7 +1299,7 @@ void Patchouli::update_action()
         return;
     case FighterAttack6A:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (!input_a)
             button_held = 0;
@@ -1341,7 +1341,7 @@ void Patchouli::update_action()
         return;
     case FighterAttack2A:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum > 0) {
             velocity_x -= 0.6f;
@@ -1357,7 +1357,7 @@ void Patchouli::update_action()
         return;
     case FighterAttack3A:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (!input_a)
             button_held = 0;
@@ -1412,7 +1412,7 @@ void Patchouli::update_action()
         return;
     case FighterDashAttackA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (frame_index >= 5) {
             velocity_x -= 0.5;
@@ -1584,7 +1584,7 @@ void Patchouli::update_action()
         return;
     case FighterAttackAA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         velocity_x -= 0.5;
         if (velocity_x < 0.0f)
@@ -1611,7 +1611,7 @@ void Patchouli::update_action()
         return;
     case FighterAttackAAA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (frame_index <= 6) {
             velocity_x -= 0.5;
@@ -1641,7 +1641,7 @@ void Patchouli::update_action()
         return;
     case FighterAttackAAAA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (frame_index > 5) {
             velocity_x -= 3.0;
@@ -1868,7 +1868,7 @@ void Patchouli::update_action()
         }
         return;
     case FighterDashShotB:
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         resolve_stage_surface_landing_transition();
         if (frame_index >= 7) {
@@ -2104,7 +2104,7 @@ void Patchouli::update_action()
         }
         return;
     case FighterDashShotC:
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         resolve_stage_surface_landing_transition();
         velocity_x -= 0.5;

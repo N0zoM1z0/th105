@@ -13,7 +13,7 @@ void CBattleManager::update_presentation()
             g_weather_timer -= g_battle_frames & 1;
             if (g_weather_timer <= 0) {
                 g_weather_timer = 0;
-                set_weather(WEATHER_NONE, 1);
+                set_weather(WEATHER_NONE, true);
             }
         } else {
             ++g_weather_timer;
@@ -21,7 +21,7 @@ void CBattleManager::update_presentation()
                 announce_weather_forecast(selector_random_roll(FORECAST_WEATHER_COUNT));
             } else if (g_weather_timer >= 999) {
                 g_weather_timer = 999;
-                set_weather(g_weather_forecast, 1);
+                set_weather(g_weather_forecast, true);
             }
         }
     }

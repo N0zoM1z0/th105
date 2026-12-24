@@ -44,7 +44,7 @@ void ProfileEditor::render(float x, float y)
                 break;
             }
             if (color)
-                g_renderer.draw_rect_int(reinterpret_cast<const int *>(&rect), color, 1);
+                g_renderer.draw_rect_int(reinterpret_cast<const int *>(&rect), color, true);
             if (composition_texture)
                 composition_tile.render(left, y, composition_index, 0);
         } else if (edit_texture) {
@@ -57,7 +57,7 @@ void ProfileEditor::render(float x, float y)
         SetRect(&rect, static_cast<int>(x) + cursor * cell_size / 2, y,
                 static_cast<int>(x) + cursor * cell_size / 2 + 1,
                 static_cast<int>(y) + cell_size + 1);
-        g_renderer.draw_rect_int(reinterpret_cast<const int *>(&rect), 0xffffffffu, 1);
+        g_renderer.draw_rect_int(reinterpret_cast<const int *>(&rect), 0xffffffffu, true);
     }
 }
 

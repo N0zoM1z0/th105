@@ -50,13 +50,13 @@ void CTitle::on_scene_enter(int previous_scene)
         play_bgm(title_bgm_path);
 
     clear_network_session();
-    set_scene_menus_suspended(0);
+    set_scene_menus_suspended(false);
 }
 
 void CTitle::on_scene_exit(int)
 {
     if (has_menu_above_suspended())
-        set_scene_menus_suspended(1);
+        set_scene_menus_suspended(true);
 }
 
 void CLoadingWatch::on_scene_enter(int previous_scene)

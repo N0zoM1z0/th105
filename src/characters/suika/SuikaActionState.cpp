@@ -1135,7 +1135,7 @@ void Suika::update_action()
         return;
     case FighterAttackA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         decelerate(0.5, true);
         if (advance_animation())
@@ -1149,7 +1149,7 @@ void Suika::update_action()
         return;
     case FighterAttackFarA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (!input_a)
             button_held = 0;
@@ -1183,7 +1183,7 @@ void Suika::update_action()
         return;
     case FighterAttack6A:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (!input_a)
             button_held = 0;
@@ -1214,7 +1214,7 @@ void Suika::update_action()
         return;
     case FighterAttack2A:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (!input_a)
             button_held = 0;
@@ -1253,7 +1253,7 @@ void Suika::update_action()
         return;
     case FighterAttack3A:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (!input_a)
             button_held = 0;
@@ -1292,7 +1292,7 @@ void Suika::update_action()
         return;
     case FighterDashAttackA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (frame_index > 16)
             decelerate(0.6f, false);
@@ -1450,7 +1450,7 @@ void Suika::update_action()
         return;
     case FighterAttackAA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (frame_index > 1)
             decelerate(2.0, false);
@@ -1463,7 +1463,7 @@ void Suika::update_action()
         return;
     case FighterAttackAAA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (frame_index > 3)
             decelerate(0.5, false);
@@ -3302,13 +3302,13 @@ void Suika::update_action()
             velocity_y -= acceleration_y;
             if (velocity_y < 1.0f)
                 velocity_y = 1.0f;
-            force_camera_center_x(1, position_x);
-            force_camera_center_y(1, position_y);
+            force_camera_center_x(true, position_x);
+            force_camera_center_y(true, position_y);
             sync_grab_peer();
         }
         if (sequence_index == 4) {
-            force_camera_center_x(1, position_x);
-            force_camera_center_y(1, position_y);
+            force_camera_center_x(true, position_x);
+            force_camera_center_y(true, position_y);
             if (count_0 >= 120) {
                 next_sequence_block();
                 return;
@@ -3372,8 +3372,8 @@ void Suika::update_action()
         if (sequence_index == 5) {
             if (!frame_timer) {
                 if (frame_index == 2) {
-                    force_camera_center_x(0, position_x);
-                    force_camera_center_y(0, position_y);
+                    force_camera_center_x(false, position_x);
+                    force_camera_center_y(false, position_y);
                     attack_state.opponent->facing = -facing;
                     attack_state.opponent->attack_state.hit_velocity_x = 36.0f;
                     attack_state.opponent->attack_state.hit_velocity_y = -18.0f;
@@ -3957,8 +3957,8 @@ void Suika::update_action()
             resolve_stage_surface_landing_transition();
         show_spell_background(5, 2);
         if (sequence_index >= 3 && sequence_index <= 11) {
-            force_camera_center_x(1, position_x);
-            force_camera_center_y(1, position_y);
+            force_camera_center_x(true, position_x);
+            force_camera_center_y(true, position_y);
         }
         switch (sequence_index) {
         case 0:
@@ -4092,9 +4092,9 @@ void Suika::update_action()
                 attack_state.opponent->zero_velocity_acceleration();
                 if (!frame_timer) {
                     if (!weather_seal_time && weather == WEATHER_DRIZZLE)
-                        deal_direct_damage(625, 980, 1, 1);
+                        deal_direct_damage(625, 980, 1, true);
                     else
-                        deal_direct_damage(500, 980, 1, 1);
+                        deal_direct_damage(500, 980, 1, true);
                     grab_impact_effect(CommonEffectHitA + 2, 95);
                     play_character_sound(5);
                 }
@@ -4145,9 +4145,9 @@ void Suika::update_action()
                 attack_state.opponent->zero_velocity_acceleration();
                 if (!frame_timer) {
                     if (!weather_seal_time && weather == WEATHER_DRIZZLE)
-                        deal_direct_damage(1250, 980, 1, 1);
+                        deal_direct_damage(1250, 980, 1, true);
                     else
-                        deal_direct_damage(1000, 980, 1, 1);
+                        deal_direct_damage(1000, 980, 1, true);
                     grab_impact_effect(CommonEffectHitA + 2, 95);
                     play_character_sound(5);
                     float params[3];
@@ -4181,8 +4181,8 @@ void Suika::update_action()
         }
         if (sequence_index == 9) {
             attack_state.opponent->facing = facing;
-            force_camera_center_x(1, position_x);
-            force_camera_center_y(1, position_y);
+            force_camera_center_x(true, position_x);
+            force_camera_center_y(true, position_y);
             attack_state.opponent->position_x = facing * (velocity_x + 45.0) + position_x;
             attack_state.opponent->position_y = position_y + 120.0 + velocity_y;
             attack_state.opponent->set_action(FighterHeldArmsOut);
@@ -4225,9 +4225,9 @@ void Suika::update_action()
                 attack_state.opponent->position_y =
                     stage_surface_height_at_x(attack_state.opponent);
                 if (!weather_seal_time && weather == WEATHER_DRIZZLE)
-                    deal_direct_damage(6875, 980, 1, 1);
+                    deal_direct_damage(6875, 980, 1, true);
                 else
-                    deal_direct_damage(5500, 980, 1, 1);
+                    deal_direct_damage(5500, 980, 1, true);
                 grab_impact_effect(CommonEffectHitA + 3, 37);
                 attack_state.opponent->rotation_z = 0.0f;
                 attack_state.opponent->attack_state.hit_stop = 44;
@@ -4291,8 +4291,8 @@ void Suika::update_action()
             acceleration_y = 1.75f;
         }
         if (at_sequence_start(12)) {
-            force_camera_center_x(0, position_x);
-            force_camera_center_y(0, position_y);
+            force_camera_center_x(false, position_x);
+            force_camera_center_y(false, position_y);
             attack_state.opponent->attack_state.hit_stop = 0;
             return;
         }

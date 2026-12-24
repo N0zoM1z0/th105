@@ -56,7 +56,7 @@ bool CProfileDeckEdit::update()
             editing_card_count = !editing_card_count;
         }
     } else if (g_active_menu_input->hold.buttons[InputButtonB] == 1 ||
-               is_menu_initial_press(ScanEscape, 0, 0, 0)) {
+               is_menu_initial_press(ScanEscape, false, false, false)) {
         play_system_sound(SystemSoundCancel);
         if (editing_card_count)
             editing_card_count = 0;
@@ -92,7 +92,7 @@ bool CProfileDeckEdit::update()
             }
         }
     } else {
-        if (is_menu_initial_press(CLEAR_DRAFT_SCAN_CODE, 0, 0, 0)) {
+        if (is_menu_initial_press(CLEAR_DRAFT_SCAN_CODE, false, false, false)) {
             for (ProfileDeckCountMap::iterator item = draft_counts.begin();
                  item != draft_counts.end(); ++item)
                 item->second = 0;

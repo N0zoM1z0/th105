@@ -46,7 +46,7 @@ void CScenarioData::render()
     if (dialogue_window_half_height != 0) {
         if (dialogue_window_argb != 0) {
             const float bottom = dialogue_window_half_height * 2.0 + 392.0;
-            g_renderer.draw_rect(8.0f, 392.0f, 632.0f, bottom, dialogue_window_argb, 1);
+            g_renderer.draw_rect(8.0f, 392.0f, 632.0f, bottom, dialogue_window_argb, true);
 
             if (dialogue_window_requested != 0) {
                 render_it = dialogue_text_layers.begin();

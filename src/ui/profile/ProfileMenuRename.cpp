@@ -25,7 +25,7 @@ bool CProfileMenu::update_rename()
         guides[GUIDE_PROFILE_LIST].visible = true;
         switch (select_profile(&selected_filename, &selected_stem)) {
         case MenuEditConfirmed:
-            g_profile_menu_controller.set_editing(1);
+            g_profile_menu_controller.set_editing(true);
             g_profile_menu_controller.set_edit_text(selected_stem.c_str());
             label->enabled = true;
             phase = PHASE_EDIT_RENAME;
@@ -50,7 +50,7 @@ bool CProfileMenu::update_rename()
                 if (_stricmp(requested_filename.c_str(), selected_filename.c_str()) != 0) {
                     if (g_profile_list.contains(&requested_filename)) {
                         message_text.assign(std::operator+(entered_stem, profile_copy_suffix));
-                        show_profile_message(message_text.c_str(), 0);
+                        show_profile_message(message_text.c_str(), false);
                         phase = PHASE_CONFIRM;
                         return true;
                     }

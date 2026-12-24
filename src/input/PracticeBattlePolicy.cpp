@@ -62,10 +62,10 @@ void PracticeSettings::apply_to_fighters()
             g_weather_timer = 0;
         }
         if (mode != g_weather)
-            set_weather(mode, 1);
+            set_weather(mode, true);
         if (dummy_stance == PracticeStancePlayerTwo) {
             if (fighters[1]->input_binding == 0) {
-                rebind_selected_input(1, 1);
+                rebind_selected_input(1, true);
                 if (get_selected_input(1)) {
                     get_player_slot_record(1)->select_input_source(get_selected_input_source(1));
                     fighters[1]->input_binding = &get_player_slot_record(1)->input_link;

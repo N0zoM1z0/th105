@@ -100,7 +100,7 @@ bool CMenuEnd::update()
     case WAIT_DISMISSAL:
         if (get_combined_menu_hold_counters()->buttons[InputButtonA] != 1 &&
             get_combined_menu_hold_counters()->buttons[InputButtonB] != 1 &&
-            !is_menu_initial_press(ScanEscape, 0, 0, 0))
+            !is_menu_initial_press(ScanEscape, false, false, false))
             return true;
         play_system_sound(SystemSoundConfirm);
         if (get_session_replay_option() != SESSION_REPLAY_RECORD)

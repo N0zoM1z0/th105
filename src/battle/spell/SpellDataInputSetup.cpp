@@ -12,7 +12,7 @@ void SpellDeck::initialize_side_deck(const std::deque<short> *cards)
     }
 }
 
-void SpellDeck::reset_draw_queue(unsigned char shuffle)
+void SpellDeck::reset_draw_queue(bool shuffle)
 {
     draw_queue = starting_card_ids;
     if (shuffle != 0)

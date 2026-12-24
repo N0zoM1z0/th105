@@ -72,7 +72,7 @@ void AliceObject::update_action()
             return;
         if (sequence_index <= 6) {
             if (frame_index == 0) {
-                if (emit_or_retire(0, 0, 4))
+                if (emit_or_retire(ScatterOnOwnerHit, 0, 4))
                     return;
                 if (attack_state.collision_result != 0) {
                     next_sequence_frame();

@@ -43,7 +43,7 @@ int CMenuConnect::select_list_entry()
         parse_endpoint(list_rows[list_cursor.selection]);
         return MenuEditConfirmed;
     } else if (get_combined_menu_hold_counters()->buttons[InputButtonB] == 1 ||
-               is_menu_initial_press(ScanEscape, 0, 0, 0)) {
+               is_menu_initial_press(ScanEscape, false, false, false)) {
         g_profile_message_main->enabled = false;
         play_system_sound(SystemSoundCancel);
         return MenuEditCancelled;

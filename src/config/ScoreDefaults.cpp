@@ -30,7 +30,7 @@ void ScoreData::initialize_defaults()
         common_counts.insert(std::pair<int, int>(it->first, 0));
     for (int character = 0; character < CharacterCount; ++character) {
         character_counts[character].clear();
-        resources.load_character_card_resources(character, 0, 0);
+        resources.load_character_card_resources(character, false, false);
         for (SpellMap::iterator it = resources.local_records.begin();
              it != resources.local_records.end(); ++it)
             character_counts[character].insert(std::pair<int, int>(it->first, 0));

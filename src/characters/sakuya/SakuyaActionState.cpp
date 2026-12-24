@@ -957,7 +957,7 @@ void Sakuya::update_action()
     }
     case FighterAttackA: {
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum) {
             velocity_x -= 0.5;
@@ -974,7 +974,7 @@ void Sakuya::update_action()
         return;
     }
     case FighterAttack6A: {
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (!sequence_index || sequence_index == 2 || sequence_index == 4)
             resolve_stage_surface_landing_transition();
@@ -1027,7 +1027,7 @@ void Sakuya::update_action()
     }
     case FighterAttack2A: {
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum > 0) {
             velocity_x -= 0.6f;
@@ -1123,7 +1123,7 @@ void Sakuya::update_action()
     }
     case FighterDashAttackA: {
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (frame_index > 4) {
             velocity_x -= 1.0;
@@ -1236,7 +1236,7 @@ void Sakuya::update_action()
     }
     case FighterAttackAA: {
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (frame_index > 1) {
             velocity_x -= 2.0;
@@ -1253,7 +1253,7 @@ void Sakuya::update_action()
     case FighterAttackFarA:
     case FighterAttackAAA: {
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum) {
             velocity_x -= 0.5;
@@ -1280,7 +1280,7 @@ void Sakuya::update_action()
     }
     case FighterAttackAAAA: {
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         velocity_x -= 0.5;
         if (velocity_x < 0.0)

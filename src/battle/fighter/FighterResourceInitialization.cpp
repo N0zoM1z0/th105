@@ -54,7 +54,8 @@ void Character::initialize_fighter_spell_resources()
     load_pat_data_and_palette_resources();
     load_character_sounds();
 
-    spell_deck.load_spell_data(character_key, fighter_category == FighterCategoryStoryOpponent, 0);
+    spell_deck.load_spell_data(character_key, fighter_category == FighterCategoryStoryOpponent,
+                               false);
 
     const char *const character_name = character_key_to_name(character_key);
     wsprintfA(path, "data/character/%s/face/face%03d.bmp", character_name, 0);

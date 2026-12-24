@@ -34,9 +34,9 @@ bool CMenuSelect::update_player_assignment()
 
             invalidate_selected_input(active_player);
             if (active_player == 0)
-                rebind_selected_input(0, 0);
+                rebind_selected_input(0, false);
             else if (active_player == 1)
-                rebind_selected_input(1, 1);
+                rebind_selected_input(1, true);
             close_config_menu();
             step = 0;
         }

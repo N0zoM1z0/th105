@@ -176,7 +176,7 @@ void Character::initialize_battle_state()
 
     if (fighter_category == FighterCategoryStoryOpponent) {
         SpellDeck *lookup = &spell_deck;
-        lookup->reset_draw_queue(0);
+        lookup->reset_draw_queue(false);
         hand_capacity = spell_deck.draw_queue.size();
         hand_count = 0;
         hand.clear();
@@ -204,7 +204,7 @@ void Character::initialize_battle_state()
         return;
     }
 
-    spell_deck.reset_draw_queue(1);
+    spell_deck.reset_draw_queue(true);
     hand_capacity = StandardHandCapacity;
     hand_count = 0;
     hand.clear();

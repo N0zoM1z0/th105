@@ -8,7 +8,7 @@ namespace th105 {
 
 void BG16::render_front()
 {
-    g_renderer.set_depth_state(1, 0);
+    g_renderer.set_depth_state(true, false);
     g_renderer.set_depth_compare(D3DCompareGreater);
     g_renderer.set_sampler_state(0, D3DSamplerAddressU, D3DAddressClamp);
     g_renderer.set_sampler_filter(D3DFilterLinear);
@@ -42,6 +42,6 @@ void BG16::render_front()
     g_renderer.set_sampler_filter(D3DFilterPoint);
     g_renderer.set_blend_mode(RenderBlendAlpha);
     g_renderer.set_depth_compare(D3DCompareAlways);
-    g_renderer.set_depth_state(0, 0);
+    g_renderer.set_depth_state(false, false);
 }
 }

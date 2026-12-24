@@ -1391,7 +1391,7 @@ void Iku::update_action()
     case FighterAttackA: {
         resolve_stage_surface_landing_transition();
 
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         {
             bool braking = carry_dash_momentum != 0;
@@ -1418,7 +1418,7 @@ void Iku::update_action()
     case FighterAttackFarA: {
         resolve_stage_surface_landing_transition();
 
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         {
             bool braking = carry_dash_momentum != 0;
@@ -1449,7 +1449,7 @@ void Iku::update_action()
     case FighterAttack6A: {
         resolve_stage_surface_landing_transition();
 
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
 
         if (input_a == 0)
@@ -1502,7 +1502,7 @@ void Iku::update_action()
     case FighterAttack2A: {
         resolve_stage_surface_landing_transition();
 
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         {
             bool braking = carry_dash_momentum > 0;
@@ -1526,7 +1526,7 @@ void Iku::update_action()
     case FighterAttack3A: {
         resolve_stage_surface_landing_transition();
 
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
 
         if (input_a == 0)
@@ -1570,7 +1570,7 @@ void Iku::update_action()
     case FighterDashAttackA: {
         resolve_stage_surface_landing_transition();
 
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
 
         if (frame_index >= 4)
@@ -1732,7 +1732,7 @@ void Iku::update_action()
     case FighterAttackAA: {
         resolve_stage_surface_landing_transition();
 
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
 
         if (frame_index > 1)
@@ -1751,7 +1751,7 @@ void Iku::update_action()
     case FighterAttackAAA: {
         resolve_stage_surface_landing_transition();
 
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
 
         if (frame_index > 3)
@@ -1775,7 +1775,7 @@ void Iku::update_action()
     case FighterAttackAAAA: {
         resolve_stage_surface_landing_transition();
 
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
 
         if (frame_index > 5)
@@ -3862,9 +3862,9 @@ void Iku::update_action()
             break;
         case REVEAL_RESTORE_BACKDROP:
             story_effect_phase_done = 1;
-            force_camera_center_x(1, 640.0f);
-            force_camera_center_y(1, 0.0f);
-            force_camera_scale(1, 1.0f);
+            force_camera_center_x(true, 640.0f);
+            force_camera_center_y(true, 0.0f);
+            force_camera_scale(true, 1.0f);
             if (flag_1 == 0) {
                 double step_y = speed_0;
                 height_1 = step_y + height_1;

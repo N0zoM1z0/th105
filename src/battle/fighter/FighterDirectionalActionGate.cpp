@@ -6,16 +6,16 @@
 
 namespace th105 {
 
-bool Character::try_directional_high_jump(int hit_only)
+bool Character::try_directional_high_jump(int condition)
 {
     if (weather != WEATHER_WIND_AND_RAIN || weather_seal_time != 0)
         return false;
 
     const int contact = attack_state.collision_result;
-    if ((!contact || hit_only) &&
+    if ((!contact || condition != HighJumpBeforeContact) &&
         ((contact != CollisionHitConfirm && contact != CollisionHitBelowReactionThreshold &&
           contact != CollisionHitObject) ||
-         hit_only != 1))
+         condition != HighJumpAfterHit))
         return false;
 
     if (input_vertical < 0 && facing * input_horizontal > 0) {

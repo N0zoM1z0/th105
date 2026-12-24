@@ -29,6 +29,9 @@ typedef std::map<int, PatGroup *> CharacterActionTree;
 
 enum SpiritMeterLimits { SpiritPerOrb = 200, FullSpiritCapacity = 1000, OrbRepairThreshold = 4800 };
 
+// When try_directional_high_jump may cancel the current action.
+enum HighJumpCondition { HighJumpBeforeContact = 0, HighJumpAfterHit = 1 };
+
 enum FighterDefeatState {
     FighterDefeatNone = 0,
     FighterDefeatRegular = 1,
@@ -173,11 +176,12 @@ public:
     int configure_render_history(int countdown, signed char period, int color_mask);
     // Action gain applies card_gain_multiplier before crediting the meter.
     int charge_card_gauge(int base_charge);
-    bool try_directional_high_jump(int hit_only);
+    // Wind and rain only. `condition` is a HighJumpCondition.
+    bool try_directional_high_jump(int condition);
     // These forward to g_battle_camera and do not read the fighter.
-    char force_camera_center_x(char enabled, float target);
-    char force_camera_center_y(char enabled, float target);
-    char force_camera_scale(char enabled, float target);
+    bool force_camera_center_x(bool enabled, float target);
+    bool force_camera_center_y(bool enabled, float target);
+    bool force_camera_scale(bool enabled, float target);
     CharacterObject *spawn_owned_object_via_manager(int action, float x, float y,
                                                     signed char facing, signed char group,
                                                     const float *params, int param_count);

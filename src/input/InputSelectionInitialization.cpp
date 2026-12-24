@@ -7,7 +7,7 @@ extern template __declspec(noinline) std::vector<CInputManagerEx>::reference
 
 namespace th105 {
 
-void __cdecl rebind_selected_input(int slot, signed char require_distinct)
+void __cdecl rebind_selected_input(int slot, bool require_distinct)
 {
     if (g_selected_inputs[slot] != 0)
         return;

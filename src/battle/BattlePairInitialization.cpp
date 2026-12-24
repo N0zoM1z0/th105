@@ -47,7 +47,7 @@ void CBattleManagerBase::initialize_fighter_pair()
     g_weather_scenery->reset_runtime_state();
 
     g_weather_timer = 0;
-    set_weather(WEATHER_NONE, 1);
+    set_weather(WEATHER_NONE, true);
 
     g_practice_settings->reset();
 

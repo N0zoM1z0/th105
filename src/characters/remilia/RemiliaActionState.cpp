@@ -1362,7 +1362,7 @@ void Remilia::update_action()
 
     case FighterAttackA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum)
             decelerate(0.5, true);
@@ -1375,7 +1375,7 @@ void Remilia::update_action()
         return;
     case FighterAttackFarA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum)
             decelerate(0.5, true);
@@ -1395,7 +1395,7 @@ void Remilia::update_action()
         return;
     case FighterAttack6A:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (carry_dash_momentum)
             decelerate(0.5, true);
@@ -1444,7 +1444,7 @@ void Remilia::update_action()
         return;
     case FighterAttack2A:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum > 0)
             decelerate(0.6f, true);
@@ -1457,7 +1457,7 @@ void Remilia::update_action()
         return;
     case FighterAttack3A:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (velocity_x > 0.0f)
             velocity_x -= 0.9f;
@@ -1602,7 +1602,7 @@ void Remilia::update_action()
         return;
     case FighterAttackAA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (frame_index > 1)
             decelerate(2.0, false);
@@ -1615,7 +1615,7 @@ void Remilia::update_action()
         return;
     case FighterAttackAAA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (frame_index > 3)
             decelerate(1.5, false);
@@ -1638,7 +1638,7 @@ void Remilia::update_action()
         return;
     case FighterAttackAAAA:
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (carry_dash_momentum)
             decelerate(0.5, true);

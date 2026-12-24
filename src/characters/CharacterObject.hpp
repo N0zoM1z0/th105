@@ -56,7 +56,7 @@ public:
     // 0x00493880
     void replace_opponent(th105::Character *old_opponent, th105::Character *new_opponent);
     void set_secondary_animation_alpha(unsigned char alpha);
-    void set_secondary_animation_sampling(unsigned char append, unsigned char expire);
+    void set_secondary_animation_sampling(bool append, bool expire);
     void replace_secondary_animation(short key, float half_width, int sample_span_limit,
                                      int subdivisions_per_span, int blend_mode);
 

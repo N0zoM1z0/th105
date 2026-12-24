@@ -26,7 +26,7 @@ __forceinline const void *vertex_stream_data(RectangleStrip strip)
 // Keep each coordinate subtraction and its final float store distinct.
 #pragma fenv_access(on)
 int CRenderer::draw_rect(float left, float top, float right, float bottom, unsigned color,
-                         unsigned char filled)
+                         bool filled)
 {
     if (!filled) {
         draw_line(left, top, left, bottom, color);

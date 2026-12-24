@@ -31,7 +31,7 @@ bool CProfileMenu::update_primary()
         case ROW_CREATE:
             operation = OP_CREATE;
             label->enabled = true;
-            g_profile_menu_controller.set_editing(1);
+            g_profile_menu_controller.set_editing(true);
             break;
         case ROW_COPY:
             operation = OP_COPY;
@@ -45,7 +45,8 @@ bool CProfileMenu::update_primary()
         case ROW_EXIT:
             return false;
         }
-    } else if (input->buttons[InputButtonB] == 1 || is_menu_initial_press(ScanEscape, 0, 0, 0)) {
+    } else if (input->buttons[InputButtonB] == 1 ||
+               is_menu_initial_press(ScanEscape, false, false, false)) {
         play_system_sound(SystemSoundCancel);
         return false;
     }

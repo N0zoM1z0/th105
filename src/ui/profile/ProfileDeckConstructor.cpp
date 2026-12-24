@@ -106,7 +106,7 @@ CProfileDeckEdit::CProfileDeckEdit(PlayerSlotRecord *player, int character, CSpr
     CommonSpellResources refresh;
     refresh.clear_common_resources();
     refresh.reload_common_resources(96, 96, 255);
-    resources.load_character_card_resources(character_id, 0, 1);
+    resources.load_character_card_resources(character_id, false, true);
     local_tree = &resources.local_records;
     common_tree = &g_common_spell_tree;
     result_open = 0;

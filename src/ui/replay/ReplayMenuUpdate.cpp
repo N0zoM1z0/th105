@@ -16,7 +16,7 @@ bool CMenuReplay::update()
         guides[BROWSE_GUIDE].visible = true;
     }
 
-    if (is_menu_initial_press(ScanEscape, 0, 0, 0))
+    if (is_menu_initial_press(ScanEscape, false, false, false))
         return false;
 
     switch (view) {

@@ -32,7 +32,7 @@ void ResultList::populate()
             get_score_data()->story_card_results[player_character][index];
         if (record.opponent_character != loaded_opponent) {
             loaded_opponent = record.opponent_character;
-            card_names.load_character_card_resources(loaded_opponent, 1, 0);
+            card_names.load_character_card_resources(loaded_opponent, true, false);
         }
 
         SpellCardRecord *spell = card_names.find_local_then_common_spell_record(record.record_id);

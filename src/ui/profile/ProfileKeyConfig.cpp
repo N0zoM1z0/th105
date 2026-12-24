@@ -155,10 +155,10 @@ bool CProfileKeyConfig::update()
 
             if (live_player_slot == 0) {
                 invalidate_selected_input(0);
-                rebind_selected_input(live_player_slot, 0);
+                rebind_selected_input(live_player_slot, false);
             } else if (live_player_slot == 1) {
                 invalidate_selected_input(1);
-                rebind_selected_input(live_player_slot, 1);
+                rebind_selected_input(live_player_slot, true);
             }
             return false;
         }

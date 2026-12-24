@@ -265,7 +265,7 @@ public:
     void replace_auxiliary_sprite(short resource_id);
     // 0x0045C060: pass a hit quantity on to the opponent pair.
     void deal_direct_damage(int base_damage, int combo_rate_per_thousand, short combo_hit_delta,
-                            signed char use_live_damage_scale);
+                            bool use_live_damage_scale);
 
     AttackObjectState attack_state;
     // Show frame frame_index of the current block.

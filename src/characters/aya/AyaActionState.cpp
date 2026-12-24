@@ -1049,7 +1049,7 @@ void Aya::update_action()
 
     case FighterAttackA: {
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum) {
             velocity_x -= 0.5;
@@ -1068,7 +1068,7 @@ void Aya::update_action()
 
     case FighterAttackFarA: {
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum) {
             velocity_x -= 0.5;
@@ -1093,7 +1093,7 @@ void Aya::update_action()
 
     case FighterAttack6A: {
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (frame_index < 4 && !input_a)
             button_held = 0;
@@ -1134,7 +1134,7 @@ void Aya::update_action()
 
     case FighterAttack2A: {
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum > 0) {
             velocity_x -= 0.6f;
@@ -1151,7 +1151,7 @@ void Aya::update_action()
 
     case FighterAttack3A: {
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (frame_index < 4 && !input_a)
             button_held = 0;
@@ -1198,7 +1198,7 @@ void Aya::update_action()
 
     case FighterDashAttackA: {
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         velocity_x -= 0.75;
         if (velocity_x < 0.0)
@@ -1325,7 +1325,7 @@ void Aya::update_action()
 
     case FighterAttackAA: {
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum) {
             velocity_x -= 0.5;
@@ -1344,7 +1344,7 @@ void Aya::update_action()
 
     case FighterAttackAAA: {
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(0))
+        if (try_directional_high_jump(HighJumpBeforeContact))
             return;
         if (carry_dash_momentum) {
             velocity_x -= 0.5;
@@ -1369,7 +1369,7 @@ void Aya::update_action()
 
     case FighterAttackAAAA: {
         resolve_stage_surface_landing_transition();
-        if (try_directional_high_jump(1))
+        if (try_directional_high_jump(HighJumpAfterHit))
             return;
         if (!sequence_index) {
             if (velocity_x > 0.0)
@@ -3853,8 +3853,8 @@ void Aya::update_action()
                                            params, 3);
             select_sequence(5);
             zero_velocity_acceleration();
-            force_camera_center_x(1, attack_state.opponent->position_x);
-            force_camera_center_y(1, position_y);
+            force_camera_center_x(true, attack_state.opponent->position_x);
+            force_camera_center_y(true, position_y);
             position_x = attack_state.opponent->position_x;
             position_y = attack_state.opponent->position_y;
             return;
@@ -3873,8 +3873,8 @@ void Aya::update_action()
             }
         }
         if (sequence_index == 5) {
-            force_camera_center_x(1, attack_state.opponent->position_x);
-            force_camera_center_y(1, position_y);
+            force_camera_center_x(true, attack_state.opponent->position_x);
+            force_camera_center_y(true, position_y);
             position_x = attack_state.opponent->position_x;
             position_y = attack_state.opponent->position_y;
             if (sequence_time >= 60) {
@@ -3903,8 +3903,8 @@ void Aya::update_action()
                 velocity_x = -6.0;
             if (has_crossed_stage_surface_while_descending())
                 velocity_y = 0.0;
-            force_camera_center_x(1, attack_state.opponent->position_x);
-            force_camera_center_y(1, position_y);
+            force_camera_center_x(true, attack_state.opponent->position_x);
+            force_camera_center_y(true, position_y);
             position_x = attack_state.opponent->position_x;
             float params[3];
             if (--delay_0 <= 0) {
@@ -4016,8 +4016,8 @@ void Aya::update_action()
                 velocity_y = -30.0;
                 acceleration_y = 0.5f;
                 next_sequence_block();
-                force_camera_center_x(0, attack_state.opponent->position_x);
-                force_camera_center_y(0, position_y);
+                force_camera_center_x(false, attack_state.opponent->position_x);
+                force_camera_center_y(false, position_y);
                 return;
             }
         }
