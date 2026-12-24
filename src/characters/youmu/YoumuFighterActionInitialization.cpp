@@ -183,8 +183,8 @@ void Youmu::finalize_action()
 
     case YoumuSkillKekkaFuzaZan:
     case YoumuSkillKekkaFuzaZan + SkillStrong:
-    case FighterSkillActionFirst + 10:
-    case FighterSkillActionFirst + 11:
+    case YoumuSkillSlot0Form2:
+    case YoumuSkillSlot0Form2 + SkillStrong:
     case YoumuSkillYorimashiNoBaku:
     case YoumuSkillYorimashiNoBaku + SkillStrong:
     case YoumuSkillAshikiTama:
@@ -223,7 +223,7 @@ void Youmu::finalize_action()
         return;
     }
 
-    case YoumuSkillFushiOriMuken + 4:
+    case YoumuSkillFushiOriMuken + SkillFollowUp:
         carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         button_held = 1;

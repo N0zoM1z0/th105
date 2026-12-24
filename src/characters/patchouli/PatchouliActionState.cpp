@@ -360,13 +360,13 @@ void Patchouli::update_action()
     }
     if (linked_shot_redirect_ticks > 0)
         --linked_shot_redirect_ticks;
-    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 &&
-        !guard_barrier_spawned) {
+    if (current_action > FighterHitReactionLast &&
+        current_action < FighterStandingWrongStanceGuardFirst && !guard_barrier_spawned) {
         guard_barrier_spawned = 1;
         if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
             spawn_owned_object_via_manager(FighterObjectGuardBarrier, 57 * facing + position_x,
                                            position_y + 94.0, facing, 1, 0, 0);
-        if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard)
+        if (current_action > FighterStandingGuardLast && current_action < FighterAirGuard)
             spawn_owned_object_via_manager(FighterObjectGuardBarrier, 57 * facing + position_x,
                                            position_y + 60.0, facing, 1, 0, 0);
         if (current_action == FighterAirGuard)
@@ -2828,7 +2828,7 @@ void Patchouli::update_action()
                 acceleration_y = 0.5f;
         }
         return;
-    case FighterSkillSlot4First + 10:
+    case PatchouliSkillSlot3Form2:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 13;
         if (!input_b)
@@ -2862,7 +2862,7 @@ void Patchouli::update_action()
             play_character_sound(8);
         }
         return;
-    case FighterSkillSlot4First + 11:
+    case PatchouliSkillSlot3Form2 + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 13;
         if (!input_c)

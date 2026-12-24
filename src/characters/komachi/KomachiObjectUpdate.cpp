@@ -549,7 +549,7 @@ void KomachiObject::update_action()
             }
             if (state_0 <= 1) {
                 SET_SCALE(scale_x + 0.005f);
-                if ((owner_character->current_action <= FighterSkillSlot3First - 1 ||
+                if ((owner_character->current_action <= FighterSkillSlot2Last ||
                      (owner_character->current_action >= KomachiSkillMugenNoMichi &&
                       owner_character->current_action != KomachiSoulGamePatternA + 1)) ||
                     owner_character->flag_4 == 1) {

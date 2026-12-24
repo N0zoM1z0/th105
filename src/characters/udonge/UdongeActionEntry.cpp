@@ -474,7 +474,7 @@ void Udonge::finalize_action()
         carry_dash_momentum = 0;
         button_held = 1;
         return;
-    case UdongeSkillEyesightCleaning + 4:
+    case UdongeSkillEyesightCleaning + SkillFollowUp:
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
         return;
@@ -581,8 +581,8 @@ void Udonge::finalize_action()
     case FighterStoryIdle:
         return;
     case FighterStoryJump:
-    case FighterStoryJump + 1:
-    case FighterStoryJump + 2:
+    case FighterStoryJumpForward:
+    case FighterStoryJumpBack:
         if (carry_dash_momentum)
             return;
         zero_velocity_acceleration();

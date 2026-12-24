@@ -385,8 +385,8 @@ void Komachi::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case FighterSpellActionFirst + 12:
-    case FighterSpellActionFirst + 15:
+    case KomachiSpellUnlisted212:
+    case KomachiSpellUnlisted215:
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -396,7 +396,7 @@ void Komachi::finalize_action()
         button_held = 1;
         return;
 
-    case FighterSpellActionFirst + 13:
+    case KomachiSpellUnlisted213:
         attack_state.collision_result = 0;
         button_held = 1;
         return;

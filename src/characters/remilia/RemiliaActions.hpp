@@ -12,6 +12,7 @@ namespace th105 {
 enum RemiliaSkillAction {
     RemiliaSkillDemonLordWalk = 500,    // 236
     RemiliaSkillVampireClaw = 505,      // 236
+    RemiliaSkillSlot0Form2 = 510,       // no card
     RemiliaSkillServantFlier = 520,     // 214
     RemiliaSkillChainGang = 525,        // 214
     RemiliaSkillDemonsDinnerFork = 530, // 214
@@ -46,7 +47,13 @@ enum RemiliaSpellAction {
     RemiliaSpellSpearTheGungnir = 604,
     RemiliaSpellDraculaCradle = 605,
     RemiliaSpellBadLadyScramble = 606,
-    RemiliaSpellMiserableFate = 607
+    RemiliaSpellMiserableFate = 607,
+    RemiliaSpellUnlisted208 = 608, // no card
+    RemiliaSpellUnlisted210 = 610, // no card
+    RemiliaSpellUnlisted211 = 611, // no card
+    RemiliaSpellUnlisted212 = 612, // no card
+    RemiliaSpellUnlisted213 = 613, // no card
+    RemiliaSpellUnlisted215 = 615  // no card
 };
 
 // Hand record ids of the spell cards.

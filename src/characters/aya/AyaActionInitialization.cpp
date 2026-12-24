@@ -264,7 +264,7 @@ void Aya::finalize_action()
         work_short_4 = 0;
         return;
 
-    case FighterSkillActionFirst + 10:
+    case AyaSkillSlot0Form2:
         attack_state.skill_index = 8;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -299,7 +299,7 @@ void Aya::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case AyaSkillShissouYuubi + 4:
+    case AyaSkillShissouYuubi + SkillFollowUp:
         attack_state.skill_index = 255;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
@@ -357,7 +357,7 @@ void Aya::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case AyaSkillTenguDrum + 4:
+    case AyaSkillTenguDrum + SkillFollowUp:
         attack_state.skill_index = 10;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
@@ -384,7 +384,7 @@ void Aya::finalize_action()
     case AyaSpellMomijiSenpuu:
     case AyaSpellTensonKourin:
     case AyaSpellNingenKinsei:
-    case FighterSpellActionFirst + 4:
+    case AyaSpellUnlisted204:
     case AyaSpellTenguDouKaifuu:
     case AyaSpellKamaitachiBailing:
     case AyaSpellKamaitachiBailing + SpellAirborne:

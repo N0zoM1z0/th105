@@ -45,7 +45,12 @@ enum SakuyaSpellAction {
     SakuyaSpellSilverBound = 606,
     SakuyaSpellEternalMeek = 607,
     SakuyaSpellLuminesRicochet = 608,
-    SakuyaSpellStopwatch = 609
+    SakuyaSpellStopwatch = 609,
+    SakuyaSpellUnlisted210 = 610, // no card
+    SakuyaSpellUnlisted211 = 611, // no card
+    SakuyaSpellUnlisted212 = 612, // no card
+    SakuyaSpellUnlisted213 = 613, // no card
+    SakuyaSpellUnlisted215 = 615  // no card
 };
 
 // Hand record ids of the spell cards.

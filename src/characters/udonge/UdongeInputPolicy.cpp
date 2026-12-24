@@ -166,8 +166,8 @@ void Udonge::choose_input_action()
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
                     if (skill_levels[UdongeLevelSlot3Form2] >= 1 &&
-                        SKILL_ALLOWED(FighterSkillSlot4First + 11, skill_cancel_blocked_3))
-                        START_SKILL(FighterSkillSlot4First + 11, skill_cancel_blocked_3);
+                        SKILL_ALLOWED(UdongeSkillSlot3Form2 + SkillStrong, skill_cancel_blocked_3))
+                        START_SKILL(UdongeSkillSlot3Form2 + SkillStrong, skill_cancel_blocked_3);
                     if (skill_levels[UdongeLevelDisorderEye] >= 1 &&
                         SKILL_ALLOWED(UdongeSkillDisorderEye + SkillStrong, skill_cancel_blocked_3))
                         START_SKILL(UdongeSkillDisorderEye + SkillStrong, skill_cancel_blocked_3);
@@ -178,8 +178,8 @@ void Udonge::choose_input_action()
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
                     if (skill_levels[UdongeLevelSlot3Form2] >= 1 &&
-                        SKILL_ALLOWED(FighterSkillSlot4First + 10, skill_cancel_blocked_3))
-                        START_SKILL(FighterSkillSlot4First + 10, skill_cancel_blocked_3);
+                        SKILL_ALLOWED(UdongeSkillSlot3Form2, skill_cancel_blocked_3))
+                        START_SKILL(UdongeSkillSlot3Form2, skill_cancel_blocked_3);
                     if (skill_levels[UdongeLevelDisorderEye] >= 1 &&
                         SKILL_ALLOWED(UdongeSkillDisorderEye, skill_cancel_blocked_3))
                         START_SKILL(UdongeSkillDisorderEye, skill_cancel_blocked_3);

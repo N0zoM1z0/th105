@@ -400,9 +400,9 @@ void Reimu::finalize_action()
         return;
     case ReimuSpellMusouMyouju:
     case ReimuSpellMusouFuuin:
-    case FighterSpellActionFirst + 2:
-    case FighterSpellActionFirst + 4:
-    case FighterSpellActionFirst + 5:
+    case ReimuSpellUnlisted202:
+    case ReimuSpellUnlisted204:
+    case ReimuSpellUnlisted205:
     case ReimuSpellHappouKibakujin:
         work_short_1 = work_short_0 = 0;
         attack_state.collision_result = CollisionHitConfirm;
@@ -438,7 +438,7 @@ void Reimu::finalize_action()
         emit_effect(CommonEffectSpellCall, facing * 24 + position_x, position_y + 144.0, facing, 1);
         orb_charge_locked = 1;
         return;
-    case FighterSpellActionFirst + 12:
+    case ReimuSpellUnlisted212:
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -452,7 +452,7 @@ void Reimu::finalize_action()
         acceleration_y = 0;
         orb_charge_locked = 0;
         return;
-    case FighterSpellActionFirst + 16:
+    case ReimuSpellUnlisted216:
         zero_velocity_acceleration();
         offset_0 = 0;
         attack_state.collision_result = 0;

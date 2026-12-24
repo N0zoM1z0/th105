@@ -1979,7 +1979,7 @@ void RemiliaObject::update_action()
 
     case FighterObjectGuardBarrier:
         if (sequence_index == 0) {
-            if (owner_character->current_action > FighterCrouchingGuardFirst - 1 &&
+            if (owner_character->current_action > FighterStandingGuardLast &&
                 owner_character->current_action < FighterAirGuard)
                 position_relative_to_owner_offsets(55, 55);
             if (owner_character->current_action > FighterHitReactionLast &&

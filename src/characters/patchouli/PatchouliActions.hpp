@@ -18,6 +18,7 @@ enum PatchouliSkillAction {
     PatchouliSkillFlashOfSpring = 545,   // 623
     PatchouliSkillAutumnEdge = 560,      // 214
     PatchouliSkillAutumnBlade = 565,     // 214
+    PatchouliSkillSlot3Form2 = 570,      // no card
     PatchouliSkillDoyouSpear = 580,      // 421
     PatchouliSkillEmeraldCity = 585      // 421
 };
@@ -49,7 +50,10 @@ enum PatchouliSpellAction {
     PatchouliSpellPhilosophersStone = 605,
     PatchouliSpellJellyfishPrincess = 606,
     PatchouliSpellSatelliteHimawari = 607,
-    PatchouliSpellPhotosynthesis = 610
+    PatchouliSpellPhotosynthesis = 610,
+    PatchouliSpellUnlisted212 = 612, // no card
+    PatchouliSpellUnlisted213 = 613, // no card
+    PatchouliSpellUnlisted215 = 615  // no card
 };
 
 // Hand record ids of the spell cards.

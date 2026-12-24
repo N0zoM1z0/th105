@@ -247,7 +247,7 @@ void Marisa::finalize_action()
         attack_state.remaining_hits = 1;
         return;
 
-    case MarisaSkillWitchLeyLine + 4:
+    case MarisaSkillWitchLeyLine + SkillFollowUp:
         attack_state.skill_index = 0;
         zero_velocity_acceleration();
         velocity_x = 10.0f;
@@ -346,8 +346,8 @@ void Marisa::finalize_action()
         button_held = 0;
         return;
 
-    case FighterSkillSlot3First + 10:
-    case FighterSkillSlot3First + 11:
+    case MarisaSkillSlot2Form2:
+    case MarisaSkillSlot2Form2 + SkillStrong:
         attack_state.skill_index = 10;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -440,10 +440,10 @@ void Marisa::finalize_action()
         return;
 
     case MarisaSpellMasterSpark:
-    case FighterSpellActionFirst + 1:
+    case MarisaSpellUnlisted201:
     case MarisaSpellFinalSpark:
     case MarisaSpellMeteonicShower:
-    case FighterSpellActionFirst + 10:
+    case MarisaSpellUnlisted210:
     case MarisaSpellLuminousStrike:
     case MarisaSpellMeteonicShower + SpellAirborne:
         work_short_0 = 0;
@@ -491,7 +491,7 @@ void Marisa::finalize_action()
         flag_0 = 0;
         return;
 
-    case FighterSpellActionFirst + 12:
+    case MarisaSpellUnlisted212:
     case SUMMON_ORBITERS:
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
@@ -502,7 +502,7 @@ void Marisa::finalize_action()
         button_held = 1;
         return;
 
-    case FighterSpellActionFirst + 13:
+    case MarisaSpellUnlisted213:
         attack_state.collision_result = 0;
         button_held = 1;
         return;

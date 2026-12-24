@@ -114,7 +114,7 @@ void AliceObject::update_action()
                 owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 5)
                 select_sequence(6);
 
-            if (owner_character->current_action <= FighterShotB - 1 ||
+            if (owner_character->current_action <= FighterMeleeAttackLast ||
                 owner_character->current_action >= FighterShotC) {
                 if (sequence_index <= 4) {
                     select_sequence(5);
@@ -322,7 +322,7 @@ void AliceObject::update_action()
         if (owner_character->current_action > FighterLastBeforeHitReaction &&
             owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 5)
             select_sequence(6);
-        if ((owner_character->current_action <= FighterShotB - 1 ||
+        if ((owner_character->current_action <= FighterMeleeAttackLast ||
              owner_character->current_action >= FighterShotC) &&
             sequence_index <= 4) {
             select_sequence(5);
@@ -430,7 +430,7 @@ void AliceObject::update_action()
         if (owner_character->current_action > FighterLastBeforeHitReaction &&
             owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 4)
             select_sequence(5);
-        if ((owner_character->current_action <= FighterShotB - 1 ||
+        if ((owner_character->current_action <= FighterMeleeAttackLast ||
              owner_character->current_action >= FighterShotC) &&
             sequence_index <= 3) {
             select_sequence(4);
@@ -1620,7 +1620,7 @@ void AliceObject::update_action()
             int collision = attack_state.collision_result;
             if (collision != 0) {
                 if (owner_character->current_action >= AliceSkillNingyouSensou &&
-                    owner_character->current_action <= AliceSkillNingyouSensou + 4)
+                    owner_character->current_action <= AliceSkillNingyouSensou + SkillFollowUp)
                     owner_character->attack_state.collision_result = collision;
             }
             if (velocity_x < -0.5f)
@@ -5315,7 +5315,7 @@ void AliceObject::update_action()
     }
     case FighterObjectGuardBarrier: {
         if (sequence_index == 0) {
-            if (owner_character->current_action > FighterCrouchingGuardFirst - 1 &&
+            if (owner_character->current_action > FighterStandingGuardLast &&
                 owner_character->current_action < FighterAirGuard) {
                 position_x = (60 * facing) + owner_character->position_x;
                 position_y = owner_character->position_y + 60.0;

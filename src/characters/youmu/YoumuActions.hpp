@@ -12,11 +12,13 @@ namespace th105 {
 enum YoumuSkillAction {
     YoumuSkillHanshaGekaiZan = 500,  // 236
     YoumuSkillKekkaFuzaZan = 505,    // 236
+    YoumuSkillSlot0Form2 = 510,      // no card
     YoumuSkillGengetsuZan = 520,     // 623
     YoumuSkillFushiOriMuken = 525,   // 623
     YoumuSkillKeiganKen = 530,       // 623
     YoumuSkillShoujiRutenZan = 540,  // 214
     YoumuSkillShinshouZan = 545,     // 214
+    YoumuSkillSlot2Form2 = 550,      // no card
     YoumuSkillYorimashiNoBaku = 560, // 2N2
     YoumuSkillAshikiTama = 565,      // 2N2
     YoumuSkillKushibiHanshin = 570   // 2N2

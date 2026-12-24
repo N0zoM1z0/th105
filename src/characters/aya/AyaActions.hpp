@@ -12,6 +12,7 @@ namespace th105 {
 enum AyaSkillAction {
     AyaSkillShippuusen = 500,        // 236
     AyaSkillReppuusen = 505,         // 236
+    AyaSkillSlot0Form2 = 510,        // no card
     AyaSkillShissoufuubi = 520,      // 214
     AyaSkillShissouYuubi = 525,      // 214
     AyaSkillTenguNameshi = 530,      // 214
@@ -44,6 +45,7 @@ enum AyaSpellAction {
     AyaSpellTensonKourin = 601,
     AyaSpellNingenKinsei = 602,
     AyaSpellTenguMacroburst = 603,
+    AyaSpellUnlisted204 = 604, // no card
     AyaSpellTenguDouKaifuu = 605,
     AyaSpellGensouFuubi = 606,
     AyaSpellKamaitachiBailing = 611,

@@ -272,7 +272,7 @@ void Reimu::choose_input_action()
                     window <= cancel_window_of(FighterAttack6A))
                     START_ACTION(FighterAttack6A);
             }
-            if (current_action > FighterHitCancelOnlyFirst - 1 &&
+            if (current_action > FighterLastBeforeHitCancelOnly &&
                 attack_state.collision_result != 0 &&
                 attack_state.collision_result != CollisionReversalContact) {
                 if (current_action == FighterAttackAAA)

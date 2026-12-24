@@ -42,7 +42,7 @@ void Aya::update_cpu_action_policy()
             input_horizontal = selector_random_roll(3) - 1;
         }
     }
-    if (current_action <= FighterGuardOrRecoveryEnd - 1) {
+    if (current_action <= FighterGuardOrRecoveryLast) {
         control_step = 0;
         cpu_combo_roll = 0;
     }

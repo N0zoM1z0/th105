@@ -78,8 +78,8 @@ void Marisa::choose_input_action()
                     case MarisaCardMasterSpark:
                         start_spell_card(MarisaSpellMasterSpark, window);
                         return;
-                    case FighterSpellCardFirst + 1:
-                        start_spell_card(FighterSpellActionFirst + 1, window);
+                    case MarisaCardUnlisted201:
+                        start_spell_card(MarisaSpellUnlisted201, window);
                         return;
                     case MarisaCardFinalSpark:
                         start_spell_card(MarisaSpellFinalSpark, window);
@@ -87,8 +87,8 @@ void Marisa::choose_input_action()
                     case MarisaCardDragonMeteor:
                         start_spell_card(MarisaSpellDragonMeteor, window);
                         return;
-                    case FighterSpellCardFirst + 4:
-                        start_spell_card(FighterSpellActionFirst + 4, window);
+                    case MarisaCardUnlisted204:
+                        start_spell_card(MarisaSpellUnlisted204, window);
                         return;
                     case MarisaCardStardustReverie:
                         start_spell_card(MarisaSpellStardustReverie, window);
@@ -102,35 +102,35 @@ void Marisa::choose_input_action()
                     case MarisaCardMeteonicShower:
                         start_spell_card(MarisaSpellMeteonicShower, window);
                         return;
-                    case FighterSpellCardFirst + 9:
-                        start_spell_card(FighterSpellActionFirst + 9, window);
+                    case MarisaCardUnlisted209:
+                        start_spell_card(MarisaSpellUnlisted209, window);
                         return;
-                    case FighterSpellCardFirst + 10:
-                        start_spell_card(FighterSpellActionFirst + 10, window);
+                    case MarisaCardUnlisted210:
+                        start_spell_card(MarisaSpellUnlisted210, window);
                         return;
                     case MarisaCardLuminousStrike:
                         start_spell_card(MarisaSpellLuminousStrike, window);
                         return;
-                    case FighterSpellCardFirst + 12:
-                        start_spell_card(FighterSpellActionFirst + 12, window);
+                    case MarisaCardUnlisted212:
+                        start_spell_card(MarisaSpellUnlisted212, window);
                         return;
-                    case FighterSpellCardFirst + 13:
-                        start_spell_card(FighterSpellActionFirst + 13, window);
+                    case MarisaCardUnlisted213:
+                        start_spell_card(MarisaSpellUnlisted213, window);
                         return;
-                    case FighterSpellCardFirst + 14:
-                        start_spell_card(FighterSpellActionFirst + 14, window);
+                    case MarisaCardUnlisted214:
+                        start_spell_card(MarisaSpellUnlisted214, window);
                         return;
                     case MarisaCardOrrerysSun:
                         start_spell_card(SUMMON_ORBITERS, window);
                         return;
-                    case FighterSpellCardFirst + 16:
-                        start_spell_card(FighterSpellActionFirst + 16, window);
+                    case MarisaCardUnlisted216:
+                        start_spell_card(MarisaSpellUnlisted216, window);
                         return;
-                    case FighterSpellCardFirst + 17:
-                        start_spell_card(FighterSpellActionFirst + 17, window);
+                    case MarisaCardUnlisted217:
+                        start_spell_card(MarisaSpellUnlisted217, window);
                         return;
-                    case FighterSpellCardFirst + 18:
-                        start_spell_card(FighterSpellActionFirst + 18, window);
+                    case MarisaCardUnlisted218:
+                        start_spell_card(MarisaSpellUnlisted218, window);
                         return;
                     case MarisaCardFruitfulMasterSpark:
                         start_spell_card(MarisaSpellFruitfulMasterSpark, window);
@@ -212,8 +212,9 @@ void Marisa::choose_input_action()
                 }
                 if (secondary_command_flags & COMMAND_2N2_C) {
                     if (skill_levels[MarisaLevelSlot2Form2] >= 1 &&
-                        SKILL_ALLOWED(FighterSkillSlot3First + 11, skill_cancel_blocked_2))
-                        START_SKILL_UPRIGHT(FighterSkillSlot3First + 11, skill_cancel_blocked_2);
+                        SKILL_ALLOWED(MarisaSkillSlot2Form2 + SkillStrong, skill_cancel_blocked_2))
+                        START_SKILL_UPRIGHT(MarisaSkillSlot2Form2 + SkillStrong,
+                                            skill_cancel_blocked_2);
                     if (skill_levels[MarisaLevelDevildomTorch] >= 1 &&
                         SKILL_ALLOWED(MarisaSkillDevildomTorch, skill_cancel_blocked_2))
                         START_SKILL_UPRIGHT(MarisaSkillDevildomTorch, skill_cancel_blocked_2);
@@ -224,8 +225,8 @@ void Marisa::choose_input_action()
                 }
                 if (secondary_command_flags & COMMAND_2N2_B) {
                     if (skill_levels[MarisaLevelSlot2Form2] >= 1 &&
-                        SKILL_ALLOWED(FighterSkillSlot3First + 10, skill_cancel_blocked_2))
-                        START_SKILL_UPRIGHT(FighterSkillSlot3First + 10, skill_cancel_blocked_2);
+                        SKILL_ALLOWED(MarisaSkillSlot2Form2, skill_cancel_blocked_2))
+                        START_SKILL_UPRIGHT(MarisaSkillSlot2Form2, skill_cancel_blocked_2);
                     if (skill_levels[MarisaLevelDevildomTorch] >= 1 &&
                         SKILL_ALLOWED(MarisaSkillDevildomTorch, skill_cancel_blocked_2))
                         START_SKILL_UPRIGHT(MarisaSkillDevildomTorch, skill_cancel_blocked_2);

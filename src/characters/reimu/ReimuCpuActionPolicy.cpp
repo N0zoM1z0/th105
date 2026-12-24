@@ -41,7 +41,7 @@ void Reimu::update_cpu_action_policy()
             input_horizontal = selector_random_roll(3) - 1;
         }
     }
-    if (current_action <= FighterGuardOrRecoveryEnd - 1) {
+    if (current_action <= FighterGuardOrRecoveryLast) {
         control_step = 0;
         cpu_combo_roll = 0;
     }
@@ -135,17 +135,17 @@ void Reimu::update_cpu_action_policy()
             case ReimuCardMusouFuuin:
                 input_bc = 2;
                 break;
-            case FighterSpellCardFirst + 2:
+            case ReimuCardUnlisted202:
                 input_bc = 2;
                 break;
-            case FighterSpellCardFirst + 4:
+            case ReimuCardUnlisted204:
                 if (attack_state.collision_result == CollisionHitConfirm &&
                     ((facing == 1 && position_x > 880.0) ||
                      (facing == -1 && position_x < 300.0f))) {
                     input_bc = 2;
                     break;
                 }
-            case FighterSpellCardFirst + 5:
+            case ReimuCardUnlisted205:
                 input_bc = 2;
                 break;
             case ReimuCardHappouKibakujin:
@@ -165,7 +165,7 @@ void Reimu::update_cpu_action_policy()
             case ReimuCardOnmyouKishinGyoku:
                 input_bc = 2;
                 break;
-            case FighterSpellCardFirst + 12:
+            case ReimuCardUnlisted212:
                 input_bc = 2;
                 break;
             case ReimuCardTenhaFuujinkyaku:

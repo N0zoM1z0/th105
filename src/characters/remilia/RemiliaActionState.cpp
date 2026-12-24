@@ -760,12 +760,12 @@ void Remilia::update_action()
 {
     default_center_x = 0;
     default_center_y = 76;
-    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 &&
-        !guard_barrier_spawned) {
+    if (current_action > FighterHitReactionLast &&
+        current_action < FighterStandingWrongStanceGuardFirst && !guard_barrier_spawned) {
         guard_barrier_spawned = 1;
         if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
             spawn_offset(FighterObjectGuardBarrier, 35, 95.0, 0, 0);
-        if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard)
+        if (current_action > FighterStandingGuardLast && current_action < FighterAirGuard)
             spawn_offset(FighterObjectGuardBarrier, 55, 55.0, 0, 0);
         if (current_action == FighterAirGuard)
             spawn_offset(FighterObjectGuardBarrier, 85, 90.0, 0, 0);
@@ -2340,7 +2340,7 @@ void Remilia::update_action()
                     attack_state.collision_result == CollisionGuardContact ||
                     attack_state.collision_result == CollisionHitBelowReactionThreshold) {
                     reset_transform();
-                    set_action(RemiliaSkillDemonLordArrow + 4);
+                    set_action(RemiliaSkillDemonLordArrow + SkillFollowUp);
                     velocity_x = -12.5f;
                     velocity_y = 10.0f;
                     acceleration_y = 0.5f;
@@ -2348,7 +2348,7 @@ void Remilia::update_action()
                 }
                 if (sequence_time >= 45) {
                     reset_transform();
-                    set_action(RemiliaSkillDemonLordArrow + 4);
+                    set_action(RemiliaSkillDemonLordArrow + SkillFollowUp);
                     select_sequence(2);
                     return;
                 }
@@ -2357,7 +2357,7 @@ void Remilia::update_action()
                 decelerate(5.0, false);
         }
         return;
-    case RemiliaSkillDemonLordArrow + 4: {
+    case RemiliaSkillDemonLordArrow + SkillFollowUp: {
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (!is_y_at_or_below_stage_surface(this)) {

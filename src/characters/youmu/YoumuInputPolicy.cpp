@@ -135,8 +135,8 @@ void Youmu::choose_input_action()
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
                     if (skill_levels[YoumuLevelSlot2Form2] >= 1 &&
-                        SKILL_ALLOWED(FighterSkillSlot3First + 10, skill_cancel_blocked_2))
-                        START_SKILL(FighterSkillSlot3First + 10, skill_cancel_blocked_2);
+                        SKILL_ALLOWED(YoumuSkillSlot2Form2, skill_cancel_blocked_2))
+                        START_SKILL(YoumuSkillSlot2Form2, skill_cancel_blocked_2);
                     if (skill_levels[YoumuLevelShinshouZan] >= 1 &&
                         SKILL_ALLOWED(YoumuSkillShinshouZan + SkillStrong, skill_cancel_blocked_2))
                         START_SKILL(YoumuSkillShinshouZan + SkillStrong, skill_cancel_blocked_2);
@@ -145,8 +145,8 @@ void Youmu::choose_input_action()
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
                     if (skill_levels[YoumuLevelSlot2Form2] >= 1 &&
-                        SKILL_ALLOWED(FighterSkillSlot3First + 10, skill_cancel_blocked_2))
-                        START_SKILL(FighterSkillSlot3First + 10, skill_cancel_blocked_2);
+                        SKILL_ALLOWED(YoumuSkillSlot2Form2, skill_cancel_blocked_2))
+                        START_SKILL(YoumuSkillSlot2Form2, skill_cancel_blocked_2);
                     if (skill_levels[YoumuLevelShinshouZan] >= 1 &&
                         SKILL_ALLOWED(YoumuSkillShinshouZan, skill_cancel_blocked_2))
                         START_SKILL(YoumuSkillShinshouZan, skill_cancel_blocked_2);
@@ -232,7 +232,7 @@ void Youmu::choose_input_action()
                         START_ACTION(FighterAttack6A);
                 }
             }
-            if (current_action > FighterHitCancelOnlyFirst - 1 &&
+            if (current_action > FighterLastBeforeHitCancelOnly &&
                 attack_state.collision_result != 0 &&
                 attack_state.collision_result != CollisionReversalContact) {
                 if (current_action == FighterAttackAAAA)

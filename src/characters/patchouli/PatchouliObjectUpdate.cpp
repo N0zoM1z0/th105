@@ -3046,16 +3046,16 @@ void PatchouliObject::update_action()
                     (owner_character->position_y + 100.0);
                 if ((sequence_index == 0 &&
                      owner_character->current_action >= FighterSkillActionFirst &&
-                     owner_character->current_action <= FighterSkillSlot2First - 1) ||
+                     owner_character->current_action <= FighterSkillSlot1Last) ||
                     (sequence_index == 1 &&
                      owner_character->current_action >= PatchouliSkillWinterElement &&
-                     owner_character->current_action <= FighterSkillSlot3First - 1) ||
+                     owner_character->current_action <= FighterSkillSlot2Last) ||
                     (sequence_index == 2 &&
                      owner_character->current_action >= PatchouliSkillSpringWind &&
-                     owner_character->current_action <= FighterSkillSlot4First - 1) ||
+                     owner_character->current_action <= FighterSkillSlot3Last) ||
                     (sequence_index == 3 &&
                      owner_character->current_action >= PatchouliSkillAutumnEdge &&
-                     owner_character->current_action <= FighterSkillSlot5First - 1) ||
+                     owner_character->current_action <= FighterSkillSlot4Last) ||
                     (sequence_index == 4 &&
                      owner_character->current_action >= PatchouliSkillDoyouSpear &&
                      owner_character->current_action <= FighterSkillActionLast)) {
@@ -3667,7 +3667,7 @@ void PatchouliObject::update_action()
                 ::Patchouli *owner = owner_character;
                 if (owner->attack_state.health <= 0 || count_1 >= 480 ||
                     (owner->current_action >= FighterSpellActionFirst &&
-                     owner->current_action <= FighterStoryIdle - 1 &&
+                     owner->current_action <= FighterLastBeforeStory &&
                      (owner->current_action != PatchouliSpellPhotosynthesis ||
                       owner->sequence_index == 0))) {
                     state_0 = 2;
@@ -4487,7 +4487,7 @@ void PatchouliObject::update_action()
     case FighterObjectGuardBarrier: {
         rotation_z += 1.0;
         if (sequence_index == 0) {
-            if (owner_character->current_action > FighterCrouchingGuardFirst - 1) {
+            if (owner_character->current_action > FighterStandingGuardLast) {
                 if (owner_character->current_action < FighterAirGuard) {
                     position_x = (57 * facing) + owner_character->position_x;
                     position_y = owner_character->position_y + 60.0;

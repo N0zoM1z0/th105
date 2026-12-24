@@ -245,7 +245,7 @@ void Sakuya::finalize_action()
         count_0 = 0;
         return;
 
-    case SakuyaSkillCloseUpMagic + 4:
+    case SakuyaSkillCloseUpMagic + SkillFollowUp:
         attack_state.skill_index = 0;
         zero_velocity_acceleration();
         velocity_x = 10.0f;
@@ -404,8 +404,8 @@ void Sakuya::finalize_action()
     case SakuyaSpellSakuyasWorld:
     case SakuyaSpellLuminesRicochet:
     case SakuyaSpellStopwatch:
-    case FighterSpellActionFirst + 10:
-    case FighterSpellActionFirst + 11:
+    case SakuyaSpellUnlisted210:
+    case SakuyaSpellUnlisted211:
     case SakuyaStopwatchPatternA:
         work_short_0 = 0;
         work_short_1 = 0;
@@ -421,8 +421,8 @@ void Sakuya::finalize_action()
         carry_dash_momentum = 0;
         return;
 
-    case FighterSpellActionFirst + 12:
-    case FighterSpellActionFirst + 15:
+    case SakuyaSpellUnlisted212:
+    case SakuyaSpellUnlisted215:
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         button_held = 1;
@@ -432,7 +432,7 @@ void Sakuya::finalize_action()
         work_short_0 = 0;
         return;
 
-    case FighterSpellActionFirst + 13:
+    case SakuyaSpellUnlisted213:
         attack_state.collision_result = 0;
         button_held = 1;
         return;

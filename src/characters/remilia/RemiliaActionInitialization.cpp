@@ -357,17 +357,17 @@ void Remilia::finalize_action()
         work_float_2 = 0;
         return;
 
-    case FighterSpellActionFirst + 8:
-    case FighterSpellActionFirst + 10:
-    case FighterSpellActionFirst + 11:
+    case RemiliaSpellUnlisted208:
+    case RemiliaSpellUnlisted210:
+    case RemiliaSpellUnlisted211:
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
-    case FighterSpellActionFirst + 12:
-    case FighterSpellActionFirst + 15:
+    case RemiliaSpellUnlisted212:
+    case RemiliaSpellUnlisted215:
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -377,7 +377,7 @@ void Remilia::finalize_action()
         button_held = 1;
         return;
 
-    case FighterSpellActionFirst + 13:
+    case RemiliaSpellUnlisted213:
         attack_state.collision_result = 0;
         button_held = 1;
         return;

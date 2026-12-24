@@ -931,7 +931,7 @@ void TenshiObject::update_action()
         switch (sequence_index) {
         case 1: {
             if (owner_character->current_action < TenshiSkillHeavenEarthPress ||
-                owner_character->current_action > TenshiSkillHeavenEarthPress + 4) {
+                owner_character->current_action > TenshiSkillHeavenEarthPress + SkillFollowUp) {
                 scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5);
                 for (int count = 0; count < 4; ++count) {
                     SET_PAYLOAD(heaven_earth_press_params_2, RANDOM_FLOAT(360),
@@ -3265,7 +3265,7 @@ void TenshiObject::update_action()
         return;
     case FighterObjectGuardBarrier:
         if (sequence_index == 0) {
-            if (owner_character->current_action > FighterCrouchingGuardFirst - 1 &&
+            if (owner_character->current_action > FighterStandingGuardLast &&
                 owner_character->current_action < FighterAirGuard) {
                 position_x = (facing * 57) + owner_character->position_x;
                 position_y = owner_character->position_y + 60.0;

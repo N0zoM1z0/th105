@@ -64,7 +64,7 @@ void ScoreData::initialize_defaults()
             int rows = reader.next_int();
             reader.advance_row();
             for (int row = 0; row < rows; ++row) {
-                for (int difficulty = 0; difficulty < DifficultyLunatic + 1; ++difficulty) {
+                for (int difficulty = 0; difficulty < DifficultyCount; ++difficulty) {
                     record.record_id = reader.next_int();
                     record.difficulty = difficulty;
                     if (record.record_id < FighterSpellCardFirst) {

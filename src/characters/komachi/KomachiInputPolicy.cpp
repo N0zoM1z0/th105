@@ -94,8 +94,8 @@ void Komachi::choose_input_action()
             if (spirit >= 200 && CANCEL_BY_HIT_ALLOWED) {
                 if (secondary_command_flags & COMMAND_623_C) {
                     if (skill_levels[KomachiLevelSlot1Form2] >= 1 &&
-                        SKILL_ALLOWED(FighterSkillSlot2First + 11, skill_cancel_blocked_1))
-                        START_SKILL(FighterSkillSlot2First + 11, skill_cancel_blocked_1);
+                        SKILL_ALLOWED(KomachiSkillSlot1Form2 + SkillStrong, skill_cancel_blocked_1))
+                        START_SKILL(KomachiSkillSlot1Form2 + SkillStrong, skill_cancel_blocked_1);
                     if (skill_levels[KomachiLevelShideNoKaze] >= 1 &&
                         SKILL_ALLOWED(KomachiSkillShideNoKaze + SkillStrong,
                                       skill_cancel_blocked_1))
@@ -105,8 +105,8 @@ void Komachi::choose_input_action()
                 }
                 if (secondary_command_flags & COMMAND_623_B) {
                     if (skill_levels[KomachiLevelSlot1Form2] >= 1 &&
-                        SKILL_ALLOWED(FighterSkillSlot2First + 10, skill_cancel_blocked_1))
-                        START_SKILL(FighterSkillSlot2First + 10, skill_cancel_blocked_1);
+                        SKILL_ALLOWED(KomachiSkillSlot1Form2, skill_cancel_blocked_1))
+                        START_SKILL(KomachiSkillSlot1Form2, skill_cancel_blocked_1);
                     if (skill_levels[KomachiLevelShideNoKaze] >= 1 &&
                         SKILL_ALLOWED(KomachiSkillShideNoKaze, skill_cancel_blocked_1))
                         START_SKILL(KomachiSkillShideNoKaze, skill_cancel_blocked_1);

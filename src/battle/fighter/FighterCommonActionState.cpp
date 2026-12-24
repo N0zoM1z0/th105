@@ -980,8 +980,8 @@ void CharacterEx::update_common_action_state()
         advance_animation();
         return;
     case FighterStoryJump:
-    case FighterStoryJump + 1:
-    case FighterStoryJump + 2:
+    case FighterStoryJumpForward:
+    case FighterStoryJumpBack:
         if (!sequence_index) {
             resolve_stage_surface_landing_transition();
             if (sequence_index == 1 && velocity_y < 4.0)

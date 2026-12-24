@@ -40,7 +40,7 @@ void Marisa::update_cpu_action_policy()
             input_horizontal = selector_random_roll(3) - 1;
         }
     }
-    if (current_action <= FighterGuardOrRecoveryEnd - 1) {
+    if (current_action <= FighterGuardOrRecoveryLast) {
         control_step = 0;
         cpu_combo_roll = 0;
     }
@@ -562,7 +562,7 @@ void Marisa::update_cpu_action_policy()
                             hand[0].record_id == MarisaCardMasterSpark && distance_y < 200.0)
                             INPUT_DONE
                         if (distance_x > 100.0 && RANDOM_BELOW(1000) < 10 &&
-                            hand[0].record_id == FighterSpellCardFirst + 1 && distance_y > 50.0)
+                            hand[0].record_id == MarisaCardUnlisted201 && distance_y > 50.0)
                             INPUT_DONE
                         if (distance_x < 150.0f) {
                             TRY_SPELL(distance_y < 600.0f, 5, 206)

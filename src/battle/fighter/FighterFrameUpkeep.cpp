@@ -139,7 +139,7 @@ void __fastcall decrement_fighter_timers_and_cleanup(Character *fighter)
 
     if (fighter->limit != 0) {
         if (fighter->current_action >= FighterGetUpForward &&
-            fighter->current_action <= FighterGuardOrRecoveryEnd - 1) {
+            fighter->current_action <= FighterGuardOrRecoveryLast) {
             fighter->hit_exchange_hold_frames = 0;
             fighter->limit = 0;
         } else if (fighter->hit_exchange_hold_frames == 0 && !is_in_hit_reaction(fighter)) {

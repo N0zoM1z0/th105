@@ -31,7 +31,7 @@ void Yukari::update_control_mode()
         control_delay = 0;
         cpu_combo_roll = 0;
     }
-    if (current_action <= FighterGuardOrRecoveryEnd - 1) {
+    if (current_action <= FighterGuardOrRecoveryLast) {
         control_step = 0;
         cpu_combo_roll = 0;
     }
@@ -94,7 +94,7 @@ void Yukari::update_control_mode()
             if (story_ambush_recast_ticks <= 0 &&
                 (current_action == FighterStoryIdle || current_action == FighterStoryWalkForward ||
                  current_action == FighterStoryWalkBackward ||
-                 (current_action >= FighterStoryJump && current_action <= FighterStoryJump + 2 &&
+                 (current_action >= FighterStoryJump && current_action <= FighterStoryJumpBack &&
                   sequence_index > 0) ||
                  current_action == FighterStoryFall)) {
                 face_opponent_and_flip_horizontal_velocity();
@@ -198,14 +198,14 @@ void Yukari::update_control_mode()
                     policy_x = -static_cast<float>(RANDOM_BELOW(3)) - 6.0;
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                     policy_scale = 0.2f;
-                    set_action(FighterStoryJump + 2);
+                    set_action(FighterStoryJumpBack);
                     control_phase = 1;
                     return;
                 } else {
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                     policy_scale = 0.2f;
                     policy_x = static_cast<float>(RANDOM_BELOW(3)) + 6.0;
-                    set_action(FighterStoryJump + 1);
+                    set_action(FighterStoryJumpForward);
                     control_phase = 1;
                     return;
                 }
@@ -214,7 +214,7 @@ void Yukari::update_control_mode()
                 policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                 policy_scale = 0.2f;
                 policy_x = static_cast<float>(RANDOM_BELOW(3)) + 6.0;
-                set_action(FighterStoryJump + 1);
+                set_action(FighterStoryJumpForward);
                 control_phase = 1;
                 return;
             }
@@ -225,14 +225,14 @@ void Yukari::update_control_mode()
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                     policy_scale = 0.2f;
                     control_phase = 1;
-                    set_action(FighterStoryJump + 1);
+                    set_action(FighterStoryJumpForward);
                 } else {
                     facing = -1;
                     policy_x = static_cast<float>(RANDOM_BELOW(3)) + 6.0;
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                     policy_scale = 0.2f;
                     control_phase = 1;
-                    set_action(FighterStoryJump + 1);
+                    set_action(FighterStoryJumpForward);
                 }
                 control_phase = 1;
                 return;
@@ -322,14 +322,14 @@ void Yukari::update_control_mode()
                     policy_x = -static_cast<float>(RANDOM_BELOW(3)) - 6.0;
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                     policy_scale = 0.3f;
-                    set_action(FighterStoryJump + 2);
+                    set_action(FighterStoryJumpBack);
                     control_phase = 1;
                     return;
                 } else {
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                     policy_scale = 0.3f;
                     policy_x = static_cast<float>(RANDOM_BELOW(3)) + 6.0;
-                    set_action(FighterStoryJump + 1);
+                    set_action(FighterStoryJumpForward);
                     control_phase = 1;
                     return;
                 }
@@ -338,7 +338,7 @@ void Yukari::update_control_mode()
                 policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                 policy_scale = 0.3f;
                 policy_x = static_cast<float>(RANDOM_BELOW(3)) + 6.0;
-                set_action(FighterStoryJump + 1);
+                set_action(FighterStoryJumpForward);
                 control_phase = 1;
                 return;
             }
@@ -354,7 +354,7 @@ void Yukari::update_control_mode()
                 }
                 control_phase = 1;
                 policy_scale = 0.3f;
-                set_action(FighterStoryJump + 1);
+                set_action(FighterStoryJumpForward);
                 control_phase = 1;
                 return;
             }

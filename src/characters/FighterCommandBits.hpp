@@ -105,14 +105,24 @@ enum FighterNormalAttack {
     FighterDashShotC = 418
 };
 
-// A skill action adds one of these to its variant's base number.
-enum FighterSkillForm { SkillStrong = 1, SkillAirborne = 2, SkillAirborneStrong = 3 };
+// A skill action adds one of these to its variant's base number. The follow-up
+// has no command; the skill's own action continues into it.
+enum FighterSkillForm {
+    SkillStrong = 1,
+    SkillAirborne = 2,
+    SkillAirborneStrong = 3,
+    SkillFollowUp = 4
+};
 
 // Each command slot spans 20 skill actions.
 enum FighterSkillSlotRange {
+    FighterSkillSlot1Last = 519,
     FighterSkillSlot2First = 520,
+    FighterSkillSlot2Last = 539,
     FighterSkillSlot3First = 540,
+    FighterSkillSlot3Last = 559,
     FighterSkillSlot4First = 560,
+    FighterSkillSlot4Last = 579,
     FighterSkillSlot5First = 580,
     FighterSkillSlot6First = 600
 };
@@ -133,15 +143,18 @@ enum FighterHitAction {
     FighterWallBounce = 78,
     FighterAirHitBlownBackGroundBounce = 88,
     FighterGroundBounce = 89,
+    FighterGroundImpactAlternate = 96, // no code selects it
     FighterGroundImpact = 97
 };
 // Single-pose actions a grabbing attack gives its victim.
 enum FighterHeldAction {
+    FighterLastBeforeHeld = 99,
     FighterHeldDazed = 100,
     FighterHeldDoubledOver = 102,
     FighterHeldDoubledOverAlternate = 103,
     FighterHeldArmsOut = 107,
     FighterHeldLaidBack = 109,
+    FighterHeldRangeLast = 111,
     FighterHeldRangeEnd = 112
 };
 // Variants of the guard crush and air guard motions. Only the story card
@@ -175,8 +188,11 @@ enum FighterStoryUnusedRecord {
 // Scenario event 8 starts it together with the story carrier.
 enum FighterStoryEventAction { FighterStoryEvent8Action = 139 };
 enum FighterStoryCommonAction {
+    FighterLastBeforeStory = 699,
     FighterStoryIdle = 700,
     FighterStoryJump = 701,
+    FighterStoryJumpForward = 702,
+    FighterStoryJumpBack = 703,
     FighterStoryFall = 704,
     FighterStoryWalkForward = 705,
     FighterStoryWalkBackward = 706,
@@ -194,7 +210,13 @@ enum FighterStoryCommonAction {
     FighterStoryReturnLeft = 799
 };
 
-enum BattleDifficulty { DifficultyEasy, DifficultyNormal, DifficultyHard, DifficultyLunatic };
+enum BattleDifficulty {
+    DifficultyEasy,
+    DifficultyNormal,
+    DifficultyHard,
+    DifficultyLunatic,
+    DifficultyCount
+};
 
 // Story records that run no spell pattern, one per difficulty.
 enum StoryNoSpellRecord { StoryNoSpellFirst = 248, StoryNoSpellSecond = 252 };

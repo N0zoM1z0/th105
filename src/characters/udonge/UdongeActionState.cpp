@@ -308,8 +308,8 @@ void Udonge::update_action()
                 opacity_scale = 1.0f;
         }
     }
-    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 &&
-        !guard_barrier_spawned) {
+    if (current_action > FighterHitReactionLast &&
+        current_action < FighterStandingWrongStanceGuardFirst && !guard_barrier_spawned) {
         guard_barrier_spawned = 1;
         float params[3];
         params[SpawnParamSpin0] = 0.0f;
@@ -321,7 +321,7 @@ void Udonge::update_action()
             params[SpawnParamSelector1] = 1.0f;
             spawn_offset(FighterObjectGuardBarrier, 60, 130.0, params, 3);
         }
-        if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard) {
+        if (current_action > FighterStandingGuardLast && current_action < FighterAirGuard) {
             params[SpawnParamSelector1] = 0.0f;
             spawn_offset(FighterObjectGuardBarrier, 30, 80.0, params, 3);
             params[SpawnParamSelector1] = 1.0f;
@@ -2407,7 +2407,7 @@ void Udonge::update_action()
         if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
-            set_action(UdongeSkillEyesightCleaning + 4);
+            set_action(UdongeSkillEyesightCleaning + SkillFollowUp);
             return;
         }
         if (sequence_index == 1) {
@@ -2464,7 +2464,7 @@ void Udonge::update_action()
         if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
-            set_action(UdongeSkillEyesightCleaning + 4);
+            set_action(UdongeSkillEyesightCleaning + SkillFollowUp);
             return;
         }
         if (sequence_index == 1) {
@@ -2513,7 +2513,7 @@ void Udonge::update_action()
             growth_0 = 1.2f;
         }
         return;
-    case UdongeSkillEyesightCleaning + 4:
+    case UdongeSkillEyesightCleaning + SkillFollowUp:
         resolve_stage_surface_landing_transition();
         if (advance_animation())
             set_action(FighterStand);

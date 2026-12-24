@@ -3135,7 +3135,7 @@ void IkuObject::update_action()
     case FighterObjectGuardBarrier:
         rotation_z += 20.0;
         SET_SCALE(scale_x + 0.05f);
-        if (owner_character->current_action > FighterCrouchingGuardFirst - 1 &&
+        if (owner_character->current_action > FighterStandingGuardLast &&
             owner_character->current_action < FighterAirGuard) {
             position_x = facing * 58 + owner_character->position_x;
             position_y = owner_character->position_y + 87.0;

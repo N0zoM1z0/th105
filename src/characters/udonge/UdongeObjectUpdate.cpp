@@ -3933,7 +3933,7 @@ void UdongeObject::update_action()
         return;
     }
     case FighterObjectGuardBarrier: {
-        if (owner_character->current_action > FighterCrouchingGuardFirst - 1 &&
+        if (owner_character->current_action > FighterStandingGuardLast &&
             owner_character->current_action < FighterAirGuard) {
             if (spawn_params[SpawnParamSelector1] == 0.0f)
                 position_relative_to_owner_offsets(30, 80);

@@ -352,7 +352,7 @@ void Iku::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case FighterSpellActionFirst + 5:
+    case IkuSpellUnlisted205:
         work_short_0 = 0;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 6;
@@ -367,10 +367,10 @@ void Iku::finalize_action()
         work_short_0 = 0;
         return;
 
-    case FighterSpellActionFirst + 8:
+    case IkuSpellUnlisted208:
     case IkuSpellThunderThornfish:
     case IkuSpellRyuuguuMessengerSwarm:
-    case FighterSpellActionFirst + 11:
+    case IkuSpellUnlisted211:
     case IkuSpellRyuuguuMessengerSwarm + SpellAirborne:
         work_short_0 = 0;
         work_short_1 = 0;
@@ -378,8 +378,8 @@ void Iku::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case FighterSpellActionFirst + 12:
-    case FighterSpellActionFirst + 15:
+    case IkuSpellUnlisted212:
+    case IkuSpellUnlisted215:
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_3 = 0;
@@ -389,7 +389,7 @@ void Iku::finalize_action()
         button_held = 1;
         return;
 
-    case FighterSpellActionFirst + 13:
+    case IkuSpellUnlisted213:
         attack_state.collision_result = 0;
         button_held = 1;
         return;

@@ -149,8 +149,9 @@ void Patchouli::choose_input_action()
                 }
                 if (secondary_command_flags & COMMAND_214_C) {
                     if (skill_levels[PatchouliLevelSlot3Form2] >= 1 &&
-                        SKILL_ALLOWED(FighterSkillSlot4First + 11, skill_cancel_blocked_3))
-                        START_SKILL(FighterSkillSlot4First + 11, skill_cancel_blocked_3);
+                        SKILL_ALLOWED(PatchouliSkillSlot3Form2 + SkillStrong,
+                                      skill_cancel_blocked_3))
+                        START_SKILL(PatchouliSkillSlot3Form2 + SkillStrong, skill_cancel_blocked_3);
                     if (skill_levels[PatchouliLevelAutumnBlade] >= 1 &&
                         SKILL_ALLOWED(PatchouliSkillAutumnBlade + SkillStrong,
                                       skill_cancel_blocked_3))
@@ -162,8 +163,8 @@ void Patchouli::choose_input_action()
                 }
                 if (secondary_command_flags & COMMAND_214_B) {
                     if (skill_levels[PatchouliLevelSlot3Form2] >= 1 &&
-                        SKILL_ALLOWED(FighterSkillSlot4First + 10, skill_cancel_blocked_3))
-                        START_SKILL(FighterSkillSlot4First + 10, skill_cancel_blocked_3);
+                        SKILL_ALLOWED(PatchouliSkillSlot3Form2, skill_cancel_blocked_3))
+                        START_SKILL(PatchouliSkillSlot3Form2, skill_cancel_blocked_3);
                     if (skill_levels[PatchouliLevelAutumnBlade] >= 1 &&
                         SKILL_ALLOWED(PatchouliSkillAutumnBlade, skill_cancel_blocked_3))
                         START_SKILL(PatchouliSkillAutumnBlade, skill_cancel_blocked_3);

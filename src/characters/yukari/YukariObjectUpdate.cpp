@@ -893,7 +893,8 @@ void YukariObject::update_action()
                 flag_4 = 1;
                 if (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
                     owner_character->current_action >= Yukari::CAST_PAIRED_ORB_B &&
-                    owner_character->current_action <= YukariSkillMatterAntimatterUniverse + 4) {
+                    owner_character->current_action <=
+                        YukariSkillMatterAntimatterUniverse + SkillFollowUp) {
                     owner_character->paired_orb_count = 0;
                     next_sequence_block();
                     return;
@@ -2875,7 +2876,7 @@ void YukariObject::update_action()
     case FighterObjectGuardBarrier:
         rotation_z += spawn_params[SpawnParamSpin0];
         if (sequence_index == 0) {
-            if (owner_character->current_action > FighterCrouchingGuardFirst - 1 &&
+            if (owner_character->current_action > FighterStandingGuardLast &&
                 owner_character->current_action < FighterAirGuard) {
                 position_x = facing * 60 + owner_character->position_x;
                 position_y = owner_character->position_y + 80.0;
@@ -2919,13 +2920,13 @@ void YukariObject::update_action()
         }
         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0 &&
             owner_character->current_action >= FighterHeldDazed &&
-            owner_character->current_action <= FighterHeldRangeEnd - 1) {
+            owner_character->current_action <= FighterHeldRangeLast) {
             retire();
             owner_character->recovery_effect_spawned = 0;
             return;
         }
         if (sequence_index == 0 &&
-            (owner_character->current_action == FighterGroundImpact - 1 ||
+            (owner_character->current_action == FighterGroundImpactAlternate ||
              owner_character->current_action == FighterGroundImpact) &&
             owner_character->sequence_index == 3) {
             next_sequence_block();

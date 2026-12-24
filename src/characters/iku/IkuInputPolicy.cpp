@@ -76,8 +76,8 @@ void Iku::choose_input_action()
                     case IkuCardKouryuuBreath:
                         start_spell_card(IkuSpellKouryuuBreath, window);
                         return;
-                    case FighterSpellCardFirst + 5:
-                        start_spell_card(FighterSpellActionFirst + 5, window);
+                    case IkuCardUnlisted205:
+                        start_spell_card(IkuSpellUnlisted205, window);
                         return;
                     case IkuCardThunderFishSwarm:
                         start_spell_card(IkuSpellThunderFishSwarm, window);
@@ -85,8 +85,8 @@ void Iku::choose_input_action()
                     case MELEE_WARD_CARD:
                         start_spell_card(CAST_MELEE_WARD, window);
                         return;
-                    case FighterSpellCardFirst + 8:
-                        start_spell_card(FighterSpellActionFirst + 8, window);
+                    case IkuCardUnlisted208:
+                        start_spell_card(IkuSpellUnlisted208, window);
                         return;
                     case IkuCardThunderThornfish:
                         start_spell_card(IkuSpellThunderThornfish, window);
@@ -114,8 +114,8 @@ void Iku::choose_input_action()
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
                     if (skill_levels[IkuLevelSlot0Form2] >= 1 &&
-                        SKILL_ALLOWED(FighterSkillActionFirst + 10, skill_cancel_blocked_0))
-                        START_SKILL(FighterSkillActionFirst + 10, skill_cancel_blocked_0);
+                        SKILL_ALLOWED(IkuSkillSlot0Form2, skill_cancel_blocked_0))
+                        START_SKILL(IkuSkillSlot0Form2, skill_cancel_blocked_0);
                     if (skill_levels[IkuLevelRyuujinStrike] >= 1 &&
                         SKILL_ALLOWED(IkuSkillRyuujinStrike + SkillStrong, skill_cancel_blocked_0))
                         START_SKILL(IkuSkillRyuujinStrike + SkillStrong, skill_cancel_blocked_0);
@@ -124,8 +124,8 @@ void Iku::choose_input_action()
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
                     if (skill_levels[IkuLevelSlot0Form2] >= 1 &&
-                        SKILL_ALLOWED(FighterSkillActionFirst + 10, skill_cancel_blocked_0))
-                        START_SKILL(FighterSkillActionFirst + 10, skill_cancel_blocked_0);
+                        SKILL_ALLOWED(IkuSkillSlot0Form2, skill_cancel_blocked_0))
+                        START_SKILL(IkuSkillSlot0Form2, skill_cancel_blocked_0);
                     if (skill_levels[IkuLevelRyuujinStrike] >= 1 &&
                         SKILL_ALLOWED(IkuSkillRyuujinStrike, skill_cancel_blocked_0))
                         START_SKILL(IkuSkillRyuujinStrike, skill_cancel_blocked_0);

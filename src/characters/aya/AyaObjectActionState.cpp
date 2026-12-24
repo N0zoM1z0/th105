@@ -427,7 +427,7 @@ void AyaObject::update_action()
         }
         ::Aya *const owner = owner_character;
         if (owner->current_action < AyaSkillShissoufuubi ||
-            owner->current_action > AyaSkillShissoufuubi + 4) {
+            owner->current_action > AyaSkillShissoufuubi + SkillFollowUp) {
             if (sequence_index <= 1) {
                 select_sequence(2);
                 return;
@@ -466,9 +466,9 @@ void AyaObject::update_action()
         }
         ::Aya *const owner = owner_character;
         if (owner->current_action >= AyaSkillShissouYuubi &&
-            owner->current_action <= AyaSkillShissouYuubi + 4) {
+            owner->current_action <= AyaSkillShissouYuubi + SkillFollowUp) {
             if (sequence_index < 2) {
-                if (owner->current_action == AyaSkillShissouYuubi + 4) {
+                if (owner->current_action == AyaSkillShissouYuubi + SkillFollowUp) {
                     short const owner_sequence = owner->sequence_index;
                     if (owner_sequence >= 16 || owner_sequence == 0) {
                         select_sequence(2);
@@ -489,7 +489,7 @@ void AyaObject::update_action()
                 position_x = owner->position_x;
                 position_y = owner->position_y + 90.0;
             }
-            if (owner->current_action == AyaSkillShissouYuubi + 4) {
+            if (owner->current_action == AyaSkillShissouYuubi + SkillFollowUp) {
                 position_x = owner->position_x;
                 position_y = owner->position_y + spawn_params[SpawnParamOffsetY1];
             }
@@ -2083,7 +2083,7 @@ void AyaObject::update_action()
         rotation_z += 15.0;
         if (sequence_index == 0) {
             ::Aya *const owner = owner_character;
-            if (owner->current_action > FighterCrouchingGuardFirst - 1 &&
+            if (owner->current_action > FighterStandingGuardLast &&
                 owner->current_action < FighterAirGuard) {
                 position_x = (57 * facing) + owner->position_x;
                 position_y = owner->position_y + 60.0;

@@ -44,7 +44,7 @@ void Komachi::update_cpu_action_policy()
             input_horizontal = selector_random_roll(3) - 1;
         }
     }
-    if (current_action <= FighterGuardOrRecoveryEnd - 1) {
+    if (current_action <= FighterGuardOrRecoveryLast) {
         control_step = 0;
         cpu_combo_roll = 0;
     }
@@ -134,7 +134,7 @@ void Komachi::update_cpu_action_policy()
                     input_bc = 2;
                     break;
                 }
-            case FighterSpellCardFirst + 12:
+            case KomachiCardUnlisted212:
                 if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
                     attack_state.collision_result == CollisionHitConfirm)
                     input_bc = 2;
@@ -178,7 +178,7 @@ void Komachi::update_cpu_action_policy()
                 input_bc = 2;
                 break;
             case KomachiCardGrudgeJibakurei:
-            case FighterSpellCardFirst + 12:
+            case KomachiCardUnlisted212:
                 if (attack_state.collision_result == CollisionHitConfirm)
                     input_bc = 2;
                 break;
@@ -238,7 +238,7 @@ void Komachi::update_cpu_action_policy()
                     input_bc = 2;
                     break;
                 }
-            case FighterSpellCardFirst + 12:
+            case KomachiCardUnlisted212:
                 if (attack_state.collision_result == CollisionHitConfirm)
                     input_bc = 2;
                 break;
@@ -308,7 +308,7 @@ void Komachi::update_cpu_action_policy()
                     input_bc = 2;
                     break;
                 }
-            case FighterSpellCardFirst + 12:
+            case KomachiCardUnlisted212:
                 if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
                     attack_state.collision_result == CollisionHitConfirm)
                     input_bc = 2;
@@ -404,7 +404,7 @@ void Komachi::update_cpu_action_policy()
             case KomachiCardGrudgeJibakurei:
                 input_bc = 2;
                 break;
-            case FighterSpellCardFirst + 12:
+            case KomachiCardUnlisted212:
                 if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
                     attack_state.collision_result == CollisionHitConfirm)
                     input_bc = 2;
@@ -430,7 +430,7 @@ void Komachi::update_cpu_action_policy()
             case KomachiCardMugenNoHazama:
                 input_bc = 2;
                 break;
-            case FighterSpellCardFirst + 12:
+            case KomachiCardUnlisted212:
                 if (distance_y < 150.0f) {
                     input_bc = 2;
                     break;

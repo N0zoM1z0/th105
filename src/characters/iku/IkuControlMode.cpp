@@ -31,7 +31,7 @@ void Iku::update_control_mode()
         control_delay = 0;
         cpu_combo_roll = 0;
     }
-    if (current_action <= FighterGuardOrRecoveryEnd - 1) {
+    if (current_action <= FighterGuardOrRecoveryLast) {
         control_step = 0;
         cpu_combo_roll = 0;
     }

@@ -366,7 +366,7 @@ void CNetworkUDP::receive_loop()
             }
             break;
         case TransportRouteForward:
-            if (size == RouteForwardPacketSize - 1) {
+            if (size == RouteForwardPacketSize - sizeof(reply[0])) {
                 reply[0] = TransportRouteReply;
                 sendto(socket, reinterpret_cast<const char *>(reply), sizeof(reply[0]), 0,
                        reinterpret_cast<const sockaddr *>(payload), sizeof(NetworkSocketAddress));

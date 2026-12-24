@@ -126,8 +126,8 @@ void Remilia::choose_input_action()
                 }
                 if (secondary_command_flags & COMMAND_236_C) {
                     if (skill_levels[RemiliaLevelSlot0Form2] >= 1 &&
-                        SKILL_ALLOWED(FighterSkillActionFirst + 11, skill_cancel_blocked_0))
-                        START_SKILL_UPRIGHT_RESET(FighterSkillActionFirst + 11,
+                        SKILL_ALLOWED(RemiliaSkillSlot0Form2 + SkillStrong, skill_cancel_blocked_0))
+                        START_SKILL_UPRIGHT_RESET(RemiliaSkillSlot0Form2 + SkillStrong,
                                                   skill_cancel_blocked_0);
                     if (skill_levels[RemiliaLevelVampireClaw] >= 1 &&
                         SKILL_ALLOWED(RemiliaSkillVampireClaw, skill_cancel_blocked_0))
@@ -139,9 +139,8 @@ void Remilia::choose_input_action()
                 }
                 if (secondary_command_flags & COMMAND_236_B) {
                     if (skill_levels[RemiliaLevelSlot0Form2] >= 1 &&
-                        SKILL_ALLOWED(FighterSkillActionFirst + 10, skill_cancel_blocked_0))
-                        START_SKILL_UPRIGHT_RESET(FighterSkillActionFirst + 10,
-                                                  skill_cancel_blocked_0);
+                        SKILL_ALLOWED(RemiliaSkillSlot0Form2, skill_cancel_blocked_0))
+                        START_SKILL_UPRIGHT_RESET(RemiliaSkillSlot0Form2, skill_cancel_blocked_0);
                     if (skill_levels[RemiliaLevelVampireClaw] >= 1 &&
                         SKILL_ALLOWED(RemiliaSkillVampireClaw, skill_cancel_blocked_0))
                         START_SKILL_UPRIGHT_RESET(RemiliaSkillVampireClaw, skill_cancel_blocked_0);

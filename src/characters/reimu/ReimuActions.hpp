@@ -43,11 +43,16 @@ enum ReimuSkillLevel {
 enum ReimuSpellAction {
     ReimuSpellMusouMyouju = 600,
     ReimuSpellMusouFuuin = 601,
+    ReimuSpellUnlisted202 = 602, // no card
+    ReimuSpellUnlisted204 = 604, // no card
+    ReimuSpellUnlisted205 = 605, // no card
     ReimuSpellHappouKibakujin = 606,
     ReimuSpellMeijuAntou = 608,
     ReimuSpellOnmyouHougyoku = 609,
     ReimuSpellOnmyouKishinGyoku = 610,
+    ReimuSpellUnlisted212 = 612, // no card
     ReimuSpellTenhaFuujinkyaku = 614,
+    ReimuSpellUnlisted216 = 616, // no card
     ReimuSpellMusouTensei = 619
 };
 
@@ -55,10 +60,14 @@ enum ReimuSpellAction {
 enum ReimuSpellCard {
     ReimuCardMusouMyouju = 200,
     ReimuCardMusouFuuin = 201,
+    ReimuCardUnlisted202 = 202, // no card
+    ReimuCardUnlisted204 = 204, // no card
+    ReimuCardUnlisted205 = 205, // no card
     ReimuCardHappouKibakujin = 206,
     ReimuCardMeijuAntou = 208,
     ReimuCardOnmyouHougyoku = 209,
     ReimuCardOnmyouKishinGyoku = 210,
+    ReimuCardUnlisted212 = 212, // no card
     ReimuCardTenhaFuujinkyaku = 214,
     ReimuCardMusouTensei = 219
 };

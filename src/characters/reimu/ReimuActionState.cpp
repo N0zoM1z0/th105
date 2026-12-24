@@ -26,8 +26,8 @@ void Reimu::update_action()
 {
     default_center_x = 0;
     default_center_y = 85;
-    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 &&
-        !guard_barrier_spawned) {
+    if (current_action > FighterHitReactionLast &&
+        current_action < FighterStandingWrongStanceGuardFirst && !guard_barrier_spawned) {
         guard_barrier_spawned = 1;
         // Each call can change owner state. Preserve the three later action
         // reads and the unsigned direction argument independently of signed X.
@@ -38,7 +38,7 @@ void Reimu::update_action()
                                            (static_cast<signed char>(direction) * 57) + position_x,
                                            position_y + 94.0, direction, 1, 0, 0);
         }
-        if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard) {
+        if (current_action > FighterStandingGuardLast && current_action < FighterAirGuard) {
             const int direction = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(FighterObjectGuardBarrier,
                                            (static_cast<signed char>(direction) * 57) + position_x,
@@ -4820,7 +4820,7 @@ void Reimu::update_action()
         }
         return;
     }
-    case FighterSpellActionFirst + 2: {
+    case ReimuSpellUnlisted202: {
         resolve_stage_surface_landing_transition();
         show_spell_background(6, 2);
         const int limit = 45;
@@ -4854,7 +4854,7 @@ void Reimu::update_action()
         }
         return;
     }
-    case FighterSpellActionFirst + 4:
+    case ReimuSpellUnlisted204:
         resolve_stage_surface_landing_transition();
         show_spell_background(6, 2);
         if ((sequence_index == 1 && sequence_time > (30)) ||
@@ -4882,7 +4882,7 @@ void Reimu::update_action()
         }
         return;
 
-    case FighterSpellActionFirst + 5:
+    case ReimuSpellUnlisted205:
         resolve_stage_surface_landing_transition();
         show_spell_background(6, 2);
         if (sequence_index == 1 && sequence_time > (30)) {
@@ -5034,7 +5034,7 @@ void Reimu::update_action()
             play_character_sound(13);
         }
         return;
-    case FighterSpellActionFirst + 12: {
+    case ReimuSpellUnlisted212: {
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 1) {
                 center_x = 0.0f;
@@ -5192,7 +5192,7 @@ void Reimu::update_action()
                 acceleration_y = 0.5f;
         }
         return;
-    case FighterSpellActionFirst + 16: {
+    case ReimuSpellUnlisted216: {
         if (sequence_index == 8)
             resolve_stage_surface_landing_transition();
         show_spell_background(6, 2);

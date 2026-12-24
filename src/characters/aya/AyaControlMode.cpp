@@ -28,7 +28,7 @@ void Aya::update_control_mode()
         control_delay = 0;
         cpu_combo_roll = 0;
     }
-    if (current_action <= FighterGuardOrRecoveryEnd - 1) {
+    if (current_action <= FighterGuardOrRecoveryLast) {
         control_step = 0;
         cpu_combo_roll = 0;
     }
@@ -118,14 +118,14 @@ void Aya::update_control_mode()
                     policy_x = -static_cast<float>(RANDOM_BELOW(8)) - 10.0;
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                     policy_scale = 0.5f;
-                    set_action(FighterStoryJump + 2);
+                    set_action(FighterStoryJumpBack);
                     control_phase = 1;
                     return;
                 }
                 policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                 policy_scale = 0.5f;
                 policy_x = static_cast<float>(RANDOM_BELOW(8)) + 10.0;
-                set_action(FighterStoryJump + 1);
+                set_action(FighterStoryJumpForward);
                 control_phase = 1;
                 return;
             }
@@ -133,7 +133,7 @@ void Aya::update_control_mode()
                 policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                 policy_scale = 0.5f;
                 policy_x = static_cast<float>(RANDOM_BELOW(8)) + 10.0;
-                set_action(FighterStoryJump + 1);
+                set_action(FighterStoryJumpForward);
                 control_phase = 1;
                 return;
             }
@@ -143,13 +143,13 @@ void Aya::update_control_mode()
                     policy_x = static_cast<float>(RANDOM_BELOW(12)) + 8.0;
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                     policy_scale = 0.5f;
-                    set_action(FighterStoryJump + 1);
+                    set_action(FighterStoryJumpForward);
                 } else {
                     facing = -1;
                     policy_x = static_cast<float>(RANDOM_BELOW(12)) + 8.0;
                     policy_y = static_cast<float>(RANDOM_BELOW(4)) + 8.0;
                     policy_scale = 0.5f;
-                    set_action(FighterStoryJump + 1);
+                    set_action(FighterStoryJumpForward);
                 }
                 control_phase = 1;
                 return;

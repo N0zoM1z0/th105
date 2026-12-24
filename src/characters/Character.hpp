@@ -245,12 +245,14 @@ enum FighterReactionActionRange {
     FighterGroundGuardCrush = 143,
     FighterAirGuardCrush = 145,
     FighterStandingGuardFirst = 150,
+    FighterStandingGuardLast = 153,
     FighterCrouchingGuardFirst = 154,
     FighterAirGuard = 158,
     FighterStandingWrongStanceGuardFirst = 159,
     FighterCrouchingWrongStanceGuardFirst = 163,
     FighterGuardOrRecoveryFirst = FighterStandingGuardFirst,
     FighterGroundGuardLast = FighterCrouchingGuardFirst + 3,
+    FighterGuardOrRecoveryLast = 199,
     FighterGuardOrRecoveryEnd = 200,
     FighterAirRecoverForward = 180,
     FighterAirRecoverBackward = 181,
@@ -258,8 +260,11 @@ enum FighterReactionActionRange {
 
 // Attack, skill and spell card actions follow the guard and recovery range.
 enum FighterAttackActionRange {
-    // From here on, a cancel needs an attack that connected.
+    // From 300 on, a cancel needs an attack that connected.
+    FighterLastBeforeHitCancelOnly = 299,
     FighterHitCancelOnlyFirst = 300,
+    FighterMeleeAttackLast = 399,
+    FighterLastBeforeSkill = 499,
     FighterSkillActionFirst = 500,
     FighterSkillActionLast = 599,
     FighterSpellActionFirst = 600,

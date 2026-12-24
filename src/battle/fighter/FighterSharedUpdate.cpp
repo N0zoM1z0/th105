@@ -153,8 +153,7 @@ void CharacterEx::update_shared_state()
         return;
 
     case WEATHER_BLUE_SKY:
-        if (current_action <= FighterSkillActionFirst - 1 ||
-            current_action >= FighterSpellActionFirst) {
+        if (current_action <= FighterLastBeforeSkill || current_action >= FighterSpellActionFirst) {
             skill_cancel_blocked_0 = 0;
             skill_cancel_blocked_1 = 0;
             skill_cancel_blocked_2 = 0;
@@ -193,7 +192,7 @@ void CharacterEx::update_shared_state()
 
     case WEATHER_RIVER_MIST:
         if (current_action <= FighterSkillActionLast &&
-            (current_action <= FighterHeldDazed - 1 || current_action >= FighterHeldRangeEnd)) {
+            (current_action <= FighterLastBeforeHeld || current_action >= FighterHeldRangeEnd)) {
             Character *const peer = attack_state.opponent;
             const float delta_x = peer->position_x - position_x;
             const float absolute_delta_x = fabs(delta_x);

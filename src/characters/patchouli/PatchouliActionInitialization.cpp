@@ -380,8 +380,8 @@ void Patchouli::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case FighterSpellActionFirst + 12:
-    case FighterSpellActionFirst + 15:
+    case PatchouliSpellUnlisted212:
+    case PatchouliSpellUnlisted215:
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -391,7 +391,7 @@ void Patchouli::finalize_action()
         button_held = 1;
         return;
 
-    case FighterSpellActionFirst + 13:
+    case PatchouliSpellUnlisted213:
         attack_state.collision_result = 0;
         button_held = 1;
         return;
@@ -579,8 +579,8 @@ void Patchouli::finalize_action()
         return;
 
     case FighterStoryJump:
-    case FighterStoryJump + 1:
-    case FighterStoryJump + 2:
+    case FighterStoryJumpForward:
+    case FighterStoryJumpBack:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }

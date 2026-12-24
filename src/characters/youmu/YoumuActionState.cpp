@@ -100,7 +100,7 @@ void Youmu::update_action()
         if (attack_state.health <= 0 || attack_state.opponent->attack_state.health <= 0)
             phantom_mimic_ticks = 0;
         if (current_action >= FighterSpellActionFirst) {
-            if (current_action <= FighterStoryIdle - 1) {
+            if (current_action <= FighterLastBeforeStory) {
                 if (current_action == YoumuSpellYuumeiNoKurin ||
                     current_action == YoumuSpellYuumeiGumonji) {
                     if (!sequence_index)
@@ -1802,8 +1802,8 @@ void Youmu::update_action()
         consume_spirit(200, 120);
         charge_card_gauge(50);
         return;
-    case FighterSkillActionFirst + 10:
-    case FighterSkillActionFirst + 11:
+    case YoumuSkillSlot0Form2:
+    case YoumuSkillSlot0Form2 + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 8;
         if (sequence_index == 1 || sequence_index == 2) {
@@ -2010,7 +2010,7 @@ void Youmu::update_action()
                             }
                             if (!frame_timer && frame_index == 7 && button_held) {
                                 face_opponent_and_flip_horizontal_velocity();
-                                set_action(YoumuSkillFushiOriMuken + 4);
+                                set_action(YoumuSkillFushiOriMuken + SkillFollowUp);
                             }
                         }
                     }
@@ -2095,7 +2095,7 @@ void Youmu::update_action()
                             }
                             if (!frame_timer && frame_index == 7 && button_held) {
                                 face_opponent_and_flip_horizontal_velocity();
-                                set_action(YoumuSkillFushiOriMuken + 4);
+                                set_action(YoumuSkillFushiOriMuken + SkillFollowUp);
                             }
                         }
                     }
@@ -2103,7 +2103,7 @@ void Youmu::update_action()
             }
         }
         return;
-    case YoumuSkillFushiOriMuken + 4:
+    case YoumuSkillFushiOriMuken + SkillFollowUp:
         if (!sequence_index || sequence_index == 2) {
             resolve_stage_surface_landing_transition();
         }

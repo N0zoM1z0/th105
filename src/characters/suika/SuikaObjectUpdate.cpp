@@ -4524,7 +4524,7 @@ void SuikaObject::update_action()
     case FighterObjectGuardBarrier: {
         rotation_z += 5.0;
         if (sequence_index == 0) {
-            if (owner_character->current_action > FighterCrouchingGuardFirst - 1 &&
+            if (owner_character->current_action > FighterStandingGuardLast &&
                 owner_character->current_action < FighterAirGuard) {
                 position_x = (57 * facing) + owner_character->position_x;
                 position_y = owner_character->position_y + 60.0;

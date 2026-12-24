@@ -31,7 +31,7 @@ void Udonge::update_control_mode()
         control_delay = 0;
         cpu_combo_roll = 0;
     }
-    if (current_action <= FighterGuardOrRecoveryEnd - 1) {
+    if (current_action <= FighterGuardOrRecoveryLast) {
         control_step = 0;
         cpu_combo_roll = 0;
     }
@@ -224,7 +224,7 @@ void Udonge::update_control_mode()
                         static_cast<float>(static_cast<unsigned int>(selector_random_roll(4))) +
                         8.0;
                     policy_scale = 0.5f;
-                    set_action(FighterStoryJump + 1);
+                    set_action(FighterStoryJumpForward);
                     control_phase = 1;
                 }
                 return;

@@ -676,8 +676,8 @@ void CharacterEx::initialize_common_action_entry()
         return;
 
     case FighterStoryJump:
-    case FighterStoryJump + 1:
-    case FighterStoryJump + 2:
+    case FighterStoryJumpForward:
+    case FighterStoryJumpBack:
         zero_velocity_acceleration();
         acceleration_y = 0;
         return;

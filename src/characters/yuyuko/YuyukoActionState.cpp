@@ -428,14 +428,14 @@ void Yuyuko::update_action()
     int n;
     default_center_x = 0;
     default_center_y = 90;
-    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 &&
-        !guard_barrier_spawned) {
+    if (current_action > FighterHitReactionLast &&
+        current_action < FighterStandingWrongStanceGuardFirst && !guard_barrier_spawned) {
         guard_barrier_spawned = 1;
         if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
             spawn_owned_object_via_manager(FighterObjectGuardBarrier,
                                            57 * signed_facing() + position_x, position_y + 94.0,
                                            facing, 1, 0, 0);
-        if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard)
+        if (current_action > FighterStandingGuardLast && current_action < FighterAirGuard)
             spawn_owned_object_via_manager(FighterObjectGuardBarrier,
                                            57 * signed_facing() + position_x, position_y + 60.0,
                                            facing, 1, 0, 0);

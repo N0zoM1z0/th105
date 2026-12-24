@@ -16,7 +16,7 @@ bool Yukari::try_ground_dash(int window_value, int bypass_back_dash_window)
         current_action != FighterGroundDashForwardBrake &&
         window_value <= cancel_window_of(FighterGroundDashForward)) {
         short const state = current_action;
-        if ((state > FighterHitCancelOnlyFirst - 1 && attack_state.collision_result != 0 &&
+        if ((state > FighterLastBeforeHitCancelOnly && attack_state.collision_result != 0 &&
              attack_state.collision_result != CollisionReversalContact) ||
             state < FighterHitCancelOnlyFirst) {
             reset_input_history(this);
@@ -31,7 +31,7 @@ bool Yukari::try_ground_dash(int window_value, int bypass_back_dash_window)
          (input_d > 0 && input_vertical == 0 && input_horizontal * facing < 0)) &&
         (window_value <= cancel_window_of(FighterGroundDashBack) || bypass_back_dash_window != 0)) {
         short const state = current_action;
-        if ((state > FighterHitCancelOnlyFirst - 1 && attack_state.collision_result != 0 &&
+        if ((state > FighterLastBeforeHitCancelOnly && attack_state.collision_result != 0 &&
              attack_state.collision_result != CollisionReversalContact) ||
             state < FighterHitCancelOnlyFirst) {
             reset_input_history(this);

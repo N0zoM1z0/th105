@@ -30,7 +30,7 @@ void Marisa::update_control_mode()
         control_delay = 0;
         cpu_combo_roll = 0;
     }
-    if (current_action <= FighterGuardOrRecoveryEnd - 1) {
+    if (current_action <= FighterGuardOrRecoveryLast) {
         control_step = 0;
         cpu_combo_roll = 0;
     }
@@ -58,7 +58,7 @@ void Marisa::update_control_mode()
                 -static_cast<float>(static_cast<unsigned int>(selector_random_roll(10))) - 10.0;
             policy_y = 12.0f;
             policy_scale = 0.5f;
-            set_action(FighterStoryJump + 2);
+            set_action(FighterStoryJumpBack);
             control_phase = 2;
             return;
         }
@@ -85,7 +85,7 @@ void Marisa::update_control_mode()
                 static_cast<float>(static_cast<unsigned int>(selector_random_roll(10))) + 10.0;
             policy_y = 12.5f;
             policy_scale = 0.4f;
-            set_action(FighterStoryJump + 1);
+            set_action(FighterStoryJumpForward);
             control_phase = 2;
             return;
         }
@@ -177,7 +177,7 @@ void Marisa::update_control_mode()
                 -static_cast<float>(static_cast<unsigned int>(selector_random_roll(10))) - 10.0;
             policy_y = 12.0f;
             policy_scale = 0.5f;
-            set_action(FighterStoryJump + 2);
+            set_action(FighterStoryJumpBack);
             control_phase = 2;
             return;
         }
@@ -205,7 +205,7 @@ void Marisa::update_control_mode()
             policy_x = static_cast<float>(static_cast<unsigned int>(selector_random_roll(5))) + 5.0;
             policy_y = 12.5f;
             policy_scale = 0.4f;
-            set_action(FighterStoryJump + 1);
+            set_action(FighterStoryJumpForward);
             control_phase = 2;
             return;
         }

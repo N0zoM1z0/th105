@@ -7,9 +7,9 @@
 
 // Below FighterHitCancelOnlyFirst an action may always be cancelled; above it
 // only after a hit other than a reversal contact.
-#define CANCEL_BY_HIT_ALLOWED                                                                 \
-    ((current_action > FighterHitCancelOnlyFirst - 1 && attack_state.collision_result != 0 && \
-      attack_state.collision_result != th105::CollisionReversalContact) ||                    \
+#define CANCEL_BY_HIT_ALLOWED                                                                  \
+    ((current_action > FighterLastBeforeHitCancelOnly && attack_state.collision_result != 0 && \
+      attack_state.collision_result != th105::CollisionReversalContact) ||                     \
      current_action < FighterHitCancelOnlyFirst)
 
 #define SKILL_CANCEL_AVAILABLE(cancel_blocked)                                                \

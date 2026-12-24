@@ -341,12 +341,12 @@ void Marisa::update_action()
             heading_0 += speed_2;
         }
     }
-    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 &&
-        !guard_barrier_spawned) {
+    if (current_action > FighterHitReactionLast &&
+        current_action < FighterStandingWrongStanceGuardFirst && !guard_barrier_spawned) {
         guard_barrier_spawned = 1;
         if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
             spawn_offset(FighterObjectGuardBarrier, 57, 94.0, 0, 0);
-        if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard)
+        if (current_action > FighterStandingGuardLast && current_action < FighterAirGuard)
             spawn_offset(FighterObjectGuardBarrier, 57, 60.0, 0, 0);
         if (current_action == FighterAirGuard)
             spawn_offset(FighterObjectGuardBarrier, 57, 100.0, 0, 0);
@@ -1963,7 +1963,7 @@ void Marisa::update_action()
         attack_state.skill_index = 0;
         if (sequence_index == 1) {
             if (sequence_time > 20) {
-                set_action(MarisaSkillWitchLeyLine + 4);
+                set_action(MarisaSkillWitchLeyLine + SkillFollowUp);
                 return;
             }
             if (sequence_time % 3 == 0) {
@@ -2010,7 +2010,7 @@ void Marisa::update_action()
             play_character_sound(6);
         }
         return;
-    case MarisaSkillWitchLeyLine + 4:
+    case MarisaSkillWitchLeyLine + SkillFollowUp:
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
@@ -2448,7 +2448,7 @@ void Marisa::update_action()
             }
         }
         return;
-    case FighterSkillSlot3First + 10:
+    case MarisaSkillSlot2Form2:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 10;
         if (advance_animation())
@@ -2461,7 +2461,7 @@ void Marisa::update_action()
             spawn_offset(MarisaObjectUnlistedSkillSlot3, 53, 124.0, params, 3);
         }
         return;
-    case FighterSkillSlot3First + 11:
+    case MarisaSkillSlot2Form2 + SkillStrong:
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 10;
         if (advance_animation())
@@ -3227,7 +3227,7 @@ void Marisa::update_action()
             spawn_offset(MarisaObjectMasterSpark, 25, 87.0, params, 3);
         }
         return;
-    case FighterSpellActionFirst + 1:
+    case MarisaSpellUnlisted201:
         resolve_stage_surface_landing_transition();
         show_spell_background(5, 2);
         if (sequence_index == 1) {
@@ -3349,7 +3349,7 @@ void Marisa::update_action()
         if (sequence_index == 4 && !frame_timer && frame_index == 1)
             acceleration_y = 0.5f;
         return;
-    case FighterSpellActionFirst + 4:
+    case MarisaSpellUnlisted204:
         resolve_stage_surface_landing_transition();
         show_spell_background(5, 2);
         if (sequence_index == 1 && sequence_time > 120) {
@@ -3649,7 +3649,7 @@ void Marisa::update_action()
                         -1);
         }
         return;
-    case FighterSpellActionFirst + 10:
+    case MarisaSpellUnlisted210:
         resolve_stage_surface_landing_transition();
         if (sequence_index == 1) {
             float params[4] = {(15 * count_1 + count_0) * 6, 10.0f, count_1 % 4, 0.0f};
@@ -3687,7 +3687,7 @@ void Marisa::update_action()
         if (sequence_index == 7 && frame_index == 2 && !frame_timer)
             count_0 = 1;
         return;
-    case FighterSpellActionFirst + 12:
+    case MarisaSpellUnlisted212:
         resolve_stage_surface_landing_transition();
         if (advance_animation())
             set_action(FighterStand);
@@ -3706,7 +3706,7 @@ void Marisa::update_action()
             }
         }
         return;
-    case FighterSpellActionFirst + 13:
+    case MarisaSpellUnlisted213:
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
         if (sequence_index < 2) {

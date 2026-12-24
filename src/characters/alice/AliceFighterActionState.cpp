@@ -63,13 +63,13 @@ void Alice::update_action()
         doll_orbit_phase = 0;
     if (attack_state.health <= 0)
         doll_counter_pair = 0;
-    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 &&
-        guard_barrier_spawned == 0) {
+    if (current_action > FighterHitReactionLast &&
+        current_action < FighterStandingWrongStanceGuardFirst && guard_barrier_spawned == 0) {
         guard_barrier_spawned = 1;
         if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
             spawn_owned_object_via_manager(FighterObjectGuardBarrier, 60 * facing + position_x,
                                            position_y + 110.0, facing, 1, 0, 0);
-        if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard)
+        if (current_action > FighterStandingGuardLast && current_action < FighterAirGuard)
             spawn_owned_object_via_manager(FighterObjectGuardBarrier, 60 * facing + position_x,
                                            position_y + 60.0, facing, 1, 0, 0);
         if (current_action == FighterAirGuard)

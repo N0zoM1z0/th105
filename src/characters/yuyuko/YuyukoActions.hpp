@@ -46,7 +46,12 @@ enum YuyukoSpellAction {
     YuyukoSpellMujuPromissoryNote = 605,
     YuyukoSpellChouNoHane = 606,
     YuyukoSpellAgehaShisou = 607,
-    YuyukoSpellYuugaYuugatou = 608
+    YuyukoSpellYuugaYuugatou = 608,
+    YuyukoSpellUnlisted210 = 610, // no card
+    YuyukoSpellUnlisted211 = 611, // no card
+    YuyukoSpellUnlisted212 = 612, // no card
+    YuyukoSpellUnlisted213 = 613, // no card
+    YuyukoSpellUnlisted215 = 615  // no card
 };
 
 // Hand record ids of the spell cards.

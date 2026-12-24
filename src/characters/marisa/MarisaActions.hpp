@@ -18,6 +18,7 @@ enum MarisaSkillAction {
     MarisaSkillStellarMissile = 530, // 623
     MarisaSkillGroundStardust = 540, // 2N2
     MarisaSkillDevildomTorch = 545,  // 2N2
+    MarisaSkillSlot2Form2 = 550,     // no card
     MarisaSkillMeteonicDebris = 560, // 236
     MarisaSkillNarrowSpark = 565,    // 236
     MarisaSkillGreenSpread = 570     // 236
@@ -43,28 +44,48 @@ enum MarisaSkillLevel {
 // Spell card 200 + n is action 600 + n; add SpellAirborne for the air form.
 enum MarisaSpellAction {
     MarisaSpellMasterSpark = 600,
+    MarisaSpellUnlisted201 = 601, // no card
     MarisaSpellFinalSpark = 602,
     MarisaSpellDragonMeteor = 603,
+    MarisaSpellUnlisted204 = 604, // no card
     MarisaSpellStardustReverie = 605,
     MarisaSpellEscapeVelocity = 606,
     MarisaSpellBlazingStar = 607,
     MarisaSpellMeteonicShower = 608,
+    MarisaSpellUnlisted209 = 609, // no card
+    MarisaSpellUnlisted210 = 610, // no card
     MarisaSpellLuminousStrike = 611,
+    MarisaSpellUnlisted212 = 612, // no card
+    MarisaSpellUnlisted213 = 613, // no card
+    MarisaSpellUnlisted214 = 614, // no card
     MarisaSpellOrrerysSun = 615,
+    MarisaSpellUnlisted216 = 616, // no card
+    MarisaSpellUnlisted217 = 617, // no card
+    MarisaSpellUnlisted218 = 618, // no card
     MarisaSpellFruitfulMasterSpark = 619
 };
 
 // Hand record ids of the spell cards.
 enum MarisaSpellCard {
     MarisaCardMasterSpark = 200,
+    MarisaCardUnlisted201 = 201, // no card
     MarisaCardFinalSpark = 202,
     MarisaCardDragonMeteor = 203,
+    MarisaCardUnlisted204 = 204, // no card
     MarisaCardStardustReverie = 205,
     MarisaCardEscapeVelocity = 206,
     MarisaCardBlazingStar = 207,
     MarisaCardMeteonicShower = 208,
+    MarisaCardUnlisted209 = 209, // no card
+    MarisaCardUnlisted210 = 210, // no card
     MarisaCardLuminousStrike = 211,
+    MarisaCardUnlisted212 = 212, // no card
+    MarisaCardUnlisted213 = 213, // no card
+    MarisaCardUnlisted214 = 214, // no card
     MarisaCardOrrerysSun = 215,
+    MarisaCardUnlisted216 = 216, // no card
+    MarisaCardUnlisted217 = 217, // no card
+    MarisaCardUnlisted218 = 218, // no card
     MarisaCardFruitfulMasterSpark = 219
 };
 
@@ -80,6 +101,7 @@ enum MarisaStoryAction {
     MarisaPolarisUniquePatternA = 710,
     MarisaPolarisUniquePatternB = 711,
     MarisaOrrerysUniversePattern = 720,
+    MarisaLastBeforeFruitfulMasterSpark = 729,
     MarisaFruitfulMasterSparkPatternA = 730,
     MarisaFruitfulMasterSparkPatternB = 732
 };
@@ -140,7 +162,8 @@ enum MarisaStoryStageAction {
     MarisaOrrerysUniversePatternB = 721,
     MarisaOrrerysUniversePatternC = 722,
     MarisaFruitfulMasterSparkFollowUpA = 731,
-    MarisaFruitfulMasterSparkFollowUpB = 733
+    MarisaFruitfulMasterSparkFollowUpB = 733,
+    MarisaFruitfulMasterSparkEnd = 734
 };
 
 // Scenario commands only this fighter's handler implements.

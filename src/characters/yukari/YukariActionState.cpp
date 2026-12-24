@@ -969,8 +969,8 @@ void Yukari::update_action()
 {
     default_center_x = 0;
     default_center_y = 100;
-    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 &&
-        !guard_barrier_spawned) {
+    if (current_action > FighterHitReactionLast &&
+        current_action < FighterStandingWrongStanceGuardFirst && !guard_barrier_spawned) {
         guard_barrier_spawned = 1;
         float params[1];
         if (current_action > FighterHitReactionLast &&
@@ -980,7 +980,7 @@ void Yukari::update_action()
             params[SpawnParamSpin0] = -10.0f;
             spawn_offset(FighterObjectGuardBarrier, 80, 130.0, params, 1);
         }
-        if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard) {
+        if (current_action > FighterStandingGuardLast && current_action < FighterAirGuard) {
             params[SpawnParamSpin0] = 10.0f;
             spawn_offset(FighterObjectGuardBarrier, 60, 80.0, params, 1);
             params[SpawnParamSpin0] = -10.0f;

@@ -416,16 +416,16 @@ void Suika::finalize_action()
         zero_velocity_acceleration();
         return;
 
-    case FighterSpellActionFirst + 10:
-    case FighterSpellActionFirst + 11:
+    case SuikaSpellUnlisted210:
+    case SuikaSpellUnlisted211:
         work_short_0 = 0;
         work_short_1 = 0;
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
-    case FighterSpellActionFirst + 12:
-    case FighterSpellActionFirst + 15:
+    case SuikaSpellUnlisted212:
+    case SuikaSpellUnlisted215:
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_4 = 0;
@@ -435,7 +435,7 @@ void Suika::finalize_action()
         button_held = 1;
         return;
 
-    case FighterSpellActionFirst + 13:
+    case SuikaSpellUnlisted213:
         attack_state.collision_result = 0;
         button_held = 1;
         return;
@@ -444,8 +444,8 @@ void Suika::finalize_action()
         return;
 
     case FighterStoryJump:
-    case FighterStoryJump + 1:
-    case FighterStoryJump + 2:
+    case FighterStoryJumpForward:
+    case FighterStoryJumpBack:
         if (carry_dash_momentum == 0) {
             zero_velocity_acceleration();
         }

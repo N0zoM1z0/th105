@@ -15,6 +15,7 @@ enum KomachiSkillAction {
     KomachiSkillPassingHitodama = 510,       // 236
     KomachiSkillJibakurei = 520,             // 623
     KomachiSkillShideNoKaze = 525,           // 623
+    KomachiSkillSlot1Form2 = 530,            // no card
     KomachiSkillDakkonNoGi = 540,            // 2N2
     KomachiSkillMugenNoMichi = 545,          // 2N2
     KomachiSkillTrialWelcome = 550,          // 2N2
@@ -47,7 +48,10 @@ enum KomachiSpellAction {
     KomachiSpellFushakuShinmyou = 604,
     KomachiSpellGrudgeJibakurei = 605,
     KomachiSpellSenbetsuScythe = 606,
-    KomachiSpellMugenNoHazama = 611
+    KomachiSpellMugenNoHazama = 611,
+    KomachiSpellUnlisted212 = 612, // no card
+    KomachiSpellUnlisted213 = 613, // no card
+    KomachiSpellUnlisted215 = 615  // no card
 };
 
 // Hand record ids of the spell cards.
@@ -59,7 +63,8 @@ enum KomachiSpellCard {
     KomachiCardFushakuShinmyou = 204,
     KomachiCardGrudgeJibakurei = 205,
     KomachiCardSenbetsuScythe = 206,
-    KomachiCardMugenNoHazama = 211
+    KomachiCardMugenNoHazama = 211,
+    KomachiCardUnlisted212 = 212 // no card
 };
 
 // Story records are the spell id plus a BattleDifficulty.

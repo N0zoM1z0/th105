@@ -464,8 +464,8 @@ void Iku::update_action()
         melee_ward_ticks = 0;
     if (melee_ward_ticks > 0)
         --melee_ward_ticks;
-    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 &&
-        guard_barrier_spawned == 0) {
+    if (current_action > FighterHitReactionLast &&
+        current_action < FighterStandingWrongStanceGuardFirst && guard_barrier_spawned == 0) {
         guard_barrier_spawned = 1;
         if (current_action > FighterHitReactionLast &&
             current_action < FighterCrouchingGuardFirst) {
@@ -473,7 +473,7 @@ void Iku::update_action()
                                            (signed_facing() * 71) + position_x, position_y + 137.0,
                                            facing, 1, 0, 0);
         }
-        if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard) {
+        if (current_action > FighterStandingGuardLast && current_action < FighterAirGuard) {
             spawn_owned_object_via_manager(FighterObjectGuardBarrier,
                                            (signed_facing() * 58) + position_x, position_y + 87.0,
                                            facing, 1, 0, 0);

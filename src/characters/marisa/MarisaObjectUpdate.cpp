@@ -1239,8 +1239,8 @@ void MarisaObject::update_action()
                 if (owner_character->current_action > FighterLastBeforeHitReaction &&
                     owner_character->current_action < FighterStandingGuardFirst)
                     state_0 = 5;
-                if (owner_character->current_action == FighterSkillSlot3First + 10 ||
-                    owner_character->current_action == FighterSkillSlot3First + 11) {
+                if (owner_character->current_action == MarisaSkillSlot2Form2 ||
+                    owner_character->current_action == MarisaSkillSlot2Form2 + SkillStrong) {
                     if (owner_character->frame_index == 0)
                         state_0 = 5;
                 } else if (owner_character->current_action >= FighterSkillActionFirst &&
@@ -1473,8 +1473,8 @@ void MarisaObject::update_action()
                                               facing, 1, params, 3);
             }
 
-            if (owner_character->current_action <= FighterSkillSlot4First - 1 ||
-                owner_character->current_action >= MarisaSkillMeteonicDebris + 4)
+            if (owner_character->current_action <= FighterSkillSlot3Last ||
+                owner_character->current_action >= MarisaSkillMeteonicDebris + SkillFollowUp)
                 RETIRE_AND_RETURN();
             if (owner_character->current_action == MarisaSkillMeteonicDebris ||
                 owner_character->current_action == MarisaSkillMeteonicDebris + SkillStrong) {
@@ -1636,8 +1636,8 @@ void MarisaObject::update_action()
                                               facing, 1, params, 3);
             }
 
-            if (owner_character->current_action <= MarisaSkillMeteonicDebris + 4 ||
-                owner_character->current_action >= MarisaSkillNarrowSpark + 4)
+            if (owner_character->current_action <= MarisaSkillMeteonicDebris + SkillFollowUp ||
+                owner_character->current_action >= MarisaSkillNarrowSpark + SkillFollowUp)
                 RETIRE_AND_RETURN();
             if (owner_character->current_action == MarisaSkillNarrowSpark ||
                 owner_character->current_action == MarisaSkillNarrowSpark + SkillStrong) {
@@ -2065,7 +2065,7 @@ void MarisaObject::update_action()
 
                 position_x = 25 * facing + owner_character->position_x;
                 position_y = owner_character->position_y + 87.0;
-                if (owner_character->current_action != FighterSpellActionFirst + 1 ||
+                if (owner_character->current_action != MarisaSpellUnlisted201 ||
                     owner_character->sequence_index != 1)
                     next_sequence_block();
                 if (sequence_time >= 90)
@@ -2091,7 +2091,7 @@ void MarisaObject::update_action()
         case 2: {
             position_x = 25 * facing + owner_character->position_x;
             position_y = owner_character->position_y + 87.0;
-            if (owner_character->current_action != FighterSpellActionFirst + 1 ||
+            if (owner_character->current_action != MarisaSpellUnlisted201 ||
                 owner_character->sequence_index != 1)
                 next_sequence_block();
             if (sequence_time >= 90)
@@ -2633,7 +2633,7 @@ void MarisaObject::update_action()
             color_alpha -= 20;
         }
         if (sequence_index == 4) {
-            if (owner_character->current_action == FighterSpellActionFirst + 10 &&
+            if (owner_character->current_action == MarisaSpellUnlisted210 &&
                 owner_character->sequence_index <= 1) {
                 position_x = 28 * facing + owner_character->position_x;
                 position_y = owner_character->position_y + 185.0;
@@ -2649,7 +2649,7 @@ void MarisaObject::update_action()
             }
         }
         if (sequence_index == 5) {
-            if (owner_character->current_action == FighterSpellActionFirst + 10 &&
+            if (owner_character->current_action == MarisaSpellUnlisted210 &&
                 owner_character->sequence_index <= 1 && sequence_time < 40) {
                 position_x = 28 * facing + owner_character->position_x;
                 position_y = owner_character->position_y + 185.0;
@@ -3657,8 +3657,8 @@ void MarisaObject::update_action()
                 position_y = parent_object->position_y;
             }
             if (state_0 == 0) {
-                if (owner_character->current_action <= MarisaFruitfulMasterSparkPatternA - 1 ||
-                    owner_character->current_action >= MarisaFruitfulMasterSparkFollowUpB + 1 ||
+                if (owner_character->current_action <= MarisaLastBeforeFruitfulMasterSpark ||
+                    owner_character->current_action >= MarisaFruitfulMasterSparkEnd ||
                     owner_character->sequence_index >= 2)
                     state_0 = 2;
                 count_projectile_graze(0);
@@ -3795,9 +3795,9 @@ void MarisaObject::update_action()
                 position_y = parent_object->position_y;
             }
             if (state_0 == 0) {
-                if (owner_character->current_action <= MarisaFruitfulMasterSparkPatternA - 1)
+                if (owner_character->current_action <= MarisaLastBeforeFruitfulMasterSpark)
                     state_0 = 2;
-                else if (owner_character->current_action >= MarisaFruitfulMasterSparkFollowUpB + 1)
+                else if (owner_character->current_action >= MarisaFruitfulMasterSparkEnd)
                     state_0 = 2;
                 if (scale_y < 0.1f)
                     scale_y += 0.005f;
@@ -3808,8 +3808,8 @@ void MarisaObject::update_action()
                 }
             }
             if (state_0 == 1) {
-                if (owner_character->current_action <= MarisaFruitfulMasterSparkPatternA - 1 ||
-                    owner_character->current_action >= MarisaFruitfulMasterSparkFollowUpB + 1)
+                if (owner_character->current_action <= MarisaLastBeforeFruitfulMasterSpark ||
+                    owner_character->current_action >= MarisaFruitfulMasterSparkEnd)
                     state_0 = 2;
 
                 if ((owner_character->current_action == MarisaFruitfulMasterSparkFollowUpA ||
@@ -3907,9 +3907,9 @@ void MarisaObject::update_action()
                     return;
                 }
             }
-            if (owner_character->current_action <= MarisaFruitfulMasterSparkPatternA - 1)
+            if (owner_character->current_action <= MarisaLastBeforeFruitfulMasterSpark)
                 state_0 = 1;
-            else if (owner_character->current_action >= MarisaFruitfulMasterSparkFollowUpB + 1)
+            else if (owner_character->current_action >= MarisaFruitfulMasterSparkEnd)
                 state_0 = 1;
             break;
         }
@@ -4019,7 +4019,7 @@ void MarisaObject::update_action()
         position_y = owner_character->position_y + 132.0;
         if ((owner_character->current_action == MarisaSpellMasterSpark &&
              owner_character->sequence_index == 1) ||
-            (owner_character->current_action == FighterSpellActionFirst + 1 &&
+            (owner_character->current_action == MarisaSpellUnlisted201 &&
              owner_character->sequence_index == 1) ||
             (owner_character->current_action == MarisaSpellFinalSpark &&
              owner_character->sequence_index == 1) ||
@@ -4042,7 +4042,7 @@ void MarisaObject::update_action()
     case FighterObjectGuardBarrier: {
         rotation_z += 5.0;
         if (sequence_index == 0) {
-            if (owner_character->current_action > FighterCrouchingGuardFirst - 1 &&
+            if (owner_character->current_action > FighterStandingGuardLast &&
                 owner_character->current_action < FighterAirGuard) {
                 position_x = 57 * facing + owner_character->position_x;
                 position_y = owner_character->position_y + 60.0;

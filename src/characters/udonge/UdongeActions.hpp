@@ -20,7 +20,8 @@ enum UdongeSkillAction {
     UdongeSkillFieldUltraViolet = 545, // 623
     UdongeSkillUnderSenseBreak = 550,  // 623
     UdongeSkillDisbeliefAspect = 560,  // 2N2
-    UdongeSkillDisorderEye = 565       // 2N2
+    UdongeSkillDisorderEye = 565,      // 2N2
+    UdongeSkillSlot3Form2 = 570        // no card
 };
 
 // Indices into skill_levels: command slot + 4 * form, so the levels of

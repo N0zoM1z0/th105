@@ -89,13 +89,13 @@ void Aya::update_action()
 {
     default_center_x = 0;
     default_center_y = 101;
-    if (current_action > FighterHitReactionLast && current_action < FighterAirGuard + 1 &&
-        !guard_barrier_spawned) {
+    if (current_action > FighterHitReactionLast &&
+        current_action < FighterStandingWrongStanceGuardFirst && !guard_barrier_spawned) {
         guard_barrier_spawned = 1;
         if (current_action > FighterHitReactionLast && current_action < FighterCrouchingGuardFirst)
             spawn_owned_object_via_manager(FighterObjectGuardBarrier, 57 * facing + position_x,
                                            position_y + 94.0, facing, 1, 0, 0);
-        if (current_action > FighterCrouchingGuardFirst - 1 && current_action < FighterAirGuard)
+        if (current_action > FighterStandingGuardLast && current_action < FighterAirGuard)
             spawn_owned_object_via_manager(FighterObjectGuardBarrier, 57 * facing + position_x,
                                            position_y + 60.0, facing, 1, 0, 0);
         if (current_action == FighterAirGuard)
@@ -2245,7 +2245,7 @@ void Aya::update_action()
         return;
     }
 
-    case FighterSkillActionFirst + 10: {
+    case AyaSkillSlot0Form2: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
         ADVANCE_TO(FighterStand);
@@ -2499,7 +2499,7 @@ void Aya::update_action()
             }
             if (sequence_time >= 20 && (input_b > 0 || input_c > 0)) {
                 CHOOSE_FOLLOWUP(0);
-                set_action(AyaSkillShissouYuubi + 4);
+                set_action(AyaSkillShissouYuubi + SkillFollowUp);
                 return;
             }
         }
@@ -2510,7 +2510,7 @@ void Aya::update_action()
             }
             if (input_a > 0 || input_b > 0 || input_c > 0) {
                 CHOOSE_FOLLOWUP(0);
-                set_action(AyaSkillShissouYuubi + 4);
+                set_action(AyaSkillShissouYuubi + SkillFollowUp);
                 return;
             }
         }
@@ -2550,7 +2550,7 @@ void Aya::update_action()
             }
             if (sequence_time >= 20 && (input_a > 0 || input_b > 0 || input_c > 0)) {
                 CHOOSE_FOLLOWUP(1);
-                set_action(AyaSkillShissouYuubi + 4);
+                set_action(AyaSkillShissouYuubi + SkillFollowUp);
                 return;
             }
         }
@@ -2563,7 +2563,7 @@ void Aya::update_action()
             }
             if (input_b > 0 || input_c > 0) {
                 CHOOSE_FOLLOWUP(1);
-                set_action(AyaSkillShissouYuubi + 4);
+                set_action(AyaSkillShissouYuubi + SkillFollowUp);
                 return;
             }
         }
@@ -2607,7 +2607,7 @@ void Aya::update_action()
             }
             if (sequence_time >= 20 && (input_a > 0 || input_b > 0 || input_c > 0)) {
                 CHOOSE_FOLLOWUP(1);
-                set_action(AyaSkillShissouYuubi + 4);
+                set_action(AyaSkillShissouYuubi + SkillFollowUp);
                 return;
             }
         }
@@ -2620,7 +2620,7 @@ void Aya::update_action()
             }
             if (input_b > 0 || input_c > 0) {
                 CHOOSE_FOLLOWUP(1);
-                set_action(AyaSkillShissouYuubi + 4);
+                set_action(AyaSkillShissouYuubi + SkillFollowUp);
                 return;
             }
         }
@@ -2670,7 +2670,7 @@ void Aya::update_action()
             }
             if (sequence_time >= 20 && (input_a > 0 || input_b > 0 || input_c > 0)) {
                 CHOOSE_FOLLOWUP(1);
-                set_action(AyaSkillShissouYuubi + 4);
+                set_action(AyaSkillShissouYuubi + SkillFollowUp);
                 return;
             }
         }
@@ -2689,7 +2689,7 @@ void Aya::update_action()
             }
             if (input_b > 0 || input_c > 0) {
                 CHOOSE_FOLLOWUP(1);
-                set_action(AyaSkillShissouYuubi + 4);
+                set_action(AyaSkillShissouYuubi + SkillFollowUp);
                 return;
             }
         }
@@ -2721,7 +2721,7 @@ void Aya::update_action()
         return;
     }
 
-    case AyaSkillShissouYuubi + 4: {
+    case AyaSkillShissouYuubi + SkillFollowUp: {
         if (sequence_index == 16 || sequence_index == 19)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 2 || sequence_index == 5 || sequence_index == 8 ||
@@ -2735,7 +2735,7 @@ void Aya::update_action()
                 (input_a > 0 || input_b > 0 || input_c > 0)) {
                 CHOOSE_FOLLOWUP(1);
                 ++count_4;
-                set_action(AyaSkillShissouYuubi + 4);
+                set_action(AyaSkillShissouYuubi + SkillFollowUp);
                 return;
             }
         }
@@ -2755,7 +2755,7 @@ void Aya::update_action()
                 (input_a > 0 || input_b > 0 || input_c > 0)) {
                 CHOOSE_FOLLOWUP(1);
                 count_4 = 1;
-                set_action(AyaSkillShissouYuubi + 4);
+                set_action(AyaSkillShissouYuubi + SkillFollowUp);
                 return;
             }
         }
@@ -3160,16 +3160,16 @@ void Aya::update_action()
                 velocity_x = -12.0;
             if (sequence_index == 6 || (sequence_index == 5 && frame_index >= 3)) {
                 if (input_c > 0) {
-                    set_action(AyaSkillTenguDrum + 4);
+                    set_action(AyaSkillTenguDrum + SkillFollowUp);
                     select_sequence(6);
                     return;
                 }
                 if (input_b > 0) {
-                    set_action(AyaSkillTenguDrum + 4);
+                    set_action(AyaSkillTenguDrum + SkillFollowUp);
                     return;
                 }
                 if (input_a > 0) {
-                    set_action(AyaSkillTenguDrum + 4);
+                    set_action(AyaSkillTenguDrum + SkillFollowUp);
                     select_sequence(3);
                     return;
                 }
@@ -3237,16 +3237,16 @@ void Aya::update_action()
                 velocity_x = -12.0;
             if (sequence_index == 6 || (sequence_index == 5 && frame_index >= 3)) {
                 if (input_c > 0) {
-                    set_action(AyaSkillTenguDrum + 4);
+                    set_action(AyaSkillTenguDrum + SkillFollowUp);
                     select_sequence(6);
                     return;
                 }
                 if (input_b > 0) {
-                    set_action(AyaSkillTenguDrum + 4);
+                    set_action(AyaSkillTenguDrum + SkillFollowUp);
                     return;
                 }
                 if (input_a > 0) {
-                    set_action(AyaSkillTenguDrum + 4);
+                    set_action(AyaSkillTenguDrum + SkillFollowUp);
                     select_sequence(3);
                     return;
                 }
@@ -3313,16 +3313,16 @@ void Aya::update_action()
             if (velocity_x < -12.0)
                 velocity_x = -12.0;
             if (sequence_index == 6 && input_c > 0) {
-                set_action(AyaSkillTenguDrum + 4);
+                set_action(AyaSkillTenguDrum + SkillFollowUp);
                 select_sequence(6);
                 return;
             }
             if (sequence_index == 6 && input_b > 0) {
-                set_action(AyaSkillTenguDrum + 4);
+                set_action(AyaSkillTenguDrum + SkillFollowUp);
                 return;
             }
             if (sequence_index == 6 && input_a > 0) {
-                set_action(AyaSkillTenguDrum + 4);
+                set_action(AyaSkillTenguDrum + SkillFollowUp);
                 select_sequence(3);
                 return;
             }
@@ -3387,16 +3387,16 @@ void Aya::update_action()
             if (velocity_x < -12.0)
                 velocity_x = -12.0;
             if (sequence_index == 6 && input_c > 0) {
-                set_action(AyaSkillTenguDrum + 4);
+                set_action(AyaSkillTenguDrum + SkillFollowUp);
                 select_sequence(6);
                 return;
             }
             if (sequence_index == 6 && input_b > 0) {
-                set_action(AyaSkillTenguDrum + 4);
+                set_action(AyaSkillTenguDrum + SkillFollowUp);
                 return;
             }
             if (sequence_index == 6 && input_a > 0) {
-                set_action(AyaSkillTenguDrum + 4);
+                set_action(AyaSkillTenguDrum + SkillFollowUp);
                 select_sequence(3);
                 return;
             }
@@ -3420,7 +3420,7 @@ void Aya::update_action()
         return;
     }
 
-    case AyaSkillTenguDrum + 4: {
+    case AyaSkillTenguDrum + SkillFollowUp: {
         if (sequence_index == 2 || sequence_index == 5)
             resolve_stage_surface_landing_transition();
         if (AT_SEQUENCE_START(0)) {
@@ -3766,7 +3766,7 @@ void Aya::update_action()
         return;
     }
 
-    case FighterSpellActionFirst + 4: {
+    case AyaSpellUnlisted204: {
         resolve_stage_surface_landing_transition();
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_START(1)) {

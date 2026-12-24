@@ -12,6 +12,7 @@ namespace th105 {
 enum IkuSkillAction {
     IkuSkillRyuugyoStrike = 500,      // 236
     IkuSkillRyuujinStrike = 505,      // 236
+    IkuSkillSlot0Form2 = 510,         // no card
     IkuSkillHagoromoWater = 520,      // 623
     IkuSkillHagoromoWind = 525,       // 623
     IkuSkillRyuugyoWrath = 540,       // 2N2
@@ -42,10 +43,16 @@ enum IkuSpellAction {
     IkuSpellRyuugyoDrill = 601,
     IkuSpellElekiRyuuguu = 602,
     IkuSpellKouryuuBreath = 603,
+    IkuSpellUnlisted205 = 605, // no card
     IkuSpellThunderFishSwarm = 606,
     IkuSpellHagoromoSky = 607,
+    IkuSpellUnlisted208 = 608, // no card
     IkuSpellThunderThornfish = 609,
-    IkuSpellRyuuguuMessengerSwarm = 610
+    IkuSpellRyuuguuMessengerSwarm = 610,
+    IkuSpellUnlisted211 = 611, // no card
+    IkuSpellUnlisted212 = 612, // no card
+    IkuSpellUnlisted213 = 613, // no card
+    IkuSpellUnlisted215 = 615  // no card
 };
 
 // Hand record ids of the spell cards.
@@ -54,8 +61,10 @@ enum IkuSpellCard {
     IkuCardRyuugyoDrill = 201,
     IkuCardElekiRyuuguu = 202,
     IkuCardKouryuuBreath = 203,
+    IkuCardUnlisted205 = 205, // no card
     IkuCardThunderFishSwarm = 206,
     IkuCardHagoromoSky = 207,
+    IkuCardUnlisted208 = 208, // no card
     IkuCardThunderThornfish = 209,
     IkuCardRyuuguuMessengerSwarm = 210
 };

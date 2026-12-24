@@ -45,7 +45,12 @@ enum SuikaSpellAction {
     SuikaSpellMissingPurplePower = 605,
     SuikaSpellUnshuuMusan = 606,
     SuikaSpellRinkaJutsu = 607,
-    SuikaSpellOoeyamaMinagoroshi = 608
+    SuikaSpellOoeyamaMinagoroshi = 608,
+    SuikaSpellUnlisted210 = 610, // no card
+    SuikaSpellUnlisted211 = 611, // no card
+    SuikaSpellUnlisted212 = 612, // no card
+    SuikaSpellUnlisted213 = 613, // no card
+    SuikaSpellUnlisted215 = 615  // no card
 };
 
 // Hand record ids of the spell cards.
