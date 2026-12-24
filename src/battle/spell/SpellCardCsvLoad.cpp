@@ -4,9 +4,8 @@
 
 namespace th105 {
 
-unsigned char SpellCardResources::load_character_card_resources(int character_key,
-                                                                signed char story_mode,
-                                                                unsigned char load_textures)
+bool SpellCardResources::load_character_card_resources(int character_key, signed char story_mode,
+                                                       unsigned char load_textures)
 {
     char path[260];
     clear_spell_entries();
@@ -22,7 +21,7 @@ unsigned char SpellCardResources::load_character_card_resources(int character_ke
         parse_spell_csv_and_build_card_resources(character_key_to_name(character_key), path, 0,
                                                  &local_records);
     }
-    return 1;
+    return true;
 }
 
 } // namespace th105

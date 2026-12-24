@@ -183,7 +183,7 @@ __forceinline void Patchouli::air_fan_motion()
         button_held = 0;
     if (sequence_index <= 1) {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             select_sequence(2);
             position_y = stage_surface_height_at_x(this);
@@ -474,7 +474,7 @@ void Patchouli::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -500,7 +500,7 @@ void Patchouli::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -526,7 +526,7 @@ void Patchouli::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -548,7 +548,7 @@ void Patchouli::update_action()
         if (acceleration_y == 0.0f)
             acceleration_y = 0.6f;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -650,12 +650,11 @@ void Patchouli::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            sequence_time % 5 == 0)
+        if (!is_y_at_or_below_stage_surface(this) && sequence_time % 5 == 0)
             dash_dust(true);
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(2);
@@ -675,7 +674,7 @@ void Patchouli::update_action()
         return;
     case FighterAirDashForward:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -695,7 +694,7 @@ void Patchouli::update_action()
         return;
     case FighterAirDashBack:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -728,13 +727,13 @@ void Patchouli::update_action()
     case FighterHighJumpNeutral: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -756,13 +755,13 @@ void Patchouli::update_action()
     case FighterHighJumpForward: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -784,13 +783,13 @@ void Patchouli::update_action()
     case FighterHighJumpBack: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -812,13 +811,13 @@ void Patchouli::update_action()
     case FighterDashHighJump: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -840,13 +839,13 @@ void Patchouli::update_action()
     case FighterDashHighJumpForward: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1025,7 +1024,7 @@ void Patchouli::update_action()
                 }
             }
         }
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             velocity_y = 0.0f;
             acceleration_y = 0.0f;
@@ -1058,13 +1057,13 @@ void Patchouli::update_action()
     case FighterBorderEscapeJump: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1086,13 +1085,13 @@ void Patchouli::update_action()
     case FighterBorderEscapeJumpForward: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1114,13 +1113,13 @@ void Patchouli::update_action()
     case FighterBorderEscapeJumpBack: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1165,12 +1164,11 @@ void Patchouli::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            sequence_time % 5 == 0)
+        if (!is_y_at_or_below_stage_surface(this) && sequence_time % 5 == 0)
             dash_dust(true);
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(2);
@@ -1191,7 +1189,7 @@ void Patchouli::update_action()
     case FighterAirBorderEscapeBack:
         if (sequence_index >= 1) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 set_action(FighterLand);
@@ -1211,7 +1209,7 @@ void Patchouli::update_action()
         return;
     case FighterAirBorderEscapeForward:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -1428,7 +1426,7 @@ void Patchouli::update_action()
         return;
     case FighterAirAttackA:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1455,7 +1453,7 @@ void Patchouli::update_action()
         if (!input_a)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             if (frame_index >= 12) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
@@ -1484,7 +1482,7 @@ void Patchouli::update_action()
         if (!input_a)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1527,7 +1525,7 @@ void Patchouli::update_action()
         if (!input_a)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1574,7 +1572,7 @@ void Patchouli::update_action()
         }
         if (sequence_index == 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
                 set_action(FighterFall);
@@ -1996,8 +1994,7 @@ void Patchouli::update_action()
         if (sequence_index == 1)
             resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 1) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 1) {
             select_sequence(1);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -2028,8 +2025,7 @@ void Patchouli::update_action()
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             select_sequence(2);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -2075,7 +2071,7 @@ void Patchouli::update_action()
             resolve_stage_surface_landing_transition();
         if (!sequence_index) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(1);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -2209,7 +2205,7 @@ void Patchouli::update_action()
         attack_state.skill_index = 0;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(2);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -2262,7 +2258,7 @@ void Patchouli::update_action()
         attack_state.skill_index = 0;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(2);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -2471,7 +2467,7 @@ void Patchouli::update_action()
             button_held = 0;
         if (sequence_index < 4) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 select_sequence(4);
                 position_y = stage_surface_height_at_x(this);
@@ -2517,7 +2513,7 @@ void Patchouli::update_action()
             button_held = 0;
         if (sequence_index < 4) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 select_sequence(4);
                 position_y = stage_surface_height_at_x(this);
@@ -2765,8 +2761,7 @@ void Patchouli::update_action()
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 8;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 1) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 1) {
             select_sequence(1);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -2800,8 +2795,7 @@ void Patchouli::update_action()
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 8;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 1) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 1) {
             select_sequence(1);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -3130,7 +3124,7 @@ void Patchouli::update_action()
                 float params[3] = {0.0f, 0.0f, 3.0f};
                 spawn_offset(PatchouliObjectElementalHarvester, 0, 100.0, params, 3);
             }
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -3302,7 +3296,7 @@ void Patchouli::update_action()
             resolve_stage_surface_landing_transition();
         else {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(3);
@@ -3391,7 +3385,7 @@ void Patchouli::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index == 1) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -3515,7 +3509,7 @@ void Patchouli::update_action()
     case FighterStoryEntranceLeap:
         if (!sequence_index) {
             velocity_y -= 0.3f;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -3544,7 +3538,7 @@ void Patchouli::update_action()
         }
         if (sequence_index == 1 || sequence_index == 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(3);
                 position_x = 480.0f;
                 position_y = stage_surface_height_at_x(this);
@@ -3574,7 +3568,7 @@ void Patchouli::update_action()
         }
         if (sequence_index == 1 || sequence_index == 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 play_shared_sound(SystemSoundLand);
                 select_sequence(3);
                 position_x = 800.0f;

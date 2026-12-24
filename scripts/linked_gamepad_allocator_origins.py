@@ -19,7 +19,7 @@ ANCHORS=ROOT/'config/linked-gamepad-allocator-origin-anchors.toml'
 UNIT='exact-first-directinput-gamepad-bootstrap'
 ALLOCATOR_SOURCE='src/input/DirectInputGamepadBootstrap.cpp'
 SYMBOL='?allocate@?$allocator@URawGamepadState@th105@@@std@@QAEPAURawGamepadState@th105@@I@Z'
-PARENT='?initialize_gamepad_devices@th105@@YAEXZ'
+PARENT='?initialize_gamepad_devices@th105@@YA_NXZ'
 PUBLIC=['?enumerate_gamepad_device@th105@@YGHPBUEnumDeviceInstance@1@PAX@Z','?configure_gamepad_axis@th105@@YGHPBUDirectInputObjectInstanceView@1@PAX@Z',PARENT]
 HEADERS={
  'include/xmemory':'83a2121ebc455b25493a689a4fb299db0ca848ffc29668159bc9fb5faa95e50b',

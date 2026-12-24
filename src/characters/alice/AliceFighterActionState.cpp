@@ -51,7 +51,7 @@ __forceinline void Alice::dash_dust(bool reverse)
 // 0x004E9F50: per-frame behaviour of Alice's current action.
 
 namespace th105 {
-#define CROSSED_SURFACE() static_cast<unsigned char>(has_crossed_stage_surface_while_descending())
+#define CROSSED_SURFACE() has_crossed_stage_surface_while_descending()
 } // namespace th105
 
 void Alice::update_action()
@@ -118,7 +118,7 @@ void Alice::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -142,7 +142,7 @@ void Alice::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -166,7 +166,7 @@ void Alice::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -186,7 +186,7 @@ void Alice::update_action()
         if (!acceleration_y)
             acceleration_y = 0.6000000238418579f;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -323,13 +323,12 @@ void Alice::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            !(sequence_time % 5)) {
+        if (!is_y_at_or_below_stage_surface(this) && !(sequence_time % 5)) {
             dash_dust(true);
         }
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(3);
@@ -354,7 +353,7 @@ void Alice::update_action()
 
     case FighterAirDashForward: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -381,7 +380,7 @@ void Alice::update_action()
 
     case FighterAirDashBack: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             frame_timer = 0;
@@ -421,13 +420,13 @@ void Alice::update_action()
     case FighterHighJumpNeutral:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -447,13 +446,13 @@ void Alice::update_action()
     case FighterDashHighJump:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -594,7 +593,7 @@ void Alice::update_action()
                 }
             }
         }
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             velocity_y = 0.0f;
             acceleration_y = 0.0f;
@@ -627,13 +626,13 @@ void Alice::update_action()
     case FighterBorderEscapeJump:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (static_cast<short>(sequence_index) > 0) {
             velocity_y -= acceleration_y;
@@ -655,13 +654,13 @@ void Alice::update_action()
     case FighterBorderEscapeJumpForward:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -682,13 +681,13 @@ void Alice::update_action()
     case FighterBorderEscapeJumpBack:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (static_cast<short>(sequence_index) > 0) {
             velocity_y -= acceleration_y;
@@ -738,13 +737,12 @@ void Alice::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            !(sequence_time % 5)) {
+        if (!is_y_at_or_below_stage_surface(this) && !(sequence_time % 5)) {
             dash_dust(true);
         }
         if (static_cast<short>(sequence_index) < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(3);
@@ -769,7 +767,7 @@ void Alice::update_action()
 
     case FighterAirBorderEscapeBack: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -793,7 +791,7 @@ void Alice::update_action()
 
     case FighterAirBorderEscapeForward: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -962,7 +960,7 @@ void Alice::update_action()
 
     case FighterAirAttackA:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -980,8 +978,7 @@ void Alice::update_action()
 
         if (frame_index >= 11)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            frame_index >= 11) {
+        if (has_crossed_stage_surface_while_descending() && frame_index >= 11) {
             set_action(FighterLand);
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
@@ -1008,7 +1005,7 @@ void Alice::update_action()
         int i;
 
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1045,7 +1042,7 @@ void Alice::update_action()
         int i;
 
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1420,7 +1417,7 @@ void Alice::update_action()
 
     case FighterAirShot4B:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
@@ -1804,7 +1801,7 @@ void Alice::update_action()
             resolve_stage_surface_landing_transition();
         if (static_cast<short>(sequence_index) < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(3);
@@ -1846,7 +1843,7 @@ void Alice::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(3);

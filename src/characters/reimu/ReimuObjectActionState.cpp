@@ -2095,7 +2095,7 @@ void ReimuObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0)
                 set_velocity_polar(spawn_params[SpawnParamHeading], 15.0f);
             velocity_y -= 0.5;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 ++count_0;
                 release_secondary_animation_renderer();
                 velocity_y = -velocity_y;

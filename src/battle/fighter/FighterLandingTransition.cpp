@@ -9,16 +9,16 @@
 
 namespace th105 {
 
-unsigned char Character::resolve_stage_surface_landing_transition()
+bool Character::resolve_stage_surface_landing_transition()
 {
     Character *const fighter = this;
-    if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter)))
-        return 0;
+    if (is_y_at_or_below_stage_surface(fighter))
+        return false;
 
     if (position_y - stage_surface_height_at_x(fighter) <= 5.0 ||
         current_action == FighterKnockedDown || current_action == FighterDefeated) {
         position_y = stage_surface_height_at_x(fighter);
-        return 0;
+        return false;
     }
 
     if (current_action >= FighterHitReactionFirst && current_action <= FighterHitReactionLast) {
@@ -28,7 +28,7 @@ unsigned char Character::resolve_stage_surface_landing_transition()
         set_action(FighterAirHitLaunched);
         rotation_z = 0.0f;
         acceleration_y = 0.5f;
-        return 1;
+        return true;
     }
 
     if (current_action >= FighterStoryIdle && current_action <= FighterStoryReturnLeft) {
@@ -42,7 +42,7 @@ unsigned char Character::resolve_stage_surface_landing_transition()
             velocity_x = 10.0f;
         if (velocity_x < -10.0f)
             velocity_x = -10.0f;
-        return 1;
+        return true;
     }
 
     velocity_y = 0.0f;
@@ -54,7 +54,7 @@ unsigned char Character::resolve_stage_surface_landing_transition()
         velocity_x = -10.0f;
     acceleration_y = 0.5f;
     set_action(FighterFall);
-    return 1;
+    return true;
 }
 
 } // namespace th105
@@ -69,7 +69,7 @@ void AnimationObject::play_shared_sound(unsigned index)
     th105::play_system_sound(index);
 }
 
-int AnimationObject::has_crossed_stage_surface_while_descending()
+bool AnimationObject::has_crossed_stage_surface_while_descending()
 {
     return position_y <= th105::stage_surface_height_at_x(this) && velocity_y < 0.0f;
 }

@@ -6,12 +6,12 @@ namespace th105 {
 
 void Character::update_movement_action_state()
 {
-    if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
+    if (is_y_at_or_below_stage_surface(this)) {
         air_action_count = 0;
         unread_airborne_latch = 0;
     }
 
-    if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))
+    if (!is_y_at_or_below_stage_surface(this))
         return;
 
     if (current_action == FighterNeutralJump || current_action == FighterForwardJump ||

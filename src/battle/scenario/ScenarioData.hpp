@@ -166,7 +166,7 @@ public:
     bool load_story_page(const char *path);
     signed char advance_until_ready();
     void reset_runtime_state();
-    unsigned char select_label(std::string label);
+    bool select_label(std::string label);
     void trim_render_entries_and_begin_fade();
     void rebuild_text(std::string *text);
     void update_list(std::list<ScenarioRenderEntry> *entries);

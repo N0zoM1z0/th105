@@ -112,7 +112,7 @@ address = "0x0046CCA0"
 symbol_base = "?resolve_fighter_body_collision@CBattleManagerBase@th105@@QAEXXZ"
 rel32_targets = [
   "?classify_fighter_x_boundary@Character@th105@@QAECXZ=0x00435910",
-  "?stage_surface_blocks_x_move@Character@th105@@QAEHM@Z=0x00435950",
+  "?stage_surface_blocks_x_move@Character@th105@@QAE_NM@Z=0x00435950",
   "?transform_local_aabb_to_world@CBattleManagerBase@th105@@QAEXPBVAnimationObject@@PBULocalAabb@2@PAUWorldAabb@2@@Z=0x0046B6E0",
   "?test_and_accumulate_float_aabb_overlap@CBattleManagerBase@th105@@QAEHPAUWorldAabb@2@0@Z=0x0046B740",
   "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
@@ -309,7 +309,7 @@ symbol_base = "?set_secondary_animation_sampling@CharacterObject@@QAEXEE@Z"
 
 [[units.cross-v106a-character-object-effects.functions]]
 address = "0x005F9350"
-symbol_base = "?spawn_burst_if_ordered@KomachiObject@@QAEEXZ"
+symbol_base = "?spawn_burst_if_ordered@KomachiObject@@QAE_NXZ"
 dir32_targets = ["__real@40000000=__real@40000000"]
 
 [[units.cross-v106a-character-object-effects.functions]]
@@ -355,7 +355,7 @@ symbol_base = "AnimationObject_advance_animation"
 
 [[units.cross-v106a-character-object-runtime.functions]]
 address = "0x004963A0"
-symbol_base = "?count_projectile_graze@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEEH@Z"
+symbol_base = "?count_projectile_graze@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAE_NH@Z"
 
 [units.cross-v106a-input-cluster]
 kind = "probe"
@@ -484,7 +484,7 @@ rel32_targets = ["CBattleManagerBase_accumulate_collision_extents=0x0046B3B0"]
 
 [[units.cross-v106a-character-object-runtime.functions]]
 address = "0x0064CD00"
-symbol_base = "?count_recoverable_clash@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEEH@Z"
+symbol_base = "?count_recoverable_clash@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAE_NH@Z"
 
 [units.cross-v106a-candidate-outcomes]
 kind = "probe"
@@ -575,7 +575,7 @@ notes = "TH105 1.06a cross-version exact spell-data selector. The second loader 
 address = "0x00432360"
 symbol_base = "load_spell_data"
 rel32_targets = [
-  "?load_character_card_resources@SpellCardResources@th105@@QAEEHCE@Z=0x00434A10",
+  "?load_character_card_resources@SpellCardResources@th105@@QAE_NHCE@Z=0x00434A10",
   "SpellDeck_load_spell_csv=0x00434300",
   "SpellDeck_finalize_loaded_spell_data=0x00432200",
 ]
@@ -832,7 +832,7 @@ rel32_targets = [
   "??0CMenuBattle@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00440B50",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
   "?get_replay_storage@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
-  "?playback_finished@ReplayStorage@th105@@QAEEXZ=0x004712B0",
+  "?playback_finished@ReplayStorage@th105@@QAE_NXZ=0x004712B0",
 ]
 
 [units.cross-v106a-battle-active-simulation]
@@ -904,7 +904,7 @@ address = "0x00470D60"
 symbol_base = "?advance_round_resolution@CBattleManagerStory@th105@@UAEXXZ"
 rel32_targets = [
   "?set_story_card_banner@Character@th105@@QAEXH@Z=0x0045D110",
-  "?finish_story_spell_card@Character@th105@@QAEEXZ=0x0045D230",
+  "?finish_story_spell_card@Character@th105@@QAE_NXZ=0x0045D230",
   "?bind_opponent_gauge_values@CInfoManagerStory@th105@@QAEXXZ=0x00471D00",
   "?apply_rank_deltas@ScenarioResultResource@th105@@QAEXHHH@Z=0x004547E0",
 ]
@@ -924,7 +924,7 @@ symbol_base = "?initialize_fighter_pair@CBattleManagerBase@th105@@QAEXXZ"
 rel32_targets = [
   "?get_slot_character@FighterRoster@th105@@QBEPAVCharacter@2@I@Z=0x00464290",
   "?set_opponent@Character@th105@@QAEXPAV12@@Z=0x0045F640",
-  "?finish_fighter_slot_setup@FighterRoster@th105@@QAEEH@Z=0x00465100",
+  "?finish_fighter_slot_setup@FighterRoster@th105@@QAE_NH@Z=0x00465100",
   "?reset_tracking@BattleCamera@th105@@QAEXPAM000@Z=0x00427320",
   "?reset_collision_extents@CBattleManagerBase@th105@@QAEXXZ=0x0046B6C0",
   "_memset=0x0068A440",
@@ -969,7 +969,7 @@ address = "0x00433A80"
 symbol_base = "?clear_spell_entries@SpellCardResources@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ=0x00413A90",
   "?_Erase@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@2@@Z=0x0042E370",
 ]
@@ -1059,7 +1059,7 @@ address = "0x0045A450"
 symbol_base = "?select_script_label@StoryScenario@th105@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
 rel32_targets = [
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
-  "?select_label@CScenarioData@th105@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00455490",
+  "?select_label@CScenarioData@th105@@QAE_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00455490",
   "operator_delete=0x006898EA",
 ]
 dir32_targets = [
@@ -1155,7 +1155,7 @@ rel32_targets = [
   "?get_slot_character@FighterRoster@th105@@QBEPAVCharacter@2@I@Z=0x00464290",
   "?is_slot_active@FighterRoster@th105@@QBEEI@Z=0x004642A0",
   "Character_set_opponent=0x0045F640",
-  "?finish_fighter_slot_setup@FighterRoster@th105@@QAEEH@Z=0x00465100",
+  "?finish_fighter_slot_setup@FighterRoster@th105@@QAE_NH@Z=0x00465100",
   "?track_positions@BattleCamera@th105@@QAEXPAM000@Z=0x00426B90",
   "?bind_story_opponent@CInfoManagerStory@th105@@QAEXXZ=0x00471EC0",
   "StoryScenario_load_next_story_page=0x0045A2E0",
@@ -2112,7 +2112,7 @@ notes = "TH105 1.06a attack-candidate resolver recovered by whole-corpus ranking
 address = "0x0046DA10"
 symbol_base = "resolve_attack_candidate_against_fighter"
 rel32_targets = [
-  "?has_expired_air_hitstun@th105@@YIHPAVCharacter@1@@Z=0x0045E390",
+  "?has_expired_air_hitstun@th105@@YI_NPAVCharacter@1@@Z=0x0045E390",
   "?test_attack_against_primary_box@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046B940",
   "?test_attack_against_hurt_boxes@CBattleManagerBase@th105@@QAEHPAVAttackObject@@0@Z=0x0046BB10",
   "?try_reversal_contact@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046C8A0",
@@ -2131,7 +2131,7 @@ notes = "TH105 1.06a repeated character-object effect emitter recovered by whole
 
 [[units.cross-v106a-character-effect-repeat.functions]]
 address = "0x005575C0"
-symbol_base = "?scatter_if_owner_hit@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEEHHH@Z"
+symbol_base = "?scatter_if_owner_hit@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAE_NHHH@Z"
 rel32_targets = ["?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240"]
 
 [units.cross-v106a-fighter-common-update]
@@ -2174,7 +2174,7 @@ rel32_targets = [
 
 [[units.cross-v106a-front-sequence-ready.functions]]
 address = "0x0045D230"
-symbol_base = "?finish_story_spell_card@Character@th105@@QAEEXZ"
+symbol_base = "?finish_story_spell_card@Character@th105@@QAE_NXZ"
 rel32_targets = [
   "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z=0x004399C0",
   "?show_spell_card@SpellCardBanner@th105@@QAEXHH@Z=0x00432DE0",
@@ -2304,8 +2304,8 @@ address = "0x0045AE30"
 symbol_base = "integrate_and_clamp_fighter_position"
 rel32_targets = [
   "?classify_fighter_x_boundary@Character@th105@@QAECXZ=0x00435910",
-  "?stage_surface_blocks_x_move@Character@th105@@QAEHM@Z=0x00435950",
-  "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+  "?stage_surface_blocks_x_move@Character@th105@@QAE_NM@Z=0x00435950",
+  "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
   "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
 ]
 dir32_targets = [
@@ -2769,7 +2769,7 @@ notes = "TH105 1.06a common fighter-state recovery: caller-side byte narrowing m
 address = "0x0045B0F0"
 symbol_base = "update_air_recovery"
 rel32_targets = [
-  "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+  "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
   "?update_fighter_facing_from_other_x@th105@@YI_NPAVCharacter@1@@Z=0x0045E070",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
 ]
@@ -2893,7 +2893,7 @@ notes = "TH105 1.06a scenario stand-preview application recovered from zero non-
 address = "0x004245D0"
 symbol_base = "CSelectScenario_apply_scenario"
 rel32_targets = [
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
   "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
   "@__security_check_cookie@4=0x00689D25",
@@ -2917,7 +2917,7 @@ notes = "TH105 1.06a /GS CTitle destructor and its scalar-deleting entry use the
 address = "0x00425D40"
 symbol_base = "CTitle_dtor"
 rel32_targets = [
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "??1CDesignBase@@UAE@XZ=0x00421890",
 ]
 dir32_targets = [
@@ -3246,7 +3246,7 @@ dir32_targets = [
 address = "0x00447590"
 symbol_base = "CMenuResult_dtor"
 rel32_targets = [
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "??1GuideOverlay@th105@@QAE@XZ=0x0043F330",
   "??1CDesignBase@@UAE@XZ=0x00421890",
   "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
@@ -3275,7 +3275,7 @@ notes = "TH105 1.06a CSelectScenario destructor boundary recovery. Historical 27
 address = "0x00425230"
 symbol_base = "CSelectScenario_dtor"
 rel32_targets = [
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "??1GuideOverlay@th105@@QAE@XZ=0x0043F330",
   "??1CDesignBase@@UAE@XZ=0x00421890",
   "??3@YAXPAX@Z=0x006898EA",
@@ -4602,7 +4602,7 @@ symbol_base = "?initialize_fighter_spell_resources@Character@th105@@QAEXXZ"
 rel32_targets = [
   "?load_pat_data_and_palette_resources@Character@th105@@QAEXXZ=0x00461B70",
   "?load_character_sounds@Character@th105@@QAEXXZ=0x0045F680",
-  "?load_spell_data@SpellDeck@th105@@QAEEHCE@Z=0x00432360",
+  "?load_spell_data@SpellDeck@th105@@QAE_NHCE@Z=0x00432360",
   "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
   "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
   "?push_back@?$deque@IV?$allocator@I@std@@@std@@QAEXABI@Z=0x00417240",
@@ -5488,7 +5488,7 @@ dir32_targets = [
 address = "0x00473870"
 symbol_base = "update_result"
 rel32_targets = [
-  "?is_scene_fade_in_progress@th105@@YAHXZ=0x0043B2C0",
+  "?is_scene_fade_in_progress@th105@@YA_NXZ=0x0043B2C0",
   "?get_async_scene_load_request@th105@@YAHXZ=0x0043AB90",
   "?start_next_opponent@CBattleManagerArcade@th105@@QAEXXZ=0x00473050",
   "?start_scene_fade_out@th105@@YAXIH@Z=0x0043B240",
@@ -6759,7 +6759,7 @@ notes = "TH105 1.06a SystemEffectObject family. Current RTTI proves CObjectBase 
 [[units.cross-v106a-system-effect-object.functions]]
 address = "0x00454F50"
 symbol_base = "??1SystemEffectObjectBase@@UAE@XZ"
-rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70"]
+rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70"]
 dir32_targets = [
   "__ehhandler$??1SystemEffectObjectBase@@UAE@XZ=__ehhandler$??1SystemEffectObjectBase@@UAE@XZ",
   "___security_cookie=___security_cookie",
@@ -6936,7 +6936,7 @@ dir32_targets = ["?g_renderer@th105@@3UCRenderer@1@A=?g_renderer@th105@@3UCRende
 [[units.exact-first-logo-owner.functions]]
 address = "0x0041F710"
 symbol_base = "??1CLogo@@UAE@XZ"
-rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70"]
+rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70"]
 dir32_targets = [
   "??_7CLogo@@6B@=??_7CLogo@@6B@",
   "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
@@ -7004,7 +7004,7 @@ dir32_targets = [
 address = "0x0041F5B0"
 symbol_base = "??1CLoading@@UAE@XZ"
 rel32_targets = [
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "?_Tidy@?$deque@EV?$allocator@E@std@@@std@@IAEXXZ=0x00420A80",
 ]
 dir32_targets = [
@@ -7652,7 +7652,7 @@ rel32_targets = [
   "?trim_profile_ui_menu_stack@th105@@YAXXZ=0x00440010",
   "?shutdown@CFileList@th105@@UAEXXZ=0x0043A0A0",
   "?virtual_cleanup@CDesignBase@@UAEXXZ=0x0040BB40",
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
 ]
 dir32_targets = [
   "?g_ui_suspended_menu_count@th105@@3EA=?g_ui_suspended_menu_count@th105@@3EA",
@@ -7714,7 +7714,7 @@ dir32_targets = [
 address = "0x00441460"
 symbol_base = "CMenuConfig_dtor"
 rel32_targets = [
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "??1CDesignBase@@UAE@XZ=0x00421890",
   "??1GuideOverlay@th105@@QAE@XZ=0x0043F330",
   "@__security_check_cookie@4=0x00689D25",
@@ -7821,10 +7821,10 @@ notes = "Current CProfileDeckEdit 0x6B0 lifetime. Ctor/dtor and exact container 
 address = "0x0044A950"
 symbol_base = "CProfileDeckEdit_dtor"
 rel32_targets = [
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "?clear_spell_entries@SpellCardResources@th105@@QAEXXZ=0x00433A80",
   "?clear_common_resources@CommonSpellResources@th105@@QAEXXZ=0x00433990",
-  "?reload_common_resources@CommonSpellResources@th105@@QAEEEEE@Z=0x00434AC0",
+  "?reload_common_resources@CommonSpellResources@th105@@QAE_NEEE@Z=0x00434AC0",
   "eh_vector_destructor_iterator=0x0068A2A9",
   "??1SpellCardResources@th105@@QAE@XZ=0x0042E900",
   "??1CDesignBase@@UAE@XZ=0x00421890",
@@ -7860,7 +7860,7 @@ notes = "Complete real profile submenu destruction. Actual polymorphic tile life
 address = "0x00448730"
 symbol_base = "CProfileCharacterSelect_dtor"
 rel32_targets = [
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "??1GuideOverlay@th105@@QAE@XZ=0x0043F330",
   "??1CDesignBase@@UAE@XZ=0x00421890",
 ]
@@ -7886,7 +7886,7 @@ dir32_targets = [
 address = "0x0044B9D0"
 symbol_base = "??1CProfileKeyConfig@th105@@UAE@XZ"
 rel32_targets = [
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
   "??1CDesignBase@@UAE@XZ=0x00421890",
 ]
@@ -8158,7 +8158,7 @@ address = "0x0043A0A0"
 symbol_base = "CFileList_shutdown"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "?_Tidy@?$deque@VCTile@@V?$allocator@VCTile@@@std@@@std@@IAEXXZ=0x00420AF0",
   "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90",
   "?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ=0x00413A90",
@@ -8454,7 +8454,7 @@ rel32_targets = [
   "?push_back@?$list@HV?$allocator@H@std@@@std@@QAEXABH@Z=0x004229A0",
   "?enter_directory@CFileList@th105@@QAEXI@Z=0x00439A80",
   "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640",
-  "?go_parent_directory@CFileList@th105@@QAEEXZ=0x004398B0",
+  "?go_parent_directory@CFileList@th105@@QAE_NXZ=0x004398B0",
   "?back@?$list@HV?$allocator@H@std@@@std@@QAEAAHXZ=0x004509A0",
   "?pop_back@?$list@HV?$allocator@H@std@@@std@@QAEXXZ=0x004220D0",
   "@__security_check_cookie@4=0x00689D25",
@@ -8811,7 +8811,7 @@ notes = "Current common Menu profile-message/selection helpers. Exact callers ac
 address = "0x0043F810"
 symbol_base = "?show_profile_result@Menu@th105@@IAEXPBD@Z"
 rel32_targets = [
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner@2@IIPAI2@Z=0x00404D00",
   "?set_texture@CSprite@@UAEXUDesignTextureHandle@th105@@HHHH@Z=0x00406A60",
 ]
@@ -8822,7 +8822,7 @@ dir32_targets = ["?g_profile_message_sprite@th105@@3VCSprite@@A=?g_profile_messa
 address = "0x0043F640"
 symbol_base = "?show_profile_message@Menu@th105@@IAEXPBD_N@Z"
 rel32_targets = [
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner@2@IIPAI2@Z=0x00404D00",
   "?set_texture@CSprite@@UAEXUDesignTextureHandle@th105@@HHHH@Z=0x00406A60",
 ]
@@ -8978,7 +8978,7 @@ rel32_targets = [
   "??0CMenuBattle@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00440B50",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
   "?get_replay_storage@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
-  "?playback_finished@ReplayStorage@th105@@QAEEXZ=0x004712B0",
+  "?playback_finished@ReplayStorage@th105@@QAE_NXZ=0x004712B0",
 ]
 dir32_targets = [
   "__ehhandler$?update_frame@CBattleManager@th105@@UAEHXZ=_cbattle_manager_dispatch_eh",
@@ -10694,7 +10694,7 @@ notes = "Current /GS ScenarioResultResource normal destructor. Texture release, 
 address = "0x00454BF0"
 symbol_base = "??1ScenarioResultResource@th105@@QAE@XZ"
 rel32_targets = [
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "??1CDesignBase@@UAE@XZ=0x00421890",
 ]
 dir32_targets = [
@@ -10981,7 +10981,7 @@ notes = "Current roster Fighter action dispatchers repeatedly call the shared st
 address = "0x00473DD0"
 symbol_base = "resolve_stage_surface_landing_transition"
 rel32_targets = [
-  "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+  "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
   "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
 ]
 dir32_targets = [
@@ -11133,7 +11133,7 @@ rel32_targets = [
   "?apply_matched_guard@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046D3F0",
   "?apply_wrong_stance_guard@CBattleManagerBase@th105@@QAE_NPAVAttackObject@@PAVCharacter@2@@Z=0x0046D610",
   "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
-  "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+  "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
 ]
 
 [units.cross-v106a-outcome-path-a.functions.switch_payload]
@@ -11176,7 +11176,7 @@ rel32_targets = [
   "??0TextFontOwner@th105@@QAE@XZ=0x00411430",
   "_strcpy_s=0x0068AD95",
   "?configure@TextFontOwner@th105@@QAEXPBUTextFontConfig@2@@Z=0x004115A0",
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner@2@IIPAI2@Z=0x00404D00",
   "??1TextFontOwner@th105@@QAE@XZ=0x004114C0",
   "@__security_check_cookie@4=0x00689D25",
@@ -11275,7 +11275,7 @@ address = "0x00433990"
 symbol_base = "?clear_common_resources@CommonSpellResources@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ=0x00413A90",
   "?_Erase@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HUSpellCardRecord@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellCardRecord@th105@@@std@@@4@$0A@@std@@@2@@Z=0x0042E370",
 ]
@@ -11288,7 +11288,7 @@ dir32_targets = [
 
 [[units.cross-v106a-profile-deck-common-spell-resources.functions]]
 address = "0x00434AC0"
-symbol_base = "?reload_common_resources@CommonSpellResources@th105@@QAEEEEE@Z"
+symbol_base = "?reload_common_resources@CommonSpellResources@th105@@QAE_NEEE@Z"
 rel32_targets = [
   "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
   "_strcpy_s=0x0068AD95",
@@ -12414,7 +12414,7 @@ address = "0x00465E10"
 symbol_base = "??1BackgroundBase@th105@@UAE@XZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "??3@YAXPAX@Z=0x006898EA",
   "@__security_check_cookie@4=0x00689D25",
 ]
@@ -13102,7 +13102,7 @@ rel32_targets = [
   "??0CMenuEnd@th105@@QAE@PAUCBattleManagerBase@1@@Z=0x00445100",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
   "?start_scene_fade_in@th105@@YAXIH@Z=0x0043B280",
-  "?is_scene_fade_in_progress@th105@@YAHXZ=0x0043B2C0",
+  "?is_scene_fade_in_progress@th105@@YA_NXZ=0x0043B2C0",
   "?continue_battle@CBattleManagerStory@th105@@QAEXXZ=0x00471180",
   "?start_scene_fade_out@th105@@YAXIH@Z=0x0043B240",
   "@__security_check_cookie@4=0x00689D25",
@@ -13214,7 +13214,7 @@ dir32_targets = ["_g_active_menu_input=_g_active_menu_input"]
 address = "0x004464B0"
 symbol_base = "??1CMenuPractice@th105@@UAE@XZ"
 rel32_targets = [
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
   "??1CDesignBase@@UAE@XZ=0x00421890",
   "??1GuideOverlay@th105@@QAE@XZ=0x0043F330",
@@ -13695,7 +13695,7 @@ symbol_base = "?prepare_shutdown@WeatherScenery@th105@@QAEXXZ"
 rel32_targets = [
   "?_Erase@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@2@@Z=0x004371C0",
   "__invalid_parameter_noinfo=0x0068A143",
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
 ]
 dir32_targets = [
   "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
@@ -13833,7 +13833,7 @@ notes = "Current 953-byte GameConfig config.dat load. The physical 0x74 owner us
 
 [[units.gpt-web-game-config-load.functions]]
 address = "0x00427800"
-symbol_base = "?load_config@GameConfig@th105@@QAEEXZ"
+symbol_base = "?load_config@GameConfig@th105@@QAE_NXZ"
 rel32_targets = [
   "_memset=0x0068A440",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
@@ -13844,7 +13844,7 @@ rel32_targets = [
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
-  "__ehhandler$?load_config@GameConfig@th105@@QAEEXZ=__ehhandler$?load_config@GameConfig@th105@@QAEEXZ",
+  "__ehhandler$?load_config@GameConfig@th105@@QAE_NXZ=__ehhandler$?load_config@GameConfig@th105@@QAE_NXZ",
   "___security_cookie=___security_cookie",
   "??_C@_0L@DMKLMINN@config?4dat?$AA@=??_C@_0L@DMKLMINN@config?4dat?$AA@",
   "??_7CFileReader@@6B@=??_7CFileReader@@6B@",
@@ -13865,7 +13865,7 @@ notes = "Current 217-byte startup bridge. It loads the global GameConfig, uses t
 address = "0x0043BA10"
 symbol_base = "?initialize_player_profiles_from_game_config@th105@@YAXXZ"
 rel32_targets = [
-  "?load_config@GameConfig@th105@@QAEEXZ=0x00427800",
+  "?load_config@GameConfig@th105@@QAE_NXZ=0x00427800",
   "?load_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z=0x00431AC0",
   "?initialize_defaults@PlayerSlotRecord@th105@@QAEXXZ=0x00432050",
   "?save_to_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z=0x004317A0",
@@ -14079,7 +14079,7 @@ dir32_targets = ["_g_profile_menu_controller=_g_profile_menu_controller"]
 
 [[units.gpt-web-profile-menu-controller-runtime.functions]]
 address = "0x0040EDC0"
-symbol_base = "?consume_submit_request@ProfileMenuController@th105@@QAEEXZ"
+symbol_base = "?consume_submit_request@ProfileMenuController@th105@@QAE_NXZ"
 
 [units.gpt-web-create-default-profile-for-list]
 kind = "probe"
@@ -14200,7 +14200,7 @@ rel32_targets = [
 [[units.gpt-web-scene-lifetime-wave.functions]]
 address = "0x00426880"
 symbol_base = "??1CLoadingWatch@th105@@UAE@XZ"
-rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70"]
+rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70"]
 dir32_targets = [
   "??_7CLoadingWatch@th105@@6B@=??_7CLoadingWatch@@6B@",
   "__ehhandler$??1CLoadingWatch@th105@@UAE@XZ=__ehhandler$??1CLoadingWatchLifetimeView@th105@@UAE@XZ",
@@ -14672,7 +14672,7 @@ notes = "Current CMenuConnect finalize-message runtime at 0x004425D0. The /GS bo
 
 [[units.gpt-web-menu-connect-finalize-message.functions]]
 address = "0x004425D0"
-symbol_base = "?start_joining@CMenuConnect@th105@@AAEDXZ"
+symbol_base = "?start_joining@CMenuConnect@th105@@AAE_NXZ"
 rel32_targets = [
   "_clear_network_session=0x0043B0A0",
   "?create_connect_client@th105@@YAPAUCNetworkBase@1@XZ=0x0043CE80",
@@ -14682,7 +14682,7 @@ rel32_targets = [
   "?initialize@CNetworkUDP@th105@@QAE_NPBUNetworkProtocolKey@2@H@Z=0x00412E10",
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
   "_strcpy_s=0x0068AD95",
-  "?start_connection@CNetworkUDP@th105@@QAEDPBDGPBXG@Z=0x00415340",
+  "?start_connection@CNetworkUDP@th105@@QAE_NPBDGPBXG@Z=0x00415340",
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
@@ -15874,7 +15874,7 @@ address = "0x0043B0A0"
 symbol_base = "_clear_network_session"
 rel32_targets = [
   "?shutdown@CNetworkUDP@th105@@QAEXXZ=0x00412FD0",
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
 ]
 dir32_targets = [
   "?g_network_session@th105@@3PAVCNetworkBase@1@A=?g_network_session@th105@@3PAUCNetworkBase@1@A",
@@ -16036,7 +16036,7 @@ notes = "Target-pinned exact /GS scenario render-entry trimming and fade transit
 address = "0x00434C60"
 symbol_base = "??1ScenarioRenderEntry@th105@@QAE@XZ"
 rel32_targets = [
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
 ]
 dir32_targets = [
   "__ehhandler$??1ScenarioRenderEntry@th105@@QAE@XZ=__ehhandler$??1ScenarioRenderEntry@th105@@QAE@XZ",
@@ -16050,7 +16050,7 @@ address = "0x00455CD0"
 symbol_base = "?trim_render_entries_and_begin_fade@CScenarioData@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "??3@YAXPAX@Z=0x006898EA",
 ]
 dir32_targets = [
@@ -16105,7 +16105,7 @@ symbol_base = "?reset@PracticeSettings@th105@@QAEXXZ"
 
 [[units.gpt-web-battle-setup-state-helpers.functions]]
 address = "0x00465100"
-symbol_base = "?finish_fighter_slot_setup@FighterRoster@th105@@QAEEH@Z"
+symbol_base = "?finish_fighter_slot_setup@FighterRoster@th105@@QAE_NH@Z"
 rel32_targets = [
   "?rebuild_active_fighters@FighterRoster@th105@@QAEXXZ=0x00465040",
 ]
@@ -16658,7 +16658,7 @@ dir32_targets = ["_g_profile_menu_controller=_g_profile_menu_controller"]
 address = "0x00427C40"
 symbol_base = "?shutdown@ProfileEditor@th105@@QAEXXZ"
 rel32_targets = [
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
 ]
 dir32_targets = [
   "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
@@ -16748,7 +16748,7 @@ address = "0x004404F0"
 symbol_base = "?initialize_runtime@CMenuEnd@th105@@AAEXXZ"
 switch_payload = { size = 512, sha256 = "8303b3d417391f0d83e37e3437273d17f002333a2471603a015b7b698fb7b6a0", alignment_hex = "8bff", table_offset = 488, table_entries = 6, jump_offset = 75 }
 rel32_targets = [
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
   "?get_match_setup@th105@@YAPAUMatchSetup@1@XZ=0x0043AC50",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
@@ -17144,7 +17144,7 @@ symbol_base = "?clear_effects_and_resources@?$CEffectManager@VCSelectObject@@@@U
 rel32_targets = [
   "?release_all_tracked_objects@?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@QAEXXZ=0x0046EEB0",
   "_invalid_parameter_noinfo=0x0068A143",
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70",
   "?_Xran@?$vector@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@std@@KAXXZ=0x0040C350",
   "?erase@?$vector@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@2@V32@0@Z=0x0040C270",
 ]
@@ -17403,7 +17403,7 @@ notes = "Current shared Fighter primary-vtable +0x48 movement/action-state updat
 address = "0x0045AF60"
 symbol_base = "Character_update_movement_action_state"
 rel32_targets = [
-  "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+  "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
   "?update_fighter_facing_from_other_x@th105@@YI_NPAVCharacter@1@@Z=0x0045E070",
 ]
 
@@ -17686,7 +17686,7 @@ notes = "Exact VC8 SP1 comparison covers the 10219-byte callable and full 10725-
 address = "0x004740C0"
 symbol_base = "CharacterEx_update_common_action_state"
 rel32_targets = [
-  "?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ=0x00473DD0",
+  "?resolve_stage_surface_landing_transition@Character@th105@@QAE_NXZ=0x00473DD0",
   "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
   "?classify_fighter_x_boundary@Character@th105@@QAECXZ=0x00435910",
   "?shake_camera@AttackObject@@QAEXM@Z=0x004359D0",
@@ -17694,7 +17694,7 @@ rel32_targets = [
   "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
   "?use_hand_card@Character@th105@@QAEXCHH@Z=0x0045DEB0",
   "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
-  "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
+  "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
   "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
   "?restore_health_to_max@Character@th105@@QAEXXZ=0x0045B250",
   "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z=0x004399C0",
@@ -17807,21 +17807,21 @@ rel32_targets = [
   "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
   "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
   "?set_story_card_banner@Character@th105@@QAEXH@Z=0x0045D110",
-  "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
-  "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+  "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
+  "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
   "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
   "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
   "?shake_camera@AttackObject@@QAEXM@Z=0x004359D0",
   "?show_spell_background@Character@th105@@QAEXCF@Z=0x0045F560",
   "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
-  "?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ=0x00473DD0",
+  "?resolve_stage_surface_landing_transition@Character@th105@@QAE_NXZ=0x00473DD0",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?set_velocity_polar@YoumuActionStateView@th105@@QAEXMM@Z=0x00435160",
   "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
   "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBMH@Z=0x00465190",
   "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
-  "?try_directional_high_jump@Character@th105@@QAEEH@Z=0x00478EE0",
+  "?try_directional_high_jump@Character@th105@@QAE_NH@Z=0x00478EE0",
   "?update_common_action_state@CharacterEx@th105@@QAEXXZ=0x004740C0",
   "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
   "__ftol2_sse=0x0068A1A0",
@@ -18199,12 +18199,12 @@ address = "0x0061A290"
 symbol_base = "?update_action@AyaObject@@UAEXXZ"
 rel32_targets = [
   "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
-  "?count_recoverable_clash@?$CharacterObjectEx@VAya@@VAyaObject@@@@QAEEH@Z=0x0064CD00",
-  "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+  "?count_recoverable_clash@?$CharacterObjectEx@VAya@@VAyaObject@@@@QAE_NH@Z=0x0064CD00",
+  "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
   "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
   "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
-  "?scatter_if_owner_hit@?$CharacterObjectEx@VAya@@VAyaObject@@@@QAEEHHH@Z=0x005575C0",
-  "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
+  "?scatter_if_owner_hit@?$CharacterObjectEx@VAya@@VAyaObject@@@@QAE_NHHH@Z=0x005575C0",
+  "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
   "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
   "?lookup_orientation_sine@th105@@YAMH@Z=0x00406480",
   "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
@@ -18397,7 +18397,7 @@ notes = "Exact 29-byte ProfileMenuBaseData cleanup at 0x00431390. Releasing its 
 [[units.gpt-web-profile-menu-base-cleanup.functions]]
 address = "0x00431390"
 symbol_base = "?release_name_texture@PlayerSlotRecord@th105@@QAEXXZ"
-rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70"]
+rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70"]
 dir32_targets = ["?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A"]
 
 
@@ -18805,14 +18805,14 @@ notes = "Current exact battle-state dispatch roots own this synchronized-input r
 
 [[units.gpt-web-battle-input-ready.functions]]
 address = "0x004712B0"
-symbol_base = "?playback_finished@ReplayStorage@th105@@QAEEXZ"
+symbol_base = "?playback_finished@ReplayStorage@th105@@QAE_NXZ"
 rel32_targets = [
   "?enter@CCriticalSection@th105@@QAEXXZ=0x0040AC30",
   "?leave@CCriticalSection@th105@@QAEXXZ=0x0040AC40",
   "?is_drained@ReplayStorageSlot@th105@@QAEEXZ=0x00428560",
 ]
 dir32_targets = [
-  "__ehhandler$?playback_finished@ReplayStorage@th105@@QAEEXZ=__ehhandler$?playback_finished@ReplayStorage@th105@@QAEEXZ",
+  "__ehhandler$?playback_finished@ReplayStorage@th105@@QAE_NXZ=__ehhandler$?playback_finished@ReplayStorage@th105@@QAE_NXZ",
   "___security_cookie=___security_cookie",
 ]
 
@@ -18989,10 +18989,10 @@ rel32_targets = [
   "?initialize_audio@th105@@YG_NPAUHWND__@@UBootstrapAudioOptions@1@@Z=0x00418670",
   "?mt19937_seed_u32@th105@@YAXI@Z=0x00406670",
   "?initialize_renderer@th105@@YA_NXZ=0x00401430",
-  "?initialize_direct_input@th105@@YGEPAUHWND__@@PAUHINSTANCE__@@@Z=0x0040D360",
-  "?initialize_keyboard_device@th105@@YAEXZ=0x0040D560",
-  "?initialize_gamepad_devices@th105@@YAEXZ=0x0040D620",
-  "?initialize_mouse_device@th105@@YAEXZ=0x0040D810",
+  "?initialize_direct_input@th105@@YG_NPAUHWND__@@PAUHINSTANCE__@@@Z=0x0040D360",
+  "?initialize_keyboard_device@th105@@YA_NXZ=0x0040D560",
+  "?initialize_gamepad_devices@th105@@YA_NXZ=0x0040D620",
+  "?initialize_mouse_device@th105@@YA_NXZ=0x0040D810",
   "?initialize_ime_window_state@th105@@YAXXZ=0x0040E780",
   "_Direct3DCreate9@4=0x006898A8",
   "_strrchr=0x0068B760",
@@ -19129,9 +19129,9 @@ link_code_targets = [
   "_application_graphics_worker=0x004084F0",
   "?mt19937_seed_u32@th105@@YAXI@Z=0x00406670",
   "?initialize_renderer@th105@@YA_NXZ=0x00401430",
-  "?initialize_direct_input@th105@@YGEPAUHWND__@@PAUHINSTANCE__@@@Z=0x0040D360",
-  "?initialize_keyboard_device@th105@@YAEXZ=0x0040D560",
-  "?initialize_mouse_device@th105@@YAEXZ=0x0040D810",
+  "?initialize_direct_input@th105@@YG_NPAUHWND__@@PAUHINSTANCE__@@@Z=0x0040D360",
+  "?initialize_keyboard_device@th105@@YA_NXZ=0x0040D560",
+  "?initialize_mouse_device@th105@@YA_NXZ=0x0040D810",
   "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640",
   "_ImmGetContext@4=0x0066B824",
   "_ImmSetCandidateWindow@8=0x0066B81E",
@@ -19235,9 +19235,9 @@ link_code_targets = [
   "_application_graphics_worker=0x004084F0",
   "?mt19937_seed_u32@th105@@YAXI@Z=0x00406670",
   "?initialize_renderer@th105@@YA_NXZ=0x00401430",
-  "?initialize_direct_input@th105@@YGEPAUHWND__@@PAUHINSTANCE__@@@Z=0x0040D360",
-  "?initialize_keyboard_device@th105@@YAEXZ=0x0040D560",
-  "?initialize_mouse_device@th105@@YAEXZ=0x0040D810",
+  "?initialize_direct_input@th105@@YG_NPAUHWND__@@PAUHINSTANCE__@@@Z=0x0040D360",
+  "?initialize_keyboard_device@th105@@YA_NXZ=0x0040D560",
+  "?initialize_mouse_device@th105@@YA_NXZ=0x0040D810",
   "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640",
   "_ImmGetContext@4=0x0066B824",
   "_ImmSetCandidateWindow@8=0x0066B81E",
@@ -19284,7 +19284,7 @@ linked_cil_sources = [
   { source = "src/platform/BattleThreadHandle.cpp", inline_mode = "default" },
   { source = "src/network/transport/NetworkWinsockConnectionStartLinked.cpp", inline_mode = "default" },
 ]
-preserve_public_members = ["?start_connection@CNetworkUDP@th105@@QAEDPBDGPBXG@Z", "?remove_peer@CNetworkUDP@th105@@QAEXI@Z"]
+preserve_public_members = ["?start_connection@CNetworkUDP@th105@@QAE_NPBDGPBXG@Z", "?remove_peer@CNetworkUDP@th105@@QAEXI@Z"]
 link_import_targets = [
   "_recvfrom@24=0x006898BA",
   "_sendto@24=0x006898CC",
@@ -19308,7 +19308,7 @@ address = "0x0041D7C0"
 symbol_base = "?receive_loop@CNetworkUDP@th105@@QAEXXZ"
 rel32_targets = [
   "??0ScopedCriticalSection@th105@@QAE@AAUCCriticalSection@1@@Z=0x00401850",
-  "?start_connection@CNetworkUDP@th105@@QAEDPBDGPBXG@Z=0x00415340",
+  "?start_connection@CNetworkUDP@th105@@QAE_NPBDGPBXG@Z=0x00415340",
   "?network_udp_accept@th105@@YGXPAVCNetworkUDP@1@PBUNetworkSocketAddress@1@PBUNetworkAcceptPacketHeader@1@@Z=0x00415AB0",
   "?receive_rejection@th105@@YGXPAVCNetworkUDP@1@PBUNetworkReceiveReject@1@@Z=0x00415B90",
   "?network_udp_receive_request@th105@@YGXPAVCNetworkUDP@1@PBUNetworkSocketAddress@1@PBUNetworkReceiveRequest@1@@Z=0x00415560",
@@ -19408,7 +19408,7 @@ linked_cil_sources = [
   { source = "src/platform/BattleThreadHandle.cpp", inline_mode = "default" },
   { source = "src/network/transport/NetworkWinsockConnectionStart.cpp", inline_mode = "default" },
 ]
-preserve_public_members = ["?start_connection@CNetworkUDP@th105@@QAEDPBDGPBXG@Z"]
+preserve_public_members = ["?start_connection@CNetworkUDP@th105@@QAE_NPBDGPBXG@Z"]
 link_import_targets = ["_socket@12=0x006898B4", "_bind@12=0x006898C0", "_closesocket@4=0x006898C6", "_sendto@24=0x006898CC", "_ntohs@4=0x006898D2", "_htons@4=0x006898D8", "_htonl@4=0x006898DE"]
 link_data_targets = [
   "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
@@ -19447,7 +19447,7 @@ notes = "Native connection starter with its real handshake worker. The COFF star
 
 [[units.exact-first-network-connection-start.functions]]
 address = "0x00415340"
-symbol_base = "?start_connection@CNetworkUDP@th105@@QAEDPBDGPBXG@Z"
+symbol_base = "?start_connection@CNetworkUDP@th105@@QAE_NPBDGPBXG@Z"
 eh_cleanup = { handler = "0x006BE158", info = "0x006E488C" }
 rel32_targets = ["??_V@YAXPAX@Z=0x0068AA26", "??_U@YAPAXI@Z=0x00665B8A", "_memcpy=0x0068AA30", "_htons@4=0x006898D8", "_inet_addr@4=0x006898AE", "_gethostbyname@4=0x006898E4", "?clear_connection_endpoints@th105@@YGXAAV?$vector@UNetworkSocketAddress@th105@@V?$allocator@UNetworkSocketAddress@th105@@@std@@@std@@@Z=0x004161E0", "?push_back@?$vector@UNetworkSocketAddress@th105@@V?$allocator@UNetworkSocketAddress@th105@@@std@@@std@@QAEXABUNetworkSocketAddress@th105@@@Z=0x00416160", "?start@BattleThreadHandle@th105@@QAE_NP6GKPAX@Z0@Z=0x00414600", "??1ScopedCriticalSection@th105@@QAE@XZ=0x00401870", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
 
@@ -19685,14 +19685,14 @@ rel32_targets = [
   "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
   "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
   "?set_story_card_banner@Character@th105@@QAEXH@Z=0x0045D110",
-  "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
-  "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+  "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
+  "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
   "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
   "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
   "?show_spell_background@Character@th105@@QAEXCF@Z=0x0045F560",
   "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
-  "?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ=0x00473DD0",
+  "?resolve_stage_surface_landing_transition@Character@th105@@QAE_NXZ=0x00473DD0",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?set_background_offset@Environment@@QAEPAUBattleObjectManager@th105@@MM@Z=0x00434E10",
   "?force_camera_center_x@Character@th105@@QAEDDM@Z=0x00476AB0",
@@ -19700,7 +19700,7 @@ rel32_targets = [
   "?force_camera_scale@Character@th105@@QAEDDM@Z=0x00476AF0",
   "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBMH@Z=0x00465190",
   "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
-  "?try_directional_high_jump@Character@th105@@QAEEH@Z=0x00478EE0",
+  "?try_directional_high_jump@Character@th105@@QAE_NH@Z=0x00478EE0",
   "?update_common_action_state@CharacterEx@th105@@QAEXXZ=0x004740C0",
   "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
   "__ftol2_sse=0x0068A1A0",
@@ -20115,13 +20115,13 @@ symbol_base = "?update_action@ReimuObject@@UAEXXZ"
 owned_extent = true
 rel32_targets = [
   "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
-  "?count_recoverable_clash@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEEH@Z=0x0064CD00",
-  "?count_projectile_graze@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEEH@Z=0x004963A0",
+  "?count_recoverable_clash@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAE_NH@Z=0x0064CD00",
+  "?count_projectile_graze@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAE_NH@Z=0x004963A0",
   "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
   "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
   "?play_shared_sound@AnimationObject@@QAEXI@Z=0x004359F0",
-  "?scatter_if_owner_hit@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEEHHH@Z=0x005575C0",
-  "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
+  "?scatter_if_owner_hit@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAE_NHHH@Z=0x005575C0",
+  "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
   "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
   "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
@@ -20527,7 +20527,7 @@ notes = "Complete310-byte CDesignBase vslot14 cleanup. Native four-byte handle v
 [[units.gpt-web-design-base-cleanup.functions]]
 address = "0x0040BB40"
 symbol_base = "?virtual_cleanup@CDesignBase@@UAEXXZ"
-rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "__invalid_parameter_noinfo=0x0068A143", "??3@YAXPAX@Z=0x006898EA", "_memmove_s=0x00689EB0", "?_Xran@?$vector@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@std@@KAXXZ=0x0040C350"]
+rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70", "__invalid_parameter_noinfo=0x0068A143", "??3@YAXPAX@Z=0x006898EA", "_memmove_s=0x00689EB0", "?_Xran@?$vector@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@std@@KAXXZ=0x0040C350"]
 
 [[units.gpt-web-design-base-cleanup.functions.error_tails]]
 kind = "vc8-vector-out-of-range"
@@ -21073,15 +21073,15 @@ rel32_targets = [
     "?start_spell_card@Character@th105@@QAEXHH@Z=0x00493D00",
     "?cancel_window_of@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z=0x004399C0",
-    "?try_high_jump_from_direction@Character@th105@@QAEEXZ=0x00493AC0",
-    "?try_ground_border_escape@CharacterEx@th105@@QAEEXZ=0x00493B40",
-    "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
-    "?try_high_jump_cancel@Character@th105@@QAEEHH@Z=0x00493D90",
-    "?try_ground_dash@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_high_jump_from_direction@Character@th105@@QAE_NXZ=0x00493AC0",
+    "?try_ground_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493B40",
+    "?try_air_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493C50",
+    "?try_high_jump_cancel@Character@th105@@QAE_NHH@Z=0x00493D90",
+    "?try_ground_dash@Character@th105@@QAE_NHH@Z=0x00493F90",
+    "?try_air_dash_forward@Character@th105@@QAE_NHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAE_NHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAE_NHHH@Z=0x004942C0",
+    "?try_use_skill_or_system_card@Character@th105@@QAE_NH@Z=0x00494450",
 ]
 
 [units.exact-first-tenshi-input-policy]
@@ -21104,15 +21104,15 @@ rel32_targets = [
     "?start_spell_card@Character@th105@@QAEXHH@Z=0x00493D00",
     "?cancel_window_of@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z=0x004399C0",
-    "?try_high_jump_from_direction@Character@th105@@QAEEXZ=0x00493AC0",
-    "?try_ground_border_escape@CharacterEx@th105@@QAEEXZ=0x00493B40",
-    "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
-    "?try_high_jump_cancel@Character@th105@@QAEEHH@Z=0x00493D90",
-    "?try_ground_dash@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_high_jump_from_direction@Character@th105@@QAE_NXZ=0x00493AC0",
+    "?try_ground_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493B40",
+    "?try_air_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493C50",
+    "?try_high_jump_cancel@Character@th105@@QAE_NHH@Z=0x00493D90",
+    "?try_ground_dash@Character@th105@@QAE_NHH@Z=0x00493F90",
+    "?try_air_dash_forward@Character@th105@@QAE_NHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAE_NHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAE_NHHH@Z=0x004942C0",
+    "?try_use_skill_or_system_card@Character@th105@@QAE_NH@Z=0x00494450",
 ]
 
 [units.exact-first-sakuya-input-policy]
@@ -21135,15 +21135,15 @@ rel32_targets = [
     "?start_spell_card@Character@th105@@QAEXHH@Z=0x00493D00",
     "?cancel_window_of@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z=0x004399C0",
-    "?try_high_jump_from_direction@Character@th105@@QAEEXZ=0x00493AC0",
-    "?try_ground_border_escape@CharacterEx@th105@@QAEEXZ=0x00493B40",
-    "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
-    "?try_high_jump_cancel@Character@th105@@QAEEHH@Z=0x00493D90",
-    "?try_ground_dash@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_high_jump_from_direction@Character@th105@@QAE_NXZ=0x00493AC0",
+    "?try_ground_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493B40",
+    "?try_air_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493C50",
+    "?try_high_jump_cancel@Character@th105@@QAE_NHH@Z=0x00493D90",
+    "?try_ground_dash@Character@th105@@QAE_NHH@Z=0x00493F90",
+    "?try_air_dash_forward@Character@th105@@QAE_NHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAE_NHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAE_NHHH@Z=0x004942C0",
+    "?try_use_skill_or_system_card@Character@th105@@QAE_NH@Z=0x00494450",
 ]
 
 [units.exact-first-suika-input-policy]
@@ -21166,15 +21166,15 @@ rel32_targets = [
     "?start_spell_card@Character@th105@@QAEXHH@Z=0x00493D00",
     "?cancel_window_of@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z=0x004399C0",
-    "?try_high_jump_from_direction@Character@th105@@QAEEXZ=0x00493AC0",
-    "?try_ground_border_escape@CharacterEx@th105@@QAEEXZ=0x00493B40",
-    "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
-    "?try_high_jump_cancel@Character@th105@@QAEEHH@Z=0x00493D90",
-    "?try_ground_dash@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_high_jump_from_direction@Character@th105@@QAE_NXZ=0x00493AC0",
+    "?try_ground_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493B40",
+    "?try_air_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493C50",
+    "?try_high_jump_cancel@Character@th105@@QAE_NHH@Z=0x00493D90",
+    "?try_ground_dash@Character@th105@@QAE_NHH@Z=0x00493F90",
+    "?try_air_dash_forward@Character@th105@@QAE_NHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAE_NHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAE_NHHH@Z=0x004942C0",
+    "?try_use_skill_or_system_card@Character@th105@@QAE_NH@Z=0x00494450",
 ]
 
 [units.exact-first-youmu-input-policy]
@@ -21197,15 +21197,15 @@ rel32_targets = [
     "?start_spell_card@Character@th105@@QAEXHH@Z=0x00493D00",
     "?cancel_window_of@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z=0x004399C0",
-    "?try_high_jump_from_direction@Character@th105@@QAEEXZ=0x00493AC0",
-    "?try_ground_border_escape@CharacterEx@th105@@QAEEXZ=0x00493B40",
-    "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
-    "?try_high_jump_cancel@Character@th105@@QAEEHH@Z=0x00493D90",
-    "?try_ground_dash@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_high_jump_from_direction@Character@th105@@QAE_NXZ=0x00493AC0",
+    "?try_ground_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493B40",
+    "?try_air_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493C50",
+    "?try_high_jump_cancel@Character@th105@@QAE_NHH@Z=0x00493D90",
+    "?try_ground_dash@Character@th105@@QAE_NHH@Z=0x00493F90",
+    "?try_air_dash_forward@Character@th105@@QAE_NHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAE_NHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAE_NHHH@Z=0x004942C0",
+    "?try_use_skill_or_system_card@Character@th105@@QAE_NH@Z=0x00494450",
 ]
 
 [units.exact-first-marisa-input-policy]
@@ -21228,15 +21228,15 @@ rel32_targets = [
     "?start_spell_card@Character@th105@@QAEXHH@Z=0x00493D00",
     "?cancel_window_of@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z=0x004399C0",
-    "?try_high_jump_from_direction@Character@th105@@QAEEXZ=0x00493AC0",
-    "?try_ground_border_escape@CharacterEx@th105@@QAEEXZ=0x00493B40",
-    "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
-    "?try_high_jump_cancel@Character@th105@@QAEEHH@Z=0x00493D90",
-    "?try_ground_dash@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_high_jump_from_direction@Character@th105@@QAE_NXZ=0x00493AC0",
+    "?try_ground_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493B40",
+    "?try_air_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493C50",
+    "?try_high_jump_cancel@Character@th105@@QAE_NHH@Z=0x00493D90",
+    "?try_ground_dash@Character@th105@@QAE_NHH@Z=0x00493F90",
+    "?try_air_dash_forward@Character@th105@@QAE_NHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAE_NHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAE_NHHH@Z=0x004942C0",
+    "?try_use_skill_or_system_card@Character@th105@@QAE_NH@Z=0x00494450",
 ]
 
 [units.exact-first-yuyuko-input-policy]
@@ -21259,15 +21259,15 @@ rel32_targets = [
     "?start_spell_card@Character@th105@@QAEXHH@Z=0x00493D00",
     "?cancel_window_of@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z=0x004399C0",
-    "?try_high_jump_from_direction@Character@th105@@QAEEXZ=0x00493AC0",
-    "?try_ground_border_escape@CharacterEx@th105@@QAEEXZ=0x00493B40",
-    "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
-    "?try_high_jump_cancel@Character@th105@@QAEEHH@Z=0x00493D90",
-    "?try_ground_dash@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_high_jump_from_direction@Character@th105@@QAE_NXZ=0x00493AC0",
+    "?try_ground_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493B40",
+    "?try_air_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493C50",
+    "?try_high_jump_cancel@Character@th105@@QAE_NHH@Z=0x00493D90",
+    "?try_ground_dash@Character@th105@@QAE_NHH@Z=0x00493F90",
+    "?try_air_dash_forward@Character@th105@@QAE_NHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAE_NHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAE_NHHH@Z=0x004942C0",
+    "?try_use_skill_or_system_card@Character@th105@@QAE_NH@Z=0x00494450",
 ]
 
 [units.exact-first-yukari-input-policy]
@@ -21290,15 +21290,15 @@ rel32_targets = [
     "?start_spell_card@Character@th105@@QAEXHH@Z=0x00493D00",
     "?cancel_window_of@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z=0x004399C0",
-    "?try_high_jump_from_direction@Character@th105@@QAEEXZ=0x00493AC0",
-    "?try_ground_border_escape@CharacterEx@th105@@QAEEXZ=0x00493B40",
-    "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
-    "?try_high_jump_cancel@Character@th105@@QAEEHH@Z=0x00493D90",
-    "?try_ground_dash@Yukari@@QAEEHH@Z=0x0058C170",
-    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_high_jump_from_direction@Character@th105@@QAE_NXZ=0x00493AC0",
+    "?try_ground_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493B40",
+    "?try_air_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493C50",
+    "?try_high_jump_cancel@Character@th105@@QAE_NHH@Z=0x00493D90",
+    "?try_ground_dash@Yukari@@QAE_NHH@Z=0x0058C170",
+    "?try_air_dash_forward@Character@th105@@QAE_NHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAE_NHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAE_NHHH@Z=0x004942C0",
+    "?try_use_skill_or_system_card@Character@th105@@QAE_NH@Z=0x00494450",
 ]
 
 [units.exact-first-iku-input-policy]
@@ -21321,15 +21321,15 @@ rel32_targets = [
     "?start_spell_card@Character@th105@@QAEXHH@Z=0x00493D00",
     "?cancel_window_of@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z=0x004399C0",
-    "?try_high_jump_from_direction@Character@th105@@QAEEXZ=0x00493AC0",
-    "?try_ground_border_escape@CharacterEx@th105@@QAEEXZ=0x00493B40",
-    "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
-    "?try_high_jump_cancel@Character@th105@@QAEEHH@Z=0x00493D90",
-    "?try_ground_dash@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_high_jump_from_direction@Character@th105@@QAE_NXZ=0x00493AC0",
+    "?try_ground_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493B40",
+    "?try_air_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493C50",
+    "?try_high_jump_cancel@Character@th105@@QAE_NHH@Z=0x00493D90",
+    "?try_ground_dash@Character@th105@@QAE_NHH@Z=0x00493F90",
+    "?try_air_dash_forward@Character@th105@@QAE_NHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAE_NHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAE_NHHH@Z=0x004942C0",
+    "?try_use_skill_or_system_card@Character@th105@@QAE_NH@Z=0x00494450",
 ]
 
 [units.exact-first-komachi-input-policy]
@@ -21352,15 +21352,15 @@ rel32_targets = [
     "?start_spell_card@Character@th105@@QAEXHH@Z=0x00493D00",
     "?cancel_window_of@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z=0x004399C0",
-    "?try_high_jump_from_direction@Character@th105@@QAEEXZ=0x00493AC0",
-    "?try_ground_border_escape@CharacterEx@th105@@QAEEXZ=0x00493B40",
-    "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
-    "?try_high_jump_cancel@Character@th105@@QAEEHH@Z=0x00493D90",
-    "?try_ground_dash@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_high_jump_from_direction@Character@th105@@QAE_NXZ=0x00493AC0",
+    "?try_ground_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493B40",
+    "?try_air_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493C50",
+    "?try_high_jump_cancel@Character@th105@@QAE_NHH@Z=0x00493D90",
+    "?try_ground_dash@Character@th105@@QAE_NHH@Z=0x00493F90",
+    "?try_air_dash_forward@Character@th105@@QAE_NHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAE_NHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAE_NHHH@Z=0x004942C0",
+    "?try_use_skill_or_system_card@Character@th105@@QAE_NH@Z=0x00494450",
 ]
 
 [units.exact-first-aya-input-policy]
@@ -21383,15 +21383,15 @@ rel32_targets = [
     "?start_spell_card@Character@th105@@QAEXHH@Z=0x00493D00",
     "?cancel_window_of@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z=0x004399C0",
-    "?try_high_jump_from_direction@Character@th105@@QAEEXZ=0x00493AC0",
-    "?try_ground_border_escape@CharacterEx@th105@@QAEEXZ=0x00493B40",
-    "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
-    "?try_high_jump_cancel@Character@th105@@QAEEHH@Z=0x00493D90",
-    "?try_ground_dash@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_high_jump_from_direction@Character@th105@@QAE_NXZ=0x00493AC0",
+    "?try_ground_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493B40",
+    "?try_air_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493C50",
+    "?try_high_jump_cancel@Character@th105@@QAE_NHH@Z=0x00493D90",
+    "?try_ground_dash@Character@th105@@QAE_NHH@Z=0x00493F90",
+    "?try_air_dash_forward@Character@th105@@QAE_NHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAE_NHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAE_NHHH@Z=0x004942C0",
+    "?try_use_skill_or_system_card@Character@th105@@QAE_NH@Z=0x00494450",
 ]
 
 [units.exact-first-alice-input-policy]
@@ -21414,15 +21414,15 @@ rel32_targets = [
     "?start_spell_card@Character@th105@@QAEXHH@Z=0x00493D00",
     "?cancel_window_of@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z=0x004399C0",
-    "?try_high_jump_from_direction@Character@th105@@QAEEXZ=0x00493AC0",
-    "?try_ground_border_escape@CharacterEx@th105@@QAEEXZ=0x00493B40",
-    "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
-    "?try_high_jump_cancel@Character@th105@@QAEEHH@Z=0x00493D90",
-    "?try_ground_dash@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_high_jump_from_direction@Character@th105@@QAE_NXZ=0x00493AC0",
+    "?try_ground_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493B40",
+    "?try_air_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493C50",
+    "?try_high_jump_cancel@Character@th105@@QAE_NHH@Z=0x00493D90",
+    "?try_ground_dash@Character@th105@@QAE_NHH@Z=0x00493F90",
+    "?try_air_dash_forward@Character@th105@@QAE_NHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAE_NHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAE_NHHH@Z=0x004942C0",
+    "?try_use_skill_or_system_card@Character@th105@@QAE_NH@Z=0x00494450",
 ]
 
 [units.exact-first-reimu-input-policy]
@@ -21445,15 +21445,15 @@ rel32_targets = [
     "?start_spell_card@Character@th105@@QAEXHH@Z=0x00493D00",
     "?cancel_window_of@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z=0x004399C0",
-    "?try_high_jump_from_direction@Character@th105@@QAEEXZ=0x00493AC0",
-    "?try_ground_border_escape@CharacterEx@th105@@QAEEXZ=0x00493B40",
-    "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
-    "?try_high_jump_cancel@Character@th105@@QAEEHH@Z=0x00493D90",
-    "?try_ground_dash@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_high_jump_from_direction@Character@th105@@QAE_NXZ=0x00493AC0",
+    "?try_ground_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493B40",
+    "?try_air_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493C50",
+    "?try_high_jump_cancel@Character@th105@@QAE_NHH@Z=0x00493D90",
+    "?try_ground_dash@Character@th105@@QAE_NHH@Z=0x00493F90",
+    "?try_air_dash_forward@Character@th105@@QAE_NHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAE_NHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAE_NHHH@Z=0x004942C0",
+    "?try_use_skill_or_system_card@Character@th105@@QAE_NH@Z=0x00494450",
 ]
 
 [units.exact-first-udonge-input-policy]
@@ -21477,15 +21477,15 @@ rel32_targets = [
     "?start_spell_card@Character@th105@@QAEXHH@Z=0x00493D00",
     "?cancel_window_of@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z=0x004399C0",
-    "?try_high_jump_from_direction@Character@th105@@QAEEXZ=0x00493AC0",
-    "?try_ground_border_escape@CharacterEx@th105@@QAEEXZ=0x00493B40",
-    "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
-    "?try_high_jump_cancel@Character@th105@@QAEEHH@Z=0x00493D90",
-    "?try_ground_dash@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_high_jump_from_direction@Character@th105@@QAE_NXZ=0x00493AC0",
+    "?try_ground_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493B40",
+    "?try_air_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493C50",
+    "?try_high_jump_cancel@Character@th105@@QAE_NHH@Z=0x00493D90",
+    "?try_ground_dash@Character@th105@@QAE_NHH@Z=0x00493F90",
+    "?try_air_dash_forward@Character@th105@@QAE_NHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAE_NHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAE_NHHH@Z=0x004942C0",
+    "?try_use_skill_or_system_card@Character@th105@@QAE_NH@Z=0x00494450",
 ]
 
 [units.exact-first-patchouli-input-policy]
@@ -21508,15 +21508,15 @@ rel32_targets = [
     "?start_spell_card@Character@th105@@QAEXHH@Z=0x00493D00",
     "?cancel_window_of@Character@th105@@QAEFF@Z=0x00493D40",
     "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z=0x004399C0",
-    "?try_high_jump_from_direction@Character@th105@@QAEEXZ=0x00493AC0",
-    "?try_ground_border_escape@CharacterEx@th105@@QAEEXZ=0x00493B40",
-    "?try_air_border_escape@CharacterEx@th105@@QAEEXZ=0x00493C50",
-    "?try_high_jump_cancel@Character@th105@@QAEEHH@Z=0x00493D90",
-    "?try_ground_dash@Character@th105@@QAEEHH@Z=0x00493F90",
-    "?try_air_dash_forward@Character@th105@@QAEEHHHH@Z=0x004940E0",
-    "?try_air_dash_back@Character@th105@@QAEEHHHH@Z=0x004941D0",
-    "?try_start_flight@CharacterEx@th105@@QAEEHHH@Z=0x004942C0",
-    "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z=0x00494450",
+    "?try_high_jump_from_direction@Character@th105@@QAE_NXZ=0x00493AC0",
+    "?try_ground_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493B40",
+    "?try_air_border_escape@CharacterEx@th105@@QAE_NXZ=0x00493C50",
+    "?try_high_jump_cancel@Character@th105@@QAE_NHH@Z=0x00493D90",
+    "?try_ground_dash@Character@th105@@QAE_NHH@Z=0x00493F90",
+    "?try_air_dash_forward@Character@th105@@QAE_NHHHH@Z=0x004940E0",
+    "?try_air_dash_back@Character@th105@@QAE_NHHHH@Z=0x004941D0",
+    "?try_start_flight@CharacterEx@th105@@QAE_NHHH@Z=0x004942C0",
+    "?try_use_skill_or_system_card@Character@th105@@QAE_NH@Z=0x00494450",
 ]
 
 [units.exact-first-marisa-cpu-policy]
@@ -22269,12 +22269,12 @@ notes = "Complete JP1.06a RemiliaObject slot28 update 0x00557690; 17793 callable
 address = "0x00557690"
 symbol_base = "RemiliaObject_update_action"
 rel32_targets = [
-    "?scatter_if_owner_hit@?$CharacterObjectEx@VRemilia@@VRemiliaObject@@@@QAEEHHH@Z=0x005575C0",
+    "?scatter_if_owner_hit@?$CharacterObjectEx@VRemilia@@VRemiliaObject@@@@QAE_NHHH@Z=0x005575C0",
     "selector_random_roll=0x004067D0",
     "?spawn_unparented_related_object@?$CharacterObjectEx@VRemilia@@VRemiliaObject@@@@QAEPAXHMMCCPBMH@Z=0x0064CCB0",
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
     "?replace_secondary_animation@CharacterObject@@QAEXFMHHH@Z=0x00496420",
-    "?count_recoverable_clash@?$CharacterObjectEx@VRemilia@@VRemiliaObject@@@@QAEEH@Z=0x0064CD00",
+    "?count_recoverable_clash@?$CharacterObjectEx@VRemilia@@VRemiliaObject@@@@QAE_NH@Z=0x0064CD00",
     "?turn_heading_toward_related@CharacterObject@@QAEXMMM@Z=0x004E0BF0",
     "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
     "?position_relative_to_owner_offsets@?$CharacterObjectEx@VRemilia@@VRemiliaObject@@@@QAEPAVCharacter@th105@@HH@Z=0x005B0400",
@@ -22323,16 +22323,16 @@ notes = "Exact JP1.06a YoumuObject slot28 update 0x53CEA0: 25944 callable and 26
 address = "0x0053CEA0"
 symbol_base = "?update_action@YoumuObject@@UAEXXZ"
 rel32_targets = [
-    "?scatter_if_owner_hit@?$CharacterObjectEx@VYoumu@@VYoumuObject@@@@QAEEHHH@Z=0x005575C0",
+    "?scatter_if_owner_hit@?$CharacterObjectEx@VYoumu@@VYoumuObject@@@@QAE_NHHH@Z=0x005575C0",
     "selector_random_roll=0x004067D0",
     "?spawn_unparented_related_object@?$CharacterObjectEx@VYoumu@@VYoumuObject@@@@QAEPAXHMMCCPBMH@Z=0x0064CCB0",
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
     "?set_attack_bounds@AttackObject@@QAEXHHHHFFF@Z=0x004FC710",
-    "?count_projectile_graze@?$CharacterObjectEx@VYoumu@@VYoumuObject@@@@QAEEH@Z=0x004963A0",
+    "?count_projectile_graze@?$CharacterObjectEx@VYoumu@@VYoumuObject@@@@QAE_NH@Z=0x004963A0",
     "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
     "?apply_delayed_owner_pose@YoumuObject@@QAEEI@Z=0x0053CDF0",
     "square_float_value=0x00406580",
-    "?count_recoverable_clash@?$CharacterObjectEx@VYoumu@@VYoumuObject@@@@QAEEH@Z=0x0064CD00",
+    "?count_recoverable_clash@?$CharacterObjectEx@VYoumu@@VYoumuObject@@@@QAE_NH@Z=0x0064CD00",
     "?turn_heading_toward_related@CharacterObject@@QAEXMMM@Z=0x004E0BF0",
     "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
     "?position_relative_to_owner_offsets@?$CharacterObjectEx@VYoumu@@VYoumuObject@@@@QAEPAVCharacter@th105@@HH@Z=0x005B0400",
@@ -22761,7 +22761,7 @@ symbol_base = "Marisa_finalize_action"
 rel32_targets = [
     "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
     "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
-    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
+    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
     "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBMH@Z=0x00465190",
     "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
@@ -23143,14 +23143,14 @@ notes = "Complete JP1.06a SakuyaObject slot 28 update 0x004E0D30; 28985 callable
 address = "0x004E0D30"
 symbol_base = "SakuyaObject_update_action"
 rel32_targets = [
-    "?scatter_if_owner_hit@?$CharacterObjectEx@VSakuya@@VSakuyaObject@@@@QAEEHHH@Z=0x005575C0",
+    "?scatter_if_owner_hit@?$CharacterObjectEx@VSakuya@@VSakuyaObject@@@@QAE_NHHH@Z=0x005575C0",
     "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
     "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
     "?replace_secondary_animation@CharacterObject@@QAEXFMHHH@Z=0x00496420",
     "?release_secondary_animation_renderer@CharacterObject@@QAEXXZ=0x004963F0",
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
-    "?count_projectile_graze@?$CharacterObjectEx@VSakuya@@VSakuyaObject@@@@QAEEH@Z=0x004963A0",
+    "?count_projectile_graze@?$CharacterObjectEx@VSakuya@@VSakuyaObject@@@@QAE_NH@Z=0x004963A0",
     "?spawn_parented_related_object@?$CharacterObjectEx@VSakuya@@VSakuyaObject@@@@QAEPAXHMMCCPBMH@Z=0x004FCA60",
     "?set_secondary_animation_alpha@CharacterObject@@QAEXE@Z=0x00496370",
     "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
@@ -23279,13 +23279,13 @@ address = "0x005F9420"
 symbol_base = "KomachiObject_update_action"
 rel32_targets = [
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
-    "?count_recoverable_clash@?$CharacterObjectEx@VKomachi@@VKomachiObject@@@@QAEEH@Z=0x0064CD00",
-    "?count_projectile_graze@?$CharacterObjectEx@VKomachi@@VKomachiObject@@@@QAEEH@Z=0x004963A0",
+    "?count_recoverable_clash@?$CharacterObjectEx@VKomachi@@VKomachiObject@@@@QAE_NH@Z=0x0064CD00",
+    "?count_projectile_graze@?$CharacterObjectEx@VKomachi@@VKomachiObject@@@@QAE_NH@Z=0x004963A0",
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
-    "?spawn_burst_if_ordered@KomachiObject@@QAEEXZ=0x005F9350",
-    "?scatter_if_owner_hit@?$CharacterObjectEx@VKomachi@@VKomachiObject@@@@QAEEHHH@Z=0x005575C0",
-    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
+    "?spawn_burst_if_ordered@KomachiObject@@QAE_NXZ=0x005F9350",
+    "?scatter_if_owner_hit@?$CharacterObjectEx@VKomachi@@VKomachiObject@@@@QAE_NHHH@Z=0x005575C0",
+    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
     "?shake_camera@AttackObject@@QAEXM@Z=0x004359D0",
@@ -23420,12 +23420,12 @@ address = "0x00632C30"
 symbol_base = "IkuObject_update_action"
 rel32_targets = [
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
-    "?count_recoverable_clash@?$CharacterObjectEx@VIku@@VIkuObject@@@@QAEEH@Z=0x0064CD00",
-    "?count_projectile_graze@?$CharacterObjectEx@VIku@@VIkuObject@@@@QAEEH@Z=0x004963A0",
+    "?count_recoverable_clash@?$CharacterObjectEx@VIku@@VIkuObject@@@@QAE_NH@Z=0x0064CD00",
+    "?count_projectile_graze@?$CharacterObjectEx@VIku@@VIkuObject@@@@QAE_NH@Z=0x004963A0",
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
     "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
-    "?scatter_if_owner_hit@?$CharacterObjectEx@VIku@@VIkuObject@@@@QAEEHHH@Z=0x005575C0",
+    "?scatter_if_owner_hit@?$CharacterObjectEx@VIku@@VIkuObject@@@@QAE_NHHH@Z=0x005575C0",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
     "?position_relative_to_owner_offsets@?$CharacterObjectEx@VIku@@VIkuObject@@@@QAEPAVCharacter@th105@@HH@Z=0x005B0400",
@@ -23606,11 +23606,11 @@ address = "0x0058DB80"
 symbol_base = "YukariObject_update_action"
 rel32_targets = [
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
-    "?count_recoverable_clash@?$CharacterObjectEx@VYukari@@VYukariObject@@@@QAEEH@Z=0x0064CD00",
-    "?count_projectile_graze@?$CharacterObjectEx@VYukari@@VYukariObject@@@@QAEEH@Z=0x004963A0",
+    "?count_recoverable_clash@?$CharacterObjectEx@VYukari@@VYukariObject@@@@QAE_NH@Z=0x0064CD00",
+    "?count_projectile_graze@?$CharacterObjectEx@VYukari@@VYukariObject@@@@QAE_NH@Z=0x004963A0",
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
     "?play_character_sound@YukariObjectUpdateView@th105@@QAEXI@Z=0x0045C030",
-    "?scatter_if_owner_hit@?$CharacterObjectEx@VYukari@@VYukariObject@@@@QAEEHHH@Z=0x005575C0",
+    "?scatter_if_owner_hit@?$CharacterObjectEx@VYukari@@VYukariObject@@@@QAE_NHHH@Z=0x005575C0",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?lookup_orientation_sine@th105@@YAMH@Z=0x00406480",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
@@ -23787,12 +23787,12 @@ address = "0x0056F700"
 symbol_base = "YuyukoObject_update_action"
 rel32_targets = [
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
-    "?count_recoverable_clash@?$CharacterObjectEx@VYuyuko@@VYuyukoObject@@@@QAEEH@Z=0x0064CD00",
-    "?count_projectile_graze@?$CharacterObjectEx@VYuyuko@@VYuyukoObject@@@@QAEEH@Z=0x004963A0",
+    "?count_recoverable_clash@?$CharacterObjectEx@VYuyuko@@VYuyukoObject@@@@QAE_NH@Z=0x0064CD00",
+    "?count_projectile_graze@?$CharacterObjectEx@VYuyuko@@VYuyukoObject@@@@QAE_NH@Z=0x004963A0",
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
     "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
-    "?scatter_if_owner_hit@?$CharacterObjectEx@VYuyuko@@VYuyukoObject@@@@QAEEHHH@Z=0x005575C0",
+    "?scatter_if_owner_hit@?$CharacterObjectEx@VYuyuko@@VYuyukoObject@@@@QAE_NHHH@Z=0x005575C0",
     "?lookup_orientation_cosine@th105@@YAMH@Z=0x004064B0",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
@@ -23951,11 +23951,11 @@ address = "0x0064CD50"
 symbol_base = "TenshiObject_update_action"
 rel32_targets = [
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
-    "?count_recoverable_clash@?$CharacterObjectEx@VTenshi@@VTenshiObject@@@@QAEEH@Z=0x0064CD00",
-    "?count_projectile_graze@?$CharacterObjectEx@VTenshi@@VTenshiObject@@@@QAEEH@Z=0x004963A0",
+    "?count_recoverable_clash@?$CharacterObjectEx@VTenshi@@VTenshiObject@@@@QAE_NH@Z=0x0064CD00",
+    "?count_projectile_graze@?$CharacterObjectEx@VTenshi@@VTenshiObject@@@@QAE_NH@Z=0x004963A0",
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
-    "?scatter_if_owner_hit@?$CharacterObjectEx@VTenshi@@VTenshiObject@@@@QAEEHHH@Z=0x005575C0",
+    "?scatter_if_owner_hit@?$CharacterObjectEx@VTenshi@@VTenshiObject@@@@QAE_NHHH@Z=0x005575C0",
     "?fill_stage_surface_range@Environment@@QAEXMMM@Z=0x00434EE0",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
@@ -24148,15 +24148,15 @@ address = "0x004E9F50"
 symbol_base = "?update_action@Alice@@UAEXXZ"
 rel32_targets = [
     "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBMH@Z=0x00465190",
-    "?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ=0x00473DD0",
+    "?resolve_stage_surface_landing_transition@Character@th105@@QAE_NXZ=0x00473DD0",
     "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
-    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
+    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
     "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
     "?play_shared_sound@AnimationObject@@QAEXI@Z=0x004359F0",
     "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
     "?consume_spirit@Character@th105@@QAEXFH@Z=0x0046BF30",
-    "?try_directional_high_jump@Character@th105@@QAEEH@Z=0x00478EE0",
+    "?try_directional_high_jump@Character@th105@@QAE_NH@Z=0x00478EE0",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
     "?charge_card_gauge@Character@th105@@QAEHH@Z=0x00478DF0",
     "?show_spell_background@Character@th105@@QAEXCF@Z=0x0045F560",
@@ -24264,7 +24264,7 @@ rel32_targets = [
   "?enter@CCriticalSection@th105@@QAEXXZ=0x0040AC30",
   "?begin_dismissal@ScenarioResultResource@th105@@QAEXXZ=0x00454840",
   "?find@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z=0x00455A00",
-  "?finish_fighter_slot_setup@FighterRoster@th105@@QAEEH@Z=0x00465100",
+  "?finish_fighter_slot_setup@FighterRoster@th105@@QAE_NH@Z=0x00465100",
   "?get_replay_storage@th105@@YAPAUReplayStorage@1@XZ=0x0043B060",
   "?get_session_replay_option@th105@@YAIXZ=0x0043B070",
   "?get_slot_character@FighterRoster@th105@@QBEPAVCharacter@2@I@Z=0x00464290",
@@ -24279,7 +24279,7 @@ rel32_targets = [
   "?pop_control_word@ReplayStorageSlot@th105@@QAEGPAG@Z=0x00428930",
   "?queue_control_word@ReplayStorage@th105@@QAEXG@Z=0x0042B270",
   "?rebuild_text@CScenarioData@th105@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00456760",
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "?set_opponent@Character@th105@@QAEXPAV12@@Z=0x0045F640",
   "?reset_runtime_state@CScenarioData@th105@@QAEXXZ=0x00457E40",
   "?transition_bgm@th105@@YAXPBDH_N@Z=0x0043D030",
@@ -24325,7 +24325,7 @@ notes = "Scenario command interpreter456EB0 actual temporary lifetime proves thi
 address = "0x00435F00"
 symbol_base = "??1ScenarioTextEntryDC@th105@@QAE@XZ"
 rel32_targets = [
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "??3@YAXPAX@Z=0x006898EA",
 ]
 dir32_targets = [
@@ -24434,7 +24434,7 @@ rel32_targets = [
   "?insert@?$_Tree@V?$_Tmap_traits@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@Z=0x0043DD10",
   "?load@ScoreData@th105@@QAE_NXZ=0x0042F6F0",
   "?push_back@?$deque@PAVCInputManager@@V?$allocator@PAVCInputManager@@@std@@@std@@QAEXABQAVCInputManager@@@Z=0x006183F0",
-  "?reload_common_resources@CommonSpellResources@th105@@QAEEEEE@Z=0x00434AC0",
+  "?reload_common_resources@CommonSpellResources@th105@@QAE_NEEE@Z=0x00434AC0",
   "?reset_input_state_table@InputStateTableStorage@th105@@QAEXXZ=0x0040A510",
   "?set_master_gain@BgmService@th105@@QAEXM@Z=0x00403A30",
   "@__security_check_cookie@4=0x00689D25",
@@ -24801,7 +24801,7 @@ rel32_targets = [
   "?insert@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@_N@2@ABI@Z=0x0042DB20",
   "?load@CsvContext@th105@@QAE_NPBD@Z=0x0040F150",
   "?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z=0x00431E80",
-  "?load_character_card_resources@SpellCardResources@th105@@QAEEHCE@Z=0x00434A10",
+  "?load_character_card_resources@SpellCardResources@th105@@QAE_NHCE@Z=0x00434A10",
   "?next_int@CsvContext@th105@@QAEHXZ=0x0040F480",
   "?next_string@CsvContext@th105@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0040F580",
   "?push_back@?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@QAEXABUStoryCardResultRecord@th105@@@Z=0x0042DFC0",
@@ -24938,7 +24938,7 @@ rel32_targets = [
   "?find@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z=0x0045C320",
   "?find_local_then_common_spell_record@SpellCardResources@th105@@QAEPAUSpellCardRecord@2@H@Z=0x00432D20",
   "?insert@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHH@2@@Z=0x004606E0",
-  "?load_character_card_resources@SpellCardResources@th105@@QAEEHCE@Z=0x00434A10",
+  "?load_character_card_resources@SpellCardResources@th105@@QAE_NHCE@Z=0x00434A10",
   "?push_back@?$deque@HV?$allocator@H@std@@@std@@QAEXABH@Z=0x006183F0",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "__invalid_parameter_noinfo=0x0068A143",
@@ -25272,7 +25272,7 @@ rel32_targets = [
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "?install_character@CScenarioData@th105@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0HHHEEE@Z=0x00456EB0",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
-  "?select_label@CScenarioData@th105@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00455490",
+  "?select_label@CScenarioData@th105@@QAE_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00455490",
   "@__security_check_cookie@4=0x00689D25",
 ]
 
@@ -25292,10 +25292,10 @@ rel32_targets = [
     "?announce_weather@Environment@@QAEXH@Z=0x00434E90",
     "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBMH@Z=0x00465190",
     "?set_bgm_volume@th105@@YAXHH@Z=0x0043B170",
-    "?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ=0x00473DD0",
+    "?resolve_stage_surface_landing_transition@Character@th105@@QAE_NXZ=0x00473DD0",
     "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
-    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
+    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
     "?start_scene_fade_in@th105@@YAXIH@Z=0x0043B280",
     "?shake_camera@AttackObject@@QAEXM@Z=0x004359D0",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
@@ -25305,14 +25305,14 @@ rel32_targets = [
     "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
     "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
     "?play_shared_sound@AnimationObject@@QAEXI@Z=0x004359F0",
-    "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+    "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
     "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
     "__ftol2_sse=0x0068A1A0",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
     "?consume_spirit@Character@th105@@QAEXFH@Z=0x0046BF30",
     "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
-    "?try_directional_high_jump@Character@th105@@QAEEH@Z=0x00478EE0",
+    "?try_directional_high_jump@Character@th105@@QAE_NH@Z=0x00478EE0",
     "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
     "?charge_card_gauge@Character@th105@@QAEHH@Z=0x00478DF0",
@@ -25367,20 +25367,20 @@ rel32_targets = [
     "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
-    "?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ=0x00473DD0",
+    "?resolve_stage_surface_landing_transition@Character@th105@@QAE_NXZ=0x00473DD0",
     "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
-    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
+    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
     "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
     "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
     "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
     "?play_shared_sound@AnimationObject@@QAEXI@Z=0x004359F0",
-    "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+    "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
     "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
     "__ftol2_sse=0x0068A1A0",
     "?consume_spirit@Character@th105@@QAEXFH@Z=0x0046BF30",
     "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
-    "?try_directional_high_jump@Character@th105@@QAEEH@Z=0x00478EE0",
+    "?try_directional_high_jump@Character@th105@@QAE_NH@Z=0x00478EE0",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
     "?charge_card_gauge@Character@th105@@QAEHH@Z=0x00478DF0",
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
@@ -25420,22 +25420,22 @@ address = "0x0055D850"
 symbol_base = "Yuyuko_update_action"
 rel32_targets = [
     "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBMH@Z=0x00465190",
-    "?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ=0x00473DD0",
+    "?resolve_stage_surface_landing_transition@Character@th105@@QAE_NXZ=0x00473DD0",
     "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
-    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
+    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
     "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
     "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
     "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
     "?play_shared_sound@AnimationObject@@QAEXI@Z=0x004359F0",
-    "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+    "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
     "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
     "__ftol2_sse=0x0068A1A0",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
     "?consume_spirit@Character@th105@@QAEXFH@Z=0x0046BF30",
     "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
-    "?try_directional_high_jump@Character@th105@@QAEEH@Z=0x00478EE0",
+    "?try_directional_high_jump@Character@th105@@QAE_NH@Z=0x00478EE0",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
     "?charge_card_gauge@Character@th105@@QAEHH@Z=0x00478DF0",
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
@@ -25478,10 +25478,10 @@ address = "0x0057B030"
 symbol_base = "Yukari_update_action"
 rel32_targets = [
     "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBMH@Z=0x00465190",
-    "?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ=0x00473DD0",
+    "?resolve_stage_surface_landing_transition@Character@th105@@QAE_NXZ=0x00473DD0",
     "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
-    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
+    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
     "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
     "__ftol2_sse=0x0068A1A0",
     "?shake_camera@AttackObject@@QAEXM@Z=0x004359D0",
@@ -25491,13 +25491,13 @@ rel32_targets = [
     "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z=0x004399C0",
     "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
     "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
-    "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+    "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
     "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
     "?consume_spirit@Character@th105@@QAEXFH@Z=0x0046BF30",
-    "?try_directional_high_jump@Character@th105@@QAEEH@Z=0x00478EE0",
+    "?try_directional_high_jump@Character@th105@@QAE_NH@Z=0x00478EE0",
     "?charge_card_gauge@Character@th105@@QAEHH@Z=0x00478DF0",
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
     "?sqrt_float_value@th105@@YAMM@Z=0x00478DD0",
@@ -25545,22 +25545,22 @@ address = "0x00545090"
 symbol_base = "Remilia_update_action"
 rel32_targets = [
     "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBMH@Z=0x00465190",
-    "?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ=0x00473DD0",
+    "?resolve_stage_surface_landing_transition@Character@th105@@QAE_NXZ=0x00473DD0",
     "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
-    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
+    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
     "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
     "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
     "?play_shared_sound@AnimationObject@@QAEXI@Z=0x004359F0",
     "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
-    "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+    "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
     "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
     "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
     "?consume_spirit@Character@th105@@QAEXFH@Z=0x0046BF30",
     "__ftol2_sse=0x0068A1A0",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
-    "?try_directional_high_jump@Character@th105@@QAEEH@Z=0x00478EE0",
+    "?try_directional_high_jump@Character@th105@@QAE_NH@Z=0x00478EE0",
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
     "?charge_card_gauge@Character@th105@@QAEHH@Z=0x00478DF0",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
@@ -25619,21 +25619,21 @@ symbol_base = "Komachi_update_action"
 rel32_targets = [
     "??A?$deque@UHandCard@th105@@V?$allocator@UHandCard@th105@@@std@@@std@@QAEAAUHandCard@th105@@I@Z=0x004399C0",
     "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
-    "?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ=0x00473DD0",
+    "?resolve_stage_surface_landing_transition@Character@th105@@QAE_NXZ=0x00473DD0",
     "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
-    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
+    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
     "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
     "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
     "?play_shared_sound@AnimationObject@@QAEXI@Z=0x004359F0",
-    "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+    "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
     "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
     "__ftol2_sse=0x0068A1A0",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
     "?consume_spirit@Character@th105@@QAEXFH@Z=0x0046BF30",
     "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
-    "?try_directional_high_jump@Character@th105@@QAEEH@Z=0x00478EE0",
+    "?try_directional_high_jump@Character@th105@@QAE_NH@Z=0x00478EE0",
     "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
     "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBMH@Z=0x00465190",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
@@ -25682,22 +25682,22 @@ symbol_base = "?update_action@Marisa@@UAEXXZ"
 rel32_targets = [
     "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
     "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBMH@Z=0x00465190",
-    "?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ=0x00473DD0",
+    "?resolve_stage_surface_landing_transition@Character@th105@@QAE_NXZ=0x00473DD0",
     "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
-    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
+    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
     "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
     "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
     "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
     "?play_shared_sound@AnimationObject@@QAEXI@Z=0x004359F0",
-    "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+    "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
     "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
     "__ftol2_sse=0x0068A1A0",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
     "?consume_spirit@Character@th105@@QAEXFH@Z=0x0046BF30",
     "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
-    "?try_directional_high_jump@Character@th105@@QAEEH@Z=0x00478EE0",
+    "?try_directional_high_jump@Character@th105@@QAE_NH@Z=0x00478EE0",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
     "?charge_card_gauge@Character@th105@@QAEHH@Z=0x00478DF0",
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
@@ -25742,21 +25742,21 @@ address = "0x00598990"
 symbol_base = "Suika_update_action"
 rel32_targets = [
     "?consume_spirit@Character@th105@@QAEXFH@Z=0x0046BF30",
-    "?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ=0x00473DD0",
+    "?resolve_stage_surface_landing_transition@Character@th105@@QAE_NXZ=0x00473DD0",
     "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
-    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
+    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
     "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
     "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
     "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
     "?play_shared_sound@AnimationObject@@QAEXI@Z=0x004359F0",
     "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
-    "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+    "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
     "__ftol2_sse=0x0068A1A0",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
     "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
-    "?try_directional_high_jump@Character@th105@@QAEEH@Z=0x00478EE0",
+    "?try_directional_high_jump@Character@th105@@QAE_NH@Z=0x00478EE0",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
     "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBMH@Z=0x00465190",
     "?shake_camera@AttackObject@@QAEXM@Z=0x004359D0",
@@ -25826,22 +25826,22 @@ symbol_base = "Udonge_update_action"
 rel32_targets = [
     "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBMH@Z=0x00465190",
     "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
-    "?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ=0x00473DD0",
+    "?resolve_stage_surface_landing_transition@Character@th105@@QAE_NXZ=0x00473DD0",
     "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
-    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
+    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
     "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
     "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
     "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
     "?play_shared_sound@AnimationObject@@QAEXI@Z=0x004359F0",
-    "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+    "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
     "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
     "__ftol2_sse=0x0068A1A0",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
     "?consume_spirit@Character@th105@@QAEXFH@Z=0x0046BF30",
     "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
-    "?try_directional_high_jump@Character@th105@@QAEEH@Z=0x00478EE0",
+    "?try_directional_high_jump@Character@th105@@QAE_NH@Z=0x00478EE0",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
     "?charge_card_gauge@Character@th105@@QAEHH@Z=0x00478DF0",
@@ -25973,7 +25973,7 @@ rel32_targets = [
  "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
  "?is_in_basic_movement_range@th105@@YI_NPAVCharacter@1@@Z=0x0045E0D0",
  "?is_in_hit_reaction@th105@@YI_NPAVCharacter@1@@Z=0x0045E0E0",
- "?is_in_guard_or_recovery_range@th105@@YIHPAVCharacter@1@@Z=0x0045E100",
+ "?is_in_guard_or_recovery_range@th105@@YI_NPAVCharacter@1@@Z=0x0045E100",
  "?set_weather@Environment@@QAEXHE@Z=0x00435CE0",
  "?rebind_selected_input@th105@@YAXHC@Z=0x0043B640",
  "?get_selected_input@th105@@YAPAVCInputManager@@I@Z=0x0043B010",
@@ -26220,7 +26220,7 @@ notes = "41FB80 portrait texture and effect bank binding, complete258-byte targe
 address = "0x0041FB80"
 symbol_base = "?bind_character@CSelect@th105@@QAEXHH@Z"
 rel32_targets = [
- "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+ "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
  "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
  "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
  "@__security_check_cookie@4=0x00689D25",
@@ -26289,7 +26289,7 @@ notes = "Complete455490 owned-string label search; real checked pointer deque it
 
 [[units.exact-first-scenario-label-selection.functions]]
 address = "0x00455490"
-symbol_base = "?select_label@CScenarioData@th105@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+symbol_base = "?select_label@CScenarioData@th105@@QAE_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
 rel32_targets = [
  "?next_command@CScript@@QAEPAVCCommandBase@@XZ=0x00405AC0",
  "?compare@?$char_traits@D@std@@SAHPBD0I@Z=0x00405560",
@@ -26298,7 +26298,7 @@ rel32_targets = [
 ]
 dir32_targets = [
  "___security_cookie=___security_cookie",
- "__ehhandler$?select_label@CScenarioData@th105@@QAEEV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=_scenario_label_selection_eh",
+ "__ehhandler$?select_label@CScenarioData@th105@@QAE_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=_scenario_label_selection_eh",
 ]
 
 [units.exact-first-select-destructor]
@@ -26312,7 +26312,7 @@ notes = "Full845-byte CSelect normal destructor canonical exact through actual p
 [[units.exact-first-select-destructor.functions]]
 address = "0x00424260"
 symbol_base = "??1CSelect@th105@@UAE@XZ"
-rel32_targets = ["?_Tidy@?$deque@PAVCInputManager@@V?$allocator@PAVCInputManager@@@std@@@std@@IAEXXZ=0x00420A80", "??1CInputManager@@UAE@XZ=0x00409D50", "??0CDesignBase@@QAE@XZ=0x004217F0", "??0CInputManager@@QAE@XZ=0x00409CF0", "??1?$vector@HV?$allocator@H@std@@@std@@QAE@XZ=0x0040C240", "??1CDesignBase@@UAE@XZ=0x00421890", "??1CInputManagerCluster@@UAE@XZ=0x00420C10", "??1CSceneBase@th105@@UAE@XZ=0x0041DF50", "??1UiSprite94@th105@@QAE@XZ=0x0040AD50", "??1CTile@@UAE@XZ=0x0040AD50", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90", "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0", "?find_object@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x0040CC50", "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40", "?insert@?$vector@HV?$allocator@H@std@@@std@@QAE?AV?$_Vector_iterator@HV?$allocator@H@std@@@2@V32@ABH@Z=0x0040DEE0", "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390", "?load_palette@AssetFormat@th105@@QAE_NPBDPAVPaletteData@2@E@Z=0x00408F70", "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90", "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z=0x00407160", "?translate@CSpriteEx@@QAEXMMM@Z=0x004073E0", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "__invalid_parameter_noinfo=0x0068A143", "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80", "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090", "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0", "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "??3@YAXPAX@Z=0x006898EA", "??1CSprite@@UAE@XZ=0x0040AD50"]
+rel32_targets = ["?_Tidy@?$deque@PAVCInputManager@@V?$allocator@PAVCInputManager@@@std@@@std@@IAEXXZ=0x00420A80", "??1CInputManager@@UAE@XZ=0x00409D50", "??0CDesignBase@@QAE@XZ=0x004217F0", "??0CInputManager@@QAE@XZ=0x00409CF0", "??1?$vector@HV?$allocator@H@std@@@std@@QAE@XZ=0x0040C240", "??1CDesignBase@@UAE@XZ=0x00421890", "??1CInputManagerCluster@@UAE@XZ=0x00420C10", "??1CSceneBase@th105@@UAE@XZ=0x0041DF50", "??1UiSprite94@th105@@QAE@XZ=0x0040AD50", "??1CTile@@UAE@XZ=0x0040AD50", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?bind_object_alt@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x00420B90", "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0", "?find_object@CDesignBase@@QAEXPAPAVCDesignObjectBase@@H@Z=0x0040CC50", "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40", "?insert@?$vector@HV?$allocator@H@std@@@std@@QAE?AV?$_Vector_iterator@HV?$allocator@H@std@@@2@V32@ABH@Z=0x0040DEE0", "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390", "?load_palette@AssetFormat@th105@@QAE_NPBDPAVPaletteData@2@E@Z=0x00408F70", "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90", "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z=0x00407160", "?translate@CSpriteEx@@QAEXMMM@Z=0x004073E0", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "__invalid_parameter_noinfo=0x0068A143", "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80", "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090", "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0", "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70", "??3@YAXPAX@Z=0x006898EA", "??1CSprite@@UAE@XZ=0x0040AD50"]
 dir32_targets = ["_title_color_vtable_anchor=_title_color_vtable_anchor_external", "__ehhandler$??1CSelect@th105@@UAE@XZ=_select_destructor_eh", "___security_cookie=___security_cookie", "??_7CSelect@th105@@6B@=??_7CSelect@th105@@6B@", "??_7CNumberColorLifetime@th105@@6B@=??_7IColor@@6B@", "??1CSprite@@UAE@XZ=_ui_sprite_icf_dtor_callback"]
 
 [units.exact-first-replay-storage-constructor]
@@ -26398,7 +26398,7 @@ notes = "Complete447080 result-menu selected portrait/list refresh."
 address = "0x00447080"
 symbol_base = "?refresh_selected_character@CMenuResult@th105@@AAEXXZ"
 rel32_targets = [
- "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+ "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
  "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
  "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
  "?item_count@CFileList@th105@@QBEHXZ=0x004395E0",
@@ -26572,7 +26572,7 @@ notes = "Complete465420 Fighter cutin resource destruction; actual0x94 sprite li
 [[units.exact-first-fighter-cutin-lifetime.functions]]
 address = "0x00465420"
 symbol_base = "??1SpellCutIn@th105@@QAE@XZ"
-rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70"]
+rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70"]
 dir32_targets = [
  "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
  "__ehhandler$??1SpellCutIn@th105@@QAE@XZ=__ehhandler$??1ScenarioRenderEntry@th105@@QAE@XZ",
@@ -26642,13 +26642,13 @@ rel32_targets = [
  "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640",
  "?save@ScoreData@th105@@QAEXXZ=0x0042D3F0",
  "?shutdown@CNetworkUDP@th105@@QAEXXZ=0x00412FD0",
- "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+ "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
  "?destroy_shared_battle_runtime@th105@@YAXXZ=0x004394E0",
  "?shutdown_profile_ui@th105@@YAEXZ=0x004402E0",
  "?clear_common_resources@CommonSpellResources@th105@@QAEXXZ=0x00433990",
  "?shutdown_scene_auxiliary@th105@@YAXXZ=0x006654C0",
  "?release_name_texture@PlayerSlotRecord@th105@@QAEXXZ=0x00431390",
- "?release_handle@WaveServiceLifetime@th105@@QAEEI@Z=0x00401BD0",
+ "?release_handle@WaveServiceLifetime@th105@@QAE_NI@Z=0x00401BD0",
  "?save_config@GameConfig@th105@@QAEXXZ=0x00427390",
  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
 ]
@@ -26696,15 +26696,15 @@ rel32_targets = [
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
     "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBMH@Z=0x00465190",
     "?set_secondary_animation_alpha@CharacterObject@@QAEXE@Z=0x00496370",
-    "?count_projectile_graze@?$CharacterObjectEx@VMarisa@@VMarisaObject@@@@QAEEH@Z=0x004963A0",
+    "?count_projectile_graze@?$CharacterObjectEx@VMarisa@@VMarisaObject@@@@QAE_NH@Z=0x004963A0",
     "?replace_secondary_animation@CharacterObject@@QAEXFMHHH@Z=0x00496420",
     "?turn_heading_toward_related@CharacterObject@@QAEXMMM@Z=0x004E0BF0",
     "?spawn_parented_related_object@?$CharacterObjectEx@VMarisa@@VMarisaObject@@@@QAEPAXHMMCCPBMH@Z=0x004FCA60",
     "?update_ping_pong_motion_and_periodic_spawn@?$CharacterObjectEx@VMarisa@@VMarisaObject@@@@QAEXXZ=0x0053CBC0",
-    "?scatter_if_owner_hit@?$CharacterObjectEx@VMarisa@@VMarisaObject@@@@QAEEHHH@Z=0x005575C0",
+    "?scatter_if_owner_hit@?$CharacterObjectEx@VMarisa@@VMarisaObject@@@@QAE_NHHH@Z=0x005575C0",
     "?position_relative_to_owner_offsets@?$CharacterObjectEx@VMarisa@@VMarisaObject@@@@QAEPAVCharacter@th105@@HH@Z=0x005B0400",
     "?spawn_unparented_related_object@?$CharacterObjectEx@VMarisa@@VMarisaObject@@@@QAEPAXHMMCCPBMH@Z=0x0064CCB0",
-    "?count_recoverable_clash@?$CharacterObjectEx@VMarisa@@VMarisaObject@@@@QAEEH@Z=0x0064CD00",
+    "?count_recoverable_clash@?$CharacterObjectEx@VMarisa@@VMarisaObject@@@@QAE_NH@Z=0x0064CD00",
 ]
 dir32_targets = [
     "__real@3c23d70a=_marisa_object_update_006c4680",
@@ -26885,14 +26885,14 @@ rel32_targets = [
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
     "?square_float_value@th105@@YAMM@Z=0x00406580",
     "__ftol2_sse=0x0068A1A0",
-    "?scatter_if_owner_hit@?$CharacterObjectEx@VUdonge@@VUdongeObject@@@@QAEEHHH@Z=0x005575C0",
+    "?scatter_if_owner_hit@?$CharacterObjectEx@VUdonge@@VUdongeObject@@@@QAE_NHHH@Z=0x005575C0",
     "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
-    "?count_recoverable_clash@?$CharacterObjectEx@VUdonge@@VUdongeObject@@@@QAEEH@Z=0x0064CD00",
+    "?count_recoverable_clash@?$CharacterObjectEx@VUdonge@@VUdongeObject@@@@QAE_NH@Z=0x0064CD00",
     "?spawn_unparented_related_object@?$CharacterObjectEx@VUdonge@@VUdongeObject@@@@QAEPAXHMMCCPBMH@Z=0x0064CCB0",
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
     "?replace_secondary_animation@CharacterObject@@QAEXFMHHH@Z=0x00496420",
     "?turn_heading_toward_related@CharacterObject@@QAEXMMM@Z=0x004E0BF0",
-    "?count_projectile_graze@?$CharacterObjectEx@VUdonge@@VUdongeObject@@@@QAEEH@Z=0x004963A0",
+    "?count_projectile_graze@?$CharacterObjectEx@VUdonge@@VUdongeObject@@@@QAE_NH@Z=0x004963A0",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
     "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
     "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
@@ -27054,14 +27054,14 @@ rel32_targets = [
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
     "__ftol2_sse=0x0068A1A0",
-    "?scatter_if_owner_hit@?$CharacterObjectEx@VPatchouli@@VPatchouliObject@@@@QAEEHHH@Z=0x005575C0",
+    "?scatter_if_owner_hit@?$CharacterObjectEx@VPatchouli@@VPatchouliObject@@@@QAE_NHHH@Z=0x005575C0",
     "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
-    "?count_recoverable_clash@?$CharacterObjectEx@VPatchouli@@VPatchouliObject@@@@QAEEH@Z=0x0064CD00",
+    "?count_recoverable_clash@?$CharacterObjectEx@VPatchouli@@VPatchouliObject@@@@QAE_NH@Z=0x0064CD00",
     "?spawn_unparented_related_object@?$CharacterObjectEx@VPatchouli@@VPatchouliObject@@@@QAEPAXHMMCCPBMH@Z=0x0064CCB0",
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
     "?replace_secondary_animation@CharacterObject@@QAEXFMHHH@Z=0x00496420",
     "?turn_heading_toward_related@CharacterObject@@QAEXMMM@Z=0x004E0BF0",
-    "?count_projectile_graze@?$CharacterObjectEx@VPatchouli@@VPatchouliObject@@@@QAEEH@Z=0x004963A0",
+    "?count_projectile_graze@?$CharacterObjectEx@VPatchouli@@VPatchouliObject@@@@QAE_NH@Z=0x004963A0",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
     "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
     "?set_attack_bounds@AttackObject@@QAEXHHHHFFF@Z=0x004FC710",
@@ -27075,7 +27075,7 @@ rel32_targets = [
     "?selector_random_range@AnimationObjectBase@@QAEHHH@Z=0x004351A0",
     "?release_secondary_animation_renderer@CharacterObject@@QAEXXZ=0x004963F0",
     "?release_auxiliary_renderer@AnimationObject@@QAEXXZ=0x00520860",
-    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
+    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
     "?shake_camera@AttackObject@@QAEXM@Z=0x004359D0",
 ]
 dir32_targets = [
@@ -27261,14 +27261,14 @@ rel32_targets = [
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
     "__ftol2_sse=0x0068A1A0",
-    "?scatter_if_owner_hit@?$CharacterObjectEx@VSuika@@VSuikaObject@@@@QAEEHHH@Z=0x005575C0",
+    "?scatter_if_owner_hit@?$CharacterObjectEx@VSuika@@VSuikaObject@@@@QAE_NHHH@Z=0x005575C0",
     "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
-    "?count_recoverable_clash@?$CharacterObjectEx@VSuika@@VSuikaObject@@@@QAEEH@Z=0x0064CD00",
+    "?count_recoverable_clash@?$CharacterObjectEx@VSuika@@VSuikaObject@@@@QAE_NH@Z=0x0064CD00",
     "?spawn_unparented_related_object@?$CharacterObjectEx@VSuika@@VSuikaObject@@@@QAEPAXHMMCCPBMH@Z=0x0064CCB0",
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
     "?replace_secondary_animation@CharacterObject@@QAEXFMHHH@Z=0x00496420",
     "?turn_heading_toward_related@CharacterObject@@QAEXMMM@Z=0x004E0BF0",
-    "?count_projectile_graze@?$CharacterObjectEx@VSuika@@VSuikaObject@@@@QAEEH@Z=0x004963A0",
+    "?count_projectile_graze@?$CharacterObjectEx@VSuika@@VSuikaObject@@@@QAE_NH@Z=0x004963A0",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
     "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
     "?set_attack_bounds@AttackObject@@QAEXHHHHFFF@Z=0x004FC710",
@@ -27466,13 +27466,13 @@ rel32_targets = [
     "lookup_orientation_cosine_quantized_abs=0x004063D0",
     "atan2_degrees=0x00406540",
     "__ftol2_sse=0x0068A1A0",
-    "?scatter_if_owner_hit@?$CharacterObjectEx@VAlice@@VAliceObject@@@@QAEEHHH@Z=0x005575C0",
+    "?scatter_if_owner_hit@?$CharacterObjectEx@VAlice@@VAliceObject@@@@QAE_NHHH@Z=0x005575C0",
     "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
-    "?count_recoverable_clash@?$CharacterObjectEx@VAlice@@VAliceObject@@@@QAEEH@Z=0x0064CD00",
+    "?count_recoverable_clash@?$CharacterObjectEx@VAlice@@VAliceObject@@@@QAE_NH@Z=0x0064CD00",
     "?spawn_unparented_related_object@?$CharacterObjectEx@VAlice@@VAliceObject@@@@QAEPAXHMMCCPBMH@Z=0x0064CCB0",
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
     "?turn_heading_toward_related@CharacterObject@@QAEXMMM@Z=0x004E0BF0",
-    "?count_projectile_graze@?$CharacterObjectEx@VAlice@@VAliceObject@@@@QAEEH@Z=0x004963A0",
+    "?count_projectile_graze@?$CharacterObjectEx@VAlice@@VAliceObject@@@@QAE_NH@Z=0x004963A0",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
     "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
     "?set_attack_bounds@AttackObject@@QAEXHHHHFFF@Z=0x004FC710",
@@ -27486,8 +27486,8 @@ rel32_targets = [
     "square_int_value=0x004065A0",
     "sqrt_float_value=0x00478DD0",
     "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
-    "?update_owner_tracking_and_proximity@AliceObject@@QAEEXZ=0x004FC900",
-    "?update_from_owner_and_target@AliceObject@@QAEEF@Z=0x004FC7C0",
+    "?update_owner_tracking_and_proximity@AliceObject@@QAE_NXZ=0x004FC900",
+    "?update_from_owner_and_target@AliceObject@@QAE_NF@Z=0x004FC7C0",
     "?play_shared_sound@AnimationObject@@QAEXI@Z=0x004359F0",
     "AliceUpdateOwnerView_shake_camera=0x004359D0",
 ]
@@ -27735,21 +27735,21 @@ rel32_targets = [
     "?charge_card_gauge@Character@th105@@QAEHH@Z=0x00478DF0",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
     "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
-    "?try_directional_high_jump@Character@th105@@QAEEH@Z=0x00478EE0",
+    "?try_directional_high_jump@Character@th105@@QAE_NH@Z=0x00478EE0",
     "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
     "?consume_spirit@Character@th105@@QAEXFH@Z=0x0046BF30",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
-    "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+    "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
     "?play_shared_sound@AnimationObject@@QAEXI@Z=0x004359F0",
     "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
     "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
     "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
-    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
+    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
     "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
-    "?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ=0x00473DD0",
+    "?resolve_stage_surface_landing_transition@Character@th105@@QAE_NXZ=0x00473DD0",
     "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBMH@Z=0x00465190",
     "__ftol2_sse=0x0068A1A0",
 ]
@@ -27938,21 +27938,21 @@ rel32_targets = [
     "?charge_card_gauge@Character@th105@@QAEHH@Z=0x00478DF0",
     "?play_character_sound@AttackObject@@QAEXI@Z=0x0045C030",
     "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
-    "?try_directional_high_jump@Character@th105@@QAEEH@Z=0x00478EE0",
+    "?try_directional_high_jump@Character@th105@@QAE_NH@Z=0x00478EE0",
     "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
     "?consume_spirit@Character@th105@@QAEXFH@Z=0x0046BF30",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
-    "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+    "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
     "?play_shared_sound@AnimationObject@@QAEXI@Z=0x004359F0",
     "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
     "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
     "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
-    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
+    "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
     "?advance_animation@AnimationObject@@QAEEXZ=0x004351C0",
     "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
-    "?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ=0x00473DD0",
+    "?resolve_stage_surface_landing_transition@Character@th105@@QAE_NXZ=0x00473DD0",
     "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBMH@Z=0x00465190",
     "__ftol2_sse=0x0068A1A0",
     "?is_in_hit_reaction@th105@@YI_NPAVCharacter@1@@Z=0x0045E0E0",
@@ -28348,7 +28348,7 @@ rel32_targets = [
   "__ftol2_sse=0x0068A1A0",
   "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
-  "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+  "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
   "?emit_effect_at_collision_center@CBattleManagerBase@th105@@QAEXFE@Z=0x0046B650",
   "?calculate_scaled_hit_damage@AttackObject@@QAEHXZ=0x0045C0B0",
   "?add_card_gauge@Character@th105@@QAEXF@Z=0x0045CED0",
@@ -28389,8 +28389,8 @@ rel32_targets = [
   "??3@YAXPAX@Z=0x006898EA",
   "??2@YAPAXI@Z=0x00689DCB",
   "?clear_common_resources@CommonSpellResources@th105@@QAEXXZ=0x00433990",
-  "?reload_common_resources@CommonSpellResources@th105@@QAEEEEE@Z=0x00434AC0",
-  "?load_character_card_resources@SpellCardResources@th105@@QAEEHCE@Z=0x00434A10",
+  "?reload_common_resources@CommonSpellResources@th105@@QAE_NEEE@Z=0x00434AC0",
+  "?load_character_card_resources@SpellCardResources@th105@@QAE_NHCE@Z=0x00434A10",
   "?select_filter@CProfileDeckEdit@th105@@AAEXC@Z=0x00449E90",
   "?saved_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@FV?$allocator@F@std@@@std@@PAV34@H@Z=0x00431E50",
   "?import_deck_counts@CProfileDeckEdit@th105@@QAEXABV?$deque@FV?$allocator@F@std@@@std@@@Z=0x00449BE0",
@@ -28449,7 +28449,7 @@ notes = "Exact 439-byte selected-card display callable at 0x00448B40. Class-type
 address = "0x00448B40"
 symbol_base = "?show_record@CProfileDeckEdit@th105@@AAEXPAUSpellCardRecord@2@@Z"
 rel32_targets = [
- "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+ "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner@2@IIPAI2@Z=0x00404D00",
 ]
 
@@ -28465,7 +28465,7 @@ notes = "Genuine wave resource deletion plus source handle recycler in CIL and r
 
 [[units.exact-first-wave-resource-release-linked.functions]]
 address = "0x00401BD0"
-symbol_base = "?release_handle@WaveServiceLifetime@th105@@QAEEI@Z"
+symbol_base = "?release_handle@WaveServiceLifetime@th105@@QAE_NI@Z"
 rel32_targets = ["?lookup_token@?$CHandleManager@PAVCDSBuffer@@@@QAEPAPAVCDSBuffer@@I@Z=0x00417800", "?release@?$CHandleManager@PAVCDSBuffer@@@@QAEXI@Z=0x00405200"]
 
 [units.exact-first-battle-menu-constructor]
@@ -28582,11 +28582,11 @@ address = "0x00462CE0"
 symbol_base = "??1Character@th105@@UAE@XZ"
 rel32_targets = [
  "__invalid_parameter_noinfo=0x0068A143",
- "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+ "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
  "?_Xran@?$vector@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@std@@KAXXZ=0x0040C350",
  "?erase@?$vector@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@2@V32@0@Z=0x0040C270",
  "?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ=0x00413A90",
- "?release_handle@WaveServiceLifetime@th105@@QAEEI@Z=0x00401BD0",
+ "?release_handle@WaveServiceLifetime@th105@@QAE_NI@Z=0x00401BD0",
  "??_V@YAXPAX@Z=0x0068AA26",
  "??3@YAXPAX@Z=0x006898EA",
  "?erase@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z=0x0043D270",
@@ -28729,7 +28729,7 @@ symbol_base = "??0GuideOverlay@th105@@QAE@XZ"
 [[units.exact-first-guide-overlay-lifetime.functions]]
 address = "0x0043F330"
 symbol_base = "??1GuideOverlay@th105@@QAE@XZ"
-rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70"]
+rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70"]
 
 [units.exact-first-default-deck-csv]
 kind = "probe"
@@ -28858,7 +28858,7 @@ rel32_targets = [
  "??0SpellCardResources@th105@@QAE@XZ=0x0042E880",
  "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20",
  "__invalid_parameter_noinfo=0x0068A143",
- "?load_character_card_resources@SpellCardResources@th105@@QAEEHCE@Z=0x00434A10",
+ "?load_character_card_resources@SpellCardResources@th105@@QAE_NHCE@Z=0x00434A10",
  "?find_local_then_common_spell_record@SpellCardResources@th105@@QAEPAUSpellCardRecord@2@H@Z=0x00432D20",
  "_sprintf_s=0x0068B35B",
  "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042AA90",
@@ -29077,7 +29077,7 @@ rel32_targets = [
  "?_Buynode@?$list@UScenarioRenderEntry@th105@@V?$allocator@UScenarioRenderEntry@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@UScenarioRenderEntry@th105@@V?$allocator@UScenarioRenderEntry@th105@@@std@@@2@PAU342@0ABUScenarioRenderEntry@th105@@@Z=0x00455BE0",
  "?_Incsize@?$list@UScenarioRenderEntry@th105@@V?$allocator@UScenarioRenderEntry@th105@@@std@@@std@@IAEXI@Z=0x00455E50",
  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner@2@IIPAI2@Z=0x00404D00",
- "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+ "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
  "__invalid_parameter_noinfo=0x0068A143",
 ]
 
@@ -29095,7 +29095,7 @@ symbol_base = "??1RenderTimelineEntry@th105@@QAE@XZ"
 rel32_targets = [
  "?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ=0x00413A90",
  "?_Tidy@?$deque@VCSpriteEx@@V?$allocator@VCSpriteEx@@@std@@@std@@IAEXXZ=0x00420AF0",
- "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+ "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
  "__invalid_parameter_noinfo=0x0068A143",
 ]
 
@@ -30034,7 +30034,7 @@ notes = "TH105 1.06a exact 881-byte CMenuConnect address-list loader."
 address = "0x00443130"
 symbol_base = "?load_address_list@CMenuConnect@th105@@AAE_NXZ"
 rel32_targets = [
- "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+ "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
  "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90",
  "??_U@YAPAXI@Z=0x00665B8A",
  "_strtok_s=0x0068B1BC",
@@ -30064,7 +30064,7 @@ notes = "Complete 714-byte connect history list loader. Releasing the raw textur
 address = "0x004434B0"
 symbol_base = "?load_history_list@CMenuConnect@th105@@AAE_NXZ"
 rel32_targets = [
- "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+ "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
  "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90",
  "__invalid_parameter_noinfo=0x0068A143",
  "?_Growmap@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXI@Z=0x0040FE30",
@@ -30199,9 +30199,9 @@ preserve_public_members = ["?initialize@ApplicationState@th105@@QAE_NPBUApplicat
 link_code_targets = [
   "?mt19937_seed_u32@th105@@YAXI@Z=0x00406670",
   "?initialize_renderer@th105@@YA_NXZ=0x00401430",
-  "?initialize_direct_input@th105@@YGEPAUHWND__@@PAUHINSTANCE__@@@Z=0x0040D360",
-  "?initialize_keyboard_device@th105@@YAEXZ=0x0040D560",
-  "?initialize_gamepad_devices@th105@@YAEXZ=0x0040D620",
+  "?initialize_direct_input@th105@@YG_NPAUHWND__@@PAUHINSTANCE__@@@Z=0x0040D360",
+  "?initialize_keyboard_device@th105@@YA_NXZ=0x0040D560",
+  "?initialize_gamepad_devices@th105@@YA_NXZ=0x0040D620",
   "?initialize_ime_window_state@th105@@YAXXZ=0x0040E780",
   "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640",
   "_bootstrap_control_thread@4=0x00408800",
@@ -30259,7 +30259,7 @@ notes = "Exact mouse initializer and private EAX error reporter in the actual st
 
 [[units.exact-first-directinput-mouse-bootstrap.functions]]
 address = "0x0040D810"
-symbol_base = "?initialize_mouse_device@th105@@YAEXZ"
+symbol_base = "?initialize_mouse_device@th105@@YA_NXZ"
 rel32_targets = ["?report_direct_input_error@th105@@YAHPBD@Z=0x0040D540"]
 
 [[units.exact-first-directinput-mouse-bootstrap.functions]]
@@ -30334,7 +30334,7 @@ notes = "Exact 699-byte connection join-state callable and both dispatch tables.
 address = "0x00444490"
 symbol_base = "?update_join@CMenuConnect@th105@@AAE_NXZ"
 switch_payload = { size = 760, sha256 = "1a11457cc5956e11c54f901a512b01186c4a8270c9815f09a597114fe523311b", alignment_hex = "90", table_offset = 700, table_entries = 11, jump_offset = 17, additional_tables = [{ alignment_hex = "", table_offset = 744, table_entries = 4, jump_offset = 40 }] }
-rel32_targets = ["?update_join_address@CMenuConnect@th105@@AAEXXZ=0x00442CE0", "?update_join_list@CMenuConnect@th105@@AAEXXZ=0x004430D0", "?update_join_clipboard@CMenuConnect@th105@@AAEXXZ=0x004424D0", "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640", "?update_profile_message@Menu@th105@@IAEHXZ=0x0043F6E0", "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810", "?start_joining@CMenuConnect@th105@@AAEDXZ=0x004425D0", "?status@CNetworkUDP@th105@@QAEHXZ=0x00415D50", "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0", "?play_system_sound@th105@@YAXI@Z=0x0043B1A0", "?hide_profile_message@Menu@th105@@IAEXXZ=0x0043F8D0", "_clear_network_session=0x0043B0A0", "?remember_endpoint@CMenuConnect@th105@@AAEXXZ=0x00443D70", "?update_profile_confirmation@Menu@th105@@IAEHXZ=0x0043F870"]
+rel32_targets = ["?update_join_address@CMenuConnect@th105@@AAEXXZ=0x00442CE0", "?update_join_list@CMenuConnect@th105@@AAEXXZ=0x004430D0", "?update_join_clipboard@CMenuConnect@th105@@AAEXXZ=0x004424D0", "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640", "?update_profile_message@Menu@th105@@IAEHXZ=0x0043F6E0", "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810", "?start_joining@CMenuConnect@th105@@AAE_NXZ=0x004425D0", "?status@CNetworkUDP@th105@@QAEHXZ=0x00415D50", "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0", "?play_system_sound@th105@@YAXI@Z=0x0043B1A0", "?hide_profile_message@Menu@th105@@IAEXXZ=0x0043F8D0", "_clear_network_session=0x0043B0A0", "?remember_endpoint@CMenuConnect@th105@@AAEXXZ=0x00443D70", "?update_profile_confirmation@Menu@th105@@IAEHXZ=0x0043F870"]
 
 [units.exact-first-connect-endpoint-actions]
 kind = "probe"
@@ -30460,7 +30460,7 @@ notes = "Browse policy, exact at 511 bytes: the confirm branch ends with its own
 [[units.exact-first-replay-menu-browse.functions]]
 address = "0x00446860"
 symbol_base = "?update_browse_state@CMenuReplay@th105@@AAE_NXZ"
-rel32_targets = ["?play_system_sound@th105@@YAXI@Z=0x0043B1A0", "?move_page_forward@MenuCursorState@th105@@QAEXXZ=0x0043F5D0", "?move_page_backward@MenuCursorState@th105@@QAEXXZ=0x0043F560", "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20", "?row_is_directory@CFileList@th105@@QAEEI@Z=0x00439A60", "?enter_directory@CFileList@th105@@QAEXI@Z=0x00439A80", "?refresh_file_list@CMenuReplay@th105@@AAEXXZ=0x00446770", "?row_at@CFileList@th105@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@Z=0x004399A0", "?current_directory@CFileList@th105@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ=0x00439570", "?get_replay_storage@th105@@YAPAUReplayStorage@1@XZ=0x0043B060", "?load@ReplayStorage@th105@@QAE_NPBD@Z=0x0042C5C0", "?go_parent_directory@CFileList@th105@@QAEEXZ=0x004398B0", "__invalid_parameter_noinfo=0x0068A143", "@__security_check_cookie@4=0x00689D25", "?push_back@?$list@HV?$allocator@H@std@@@std@@QAEXABH@Z=0x004229A0", "?back@?$list@HV?$allocator@H@std@@@std@@QAEAAHXZ=0x004509A0", "?pop_back@?$list@HV?$allocator@H@std@@@std@@QAEXXZ=0x004220D0", "?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@PAU342@0ABH@Z=0x00421F30", "?_Incsize@?$list@HV?$allocator@H@std@@@std@@IAEXI@Z=0x00440370", "?pop_back@?$list@HV?$allocator@H@std@@@std@@QAEXXZ=0x004220D0"]
+rel32_targets = ["?play_system_sound@th105@@YAXI@Z=0x0043B1A0", "?move_page_forward@MenuCursorState@th105@@QAEXXZ=0x0043F5D0", "?move_page_backward@MenuCursorState@th105@@QAEXXZ=0x0043F560", "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20", "?row_is_directory@CFileList@th105@@QAEEI@Z=0x00439A60", "?enter_directory@CFileList@th105@@QAEXI@Z=0x00439A80", "?refresh_file_list@CMenuReplay@th105@@AAEXXZ=0x00446770", "?row_at@CFileList@th105@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@Z=0x004399A0", "?current_directory@CFileList@th105@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ=0x00439570", "?get_replay_storage@th105@@YAPAUReplayStorage@1@XZ=0x0043B060", "?load@ReplayStorage@th105@@QAE_NPBD@Z=0x0042C5C0", "?go_parent_directory@CFileList@th105@@QAE_NXZ=0x004398B0", "__invalid_parameter_noinfo=0x0068A143", "@__security_check_cookie@4=0x00689D25", "?push_back@?$list@HV?$allocator@H@std@@@std@@QAEXABH@Z=0x004229A0", "?back@?$list@HV?$allocator@H@std@@@std@@QAEAAHXZ=0x004509A0", "?pop_back@?$list@HV?$allocator@H@std@@@std@@QAEXXZ=0x004220D0", "?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@PAU342@0ABH@Z=0x00421F30", "?_Incsize@?$list@HV?$allocator@H@std@@@std@@IAEXI@Z=0x00440370", "?pop_back@?$list@HV?$allocator@H@std@@@std@@QAEXXZ=0x004220D0"]
 
 [units.vc8-string-count-append-origin]
 kind = "probe"
@@ -30747,7 +30747,7 @@ notes = "Complete CMenuConnect normal destructor443C30/315 canonical exact with 
 [[units.exact-first-connect-menu-lifetime.functions]]
 address = "0x00443C30"
 symbol_base = "??1CMenuConnect@th105@@UAE@XZ"
-rel32_targets = ["?shutdown@CFileList@th105@@UAEXXZ=0x0043A0A0", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "??1CDesignBase@@UAE@XZ=0x00421890", "??3@YAXPAX@Z=0x006898EA", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90"]
+rel32_targets = ["?shutdown@CFileList@th105@@UAEXXZ=0x0043A0A0", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70", "??1CDesignBase@@UAE@XZ=0x00421890", "??3@YAXPAX@Z=0x006898EA", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90"]
 dir32_targets = ["__ehhandler$??1CMenuConnect@th105@@UAE@XZ=__ehhandler$??1CMenuConnectLifetime@th105@@UAE@XZ", "??_7CMenuConnect@th105@@6B@=??_7CMenuConnect@th105@@6B@", "??_7CNumber@@6B@=??_7CNumber@@6B@", "??_7CNumberColorLifetime@th105@@6B@=??_7IColor@@6B@", "?g_profile_list@th105@@3VCProfileList@1@A=?g_profile_list@th105@@3VCProfileList@1@A"]
 
 [units.exact-first-wave-service-lifetime]
@@ -31204,7 +31204,7 @@ symbol_base = "?get_floating@?$TNumberValue@PAM@th105@@UAEMXZ"
 
 [[units.cross-v106a-command-gates-family.functions]]
 address = "0x00494450"
-symbol_base = "?try_use_skill_or_system_card@Character@th105@@QAEEH@Z"
+symbol_base = "?try_use_skill_or_system_card@Character@th105@@QAE_NH@Z"
 rel32_targets = [
  "?find@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z=0x0045C320",
  "__invalid_parameter_noinfo=0x0068A143",
@@ -31329,7 +31329,7 @@ edges = [
 
 [[units.gpt-web-design-base-cleanup.functions]]
 address = "0x00404D70"
-symbol_base = "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z"
+symbol_base = "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z"
 rel32_targets = [
  "?lookup_token@TextureHandleManager@th105@@QAEPAPAXI@Z=0x00417800",
  "?release@?$CHandleManager@PAUIDirect3DTexture9@@@@QAEXI@Z=0x00405200",
@@ -31471,7 +31471,7 @@ notes = "TH105 1.06a exact 1106-byte CFileList::finalize; real deque growth (341
 [[units.exact-first-file-list-finalize.functions]]
 address = "0x0043A590"
 symbol_base = "?finalize@CFileList@th105@@UAEXXZ"
-rel32_targets = ["??0TextFontOwner@th105@@QAE@XZ=0x00411430", "_strcpy_s=0x0068AD95", "?configure@TextFontOwner@th105@@QAEXPBUTextFontConfig@2@@Z=0x004115A0", "__invalid_parameter_noinfo=0x0068A143", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ=0x00413A90", "?_Tidy@?$deque@VCTile@@V?$allocator@VCTile@@@std@@@std@@IAEXXZ=0x00420AF0", "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x00408A50", "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner@2@IIPAI2@Z=0x00404D00", "?push_back@?$deque@IV?$allocator@I@std@@@std@@QAEXABI@Z=0x00417240", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?_Growmap@?$deque@VCTile@@V?$allocator@VCTile@@@std@@@std@@IAEXI@Z=0x00439D70", "??2@YAPAXI@Z=0x00689DCB", "??0CTile@@QAE@ABV0@@Z=0x004396A0", "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0", "??3@YAXPAX@Z=0x006898EA", "??1TextFontOwner@th105@@QAE@XZ=0x004114C0", "@__security_check_cookie@4=0x00689D25"]
+rel32_targets = ["??0TextFontOwner@th105@@QAE@XZ=0x00411430", "_strcpy_s=0x0068AD95", "?configure@TextFontOwner@th105@@QAEXPBUTextFontConfig@2@@Z=0x004115A0", "__invalid_parameter_noinfo=0x0068A143", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70", "?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ=0x00413A90", "?_Tidy@?$deque@VCTile@@V?$allocator@VCTile@@@std@@@std@@IAEXXZ=0x00420AF0", "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x00408A50", "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner@2@IIPAI2@Z=0x00404D00", "?push_back@?$deque@IV?$allocator@I@std@@@std@@QAEXABI@Z=0x00417240", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?_Growmap@?$deque@VCTile@@V?$allocator@VCTile@@@std@@@std@@IAEXI@Z=0x00439D70", "??2@YAPAXI@Z=0x00689DCB", "??0CTile@@QAE@ABV0@@Z=0x004396A0", "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0", "??3@YAXPAX@Z=0x006898EA", "??1TextFontOwner@th105@@QAE@XZ=0x004114C0", "@__security_check_cookie@4=0x00689D25"]
 
 [[units.exact-first-file-list-finalize.functions]]
 address = "0x00439D70"
@@ -31505,7 +31505,7 @@ enable_gs = true
 notes = "Complete91-byte CFileList parent-navigation policy; ordinary91 still uses high-byte slash local versus native low byte. Real-library LTCG123 is closed negative; no char array/union or forced helper boundary."
 [[units.exact-first-file-list-parent.functions]]
 address = "0x004398B0"
-symbol_base = "?go_parent_directory@CFileList@th105@@QAEEXZ"
+symbol_base = "?go_parent_directory@CFileList@th105@@QAE_NXZ"
 rel32_targets = ["?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z=0x00405C00", "?find_last_of@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z=0x004395F0", "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z=0x00402290"]
 
 
@@ -32890,7 +32890,7 @@ notes = "Exact 178-byte character preview callable. Uses the actual CProfileChar
 [[units.exact-first-profile-character-preview.functions]]
 address = "0x004484F0"
 symbol_base = "?refresh_character_preview@CProfileCharacterSelect@th105@@AAEXXZ"
-rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80", "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90", "@__security_check_cookie@4=0x00689D25"]
+rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70", "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80", "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?load_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90", "@__security_check_cookie@4=0x00689D25"]
 dir32_targets = ["_profile_stand_path_format=_scenario_stand_path_format"]
 
 [[units.cross-v106a-info-manager-base-lifetime.functions]]
@@ -33044,8 +33044,8 @@ notes = "Complete 620-byte fighter outcome selector; exact 620/620 canonical byt
 address = "0x0045E120"
 symbol_base = "?select_guard_outcome@Character@th105@@QAEHI@Z"
 rel32_targets = [
- "?is_in_guard_or_recovery_range@th105@@YIHPAVCharacter@1@@Z=0x0045E100",
- "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+ "?is_in_guard_or_recovery_range@th105@@YI_NPAVCharacter@1@@Z=0x0045E100",
+ "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
  "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
 ]
 dir32_targets = [
@@ -33329,11 +33329,11 @@ notes = "Exact 333-byte ProfileEditor selection update. DesignTextureHandle rele
 address = "0x00427C60"
 symbol_base = "?update_selection@ProfileEditor@th105@@QAECXZ"
 rel32_targets = [
-  "?consume_submit_request@ProfileMenuController@th105@@QAEEXZ=0x0040EDC0",
+  "?consume_submit_request@ProfileMenuController@th105@@QAE_NXZ=0x0040EDC0",
   "?set_editing@ProfileMenuController@th105@@QAEXE@Z=0x0040E7F0",
   "?read_edit_text@ProfileMenuController@th105@@QAEPADXZ=0x0040EB60",
   "?take_composition_update@ProfileMenuController@th105@@QAEPADXZ=0x0040EB70",
-  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAE_NI@Z=0x00404D70",
   "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPAUTextFontOwner@2@IIPAI2@Z=0x00404D00",
   "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0",
 ]
@@ -33989,8 +33989,8 @@ rel32_targets = [
   "?emit_effect@AnimationObject@@QAEXFMMEH@Z=0x00435240",
   "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
   "?set_story_card_banner@Character@th105@@QAEXH@Z=0x0045D110",
-  "?has_crossed_stage_surface_while_descending@AnimationObject@@QAEHXZ=0x005F9310",
-  "?is_y_at_or_below_stage_surface@th105@@YIHPAVAnimationObject@@@Z=0x00435DC0",
+  "?has_crossed_stage_surface_while_descending@AnimationObject@@QAE_NXZ=0x005F9310",
+  "?is_y_at_or_below_stage_surface@th105@@YI_NPAVAnimationObject@@@Z=0x00435DC0",
   "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
   "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
@@ -33998,14 +33998,14 @@ rel32_targets = [
   "?show_spell_background@Character@th105@@QAEXCF@Z=0x0045F560",
   "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
   "?reset_transform@AnimationObjectBase@@QAEXXZ=0x00435110",
-  "?resolve_stage_surface_landing_transition@Character@th105@@QAEEXZ=0x00473DD0",
+  "?resolve_stage_surface_landing_transition@Character@th105@@QAE_NXZ=0x00473DD0",
   "?selector_random_range@AnimationObjectBase@@QAEHHH@Z=0x004351A0",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?request_time_stop@Character@th105@@QAEXF@Z=0x004776C0",
   "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBMH@Z=0x00465190",
   "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBMH@Z=0x00465190",
   "?sqrt_float_value@th105@@YAMM@Z=0x00478DD0",
-  "?try_directional_high_jump@Character@th105@@QAEEH@Z=0x00478EE0",
+  "?try_directional_high_jump@Character@th105@@QAE_NH@Z=0x00478EE0",
   "?update_common_action_state@CharacterEx@th105@@QAEXXZ=0x004740C0",
   "?zero_velocity_acceleration@Character@th105@@QAEXXZ=0x0045AF40",
   "__ftol2_sse=0x0068A1A0",
@@ -34487,9 +34487,9 @@ link_code_addresses = ["?enumerate_gamepad_device@th105@@YGHPBUEnumDeviceInstanc
 link_code_targets = [
   "?mt19937_seed_u32@th105@@YAXI@Z=0x00406670",
   "?initialize_renderer@th105@@YA_NXZ=0x00401430",
-  "?initialize_direct_input@th105@@YGEPAUHWND__@@PAUHINSTANCE__@@@Z=0x0040D360",
-  "?initialize_keyboard_device@th105@@YAEXZ=0x0040D560",
-  "?initialize_mouse_device@th105@@YAEXZ=0x0040D810",
+  "?initialize_direct_input@th105@@YG_NPAUHWND__@@PAUHINSTANCE__@@@Z=0x0040D360",
+  "?initialize_keyboard_device@th105@@YA_NXZ=0x0040D560",
+  "?initialize_mouse_device@th105@@YA_NXZ=0x0040D810",
   "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640",
   "_bootstrap_control_thread@4=0x00408800",
   "_bootstrap_graphics_thread@4=0x00408820",
@@ -34507,7 +34507,7 @@ rel32_targets = [
   "?initialize_graphics@th105@@YG_NPAUHWND__@@HH_N@Z=0x004147E0",
   "?initialize_audio@th105@@YG_NPAUHWND__@@UBootstrapAudioOptions@1@@Z=0x00418670",
   "?initialize_ime_window_state@th105@@YAXXZ=0x0040E780",
-  "?initialize_gamepad_devices@th105@@YAEXZ=0x0040D620",
+  "?initialize_gamepad_devices@th105@@YA_NXZ=0x0040D620",
 ]
 
 [[units.exact-first-application-bootstrap-linked.functions]]
@@ -34533,7 +34533,7 @@ symbol_base = "?initialize_ime_window_state@th105@@YAXXZ"
 
 [[units.exact-first-application-bootstrap-linked.functions]]
 address = "0x0040D620"
-symbol_base = "?initialize_gamepad_devices@th105@@YAEXZ"
+symbol_base = "?initialize_gamepad_devices@th105@@YA_NXZ"
 private_static_leaf = true
 private_unexported_global = true
 private_from = { caller = "0x00407DA0", site = "0x00407EA0", source_file = "src/platform/ApplicationBootstrap.cpp", via = [] }

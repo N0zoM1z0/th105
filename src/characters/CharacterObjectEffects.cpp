@@ -15,7 +15,7 @@ namespace th105 {
 } // namespace th105
 
 // Replace an eligible projectile with a burst and its flash during the order window.
-unsigned char KomachiObject::spawn_burst_if_ordered()
+bool KomachiObject::spawn_burst_if_ordered()
 {
     if (owner_character->orb_burst_ticks) {
         float params[3];
@@ -29,9 +29,9 @@ unsigned char KomachiObject::spawn_burst_if_ordered()
         owner_character->object_manager->spawn_object(0, attack_state.credited_fighter,
                                                       Komachi::BURSTABLE_ORB, position_x,
                                                       position_y, facing, 1, params, 3);
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }
 
 using namespace th105;
@@ -180,29 +180,29 @@ void CharacterObjectEx<FighterType, ObjectType>::update_ping_pong_motion_and_per
 }
 
 template <typename FighterType, typename ObjectType>
-unsigned char CharacterObjectEx<FighterType, ObjectType>::scatter_if_owner_hit(int scatter_on,
-                                                                               int big_orb_count,
-                                                                               int small_orb_count)
+bool CharacterObjectEx<FighterType, ObjectType>::scatter_if_owner_hit(int scatter_on,
+                                                                      int big_orb_count,
+                                                                      int small_orb_count)
 {
     if (scatter_on == ScatterOnOwnerHit) {
         short const owner_state = owner_character->current_action;
         if (owner_state <= FighterLastBeforeHitReaction ||
             owner_state >= FighterStandingGuardFirst) {
-            return 0;
+            return false;
         }
     } else {
         if (scatter_on != ScatterOnOwnerAirHit) {
-            return 0;
+            return false;
         }
         short const owner_state = owner_character->current_action;
         if (owner_state > FighterAirHit) {
             if (owner_state < FighterStandingGuardFirst) {
                 // Accepted scatter_on-one owner action window.
             } else {
-                return 0;
+                return false;
             }
         } else {
-            return 0;
+            return false;
         }
     }
 
@@ -218,7 +218,7 @@ unsigned char CharacterObjectEx<FighterType, ObjectType>::scatter_if_owner_hit(i
             emit_effect(CommonEffectSmallOrb, position_x, position_y, facing, 1);
         } while (--count != 0);
     }
-    return 1;
+    return true;
 }
 
 #define TH105_OBJECT_HELPERS(Fighter)                                                            \
@@ -230,8 +230,7 @@ unsigned char CharacterObjectEx<FighterType, ObjectType>::scatter_if_owner_hit(i
     CharacterObjectEx<Fighter, Fighter##Object>::position_relative_to_owner_offsets(int, int);   \
     template void                                                                                \
     CharacterObjectEx<Fighter, Fighter##Object>::update_ping_pong_motion_and_periodic_spawn();   \
-    template unsigned char CharacterObjectEx<Fighter, Fighter##Object>::scatter_if_owner_hit(    \
-        int, int, int);
+    template bool CharacterObjectEx<Fighter, Fighter##Object>::scatter_if_owner_hit(int, int, int);
 
 TH105_OBJECT_HELPERS(Reimu)
 TH105_OBJECT_HELPERS(Marisa)

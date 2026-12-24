@@ -87,7 +87,7 @@ __forceinline void Remilia::normal_jump(float vx, float vy)
     }
     if (sequence_index > 0) {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -117,7 +117,7 @@ __forceinline void Remilia::recovery_jump(float vx, float vy)
         resolve_stage_surface_landing_transition();
     else {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             select_sequence(3);
@@ -226,8 +226,7 @@ __forceinline void Remilia::air_shot_b(float low, float high, int x, double y)
     if (!input_b)
         button_held = 0;
     velocity_y -= acceleration_y;
-    if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-        sequence_index < 2) {
+    if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
         select_sequence(2);
         air_action_count = 0;
         position_y = stage_surface_height_at_x(this);
@@ -472,7 +471,7 @@ __forceinline void Remilia::diving_sealing_fear(float vx)
             spawn_owned_object_via_manager(RemiliaObjectSealingFear, position_x, position_y + 100.0,
                                            facing, -1, params, 3);
         }
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             next_sequence_block();
             shake_camera(8.0f);
             play_character_sound(18);
@@ -518,7 +517,7 @@ __forceinline void Remilia::diving_sealing_fear(float vx)
         if (velocity_x > 0.0f)
             velocity_x = 0.0f;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             select_sequence(6);
@@ -710,7 +709,7 @@ __forceinline void Remilia::teleport_story_vampire_swoop(float vx, float vy)
         }
     }
     if (advance_animation()) {
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()))
+        if (has_crossed_stage_surface_while_descending())
             set_action(FighterStoryIdle);
         else {
             set_action(FighterStoryFall);
@@ -818,7 +817,7 @@ void Remilia::update_action()
         if (acceleration_y == 0.0f)
             acceleration_y = 0.6f;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -850,7 +849,7 @@ void Remilia::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index == 1 || sequence_index == 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 select_sequence(3);
                 position_y = stage_surface_height_at_x(this);
@@ -881,7 +880,7 @@ void Remilia::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index == 1 || sequence_index == 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 select_sequence(3);
                 position_y = stage_surface_height_at_x(this);
@@ -909,7 +908,7 @@ void Remilia::update_action()
     case FighterAirDashForward:
         if (sequence_index == 2)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -933,7 +932,7 @@ void Remilia::update_action()
     case FighterAirDashBack:
         if (sequence_index == 2)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -968,13 +967,13 @@ void Remilia::update_action()
     case FighterHighJumpNeutral:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -995,13 +994,13 @@ void Remilia::update_action()
     case FighterHighJumpForward:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1022,13 +1021,13 @@ void Remilia::update_action()
     case FighterHighJumpBack:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1049,13 +1048,13 @@ void Remilia::update_action()
     case FighterDashHighJump:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1076,13 +1075,13 @@ void Remilia::update_action()
     case FighterDashHighJumpForward:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1109,7 +1108,7 @@ void Remilia::update_action()
         }
         if (sequence_index == 3 || sequence_index == 4)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             velocity_y = 0.0f;
             if (sequence_index == 1 || sequence_index == 2) {
@@ -1178,13 +1177,13 @@ void Remilia::update_action()
     case FighterBorderEscapeJump:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1205,13 +1204,13 @@ void Remilia::update_action()
     case FighterBorderEscapeJumpForward:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1232,13 +1231,13 @@ void Remilia::update_action()
     case FighterBorderEscapeJumpBack:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1288,12 +1287,11 @@ void Remilia::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            sequence_time % 5 == 0)
+        if (!is_y_at_or_below_stage_surface(this) && sequence_time % 5 == 0)
             dash_dust(true);
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 acceleration_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
@@ -1318,7 +1316,7 @@ void Remilia::update_action()
     case FighterAirBorderEscapeBack:
         if (sequence_index == 2)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -1341,7 +1339,7 @@ void Remilia::update_action()
     case FighterAirBorderEscapeForward:
         if (sequence_index == 2)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -1474,7 +1472,7 @@ void Remilia::update_action()
         return;
     case FighterAirAttackA:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1490,7 +1488,7 @@ void Remilia::update_action()
             button_held = 0;
         if (sequence_index >= 2 || (!sequence_index && frame_index >= 6)) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -1506,8 +1504,7 @@ void Remilia::update_action()
                 acceleration_y = 0.5f;
                 return;
             }
-            if (frame_index <= 5 &&
-                static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (frame_index <= 5 && has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 position_y = stage_surface_height_at_x(this);
                 acceleration_y = 0.0f;
@@ -1545,7 +1542,7 @@ void Remilia::update_action()
         return;
     case FighterAirAttack2A:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1562,7 +1559,7 @@ void Remilia::update_action()
         return;
     case FighterAirAttack8A:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1593,7 +1590,7 @@ void Remilia::update_action()
         }
         if (sequence_index == 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
                 set_action(FighterFall);
@@ -1669,7 +1666,7 @@ void Remilia::update_action()
         return;
     case RemiliaAirAttackAA:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             acceleration_y = 0.0f;
@@ -1764,7 +1761,7 @@ void Remilia::update_action()
         return;
     case FighterAirShot4B:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
@@ -1823,7 +1820,7 @@ void Remilia::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(2);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -1864,7 +1861,7 @@ void Remilia::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(2);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -1905,7 +1902,7 @@ void Remilia::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(2);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -1978,7 +1975,7 @@ void Remilia::update_action()
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             velocity_x = 20.0f;
             velocity_y = 0.0f;
@@ -2007,7 +2004,7 @@ void Remilia::update_action()
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             velocity_y = 0.0f;
             acceleration_y = 0.0f;
@@ -2171,7 +2168,7 @@ void Remilia::update_action()
             button_held = 0;
         if (sequence_index < 6) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 select_sequence(6);
                 position_y = stage_surface_height_at_x(this);
@@ -2209,7 +2206,7 @@ void Remilia::update_action()
             button_held = 0;
         if (sequence_index < 6) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 select_sequence(6);
                 position_y = stage_surface_height_at_x(this);
@@ -2325,7 +2322,7 @@ void Remilia::update_action()
                     next_sequence_block();
                     return;
                 }
-                if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                if (has_crossed_stage_surface_while_descending()) {
                     zero_velocity_acceleration();
                     select_sequence(5);
                     position_y = stage_surface_height_at_x(this);
@@ -2333,7 +2330,7 @@ void Remilia::update_action()
                 }
             }
             if (sequence_index == 4) {
-                if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                if (has_crossed_stage_surface_while_descending()) {
                     reset_transform();
                     position_y = stage_surface_height_at_x(this);
                     velocity_y = 0.0f;
@@ -2363,7 +2360,7 @@ void Remilia::update_action()
     case RemiliaSkillDemonLordArrow + 4: {
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
+        if (!is_y_at_or_below_stage_surface(this)) {
             velocity_y -= acceleration_y;
             velocity_x += 0.5;
             if (velocity_x > -2.0f)
@@ -2428,7 +2425,7 @@ void Remilia::update_action()
             hover(240.0);
         if (sequence_index >= 4 && sequence_index <= 5) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 select_sequence(6);
                 position_y = stage_surface_height_at_x(this);
@@ -2488,7 +2485,7 @@ void Remilia::update_action()
             if (velocity_x < 2.0f)
                 velocity_x = 2.0f;
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(6);
@@ -2535,7 +2532,7 @@ void Remilia::update_action()
             hover(320.0);
         if (sequence_index >= 4 && sequence_index <= 5) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 select_sequence(6);
                 position_y = stage_surface_height_at_x(this);
@@ -2604,7 +2601,7 @@ void Remilia::update_action()
             if (velocity_x < 2.0f)
                 velocity_x = 2.0f;
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(4);
@@ -2656,7 +2653,7 @@ void Remilia::update_action()
                 next_sequence_block();
                 return;
             }
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 select_sequence(5);
                 position_y = stage_surface_height_at_x(this);
@@ -2668,7 +2665,7 @@ void Remilia::update_action()
         if (sequence_index == 4) {
             float params[3] = {0.0f, 0.0f, static_cast<unsigned>(selector_random_roll(2))};
             spawn_offset(RemiliaObjectBadLadyScramble, 90, 125.0, params, 3);
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 reset_transform();
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = 0.0f;
@@ -2764,7 +2761,7 @@ void Remilia::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
+        if (!is_y_at_or_below_stage_surface(this)) {
             if (!(sequence_time % 5))
                 dash_dust(true);
             velocity_y -= 0.5;
@@ -2922,7 +2919,7 @@ void Remilia::update_action()
         }
         if (sequence_index >= 3 && sequence_index <= 4) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 select_sequence(5);
                 position_y = stage_surface_height_at_x(this);
@@ -3009,7 +3006,7 @@ void Remilia::update_action()
             float trail[3] = {0.0f, 0.0f, 3.0f};
             spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, position_x,
                                            position_y + 100.0, facing, -1, trail, 3);
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 shake_camera(8.0f);
                 play_character_sound(57);
@@ -3089,7 +3086,7 @@ void Remilia::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(6);
@@ -3141,7 +3138,7 @@ void Remilia::update_action()
                 next_sequence_block();
                 return;
             }
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 select_sequence(7);
                 position_y = stage_surface_height_at_x(this);
@@ -3152,7 +3149,7 @@ void Remilia::update_action()
             float params[3] = {0.0f, 0.0f, 10.0f};
             spawn_owned_object_via_manager(RemiliaStoryObjectBombardNight, 50 * facing + position_x,
                                            position_y + 80.0, facing, -1, params, 3);
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 reset_transform();
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = 0.0f;
@@ -3202,7 +3199,7 @@ void Remilia::update_action()
         }
         if (sequence_index == 5 || sequence_index == 6) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(7);
@@ -3223,7 +3220,7 @@ void Remilia::update_action()
     case RemiliaRemiliaStalkerPattern:
         if (sequence_index >= 1 && sequence_index <= 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(4);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -3248,7 +3245,7 @@ void Remilia::update_action()
     case RemiliaRemiliaStalkerFollowUp:
         if (sequence_index >= 1 && sequence_index <= 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(4);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -3411,7 +3408,7 @@ void Remilia::update_action()
     case FighterStoryEntranceLeap:
         if (!sequence_index) {
             velocity_y -= 0.3f;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 play_shared_sound(SystemSoundLand);
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
@@ -3425,7 +3422,7 @@ void Remilia::update_action()
     case FighterStoryEntrance:
         if (sequence_index <= 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 play_shared_sound(SystemSoundLand);
                 select_sequence(3);
                 position_y = stage_surface_height_at_x(this);
@@ -3448,7 +3445,7 @@ void Remilia::update_action()
     case FighterStoryAltEntrance:
         if (sequence_index <= 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 play_shared_sound(SystemSoundLand);
                 select_sequence(3);
                 position_y = stage_surface_height_at_x(this);

@@ -166,7 +166,7 @@ void Youmu::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -189,7 +189,7 @@ void Youmu::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -212,7 +212,7 @@ void Youmu::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -231,7 +231,7 @@ void Youmu::update_action()
         if (!acceleration_y)
             acceleration_y = 0.60000002;
         velocity_y -= acceleration_y;
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -253,7 +253,7 @@ void Youmu::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(3);
@@ -290,7 +290,7 @@ void Youmu::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(3);
@@ -402,7 +402,7 @@ void Youmu::update_action()
         return;
     case FighterAirDashForward:
         velocity_y -= acceleration_y;
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -429,7 +429,7 @@ void Youmu::update_action()
         return;
     case FighterAirDashBack:
         velocity_y -= acceleration_y;
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -472,13 +472,13 @@ void Youmu::update_action()
     case FighterHighJumpNeutral:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if ((unsigned char)is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -500,13 +500,13 @@ void Youmu::update_action()
     case FighterHighJumpForward:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if ((unsigned char)is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -528,13 +528,13 @@ void Youmu::update_action()
     case FighterHighJumpBack:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if ((unsigned char)is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -560,13 +560,13 @@ void Youmu::update_action()
     case FighterDashHighJump:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if ((unsigned char)is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -593,13 +593,13 @@ void Youmu::update_action()
     case FighterBorderEscapeJumpForward:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if ((unsigned char)is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -741,7 +741,7 @@ void Youmu::update_action()
                 }
             }
         }
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             acceleration_y = 0.0f;
             velocity_y = 0.0f;
@@ -773,7 +773,7 @@ void Youmu::update_action()
     case FighterBorderEscapeJump:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             {
                 position_y = stage_surface_height_at_x(this);
@@ -781,7 +781,7 @@ void Youmu::update_action()
                 return;
             }
         }
-        if ((unsigned char)is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -802,13 +802,13 @@ void Youmu::update_action()
     case FighterBorderEscapeJumpBack:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if ((unsigned char)is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -864,13 +864,13 @@ void Youmu::update_action()
             if (velocity_x > 0.0)
                 velocity_x = 0.0;
         }
-        if (!(unsigned char)is_y_at_or_below_stage_surface(this) && !(sequence_time % 5)) {
+        if (!is_y_at_or_below_stage_surface(this) && !(sequence_time % 5)) {
             emit_effect(CommonEffectDashLineAlternate,
                         (position_x + 50.0) - float(mt19937_next_u32() % 100),
                         float(mt19937_next_u32() % 200) + position_y, (unsigned char)-facing, 1);
         }
         if (sequence_index < 3 && (velocity_y = velocity_y - acceleration_y,
-                                   (unsigned char)has_crossed_stage_surface_while_descending())) {
+                                   has_crossed_stage_surface_while_descending())) {
             velocity_y = 0.0;
             acceleration_y = 0.0;
             position_y = stage_surface_height_at_x(this);
@@ -891,7 +891,7 @@ void Youmu::update_action()
         return;
     case FighterAirBorderEscapeForward:
         velocity_y -= acceleration_y;
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -921,7 +921,7 @@ void Youmu::update_action()
         return;
     case FighterAirBorderEscapeBack:
         velocity_y -= acceleration_y;
-        if (!(unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (!has_crossed_stage_surface_while_descending()) {
             if (sequence_index < 3 && !(sequence_time % 5)) {
                 emit_effect(CommonEffectDashLineAlternate,
                             (position_x + 50.0) - float(mt19937_next_u32() % 100),
@@ -954,7 +954,7 @@ void Youmu::update_action()
         }
     case FighterAttackA:
         resolve_stage_surface_landing_transition();
-        if (!(unsigned char)try_directional_high_jump(0)) {
+        if (!try_directional_high_jump(0)) {
             if (carry_dash_momentum) {
                 velocity_x -= 0.5;
                 if (velocity_x < 0.0) {
@@ -973,7 +973,7 @@ void Youmu::update_action()
 
     case FighterAttackFarA:
         resolve_stage_surface_landing_transition();
-        if ((unsigned char)try_directional_high_jump(0))
+        if (try_directional_high_jump(0))
             return;
         if (carry_dash_momentum) {
             velocity_x -= 0.5;
@@ -1005,7 +1005,7 @@ void Youmu::update_action()
         return;
     case FighterAttack6A:
         resolve_stage_surface_landing_transition();
-        if ((unsigned char)try_directional_high_jump(1))
+        if (try_directional_high_jump(1))
             return;
         if (!input_a)
             button_held = 0;
@@ -1069,7 +1069,7 @@ void Youmu::update_action()
         return;
     case FighterAttack2A:
         resolve_stage_surface_landing_transition();
-        if (!(unsigned char)try_directional_high_jump(0)) {
+        if (!try_directional_high_jump(0)) {
             if ((signed char)carry_dash_momentum > 0) {
                 velocity_x -= 0.6000000238418579;
                 if (velocity_x < 0.0) {
@@ -1085,7 +1085,7 @@ void Youmu::update_action()
         return;
     case FighterAttack3A:
         resolve_stage_surface_landing_transition();
-        if ((unsigned char)try_directional_high_jump(1))
+        if (try_directional_high_jump(1))
             return;
         if (!input_a)
             button_held = 0;
@@ -1151,7 +1151,7 @@ void Youmu::update_action()
         return;
     case FighterDashAttackA:
         resolve_stage_surface_landing_transition();
-        if ((unsigned char)try_directional_high_jump(1))
+        if (try_directional_high_jump(1))
             return;
         if (!sequence_time && !frame_timer && !frame_index && !sequence_index) {
             velocity_y = 0.0;
@@ -1190,7 +1190,7 @@ void Youmu::update_action()
         return;
     case FighterAirAttackA:
         velocity_y -= acceleration_y;
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1209,7 +1209,7 @@ void Youmu::update_action()
                 velocity_x = 0.0;
         }
         if (sequence_index || (velocity_y = velocity_y - acceleration_y,
-                               !(unsigned char)has_crossed_stage_surface_while_descending())) {
+                               !has_crossed_stage_surface_while_descending())) {
             if (advance_animation())
                 set_action(FighterStand);
             if (sequence_entry(1)) {
@@ -1242,7 +1242,7 @@ void Youmu::update_action()
     case FighterAirAttack2A:
         if (!sequence_index) {
             velocity_y -= acceleration_y;
-            if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 {
                     position_y = stage_surface_height_at_x(this);
@@ -1251,7 +1251,7 @@ void Youmu::update_action()
                 }
             }
         }
-        if (sequence_index == 1 && (unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (sequence_index == 1 && has_crossed_stage_surface_while_descending()) {
             select_sequence(2);
             {
                 position_y = stage_surface_height_at_x(this);
@@ -1269,7 +1269,7 @@ void Youmu::update_action()
         return;
     case FighterAirAttack8A:
         velocity_y -= acceleration_y;
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1337,7 +1337,7 @@ void Youmu::update_action()
         return;
     case YoumuAttackFar2A:
         resolve_stage_surface_landing_transition();
-        if ((unsigned char)try_directional_high_jump(0))
+        if (try_directional_high_jump(0))
             return;
         if ((signed char)carry_dash_momentum > 0) {
             velocity_x -= 0.6000000238418579;
@@ -1360,7 +1360,7 @@ void Youmu::update_action()
         return;
     case FighterAttackAA:
         resolve_stage_surface_landing_transition();
-        if ((unsigned char)try_directional_high_jump(0))
+        if (try_directional_high_jump(0))
             return;
         if (frame_index > 1) {
             velocity_x -= 2.0;
@@ -1376,7 +1376,7 @@ void Youmu::update_action()
         return;
     case FighterAttackAAA:
         resolve_stage_surface_landing_transition();
-        if (!(unsigned char)try_directional_high_jump(1)) {
+        if (!try_directional_high_jump(1)) {
             if (frame_index > 3) {
                 velocity_x -= 0.5;
                 if (velocity_x < 0.0)
@@ -1393,7 +1393,7 @@ void Youmu::update_action()
         return;
     case FighterAttackAAAA:
         resolve_stage_surface_landing_transition();
-        if (!(unsigned char)try_directional_high_jump(1)) {
+        if (!try_directional_high_jump(1)) {
             if (frame_index > 5) {
                 velocity_x -= 3.0;
                 if (velocity_x < 0.0)
@@ -1413,7 +1413,7 @@ void Youmu::update_action()
         return;
     case YoumuAttackAAAAA:
         resolve_stage_surface_landing_transition();
-        if ((unsigned char)try_directional_high_jump(1))
+        if (try_directional_high_jump(1))
             return;
         if (frame_index > 3) {
             velocity_x -= 3.0;
@@ -1517,7 +1517,7 @@ void Youmu::update_action()
             resolve_stage_surface_landing_transition();
         if (!sequence_index) {
             velocity_y -= acceleration_y;
-            if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
@@ -1550,7 +1550,7 @@ void Youmu::update_action()
             resolve_stage_surface_landing_transition();
         if (!sequence_index) {
             velocity_y -= acceleration_y;
-            if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 air_action_count = 0;
                 {
@@ -1596,7 +1596,7 @@ void Youmu::update_action()
         return;
     case FighterAirShot4B:
         velocity_y -= acceleration_y;
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
@@ -1652,7 +1652,7 @@ void Youmu::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 4) {
             velocity_y -= acceleration_y;
-            if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(4);
                 air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
@@ -1694,7 +1694,7 @@ void Youmu::update_action()
         }
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(3);
                 air_action_count = 0;
                 {
@@ -1726,7 +1726,7 @@ void Youmu::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 4) {
             velocity_y -= acceleration_y;
-            if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(4);
                 air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
@@ -1880,7 +1880,7 @@ void Youmu::update_action()
             if (velocity_x < 0.0)
                 velocity_x = 0.0;
             velocity_y -= acceleration_y;
-            if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(3);
@@ -1933,7 +1933,7 @@ void Youmu::update_action()
         if (velocity_x < 0.0)
             velocity_x = 0.0;
         velocity_y -= acceleration_y;
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             select_sequence(3);
@@ -2001,7 +2001,7 @@ void Youmu::update_action()
             if (!frame_timer && frame_index == 2) {
                 consume_spirit(200, 120);
                 charge_card_gauge(25);
-                if (!(unsigned char)is_y_at_or_below_stage_surface(attack_state.opponent))
+                if (!is_y_at_or_below_stage_surface(attack_state.opponent))
                     attack_state.remaining_hits = 0;
             }
             if (attack_state.collision_result == th105::CollisionHitConfirm) {
@@ -2085,7 +2085,7 @@ void Youmu::update_action()
             if (!frame_timer && frame_index == 2) {
                 consume_spirit(200, 120);
                 charge_card_gauge(25);
-                if (!(unsigned char)is_y_at_or_below_stage_surface(attack_state.opponent))
+                if (!is_y_at_or_below_stage_surface(attack_state.opponent))
                     attack_state.remaining_hits = 0;
             }
             if (attack_state.collision_result == th105::CollisionHitConfirm) {
@@ -2150,7 +2150,7 @@ void Youmu::update_action()
         }
         if (sequence_index == 1) {
             velocity_y -= acceleration_y;
-            if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 velocity_x *= 0.5;
                 velocity_y = 0.0;
@@ -2288,7 +2288,7 @@ void Youmu::update_action()
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 4) {
             if (sequence_index < 4)
                 velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(4);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -2316,7 +2316,7 @@ void Youmu::update_action()
         if (sequence_index == 6 || sequence_index == 7 || sequence_index == 8) {
             if (sequence_index == 6 || sequence_index == 7)
                 velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(8);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -2840,7 +2840,7 @@ void Youmu::update_action()
         if (sequence_index == 4)
             velocity_y -= 1.0;
         if ((sequence_index == 3 || sequence_index == 4) &&
-            (unsigned char)has_crossed_stage_surface_while_descending()) {
+            has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             select_sequence(5);
@@ -3382,7 +3382,7 @@ void Youmu::update_action()
     case FighterStoryEntranceLeap:
         if (sequence_index == 0) {
             velocity_y -= 0.3f;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -3396,7 +3396,7 @@ void Youmu::update_action()
     case FighterStoryEntrance:
         if (!sequence_index) {
             velocity_y -= acceleration_y;
-            if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 play_shared_sound(SystemSoundLand);
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
@@ -3419,7 +3419,7 @@ void Youmu::update_action()
     case FighterStoryAltEntrance:
         if (!sequence_index) {
             velocity_y -= acceleration_y;
-            if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 play_shared_sound(SystemSoundLand);
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);

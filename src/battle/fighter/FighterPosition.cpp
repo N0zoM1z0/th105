@@ -15,8 +15,7 @@ void __fastcall integrate_and_clamp_fighter_position(Character *fighter)
                           fighter->horizontal_movement_scale;
 
     const signed char edge = fighter->classify_fighter_x_boundary();
-    if (0.0 <= delta_x * edge &&
-        static_cast<char>(fighter->stage_surface_blocks_x_move(delta_x)) == 0) {
+    if (0.0 <= delta_x * edge && !fighter->stage_surface_blocks_x_move(delta_x)) {
         fighter->position_x += delta_x;
     }
 
@@ -28,7 +27,7 @@ void __fastcall integrate_and_clamp_fighter_position(Character *fighter)
     }
 
     fighter->position_y += fighter->vertical_movement_scale * fighter->velocity_y;
-    if (static_cast<char>(is_y_at_or_below_stage_surface(fighter)) != 0) {
+    if (is_y_at_or_below_stage_surface(fighter)) {
         fighter->position_y = stage_surface_height_at_x(fighter);
     }
 }

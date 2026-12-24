@@ -554,7 +554,7 @@ void Iku::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 {
                     restore_surface_motion();
@@ -580,7 +580,7 @@ void Iku::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 {
                     restore_surface_motion();
@@ -606,7 +606,7 @@ void Iku::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 {
                     restore_surface_motion();
@@ -628,7 +628,7 @@ void Iku::update_action()
         if (acceleration_y == 0.0f)
             acceleration_y = 0.6f;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             restore_surface_motion();
             return;
@@ -775,12 +775,11 @@ void Iku::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            sequence_time % 5 == 0)
+        if (!is_y_at_or_below_stage_surface(this) && sequence_time % 5 == 0)
             opening_periodic_effect(true);
         if (sequence_index < 3) {
             velocity_y = velocity_y - acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(3);
@@ -804,7 +803,7 @@ void Iku::update_action()
 
     case FighterAirDashForward: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -829,7 +828,7 @@ void Iku::update_action()
 
     case FighterAirDashBack: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -868,12 +867,12 @@ void Iku::update_action()
     case FighterHighJumpNeutral: {
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             restore_surface_motion();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f) {
             if (melee_ward_ticks > 0)
                 melee_invulnerable_time = 2;
             graze_time = 2;
@@ -899,12 +898,12 @@ void Iku::update_action()
     case FighterHighJumpForward: {
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             restore_surface_motion();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f) {
             if (melee_ward_ticks > 0)
                 melee_invulnerable_time = 2;
             graze_time = 2;
@@ -930,12 +929,12 @@ void Iku::update_action()
     case FighterHighJumpBack: {
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             restore_surface_motion();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f) {
             if (melee_ward_ticks > 0)
                 melee_invulnerable_time = 2;
             graze_time = 2;
@@ -961,12 +960,12 @@ void Iku::update_action()
     case FighterDashHighJump: {
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             restore_surface_motion();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f) {
             if (melee_ward_ticks > 0)
                 melee_invulnerable_time = 2;
             graze_time = 2;
@@ -992,12 +991,12 @@ void Iku::update_action()
     case FighterDashHighJumpForward: {
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             restore_surface_motion();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f) {
             if (melee_ward_ticks > 0)
                 melee_invulnerable_time = 2;
             graze_time = 2;
@@ -1168,7 +1167,7 @@ void Iku::update_action()
                 }
             }
         }
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             velocity_y = 0.0f;
             acceleration_y = 0.0f;
@@ -1193,14 +1192,14 @@ void Iku::update_action()
     case FighterBorderEscapeJump: {
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             {
                 restore_surface_motion();
                 return;
             }
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f) {
             if (melee_ward_ticks > 0)
                 melee_invulnerable_time = 2;
             graze_time = 2;
@@ -1226,12 +1225,12 @@ void Iku::update_action()
     case FighterBorderEscapeJumpForward: {
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             restore_surface_motion();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f) {
             if (melee_ward_ticks > 0)
                 melee_invulnerable_time = 2;
             graze_time = 2;
@@ -1257,12 +1256,12 @@ void Iku::update_action()
     case FighterBorderEscapeJumpBack: {
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             restore_surface_motion();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f) {
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f) {
             if (melee_ward_ticks > 0)
                 melee_invulnerable_time = 2;
             graze_time = 2;
@@ -1318,12 +1317,11 @@ void Iku::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            sequence_time % 5 == 0)
+        if (!is_y_at_or_below_stage_surface(this) && sequence_time % 5 == 0)
             opening_periodic_effect(true);
         if (sequence_index == 1 || sequence_index == 2) {
             velocity_y -= 0.5;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(3);
@@ -1347,7 +1345,7 @@ void Iku::update_action()
 
     case FighterAirBorderEscapeBack: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -1372,7 +1370,7 @@ void Iku::update_action()
 
     case FighterAirBorderEscapeForward: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -1620,7 +1618,7 @@ void Iku::update_action()
     case FighterAirAttackA: {
         {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 {
                     position_y = stage_surface_height_at_x(this);
@@ -1643,7 +1641,7 @@ void Iku::update_action()
             if (input_a == 0)
                 button_held = 0;
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 {
                     restore_surface_motion();
@@ -1680,7 +1678,7 @@ void Iku::update_action()
             if (input_a == 0)
                 button_held = 0;
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 {
                     restore_surface_motion();
@@ -1710,7 +1708,7 @@ void Iku::update_action()
     case FighterAirAttack8A: {
         {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 {
                     restore_surface_motion();
@@ -1962,8 +1960,7 @@ void Iku::update_action()
         if (input_b == 0)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (sequence_index < 2 &&
-            static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (sequence_index < 2 && has_crossed_stage_surface_while_descending()) {
             select_sequence(2);
             restore_surface_motion();
             return;
@@ -2013,8 +2010,7 @@ void Iku::update_action()
         if (input_b == 0)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (sequence_index < 2 &&
-            static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (sequence_index < 2 && has_crossed_stage_surface_while_descending()) {
             select_sequence(2);
             restore_surface_motion();
             return;
@@ -2077,7 +2073,7 @@ void Iku::update_action()
     case FighterAirShot4B: {
         {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 {
                     zero_velocity_acceleration();
@@ -2182,7 +2178,7 @@ void Iku::update_action()
             velocity_x -= 0.1f;
             if (velocity_x < 1.0f)
                 velocity_x = 1.0f;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 {
                     zero_velocity_acceleration();
                     position_y = stage_surface_height_at_x(this);
@@ -2219,7 +2215,7 @@ void Iku::update_action()
                 button_held = 0;
             if (sequence_index < 2) {
                 velocity_y -= acceleration_y;
-                if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                if (has_crossed_stage_surface_while_descending()) {
                     select_sequence(2);
                     {
                         restore_surface_motion();
@@ -2278,7 +2274,7 @@ void Iku::update_action()
                 button_held = 0;
             if (sequence_index < 2) {
                 velocity_y -= acceleration_y;
-                if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                if (has_crossed_stage_surface_while_descending()) {
                     select_sequence(2);
                     {
                         restore_surface_motion();
@@ -2332,7 +2328,7 @@ void Iku::update_action()
                 button_held = 0;
             if (sequence_index < 2) {
                 velocity_y -= acceleration_y;
-                if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                if (has_crossed_stage_surface_while_descending()) {
                     select_sequence(2);
                     {
                         restore_surface_motion();
@@ -2397,7 +2393,7 @@ void Iku::update_action()
                 button_held = 0;
             if (sequence_index < 2) {
                 velocity_y -= acceleration_y;
-                if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                if (has_crossed_stage_surface_while_descending()) {
                     select_sequence(2);
                     {
                         restore_surface_motion();
@@ -2457,13 +2453,13 @@ void Iku::update_action()
     case FighterDashShotC: {
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))
+        if (is_y_at_or_below_stage_surface(this))
             velocity_x -= 0.5;
         if (velocity_x < 0.0f)
             velocity_x = 0.0f;
         if (sequence_index < 2)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -2942,7 +2938,7 @@ void Iku::update_action()
             button_held = 0;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(2);
@@ -2981,7 +2977,7 @@ void Iku::update_action()
             button_held = 0;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(2);
@@ -3105,7 +3101,7 @@ void Iku::update_action()
             resolve_stage_surface_landing_transition();
         } else {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(2);
@@ -3163,7 +3159,7 @@ void Iku::update_action()
             resolve_stage_surface_landing_transition();
         } else {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(2);
@@ -3248,7 +3244,7 @@ void Iku::update_action()
         attack_state.skill_index = 11;
         if (sequence_index < 1) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(1);
@@ -3275,7 +3271,7 @@ void Iku::update_action()
         attack_state.skill_index = 11;
         if (sequence_index < 1) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(1);
@@ -3600,7 +3596,7 @@ void Iku::update_action()
             resolve_stage_surface_landing_transition();
         } else {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(1);
@@ -3988,7 +3984,7 @@ void Iku::update_action()
     case FighterStoryEntranceLeap: {
         if (sequence_index == 0) {
             velocity_y -= 0.3f;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(1);
                 {
                     restore_surface_motion();
@@ -4025,7 +4021,7 @@ void Iku::update_action()
             if (sequence_index == 4 || sequence_index == 5) {
                 velocity_y -= 0.15f;
                 velocity_x -= 0.1f;
-                if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                if (has_crossed_stage_surface_while_descending()) {
                     set_action(FighterLand);
                     position_x = 480.0f;
                     {
@@ -4064,7 +4060,7 @@ void Iku::update_action()
             if (sequence_index == 4 || sequence_index == 5) {
                 velocity_y -= 0.15f;
                 velocity_x -= 0.1f;
-                if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                if (has_crossed_stage_surface_while_descending()) {
                     set_action(FighterStoryLand);
                     position_x = 800.0f;
                     {

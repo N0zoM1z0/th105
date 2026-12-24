@@ -24,7 +24,7 @@ int Character::select_guard_outcome(unsigned incoming_attack_flags)
     }
 
     // Guard/recovery can continue without rechecking the retreat input.
-    if (static_cast<unsigned char>(is_in_guard_or_recovery_range(this)) != 0) {
+    if (is_in_guard_or_recovery_range(this)) {
         if (input_binding == 0) {
             if (fighter_category == FighterCategoryPracticeDummy) {
                 if (g_practice_settings->guard_policy == PracticeGuardStanding) {
@@ -99,7 +99,7 @@ int Character::select_guard_outcome(unsigned incoming_attack_flags)
         }
     }
 
-    if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) == 0 ||
+    if (!is_y_at_or_below_stage_surface(this) ||
         (attack_state.collision_frame->state_flags & PatUseAirborneReaction) != 0) {
         return (incoming_attack_flags & PatAllowsAirGuard) != 0 ? GuardAirborne : GuardNone;
     }

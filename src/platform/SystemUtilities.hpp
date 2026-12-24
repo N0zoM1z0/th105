@@ -21,6 +21,6 @@ extern ModulePathText g_module_path_text;
 struct HINSTANCE__;
 struct HWND__;
 namespace th105 {
-unsigned char __stdcall initialize_direct_input(HWND__ *window, HINSTANCE__ *instance);
-unsigned char initialize_keyboard_device();
+bool __stdcall initialize_direct_input(HWND__ *window, HINSTANCE__ *instance);
+bool initialize_keyboard_device();
 } // namespace th105

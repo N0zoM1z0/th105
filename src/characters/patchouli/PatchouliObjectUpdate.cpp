@@ -1763,8 +1763,7 @@ void PatchouliObject::update_action()
             velocity_y -= 0.85f;
             rotation_z = spin_0 + rotation_z;
             velocity_x *= 0.95f;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) ||
-                attack_state.remaining_hits <= 0) {
+            if (has_crossed_stage_surface_while_descending() || attack_state.remaining_hits <= 0) {
                 for (float index = 0.0f; index < 4.0f; index += 1.0) {
                     float params[3];
                     params[SpawnParamHeading] = RANDOM_FLOAT(10) - (index * 40.0 + 20.0) - 5.0;
@@ -1814,7 +1813,7 @@ void PatchouliObject::update_action()
             }
             velocity_y -= 0.5;
             rotation_z = spin_0 + rotation_z;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 retire();
                 return;
             }

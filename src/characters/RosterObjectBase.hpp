@@ -251,13 +251,13 @@ public:
                                         int param_count);
     th105::Character *position_relative_to_owner_offsets(int x_offset, int y_offset);
     void update_ping_pong_motion_and_periodic_spawn();
-    unsigned char scatter_if_owner_hit(int scatter_on, int big_orb_count, int small_orb_count);
+    bool scatter_if_owner_hit(int scatter_on, int big_orb_count, int small_orb_count);
     // Count a graze (result 6); restore the hit and clear the result
     // unless a positive limit has been reached.
-    unsigned char count_projectile_graze(int limit);
+    bool count_projectile_graze(int limit);
     // Count a clash interruption or resistance, not an overpower result.
     // A positive limit leaves the result and hit count intact when reached.
-    unsigned char count_recoverable_clash(int limit);
+    bool count_recoverable_clash(int limit);
     // The shared entry of object action 980: random spin and speed, offsets
     // from the owner, then the launch at the spawn heading.
     void start_common_particle();

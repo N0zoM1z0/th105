@@ -392,7 +392,7 @@ void Marisa::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -416,7 +416,7 @@ void Marisa::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -440,7 +440,7 @@ void Marisa::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -460,7 +460,7 @@ void Marisa::update_action()
         if (acceleration_y == 0.0f)
             acceleration_y = 0.6f;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -482,8 +482,7 @@ void Marisa::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 2)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             select_sequence(2);
@@ -513,8 +512,7 @@ void Marisa::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 2)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             select_sequence(2);
@@ -593,12 +591,11 @@ void Marisa::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            sequence_time % 5 == 0)
+        if (!is_y_at_or_below_stage_surface(this) && sequence_time % 5 == 0)
             dash_dust(true);
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 acceleration_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
@@ -620,7 +617,7 @@ void Marisa::update_action()
         return;
     case FighterAirDashForward:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -641,7 +638,7 @@ void Marisa::update_action()
         return;
     case FighterAirDashBack:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -674,13 +671,13 @@ void Marisa::update_action()
     case FighterHighJumpNeutral: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -704,13 +701,13 @@ void Marisa::update_action()
     case FighterDashHighJump: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -734,13 +731,13 @@ void Marisa::update_action()
     case FighterDashHighJumpForward: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -884,7 +881,7 @@ void Marisa::update_action()
                 }
             }
         }
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             acceleration_y = 0.0f;
             velocity_y = 0.0f;
@@ -916,13 +913,13 @@ void Marisa::update_action()
     case FighterBorderEscapeJump: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -945,13 +942,13 @@ void Marisa::update_action()
     case FighterBorderEscapeJumpForward: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -974,13 +971,13 @@ void Marisa::update_action()
     case FighterBorderEscapeJumpBack: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1029,12 +1026,11 @@ void Marisa::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            sequence_time % 5 == 0)
+        if (!is_y_at_or_below_stage_surface(this) && sequence_time % 5 == 0)
             dash_dust(true);
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 acceleration_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
@@ -1059,7 +1055,7 @@ void Marisa::update_action()
     case FighterAirBorderEscapeBack:
         if (sequence_index >= 1)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -1078,7 +1074,7 @@ void Marisa::update_action()
         return;
     case FighterAirBorderEscapeForward:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -1172,7 +1168,7 @@ void Marisa::update_action()
         }
         if (sequence_index == 3 || sequence_index == 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 play_character_sound(18);
                 select_sequence(4);
                 position_y = stage_surface_height_at_x(this);
@@ -1241,7 +1237,7 @@ void Marisa::update_action()
         return;
     case FighterAirAttackA:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1258,7 +1254,7 @@ void Marisa::update_action()
         if (!input_a)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1312,7 +1308,7 @@ void Marisa::update_action()
         if (!input_a)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1367,7 +1363,7 @@ void Marisa::update_action()
         velocity_x -= 0.3f;
         if (velocity_x < 2.0f)
             velocity_x = 2.0f;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1389,7 +1385,7 @@ void Marisa::update_action()
             resolve_stage_surface_landing_transition();
         } else {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(2);
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = 0.0f;
@@ -1538,8 +1534,7 @@ void Marisa::update_action()
         if ((!sequence_index || (sequence_index == 1 && sequence_time <= 4)) && !input_b)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 3) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 3) {
             select_sequence(3);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -1575,8 +1570,7 @@ void Marisa::update_action()
         if ((!sequence_index || (sequence_index == 1 && sequence_time <= 4)) && !input_b)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 3) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 3) {
             select_sequence(3);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -1619,7 +1613,7 @@ void Marisa::update_action()
         return;
     case FighterAirShot4B:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
@@ -1707,8 +1701,7 @@ void Marisa::update_action()
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 5) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 5) {
             select_sequence(5);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -1760,8 +1753,7 @@ void Marisa::update_action()
         if (sequence_index == 6)
             resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 6) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 6) {
             select_sequence(6);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -1803,7 +1795,7 @@ void Marisa::update_action()
             resolve_stage_surface_landing_transition();
         if (!sequence_index) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -1876,8 +1868,7 @@ void Marisa::update_action()
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 3) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 3) {
             select_sequence(3);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -1938,8 +1929,7 @@ void Marisa::update_action()
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 5) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 5) {
             select_sequence(5);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -2005,7 +1995,7 @@ void Marisa::update_action()
             velocity_x = 0.1f + velocity_x;
             if (velocity_x > -1.0f)
                 velocity_x = -1.0f;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(4);
@@ -2032,7 +2022,7 @@ void Marisa::update_action()
         attack_state.skill_index = 0;
         if (sequence_index == 0 || sequence_index == 1) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(2);
@@ -2047,7 +2037,7 @@ void Marisa::update_action()
         attack_state.skill_index = 4;
         if (sequence_index == 1 || sequence_index == 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(3);
@@ -2075,7 +2065,7 @@ void Marisa::update_action()
         attack_state.skill_index = 4;
         if (sequence_index == 1 || sequence_index == 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(3);
@@ -2106,7 +2096,7 @@ void Marisa::update_action()
             if (velocity_x < 2.0f)
                 velocity_x = 2.0f;
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(4);
@@ -2157,8 +2147,7 @@ void Marisa::update_action()
             velocity_y -= 0.75;
             decelerate(0.5, false);
         }
-        if (sequence_index == 3 &&
-            static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (sequence_index == 3 && has_crossed_stage_surface_while_descending()) {
             next_sequence_block();
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -2191,8 +2180,7 @@ void Marisa::update_action()
             velocity_y -= 0.75;
             decelerate(0.4f, false);
         }
-        if (sequence_index == 3 &&
-            static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (sequence_index == 3 && has_crossed_stage_surface_while_descending()) {
             next_sequence_block();
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -2227,8 +2215,7 @@ void Marisa::update_action()
             velocity_y -= 0.55f;
             decelerate(0.5, false);
         }
-        if (sequence_index == 3 &&
-            static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (sequence_index == 3 && has_crossed_stage_surface_while_descending()) {
             next_sequence_block();
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -2272,8 +2259,7 @@ void Marisa::update_action()
             velocity_y -= 0.55f;
             decelerate(0.5, false);
         }
-        if (sequence_index == 3 &&
-            static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (sequence_index == 3 && has_crossed_stage_surface_while_descending()) {
             next_sequence_block();
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -2379,7 +2365,7 @@ void Marisa::update_action()
         attack_state.skill_index = 2;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 select_sequence(2);
                 position_y = stage_surface_height_at_x(this);
@@ -2436,7 +2422,7 @@ void Marisa::update_action()
         attack_state.skill_index = 2;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 select_sequence(2);
                 position_y = stage_surface_height_at_x(this);
@@ -2575,8 +2561,7 @@ void Marisa::update_action()
         attack_state.skill_index = 3;
         {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-                sequence_index < 5) {
+            if (has_crossed_stage_surface_while_descending() && sequence_index < 5) {
                 select_sequence(5);
                 air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
@@ -2629,8 +2614,7 @@ void Marisa::update_action()
         attack_state.skill_index = 3;
         {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-                sequence_index < 5) {
+            if (has_crossed_stage_surface_while_descending() && sequence_index < 5) {
                 select_sequence(5);
                 air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
@@ -2773,8 +2757,7 @@ void Marisa::update_action()
         attack_state.skill_index = 7;
         {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-                sequence_index < 5) {
+            if (has_crossed_stage_surface_while_descending() && sequence_index < 5) {
                 select_sequence(5);
                 air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
@@ -2835,8 +2818,7 @@ void Marisa::update_action()
         attack_state.skill_index = 7;
         {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-                sequence_index < 5) {
+            if (has_crossed_stage_surface_while_descending() && sequence_index < 5) {
                 select_sequence(5);
                 air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
@@ -3043,8 +3025,7 @@ void Marisa::update_action()
         attack_state.skill_index = 11;
         {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-                sequence_index < 5) {
+            if (has_crossed_stage_surface_while_descending() && sequence_index < 5) {
                 select_sequence(5);
                 air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
@@ -3134,8 +3115,7 @@ void Marisa::update_action()
         attack_state.skill_index = 11;
         {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-                sequence_index < 5) {
+            if (has_crossed_stage_surface_while_descending() && sequence_index < 5) {
                 select_sequence(5);
                 air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
@@ -3355,7 +3335,7 @@ void Marisa::update_action()
         }
         if (sequence_index == 4 || sequence_index == 5) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(6);
@@ -3448,7 +3428,7 @@ void Marisa::update_action()
         }
         if (sequence_index == 2 || sequence_index == 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(4);
@@ -3470,7 +3450,7 @@ void Marisa::update_action()
             play_character_sound(13);
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(MarisaObjectStardustReverie, 0, 0.0, params, 3);
-            if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))
+            if (is_y_at_or_below_stage_surface(this))
                 emit_effect(CommonEffectSmokeB, position_x, 0.0f, facing, 1);
         }
         if (sequence_index == 1 && !frame_timer) {
@@ -3510,8 +3490,7 @@ void Marisa::update_action()
             velocity_y -= 0.85f;
             decelerate(0.35f, false);
         }
-        if (sequence_index == 3 &&
-            static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (sequence_index == 3 && has_crossed_stage_surface_while_descending()) {
             next_sequence_block();
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -3557,7 +3536,7 @@ void Marisa::update_action()
         }
         if (sequence_index == 3) {
             velocity_y -= 0.5;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -3644,7 +3623,7 @@ void Marisa::update_action()
         }
         if (sequence_index == 4) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(5);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -3675,7 +3654,7 @@ void Marisa::update_action()
                 velocity_x = -1.0f;
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(3);
@@ -3758,7 +3737,7 @@ void Marisa::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 select_sequence(2);
                 position_y = stage_surface_height_at_x(this);
@@ -3916,7 +3895,7 @@ void Marisa::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
+        if (!is_y_at_or_below_stage_surface(this)) {
             if (sequence_time % 5 == 0)
                 dash_dust(true);
             // 4B256B narrows velocity before the QWORD prediction at 4B257F.
@@ -3953,7 +3932,7 @@ void Marisa::update_action()
             resolve_stage_surface_landing_transition();
         else {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 set_action(FighterStoryLand);
@@ -4247,7 +4226,7 @@ void Marisa::update_action()
     case FighterStoryEntranceLeap:
         if (!sequence_index) {
             velocity_y -= 0.3f;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -4260,7 +4239,7 @@ void Marisa::update_action()
     case FighterStoryEntrance: {
         if (!sequence_index) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = 0.0f;
@@ -4281,7 +4260,7 @@ void Marisa::update_action()
         }
         if (sequence_index == 2 || sequence_index == 3) {
             velocity_y -= 0.25;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(4);
@@ -4297,7 +4276,7 @@ void Marisa::update_action()
     case FighterStoryAltEntrance: {
         if (!sequence_index) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = 0.0f;
@@ -4318,7 +4297,7 @@ void Marisa::update_action()
         }
         if (sequence_index == 2 || sequence_index == 3) {
             velocity_y -= 0.25;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(4);

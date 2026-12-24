@@ -70,11 +70,10 @@ public:
     void initialize_common_action_entry();
     // 0x004740C0: the shared per-frame update the fighters' +0x28 calls first.
     void update_common_action_state();
-    unsigned char try_ground_border_escape();
-    unsigned char try_air_border_escape();
+    bool try_ground_border_escape();
+    bool try_air_border_escape();
     // Flight (action 214): stores the input direction's angle in work_float_1.
-    unsigned char try_start_flight(int window_value, int bypass_window_gate,
-                                   int air_movement_limit);
+    bool try_start_flight(int window_value, int bypass_window_gate, int air_movement_limit);
 
     // Work slots: every action and event handler gives them its own meaning and
     // clears them on entry. They are separate members; an array changes the x87

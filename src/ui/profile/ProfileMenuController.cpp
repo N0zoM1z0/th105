@@ -168,13 +168,13 @@ void __cdecl request_profile_text_submit()
     }
 }
 
-unsigned char ProfileMenuController::consume_submit_request()
+bool ProfileMenuController::consume_submit_request()
 {
     if (submit_requested) {
         submit_requested = 0;
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }
 
 } // namespace th105

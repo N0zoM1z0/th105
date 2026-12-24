@@ -6,7 +6,7 @@
 
 namespace th105 {
 
-unsigned char WaveServiceLifetime::release_handle(unsigned token)
+bool WaveServiceLifetime::release_handle(unsigned token)
 {
     if (!token)
         return false;

@@ -66,7 +66,7 @@ struct ReplayStorage {
     signed char playback_slot_index;
 
     ReplayStorage();
-    unsigned char playback_finished();
+    bool playback_finished();
     unsigned short peek_control_word(unsigned short *output);
     void queue_control_word(unsigned short word);
     void apply_replay_controls();

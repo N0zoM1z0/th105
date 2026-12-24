@@ -91,7 +91,7 @@ __forceinline void Yukari::normal_jump(float vx)
     }
     if (sequence_index > 0) {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -545,7 +545,7 @@ __forceinline void Yukari::open_shot_stockpile_gap(bool air, StockpileGapSequenc
     attack_state.skill_index = 2;
     if (air && !sequence_index) {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             next_sequence_block();
             zero_velocity_acceleration();
@@ -579,7 +579,7 @@ __forceinline void Yukari::cast_paired_orb(bool air)
     attack_state.skill_index = 6;
     if (air && !sequence_index) {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             next_sequence_block();
             zero_velocity_acceleration();
@@ -690,7 +690,7 @@ __forceinline void Yukari::diving_gensou_kyousou_ana()
         center_x = 0.0f;
         center_y = 100.0f;
         rotation_z -= 35.0;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             rotation_z = 0.0f;
             position_y = stage_surface_height_at_x(this);
             velocity_y = 0.0f;
@@ -802,7 +802,7 @@ __forceinline void Yukari::falling_nikutai_bunkai_ki()
         play_shared_sound(SystemSoundSwingHeavy);
     rotation_z -= 40.0;
     rearm_hit_periodically();
-    if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+    if (has_crossed_stage_surface_while_descending()) {
         reset_transform();
         position_y = stage_surface_height_at_x(this);
         zero_velocity_acceleration();
@@ -1044,7 +1044,7 @@ void Yukari::update_action()
         if (acceleration_y == 0.0f)
             acceleration_y = 0.6f;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1072,7 +1072,7 @@ void Yukari::update_action()
         velocity_y -= acceleration_y;
         if (velocity_y > 0.0f)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             recovery_land(FighterGroundImpact);
             shake_camera(2.0f);
             play_shared_sound(SystemSoundImpact);
@@ -1091,7 +1091,7 @@ void Yukari::update_action()
         if (entry(1))
             ensure_recovery_object();
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             recovery_land(FighterGroundImpact);
             shake_camera(2.0f);
             play_shared_sound(SystemSoundImpact);
@@ -1101,7 +1101,7 @@ void Yukari::update_action()
         advance_animation();
         return;
     case FighterAirHitBlownBack:
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             recovery_land(FighterGroundImpact);
             shake_camera(5.0f);
             play_shared_sound(SystemSoundImpact);
@@ -1130,7 +1130,7 @@ void Yukari::update_action()
             return;
         }
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             recovery_land(FighterGroundImpact);
             shake_camera(2.0f);
             play_shared_sound(SystemSoundImpact);
@@ -1139,7 +1139,7 @@ void Yukari::update_action()
         advance_animation();
         return;
     case FighterAirHitBlownBackWallBounce:
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             recovery_land(FighterGroundImpact);
             shake_camera(5.0f);
             play_shared_sound(SystemSoundImpact);
@@ -1160,7 +1160,7 @@ void Yukari::update_action()
         if (sequence_index > 0)
             rotation_z -= 30.0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             play_shared_sound(SystemSoundImpact);
             recovery_land(FighterGroundImpact);
             rotation_z = 0.0f;
@@ -1180,7 +1180,7 @@ void Yukari::update_action()
     case FighterAirHitSpinning:
         rotation_z -= 30.0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             play_shared_sound(SystemSoundImpact);
             recovery_land(FighterGroundImpact);
             rotation_z = 0.0f;
@@ -1194,7 +1194,7 @@ void Yukari::update_action()
         return;
     case FighterWallBounce:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             play_shared_sound(SystemSoundImpact);
             recovery_land(FighterGroundImpact);
             shake_camera(2.0f);
@@ -1210,7 +1210,7 @@ void Yukari::update_action()
         }
         return;
     case FighterAirHitBlownBackGroundBounce:
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             recovery_land(FighterGroundBounce);
             shake_camera(5.0f);
             play_shared_sound(SystemSoundImpact);
@@ -1227,7 +1227,7 @@ void Yukari::update_action()
         if (sequence_index > 0) {
             rotation_z -= 40.0;
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 recovery_land(FighterGroundImpact);
                 rotation_z = 0.0f;
                 shake_camera(2.0f);
@@ -1257,7 +1257,7 @@ void Yukari::update_action()
         velocity_y -= acceleration_y;
         if (velocity_y > 0.0f)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             recovery_land(FighterGroundImpact);
             shake_camera(2.0f);
             play_shared_sound(SystemSoundImpact);
@@ -1359,12 +1359,11 @@ void Yukari::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            sequence_time % 5 == 0)
+        if (!is_y_at_or_below_stage_surface(this) && sequence_time % 5 == 0)
             dash_dust(true);
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 acceleration_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
@@ -1415,7 +1414,7 @@ void Yukari::update_action()
         return;
     case FighterAirDashForward:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -1435,7 +1434,7 @@ void Yukari::update_action()
         return;
     case FighterAirDashBack:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -1470,13 +1469,13 @@ void Yukari::update_action()
     case FighterHighJumpNeutral:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1497,13 +1496,13 @@ void Yukari::update_action()
     case FighterHighJumpForward:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1524,13 +1523,13 @@ void Yukari::update_action()
     case FighterHighJumpBack:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1551,13 +1550,13 @@ void Yukari::update_action()
     case FighterDashHighJump:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1578,13 +1577,13 @@ void Yukari::update_action()
     case FighterDashHighJumpForward:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1728,7 +1727,7 @@ void Yukari::update_action()
                 }
             }
         }
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             velocity_y = 0.0f;
             if (sequence_index < 5) {
@@ -1760,13 +1759,13 @@ void Yukari::update_action()
     case FighterBorderEscapeJump:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1787,13 +1786,13 @@ void Yukari::update_action()
     case FighterBorderEscapeJumpForward:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1814,13 +1813,13 @@ void Yukari::update_action()
     case FighterBorderEscapeJumpBack:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1862,12 +1861,11 @@ void Yukari::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            sequence_time % 5 == 0)
+        if (!is_y_at_or_below_stage_surface(this) && sequence_time % 5 == 0)
             dash_dust(true);
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 acceleration_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
@@ -1889,7 +1887,7 @@ void Yukari::update_action()
         return;
     case FighterAirBorderEscapeBack:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1908,7 +1906,7 @@ void Yukari::update_action()
         return;
     case FighterAirBorderEscapeForward:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -2063,7 +2061,7 @@ void Yukari::update_action()
         return;
     case FighterAirAttackA:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -2078,7 +2076,7 @@ void Yukari::update_action()
         return;
     case FighterAirAttack6A:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -2114,7 +2112,7 @@ void Yukari::update_action()
             center_x = 0.0f;
             center_y = 135.0f;
             rotation_z += 35.0;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 rotation_z = 0.0f;
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -2135,7 +2133,7 @@ void Yukari::update_action()
         return;
     case FighterAirAttack8A:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -2282,8 +2280,7 @@ void Yukari::update_action()
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             flag_0 = 0;
             select_sequence(2);
             air_action_count = 0;
@@ -2329,8 +2326,7 @@ void Yukari::update_action()
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
-        if (!sequence_index && frame_index >= 11 &&
-            static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
+        if (!sequence_index && frame_index >= 11 && has_crossed_stage_surface_while_descending() &&
             sequence_index < 2) {
             flag_0 = 0;
             select_sequence(2);
@@ -2464,7 +2460,7 @@ void Yukari::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 1 && frame_index >= 4) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(1);
@@ -2495,7 +2491,7 @@ void Yukari::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 1 && frame_index >= 4) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(1);
@@ -2526,7 +2522,7 @@ void Yukari::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 1 && frame_index >= 4) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(1);
@@ -2627,7 +2623,7 @@ void Yukari::update_action()
                     }
                 }
             }
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 reset_transform();
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -2907,7 +2903,7 @@ void Yukari::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index == 3 || sequence_index == 4) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(5);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -3065,7 +3061,7 @@ void Yukari::update_action()
         }
         if (sequence_index == 4) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 return;
             }
@@ -3380,7 +3376,7 @@ void Yukari::update_action()
     case FighterStoryEntranceLeap:
         if (!sequence_index) {
             velocity_y -= 0.3f;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();

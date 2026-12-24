@@ -295,7 +295,7 @@ void Alice::choose_input_action()
     }
     if ((released_b > 0 && released_b < 3) || input_b == 2 ||
         previous_input.buttons[th105::InputButtonB] > 0) {
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) == 1) {
+        if (is_y_at_or_below_stage_surface(this) == true) {
             if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE &&
                 input_vertical == 0 && FORWARD_HELD)
                 START_ACTION(FighterDashShotB);

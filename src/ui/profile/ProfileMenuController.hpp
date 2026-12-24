@@ -24,7 +24,7 @@ struct ProfileMenuController {
     char *read_edit_text();
     char *take_composition_update();
     void set_edit_text(const char *text);
-    unsigned char consume_submit_request();
+    bool consume_submit_request();
 };
 
 extern "C" ProfileMenuController g_profile_menu_controller;

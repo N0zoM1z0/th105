@@ -13,8 +13,8 @@ public:
 
     // Used only after the doll registers on its owner.
     short placed_doll_slot;
-    unsigned char update_from_owner_and_target(short expected_state);
-    unsigned char update_owner_tracking_and_proximity();
+    bool update_from_owner_and_target(short expected_state);
+    bool update_owner_tracking_and_proximity();
     __forceinline bool emit_or_retire(int scatter_on, int big_orb_count, int small_orb_count);
     __forceinline bool is_outside_stage() const;
     __forceinline bool is_moving_right_fast() const;

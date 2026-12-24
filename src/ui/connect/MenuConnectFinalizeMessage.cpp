@@ -4,7 +4,7 @@
 
 namespace th105 {
 
-char CMenuConnect::start_joining()
+bool CMenuConnect::start_joining()
 {
     clear_network_session();
     network = create_connect_client();

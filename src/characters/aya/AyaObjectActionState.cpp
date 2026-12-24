@@ -237,7 +237,7 @@ void AyaObject::update_action()
             double object_y;
             if (frame_timer > 60 ||
                 (sequence == 2 &&
-                 (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) ||
+                 (!is_y_at_or_below_stage_surface(this) ||
                   (object_y = position_y, stage_surface_height_at_x(this) > object_y)))) {
                 select_sequence(3);
                 return;
@@ -252,7 +252,7 @@ void AyaObject::update_action()
                 select_sequence(2);
                 return;
             }
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(2);
                 position_y = stage_surface_height_at_x(this);
                 spawn_params[SpawnParamHeading] = 0.0f;
@@ -725,7 +725,7 @@ void AyaObject::update_action()
             }
             double object_y;
             if (attack_state.collision_result || sequence_time >= 90 ||
-                !static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) ||
+                !is_y_at_or_below_stage_surface(this) ||
                 (object_y = position_y, stage_surface_height_at_x(this) > object_y)) {
                 attack_state.remaining_hits = 0;
                 next_sequence_block();

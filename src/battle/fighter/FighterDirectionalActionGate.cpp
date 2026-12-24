@@ -6,31 +6,31 @@
 
 namespace th105 {
 
-unsigned char Character::try_directional_high_jump(int hit_only)
+bool Character::try_directional_high_jump(int hit_only)
 {
     if (weather != WEATHER_WIND_AND_RAIN || weather_seal_time != 0)
-        return 0;
+        return false;
 
     const int contact = attack_state.collision_result;
     if ((!contact || hit_only) &&
         ((contact != CollisionHitConfirm && contact != CollisionHitBelowReactionThreshold &&
           contact != CollisionHitObject) ||
          hit_only != 1))
-        return 0;
+        return false;
 
     if (input_vertical < 0 && facing * input_horizontal > 0) {
         set_action(FighterHighJumpForward);
-        return 1;
+        return true;
     }
     if (input_vertical < 0 && facing * input_horizontal < 0) {
         set_action(FighterHighJumpBack);
-        return 1;
+        return true;
     }
     if (input_vertical < 0 && input_horizontal == 0) {
         set_action(FighterHighJumpNeutral);
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }
 
 } // namespace th105

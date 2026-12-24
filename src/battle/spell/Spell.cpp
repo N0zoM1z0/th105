@@ -47,13 +47,13 @@ void Character::discard_front_hand_card()
     }
 }
 
-unsigned char Character::finish_story_spell_card()
+bool Character::finish_story_spell_card()
 {
     if (fighter_category != FighterCategoryStoryOpponent) {
-        return 0;
+        return false;
     }
     if (hand_count <= 0) {
-        return 0;
+        return false;
     }
 
     g_info_manager->spell_banners[player_index].show_spell_card(hand[0].record_id, 0);
@@ -81,13 +81,13 @@ unsigned char Character::finish_story_spell_card()
         }
         story_time_remaining_frames = -1;
         story_spell_result_eligible = 0;
-        return 1;
+        return true;
     }
 
     story_time_limit_frames = -1;
     story_time_remaining_frames = -1;
     story_spell_result_eligible = 0;
-    return 0;
+    return false;
 }
 
 void Character::draw_card_into_hand()

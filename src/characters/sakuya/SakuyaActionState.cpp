@@ -121,15 +121,15 @@ namespace th105 {
                     position_x + 50.0 - static_cast<float>(mt19937_next_u32() % 100u), \
                     (mt19937_next_u32() % 200u) + position_y, dir, 1);                 \
     } while (0)
-#define FALL_LAND()                                                                     \
-    do {                                                                                \
-        velocity_y -= acceleration_y;                                                   \
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) { \
-            set_action(FighterLand);                                                    \
-            position_y = stage_surface_height_at_x(this);                               \
-            zero_velocity_acceleration();                                               \
-            return;                                                                     \
-        }                                                                               \
+#define FALL_LAND()                                         \
+    do {                                                    \
+        velocity_y -= acceleration_y;                       \
+        if (has_crossed_stage_surface_while_descending()) { \
+            set_action(FighterLand);                        \
+            position_y = stage_surface_height_at_x(this);   \
+            zero_velocity_acceleration();                   \
+            return;                                         \
+        }                                                   \
     } while (0)
 } // namespace th105
 
@@ -297,7 +297,7 @@ void Sakuya::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(2);
@@ -333,7 +333,7 @@ void Sakuya::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(2);
@@ -430,7 +430,7 @@ void Sakuya::update_action()
         }
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 2)
             velocity_x = 0.0;
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
+        if (!is_y_at_or_below_stage_surface(this)) {
             velocity_x += 10.0;
             if (velocity_x > -10.0)
                 velocity_x = -10.0;
@@ -440,7 +440,7 @@ void Sakuya::update_action()
         }
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0;
                 acceleration_y = 0.0;
                 position_y = stage_surface_height_at_x(this);
@@ -467,7 +467,7 @@ void Sakuya::update_action()
     }
     case FighterAirDashForward: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -493,7 +493,7 @@ void Sakuya::update_action()
     }
     case FighterAirDashBack: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -533,13 +533,13 @@ void Sakuya::update_action()
     case FighterHighJumpNeutral: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -561,13 +561,13 @@ void Sakuya::update_action()
     case FighterHighJumpForward: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -589,13 +589,13 @@ void Sakuya::update_action()
     case FighterDashHighJump: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -617,13 +617,13 @@ void Sakuya::update_action()
     case FighterDashHighJumpForward: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -764,7 +764,7 @@ void Sakuya::update_action()
                 }
             }
         }
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             acceleration_y = 0.0f;
             velocity_y = 0.0f;
@@ -796,13 +796,13 @@ void Sakuya::update_action()
     case FighterBorderEscapeJump: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -824,13 +824,13 @@ void Sakuya::update_action()
     case FighterBorderEscapeJumpForward: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -853,13 +853,13 @@ void Sakuya::update_action()
     case FighterBorderEscapeJumpBack: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -911,7 +911,7 @@ void Sakuya::update_action()
         }
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 2)
             velocity_x = 0.0;
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
+        if (!is_y_at_or_below_stage_surface(this)) {
             velocity_x += 10.0;
             if (velocity_x > -10.0)
                 velocity_x = -10.0;
@@ -921,7 +921,7 @@ void Sakuya::update_action()
         }
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0;
                 acceleration_y = 0.0;
                 position_y = stage_surface_height_at_x(this);
@@ -948,7 +948,7 @@ void Sakuya::update_action()
     }
     case FighterAirBorderEscapeBack: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -975,7 +975,7 @@ void Sakuya::update_action()
     }
     case FighterAirBorderEscapeForward: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -1039,15 +1039,14 @@ void Sakuya::update_action()
             }
         }
         if (sequence_index < 2) {
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 play_shared_sound(SystemSoundSwingHeavy);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(2);
                 return;
             }
-        } else if (sequence_index == 3 &&
-                   static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        } else if (sequence_index == 3 && has_crossed_stage_surface_while_descending()) {
             play_shared_sound(SystemSoundSwingHeavy);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1097,7 +1096,7 @@ void Sakuya::update_action()
             velocity_x -= 0.5;
             if (velocity_x < 5.0)
                 velocity_x = 5.0;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(3);
@@ -1109,7 +1108,7 @@ void Sakuya::update_action()
             velocity_x -= 0.5;
             if (velocity_x < 7.0)
                 velocity_x = 7.0;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(7);
@@ -1270,7 +1269,7 @@ void Sakuya::update_action()
         }
         if (sequence_index == 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0;
                 position_y = stage_surface_height_at_x(this);
                 set_action(FighterFall);
@@ -1489,8 +1488,7 @@ void Sakuya::update_action()
         if (!input_b)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             select_sequence(2);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -1565,8 +1563,7 @@ void Sakuya::update_action()
         if (!input_b)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             select_sequence(2);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -1641,8 +1638,7 @@ void Sakuya::update_action()
         if (!input_b)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             select_sequence(2);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -1738,7 +1734,7 @@ void Sakuya::update_action()
     }
     case FighterAirShot4B: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
@@ -1874,8 +1870,7 @@ void Sakuya::update_action()
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             select_sequence(2);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -1938,8 +1933,7 @@ void Sakuya::update_action()
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             select_sequence(2);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -2008,8 +2002,7 @@ void Sakuya::update_action()
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             select_sequence(2);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -2110,7 +2103,7 @@ void Sakuya::update_action()
         if (sequence_index == 3 || sequence_index == 4) {
             attack_state.collision_result = th105::CollisionHitConfirm;
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(5);
@@ -2162,7 +2155,7 @@ void Sakuya::update_action()
         if (sequence_index == 3 || sequence_index == 4) {
             attack_state.collision_result = th105::CollisionHitConfirm;
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(5);
@@ -2210,7 +2203,7 @@ void Sakuya::update_action()
         if (sequence_index == 3 || sequence_index == 4) {
             attack_state.collision_result = th105::CollisionHitConfirm;
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(5);
@@ -2235,7 +2228,7 @@ void Sakuya::update_action()
             spawn_owned_object_via_manager(SakuyaObjectCloseUpMagic, position_x, position_y + 118.0,
                                            facing, 1, params, 3);
         }
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()))
+        if (has_crossed_stage_surface_while_descending())
             emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
         consume_spirit(200, 120);
         charge_card_gauge(50);
@@ -2261,7 +2254,7 @@ void Sakuya::update_action()
         if (sequence_index == 3 || sequence_index == 4) {
             attack_state.collision_result = th105::CollisionHitConfirm;
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(5);
@@ -2286,7 +2279,7 @@ void Sakuya::update_action()
             spawn_owned_object_via_manager(SakuyaObjectCloseUpMagic, position_x, position_y + 118.0,
                                            facing, 1, params, 3);
         }
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()))
+        if (has_crossed_stage_surface_while_descending())
             emit_effect(CommonEffectSmokeA, 200 * facing + position_x, position_y, facing, -1);
         consume_spirit(200, 120);
         charge_card_gauge(50);
@@ -2894,8 +2887,7 @@ void Sakuya::update_action()
         if (sequence_index == 1)
             resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 1) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 1) {
             select_sequence(1);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -3027,8 +3019,7 @@ void Sakuya::update_action()
         if (sequence_index == 1)
             resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 1) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 1) {
             select_sequence(1);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -3337,8 +3328,7 @@ void Sakuya::update_action()
         if (!input_b)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 4) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 4) {
             air_action_count = 0;
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
@@ -3433,8 +3423,7 @@ void Sakuya::update_action()
         if (!input_b)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 4) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 4) {
             air_action_count = 0;
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
@@ -3565,7 +3554,7 @@ void Sakuya::update_action()
         }
         if (sequence_index == 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -3629,7 +3618,7 @@ void Sakuya::update_action()
         }
         if (sequence_index == 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -3671,8 +3660,7 @@ void Sakuya::update_action()
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 3;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 5) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 5) {
             select_sequence(5);
             acceleration_y = 0.0;
             air_action_count = 0;
@@ -3855,8 +3843,7 @@ void Sakuya::update_action()
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 7;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 5) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 5) {
             select_sequence(5);
             acceleration_y = 0.0;
             air_action_count = 0;
@@ -4021,7 +4008,7 @@ void Sakuya::update_action()
         }
         if (sequence_index == 2 || sequence_index == 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(4);
                 zero_velocity_acceleration();
@@ -4117,7 +4104,7 @@ void Sakuya::update_action()
         }
         if (sequence_index == 2 || sequence_index == 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(4);
                 zero_velocity_acceleration();
@@ -4201,7 +4188,7 @@ void Sakuya::update_action()
         }
         if (sequence_index == 2 || sequence_index == 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(4);
                 zero_velocity_acceleration();
@@ -4327,7 +4314,7 @@ void Sakuya::update_action()
         }
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(3);
@@ -4430,13 +4417,12 @@ void Sakuya::update_action()
             if (velocity_x > 0.0)
                 velocity_x = 0.0;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            !(sequence_time % 5)) {
+        if (!is_y_at_or_below_stage_surface(this) && !(sequence_time % 5)) {
             SMOKE(-facing);
         }
         if (sequence_index < 2) {
             velocity_y -= 0.5;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0;
                 acceleration_y = 0.0;
                 position_y = stage_surface_height_at_x(this);
@@ -4565,7 +4551,7 @@ void Sakuya::update_action()
                 velocity_y = 0.0;
                 velocity_x = 0.0;
             }
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 set_action(FighterStoryLand);
@@ -4760,7 +4746,7 @@ void Sakuya::update_action()
                 velocity_y = 0.0;
                 velocity_x = 0.0;
             }
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 set_action(FighterStoryLand);
@@ -4910,7 +4896,7 @@ void Sakuya::update_action()
         }
         if (sequence_index == 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -5151,7 +5137,7 @@ void Sakuya::update_action()
     case FighterStoryEntranceLeap: {
         if (!sequence_index) {
             velocity_y -= 0.3f;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 play_shared_sound(SystemSoundLand);
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
@@ -5165,7 +5151,7 @@ void Sakuya::update_action()
     case FighterStoryEntrance: {
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 play_shared_sound(SystemSoundLand);
                 select_sequence(3);
                 position_x = 480.0f;

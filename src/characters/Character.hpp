@@ -173,7 +173,7 @@ public:
     int configure_render_history(int countdown, signed char period, int color_mask);
     // Action gain applies card_gain_multiplier before crediting the meter.
     int charge_card_gauge(int base_charge);
-    unsigned char try_directional_high_jump(int hit_only);
+    bool try_directional_high_jump(int hit_only);
     // These forward to g_battle_camera and do not read the fighter.
     char force_camera_center_x(char enabled, float target);
     char force_camera_center_y(char enabled, float target);
@@ -182,7 +182,7 @@ public:
                                                     signed char facing, signed char group,
                                                     const float *params, int param_count);
     void face_opponent_and_flip_horizontal_velocity();
-    unsigned char resolve_stage_surface_landing_transition();
+    bool resolve_stage_surface_landing_transition();
     void show_spell_background(signed char spell_background_index, short duration);
     void consume_spirit(short amount, int floor_value);
     // Collision callers pass an already computed award; this caps the meter.
@@ -197,7 +197,7 @@ public:
     void update_scripted_input_state();
     void update_input();
     bool can_afford_hand_card(signed char index);
-    unsigned char finish_story_spell_card();
+    bool finish_story_spell_card();
     void draw_card_into_hand();
     void request_time_stop(short value);
     void update_cpu_input();
@@ -206,20 +206,20 @@ public:
     void load_character_sounds();
     void initialize_fighter_spell_resources();
     void crush_spirit_orbs(char count);
-    unsigned char try_high_jump_from_direction();
+    bool try_high_jump_from_direction();
     void start_spell_card(int action_id, int window_value);
     short cancel_window_of(short command_key);
-    unsigned char try_high_jump_cancel(int window_value, int bypass_window_gate);
-    unsigned char try_ground_dash(int window_value, int bypass_back_dash_window);
-    unsigned char try_air_dash_forward(int window_value, int bypass_window_gate,
-                                       int air_movement_limit, int repeat_from_sequence);
-    unsigned char try_air_dash_back(int window_value, int bypass_window_gate,
-                                    int air_movement_limit, int repeat_from_sequence);
-    unsigned char try_use_skill_or_system_card(int window_value);
+    bool try_high_jump_cancel(int window_value, int bypass_window_gate);
+    bool try_ground_dash(int window_value, int bypass_back_dash_window);
+    bool try_air_dash_forward(int window_value, int bypass_window_gate, int air_movement_limit,
+                              int repeat_from_sequence);
+    bool try_air_dash_back(int window_value, int bypass_window_gate, int air_movement_limit,
+                           int repeat_from_sequence);
+    bool try_use_skill_or_system_card(int window_value);
     short skill_card_activation_effect(int card_id) const;
     int select_guard_outcome(unsigned incoming_attack_flags);
     signed char classify_fighter_x_boundary();
-    int stage_surface_blocks_x_move(float world_delta_x);
+    bool stage_surface_blocks_x_move(float world_delta_x);
     unsigned char match_command(const char *pattern, int length, int window);
 };
 

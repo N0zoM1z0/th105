@@ -28,7 +28,7 @@ void PracticeSettings::apply_to_fighters()
             dummy_guard_start_allowed = 1;
             break;
         case PracticeGuardAfterHit:
-            if (static_cast<unsigned char>(is_in_guard_or_recovery_range(fighters[1])))
+            if (is_in_guard_or_recovery_range(fighters[1]))
                 dummy_guard_start_allowed = 0;
             else if (is_in_hit_reaction(fighters[1]))
                 dummy_guard_start_allowed = 1;

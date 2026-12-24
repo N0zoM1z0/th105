@@ -23,7 +23,7 @@ signed char Character::classify_fighter_x_boundary()
     return 0;
 }
 
-int Character::stage_surface_blocks_x_move(float world_delta_x)
+bool Character::stage_surface_blocks_x_move(float world_delta_x)
 {
     const float destination_x = world_delta_x + position_x;
     float surface_y;
@@ -39,10 +39,7 @@ int Character::stage_surface_blocks_x_move(float world_delta_x)
     }
 
     // This is a destination check, not a sweep of the crossed columns.
-    if (position_y + 5.0 < surface_y) {
-        return 1;
-    }
-    return 0;
+    return position_y + 5.0 < surface_y;
 }
 
 float __fastcall stage_surface_height_at_x(::AnimationObject *object)

@@ -7,10 +7,10 @@
 
 namespace th105 {
 
-unsigned char TitleResourceManager::release_title_resource_handle(DesignTextureHandle handle)
+bool TitleResourceManager::release_title_resource_handle(DesignTextureHandle handle)
 {
     if (handle == 0)
-        return 0;
+        return false;
     for (int stage = 0; stage < 8; ++stage) {
         if (cached_handles[stage] == handle) {
             g_d3d_backend.device->SetTexture(stage, 0);
@@ -23,10 +23,10 @@ unsigned char TitleResourceManager::release_title_resource_handle(DesignTextureH
         *texture = 0;
     }
     tokens.release(handle);
-    return 1;
+    return true;
 }
 
-unsigned char TitleResourceManager::release_title_resource_handle(unsigned int handle)
+bool TitleResourceManager::release_title_resource_handle(unsigned int handle)
 {
     return release_title_resource_handle(DesignTextureHandle(handle));
 }

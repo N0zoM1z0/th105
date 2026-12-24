@@ -6,7 +6,7 @@
 
 using namespace th105;
 
-unsigned char AliceObject::update_owner_tracking_and_proximity()
+bool AliceObject::update_owner_tracking_and_proximity()
 {
     float const heading = -atan2_degrees(owner_character->position_y + 100.0 - position_y,
                                          owner_character->position_x - position_x);
@@ -31,13 +31,13 @@ unsigned char AliceObject::update_owner_tracking_and_proximity()
         float distance_y = fabs(static_cast<double>(delta_y));
         if (distance_y < 20.0f) {
             --active;
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
-unsigned char AliceObject::update_from_owner_and_target(short expected_state)
+bool AliceObject::update_from_owner_and_target(short expected_state)
 {
     position_x = owner_character->position_x;
     position_y = owner_character->position_y + 100.0;
@@ -60,10 +60,10 @@ unsigned char AliceObject::update_from_owner_and_target(short expected_state)
         scale_x = scale_2 * 0.00390625;
 
         if (parent_object->sequence_index != expected_state) {
-            return 0;
+            return false;
         }
     }
 
     --active;
-    return 1;
+    return true;
 }

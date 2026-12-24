@@ -190,7 +190,7 @@ bool CBattleManagerBase::resolve_guard(::AttackObject *candidate, Character *fig
     case GuardWithoutActionChange:
         if (!apply_matched_guard(candidate, fighter))
             return true;
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter)))
+        if (is_y_at_or_below_stage_surface(fighter))
             set_fighter_action(fighter, FighterGroundGuardCrush);
         else
             set_fighter_action(fighter, FighterAirGuardCrush);

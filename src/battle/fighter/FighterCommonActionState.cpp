@@ -198,7 +198,7 @@ void CharacterEx::update_common_action_state()
             if (contact_was_nonprojectile)
                 outgoing_push_x = velocity_x;
         }
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = 0.0f;
             set_action(FighterLand);
@@ -218,7 +218,7 @@ void CharacterEx::update_common_action_state()
         velocity_y -= acceleration_y;
         if (velocity_y > 0.0)
             velocity_y -= acceleration_y;
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             momentum_x_0 = 100 * (int)velocity_x;
             momentum_y_1 = 100 * (int)velocity_y;
             zero_velocity_acceleration();
@@ -245,7 +245,7 @@ void CharacterEx::update_common_action_state()
             return;
         }
         velocity_y -= acceleration_y;
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             momentum_x_0 = 100 * (int)velocity_x;
             momentum_y_1 = 100 * (int)velocity_y;
             zero_velocity_acceleration();
@@ -265,7 +265,7 @@ void CharacterEx::update_common_action_state()
         return;
 
     case FighterAirHitBlownBack:
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             momentum_x_0 = 100 * (int)velocity_x;
             momentum_y_1 = 100 * (int)velocity_y;
             zero_velocity_acceleration();
@@ -308,7 +308,7 @@ void CharacterEx::update_common_action_state()
             break;
         }
         velocity_y -= acceleration_y;
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             momentum_x_0 = 100 * (int)velocity_x;
             momentum_y_1 = 100 * (int)velocity_y;
             zero_velocity_acceleration();
@@ -322,7 +322,7 @@ void CharacterEx::update_common_action_state()
         break;
 
     case FighterAirHitBlownBackWallBounce:
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             momentum_x_0 = 100 * (int)velocity_x;
             momentum_y_1 = 100 * (int)velocity_y;
             zero_velocity_acceleration();
@@ -363,7 +363,7 @@ void CharacterEx::update_common_action_state()
         if (sequence_index > 0)
             rotation_z -= 30.0f;
         velocity_y -= acceleration_y;
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             play_shared_sound(SystemSoundImpact);
             momentum_x_0 = 100 * (int)velocity_x;
             momentum_y_1 = 100 * (int)velocity_y;
@@ -387,7 +387,7 @@ void CharacterEx::update_common_action_state()
     case FighterAirHitSpinning:
         rotation_z -= 30.0f;
         velocity_y -= acceleration_y;
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             play_shared_sound(SystemSoundImpact);
             momentum_x_0 = 100 * (int)velocity_x;
             momentum_y_1 = 100 * (int)velocity_y;
@@ -404,7 +404,7 @@ void CharacterEx::update_common_action_state()
 
     case FighterWallBounce:
         velocity_y -= acceleration_y;
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             play_shared_sound(SystemSoundImpact);
             momentum_x_0 = 100 * (int)velocity_x;
             momentum_y_1 = 100 * (int)velocity_y;
@@ -424,7 +424,7 @@ void CharacterEx::update_common_action_state()
         break;
 
     case FighterAirHitBlownBackGroundBounce:
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             momentum_x_0 = 100 * (int)velocity_x;
             momentum_y_1 = 100 * (int)velocity_y;
             zero_velocity_acceleration();
@@ -455,7 +455,7 @@ void CharacterEx::update_common_action_state()
     case FighterGroundBounce:
         if (sequence_index > 0 &&
             (rotation_z = rotation_z - 40.0, velocity_y = velocity_y - acceleration_y,
-             (unsigned char)has_crossed_stage_surface_while_descending())) {
+             has_crossed_stage_surface_while_descending())) {
             momentum_x_0 = 100 * (int)velocity_x;
             momentum_y_1 = 100 * (int)velocity_y;
             zero_velocity_acceleration();
@@ -491,7 +491,7 @@ void CharacterEx::update_common_action_state()
         }
         if ((sequence_index == 1 || sequence_index == 2) &&
             (velocity_y = velocity_y - acceleration_y,
-             (unsigned char)has_crossed_stage_surface_while_descending())) {
+             has_crossed_stage_surface_while_descending())) {
             position_y = 0.0;
             zero_velocity_acceleration();
             select_sequence(3);
@@ -588,7 +588,7 @@ void CharacterEx::update_common_action_state()
             return;
         }
         velocity_y -= acceleration_y;
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             momentum_x_0 = 100 * (int)velocity_x;
             momentum_y_1 = 100 * (int)velocity_y;
             zero_velocity_acceleration();
@@ -605,7 +605,7 @@ void CharacterEx::update_common_action_state()
             return;
         }
         velocity_y -= acceleration_y;
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             momentum_x_0 = 100 * (int)velocity_x;
             momentum_y_1 = 100 * (int)velocity_y;
             zero_velocity_acceleration();
@@ -714,7 +714,7 @@ void CharacterEx::update_common_action_state()
         return;
     case FighterAirGuard:
         velocity_y -= acceleration_y;
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = 0.0;
             zero_velocity_acceleration();
@@ -834,7 +834,7 @@ void CharacterEx::update_common_action_state()
         break;
     case FighterAirGuardShallow:
         velocity_y -= acceleration_y;
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = 0.0;
             zero_velocity_acceleration();
@@ -855,7 +855,7 @@ void CharacterEx::update_common_action_state()
     case FighterAirRecoverForward:
     case FighterAirRecoverBackward:
         velocity_y -= acceleration_y;
-        if (static_cast<char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = 0.0;
             zero_velocity_acceleration();
@@ -995,7 +995,7 @@ void CharacterEx::update_common_action_state()
             return;
         }
         velocity_y -= acceleration_y;
-        if ((unsigned char)has_crossed_stage_surface_while_descending()) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterStoryIdle);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1012,7 +1012,7 @@ void CharacterEx::update_common_action_state()
         return;
     case FighterStoryFall:
         velocity_y -= acceleration_y;
-        if (static_cast<char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterStoryLand);
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
@@ -1055,7 +1055,7 @@ void CharacterEx::update_common_action_state()
             }
         }
         if (sequence_index == 2 && (velocity_y = velocity_y - acceleration_y,
-                                    (unsigned char)has_crossed_stage_surface_while_descending())) {
+                                    has_crossed_stage_surface_while_descending())) {
             play_shared_sound(SystemSoundLand);
             select_sequence(3);
             position_y = stage_surface_height_at_x(this);
@@ -1075,7 +1075,7 @@ void CharacterEx::update_common_action_state()
     case FighterStoryReturnRight:
         if (sequence_index > 0 && sequence_index < 4 &&
             (velocity_y = velocity_y - acceleration_y,
-             (unsigned char)has_crossed_stage_surface_while_descending())) {
+             has_crossed_stage_surface_while_descending())) {
             play_shared_sound(SystemSoundLand);
             position_x = 800.0;
             facing = -1;
@@ -1095,7 +1095,7 @@ void CharacterEx::update_common_action_state()
     case FighterStoryReturnLeft:
         if (sequence_index > 0 && sequence_index < 4 &&
             (velocity_y = velocity_y - acceleration_y,
-             (unsigned char)has_crossed_stage_surface_while_descending())) {
+             has_crossed_stage_surface_while_descending())) {
             play_shared_sound(SystemSoundLand);
             position_x = 480.0;
             facing = 1;

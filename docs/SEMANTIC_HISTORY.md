@@ -8849,3 +8849,11 @@ and objects share them, and the arrays are all called `params`; they had been
 `spawn_params` in Aya's object entry were unnecessary and are gone. The aliases
 left in Reimu's, Komachi's and Sakuya's objects change register use and stay.
 `report-semantic-debt.py` now reports numeric indices of these arrays.
+
+**Truth-valued functions.** The surface and fighter gates were declared `int`,
+and about 900 calls cast the result to a character type. They return `bool`: the
+definitions and all callers compile to the same code without the casts. Some 45
+other functions that only return 0 or 1 are `bool` as well. A few keep a wider
+or older type because the code depends on it: the box tests, whose `int` results
+are ORed together, and `handle_character_event`, `next_sequence_frame` and the
+network session callbacks, which return a comparison as `unsigned char`.

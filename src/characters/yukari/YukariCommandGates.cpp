@@ -7,7 +7,7 @@ using namespace th105;
 // 0x0058C170: Yukari's own forward/back dash gate (actions 200 and 201).
 // It hides Character::try_ground_dash for her
 // input policy.
-unsigned char Yukari::try_ground_dash(int window_value, int bypass_back_dash_window)
+bool Yukari::try_ground_dash(int window_value, int bypass_back_dash_window)
 {
     int const first_flags = primary_command_flags;
     if ((((first_flags & COMMAND_DOUBLE_TAP_RIGHT) != 0 && facing == 1) ||
@@ -21,7 +21,7 @@ unsigned char Yukari::try_ground_dash(int window_value, int bypass_back_dash_win
             state < FighterHitCancelOnlyFirst) {
             reset_input_history(this);
             set_action(FighterGroundDashForward);
-            return 1;
+            return true;
         }
     }
 
@@ -40,8 +40,8 @@ unsigned char Yukari::try_ground_dash(int window_value, int bypass_back_dash_win
             if (classify_fighter_x_boundary() == facing) {
                 select_sequence(BACK_DASH_WALL_ENTRY);
             }
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }

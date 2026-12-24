@@ -77,7 +77,7 @@ threshold_done:
         if (fighter->attack_state.health <= 0 || fighter->limit >= 100) {
             unsigned short action = frame->airborne_hit_action;
             selected_action = action == FighterAirHit ? FighterAirHitLaunched : action;
-        } else if (static_cast<signed char>(is_y_at_or_below_stage_surface(fighter)) != 0 &&
+        } else if (is_y_at_or_below_stage_surface(fighter) &&
                    (fighter->attack_state.collision_frame->state_flags & PatUseAirborneReaction) ==
                        0) {
             unsigned short action = frame->ground_hit_action_override;

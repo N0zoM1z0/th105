@@ -63,7 +63,7 @@ public:
     // 0x00412E10: open the socket on the port and start the workers.
     bool initialize(const NetworkProtocolKey *key, int port);
     // 0x00415340: send the join request to a host.
-    char start_connection(const char *host, unsigned short port, const void *payload,
+    bool start_connection(const char *host, unsigned short port, const void *payload,
                           unsigned short size);
     // 0x00415D50: the connection state (0 joined, 6 and 9 failures).
     int status();

@@ -40,7 +40,7 @@ int CBattleManagerArcade::update_result()
 {
     ArcadeOpponentProgress &progress = arcade_progress;
     if (progress.opponent_swap_pending != 0) {
-        if (static_cast<unsigned char>(is_scene_fade_in_progress()) != 0)
+        if (is_scene_fade_in_progress())
             return BattleFrameContinue;
         if (get_async_scene_load_request() != 0)
             return BattleFrameContinue;

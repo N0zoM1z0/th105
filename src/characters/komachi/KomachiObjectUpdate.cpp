@@ -1224,7 +1224,7 @@ void KomachiObject::update_action()
                 params[SpawnParamVariant] = 4;
                 SPAWN_UNPARENTED_WITH(KomachiObjectSenbetsuScythe, 1, params);
             }
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) == 0) {
+            if (!has_crossed_stage_surface_while_descending()) {
                 position_y += velocity_y;
                 break;
             }
@@ -1555,7 +1555,7 @@ void KomachiObject::update_action()
             params[SpawnParamSpeed] = RANDOM_FLOAT(50) * 0.01f + 5.0;
             params[SpawnParamVariant] = 6;
             SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, params);
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
+            if (has_crossed_stage_surface_while_descending()) {
                 owner_character->play_character_sound(54);
                 float params[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
@@ -1581,7 +1581,7 @@ void KomachiObject::update_action()
             params[SpawnParamSpeed] = RANDOM_FLOAT(50) * 0.01f + 5.0;
             params[SpawnParamVariant] = 6;
             SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, params);
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
+            if (has_crossed_stage_surface_while_descending()) {
                 owner_character->play_character_sound(54);
                 float params[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
@@ -1607,7 +1607,7 @@ void KomachiObject::update_action()
             params[SpawnParamSpeed] = RANDOM_FLOAT(50) * 0.01f + 5.0;
             params[SpawnParamVariant] = 6;
             SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, params);
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
+            if (has_crossed_stage_surface_while_descending()) {
                 owner_character->play_character_sound(54);
                 float params[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
@@ -1633,7 +1633,7 @@ void KomachiObject::update_action()
             params[SpawnParamSpeed] = RANDOM_FLOAT(50) * 0.01f + 5.0;
             params[SpawnParamVariant] = 6;
             SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, params);
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) != 0) {
+            if (has_crossed_stage_surface_while_descending()) {
                 owner_character->play_character_sound(54);
                 float params[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {

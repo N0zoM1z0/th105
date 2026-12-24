@@ -16,11 +16,11 @@ unsigned char AnimationObject::advance_animation()
     ++frame_timer;
     if (frame_timer >= frame_duration && next_sequence_frame())
         return next_sequence_block();
-    return 0;
+    return false;
 }
 
 template <typename FighterType, typename ObjectType>
-unsigned char CharacterObjectEx<FighterType, ObjectType>::count_projectile_graze(int limit)
+bool CharacterObjectEx<FighterType, ObjectType>::count_projectile_graze(int limit)
 {
     if (attack_state.collision_result != th105::CollisionGrazed) {
         goto return_zero;
@@ -31,32 +31,30 @@ unsigned char CharacterObjectEx<FighterType, ObjectType>::count_projectile_graze
         attack_state.collision_result = 0;
         goto return_zero;
     }
-    return 1;
+    return true;
 
 return_zero:
-    return 0;
+    return false;
 }
 
 template <typename FighterType, typename ObjectType>
-unsigned char CharacterObjectEx<FighterType, ObjectType>::count_recoverable_clash(int limit)
+bool CharacterObjectEx<FighterType, ObjectType>::count_recoverable_clash(int limit)
 {
     if (attack_state.collision_result == th105::CollisionClashInterrupted ||
         attack_state.collision_result == th105::CollisionClashResisted) {
         ++clash_count;
         if (limit > 0 && clash_count >= limit) {
-            return 1;
+            return true;
         }
         ++attack_state.remaining_hits;
         attack_state.collision_result = 0;
     }
-    return 0;
+    return false;
 }
 
-#define TH105_OBJECT_COUNTERS(Fighter)                                                           \
-    template unsigned char CharacterObjectEx<Fighter, Fighter##Object>::count_projectile_graze(  \
-        int);                                                                                    \
-    template unsigned char CharacterObjectEx<Fighter, Fighter##Object>::count_recoverable_clash( \
-        int);
+#define TH105_OBJECT_COUNTERS(Fighter)                                                      \
+    template bool CharacterObjectEx<Fighter, Fighter##Object>::count_projectile_graze(int); \
+    template bool CharacterObjectEx<Fighter, Fighter##Object>::count_recoverable_clash(int);
 
 TH105_OBJECT_COUNTERS(Reimu)
 TH105_OBJECT_COUNTERS(Marisa)

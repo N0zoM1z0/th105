@@ -226,7 +226,7 @@ void Aya::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -251,7 +251,7 @@ void Aya::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -276,7 +276,7 @@ void Aya::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -297,7 +297,7 @@ void Aya::update_action()
         if (acceleration_y == 0.0f)
             acceleration_y = 0.6f;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -326,8 +326,7 @@ void Aya::update_action()
                                            1, 0, 0);
         if (sequence_index < 2)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             select_sequence(2);
@@ -366,8 +365,7 @@ void Aya::update_action()
                                            1, 0, 0);
         if (sequence_index < 2)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             select_sequence(2);
@@ -467,13 +465,12 @@ void Aya::update_action()
             if (velocity_x > 0.0)
                 velocity_x = 0.0;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            !(sequence_time % 5)) {
+        if (!is_y_at_or_below_stage_surface(this) && !(sequence_time % 5)) {
             SMOKE(-facing);
         }
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0;
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(3);
@@ -499,7 +496,7 @@ void Aya::update_action()
 
     case FighterAirDashForward: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -526,7 +523,7 @@ void Aya::update_action()
 
     case FighterAirDashBack: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -566,13 +563,13 @@ void Aya::update_action()
     case FighterHighJumpNeutral: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -595,13 +592,13 @@ void Aya::update_action()
     case FighterHighJumpForward: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -624,13 +621,13 @@ void Aya::update_action()
     case FighterHighJumpBack: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -653,13 +650,13 @@ void Aya::update_action()
     case FighterDashHighJump: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -682,13 +679,13 @@ void Aya::update_action()
     case FighterDashHighJumpForward: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -826,7 +823,7 @@ void Aya::update_action()
                 }
             }
         }
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             velocity_y = 0.0;
             acceleration_y = 0.0;
@@ -861,13 +858,13 @@ void Aya::update_action()
     case FighterBorderEscapeJump: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -890,13 +887,13 @@ void Aya::update_action()
     case FighterBorderEscapeJumpForward: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -919,13 +916,13 @@ void Aya::update_action()
     case FighterBorderEscapeJumpBack: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -977,13 +974,12 @@ void Aya::update_action()
             if (velocity_x > 0.0)
                 velocity_x = 0.0;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            !(sequence_time % 5)) {
+        if (!is_y_at_or_below_stage_surface(this) && !(sequence_time % 5)) {
             SMOKE(-facing);
         }
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0;
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(3);
@@ -1009,7 +1005,7 @@ void Aya::update_action()
 
     case FighterAirBorderEscapeBack: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -1032,7 +1028,7 @@ void Aya::update_action()
 
     case FighterAirBorderEscapeForward: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -1221,7 +1217,7 @@ void Aya::update_action()
 
     case FighterAirAttackA: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1235,7 +1231,7 @@ void Aya::update_action()
 
     case FighterAirAttack6A: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1260,8 +1256,7 @@ void Aya::update_action()
     case FighterAirAttack2A: {
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             select_sequence(2);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1279,7 +1274,7 @@ void Aya::update_action()
     case FighterAirAttack8A: {
         if (!sequence_index) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -1536,8 +1531,7 @@ void Aya::update_action()
             button_held = 0;
         if ((!sequence_index && frame_index > 6) || (sequence_index == 1 && frame_index > 4))
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             select_sequence(2);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1605,8 +1599,7 @@ void Aya::update_action()
             button_held = 0;
         if ((!sequence_index && frame_index > 6) || (sequence_index == 1 && frame_index > 4))
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             select_sequence(2);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1680,7 +1673,7 @@ void Aya::update_action()
 
     case FighterAirShot4B: {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
@@ -1824,7 +1817,7 @@ void Aya::update_action()
                 velocity_y -= acceleration_y;
             if (!input_c)
                 button_held = 0;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(2);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -1887,7 +1880,7 @@ void Aya::update_action()
                 velocity_y -= acceleration_y;
             if (!input_c)
                 button_held = 0;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(2);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -1919,7 +1912,7 @@ void Aya::update_action()
                 velocity_y -= acceleration_y;
             if (!input_c)
                 button_held = 0;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(2);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -1999,7 +1992,7 @@ void Aya::update_action()
                 }
             }
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(2);
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = 0.0;
@@ -2039,7 +2032,7 @@ void Aya::update_action()
         attack_state.skill_index = 0;
         if (!sequence_index) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -2151,7 +2144,7 @@ void Aya::update_action()
         if (!sequence_index) {
             if (frame_index >= 8)
                 velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(2);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -2205,7 +2198,7 @@ void Aya::update_action()
         if (!sequence_index) {
             if (frame_index >= 8)
                 velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(2);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -2313,7 +2306,7 @@ void Aya::update_action()
             if (velocity_x > 0.0)
                 velocity_x = 0.0;
             velocity_y -= 0.5;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(5);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -2363,7 +2356,7 @@ void Aya::update_action()
                     velocity_x = 0.0;
             }
             velocity_y -= 0.5;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(6);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -2411,7 +2404,7 @@ void Aya::update_action()
                     velocity_x = 0.0;
             }
             velocity_y -= 0.5;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(6);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -2457,7 +2450,7 @@ void Aya::update_action()
             }
             if (sequence_index > 1)
                 velocity_y -= 0.5;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0;
                 if (sequence_index > 1)
                     zero_velocity_acceleration();
@@ -2576,7 +2569,7 @@ void Aya::update_action()
         }
         if (sequence_index == 3 || sequence_index == 4) {
             velocity_y -= 0.5;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(5);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -2633,7 +2626,7 @@ void Aya::update_action()
         }
         if (sequence_index == 3 || sequence_index == 4) {
             velocity_y -= 0.5;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(5);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -2663,7 +2656,7 @@ void Aya::update_action()
                 next_sequence_block();
                 return;
             }
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 select_sequence(5);
                 position_y = stage_surface_height_at_x(this);
@@ -2682,7 +2675,7 @@ void Aya::update_action()
             }
         }
         if (sequence_index == 2) {
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 select_sequence(5);
                 position_y = stage_surface_height_at_x(this);
@@ -2702,7 +2695,7 @@ void Aya::update_action()
         }
         if (sequence_index == 3 || sequence_index == 4) {
             velocity_y -= 0.5;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(5);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -2749,7 +2742,7 @@ void Aya::update_action()
         if (sequence_index == 3 || sequence_index == 6 || sequence_index == 9 ||
             sequence_index == 12 || sequence_index == 15) {
             if (sequence_time >= 5) {
-                if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))
+                if (is_y_at_or_below_stage_surface(this))
                     select_sequence(16);
                 else
                     select_sequence(17);
@@ -2766,8 +2759,7 @@ void Aya::update_action()
                 return;
             }
         }
-        if (sequence_index <= 15 &&
-            static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (sequence_index <= 15 && has_crossed_stage_surface_while_descending()) {
             select_sequence(19);
             position_y = stage_surface_height_at_x(this);
             velocity_y = 0.0;
@@ -2780,7 +2772,7 @@ void Aya::update_action()
         }
         if (sequence_index == 17 || sequence_index == 18) {
             velocity_y -= 0.5;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(19);
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = 0.0;
@@ -2834,7 +2826,7 @@ void Aya::update_action()
                 spawn_owned_object_via_manager(AyaObjectShissouYuubi, position_x,
                                                params[SpawnParamVariant] + position_y, facing, 1,
                                                params, 3);
-                if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))
+                if (is_y_at_or_below_stage_surface(this))
                     emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
                 play_character_sound(5);
             }
@@ -2857,7 +2849,7 @@ void Aya::update_action()
             velocity_y -= acceleration_y;
             if (sequence_index == 2 && frame_index <= 11 && velocity_y <= -1.0)
                 velocity_y = -1.0;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(4);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -2896,7 +2888,7 @@ void Aya::update_action()
             velocity_y -= acceleration_y;
             if (sequence_index == 2 && frame_index <= 11 && velocity_y <= -1.0)
                 velocity_y = -1.0;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(4);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -3013,7 +3005,7 @@ void Aya::update_action()
         }
         if (sequence_index > 1) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -3034,8 +3026,7 @@ void Aya::update_action()
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 6;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             play_character_sound(23);
             shake_camera(5.0f);
             float params[3] = {0.0f, 0.0f, 0.0f};
@@ -3074,8 +3065,7 @@ void Aya::update_action()
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 6;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             play_character_sound(23);
             shake_camera(5.0f);
             float params[3] = {0.0f, 0.0f, 5.0f};
@@ -3139,8 +3129,7 @@ void Aya::update_action()
         }
         if (sequence_index > 0 && sequence_index < 7)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 7) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 7) {
             select_sequence(7);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -3217,8 +3206,7 @@ void Aya::update_action()
         }
         if (sequence_index > 0 && sequence_index < 7)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 7) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 7) {
             select_sequence(7);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -3295,8 +3283,7 @@ void Aya::update_action()
         }
         if (sequence_index > 0 && sequence_index < 7)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 7) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 7) {
             select_sequence(7);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -3370,8 +3357,7 @@ void Aya::update_action()
         }
         if (sequence_index > 0 && sequence_index < 7)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 7) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 7) {
             select_sequence(7);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -3452,8 +3438,7 @@ void Aya::update_action()
             acceleration_y = 0.0;
         }
         attack_state.skill_index = 10;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             shake_camera(5.0f);
             float params[3];
             for (int angle = 0; angle < 360; angle += 60) {
@@ -3474,7 +3459,7 @@ void Aya::update_action()
         }
         if (sequence_index == 3 || sequence_index == 4) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(5);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -3483,7 +3468,7 @@ void Aya::update_action()
         }
         if (sequence_index == 6) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(5);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -3730,7 +3715,7 @@ void Aya::update_action()
         }
         if (sequence_index > 1) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -3885,7 +3870,7 @@ void Aya::update_action()
             if (velocity_x < 5.0)
                 velocity_x = 5.0;
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(4);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -3922,7 +3907,7 @@ void Aya::update_action()
             velocity_y -= 0.1f;
             if (velocity_x < -6.0)
                 velocity_x = -6.0;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()))
+            if (has_crossed_stage_surface_while_descending())
                 velocity_y = 0.0;
             force_camera_center_x(1, attack_state.opponent->position_x);
             force_camera_center_y(1, position_y);
@@ -4044,7 +4029,7 @@ void Aya::update_action()
         }
         if (sequence_index == 8) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -4140,7 +4125,7 @@ void Aya::update_action()
             if (velocity_x > 0.0)
                 velocity_x = 0.0;
             velocity_y -= 0.5;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(5);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -4227,7 +4212,7 @@ void Aya::update_action()
                     velocity_x = 0.0;
             }
             velocity_y -= 0.5;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(6);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -4323,7 +4308,7 @@ void Aya::update_action()
         }
         if (sequence_index == 4 || sequence_index == 5) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(6);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -4468,7 +4453,7 @@ void Aya::update_action()
         }
         if (sequence_index == 4) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(5);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -4826,7 +4811,7 @@ void Aya::update_action()
     case FighterStoryEntranceLeap: {
         if (!sequence_index) {
             velocity_y -= 0.3f;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 play_shared_sound(SystemSoundLand);
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
@@ -4839,8 +4824,7 @@ void Aya::update_action()
     }
 
     case FighterStoryEntrance: {
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             position_x = 480.0;
             shake_camera(5.0f);
             float params[3] = {0.0f, 0.0f, 0.0f};
@@ -4868,8 +4852,7 @@ void Aya::update_action()
     }
 
     case FighterStoryAltEntrance: {
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             position_x = 800.0;
             shake_camera(5.0f);
             float params[3] = {0.0f, 0.0f, 0.0f};

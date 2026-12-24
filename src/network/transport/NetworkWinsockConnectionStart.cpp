@@ -23,14 +23,14 @@ static __forceinline bool connection_worker_active(const BattleThreadHandle &wor
     return false;
 }
 
-char CNetworkUDP::start_connection(const char *endpoint, unsigned short port, const void *packet,
+bool CNetworkUDP::start_connection(const char *endpoint, unsigned short port, const void *packet,
                                    unsigned short size)
 {
     if (connection_worker_active(connection_worker))
-        return 0;
+        return false;
     ScopedCriticalSection lock(&endpoint_lock);
     if (connection_state == TransportContacting || connection_state == TransportJoinPending)
-        return 0;
+        return false;
     if (size < 0xffff) {
         if (request_data)
             delete[] request_data;
@@ -54,10 +54,10 @@ char CNetworkUDP::start_connection(const char *endpoint, unsigned short port, co
         if (connection_endpoint.address == 0xffffffffU) {
             hostent *host = gethostbyname(endpoint);
             if (!host)
-                return 0;
+                return false;
             const char *const &address = host->h_addr_list[0];
             if (!address)
-                return 0;
+                return false;
             connection_endpoint.address = *reinterpret_cast<const unsigned int *>(address);
         }
     }
@@ -69,7 +69,7 @@ char CNetworkUDP::start_connection(const char *endpoint, unsigned short port, co
     connection_worker.start(network_winsock_connection_thread, &handoff);
     while (handoff.copied == 0)
         WaitForSingleObject(connection_worker.native_handle(), 16);
-    return 1;
+    return true;
 }
 
 } // namespace th105

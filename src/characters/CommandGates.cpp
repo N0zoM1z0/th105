@@ -9,35 +9,35 @@
 
 namespace th105 {
 
-unsigned char Character::try_high_jump_from_direction()
+bool Character::try_high_jump_from_direction()
 {
     if (input_vertical < 0) {
         int const product = input_horizontal * facing;
         if (product > 0) {
             reset_input_history(this);
             set_action(FighterHighJumpForward);
-            return 1;
+            return true;
         }
         if (product < 0) {
             reset_input_history(this);
             set_action(FighterHighJumpBack);
-            return 1;
+            return true;
         }
         if (input_horizontal == 0) {
             reset_input_history(this);
             set_action(FighterHighJumpNeutral);
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
-unsigned char CharacterEx::try_ground_border_escape()
+bool CharacterEx::try_ground_border_escape()
 {
     if ((primary_command_flags & COMMAND_DOUBLE_D) == 0 || opponent_in_spell_action != 0 ||
         current_action < FighterGuardOrRecoveryFirst || current_action > FighterGroundGuardLast ||
         (max_spirit < SpiritPerOrb && weather != WEATHER_SUNNY)) {
-        return 0;
+        return false;
     }
 
     if (input_vertical > 0) {
@@ -49,12 +49,12 @@ unsigned char CharacterEx::try_ground_border_escape()
                 set_action(FighterBorderEscapeJumpBack);
                 if (weather != WEATHER_SUNNY) {
                     crush_spirit_orbs(1);
-                    return 1;
+                    return true;
                 }
                 goto escape_started;
             }
             if (horizontal != 0) {
-                return 0;
+                return false;
             }
         }
         reset_input_history(this);
@@ -64,7 +64,7 @@ unsigned char CharacterEx::try_ground_border_escape()
             crush_spirit_orbs(1);
         }
     escape_started:
-        return 1;
+        return true;
     }
 
     if (facing * input_horizontal > 0) {
@@ -78,10 +78,10 @@ unsigned char CharacterEx::try_ground_border_escape()
     if (weather != WEATHER_SUNNY) {
         crush_spirit_orbs(1);
     }
-    return 1;
+    return true;
 }
 
-unsigned char CharacterEx::try_air_border_escape()
+bool CharacterEx::try_air_border_escape()
 {
     if ((primary_command_flags & COMMAND_DOUBLE_D) != 0 && opponent_in_spell_action == 0 &&
         current_action == FighterAirGuard &&
@@ -93,7 +93,7 @@ unsigned char CharacterEx::try_air_border_escape()
             if (weather != WEATHER_SUNNY) {
                 crush_spirit_orbs(1);
             }
-            return 1;
+            return true;
         }
 
         reset_input_history(this);
@@ -101,9 +101,9 @@ unsigned char CharacterEx::try_air_border_escape()
         if (weather != WEATHER_SUNNY) {
             crush_spirit_orbs(1);
         }
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }
 
 void Character::start_spell_card(int action_id, int window_value)
@@ -122,7 +122,7 @@ short Character::cancel_window_of(short command_key)
     return attack_state.action_tree->find(signed_command_key)->second->command_gate_or_clash_value;
 }
 
-unsigned char Character::try_high_jump_cancel(int window_value, int bypass_window_gate)
+bool Character::try_high_jump_cancel(int window_value, int bypass_window_gate)
 {
     if (((primary_command_flags & COMMAND_HIGH_JUMP_NEUTRAL) != 0 ||
          (input_d > 0 && input_vertical < 0 && input_horizontal == 0) ||
@@ -134,7 +134,7 @@ unsigned char Character::try_high_jump_cancel(int window_value, int bypass_windo
             state < FighterHitCancelOnlyFirst) {
             reset_input_history(this);
             set_action(FighterHighJumpNeutral);
-            return 1;
+            return true;
         }
     }
 
@@ -148,7 +148,7 @@ unsigned char Character::try_high_jump_cancel(int window_value, int bypass_windo
             state < FighterHitCancelOnlyFirst) {
             reset_input_history(this);
             set_action(FighterHighJumpForward);
-            return 1;
+            return true;
         }
     }
 
@@ -162,13 +162,13 @@ unsigned char Character::try_high_jump_cancel(int window_value, int bypass_windo
             state < FighterHitCancelOnlyFirst) {
             reset_input_history(this);
             set_action(FighterHighJumpBack);
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
-unsigned char Character::try_ground_dash(int window_value, int bypass_back_dash_window)
+bool Character::try_ground_dash(int window_value, int bypass_back_dash_window)
 {
     int const first_flags = primary_command_flags;
     if ((((first_flags & COMMAND_DOUBLE_TAP_RIGHT) != 0 && facing == 1) ||
@@ -182,7 +182,7 @@ unsigned char Character::try_ground_dash(int window_value, int bypass_back_dash_
             state < FighterHitCancelOnlyFirst) {
             reset_input_history(this);
             set_action(FighterGroundDashForward);
-            return 1;
+            return true;
         }
     }
 
@@ -197,18 +197,18 @@ unsigned char Character::try_ground_dash(int window_value, int bypass_back_dash_
             state < FighterHitCancelOnlyFirst) {
             reset_input_history(this);
             set_action(FighterGroundDashBack);
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
-unsigned char Character::try_air_dash_forward(int window_value, int bypass_window_gate,
-                                              int air_movement_limit, int repeat_from_sequence)
+bool Character::try_air_dash_forward(int window_value, int bypass_window_gate,
+                                     int air_movement_limit, int repeat_from_sequence)
 {
     if (static_cast<signed char>(air_action_count) >= air_movement_limit ||
         (current_action == FighterAirDashForward && sequence_index < repeat_from_sequence)) {
-        return 0;
+        return false;
     }
 
     int const flags = primary_command_flags;
@@ -216,28 +216,28 @@ unsigned char Character::try_air_dash_forward(int window_value, int bypass_windo
          ((flags & COMMAND_DOUBLE_TAP_LEFT) == 0 || facing != -1)) ||
         (window_value > cancel_window_of(FighterAirDashForward) && bypass_window_gate == 0) ||
         (!(velocity_y <= 0.0f) && !(position_y > 100.0))) {
-        return 0;
+        return false;
     }
 
     short const state = current_action;
     if ((state <= FighterHitCancelOnlyFirst - 1 || attack_state.collision_result == 0 ||
          attack_state.collision_result == th105::CollisionReversalContact) &&
         state >= FighterHitCancelOnlyFirst) {
-        return 0;
+        return false;
     }
 
     reset_input_history(this);
     ++air_action_count;
     set_action(FighterAirDashForward);
-    return 1;
+    return true;
 }
 
-unsigned char Character::try_air_dash_back(int window_value, int bypass_window_gate,
-                                           int air_movement_limit, int repeat_from_sequence)
+bool Character::try_air_dash_back(int window_value, int bypass_window_gate, int air_movement_limit,
+                                  int repeat_from_sequence)
 {
     if (static_cast<signed char>(air_action_count) >= air_movement_limit ||
         (current_action == FighterAirDashBack && sequence_index < repeat_from_sequence)) {
-        return 0;
+        return false;
     }
 
     int const flags = primary_command_flags;
@@ -245,24 +245,23 @@ unsigned char Character::try_air_dash_back(int window_value, int bypass_window_g
          ((flags & COMMAND_DOUBLE_TAP_RIGHT) == 0 || facing != -1)) ||
         (window_value > cancel_window_of(FighterAirDashBack) && bypass_window_gate == 0) ||
         (!(velocity_y <= 0.0f) && !(position_y > 100.0))) {
-        return 0;
+        return false;
     }
 
     short const state = current_action;
     if ((state <= FighterHitCancelOnlyFirst - 1 || attack_state.collision_result == 0 ||
          attack_state.collision_result == th105::CollisionReversalContact) &&
         state >= FighterHitCancelOnlyFirst) {
-        return 0;
+        return false;
     }
 
     reset_input_history(this);
     ++air_action_count;
     set_action(FighterAirDashBack);
-    return 1;
+    return true;
 }
 
-unsigned char CharacterEx::try_start_flight(int window_value, int bypass_window_gate,
-                                            int air_movement_limit)
+bool CharacterEx::try_start_flight(int window_value, int bypass_window_gate, int air_movement_limit)
 {
     if (static_cast<signed char>(air_action_count) >= air_movement_limit || input_d < 1 ||
         (input_horizontal == 0 && input_vertical == 0) ||
@@ -271,7 +270,7 @@ unsigned char CharacterEx::try_start_flight(int window_value, int bypass_window_
         ((current_action <= FighterHitCancelOnlyFirst - 1 || attack_state.collision_result == 0 ||
           attack_state.collision_result == th105::CollisionReversalContact) &&
          current_action >= FighterHitCancelOnlyFirst)) {
-        return 0;
+        return false;
     }
 
     int const vertical = input_vertical;
@@ -315,10 +314,10 @@ unsigned char CharacterEx::try_start_flight(int window_value, int bypass_window_
     reset_input_history(this);
     ++air_action_count;
     set_action(FighterFlight);
-    return 1;
+    return true;
 }
 
-unsigned char Character::try_use_skill_or_system_card(int window_value)
+bool Character::try_use_skill_or_system_card(int window_value)
 {
     PatGroup *found = attack_state.action_tree->find(FIGHTER_USE_SKILL_CARD)->second;
 
@@ -331,7 +330,7 @@ unsigned char Character::try_use_skill_or_system_card(int window_value)
             state < FighterHitCancelOnlyFirst) {
             reset_input_history(this);
             set_action(FIGHTER_USE_SKILL_CARD);
-            return 1;
+            return true;
         }
     }
 
@@ -345,7 +344,7 @@ unsigned char Character::try_use_skill_or_system_card(int window_value)
             state < FighterHitCancelOnlyFirst) {
             reset_input_history(this);
             set_action(FIGHTER_USE_WEATHER_CARD);
-            return 1;
+            return true;
         }
     }
 
@@ -359,7 +358,7 @@ unsigned char Character::try_use_skill_or_system_card(int window_value)
             state < FighterHitCancelOnlyFirst) {
             reset_input_history(this);
             set_action(FIGHTER_USE_SPIRITUAL_STRIKE_CARD);
-            return 1;
+            return true;
         }
     }
 
@@ -373,7 +372,7 @@ unsigned char Character::try_use_skill_or_system_card(int window_value)
              current_action < FighterHitCancelOnlyFirst)) {
             reset_input_history(this);
             set_action(FIGHTER_USE_GUARD_REVERSAL_CARD);
-            return 1;
+            return true;
         }
     }
 
@@ -385,7 +384,7 @@ unsigned char Character::try_use_skill_or_system_card(int window_value)
             state < FighterHitCancelOnlyFirst) {
             reset_input_history(this);
             set_action(FIGHTER_USE_GAUGE_CARD);
-            return 1;
+            return true;
         }
     }
 
@@ -397,7 +396,7 @@ unsigned char Character::try_use_skill_or_system_card(int window_value)
             state < FighterHitCancelOnlyFirst) {
             reset_input_history(this);
             set_action(FIGHTER_USE_HEALING_CARD);
-            return 1;
+            return true;
         }
     }
 
@@ -409,10 +408,10 @@ unsigned char Character::try_use_skill_or_system_card(int window_value)
             state < FighterHitCancelOnlyFirst) {
             reset_input_history(this);
             set_action(FIGHTER_USE_SPIRIT_REPAIR_CARD);
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 } // namespace th105

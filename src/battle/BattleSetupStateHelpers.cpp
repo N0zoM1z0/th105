@@ -213,16 +213,16 @@ void PracticeSettings::reset()
     air_recovery = PracticeRecoveryOff;
 }
 
-unsigned char FighterRoster::finish_fighter_slot_setup(int slot)
+bool FighterRoster::finish_fighter_slot_setup(int slot)
 {
     if (active_slots[slot])
-        return 1;
+        return true;
     if (owned_slots[slot]) {
         active_slots[slot] = 1;
         rebuild_active_fighters();
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }
 
 } // namespace th105

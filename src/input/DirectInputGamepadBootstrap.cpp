@@ -79,14 +79,14 @@ struct DirectInputEnumVtable {
 struct DirectInputEnum8 {
     DirectInputEnumVtable *vtable;
 };
-unsigned char initialize_gamepad_devices()
+bool initialize_gamepad_devices()
 {
     DirectInputEnum8 *di = static_cast<DirectInputEnum8 *>(g_direct_input_backend.direct_input);
     if (di) {
         if (di->vtable->enum_devices(di, 4, enumerate_gamepad_device, 0, 1) < 0) {
             MessageBoxA(static_cast<HWND>(g_direct_input_backend.window_handle),
                         direct_input_enum_gamepads_error, direct_input_error_title, 0);
-            return 0;
+            return false;
         }
         unsigned count = static_cast<unsigned char>(g_direct_input_backend.gamepad_devices.size());
         g_direct_input_backend.gamepad_count = count;
@@ -94,7 +94,7 @@ unsigned char initialize_gamepad_devices()
         memset(&state, 0, sizeof(state));
         g_direct_input_backend.gamepad_states.assign(count, state);
     }
-    return 1;
+    return true;
 }
 }
 

@@ -458,7 +458,7 @@ void Marisa::finalize_action()
         work_short_1 = 0;
         attack_state.collision_result = th105::CollisionHitConfirm;
         zero_velocity_acceleration();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) == 0) {
+        if (!has_crossed_stage_surface_while_descending()) {
             params[SpawnParamHeading] = 0;
             params[SpawnParamScale1] = 0;
             params[SpawnParamVariant] = 10.0f;

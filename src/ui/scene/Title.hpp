@@ -50,8 +50,8 @@ struct TitleResourceManager : TextureHandleManager {
                                             unsigned int *width_out, unsigned int *height_out);
     // The packed-token and handle-object overloads have identical bodies;
     // the linker folds them into one function at 0x404D70.
-    unsigned char release_title_resource_handle(unsigned int handle);
-    unsigned char release_title_resource_handle(DesignTextureHandle handle);
+    bool release_title_resource_handle(unsigned int handle);
+    bool release_title_resource_handle(DesignTextureHandle handle);
     // Releases a stored handle and clears it through the reference.
     void release_texture(DesignTextureHandle &handle)
     {

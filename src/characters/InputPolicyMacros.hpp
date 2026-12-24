@@ -3,7 +3,7 @@
 // Shorthands shared by the fighters' choose_input_action functions. They read the
 // input, attack and command state of the Character they are expanded in.
 
-#define ON_SURFACE (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) != 0)
+#define ON_SURFACE (is_y_at_or_below_stage_surface(this))
 
 // Below FighterHitCancelOnlyFirst an action may always be cancelled; above it
 // only after a hit other than a reversal contact.

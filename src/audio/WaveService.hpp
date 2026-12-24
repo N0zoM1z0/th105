@@ -34,7 +34,7 @@ struct WaveServiceLifetime {
     bool initialize();
     void release_buffers();
     WaveLoadResult load_wave(const char *path);
-    unsigned char release_handle(unsigned handle);
+    bool release_handle(unsigned handle);
     void set_master_gain(float gain);
     void set_handle_gain(unsigned handle, float gain);
     void play_sound(unsigned handle);

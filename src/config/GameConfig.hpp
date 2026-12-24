@@ -34,7 +34,7 @@ struct GameConfig {
     unsigned char fullscreen;
     unsigned char auto_save_replay;
 
-    unsigned char load_config();
+    bool load_config();
     void save_config();
 };
 

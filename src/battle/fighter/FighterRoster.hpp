@@ -39,7 +39,7 @@ struct FighterRoster {
     void retire_slot(unsigned slot);
     Character *get_slot_character(unsigned slot) const;
     unsigned char is_slot_active(unsigned slot) const;
-    unsigned char finish_fighter_slot_setup(int slot);
+    bool finish_fighter_slot_setup(int slot);
     void rebuild_active_fighters();
     void render_fighters_with_priority();
     void render_stage_projections();

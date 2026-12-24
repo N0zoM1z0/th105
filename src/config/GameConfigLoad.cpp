@@ -7,11 +7,11 @@
 
 namespace th105 {
 
-unsigned char GameConfig::load_config()
+bool GameConfig::load_config()
 {
     CFileReader reader("config.dat");
     if (!reader.is_open())
-        return 0;
+        return false;
 
     unsigned version;
     reader.read(&version, 4);
@@ -58,7 +58,7 @@ unsigned char GameConfig::load_config()
     reader.read(&volume_se, 4);
     reader.read(&fullscreen, 1);
     reader.read(&auto_save_replay, 1);
-    return 1;
+    return true;
 }
 
 } // namespace th105

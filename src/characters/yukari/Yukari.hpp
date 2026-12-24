@@ -14,7 +14,7 @@ public:
     virtual void update_control_mode();
     virtual unsigned char handle_character_event(int event_code);
 
-    unsigned char try_ground_dash(int window_value, int bypass_back_dash_window);
+    bool try_ground_dash(int window_value, int bypass_back_dash_window);
     enum WallBackDashSequence { BACK_DASH_WALL_ENTRY = 4, BACK_DASH_CROSS_STAGE = 5 };
 
     enum GapSkillAction {

@@ -38,7 +38,7 @@ void start_scene_fade_in(unsigned int color, int duration)
     }
 }
 
-int is_scene_fade_in_progress()
+bool is_scene_fade_in_progress()
 {
     return g_scene_fade_delta > 0.0f;
 }

@@ -8,8 +8,7 @@ namespace th105 {
 // also uses a one-byte automatic instance of this receiver.
 struct CommonSpellResources : SpellCardCsvLoader {
     void clear_common_resources();
-    unsigned char reload_common_resources(unsigned char red, unsigned char green,
-                                          unsigned char blue);
+    bool reload_common_resources(unsigned char red, unsigned char green, unsigned char blue);
 };
 
 typedef char CommonSpellRefreshSize[sizeof(CommonSpellResources) == 1 ? 1 : -1];

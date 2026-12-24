@@ -128,7 +128,7 @@ def qualify(pe, game, maps, owner, read, binding_unit):
         ('??1?$vector@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@std@@QAE@XZ', 0x435F90, coff),
     ):
         bind(name, address, module)
-    bind(next(s for s in symbols if s.startswith('?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@')), 0x404D70, owner)
+    bind(next(s for s in symbols if s.startswith('?release_title_resource_handle@TitleResourceManager@th105@@QAE_NUDesignTextureHandle@')), 0x404D70, owner)
     for spec in next(f for f in roots if f['address'] == '0x00420D90')['rel32_targets']:
         name, address = spec.split('='); address = int(address, 0)
         if address in (0x4021C0, 0x401670):

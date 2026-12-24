@@ -9,20 +9,20 @@ bool __fastcall is_in_hit_reaction(Character *fighter)
            fighter->current_action < FighterGuardOrRecoveryFirst;
 }
 
-int __fastcall is_in_guard_or_recovery_range(Character *fighter)
+bool __fastcall is_in_guard_or_recovery_range(Character *fighter)
 {
     return fighter->current_action >= FighterGuardOrRecoveryFirst &&
            fighter->current_action < FighterGuardOrRecoveryEnd;
 }
 
-int __fastcall has_expired_air_hitstun(Character *fighter)
+bool __fastcall has_expired_air_hitstun(Character *fighter)
 {
     return fighter->position_y > 0.0f && fighter->untech_time == 0 &&
            fighter->current_action >= FighterHitReactionFirst &&
            fighter->current_action < FighterGuardOrRecoveryFirst;
 }
 
-int __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object)
+bool __fastcall is_y_at_or_below_stage_surface(::AnimationObject *object)
 {
     return object->position_y <= stage_surface_height_at_x(object);
 }

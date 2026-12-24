@@ -309,7 +309,7 @@ void Tenshi::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -332,7 +332,7 @@ void Tenshi::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -355,7 +355,7 @@ void Tenshi::update_action()
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -374,7 +374,7 @@ void Tenshi::update_action()
         if (acceleration_y == 0.0f)
             acceleration_y = 0.6f;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -477,7 +477,7 @@ void Tenshi::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 recover_air_sequence();
                 return;
             }
@@ -506,7 +506,7 @@ void Tenshi::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 recover_air_sequence();
                 return;
             }
@@ -579,12 +579,11 @@ void Tenshi::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            sequence_time % 5 == 0)
+        if (!is_y_at_or_below_stage_surface(this) && sequence_time % 5 == 0)
             dash_dust(true);
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(3);
@@ -605,7 +604,7 @@ void Tenshi::update_action()
         return;
     case FighterAirDashForward:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -626,7 +625,7 @@ void Tenshi::update_action()
         return;
     case FighterAirDashBack:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -661,13 +660,13 @@ void Tenshi::update_action()
     case FighterHighJumpNeutral: {
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -692,13 +691,13 @@ void Tenshi::update_action()
     case FighterHighJumpForward: {
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -723,13 +722,13 @@ void Tenshi::update_action()
     case FighterHighJumpBack: {
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -754,13 +753,13 @@ void Tenshi::update_action()
     case FighterDashHighJump: {
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -785,13 +784,13 @@ void Tenshi::update_action()
     case FighterDashHighJumpForward: {
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -937,7 +936,7 @@ void Tenshi::update_action()
                 }
             }
         }
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             velocity_y = 0.0f;
             if (sequence_index < 5) {
@@ -968,13 +967,13 @@ void Tenshi::update_action()
     case FighterBorderEscapeJump: {
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -997,13 +996,13 @@ void Tenshi::update_action()
     case FighterBorderEscapeJumpForward: {
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1026,13 +1025,13 @@ void Tenshi::update_action()
     case FighterBorderEscapeJumpBack: {
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1078,12 +1077,11 @@ void Tenshi::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            sequence_time % 5 == 0)
+        if (!is_y_at_or_below_stage_surface(this) && sequence_time % 5 == 0)
             dash_dust(true);
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(3);
@@ -1105,7 +1103,7 @@ void Tenshi::update_action()
     case FighterAirBorderEscapeBack:
         if (sequence_index >= 1)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -1128,7 +1126,7 @@ void Tenshi::update_action()
         return;
     case FighterAirBorderEscapeForward:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -1317,7 +1315,7 @@ void Tenshi::update_action()
         return;
     case FighterAirAttackA:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1332,7 +1330,7 @@ void Tenshi::update_action()
         if (!input_a)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1377,8 +1375,7 @@ void Tenshi::update_action()
             resolve_stage_surface_landing_transition();
         if (!input_a)
             button_held = 0;
-        if (sequence_index == 1 &&
-            static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (sequence_index == 1 && has_crossed_stage_surface_while_descending()) {
             next_sequence_block();
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1405,7 +1402,7 @@ void Tenshi::update_action()
         return;
     case FighterAirAttack8A:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1422,7 +1419,7 @@ void Tenshi::update_action()
     case FighterAirDiveAttack:
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(2);
@@ -1559,8 +1556,7 @@ void Tenshi::update_action()
         if (sequence_index < 2 && !input_b)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             select_sequence(2);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -1603,8 +1599,7 @@ void Tenshi::update_action()
         if (sequence_index < 2 && !input_b)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             select_sequence(2);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -1647,8 +1642,7 @@ void Tenshi::update_action()
         if (sequence_index < 2 && !input_b)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             select_sequence(2);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -1704,7 +1698,7 @@ void Tenshi::update_action()
         return;
     case FighterAirShot4B:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
@@ -1775,7 +1769,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 2 || sequence_index == 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(4);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -1813,7 +1807,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 2 || sequence_index == 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(4);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -1845,8 +1839,7 @@ void Tenshi::update_action()
         if (sequence_index == 1)
             resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
-        if (sequence_index < 1 &&
-            static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (sequence_index < 1 && has_crossed_stage_surface_while_descending()) {
             select_sequence(1);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -2223,7 +2216,7 @@ void Tenshi::update_action()
             button_held = 0;
         velocity_y -= acceleration_y;
         if (sequence_index == 3 && frame_index >= 2 &&
-            static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             next_sequence_block();
@@ -2253,7 +2246,7 @@ void Tenshi::update_action()
             button_held = 0;
         velocity_y -= acceleration_y;
         if (sequence_index == 3 && frame_index >= 2 &&
-            static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             next_sequence_block();
@@ -2669,7 +2662,7 @@ void Tenshi::update_action()
             velocity_x -= 0.25;
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(4);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -2847,7 +2840,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 4 || sequence_index == 5) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(6);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -2963,7 +2956,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 3 || sequence_index == 4) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(5);
@@ -3050,7 +3043,7 @@ void Tenshi::update_action()
             break;
         case 3:
             velocity_y = -40.0f;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 count_1 = 1;
                 segment_2 = position_x / 160.0;
                 if (!terrain_targets_active) {
@@ -3472,7 +3465,7 @@ void Tenshi::update_action()
     case TenshiStoryCrashLanding:
         if (!sequence_index) {
             velocity_y = -5.0f;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 shake_camera(5.0f);
                 float params[3] = {0.0f, 20.0f, 1.0f};
                 play_character_sound(2);
@@ -3527,7 +3520,7 @@ void Tenshi::update_action()
     case FighterStoryEntranceLeap: {
         if (!sequence_index) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -3540,7 +3533,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 2 || sequence_index == 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(4);
@@ -3559,7 +3552,7 @@ void Tenshi::update_action()
     case FighterStoryEntrance: {
         if (!sequence_index) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -3572,7 +3565,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 2 || sequence_index == 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(4);
@@ -3592,7 +3585,7 @@ void Tenshi::update_action()
     case FighterStoryAltEntrance: {
         if (!sequence_index) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -3605,7 +3598,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 2 || sequence_index == 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(4);

@@ -98,7 +98,7 @@ __forceinline void Komachi::normal_jump(float vx)
     }
     if (sequence_index > 0) {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -143,7 +143,7 @@ __forceinline void Komachi::recovery_jump(float vx)
         resolve_stage_surface_landing_transition();
     else {
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             select_sequence(3);
@@ -176,23 +176,21 @@ __forceinline void Komachi::high_jump(float vx, float vy, float gravity, bool cl
     if (!sequence_index)
         resolve_stage_surface_landing_transition();
 
-    if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+    if (has_crossed_stage_surface_while_descending()) {
         set_action(FighterLand);
         position_y = stage_surface_height_at_x(this);
         zero_velocity_acceleration();
         return;
     }
 
-    if (!floor_after &&
-        (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f))
+    if (!floor_after && (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f))
         graze_time = 2;
     if (sequence_index > 0) {
         velocity_y -= acceleration_y;
         if (clamp && velocity_y < -20.0f)
             velocity_y = -20.0f;
     }
-    if (floor_after &&
-        (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f))
+    if (floor_after && (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f))
         graze_time = 2;
 
     if (sequence_index == 1 && velocity_y < 4.0f)
@@ -901,7 +899,7 @@ void Komachi::update_action()
         if (acceleration_y == 0.0f)
             acceleration_y = 0.6f;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -981,12 +979,11 @@ void Komachi::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            !(sequence_time % 5))
+        if (!is_y_at_or_below_stage_surface(this) && !(sequence_time % 5))
             dash_dust(true);
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(3);
@@ -1007,7 +1004,7 @@ void Komachi::update_action()
         return;
     case FighterAirDashForward:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -1027,7 +1024,7 @@ void Komachi::update_action()
         return;
     case FighterAirDashBack:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             frame_timer = 0;
@@ -1062,13 +1059,13 @@ void Komachi::update_action()
     case FighterHighJumpNeutral: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1090,13 +1087,13 @@ void Komachi::update_action()
     case FighterHighJumpForward: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0)
             velocity_y -= acceleration_y;
@@ -1115,13 +1112,13 @@ void Komachi::update_action()
     case FighterHighJumpBack: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0)
             velocity_y -= acceleration_y;
@@ -1140,13 +1137,13 @@ void Komachi::update_action()
     case FighterDashHighJump: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0)
             velocity_y -= acceleration_y;
@@ -1165,13 +1162,13 @@ void Komachi::update_action()
     case FighterDashHighJumpForward: {
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0)
             velocity_y -= acceleration_y;
@@ -1310,7 +1307,7 @@ void Komachi::update_action()
                 }
             }
         }
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             acceleration_y = 0.0f;
             velocity_y = 0.0f;
@@ -1374,12 +1371,11 @@ void Komachi::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            !(sequence_time % 5))
+        if (!is_y_at_or_below_stage_surface(this) && !(sequence_time % 5))
             dash_dust(true);
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(3);
@@ -1402,7 +1398,7 @@ void Komachi::update_action()
     case FighterAirBorderEscapeBack:
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 set_action(FighterLand);
@@ -1424,7 +1420,7 @@ void Komachi::update_action()
         return;
     case FighterAirBorderEscapeForward:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -1544,7 +1540,7 @@ void Komachi::update_action()
         return;
     case FighterAirAttackA:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             acceleration_y = 0.0f;
@@ -1558,7 +1554,7 @@ void Komachi::update_action()
         return;
     case FighterAirAttack6A:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             acceleration_y = 0.0f;
@@ -1572,7 +1568,7 @@ void Komachi::update_action()
         return;
     case FighterAirAttack2A:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             acceleration_y = 0.0f;
@@ -1586,7 +1582,7 @@ void Komachi::update_action()
         return;
     case FighterAirAttack8A:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             acceleration_y = 0.0f;
@@ -1608,7 +1604,7 @@ void Komachi::update_action()
     case FighterAirDiveAttack:
         if (!sequence_index) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
                 next_sequence_block();
@@ -1713,8 +1709,7 @@ void Komachi::update_action()
         if (!input_b)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (sequence_index < 2 &&
-            static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (sequence_index < 2 && has_crossed_stage_surface_while_descending()) {
             select_sequence(2);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -1761,7 +1756,7 @@ void Komachi::update_action()
             button_held = 0;
         velocity_y -= acceleration_y;
         if (sequence_index < 2) {
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(2);
                 air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
@@ -1798,8 +1793,7 @@ void Komachi::update_action()
         if (!input_b)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (sequence_index < 2 &&
-            static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (sequence_index < 2 && has_crossed_stage_surface_while_descending()) {
             select_sequence(2);
             acceleration_y = 0.0f;
             air_action_count = 0;
@@ -1850,7 +1844,7 @@ void Komachi::update_action()
         return;
     case FighterAirShot4B:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
@@ -1930,8 +1924,7 @@ void Komachi::update_action()
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
-        if (sequence_index < 2 &&
-            static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (sequence_index < 2 && has_crossed_stage_surface_while_descending()) {
             select_sequence(2);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -1967,8 +1960,7 @@ void Komachi::update_action()
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
-        if (sequence_index < 2 &&
-            static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (sequence_index < 2 && has_crossed_stage_surface_while_descending()) {
             select_sequence(2);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -2004,8 +1996,7 @@ void Komachi::update_action()
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
-        if (sequence_index < 2 &&
-            static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (sequence_index < 2 && has_crossed_stage_surface_while_descending()) {
             select_sequence(2);
             air_action_count = 0;
             position_y = stage_surface_height_at_x(this);
@@ -2091,7 +2082,7 @@ void Komachi::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index <= 1) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(2);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -2117,7 +2108,7 @@ void Komachi::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index <= 1) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(2);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -2254,7 +2245,7 @@ void Komachi::update_action()
                     peer()->melee_invulnerable_time = 15;
                     peer()->bullet_invulnerable_time = 15;
                 }
-                if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
+                if (is_y_at_or_below_stage_surface(this)) {
                     for (int angle = 0; angle < 360; angle += 45) {
                         params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
@@ -2270,7 +2261,7 @@ void Komachi::update_action()
                                                            position_y, facing, -1, params, 3);
                     }
                 }
-                if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))) {
+                if (is_y_at_or_below_stage_surface(peer())) {
                     for (int angle = 0; angle < 360; angle += 45) {
                         params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
@@ -2300,8 +2291,7 @@ void Komachi::update_action()
             charge_card_gauge(50);
             flag_4 = 1;
         }
-        if (at_sequence_start(3) &&
-            !static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
+        if (at_sequence_start(3) && !is_y_at_or_below_stage_surface(this)) {
             select_sequence(4);
             return;
         }
@@ -2340,7 +2330,7 @@ void Komachi::update_action()
                 params[SpawnParamSpeed] = 1.0f;
                 spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
                                                peer()->position_y + 100.0, ufacing(), 1, params, 3);
-                if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
+                if (is_y_at_or_below_stage_surface(this)) {
                     for (int angle = 0; angle < 360; angle += 45) {
                         params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
@@ -2356,7 +2346,7 @@ void Komachi::update_action()
                                                            position_y, facing, -1, params, 3);
                     }
                 }
-                if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))) {
+                if (is_y_at_or_below_stage_surface(peer())) {
                     for (int angle = 0; angle < 360; angle += 45) {
                         params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
@@ -2402,8 +2392,7 @@ void Komachi::update_action()
             charge_card_gauge(50);
             flag_4 = 1;
         }
-        if (at_sequence_start(3) &&
-            !static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
+        if (at_sequence_start(3) && !is_y_at_or_below_stage_surface(this)) {
             select_sequence(4);
             return;
         }
@@ -2442,7 +2431,7 @@ void Komachi::update_action()
                 params[SpawnParamSpeed] = 1.0f;
                 spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
                                                peer()->position_y + 100.0, ufacing(), 1, params, 3);
-                if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
+                if (is_y_at_or_below_stage_surface(this)) {
                     for (int angle = 0; angle < 360; angle += 45) {
                         params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
@@ -2458,7 +2447,7 @@ void Komachi::update_action()
                                                            position_y, facing, -1, params, 3);
                     }
                 }
-                if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))) {
+                if (is_y_at_or_below_stage_surface(peer())) {
                     for (int angle = 0; angle < 360; angle += 45) {
                         params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
@@ -2492,8 +2481,7 @@ void Komachi::update_action()
             charge_card_gauge(50);
             flag_4 = 1;
         }
-        if (at_sequence_start(3) &&
-            !static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
+        if (at_sequence_start(3) && !is_y_at_or_below_stage_surface(this)) {
             select_sequence(4);
             return;
         }
@@ -2532,7 +2520,7 @@ void Komachi::update_action()
                 params[SpawnParamSpeed] = 1.0f;
                 spawn_owned_object_via_manager(KomachiObjectDakkonNoGiB, peer()->position_x,
                                                peer()->position_y + 100.0, ufacing(), 1, params, 3);
-                if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
+                if (is_y_at_or_below_stage_surface(this)) {
                     for (int angle = 0; angle < 360; angle += 45) {
                         params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
@@ -2548,7 +2536,7 @@ void Komachi::update_action()
                                                            position_y, facing, -1, params, 3);
                     }
                 }
-                if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))) {
+                if (is_y_at_or_below_stage_surface(peer())) {
                     for (int angle = 0; angle < 360; angle += 45) {
                         params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
@@ -2594,8 +2582,7 @@ void Komachi::update_action()
             charge_card_gauge(50);
             flag_4 = 1;
         }
-        if (at_sequence_start(3) &&
-            !static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
+        if (at_sequence_start(3) && !is_y_at_or_below_stage_surface(this)) {
             select_sequence(4);
             return;
         }
@@ -2798,7 +2785,7 @@ void Komachi::update_action()
         }
         if (sequence_index == 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 next_sequence_block();
@@ -2926,7 +2913,7 @@ void Komachi::update_action()
         }
         if (sequence_index == 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 next_sequence_block();
@@ -3363,7 +3350,7 @@ void Komachi::update_action()
                 params[SpawnParamSpeed] = 1.0f;
                 spawn_owned_object_via_manager(KomachiStoryObjectSoulGameB, peer()->position_x,
                                                peer()->position_y + 100.0, ufacing(), 1, params, 3);
-                if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this))) {
+                if (is_y_at_or_below_stage_surface(this)) {
                     for (int angle = 0; angle < 360; angle += 45) {
                         params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
@@ -3379,7 +3366,7 @@ void Komachi::update_action()
                                                            position_y, facing, -1, params, 3);
                     }
                 }
-                if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(peer()))) {
+                if (is_y_at_or_below_stage_surface(peer())) {
                     for (int angle = 0; angle < 360; angle += 45) {
                         params[SpawnParamHeading] =
                             (static_cast<float>(static_cast<unsigned>(selector_random_roll(40)))) +
@@ -3408,7 +3395,7 @@ void Komachi::update_action()
             flag_4 = 1;
         }
         if (at_sequence_start(3)) {
-            if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)))
+            if (is_y_at_or_below_stage_surface(this))
                 set_action(FighterStoryIdle);
             else
                 set_action(FighterStoryFall);
@@ -3439,7 +3426,7 @@ void Komachi::update_action()
     case FighterStoryEntranceLeap:
         if (!sequence_index) {
             velocity_y -= 0.3f;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(1);
                 play_shared_sound(SystemSoundLand);
                 position_y = stage_surface_height_at_x(this);
@@ -3453,7 +3440,7 @@ void Komachi::update_action()
     case FighterStoryEntrance:
         if (sequence_index <= 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(3);
                 play_shared_sound(SystemSoundLand);
                 position_y = stage_surface_height_at_x(this);
@@ -3476,7 +3463,7 @@ void Komachi::update_action()
     case FighterStoryAltEntrance:
         if (sequence_index <= 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(3);
                 play_shared_sound(SystemSoundLand);
                 position_y = stage_surface_height_at_x(this);

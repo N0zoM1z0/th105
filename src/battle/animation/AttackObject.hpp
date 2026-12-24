@@ -113,7 +113,7 @@ public:
     // 0x004359F0: play system sound `index`; the object is not used.
     void play_shared_sound(unsigned index);
     // True once the object is at or below the stage surface and falling.
-    int has_crossed_stage_surface_while_descending();
+    bool has_crossed_stage_surface_while_descending();
     void set_sprite_uv_size(float width, float height);
     void release_auxiliary_renderer();
     // 0x004351C0: count a frame; at the frame's end step to the next frame

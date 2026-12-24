@@ -80,7 +80,7 @@ private:
     int edit_port();
     int edit_address();
     bool start_hosting();
-    char start_joining();
+    bool start_joining();
     void update_join_address();
     void update_join_list();
     void update_join_clipboard();

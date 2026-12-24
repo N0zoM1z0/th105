@@ -12,7 +12,7 @@ void CBattleManagerBase::resolve_attack_candidate_against_fighter(::AttackObject
     if (fighter->defeat_state_at_collision_start == FighterDefeatStory) {
         return;
     }
-    if (static_cast<signed char>(has_expired_air_hitstun(fighter)) != 0) {
+    if (has_expired_air_hitstun(fighter)) {
         return;
     }
     if (fighter->limit >= 100) {

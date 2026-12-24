@@ -75,7 +75,7 @@ bool CMenuContinue::update()
         state = WAIT_CONTINUE_FADE;
         break;
     case WAIT_CONTINUE_FADE:
-        if (static_cast<unsigned char>(is_scene_fade_in_progress()))
+        if (is_scene_fade_in_progress())
             break;
         owner->continue_battle();
         start_scene_fade_out(0xFF000000u, 60);

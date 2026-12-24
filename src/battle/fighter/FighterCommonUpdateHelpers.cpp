@@ -14,7 +14,7 @@ void __fastcall update_air_recovery(Character *fighter)
 {
     if ((fighter->attack_state.collision_frame->state_flags & PatSuppressAirRecovery) != 0 ||
         fighter->limit >= 100 || fighter->attack_state.health <= 0 ||
-        static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter))) {
+        is_y_at_or_below_stage_surface(fighter)) {
         return;
     }
     if (fighter->untech_time != 0) {

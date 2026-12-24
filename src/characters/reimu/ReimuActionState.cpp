@@ -187,7 +187,7 @@ void Reimu::update_action()
             zero_velocity_acceleration();
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -209,7 +209,7 @@ void Reimu::update_action()
             zero_velocity_acceleration();
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -231,7 +231,7 @@ void Reimu::update_action()
             zero_velocity_acceleration();
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -250,7 +250,7 @@ void Reimu::update_action()
         if (!acceleration_y)
             acceleration_y = 0.6f;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -285,7 +285,7 @@ void Reimu::update_action()
         if (velocity_y > 0.0f)
             velocity_y -= acceleration_y;
 
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
             momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
             zero_velocity_acceleration();
@@ -315,7 +315,7 @@ void Reimu::update_action()
         }
         velocity_y -= acceleration_y;
 
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
             momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
             zero_velocity_acceleration();
@@ -337,7 +337,7 @@ void Reimu::update_action()
     }
 
     case FighterAirHitBlownBack: {
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
             momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
             zero_velocity_acceleration();
@@ -397,7 +397,7 @@ void Reimu::update_action()
         }
         velocity_y -= acceleration_y;
 
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
             momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
             zero_velocity_acceleration();
@@ -412,7 +412,7 @@ void Reimu::update_action()
     }
 
     case FighterAirHitBlownBackWallBounce: {
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
             momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
             zero_velocity_acceleration();
@@ -454,7 +454,7 @@ void Reimu::update_action()
             rotation_z -= 30.0;
         velocity_y -= acceleration_y;
 
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             play_shared_sound(SystemSoundImpact);
             momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
             momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
@@ -484,7 +484,7 @@ void Reimu::update_action()
     case FighterAirHitSpinning: {
         rotation_z -= 30.0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             play_shared_sound(SystemSoundImpact);
             momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
             momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
@@ -509,7 +509,7 @@ void Reimu::update_action()
     case FighterWallBounce: {
         velocity_y -= acceleration_y;
 
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             play_shared_sound(SystemSoundImpact);
             momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
             momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
@@ -535,7 +535,7 @@ void Reimu::update_action()
     }
 
     case FighterAirHitBlownBackGroundBounce:
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
             momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
             zero_velocity_acceleration();
@@ -576,7 +576,7 @@ void Reimu::update_action()
         if (sequence_index > 0) {
             rotation_z -= 40.0;
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
                 momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
                 zero_velocity_acceleration();
@@ -614,7 +614,7 @@ void Reimu::update_action()
         velocity_y -= acceleration_y;
         if (velocity_y > 0.0f)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             momentum_x_0 = (static_cast<int>(velocity_x)) * 100;
             momentum_y_1 = (static_cast<int>(velocity_y)) * 100;
             zero_velocity_acceleration();
@@ -641,7 +641,7 @@ void Reimu::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 2)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             select_sequence(landing_sequence);
@@ -676,7 +676,7 @@ void Reimu::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 2)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             select_sequence(landing_sequence);
@@ -775,15 +775,13 @@ void Reimu::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            sequence_time % 5 == 0) {
+        if (!is_y_at_or_below_stage_surface(this) && sequence_time % 5 == 0) {
             const double x_base = position_x + 50.0;
             emit_effect(CommonEffectDashLineAlternate,
                         x_base - static_cast<float>(mt19937_next_u32() % 100),
                         (mt19937_next_u32() % 200) + position_y, -facing, 1);
         }
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < landing_sequence) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < landing_sequence) {
             velocity_y = 0.0f;
             acceleration_y = 0.0f;
             position_y = stage_surface_height_at_x(this);
@@ -809,7 +807,7 @@ void Reimu::update_action()
         }
     case FighterAirDashForward:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -850,7 +848,7 @@ void Reimu::update_action()
             play_shared_sound(SystemSoundDash);
         }
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -882,13 +880,13 @@ void Reimu::update_action()
     case FighterHighJumpNeutral:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -914,13 +912,13 @@ void Reimu::update_action()
     case FighterHighJumpForward:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -941,13 +939,13 @@ void Reimu::update_action()
     case FighterHighJumpBack:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -968,13 +966,13 @@ void Reimu::update_action()
     case FighterDashHighJump:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -998,13 +996,13 @@ void Reimu::update_action()
     case FighterDashHighJumpForward:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1149,7 +1147,7 @@ void Reimu::update_action()
                 }
             }
         }
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             velocity_y = 0.0f;
             if (sequence_index < 5) {
@@ -1180,13 +1178,13 @@ void Reimu::update_action()
     case FighterBorderEscapeJump:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1212,13 +1210,13 @@ void Reimu::update_action()
     case FighterBorderEscapeJumpForward:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1244,13 +1242,13 @@ void Reimu::update_action()
     case FighterBorderEscapeJumpBack:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             return;
         }
-        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) || velocity_y > 0.0f)
+        if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f)
             graze_time = 2;
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -1312,15 +1310,13 @@ void Reimu::update_action()
             if (velocity_x > 0.0f)
                 velocity_x = 0.0f;
         }
-        if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) &&
-            sequence_time % 5 == 0) {
+        if (!is_y_at_or_below_stage_surface(this) && sequence_time % 5 == 0) {
             const double x_base = position_x + 50.0;
             emit_effect(CommonEffectDashLineAlternate,
                         x_base - static_cast<float>(mt19937_next_u32() % 100),
                         (mt19937_next_u32() % 200) + position_y, -facing, 1);
         }
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < landing_sequence) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < landing_sequence) {
             velocity_y = 0.0f;
             position_y = stage_surface_height_at_x(this);
             select_sequence(landing_sequence);
@@ -1347,7 +1343,7 @@ void Reimu::update_action()
     case FighterAirBorderEscapeBack:
         if (sequence_index >= 1)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             set_action(FighterLand);
@@ -1376,7 +1372,7 @@ void Reimu::update_action()
         return;
     case FighterAirBorderEscapeForward:
         velocity_y -= acceleration_y;
-        if (!static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (!has_crossed_stage_surface_while_descending()) {
             if (sequence_index == 2 && sequence_time % 5 == 0) {
                 const double x_base = position_x + 50.0;
                 emit_effect(CommonEffectDashLineAlternate,
@@ -1534,7 +1530,7 @@ void Reimu::update_action()
             button_held = 0;
         if (sequence_index == 1) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 acceleration_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
@@ -1548,7 +1544,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 4) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(5);
@@ -1609,7 +1605,7 @@ void Reimu::update_action()
         return;
     case FighterAirAttackA:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1629,7 +1625,7 @@ void Reimu::update_action()
         return;
     case FighterAirAttack6A:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1652,7 +1648,7 @@ void Reimu::update_action()
         return;
     case FighterAirAttack2A:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1675,7 +1671,7 @@ void Reimu::update_action()
         return;
     case FighterAirAttack8A:
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1705,7 +1701,7 @@ void Reimu::update_action()
             rotation_z += 40.0;
             if (sequence_time % 15 == 0)
                 play_shared_sound(SystemSoundSwingLight);
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 velocity_y = 0.0f;
                 position_y = stage_surface_height_at_x(this);
                 next_sequence_block();
@@ -1996,8 +1992,7 @@ void Reimu::update_action()
             resolve_stage_surface_landing_transition();
         {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-                sequence_index < 8) {
+            if (has_crossed_stage_surface_while_descending() && sequence_index < 8) {
                 select_sequence(8);
                 air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
@@ -2107,8 +2102,7 @@ void Reimu::update_action()
             resolve_stage_surface_landing_transition();
         {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-                sequence_index < 8) {
+            if (has_crossed_stage_surface_while_descending() && sequence_index < 8) {
                 select_sequence(8);
                 air_action_count = 0;
                 position_y = stage_surface_height_at_x(this);
@@ -2218,7 +2212,7 @@ void Reimu::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index == 0 && frame_index == 2) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 acceleration_y = 0.0f;
                 velocity_y = 0.0f;
@@ -2339,7 +2333,7 @@ void Reimu::update_action()
             (sequence_index == 2 && frame_index >= frame_threshold)) {
             acceleration_y = 0.6f;
             velocity_y -= 0.6f;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(landing_sequence);
@@ -2475,7 +2469,7 @@ void Reimu::update_action()
     reimu_air_shot_2c_gravity:
         acceleration_y = 0.6f;
         velocity_y -= 0.6f;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             select_sequence(3);
@@ -2487,8 +2481,7 @@ void Reimu::update_action()
         if ((sequence_index == 0 && frame_index <= 2) || sequence_index == 2)
             resolve_stage_surface_landing_transition();
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 2) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             position_y = stage_surface_height_at_x(this);
             acceleration_y = 0.0f;
             velocity_y = 0.0f;
@@ -2670,7 +2663,7 @@ void Reimu::update_action()
                 acceleration_y = 0.6f;
                 velocity_y -= 0.6f;
             }
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(5);
@@ -2762,7 +2755,7 @@ void Reimu::update_action()
                 acceleration_y = 0.6f;
                 velocity_y -= 0.6f;
             }
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(5);
@@ -3069,7 +3062,7 @@ void Reimu::update_action()
                 acceleration_y = 0.6f;
                 velocity_y -= 0.6f;
             }
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(5);
@@ -3194,7 +3187,7 @@ void Reimu::update_action()
                 acceleration_y = 0.6f;
                 velocity_y -= 0.6f;
             }
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(5);
@@ -3533,7 +3526,7 @@ void Reimu::update_action()
                 acceleration_y = 0.6f;
                 velocity_y -= 0.6f;
             }
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(5);
@@ -3658,7 +3651,7 @@ void Reimu::update_action()
                 acceleration_y = 0.6f;
                 velocity_y -= 0.6f;
             }
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(5);
@@ -3858,7 +3851,7 @@ void Reimu::update_action()
                 acceleration_y = 0.6f;
                 velocity_y -= 0.6f;
             }
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(5);
@@ -3914,7 +3907,7 @@ void Reimu::update_action()
                 acceleration_y = 0.6f;
                 velocity_y -= 0.6f;
             }
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(5);
@@ -4123,8 +4116,7 @@ void Reimu::update_action()
             if (frame_index < 7)
                 velocity_y -= 0.7f;
         }
-        if (sequence_index == 3 &&
-            static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (sequence_index == 3 && has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
             next_sequence_block();
@@ -4190,7 +4182,7 @@ void Reimu::update_action()
                     color_alpha = 255;
                 }
             }
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 scale_x = 1.0f;
                 scale_y = 1.0f;
                 color_alpha = 255;
@@ -4285,7 +4277,7 @@ void Reimu::update_action()
         {
             if (sequence_index >= 2 && sequence_index <= 5) {
                 velocity_y -= acceleration_y;
-                if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                if (has_crossed_stage_surface_while_descending()) {
                     position_y = stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     select_sequence(6);
@@ -4401,7 +4393,7 @@ void Reimu::update_action()
         {
             if (sequence_index >= 2 && sequence_index <= 5) {
                 velocity_y -= acceleration_y;
-                if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+                if (has_crossed_stage_surface_while_descending()) {
                     position_y = stage_surface_height_at_x(this);
                     zero_velocity_acceleration();
                     select_sequence(6);
@@ -4541,7 +4533,7 @@ void Reimu::update_action()
         case 2:
         case 3:
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -4578,8 +4570,7 @@ void Reimu::update_action()
         attack_state.skill_index = 3;
         if (sequence_index == 1 || sequence_index == 2)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 3) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 3) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             select_sequence(3);
@@ -4609,8 +4600,7 @@ void Reimu::update_action()
         attack_state.skill_index = 3;
         if (sequence_index == 1 || sequence_index == 2)
             velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 3) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 3) {
             zero_velocity_acceleration();
             position_y = stage_surface_height_at_x(this);
             select_sequence(3);
@@ -4641,8 +4631,7 @@ void Reimu::update_action()
         if (input_b == 0)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 1) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 1) {
             position_y = stage_surface_height_at_x(this);
             acceleration_y = 0.0f;
             velocity_y = 0.0f;
@@ -4731,8 +4720,7 @@ void Reimu::update_action()
         if (input_c == 0)
             button_held = 0;
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) &&
-            sequence_index < 1) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index < 1) {
             position_y = stage_surface_height_at_x(this);
             acceleration_y = 0.0f;
             velocity_y = 0.0f;
@@ -5024,7 +5012,7 @@ void Reimu::update_action()
         }
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(landing_sequence);
@@ -5185,7 +5173,7 @@ void Reimu::update_action()
             resolve_stage_surface_landing_transition();
         show_spell_background(6, 2);
         velocity_y -= acceleration_y;
-        if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+        if (has_crossed_stage_surface_while_descending()) {
             if (sequence_index < 3) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -5327,7 +5315,7 @@ void Reimu::update_action()
         case 5:
         case 6:
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(8);
@@ -5414,7 +5402,7 @@ void Reimu::update_action()
         }
         if (sequence_index > 1 && sequence_index < 4) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(4);
@@ -5465,7 +5453,7 @@ void Reimu::update_action()
         }
         if (sequence_index > 1 && sequence_index < 4) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(4);
@@ -5497,7 +5485,7 @@ void Reimu::update_action()
         }
         velocity_y -= acceleration_y;
         if (sequence_index < 3) {
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(landing_sequence);
@@ -5600,7 +5588,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 2 || sequence_index == 3) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(4);
@@ -5659,7 +5647,7 @@ void Reimu::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index >= 1 && sequence_index <= 5) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(6);
@@ -5788,7 +5776,7 @@ void Reimu::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index >= 1 && sequence_index <= 5) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(6);
@@ -5951,7 +5939,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 4 || sequence_index == 5) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 select_sequence(6);
@@ -6293,7 +6281,7 @@ void Reimu::update_action()
     case FighterStoryEntranceLeap:
         if (sequence_index == 0) {
             velocity_y -= 0.3f;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -6307,7 +6295,7 @@ void Reimu::update_action()
     case FighterStoryEntrance:
         if (sequence_index == 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(1);
                 {
                     play_shared_sound(SystemSoundLand);
@@ -6325,7 +6313,7 @@ void Reimu::update_action()
     case FighterStoryAltEntrance:
         if (sequence_index == 0) {
             velocity_y -= acceleration_y;
-            if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(1);
                 {
                     play_shared_sound(SystemSoundLand);

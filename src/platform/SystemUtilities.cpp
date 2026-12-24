@@ -47,17 +47,17 @@ unsigned char ModulePathText::extra_bytes(unsigned char value)
     return value < 0xFF;
 }
 
-unsigned char __stdcall initialize_direct_input(HWND window, HINSTANCE instance)
+bool __stdcall initialize_direct_input(HWND window, HINSTANCE instance)
 {
     if (g_direct_input_backend.direct_input != 0)
-        return 1;
+        return true;
 
     g_direct_input_backend.window_handle = window;
     if (CoCreateInstance(CLSID_DirectInput8, 0, CLSCTX_ALL | CLSCTX_REMOTE_SERVER,
                          IID_IDirectInput8A, &g_direct_input_backend.direct_input) < 0) {
         MessageBoxA(static_cast<HWND>(g_direct_input_backend.window_handle),
                     direct_input_create_error, direct_input_error_title, 0);
-        return 0;
+        return false;
     }
 
     if (static_cast<IDirectInput8 *>(g_direct_input_backend.direct_input)
@@ -65,15 +65,15 @@ unsigned char __stdcall initialize_direct_input(HWND window, HINSTANCE instance)
                                  instance, 0x800) < 0) {
         MessageBoxA(static_cast<HWND>(g_direct_input_backend.window_handle),
                     direct_input_initialize_error, direct_input_error_title, 0);
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }
 
-unsigned char initialize_keyboard_device()
+bool initialize_keyboard_device()
 {
     if (g_direct_input_backend.keyboard_device != 0)
-        return 1;
+        return true;
 
     if (static_cast<IDirectInput8 *>(g_direct_input_backend.direct_input)
             ->vtable->create_device(
@@ -83,7 +83,7 @@ unsigned char initialize_keyboard_device()
                 0) < 0) {
         MessageBoxA(static_cast<HWND>(g_direct_input_backend.window_handle),
                     direct_input_create_keyboard_error, direct_input_error_title, 0);
-        return 0;
+        return false;
     }
 
     if (static_cast<IDirectInputDevice8 *>(g_direct_input_backend.keyboard_device)
@@ -92,7 +92,7 @@ unsigned char initialize_keyboard_device()
                 &c_dfDIKeyboard) < 0) {
         MessageBoxA(static_cast<HWND>(g_direct_input_backend.window_handle),
                     direct_input_set_format_error, direct_input_error_title, 0);
-        return 0;
+        return false;
     }
 
     if (static_cast<IDirectInputDevice8 *>(g_direct_input_backend.keyboard_device)
@@ -101,13 +101,13 @@ unsigned char initialize_keyboard_device()
                 static_cast<HWND>(g_direct_input_backend.window_handle), 0x16) < 0) {
         MessageBoxA(static_cast<HWND>(g_direct_input_backend.window_handle),
                     direct_input_cooperative_error, direct_input_error_title, 0);
-        return 0;
+        return false;
     }
 
     static_cast<IDirectInputDevice8 *>(g_direct_input_backend.keyboard_device)
         ->vtable->acquire(
             static_cast<IDirectInputDevice8 *>(g_direct_input_backend.keyboard_device));
-    return 1;
+    return true;
 }
 
 } // namespace th105

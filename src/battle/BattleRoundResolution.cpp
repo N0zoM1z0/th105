@@ -55,7 +55,7 @@ void CBattleManagerStory::advance_round_resolution()
         }
         player_defeated_in_segment = 0;
 
-        if (fighters[1]->finish_story_spell_card() != 0) {
+        if (fighters[1]->finish_story_spell_card()) {
             info_manager->bind_opponent_gauge_values();
             enter_battle_phase(BattlePhaseKnockout);
             return;
