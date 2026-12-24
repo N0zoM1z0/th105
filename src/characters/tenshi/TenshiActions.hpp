@@ -102,6 +102,13 @@ enum TenshiObjectAction {
     TenshiStoryObjectScarletWeatherRhapsody = 940
 };
 
+// Rows of storyspell.csv: four difficulties for each of her five spells.
+enum TenshiStoryRecord {
+    TenshiStoryRecordWorldOverlookLast = 15,
+    TenshiStoryRecordScarletWeatherFirst = 16,
+    TenshiStoryRecordScarletWeatherLast = 19
+};
+
 // Later stages, unselected alternates and event actions of the story patterns.
 enum TenshiStoryStageAction {
     TenshiEarthCalmingStoneAlternatePattern = 730,

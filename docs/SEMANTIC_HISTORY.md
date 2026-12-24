@@ -8438,9 +8438,9 @@ The remaining literals are not protocol names waiting to be recovered:
 
 - Quantities: frame and sequence indices, timers, phase and step counters,
   skill level values, card costs, arcade match numbers and menu grid positions.
-- Resource numbers the target itself formats into paths, such as stage, BGM and
-  guide numbers (`BG%02d`, `st%02d.ogg`), and per-character sound, animation and
-  auxiliary sprite (989-995) ids.
+- Resource numbers the target itself formats into paths, such as guide numbers,
+  and per-character sound, animation and auxiliary sprite (989-995) ids. Stages
+  and battle tunes are named in `battle/StageIds.hpp`.
   Character sound numbers name `data/se/<character>/NNN` files. All 1236
   numeric calls were checked against the three archives; 25 name a number that
   character has no file for. The target makes those calls anyway, so they are
@@ -8857,3 +8857,34 @@ other functions that only return 0 or 1 are `bool` as well. A few keep a wider
 or older type because the code depends on it: the box tests, whose `int` results
 are ORed together, and `handle_character_event`, `next_sequence_frame` and the
 network session callbacks, which return a comparison as `unsigned char`.
+
+**Truth-valued parameters.** Parameters that callers only fill with 0 or 1, such
+as the camera forcing `enabled` and `set_weather`'s `announce`, are `bool`, and
+the calls pass `true` or `false`. The `bypass_*` parameters keep `int` because
+callers pass a masked PAT flag. `set_alpha_state` and `apply_profile` keep
+`unsigned char`, since `bool` adds a conversion at one of their callers.
+`try_directional_high_jump` takes a `HighJumpCondition`: its argument was called
+`hit_only`, but 0 also excludes a hit.
+
+**Stages and battle tunes.** `battle/StageIds.hpp` names both number spaces. The
+stage names are on the select screen's `bg_nameNN` pictures and the tunes in
+`data/csv/system/music`. Stages 0 and 10 are both labelled Hakurei Shrine; the
+backgrounds show 0 in ruins and 10 intact. Stage 6, which the select screen does
+not offer, is the sky above the earth, where Tenshi's last story spell takes
+place. The effects known only as "stage 05" are an aurora.
+
+**Action numbers used as bounds.** `> N` tests whose neighbour had a name but
+whose own number did not use `...Last` and `LastBefore...` constants. Rewriting
+them as `>= N + 1` would change the code. Skill and spell actions that no card
+teaches are `<Name>SkillSlotNFormM` and `<Name>SpellUnlisted2NN`, and
+`skill_index` takes the character's `<Name>Level...` constant.
+
+**Shared script macros.** Characters had private copies of the spawn, fade,
+retire and dash-line macros under names like `FINISH`, `SMOKE` and `FADE_GE`.
+One copy of each is in `characters/ObjectScriptMacros.hpp`, and 443 spelled-out
+sequence-start tests use `AT_SEQUENCE_START`.
+
+**Leftovers.** 395 blocks that scoped nothing, redundant `th105::` qualifiers,
+empty branches, repeated includes and comments separated from their subject are
+gone. One empty branch stays, in `scatter_if_owner_hit`, because inverting the
+test changes the code.

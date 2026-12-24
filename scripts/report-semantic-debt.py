@@ -20,7 +20,8 @@ Categories:
   numbered-member    generic storage nouns distinguished only by an index
   domain-literal     a number where a named domain exists: button, skill-level and
                      spawn-parameter indices, fighter action comparisons,
-                     set_action arguments and shared effect ids
+                     set_action arguments, stage and tune numbers and shared
+                     effect ids
   link-binding       /ALTERNATENAME bindings the game link still needs (LINK_ALIASES)
 
 It does not judge whether a name is meaningful. Beyond the domain-literal forms
@@ -83,6 +84,9 @@ PATTERNS = {
                                  r"|(?<!float )\b\w*params(?:_\w+)?\)?\s*\[\s*[0-2]\s*\]"
                                  r"|\b(?:current_action|previous_action)\s*(?:==|!=|<=|>=|<|>)\s*[1-9]\d*\b"
                                  r"|\bset_action\s*\(\s*[1-9]\d*\b"
+                                 # stages and battle tunes (StageIds.hpp)
+                                 r"|\b(?:g_battle_stage|(?<=[.>])stage|(?<=[.>])bgm_id)\s*[!=<>]?=\s*\d+\b"
+                                 r"|\bchange_stage\s*\(\s*\d+\b"
                                  # effect ids, also through the macros and forwarders
                                  r"|\b(?:emit_effect|EFFECT|EMIT|emit_fighter_effect\w*)\s*\([\s\\]*\d+\b"
                                  r"|\bBURST\s*\(\s*\d+\s*,\s*\d+\b"),

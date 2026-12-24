@@ -230,7 +230,7 @@ void Udonge::update_control_mode()
                 return;
             }
         } else {
-            record_id -= 248;
+            record_id -= StoryNoSpellFirst;
             if (record_id <= 7u) {
                 if (current_action == FighterStoryIdle)
                     set_action(FighterStand);

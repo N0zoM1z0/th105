@@ -235,13 +235,15 @@ void Tenshi::update_action()
         armor_buff_frames = 0;
     if (attack_state.health <= 0 && fighter_category == FighterCategoryStoryOpponent &&
         current_action >= FighterAirHit && current_action <= FighterHitReactionLast) {
-        if (hand_count > 0 && (current_card_id() <= 15 || current_card_id() >= 248))
+        if (hand_count > 0 && (current_card_id() <= TenshiStoryRecordWorldOverlookLast ||
+                               current_card_id() >= StoryNoSpellFirst))
             announce_weather(WEATHER_NONE);
         terrain_targets_active = 0;
     }
     if (fighter_category == FighterCategoryStoryOpponent && hand_count == 1 &&
         finale_intro_state == FINALE_INTRO_NOT_SPAWNED && attack_state.health <= 0) {
-        if (current_card_id() >= 16 && current_card_id() <= 19) {
+        if (current_card_id() >= TenshiStoryRecordScarletWeatherFirst &&
+            current_card_id() <= TenshiStoryRecordScarletWeatherLast) {
             finale_intro_state = FINALE_INTRO_FALLING;
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(FINALE_INTRO_EFFECT, position_x, position_y + 100.0,
@@ -454,11 +456,12 @@ void Tenshi::update_action()
         advance_animation();
         if (AT_SEQUENCE_START(2)) {
             if (fighter_category == FighterCategoryStoryOpponent && hand_count == 1 &&
-                current_card_id() >= 16 && current_card_id() <= 19)
+                current_card_id() >= TenshiStoryRecordScarletWeatherFirst &&
+                current_card_id() <= TenshiStoryRecordScarletWeatherLast)
                 select_sequence(4);
             else if (!lost_match) {
                 if (hand_count > 0 && fighter_category == FighterCategoryStoryOpponent &&
-                    current_card_id() >= 248)
+                    current_card_id() >= StoryNoSpellFirst)
                     restore_health_to_max();
                 set_action(FighterGetUp);
                 defeat_state = FighterDefeatNone;

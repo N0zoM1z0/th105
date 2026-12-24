@@ -23,6 +23,10 @@ Tenshi 899 also have no pattern in the character data (`<name>.pat` across
 data. `CastEffect` marks an object with no spawn call that retires when its
 owner leaves one spell action.
 
+A skill action that no card reaches is `<Name>SkillSlotNFormM`, and a spell with
+no row in the card table is `<Name>SpellUnlisted2NN`. `SkillFollowUp` (+4) is the
+fifth action of a skill's block, which the skill itself enters.
+
 Fighter actions with no card are named by what selects them:
 `<Name>FollowUpAction` and `<Name>StoryStageAction` in the same headers, and
 the shared reaction, held and crush enumerations in
