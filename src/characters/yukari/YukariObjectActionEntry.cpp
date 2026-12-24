@@ -5,19 +5,15 @@
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/yukari/YukariActions.hpp"
+#include "characters/ObjectScriptMacros.hpp"
 
 using namespace th105;
 
-// 0x005964C0: initial state of each YukariObject action.
 namespace th105 {
 
 #define SELECT_VARIANT_SEQUENCE()                \
     if (spawn_params[SpawnParamVariant] != 0.0f) \
     select_sequence(spawn_params[SpawnParamVariant])
-#define SPAWN_CHILD(a, x, y, layer, count) \
-    spawn_parented_related_object(a, x, y, facing, layer, params, count)
-#define SPAWN_FREE(a, x, y, layer, count) \
-    spawn_unparented_related_object(a, x, y, facing, layer, params, count)
 
 __forceinline static float random_float(int n)
 {
@@ -26,6 +22,7 @@ __forceinline static float random_float(int n)
 
 } // namespace th105
 
+// 0x005964C0: initial state of each YukariObject action.
 void YukariObject::finalize_action()
 {
     velocity_x = 0;
@@ -116,7 +113,7 @@ void YukariObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 5;
-            SPAWN_FREE(YukariObjectMiwakuNoEsa, position_x, position_y, 1, 3);
+            SPAWN_UNPARENTED_AT(YukariObjectMiwakuNoEsa, position_x, position_y, 1, 3);
         }
         if (sequence_index == 1)
             ease_0 = 18;
@@ -131,7 +128,7 @@ void YukariObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 5;
-            SPAWN_FREE(YukariObjectMiwakuNoEsa, position_x, position_y, 1, 3);
+            SPAWN_UNPARENTED_AT(YukariObjectMiwakuNoEsa, position_x, position_y, 1, 3);
         }
         return;
     }
@@ -248,7 +245,7 @@ void YukariObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamGrowth1] = 0;
             params[SpawnParamVariant] = 0;
-            SPAWN_CHILD(YukariObjectNikutaiBunkaiKi, position_x, position_y + 130.0, 1, 3);
+            SPAWN_PARENTED_AT(YukariObjectNikutaiBunkaiKi, position_x, position_y + 130.0, 1, 3);
         }
         if (sequence_index == 10) {
             center_x = 0;
@@ -264,7 +261,7 @@ void YukariObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamGrowth1] = 0;
             params[SpawnParamVariant] = 0;
-            SPAWN_CHILD(YukariObjectNikutaiBunkaiKi, position_x, position_y + 130.0, 1, 3);
+            SPAWN_PARENTED_AT(YukariObjectNikutaiBunkaiKi, position_x, position_y + 130.0, 1, 3);
         }
         return;
     }
@@ -385,7 +382,7 @@ void YukariObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 5;
-            SPAWN_FREE(YukariObjectAddictiveBait, position_x, position_y, 1, 3);
+            SPAWN_UNPARENTED_AT(YukariObjectAddictiveBait, position_x, position_y, 1, 3);
         }
         if (sequence_index == 1)
             ease_0 = 18;
@@ -400,7 +397,7 @@ void YukariObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 5;
-            SPAWN_FREE(YukariObjectAddictiveBait, position_x, position_y, 1, 3);
+            SPAWN_UNPARENTED_AT(YukariObjectAddictiveBait, position_x, position_y, 1, 3);
         }
         return;
     }
@@ -500,7 +497,8 @@ void YukariObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 0;
-            SPAWN_CHILD(YukariStoryObjectSplitEverything, position_x, position_y + 130.0, 1, 3);
+            SPAWN_PARENTED_AT(YukariStoryObjectSplitEverything, position_x, position_y + 130.0, 1,
+                              3);
         }
         if (sequence_index == 10) {
             center_x = 0;
@@ -516,7 +514,8 @@ void YukariObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 0;
-            SPAWN_CHILD(YukariStoryObjectSplitEverything, position_x, position_y + 130.0, 1, 3);
+            SPAWN_PARENTED_AT(YukariStoryObjectSplitEverything, position_x, position_y + 130.0, 1,
+                              3);
         }
         if (sequence_index == 12) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -526,7 +525,7 @@ void YukariObject::finalize_action()
                 params[SpawnParamHeading] = -10.0 - random_float(80);
                 params[SpawnParamSpeed] = random_float(8) + 5.0;
                 params[SpawnParamVariant] = 13;
-                SPAWN_FREE(YukariStoryObjectSplitEverything, position_x, position_y, 1, 3);
+                SPAWN_UNPARENTED_AT(YukariStoryObjectSplitEverything, position_x, position_y, 1, 3);
             }
         }
         if (sequence_index == 13) {
@@ -569,7 +568,7 @@ void YukariObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 5;
-            SPAWN_FREE(Yukari::STORY_CROSSFIRE, position_x, position_y, 1, 3);
+            SPAWN_UNPARENTED_AT(Yukari::STORY_CROSSFIRE, position_x, position_y, 1, 3);
         }
         if (sequence_index == 1)
             ease_0 = 18;
@@ -584,7 +583,7 @@ void YukariObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 5;
-            SPAWN_FREE(Yukari::STORY_CROSSFIRE, position_x, position_y, 1, 3);
+            SPAWN_UNPARENTED_AT(Yukari::STORY_CROSSFIRE, position_x, position_y, 1, 3);
         }
         return;
     }
@@ -627,8 +626,6 @@ void YukariObject::finalize_action()
 
 namespace th105 {
 
-#undef SPAWN_FREE
-#undef SPAWN_CHILD
 #undef SELECT_VARIANT_SEQUENCE
 
 } // namespace th105

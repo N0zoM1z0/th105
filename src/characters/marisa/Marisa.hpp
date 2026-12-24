@@ -34,7 +34,7 @@ public:
     __forceinline void dash_dust(bool reverse);
     __forceinline void dash_effects(bool reverse, double height, bool ahead);
     __forceinline void decelerate(double step, bool clear);
-    __forceinline bool entry(short seq);
+    __forceinline bool at_sequence_start(short seq);
     __forceinline void ground_face();
     __forceinline void idle_motion();
     __forceinline th105::Character *peer();

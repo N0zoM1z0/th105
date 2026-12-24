@@ -6,14 +6,11 @@
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/komachi/KomachiActions.hpp"
+#include "characters/ObjectScriptMacros.hpp"
 
 using namespace th105;
 
-// 0x00600390: initial state of each KomachiObject action.
 namespace th105 {
-
-#define SPAWN_CHILD(a) \
-    spawn_unparented_related_object(a, position_x, position_y, facing, 1, params, 3)
 
 __forceinline static float random_float(int n)
 {
@@ -22,6 +19,7 @@ __forceinline static float random_float(int n)
 
 } // namespace th105
 
+// 0x00600390: initial state of each KomachiObject action.
 void KomachiObject::finalize_action()
 {
     velocity_x = 0;
@@ -161,7 +159,7 @@ void KomachiObject::finalize_action()
                 params[SpawnParamHeading] = random_float(360);
                 params[SpawnParamSpeed] = random_float(30) + 10.0;
                 params[SpawnParamVariant] = 3;
-                SPAWN_CHILD(KomachiObjectDakkonNoGiB);
+                SPAWN_UNPARENTED(KomachiObjectDakkonNoGiB, 1, 3);
             }
         }
         if (sequence_index == 3)
@@ -400,9 +398,9 @@ void KomachiObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 2;
-            SPAWN_CHILD(KomachiStoryObjectSoulGameA);
+            SPAWN_UNPARENTED(KomachiStoryObjectSoulGameA, 1, 3);
             params[SpawnParamVariant] = 3;
-            SPAWN_CHILD(KomachiStoryObjectSoulGameA);
+            SPAWN_UNPARENTED(KomachiStoryObjectSoulGameA, 1, 3);
             switch (g_battle_difficulty) {
             case DifficultyHard:
             case DifficultyLunatic:
@@ -435,7 +433,7 @@ void KomachiObject::finalize_action()
                 params[SpawnParamHeading] = random_float(360);
                 params[SpawnParamSpeed] = random_float(30) + 10.0;
                 params[SpawnParamVariant] = 3;
-                SPAWN_CHILD(KomachiStoryObjectSoulGameB);
+                SPAWN_UNPARENTED(KomachiStoryObjectSoulGameB, 1, 3);
             }
         }
         if (sequence_index == 3)
@@ -456,7 +454,5 @@ void KomachiObject::finalize_action()
 }
 
 namespace th105 {
-
-#undef SPAWN_CHILD
 
 } // namespace th105

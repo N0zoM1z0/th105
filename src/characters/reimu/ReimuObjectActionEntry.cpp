@@ -1,7 +1,6 @@
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/CharacterObject.hpp"
-// 0x004A1CE0: initial state of each ReimuObject action.
 #include "battle/animation/AnimationSpriteState.hpp"
 #include "engine/AngleAtan2.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
@@ -24,6 +23,7 @@ __forceinline static float unsigned_random_as_float(int limit)
 
 } // namespace th105
 
+// 0x004A1CE0: initial state of each ReimuObject action.
 void ReimuObject::finalize_action()
 {
     velocity_x = 0.0f;

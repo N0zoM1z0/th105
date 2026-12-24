@@ -33,7 +33,7 @@ public:
     __forceinline void circle_shot_c();
     __forceinline void dash_dust(bool reverse);
     __forceinline void dash_effects(bool reverse, double height, bool ahead);
-    __forceinline bool entry(short seq);
+    __forceinline bool at_sequence_start(short seq);
     __forceinline void fan_shot_4b_emit(int xoff, double height, double spread);
     __forceinline void ground_summer_red_emit(float speed, float variant);
     __forceinline void ground_face();

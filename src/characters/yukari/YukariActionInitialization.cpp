@@ -1,4 +1,3 @@
-// 0x0058A4F0: starting state of each action (velocity, hit state, timers).
 #include "battle/effects/EffectIds.hpp"
 #include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
@@ -8,6 +7,7 @@
 
 using namespace th105;
 
+// 0x0058A4F0: starting state of each action (velocity, hit state, timers).
 void Yukari::finalize_action()
 {
     switch (current_action) {

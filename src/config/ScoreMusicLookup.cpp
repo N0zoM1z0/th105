@@ -9,8 +9,6 @@
 
 namespace th105 {
 
-// The score and profile fields the music menus read; a std::set is at +0x44.
-
 bool ScoreData::has_played_bgm(const char *path)
 {
     unsigned key =

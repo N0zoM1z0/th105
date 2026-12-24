@@ -13,7 +13,6 @@ const int HitReactionThreshold = 100;
 }
 
 // Resolves a general hit between a source and a target.
-
 void CBattleManagerBase::resolve_general_attack_hit(::AttackObject *candidate, Character *fighter)
 {
     CharacterFrameData *frame = candidate->attack_state.prepared_frame;

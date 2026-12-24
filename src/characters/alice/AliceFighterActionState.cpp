@@ -12,6 +12,7 @@
 #include "engine/AngleAtan2.hpp"
 #include "engine/AngleLookup.hpp"
 #include "engine/Mt19937.hpp"
+#include "characters/ObjectScriptMacros.hpp"
 
 using namespace th105;
 
@@ -48,12 +49,10 @@ __forceinline void Alice::dash_dust(bool reverse)
                 1);
 }
 
-// 0x004E9F50: per-frame behaviour of Alice's current action.
-
 namespace th105 {
-#define CROSSED_SURFACE() has_crossed_stage_surface_while_descending()
 } // namespace th105
 
+// 0x004E9F50: per-frame behaviour of Alice's current action.
 void Alice::update_action()
 {
     default_center_x = 0;
@@ -373,7 +372,7 @@ void Alice::update_action()
             emit_effect(CommonEffectDashBurst, position_x, position_y + 110.0, facing, 1);
             play_shared_sound(SystemSoundDash);
         }
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             face_opponent_and_flip_horizontal_velocity();
         return;
     }
@@ -399,7 +398,7 @@ void Alice::update_action()
             emit_effect(CommonEffectDashBurst, position_x, position_y + 120.0, -facing, 1);
             play_shared_sound(SystemSoundDash);
         }
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             face_opponent_and_flip_horizontal_velocity();
         return;
     }
@@ -434,7 +433,7 @@ void Alice::update_action()
                 velocity_y = -20.0f;
         }
         advance_animation();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 0.0f;
             velocity_y = 19.0f;
             acceleration_y = 0.65f;
@@ -460,7 +459,7 @@ void Alice::update_action()
                 velocity_y = -20.0f;
         }
         advance_animation();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 2.0f;
             velocity_y = 19.0f;
             acceleration_y = 0.65f;
@@ -477,7 +476,7 @@ void Alice::update_action()
         if (sequence_time == 0) {
             if (frame_timer == 0 && frame_index == 0 && sequence_index == 1)
                 play_shared_sound(SystemSoundDash);
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 6) {
+            if (AT_SEQUENCE_START(6)) {
                 set_action(FighterFall);
                 return;
             }
@@ -640,7 +639,7 @@ void Alice::update_action()
                 velocity_y = -20.0f;
         }
         advance_animation();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 0.0f;
             velocity_y = 19.0f;
             acceleration_y = 0.65f;
@@ -668,7 +667,7 @@ void Alice::update_action()
                 velocity_y = -20.0f;
         }
         advance_animation();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 9.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.65f;
@@ -695,7 +694,7 @@ void Alice::update_action()
                 velocity_y = -20.0f;
         }
         advance_animation();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = -9.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.65f;
@@ -778,7 +777,7 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterFall);
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = -8.5f;
             velocity_y = 5.0f;
             acceleration_y = 0.6000000238418579f;
@@ -802,7 +801,7 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterFall);
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             work_short_0 = 0;
             velocity_x = 8.5f;
             velocity_y = 5.0f;
@@ -812,7 +811,7 @@ void Alice::update_action()
             emit_effect(CommonEffectDashBurst, position_x, position_y + 110.0, facing, 1);
             play_shared_sound(SystemSoundDash);
         }
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 3)
+        if (AT_SEQUENCE_START(3))
             face_opponent_and_flip_horizontal_velocity();
         return;
     }
@@ -1013,7 +1012,7 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterFall);
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             play_shared_sound(SystemSoundSwingHeavy);
         if (!sequence_index) {
             if (!frame_timer && frame_index == 4) {
@@ -1050,7 +1049,7 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterFall);
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             play_shared_sound(SystemSoundSwingHeavy);
         if (!sequence_index && !frame_timer && frame_index == 3) {
             for (i = 0; i < 6; ++i) {
@@ -1160,7 +1159,7 @@ void Alice::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1196,7 +1195,7 @@ void Alice::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             if (button_held == 1) {
                 select_sequence(4);
                 emit_effect(CommonEffectShockwave, 25 * facing + position_x, position_y + 148.0,
@@ -1218,7 +1217,7 @@ void Alice::update_action()
             attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(30);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
+        if (AT_SEQUENCE_START(4)) {
             set_action(FighterStand);
             return;
         }
@@ -1239,7 +1238,7 @@ void Alice::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             params[SpawnParamHeading] = -74.0f;
             params[SpawnParamSpeed] = 100.0f;
             params[SpawnParamVariant] = 0.0f;
@@ -1252,7 +1251,7 @@ void Alice::update_action()
             consume_spirit(200, 45);
             charge_card_gauge(30);
         }
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 4) {
+        if (AT_SEQUENCE_START(4)) {
             set_action(FighterStand);
             return;
         }
@@ -1292,7 +1291,7 @@ void Alice::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index == 3 || sequence_index == 7)
             velocity_y -= acceleration_y;
-        if (CROSSED_SURFACE() && sequence_index <= 7) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index <= 7) {
             select_sequence(8);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1302,7 +1301,7 @@ void Alice::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             if (button_held == 1) {
                 select_sequence(4);
                 emit_effect(CommonEffectShockwave, 25 * facing + position_x, position_y + 148.0,
@@ -1324,11 +1323,11 @@ void Alice::update_action()
             attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(30);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
+        if (AT_SEQUENCE_START(4)) {
             set_action(FighterFall);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 8)
+        if (AT_SEQUENCE_START(8))
             set_action(FighterFall);
         if (sequence_index == 2 && sequence_time >= 20)
             next_sequence_block();
@@ -1343,7 +1342,7 @@ void Alice::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index == 3 || sequence_index == 7)
             velocity_y -= acceleration_y;
-        if (CROSSED_SURFACE() && sequence_index <= 7) {
+        if (has_crossed_stage_surface_while_descending() && sequence_index <= 7) {
             select_sequence(8);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1353,7 +1352,7 @@ void Alice::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             if (button_held == 1) {
                 select_sequence(4);
                 emit_effect(CommonEffectShockwave, 25 * facing + position_x, position_y + 148.0,
@@ -1375,11 +1374,11 @@ void Alice::update_action()
             attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(30);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
+        if (AT_SEQUENCE_START(4)) {
             set_action(FighterFall);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 8)
+        if (AT_SEQUENCE_START(8))
             set_action(FighterFall);
         if (sequence_index == 2 && sequence_time >= 20)
             next_sequence_block();
@@ -1450,7 +1449,7 @@ void Alice::update_action()
             attack_state.collision_result = CollisionHitConfirm;
             return;
         }
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             if (!button_held) {
                 set_action(FighterStand);
                 return;
@@ -1487,7 +1486,7 @@ void Alice::update_action()
             charge_card_gauge(30);
             return;
         }
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             if (!button_held) {
                 set_action(FighterStand);
                 return;
@@ -1530,7 +1529,7 @@ void Alice::update_action()
             if (!frame_timer && frame_index == 10)
                 velocity_x = 34.0f;
         }
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             if (!button_held) {
                 set_action(FighterStand);
                 return;
@@ -1552,7 +1551,7 @@ void Alice::update_action()
         if (sequence_index == 1 && frame_index >= 12)
             velocity_y -= acceleration_y;
         if ((sequence_index == 0 || (sequence_index == 1 && frame_index >= 12)) &&
-            CROSSED_SURFACE()) {
+            has_crossed_stage_surface_while_descending()) {
             select_sequence(2);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1578,11 +1577,11 @@ void Alice::update_action()
                 return;
             }
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             set_action(FighterFall);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             set_action(FighterFall);
         return;
     }
@@ -1594,7 +1593,7 @@ void Alice::update_action()
         if (sequence_index == 1 && frame_index >= 12)
             velocity_y -= acceleration_y;
         if ((sequence_index == 0 || (sequence_index == 1 && frame_index >= 12)) &&
-            CROSSED_SURFACE()) {
+            has_crossed_stage_surface_while_descending()) {
             select_sequence(2);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1620,11 +1619,11 @@ void Alice::update_action()
                 return;
             }
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             set_action(FighterFall);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             set_action(FighterFall);
         return;
     }
@@ -1636,7 +1635,7 @@ void Alice::update_action()
         if (sequence_index == 1 && frame_index >= 12)
             velocity_y -= acceleration_y;
         if ((sequence_index == 0 || (sequence_index == 1 && frame_index >= 12)) &&
-            CROSSED_SURFACE()) {
+            has_crossed_stage_surface_while_descending()) {
             select_sequence(2);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
@@ -1662,11 +1661,11 @@ void Alice::update_action()
                 return;
             }
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             set_action(FighterFall);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             set_action(FighterFall);
         return;
     }
@@ -1831,7 +1830,7 @@ void Alice::update_action()
                 charge_card_gauge(30);
             }
         }
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 3)
+        if (AT_SEQUENCE_START(3))
             set_action(FighterFall);
         return;
     }
@@ -1873,7 +1872,7 @@ void Alice::update_action()
                 charge_card_gauge(30);
             }
         }
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 3)
+        if (AT_SEQUENCE_START(3))
             set_action(FighterFall);
         return;
     }
@@ -1944,7 +1943,7 @@ void Alice::update_action()
         if (sequence_index == 1 || sequence_index == 2 || sequence_index == 3 ||
             sequence_index == 5 || sequence_index == 6 || sequence_index == 7) {
             velocity_y -= acceleration_y;
-            if (CROSSED_SURFACE()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(8);
@@ -1959,12 +1958,12 @@ void Alice::update_action()
                         -1);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = -7.5f;
             velocity_y = 12.5f;
             acceleration_y = 0.7f;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
+        if (AT_SEQUENCE_START(5)) {
             velocity_x = -6;
             velocity_y = 17.5f;
             acceleration_y = 0.7f;
@@ -2037,7 +2036,7 @@ void Alice::update_action()
         if (sequence_index == 1 || sequence_index == 2 || sequence_index == 3 ||
             sequence_index == 5 || sequence_index == 6 || sequence_index == 7) {
             velocity_y -= acceleration_y;
-            if (CROSSED_SURFACE()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(8);
@@ -2052,12 +2051,12 @@ void Alice::update_action()
                         -1);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = -7.5f;
             velocity_y = 12.5f;
             acceleration_y = 0.7f;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
+        if (AT_SEQUENCE_START(5)) {
             velocity_x = -6;
             velocity_y = 17.5f;
             acceleration_y = 0.7f;
@@ -2130,7 +2129,7 @@ void Alice::update_action()
         if (sequence_index == 1 || sequence_index == 2 || sequence_index == 3 ||
             sequence_index == 5 || sequence_index == 6 || sequence_index == 7) {
             velocity_y -= acceleration_y;
-            if (CROSSED_SURFACE()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(8);
@@ -2145,12 +2144,12 @@ void Alice::update_action()
                         -1);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = -7.5f;
             velocity_y = 12.5f;
             acceleration_y = 0.7f;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
+        if (AT_SEQUENCE_START(5)) {
             velocity_x = -6;
             velocity_y = 17.5f;
             acceleration_y = 0.7f;
@@ -2223,7 +2222,7 @@ void Alice::update_action()
         if (sequence_index == 1 || sequence_index == 2 || sequence_index == 3 ||
             sequence_index == 5 || sequence_index == 6 || sequence_index == 7) {
             velocity_y -= acceleration_y;
-            if (CROSSED_SURFACE()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(8);
@@ -2238,12 +2237,12 @@ void Alice::update_action()
                         -1);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = -7.5f;
             velocity_y = 12.5f;
             acceleration_y = 0.7f;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
+        if (AT_SEQUENCE_START(5)) {
             velocity_x = -6;
             velocity_y = 17.5f;
             acceleration_y = 0.7f;
@@ -2283,7 +2282,7 @@ void Alice::update_action()
                 charge_card_gauge(50);
             }
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2336,7 +2335,7 @@ void Alice::update_action()
                 charge_card_gauge(50);
             }
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2398,7 +2397,7 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             play_character_sound(3);
             consume_spirit(200, 120);
             attack_state.collision_result = CollisionHitConfirm;
@@ -2422,7 +2421,7 @@ void Alice::update_action()
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
                                            position_y + 120.0, facing, -1, params, 4);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
+        if (AT_SEQUENCE_START(4))
             set_action(FighterStand);
         return;
     }
@@ -2434,7 +2433,7 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             play_character_sound(3);
             consume_spirit(200, 120);
             attack_state.collision_result = CollisionHitConfirm;
@@ -2458,7 +2457,7 @@ void Alice::update_action()
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
                                            position_y + 120.0, facing, -1, params, 4);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
+        if (AT_SEQUENCE_START(4))
             set_action(FighterStand);
         return;
     }
@@ -2472,7 +2471,7 @@ void Alice::update_action()
         }
         if (sequence_index == 3 || sequence_index == 7) {
             velocity_y -= acceleration_y;
-            if (CROSSED_SURFACE()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(8);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -2481,7 +2480,7 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             play_character_sound(3);
             consume_spirit(200, 120);
             attack_state.collision_result = CollisionHitConfirm;
@@ -2505,11 +2504,11 @@ void Alice::update_action()
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
                                            position_y + 120.0, facing, -1, params, 4);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
+        if (AT_SEQUENCE_START(4)) {
             set_action(FighterFall);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 8)
+        if (AT_SEQUENCE_START(8))
             set_action(FighterFall);
         return;
     }
@@ -2523,7 +2522,7 @@ void Alice::update_action()
         }
         if (sequence_index == 3 || sequence_index == 7) {
             velocity_y -= acceleration_y;
-            if (CROSSED_SURFACE()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(8);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -2532,7 +2531,7 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             play_character_sound(3);
             consume_spirit(200, 120);
             attack_state.collision_result = CollisionHitConfirm;
@@ -2556,11 +2555,11 @@ void Alice::update_action()
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
                                            position_y + 120.0, facing, -1, params, 4);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
+        if (AT_SEQUENCE_START(4)) {
             set_action(FighterFall);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 8)
+        if (AT_SEQUENCE_START(8))
             set_action(FighterFall);
         return;
     }
@@ -2589,11 +2588,11 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
+        if (AT_SEQUENCE_START(4))
             set_action(FighterStand);
         return;
     }
@@ -2624,7 +2623,7 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 5;
             consume_spirit(200, 120);
             charge_card_gauge(50);
@@ -2659,7 +2658,7 @@ void Alice::update_action()
             velocity_y -= 0.1f;
         if (sequence_index == 3) {
             velocity_y -= acceleration_y;
-            if (CROSSED_SURFACE()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 next_sequence_block();
@@ -2668,11 +2667,11 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
+        if (AT_SEQUENCE_START(4))
             set_action(FighterFall);
         return;
     }
@@ -2704,7 +2703,7 @@ void Alice::update_action()
             velocity_y -= 0.1f;
         if (sequence_index == 3) {
             velocity_y -= acceleration_y;
-            if (CROSSED_SURFACE()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
                 next_sequence_block();
@@ -2713,11 +2712,11 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
+        if (AT_SEQUENCE_START(4))
             set_action(FighterFall);
         return;
     }
@@ -2730,7 +2729,7 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             play_character_sound(3);
             consume_spirit(200, 120);
             attack_state.collision_result = CollisionHitConfirm;
@@ -2788,7 +2787,7 @@ void Alice::update_action()
             spawn_owned_object_via_manager(AliceObjectSummonOrbitDoll, position_x + 0.0,
                                            position_y + 120.0, facing, -1, params, 3);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
+        if (AT_SEQUENCE_START(4))
             set_action(FighterStand);
         return;
     case FIRE_DOLL_CHAIN: {
@@ -2799,7 +2798,7 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             play_character_sound(13);
             consume_spirit(200, 120);
             attack_state.collision_result = CollisionHitConfirm;
@@ -2826,7 +2825,7 @@ void Alice::update_action()
             spawn_owned_object_via_manager(DOLL_CHAIN_PROJECTILE, 13 * facing + position_x,
                                            position_y + 115.0, facing, -1, params, 4);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
+        if (AT_SEQUENCE_START(4))
             set_action(FighterStand);
         return;
     }
@@ -2838,7 +2837,7 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             play_character_sound(13);
             consume_spirit(200, 120);
             attack_state.collision_result = CollisionHitConfirm;
@@ -2865,7 +2864,7 @@ void Alice::update_action()
             spawn_owned_object_via_manager(DOLL_CHAIN_PROJECTILE, 13 * facing + position_x,
                                            position_y + 115.0, facing, -1, params, 4);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
+        if (AT_SEQUENCE_START(4))
             set_action(FighterStand);
         return;
     }
@@ -2878,7 +2877,7 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             pending_time_stop = 40;
             play_shared_sound(SystemSoundSpellDeclare);
             emit_effect(CommonEffectSpellCall, position_x - 34 * facing, position_y + 114.0, facing,
@@ -2960,7 +2959,7 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             pending_time_stop = 40;
             play_shared_sound(SystemSoundSpellDeclare);
             emit_effect(CommonEffectSpellCall, position_x - 34 * facing, position_y + 114.0, facing,
@@ -3060,7 +3059,7 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             play_character_sound(28);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 3) {
             pending_time_stop = 40;
@@ -3110,7 +3109,7 @@ void Alice::update_action()
             use_hand_card(0, 3, 60);
             advance_weather_forecast();
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             float params[3] = {0, 0, 1};
             spawn_owned_object_via_manager(AliceObjectFutureBunraku, 30 * facing + position_x,
                                            position_y + 130.0, facing, 1, params, 3);
@@ -3134,7 +3133,7 @@ void Alice::update_action()
             melee_invulnerable_time = 6;
             bullet_invulnerable_time = 6;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             play_character_sound(35);
         show_spell_background(3, 2);
         show_spell_background(3, 2);
@@ -3235,7 +3234,7 @@ void Alice::update_action()
                 if (velocity_x > -1.0f)
                     velocity_x = -1;
             }
-            if (CROSSED_SURFACE()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 select_sequence(3);
@@ -3244,7 +3243,7 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = -7.5f;
             velocity_y = 16.5f;
             acceleration_y = 0.5f;
@@ -3399,7 +3398,7 @@ void Alice::update_action()
         }
         if (sequence_index == 1 || sequence_index == 2 || sequence_index == 3) {
             velocity_y -= acceleration_y;
-            if (CROSSED_SURFACE()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(7);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -3408,7 +3407,7 @@ void Alice::update_action()
         }
         if (sequence_index == 5 || sequence_index == 6) {
             velocity_y -= acceleration_y;
-            if (CROSSED_SURFACE()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(7);
                 zero_velocity_acceleration();
                 position_y = stage_surface_height_at_x(this);
@@ -3417,7 +3416,7 @@ void Alice::update_action()
         }
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 5;
             velocity_y =
                 static_cast<float>(static_cast<unsigned>(selector_random_roll(35))) * 0.1f + 11.5;
@@ -3496,7 +3495,7 @@ void Alice::update_action()
     case FighterStoryEntranceLeap:
         if (sequence_index == 0) {
             velocity_y -= 0.3f;
-            if (CROSSED_SURFACE()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 play_shared_sound(SystemSoundLand);
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
@@ -3510,7 +3509,7 @@ void Alice::update_action()
     case FighterStoryEntrance:
         if (sequence_index <= 2) {
             velocity_y -= acceleration_y;
-            if (CROSSED_SURFACE()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 play_shared_sound(SystemSoundLand);
                 select_sequence(3);
                 position_y = stage_surface_height_at_x(this);
@@ -3533,7 +3532,7 @@ void Alice::update_action()
     case FighterStoryAltEntrance:
         if (sequence_index <= 2) {
             velocity_y -= acceleration_y;
-            if (CROSSED_SURFACE()) {
+            if (has_crossed_stage_surface_while_descending()) {
                 play_shared_sound(SystemSoundLand);
                 select_sequence(3);
                 position_y = stage_surface_height_at_x(this);
@@ -3561,5 +3560,4 @@ void Alice::update_action()
 }
 
 namespace th105 {
-#undef CROSSED_SURFACE
 } // namespace th105

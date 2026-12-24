@@ -9,8 +9,7 @@
 
 using namespace th105;
 
-// View of the Character fields and virtual slots used by Patchouli's story commands.
-
+// Patchouli's scenario commands: the opening, story and ending scripts call this.
 unsigned char Patchouli::handle_character_event(int event_code)
 {
     switch (event_code) {

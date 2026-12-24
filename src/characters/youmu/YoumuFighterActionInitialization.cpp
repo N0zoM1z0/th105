@@ -1,4 +1,3 @@
-// 0x0053A1D0: starting state of each action (velocity, hit state, timers).
 #include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
@@ -7,6 +6,7 @@
 
 using namespace th105;
 
+// 0x0053A1D0: starting state of each action (velocity, hit state, timers).
 void Youmu::finalize_action()
 {
     if (phantom_spawn_requested == 0) {

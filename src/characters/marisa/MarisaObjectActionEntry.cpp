@@ -11,7 +11,6 @@
 
 using namespace th105;
 
-// 0x004C8050: initial state of each MarisaObject action.
 namespace th105 {
 
 __forceinline static float random_float(int n)
@@ -26,6 +25,7 @@ __forceinline static float modulo_float(unsigned n)
 
 } // namespace th105
 
+// 0x004C8050: initial state of each MarisaObject action.
 void MarisaObject::finalize_action()
 {
     velocity_x = 0;

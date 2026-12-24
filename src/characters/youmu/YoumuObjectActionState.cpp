@@ -1,4 +1,3 @@
-// 0x0053CEA0: per-frame behaviour of each YoumuObject action.
 #include "battle/effects/EffectIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -16,12 +15,6 @@
 using namespace th105;
 
 namespace th105 {
-#define FRAME_EXIT()             \
-    do {                         \
-        if (advance_animation()) \
-            retire();            \
-        return;                  \
-    } while (0)
 #define RADIAL_HANSHA_GEKAI_ZAN_B(final_kind, hard_only)                                           \
     {                                                                                              \
         if (owner_character->attack_state.health <= 0)                                             \
@@ -48,7 +41,7 @@ namespace th105 {
             params[SpawnParamHeading] = 90.0 + heading_0;                                          \
             params[SpawnParamSpeed] = 0.5f;                                                        \
             params[SpawnParamVariant] = 2;                                                         \
-            SPAWN_AT(                                                                              \
+            SPAWN_UNPARENTED_AT(                                                                   \
                 YoumuObjectHanshaGekaiZanB,                                                        \
                 lookup_orientation_cosine_quantized_abs(-heading_0) * 100.0 * facing + position_x, \
                 lookup_orientation_sine_quantized_abs(-heading_0) * 100.0 + position_y, 1, 3);     \
@@ -88,6 +81,7 @@ namespace th105 {
     }
 } // namespace th105
 
+// 0x0053CEA0: per-frame behaviour of each YoumuObject action.
 void YoumuObject::update_action()
 {
     float params[5];
@@ -175,7 +169,7 @@ void YoumuObject::update_action()
             color_green -= 20;
             color_red -= 20;
         }
-        FRAME_EXIT();
+        RETIRE_AFTER_LAST_FRAME();
     case YoumuObjectPhantomChildA:
         if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
@@ -228,7 +222,7 @@ void YoumuObject::update_action()
             color_green -= 40;
             color_red -= 40;
         }
-        FRAME_EXIT();
+        RETIRE_AFTER_LAST_FRAME();
     case YoumuObjectHanshaGekaiZanA:
         attack_state.skill_index = YoumuLevelHanshaGekaiZan;
         if (attack_state.collision_result == CollisionClashOverpowered)
@@ -301,7 +295,7 @@ void YoumuObject::update_action()
         position_x += facing * velocity_x;
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             retire();
         return;
     case YoumuObjectGengetsuZan:
@@ -324,7 +318,7 @@ void YoumuObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             retire();
         return;
     case YoumuObjectShoujiRutenZan:
@@ -357,9 +351,9 @@ void YoumuObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             retire();
         return;
     case YoumuObjectPhantomChildB:
@@ -380,7 +374,7 @@ void YoumuObject::update_action()
             break;
         }
         STEP_POSITION();
-        FRAME_EXIT();
+        RETIRE_AFTER_LAST_FRAME();
     case YoumuObjectKekkaFuzaZan:
         attack_state.skill_index = YoumuLevelKekkaFuzaZan;
         if (attack_state.collision_result == CollisionClashOverpowered)
@@ -452,7 +446,7 @@ void YoumuObject::update_action()
         STEP_POSITION();
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+        if (AT_SEQUENCE_START(3))
             retire();
         return;
     case YoumuObjectShinshouZan:
@@ -476,7 +470,7 @@ void YoumuObject::update_action()
             scale_x += 0.05f;
             color_alpha -= 10;
         }
-        FRAME_EXIT();
+        RETIRE_AFTER_LAST_FRAME();
     case YoumuObjectPhantomChildC:
         switch (sequence_index) {
         case 0:
@@ -521,7 +515,7 @@ void YoumuObject::update_action()
             break;
         }
         STEP_POSITION();
-        FRAME_EXIT();
+        RETIRE_AFTER_LAST_FRAME();
     case YoumuObjectUnlistedSkill:
         attack_state.skill_index = YoumuLevelSlot0Form2;
         if (attack_state.collision_result == CollisionClashOverpowered)
@@ -551,7 +545,7 @@ void YoumuObject::update_action()
         STEP_POSITION();
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             retire();
         return;
     case YoumuObjectKeiganKen:
@@ -642,13 +636,13 @@ void YoumuObject::update_action()
             STEP_POSITION();
             break;
         }
-        FRAME_EXIT();
+        RETIRE_AFTER_LAST_FRAME();
     case YoumuObjectGenseiZan:
         if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             retire();
         return;
     case YoumuObjectMeisouZan:
@@ -688,7 +682,7 @@ void YoumuObject::update_action()
                 RETIRE_AND_RETURN();
             break;
         }
-        FRAME_EXIT();
+        RETIRE_AFTER_LAST_FRAME();
     case YoumuObjectMiraiEigouZan:
         if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
@@ -712,11 +706,11 @@ void YoumuObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+        if (AT_SEQUENCE_START(3))
             retire();
         return;
     case YoumuObjectMeishinJikouZan:
@@ -768,7 +762,7 @@ void YoumuObject::update_action()
             STEP_POSITION();
             break;
         }
-        FRAME_EXIT();
+        RETIRE_AFTER_LAST_FRAME();
     case YoumuObjectOukaSenSen:
         switch (sequence_index) {
         case 0:
@@ -820,9 +814,9 @@ void YoumuObject::update_action()
                 params[SpawnParamVariant] = 4;
                 SPAWN_UNPARENTED(YoumuObjectOukaSenSen, 1, 3);
                 params[SpawnParamVariant] = 0;
-                SPAWN_AT(YoumuObjectOukaSenSen,
-                         static_cast<float>(position_x + 100.0 - RANDOM_FLOAT(200)),
-                         static_cast<float>(RANDOM_FLOAT(400) + position_y), 1, 3);
+                SPAWN_UNPARENTED_AT(YoumuObjectOukaSenSen,
+                                    static_cast<float>(position_x + 100.0 - RANDOM_FLOAT(200)),
+                                    static_cast<float>(RANDOM_FLOAT(400) + position_y), 1, 3);
                 RETIRE_AND_RETURN();
             }
             break;
@@ -847,8 +841,9 @@ void YoumuObject::update_action()
                 params[SpawnParamHeading] = 0;
                 params[SpawnParamSpeed] = 0;
                 params[SpawnParamVariant] = 3;
-                SPAWN_AT(YoumuObjectJoubutsuTokudatsuZan,
-                         static_cast<float>(facing * 110 + position_x), position_y, 1, 3);
+                SPAWN_UNPARENTED_AT(YoumuObjectJoubutsuTokudatsuZan,
+                                    static_cast<float>(facing * 110 + position_x), position_y, 1,
+                                    3);
             }
             ++count_0;
             count_projectile_graze(0);
@@ -862,9 +857,10 @@ void YoumuObject::update_action()
                 params[SpawnParamHeading] = RANDOM_FLOAT(40) - 100.0;
                 params[SpawnParamSpeed] = RANDOM_FLOAT(25) + 5.0;
                 params[SpawnParamVariant] = 4;
-                SPAWN_AT(YoumuObjectJoubutsuTokudatsuZan,
-                         static_cast<float>(facing * (RANDOM_FLOAT(150) + 25.0) + position_x),
-                         static_cast<float>(position_y + 50.0), 1, 3);
+                SPAWN_UNPARENTED_AT(
+                    YoumuObjectJoubutsuTokudatsuZan,
+                    static_cast<float>(facing * (RANDOM_FLOAT(150) + 25.0) + position_x),
+                    static_cast<float>(position_y + 50.0), 1, 3);
                 position_relative_to_owner_offsets(50, 0);
                 if (sequence_index == 1) {
                     if (owner_character->current_action != YoumuSpellJoubutsuTokudatsuZan ||
@@ -900,7 +896,7 @@ void YoumuObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+        if (AT_SEQUENCE_START(3))
             retire();
         return;
     case Youmu::PHANTOM_OBJECT:
@@ -950,9 +946,9 @@ void YoumuObject::update_action()
                 params[SpawnParamHeading] = 0;
                 params[SpawnParamSpeed] = 0;
                 params[SpawnParamVariant] = 1;
-                SPAWN_AT(Youmu::PHANTOM_OBJECT,
-                         static_cast<float>(RANDOM_FLOAT(50) - 25.0 + position_x),
-                         static_cast<float>(RANDOM_FLOAT(50) - 25.0 + position_y), -1, 3);
+                SPAWN_UNPARENTED_AT(
+                    Youmu::PHANTOM_OBJECT, static_cast<float>(RANDOM_FLOAT(50) - 25.0 + position_x),
+                    static_cast<float>(RANDOM_FLOAT(50) - 25.0 + position_y), -1, 3);
             }
             if (owner_character->phantom_command == Youmu::PHANTOM_SPIRAL_SHOT) {
                 attack_state.health = 0;
@@ -1051,7 +1047,7 @@ void YoumuObject::update_action()
                 params[SpawnParamHeading] = static_cast<float>(count_0 * 20);
                 params[SpawnParamSpeed] = 0;
                 params[SpawnParamVariant] = 1;
-                SPAWN_AT(
+                SPAWN_UNPARENTED_AT(
                     YoumuObjectPhantomChildA,
                     static_cast<float>(
                         lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 50.0 *
@@ -1062,7 +1058,7 @@ void YoumuObject::update_action()
                         position_y),
                     1, 3);
                 params[SpawnParamHeading] = count_0 * 20 + 180.0;
-                SPAWN_AT(
+                SPAWN_UNPARENTED_AT(
                     YoumuObjectPhantomChildA,
                     static_cast<float>(
                         lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 50.0 *
@@ -1132,7 +1128,7 @@ void YoumuObject::update_action()
                 params[SpawnParamHeading] = static_cast<float>(count_0 * 25);
                 params[SpawnParamSpeed] = 0;
                 params[SpawnParamVariant] = 1;
-                SPAWN_AT(
+                SPAWN_UNPARENTED_AT(
                     YoumuObjectPhantomChildA,
                     static_cast<float>(
                         lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 50.0 *
@@ -1143,7 +1139,7 @@ void YoumuObject::update_action()
                         position_y),
                     1, 3);
                 params[SpawnParamHeading] = count_0 * 25 + 180.0;
-                SPAWN_AT(
+                SPAWN_UNPARENTED_AT(
                     YoumuObjectPhantomChildA,
                     static_cast<float>(
                         lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 50.0 *
@@ -1230,9 +1226,10 @@ void YoumuObject::update_action()
                 params[SpawnParamHeading] = RANDOM_FLOAT(360);
                 params[SpawnParamSpeed] = 0;
                 params[SpawnParamVariant] = 0;
-                SPAWN_AT(YoumuObjectPhantomChildB,
-                         static_cast<float>(position_x + 50.0 - RANDOM_FLOAT(100)),
-                         static_cast<float>(position_y + 50.0 - RANDOM_FLOAT(100)), 1, 3);
+                SPAWN_UNPARENTED_AT(YoumuObjectPhantomChildB,
+                                    static_cast<float>(position_x + 50.0 - RANDOM_FLOAT(100)),
+                                    static_cast<float>(position_y + 50.0 - RANDOM_FLOAT(100)), 1,
+                                    3);
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             break;
@@ -1334,9 +1331,9 @@ void YoumuObject::update_action()
                 params[SpawnParamHeading] = 0;
                 params[SpawnParamSpeed] = 0;
                 params[SpawnParamVariant] = 1;
-                SPAWN_AT(Youmu::PHANTOM_OBJECT,
-                         static_cast<float>(RANDOM_FLOAT(50) - 25.0 + position_x),
-                         static_cast<float>(RANDOM_FLOAT(50) - 25.0 + position_y), -1, 3);
+                SPAWN_UNPARENTED_AT(
+                    Youmu::PHANTOM_OBJECT, static_cast<float>(RANDOM_FLOAT(50) - 25.0 + position_x),
+                    static_cast<float>(RANDOM_FLOAT(50) - 25.0 + position_y), -1, 3);
             }
             if (owner_character->current_action != YoumuRoukanMindsEyePattern) {
                 owner_character->phantom_command = Youmu::PHANTOM_NO_COMMAND;
@@ -1358,9 +1355,9 @@ void YoumuObject::update_action()
                 params[SpawnParamHeading] = 0;
                 params[SpawnParamSpeed] = 0;
                 params[SpawnParamVariant] = 1;
-                SPAWN_AT(Youmu::PHANTOM_OBJECT,
-                         static_cast<float>(RANDOM_FLOAT(50) - 25.0 + position_x),
-                         static_cast<float>(RANDOM_FLOAT(50) - 25.0 + position_y), -1, 3);
+                SPAWN_UNPARENTED_AT(
+                    Youmu::PHANTOM_OBJECT, static_cast<float>(RANDOM_FLOAT(50) - 25.0 + position_x),
+                    static_cast<float>(RANDOM_FLOAT(50) - 25.0 + position_y), -1, 3);
             }
             if (owner_character->current_action != YoumuRoukanMindsEyePattern) {
                 owner_character->phantom_command = Youmu::PHANTOM_NO_COMMAND;
@@ -1432,15 +1429,16 @@ void YoumuObject::update_action()
                 params[SpawnParamHeading] = RANDOM_FLOAT(80) - 40.0;
                 params[SpawnParamSpeed] = 0;
                 params[SpawnParamVariant] = SLASH_CHARGE;
-                SPAWN_AT(STORY_SLASH_PATTERN, attack_state.opponent->position_x,
-                         static_cast<float>(attack_state.opponent->position_y + 100.0), 1, 3);
+                SPAWN_UNPARENTED_AT(STORY_SLASH_PATTERN, attack_state.opponent->position_x,
+                                    static_cast<float>(attack_state.opponent->position_y + 100.0),
+                                    1, 3);
                 owner_character->play_character_sound(50);
             }
             break;
         }
         }
         STEP_POSITION();
-        FRAME_EXIT();
+        RETIRE_AFTER_LAST_FRAME();
     case YoumuObjectMelee:
         switch (sequence_index) {
         case 0:
@@ -1506,13 +1504,13 @@ void YoumuObject::update_action()
                         static_cast<float>(facing * (attack_state.opponent->position_x - x)));
                     params[SpawnParamSpeed] = 2;
                     params[SpawnParamVariant] = 1;
-                    SPAWN_AT(YoumuStoryObjectTennyoGaeshi, x, y, 1, 3);
+                    SPAWN_UNPARENTED_AT(YoumuStoryObjectTennyoGaeshi, x, y, 1, 3);
                     params[SpawnParamGrowth1] = 0.5f;
                     params[SpawnParamVariant] = 4;
-                    SPAWN_AT(YoumuStoryObjectTennyoGaeshi, x, y, 1, 3);
+                    SPAWN_UNPARENTED_AT(YoumuStoryObjectTennyoGaeshi, x, y, 1, 3);
                     params[SpawnParamGrowth1] = 0.75f;
                     params[SpawnParamVariant] = 4;
-                    SPAWN_AT(YoumuStoryObjectTennyoGaeshi, x, y, 1, 3);
+                    SPAWN_UNPARENTED_AT(YoumuStoryObjectTennyoGaeshi, x, y, 1, 3);
                     if (g_battle_difficulty != DifficultyEasy) {
                         angle_1 = RANDOM_FLOAT(9);
                         float count = (g_battle_difficulty == DifficultyNormal) ? 10.0f : 18.0f;
@@ -1523,12 +1521,12 @@ void YoumuObject::update_action()
                                     static_cast<float>(n * (360.0 / count) + angle_1);
                                 params[SpawnParamSpeed] = 5;
                                 params[SpawnParamVariant] = 2;
-                                SPAWN_AT(YoumuStoryObjectTennyoGaeshi, x, y, 1, 3);
+                                SPAWN_UNPARENTED_AT(YoumuStoryObjectTennyoGaeshi, x, y, 1, 3);
                                 n += 1.0;
                             } while (n < count);
                         }
                         params[SpawnParamVariant] = 3;
-                        SPAWN_AT(YoumuStoryObjectTennyoGaeshi, x, y, 1, 3);
+                        SPAWN_UNPARENTED_AT(YoumuStoryObjectTennyoGaeshi, x, y, 1, 3);
                     }
                 }
             }
@@ -1643,7 +1641,7 @@ void YoumuObject::update_action()
             }
             break;
         }
-        FRAME_EXIT();
+        RETIRE_AFTER_LAST_FRAME();
     case YoumuObjectHanshaGekaiZanB:
         switch (sequence_index) {
         case 0:
@@ -1737,7 +1735,7 @@ void YoumuObject::update_action()
             RADIAL_HANSHA_GEKAI_ZAN_B(4, 1);
             break;
         }
-        FRAME_EXIT();
+        RETIRE_AFTER_LAST_FRAME();
     case YoumuStoryObjectSoumokuJoubutsuZan:
         switch (sequence_index) {
         case 0:
@@ -1801,9 +1799,10 @@ void YoumuObject::update_action()
                 params[SpawnParamSpeed] = 0;
                 params[SpawnParamVariant] = 2;
                 height_0 = static_cast<float>(position_y + 20.0 - RANDOM_FLOAT(40));
-                SPAWN_AT(YoumuStoryObjectSoumokuJoubutsuZan,
-                         static_cast<float>(RANDOM_FLOAT(100) + position_x - 50.0), height_0,
-                         static_cast<signed char>(2 * (height_0 <= position_y) - 1), 3);
+                SPAWN_UNPARENTED_AT(YoumuStoryObjectSoumokuJoubutsuZan,
+                                    static_cast<float>(RANDOM_FLOAT(100) + position_x - 50.0),
+                                    height_0,
+                                    static_cast<signed char>(2 * (height_0 <= position_y) - 1), 3);
             }
             if (sequence_time % 5 == 0) {
                 params[SpawnParamHeading] = 0;
@@ -1811,17 +1810,17 @@ void YoumuObject::update_action()
                 params[SpawnParamVariant] = 4;
                 SPAWN_UNPARENTED(YoumuStoryObjectSoumokuJoubutsuZan, 1, 3);
                 params[SpawnParamVariant] = 0;
-                SPAWN_AT(YoumuStoryObjectSoumokuJoubutsuZan,
-                         static_cast<float>(position_x + 100.0 - RANDOM_FLOAT(200)),
-                         static_cast<float>(RANDOM_FLOAT(200) + position_y), 1, 3);
+                SPAWN_UNPARENTED_AT(YoumuStoryObjectSoumokuJoubutsuZan,
+                                    static_cast<float>(position_x + 100.0 - RANDOM_FLOAT(200)),
+                                    static_cast<float>(RANDOM_FLOAT(200) + position_y), 1, 3);
             }
             if (sequence_time % 10 == 0) {
                 params[SpawnParamHeading] = 0;
                 params[SpawnParamGrowth1] = RANDOM_FLOAT(15) * 0.01f + 0.2f;
                 params[SpawnParamVariant] = 3;
-                SPAWN_AT(YoumuStoryObjectSoumokuJoubutsuZan,
-                         static_cast<float>(position_x + 100.0 - RANDOM_FLOAT(200)), position_y, 1,
-                         3);
+                SPAWN_UNPARENTED_AT(YoumuStoryObjectSoumokuJoubutsuZan,
+                                    static_cast<float>(position_x + 100.0 - RANDOM_FLOAT(200)),
+                                    position_y, 1, 3);
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             STEP_POSITION();
@@ -1835,8 +1834,9 @@ void YoumuObject::update_action()
                 params[SpawnParamHeading] = 0;
                 params[SpawnParamSpeed] = 0;
                 params[SpawnParamVariant] = 9;
-                SPAWN_AT(YoumuStoryObjectSoumokuJoubutsuZan,
-                         static_cast<float>(facing * 110 + position_x), position_y, 1, 3);
+                SPAWN_UNPARENTED_AT(YoumuStoryObjectSoumokuJoubutsuZan,
+                                    static_cast<float>(facing * 110 + position_x), position_y, 1,
+                                    3);
             }
             ++count_0;
             count_projectile_graze(0);
@@ -1851,9 +1851,10 @@ void YoumuObject::update_action()
                     params[SpawnParamHeading] = RANDOM_FLOAT(20) - 90.0;
                     params[SpawnParamSpeed] = RANDOM_FLOAT(15) + 20.0;
                     params[SpawnParamVariant] = 10;
-                    SPAWN_AT(YoumuStoryObjectSoumokuJoubutsuZan,
-                             static_cast<float>(facing * (RANDOM_FLOAT(150) + 25.0) + position_x),
-                             static_cast<float>(position_y + 50.0), 1, 3);
+                    SPAWN_UNPARENTED_AT(
+                        YoumuStoryObjectSoumokuJoubutsuZan,
+                        static_cast<float>(facing * (RANDOM_FLOAT(150) + 25.0) + position_x),
+                        static_cast<float>(position_y + 50.0), 1, 3);
                 }
                 if (sequence_time >= spawn_params[SpawnParamSpeed] ||
                     owner_character->attack_state.health <= 0) {
@@ -1894,7 +1895,7 @@ void YoumuObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 9)
+        if (AT_SEQUENCE_START(9))
             RETIRE_AND_RETURN();
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 1) {
             for (int n = 0; n < 3; ++n) {
@@ -2068,10 +2069,10 @@ void YoumuObject::update_action()
                 RETIRE_AND_RETURN();
             break;
         }
-        FRAME_EXIT();
+        RETIRE_AFTER_LAST_FRAME();
     case FighterObjectParticle:
         update_ping_pong_motion_and_periodic_spawn();
-        FRAME_EXIT();
+        RETIRE_AFTER_LAST_FRAME();
     case FighterObjectStoryCarrier:
         switch (sequence_index) {
         case 0:
@@ -2113,12 +2114,12 @@ void YoumuObject::update_action()
         STEP_POSITION();
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 17.5f;
             velocity_y = 15;
             acceleration_y = 0.2f;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 7) {
+        if (AT_SEQUENCE_START(7)) {
             velocity_x = 10;
             velocity_y = 14;
             acceleration_y = 0.05f;
@@ -2132,5 +2133,4 @@ void YoumuObject::update_action()
 
 namespace th105 {
 #undef RADIAL_HANSHA_GEKAI_ZAN_B
-#undef FRAME_EXIT
 }

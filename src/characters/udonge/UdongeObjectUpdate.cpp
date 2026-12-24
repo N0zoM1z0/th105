@@ -1,4 +1,3 @@
-// 0x005D46C0: per-frame behaviour of each UdongeObject action.
 #include "battle/effects/EffectIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -14,9 +13,11 @@
 #include "characters/RosterFighters.hpp"
 #include "characters/udonge/UdongeActions.hpp"
 #include "characters/ScriptRandom.hpp"
+#include "characters/ObjectScriptMacros.hpp"
 
 using namespace th105;
 
+// 0x005D46C0: per-frame behaviour of each UdongeObject action.
 void UdongeObject::update_action()
 {
     int count;
@@ -156,7 +157,7 @@ void UdongeObject::update_action()
         if (sequence_time == 0) {
             if (frame_timer == 0 && frame_index == 0 && sequence_index == 1)
                 retire();
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+            if (AT_SEQUENCE_START(2))
                 retire();
         }
         return;
@@ -553,7 +554,7 @@ void UdongeObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             retire();
         return;
     }
@@ -588,7 +589,7 @@ void UdongeObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+        if (AT_SEQUENCE_START(3))
             retire();
         return;
     }
@@ -796,7 +797,7 @@ void UdongeObject::update_action()
         if (sequence_time == 0) {
             if (frame_timer == 0 && frame_index == 0 && sequence_index == 1)
                 retire();
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+            if (AT_SEQUENCE_START(2))
                 retire();
         }
         return;
@@ -1031,7 +1032,7 @@ void UdongeObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             retire();
         return;
     }
@@ -1228,7 +1229,7 @@ void UdongeObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             retire();
         return;
     }
@@ -1289,7 +1290,7 @@ void UdongeObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+        if (AT_SEQUENCE_START(3))
             retire();
         return;
     }
@@ -1954,7 +1955,7 @@ void UdongeObject::update_action()
             break;
         }
         case 9: {
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0)
+            if (AT_SEQUENCE_START(0))
                 replace_secondary_animation(991, 15.0f, 10, 1, RenderBlendAdditive);
             if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5)) {
                 retire();
@@ -2034,16 +2035,15 @@ void UdongeObject::update_action()
             retire();
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
-            level_4 >= 3) {
+        if (AT_SEQUENCE_START(1) && level_4 >= 3) {
             select_sequence(4);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             retire();
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
+        if (AT_SEQUENCE_START(3)) {
             velocity_x *= 0.2f;
             velocity_y = 0.2f * velocity_y;
             acceleration_y = 0.05f;
@@ -2554,7 +2554,7 @@ void UdongeObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             retire();
         return;
     }
@@ -2679,7 +2679,7 @@ void UdongeObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             retire();
         return;
     }
@@ -2776,7 +2776,7 @@ void UdongeObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             float params[3];
             for (count = 0; count < 10; ++count) {
                 params[SpawnParamHeading] = RANDOM_FLOAT(360);
@@ -2898,7 +2898,7 @@ void UdongeObject::update_action()
             break;
         }
         case 9: {
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 9)
+            if (AT_SEQUENCE_START(9))
                 replace_secondary_animation(991, 15.0f, 5, 1, RenderBlendAdditive);
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             spawn_params[SpawnParamSpeed] += 2.5;
@@ -2964,7 +2964,7 @@ void UdongeObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             float params[3];
             for (count = 0; count < 15; ++count) {
                 params[SpawnParamHeading] = RANDOM_FLOAT(360);
@@ -3542,7 +3542,7 @@ void UdongeObject::update_action()
         if (sequence_time == 0) {
             if (frame_timer == 0 && frame_index == 0 && sequence_index == 1)
                 retire();
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+            if (AT_SEQUENCE_START(2))
                 retire();
         }
         return;
@@ -3895,7 +3895,7 @@ void UdongeObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
+        if (AT_SEQUENCE_START(5)) {
             select_sequence(12);
             if (facing == 1 && position_x > attack_state.opponent->position_x) {
                 facing = -1;
@@ -3906,8 +3906,7 @@ void UdongeObject::update_action()
                 velocity_x = -velocity_x;
             }
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 11 &&
-            spawn_params[SpawnParamSelector3] == 1.0f) {
+        if (AT_SEQUENCE_START(11) && spawn_params[SpawnParamSelector3] == 1.0f) {
             owner_character->position_x = position_x;
             owner_character->position_y = position_y;
             owner_character->set_action(FighterStoryIdle);
@@ -3915,14 +3914,14 @@ void UdongeObject::update_action()
             retire();
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 13) {
+        if (AT_SEQUENCE_START(13)) {
             roll_0 = 50.0 - RANDOM_FLOAT(50);
             if (g_battle_difficulty == DifficultyHard || g_battle_difficulty == DifficultyLunatic)
                 aim_1 = -30.0f;
             else
                 aim_1 = 0.0f;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 16)
+        if (AT_SEQUENCE_START(16))
             retire();
         return;
     }

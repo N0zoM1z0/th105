@@ -32,7 +32,7 @@ __forceinline unsigned Iku::random_roll(int limit)
     return selector_random_roll(limit);
 }
 
-__forceinline bool Iku::sequence_entry(short sequence)
+__forceinline bool Iku::at_sequence_start(short sequence)
 {
     return sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == sequence;
 }
@@ -561,7 +561,7 @@ void Iku::update_action()
             }
         }
         advance_animation();
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 0.0f;
             velocity_y = 12.0f;
             acceleration_y = 0.35f;
@@ -585,7 +585,7 @@ void Iku::update_action()
             }
         }
         advance_animation();
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 3.5f;
             velocity_y = 11.0f;
             acceleration_y = 0.35f;
@@ -609,7 +609,7 @@ void Iku::update_action()
             }
         }
         advance_animation();
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -3.5f;
             velocity_y = 11.0f;
             acceleration_y = 0.35f;
@@ -669,7 +669,7 @@ void Iku::update_action()
             if (position_x < attack_state.opponent->position_x)
                 facing = 1;
         }
-        if (sequence_entry(1))
+        if (at_sequence_start(1))
             velocity_x = 14.5f;
         return;
     }
@@ -699,7 +699,7 @@ void Iku::update_action()
             if (position_x < attack_state.opponent->position_x)
                 facing = 1;
         }
-        if (sequence_entry(1))
+        if (at_sequence_start(1))
             velocity_x = -14.5f;
         return;
     }
@@ -785,7 +785,7 @@ void Iku::update_action()
             velocity_x = 0.0f;
             return;
         }
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             ++count_0;
             velocity_x = -8.5f;
             velocity_y = 4.0f;
@@ -815,7 +815,7 @@ void Iku::update_action()
             acceleration_y = 0.35f;
             opening_effect_pair(false, true, 110.0);
         }
-        if (sequence_entry(2))
+        if (at_sequence_start(2))
             face_opponent_and_flip_horizontal_velocity();
         return;
     }
@@ -839,7 +839,7 @@ void Iku::update_action()
             acceleration_y = 0.35f;
             opening_effect_pair(true, false, 120.0);
         }
-        if (sequence_entry(2))
+        if (at_sequence_start(2))
             face_opponent_and_flip_horizontal_velocity();
         return;
     }
@@ -879,7 +879,7 @@ void Iku::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 0.0f;
             velocity_y = 18.5f;
             acceleration_y = 0.5f;
@@ -910,7 +910,7 @@ void Iku::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 7.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.5f;
@@ -941,7 +941,7 @@ void Iku::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -7.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.5f;
@@ -972,7 +972,7 @@ void Iku::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 2.0f;
             velocity_y = 17.5f;
             acceleration_y = 0.5f;
@@ -1003,7 +1003,7 @@ void Iku::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 8.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.5f;
@@ -1018,7 +1018,7 @@ void Iku::update_action()
             set_action(FighterFall);
             return;
         }
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             play_shared_sound(SystemSoundDash);
             if (angle_1 >= 135.0f || angle_1 <= -135.0f) {
                 select_sequence(6);
@@ -1029,13 +1029,13 @@ void Iku::update_action()
                 return;
             }
         }
-        if (sequence_entry(9))
+        if (at_sequence_start(9))
             select_sequence(5);
-        if (sequence_entry(10)) {
+        if (at_sequence_start(10)) {
             set_action(FighterFall);
             return;
         }
-        if (sequence_entry(11)) {
+        if (at_sequence_start(11)) {
             set_action(FighterFall);
             return;
         }
@@ -1204,7 +1204,7 @@ void Iku::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 0.0f;
             velocity_y = 18.5f;
             acceleration_y = 0.5f;
@@ -1235,7 +1235,7 @@ void Iku::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 7.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.5f;
@@ -1266,7 +1266,7 @@ void Iku::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -7.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.5f;
@@ -1325,7 +1325,7 @@ void Iku::update_action()
             velocity_x = 0.0f;
             return;
         }
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             ++count_0;
             velocity_x = -8.5f;
             velocity_y = 4.0f;
@@ -1350,7 +1350,7 @@ void Iku::update_action()
         if (advance_animation()) {
             set_action(FighterFall);
         }
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -7.5f;
             velocity_y = 3.5f;
             acceleration_y = 0.45f;
@@ -1376,14 +1376,14 @@ void Iku::update_action()
             set_action(FighterFall);
             return;
         }
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             work_short_0 = 0;
             velocity_x = 9.0f;
             velocity_y = 3.0f;
             acceleration_y = 0.35f;
             opening_effect_pair(false, true, 110.0);
         }
-        if (sequence_entry(2))
+        if (at_sequence_start(2))
             face_opponent_and_flip_horizontal_velocity();
         return;
     }
@@ -1469,7 +1469,7 @@ void Iku::update_action()
 
         advance_or_action(FighterStand);
 
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1535,7 +1535,7 @@ void Iku::update_action()
 
         advance_or_action(FighterCrouch);
 
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterCrouch);
             return;
         }
@@ -1613,7 +1613,7 @@ void Iku::update_action()
 
         advance_or_action(FighterFall);
 
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -1644,7 +1644,7 @@ void Iku::update_action()
 
         advance_or_action(FighterFall);
 
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -1685,7 +1685,7 @@ void Iku::update_action()
         }
         advance_or_action(FighterFall);
 
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_0 = 15.0f;
             acceleration_y = 0.0f;
             play_shared_sound(SystemSoundSwingHeavy);
@@ -1801,7 +1801,7 @@ void Iku::update_action()
         if (input_b == 0)
             button_held = 0;
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1834,7 +1834,7 @@ void Iku::update_action()
         if (input_b == 0)
             button_held = 0;
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1867,7 +1867,7 @@ void Iku::update_action()
         if (input_b == 0)
             button_held = 0;
         advance_or_action(FighterCrouch);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterCrouch);
             return;
         }
@@ -1907,11 +1907,11 @@ void Iku::update_action()
             return;
         }
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (sequence_entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -1957,11 +1957,11 @@ void Iku::update_action()
             return;
         }
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (sequence_entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -2031,7 +2031,7 @@ void Iku::update_action()
             button_held = 0;
 
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2074,7 +2074,7 @@ void Iku::update_action()
             button_held = 0;
 
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2152,11 +2152,11 @@ void Iku::update_action()
             }
         }
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (sequence_entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -2207,11 +2207,11 @@ void Iku::update_action()
             }
         }
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (sequence_entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -2257,11 +2257,11 @@ void Iku::update_action()
             }
         }
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (sequence_entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -2318,11 +2318,11 @@ void Iku::update_action()
             }
         }
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (sequence_entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -2471,7 +2471,7 @@ void Iku::update_action()
         if (input_b == 0)
             button_held = 0;
         advance_or_action(FighterStand);
-        if (sequence_entry(1))
+        if (at_sequence_start(1))
             set_action(FighterStand);
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 7 && button_held == 1) {
@@ -2506,7 +2506,7 @@ void Iku::update_action()
         if (input_c == 0)
             button_held = 0;
         advance_or_action(FighterStand);
-        if (sequence_entry(1))
+        if (at_sequence_start(1))
             set_action(FighterStand);
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 7 && button_held == 1) {
@@ -2615,7 +2615,7 @@ void Iku::update_action()
         if (input_b == 0)
             button_held = 0;
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2664,7 +2664,7 @@ void Iku::update_action()
         if (input_c == 0)
             button_held = 0;
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2711,7 +2711,7 @@ void Iku::update_action()
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = IkuLevelRyuujinWrath;
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2732,7 +2732,7 @@ void Iku::update_action()
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = IkuLevelRyuujinWrath;
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2768,7 +2768,7 @@ void Iku::update_action()
             if (input_b == 0)
                 button_held = 0;
         advance_or_action(FighterFall);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -2800,7 +2800,7 @@ void Iku::update_action()
             button_held = 0;
 
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2823,7 +2823,7 @@ void Iku::update_action()
             button_held = 0;
 
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2855,11 +2855,11 @@ void Iku::update_action()
             }
         }
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (sequence_entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -2894,11 +2894,11 @@ void Iku::update_action()
             }
         }
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (sequence_entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -3028,11 +3028,11 @@ void Iku::update_action()
         if (advance_animation())
             set_action(FighterStand);
 
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (sequence_entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -3086,11 +3086,11 @@ void Iku::update_action()
         if (advance_animation())
             set_action(FighterStand);
 
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (sequence_entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -3157,7 +3157,7 @@ void Iku::update_action()
             }
         }
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -3184,7 +3184,7 @@ void Iku::update_action()
             }
         }
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -3306,7 +3306,7 @@ void Iku::update_action()
         show_spell_background(2, 2);
         resolve_stage_surface_landing_transition();
         advance_spell_frame();
-        if (sequence_entry(1))
+        if (at_sequence_start(1))
             sequence_time = 0;
         if (sequence_index == 0 && frame_timer == 0) {
             if (frame_index == 4) {
@@ -3369,7 +3369,7 @@ void Iku::update_action()
             return;
         }
         advance_spell_frame();
-        if (sequence_entry(1))
+        if (at_sequence_start(1))
             sequence_time = 0;
         if (sequence_index != 0 || frame_timer != 0)
             return;
@@ -3392,7 +3392,7 @@ void Iku::update_action()
         show_spell_background(2, 2);
         resolve_stage_surface_landing_transition();
         advance_spell_frame();
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -3445,7 +3445,7 @@ void Iku::update_action()
             return;
         }
         advance_spell_frame();
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {0.0f, 0.0f, 1.0f};
             spawn_owned_object_via_manager(IkuObjectThunderThornfish, position_x,
                                            position_y + 100.0, facing, -1, params, 3);
@@ -3510,7 +3510,7 @@ void Iku::update_action()
         }
         show_spell_background(2, 2);
         advance_or_action(FighterStand);
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -3623,7 +3623,7 @@ void Iku::update_action()
             next_sequence_block();
             return;
         }
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             sequence_time = 0;
             float params[3] = {0.0f, control_step, 0.0f};
             spawn_owned_object_via_manager(IkuStoryObjectKaminariHome, position_x, position_y,
@@ -3662,18 +3662,18 @@ void Iku::update_action()
         }
         if (sequence_time != 0)
             return;
-        if (sequence_entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_y = 10.0f;
             acceleration_y = 0.5f;
             velocity_x = 4.0 - static_cast<float>(random_roll(8));
         }
         if (sequence_time != 0)
             return;
-        if (sequence_entry(4))
+        if (at_sequence_start(4))
             zero_velocity_acceleration();
         if (sequence_time != 0)
             return;
-        if (sequence_entry(5)) {
+        if (at_sequence_start(5)) {
             sequence_time = 0;
             float params[3] = {0.0f, 0.0f, 1.0f};
             spawn_owned_object_via_manager(IkuStoryObjectThunderThornfish, position_x,
@@ -3697,7 +3697,7 @@ void Iku::update_action()
             }
             play_character_sound(13);
         }
-        if (sequence_entry(7))
+        if (at_sequence_start(7))
             face_opponent_and_flip_horizontal_velocity();
         return;
     }
@@ -3727,7 +3727,7 @@ void Iku::update_action()
         }
         advance_or_action(FighterStoryIdle);
         if (sequence_time == 0) {
-            if (sequence_entry(1)) {
+            if (at_sequence_start(1)) {
                 if (position_x >= 640.0f)
                     facing = -1;
                 else
@@ -3738,7 +3738,7 @@ void Iku::update_action()
                 acceleration_y = 0.25f;
                 count_0 = 0;
             }
-            if (sequence_entry(5)) {
+            if (at_sequence_start(5)) {
                 count_0 = 0;
                 work_short_2 = 0;
                 sequence_time = 0;

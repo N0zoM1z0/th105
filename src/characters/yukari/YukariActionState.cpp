@@ -15,8 +15,7 @@
 
 using namespace th105;
 
-// 0x0057B030: per-frame behaviour of Yukari's current action.
-__forceinline bool Yukari::entry(short seq)
+__forceinline bool Yukari::at_sequence_start(short seq)
 {
     return !sequence_time && !frame_timer && !frame_index && sequence_index == seq;
 }
@@ -99,7 +98,7 @@ __forceinline void Yukari::normal_jump(float vx)
         }
     }
     advance_animation();
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         velocity_x = vx;
         velocity_y = 12.5f;
         acceleration_y = 0.55f;
@@ -147,7 +146,7 @@ __forceinline void Yukari::recovery_slide(double step, bool counter_velocity)
 
 __forceinline bool Yukari::recovery_entry_sequence()
 {
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         ensure_recovery_object();
         if (velocity_y != 0.0f) {
             if (velocity_x == 0.0f)
@@ -274,7 +273,7 @@ __forceinline void Yukari::ground_shot_b()
     fan_shot_b(135.0, false);
     if (advance_animation())
         set_action(FighterStand);
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         set_action(FighterStand);
         return;
     }
@@ -352,7 +351,7 @@ __forceinline void Yukari::ground_tamatebako(unsigned &control, int frame, int x
         button_held = 0;
     if (advance_animation())
         set_action(FighterStand);
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         set_action(FighterStand);
         return;
     }
@@ -376,7 +375,7 @@ __forceinline void Yukari::air_tamatebako(unsigned &control, int x)
         button_held = 0;
     if (advance_animation())
         set_action(FighterStand);
-    if (entry(1) || entry(2)) {
+    if (at_sequence_start(1) || at_sequence_start(2)) {
         set_action(FighterFall);
         return;
     }
@@ -403,7 +402,7 @@ __forceinline void Yukari::ground_itarutokoro_seizan(unsigned &control)
         button_held = 0;
     if (advance_animation())
         set_action(FighterStand);
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         set_action(FighterStand);
         return;
     }
@@ -424,7 +423,7 @@ __forceinline void Yukari::ground_miwaku_no_esa(unsigned &control, int x, double
         button_held = 0;
     if (advance_animation())
         set_action(FighterStand);
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         set_action(FighterStand);
         return;
     }
@@ -495,7 +494,7 @@ __forceinline void Yukari::air_zenji_youchou_a(float speed, float first_x, float
     }
     if (advance_animation())
         set_action(FighterStand);
-    if (entry(5)) {
+    if (at_sequence_start(5)) {
         set_action(FighterFall);
         return;
     }
@@ -520,7 +519,7 @@ __forceinline void Yukari::hold_gensou_manji_gasa(unsigned &control, float angle
     }
     if (advance_animation())
         set_action(FighterStand);
-    if (entry(1) && !count_0) {
+    if (at_sequence_start(1) && !count_0) {
         consume_spirit(200, 120);
         charge_card_gauge(50);
         float params[3] = {angle, 15.0f, 0.0f};
@@ -554,7 +553,7 @@ __forceinline void Yukari::open_shot_stockpile_gap(bool air, StockpileGapSequenc
     }
     if (advance_animation())
         set_action(FighterStand);
-    if (air && entry(1)) {
+    if (air && at_sequence_start(1)) {
         set_action(FighterFall);
         return;
     }
@@ -588,7 +587,7 @@ __forceinline void Yukari::cast_paired_orb(bool air)
     }
     if (advance_animation())
         set_action(FighterStand);
-    if (air && entry(1)) {
+    if (air && at_sequence_start(1)) {
         set_action(FighterFall);
         return;
     }
@@ -661,7 +660,7 @@ __forceinline void Yukari::ground_gensou_kyousou_ana()
         attack_state.remaining_hits = 1;
         ++count_0;
     }
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         if (!count_0) {
             play_character_sound(16);
             float params[3] = {0.0f, 0.0f, 1.0f};
@@ -722,7 +721,7 @@ __forceinline void Yukari::diving_gensou_kyousou_ana()
         attack_state.remaining_hits = 1;
         ++count_0;
     }
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         if (!count_0) {
             play_character_sound(16);
             float params[3] = {0.0f, 0.0f, 2.0f};
@@ -965,6 +964,7 @@ __forceinline void Yukari::finish_story_state()
     play_shared_sound(SystemSoundSpellDeclare);
 }
 
+// 0x0057B030: per-frame behaviour of Yukari's current action.
 void Yukari::update_action()
 {
     default_center_x = 0;
@@ -1059,7 +1059,7 @@ void Yukari::update_action()
         }
         return;
     case FighterAirHitLaunched:
-        if (entry(1))
+        if (at_sequence_start(1))
             ensure_recovery_object();
         if (sequence_index == 1 && velocity_y < 2.0f) {
             next_sequence_block();
@@ -1084,7 +1084,7 @@ void Yukari::update_action()
             next_sequence_block();
             return;
         }
-        if (entry(1))
+        if (at_sequence_start(1))
             ensure_recovery_object();
         velocity_y -= acceleration_y;
         if (has_crossed_stage_surface_while_descending()) {
@@ -1111,7 +1111,7 @@ void Yukari::update_action()
         recovery_slide(2.5, true);
         return;
     case FighterAirHitLaunchedWallBounce:
-        if (entry(1))
+        if (at_sequence_start(1))
             ensure_recovery_object();
         if (sequence_index == 1 && velocity_y < 2.0f) {
             next_sequence_block();
@@ -1165,7 +1165,7 @@ void Yukari::update_action()
             return;
         }
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             facing = -facing;
             velocity_x = -3.0f;
             velocity_y = 10.0f;
@@ -1184,7 +1184,7 @@ void Yukari::update_action()
             reset_transform();
             return;
         }
-        if (entry(1))
+        if (at_sequence_start(1))
             ensure_recovery_object();
         advance_animation();
         return;
@@ -1197,7 +1197,7 @@ void Yukari::update_action()
             return;
         }
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             facing = -facing;
             velocity_x = -5.0f;
             velocity_y = 3.0f;
@@ -1233,7 +1233,7 @@ void Yukari::update_action()
             }
         }
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = momentum_x_0 * 0.0025f;
             velocity_y = -momentum_y_1 * 0.0025f;
             acceleration_y = 0.25f;
@@ -1244,7 +1244,7 @@ void Yukari::update_action()
         }
         return;
     case FighterAirGuardCrush:
-        if (entry(1))
+        if (at_sequence_start(1))
             ensure_recovery_object();
         if (sequence_index == 1 && velocity_y < 2.0f) {
             next_sequence_block();
@@ -1387,18 +1387,18 @@ void Yukari::update_action()
             velocity_x = 0.0f;
             return;
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -10.0f;
             velocity_y = 5.0f;
             acceleration_y = 0.6f;
             dash_effects(true, 80.0, false);
         }
-        if (entry(BACK_DASH_WALL_ENTRY)) {
+        if (at_sequence_start(BACK_DASH_WALL_ENTRY)) {
             set_action(FighterStand);
             velocity_x = 0.0f;
             return;
         }
-        if (entry(BACK_DASH_CROSS_STAGE)) {
+        if (at_sequence_start(BACK_DASH_CROSS_STAGE)) {
             if (facing == 1)
                 play_character_sound(4);
             else
@@ -1481,7 +1481,7 @@ void Yukari::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 0.0f;
         velocity_y = 20.0f;
@@ -1508,7 +1508,7 @@ void Yukari::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 9.0f;
         velocity_y = 15.0f;
@@ -1535,7 +1535,7 @@ void Yukari::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = -9.0f;
         velocity_y = 15.0f;
@@ -1562,7 +1562,7 @@ void Yukari::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 1.0f;
         velocity_y = 18.5f;
@@ -1589,7 +1589,7 @@ void Yukari::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 10.0f;
         velocity_y = 15.0f;
@@ -1602,9 +1602,9 @@ void Yukari::update_action()
             set_action(FighterFall);
             return;
         }
-        if (entry(1))
+        if (at_sequence_start(1))
             play_shared_sound(SystemSoundDash);
-        if (entry(6)) {
+        if (at_sequence_start(6)) {
             set_action(FighterFall);
             return;
         }
@@ -1771,7 +1771,7 @@ void Yukari::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 0.0f;
         velocity_y = 20.0f;
@@ -1798,7 +1798,7 @@ void Yukari::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 9.0f;
         velocity_y = 15.0f;
@@ -1825,7 +1825,7 @@ void Yukari::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = -9.0f;
         velocity_y = 15.0f;
@@ -1874,7 +1874,7 @@ void Yukari::update_action()
             velocity_x = 0.0f;
             return;
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -10.0f;
             velocity_y = 5.0f;
             acceleration_y = 0.6f;
@@ -1965,7 +1965,7 @@ void Yukari::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2017,7 +2017,7 @@ void Yukari::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterCrouch);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterCrouch);
             return;
         }
@@ -2085,7 +2085,7 @@ void Yukari::update_action()
         }
         if (advance_animation())
             set_action(FighterFall);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -2122,7 +2122,7 @@ void Yukari::update_action()
             resolve_stage_surface_landing_transition();
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 7.5f;
             velocity_y = -7.5f;
         }
@@ -2231,7 +2231,7 @@ void Yukari::update_action()
         resolve_stage_surface_landing_transition();
         if (!input_b)
             button_held = 0;
-        if (entry(0)) {
+        if (at_sequence_start(0)) {
             float params[3] = {0.0f, 0.0f, 3.0f};
             spawn_owned_object_via_manager(YukariObjectShotB, position_x, position_y, facing, -1,
                                            params, 3);
@@ -2257,7 +2257,7 @@ void Yukari::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2289,11 +2289,11 @@ void Yukari::update_action()
         fan_shot_b(104.0, true);
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -2331,7 +2331,7 @@ void Yukari::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (entry(0)) {
+        if (at_sequence_start(0)) {
             float params[3] = {0.0f, 0.0f, 3.0f};
             spawn_owned_object_via_manager(YukariObjectShotB, position_x, position_y + 30.0, facing,
                                            -1, params, 3);
@@ -2360,7 +2360,7 @@ void Yukari::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1) || entry(2)) {
+        if (at_sequence_start(1) || at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -2394,7 +2394,7 @@ void Yukari::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2412,7 +2412,7 @@ void Yukari::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2430,7 +2430,7 @@ void Yukari::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(3)) {
+        if (at_sequence_start(3)) {
             set_action(FighterStand);
             return;
         }
@@ -2467,7 +2467,7 @@ void Yukari::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -2498,7 +2498,7 @@ void Yukari::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -2529,7 +2529,7 @@ void Yukari::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -2552,7 +2552,7 @@ void Yukari::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterCrouch);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterCrouch);
             return;
         }
@@ -2628,7 +2628,7 @@ void Yukari::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             center_x = 0.0f;
@@ -2641,7 +2641,7 @@ void Yukari::update_action()
             acceleration_y = 0.75f;
             play_character_sound(12);
         }
-        if (entry(2))
+        if (at_sequence_start(2))
             reset_transform();
         return;
     case YukariSkillZenjiYouchou + SkillStrong:
@@ -2659,7 +2659,7 @@ void Yukari::update_action()
         decelerate(0.75, false);
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             float params[3] = {0.0f, 0.0f, 0.0f};
@@ -2669,7 +2669,7 @@ void Yukari::update_action()
             velocity_x = 20.0f;
             play_character_sound(12);
         }
-        if (entry(3))
+        if (at_sequence_start(3))
             reset_transform();
         return;
     case YukariSkillZenjiYouchou + SkillAirborne:
@@ -2728,7 +2728,7 @@ void Yukari::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             velocity_x = 30.0f;
         if (!sequence_index) {
             if (!frame_timer && frame_index == 1)
@@ -2812,7 +2812,7 @@ void Yukari::update_action()
         show_spell_background(2, 2);
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2848,7 +2848,7 @@ void Yukari::update_action()
         show_spell_background(2, 2);
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2931,7 +2931,7 @@ void Yukari::update_action()
         show_spell_background(2, 2);
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -3064,7 +3064,7 @@ void Yukari::update_action()
         }
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = static_cast<float>(static_cast<unsigned>(selector_random_roll(10))) - 5.0;
             velocity_y = 10.0f;
             acceleration_y = 0.25f;
@@ -3075,7 +3075,7 @@ void Yukari::update_action()
             resolve_stage_surface_landing_transition();
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (entry(1))
+        if (at_sequence_start(1))
             velocity_x = 30.0f;
         if (!sequence_index) {
             if (!frame_timer && frame_index == 1)
@@ -3192,7 +3192,7 @@ void Yukari::update_action()
             story_ambush_recast_ticks = selector_random_roll(60) + 120;
             return;
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             switch (g_battle_difficulty) {
             case DifficultyLunatic:
                 story_ambush_ticks = 270;
@@ -3208,7 +3208,7 @@ void Yukari::update_action()
                 break;
             }
         }
-        if (entry(3)) {
+        if (at_sequence_start(3)) {
             double y = position_y;
             if (stage_surface_height_at_x(this) >= y) {
                 zero_velocity_acceleration();
@@ -3221,7 +3221,7 @@ void Yukari::update_action()
         resolve_stage_surface_landing_transition();
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -3276,7 +3276,7 @@ void Yukari::update_action()
         resolve_stage_surface_landing_transition();
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }

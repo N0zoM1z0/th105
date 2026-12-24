@@ -129,7 +129,6 @@ enum FighterSkillSlotRange {
 
 enum { SpellAirborne = 50 };
 
-// Story-mode opponents move with these actions.
 // Reactions beyond the plain hit bases. Attack data picks the airborne ones;
 // the common action code moves between them on wall and floor contact.
 enum FighterHitAction {
@@ -187,6 +186,7 @@ enum FighterStoryUnusedRecord {
 };
 // Scenario event 8 starts it together with the story carrier.
 enum FighterStoryEventAction { FighterStoryEvent8Action = 139 };
+// Story-mode opponents move with these actions.
 enum FighterStoryCommonAction {
     FighterLastBeforeStory = 699,
     FighterStoryIdle = 700,

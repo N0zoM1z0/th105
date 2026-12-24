@@ -1,4 +1,3 @@
-// 0x005DF0E0: initial state of each UdongeObject action.
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/collision/OutcomeRandom.hpp"
@@ -17,6 +16,7 @@ __forceinline static float random_float(int n)
 }
 } // namespace th105
 
+// 0x005DF0E0: initial state of each UdongeObject action.
 void UdongeObject::finalize_action()
 {
     // This float shares its storage with the inner index and the result.

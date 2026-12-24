@@ -10,11 +10,10 @@ enum AnimationColorMode {
     ColorModeGrayscaleTintWithAlpha = 5,
 };
 
-// Nonpolymorphic0x12C animation state owner. Its0xE8 sprite member has its own
-// CEffectSprite vptr; the following state is not part of that RTTI class.
-// The nominal original owner name remains unknown. It has no constructor of
-// its own; AnimationObjectBase resets the state after the sprite member has
-// completed construction.
+// A sprite and the animation state that follows it, 0x12C bytes in all. The
+// struct has no vtable of its own (the 0xE8-byte sprite has one) and no
+// constructor: AnimationObjectBase resets the state once the sprite is built.
+// RTTI does not name it, so the original name is unknown.
 struct AnimationSpriteState {
     CEffectSprite sprite;
     float position_x;

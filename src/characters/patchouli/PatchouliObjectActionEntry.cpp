@@ -1,4 +1,3 @@
-// 0x0052D200: initial state of each PatchouliObject action.
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/BattleState.hpp"
@@ -20,6 +19,7 @@ __forceinline static float random_float(int n)
 
 } // namespace th105
 
+// 0x0052D200: initial state of each PatchouliObject action.
 void PatchouliObject::finalize_action()
 {
     velocity_x = 0;

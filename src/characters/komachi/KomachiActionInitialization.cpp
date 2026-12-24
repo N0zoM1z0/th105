@@ -1,4 +1,3 @@
-// 0x005F6700: starting state of each action (velocity, hit state, timers).
 #include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
@@ -7,6 +6,7 @@
 
 using namespace th105;
 
+// 0x005F6700: starting state of each action (velocity, hit state, timers).
 void Komachi::finalize_action()
 {
     switch (current_action) {

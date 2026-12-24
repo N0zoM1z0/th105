@@ -24,7 +24,7 @@ public:
     __forceinline void dash_effects(bool reverse, double height, bool ahead);
     __forceinline void decelerate(double amount, bool clear);
     __forceinline void diving_sealing_fear(float vx);
-    __forceinline bool entry(short seq);
+    __forceinline bool at_sequence_start(short seq);
     __forceinline void fan_shot_b(int count, int random_range, double bias, double speed, int x,
                                   double y);
     __forceinline void fan_demons_dinner_fork(double offset, bool charged);

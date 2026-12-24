@@ -6,13 +6,14 @@
 #include "engine/BattleMath.hpp"
 #include "characters/aya/AyaActions.hpp"
 #include "battle/BattleState.hpp"
+#include "characters/ObjectScriptMacros.hpp"
 
 using namespace th105;
 
 namespace th105 {
 
-// Only action 811 keeps this call view of 0x0064CCB0. Using the shared
-// byte parameters there reverses the rotation/spin loads in action 817.
+// spawn_unparented_related_object (0x0064CCB0) with int facing and layer, for
+// one call whose argument order in the original needs them.
 class AyaObjectSpawnWordCallView {
 public:
     void *spawn_unparented_related_object(int action_id, float x, float y, int facing,
@@ -112,7 +113,7 @@ void AyaObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             retire();
         }
         return;
@@ -204,7 +205,7 @@ void AyaObject::update_action()
         position_y += velocity_y;
         if (advance_animation())
             retire();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             retire();
         }
         return;
@@ -339,7 +340,7 @@ void AyaObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             retire();
         }
         return;
@@ -565,7 +566,7 @@ void AyaObject::update_action()
     }
         if (advance_animation())
             retire();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             retire();
         }
         return;
@@ -658,7 +659,7 @@ void AyaObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 6) {
+        if (AT_SEQUENCE_START(6)) {
             retire();
         }
         return;
@@ -765,9 +766,9 @@ void AyaObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             retire();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 5)
+        if (AT_SEQUENCE_START(5))
             retire();
         return;
     }
@@ -840,7 +841,7 @@ void AyaObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             retire();
         }
         return;
@@ -1272,15 +1273,15 @@ void AyaObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 6) {
+        if (AT_SEQUENCE_START(6)) {
             retire();
             return;
         }
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 7) {
+        if (AT_SEQUENCE_START(7)) {
             retire();
             return;
         }
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 8)
+        if (AT_SEQUENCE_START(8))
             retire();
         return;
     }
@@ -1325,7 +1326,7 @@ void AyaObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             retire();
         }
         return;
@@ -1517,7 +1518,7 @@ void AyaObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 3) {
+        if (AT_SEQUENCE_START(3)) {
             retire();
         }
         return;
@@ -1631,7 +1632,7 @@ void AyaObject::update_action()
         aya_story_sarutahiko_guidance_advance:
             if (advance_animation())
                 retire();
-            if (!sequence_time && !frame_timer && !frame_index && sequence_index == 5)
+            if (AT_SEQUENCE_START(5))
                 retire();
             return;
         case 3:
@@ -1780,7 +1781,7 @@ void AyaObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (!sequence_time && !frame_timer && !frame_index && sequence_index == 3)
+        if (AT_SEQUENCE_START(3))
             retire();
         return;
     }

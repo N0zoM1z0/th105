@@ -16,7 +16,6 @@
 
 using namespace th105;
 
-// 0x005E20E0: per-frame behaviour of Komachi's current action.
 __forceinline Character *Komachi::peer()
 {
     return attack_state.opponent;
@@ -816,6 +815,7 @@ __forceinline void Komachi::spawn_ring_dakkon_no_gi_a(float *params, int xoff)
     }
 }
 
+// 0x005E20E0: per-frame behaviour of Komachi's current action.
 void Komachi::update_action()
 {
     default_center_x = 0;

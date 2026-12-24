@@ -1,5 +1,3 @@
-// 0x0064CD50: per-frame behaviour of each TenshiObject action.
-
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include <stddef.h>
@@ -22,6 +20,7 @@
 
 using namespace th105;
 
+// 0x0064CD50: per-frame behaviour of each TenshiObject action.
 void TenshiObject::update_action()
 {
     float fill_x;
@@ -183,7 +182,7 @@ void TenshiObject::update_action()
             }
             count_projectile_graze(5);
             if (attack_state.remaining_hits <= 0) {
-                SET_PAYLOAD(shot_c_params, 0, 0, 1);
+                SET_SPAWN_PARAMS(shot_c_params, 0, 0, 1);
                 SPAWN_UNPARENTED_WITH(TenshiObjectShotC, 1, shot_c_params);
                 shot_c_params[SpawnParamVariant] = 2;
                 SPAWN_UNPARENTED_WITH(TenshiObjectShotC, 1, shot_c_params);
@@ -351,7 +350,7 @@ void TenshiObject::update_action()
                 return;
             }
             if (sequence_time % 5 == 0) {
-                SET_PAYLOAD(kongi_no_ken_params, RANDOM_FLOAT(20) - 75.0, 20, 1);
+                SET_SPAWN_PARAMS(kongi_no_ken_params, RANDOM_FLOAT(20) - 75.0, 20, 1);
                 double surface = stage_surface_height_at_x(this);
                 spawn_unparented_related_object(
                     TenshiObjectKongiNoKen, RANDOM_FLOAT(40) + position_x,
@@ -376,8 +375,8 @@ void TenshiObject::update_action()
                                                         kongi_no_ken_params, 3);
                 }
                 for (float n = 0; n < 5.0f; n += 1.0) {
-                    SET_PAYLOAD(kongi_no_ken_params, -RANDOM_FLOAT(90) - 45.0,
-                                RANDOM_FLOAT(10) + 8.0, RANDOM_FLOAT(3) + 2.0);
+                    SET_SPAWN_PARAMS(kongi_no_ken_params, -RANDOM_FLOAT(90) - 45.0,
+                                     RANDOM_FLOAT(10) + 8.0, RANDOM_FLOAT(3) + 2.0);
                     spawn_unparented_related_object(TenshiObjectKongiNoKen, position_x,
                                                     stage_surface_height_at_x(this), facing, -1,
                                                     kongi_no_ken_params, 3);
@@ -647,13 +646,13 @@ void TenshiObject::update_action()
             } else {
                 owner_character->held_orbiter_count = 0;
                 for (int count = 0; count < 3; ++count) {
-                    SET_PAYLOAD(skill_orbiter_params_3, RANDOM_FLOAT(360), RANDOM_FLOAT(10) + 4.0,
-                                3);
+                    SET_SPAWN_PARAMS(skill_orbiter_params_3, RANDOM_FLOAT(360),
+                                     RANDOM_FLOAT(10) + 4.0, 3);
                     SPAWN_UNPARENTED_WITH(Tenshi::SKILL_ORBITER, 1, skill_orbiter_params_3);
                 }
                 for (int count = 0; count < 4; ++count) {
-                    SET_PAYLOAD(skill_orbiter_params_3, RANDOM_FLOAT(360), RANDOM_FLOAT(10) + 4.0,
-                                4);
+                    SET_SPAWN_PARAMS(skill_orbiter_params_3, RANDOM_FLOAT(360),
+                                     RANDOM_FLOAT(10) + 4.0, 4);
                     SPAWN_UNPARENTED_WITH(Tenshi::SKILL_ORBITER, 1, skill_orbiter_params_3);
                 }
                 retire();
@@ -669,11 +668,13 @@ void TenshiObject::update_action()
             count_projectile_graze(0);
             if (attack_state.collision_result != 0) {
                 for (int count = 0; count < 3; ++count) {
-                    SET_PAYLOAD(skill_orbiter_params, RANDOM_FLOAT(360), RANDOM_FLOAT(10) + 4.0, 3);
+                    SET_SPAWN_PARAMS(skill_orbiter_params, RANDOM_FLOAT(360),
+                                     RANDOM_FLOAT(10) + 4.0, 3);
                     SPAWN_UNPARENTED_WITH(Tenshi::SKILL_ORBITER, 1, skill_orbiter_params);
                 }
                 for (int count = 0; count < 4; ++count) {
-                    SET_PAYLOAD(skill_orbiter_params, RANDOM_FLOAT(360), RANDOM_FLOAT(10) + 4.0, 4);
+                    SET_SPAWN_PARAMS(skill_orbiter_params, RANDOM_FLOAT(360),
+                                     RANDOM_FLOAT(10) + 4.0, 4);
                     SPAWN_UNPARENTED_WITH(Tenshi::SKILL_ORBITER, 1, skill_orbiter_params);
                 }
                 retire();
@@ -696,13 +697,13 @@ void TenshiObject::update_action()
             count_projectile_graze(0);
             if (attack_state.collision_result != 0) {
                 for (int count = 0; count < 3; ++count) {
-                    SET_PAYLOAD(skill_orbiter_params_2, RANDOM_FLOAT(360), RANDOM_FLOAT(10) + 4.0,
-                                3);
+                    SET_SPAWN_PARAMS(skill_orbiter_params_2, RANDOM_FLOAT(360),
+                                     RANDOM_FLOAT(10) + 4.0, 3);
                     SPAWN_UNPARENTED_WITH(Tenshi::SKILL_ORBITER, 1, skill_orbiter_params_2);
                 }
                 for (int count = 0; count < 4; ++count) {
-                    SET_PAYLOAD(skill_orbiter_params_2, RANDOM_FLOAT(360), RANDOM_FLOAT(10) + 4.0,
-                                4);
+                    SET_SPAWN_PARAMS(skill_orbiter_params_2, RANDOM_FLOAT(360),
+                                     RANDOM_FLOAT(10) + 4.0, 4);
                     SPAWN_UNPARENTED_WITH(Tenshi::SKILL_ORBITER, 1, skill_orbiter_params_2);
                 }
                 retire();
@@ -768,7 +769,7 @@ void TenshiObject::update_action()
                     }
                 } else {
                     if (sequence_time % 20 == 0) {
-                        SET_PAYLOAD(hisou_no_ikou_params, rotation_z, 0, 2);
+                        SET_SPAWN_PARAMS(hisou_no_ikou_params, rotation_z, 0, 2);
                         spawn_parented_related_object(TenshiObjectHisouNoIkou, position_x,
                                                       position_y, facing, draw_layer,
                                                       hisou_no_ikou_params, 3);
@@ -867,8 +868,8 @@ void TenshiObject::update_action()
                 position_x = owner_character->position_x + offset_0;
                 position_y = owner_character->position_y + offset_1;
                 if (sequence_time % 2 == 0 && angle_2 < 180.0f) {
-                    SET_PAYLOAD(hisou_no_ikou_params_2,
-                                lookup_orientation_sine_quantized_abs(angle_2) * (-3.0), 0, 1);
+                    SET_SPAWN_PARAMS(hisou_no_ikou_params_2,
+                                     lookup_orientation_sine_quantized_abs(angle_2) * (-3.0), 0, 1);
                     if (owner_character->skill_levels[TenshiLevelHisouNoIkou] >= 4)
                         hisou_no_ikou_params_2[SpawnParamVariant] = 5;
                     if (angle_2 <= 90.0f) {
@@ -886,9 +887,9 @@ void TenshiObject::update_action()
                             lookup_orientation_sine_quantized_abs(angle_2) * 60.0 + position_y,
                             facing, 1, hisou_no_ikou_params_2, 3);
                     }
-                    SET_PAYLOAD(hisou_no_ikou_params_2,
-                                lookup_orientation_sine_quantized_abs(angle_2 + 180.0) * (-3.0), 0,
-                                1);
+                    SET_SPAWN_PARAMS(
+                        hisou_no_ikou_params_2,
+                        lookup_orientation_sine_quantized_abs(angle_2 + 180.0) * (-3.0), 0, 1);
                     if (owner_character->skill_levels[TenshiLevelHisouNoIkou] >= 4)
                         hisou_no_ikou_params_2[SpawnParamVariant] = 5;
                     if (angle_2 <= -90.0f || angle_2 >= 90.0f) {
@@ -934,20 +935,20 @@ void TenshiObject::update_action()
                 owner_character->current_action > TenshiSkillHeavenEarthPress + SkillFollowUp) {
                 scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5);
                 for (int count = 0; count < 4; ++count) {
-                    SET_PAYLOAD(heaven_earth_press_params_2, RANDOM_FLOAT(360),
-                                RANDOM_FLOAT(10) + 4.0, 4);
+                    SET_SPAWN_PARAMS(heaven_earth_press_params_2, RANDOM_FLOAT(360),
+                                     RANDOM_FLOAT(10) + 4.0, 4);
                     SPAWN_UNPARENTED_WITH(TenshiObjectHeavenEarthPress, 1,
                                           heaven_earth_press_params_2);
                 }
                 for (int count = 0; count < 5; ++count) {
-                    SET_PAYLOAD(heaven_earth_press_params_2, RANDOM_FLOAT(360),
-                                RANDOM_FLOAT(10) + 4.0, 5);
+                    SET_SPAWN_PARAMS(heaven_earth_press_params_2, RANDOM_FLOAT(360),
+                                     RANDOM_FLOAT(10) + 4.0, 5);
                     SPAWN_UNPARENTED_WITH(TenshiObjectHeavenEarthPress, 1,
                                           heaven_earth_press_params_2);
                 }
                 for (int count = 0; count < 6; ++count) {
-                    SET_PAYLOAD(heaven_earth_press_params_2, RANDOM_FLOAT(360),
-                                RANDOM_FLOAT(10) + 4.0, 6);
+                    SET_SPAWN_PARAMS(heaven_earth_press_params_2, RANDOM_FLOAT(360),
+                                     RANDOM_FLOAT(10) + 4.0, 6);
                     SPAWN_UNPARENTED_WITH(TenshiObjectHeavenEarthPress, 1,
                                           heaven_earth_press_params_2);
                 }
@@ -990,20 +991,20 @@ void TenshiObject::update_action()
         case 3: {
             if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5)) {
                 for (int count = 0; count < 4; ++count) {
-                    SET_PAYLOAD(heaven_earth_press_params, RANDOM_FLOAT(360),
-                                RANDOM_FLOAT(10) + 4.0, 4);
+                    SET_SPAWN_PARAMS(heaven_earth_press_params, RANDOM_FLOAT(360),
+                                     RANDOM_FLOAT(10) + 4.0, 4);
                     SPAWN_UNPARENTED_WITH(TenshiObjectHeavenEarthPress, 1,
                                           heaven_earth_press_params);
                 }
                 for (int count = 0; count < 5; ++count) {
-                    SET_PAYLOAD(heaven_earth_press_params, RANDOM_FLOAT(360),
-                                RANDOM_FLOAT(10) + 4.0, 5);
+                    SET_SPAWN_PARAMS(heaven_earth_press_params, RANDOM_FLOAT(360),
+                                     RANDOM_FLOAT(10) + 4.0, 5);
                     SPAWN_UNPARENTED_WITH(TenshiObjectHeavenEarthPress, 1,
                                           heaven_earth_press_params);
                 }
                 for (int count = 0; count < 6; ++count) {
-                    SET_PAYLOAD(heaven_earth_press_params, RANDOM_FLOAT(360),
-                                RANDOM_FLOAT(10) + 4.0, 6);
+                    SET_SPAWN_PARAMS(heaven_earth_press_params, RANDOM_FLOAT(360),
+                                     RANDOM_FLOAT(10) + 4.0, 6);
                     SPAWN_UNPARENTED_WITH(TenshiObjectHeavenEarthPress, 1,
                                           heaven_earth_press_params);
                 }
@@ -1017,20 +1018,20 @@ void TenshiObject::update_action()
             float delta = (owner_character->position_y + 100.0) - position_y;
             if (fabs(delta) <= 50.0) {
                 for (int count = 0; count < 4; ++count) {
-                    SET_PAYLOAD(heaven_earth_press_params_3, RANDOM_FLOAT(360),
-                                RANDOM_FLOAT(10) + 4.0, 4);
+                    SET_SPAWN_PARAMS(heaven_earth_press_params_3, RANDOM_FLOAT(360),
+                                     RANDOM_FLOAT(10) + 4.0, 4);
                     SPAWN_UNPARENTED_WITH(TenshiObjectHeavenEarthPress, 1,
                                           heaven_earth_press_params_3);
                 }
                 for (int count = 0; count < 5; ++count) {
-                    SET_PAYLOAD(heaven_earth_press_params_3, RANDOM_FLOAT(360),
-                                RANDOM_FLOAT(10) + 4.0, 5);
+                    SET_SPAWN_PARAMS(heaven_earth_press_params_3, RANDOM_FLOAT(360),
+                                     RANDOM_FLOAT(10) + 4.0, 5);
                     SPAWN_UNPARENTED_WITH(TenshiObjectHeavenEarthPress, 1,
                                           heaven_earth_press_params_3);
                 }
                 for (int count = 0; count < 6; ++count) {
-                    SET_PAYLOAD(heaven_earth_press_params_3, RANDOM_FLOAT(360),
-                                RANDOM_FLOAT(10) + 4.0, 6);
+                    SET_SPAWN_PARAMS(heaven_earth_press_params_3, RANDOM_FLOAT(360),
+                                     RANDOM_FLOAT(10) + 4.0, 6);
                     SPAWN_UNPARENTED_WITH(TenshiObjectHeavenEarthPress, 1,
                                           heaven_earth_press_params_3);
                 }
@@ -1038,8 +1039,8 @@ void TenshiObject::update_action()
                     owner_character->shake_camera(10);
                     owner_character->play_character_sound(15);
                     for (int count = 0; count < 8; ++count) {
-                        SET_PAYLOAD(heaven_earth_press_params_3, RANDOM_FLOAT(360),
-                                    RANDOM_FLOAT(10) + 4.0, 8);
+                        SET_SPAWN_PARAMS(heaven_earth_press_params_3, RANDOM_FLOAT(360),
+                                         RANDOM_FLOAT(10) + 4.0, 8);
                         spawn_unparented_related_object(TenshiObjectHeavenEarthPress, position_x,
                                                         owner_character->position_y + 100.0, facing,
                                                         1, heaven_earth_press_params_3, 3);
@@ -1206,7 +1207,7 @@ void TenshiObject::update_action()
                 return;
             }
             if (sequence_time % 20 == 0) {
-                SET_PAYLOAD(fujou_dojou_no_ken_params, RANDOM_FLOAT(20) - 75.0, 20, 1);
+                SET_SPAWN_PARAMS(fujou_dojou_no_ken_params, RANDOM_FLOAT(20) - 75.0, 20, 1);
                 double surface = stage_surface_height_at_x(this);
                 spawn_unparented_related_object(
                     TenshiObjectFujouDojouNoKen, RANDOM_FLOAT(10) + position_x,
@@ -1231,8 +1232,8 @@ void TenshiObject::update_action()
                                                         fujou_dojou_no_ken_params, 3);
                 }
                 for (float n = 0; n < 5.0f; n += 1.0) {
-                    SET_PAYLOAD(fujou_dojou_no_ken_params, -RANDOM_FLOAT(90) - 45.0,
-                                RANDOM_FLOAT(10) + 8.0, RANDOM_FLOAT(3) + 2.0);
+                    SET_SPAWN_PARAMS(fujou_dojou_no_ken_params, -RANDOM_FLOAT(90) - 45.0,
+                                     RANDOM_FLOAT(10) + 8.0, RANDOM_FLOAT(3) + 2.0);
                     spawn_unparented_related_object(TenshiObjectFujouDojouNoKen, position_x,
                                                     stage_surface_height_at_x(this), facing, -1,
                                                     fujou_dojou_no_ken_params, 3);
@@ -1310,12 +1311,13 @@ void TenshiObject::update_action()
                 spawn_params[SpawnParamScale1] = 0;
             if (sequence_time == 5) {
                 if (spawn_params[SpawnParamScale1] != 0.0) {
-                    SET_PAYLOAD(hisou_hi_hisou_no_ken_params, 0, spawn_params[SpawnParamScale1], 0);
+                    SET_SPAWN_PARAMS(hisou_hi_hisou_no_ken_params, 0,
+                                     spawn_params[SpawnParamScale1], 0);
                     spawn_unparented_related_object(TenshiObjectHisouHiHisouNoKen, position_x,
                                                     position_y, 1, 1, hisou_hi_hisou_no_ken_params,
                                                     3);
                 } else {
-                    SET_PAYLOAD(hisou_hi_hisou_no_ken_params_2, 0, 0, 1);
+                    SET_SPAWN_PARAMS(hisou_hi_hisou_no_ken_params_2, 0, 0, 1);
                     spawn_unparented_related_object(TenshiObjectHisouHiHisouNoKen, position_x,
                                                     position_y, 1, 1,
                                                     hisou_hi_hisou_no_ken_params_2, 3);
@@ -1332,8 +1334,8 @@ void TenshiObject::update_action()
                                                     position_y, 1, 1,
                                                     hisou_hi_hisou_no_ken_params_2, 3);
                     for (int count = 0; count < 12; ++count) {
-                        SET_PAYLOAD(hisou_hi_hisou_no_ken_params_2, RANDOM_FLOAT(360),
-                                    RANDOM_FLOAT(25) + 10.0, 5);
+                        SET_SPAWN_PARAMS(hisou_hi_hisou_no_ken_params_2, RANDOM_FLOAT(360),
+                                         RANDOM_FLOAT(25) + 10.0, 5);
                         spawn_unparented_related_object(TenshiObjectHisouHiHisouNoKen, position_x,
                                                         position_y, 1, 1,
                                                         hisou_hi_hisou_no_ken_params_2, 3);
@@ -1460,7 +1462,7 @@ void TenshiObject::update_action()
                 sequence_time == 450 || sequence_time == 460 || sequence_time == 470) {
                 double y = attack_state.opponent->position_y;
                 if (stage_surface_height_at_x(attack_state.opponent) == y) {
-                    SET_PAYLOAD(senyuu_kouraku_no_ken_params_2, 0, 0, 6);
+                    SET_SPAWN_PARAMS(senyuu_kouraku_no_ken_params_2, 0, 0, 6);
                     spawn_unparented_related_object(TenshiObjectSenyuuKourakuNoKen,
                                                     attack_state.opponent->position_x, 0, facing, 1,
                                                     senyuu_kouraku_no_ken_params_2, 3);
@@ -1468,28 +1470,28 @@ void TenshiObject::update_action()
             }
             if (sequence_time == 420 || sequence_time == 440 || sequence_time == 460) {
                 for (float n = 0; n < 22.0f; n += 1.0) {
-                    SET_PAYLOAD(senyuu_kouraku_no_ken_params_3, RANDOM_FLOAT(360), 20, 5);
+                    SET_SPAWN_PARAMS(senyuu_kouraku_no_ken_params_3, RANDOM_FLOAT(360), 20, 5);
                     spawn_unparented_related_object(
                         TenshiObjectSenyuuKourakuNoKen, n * 60.0 + RANDOM_FLOAT(40),
                         20.0 - RANDOM_FLOAT(40), facing, 1, senyuu_kouraku_no_ken_params_3, 3);
                 }
                 for (float n = 0; n < 14.0; n += 1.0) {
-                    SET_PAYLOAD(senyuu_kouraku_no_ken_params_3, -RANDOM_FLOAT(90) - 45.0,
-                                RANDOM_FLOAT(10) + 5.0, 2);
+                    SET_SPAWN_PARAMS(senyuu_kouraku_no_ken_params_3, -RANDOM_FLOAT(90) - 45.0,
+                                     RANDOM_FLOAT(10) + 5.0, 2);
                     spawn_unparented_related_object(
                         TenshiObjectSenyuuKourakuNoKen, n * 90.0 + RANDOM_FLOAT(60),
                         20.0 - RANDOM_FLOAT(40), facing, 1, senyuu_kouraku_no_ken_params_3, 3);
                 }
                 for (float n = 0; n < 10.0f; n += 1.0) {
-                    SET_PAYLOAD(senyuu_kouraku_no_ken_params_3, -RANDOM_FLOAT(90) - 45.0,
-                                RANDOM_FLOAT(8) + 4.0, 3);
+                    SET_SPAWN_PARAMS(senyuu_kouraku_no_ken_params_3, -RANDOM_FLOAT(90) - 45.0,
+                                     RANDOM_FLOAT(8) + 4.0, 3);
                     spawn_unparented_related_object(
                         TenshiObjectSenyuuKourakuNoKen, n * 120.0 + RANDOM_FLOAT(100),
                         20.0 - RANDOM_FLOAT(40), facing, 1, senyuu_kouraku_no_ken_params_3, 3);
                 }
                 for (float n = 0; n < 8.0f; n += 1.0) {
-                    SET_PAYLOAD(senyuu_kouraku_no_ken_params_3, -RANDOM_FLOAT(90) - 45.0,
-                                RANDOM_FLOAT(6) + 3.0, 4);
+                    SET_SPAWN_PARAMS(senyuu_kouraku_no_ken_params_3, -RANDOM_FLOAT(90) - 45.0,
+                                     RANDOM_FLOAT(6) + 3.0, 4);
                     spawn_unparented_related_object(
                         TenshiObjectSenyuuKourakuNoKen, n * 160.0 + RANDOM_FLOAT(120),
                         20.0 - RANDOM_FLOAT(40), facing, 1, senyuu_kouraku_no_ken_params_3, 3);
@@ -1500,34 +1502,34 @@ void TenshiObject::update_action()
             if (sequence_time == 480) {
                 double y = attack_state.opponent->position_y;
                 if (stage_surface_height_at_x(attack_state.opponent) == y) {
-                    SET_PAYLOAD(senyuu_kouraku_no_ken_params, 0, 0, 7);
+                    SET_SPAWN_PARAMS(senyuu_kouraku_no_ken_params, 0, 0, 7);
                     spawn_unparented_related_object(TenshiObjectSenyuuKourakuNoKen,
                                                     attack_state.opponent->position_x, 0, facing, 1,
                                                     senyuu_kouraku_no_ken_params, 3);
                 }
                 for (float n = 0; n < 22.0f; n += 1.0) {
-                    SET_PAYLOAD(senyuu_kouraku_no_ken_params_4, RANDOM_FLOAT(360), 20, 5);
+                    SET_SPAWN_PARAMS(senyuu_kouraku_no_ken_params_4, RANDOM_FLOAT(360), 20, 5);
                     spawn_unparented_related_object(
                         TenshiObjectSenyuuKourakuNoKen, n * 60.0 + RANDOM_FLOAT(40),
                         20.0 - RANDOM_FLOAT(40), facing, 1, senyuu_kouraku_no_ken_params_4, 3);
                 }
                 for (float n = 0; n < 14.0; n += 1.0) {
-                    SET_PAYLOAD(senyuu_kouraku_no_ken_params_4, -RANDOM_FLOAT(90) - 45.0,
-                                RANDOM_FLOAT(10) + 5.0, 2);
+                    SET_SPAWN_PARAMS(senyuu_kouraku_no_ken_params_4, -RANDOM_FLOAT(90) - 45.0,
+                                     RANDOM_FLOAT(10) + 5.0, 2);
                     spawn_unparented_related_object(
                         TenshiObjectSenyuuKourakuNoKen, n * 90.0 + RANDOM_FLOAT(60),
                         20.0 - RANDOM_FLOAT(40), facing, 1, senyuu_kouraku_no_ken_params_4, 3);
                 }
                 for (float n = 0; n < 10.0f; n += 1.0) {
-                    SET_PAYLOAD(senyuu_kouraku_no_ken_params_4, -RANDOM_FLOAT(90) - 45.0,
-                                RANDOM_FLOAT(8) + 4.0, 3);
+                    SET_SPAWN_PARAMS(senyuu_kouraku_no_ken_params_4, -RANDOM_FLOAT(90) - 45.0,
+                                     RANDOM_FLOAT(8) + 4.0, 3);
                     spawn_unparented_related_object(
                         TenshiObjectSenyuuKourakuNoKen, n * 120.0 + RANDOM_FLOAT(100),
                         20.0 - RANDOM_FLOAT(40), facing, 1, senyuu_kouraku_no_ken_params_4, 3);
                 }
                 for (float n = 0; n < 8.0f; n += 1.0) {
-                    SET_PAYLOAD(senyuu_kouraku_no_ken_params_4, -RANDOM_FLOAT(90) - 45.0,
-                                RANDOM_FLOAT(6) + 3.0, 4);
+                    SET_SPAWN_PARAMS(senyuu_kouraku_no_ken_params_4, -RANDOM_FLOAT(90) - 45.0,
+                                     RANDOM_FLOAT(6) + 3.0, 4);
                     float x = n * 160.0 + RANDOM_FLOAT(120);
                     float y = 20.0 - RANDOM_FLOAT(40);
                     owner_character->object_manager->spawn_object(
@@ -1592,7 +1594,8 @@ void TenshiObject::update_action()
             count_recoverable_clash(10);
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (sequence_time % 5 == 0) {
-                SET_PAYLOAD(tenkei_kishou_no_ken_params, spawn_params[SpawnParamHeading], 0, 2);
+                SET_SPAWN_PARAMS(tenkei_kishou_no_ken_params, spawn_params[SpawnParamHeading], 0,
+                                 2);
                 SPAWN_UNPARENTED_WITH(TenshiObjectTenkeiKishouNoKen, 1,
                                       tenkei_kishou_no_ken_params);
             }
@@ -1608,8 +1611,8 @@ void TenshiObject::update_action()
                     growth_0 = 1;
             }
             if (sequence_time % 3 == 0) {
-                SET_PAYLOAD(tenkei_kishou_no_ken_params_2, RANDOM_FLOAT(360),
-                            RANDOM_FLOAT(75) * 0.1f + 5.0, 4);
+                SET_SPAWN_PARAMS(tenkei_kishou_no_ken_params_2, RANDOM_FLOAT(360),
+                                 RANDOM_FLOAT(75) * 0.1f + 5.0, 4);
                 double x = position_x + 100.0;
                 spawn_unparented_related_object(TenshiObjectTenkeiKishouNoKen,
                                                 x - RANDOM_FLOAT(200), position_y, facing, 1,
@@ -1690,7 +1693,8 @@ void TenshiObject::update_action()
             count_recoverable_clash(0);
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (sequence_time % 2 == 0) {
-                SET_PAYLOAD(tenkei_kishou_no_ken_params_3, spawn_params[SpawnParamHeading], 0, 2);
+                SET_SPAWN_PARAMS(tenkei_kishou_no_ken_params_3, spawn_params[SpawnParamHeading], 0,
+                                 2);
                 SPAWN_UNPARENTED_WITH(TenshiObjectTenkeiKishouNoKen, 1,
                                       tenkei_kishou_no_ken_params_3);
             }
@@ -1706,17 +1710,17 @@ void TenshiObject::update_action()
                     growth_0 = 1;
             }
             {
-                SET_PAYLOAD(tenkei_kishou_no_ken_params_4, RANDOM_FLOAT(360),
-                            RANDOM_FLOAT(75) * 0.1f + 5.0, 4);
+                SET_SPAWN_PARAMS(tenkei_kishou_no_ken_params_4, RANDOM_FLOAT(360),
+                                 RANDOM_FLOAT(75) * 0.1f + 5.0, 4);
                 double x = position_x + 100.0;
                 spawn_unparented_related_object(TenshiObjectTenkeiKishouNoKen,
                                                 x - RANDOM_FLOAT(200), position_y, facing, 1,
                                                 tenkei_kishou_no_ken_params_4, 3);
             }
             {
-                SET_PAYLOAD(tenkei_kishou_no_ken_params_4,
-                            static_cast<unsigned>(selector_random_roll(90) + 135),
-                            RANDOM_FLOAT(75) * 0.1f + 5.0, 8);
+                SET_SPAWN_PARAMS(tenkei_kishou_no_ken_params_4,
+                                 static_cast<unsigned>(selector_random_roll(90) + 135),
+                                 RANDOM_FLOAT(75) * 0.1f + 5.0, 8);
                 double x = position_x + 100.0;
                 spawn_unparented_related_object(TenshiObjectTenkeiKishouNoKen,
                                                 x - RANDOM_FLOAT(200), position_y, facing, 1,
@@ -1782,18 +1786,18 @@ void TenshiObject::update_action()
             if (owner_character->sequence_index == 4 && owner_character->frame_index >= 3) {
                 owner_character->shake_camera(10);
                 for (int count = 0; count < 6; ++count) {
-                    SET_PAYLOAD(kanameishi_press_params, RANDOM_FLOAT(360), RANDOM_FLOAT(12) + 4.0,
-                                2);
+                    SET_SPAWN_PARAMS(kanameishi_press_params, RANDOM_FLOAT(360),
+                                     RANDOM_FLOAT(12) + 4.0, 2);
                     SPAWN_UNPARENTED_WITH(TenshiObjectKanameishiPress, 1, kanameishi_press_params);
                 }
                 for (int count = 0; count < 8; ++count) {
-                    SET_PAYLOAD(kanameishi_press_params, RANDOM_FLOAT(360), RANDOM_FLOAT(12) + 4.0,
-                                3);
+                    SET_SPAWN_PARAMS(kanameishi_press_params, RANDOM_FLOAT(360),
+                                     RANDOM_FLOAT(12) + 4.0, 3);
                     SPAWN_UNPARENTED_WITH(TenshiObjectKanameishiPress, 1, kanameishi_press_params);
                 }
                 for (int count = 0; count < 10; ++count) {
-                    SET_PAYLOAD(kanameishi_press_params, RANDOM_FLOAT(360), RANDOM_FLOAT(12) + 4.0,
-                                4);
+                    SET_SPAWN_PARAMS(kanameishi_press_params, RANDOM_FLOAT(360),
+                                     RANDOM_FLOAT(12) + 4.0, 4);
                     SPAWN_UNPARENTED_WITH(TenshiObjectKanameishiPress, 1, kanameishi_press_params);
                 }
                 retire();
@@ -1888,8 +1892,8 @@ void TenshiObject::update_action()
                 }
                 if (sequence_time % 2 == 0) {
                     double heading = spawn_params[SpawnParamHeading] + 30.0;
-                    SET_PAYLOAD(scarlet_weather_rhapsody_params, heading - RANDOM_FLOAT(60),
-                                RANDOM_FLOAT(40) + 30.0, 1);
+                    SET_SPAWN_PARAMS(scarlet_weather_rhapsody_params, heading - RANDOM_FLOAT(60),
+                                     RANDOM_FLOAT(40) + 30.0, 1);
                     SPAWN_UNPARENTED_WITH(TenshiObjectScarletWeatherRhapsody, 1,
                                           scarlet_weather_rhapsody_params);
                 }
@@ -1914,8 +1918,8 @@ void TenshiObject::update_action()
                 spawn_params[SpawnParamHeading] = parent_object->spawn_params[SpawnParamHeading];
                 if (parent_object->flag_0 == 0) {
                     if (sequence_time % 10 == 0) {
-                        SET_PAYLOAD(scarlet_weather_rhapsody_params_2,
-                                    spawn_params[SpawnParamHeading], 0, 6);
+                        SET_SPAWN_PARAMS(scarlet_weather_rhapsody_params_2,
+                                         spawn_params[SpawnParamHeading], 0, 6);
                         SPAWN_UNPARENTED_WITH(TenshiObjectScarletWeatherRhapsody, 1,
                                               scarlet_weather_rhapsody_params_2);
                     }
@@ -1995,8 +1999,8 @@ void TenshiObject::update_action()
                 count_recoverable_clash(0);
                 if (!(velocity_x < 3.0f) || !(velocity_y < 3.0f)) {
                     if (sequence_time % 3 == 0) {
-                        SET_PAYLOAD(story_sky_stone_params, RANDOM_FLOAT(360),
-                                    RANDOM_FLOAT(40) * 0.1f + 2.0, 3);
+                        SET_SPAWN_PARAMS(story_sky_stone_params, RANDOM_FLOAT(360),
+                                         RANDOM_FLOAT(40) * 0.1f + 2.0, 3);
                         double y = position_y + 20.0;
                         double x = 20.0 + position_x;
                         spawn_unparented_related_object(TenshiStoryObjectSkyStone,
@@ -2044,13 +2048,14 @@ void TenshiObject::update_action()
                     float n = 0;
                     if (0.0 < burst_count) {
                         do {
-                            SET_PAYLOAD(story_sky_stone_params_2, (n * 360.0) / burst_count, 4, 1);
+                            SET_SPAWN_PARAMS(story_sky_stone_params_2, (n * 360.0) / burst_count, 4,
+                                             1);
                             SPAWN_UNPARENTED_WITH(TenshiStoryObjectSkyStone, 1,
                                                   story_sky_stone_params_2);
                             n += 1.0;
                         } while (n < burst_count);
                     }
-                    SET_PAYLOAD(story_sky_stone_params_2, 0, 0, 2);
+                    SET_SPAWN_PARAMS(story_sky_stone_params_2, 0, 0, 2);
                     SPAWN_UNPARENTED_WITH(TenshiStoryObjectSkyStone, 1, story_sky_stone_params_2);
                     owner_character->play_character_sound(1);
                     ++count_2;
@@ -2153,7 +2158,7 @@ void TenshiObject::update_action()
                 double dy = square_float_value(position_y - owner_character->pillar_y[i]);
                 double dx = square_float_value(position_x - owner_character->pillar_x[i]);
                 if (dx + dy <= 10000.0) {
-                    SET_PAYLOAD(story_earth_calming_stone_params_4, 0, 0, 5);
+                    SET_SPAWN_PARAMS(story_earth_calming_stone_params_4, 0, 0, 5);
                     SPAWN_UNPARENTED_WITH(TenshiStoryObjectEarthCalmingStone, 1,
                                           story_earth_calming_stone_params_4);
                     story_earth_calming_stone_params_4[SpawnParamVariant] = 7;
@@ -2172,7 +2177,7 @@ void TenshiObject::update_action()
                 }
             }
             if (attack_state.remaining_hits <= 0 || position_y <= stage_surface_height_at_x(this)) {
-                SET_PAYLOAD(story_earth_calming_stone_params_3, 0, 0, 5);
+                SET_SPAWN_PARAMS(story_earth_calming_stone_params_3, 0, 0, 5);
                 SPAWN_UNPARENTED_WITH(TenshiStoryObjectEarthCalmingStone, 1,
                                       story_earth_calming_stone_params_3);
                 story_earth_calming_stone_params_3[SpawnParamVariant] = 7;
@@ -2261,7 +2266,7 @@ void TenshiObject::update_action()
                 }
                 if (sequence_time % interval == 0) {
                     owner_character->play_character_sound(1);
-                    SET_PAYLOAD(story_earth_calming_stone_params_2, RANDOM_FLOAT(360), 5, 4);
+                    SET_SPAWN_PARAMS(story_earth_calming_stone_params_2, RANDOM_FLOAT(360), 5, 4);
                     spawn_unparented_related_object(
                         TenshiStoryObjectEarthCalmingStone,
                         (lookup_orientation_cosine_quantized_abs(
@@ -2292,8 +2297,9 @@ void TenshiObject::update_action()
                     position_y = stage_surface_height_at_x(this);
                     state_0 = 2;
                     velocity_y = velocity_x = 0;
-                    SET_PAYLOAD(story_earth_calming_stone_params,
-                                owner_character->next_rain_pillar_slot, RANDOM_FLOAT(70) + 10.0, 1);
+                    SET_SPAWN_PARAMS(story_earth_calming_stone_params,
+                                     owner_character->next_rain_pillar_slot,
+                                     RANDOM_FLOAT(70) + 10.0, 1);
                     SPAWN_UNPARENTED_WITH(TenshiStoryObjectEarthCalmingStone, 1,
                                           story_earth_calming_stone_params);
                     if (owner_character->next_rain_pillar_slot <= 10.0f)
@@ -2351,7 +2357,7 @@ void TenshiObject::update_action()
             count_projectile_graze(5);
             velocity_y -= 0.075f;
             if (attack_state.remaining_hits <= 0 || position_y <= stage_surface_height_at_x(this)) {
-                SET_PAYLOAD(story_world_overlook_params, 0, 0, 1);
+                SET_SPAWN_PARAMS(story_world_overlook_params, 0, 0, 1);
                 SPAWN_UNPARENTED_WITH(TenshiStoryObjectWorldOverlook, 1,
                                       story_world_overlook_params);
                 story_world_overlook_params[SpawnParamVariant] = 3;
@@ -2405,8 +2411,8 @@ void TenshiObject::update_action()
             }
             position_relative_to_owner_offsets(58, 107);
             if (owner_character->state_4 == 1 && sequence_time % 2 == 0) {
-                SET_PAYLOAD(story_scarlet_weather_rhapsody_params, RANDOM_FLOAT(360),
-                            RANDOM_FLOAT(600) + 100.0, 1);
+                SET_SPAWN_PARAMS(story_scarlet_weather_rhapsody_params, RANDOM_FLOAT(360),
+                                 RANDOM_FLOAT(600) + 100.0, 1);
                 spawn_parented_related_object(TenshiStoryObjectScarletWeatherRhapsody, position_x,
                                               position_y, facing, 1,
                                               story_scarlet_weather_rhapsody_params, 3);
@@ -2416,7 +2422,7 @@ void TenshiObject::update_action()
                 sequence_time = 0;
                 flag_0 = 0;
                 counter_0 = 0;
-                SET_PAYLOAD(story_scarlet_weather_rhapsody_params_7, 0, 0, 14);
+                SET_SPAWN_PARAMS(story_scarlet_weather_rhapsody_params_7, 0, 0, 14);
                 switch (g_battle_difficulty) {
                 case DifficultyLunatic:
                     story_scarlet_weather_rhapsody_params_7[SpawnParamLimit3] = 5;
@@ -2492,8 +2498,8 @@ void TenshiObject::update_action()
                 int spread = fan_2;
                 float half_spread = spread * 0.5;
                 double heading = half_spread + spawn_params[SpawnParamHeading];
-                SET_PAYLOAD(story_scarlet_weather_rhapsody_params_2, heading - RANDOM_FLOAT(spread),
-                            RANDOM_FLOAT(30) + 20.0, 8);
+                SET_SPAWN_PARAMS(story_scarlet_weather_rhapsody_params_2,
+                                 heading - RANDOM_FLOAT(spread), RANDOM_FLOAT(30) + 20.0, 8);
                 SPAWN_UNPARENTED_WITH(TenshiStoryObjectScarletWeatherRhapsody, 1,
                                       story_scarlet_weather_rhapsody_params_2);
                 fan_2 = 10;
@@ -2503,8 +2509,8 @@ void TenshiObject::update_action()
                 if (owner_character->flag_1 == 0) {
                     owner_character->flag_1 = 1;
                     sequence_time = 0;
-                    SET_PAYLOAD(story_scarlet_weather_rhapsody_params_6,
-                                spawn_params[SpawnParamHeading], 0, 13);
+                    SET_SPAWN_PARAMS(story_scarlet_weather_rhapsody_params_6,
+                                     spawn_params[SpawnParamHeading], 0, 13);
                     spawn_parented_related_object(TenshiStoryObjectScarletWeatherRhapsody,
                                                   position_x, position_y, facing, 1,
                                                   story_scarlet_weather_rhapsody_params_6, 3);
@@ -2515,21 +2521,21 @@ void TenshiObject::update_action()
                 if (owner_character->flag_1 == 0) {
                     owner_character->flag_1 = 1;
                     sequence_time = 0;
-                    SET_PAYLOAD(story_scarlet_weather_rhapsody_params_orbit_end,
-                                spawn_params[SpawnParamHeading], 0, 13);
+                    SET_SPAWN_PARAMS(story_scarlet_weather_rhapsody_params_orbit_end,
+                                     spawn_params[SpawnParamHeading], 0, 13);
                     spawn_parented_related_object(
                         TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y, facing, 1,
                         story_scarlet_weather_rhapsody_params_orbit_end, 3);
                     switch (g_battle_difficulty) {
                     case DifficultyHard:
-                        SET_PAYLOAD(story_scarlet_weather_rhapsody_params_orbit_end, 0, 0, 14);
+                        SET_SPAWN_PARAMS(story_scarlet_weather_rhapsody_params_orbit_end, 0, 0, 14);
                         story_scarlet_weather_rhapsody_params_orbit_end[SpawnParamLimit3] = 1;
                         spawn_parented_related_object(
                             TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y, facing,
                             1, story_scarlet_weather_rhapsody_params_orbit_end, 4);
                         break;
                     case DifficultyLunatic:
-                        SET_PAYLOAD(story_scarlet_weather_rhapsody_params_orbit_end, 0, 0, 14);
+                        SET_SPAWN_PARAMS(story_scarlet_weather_rhapsody_params_orbit_end, 0, 0, 14);
                         story_scarlet_weather_rhapsody_params_orbit_end[SpawnParamLimit3] = 2;
                         spawn_parented_related_object(
                             TenshiStoryObjectScarletWeatherRhapsody, position_x, position_y, facing,
@@ -2579,7 +2585,7 @@ void TenshiObject::update_action()
             if (attack_state.collision_result != 0 ||
                 position_y <= stage_surface_height_at_x(this) ||
                 owner_character->attack_state.health <= 0 || owner_character->remaining_4 > 0.0) {
-                SET_PAYLOAD(story_scarlet_weather_rhapsody_params_burst, 0, 0, 3);
+                SET_SPAWN_PARAMS(story_scarlet_weather_rhapsody_params_burst, 0, 0, 3);
                 SPAWN_UNPARENTED_WITH(TenshiStoryObjectScarletWeatherRhapsody, 1,
                                       story_scarlet_weather_rhapsody_params_burst);
                 story_scarlet_weather_rhapsody_params_burst[SpawnParamVariant] = 5;
@@ -2699,8 +2705,8 @@ void TenshiObject::update_action()
                 }
                 if (sequence_time % 2 == 0) {
                     double heading = spawn_params[SpawnParamHeading] + 20.0;
-                    SET_PAYLOAD(story_scarlet_weather_rhapsody_params_5, heading - RANDOM_FLOAT(40),
-                                RANDOM_FLOAT(40) + 30.0, 8);
+                    SET_SPAWN_PARAMS(story_scarlet_weather_rhapsody_params_5,
+                                     heading - RANDOM_FLOAT(40), RANDOM_FLOAT(40) + 30.0, 8);
                     SPAWN_UNPARENTED_WITH(TenshiStoryObjectScarletWeatherRhapsody, 1,
                                           story_scarlet_weather_rhapsody_params_5);
                 }
@@ -2724,8 +2730,8 @@ void TenshiObject::update_action()
             if (parent_object != 0) {
                 spawn_params[SpawnParamHeading] = parent_object->spawn_params[SpawnParamHeading];
                 if (parent_object->flag_0 == 0 && sequence_time % 10 == 0) {
-                    SET_PAYLOAD(story_scarlet_weather_rhapsody_params_4,
-                                spawn_params[SpawnParamHeading], 0, 12);
+                    SET_SPAWN_PARAMS(story_scarlet_weather_rhapsody_params_4,
+                                     spawn_params[SpawnParamHeading], 0, 12);
                     SPAWN_UNPARENTED_WITH(TenshiStoryObjectScarletWeatherRhapsody, 1,
                                           story_scarlet_weather_rhapsody_params_4);
                 }
@@ -2810,9 +2816,9 @@ void TenshiObject::update_action()
             }
             if (sequence_time % interval == 0) {
                 for (float n = 0; n < 4.0f; n += 1.0) {
-                    SET_PAYLOAD(story_scarlet_weather_rhapsody_params_8,
-                                n * 90.0 - spawn_params[SpawnParamHeading],
-                                spawn_params[SpawnParamLimit3], 7);
+                    SET_SPAWN_PARAMS(story_scarlet_weather_rhapsody_params_8,
+                                     n * 90.0 - spawn_params[SpawnParamHeading],
+                                     spawn_params[SpawnParamLimit3], 7);
                     spawn_parented_related_object(
                         TenshiStoryObjectScarletWeatherRhapsody,
                         (lookup_orientation_cosine_quantized_abs(
@@ -3221,13 +3227,13 @@ void TenshiObject::update_action()
                 return;
             }
             if (owner_character->state_1 == 3 && flag_0 == 0) {
-                SET_PAYLOAD(finale_intro_effect_params_2, -90, 0, 4);
+                SET_SPAWN_PARAMS(finale_intro_effect_params_2, -90, 0, 4);
                 spawn_parented_related_object(Tenshi::FINALE_INTRO_EFFECT, position_x, position_y,
                                               facing, 1, finale_intro_effect_params_2, 3);
             }
             if (owner_character->state_1 == 2 && sequence_time % 2 == 0) {
-                SET_PAYLOAD(finale_intro_effect_params, -75.0 - RANDOM_FLOAT(30),
-                            RANDOM_FLOAT(30) + 20.0, 3);
+                SET_SPAWN_PARAMS(finale_intro_effect_params, -75.0 - RANDOM_FLOAT(30),
+                                 RANDOM_FLOAT(30) + 20.0, 3);
                 SPAWN_UNPARENTED_WITH(Tenshi::FINALE_INTRO_EFFECT, 1, finale_intro_effect_params);
             }
             break;

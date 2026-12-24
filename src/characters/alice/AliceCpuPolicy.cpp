@@ -71,7 +71,7 @@ void Alice::update_cpu_action_policy()
         ++control_step;                                                                          \
     if (control_step < control_phase)                                                            \
     break
-#define ALICE_SEQUENCE_SWITCH()        \
+#define USE_HELD_SPELL_CARD()          \
     switch (hand[0].record_id) {       \
     case AliceCardArtfulSacrifice:     \
         input_bc = 2;                  \
@@ -432,7 +432,7 @@ void Alice::update_cpu_action_policy()
             break;
         }
         if (COMBO_ROLL_IN(95, 100) && hand_count > 0) {
-            ALICE_SEQUENCE_SWITCH();
+            USE_HELD_SPELL_CARD();
         }
         break;
     case FighterShot2B:
@@ -460,7 +460,7 @@ void Alice::update_cpu_action_policy()
             break;
         }
         if (COMBO_ROLL_IN(95, 100) && hand_count > 0) {
-            ALICE_SEQUENCE_SWITCH();
+            USE_HELD_SPELL_CARD();
         }
         break;
     case FighterAirShotB:
@@ -496,7 +496,7 @@ void Alice::update_cpu_action_policy()
             break;
         }
         if (COMBO_ROLL_IN(95, 100) && hand_count > 0) {
-            ALICE_SEQUENCE_SWITCH();
+            USE_HELD_SPELL_CARD();
         }
         break;
     case FighterShotC:
@@ -515,7 +515,7 @@ void Alice::update_cpu_action_policy()
             break;
         }
         if (COMBO_ROLL_IN(98, 100) && hand_count > 0) {
-            ALICE_SEQUENCE_SWITCH();
+            USE_HELD_SPELL_CARD();
         }
         break;
     case FighterAirShotC:
@@ -532,7 +532,7 @@ void Alice::update_cpu_action_policy()
         }
         break;
     }
-#undef ALICE_SEQUENCE_SWITCH
+#undef USE_HELD_SPELL_CARD
 #undef ROLL_CPU_COMBO_WITH_DELAY
 #undef ROLL_CPU_COMBO_200
 

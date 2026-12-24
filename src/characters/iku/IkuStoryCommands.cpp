@@ -9,8 +9,7 @@
 
 using namespace th105;
 
-// Iku's story commands.
-
+// Iku's scenario commands: the opening, story and ending scripts call this.
 unsigned char Iku::handle_character_event(int event_code)
 {
     float story_carrier_params[3];

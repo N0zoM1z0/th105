@@ -4,21 +4,19 @@
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/iku/IkuActions.hpp"
+#include "characters/ObjectScriptMacros.hpp"
 
 using namespace th105;
 
-// 0x0063B310: initial state of each IkuObject action.
 namespace th105 {
 #define DRAGON_EYE_LEVEL (owner_character->skill_levels[IkuLevelDragonEye])
-#define SPAWN_CHILD(a, x, y, layer) spawn_parented_related_object(a, x, y, facing, layer, params, 3)
-#define SPAWN_FREE(a) \
-    spawn_unparented_related_object(a, position_x, position_y, facing, 1, params, 3)
 __forceinline static float random_float(int n)
 {
     return static_cast<unsigned>(selector_random_roll(n));
 }
 } // namespace th105
 
+// 0x0063B310: initial state of each IkuObject action.
 void IkuObject::finalize_action()
 {
     velocity_x = 0;
@@ -55,7 +53,7 @@ void IkuObject::finalize_action()
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 4;
             attack_state.remaining_hits = 1;
-            SPAWN_CHILD(IkuObjectShotC, position_x, position_y, 1);
+            SPAWN_PARENTED_AT(IkuObjectShotC, position_x, position_y, 1, 3);
         }
         if (sequence_index == 4) {
             opacity_0 = 255;
@@ -78,7 +76,7 @@ void IkuObject::finalize_action()
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 3;
             attack_state.remaining_hits = 3;
-            SPAWN_CHILD(IkuObjectShot2C, position_x, position_y, 1);
+            SPAWN_PARENTED_AT(IkuObjectShot2C, position_x, position_y, 1, 3);
         }
         if (sequence_index == 2) {
             rotation_z = spawn_params[SpawnParamHeading];
@@ -139,7 +137,7 @@ void IkuObject::finalize_action()
             params[SpawnParamHeading] = random_float(360);
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 1;
-            SPAWN_FREE(IkuObjectStaticHomingBullet);
+            SPAWN_UNPARENTED(IkuObjectStaticHomingBullet, 1, 3);
         }
         return;
     }
@@ -169,7 +167,7 @@ void IkuObject::finalize_action()
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 3;
             attack_state.remaining_hits = 1;
-            SPAWN_CHILD(IkuObjectHagoromoWind, position_x, position_y, 1);
+            SPAWN_PARENTED_AT(IkuObjectHagoromoWind, position_x, position_y, 1, 3);
         }
         if (sequence_index == 2) {
             rotation_z = spawn_params[SpawnParamHeading];
@@ -212,7 +210,7 @@ void IkuObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 9;
-            SPAWN_CHILD(IkuObjectRyuujinWrath, position_x, 0, -1);
+            SPAWN_PARENTED_AT(IkuObjectRyuujinWrath, position_x, 0, -1, 3);
         }
         if (sequence_index == 9)
             color_alpha = 0;
@@ -230,11 +228,11 @@ void IkuObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 1;
-            SPAWN_CHILD(IkuObjectRyuujinLightning, position_x, position_y, 1);
+            SPAWN_PARENTED_AT(IkuObjectRyuujinLightning, position_x, position_y, 1, 3);
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 3;
-            SPAWN_FREE(IkuObjectRyuujinLightning);
+            SPAWN_UNPARENTED(IkuObjectRyuujinLightning, 1, 3);
         }
         if (sequence_index == 1) {
             opacity_0 = 255;
@@ -248,7 +246,7 @@ void IkuObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 4;
-            SPAWN_FREE(IkuObjectRyuujinLightning);
+            SPAWN_UNPARENTED(IkuObjectRyuujinLightning, 1, 3);
         }
         if (sequence_index == 4) {
             float scale = random_float(10) * 0.01f;
@@ -274,11 +272,11 @@ void IkuObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamRadius1] = 1;
             params[SpawnParamVariant] = 0;
-            SPAWN_CHILD(IkuObjectDragonEye, position_x, position_y, 1);
+            SPAWN_PARENTED_AT(IkuObjectDragonEye, position_x, position_y, 1, 3);
             params[SpawnParamHeading] = 0;
             params[SpawnParamRadius1] = -1;
             params[SpawnParamVariant] = 0;
-            SPAWN_CHILD(IkuObjectDragonEye, position_x, position_y, 1);
+            SPAWN_PARENTED_AT(IkuObjectDragonEye, position_x, position_y, 1, 3);
         }
         if (sequence_index == 3) {
             float scale = random_float(5) * 0.1f;
@@ -326,7 +324,7 @@ void IkuObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 6;
-            SPAWN_FREE(IkuObjectElekiRyuuguu);
+            SPAWN_UNPARENTED(IkuObjectElekiRyuuguu, 1, 3);
         }
         return;
     }
@@ -355,7 +353,7 @@ void IkuObject::finalize_action()
             params[SpawnParamHeading] = random_float(360);
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 1;
-            SPAWN_FREE(IkuObjectThunderFishSwarm);
+            SPAWN_UNPARENTED(IkuObjectThunderFishSwarm, 1, 3);
         }
         return;
     }
@@ -384,13 +382,14 @@ void IkuObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 3;
-            SPAWN_CHILD(IkuObjectThunderThornfish, position_x, stage_surface_height_at_x(this), -1);
+            SPAWN_PARENTED_AT(IkuObjectThunderThornfish, position_x,
+                              stage_surface_height_at_x(this), -1, 3);
             params[SpawnParamVariant] = 5;
-            SPAWN_CHILD(IkuObjectThunderThornfish, position_x, position_y, 1);
+            SPAWN_PARENTED_AT(IkuObjectThunderThornfish, position_x, position_y, 1, 3);
             params[SpawnParamVariant] = 6;
-            SPAWN_CHILD(IkuObjectThunderThornfish, position_x, position_y, 1);
+            SPAWN_PARENTED_AT(IkuObjectThunderThornfish, position_x, position_y, 1, 3);
             params[SpawnParamVariant] = 9;
-            SPAWN_CHILD(IkuObjectThunderThornfish, position_x, position_y, -1);
+            SPAWN_PARENTED_AT(IkuObjectThunderThornfish, position_x, position_y, -1, 3);
         }
         if (sequence_index == 3)
             color_alpha = 0;
@@ -455,11 +454,11 @@ void IkuObject::finalize_action()
             params[SpawnParamRadius1] = 1;
             params[SpawnParamVariant] = 0;
             attack_state.remaining_hits = 4;
-            SPAWN_CHILD(IkuStoryObjectDragonEyes, position_x, position_y, 1);
+            SPAWN_PARENTED_AT(IkuStoryObjectDragonEyes, position_x, position_y, 1, 3);
             params[SpawnParamHeading] = 0;
             params[SpawnParamRadius1] = -1;
             params[SpawnParamVariant] = 0;
-            SPAWN_CHILD(IkuStoryObjectDragonEyes, position_x, position_y, 1);
+            SPAWN_PARENTED_AT(IkuStoryObjectDragonEyes, position_x, position_y, 1, 3);
         }
         if (sequence_index == 3) {
             float scale = random_float(5) * 0.1f;
@@ -474,7 +473,7 @@ void IkuObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 4;
-            SPAWN_CHILD(IkuStoryObjectDragonEyes, position_x, position_y, 1);
+            SPAWN_PARENTED_AT(IkuStoryObjectDragonEyes, position_x, position_y, 1, 3);
         }
         if (sequence_index == 7)
             attack_state.remaining_hits = 1;
@@ -495,7 +494,7 @@ void IkuObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 6;
-            SPAWN_CHILD(IkuStoryObjectKaminariHome, position_x, 0, -1);
+            SPAWN_PARENTED_AT(IkuStoryObjectKaminariHome, position_x, 0, -1, 3);
         }
         if (sequence_index == 6)
             color_alpha = 0;
@@ -520,14 +519,14 @@ void IkuObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 3;
-            SPAWN_CHILD(IkuStoryObjectThunderThornfish, position_x, stage_surface_height_at_x(this),
-                        -1);
+            SPAWN_PARENTED_AT(IkuStoryObjectThunderThornfish, position_x,
+                              stage_surface_height_at_x(this), -1, 3);
             params[SpawnParamVariant] = 5;
-            SPAWN_CHILD(IkuStoryObjectThunderThornfish, position_x, position_y, 1);
+            SPAWN_PARENTED_AT(IkuStoryObjectThunderThornfish, position_x, position_y, 1, 3);
             params[SpawnParamVariant] = 6;
-            SPAWN_CHILD(IkuStoryObjectThunderThornfish, position_x, position_y, 1);
+            SPAWN_PARENTED_AT(IkuStoryObjectThunderThornfish, position_x, position_y, 1, 3);
             params[SpawnParamVariant] = 9;
-            SPAWN_CHILD(IkuStoryObjectThunderThornfish, position_x, position_y, -1);
+            SPAWN_PARENTED_AT(IkuStoryObjectThunderThornfish, position_x, position_y, -1, 3);
         }
         if (sequence_index == 3)
             color_alpha = 0;
@@ -579,7 +578,4 @@ void IkuObject::finalize_action()
 }
 
 namespace th105 {
-#undef SPAWN_FREE
-#undef SPAWN_CHILD
-#undef SKILL
 }

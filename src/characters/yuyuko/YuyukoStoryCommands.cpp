@@ -9,8 +9,7 @@
 
 using namespace th105;
 
-// Yuyuko's story commands.
-
+// Yuyuko's scenario commands: the opening, story and ending scripts call this.
 unsigned char Yuyuko::handle_character_event(int event_code)
 {
     unsigned char result;

@@ -1,4 +1,3 @@
-// 0x00554D50: starting state of each action (velocity, hit state, timers).
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -6,6 +5,7 @@
 
 using namespace th105;
 
+// 0x00554D50: starting state of each action (velocity, hit state, timers).
 void Remilia::finalize_action()
 {
     switch (current_action) {

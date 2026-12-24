@@ -21,7 +21,7 @@ __forceinline int Marisa::signed_facing()
     return facing;
 }
 
-__forceinline bool Marisa::entry(short seq)
+__forceinline bool Marisa::at_sequence_start(short seq)
 {
     return !sequence_time && !frame_timer && !frame_index && sequence_index == seq;
 }
@@ -400,7 +400,7 @@ void Marisa::update_action()
             }
         }
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 0.0f;
             velocity_y = 16.0f;
             acceleration_y = 0.75f;
@@ -424,7 +424,7 @@ void Marisa::update_action()
             }
         }
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 5.0f;
             velocity_y = 16.0f;
             acceleration_y = 0.75f;
@@ -448,7 +448,7 @@ void Marisa::update_action()
             }
         }
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -4.0f;
             velocity_y = 16.0f;
             acceleration_y = 0.75f;
@@ -608,7 +608,7 @@ void Marisa::update_action()
             zero_velocity_acceleration();
             return;
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -14.0f;
             velocity_y = 4.0f;
             acceleration_y = 0.5f;
@@ -633,7 +633,7 @@ void Marisa::update_action()
             acceleration_y = 0.5f;
             dash_effects(false, 110.0, true);
         }
-        if (entry(2))
+        if (at_sequence_start(2))
             face_opponent_and_flip_horizontal_velocity();
         return;
     case FighterAirDashBack:
@@ -653,7 +653,7 @@ void Marisa::update_action()
             acceleration_y = 0.5f;
             dash_effects(true, 120.0, false);
         }
-        if (entry(2))
+        if (at_sequence_start(2))
             face_opponent_and_flip_horizontal_velocity();
         return;
     case FighterGroundDashForwardBrake:
@@ -687,7 +687,7 @@ void Marisa::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 0.0f;
         velocity_y = 22.5f;
@@ -715,7 +715,7 @@ void Marisa::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 3.0f;
         velocity_y = 22.5f;
@@ -743,7 +743,7 @@ void Marisa::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 10.0f;
         velocity_y = 16.0f;
@@ -758,9 +758,9 @@ void Marisa::update_action()
             set_action(FighterFall);
             return;
         }
-        if (entry(1))
+        if (at_sequence_start(1))
             play_shared_sound(SystemSoundDash);
-        if (entry(6)) {
+        if (at_sequence_start(6)) {
             set_action(FighterFall);
             return;
         }
@@ -923,7 +923,7 @@ void Marisa::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 0.0f;
             velocity_y = 22.5f;
             acceleration_y = 0.85f;
@@ -952,7 +952,7 @@ void Marisa::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 10.0f;
             velocity_y = 18.0f;
             acceleration_y = 0.85f;
@@ -981,7 +981,7 @@ void Marisa::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -10.0f;
             velocity_y = 18.0f;
             acceleration_y = 0.85f;
@@ -1038,7 +1038,7 @@ void Marisa::update_action()
             acceleration_y = 0.0f;
             return;
         }
-        if (entry(1) && !flag_0) {
+        if (at_sequence_start(1) && !flag_0) {
             flag_0 = 1;
             velocity_x = -14.0f;
             velocity_y = 4.0f;
@@ -1059,7 +1059,7 @@ void Marisa::update_action()
             dash_dust(true);
         if (advance_animation())
             set_action(FighterFall);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -11.0f;
             velocity_y = 4.0f;
             acceleration_y = 0.5f;
@@ -1078,14 +1078,14 @@ void Marisa::update_action()
             dash_dust(false);
         if (advance_animation())
             set_action(FighterFall);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             work_short_0 = 0;
             velocity_x = 11.0f;
             velocity_y = 4.0f;
             acceleration_y = 0.5f;
             dash_effects(false, 110.0, true);
         }
-        if (entry(2))
+        if (at_sequence_start(2))
             face_opponent_and_flip_horizontal_velocity();
         return;
     case FighterAttackA:
@@ -1134,13 +1134,13 @@ void Marisa::update_action()
             if (velocity_x < 0.0f)
                 velocity_x = 0.0f;
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             play_character_sound(17);
             velocity_x = 15.5f;
             velocity_y = 6.5f;
             acceleration_y = 0.55f;
         }
-        if (entry(3)) {
+        if (at_sequence_start(3)) {
             play_character_sound(17);
             velocity_x = 18.5f;
             velocity_y = 7.5f;
@@ -1195,7 +1195,7 @@ void Marisa::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1256,7 +1256,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterFall);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -1310,7 +1310,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterFall);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -1555,7 +1555,7 @@ void Marisa::update_action()
             count_0 = 1;
             consume_spirit(200, 45);
         }
-        if (entry(3))
+        if (at_sequence_start(3))
             set_action(FighterFall);
         return;
     case FighterAirShot2B:
@@ -1591,7 +1591,7 @@ void Marisa::update_action()
             count_0 = 1;
             consume_spirit(200, 45);
         }
-        if (entry(3))
+        if (at_sequence_start(3))
             set_action(FighterFall);
         return;
     case FighterDashShotB:
@@ -1720,7 +1720,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(5)) {
+        if (at_sequence_start(5)) {
             set_action(FighterFall);
             return;
         }
@@ -1772,7 +1772,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(6)) {
+        if (at_sequence_start(6)) {
             set_action(FighterFall);
             return;
         }
@@ -1798,7 +1798,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -1885,7 +1885,7 @@ void Marisa::update_action()
             flag_0 = 1;
             consume_spirit(200, 60);
         }
-        if (entry(3))
+        if (at_sequence_start(3))
             set_action(FighterFall);
         return;
     case MarisaOrbiterShotC:
@@ -1939,7 +1939,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(5)) {
+        if (at_sequence_start(5)) {
             set_action(FighterFall);
             return;
         }
@@ -1997,7 +1997,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(MarisaObjectWitchLeyLineB, 109, 84.0, params, 3);
             double y = position_y;
@@ -2039,7 +2039,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             charge_card_gauge(50);
             // Four stores, while the requested count is three.
             float params[4] = {0.0f, 27.5f, 0.0f, 0.0f};
@@ -2067,7 +2067,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             charge_card_gauge(50);
             float params[4] = {-30.0f, 27.5f, 0.0f, 0.0f};
             spawn_offset(MarisaObjectRadialStrike, 109, 84.0, params, 3);
@@ -2112,7 +2112,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(MarisaObjectUpSweep, 50, 50.0, params, 3);
             params[SpawnParamVariant] = 1.0f;
@@ -2148,7 +2148,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {-85.0f, 0.0f, 1.0f};
             spawn_offset(MarisaObjectWitchLeyLineB, 61, 232.0, params, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
@@ -2181,7 +2181,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {-85.0f, 0.0f, 1.0f};
             spawn_offset(MarisaObjectWitchLeyLineB, 61, 232.0, params, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
@@ -2216,7 +2216,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3];
             params[SpawnParamHeading] = -85.0f;
             params[SpawnParamSpeed] = 0.0f;
@@ -2236,7 +2236,7 @@ void Marisa::update_action()
             acceleration_y = 0.5f;
             attack_state.collision_result = CollisionHitConfirm;
         }
-        if (entry(3))
+        if (at_sequence_start(3))
             attack_state.collision_result = CollisionHitConfirm;
         return;
     case MarisaSkillBaskySweeper + SkillStrong:
@@ -2260,7 +2260,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {-85.0f, 0.0f, 3.0f};
             spawn_offset(MarisaObjectWitchLeyLineB, 61, 232.0, params, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
@@ -2272,7 +2272,7 @@ void Marisa::update_action()
             acceleration_y = 0.5f;
             attack_state.collision_result = CollisionHitConfirm;
         }
-        if (entry(3))
+        if (at_sequence_start(3))
             attack_state.collision_result = CollisionHitConfirm;
         return;
     case MarisaSkillStellarMissile:
@@ -2312,7 +2312,7 @@ void Marisa::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2336,7 +2336,7 @@ void Marisa::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2370,7 +2370,7 @@ void Marisa::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterFall);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -2393,7 +2393,7 @@ void Marisa::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2427,7 +2427,7 @@ void Marisa::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterFall);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -2497,7 +2497,7 @@ void Marisa::update_action()
                 return;
             }
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {0.0f, 0.0f, 4.0f};
             spawn_offset(MarisaObjectMeteonicDebris, -24, 95.0, params, 3);
         }
@@ -2535,7 +2535,7 @@ void Marisa::update_action()
                 return;
             }
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {0.0f, 0.0f, 4.0f};
             spawn_offset(MarisaObjectMeteonicDebris, -24, 95.0, params, 3);
         }
@@ -2566,7 +2566,7 @@ void Marisa::update_action()
         meteonic_debris_burst(true, true);
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(5)) {
+        if (at_sequence_start(5)) {
             set_action(FighterFall);
             return;
         }
@@ -2585,7 +2585,7 @@ void Marisa::update_action()
                 return;
             }
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {0.0f, 0.0f, 4.0f};
             spawn_offset(MarisaObjectMeteonicDebris, -23, 107.0, params, 3);
         }
@@ -2617,7 +2617,7 @@ void Marisa::update_action()
         meteonic_debris_burst(true, true);
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(5)) {
+        if (at_sequence_start(5)) {
             set_action(FighterFall);
             return;
         }
@@ -2636,7 +2636,7 @@ void Marisa::update_action()
                 return;
             }
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {0.0f, 0.0f, 4.0f};
             spawn_offset(MarisaObjectMeteonicDebris, -23, 107.0, params, 3);
         }
@@ -2684,7 +2684,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {0.0f, 0.0f, 4.0f};
             spawn_offset(MarisaObjectNarrowSpark, -24, 95.0, params, 3);
         }
@@ -2727,7 +2727,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {0.0f, 0.0f, 4.0f};
             spawn_offset(MarisaObjectNarrowSpark, -24, 95.0, params, 3);
         }
@@ -2778,11 +2778,11 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {0.0f, 0.0f, 4.0f};
             spawn_offset(MarisaObjectNarrowSpark, -48, 104.0, params, 3);
         }
-        if (entry(5)) {
+        if (at_sequence_start(5)) {
             set_action(FighterFall);
             return;
         }
@@ -2835,11 +2835,11 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {0.0f, 0.0f, 4.0f};
             spawn_offset(MarisaObjectNarrowSpark, -48, 104.0, params, 3);
         }
-        if (entry(5)) {
+        if (at_sequence_start(5)) {
             set_action(FighterFall);
             return;
         }
@@ -3073,7 +3073,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(5)) {
+        if (at_sequence_start(5)) {
             set_action(FighterFall);
             return;
         }
@@ -3161,7 +3161,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(5)) {
+        if (at_sequence_start(5)) {
             set_action(FighterFall);
             return;
         }
@@ -3216,7 +3216,7 @@ void Marisa::update_action()
             set_action(FighterStand);
         if (!sequence_index && frame_index == 2 && !frame_timer)
             spell_flash(-23, 94.0, 3);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             spawn_offset(MarisaObjectSparkCharge, -80, 130.0, 0, 0);
             play_character_sound(10);
             float params[3] = {0.0f, 0.0f, 0.0f};
@@ -3243,7 +3243,7 @@ void Marisa::update_action()
             set_action(FighterStand);
         if (!sequence_index && frame_index == 2 && !frame_timer)
             spell_flash(-23, 94.0, 3);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             spawn_offset(MarisaObjectSparkCharge, -80, 130.0, 0, 0);
             play_character_sound(10);
             float params[3] = {0.0f, 2.0f, 0.0f};
@@ -3274,7 +3274,7 @@ void Marisa::update_action()
             set_action(FighterStand);
         if (!sequence_index && frame_index == 3 && !frame_timer)
             spell_flash(18, 83.0, 5);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             spawn_offset(MarisaObjectSparkCharge, -80, 130.0, 0, 0);
             play_character_sound(11);
             float params[3] = {0.0f, 0.0f, 0.0f};
@@ -3356,7 +3356,7 @@ void Marisa::update_action()
             next_sequence_block();
             return;
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             play_character_sound(10);
             float params = 0.0f;
             spawn_offset(MarisaObjectDragonMeteor, -25, 150.0, &params, 1);
@@ -3418,7 +3418,7 @@ void Marisa::update_action()
             advance_weather_forecast();
             emit_effect(CommonEffectSpellCall, position_x - 0.0, position_y + 70.0, facing, 1);
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             attack_state.remaining_hits = 20;
             velocity_x = 30.0f;
             play_character_sound(13);
@@ -3479,7 +3479,7 @@ void Marisa::update_action()
             emit_effect(CommonEffectSpellCall, 66 * signed_facing() + position_x, position_y + 81.0,
                         facing, 1);
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {-80.0f, 0.0f, 2.0f};
             spawn_offset(MarisaObjectWitchLeyLineB, 61, 232.0, params, 3);
             emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
@@ -3518,7 +3518,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {0.0f, 0.0f, 1.0f};
             spawn_offset(MarisaObjectBlazingStar, 0, 0.0, params, 3);
             pending_time_stop = 40;
@@ -3556,13 +3556,13 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(5)) {
+        if (at_sequence_start(5)) {
             set_action(FighterStand);
             return;
         }
-        if (entry(1))
+        if (at_sequence_start(1))
             spell_flash(-23, 94.0, 1);
-        if (entry(6))
+        if (at_sequence_start(6))
             spell_flash(-25, 106.0, 1);
         if (sequence_index == 2 && frame_index == 2 && !frame_timer)
             count_0 = 1;
@@ -3606,11 +3606,11 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(5)) {
+        if (at_sequence_start(5)) {
             set_action(FighterFall);
             return;
         }
-        if (entry(1))
+        if (at_sequence_start(1))
             spell_flash(-23, 106.0, 1);
         if (sequence_index == 2 && frame_index == 2 && !frame_timer)
             count_0 = 1;
@@ -3638,7 +3638,7 @@ void Marisa::update_action()
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 9)
             spell_flash(-23, 94.0, 2);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             play_character_sound(20);
             float params[4] = {0.0f, 25.0f, 0.0f, 0.0f};
             velocity_x = -25.0f;
@@ -3663,7 +3663,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(5)) {
+        if (at_sequence_start(5)) {
             set_action(FighterStand);
             return;
         }
@@ -3674,7 +3674,7 @@ void Marisa::update_action()
                         facing, 1);
             use_hand_card(0, 1, 60);
         }
-        if (entry(6))
+        if (at_sequence_start(6))
             spell_flash(-25, 106.0, 4);
         if (!sequence_index && frame_index == 5 && !frame_timer) {
             count_0 = 1;
@@ -3788,7 +3788,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(4))
+        if (at_sequence_start(4))
             spawn_offset(MarisaObjectSparkCharge, -80, 130.0, 0, 0);
         if (!sequence_index && !frame_timer) {
             if (frame_index == 3)
@@ -3884,7 +3884,7 @@ void Marisa::update_action()
             set_action(FighterStoryIdle);
             return;
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -14.0f;
             velocity_y = 4.0f;
             dash_effects(true, 80.0, false);
@@ -3913,7 +3913,7 @@ void Marisa::update_action()
         }
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_y = 14.0f;
             velocity_x =
                 (static_cast<float>(static_cast<unsigned>(selector_random_roll(10)))) - 5.0;
@@ -3941,7 +3941,7 @@ void Marisa::update_action()
                 return;
             }
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             if (position_x < 640.0f)
                 target_x_4 =
                     (static_cast<float>(static_cast<unsigned>(selector_random_roll(360)))) + 700.0;
@@ -3986,7 +3986,7 @@ void Marisa::update_action()
             velocity_y = 14.0f;
             acceleration_y = 0.3f;
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3];
             switch (g_battle_difficulty) {
             case DifficultyLunatic: {
@@ -4100,7 +4100,7 @@ void Marisa::update_action()
             outgoing_push_x = ramp_0;
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (entry(1))
+        if (at_sequence_start(1))
             spawn_offset(MarisaObjectSparkCharge, -80, 130.0, 0, 0);
     }
         return;
@@ -4175,7 +4175,7 @@ void Marisa::update_action()
             outgoing_push_x = ramp_0;
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (entry(1))
+        if (at_sequence_start(1))
             spawn_offset(MarisaObjectSparkCharge, -80, 130.0, 0, 0);
     }
         return;

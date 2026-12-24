@@ -8,7 +8,6 @@
 
 using namespace th105;
 
-// 0x004E8060: initial state of each SakuyaObject action.
 namespace th105 {
 
 __forceinline static void select_requested_sequence(::SakuyaObject *entry)
@@ -30,6 +29,7 @@ __forceinline static float random_float(int n)
 }
 } // namespace th105
 
+// 0x004E8060: initial state of each SakuyaObject action.
 void SakuyaObject::finalize_action()
 {
     velocity_x = 0.0f;

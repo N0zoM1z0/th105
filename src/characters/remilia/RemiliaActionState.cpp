@@ -11,8 +11,7 @@
 
 using namespace th105;
 
-// 0x00545090: per-frame behaviour of Remilia's current action.
-__forceinline bool Remilia::entry(short seq)
+__forceinline bool Remilia::at_sequence_start(short seq)
 {
     return !sequence_time && !frame_timer && !frame_index && sequence_index == seq;
 }
@@ -95,7 +94,7 @@ __forceinline void Remilia::normal_jump(float vx, float vy)
         }
     }
     advance_animation();
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         velocity_x = vx;
         velocity_y = vy;
         acceleration_y = 0.95f;
@@ -137,7 +136,7 @@ __forceinline void Remilia::recovery_jump(float vx, float vy)
     }
     if (sequence_index == 3 && frame_index == 2 && !frame_timer)
         ground_face();
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         velocity_y = vy;
         velocity_x = vx;
         acceleration_y = 0.75f;
@@ -235,7 +234,7 @@ __forceinline void Remilia::air_shot_b(float low, float high, int x, double y)
     }
     if (advance_animation())
         set_action(FighterStand);
-    if (entry(1) || entry(2)) {
+    if (at_sequence_start(1) || at_sequence_start(2)) {
         set_action(FighterFall);
         return;
     }
@@ -329,7 +328,7 @@ __forceinline void Remilia::ground_servant_flier(unsigned &control, float speed)
         button_held = 0;
     if (advance_animation())
         set_action(FighterStand);
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         set_action(FighterStand);
         return;
     }
@@ -358,7 +357,7 @@ __forceinline void Remilia::ground_chain_gang(unsigned &control)
     }
     if (advance_animation())
         set_action(FighterStand);
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         float params[4] = {0.0f, 0.0f, 0.0f, 0.0f};
         spawn_offset(RemiliaObjectChainGang, 20, 100.0, params, 4);
         params[SpawnParamVariant] = 1.0f;
@@ -420,7 +419,7 @@ __forceinline void Remilia::ground_demons_dinner_fork(unsigned &control, double 
         button_held = 0;
     if (advance_animation())
         set_action(FighterStand);
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         set_action(FighterStand);
         return;
     }
@@ -527,15 +526,15 @@ __forceinline void Remilia::diving_sealing_fear(float vx)
     attack_state.skill_index = RemiliaLevelSealingFear;
     if (advance_animation())
         set_action(FighterStand);
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         consume_spirit(200, 120);
         play_character_sound(13);
         velocity_x = vx;
         velocity_y = (700.0 - position_y) * 0.05f;
     }
-    if (entry(2))
+    if (at_sequence_start(2))
         zero_velocity_acceleration();
-    if (entry(3)) {
+    if (at_sequence_start(3)) {
         float params[3] = {0.0f, 0.0f, 2.0f};
         spawn_owned_object_via_manager(RemiliaObjectSealingFear, position_x, position_y, facing, 1,
                                        params, 3);
@@ -716,7 +715,7 @@ __forceinline void Remilia::teleport_story_vampire_swoop(float vx, float vy)
             acceleration_y = 0.3f;
         }
     }
-    if (entry(1)) {
+    if (at_sequence_start(1)) {
         velocity_x = vx;
         velocity_y = vy;
     }
@@ -756,6 +755,7 @@ __forceinline void Remilia::burst_story_remilia_stalker(float *params, int count
     }
 }
 
+// 0x00545090: per-frame behaviour of Remilia's current action.
 void Remilia::update_action()
 {
     default_center_x = 0;
@@ -867,7 +867,7 @@ void Remilia::update_action()
             if (input_vertical > 0)
                 set_action(FighterCrouchDown);
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             carry_dash_momentum = 0;
             velocity_x = 15.0f;
             velocity_y = 25.0f;
@@ -898,7 +898,7 @@ void Remilia::update_action()
             if (input_vertical > 0)
                 set_action(FighterCrouchDown);
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -22.0f;
             velocity_y = 40.0f;
             acceleration_y = 6.0f;
@@ -916,12 +916,12 @@ void Remilia::update_action()
         }
         if (advance_animation())
             set_action(FighterFall);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 30.0f;
             velocity_y = -4.0f;
             dash_effects(false, 110.0, true);
         }
-        if (entry(2))
+        if (at_sequence_start(2))
             face_opponent_and_flip_horizontal_velocity();
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
             velocity_x = 10.0f;
@@ -940,12 +940,12 @@ void Remilia::update_action()
         }
         if (advance_animation())
             set_action(FighterFall);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -30.0f;
             velocity_y = 2.0f;
             dash_effects(false, 110.0, true);
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             velocity_x = -10.0f;
             velocity_y = 2.0f;
             acceleration_y = 0.5f;
@@ -983,7 +983,7 @@ void Remilia::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 0.0f;
         velocity_y = 23.0f;
@@ -1010,7 +1010,7 @@ void Remilia::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 14.0f;
         velocity_y = 17.5f;
@@ -1037,7 +1037,7 @@ void Remilia::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = -14.0f;
         velocity_y = 17.5f;
@@ -1064,7 +1064,7 @@ void Remilia::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 3.0f;
         velocity_y = 23.0f;
@@ -1091,7 +1091,7 @@ void Remilia::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 14.0f;
         velocity_y = 17.5f;
@@ -1124,11 +1124,11 @@ void Remilia::update_action()
             set_action(FighterFall);
             return;
         }
-        if (entry(4)) {
+        if (at_sequence_start(4)) {
             set_action(FighterFall);
             return;
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             if (weather == WEATHER_SUNNY)
                 consume_spirit(100, 45);
             else
@@ -1150,10 +1150,10 @@ void Remilia::update_action()
             velocity_y = lookup_orientation_sine_quantized_abs(angle_1) * 4.0;
             face_opponent_and_flip_horizontal_velocity();
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             reset_transform();
             select_sequence(3);
-        } else if (entry(3))
+        } else if (at_sequence_start(3))
             reset_transform();
         return;
 
@@ -1171,7 +1171,7 @@ void Remilia::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             set_action(FighterStand);
         return;
     case FighterBorderEscapeJump:
@@ -1193,7 +1193,7 @@ void Remilia::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 0.0f;
         velocity_y = 22.5f;
@@ -1220,7 +1220,7 @@ void Remilia::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 14.0f;
         velocity_y = 17.5f;
@@ -1247,7 +1247,7 @@ void Remilia::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = -14.0f;
         velocity_y = 17.5f;
@@ -1260,7 +1260,7 @@ void Remilia::update_action()
         carry_dash_momentum = 1;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1) && !count_0) {
+        if (at_sequence_start(1) && !count_0) {
             velocity_x = 8.0f;
             dash_effects(false, 80.0, true);
         }
@@ -1305,7 +1305,7 @@ void Remilia::update_action()
             acceleration_y = 0.0f;
             return;
         }
-        if (entry(1) && !flag_0) {
+        if (at_sequence_start(1) && !flag_0) {
             flag_0 = 1;
             velocity_x = -15.0f;
             velocity_y = 4.5f;
@@ -1324,12 +1324,12 @@ void Remilia::update_action()
         }
         if (advance_animation())
             set_action(FighterFall);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -30.0f;
             velocity_y = 2.0f;
             dash_effects(false, 110.0, true);
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             velocity_x = -10.0f;
             velocity_y = 2.0f;
             acceleration_y = 0.5f;
@@ -1347,12 +1347,12 @@ void Remilia::update_action()
         }
         if (advance_animation())
             set_action(FighterFall);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 30.0f;
             velocity_y = -4.0f;
             dash_effects(false, 110.0, true);
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             velocity_x = 10.0f;
             velocity_y = -4.0f;
             acceleration_y = 0.5f;
@@ -1403,7 +1403,7 @@ void Remilia::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1518,11 +1518,11 @@ void Remilia::update_action()
         }
         if (advance_animation())
             set_action(FighterFall);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterStand);
             zero_velocity_acceleration();
             return;
@@ -1646,7 +1646,7 @@ void Remilia::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1685,7 +1685,7 @@ void Remilia::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1720,7 +1720,7 @@ void Remilia::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1776,7 +1776,7 @@ void Remilia::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1803,7 +1803,7 @@ void Remilia::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 7 && button_held)
             charge(-140, 160.0);
@@ -1831,7 +1831,7 @@ void Remilia::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1) || entry(2)) {
+        if (at_sequence_start(1) || at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -1872,7 +1872,7 @@ void Remilia::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1) || entry(2)) {
+        if (at_sequence_start(1) || at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -1913,7 +1913,7 @@ void Remilia::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1) || entry(2)) {
+        if (at_sequence_start(1) || at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -1984,7 +1984,7 @@ void Remilia::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             ring_demon_lord_walk_a();
             velocity_x = 30.0f;
             velocity_y = 12.0f;
@@ -2017,7 +2017,7 @@ void Remilia::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             ring_demon_lord_walk_a();
             velocity_x = 17.5f;
             velocity_y = 12.0f;
@@ -2026,11 +2026,11 @@ void Remilia::update_action()
             charge_card_gauge(50);
             play_character_sound(10);
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
-        if (entry(4)) {
+        if (at_sequence_start(4)) {
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
             ring_demon_lord_walk_a();
@@ -2039,7 +2039,7 @@ void Remilia::update_action()
             acceleration_y = 2.0f;
             play_character_sound(10);
         }
-        if (entry(5)) {
+        if (at_sequence_start(5)) {
             set_action(FighterFall);
             return;
         }
@@ -2056,19 +2056,19 @@ void Remilia::update_action()
             decelerate(0.7f, false);
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterStand);
             return;
         }
-        if (entry(3)) {
+        if (at_sequence_start(3)) {
             set_action(FighterStand);
             return;
         }
-        if (entry(4)) {
+        if (at_sequence_start(4)) {
             set_action(FighterStand);
             return;
         }
@@ -2184,7 +2184,7 @@ void Remilia::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             charge_card_gauge(50);
             consume_spirit(200, 120);
             play_character_sound(12);
@@ -2195,7 +2195,7 @@ void Remilia::update_action()
             spawn_owned_object_via_manager(RemiliaObjectDemonLordCradle, position_x, position_y,
                                            facing, 1, params, 3);
         }
-        if (entry(4))
+        if (at_sequence_start(4))
             velocity_x *= 0.5;
         return;
     case RemiliaSkillDemonLordCradle + SkillStrong:
@@ -2222,7 +2222,7 @@ void Remilia::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             charge_card_gauge(50);
             consume_spirit(200, 120);
             play_character_sound(12);
@@ -2233,7 +2233,7 @@ void Remilia::update_action()
             spawn_owned_object_via_manager(RemiliaObjectDemonLordCradle, position_x, position_y,
                                            facing, 1, params, 3);
         }
-        if (entry(4))
+        if (at_sequence_start(4))
             velocity_x *= 0.5;
         return;
     case RemiliaSkillRocketKickUp:
@@ -2260,7 +2260,7 @@ void Remilia::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterFall);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -2292,7 +2292,7 @@ void Remilia::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             flag_0 = 1;
             consume_spirit(200, 120);
             velocity_x = -25.0f;
@@ -2300,7 +2300,7 @@ void Remilia::update_action()
             acceleration_y = 0.3f;
             play_character_sound(13);
         }
-        if (entry(4)) {
+        if (at_sequence_start(4)) {
             aim_shot_b(10.0f, 70.0f);
             set_velocity_polar(angle_2, 50.0f);
             charge_card_gauge(50);
@@ -2411,7 +2411,7 @@ void Remilia::update_action()
             count_0 = 1;
         return;
     case RemiliaSpellRedNightlessCastle:
-        if (entry(0))
+        if (at_sequence_start(0))
             spell_flash(0, 200.0, 3);
         if (sequence_index == 6)
             resolve_stage_surface_landing_transition();
@@ -2434,9 +2434,9 @@ void Remilia::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             velocity_y = 0.0f;
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(RemiliaObjectRedNightlessCastle, position_x,
                                            stage_surface_height_at_x(this), facing, 1, params, 3);
@@ -2444,7 +2444,7 @@ void Remilia::update_action()
         }
         return;
     case RemiliaSpellHeartBreak:
-        if (entry(0)) {
+        if (at_sequence_start(0)) {
             spell_flash(-14, 190.0, 2);
             play_character_sound(52);
             float params[3] = {0.0f, 0.0f, 0.0f};
@@ -2497,7 +2497,7 @@ void Remilia::update_action()
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 3)
             spell_flash(-53, 76.0, 2);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 15.0f;
             velocity_y = 15.0f;
             play_character_sound(54);
@@ -2541,11 +2541,11 @@ void Remilia::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             velocity_y = 0.0f;
         if (!sequence_index && !frame_timer && frame_index == 3)
             spell_flash(0, 200.0, 5);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(RemiliaObjectScarletDevil, position_x,
                                            stage_surface_height_at_x(this), facing, 1, params, 3);
@@ -2558,7 +2558,7 @@ void Remilia::update_action()
         }
         return;
     case RemiliaSpellSpearTheGungnir:
-        if (entry(0)) {
+        if (at_sequence_start(0)) {
             spell_flash(-14, 190.0, 4);
             play_character_sound(52);
             float params[3] = {0.0f, 0.0f, 0.0f};
@@ -2613,7 +2613,7 @@ void Remilia::update_action()
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 3)
             spell_flash(-53, 76.0, 5);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 27.5f;
             velocity_y = 15.0f;
             play_character_sound(55);
@@ -2628,14 +2628,14 @@ void Remilia::update_action()
             resolve_stage_surface_landing_transition();
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             flag_0 = 1;
             velocity_x = -25.0f;
             velocity_y = 25.0f;
             acceleration_y = 0.3f;
             play_character_sound(13);
         }
-        if (entry(4)) {
+        if (at_sequence_start(4)) {
             velocity_x = 50.0f;
             velocity_y -= 25.0;
             play_character_sound(55);
@@ -2694,7 +2694,7 @@ void Remilia::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             aim_unbounded();
         if (!sequence_index && !frame_timer && frame_index == 3)
             spell_flash(-53, 76.0, 3);
@@ -2777,7 +2777,7 @@ void Remilia::update_action()
             set_action(FighterStoryIdle);
             return;
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -14.0f;
             velocity_y = 4.0f;
             dash_effects(true, 80.0, false);
@@ -2905,7 +2905,7 @@ void Remilia::update_action()
         }
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (entry(1))
+        if (at_sequence_start(1))
             aim_unbounded();
         return;
     }
@@ -2928,9 +2928,9 @@ void Remilia::update_action()
         }
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (entry(1))
+        if (at_sequence_start(1))
             velocity_y = 0.0f;
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(RemiliaObjectRedNightlessCastle, position_x,
                                            stage_surface_height_at_x(this), facing, 1, params, 3);
@@ -3095,7 +3095,7 @@ void Remilia::update_action()
         }
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             play_character_sound(13);
             velocity_x = 0.0f;
             velocity_y = 40.0f;
@@ -3106,7 +3106,7 @@ void Remilia::update_action()
             resolve_stage_surface_landing_transition();
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             flag_0 = 1;
             velocity_x = -30.0f;
             velocity_y =
@@ -3114,7 +3114,7 @@ void Remilia::update_action()
             acceleration_y = 0.3f;
             play_character_sound(13);
         }
-        if (entry(4)) {
+        if (at_sequence_start(4)) {
             aim_shot_b(10.0f, 70.0f);
             angle_2 = 0.0f;
             set_velocity_polar(0.0f, 50.0f);
@@ -3233,7 +3233,7 @@ void Remilia::update_action()
             set_action(RemiliaRemiliaStalkerFollowUp);
             facing = -1;
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = (640.0 - position_x) / 30.0 * facing;
             velocity_y = 15.0f;
             acceleration_y = 1.0f;
@@ -3390,7 +3390,7 @@ void Remilia::update_action()
             set_action(RemiliaRemiliaStalkerFollowUp);
             face_opponent_and_flip_horizontal_velocity();
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 0.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.3f;

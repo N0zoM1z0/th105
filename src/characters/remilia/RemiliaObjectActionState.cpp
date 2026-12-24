@@ -1,4 +1,3 @@
-// 0x00557690: per-frame behaviour of each RemiliaObject action.
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include <stddef.h>
@@ -52,6 +51,7 @@ __forceinline static float random_float(int n)
 
 } // namespace th105
 
+// 0x00557690: per-frame behaviour of each RemiliaObject action.
 void RemiliaObject::update_action()
 {
     switch (current_action) {
@@ -121,7 +121,7 @@ void RemiliaObject::update_action()
                 retire();
                 return;
             }
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
+            if (AT_SEQUENCE_START(0)) {
                 replace_secondary_animation(991, 20, 20, 1, RenderBlendAdditive);
             }
             if (attack_state.collision_result == CollisionGrazed && ++graze_count < 10) {
@@ -227,9 +227,9 @@ void RemiliaObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             retire();
         return;
 
@@ -396,7 +396,7 @@ void RemiliaObject::update_action()
                 params[SpawnParamOrdinal3] = spawn_params[SpawnParamOrdinal3] + 1.0;
                 if (sequence_index == 1) {
                     params[SpawnParamVariant] = 2;
-                    SPAWN_AT(
+                    SPAWN_UNPARENTED_AT(
                         RemiliaObjectChainGang,
                         lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                                 28.0 * facing +
@@ -407,7 +407,7 @@ void RemiliaObject::update_action()
                         1, 4);
                 } else {
                     params[SpawnParamVariant] = 1;
-                    SPAWN_AT(
+                    SPAWN_UNPARENTED_AT(
                         RemiliaObjectChainGang,
                         lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                                 28.0 * facing +
@@ -418,14 +418,14 @@ void RemiliaObject::update_action()
                         1, 4);
                 }
                 params[SpawnParamVariant] = 3;
-                SPAWN_AT(RemiliaObjectChainGang,
-                         lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                 28.0 * facing +
-                             position_x,
-                         lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                 28.0 +
-                             position_y,
-                         1, 4);
+                SPAWN_UNPARENTED_AT(
+                    RemiliaObjectChainGang,
+                    lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                            28.0 * facing +
+                        position_x,
+                    lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * 28.0 +
+                        position_y,
+                    1, 4);
                 next_sequence_frame();
             }
             if (sequence_time >= 90) {
@@ -434,14 +434,14 @@ void RemiliaObject::update_action()
                 params[SpawnParamSpeed] = 0;
                 params[SpawnParamVariant] = 4;
                 params[SpawnParamOrdinal3] = 0;
-                SPAWN_AT(RemiliaObjectChainGang,
-                         lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                 28.0 * facing +
-                             position_x,
-                         lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                 28.0 +
-                             position_y,
-                         1, 4);
+                SPAWN_UNPARENTED_AT(
+                    RemiliaObjectChainGang,
+                    lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                            28.0 * facing +
+                        position_x,
+                    lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * 28.0 +
+                        position_y,
+                    1, 4);
                 owner_character->play_character_sound(17);
                 retire();
                 return;
@@ -705,9 +705,10 @@ void RemiliaObject::update_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 5;
-            SPAWN_AT(RemiliaObjectSealingFear,
-                     (static_cast<unsigned>(selector_random_roll(40))) + position_x - 20.0,
-                     position_y, 1, 3);
+            SPAWN_UNPARENTED_AT(RemiliaObjectSealingFear,
+                                (static_cast<unsigned>(selector_random_roll(40))) + position_x -
+                                    20.0,
+                                position_y, 1, 3);
             break;
         }
         case 6: {
@@ -734,9 +735,10 @@ void RemiliaObject::update_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 7;
-            SPAWN_AT(RemiliaObjectSealingFear,
-                     (static_cast<unsigned>(selector_random_roll(40))) + position_x - 20.0,
-                     position_y, 1, 3);
+            SPAWN_UNPARENTED_AT(RemiliaObjectSealingFear,
+                                (static_cast<unsigned>(selector_random_roll(40))) + position_x -
+                                    20.0,
+                                position_y, 1, 3);
             break;
         }
         case 5:
@@ -757,11 +759,11 @@ void RemiliaObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
+        if (AT_SEQUENCE_START(5)) {
             retire();
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 7) {
+        if (AT_SEQUENCE_START(7)) {
             retire();
             return;
         }
@@ -1270,7 +1272,7 @@ void RemiliaObject::update_action()
                 params[SpawnParamOrdinal3] = spawn_params[SpawnParamOrdinal3] + 1.0;
                 if (sequence_index == 1) {
                     params[SpawnParamVariant] = 2;
-                    SPAWN_AT(
+                    SPAWN_UNPARENTED_AT(
                         RemiliaObjectMiserableFate,
                         lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                                 28.0 * facing +
@@ -1281,7 +1283,7 @@ void RemiliaObject::update_action()
                         1, 4);
                 } else {
                     params[SpawnParamVariant] = 1;
-                    SPAWN_AT(
+                    SPAWN_UNPARENTED_AT(
                         RemiliaObjectMiserableFate,
                         lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                                 28.0 * facing +
@@ -1292,14 +1294,14 @@ void RemiliaObject::update_action()
                         1, 4);
                 }
                 params[SpawnParamVariant] = 3;
-                SPAWN_AT(RemiliaObjectMiserableFate,
-                         lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                 28.0 * facing +
-                             position_x,
-                         lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                 28.0 +
-                             position_y,
-                         1, 4);
+                SPAWN_UNPARENTED_AT(
+                    RemiliaObjectMiserableFate,
+                    lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                            28.0 * facing +
+                        position_x,
+                    lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * 28.0 +
+                        position_y,
+                    1, 4);
                 next_sequence_frame();
             }
             if (sequence_time >= 30) {
@@ -1308,14 +1310,14 @@ void RemiliaObject::update_action()
                 params[SpawnParamSpeed] = 0;
                 params[SpawnParamVariant] = 4;
                 params[SpawnParamOrdinal3] = 0;
-                SPAWN_AT(RemiliaObjectMiserableFate,
-                         lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                 28.0 * facing +
-                             position_x,
-                         lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                 28.0 +
-                             position_y,
-                         1, 4);
+                SPAWN_UNPARENTED_AT(
+                    RemiliaObjectMiserableFate,
+                    lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                            28.0 * facing +
+                        position_x,
+                    lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * 28.0 +
+                        position_y,
+                    1, 4);
                 owner_character->play_character_sound(17);
                 retire();
                 return;
@@ -1412,7 +1414,7 @@ void RemiliaObject::update_action()
                 params[SpawnParamOrdinal3] = spawn_params[SpawnParamOrdinal3] + 1.0;
                 if (sequence_index == 1) {
                     params[SpawnParamVariant] = 2;
-                    SPAWN_AT(
+                    SPAWN_UNPARENTED_AT(
                         RemiliaStoryObjectMiserableFate,
                         lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                                 28.0 * facing +
@@ -1423,7 +1425,7 @@ void RemiliaObject::update_action()
                         1, 4);
                 } else {
                     params[SpawnParamVariant] = 1;
-                    SPAWN_AT(
+                    SPAWN_UNPARENTED_AT(
                         RemiliaStoryObjectMiserableFate,
                         lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
                                 28.0 * facing +
@@ -1434,14 +1436,14 @@ void RemiliaObject::update_action()
                         1, 4);
                 }
                 params[SpawnParamVariant] = 3;
-                SPAWN_AT(RemiliaStoryObjectMiserableFate,
-                         lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                 28.0 * facing +
-                             position_x,
-                         lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                 28.0 +
-                             position_y,
-                         1, 4);
+                SPAWN_UNPARENTED_AT(
+                    RemiliaStoryObjectMiserableFate,
+                    lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                            28.0 * facing +
+                        position_x,
+                    lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * 28.0 +
+                        position_y,
+                    1, 4);
                 next_sequence_frame();
             }
             if (sequence_time >= 45) {
@@ -1450,14 +1452,14 @@ void RemiliaObject::update_action()
                 params[SpawnParamSpeed] = 0;
                 params[SpawnParamVariant] = 4;
                 params[SpawnParamOrdinal3] = 0;
-                SPAWN_AT(RemiliaStoryObjectMiserableFate,
-                         lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                 28.0 * facing +
-                             position_x,
-                         lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                                 28.0 +
-                             position_y,
-                         1, 4);
+                SPAWN_UNPARENTED_AT(
+                    RemiliaStoryObjectMiserableFate,
+                    lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                            28.0 * facing +
+                        position_x,
+                    lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) * 28.0 +
+                        position_y,
+                    1, 4);
                 owner_character->play_character_sound(17);
                 retire();
                 return;
@@ -1576,9 +1578,10 @@ void RemiliaObject::update_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 5;
-            SPAWN_AT(RemiliaStoryObjectBombardNight,
-                     (static_cast<unsigned>(selector_random_roll(40))) + position_x - 20.0,
-                     position_y, 1, 3);
+            SPAWN_UNPARENTED_AT(RemiliaStoryObjectBombardNight,
+                                (static_cast<unsigned>(selector_random_roll(40))) + position_x -
+                                    20.0,
+                                position_y, 1, 3);
             break;
         }
         case 5:
@@ -1681,7 +1684,7 @@ void RemiliaObject::update_action()
                 retire();
                 return;
             }
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
+            if (AT_SEQUENCE_START(0)) {
                 replace_secondary_animation(991, 20, 10, 1, RenderBlendAdditive);
             }
             if (attack_state.collision_result == CollisionGrazed) {
@@ -1818,7 +1821,7 @@ void RemiliaObject::update_action()
             }
             break;
         case 1:
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+            if (AT_SEQUENCE_START(1)) {
                 replace_secondary_animation(991, 60, 10, 1, RenderBlendAdditive);
             }
             if (owner_character->attack_state.health <= 0) {

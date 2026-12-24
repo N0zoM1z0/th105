@@ -21,7 +21,6 @@
 
 using namespace th105;
 
-// 0x0063D3E0: per-frame behaviour of Tenshi's current action.
 __forceinline void Tenshi::idle_motion()
 {
     if (!carry_dash_momentum)
@@ -211,6 +210,7 @@ __forceinline short Tenshi::current_card_id()
     return hand[0].record_id;
 }
 
+// 0x0063D3E0: per-frame behaviour of Tenshi's current action.
 void Tenshi::update_action()
 {
     default_center_x = 0;
@@ -804,7 +804,7 @@ void Tenshi::update_action()
         if (sequence_time == 0) {
             if (frame_timer == 0 && frame_index == 0 && sequence_index == 1)
                 play_shared_sound(SystemSoundDash);
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 6) {
+            if (AT_SEQUENCE_START(6)) {
                 set_action(FighterFall);
                 return;
             }
@@ -3608,10 +3608,4 @@ void Tenshi::update_action()
 }
 
 namespace th105 {
-#undef B
-#undef C
-#undef S
-#undef U
-#undef I
-#undef F
 }

@@ -9,8 +9,7 @@
 
 using namespace th105;
 
-// Komachi's story commands.
-
+// Komachi's scenario commands: the opening, story and ending scripts call this.
 unsigned char Komachi::handle_character_event(int event_code)
 {
     switch (event_code) {

@@ -9,8 +9,7 @@
 
 using namespace th105;
 
-// View of the Character fields and virtual slots used by Reimu's story commands.
-
+// Reimu's scenario commands: the opening, story and ending scripts call this.
 unsigned char Reimu::handle_character_event(int event_code)
 {
     switch (event_code) {

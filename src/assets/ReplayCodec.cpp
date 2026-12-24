@@ -7,8 +7,8 @@ namespace th105 {
 typedef char ReplayZStreamSize[sizeof(z_stream) == 56 ? 1 : -1];
 typedef char ReplayZStreamAlignment[__alignof(z_stream) == 4 ? 1 : -1];
 typedef char ReplayZStreamOutput[offsetof(z_stream, avail_out) == 16 ? 1 : -1];
-// An early failure does not call End.
 
+// An early failure returns 0 without calling deflateEnd or inflateEnd.
 unsigned __cdecl encode_score_payload(const unsigned char *input, unsigned length,
                                       unsigned char *output, unsigned capacity)
 {

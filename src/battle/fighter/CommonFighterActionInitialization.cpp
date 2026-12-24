@@ -78,8 +78,7 @@ void CharacterEx::initialize_common_action_entry()
     case FighterStandingHitFirst + 3:
         work_short_0 = 0;
         work_short_1 = 0;
-        // The raw case53 prefix falls into the separate case52 literal load.
-
+        // Falls through.
     case FighterStandingHitFirst + 2:
         velocity_x = -25.0f;
         velocity_y = 0;

@@ -29,8 +29,8 @@ struct AttackBounds {
 
 // Every target construction of the base calls its out-of-line constructor at
 // 0x00421FF0, which constructs the inline animation state.
-// The state below is the layout AnimationSpriteState also describes for
-// views that address it from outside an object.
+// AnimationSpriteState describes the same layout for code that addresses it
+// from outside an object.
 class AnimationObjectBase {
 public:
     AnimationObjectBase();

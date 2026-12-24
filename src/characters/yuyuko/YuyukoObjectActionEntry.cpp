@@ -1,4 +1,3 @@
-// 0x00578000: initial state of each YuyukoObject action.
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/collision/OutcomeRandom.hpp"
@@ -12,7 +11,7 @@ using namespace th105;
 
 namespace th105 {
 
-#define JITTER()                                        \
+#define RANDOMIZE_SPIN()                                \
     {                                                   \
         float const product = random_float(100) * 0.1f; \
         spin_0 = product - 5.0;                         \
@@ -25,6 +24,7 @@ __forceinline static float random_float(int n)
 
 } // namespace th105
 
+// 0x00578000: initial state of each YuyukoObject action.
 void YuyukoObject::finalize_action()
 {
     velocity_x = 0;
@@ -56,7 +56,7 @@ void YuyukoObject::finalize_action()
             SPAWN_PARENTED(YuyukoObjectShotB, -1, 3);
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
-            JITTER();
+            RANDOMIZE_SPIN();
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             SCALE_RANDOMLY_INLINE(10, 0.1f, 0.5);
         }
@@ -100,8 +100,8 @@ void YuyukoObject::finalize_action()
             SPAWN_PARENTED(YuyukoObjectYuukochou, -1, 3);
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
-            JITTER();
-            JITTER();
+            RANDOMIZE_SPIN();
+            RANDOMIZE_SPIN();
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             SCALE_RANDOMLY_INLINE(10, 0.1f, 0.5);
         }
@@ -121,8 +121,8 @@ void YuyukoObject::finalize_action()
             SPAWN_PARENTED(YuyukoObjectKoushiNoRei, 1, 3);
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
-            JITTER();
-            JITTER();
+            RANDOMIZE_SPIN();
+            RANDOMIZE_SPIN();
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             SCALE_RANDOMLY_INLINE(10, 0.1f, 0.5);
         }
@@ -171,7 +171,7 @@ void YuyukoObject::finalize_action()
         if (sequence_index == 1 || sequence_index == 4 || sequence_index == 5)
             attack_state.remaining_hits = 1;
         if (sequence_index == 2) {
-            JITTER();
+            RANDOMIZE_SPIN();
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             SCALE_RANDOMLY_INLINE(10, 0.1f, 0.5);
         }
@@ -202,8 +202,8 @@ void YuyukoObject::finalize_action()
             SPAWN_PARENTED(YuyukoObjectAgehaYari, -1, 3);
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
-            JITTER();
-            JITTER();
+            RANDOMIZE_SPIN();
+            RANDOMIZE_SPIN();
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             SCALE_RANDOMLY_INLINE(10, 0.1f, 0.5);
         }
@@ -268,8 +268,8 @@ void YuyukoObject::finalize_action()
             rotation_z = random_float(360);
         }
         if (sequence_index == 1) {
-            JITTER();
-            JITTER();
+            RANDOMIZE_SPIN();
+            RANDOMIZE_SPIN();
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             SCALE_RANDOMLY_INLINE(10, 0.1f, 0.5);
         }
@@ -289,8 +289,8 @@ void YuyukoObject::finalize_action()
             return;
         }
         if (sequence_index >= 1 && sequence_index <= 4) {
-            JITTER();
-            JITTER();
+            RANDOMIZE_SPIN();
+            RANDOMIZE_SPIN();
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             SCALE_RANDOMLY_INLINE(10, 0.1f, 0.5);
         }
@@ -328,8 +328,8 @@ void YuyukoObject::finalize_action()
             spin_0 = 2;
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
-            JITTER();
-            JITTER();
+            RANDOMIZE_SPIN();
+            RANDOMIZE_SPIN();
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             SCALE_RANDOMLY_INLINE(10, 0.1f, 0.5);
         }
@@ -393,8 +393,8 @@ void YuyukoObject::finalize_action()
             spin_0 = 2;
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
-            JITTER();
-            JITTER();
+            RANDOMIZE_SPIN();
+            RANDOMIZE_SPIN();
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             SCALE_RANDOMLY_INLINE(10, 0.1f, 0.5);
         }
@@ -429,14 +429,14 @@ void YuyukoObject::finalize_action()
             ease_0 = 1;
         }
         if (sequence_index == 5) {
-            JITTER();
-            JITTER();
+            RANDOMIZE_SPIN();
+            RANDOMIZE_SPIN();
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             SCALE_RANDOMLY_INLINE(10, 0.1f, 0.5);
         }
         if (sequence_index == 5) {
-            JITTER();
-            JITTER();
+            RANDOMIZE_SPIN();
+            RANDOMIZE_SPIN();
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             SCALE_RANDOMLY_INLINE(10, 0.1f, 0.5);
         }
@@ -465,7 +465,7 @@ void YuyukoObject::finalize_action()
         if (sequence_index == 4)
             color_alpha = 0;
         if (sequence_index == 5) {
-            JITTER();
+            RANDOMIZE_SPIN();
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             SCALE_RANDOMLY_INLINE(10, 0.1f, 0.5);
         }
@@ -476,7 +476,7 @@ void YuyukoObject::finalize_action()
         if (sequence_index == 7)
             attack_state.remaining_hits = 1;
         if (sequence_index == 9) {
-            JITTER();
+            RANDOMIZE_SPIN();
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             SCALE_RANDOMLY_INLINE(15, 0.1f, 1.0);
         }
@@ -493,8 +493,8 @@ void YuyukoObject::finalize_action()
             SPAWN_PARENTED(YuyukoObjectChouNoHane, -1, 3);
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
-            JITTER();
-            JITTER();
+            RANDOMIZE_SPIN();
+            RANDOMIZE_SPIN();
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             SCALE_RANDOMLY_INLINE(10, 0.1f, 0.5);
         }
@@ -515,8 +515,8 @@ void YuyukoObject::finalize_action()
             SPAWN_PARENTED(YuyukoObjectAgehaYari, -1, 3);
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
-            JITTER();
-            JITTER();
+            RANDOMIZE_SPIN();
+            RANDOMIZE_SPIN();
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             SCALE_RANDOMLY_INLINE(10, 0.1f, 0.5);
         }
@@ -602,8 +602,8 @@ void YuyukoObject::finalize_action()
             SPAWN_PARENTED(YuyukoStoryObjectChouNoHaneChild, -1, 3);
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
-            JITTER();
-            JITTER();
+            RANDOMIZE_SPIN();
+            RANDOMIZE_SPIN();
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             SCALE_RANDOMLY_INLINE(10, 0.1f, 0.5);
         }
@@ -657,6 +657,6 @@ void YuyukoObject::finalize_action()
 
 namespace th105 {
 
-#undef JITTER
+#undef RANDOMIZE_SPIN
 
 } // namespace th105

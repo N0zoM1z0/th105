@@ -12,9 +12,7 @@
 
 using namespace th105;
 
-// 0x00598990: per-frame behaviour of Suika's current action.
-
-__forceinline bool Suika::entry(short seq)
+__forceinline bool Suika::at_sequence_start(short seq)
 {
     return !sequence_time && !frame_timer && !frame_index && sequence_index == seq;
 }
@@ -387,6 +385,7 @@ __forceinline void Suika::update_oriented_velocity()
     set_velocity_polar(angle_2, speed_1);
 }
 
+// 0x00598990: per-frame behaviour of Suika's current action.
 void Suika::update_action()
 {
     default_center_x = 0;
@@ -451,7 +450,7 @@ void Suika::update_action()
             }
         }
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 0.0f;
             velocity_y = 16.0f;
             acceleration_y = 0.75f;
@@ -473,7 +472,7 @@ void Suika::update_action()
             }
         }
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 8.0f;
             velocity_y = 16.0f;
             acceleration_y = 0.75f;
@@ -495,7 +494,7 @@ void Suika::update_action()
             }
         }
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -8.0f;
             velocity_y = 16.0f;
             acceleration_y = 0.75f;
@@ -536,7 +535,7 @@ void Suika::update_action()
             if (input_vertical > 0)
                 set_action(FighterCrouchDown);
         }
-        if (entry(1))
+        if (at_sequence_start(1))
             velocity_x = 11.0f;
         if (!sequence_time && !frame_timer && !frame_index) {
             if (sequence_index != 2)
@@ -559,7 +558,7 @@ void Suika::update_action()
             if (input_vertical > 0)
                 set_action(FighterCrouchDown);
         }
-        if (entry(1))
+        if (at_sequence_start(1))
             velocity_x = -11.0f;
         if (!sequence_time && !frame_timer && !frame_index) {
             if (sequence_index != 2)
@@ -651,7 +650,7 @@ void Suika::update_action()
             acceleration_y = 0.5f;
             dash_effects(false, 110.0, true);
         }
-        if (entry(2))
+        if (at_sequence_start(2))
             face_opponent_and_flip_horizontal_velocity();
         return;
     case FighterAirDashBack:
@@ -676,7 +675,7 @@ void Suika::update_action()
             acceleration_y = 0.5f;
             dash_effects(true, 120.0, false);
         }
-        if (entry(3))
+        if (at_sequence_start(3))
             face_opponent_and_flip_horizontal_velocity();
         return;
     case FighterGroundDashForwardBrake:
@@ -716,7 +715,7 @@ void Suika::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 0.0f;
             velocity_y = 21.0f;
             acceleration_y = 0.75f;
@@ -741,7 +740,7 @@ void Suika::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 10.0f;
             velocity_y = 16.0f;
             acceleration_y = 0.7f;
@@ -766,7 +765,7 @@ void Suika::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -10.0f;
             velocity_y = 16.0f;
             acceleration_y = 0.7f;
@@ -791,7 +790,7 @@ void Suika::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 3.0f;
             velocity_y = 19.0f;
             acceleration_y = 0.75f;
@@ -816,7 +815,7 @@ void Suika::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 10.0f;
             velocity_y = 16.0f;
             acceleration_y = 0.7f;
@@ -829,9 +828,9 @@ void Suika::update_action()
             set_action(FighterFall);
             return;
         }
-        if (entry(1))
+        if (at_sequence_start(1))
             play_shared_sound(SystemSoundDash);
-        if (entry(6)) {
+        if (at_sequence_start(6)) {
             set_action(FighterFall);
             return;
         }
@@ -997,7 +996,7 @@ void Suika::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 0.0f;
             velocity_y = 21.0f;
             acceleration_y = 0.75f;
@@ -1022,7 +1021,7 @@ void Suika::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 10.0f;
             velocity_y = 16.0f;
             acceleration_y = 0.7f;
@@ -1047,7 +1046,7 @@ void Suika::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -10.0f;
             velocity_y = 16.0f;
             acceleration_y = 0.7f;
@@ -1109,7 +1108,7 @@ void Suika::update_action()
             acceleration_y = 0.5f;
             dash_effects(true, 120.0, false);
         }
-        if (entry(3))
+        if (at_sequence_start(3))
             face_opponent_and_flip_horizontal_velocity();
         return;
     case FighterAirBorderEscapeForward:
@@ -1131,7 +1130,7 @@ void Suika::update_action()
             acceleration_y = 0.5f;
             dash_effects(false, 110.0, true);
         }
-        if (entry(2))
+        if (at_sequence_start(2))
             face_opponent_and_flip_horizontal_velocity();
         return;
     case FighterAttackA:
@@ -1157,7 +1156,7 @@ void Suika::update_action()
         decelerate(0.5, true);
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1190,7 +1189,7 @@ void Suika::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1223,7 +1222,7 @@ void Suika::update_action()
             decelerate(0.6f, true);
         if (advance_animation())
             set_action(FighterCrouch);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterCrouch);
             return;
         }
@@ -1262,7 +1261,7 @@ void Suika::update_action()
             decelerate(0.6f, true);
         if (advance_animation())
             set_action(FighterCrouch);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterCrouch);
             return;
         }
@@ -1495,7 +1494,7 @@ void Suika::update_action()
             decelerate(0.8f, true);
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             play_shared_sound(SystemSoundSwingHeavy);
             velocity_x = 15.0f;
             velocity_y = 6.0f;
@@ -1562,7 +1561,7 @@ void Suika::update_action()
         }
         if (advance_animation())
             set_action(FighterFall);
-        if (entry(4))
+        if (at_sequence_start(4))
             acceleration_y = 0.5f;
         return;
     case FighterShotB:
@@ -1571,7 +1570,7 @@ void Suika::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1609,7 +1608,7 @@ void Suika::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1644,7 +1643,7 @@ void Suika::update_action()
             decelerate(0.6f, true);
         if (advance_animation())
             set_action(FighterCrouch);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterCrouch);
             return;
         }
@@ -1717,11 +1716,11 @@ void Suika::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -1773,7 +1772,7 @@ void Suika::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1) || entry(2)) {
+        if (at_sequence_start(1) || at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -1823,7 +1822,7 @@ void Suika::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1) || entry(2)) {
+        if (at_sequence_start(1) || at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -1901,7 +1900,7 @@ void Suika::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1928,7 +1927,7 @@ void Suika::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1955,7 +1954,7 @@ void Suika::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterCrouch);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterCrouch);
             return;
         }
@@ -1983,7 +1982,7 @@ void Suika::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1) || entry(2)) {
+        if (at_sequence_start(1) || at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -2027,7 +2026,7 @@ void Suika::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1) || entry(2)) {
+        if (at_sequence_start(1) || at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -2071,7 +2070,7 @@ void Suika::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1) || entry(2)) {
+        if (at_sequence_start(1) || at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -2139,7 +2138,7 @@ void Suika::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 12.0f;
             velocity_y = 9.0f;
             acceleration_y = 0.5f;
@@ -2152,7 +2151,7 @@ void Suika::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(3) || entry(4)) {
+        if (at_sequence_start(3) || at_sequence_start(4)) {
             set_action(FighterStand);
             return;
         }
@@ -2208,11 +2207,11 @@ void Suika::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(3)) {
+        if (at_sequence_start(3)) {
             set_action(FighterStand);
             return;
         }
-        if (entry(4)) {
+        if (at_sequence_start(4)) {
             set_action(FighterStand);
             return;
         }
@@ -2325,7 +2324,7 @@ void Suika::update_action()
             set_action(FighterStand);
             return;
         }
-        if (entry(3)) {
+        if (at_sequence_start(3)) {
             set_action(FighterFall);
             return;
         }
@@ -2371,7 +2370,7 @@ void Suika::update_action()
             set_action(FighterStand);
             return;
         }
-        if (entry(3)) {
+        if (at_sequence_start(3)) {
             set_action(FighterFall);
             return;
         }
@@ -2430,12 +2429,12 @@ void Suika::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 3.0f;
             velocity_y = 12.5f;
             acceleration_y = 0.25f;
         }
-        if (entry(3)) {
+        if (at_sequence_start(3)) {
             velocity_x = 18.0f;
             velocity_y = -18.0f;
             play_character_sound(11);
@@ -2474,12 +2473,12 @@ void Suika::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 8.0f;
             velocity_y = 12.5f;
             acceleration_y = 0.25f;
         }
-        if (entry(3)) {
+        if (at_sequence_start(3)) {
             velocity_x = 18.0f;
             velocity_y = -18.0f;
             play_character_sound(11);
@@ -2518,7 +2517,7 @@ void Suika::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             velocity_x = 18.0f;
             velocity_y = -18.0f;
             play_character_sound(11);
@@ -2557,7 +2556,7 @@ void Suika::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             velocity_x = 18.0f;
             velocity_y = -18.0f;
             play_character_sound(11);
@@ -2670,7 +2669,7 @@ void Suika::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2692,7 +2691,7 @@ void Suika::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2714,7 +2713,7 @@ void Suika::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2744,7 +2743,7 @@ void Suika::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2937,7 +2936,7 @@ void Suika::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterFall);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -2965,7 +2964,7 @@ void Suika::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2991,7 +2990,7 @@ void Suika::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -3032,13 +3031,13 @@ void Suika::update_action()
         suiki_a_burst(true, true);
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(5)) {
+        if (at_sequence_start(5)) {
             set_action(FighterFall);
             return;
         }
         if (sequence_index == 1 && sequence_time > 4 && (!button_held || sequence_time > 25))
             next_sequence_block();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             if (button_held == 1)
                 emit_effect(CommonEffectShockwave, position_x - 23 * facing, position_y + 107.0,
                             facing, 1);
@@ -3061,7 +3060,7 @@ void Suika::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -3087,7 +3086,7 @@ void Suika::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -3158,7 +3157,7 @@ void Suika::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             spell_flash(0, 100.0, 2);
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(SuikaObjectTogakushiyamaNage, 0, 100.0, params, 3);
@@ -3196,7 +3195,7 @@ void Suika::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(3))
+        if (at_sequence_start(3))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4)
             spell_flash(50, 160.0, 2);
@@ -3232,7 +3231,7 @@ void Suika::update_action()
         if (frame_index == 19)
             resolve_stage_surface_landing_transition();
         show_spell_background(5, 2);
-        if (entry(0))
+        if (at_sequence_start(0))
             spell_flash(20, 50.0, 2);
         if (frame_index >= 6 && frame_index <= 17) {
             center_x = 0.0f;
@@ -3397,12 +3396,12 @@ void Suika::update_action()
                 break;
             }
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 10.0f;
             velocity_y = 10.0f;
             acceleration_y = 0.6f;
         }
-        if (entry(4)) {
+        if (at_sequence_start(4)) {
             play_character_sound(50);
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(SuikaObjectTajikaraNage, 20, 50.0, params, 3);
@@ -3433,7 +3432,7 @@ void Suika::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(3))
+        if (at_sequence_start(3))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4)
             spell_flash(50, 160.0, 4);
@@ -3475,7 +3474,7 @@ void Suika::update_action()
         show_spell_background(5, 2);
         switch (sequence_index) {
         case 0:
-            if (entry(0)) {
+            if (at_sequence_start(0)) {
                 request_time_stop(40);
                 play_shared_sound(SystemSoundSpellDeclare);
                 emit_effect(CommonEffectSpellCall, 20 * facing + position_x, position_y + 50.0,
@@ -3740,47 +3739,47 @@ void Suika::update_action()
             select_sequence(1);
             return;
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             scale_x = 1.0f;
             scale_y = 1.0f;
         }
-        if (entry(4)) {
+        if (at_sequence_start(4)) {
             velocity_y = 10.0f;
             acceleration_y = 0.3f;
             velocity_x = velocity_0 * 5.0;
             float params[3];
             giant_ring_story_missing_purple_power_a(params, 8.0f, 45.0, 30.0f, 0);
         }
-        if (entry(7)) {
+        if (at_sequence_start(7)) {
             select_sequence(1);
             return;
         }
-        if (entry(8)) {
+        if (at_sequence_start(8)) {
             select_sequence(1);
             return;
         }
-        if (entry(9)) {
+        if (at_sequence_start(9)) {
             select_sequence(1);
             return;
         }
-        if (entry(10)) {
+        if (at_sequence_start(10)) {
             select_sequence(1);
             return;
         }
-        if (entry(12)) {
+        if (at_sequence_start(12)) {
             select_sequence(1);
             return;
         }
-        if (entry(GIANT_FORM_SHRINK)) {
+        if (at_sequence_start(GIANT_FORM_SHRINK)) {
             select_sequence(1);
             return;
         }
-        if (entry(15)) {
+        if (at_sequence_start(15)) {
             set_action(FighterStand);
             scale_x = 1.0f;
             scale_y = 1.0f;
         }
-        if (entry(16)) {
+        if (at_sequence_start(16)) {
             select_sequence(1);
             return;
         }
@@ -4025,11 +4024,11 @@ void Suika::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterStand);
             return;
         }
-        if (entry(12)) {
+        if (at_sequence_start(12)) {
             velocity_x = -10.0f;
             velocity_y = 12.5f;
             acceleration_y = 0.5f;
@@ -4276,22 +4275,22 @@ void Suika::update_action()
                 break;
             }
         }
-        if (entry(3)) {
+        if (at_sequence_start(3)) {
             velocity_x = 2.0f;
             velocity_y = 11.0f;
             acceleration_y = 0.75f;
         }
-        if (entry(6)) {
+        if (at_sequence_start(6)) {
             velocity_x = 2.0f;
             velocity_y = 25.0f;
             acceleration_y = 1.25f;
         }
-        if (entry(9)) {
+        if (at_sequence_start(9)) {
             velocity_x = 2.0f;
             velocity_y = 60.0f;
             acceleration_y = 1.75f;
         }
-        if (entry(12)) {
+        if (at_sequence_start(12)) {
             force_camera_center_x(0, position_x);
             force_camera_center_y(0, position_y);
             attack_state.opponent->attack_state.hit_stop = 0;
@@ -4302,7 +4301,7 @@ void Suika::update_action()
         show_spell_background(5, 2);
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(SuikaSpellTogakushiyamaNage);
             select_sequence(1);
             spell_flash(0, 100.0, 2);
@@ -4383,7 +4382,7 @@ void Suika::update_action()
             set_action(FighterStoryIdle);
             return;
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -14.0f;
             velocity_y = 4.0f;
             dash_effects(true, 80.0, false);
@@ -4419,7 +4418,7 @@ void Suika::update_action()
                 break;
             }
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             play_character_sound(15);
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(SuikaStoryObjectOniDeepBreathA, 0, 100.0, params, 3, -1);
@@ -4455,7 +4454,7 @@ void Suika::update_action()
                 break;
             }
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             play_character_sound(25);
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(SuikaStoryObjectOniDeepBreathB, 0, 100.0, params, 3, -1);
@@ -4465,7 +4464,7 @@ void Suika::update_action()
         resolve_stage_surface_landing_transition();
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -4683,11 +4682,11 @@ void Suika::update_action()
             scale_x = 1.0f;
             scale_y = 1.0f;
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             scale_x = 1.0f;
             scale_y = 1.0f;
         }
-        if (entry(4)) {
+        if (at_sequence_start(4)) {
             velocity_y = 15.0f;
             acceleration_y = 0.5f;
             velocity_x = facing * (attack_state.opponent->position_x - position_x) / 60.0;
@@ -4715,27 +4714,27 @@ void Suika::update_action()
             giant_ring_story_missing_purple_power_b(SuikaStoryObjectMissingPurplePowerB, params,
                                                     8.0f, 45.0, 30.0f, 0);
         }
-        if (entry(7)) {
+        if (at_sequence_start(7)) {
             select_sequence(1);
             return;
         }
-        if (entry(8)) {
+        if (at_sequence_start(8)) {
             select_sequence(1);
             return;
         }
-        if (entry(9)) {
+        if (at_sequence_start(9)) {
             select_sequence(1);
             return;
         }
-        if (entry(10)) {
+        if (at_sequence_start(10)) {
             select_sequence(1);
             return;
         }
-        if (entry(12)) {
+        if (at_sequence_start(12)) {
             select_sequence(1);
             return;
         }
-        if (entry(14)) {
+        if (at_sequence_start(14)) {
             select_sequence(1);
             return;
         }
@@ -5067,7 +5066,7 @@ void Suika::update_action()
         }
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (entry(1))
+        if (at_sequence_start(1))
             velocity_0 = 25.0f;
         if (!sequence_index) {
             if (!frame_timer && frame_index == 3) {
@@ -5098,7 +5097,7 @@ void Suika::update_action()
         }
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 0.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.5f;

@@ -98,15 +98,9 @@ int CBattleManagerStory::update_match_end()
     finish_frame();
     if (frame_counter > 300) {
         if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK) {
-            if (fighters[0]->lost_match == 0) {
-                if (g_story_scenario->page_index < g_story_scenario->page_count) {
-                    // Both Story terminal gates are still open.
-                } else {
-                    return BattleFrameQuit;
-                }
-            } else {
+            if (fighters[0]->lost_match != 0 ||
+                g_story_scenario->page_index >= g_story_scenario->page_count)
                 return BattleFrameQuit;
-            }
         }
         if (get_game_mode() == GAME_MODE_SPELL_PRACTICE)
             return BattleFrameQuit;

@@ -29,8 +29,6 @@ namespace th105 {
      attack_state.collision_result == CollisionHitBelowReactionThreshold || \
      attack_state.collision_result == CollisionGrazed ||                    \
      attack_state.collision_result == CollisionClashResisted)
-#define PARENTED(a, l, c) \
-    spawn_parented_related_object(a, position_x, position_y, facing, l, params, c)
 
 typedef char CheckSakuyaOwnerHealth[offsetof(Character, attack_state.health) == 0x174 ? 1 : -1];
 typedef char CheckSakuyaOwnerGate[offsetof(Character, time_stop) == 0x48c ? 1 : -1];
@@ -268,7 +266,7 @@ void SakuyaObject::update_action()
         if (sequence_index <= 2 && frame_timer == 0 && frame_index == 2) {
             replace_secondary_animation(994, 4.0f, 10, 2, RenderBlendAdditive);
             float params[3] = {spawn_params[SpawnParamHeading], 0, 3};
-            PARENTED(SakuyaObjectShot2C, -1, 3);
+            SPAWN_PARENTED(SakuyaObjectShot2C, -1, 3);
         }
         return;
     case SakuyaObjectShotCB:
@@ -403,7 +401,7 @@ void SakuyaObject::update_action()
             return;
         }
 
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
+        if (AT_SEQUENCE_START(0)) {
             attack_state.remaining_hits = 1;
             work_short_0 = 0;
         }
@@ -460,10 +458,10 @@ void SakuyaObject::update_action()
         }
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             --active;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             --active;
         }
         return;
@@ -475,7 +473,7 @@ void SakuyaObject::update_action()
             --active;
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
+        if (AT_SEQUENCE_START(0)) {
             attack_state.remaining_hits = 1;
             pace_0 = 25;
             radius_1 = 0;
@@ -545,7 +543,7 @@ void SakuyaObject::update_action()
         }
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
+        if (AT_SEQUENCE_START(3)) {
             --active;
         }
         return;
@@ -599,7 +597,7 @@ void SakuyaObject::update_action()
         }
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             --active;
         return;
     case SakuyaObjectBounceNoBounce:
@@ -678,7 +676,7 @@ void SakuyaObject::update_action()
     case SakuyaObjectMagicStarSword:
         if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0)
+        if (AT_SEQUENCE_START(0))
             replace_secondary_animation(994, 6.0f, 30, 2, RenderBlendAdditive);
         if (sequence_index == 0) {
             if (frame_index == 0) {
@@ -721,7 +719,7 @@ void SakuyaObject::update_action()
             DEACTIVATE_AND_RETURN();
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             --active;
         return;
     case SakuyaObjectVanishingEverythingB:
@@ -888,7 +886,7 @@ void SakuyaObject::update_action()
         }
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             --active;
         return;
     case SakuyaObjectSquareRicochet:
@@ -1005,7 +1003,7 @@ void SakuyaObject::update_action()
             if (frame_timer == 0 && frame_index == 2) {
                 replace_secondary_animation(994, 4.0f, 10, 2, RenderBlendAdditive);
                 float params[3] = {spawn_params[SpawnParamHeading], 0, 3};
-                PARENTED(SakuyaObjectRikenNoKen, -1, 3);
+                SPAWN_PARENTED(SakuyaObjectRikenNoKen, -1, 3);
             }
             if (frame_index < 3) {
                 if (BLOCKED_GRAZED_OR_CLASHED) {
@@ -1082,7 +1080,7 @@ void SakuyaObject::update_action()
                     ignores_time_stop = 0;
                     replace_secondary_animation(994, 4.0f, 10, 2, RenderBlendAdditive);
                     float params[3] = {spawn_params[SpawnParamHeading], 0, 1};
-                    PARENTED(SakuyaObjectPerfectMaidA, -1, 3);
+                    SPAWN_PARENTED(SakuyaObjectPerfectMaidA, -1, 3);
                     return;
                 }
                 set_velocity_polar(spawn_params[SpawnParamHeading], 0);
@@ -1142,7 +1140,7 @@ void SakuyaObject::update_action()
             DEACTIVATE_AND_RETURN();
         if (advance_animation())
             DEACTIVATE_AND_RETURN();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             DEACTIVATE_AND_RETURN();
         if (frame_timer == 0 && frame_index == 3)
             DEACTIVATE_AND_RETURN();
@@ -1185,9 +1183,9 @@ void SakuyaObject::update_action()
             return;
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             --active;
         return;
     case SakuyaObjectKillingDoll:
@@ -1407,7 +1405,7 @@ void SakuyaObject::update_action()
         STEP_POSITION();
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             --active;
         return;
     case SakuyaObjectSilverBound:
@@ -2256,12 +2254,12 @@ void SakuyaObject::update_action()
         position_y += velocity_y;
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 15.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.2f;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 8) {
+        if (AT_SEQUENCE_START(8)) {
             velocity_x = 15.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.2f;
@@ -2277,5 +2275,4 @@ void SakuyaObject::update_action()
 namespace th105 {
 #undef BLOCKED_GRAZED_OR_CLASHED
 #undef BLOCKED_GRAZED_CLASHED_OR_WEAK_HIT
-#undef PARENTED
 }

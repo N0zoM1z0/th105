@@ -26,7 +26,7 @@ public:
     __forceinline void decelerate(double step, bool clear);
     __forceinline void ending_fragments_jirei_mitsu();
     __forceinline void ending_smoke_story_carrier();
-    __forceinline bool entry(short seq);
+    __forceinline bool at_sequence_start(short seq);
     __forceinline void giant_ring_story_missing_purple_power_a(float *params, float count,
                                                                double spacing, float speed,
                                                                int xoff);

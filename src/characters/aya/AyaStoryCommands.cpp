@@ -9,8 +9,7 @@
 
 using namespace th105;
 
-// Aya's story commands.
-
+// Aya's scenario commands: the opening, story and ending scripts call this.
 unsigned char Aya::handle_character_event(int event_code)
 {
     switch (event_code) {

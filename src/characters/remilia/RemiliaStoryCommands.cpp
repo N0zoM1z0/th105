@@ -9,8 +9,7 @@
 
 using namespace th105;
 
-// Remilia's story commands.
-
+// Remilia's scenario commands: the opening, story and ending scripts call this.
 unsigned char Remilia::handle_character_event(int event_code)
 {
     switch (event_code) {

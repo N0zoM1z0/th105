@@ -1,4 +1,3 @@
-// 0x005AD4A0: starting state of each action (velocity, hit state, timers).
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/collision/OutcomeRandom.hpp"
@@ -8,6 +7,7 @@
 
 using namespace th105;
 
+// 0x005AD4A0: starting state of each action (velocity, hit state, timers).
 void Suika::finalize_action()
 {
     switch (current_action) {

@@ -7,9 +7,6 @@
 
 namespace th105 {
 
-// This caller uses the storage directly, with a memory compare; the accessor
-// file reads it through volatile.
-
 void save_recorded_replay()
 {
     if (g_session_replay_option != SESSION_REPLAY_RECORD)

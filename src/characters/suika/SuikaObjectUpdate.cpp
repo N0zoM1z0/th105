@@ -1,4 +1,3 @@
-// 0x005B0460: per-frame behaviour of each SuikaObject action.
 #include "battle/effects/EffectIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -19,6 +18,7 @@
 
 using namespace th105;
 
+// 0x005B0460: per-frame behaviour of each SuikaObject action.
 void SuikaObject::update_action()
 {
     int &owner_weather = owner_character->weather;
@@ -243,7 +243,7 @@ void SuikaObject::update_action()
             retire();
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             retire();
         return;
     }
@@ -426,15 +426,15 @@ void SuikaObject::update_action()
             }
             if (advance_animation())
                 retire();
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+            if (AT_SEQUENCE_START(1)) {
                 retire();
                 return;
             }
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
+            if (AT_SEQUENCE_START(4)) {
                 retire();
                 return;
             }
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
+            if (AT_SEQUENCE_START(5)) {
                 retire();
                 return;
             }

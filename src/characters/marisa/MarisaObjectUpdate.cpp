@@ -1,4 +1,3 @@
-// 0x004BBE00: per-frame behaviour of each MarisaObject action.
 #include "battle/effects/EffectIds.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -12,14 +11,9 @@
 using namespace th105;
 
 namespace th105 {
-#define FINISH()                 \
-    do {                         \
-        if (advance_animation()) \
-            retire();            \
-        return;                  \
-    } while (0)
 } // namespace th105
 
+// 0x004BBE00: per-frame behaviour of each MarisaObject action.
 void MarisaObject::update_action()
 {
     int count;
@@ -27,7 +21,7 @@ void MarisaObject::update_action()
     case MarisaObjectShotB: {
         if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
+        if (AT_SEQUENCE_START(0)) {
             attack_state.remaining_hits = 1;
             count_0 = 0;
         }
@@ -124,7 +118,7 @@ void MarisaObject::update_action()
             break;
         }
         STEP_POSITION();
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectShotC: {
         switch (sequence_index) {
@@ -431,7 +425,7 @@ void MarisaObject::update_action()
             break;
         }
         STEP_POSITION();
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectShot6C: {
         if (sequence_index == 0 || sequence_index == 1) {
@@ -465,7 +459,7 @@ void MarisaObject::update_action()
             if (sequence_time == 40)
                 RETIRE_AND_RETURN();
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectMeleeA: {
         if (sequence_index == 0) {
@@ -502,7 +496,7 @@ void MarisaObject::update_action()
         if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
             position_y < -100.0)
             RETIRE_AND_RETURN();
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectWitchLeyLineA: {
         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -517,7 +511,7 @@ void MarisaObject::update_action()
             position_y < -100.0)
             RETIRE_AND_RETURN();
         STEP_POSITION();
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectRadialStrike: {
         switch (sequence_index) {
@@ -617,7 +611,7 @@ void MarisaObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             retire();
         return;
     }
@@ -679,7 +673,7 @@ void MarisaObject::update_action()
         }
         }
         if (owner_character->attack_state.hit_stop == 0) {
-            FINISH();
+            RETIRE_AFTER_LAST_FRAME();
         }
         return;
     }
@@ -801,7 +795,7 @@ void MarisaObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             retire();
         return;
     }
@@ -1223,7 +1217,7 @@ void MarisaObject::update_action()
             color_red -= 8;
             color_green -= 8;
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectUnlistedSkillSlot3: {
         if (attack_state.collision_result == CollisionClashOverpowered)
@@ -1432,7 +1426,7 @@ void MarisaObject::update_action()
             break;
         }
         STEP_POSITION();
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectMeteonicDebris: {
         switch (sequence_index) {
@@ -1458,7 +1452,7 @@ void MarisaObject::update_action()
                 RETIRE_AND_RETURN();
             if (frame_timer <= 45 && attack_state.collision_result == 0) {
                 STEP_POSITION();
-                FINISH();
+                RETIRE_AFTER_LAST_FRAME();
             }
             float params[3] = {0.0f, 0.0f, 7.0f};
             spawn_unparented_related_object(MarisaObjectMeteonicDebris, position_x, position_y,
@@ -1570,7 +1564,7 @@ void MarisaObject::update_action()
                 RETIRE_AND_RETURN();
             break;
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectNarrowSpark: {
         if (sequence_index == 0 || sequence_index == 1 || sequence_index == 6 ||
@@ -1716,7 +1710,7 @@ void MarisaObject::update_action()
             else
                 RETIRE_AND_RETURN();
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectGreenSpread: {
         if (attack_state.collision_result == CollisionClashOverpowered)
@@ -1859,7 +1853,7 @@ void MarisaObject::update_action()
             break;
         }
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectMeleeB: {
         switch (sequence_index) {
@@ -1919,8 +1913,7 @@ void MarisaObject::update_action()
             if (sequence_time == 0) {
                 if (frame_timer == 0 && frame_index == 0 && sequence_index == 1)
                     retire();
-                if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 &&
-                    sequence_index == 2)
+                if (AT_SEQUENCE_START(2))
                     retire();
             }
             if (sequence_index == 1 && frame_timer == 0 && frame_index == 3) {
@@ -1981,7 +1974,7 @@ void MarisaObject::update_action()
                 RETIRE_AND_RETURN();
         }
         if (owner_character->attack_state.hit_stop == 0) {
-            FINISH();
+            RETIRE_AFTER_LAST_FRAME();
         }
         return;
     }
@@ -2041,7 +2034,7 @@ void MarisaObject::update_action()
             break;
         }
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectUnlistedSpell201: {
         switch (sequence_index) {
@@ -2107,7 +2100,7 @@ void MarisaObject::update_action()
                 RETIRE_AND_RETURN();
             break;
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectFinalSpark: {
         if (sequence_index == 0) {
@@ -2172,7 +2165,7 @@ void MarisaObject::update_action()
             else
                 RETIRE_AND_RETURN();
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectDragonMeteor: {
         if (sequence_index == 0) {
@@ -2266,7 +2259,7 @@ void MarisaObject::update_action()
             color_green -= 50;
             color_red -= 50;
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectDragonMeteorCastEffect: {
         if (sequence_index == 0) {
@@ -2289,7 +2282,7 @@ void MarisaObject::update_action()
                 RETIRE_AND_RETURN();
         }
         rotation_z -= 1.0;
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectMasterSparkCastEffect: {
         if (sequence_index == 0) {
@@ -2311,7 +2304,7 @@ void MarisaObject::update_action()
                 RETIRE_AND_RETURN();
             position_x = 30 * facing + position_x;
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case 856: {
         if (sequence_index <= 5) {
@@ -2382,7 +2375,7 @@ void MarisaObject::update_action()
             else
                 RETIRE_AND_RETURN();
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectStardustReverie: {
         if (sequence_index == 0) {
@@ -2400,7 +2393,7 @@ void MarisaObject::update_action()
                 RETIRE_AND_RETURN();
         }
         if (owner_character->attack_state.hit_stop == 0) {
-            FINISH();
+            RETIRE_AFTER_LAST_FRAME();
         }
         return;
     }
@@ -2463,7 +2456,7 @@ void MarisaObject::update_action()
                 RETIRE_AND_RETURN();
         }
         STEP_POSITION();
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectMeteonicShower: {
         if (attack_state.collision_result == CollisionClashOverpowered)
@@ -2507,7 +2500,7 @@ void MarisaObject::update_action()
             scale_y += 0.1f;
             color_alpha -= 40;
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectLuminousStrike: {
         if (attack_state.collision_result == CollisionClashOverpowered)
@@ -2596,7 +2589,7 @@ void MarisaObject::update_action()
             scale_x = lookup_orientation_cosine_quantized_abs(20 * sequence_time) * 0.1f + 1.2f;
             scale_y = scale_x;
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectUnlistedSpell210: {
         if (attack_state.collision_result == CollisionClashOverpowered)
@@ -2675,7 +2668,7 @@ void MarisaObject::update_action()
                     RETIRE_AND_RETURN();
             }
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectUnlistedSpell212: {
         if (attack_state.collision_result == CollisionClashOverpowered)
@@ -2800,7 +2793,7 @@ void MarisaObject::update_action()
         if (sequence_time == 0) {
             if (frame_timer == 0 && frame_index == 0 && sequence_index == 1)
                 retire();
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+            if (AT_SEQUENCE_START(2))
                 retire();
         }
         return;
@@ -2989,7 +2982,7 @@ void MarisaObject::update_action()
             }
             break;
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectFruitfulMasterSpark: {
         switch (sequence_index) {
@@ -3214,7 +3207,7 @@ void MarisaObject::update_action()
             STEP_POSITION();
             break;
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaStoryObjectPolarisUnique: {
         switch (sequence_index) {
@@ -3403,7 +3396,7 @@ void MarisaObject::update_action()
             STEP_POSITION();
             break;
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaStoryObjectOrrerysUniverse: {
         switch (sequence_index) {
@@ -3645,7 +3638,7 @@ void MarisaObject::update_action()
             }
             break;
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaStoryObjectFruitfulMasterSpark: {
         switch (sequence_index) {
@@ -3926,7 +3919,7 @@ void MarisaObject::update_action()
             STEP_POSITION();
             break;
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaStoryObjectFruitfulMasterSparkChild: {
         rotation_z = spawn_params[SpawnParamSpin3] + rotation_z;
@@ -3948,11 +3941,11 @@ void MarisaObject::update_action()
         if (position_x > 1380.0f || position_x < -100.0 || position_y < -200.0 ||
             position_y > 1000.0)
             RETIRE_AND_RETURN();
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case FighterObjectParticle: {
         update_ping_pong_motion_and_periodic_spawn();
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case 989: {
         if (owner_character->current_action < FighterHitCancelOnlyFirst)
@@ -4012,7 +4005,7 @@ void MarisaObject::update_action()
             color_green -= 5;
             color_red -= 5;
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case MarisaObjectSparkCharge: {
         position_x = owner_character->position_x - 82 * facing;
@@ -4037,7 +4030,7 @@ void MarisaObject::update_action()
              owner_character->sequence_index == 2)) {
         } else
             RETIRE_AND_RETURN();
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case FighterObjectGuardBarrier: {
         rotation_z += 5.0;
@@ -4068,7 +4061,7 @@ void MarisaObject::update_action()
             else
                 RETIRE_AND_RETURN();
         }
-        FINISH();
+        RETIRE_AFTER_LAST_FRAME();
     }
     case FighterObjectStoryCarrier: {
         switch (sequence_index) {
@@ -4085,7 +4078,7 @@ void MarisaObject::update_action()
         position_y += velocity_y;
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 15.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.2f;

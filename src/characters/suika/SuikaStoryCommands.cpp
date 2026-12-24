@@ -9,8 +9,7 @@
 
 using namespace th105;
 
-// Suika's story commands.
-
+// Suika's scenario commands: the opening, story and ending scripts call this.
 unsigned char Suika::handle_character_event(int event_code)
 {
     switch (event_code) {

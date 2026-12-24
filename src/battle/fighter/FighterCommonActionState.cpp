@@ -14,7 +14,6 @@
 
 namespace th105 {
 
-// 0x004399C0 is a member of the checked VC8 deque.
 typedef std::deque<HandCard> CommonNativeSequenceDeque;
 typedef char CommonNativeSequenceDeque_size[(sizeof(CommonNativeSequenceDeque) == 0x14) ? 1 : -1];
 

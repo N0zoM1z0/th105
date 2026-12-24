@@ -5,14 +5,11 @@
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/suika/SuikaActions.hpp"
+#include "characters/ObjectScriptMacros.hpp"
 
 using namespace th105;
 
-// 0x005BD380: initial state of each SuikaObject action.
 namespace th105 {
-
-#define SPAWN_CHILD(a, l) \
-    spawn_unparented_related_object(a, position_x, position_y, facing, l, params, 3)
 
 __forceinline static float random_float(int n)
 {
@@ -21,6 +18,7 @@ __forceinline static float random_float(int n)
 
 } // namespace th105
 
+// 0x005BD380: initial state of each SuikaObject action.
 void SuikaObject::finalize_action()
 {
     velocity_x = 0;
@@ -78,7 +76,7 @@ void SuikaObject::finalize_action()
             for (float n = 0; n < 4; n += 1.0) {
                 params[SpawnParamHeading] = random_float(360);
                 params[SpawnParamSpeed] = random_float(8) + 4.0;
-                SPAWN_CHILD(SuikaObjectYoukiMitsu, 1);
+                SPAWN_UNPARENTED(SuikaObjectYoukiMitsu, 1, 3);
             }
         }
         if (sequence_index == 2) {
@@ -249,7 +247,7 @@ void SuikaObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 1;
-            SPAWN_CHILD(SuikaObjectHiOni, -1);
+            SPAWN_UNPARENTED(SuikaObjectHiOni, -1, 3);
         }
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 8) {
             rotation_z = spawn_params[SpawnParamHeading];
@@ -347,7 +345,7 @@ void SuikaObject::finalize_action()
             for (float n = 0; n < 4; n += 1.0) {
                 params[SpawnParamHeading] = random_float(360);
                 params[SpawnParamSpeed] = random_float(8) + 4.0;
-                SPAWN_CHILD(SuikaStoryObjectMissingPurplePowerA, 1);
+                SPAWN_UNPARENTED(SuikaStoryObjectMissingPurplePowerA, 1, 3);
             }
         }
         if (sequence_index == 7) {
@@ -390,7 +388,7 @@ void SuikaObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 1;
-            SPAWN_CHILD(SuikaObjectRinkaJutsu, -1);
+            SPAWN_UNPARENTED(SuikaObjectRinkaJutsu, -1, 3);
         }
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 8) {
             rotation_z = spawn_params[SpawnParamHeading];
@@ -461,7 +459,7 @@ void SuikaObject::finalize_action()
             params[SpawnParamHeading] = 0;
             params[SpawnParamSpeed] = 0;
             params[SpawnParamVariant] = 1;
-            SPAWN_CHILD(SuikaStoryObjectActiveJirei, -1);
+            SPAWN_UNPARENTED(SuikaStoryObjectActiveJirei, -1, 3);
         }
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 8) {
             rotation_z = spawn_params[SpawnParamHeading];
@@ -503,7 +501,7 @@ void SuikaObject::finalize_action()
             for (float n = 0; n < 4; n += 1.0) {
                 params[SpawnParamHeading] = random_float(360);
                 params[SpawnParamSpeed] = random_float(8) + 4.0;
-                SPAWN_CHILD(SuikaStoryObjectMissingPurplePowerC, 1);
+                SPAWN_UNPARENTED(SuikaStoryObjectMissingPurplePowerC, 1, 3);
             }
         }
         if (sequence_index == 2) {
@@ -622,7 +620,5 @@ void SuikaObject::finalize_action()
 }
 
 namespace th105 {
-
-#undef SPAWN_CHILD
 
 } // namespace th105

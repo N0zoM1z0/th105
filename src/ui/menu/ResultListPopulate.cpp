@@ -22,7 +22,6 @@ void ResultList::populate()
     practice_card_ids.clear();
     // The menu populates each character's list once; the original does not
     // clear practice_difficulties here.
-
     // On x86 each word is a one-letter, NUL-terminated difficulty label.
     unsigned short difficulty_labels[4] = {'E', 'N', 'H', 'L'};
     SpellCardResources card_names;

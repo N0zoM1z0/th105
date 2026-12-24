@@ -1,4 +1,3 @@
-// 0x00520890: per-frame behaviour of each PatchouliObject action.
 #include "characters/FighterCommandBits.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include <stddef.h>
@@ -28,6 +27,7 @@ namespace th105 {
 
 } // namespace th105
 
+// 0x00520890: per-frame behaviour of each PatchouliObject action.
 void PatchouliObject::update_action()
 {
     switch (current_action) {
@@ -41,7 +41,7 @@ void PatchouliObject::update_action()
             retire();
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0)
+        if (AT_SEQUENCE_START(0))
             replace_secondary_animation(991, 10.0f, 10, 1, RenderBlendAdditive);
         switch (sequence_index) {
         case 0:
@@ -162,7 +162,7 @@ void PatchouliObject::update_action()
             retire();
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             retire();
         return;
     }
@@ -554,7 +554,7 @@ void PatchouliObject::update_action()
             retire();
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+        if (AT_SEQUENCE_START(3))
             retire();
         return;
     }
@@ -717,7 +717,7 @@ void PatchouliObject::update_action()
         STEP_POSITION();
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             retire();
         return;
     }
@@ -958,7 +958,7 @@ void PatchouliObject::update_action()
         position_y = velocity_y + position_y;
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             owner_character->play_character_sound(13);
             float params[3];
             for (float index = 0.0f; index < 12.0f; index += 1.0) {
@@ -976,9 +976,9 @@ void PatchouliObject::update_action()
             retire();
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
+        if (AT_SEQUENCE_START(4)) {
             owner_character->play_character_sound(13);
             float params[3];
             for (float index = 0.0f; index < 12.0f; index += 1.0) {
@@ -1053,11 +1053,11 @@ void PatchouliObject::update_action()
             retire();
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             retire();
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
+        if (AT_SEQUENCE_START(4))
             retire();
         return;
     }
@@ -1337,7 +1337,7 @@ void PatchouliObject::update_action()
             retire();
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             retire();
         return;
     }
@@ -1593,7 +1593,7 @@ void PatchouliObject::update_action()
             retire();
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             retire();
         return;
     }
@@ -1797,7 +1797,7 @@ void PatchouliObject::update_action()
             retire();
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+        if (AT_SEQUENCE_START(3))
             retire();
         return;
     }
@@ -2256,7 +2256,7 @@ void PatchouliObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+        if (AT_SEQUENCE_START(3))
             retire();
         return;
     }
@@ -3513,7 +3513,7 @@ void PatchouliObject::update_action()
             retire();
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             retire();
         return;
     }
@@ -3721,7 +3721,7 @@ void PatchouliObject::update_action()
         }
         if (advance_animation())
             retire();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             retire();
         return;
     }
@@ -4212,7 +4212,7 @@ void PatchouliObject::update_action()
             retire();
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             retire();
         return;
     }

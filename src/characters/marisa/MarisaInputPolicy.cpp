@@ -12,13 +12,13 @@
 
 using namespace th105;
 namespace th105 {
-#define ACTION_MODE(key, extra)       \
-    {                                 \
-        set_action(key);              \
-        if (orbit_lifetime_ticks > 0) \
-            set_action(extra);        \
-        reset_input_snapshot();       \
-        return;                       \
+#define START_ACTION_KEEPING_ORBIT(key, extra) \
+    {                                          \
+        set_action(key);                       \
+        if (orbit_lifetime_ticks > 0)          \
+            set_action(extra);                 \
+        reset_input_snapshot();                \
+        return;                                \
     }
 } // namespace th105
 
@@ -386,18 +386,18 @@ void Marisa::choose_input_action()
             if (CANCEL_BY_HIT_ALLOWED) {
                 if (DOWN_HELD && FORWARD_HELD && spirit >= 200 &&
                     window <= cancel_window_of(FighterShot2B))
-                    ACTION_MODE(FighterShot2B, MarisaOrbiterShot2B);
+                    START_ACTION_KEEPING_ORBIT(FighterShot2B, MarisaOrbiterShot2B);
                 if (DOWN_HELD && spirit >= 200 && window <= cancel_window_of(FighterShot2B))
-                    ACTION_MODE(FighterShot2B, MarisaOrbiterShot2B);
+                    START_ACTION_KEEPING_ORBIT(FighterShot2B, MarisaOrbiterShot2B);
                 if (input_vertical == 0 && FORWARD_HELD) {
                     if (spirit < 200)
                         goto c_button_inputs;
                     if (window <= cancel_window_of(FighterShot6B))
-                        ACTION_MODE(FighterShot6B, MarisaOrbiterShotB);
+                        START_ACTION_KEEPING_ORBIT(FighterShot6B, MarisaOrbiterShotB);
                 }
                 if (spirit >= 200 && window <= cancel_window_of(FighterShotB) &&
                     CANCEL_BY_HIT_ALLOWED)
-                    ACTION_MODE(FighterShotB, MarisaOrbiterShotB);
+                    START_ACTION_KEEPING_ORBIT(FighterShotB, MarisaOrbiterShotB);
             }
         } else {
             if (CANCEL_BY_HIT_ALLOWED) {
@@ -405,11 +405,11 @@ void Marisa::choose_input_action()
                     if (spirit < 200)
                         goto c_button_inputs;
                     if (window <= cancel_window_of(FighterAirShot2B))
-                        ACTION_MODE(FighterAirShot2B, MarisaOrbiterAirShotB);
+                        START_ACTION_KEEPING_ORBIT(FighterAirShot2B, MarisaOrbiterAirShotB);
                 }
                 if (spirit >= 200 && window <= cancel_window_of(FighterAirShotB) &&
                     CANCEL_BY_HIT_ALLOWED)
-                    ACTION_MODE(FighterAirShotB, MarisaOrbiterAirShotB);
+                    START_ACTION_KEEPING_ORBIT(FighterAirShotB, MarisaOrbiterAirShotB);
             }
         }
     }
@@ -486,5 +486,5 @@ c_button_inputs:
 }
 
 namespace th105 {
-#undef ACTION_MODE
+#undef START_ACTION_KEEPING_ORBIT
 }

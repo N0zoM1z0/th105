@@ -20,7 +20,6 @@ extern "C" const char connect_main_join_suffix[] =
 extern "C" const char connect_main_regex[] =
     "(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\:(\\d{1,5})";
 namespace th105 {
-// 0x004449AC passes the path/text service to 0x0040D160.
 typedef boost::regex EndpointRegex;
 typedef boost::smatch EndpointMatches;
 typedef boost::sub_match<std::string::const_iterator> RegexSubMatch;

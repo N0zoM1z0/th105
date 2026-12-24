@@ -223,10 +223,7 @@ public:
     unsigned char match_command(const char *pattern, int length, int window);
 };
 
-// 0x00464200: fill the 90-entry input history with the current packed input.
-// The stage surface under a fighter: its height at the fighter's x, and
-// whether the fighter is at or below it.
-// A battle random number in [0, limit).
+// Reaction, guard and recovery actions.
 enum FighterReactionActionRange {
     FighterHitReactionFirst = 50,
     // The resolver adds the attacker's prepared PAT offset (0-3) to these
@@ -270,8 +267,6 @@ enum FighterAttackActionRange {
     FighterSpellActionFirst = 600,
     FighterSpellActionLast = 689,
 };
-
-// Absolute Y above zero and no remaining untech time, in a hit reaction.
 
 typedef char CharacterPhaseSize[sizeof(AfterimageTrail) == 0x14 ? 1 : -1];
 typedef char CharacterSpellSize[sizeof(SpellDeck) == 0x68 ? 1 : -1];

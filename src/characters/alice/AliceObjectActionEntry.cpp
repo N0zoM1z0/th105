@@ -1,4 +1,3 @@
-// 0x0050C1C0: initial state of each AliceObject action.
 #include "characters/FighterCommandBits.hpp"
 #include <stddef.h>
 #include "battle/collision/OutcomeRandom.hpp"
@@ -30,6 +29,7 @@ __forceinline static float random_float(int n)
 }
 } // namespace th105
 
+// 0x0050C1C0: initial state of each AliceObject action.
 void AliceObject::finalize_action()
 {
     velocity_x = 0;

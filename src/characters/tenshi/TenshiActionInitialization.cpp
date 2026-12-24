@@ -1,4 +1,3 @@
-// 0x0064A0A0: starting state of each action (velocity, hit state, timers).
 #include "characters/FighterCommandBits.hpp"
 #include <cmath>
 #include "battle/collision/CollisionResults.hpp"
@@ -7,6 +6,7 @@
 
 using namespace th105;
 
+// 0x0064A0A0: starting state of each action (velocity, hit state, timers).
 void Tenshi::finalize_action()
 {
     float hisou_no_ken_params[3];

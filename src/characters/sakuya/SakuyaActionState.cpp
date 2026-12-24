@@ -35,7 +35,7 @@ __forceinline void Sakuya::idle_motion()
 }
 
 namespace th105 {
-#define KNIFE(params, r, yoff, xoff)                                                               \
+#define SPAWN_KNIFE(params, r, yoff, xoff)                                                         \
     do {                                                                                           \
         if (xoff == 0.0)                                                                           \
             spawn_owned_object_via_manager(                                                        \
@@ -55,55 +55,16 @@ namespace th105 {
                     position_y + yoff,                                                             \
                 facing, 1, params, 3);                                                             \
     } while (0)
-#define AIM_KNIVES()                                                                \
+#define AIM_KNIVES(lowest, highest)                                                 \
     do {                                                                            \
         float dx = (attack_state.opponent->position_x - position_x) * facing;       \
         aim_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx); \
-        if (aim_2 < -10.0)                                                          \
-            aim_2 = -10.0;                                                          \
-        if (aim_2 > 10.0)                                                           \
-            aim_2 = 10.0;                                                           \
+        if (aim_2 < lowest)                                                         \
+            aim_2 = lowest;                                                         \
+        if (aim_2 > highest)                                                        \
+            aim_2 = highest;                                                        \
         flag_0 = 1;                                                                 \
         consume_spirit(200, 45);                                                    \
-    } while (0)
-#define AIM_KNIVES_TAIL()                                                           \
-    do {                                                                            \
-        float dx = (attack_state.opponent->position_x - position_x) * facing;       \
-        aim_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx); \
-        if (aim_2 < -10.0)                                                          \
-            aim_2 = -10.0;                                                          \
-        if (aim_2 > 10.0)                                                           \
-            aim_2 = 10.0;                                                           \
-        {                                                                           \
-            flag_0 = 1;                                                             \
-            consume_spirit(200, 45);                                                \
-            return;                                                                 \
-        }                                                                           \
-    } while (0)
-#define AIM_KNIVES_HIGH()                                                           \
-    do {                                                                            \
-        float dx = (attack_state.opponent->position_x - position_x) * facing;       \
-        aim_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx); \
-        if (aim_2 < 40.0)                                                           \
-            aim_2 = 40.0;                                                           \
-        if (aim_2 > 60.0)                                                           \
-            aim_2 = 60.0;                                                           \
-        flag_0 = 1;                                                                 \
-        consume_spirit(200, 45);                                                    \
-    } while (0)
-#define AIM_KNIVES_HIGH_TAIL()                                                      \
-    do {                                                                            \
-        float dx = (attack_state.opponent->position_x - position_x) * facing;       \
-        aim_2 = -atan2_degrees(attack_state.opponent->position_y - position_y, dx); \
-        if (aim_2 < 40.0)                                                           \
-            aim_2 = 40.0;                                                           \
-        if (aim_2 > 60.0)                                                           \
-            aim_2 = 60.0;                                                           \
-        {                                                                           \
-            flag_0 = 1;                                                             \
-            consume_spirit(200, 45);                                                \
-            return;                                                                 \
-        }                                                                           \
     } while (0)
 #define SPELL_FLASH(x, y, cost)                              \
     do {                                                     \
@@ -114,12 +75,6 @@ namespace th105 {
         emit_effect(CommonEffectSpellCall, x, y, facing, 1); \
         use_hand_card(0, cost, 60);                          \
         advance_weather_forecast();                          \
-    } while (0)
-#define SMOKE(dir)                                                                     \
-    do {                                                                               \
-        emit_effect(CommonEffectDashLineAlternate,                                     \
-                    position_x + 50.0 - static_cast<float>(mt19937_next_u32() % 100u), \
-                    (mt19937_next_u32() % 200u) + position_y, dir, 1);                 \
     } while (0)
 #define FALL_LAND()                                         \
     do {                                                    \
@@ -396,7 +351,7 @@ void Sakuya::update_action()
         advance_animation();
         if (sequence_index == 1) {
             if (!(sequence_time % 5)) {
-                SMOKE(facing);
+                EMIT_DASH_LINE(facing);
             }
             if (input_vertical < 0) {
                 if (input_horizontal * facing > 0)
@@ -435,7 +390,7 @@ void Sakuya::update_action()
             if (velocity_x > -10.0)
                 velocity_x = -10.0;
             if (!(sequence_time % 5)) {
-                SMOKE(-facing);
+                EMIT_DASH_LINE(-facing);
             }
         }
         if (sequence_index < 3) {
@@ -474,7 +429,7 @@ void Sakuya::update_action()
             return;
         }
         if ((sequence_index == 1 || sequence_index == 2) && !(sequence_time % 5)) {
-            SMOKE(facing);
+            EMIT_DASH_LINE(facing);
         }
         advance_animation();
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 2) {
@@ -500,7 +455,7 @@ void Sakuya::update_action()
             return;
         }
         if (sequence_index < 3 && !(sequence_time % 5)) {
-            SMOKE(-facing);
+            EMIT_DASH_LINE(-facing);
         }
         advance_animation();
         if (!sequence_time) {
@@ -884,7 +839,7 @@ void Sakuya::update_action()
         advance_animation();
         if (sequence_index == 1) {
             if (!(sequence_time % 5)) {
-                SMOKE(facing);
+                EMIT_DASH_LINE(facing);
             }
             ++count_0;
             if ((input_horizontal * facing <= 0 && count_0 > 13) || count_0 > 45) {
@@ -916,7 +871,7 @@ void Sakuya::update_action()
             if (velocity_x > -10.0)
                 velocity_x = -10.0;
             if (!(sequence_time % 5)) {
-                SMOKE(-facing);
+                EMIT_DASH_LINE(-facing);
             }
         }
         if (sequence_index < 3) {
@@ -955,7 +910,7 @@ void Sakuya::update_action()
             return;
         }
         if (sequence_index < 3 && !(sequence_time % 5)) {
-            SMOKE(-facing);
+            EMIT_DASH_LINE(-facing);
         }
         if (advance_animation())
             set_action(FighterFall);
@@ -982,7 +937,7 @@ void Sakuya::update_action()
             return;
         }
         if ((sequence_index == 1 || sequence_index == 2) && !(sequence_time % 5)) {
-            SMOKE(facing);
+            EMIT_DASH_LINE(facing);
         }
         if (advance_animation())
             set_action(FighterFall);
@@ -1350,7 +1305,7 @@ void Sakuya::update_action()
                         params[SpawnParamHeading] = aim_2 - 4.0 + count_2 * 2 + i - 5.0;
                         params[SpawnParamSpeed] = 5.0f;
                         params[SpawnParamVariant] = 0.0f;
-                        KNIFE(params, 40.0, 125.0, 0.0);
+                        SPAWN_KNIFE(params, 40.0, 125.0, 0.0);
                     }
                     charge_card_gauge(10);
                     play_character_sound(0);
@@ -1363,7 +1318,7 @@ void Sakuya::update_action()
                     params[SpawnParamHeading] = aim_2 - 4.0 + count_2 * 2 + i - 5.0;
                     params[SpawnParamSpeed] = 5.0f;
                     params[SpawnParamVariant] = 0.0f;
-                    KNIFE(params, 40.0, 125.0, 0.0);
+                    SPAWN_KNIFE(params, 40.0, 125.0, 0.0);
                 }
                 charge_card_gauge(10);
                 play_character_sound(0);
@@ -1383,11 +1338,11 @@ void Sakuya::update_action()
                             facing, 1);
             }
             if (!frame_timer && frame_index == 6) {
-                AIM_KNIVES();
+                AIM_KNIVES(-10.0, 10.0);
             }
         }
         if (AT_SEQUENCE_FRAME(1, 3)) {
-            AIM_KNIVES();
+            AIM_KNIVES(-10.0, 10.0);
         }
         return;
     }
@@ -1450,7 +1405,7 @@ void Sakuya::update_action()
                         params[SpawnParamHeading] = i - count_2 * 6;
                         params[SpawnParamSpeed] = 5.0f;
                         params[SpawnParamVariant] = 0.0f;
-                        KNIFE(params, 70.0, 75.0, 50.0);
+                        SPAWN_KNIFE(params, 70.0, 75.0, 50.0);
                     }
                     charge_card_gauge(10);
                     play_character_sound(0);
@@ -1463,7 +1418,7 @@ void Sakuya::update_action()
                     params[SpawnParamHeading] = aim_2 - 4.0 + count_2 * 2 + i - 5.0;
                     params[SpawnParamSpeed] = 5.0f;
                     params[SpawnParamVariant] = 0.0f;
-                    KNIFE(params, 40.0, 125.0, 0.0);
+                    SPAWN_KNIFE(params, 40.0, 125.0, 0.0);
                 }
                 charge_card_gauge(10);
                 play_character_sound(0);
@@ -1505,7 +1460,7 @@ void Sakuya::update_action()
                             aim_2 + 4.0 - static_cast<float>(count_2 * 2) + i - 5.0;
                         params[SpawnParamSpeed] = 5.0f;
                         params[SpawnParamVariant] = 0.0f;
-                        KNIFE(params, 80.0, 100.0, 0.0);
+                        SPAWN_KNIFE(params, 80.0, 100.0, 0.0);
                     }
                     charge_card_gauge(10);
                     play_character_sound(0);
@@ -1519,7 +1474,7 @@ void Sakuya::update_action()
                         aim_2 + 4.0 - static_cast<float>(count_2 * 2) + i - 5.0;
                     params[SpawnParamSpeed] = 5.0f;
                     params[SpawnParamVariant] = 0.0f;
-                    KNIFE(params, 80.0, 100.0, 0.0);
+                    SPAWN_KNIFE(params, 80.0, 100.0, 0.0);
                 }
                 charge_card_gauge(10);
                 play_character_sound(0);
@@ -1546,14 +1501,14 @@ void Sakuya::update_action()
                 velocity_x = -6.0;
                 velocity_y = 9.0;
                 acceleration_y = 0.7f;
-                AIM_KNIVES();
+                AIM_KNIVES(-10.0, 10.0);
             }
         }
         if (AT_SEQUENCE_FRAME(1, 2)) {
             velocity_x = -6.0;
             velocity_y = 9.0;
             acceleration_y = 0.7f;
-            AIM_KNIVES_TAIL();
+            AIM_KNIVES(-10.0, 10.0);
         }
         return;
     }
@@ -1580,7 +1535,7 @@ void Sakuya::update_action()
                             aim_2 + 4.0 - static_cast<float>(count_2 * 2) + i - 5.0;
                         params[SpawnParamSpeed] = 5.0f;
                         params[SpawnParamVariant] = 0.0f;
-                        KNIFE(params, 80.0, 100.0, 0.0);
+                        SPAWN_KNIFE(params, 80.0, 100.0, 0.0);
                     }
                     charge_card_gauge(10);
                     play_character_sound(0);
@@ -1594,7 +1549,7 @@ void Sakuya::update_action()
                         aim_2 + 4.0 - static_cast<float>(count_2 * 2) + i - 5.0;
                     params[SpawnParamSpeed] = 5.0f;
                     params[SpawnParamVariant] = 0.0f;
-                    KNIFE(params, 80.0, 100.0, 0.0);
+                    SPAWN_KNIFE(params, 80.0, 100.0, 0.0);
                 }
                 charge_card_gauge(10);
                 play_character_sound(0);
@@ -1621,14 +1576,14 @@ void Sakuya::update_action()
                 velocity_x = -6.0;
                 velocity_y = 9.0;
                 acceleration_y = 0.7f;
-                AIM_KNIVES();
+                AIM_KNIVES(-10.0, 10.0);
             }
         }
         if (AT_SEQUENCE_FRAME(1, 2)) {
             velocity_x = -6.0;
             velocity_y = 9.0;
             acceleration_y = 0.7f;
-            AIM_KNIVES_TAIL();
+            AIM_KNIVES(-10.0, 10.0);
         }
         return;
     }
@@ -1655,7 +1610,7 @@ void Sakuya::update_action()
                             aim_2 + 4.0 - static_cast<float>(count_2 * 2) + i - 5.0;
                         params[SpawnParamSpeed] = 5.0f;
                         params[SpawnParamVariant] = 0.0f;
-                        KNIFE(params, 80.0, 100.0, 0.0);
+                        SPAWN_KNIFE(params, 80.0, 100.0, 0.0);
                     }
                     charge_card_gauge(10);
                     play_character_sound(0);
@@ -1669,7 +1624,7 @@ void Sakuya::update_action()
                         aim_2 + 4.0 - static_cast<float>(count_2 * 2) + i - 5.0;
                     params[SpawnParamSpeed] = 5.0f;
                     params[SpawnParamVariant] = 0.0f;
-                    KNIFE(params, 80.0, 100.0, 0.0);
+                    SPAWN_KNIFE(params, 80.0, 100.0, 0.0);
                 }
                 charge_card_gauge(10);
                 play_character_sound(0);
@@ -1696,14 +1651,14 @@ void Sakuya::update_action()
                 velocity_x = -6.0;
                 velocity_y = 9.0;
                 acceleration_y = 0.7f;
-                AIM_KNIVES_HIGH();
+                AIM_KNIVES(40.0, 60.0);
             }
         }
         if (AT_SEQUENCE_FRAME(1, 2)) {
             velocity_x = -4.0;
             velocity_y = 12.0;
             acceleration_y = 0.7f;
-            AIM_KNIVES_HIGH_TAIL();
+            AIM_KNIVES(40.0, 60.0);
         }
         return;
     }
@@ -4326,7 +4281,7 @@ void Sakuya::update_action()
         }
         if (sequence_index == 1) {
             if (!(sequence_time % 5)) {
-                SMOKE(facing);
+                EMIT_DASH_LINE(facing);
             }
             if (sequence_time > 30) {
                 next_sequence_block();
@@ -4348,7 +4303,7 @@ void Sakuya::update_action()
                 velocity_x = 0.0;
         }
         if (!is_y_at_or_below_stage_surface(this) && !(sequence_time % 5)) {
-            SMOKE(-facing);
+            EMIT_DASH_LINE(-facing);
         }
         if (sequence_index < 2) {
             velocity_y -= 0.5;

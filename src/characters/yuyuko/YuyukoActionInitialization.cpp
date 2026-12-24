@@ -1,4 +1,3 @@
-// 0x0056C840: starting state of each action (velocity, hit state, timers).
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
@@ -6,6 +5,7 @@
 
 using namespace th105;
 
+// 0x0056C840: starting state of each action (velocity, hit state, timers).
 void Yuyuko::finalize_action()
 {
     switch (current_action) {

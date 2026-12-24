@@ -1,11 +1,12 @@
-// 0x00617000: starting state of each action (velocity, hit state, timers).
 #include "characters/FighterCommandBits.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/aya/AyaActions.hpp"
+#include "characters/ObjectScriptMacros.hpp"
 
 using namespace th105;
 
+// 0x00617000: starting state of each action (velocity, hit state, timers).
 void Aya::finalize_action()
 {
     switch (current_action) {
@@ -150,7 +151,7 @@ void Aya::finalize_action()
         return;
 
     case FighterDashShotB: {
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
+        if (AT_SEQUENCE_START(0)) {
             velocity_x = 17.5f;
             carry_dash_momentum = 0;
             work_short_0 = 0;

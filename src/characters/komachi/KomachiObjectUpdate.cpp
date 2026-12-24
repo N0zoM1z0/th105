@@ -16,20 +16,20 @@ using namespace th105;
 
 namespace th105 {
 
-#define RND_OFFSET(n, k) (static_cast<unsigned>(selector_random_roll(n) - k))
-#define FADE_GE(step)                \
+#define RANDOM_OFFSET(n, k) (static_cast<unsigned>(selector_random_roll(n) - k))
+#define FADE_OR_DEACTIVATE(step)     \
     {                                \
         if (color_alpha >= step)     \
             color_alpha -= step;     \
         else                         \
             DEACTIVATE_AND_RETURN(); \
     }
-#define FADE_GT(step)                \
-    {                                \
-        if (color_alpha > (step))    \
-            color_alpha -= step;     \
-        else                         \
-            DEACTIVATE_AND_RETURN(); \
+#define FADE_ABOVE_OR_DEACTIVATE(step) \
+    {                                  \
+        if (color_alpha > (step))      \
+            color_alpha -= step;       \
+        else                           \
+            DEACTIVATE_AND_RETURN();   \
     }
 #define BURST(a, r, base, kind)                                       \
     {                                                                 \
@@ -55,14 +55,14 @@ namespace th105 {
         params[SpawnParamVariant] = Komachi::ORB_DRIFT;               \
         SPAWN_UNPARENTED_WITH(Komachi::BURSTABLE_ORB, 1, params);     \
     }
-#define TRAIL(a, kind)                                                                           \
-    {                                                                                            \
-        float params[3];                                                                         \
-        params[SpawnParamHeading] = RANDOM_FLOAT(360);                                           \
-        params[SpawnParamSpeed] = RANDOM_FLOAT(20) * 0.1f;                                       \
-        params[SpawnParamVariant] = kind;                                                        \
-        spawn_unparented_related_object(a, RND_OFFSET(100, 50) + position_x, position_y, facing, \
-                                        1, params, 3);                                           \
+#define TRAIL(a, kind)                                                                      \
+    {                                                                                       \
+        float params[3];                                                                    \
+        params[SpawnParamHeading] = RANDOM_FLOAT(360);                                      \
+        params[SpawnParamSpeed] = RANDOM_FLOAT(20) * 0.1f;                                  \
+        params[SpawnParamVariant] = kind;                                                   \
+        spawn_unparented_related_object(a, RANDOM_OFFSET(100, 50) + position_x, position_y, \
+                                        facing, 1, params, 3);                              \
     }
 #define TRAIL_Y(a, kind)                                                                         \
     {                                                                                            \
@@ -70,16 +70,14 @@ namespace th105 {
         params[SpawnParamHeading] = RANDOM_FLOAT(360);                                           \
         params[SpawnParamSpeed] = RANDOM_FLOAT(20) * 0.1f;                                       \
         params[SpawnParamVariant] = kind;                                                        \
-        spawn_unparented_related_object(a, RND_OFFSET(100, 50) + position_x,                     \
+        spawn_unparented_related_object(a, RANDOM_OFFSET(100, 50) + position_x,                  \
                                         position_y + 25.0 - RANDOM_FLOAT(50), facing, 1, params, \
                                         3);                                                      \
     }
-#define RETURN_ON_ENTRY_PHASE(sequence) \
-    (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == sequence)
 #define CURVED_FADE_VALUES()                                                                \
     {                                                                                       \
         if (sequence_time >= delay_0)                                                       \
-            FADE_GE(10);                                                                    \
+            FADE_OR_DEACTIVATE(10);                                                         \
         SET_SCALE(scale_x * 0.995f);                                                        \
         rate_0 += 0.25;                                                                     \
         spawn_params[SpawnParamHeading] -= 0.2f;                                            \
@@ -131,12 +129,12 @@ namespace th105 {
                          radius_2 +                                                         \
                      anchor_y_1;                                                            \
     }
-#define EXPANDING_TAIL()               \
-    {                                  \
-        SET_SCALE(growth_0 + scale_x); \
-        growth_0 *= 0.85f;             \
-        if (sequence_time >= 0)        \
-            FADE_GT(5);                \
+#define EXPANDING_TAIL()                 \
+    {                                    \
+        SET_SCALE(growth_0 + scale_x);   \
+        growth_0 *= 0.85f;               \
+        if (sequence_time >= 0)          \
+            FADE_ABOVE_OR_DEACTIVATE(5); \
     }
 #define RESET_MOTION_RETURN() \
     {                         \
@@ -180,7 +178,7 @@ void KomachiObject::update_action()
             if (frame_index == 1) {
                 velocity_y -= 0.3f;
                 if (sequence_time >= 30)
-                    FADE_GE(5);
+                    FADE_OR_DEACTIVATE(5);
             }
             STEP_POSITION();
             break;
@@ -189,9 +187,9 @@ void KomachiObject::update_action()
             DEACTIVATE_AND_RETURN();
         if (advance_animation())
             DEACTIVATE_AND_RETURN();
-        if (RETURN_ON_ENTRY_PHASE(1))
+        if (AT_SEQUENCE_START(1))
             DEACTIVATE_AND_RETURN();
-        if (RETURN_ON_ENTRY_PHASE(2))
+        if (AT_SEQUENCE_START(2))
             DEACTIVATE_AND_RETURN();
         return;
 
@@ -239,7 +237,7 @@ void KomachiObject::update_action()
                 if (spawn_params[SpawnParamSpeed] < 0.5f)
                     spawn_params[SpawnParamSpeed] = 0.5f;
                 SET_SCALE(scale_x + 0.1f);
-                FADE_GT(15);
+                FADE_ABOVE_OR_DEACTIVATE(15);
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             STEP_POSITION();
@@ -247,20 +245,20 @@ void KomachiObject::update_action()
         }
         case 3:
             rotation_z -= 10.0;
-            FADE_GT(15);
+            FADE_ABOVE_OR_DEACTIVATE(15);
             break;
         case 4:
             SET_SCALE(scale_x + 0.5);
-            FADE_GT(8);
+            FADE_ABOVE_OR_DEACTIVATE(8);
             break;
         }
         if (OUTSIDE_BOUNDS(1680.0, -400.0, 1360.0f, -400.0))
             DEACTIVATE_AND_RETURN();
         if (advance_animation())
             DEACTIVATE_AND_RETURN();
-        if (RETURN_ON_ENTRY_PHASE(1))
+        if (AT_SEQUENCE_START(1))
             DEACTIVATE_AND_RETURN();
-        if (RETURN_ON_ENTRY_PHASE(2))
+        if (AT_SEQUENCE_START(2))
             DEACTIVATE_AND_RETURN();
         return;
     }
@@ -334,14 +332,14 @@ void KomachiObject::update_action()
         case 2:
             spawn_params[SpawnParamSpeed] *= 0.995f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            FADE_GE(10);
+            FADE_OR_DEACTIVATE(10);
             break;
         case 3:
             spawn_params[SpawnParamSpeed] *= 0.9f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (sequence_time >= delay_0) {
                 SET_SCALE(scale_x * 0.98f);
-                FADE_GE(5);
+                FADE_OR_DEACTIVATE(5);
             }
             break;
         case 4:
@@ -408,15 +406,15 @@ void KomachiObject::update_action()
         }
         if (advance_animation())
             DEACTIVATE_AND_RETURN();
-        if (RETURN_ON_ENTRY_PHASE(1))
+        if (AT_SEQUENCE_START(1))
             DEACTIVATE_AND_RETURN();
-        if (RETURN_ON_ENTRY_PHASE(2))
+        if (AT_SEQUENCE_START(2))
             DEACTIVATE_AND_RETURN();
-        if (RETURN_ON_ENTRY_PHASE(3))
+        if (AT_SEQUENCE_START(3))
             DEACTIVATE_AND_RETURN();
-        if (RETURN_ON_ENTRY_PHASE(4))
+        if (AT_SEQUENCE_START(4))
             DEACTIVATE_AND_RETURN();
-        if (RETURN_ON_ENTRY_PHASE(5))
+        if (AT_SEQUENCE_START(5))
             DEACTIVATE_AND_RETURN();
         return;
 
@@ -442,7 +440,7 @@ void KomachiObject::update_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (sequence_time >= delay_0) {
                 SET_SCALE(scale_x * 0.98f);
-                FADE_GE(5);
+                FADE_OR_DEACTIVATE(5);
             }
             break;
         case 2:
@@ -495,7 +493,7 @@ void KomachiObject::update_action()
             }
             break;
         case 1:
-            FADE_GT(15);
+            FADE_ABOVE_OR_DEACTIVATE(15);
             break;
         case 2:
             CURVED_FADE();
@@ -513,7 +511,7 @@ void KomachiObject::update_action()
         case 0:
             SET_SCALE(scale_x + 0.015f);
             rotation_z -= 34.0;
-            FADE_GE(10);
+            FADE_OR_DEACTIVATE(10);
             spawn_params[SpawnParamSpeed] *= 0.85f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             STEP_POSITION();
@@ -528,7 +526,7 @@ void KomachiObject::update_action()
             rotation_z += spin_1;
             SET_SCALE(scale_x + 0.02f);
             if (sequence_time >= 0)
-                FADE_GT(5);
+                FADE_ABOVE_OR_DEACTIVATE(5);
             position_x += facing * velocity_x;
             position_y += velocity_y * 0.25;
             break;
@@ -567,7 +565,7 @@ void KomachiObject::update_action()
             }
             if (state_0 == 2) {
                 SET_SCALE(scale_x + 0.05f);
-                FADE_GE(10);
+                FADE_OR_DEACTIVATE(10);
             }
             break;
         case 1:
@@ -576,18 +574,18 @@ void KomachiObject::update_action()
             } else {
                 scale_x += 0.02f;
                 scale_y *= 0.95f;
-                FADE_GE(10);
+                FADE_OR_DEACTIVATE(10);
             }
             break;
         case 2:
             SET_SCALE(scale_x + 0.3f);
-            FADE_GT(10);
+            FADE_ABOVE_OR_DEACTIVATE(10);
             break;
         case 3:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             spawn_params[SpawnParamSpeed] *= 0.9f;
             SET_SCALE(scale_x * 0.99f);
-            FADE_GT(10);
+            FADE_ABOVE_OR_DEACTIVATE(10);
             STEP_POSITION();
             break;
         case 4: {
@@ -615,7 +613,7 @@ void KomachiObject::update_action()
             break;
         }
         case 5:
-            FADE_GE(13);
+            FADE_OR_DEACTIVATE(13);
             SET_SCALE(scale_x * 0.94f);
             velocity_y -= 0.1f;
             STEP_POSITION();
@@ -637,7 +635,7 @@ void KomachiObject::update_action()
                     params[SpawnParamVariant] = 1;
                     SPAWN_UNPARENTED_WITH(KomachiObjectMugenNoMichi, 1, params);
                 }
-                FADE_GE(10);
+                FADE_OR_DEACTIVATE(10);
             }
             break;
         }
@@ -659,7 +657,7 @@ void KomachiObject::update_action()
                     SPAWN_UNPARENTED_WITH(KomachiObjectMugenNoMichi, 1, params);
                 }
             } else {
-                FADE_GE(10);
+                FADE_OR_DEACTIVATE(10);
             }
             break;
         }
@@ -675,7 +673,7 @@ void KomachiObject::update_action()
                    owner_character->current_action == KomachiSkillMugenNoMichi + SkillStrong))))
                 flag_0 = 1;
             if (flag_0 == 1) {
-                FADE_GE(5);
+                FADE_OR_DEACTIVATE(5);
                 scale_x *= 0.98f;
             } else if (fabsf(position_x - attack_state.opponent->position_x) <= scale_x * 50.0) {
                 attack_state.opponent->horizontal_movement_scale = 0.2f;
@@ -693,7 +691,7 @@ void KomachiObject::update_action()
                    owner_character->current_action == KomachiSkillMugenNoMichi + SkillStrong))))
                 flag_0 = 1;
             if (flag_0 == 1) {
-                FADE_GE(5);
+                FADE_OR_DEACTIVATE(5);
                 scale_x *= 0.98f;
             }
             break;
@@ -728,7 +726,7 @@ void KomachiObject::update_action()
                     flag_0 = 1;
                 }
             } else {
-                FADE_GE(7);
+                FADE_OR_DEACTIVATE(7);
             }
         }
         DEACTIVATE_AFTER_LAST_FRAME();
@@ -772,7 +770,7 @@ void KomachiObject::update_action()
             if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 0))
                 DEACTIVATE_AND_RETURN();
             if (sequence_time >= 90) {
-                FADE_GE(10);
+                FADE_OR_DEACTIVATE(10);
             } else {
                 if (owner_character->orb_burst_ticks != 0) {
                     select_sequence(Komachi::ORB_BURST);
@@ -797,12 +795,12 @@ void KomachiObject::update_action()
             } else {
                 attack_state.remaining_hits = 0;
                 SET_SCALE(scale_x * 0.95f);
-                FADE_GE(10);
+                FADE_OR_DEACTIVATE(10);
             }
             break;
         case Komachi::ORB_BURST_FLASH:
             SET_SCALE(scale_x + 0.15f);
-            FADE_GE(20);
+            FADE_OR_DEACTIVATE(20);
             break;
         }
         DEACTIVATE_AFTER_LAST_FRAME();
@@ -858,9 +856,9 @@ void KomachiObject::update_action()
             DEACTIVATE_AND_RETURN();
         if (advance_animation())
             DEACTIVATE_AND_RETURN();
-        if (RETURN_ON_ENTRY_PHASE(1))
+        if (AT_SEQUENCE_START(1))
             DEACTIVATE_AND_RETURN();
-        if (RETURN_ON_ENTRY_PHASE(2))
+        if (AT_SEQUENCE_START(2))
             DEACTIVATE_AND_RETURN();
         return;
 
@@ -875,7 +873,7 @@ void KomachiObject::update_action()
             if (growth_0 < 0.05f)
                 growth_0 = 0.05f;
             if (sequence_time >= 30)
-                FADE_GE(15);
+                FADE_OR_DEACTIVATE(15);
             STEP_POSITION();
             break;
         }
@@ -904,9 +902,9 @@ void KomachiObject::update_action()
             DEACTIVATE_AND_RETURN();
         if (advance_animation())
             DEACTIVATE_AND_RETURN();
-        if (RETURN_ON_ENTRY_PHASE(1))
+        if (AT_SEQUENCE_START(1))
             DEACTIVATE_AND_RETURN();
-        if (RETURN_ON_ENTRY_PHASE(2))
+        if (AT_SEQUENCE_START(2))
             DEACTIVATE_AND_RETURN();
         return;
 
@@ -929,7 +927,7 @@ void KomachiObject::update_action()
             break;
         }
         case 1:
-            FADE_GE(13);
+            FADE_OR_DEACTIVATE(13);
             SET_SCALE(scale_x * 0.94f);
             velocity_y -= 0.1f;
             break;
@@ -940,7 +938,7 @@ void KomachiObject::update_action()
             if (growth_0 < 0.05f)
                 growth_0 = 0.05f;
             if (sequence_time >= 30)
-                FADE_GE(15);
+                FADE_OR_DEACTIVATE(15);
             break;
         }
         if (OUTSIDE_BOUNDS(1480.0f, -200.0, 1860.0, -600.0f))
@@ -1130,7 +1128,7 @@ void KomachiObject::update_action()
             break;
         case 2:
         case 3:
-            FADE_GE(13);
+            FADE_OR_DEACTIVATE(13);
             SET_SCALE(scale_x * 0.94f);
             velocity_y -= 0.1f;
             STEP_POSITION();
@@ -1140,12 +1138,12 @@ void KomachiObject::update_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             spawn_params[SpawnParamSpeed] *= 0.95f;
             if (sequence_time >= 30)
-                FADE_GE(15);
+                FADE_OR_DEACTIVATE(15);
             STEP_POSITION();
             break;
         case 5:
             SET_SCALE(scale_x + 0.2f);
-            FADE_GE(15);
+            FADE_OR_DEACTIVATE(15);
             break;
         }
         DEACTIVATE_AFTER_LAST_FRAME();
@@ -1197,9 +1195,9 @@ void KomachiObject::update_action()
             DEACTIVATE_AND_RETURN();
         if (advance_animation())
             DEACTIVATE_AND_RETURN();
-        if (RETURN_ON_ENTRY_PHASE(1))
+        if (AT_SEQUENCE_START(1))
             DEACTIVATE_AND_RETURN();
-        if (RETURN_ON_ENTRY_PHASE(2))
+        if (AT_SEQUENCE_START(2))
             DEACTIVATE_AND_RETURN();
         return;
 
@@ -1250,7 +1248,7 @@ void KomachiObject::update_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (sequence_time >= delay_0) {
                 SET_SCALE(scale_x * 0.98f);
-                FADE_GE(5);
+                FADE_OR_DEACTIVATE(5);
             }
             STEP_POSITION();
             break;
@@ -1264,7 +1262,7 @@ void KomachiObject::update_action()
             rotation_z += spin_1;
             spin_1 *= 0.95f;
             SET_SCALE(scale_x + 0.005f);
-            FADE_GE(5);
+            FADE_OR_DEACTIVATE(5);
             STEP_POSITION();
             break;
         }
@@ -1284,7 +1282,7 @@ void KomachiObject::update_action()
                     params[SpawnParamVariant] = 1;
                     SPAWN_UNPARENTED_WITH(KomachiObjectMugenNoHazama, 1, params);
                 }
-                FADE_GE(10);
+                FADE_OR_DEACTIVATE(10);
             }
             break;
         }
@@ -1306,7 +1304,7 @@ void KomachiObject::update_action()
                     SPAWN_UNPARENTED_WITH(KomachiObjectMugenNoHazama, 1, params);
                 }
             } else {
-                FADE_GE(10);
+                FADE_OR_DEACTIVATE(10);
             }
             break;
         }
@@ -1320,7 +1318,7 @@ void KomachiObject::update_action()
                 if (fabsf(position_x - attack_state.opponent->position_x) <= 100.0)
                     attack_state.opponent->horizontal_movement_scale = 0.1f;
             } else {
-                FADE_GE(5);
+                FADE_OR_DEACTIVATE(5);
                 scale_x *= 0.98f;
             }
             break;
@@ -1330,7 +1328,7 @@ void KomachiObject::update_action()
             height_0 += (1.0 - scale_x) * 30.0;
             set_sprite_uv_size(0, height_0);
             if (sequence_time >= 180) {
-                FADE_GE(5);
+                FADE_OR_DEACTIVATE(5);
                 scale_x *= 0.98f;
             }
             break;
@@ -1399,7 +1397,7 @@ void KomachiObject::update_action()
             if (spawn_params[SpawnParamSpeed] <= 0.2f)
                 spawn_params[SpawnParamSpeed] = 0.2f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            FADE_GE(10);
+            FADE_OR_DEACTIVATE(10);
             STEP_POSITION();
             break;
         case 2:
@@ -1408,12 +1406,12 @@ void KomachiObject::update_action()
             } else {
                 attack_state.remaining_hits = 0;
                 SET_SCALE(scale_x * 0.95f);
-                FADE_GE(10);
+                FADE_OR_DEACTIVATE(10);
             }
             break;
         case 3:
             SET_SCALE(scale_x + 0.3f);
-            FADE_GE(20);
+            FADE_OR_DEACTIVATE(20);
             break;
         case 4:
             factor_0 *= 0.7f;
@@ -1428,7 +1426,7 @@ void KomachiObject::update_action()
                 flag_0 = 1;
             if (flag_0 == 1) {
                 attack_state.remaining_hits = 0;
-                FADE_GE(10);
+                FADE_OR_DEACTIVATE(10);
             }
             STEP_POSITION();
             if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1060.0f, -200.0))
@@ -1439,12 +1437,12 @@ void KomachiObject::update_action()
             if (spawn_params[SpawnParamSpeed] <= 0.2f)
                 spawn_params[SpawnParamSpeed] = 0.2f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            FADE_GE(10);
+            FADE_OR_DEACTIVATE(10);
             STEP_POSITION();
             break;
         case 6:
             SET_SCALE(scale_x + 0.5);
-            FADE_GT(8);
+            FADE_ABOVE_OR_DEACTIVATE(8);
             break;
         }
         DEACTIVATE_AFTER_LAST_FRAME();
@@ -1463,7 +1461,7 @@ void KomachiObject::update_action()
                     params[SpawnParamVariant] = 1;
                     SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, params);
                 }
-                FADE_GE(10);
+                FADE_OR_DEACTIVATE(10);
             }
             break;
         }
@@ -1485,7 +1483,7 @@ void KomachiObject::update_action()
                     SPAWN_UNPARENTED_WITH(KomachiStoryObjectSenbetsuScythe, 1, params);
                 }
             } else {
-                FADE_GE(10);
+                FADE_OR_DEACTIVATE(10);
             }
             break;
         }
@@ -1496,7 +1494,7 @@ void KomachiObject::update_action()
             if (owner_character->current_action != KomachiSenbetsuScythePattern)
                 flag_0 = 1;
             if (flag_0 == 1) {
-                FADE_GE(5);
+                FADE_OR_DEACTIVATE(5);
                 scale_x *= 0.98f;
             } else if (fabsf(position_x - attack_state.opponent->position_x) <= scale_x * 100.0) {
                 attack_state.opponent->horizontal_movement_scale = 0.1f;
@@ -1510,7 +1508,7 @@ void KomachiObject::update_action()
             if (owner_character->current_action != KomachiSenbetsuScythePattern)
                 flag_0 = 1;
             if (flag_0 == 1) {
-                FADE_GE(5);
+                FADE_OR_DEACTIVATE(5);
                 scale_x *= 0.98f;
             }
             break;
@@ -1526,7 +1524,7 @@ void KomachiObject::update_action()
             rotation_z += spin_1;
             spin_1 *= 0.95f;
             SET_SCALE(scale_x + 0.005f);
-            FADE_GE(5);
+            FADE_OR_DEACTIVATE(5);
             STEP_POSITION();
             break;
         case 7:
@@ -1534,7 +1532,7 @@ void KomachiObject::update_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (sequence_time >= random_0) {
                 SET_SCALE(scale_x * 0.98f);
-                FADE_GE(5);
+                FADE_OR_DEACTIVATE(5);
             }
             STEP_POSITION();
             break;
@@ -1542,12 +1540,12 @@ void KomachiObject::update_action()
             SET_SCALE(scale_x + growth_0);
             growth_0 *= 0.85f;
             if (sequence_time >= 6)
-                FADE_GT(5);
+                FADE_ABOVE_OR_DEACTIVATE(5);
             break;
         case 9:
             SET_SCALE(scale_x * 0.98f);
             if (sequence_time >= 6)
-                FADE_GT(5);
+                FADE_ABOVE_OR_DEACTIVATE(5);
             break;
         case 10: {
             float params[3];
@@ -1683,17 +1681,17 @@ void KomachiObject::update_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (sequence_time >= delay_0) {
                 SET_SCALE(scale_x * 0.98f);
-                FADE_GE(5);
+                FADE_OR_DEACTIVATE(5);
             }
             STEP_POSITION();
             break;
         case 2:
             SET_SCALE(scale_x + 0.15f);
-            FADE_GE(10);
+            FADE_OR_DEACTIVATE(10);
             break;
         case 3:
             SET_SCALE(scale_x * 0.95f);
-            FADE_GE(5);
+            FADE_OR_DEACTIVATE(5);
             break;
         }
         DEACTIVATE_AFTER_LAST_FRAME();
@@ -1728,7 +1726,7 @@ void KomachiObject::update_action()
             }
             if (state_0 == 2) {
                 SET_SCALE(scale_x + 0.05f);
-                FADE_GE(10);
+                FADE_OR_DEACTIVATE(10);
             }
             break;
         case 1:
@@ -1737,18 +1735,18 @@ void KomachiObject::update_action()
             } else {
                 scale_x += 0.02f;
                 scale_y *= 0.95f;
-                FADE_GE(10);
+                FADE_OR_DEACTIVATE(10);
             }
             break;
         case 2:
             SET_SCALE(scale_x + 0.3f);
-            FADE_GT(10);
+            FADE_ABOVE_OR_DEACTIVATE(10);
             break;
         case 3:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             spawn_params[SpawnParamSpeed] *= 0.9f;
             SET_SCALE(scale_x * 0.99f);
-            FADE_GT(10);
+            FADE_ABOVE_OR_DEACTIVATE(10);
             STEP_POSITION();
             break;
         }
@@ -1805,12 +1803,12 @@ void KomachiObject::update_action()
         position_y = velocity_y + position_y;
         if (advance_animation())
             retire();
-        if (RETURN_ON_ENTRY_PHASE(1)) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 15.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.2f;
         }
-        if (RETURN_ON_ENTRY_PHASE(6)) {
+        if (AT_SEQUENCE_START(6)) {
             velocity_x = 15.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.2f;

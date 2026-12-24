@@ -9,8 +9,7 @@
 
 using namespace th105;
 
-// View of the Character fields and virtual slots used by Marisa's story commands.
-
+// Marisa's scenario commands: the opening, story and ending scripts call this.
 unsigned char Marisa::handle_character_event(int event_code)
 {
     switch (event_code) {

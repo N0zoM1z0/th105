@@ -9,8 +9,7 @@
 
 using namespace th105;
 
-// Udonge's story commands.
-
+// Udonge's scenario commands: the opening, story and ending scripts call this.
 unsigned char Udonge::handle_character_event(int event_code)
 {
     switch (event_code) {

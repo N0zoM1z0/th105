@@ -76,12 +76,6 @@ namespace th105 {
         float dx = (target->position_x - position_x) * facing;                          \
         tilt_2 = -static_cast<int>(atan2_degrees(target->position_y - position_y, dx)); \
     } while (0)
-#define SMOKE(dir)                                                                       \
-    do {                                                                                 \
-        emit_effect(CommonEffectDashLineAlternate,                                       \
-                    (position_x + 50.0) - static_cast<float>(mt19937_next_u32() % 100u), \
-                    (mt19937_next_u32() % 200u) + position_y, dir, 1);                   \
-    } while (0)
 
 } // namespace th105
 
@@ -432,7 +426,7 @@ void Aya::update_action()
         advance_animation();
         if (sequence_index == 1) {
             if (!(sequence_time % 5)) {
-                SMOKE(facing);
+                EMIT_DASH_LINE(facing);
             }
             if (input_vertical < 0) {
                 if (input_horizontal * facing > 0)
@@ -466,7 +460,7 @@ void Aya::update_action()
                 velocity_x = 0.0;
         }
         if (!is_y_at_or_below_stage_surface(this) && !(sequence_time % 5)) {
-            SMOKE(-facing);
+            EMIT_DASH_LINE(-facing);
         }
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
@@ -503,7 +497,7 @@ void Aya::update_action()
             return;
         }
         if (sequence_index == 1 && !(sequence_time % 5)) {
-            SMOKE(facing);
+            EMIT_DASH_LINE(facing);
         }
         advance_animation();
         if (!sequence_index && frame_index == 2 && !frame_timer) {
@@ -530,7 +524,7 @@ void Aya::update_action()
             return;
         }
         if (sequence_index == 1 && !(sequence_time % 5)) {
-            SMOKE(-facing);
+            EMIT_DASH_LINE(-facing);
         }
         advance_animation();
         if (!sequence_index && frame_index == 3 && !frame_timer) {
@@ -948,7 +942,7 @@ void Aya::update_action()
         advance_animation();
         if (sequence_index == 1) {
             if (!(sequence_time % 5)) {
-                SMOKE(facing);
+                EMIT_DASH_LINE(facing);
             }
             ++count_0;
             if ((input_horizontal * facing <= 0 && count_0 > 15) || count_0 > 45) {
@@ -975,7 +969,7 @@ void Aya::update_action()
                 velocity_x = 0.0;
         }
         if (!is_y_at_or_below_stage_surface(this) && !(sequence_time % 5)) {
-            SMOKE(-facing);
+            EMIT_DASH_LINE(-facing);
         }
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
@@ -1012,7 +1006,7 @@ void Aya::update_action()
             return;
         }
         if (sequence_index == 2 && !(sequence_time % 5)) {
-            SMOKE(-facing);
+            EMIT_DASH_LINE(-facing);
         }
         ADVANCE_TO(FighterFall);
         if (AT_SEQUENCE_START(1)) {
@@ -1035,7 +1029,7 @@ void Aya::update_action()
             return;
         }
         if (sequence_index == 1 && !(sequence_time % 5)) {
-            SMOKE(facing);
+            EMIT_DASH_LINE(facing);
         }
         ADVANCE_TO(FighterFall);
         if (AT_SEQUENCE_START(1)) {

@@ -20,14 +20,13 @@
 
 namespace th105 {
 
-// CTitle's state machine: the scene-mode transition first, then the title
-// selection owned by MenuCursorState.
-
 typedef char ConnectSize[sizeof(CMenuConnect) == 0x118C ? 1 : -1];
 typedef char ReplaySize[sizeof(CMenuReplay) == 0x280 ? 1 : -1];
 typedef char ResultSize[sizeof(CMenuResult) == 0x1148 ? 1 : -1];
 typedef char ProfileSize[sizeof(CProfileMenu) == 0x8EC ? 1 : -1];
 
+// CTitle's state machine: the scene-mode transition first, then the title
+// selection owned by MenuCursorState.
 int CTitle::update()
 {
     advance_menu_item_wave();

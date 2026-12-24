@@ -28,7 +28,7 @@ public:
     __forceinline void begin_beams_disorder_eye(bool diagonal);
     __forceinline void dash_dust(bool reverse);
     __forceinline void dash_effects(bool reverse, double height, bool ahead);
-    __forceinline bool entry(short seq);
+    __forceinline bool at_sequence_start(short seq);
     __forceinline void expand_cone();
     __forceinline void face_without_velocity();
     __forceinline void fan_shot_b(int xoff, double height, bool aimed);

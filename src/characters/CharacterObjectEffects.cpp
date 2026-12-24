@@ -193,7 +193,7 @@ bool CharacterObjectEx<FighterType, ObjectType>::scatter_if_owner_hit(int scatte
         short const owner_state = owner_character->current_action;
         if (owner_state > FighterAirHit) {
             if (owner_state < FighterStandingGuardFirst) {
-                // Accepted scatter_on-one owner action window.
+                // The owner is in an airborne hit reaction.
             } else {
                 return false;
             }

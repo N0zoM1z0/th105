@@ -15,6 +15,7 @@
 #include "engine/AngleAtan2.hpp"
 #include "engine/AngleLookup.hpp"
 #include "engine/Mt19937.hpp"
+#include "characters/ObjectScriptMacros.hpp"
 
 typedef char ReimuTimedObjectSkillOffset[offsetof(Reimu, skill_levels) + 9 == 0x60d ? 1 : -1];
 
@@ -49,12 +50,12 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
+        if (AT_SEQUENCE_START(0)) {
             replace_secondary_animation(993, 10.0f, 10, 1, RenderBlendAdditive);
             attack_state.remaining_hits = 1;
             count_0 = 0;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             scale_x = 2.0f;
             scale_y = scale_x;
         }
@@ -106,7 +107,7 @@ void ReimuObject::update_action()
         }
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             --active;
         return;
 
@@ -195,7 +196,7 @@ void ReimuObject::update_action()
         position_y += velocity_y;
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             retire_sequence_effect(*this);
             return;
         }
@@ -285,7 +286,7 @@ void ReimuObject::update_action()
         }
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             --active;
         return;
 
@@ -468,7 +469,7 @@ void ReimuObject::update_action()
         position_y += velocity_y;
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             --active;
         return;
 
@@ -482,7 +483,7 @@ void ReimuObject::update_action()
                 --active;
                 return;
             }
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
+            if (AT_SEQUENCE_START(0)) {
                 replace_secondary_animation(990, 20.0f, 10, 1, RenderBlendAdditive);
                 attack_state.remaining_hits = 1;
                 work_short_0 = 0;
@@ -595,7 +596,7 @@ void ReimuObject::update_action()
         }
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             --active;
         return;
 
@@ -699,7 +700,7 @@ void ReimuObject::update_action()
         }
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             --active;
         return;
     }
@@ -782,7 +783,7 @@ void ReimuObject::update_action()
         }
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             --active;
         return;
 
@@ -941,7 +942,7 @@ void ReimuObject::update_action()
         }
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
+        if (AT_SEQUENCE_START(4))
             --active;
         return;
 
@@ -1044,7 +1045,7 @@ void ReimuObject::update_action()
             break;
         }
         case 3: {
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+            if (AT_SEQUENCE_START(3))
                 replace_secondary_animation(992, 4.0f, 60, 1, RenderBlendAdditive);
             spawn_params[SpawnParamHeading] += selector_random_roll(360) - 180u;
             spawn_params[SpawnParamSpeed] = selector_random_roll(60) + 40u;
@@ -1209,9 +1210,9 @@ void ReimuObject::update_action()
         }
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             --active;
         return;
     }
@@ -1222,12 +1223,12 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
+        if (AT_SEQUENCE_START(0)) {
             replace_secondary_animation(993, 4.0f, 5, 1, RenderBlendAdditive);
             attack_state.remaining_hits = 1;
             work_short_0 = 0;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             scale_x = 2.0f;
             scale_y = scale_x;
         }
@@ -1319,7 +1320,7 @@ void ReimuObject::update_action()
         }
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             --active;
         return;
 
@@ -1499,7 +1500,7 @@ void ReimuObject::update_action()
         position_y += velocity_y;
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             --active;
         return;
     }
@@ -1539,7 +1540,7 @@ void ReimuObject::update_action()
         }
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             --active;
         return;
     }
@@ -1615,11 +1616,11 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             --active;
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 6) {
+        if (AT_SEQUENCE_START(6)) {
             --active;
             return;
         }
@@ -1800,7 +1801,7 @@ void ReimuObject::update_action()
         }
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
+        if (AT_SEQUENCE_START(3)) {
             --active;
             return;
         }
@@ -2140,7 +2141,7 @@ void ReimuObject::update_action()
         return;
 
     case ReimuObjectOnmyouKishinGyoku:
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
+        if (AT_SEQUENCE_START(0)) {
             attack_state.remaining_hits = 99;
             count_0 = 0;
         }
@@ -2183,9 +2184,9 @@ void ReimuObject::update_action()
         color_alpha -= 25;
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             --active;
         return;
     }
@@ -2204,9 +2205,9 @@ void ReimuObject::update_action()
         position_y += velocity_y;
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             --active;
         return;
     }
@@ -3316,7 +3317,7 @@ void ReimuObject::update_action()
         position_y += velocity_y;
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+        if (AT_SEQUENCE_START(3))
             --active;
         return;
 
@@ -3508,7 +3509,7 @@ void ReimuObject::update_action()
         position_y += velocity_y;
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
+        if (AT_SEQUENCE_START(3)) {
             --active;
             return;
         }
@@ -3737,7 +3738,7 @@ void ReimuObject::update_action()
         position_y += velocity_y;
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+        if (AT_SEQUENCE_START(3))
             --active;
         return;
 
@@ -4075,7 +4076,7 @@ void ReimuObject::update_action()
         position_y += velocity_y;
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+        if (AT_SEQUENCE_START(3))
             --active;
         return;
     }
@@ -4230,12 +4231,12 @@ void ReimuObject::update_action()
         position_y += velocity_y;
         if (advance_animation())
             --active;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 15.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.2f;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 8) {
+        if (AT_SEQUENCE_START(8)) {
             velocity_x = 15.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.2f;

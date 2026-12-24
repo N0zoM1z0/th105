@@ -12,6 +12,7 @@
 #include "battle/WeatherIds.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/reimu/ReimuActions.hpp"
+#include "characters/ObjectScriptMacros.hpp"
 
 using namespace th105;
 
@@ -64,8 +65,7 @@ void Reimu::update_action()
             set_action(RELEASE_SEVEN_ORB_SPELL);
             return;
         }
-        // Clearing the timer above does not bypass this decrement or the
-        // action-669 test: the cleared timer can finish this phase at -1.
+        // A timer cleared above still counts down once more, to -1.
         --orb_charge_ticks;
     }
     if (attack_state.hit_stop != 0 || attack_state.opponent->time_stop != 0)
@@ -195,7 +195,7 @@ void Reimu::update_action()
             }
         }
         advance_animation();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 0.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.55f;
@@ -217,7 +217,7 @@ void Reimu::update_action()
             }
         }
         advance_animation();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 4.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.55f;
@@ -239,7 +239,7 @@ void Reimu::update_action()
             }
         }
         advance_animation();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = -4.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.55f;
@@ -271,8 +271,7 @@ void Reimu::update_action()
     // Tumble and wall-bounce reactions save the truncated incoming
     // velocities, scaled by 100 in the fighter's two work shorts.
     case FighterAirHitLaunched: {
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
-            knockdown_effect_spawned == 0) {
+        if (AT_SEQUENCE_START(1) && knockdown_effect_spawned == 0) {
             knockdown_effect_spawned = 1;
             spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y, facing, 1, 0,
                                            0);
@@ -348,7 +347,7 @@ void Reimu::update_action()
             return;
         }
         advance_animation();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             if (knockdown_effect_spawned == 0) {
                 knockdown_effect_spawned = 1;
                 spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y, facing, 1,
@@ -377,8 +376,7 @@ void Reimu::update_action()
     }
 
     case FighterAirHitLaunchedWallBounce: {
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
-            knockdown_effect_spawned == 0) {
+        if (AT_SEQUENCE_START(1) && knockdown_effect_spawned == 0) {
             knockdown_effect_spawned = 1;
             spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y, facing, 1, 0,
                                            0);
@@ -431,7 +429,7 @@ void Reimu::update_action()
             return;
         }
         advance_animation();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             if (knockdown_effect_spawned == 0) {
                 knockdown_effect_spawned = 1;
                 spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y, facing, 1,
@@ -467,7 +465,7 @@ void Reimu::update_action()
             return;
         }
         advance_animation();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             facing = -facing;
             velocity_x = -3.0f;
             velocity_y = 10.0f;
@@ -496,8 +494,7 @@ void Reimu::update_action()
             reset_transform();
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
-            knockdown_effect_spawned == 0) {
+        if (AT_SEQUENCE_START(1) && knockdown_effect_spawned == 0) {
             knockdown_effect_spawned = 1;
             spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y, facing, 1, 0,
                                            0);
@@ -520,7 +517,7 @@ void Reimu::update_action()
             return;
         }
         advance_animation();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             facing = -facing;
             velocity_x = -5.0f;
             velocity_y = 3.0f;
@@ -546,7 +543,7 @@ void Reimu::update_action()
             return;
         }
         advance_animation();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             if (knockdown_effect_spawned == 0) {
                 knockdown_effect_spawned = 1;
                 spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y, facing, 1,
@@ -590,7 +587,7 @@ void Reimu::update_action()
             }
         }
         advance_animation();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = momentum_x_0 * 0.0025f;
             velocity_y = static_cast<float>(-momentum_y_1) * 0.0025f;
             acceleration_y = 0.25f;
@@ -601,8 +598,7 @@ void Reimu::update_action()
         }
         return;
     case FighterAirGuardCrush:
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
-            knockdown_effect_spawned == 0) {
+        if (AT_SEQUENCE_START(1) && knockdown_effect_spawned == 0) {
             knockdown_effect_spawned = 1;
             spawn_owned_object_via_manager(KNOCKDOWN_EFFECT, position_x, position_y, facing, 1, 0,
                                            0);
@@ -793,7 +789,7 @@ void Reimu::update_action()
                 velocity_x = 0.0f;
                 return;
             }
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+            if (AT_SEQUENCE_START(1)) {
                 velocity_x = -14.0f;
                 velocity_y = 4.0f;
                 const float effect_y = position_y + 80.0;
@@ -832,11 +828,11 @@ void Reimu::update_action()
                                                position_y + 110.0, facing, 1);
             play_shared_sound(SystemSoundDash);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             face_opponent_and_flip_horizontal_velocity();
         return;
     case FighterAirDashBack:
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
+        if (AT_SEQUENCE_START(0)) {
             velocity_x = -10.0f;
             velocity_y = 4.0f;
             acceleration_y = 0.45f;
@@ -861,7 +857,7 @@ void Reimu::update_action()
                         (mt19937_next_u32() % 200) + position_y, -facing, 1);
         }
         advance_animation();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             face_opponent_and_flip_horizontal_velocity();
         return;
     case FighterGroundDashForwardBrake:
@@ -901,7 +897,7 @@ void Reimu::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 0.0f;
             velocity_y = 20.0f;
             acceleration_y = 0.65f;
@@ -928,7 +924,7 @@ void Reimu::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 8.0f;
             velocity_y = 17.5f;
             acceleration_y = 0.65f;
@@ -955,7 +951,7 @@ void Reimu::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = -8.0f;
             velocity_y = 17.5f;
             acceleration_y = 0.65f;
@@ -985,7 +981,7 @@ void Reimu::update_action()
                         (mt19937_next_u32() % 200) + position_y, facing, 1);
         }
         advance_animation();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 3.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.65f;
@@ -1011,7 +1007,7 @@ void Reimu::update_action()
         }
 
         advance_animation();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 9.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.65f;
@@ -1028,7 +1024,7 @@ void Reimu::update_action()
             if (sequence_index == 1)
                 play_shared_sound(SystemSoundDash);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 6) {
+        if (AT_SEQUENCE_START(6)) {
             set_action(FighterFall);
             return;
         }
@@ -1199,7 +1195,7 @@ void Reimu::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 0.0f;
             velocity_y = 20.0f;
             acceleration_y = 0.65f;
@@ -1231,7 +1227,7 @@ void Reimu::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 8.0f;
             velocity_y = 17.5f;
             acceleration_y = 0.65f;
@@ -1263,7 +1259,7 @@ void Reimu::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = -8.0f;
             velocity_y = 17.5f;
             acceleration_y = 0.65f;
@@ -1327,8 +1323,7 @@ void Reimu::update_action()
             velocity_x = 0.0f;
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
-            flag_0 == 0) {
+        if (AT_SEQUENCE_START(1) && flag_0 == 0) {
             flag_0 = 1;
             velocity_x = -14.0f;
             velocity_y = 4.0f;
@@ -1357,7 +1352,7 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterFall);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = -10.0f;
             velocity_y = 4.0f;
             acceleration_y = 0.45f;
@@ -1381,7 +1376,7 @@ void Reimu::update_action()
             }
             if (advance_animation())
                 set_action(FighterFall);
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+            if (AT_SEQUENCE_START(1)) {
                 work_short_0 = 0;
                 velocity_x = 10.0f;
                 velocity_y = 4.0f;
@@ -1468,7 +1463,7 @@ void Reimu::update_action()
             velocity_x = 0.0f;
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             set_action(FighterStand);
         if (sequence_index == 0 && frame_timer == 0) {
             if (frame_index == 3) {
@@ -1566,7 +1561,7 @@ void Reimu::update_action()
             velocity_x -= 0.5;
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             if (button_held == 1) {
                 select_sequence(3);
                 emit_effect(CommonEffectShockwave, position_x + 0.0, position_y + 50.0, facing, 1);
@@ -1578,11 +1573,11 @@ void Reimu::update_action()
             velocity_y = 12.0f;
             acceleration_y = 0.75f;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
+        if (AT_SEQUENCE_START(3)) {
             set_action(FighterStand);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
+        if (AT_SEQUENCE_START(4)) {
             velocity_x = 18.0f;
             velocity_y = 5.0f;
             acceleration_y = 1.0f;
@@ -1759,7 +1754,7 @@ void Reimu::update_action()
             velocity_x = 0.0f;
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             set_action(FighterStand);
         if (sequence_index == 0 && frame_timer == 0) {
             if (frame_index == 3)
@@ -1818,14 +1813,13 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
-            button_held == 1) {
+        if (AT_SEQUENCE_START(1) && button_held == 1) {
             select_sequence(4);
             emit_effect(CommonEffectShockwave, (facing * 65) + position_x, position_y + 55.0,
                         facing, 1);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
             const short angle =
                 atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
@@ -1841,11 +1835,11 @@ void Reimu::update_action()
         if (sequence_index == 2 && sequence_time > 20) {
             next_sequence_block();
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
+        if (AT_SEQUENCE_START(4))
             set_action(FighterStand);
         if (sequence_index == 4 && sequence_time > 15)
             next_sequence_block();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 6) {
+        if (AT_SEQUENCE_START(6)) {
             const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
             const short angle =
                 atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
@@ -1912,14 +1906,13 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
-            button_held == 1) {
+        if (AT_SEQUENCE_START(1) && button_held == 1) {
             select_sequence(4);
             emit_effect(CommonEffectShockwave, (facing * 65) + position_x, position_y + 55.0,
                         facing, 1);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
             const short angle =
                 atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
@@ -1935,11 +1928,11 @@ void Reimu::update_action()
         if (sequence_index == 2 && sequence_time > 20) {
             next_sequence_block();
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
+        if (AT_SEQUENCE_START(4))
             set_action(FighterStand);
         if (sequence_index == 4 && sequence_time > 15)
             next_sequence_block();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 6) {
+        if (AT_SEQUENCE_START(6)) {
             const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
             const short angle =
                 atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
@@ -1970,7 +1963,7 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterCrouch);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(30);
             float params[3] = {0.0f, 0.0f, 0.0f};
@@ -1982,7 +1975,7 @@ void Reimu::update_action()
             play_character_sound(1);
             consume_spirit(200, 45);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
+        if (AT_SEQUENCE_START(4))
             set_action(FighterCrouch);
         return;
     case FighterAirShotB: {
@@ -2044,14 +2037,13 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
-            button_held == 1) {
+        if (AT_SEQUENCE_START(1) && button_held == 1) {
             select_sequence(4);
             emit_effect(CommonEffectShockwave, position_x - (facing * 35), position_y + 135.0,
                         facing, 1);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
             const short angle =
                 atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
@@ -2068,11 +2060,11 @@ void Reimu::update_action()
             next_sequence_block();
             acceleration_y = 0.35f;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
+        if (AT_SEQUENCE_START(4))
             set_action(FighterFall);
         if (sequence_index == 4 && sequence_time > 15)
             next_sequence_block();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 6) {
+        if (AT_SEQUENCE_START(6)) {
             const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
             const short angle =
                 atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
@@ -2089,7 +2081,7 @@ void Reimu::update_action()
             next_sequence_block();
             acceleration_y = 0.35f;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 8)
+        if (AT_SEQUENCE_START(8))
             set_action(FighterFall);
         return;
     }
@@ -2152,14 +2144,13 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
-            button_held == 1) {
+        if (AT_SEQUENCE_START(1) && button_held == 1) {
             emit_effect(CommonEffectShockwave, position_x - (facing * 35), position_y + 135.0,
                         facing, 1);
             select_sequence(4);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
             const short angle =
                 atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
@@ -2176,11 +2167,11 @@ void Reimu::update_action()
             next_sequence_block();
             acceleration_y = 0.35f;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
+        if (AT_SEQUENCE_START(4))
             set_action(FighterFall);
         if (sequence_index == 4 && sequence_time > 15)
             next_sequence_block();
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 6) {
+        if (AT_SEQUENCE_START(6)) {
             const float delta_x = (attack_state.opponent->position_x - position_x) * facing;
             const short angle =
                 atan2_degrees(attack_state.opponent->position_y - position_y, delta_x);
@@ -2197,7 +2188,7 @@ void Reimu::update_action()
             next_sequence_block();
             acceleration_y = 0.35f;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 8)
+        if (AT_SEQUENCE_START(8))
             set_action(FighterFall);
         return;
     }
@@ -2227,7 +2218,7 @@ void Reimu::update_action()
             velocity_y = 3.5f;
             acceleration_y = 0.75f;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             play_shared_sound(SystemSoundSwingMedium);
         return;
 
@@ -2238,7 +2229,7 @@ void Reimu::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2299,7 +2290,7 @@ void Reimu::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
+        if (AT_SEQUENCE_START(3)) {
             set_action(FighterStand);
             return;
         }
@@ -2338,9 +2329,9 @@ void Reimu::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             goto reimu_air_shot_c_fall_exit;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
+        if (AT_SEQUENCE_START(3)) {
         reimu_air_shot_c_fall_exit:
             set_action(FighterFall);
             return;
@@ -2410,9 +2401,9 @@ void Reimu::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+        if (AT_SEQUENCE_START(1))
             goto reimu_shot_fall_exit;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+        if (AT_SEQUENCE_START(3))
             goto reimu_shot_fall_exit;
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 3 && button_held != 0) {
@@ -2710,7 +2701,7 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
+        if (AT_SEQUENCE_START(5)) {
             set_action(FighterFall);
             return;
         }
@@ -2800,7 +2791,7 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
+        if (AT_SEQUENCE_START(5)) {
             set_action(FighterFall);
             return;
         }
@@ -3133,7 +3124,7 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
+        if (AT_SEQUENCE_START(5)) {
             set_action(FighterFall);
             return;
         }
@@ -3256,7 +3247,7 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
+        if (AT_SEQUENCE_START(5)) {
             set_action(FighterFall);
             return;
         }
@@ -3589,7 +3580,7 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
+        if (AT_SEQUENCE_START(5)) {
             set_action(FighterFall);
             return;
         }
@@ -3712,7 +3703,7 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
+        if (AT_SEQUENCE_START(5)) {
             set_action(FighterFall);
             return;
         }
@@ -3860,7 +3851,7 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
+        if (AT_SEQUENCE_START(5)) {
             set_action(FighterFall);
             return;
         }
@@ -3916,7 +3907,7 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
+        if (AT_SEQUENCE_START(5)) {
             set_action(FighterFall);
             return;
         }
@@ -4011,7 +4002,7 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             attack_state.collision_result = CollisionHitConfirm;
@@ -4031,7 +4022,7 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterCrouch);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             attack_state.collision_result = CollisionHitConfirm;
@@ -4091,7 +4082,7 @@ void Reimu::update_action()
 
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             consume_spirit(200, 120);
             position_x = attack_state.opponent->position_x - facing * 180;
             position_y = 200.0f;
@@ -4180,7 +4171,7 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             consume_spirit(200, 120);
             position_x = facing * 100 + position_x;
             position_y = 50.0f;
@@ -4247,7 +4238,7 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             consume_spirit(200, 120);
             position_y += 100.0;
             if (position_y > 350.0f)
@@ -4260,7 +4251,7 @@ void Reimu::update_action()
             spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu, position_x,
                                            position_y + 100.0, facing, -1, params, 3);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
+        if (AT_SEQUENCE_START(3)) {
             play_character_sound(14);
             charge_card_gauge(50);
             float params[3];
@@ -4297,7 +4288,7 @@ void Reimu::update_action()
                                            position_y + 100.0, facing, 1, params, 3);
             attack_state.collision_result = CollisionHitConfirm;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
+        if (AT_SEQUENCE_START(5)) {
             set_action(FighterFall);
         }
         return;
@@ -4358,7 +4349,7 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             consume_spirit(200, 120);
             position_x -= facing * 320;
             position_y += 100.0;
@@ -4372,7 +4363,7 @@ void Reimu::update_action()
             spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu, position_x,
                                            position_y + 100.0, facing, -1, params, 3);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
+        if (AT_SEQUENCE_START(3)) {
             play_character_sound(14);
             charge_card_gauge(50);
             float params[3];
@@ -4409,7 +4400,7 @@ void Reimu::update_action()
                                            position_y + 100.0, facing, 1, params, 3);
             attack_state.collision_result = CollisionHitConfirm;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
+        if (AT_SEQUENCE_START(5)) {
             goto reimu_shot_fall_exit;
             set_action(FighterFall);
         }
@@ -4423,7 +4414,7 @@ void Reimu::update_action()
     case ReimuSkillSetsunaAkuuketsu:
     case ReimuSkillSetsunaAkuuketsu + SkillStrong:
         attack_state.skill_index = ReimuLevelSetsunaAkuuketsu;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+        if (AT_SEQUENCE_START(2))
             velocity_x = -2.0f;
         switch (sequence_index) {
         case 0:
@@ -4496,11 +4487,11 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             set_action(FighterStand);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             velocity_x = -200.0f;
             position_y += 100.0;
             velocity_y = 2.0f;
@@ -4532,7 +4523,7 @@ void Reimu::update_action()
                                            1, params, 3);
             play_character_sound(7);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             velocity_x = 4.5f;
@@ -4562,7 +4553,7 @@ void Reimu::update_action()
                                            1, params, 3);
             play_character_sound(7);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
             velocity_x = 4.5f;
@@ -4619,7 +4610,7 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 8) {
+        if (AT_SEQUENCE_START(8)) {
             select_sequence(5);
             return;
         }
@@ -4645,7 +4636,7 @@ void Reimu::update_action()
                                            position_y + 117.0, facing, 1, params, 3);
             play_character_sound(10);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
+        if (AT_SEQUENCE_START(4)) {
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
             velocity_y = 10.0f;
@@ -4655,7 +4646,7 @@ void Reimu::update_action()
                                            1, params, 3);
             play_character_sound(7);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 7)
+        if (AT_SEQUENCE_START(7))
             set_action(FighterStand);
         return;
     }
@@ -4708,7 +4699,7 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 8) {
+        if (AT_SEQUENCE_START(8)) {
             select_sequence(5);
             return;
         }
@@ -4734,7 +4725,7 @@ void Reimu::update_action()
                                            position_y + 117.0, facing, 1, params, 3);
             play_character_sound(10);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
+        if (AT_SEQUENCE_START(4)) {
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
             velocity_y = 10.0f;
@@ -4744,7 +4735,7 @@ void Reimu::update_action()
                                            1, params, 3);
             play_character_sound(7);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 7)
+        if (AT_SEQUENCE_START(7))
             set_action(FighterStand);
         return;
     }
@@ -4829,8 +4820,7 @@ void Reimu::update_action()
             return;
         }
         const int count_limit = 14;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 &&
-            count_0 < count_limit) {
+        if (AT_SEQUENCE_START(1) && count_0 < count_limit) {
             play_character_sound(8);
             float angle;
             angle = (static_cast<float>(mt19937_next_u32() % 70U)) - 35.0;
@@ -4980,7 +4970,7 @@ void Reimu::update_action()
             if (frame_timer == 0 && frame_index == 10)
                 flag_0 = 1;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+        if (AT_SEQUENCE_START(3))
             set_action(FighterFall);
         if (flag_0 > 0) {
             --delay_1;
@@ -5092,7 +5082,7 @@ void Reimu::update_action()
             request_time_stop(40);
             play_shared_sound(SystemSoundSpellDeclare);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             position_x = attack_state.opponent->position_x - facing * 180;
             position_y = 150.0f;
             velocity_x = 6.0f;
@@ -5143,15 +5133,14 @@ void Reimu::update_action()
                 play_character_sound(7);
             }
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
             velocity_x = 6.0f;
             velocity_y = 10.0f;
             acceleration_y = 1.25f;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4 &&
-            count_0 < 2) {
+        if (AT_SEQUENCE_START(4) && count_0 < 2) {
             ++count_0;
             select_sequence(0);
             frame_timer = 0;
@@ -5167,7 +5156,7 @@ void Reimu::update_action()
                                            1, params, 3);
             play_character_sound(7);
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
+        if (AT_SEQUENCE_START(5)) {
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
             velocity_x = 6.0f;
@@ -5266,7 +5255,7 @@ void Reimu::update_action()
         if (advance_animation()) {
             goto reimu_finish_grounded;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = 0.0f;
             velocity_y = 25.0f;
             acceleration_y = 0.7f;
@@ -5449,7 +5438,7 @@ void Reimu::update_action()
             if (frame_timer == 0 && frame_index == 10)
                 flag_0 = 1;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+        if (AT_SEQUENCE_START(3))
             set_action(FighterFall);
         if (flag_0 > 0) {
             --delay_1;
@@ -5535,7 +5524,7 @@ void Reimu::update_action()
             set_action(FighterStand);
             return;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             play_character_sound(24);
             shake_camera(8.0f);
         }
@@ -5593,7 +5582,7 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = policy_x;
             velocity_y = policy_y;
             acceleration_y = policy_scale;
@@ -5716,7 +5705,7 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = policy_x;
             velocity_y = policy_y;
             acceleration_y = policy_scale;
@@ -5872,13 +5861,13 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
+        if (AT_SEQUENCE_START(2)) {
             position_x =
                 static_cast<float>(static_cast<unsigned int>(selector_random_roll(800))) + 240.0;
             position_y =
                 static_cast<float>(static_cast<unsigned int>(selector_random_roll(250))) + 100.0;
         }
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
+        if (AT_SEQUENCE_START(3)) {
             play_character_sound(13);
             const unsigned int difficulty = g_battle_difficulty;
             float params[4];
@@ -5940,14 +5929,14 @@ void Reimu::update_action()
     case CAST_STORY_BOUNDARY_PATTERN:
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = (640.0 - position_x) / 60.0 * facing;
             velocity_y = 17.5f;
             acceleration_y = 0.45f;
         }
         if (sequence_index == 1 || sequence_index == 2)
             velocity_y -= acceleration_y;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
+        if (AT_SEQUENCE_START(3)) {
             position_x = 640.0f;
             play_character_sound(9);
             zero_velocity_acceleration();
@@ -6114,21 +6103,21 @@ void Reimu::update_action()
         }
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 6)
+        if (AT_SEQUENCE_START(6))
             play_character_sound(2);
         return;
     }
     case ReimuKyoukaiMikoPattern:
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
+        if (AT_SEQUENCE_START(1)) {
             velocity_x = (640.0 - position_x) / 60.0 * facing;
             velocity_y = 17.5f;
             acceleration_y = 0.45f;
         }
         if (sequence_index == 1 || sequence_index == 2)
             velocity_y -= acceleration_y;
-        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3) {
+        if (AT_SEQUENCE_START(3)) {
             position_x = 640.0f;
             play_character_sound(9);
             zero_velocity_acceleration();

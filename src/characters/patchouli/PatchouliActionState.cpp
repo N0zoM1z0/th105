@@ -12,7 +12,6 @@
 
 using namespace th105;
 
-// 0x0050F200: per-frame behaviour of Patchouli's current action.
 __forceinline void Patchouli::idle_motion()
 {
     if (!carry_dash_momentum)
@@ -321,7 +320,7 @@ __forceinline void Patchouli::orbit_elemental_harvester(float *params, double ra
         facing, 1, params, 3);
 }
 
-__forceinline bool Patchouli::entry(short seq)
+__forceinline bool Patchouli::at_sequence_start(short seq)
 {
     return !sequence_time && !frame_timer && !frame_index && sequence_index == seq;
 }
@@ -335,6 +334,7 @@ __forceinline void Patchouli::orbit_story_akiba_summer(float *params, float &ang
         params, 3);
 }
 
+// 0x0050F200: per-frame behaviour of Patchouli's current action.
 void Patchouli::update_action()
 {
     default_center_x = 0;
@@ -484,7 +484,7 @@ void Patchouli::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             next_sequence_block();
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 0.0f;
             velocity_y = 13.0f;
             acceleration_y = 0.4f;
@@ -510,7 +510,7 @@ void Patchouli::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             next_sequence_block();
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 3.0f;
             velocity_y = 13.0f;
             acceleration_y = 0.4f;
@@ -536,7 +536,7 @@ void Patchouli::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             next_sequence_block();
         advance_animation();
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -4.0f;
             velocity_y = 13.0f;
             acceleration_y = 0.4f;
@@ -637,7 +637,7 @@ void Patchouli::update_action()
                 return;
             }
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 8.5f;
             dash_effects(false, 80.0, true);
         }
@@ -689,7 +689,7 @@ void Patchouli::update_action()
             acceleration_y = 0.4f;
             dash_effects(false, 110.0, true);
         }
-        if (entry(2))
+        if (at_sequence_start(2))
             face_opponent_and_flip_horizontal_velocity();
         return;
     case FighterAirDashBack:
@@ -709,7 +709,7 @@ void Patchouli::update_action()
             acceleration_y = 0.4f;
             dash_effects(true, 120.0, false);
         }
-        if (entry(2))
+        if (at_sequence_start(2))
             face_opponent_and_flip_horizontal_velocity();
         return;
     case FighterGroundDashForwardBrake:
@@ -743,7 +743,7 @@ void Patchouli::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 0.0f;
         velocity_y = 19.0f;
@@ -771,7 +771,7 @@ void Patchouli::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 8.5f;
         velocity_y = 15.0f;
@@ -799,7 +799,7 @@ void Patchouli::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = -8.5f;
         velocity_y = 15.0f;
@@ -827,7 +827,7 @@ void Patchouli::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 2.0f;
         velocity_y = 19.0f;
@@ -855,7 +855,7 @@ void Patchouli::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 8.5f;
         velocity_y = 15.0f;
@@ -869,7 +869,7 @@ void Patchouli::update_action()
             set_action(FighterFall);
             return;
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             play_shared_sound(SystemSoundDash);
             if (angle_1 >= 135.0f || angle_1 <= -135.0f) {
                 select_sequence(6);
@@ -880,13 +880,13 @@ void Patchouli::update_action()
                 return;
             }
         }
-        if (entry(9))
+        if (at_sequence_start(9))
             select_sequence(5);
-        if (entry(10)) {
+        if (at_sequence_start(10)) {
             set_action(FighterFall);
             return;
         }
-        if (entry(11)) {
+        if (at_sequence_start(11)) {
             set_action(FighterFall);
             return;
         }
@@ -1073,7 +1073,7 @@ void Patchouli::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 0.0f;
         velocity_y = 19.0f;
@@ -1101,7 +1101,7 @@ void Patchouli::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = 8.5f;
         velocity_y = 15.0f;
@@ -1129,7 +1129,7 @@ void Patchouli::update_action()
         if (sequence_index == 1 && velocity_y < 4.0f)
             select_sequence(2);
         advance_animation();
-        if (!entry(1))
+        if (!at_sequence_start(1))
             return;
         velocity_x = -8.5f;
         velocity_y = 15.0f;
@@ -1151,7 +1151,7 @@ void Patchouli::update_action()
                 return;
             }
         }
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 6.0f;
             dash_effects(false, 80.0, true);
         }
@@ -1200,7 +1200,7 @@ void Patchouli::update_action()
             dash_dust(true);
         if (advance_animation())
             set_action(FighterFall);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = -11.0f;
             velocity_y = 4.0f;
             acceleration_y = 0.5f;
@@ -1219,14 +1219,14 @@ void Patchouli::update_action()
             dash_dust(false);
         advance_animation();
         if (!sequence_time) {
-            if (entry(1)) {
+            if (at_sequence_start(1)) {
                 work_short_0 = 0;
                 velocity_x = 8.0f;
                 velocity_y = 3.0f;
                 acceleration_y = 0.4f;
                 dash_effects(false, 110.0, true);
             }
-            if (entry(2))
+            if (at_sequence_start(2))
                 face_opponent_and_flip_horizontal_velocity();
         }
         return;
@@ -1264,7 +1264,7 @@ void Patchouli::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1308,7 +1308,7 @@ void Patchouli::update_action()
             velocity_x = 0.0f;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1363,7 +1363,7 @@ void Patchouli::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterCrouch);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterCrouch);
             return;
         }
@@ -1464,7 +1464,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterFall);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -1490,7 +1490,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterFall);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -1669,7 +1669,7 @@ void Patchouli::update_action()
         ground_fan_tick(63, 117.0);
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1695,7 +1695,7 @@ void Patchouli::update_action()
         ground_fan_tick(100, 136.0);
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1723,7 +1723,7 @@ void Patchouli::update_action()
         ground_fan_tick(103, 63.0);
         if (advance_animation())
             set_action(FighterCrouch);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterCrouch);
             return;
         }
@@ -1747,11 +1747,11 @@ void Patchouli::update_action()
         air_fan_tick(70, 115.0);
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -1783,11 +1783,11 @@ void Patchouli::update_action()
         air_fan_tick(50, 70.0);
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -1844,7 +1844,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -1895,11 +1895,11 @@ void Patchouli::update_action()
         burst_back_shot_b(70, 115.0);
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -1958,7 +1958,7 @@ void Patchouli::update_action()
         pair_shot_c_tick(63, 117.0);
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2005,7 +2005,7 @@ void Patchouli::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -2037,11 +2037,11 @@ void Patchouli::update_action()
         pair_shot_c_tick(70, 115.0);
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -2080,7 +2080,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -2135,7 +2135,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2173,7 +2173,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2216,11 +2216,11 @@ void Patchouli::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -2269,11 +2269,11 @@ void Patchouli::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
-        if (entry(2)) {
+        if (at_sequence_start(2)) {
             set_action(FighterFall);
             return;
         }
@@ -2325,7 +2325,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             consume_spirit(200, 60);
             charge_card_gauge(50);
             attack_state.collision_result = CollisionHitConfirm;
@@ -2352,7 +2352,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             consume_spirit(200, 60);
             charge_card_gauge(50);
             attack_state.collision_result = CollisionHitConfirm;
@@ -2364,7 +2364,7 @@ void Patchouli::update_action()
         attack_state.skill_index = PatchouliLevelWinterElement;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2398,7 +2398,7 @@ void Patchouli::update_action()
         attack_state.skill_index = PatchouliLevelWinterElement;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2495,7 +2495,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             play_character_sound(6);
             charge_card_gauge(50);
             consume_spirit(200, 60);
@@ -2541,7 +2541,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             play_character_sound(6);
             charge_card_gauge(50);
             consume_spirit(200, 60);
@@ -2568,7 +2568,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(3)) {
+        if (at_sequence_start(3)) {
             set_action(FighterStand);
             return;
         }
@@ -2598,7 +2598,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(3)) {
+        if (at_sequence_start(3)) {
             set_action(FighterStand);
             return;
         }
@@ -2717,7 +2717,7 @@ void Patchouli::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2738,7 +2738,7 @@ void Patchouli::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2772,7 +2772,7 @@ void Patchouli::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -2806,7 +2806,7 @@ void Patchouli::update_action()
             button_held = 0;
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterFall);
             return;
         }
@@ -2850,7 +2850,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2884,7 +2884,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2923,7 +2923,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -2963,7 +2963,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             set_action(FighterStand);
             return;
         }
@@ -3091,7 +3091,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             sequence_time = 0;
         if (!sequence_index && !frame_timer) {
             if (frame_index == 3)
@@ -3103,7 +3103,7 @@ void Patchouli::update_action()
     case PatchouliSpellElementalHarvester:
         if (!sequence_index || sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        if (entry(0))
+        if (at_sequence_start(0))
             spell_flash(30, 95.0, 2);
         if (sequence_index == 1) {
             if (attack_state.collision_result) {
@@ -3133,7 +3133,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             sequence_time = 0;
             velocity_x = 2.0f;
             velocity_y = 3.5f;
@@ -3171,7 +3171,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1))
+        if (at_sequence_start(1))
             sequence_time = 0;
         if (!sequence_index && frame_index == 6 && !frame_timer) {
             pending_time_stop = 40;
@@ -3201,7 +3201,7 @@ void Patchouli::update_action()
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 2)
             spell_flash(-10, 85.0, 4);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(PatchouliObjectSilentSelene, position_x, position_y,
                                            facing, -1, params, 3);
@@ -3222,7 +3222,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             element_orb_ticks = 1200;
             play_character_sound(59);
             float params[3];
@@ -3247,7 +3247,7 @@ void Patchouli::update_action()
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4)
             spell_flash(30, 95.0, 3);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(PatchouliObjectJellyfishPrincess, 0, 210.0, params, 3);
             play_character_sound(12);
@@ -3282,7 +3282,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(PatchouliObjectPhotosynthesis, position_x, 0.0f, facing,
                                            -1, params, 3);
@@ -3328,9 +3328,9 @@ void Patchouli::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time) {
-            if (entry(1))
+            if (at_sequence_start(1))
                 sequence_time = 0;
-            if (entry(3)) {
+            if (at_sequence_start(3)) {
                 set_action(FighterFall);
                 return;
             }
@@ -3394,7 +3394,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             play_character_sound(11);
             angle_0 = -90.0f;
             float dx = (attack_state.opponent->position_x - position_x) * facing;
@@ -3420,7 +3420,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStoryIdle);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             velocity_x = 3.0 - static_cast<float>(static_cast<unsigned>(selector_random_roll(6)));
             velocity_y =
                 static_cast<float>(static_cast<unsigned>(selector_random_roll(10))) * 0.1f + 5.5;
@@ -3429,7 +3429,7 @@ void Patchouli::update_action()
         return;
     case PatchouliJellyfishPrincessPatternB:
         if (sequence_index <= 1) {
-            if (entry(0)) {
+            if (at_sequence_start(0)) {
                 if (position_x < 640.0f)
                     target_x_4 =
                         static_cast<float>(static_cast<unsigned>(selector_random_roll(360))) +
@@ -3484,7 +3484,7 @@ void Patchouli::update_action()
         }
         if (advance_animation())
             set_action(FighterStand);
-        if (entry(1)) {
+        if (at_sequence_start(1)) {
             facing = -1;
             velocity_y = 15.0f;
             acceleration_y = 0.5f;

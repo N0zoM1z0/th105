@@ -71,7 +71,7 @@ public:
     __forceinline void difficulty_story_doppler_effect(int period, int extra_modulus);
     __forceinline void diving_gensou_kyousou_ana();
     __forceinline void ensure_recovery_object();
-    __forceinline bool entry(short seq);
+    __forceinline bool at_sequence_start(short seq);
     __forceinline void falling_nikutai_bunkai_ki();
     __forceinline void fan_shot_b(double height, bool air);
     __forceinline void fan_shot_c(int x, double y, float angle);

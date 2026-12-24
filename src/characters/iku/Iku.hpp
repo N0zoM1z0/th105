@@ -63,7 +63,7 @@ public:
     __forceinline unsigned random_roll(int limit);
     __forceinline void restore_surface_motion();
     __forceinline signed char reverse_facing();
-    __forceinline bool sequence_entry(short sequence);
+    __forceinline bool at_sequence_start(short sequence);
     __forceinline int signed_facing();
     __forceinline void spawn_middle(int object, int ahead, double height, float *params);
     __forceinline void start_ryuujin_lightning_emission(bool second_variant);

@@ -1,4 +1,3 @@
-// 0x0051D650: starting state of each action (velocity, hit state, timers).
 #include "battle/effects/EffectIds.hpp"
 #include "audio/SystemSounds.hpp"
 #include "characters/FighterCommandBits.hpp"
@@ -11,6 +10,7 @@
 
 using namespace th105;
 
+// 0x0051D650: starting state of each action (velocity, hit state, timers).
 void Patchouli::finalize_action()
 {
     switch (current_action) {
