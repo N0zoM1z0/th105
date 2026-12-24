@@ -85,7 +85,7 @@ void AyaObject::finalize_action()
     }
 
     case AyaObjectShippuusen:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = AyaLevelShippuusen;
         scale_x = 1.5f;
         attack_state.remaining_hits = 1;
         scale_y = 1.5f;
@@ -94,7 +94,7 @@ void AyaObject::finalize_action()
         return;
 
     case AyaObjectReppuusen:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = AyaLevelReppuusen;
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
@@ -102,7 +102,7 @@ void AyaObject::finalize_action()
 
     case AyaObjectUnlistedSkill: {
         ::Aya *const owner = owner_character;
-        attack_state.skill_index = 8;
+        attack_state.skill_index = AyaLevelSlot0Form2;
         attack_state.remaining_hits = 1;
         anchor_x_0 = (175 * facing) + owner->position_x;
         anchor_y_1 = owner->position_y + 130.0f;
@@ -129,7 +129,7 @@ void AyaObject::finalize_action()
         return;
 
     case AyaObjectTenguNameshi: {
-        attack_state.skill_index = 9;
+        attack_state.skill_index = AyaLevelTenguNameshi;
         select_sequence(spawn_params[SpawnParamVariant]);
         int const sequence = sequence_index;
         switch (sequence) {
@@ -157,7 +157,7 @@ void AyaObject::finalize_action()
 
     case AyaObjectTenguTachiTsumuji: {
         growth_0 = 0.5f;
-        attack_state.skill_index = 2;
+        attack_state.skill_index = AyaLevelTenguTachiTsumuji;
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 2 || sequence_index == 3) {
@@ -175,7 +175,7 @@ void AyaObject::finalize_action()
     }
 
     case AyaObjectTenguDownburst: {
-        attack_state.skill_index = 6;
+        attack_state.skill_index = AyaLevelTenguDownburst;
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
@@ -199,7 +199,7 @@ void AyaObject::finalize_action()
     }
 
     case AyaObjectTenguDrum: {
-        attack_state.skill_index = 10;
+        attack_state.skill_index = AyaLevelTenguDrum;
         select_sequence(spawn_params[SpawnParamVariant]);
         int const sequence = sequence_index;
         switch (sequence) {
@@ -226,13 +226,13 @@ void AyaObject::finalize_action()
     }
 
     case AyaObjectAnyaNoTsubute:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = AyaLevelAnyaNoTsubute;
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         return;
 
     case AyaObjectKamaitachiVeiling: {
-        attack_state.skill_index = 7;
+        attack_state.skill_index = AyaLevelKamaitachiVeiling;
         attack_state.remaining_hits = 1;
         if (owner_character->skill_levels[AyaLevelKamaitachiVeiling] == 3)
             attack_state.remaining_hits = 2;

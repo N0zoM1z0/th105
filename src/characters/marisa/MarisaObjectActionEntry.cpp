@@ -130,7 +130,7 @@ void MarisaObject::finalize_action()
         return;
     case MarisaObjectRadialStrike: {
         float params[4];
-        attack_state.skill_index = 4;
+        attack_state.skill_index = MarisaLevelRadialStrike;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             growth_0 = 5;
@@ -167,12 +167,12 @@ void MarisaObject::finalize_action()
         return;
     }
     case MarisaObjectUpSweep:
-        attack_state.skill_index = 8;
+        attack_state.skill_index = MarisaLevelUpSweep;
         attack_state.remaining_hits = 4;
         select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case MarisaObjectStellarMissile:
-        attack_state.skill_index = 9;
+        attack_state.skill_index = MarisaLevelStellarMissile;
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
@@ -188,7 +188,7 @@ void MarisaObject::finalize_action()
         return;
     case MarisaObjectGroundStardust: {
         float params[3];
-        attack_state.skill_index = 2;
+        attack_state.skill_index = MarisaLevelGroundStardust;
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
@@ -215,7 +215,7 @@ void MarisaObject::finalize_action()
     }
     case MarisaObjectDevildomTorchB: {
         float params[1];
-        attack_state.skill_index = 6;
+        attack_state.skill_index = MarisaLevelDevildomTorch;
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant0]);
         if (sequence_index <= 2) {
@@ -235,7 +235,7 @@ void MarisaObject::finalize_action()
     }
     case MarisaObjectUnlistedSkillSlot3: {
         float params[3];
-        attack_state.skill_index = 10;
+        attack_state.skill_index = MarisaLevelSlot2Form2;
         select_sequence(spawn_params[SpawnParamVariant]);
         graze_count = 0;
         if (sequence_index <= 5) {
@@ -258,7 +258,7 @@ void MarisaObject::finalize_action()
         return;
     }
     case MarisaObjectMeteonicDebris:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = MarisaLevelMeteonicDebris;
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index <= 3)
@@ -266,7 +266,7 @@ void MarisaObject::finalize_action()
         work_short_0 = 0;
         return;
     case MarisaObjectNarrowSpark:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = MarisaLevelNarrowSpark;
         attack_state.remaining_hits = 15;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
@@ -282,7 +282,7 @@ void MarisaObject::finalize_action()
         return;
     case MarisaObjectGreenSpread:
         alpha_1 = 255;
-        attack_state.skill_index = 11;
+        attack_state.skill_index = MarisaLevelGreenSpread;
         select_sequence(spawn_params[SpawnParamVariant]);
         attack_state.collision_result = 0;
         if (sequence_index == 6)
@@ -313,7 +313,7 @@ void MarisaObject::finalize_action()
         if (sequence_index == 2)
             scale_y = scale_x = 2;
         if (sequence_index == 3 || sequence_index == 4 || sequence_index == 5) {
-            attack_state.skill_index = 5;
+            attack_state.skill_index = MarisaLevelBaskySweeper;
             attack_state.remaining_hits = 5;
         }
         return;

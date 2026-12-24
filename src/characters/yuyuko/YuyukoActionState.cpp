@@ -2340,7 +2340,7 @@ void Yuyuko::update_action()
 
     case YuyukoSkillYuukochou:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = YuyukoLevelYuukochou;
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
@@ -2352,7 +2352,7 @@ void Yuyuko::update_action()
         return;
     case YuyukoSkillYuukochou + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = YuyukoLevelYuukochou;
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
@@ -2366,7 +2366,7 @@ void Yuyuko::update_action()
 
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = YuyukoLevelYuukochou;
         if (sequence_index < 2)
             velocity_y -= acceleration_y;
         if (!sequence_index) {
@@ -2411,7 +2411,7 @@ void Yuyuko::update_action()
 
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = YuyukoLevelYuukochou;
         if (sequence_index < 2)
             velocity_y -= acceleration_y;
         if (!sequence_index) {
@@ -2454,7 +2454,7 @@ void Yuyuko::update_action()
         return;
     case YuyukoSkillKoushiNoRei:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = YuyukoLevelKoushiNoRei;
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
@@ -2466,7 +2466,7 @@ void Yuyuko::update_action()
         return;
     case YuyukoSkillKoushiNoRei + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = YuyukoLevelKoushiNoRei;
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
@@ -2480,7 +2480,7 @@ void Yuyuko::update_action()
 
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = YuyukoLevelKoushiNoRei;
         if (sequence_index < 2)
             velocity_y -= acceleration_y;
         if (!sequence_index) {
@@ -2525,7 +2525,7 @@ void Yuyuko::update_action()
 
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = YuyukoLevelKoushiNoRei;
         if (sequence_index < 2)
             velocity_y -= acceleration_y;
         if (!sequence_index) {
@@ -2568,7 +2568,7 @@ void Yuyuko::update_action()
         return;
     case YuyukoSkillSphereBloom: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 8;
+        attack_state.skill_index = YuyukoLevelSphereBloom;
         if (flag_0 == 1)
             arc_sphere_bloom_emit(16.0f, 12.0, 16.0);
         if (advance_animation())
@@ -2588,7 +2588,7 @@ void Yuyuko::update_action()
     }
     case YuyukoSkillSphereBloom + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 8;
+        attack_state.skill_index = YuyukoLevelSphereBloom;
         if (flag_0 == 1)
             arc_sphere_bloom_emit(30.0f, 10.0, 20.0);
         if (advance_animation())
@@ -2617,7 +2617,7 @@ void Yuyuko::update_action()
                 flag_0 = 0;
             }
         }
-        attack_state.skill_index = 8;
+        attack_state.skill_index = YuyukoLevelSphereBloom;
         if (flag_0 == 1)
             arc_sphere_bloom_emit(16.0f, 12.0, 16.0);
         if (advance_animation())
@@ -2650,7 +2650,7 @@ void Yuyuko::update_action()
                 flag_0 = 0;
             }
         }
-        attack_state.skill_index = 8;
+        attack_state.skill_index = YuyukoLevelSphereBloom;
         if (flag_0 == 1)
             arc_sphere_bloom_emit(30.0f, 10.0, 20.0);
         if (advance_animation())
@@ -2674,7 +2674,7 @@ void Yuyuko::update_action()
     }
     case YuyukoSkillMishouNoHikari:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = YuyukoLevelMishouNoHikari;
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
@@ -2686,7 +2686,7 @@ void Yuyuko::update_action()
         return;
     case YuyukoSkillMishouNoHikari + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = YuyukoLevelMishouNoHikari;
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
@@ -2699,7 +2699,7 @@ void Yuyuko::update_action()
     case YuyukoSkillMishouNoHikari + SkillAirborne: {
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = YuyukoLevelMishouNoHikari;
         if (sequence_index <= 1) {
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
@@ -2731,7 +2731,7 @@ void Yuyuko::update_action()
     case YuyukoSkillMishouNoHikari + SkillAirborneStrong: {
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = YuyukoLevelMishouNoHikari;
         if (sequence_index <= 1) {
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
@@ -2762,7 +2762,7 @@ void Yuyuko::update_action()
     }
     case YuyukoSkillAgehaYari:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 5;
+        attack_state.skill_index = YuyukoLevelAgehaYari;
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
@@ -2781,7 +2781,7 @@ void Yuyuko::update_action()
         return;
     case YuyukoSkillAgehaYari + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 5;
+        attack_state.skill_index = YuyukoLevelAgehaYari;
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
@@ -2800,7 +2800,7 @@ void Yuyuko::update_action()
         return;
     case YuyukoSkillShikkaiHoukou:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = YuyukoLevelShikkaiHoukou;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -2810,7 +2810,7 @@ void Yuyuko::update_action()
         return;
     case YuyukoSkillShikkaiHoukou + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = YuyukoLevelShikkaiHoukou;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -2820,7 +2820,7 @@ void Yuyuko::update_action()
         return;
     case YuyukoSkillYuureiNoKanmitsu: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = YuyukoLevelYuureiNoKanmitsu;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -2844,7 +2844,7 @@ void Yuyuko::update_action()
     }
     case YuyukoSkillYuureiNoKanmitsu + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = YuyukoLevelYuureiNoKanmitsu;
         if (!input_c)
             button_held = 0;
         if (advance_animation())
@@ -2868,7 +2868,7 @@ void Yuyuko::update_action()
     }
     case YuyukoSkillKochouYumeNoMai: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = YuyukoLevelKochouYumeNoMai;
         if (!input_b)
             button_held = 0;
         if (sequence_index == 1) {
@@ -2917,7 +2917,7 @@ void Yuyuko::update_action()
     }
     case YuyukoSkillKochouYumeNoMai + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = YuyukoLevelKochouYumeNoMai;
         if (!input_b)
             button_held = 0;
         if (sequence_index == 1) {
@@ -2967,7 +2967,7 @@ void Yuyuko::update_action()
     case YuyukoSkillKochouYumeNoMai + SkillAirborne: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = YuyukoLevelKochouYumeNoMai;
         velocity_y -= acceleration_y;
         double next_y = velocity_y + position_y;
         if (stage_surface_height_at_x(this) >= next_y && velocity_y < 0.0f && sequence_index < 5) {
@@ -3037,7 +3037,7 @@ void Yuyuko::update_action()
     case YuyukoSkillSakasaByoubu: {
         if (frame_index >= 7)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 7;
+        attack_state.skill_index = YuyukoLevelSakasaByoubu;
         velocity_x += 0.5;
         if (velocity_x > 0.0f)
             velocity_x = 0.0f;
@@ -3067,7 +3067,7 @@ void Yuyuko::update_action()
     case YuyukoSkillSakasaByoubu + SkillStrong: {
         if (frame_index >= 7)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 7;
+        attack_state.skill_index = YuyukoLevelSakasaByoubu;
         velocity_x += 0.5;
         if (velocity_x > 0.0f)
             velocity_x = 0.0f;
@@ -3106,7 +3106,7 @@ void Yuyuko::update_action()
                 return;
             }
         }
-        attack_state.skill_index = 7;
+        attack_state.skill_index = YuyukoLevelSakasaByoubu;
         velocity_x += 0.5;
         if (velocity_x > 0.0f)
             velocity_x = 0.0f;

@@ -76,7 +76,7 @@ void YoumuObject::finalize_action()
     case YoumuObjectHanshaGekaiZanA: {
         rotation_y = -60.0f;
         rotation_x = 30 * facing;
-        attack_state.skill_index = 0;
+        attack_state.skill_index = YoumuLevelHanshaGekaiZan;
         attack_state.remaining_hits = 1;
         if (owner_character->skill_levels[YoumuLevelHanshaGekaiZan] == 0) {
             count_0 = 30;
@@ -96,11 +96,11 @@ void YoumuObject::finalize_action()
     }
 
     case YoumuObjectGengetsuZan:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = YoumuLevelGengetsuZan;
         select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case YoumuObjectShoujiRutenZan:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = YoumuLevelShoujiRutenZan;
         select_sequence(spawn_params[SpawnParamVariant]);
         return;
 
@@ -120,7 +120,7 @@ void YoumuObject::finalize_action()
         return;
 
     case YoumuObjectKekkaFuzaZan:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = YoumuLevelKekkaFuzaZan;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             attack_state.remaining_hits = 1;
@@ -140,7 +140,7 @@ void YoumuObject::finalize_action()
 
     case YoumuObjectPhantomChildC:
         rotation_z = spawn_params[SpawnParamHeading];
-        attack_state.skill_index = 7;
+        attack_state.skill_index = YoumuLevelAshikiTama;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             scale_x = 0.5f;
@@ -173,7 +173,7 @@ void YoumuObject::finalize_action()
 
     case YoumuObjectPhantomChildD: {
         rotation_z = spawn_params[SpawnParamHeading];
-        attack_state.skill_index = 11;
+        attack_state.skill_index = YoumuLevelKushibiHanshin;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);

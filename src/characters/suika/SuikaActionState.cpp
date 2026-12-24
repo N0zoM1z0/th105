@@ -2147,7 +2147,7 @@ void Suika::update_action()
         return;
     case SuikaSkillYoukiMitsu:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = SuikaLevelYoukiMitsu;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -2203,7 +2203,7 @@ void Suika::update_action()
         return;
     case SuikaSkillYoukiMitsu + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = SuikaLevelYoukiMitsu;
         if (!input_c)
             button_held = 0;
         if (advance_animation())
@@ -2263,7 +2263,7 @@ void Suika::update_action()
         return;
     case SuikaSkillGanKiDama:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = SuikaLevelGanKiDama;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -2286,7 +2286,7 @@ void Suika::update_action()
         return;
     case SuikaSkillGanKiDama + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = SuikaLevelGanKiDama;
         if (!input_c)
             button_held = 0;
         if (advance_animation())
@@ -2310,7 +2310,7 @@ void Suika::update_action()
     case SuikaSkillGanKiDama + SkillAirborne:
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = SuikaLevelGanKiDama;
         if (!input_b)
             button_held = 0;
         if (sequence_index <= 2) {
@@ -2356,7 +2356,7 @@ void Suika::update_action()
     case SuikaSkillGanKiDama + SkillAirborneStrong:
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = SuikaLevelGanKiDama;
         if (!input_c)
             button_held = 0;
         if (sequence_index <= 2) {
@@ -2402,7 +2402,7 @@ void Suika::update_action()
     case SuikaSkillJireiMitsu:
         if (!sequence_index || sequence_index == 6)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = SuikaLevelJireiMitsu;
         velocity_y -= acceleration_y;
         if (sequence_index == 4 || sequence_index == 5) {
             velocity_x += 0.5;
@@ -2446,7 +2446,7 @@ void Suika::update_action()
     case SuikaSkillJireiMitsu + SkillStrong:
         if (!sequence_index || sequence_index == 6)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = SuikaLevelJireiMitsu;
         velocity_y -= acceleration_y;
         if (sequence_index == 4 || sequence_index == 5) {
             velocity_x += 0.5;
@@ -2490,7 +2490,7 @@ void Suika::update_action()
     case SuikaSkillJireiMitsu + SkillAirborne:
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = SuikaLevelJireiMitsu;
         velocity_y -= acceleration_y;
         if (sequence_index == 3 || sequence_index == 4) {
             velocity_x += 0.5;
@@ -2529,7 +2529,7 @@ void Suika::update_action()
     case SuikaSkillJireiMitsu + SkillAirborneStrong:
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = SuikaLevelJireiMitsu;
         velocity_y -= acceleration_y;
         if (sequence_index == 3 || sequence_index == 4) {
             velocity_x += 0.5;
@@ -2567,7 +2567,7 @@ void Suika::update_action()
         return;
     case SuikaSkillJireiSo:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 5;
+        attack_state.skill_index = SuikaLevelJireiSo;
         if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 6) {
@@ -2616,7 +2616,7 @@ void Suika::update_action()
         return;
     case SuikaSkillJireiSo + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 5;
+        attack_state.skill_index = SuikaLevelJireiSo;
         if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 6) {
@@ -2665,7 +2665,7 @@ void Suika::update_action()
         return;
     case SuikaSkillHiOni:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 9;
+        attack_state.skill_index = SuikaLevelHiOni;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -2687,7 +2687,7 @@ void Suika::update_action()
         return;
     case SuikaSkillHiOni + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 9;
+        attack_state.skill_index = SuikaLevelHiOni;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -2709,7 +2709,7 @@ void Suika::update_action()
         return;
     case SuikaSkillYoukiSo:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = SuikaLevelYoukiSo;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -2739,7 +2739,7 @@ void Suika::update_action()
         return;
     case SuikaSkillYoukiSo + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = SuikaLevelYoukiSo;
         if (!input_c)
             button_held = 0;
         if (advance_animation())
@@ -2764,7 +2764,7 @@ void Suika::update_action()
         }
         return;
     case SuikaSkillEnmu:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = SuikaLevelEnmu;
         if (!input_b)
             button_held = 0;
         if (sequence_index >= 2) {
@@ -2859,7 +2859,7 @@ void Suika::update_action()
         }
         return;
     case SuikaSkillEnmu + SkillStrong:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = SuikaLevelEnmu;
         if (!input_b)
             button_held = 0;
         if (sequence_index >= 2) {
@@ -2922,7 +2922,7 @@ void Suika::update_action()
     case SuikaSkillEnmu + SkillAirborne:
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = SuikaLevelYoukiSo;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
             double predicted = velocity_y + position_y;
@@ -2960,7 +2960,7 @@ void Suika::update_action()
         return;
     case SuikaSkillSuiki:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = SuikaLevelSuiki;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -2986,7 +2986,7 @@ void Suika::update_action()
         return;
     case SuikaSkillSuiki + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = SuikaLevelSuiki;
         if (!input_c)
             button_held = 0;
         if (advance_animation())
@@ -3013,7 +3013,7 @@ void Suika::update_action()
     case SuikaSkillSuiki + SkillAirborne:
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = SuikaLevelSuiki;
         velocity_y -= acceleration_y;
         {
             double predicted = velocity_y + position_y;
@@ -3056,7 +3056,7 @@ void Suika::update_action()
         return;
     case SuikaSkillSoki:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 7;
+        attack_state.skill_index = SuikaLevelSoki;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -3082,7 +3082,7 @@ void Suika::update_action()
         return;
     case SuikaSkillSoki + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 7;
+        attack_state.skill_index = SuikaLevelSoki;
         if (!input_c)
             button_held = 0;
         if (advance_animation())

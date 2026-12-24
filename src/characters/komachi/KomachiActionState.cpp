@@ -415,7 +415,7 @@ __forceinline void Komachi::fire_reaper_scythe(float variant, float upgraded_var
 __forceinline void Komachi::ground_reaper_scythe(float variant, float upgraded_variant)
 {
     resolve_stage_surface_landing_transition();
-    attack_state.skill_index = 4;
+    attack_state.skill_index = KomachiLevelReaperScythe;
     if (advance_animation())
         set_action(FighterStand);
     if (at_sequence_start(1)) {
@@ -429,7 +429,7 @@ __forceinline void Komachi::ground_reaper_scythe(float variant, float upgraded_v
 __forceinline void Komachi::stream_jibakurei(double speed)
 {
     resolve_stage_surface_landing_transition();
-    attack_state.skill_index = 1;
+    attack_state.skill_index = KomachiLevelJibakurei;
     if (flag_0 == 1) {
         int limit = 5;
         if (skill_levels[KomachiLevelJibakurei] >= 2)
@@ -514,7 +514,7 @@ __forceinline void Komachi::pair_mugen_no_michi(float heading)
 __forceinline void Komachi::ground_mugen_no_michi(unsigned &control)
 {
     resolve_stage_surface_landing_transition();
-    attack_state.skill_index = 6;
+    attack_state.skill_index = KomachiLevelMugenNoMichi;
     if (!control)
         button_held = 0;
     if (advance_animation())
@@ -554,7 +554,7 @@ __forceinline void Komachi::movement_trial_welcome(unsigned &control, unsigned &
                                                    bool clear_first)
 {
     resolve_stage_surface_landing_transition();
-    attack_state.skill_index = 10;
+    attack_state.skill_index = KomachiLevelTrialWelcome;
     if (!control)
         button_held = 0;
     if (!sequence_index && frame_index >= 4) {
@@ -633,7 +633,7 @@ __forceinline void Komachi::primary_lazy_fuyuurei_b()
 __forceinline void Komachi::ground_lazy_fuyuurei_b(unsigned &control)
 {
     resolve_stage_surface_landing_transition();
-    attack_state.skill_index = 3;
+    attack_state.skill_index = KomachiLevelLazyFuyuurei;
     if (sequence_index < 2 && !control)
         button_held = 0;
     if (flag_0 == 1) {
@@ -2043,7 +2043,7 @@ void Komachi::update_action()
 
     case KomachiSkillMayowazuIkitaHitodama:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = KomachiLevelMayowazuIkitaHitodama;
         if (advance_animation())
             set_action(FighterStand);
         if (at_sequence_start(1))
@@ -2058,7 +2058,7 @@ void Komachi::update_action()
         return;
     case KomachiSkillMayowazuIkitaHitodama + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = KomachiLevelMayowazuIkitaHitodama;
         if (advance_animation())
             set_action(FighterStand);
         if (at_sequence_start(1))
@@ -2089,7 +2089,7 @@ void Komachi::update_action()
                 return;
             }
         }
-        attack_state.skill_index = 4;
+        attack_state.skill_index = KomachiLevelReaperScythe;
         if (advance_animation())
             set_action(FighterStand);
         if (at_sequence_start(1) || at_sequence_start(2)) {
@@ -2115,7 +2115,7 @@ void Komachi::update_action()
                 return;
             }
         }
-        attack_state.skill_index = 4;
+        attack_state.skill_index = KomachiLevelReaperScythe;
         if (advance_animation())
             set_action(FighterStand);
         if (at_sequence_start(1) || at_sequence_start(2)) {
@@ -2131,7 +2131,7 @@ void Komachi::update_action()
         return;
     case KomachiSkillPassingHitodama:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 8;
+        attack_state.skill_index = KomachiLevelPassingHitodama;
         if (advance_animation())
             set_action(FighterStand);
         if (at_sequence_start(1))
@@ -2153,7 +2153,7 @@ void Komachi::update_action()
         return;
     case KomachiSkillPassingHitodama + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 8;
+        attack_state.skill_index = KomachiLevelPassingHitodama;
         if (advance_animation())
             set_action(FighterStand);
         if (at_sequence_start(1))
@@ -2181,7 +2181,7 @@ void Komachi::update_action()
         return;
     case KomachiSkillShideNoKaze:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 5;
+        attack_state.skill_index = KomachiLevelShideNoKaze;
         if (sequence_index == 1 && sweep_dakkon_no_gi_a(1.0f, 10.0, 40))
             return;
         if (sequence_index == 3 && sweep_dakkon_no_gi_a(1.5f, 20.0, 40))
@@ -2200,7 +2200,7 @@ void Komachi::update_action()
         return;
     case KomachiSkillShideNoKaze + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 5;
+        attack_state.skill_index = KomachiLevelShideNoKaze;
         decelerate(0.25, false);
         if (sequence_index == 1 && sweep_dakkon_no_gi_a(1.0f, 10.0, 65))
             return;
@@ -2223,7 +2223,7 @@ void Komachi::update_action()
             velocity_x = 10.0f;
         return;
     case KomachiSkillDakkonNoGi: {
-        attack_state.skill_index = 2;
+        attack_state.skill_index = KomachiLevelDakkonNoGi;
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (advance_animation())
@@ -2312,7 +2312,7 @@ void Komachi::update_action()
         return;
     }
     case KomachiSkillDakkonNoGi + SkillStrong: {
-        attack_state.skill_index = 2;
+        attack_state.skill_index = KomachiLevelDakkonNoGi;
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (advance_animation())
@@ -2413,7 +2413,7 @@ void Komachi::update_action()
         return;
     }
     case KomachiSkillDakkonNoGi + SkillAirborne: {
-        attack_state.skill_index = 2;
+        attack_state.skill_index = KomachiLevelDakkonNoGi;
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (advance_animation())
@@ -2502,7 +2502,7 @@ void Komachi::update_action()
         return;
     }
     case KomachiSkillDakkonNoGi + SkillAirborneStrong: {
-        attack_state.skill_index = 2;
+        attack_state.skill_index = KomachiLevelDakkonNoGi;
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (advance_animation())
@@ -2624,7 +2624,7 @@ void Komachi::update_action()
     case KomachiSkillLazyFuyuurei + SkillAirborne: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = KomachiLevelLazyFuyuurei;
         velocity_y -= acceleration_y;
         double y = velocity_y + position_y;
         if (stage_surface_height_at_x(this) >= y && velocity_y < 0.0f && sequence_index < 5) {
@@ -2687,7 +2687,7 @@ void Komachi::update_action()
     case KomachiSkillLonelyJibakurei + SkillAirborne: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 7;
+        attack_state.skill_index = KomachiLevelLonelyJibakurei;
         velocity_y -= acceleration_y;
         double y = velocity_y + position_y;
         if (stage_surface_height_at_x(this) >= y && velocity_y < 0.0f && sequence_index < 5) {

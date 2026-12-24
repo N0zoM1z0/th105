@@ -2498,7 +2498,7 @@ void Reimu::update_action()
         // Twelve physical500-family bodies and their shared charge/landing exits.
     case ReimuSkillHakureiAmulet: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = ReimuLevelHakureiAmulet;
         if (sequence_index <= 1 && input_b == 0)
             button_held = 0;
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
@@ -2571,7 +2571,7 @@ void Reimu::update_action()
 
     case ReimuSkillHakureiAmulet + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = ReimuLevelHakureiAmulet;
         if (sequence_index <= 1 && input_c == 0)
             button_held = 0;
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
@@ -2645,7 +2645,7 @@ void Reimu::update_action()
     case ReimuSkillHakureiAmulet + SkillAirborne: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = ReimuLevelHakureiAmulet;
         if (sequence_index <= 1 && input_b == 0)
             button_held = 0;
         if (sequence_index < 5) {
@@ -2735,7 +2735,7 @@ void Reimu::update_action()
     case ReimuSkillHakureiAmulet + SkillAirborneStrong: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = ReimuLevelHakureiAmulet;
         if (sequence_index <= 1 && input_c == 0)
             button_held = 0;
         if (sequence_index < 5) {
@@ -2824,7 +2824,7 @@ void Reimu::update_action()
 
     case ReimuSkillYoukaiBuster: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = ReimuLevelYoukaiBuster;
         if (sequence_index <= 1 && input_b == 0)
             button_held = 0;
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
@@ -2929,7 +2929,7 @@ void Reimu::update_action()
 
     case ReimuSkillYoukaiBuster + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = ReimuLevelYoukaiBuster;
         if (sequence_index <= 1 && input_c == 0)
             button_held = 0;
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
@@ -3036,7 +3036,7 @@ void Reimu::update_action()
         frame_threshold = 5;
         if (sequence_index == frame_threshold)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = ReimuLevelYoukaiBuster;
         if (sequence_index <= 1 && input_b == 0)
             button_held = 0;
         if (sequence_index < frame_threshold) {
@@ -3159,7 +3159,7 @@ void Reimu::update_action()
         frame_threshold = 5;
         if (sequence_index == frame_threshold)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = ReimuLevelYoukaiBuster;
         if (sequence_index <= 1 && input_c == 0)
             button_held = 0;
         if (sequence_index < frame_threshold) {
@@ -3280,7 +3280,7 @@ void Reimu::update_action()
 
     case ReimuSkillSpreadAmulet: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 8;
+        attack_state.skill_index = ReimuLevelSpreadAmulet;
         if (sequence_index <= 1 && input_b == 0)
             button_held = 0;
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
@@ -3385,7 +3385,7 @@ void Reimu::update_action()
 
     case ReimuSkillSpreadAmulet + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 8;
+        attack_state.skill_index = ReimuLevelSpreadAmulet;
         if (sequence_index <= 1 && input_c == 0)
             button_held = 0;
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
@@ -3492,7 +3492,7 @@ void Reimu::update_action()
         frame_threshold = 5;
         if (sequence_index == frame_threshold)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 8;
+        attack_state.skill_index = ReimuLevelSpreadAmulet;
         if (sequence_index <= 1 && input_b == 0)
             button_held = 0;
         if (sequence_index < frame_threshold) {
@@ -3615,7 +3615,7 @@ void Reimu::update_action()
         frame_threshold = 5;
         if (sequence_index == frame_threshold)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 8;
+        attack_state.skill_index = ReimuLevelSpreadAmulet;
         if (sequence_index <= 1 && input_c == 0)
             button_held = 0;
         if (sequence_index < frame_threshold) {
@@ -3736,7 +3736,7 @@ void Reimu::update_action()
 
     case ReimuSkillKeiseijin: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = ReimuLevelKeiseijin;
         if (sequence_index == 3 && sequence_time == 0) {
             consume_spirit(200, 120);
             attack_state.collision_result = CollisionHitConfirm;
@@ -3775,7 +3775,7 @@ void Reimu::update_action()
     }
     case ReimuSkillKeiseijin + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = ReimuLevelKeiseijin;
         if (sequence_index == 3 && sequence_time == 0) {
             consume_spirit(200, 120);
             attack_state.collision_result = CollisionHitConfirm;
@@ -3815,7 +3815,7 @@ void Reimu::update_action()
     case ReimuSkillKeiseijin + SkillAirborne: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = ReimuLevelKeiseijin;
         if (sequence_index < 5) {
             if (sequence_index == 4) {
                 acceleration_y = 0.6f;
@@ -3871,7 +3871,7 @@ void Reimu::update_action()
     case ReimuSkillKeiseijin + SkillAirborneStrong: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = ReimuLevelKeiseijin;
         if (sequence_index < 5) {
             if (sequence_index == 4) {
                 acceleration_y = 0.6f;
@@ -3926,7 +3926,7 @@ void Reimu::update_action()
     }
     case ReimuSkillKeibakujin:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 5;
+        attack_state.skill_index = ReimuLevelKeibakujin;
         if ((sequence_index == 1 && sequence_time > 10) ||
             (sequence_index == 2 && sequence_time > 50)) {
             next_sequence_block();
@@ -3965,7 +3965,7 @@ void Reimu::update_action()
         return;
     case ReimuSkillKeibakujin + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 5;
+        attack_state.skill_index = ReimuLevelKeibakujin;
         if ((sequence_index == 1 && sequence_time > 10) ||
             (sequence_index == 2 && sequence_time > 50)) {
             next_sequence_block();
@@ -4004,7 +4004,7 @@ void Reimu::update_action()
         return;
     case ReimuSkillJoochijin:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 9;
+        attack_state.skill_index = ReimuLevelJoochijin;
         if (sequence_index == 1 && sequence_time >= 18) {
             next_sequence_block();
             return;
@@ -4024,7 +4024,7 @@ void Reimu::update_action()
 
     case ReimuSkillJoochijin + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 9;
+        attack_state.skill_index = ReimuLevelJoochijin;
         if (sequence_index == 1 && sequence_time >= 18) {
             next_sequence_block();
             return;
@@ -4045,7 +4045,7 @@ void Reimu::update_action()
     case ReimuSkillAkuuketsu: {
         if (sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = ReimuLevelAkuuketsu;
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 4) {
                 center_x = 0.0f;
@@ -4111,7 +4111,7 @@ void Reimu::update_action()
     case ReimuSkillAkuuketsu + SkillStrong: {
         if (sequence_index == 3 || sequence_index == 4 || sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = ReimuLevelAkuuketsu;
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 4) {
                 center_x = 0.0f;
@@ -4196,7 +4196,7 @@ void Reimu::update_action()
     case ReimuSkillFuumaAkuuketsu: {
         if (sequence_index == 6)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = ReimuLevelFuumaAkuuketsu;
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 4) {
                 center_x = 0.0f;
@@ -4307,7 +4307,7 @@ void Reimu::update_action()
     case ReimuSkillFuumaAkuuketsu + SkillStrong: {
         if (sequence_index == 6)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = ReimuLevelFuumaAkuuketsu;
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 4) {
                 center_x = 0.0f;
@@ -4422,7 +4422,7 @@ void Reimu::update_action()
         return;
     case ReimuSkillSetsunaAkuuketsu:
     case ReimuSkillSetsunaAkuuketsu + SkillStrong:
-        attack_state.skill_index = 10;
+        attack_state.skill_index = ReimuLevelSetsunaAkuuketsu;
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
             velocity_x = -2.0f;
         switch (sequence_index) {
@@ -4515,7 +4515,7 @@ void Reimu::update_action()
     case ReimuSkillShoutenkyaku:
         if (sequence_index == 0 || sequence_index == 3)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = ReimuLevelShoutenkyaku;
         if (sequence_index == 1 || sequence_index == 2)
             velocity_y -= acceleration_y;
         if (has_crossed_stage_surface_while_descending() && sequence_index < 3) {
@@ -4545,7 +4545,7 @@ void Reimu::update_action()
     case ReimuSkillShoutenkyaku + SkillStrong:
         if (sequence_index == 0 || sequence_index == 3)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = ReimuLevelShoutenkyaku;
         if (sequence_index == 1 || sequence_index == 2)
             velocity_y -= acceleration_y;
         if (has_crossed_stage_surface_while_descending() && sequence_index < 3) {
@@ -4575,7 +4575,7 @@ void Reimu::update_action()
             sequence_index == 2 || sequence_index == 3 || sequence_index == 6 ||
             sequence_index == 8)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 7;
+        attack_state.skill_index = ReimuLevelShouchiShoutenkyaku;
         if (input_b == 0)
             button_held = 0;
         velocity_y -= acceleration_y;
@@ -4664,7 +4664,7 @@ void Reimu::update_action()
             sequence_index == 2 || sequence_index == 3 || sequence_index == 6 ||
             sequence_index == 8)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 7;
+        attack_state.skill_index = ReimuLevelShouchiShoutenkyaku;
         if (input_c == 0)
             button_held = 0;
         velocity_y -= acceleration_y;

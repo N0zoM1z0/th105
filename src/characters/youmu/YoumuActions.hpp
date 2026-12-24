@@ -35,6 +35,7 @@ enum YoumuSkillLevel {
     YoumuLevelFushiOriMuken = 5,
     YoumuLevelShinshouZan = 6,
     YoumuLevelAshikiTama = 7,
+    YoumuLevelSlot0Form2 = 8, // no card name established
     YoumuLevelKeiganKen = 9,
     YoumuLevelSlot2Form2 = 10, // no card name established
     YoumuLevelKushibiHanshin = 11

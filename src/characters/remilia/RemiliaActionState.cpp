@@ -324,7 +324,7 @@ __forceinline void Remilia::ring_servant_flier(float speed, bool charged)
 __forceinline void Remilia::ground_servant_flier(unsigned &control, float speed)
 {
     resolve_stage_surface_landing_transition();
-    attack_state.skill_index = 1;
+    attack_state.skill_index = RemiliaLevelServantFlier;
     if (!control)
         button_held = 0;
     if (advance_animation())
@@ -348,7 +348,7 @@ __forceinline void Remilia::ground_servant_flier(unsigned &control, float speed)
 __forceinline void Remilia::ground_chain_gang(unsigned &control)
 {
     resolve_stage_surface_landing_transition();
-    attack_state.skill_index = 5;
+    attack_state.skill_index = RemiliaLevelChainGang;
     if (!control)
         button_held = 0;
     if (sequence_index == 2 &&
@@ -415,7 +415,7 @@ __forceinline void Remilia::fan_demons_dinner_fork(double offset, bool charged)
 __forceinline void Remilia::ground_demons_dinner_fork(unsigned &control, double offset)
 {
     resolve_stage_surface_landing_transition();
-    attack_state.skill_index = 9;
+    attack_state.skill_index = RemiliaLevelDemonsDinnerFork;
     if (!control)
         button_held = 0;
     if (advance_animation())
@@ -439,7 +439,7 @@ __forceinline void Remilia::ground_demons_dinner_fork(unsigned &control, double 
 __forceinline void Remilia::ground_demon_lord_walk_b(float angle)
 {
     resolve_stage_surface_landing_transition();
-    attack_state.skill_index = 6;
+    attack_state.skill_index = RemiliaLevelRocketKickUp;
     if (advance_animation())
         set_action(FighterStand);
     if (!sequence_index && !frame_timer && frame_index == 2) {
@@ -524,7 +524,7 @@ __forceinline void Remilia::diving_sealing_fear(float vx)
             return;
         }
     }
-    attack_state.skill_index = 7;
+    attack_state.skill_index = RemiliaLevelSealingFear;
     if (advance_animation())
         set_action(FighterStand);
     if (entry(1)) {
@@ -1973,7 +1973,7 @@ void Remilia::update_action()
     case RemiliaSkillDemonLordWalk:
         if ((!sequence_index && frame_index <= 3) || sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = RemiliaLevelDemonLordWalk;
         velocity_y -= acceleration_y;
         if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
@@ -2002,7 +2002,7 @@ void Remilia::update_action()
     case RemiliaSkillDemonLordWalk + SkillStrong:
         if ((!sequence_index && frame_index <= 3) || sequence_index == 2 || sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = RemiliaLevelDemonLordWalk;
         velocity_y -= acceleration_y;
         if (has_crossed_stage_surface_while_descending()) {
             position_y = stage_surface_height_at_x(this);
@@ -2049,7 +2049,7 @@ void Remilia::update_action()
     case RemiliaSkillVampireClaw:
     case RemiliaSkillVampireClaw + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = RemiliaLevelVampireClaw;
         if ((!sequence_index || sequence_index == 1 || sequence_index == 2) && velocity_x > 0.0f)
             decelerate(0.4f, false);
         if (sequence_index == 3 && velocity_x > 0.0f && frame_index >= 9)
@@ -2163,7 +2163,7 @@ void Remilia::update_action()
     case RemiliaSkillDemonLordCradle:
         if (!sequence_index || sequence_index == 6)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = RemiliaLevelDemonLordCradle;
         if (!input_b)
             button_held = 0;
         if (sequence_index < 6) {
@@ -2201,7 +2201,7 @@ void Remilia::update_action()
     case RemiliaSkillDemonLordCradle + SkillStrong:
         if (!sequence_index || sequence_index == 6)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = RemiliaLevelDemonLordCradle;
         if (!input_c)
             button_held = 0;
         if (sequence_index < 6) {
@@ -2245,7 +2245,7 @@ void Remilia::update_action()
     case RemiliaSkillRocketKickUp + SkillAirborne:
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = RemiliaLevelDemonLordCradle;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
             double y = velocity_y + position_y;
@@ -2287,7 +2287,7 @@ void Remilia::update_action()
     case RemiliaSkillDemonLordArrow + SkillStrong:
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = RemiliaLevelDemonLordArrow;
         if (!input_b)
             button_held = 0;
         if (advance_animation())

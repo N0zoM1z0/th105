@@ -245,7 +245,7 @@ void Tenshi::finalize_action()
 
     case TenshiSkillKongiNoKen:
     case TenshiSkillKongiNoKen + SkillStrong:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = TenshiLevelKongiNoKen;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
         acceleration_y = 0.55f;
@@ -255,7 +255,7 @@ void Tenshi::finalize_action()
         return;
 
     case TenshiSkillSixQuakes:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = TenshiLevelSixQuakes;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         carry_dash_momentum = 0;
@@ -265,7 +265,7 @@ void Tenshi::finalize_action()
 
     case TenshiSkillPunishmentPillar:
     case TenshiSkillPunishmentPillar + SkillStrong:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = TenshiLevelPunishmentPillar;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
         work_short_0 = 0;
@@ -276,7 +276,7 @@ void Tenshi::finalize_action()
     case SUMMON_SKILL_ORBITERS:
     case RELEASE_ONE_ORBITER:
     case RELEASE_ALL_ORBITERS:
-        attack_state.skill_index = 5;
+        attack_state.skill_index = TenshiLevelGuardianKeystone;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         carry_dash_momentum = 0;
@@ -285,7 +285,7 @@ void Tenshi::finalize_action()
         return;
 
     case TenshiSkillHisouNoIkou:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = TenshiLevelHisouNoIkou;
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -296,7 +296,7 @@ void Tenshi::finalize_action()
         return;
 
     case TenshiSkillHisouNoIkou + SkillAirborne:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = TenshiLevelHisouNoIkou;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = CollisionHitConfirm;
         button_held = 0;
@@ -306,7 +306,7 @@ void Tenshi::finalize_action()
     case TenshiSkillHeavenEarthPress + SkillStrong:
     case TenshiSkillHeavenEarthPress + SkillAirborne:
     case TenshiSkillHeavenEarthPress + SkillAirborneStrong: {
-        attack_state.skill_index = 6;
+        attack_state.skill_index = TenshiLevelHeavenEarthPress;
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         button_held = 1;
@@ -324,7 +324,7 @@ void Tenshi::finalize_action()
 
     case TenshiSkillHisouNoKen:
     case TenshiSkillHisouNoKen + SkillStrong:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = TenshiLevelHisouNoKen;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
         zero_velocity_acceleration();
@@ -336,7 +336,7 @@ void Tenshi::finalize_action()
 
     case TenshiSkillScarletThoughtSword:
     case TenshiSkillScarletThoughtSword + SkillStrong:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = TenshiLevelScarletThoughtSword;
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 0;
         zero_velocity_acceleration();

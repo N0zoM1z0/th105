@@ -116,7 +116,7 @@ void CharacterEx::update_shared_state()
     }
 
     const int weather_id = weather;
-    attack_state.skill_index = -1;
+    attack_state.skill_index = NoSkillIndex;
 
     if (weather_id != WEATHER_BLUE_SKY || weather_seal_time > 0) {
         skill_cancel_blocked_0 = 1;

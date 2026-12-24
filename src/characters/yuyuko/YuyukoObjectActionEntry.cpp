@@ -91,7 +91,7 @@ void YuyukoObject::finalize_action()
         float params[3];
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
-        attack_state.skill_index = 0;
+        attack_state.skill_index = YuyukoLevelYuukochou;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index >= 0 && sequence_index <= 3) {
             params[SpawnParamHeading] = 0;
@@ -112,7 +112,7 @@ void YuyukoObject::finalize_action()
     case YuyukoObjectKoushiNoRei: {
         float params[3];
         rotation_z = spawn_params[SpawnParamHeading];
-        attack_state.skill_index = 4;
+        attack_state.skill_index = YuyukoLevelKoushiNoRei;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index >= 0 && sequence_index <= 3) {
             params[SpawnParamHeading] = 0;
@@ -166,7 +166,7 @@ void YuyukoObject::finalize_action()
     }
     case YuyukoObjectSphereBloom:
         rotation_z = spawn_params[SpawnParamHeading];
-        attack_state.skill_index = 8;
+        attack_state.skill_index = YuyukoLevelSphereBloom;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1 || sequence_index == 4 || sequence_index == 5)
             attack_state.remaining_hits = 1;
@@ -181,7 +181,7 @@ void YuyukoObject::finalize_action()
         return;
     case YuyukoObjectMishouNoHikari:
         attack_state.remaining_hits = 5;
-        attack_state.skill_index = 1;
+        attack_state.skill_index = YuyukoLevelMishouNoHikari;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             scale_x = 10;
@@ -191,7 +191,7 @@ void YuyukoObject::finalize_action()
     case YuyukoObjectAgehaYari: {
         float params[3];
         attack_state.remaining_hits = 1;
-        attack_state.skill_index = 5;
+        attack_state.skill_index = YuyukoLevelAgehaYari;
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index >= 0 && sequence_index <= 3) {
@@ -231,7 +231,7 @@ void YuyukoObject::finalize_action()
         return;
     }
     case YuyukoObjectShikkaiHoukou:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = YuyukoLevelShikkaiHoukou;
         attack_state.remaining_hits = 3;
         anchor_x_0 = owner_character->position_x + facing * 50;
         anchor_y_1 = owner_character->position_y + 170.0;
@@ -241,7 +241,7 @@ void YuyukoObject::finalize_action()
             velocity_y = 5;
         return;
     case YuyukoObjectYuureiNoKanmitsu:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = YuyukoLevelYuureiNoKanmitsu;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -277,7 +277,7 @@ void YuyukoObject::finalize_action()
     case YuyukoObjectSakasaByoubu: {
         float params[3];
         rotation_z = spawn_params[SpawnParamHeading];
-        attack_state.skill_index = 7;
+        attack_state.skill_index = YuyukoLevelSakasaByoubu;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             for (int n = 0; n < 8; ++n) {

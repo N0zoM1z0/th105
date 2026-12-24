@@ -69,7 +69,7 @@ void RemiliaObject::finalize_action()
         select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case RemiliaObjectDemonLordWalkA:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = RemiliaLevelDemonLordWalk;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             rotation_z = random_float(360);
@@ -82,7 +82,7 @@ void RemiliaObject::finalize_action()
     case RemiliaObjectServantFlier:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
-        attack_state.skill_index = 1;
+        attack_state.skill_index = RemiliaLevelServantFlier;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             rotation_y = 70.0f;
@@ -110,13 +110,13 @@ void RemiliaObject::finalize_action()
     case RemiliaObjectChainGang:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
-        attack_state.skill_index = 5;
+        attack_state.skill_index = RemiliaLevelChainGang;
         select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case RemiliaObjectDemonsDinnerFork:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
-        attack_state.skill_index = 9;
+        attack_state.skill_index = RemiliaLevelDemonsDinnerFork;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -125,7 +125,7 @@ void RemiliaObject::finalize_action()
         select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case RemiliaObjectDemonLordWalkB:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = RemiliaLevelRocketKickUp;
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
@@ -136,7 +136,7 @@ void RemiliaObject::finalize_action()
             attack_state.remaining_hits = 4;
         return;
     case RemiliaObjectDemonLordArrow:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = RemiliaLevelDemonLordArrow;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             center_x = 0.0f;
@@ -145,7 +145,7 @@ void RemiliaObject::finalize_action()
         }
         return;
     case RemiliaObjectSealingFear:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = RemiliaLevelSealingFear;
         select_sequence(spawn_params[SpawnParamVariant]);
         switch (sequence_index) {
         case 0:

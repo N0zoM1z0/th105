@@ -235,7 +235,7 @@ void Suika::finalize_action()
     case SuikaSkillYoukiMitsu:
     case SuikaSkillYoukiMitsu + SkillStrong:
         button_held = 1;
-        attack_state.skill_index = 0;
+        attack_state.skill_index = SuikaLevelYoukiMitsu;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -248,7 +248,7 @@ void Suika::finalize_action()
     case SuikaSkillGanKiDama + SkillStrong:
     case SuikaSkillGanKiDama + SkillAirborne:
     case SuikaSkillGanKiDama + SkillAirborneStrong:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = SuikaLevelGanKiDama;
         button_held = 1;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
@@ -262,7 +262,7 @@ void Suika::finalize_action()
     case SuikaSkillJireiMitsu + SkillStrong:
     case SuikaSkillJireiMitsu + SkillAirborne:
     case SuikaSkillJireiMitsu + SkillAirborneStrong:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = SuikaLevelJireiMitsu;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         attack_state.remaining_hits = 1;
@@ -272,7 +272,7 @@ void Suika::finalize_action()
 
     case SuikaSkillJireiSo:
     case SuikaSkillJireiSo + SkillStrong:
-        attack_state.skill_index = 5;
+        attack_state.skill_index = SuikaLevelJireiSo;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -282,7 +282,7 @@ void Suika::finalize_action()
 
     case SuikaSkillHiOni:
     case SuikaSkillHiOni + SkillStrong:
-        attack_state.skill_index = 9;
+        attack_state.skill_index = SuikaLevelHiOni;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         carry_dash_momentum = 0;
@@ -291,7 +291,7 @@ void Suika::finalize_action()
 
     case SuikaSkillYoukiSo:
     case SuikaSkillYoukiSo + SkillStrong:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = SuikaLevelYoukiSo;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -303,7 +303,7 @@ void Suika::finalize_action()
 
     case SuikaSkillYoukiSo + SkillAirborne:
         attack_state.collision_result = 0;
-        attack_state.skill_index = 2;
+        attack_state.skill_index = SuikaLevelYoukiSo;
         attack_state.remaining_hits = 1;
         button_held = 0;
         return;
@@ -311,7 +311,7 @@ void Suika::finalize_action()
     case SuikaSkillEnmu:
     case SuikaSkillEnmu + SkillStrong:
         work_short_0 = 0;
-        attack_state.skill_index = 6;
+        attack_state.skill_index = SuikaLevelEnmu;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         button_held = 0;
@@ -319,7 +319,7 @@ void Suika::finalize_action()
 
     case SuikaSkillSuiki:
     case SuikaSkillSuiki + SkillStrong:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = SuikaLevelSuiki;
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         button_held = 1;
@@ -327,7 +327,7 @@ void Suika::finalize_action()
 
     case SuikaSkillSoki:
     case SuikaSkillSoki + SkillStrong:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = SuikaLevelSoki;
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_3 = 0;
@@ -337,7 +337,7 @@ void Suika::finalize_action()
         return;
 
     case SuikaSkillSoki + SkillAirborne:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = SuikaLevelSoki;
         attack_state.collision_result = 0;
         work_short_0 = 0;
         work_short_1 = 0;

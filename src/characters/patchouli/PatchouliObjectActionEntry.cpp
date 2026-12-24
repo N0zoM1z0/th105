@@ -76,7 +76,7 @@ void PatchouliObject::finalize_action()
         float params[3];
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
-        attack_state.skill_index = 0;
+        attack_state.skill_index = PatchouliLevelSummerRed;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 6) {
             params[SpawnParamHeading] = spawn_params[SpawnParamHeading];
@@ -95,7 +95,7 @@ void PatchouliObject::finalize_action()
     case PatchouliObjectSummerFlame:
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
-        attack_state.skill_index = 5;
+        attack_state.skill_index = PatchouliLevelSummerFlame;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             rotation_z = random_float(360);
@@ -106,7 +106,7 @@ void PatchouliObject::finalize_action()
     case PatchouliObjectWinterElement:
         growth_0 = 0.5f;
         rotation_z = spawn_params[SpawnParamHeading];
-        attack_state.skill_index = 1;
+        attack_state.skill_index = PatchouliLevelWinterElement;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             scale_y = 1.75f;
@@ -128,7 +128,7 @@ void PatchouliObject::finalize_action()
         }
         return;
     case PatchouliObjectCondensedBubble:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = PatchouliLevelCondensedBubble;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 3) {
             scale_y = scale_x = 0.1f;
@@ -152,7 +152,7 @@ void PatchouliObject::finalize_action()
         return;
     case PatchouliObjectSpringWind:
         spin_0 = random_float(10) + 5.0;
-        attack_state.skill_index = 2;
+        attack_state.skill_index = PatchouliLevelSpringWind;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             rotation_x = random_float(80) + 50.0;
@@ -163,7 +163,7 @@ void PatchouliObject::finalize_action()
             attack_state.remaining_hits = 1;
         return;
     case PatchouliObjectFlashOfSpring:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = PatchouliLevelFlashOfSpring;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             color_alpha = 0;
@@ -191,7 +191,7 @@ void PatchouliObject::finalize_action()
     case PatchouliObjectAutumnEdge: {
         float params[3];
         rotation_z = spawn_params[SpawnParamHeading];
-        attack_state.skill_index = 3;
+        attack_state.skill_index = PatchouliLevelAutumnEdge;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             color_alpha = 0;
@@ -212,7 +212,7 @@ void PatchouliObject::finalize_action()
     }
     case PatchouliObjectAutumnBlade: {
         float params[3];
-        attack_state.skill_index = 8;
+        attack_state.skill_index = PatchouliLevelAutumnBlade;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -233,7 +233,7 @@ void PatchouliObject::finalize_action()
     case PatchouliObjectUnlistedSkillSlot4: {
         float params[3];
         rotation_z = spawn_params[SpawnParamHeading];
-        attack_state.skill_index = 13;
+        attack_state.skill_index = PatchouliLevelSlot3Form2;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             velocity_y = 5;
@@ -253,7 +253,7 @@ void PatchouliObject::finalize_action()
     }
     case PatchouliObjectDoyouSpear: {
         float params[4];
-        attack_state.skill_index = 4;
+        attack_state.skill_index = PatchouliLevelDoyouSpear;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             replace_auxiliary_sprite(990);
@@ -297,7 +297,7 @@ void PatchouliObject::finalize_action()
     }
     case PatchouliObjectEmeraldCity: {
         float params[3];
-        attack_state.skill_index = 9;
+        attack_state.skill_index = PatchouliLevelEmeraldCity;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;

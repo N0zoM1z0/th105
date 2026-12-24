@@ -19,7 +19,7 @@ float AttackObject::calculate_live_damage_scale()
                  result;
     }
 
-    if (attack_state.skill_index >= 0 && attack_state.skill_index < 0x20) {
+    if (attack_state.skill_index >= 0 && attack_state.skill_index < SkillLevelSlotCount) {
         result =
             ((attack_state.owner_fighter->skill_levels[attack_state.skill_index] / 10.0f) + 1.0f) *
             result;
@@ -69,7 +69,7 @@ float AttackObject::calculate_prepared_damage_scale()
                  result;
     }
 
-    if (attack_state.skill_index >= 0 && attack_state.skill_index < 0x20) {
+    if (attack_state.skill_index >= 0 && attack_state.skill_index < SkillLevelSlotCount) {
         result =
             ((attack_state.owner_fighter->skill_levels[attack_state.skill_index] / 10.0f) + 1.0f) *
             result;

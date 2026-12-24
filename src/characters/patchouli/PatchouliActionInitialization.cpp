@@ -224,7 +224,7 @@ void Patchouli::finalize_action()
     case PatchouliSkillSummerRed + SkillAirborne:
     case PatchouliSkillSummerRed + SkillAirborneStrong:
         button_held = 1;
-        attack_state.skill_index = 0;
+        attack_state.skill_index = PatchouliLevelSummerRed;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
         attack_state.collision_result = CollisionHitConfirm;
@@ -232,7 +232,7 @@ void Patchouli::finalize_action()
 
     case PatchouliSkillSummerFlame:
     case PatchouliSkillSummerFlame + SkillStrong:
-        attack_state.skill_index = 5;
+        attack_state.skill_index = PatchouliLevelSummerFlame;
         button_held = 1;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
@@ -242,7 +242,7 @@ void Patchouli::finalize_action()
 
     case PatchouliSkillWinterElement:
     case PatchouliSkillWinterElement + SkillStrong:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = PatchouliLevelWinterElement;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
         work_short_0 = 0;
@@ -251,7 +251,7 @@ void Patchouli::finalize_action()
 
     case PatchouliSkillCondensedBubble:
     case PatchouliSkillCondensedBubble + SkillStrong:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = PatchouliLevelCondensedBubble;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         attack_state.collision_result = 0;
@@ -261,7 +261,7 @@ void Patchouli::finalize_action()
 
     case PatchouliSkillSpringWind:
     case PatchouliSkillSpringWind + SkillStrong:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = PatchouliLevelSpringWind;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -274,13 +274,13 @@ void Patchouli::finalize_action()
     case PatchouliSkillSpringWind + SkillAirborne:
         attack_state.collision_result = 0;
         button_held = 0;
-        attack_state.skill_index = 2;
+        attack_state.skill_index = PatchouliLevelSpringWind;
         attack_state.remaining_hits = 1;
         return;
 
     case PatchouliSkillFlashOfSpring:
     case PatchouliSkillFlashOfSpring + SkillStrong:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = PatchouliLevelCondensedBubble;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         button_held = 1;
@@ -288,7 +288,7 @@ void Patchouli::finalize_action()
 
     case PatchouliSkillAutumnEdge:
     case PatchouliSkillAutumnEdge + SkillStrong:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = PatchouliLevelAutumnEdge;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -299,7 +299,7 @@ void Patchouli::finalize_action()
 
     case PatchouliSkillAutumnBlade:
     case PatchouliSkillAutumnBlade + SkillStrong:
-        attack_state.skill_index = 8;
+        attack_state.skill_index = PatchouliLevelAutumnBlade;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         button_held = 1;
@@ -307,7 +307,7 @@ void Patchouli::finalize_action()
 
     case PatchouliSkillAutumnBlade + SkillAirborne:
     case PatchouliSkillAutumnBlade + SkillAirborneStrong:
-        attack_state.skill_index = 8;
+        attack_state.skill_index = PatchouliLevelAutumnBlade;
         attack_state.collision_result = 0;
         button_held = 1;
         acceleration_y = 0;
@@ -317,7 +317,7 @@ void Patchouli::finalize_action()
 
     case PatchouliSkillDoyouSpear:
     case PatchouliSkillDoyouSpear + SkillStrong:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = PatchouliLevelDoyouSpear;
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -328,7 +328,7 @@ void Patchouli::finalize_action()
 
     case PatchouliSkillEmeraldCity:
     case PatchouliSkillEmeraldCity + SkillStrong:
-        attack_state.skill_index = 10;
+        attack_state.skill_index = PatchouliLevelSlot0Form2;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         button_held = 1;

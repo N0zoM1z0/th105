@@ -1863,7 +1863,7 @@ void Tenshi::update_action()
         return;
     case TenshiSkillKongiNoKen: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = TenshiLevelKongiNoKen;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -1884,7 +1884,7 @@ void Tenshi::update_action()
     }
     case TenshiSkillKongiNoKen + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = TenshiLevelKongiNoKen;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -1906,7 +1906,7 @@ void Tenshi::update_action()
 
     case TenshiSkillSixQuakes:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = TenshiLevelSixQuakes;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -1982,7 +1982,7 @@ void Tenshi::update_action()
         return;
     case TenshiSkillPunishmentPillar:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = TenshiLevelPunishmentPillar;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -2006,7 +2006,7 @@ void Tenshi::update_action()
         return;
     case TenshiSkillPunishmentPillar + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = TenshiLevelPunishmentPillar;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -2029,7 +2029,7 @@ void Tenshi::update_action()
         return;
     case SUMMON_SKILL_ORBITERS:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 5;
+        attack_state.skill_index = TenshiLevelGuardianKeystone;
         if (advance_animation())
             set_action(FighterStand);
         if (sequence_index != 0)
@@ -2061,7 +2061,7 @@ void Tenshi::update_action()
         return;
     case RELEASE_ONE_ORBITER:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 5;
+        attack_state.skill_index = TenshiLevelGuardianKeystone;
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 6) {
@@ -2074,7 +2074,7 @@ void Tenshi::update_action()
         return;
     case RELEASE_ALL_ORBITERS:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 5;
+        attack_state.skill_index = TenshiLevelGuardianKeystone;
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 6) {
@@ -2087,7 +2087,7 @@ void Tenshi::update_action()
         return;
     case TenshiSkillHisouNoIkou:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = TenshiLevelHisouNoIkou;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -2109,7 +2109,7 @@ void Tenshi::update_action()
 
     case TenshiSkillHisouNoIkou + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = TenshiLevelHisouNoIkou;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -2131,7 +2131,7 @@ void Tenshi::update_action()
     case TenshiSkillHisouNoIkou + SkillAirborne:
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = TenshiLevelHisouNoIkou;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
             double next_y = velocity_y + position_y;
@@ -2166,7 +2166,7 @@ void Tenshi::update_action()
         return;
     case TenshiSkillHeavenEarthPress:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = TenshiLevelHeavenEarthPress;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -2180,7 +2180,7 @@ void Tenshi::update_action()
         return;
     case TenshiSkillHeavenEarthPress + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = TenshiLevelHeavenEarthPress;
         if (!input_c)
             button_held = 0;
         if (advance_animation())
@@ -2195,7 +2195,7 @@ void Tenshi::update_action()
     case TenshiSkillHeavenEarthPress + SkillAirborne: {
         if (sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = TenshiLevelHeavenEarthPress;
         if (!input_b)
             button_held = 0;
         velocity_y -= acceleration_y;
@@ -2225,7 +2225,7 @@ void Tenshi::update_action()
     case TenshiSkillHeavenEarthPress + SkillAirborneStrong: {
         if (sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = TenshiLevelHeavenEarthPress;
         if (!input_c)
             button_held = 0;
         velocity_y -= acceleration_y;
@@ -2254,7 +2254,7 @@ void Tenshi::update_action()
     }
     case TenshiSkillHisouNoKen:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = TenshiLevelHisouNoKen;
         if (!input_c)
             button_held = 0;
         if (sequence_index == 2) {
@@ -2332,7 +2332,7 @@ void Tenshi::update_action()
         return;
     case TenshiSkillHisouNoKen + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = TenshiLevelHisouNoKen;
         if (!input_c)
             button_held = 0;
         if (sequence_index == 2) {
@@ -2410,7 +2410,7 @@ void Tenshi::update_action()
         return;
     case TenshiSkillScarletThoughtSword:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 7;
+        attack_state.skill_index = TenshiLevelScarletThoughtSword;
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer) {
@@ -2431,7 +2431,7 @@ void Tenshi::update_action()
         return;
     case TenshiSkillScarletThoughtSword + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 7;
+        attack_state.skill_index = TenshiLevelScarletThoughtSword;
         if (!sequence_index && frame_index >= 8 && frame_index <= 11) {
             velocity_x -= 4.0;
             if (velocity_x < 0.0f)
@@ -2466,7 +2466,7 @@ void Tenshi::update_action()
     case TenshiSkillScarletThoughtSword + SkillAirborne:
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 7;
+        attack_state.skill_index = TenshiLevelScarletThoughtSword;
         velocity_y -= acceleration_y;
         {
             double next_y = velocity_y + position_y;

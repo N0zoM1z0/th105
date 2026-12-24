@@ -118,14 +118,14 @@ void SakuyaObject::finalize_action()
         return;
     case SakuyaObjectCloseUpMagic:
         rotation_x = 0.0f;
-        attack_state.skill_index = 0;
+        attack_state.skill_index = SakuyaLevelCloseUpMagic;
         rotation_y = 0.0f;
         ignores_time_stop = 1;
         select_requested_sequence(this);
         return;
     case SakuyaObjectBounceNoBounce: {
         float params[4];
-        attack_state.skill_index = 1;
+        attack_state.skill_index = SakuyaLevelBounceNoBounce;
         attack_state.remaining_hits = 3;
         select_requested_sequence(this);
         if (sequence_index == 0) {
@@ -140,7 +140,7 @@ void SakuyaObject::finalize_action()
     }
     case SakuyaObjectMagicStarSword: {
         float params[4];
-        attack_state.skill_index = 2;
+        attack_state.skill_index = SakuyaLevelMagicStarSword;
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         select_requested_sequence(this);
@@ -154,7 +154,7 @@ void SakuyaObject::finalize_action()
     }
     case SakuyaObjectVanishingEverythingB:
         fade_0 = 1.0f;
-        attack_state.skill_index = 3;
+        attack_state.skill_index = SakuyaLevelVanishingEverything;
         ignores_time_stop = 1;
         select_requested_sequence(this);
         if (sequence_index <= 5) {
@@ -175,7 +175,7 @@ void SakuyaObject::finalize_action()
         return;
     case SakuyaObjectPropellingSilver:
         rotation_x = 0.0f;
-        attack_state.skill_index = 4;
+        attack_state.skill_index = SakuyaLevelPropellingSilver;
         rotation_y = 0.0f;
         origin_x_0 = position_x;
         origin_y_1 = position_y;
@@ -192,7 +192,7 @@ void SakuyaObject::finalize_action()
         return;
     case SakuyaObjectSquareRicochet: {
         float params[4];
-        attack_state.skill_index = 5;
+        attack_state.skill_index = SakuyaLevelSquareRicochet;
         if (owner_character->skill_levels[SakuyaLevelSquareRicochet] == 4) {
             attack_state.remaining_hits = 6;
             if (spawn_params[SpawnParamSelector3] == 1.0f)
@@ -215,7 +215,7 @@ void SakuyaObject::finalize_action()
         return;
     }
     case SakuyaObjectRikenNoKen:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = SakuyaLevelRikenNoKen;
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         select_requested_sequence(this);
@@ -223,7 +223,7 @@ void SakuyaObject::finalize_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         return;
     case SakuyaObjectPerfectMaidA:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = SakuyaLevelPerfectMaid;
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         attack_state.collision_result = 0;

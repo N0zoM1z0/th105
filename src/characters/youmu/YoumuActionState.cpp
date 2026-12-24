@@ -1732,7 +1732,7 @@ void Youmu::update_action()
         return;
     case YoumuSkillHanshaGekaiZan:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = YoumuLevelHanshaGekaiZan;
         if (advance_animation())
             set_action(FighterStand);
         if (frame_timer || frame_index != 3)
@@ -1748,7 +1748,7 @@ void Youmu::update_action()
         return;
     case YoumuSkillHanshaGekaiZan + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = YoumuLevelHanshaGekaiZan;
         if (advance_animation())
             set_action(FighterStand);
         if (frame_timer || frame_index != 3)
@@ -1764,7 +1764,7 @@ void Youmu::update_action()
         return;
     case YoumuSkillKekkaFuzaZan:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = YoumuLevelKekkaFuzaZan;
         if (advance_animation())
             set_action(FighterStand);
         if (frame_timer || frame_index != 6)
@@ -1784,7 +1784,7 @@ void Youmu::update_action()
         return;
     case YoumuSkillKekkaFuzaZan + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = YoumuLevelKekkaFuzaZan;
         if (advance_animation())
             set_action(FighterStand);
         if (frame_timer || frame_index != 6)
@@ -1805,7 +1805,7 @@ void Youmu::update_action()
     case YoumuSkillSlot0Form2:
     case YoumuSkillSlot0Form2 + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 8;
+        attack_state.skill_index = YoumuLevelSlot0Form2;
         if (sequence_index == 1 || sequence_index == 2) {
             if (!count_0)
                 consume_spirit(200, 120);
@@ -1836,7 +1836,7 @@ void Youmu::update_action()
         if (!sequence_index || sequence_index == 3) {
             resolve_stage_surface_landing_transition();
         }
-        attack_state.skill_index = 1;
+        attack_state.skill_index = YoumuLevelGengetsuZan;
         if (!input_b)
             button_held = 0;
         if (sequence_index == 1 || sequence_index == 2) {
@@ -1874,7 +1874,7 @@ void Youmu::update_action()
         if (!sequence_index || sequence_index == 3) {
             resolve_stage_surface_landing_transition();
         }
-        attack_state.skill_index = 1;
+        attack_state.skill_index = YoumuLevelGengetsuZan;
         if (!input_b)
             button_held = 0;
         if (sequence_time || frame_timer || frame_index)
@@ -1938,7 +1938,7 @@ void Youmu::update_action()
         if (!sequence_index || sequence_index == 2 || sequence_index == 3 || sequence_index == 4 ||
             sequence_index == 1 && frame_index >= 6)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 5;
+        attack_state.skill_index = YoumuLevelFushiOriMuken;
         if (!input_b)
             button_held = 0;
         if (advance_animation()) {
@@ -2021,7 +2021,7 @@ void Youmu::update_action()
     case YoumuSkillFushiOriMuken + SkillStrong:
         if (!sequence_index || sequence_index == 1 && frame_index >= 6)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 5;
+        attack_state.skill_index = YoumuLevelFushiOriMuken;
         if (!input_c)
             button_held = 0;
         if (advance_animation()) {
@@ -2147,7 +2147,7 @@ void Youmu::update_action()
     case YoumuSkillKeiganKen:
     case YoumuSkillKeiganKen + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 9;
+        attack_state.skill_index = YoumuLevelKeiganKen;
         if (!sequence_index) {
             if (!frame_timer && frame_index == 2) {
                 consume_spirit(200, 120);
@@ -2200,7 +2200,7 @@ void Youmu::update_action()
         if (sequence_index == 0 || sequence_index == 1 ||
             (sequence_index == 2 && frame_index <= 2) || sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = YoumuLevelShoujiRutenZan;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -2305,7 +2305,7 @@ void Youmu::update_action()
     }
     case YoumuSkillShinshouZan:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = YoumuLevelShinshouZan;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -2341,7 +2341,7 @@ void Youmu::update_action()
         return;
     case YoumuSkillShinshouZan + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = YoumuLevelShinshouZan;
         if (frame_index == 6) {
             if (attack_state.collision_result) {
                 if (attack_state.remaining_hits > 0 && (short)++count_0 >= 6) {

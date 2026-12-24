@@ -222,7 +222,7 @@ void Aya::finalize_action()
         return;
 
     case AyaSkillShippuusen:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = AyaLevelShippuusen;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_1 = 0;
@@ -232,7 +232,7 @@ void Aya::finalize_action()
         return;
 
     case AyaSkillShippuusen + SkillAirborne:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = AyaLevelShippuusen;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_1 = 0;
@@ -243,7 +243,7 @@ void Aya::finalize_action()
 
     case AyaSkillReppuusen:
     case AyaSkillReppuusen + SkillStrong:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = AyaLevelReppuusen;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_1 = 0;
@@ -254,7 +254,7 @@ void Aya::finalize_action()
 
     case AyaSkillReppuusen + SkillAirborne:
     case AyaSkillReppuusen + SkillAirborneStrong:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = AyaLevelReppuusen;
         attack_state.collision_result = 0;
         velocity_x *= 0.25;
         velocity_y *= 0.25;
@@ -265,7 +265,7 @@ void Aya::finalize_action()
         return;
 
     case AyaSkillSlot0Form2:
-        attack_state.skill_index = 8;
+        attack_state.skill_index = AyaLevelSlot0Form2;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_1 = 0;
@@ -278,7 +278,7 @@ void Aya::finalize_action()
     case AyaSkillShissoufuubi + SkillStrong:
     case AyaSkillShissoufuubi + SkillAirborne:
     case AyaSkillShissoufuubi + SkillAirborneStrong:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = AyaLevelShissoufuubi;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -290,7 +290,7 @@ void Aya::finalize_action()
     case AyaSkillShissouYuubi + SkillStrong:
     case AyaSkillShissouYuubi + SkillAirborne:
     case AyaSkillShissouYuubi + SkillAirborneStrong:
-        attack_state.skill_index = 255;
+        attack_state.skill_index = NoSkillIndex;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -300,7 +300,7 @@ void Aya::finalize_action()
         return;
 
     case AyaSkillShissouYuubi + SkillFollowUp:
-        attack_state.skill_index = 255;
+        attack_state.skill_index = NoSkillIndex;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -311,14 +311,14 @@ void Aya::finalize_action()
     case AyaSkillTenguNameshi + SkillStrong:
     case AyaSkillTenguNameshi + SkillAirborne:
     case AyaSkillTenguNameshi + SkillAirborneStrong:
-        attack_state.skill_index = 9;
+        attack_state.skill_index = AyaLevelTenguNameshi;
         zero_velocity_acceleration();
         attack_state.collision_result = CollisionHitConfirm;
         carry_dash_momentum = 0;
         return;
 
     case AyaSkillTenguTachiTsumuji:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = AyaLevelTenguTachiTsumuji;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         acceleration_y = 0;
@@ -331,7 +331,7 @@ void Aya::finalize_action()
         return;
 
     case AyaSkillTenguDownburst:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = AyaLevelTenguDownburst;
         attack_state.remaining_hits = 1;
         velocity_x = 0;
         attack_state.collision_result = 0;
@@ -343,14 +343,14 @@ void Aya::finalize_action()
         attack_state.remaining_hits = 0;
         attack_state.collision_result = 0;
         velocity_y = 0;
-        attack_state.skill_index = 6;
+        attack_state.skill_index = AyaLevelTenguDownburst;
         return;
 
     case AyaSkillTenguDrum:
     case AyaSkillTenguDrum + SkillStrong:
     case AyaSkillTenguDrum + SkillAirborne:
     case AyaSkillTenguDrum + SkillAirborneStrong:
-        attack_state.skill_index = 10;
+        attack_state.skill_index = AyaLevelTenguDrum;
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
@@ -358,14 +358,14 @@ void Aya::finalize_action()
         return;
 
     case AyaSkillTenguDrum + SkillFollowUp:
-        attack_state.skill_index = 10;
+        attack_state.skill_index = AyaLevelTenguDrum;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         return;
 
     case AyaSkillAnyaNoTsubute:
     case AyaSkillAnyaNoTsubute + SkillStrong:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = AyaLevelAnyaNoTsubute;
         work_short_0 = 0;
         work_short_1 = 0;
         zero_velocity_acceleration();
@@ -374,7 +374,7 @@ void Aya::finalize_action()
 
     case AyaSkillKamaitachiVeiling:
     case AyaSkillKamaitachiVeiling + SkillAirborne:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = AyaLevelKamaitachiVeiling;
         work_short_0 = 0;
         work_short_1 = 0;
         zero_velocity_acceleration();

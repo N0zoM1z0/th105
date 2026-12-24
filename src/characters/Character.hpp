@@ -123,8 +123,8 @@ public:
     CSprite unused_sprite;
     // Effective levels are rebuilt from the learned slots each frame.
     // Negative learned levels disable that skill variant.
-    signed char skill_levels[0x20];
-    signed char learned_skill_levels[0x20];
+    signed char skill_levels[SkillLevelSlotCount];
+    signed char learned_skill_levels[SkillLevelSlotCount];
     int story_card_damage_remaining;
     int story_card_damage_threshold;
     int story_time_remaining_frames;

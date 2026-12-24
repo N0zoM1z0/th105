@@ -1519,7 +1519,7 @@ void AliceObject::update_action()
         FINISH();
     }
     case AliceObjectNingyouOkisou: {
-        attack_state.skill_index = 2;
+        attack_state.skill_index = AliceLevelNingyouOkisou;
         if (sequence_index <= 4 &&
             (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 3) || attack_state.health <= -500))
             select_sequence(5);
@@ -1608,7 +1608,7 @@ void AliceObject::update_action()
         FINISH();
     }
     case AliceObjectNingyouSensou: {
-        attack_state.skill_index = 6;
+        attack_state.skill_index = AliceLevelNingyouSensou;
         if (owner_character->current_action > FighterLastBeforeHitReaction &&
             owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 1)
             select_sequence(3);
@@ -1680,7 +1680,7 @@ void AliceObject::update_action()
         return;
     }
     case Alice::COMMANDED_DOLL: {
-        attack_state.skill_index = 3;
+        attack_state.skill_index = AliceLevelNingyouShinki;
         if (sequence_index <= 2 &&
             (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 3) || attack_state.health <= -750))
             select_sequence(3);

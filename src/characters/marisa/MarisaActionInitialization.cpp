@@ -238,7 +238,7 @@ void Marisa::finalize_action()
         return;
 
     case MarisaSkillWitchLeyLine:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = MarisaLevelWitchLeyLine;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         acceleration_y = 0.55f;
@@ -248,7 +248,7 @@ void Marisa::finalize_action()
         return;
 
     case MarisaSkillWitchLeyLine + SkillFollowUp:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = MarisaLevelWitchLeyLine;
         zero_velocity_acceleration();
         velocity_x = 10.0f;
         carry_dash_momentum = 0;
@@ -261,7 +261,7 @@ void Marisa::finalize_action()
 
     case MarisaSkillRadialStrike:
     case MarisaSkillRadialStrike + SkillStrong:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = MarisaLevelRadialStrike;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
         work_short_0 = 0;
@@ -271,7 +271,7 @@ void Marisa::finalize_action()
 
     case MarisaSkillUpSweep:
     case MarisaSkillUpSweep + SkillAirborne:
-        attack_state.skill_index = 8;
+        attack_state.skill_index = MarisaLevelUpSweep;
         zero_velocity_acceleration();
         work_float_0 = 0;
         attack_state.remaining_hits = 0;
@@ -281,7 +281,7 @@ void Marisa::finalize_action()
 
     case MarisaSkillMiasmaSweep:
     case MarisaSkillMiasmaSweep + SkillStrong:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = MarisaLevelMiasmaSweep;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 99;
         attack_state.collision_result = 0;
@@ -291,7 +291,7 @@ void Marisa::finalize_action()
 
     case MarisaSkillBaskySweeper:
     case MarisaSkillBaskySweeper + SkillStrong:
-        attack_state.skill_index = 5;
+        attack_state.skill_index = MarisaLevelBaskySweeper;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         attack_state.collision_result = 0;
@@ -301,7 +301,7 @@ void Marisa::finalize_action()
 
     case MarisaSkillStellarMissile:
     case MarisaSkillStellarMissile + SkillStrong:
-        attack_state.skill_index = 9;
+        attack_state.skill_index = MarisaLevelStellarMissile;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         attack_state.collision_result = 0;
@@ -311,7 +311,7 @@ void Marisa::finalize_action()
 
     case MarisaSkillGroundStardust:
     case MarisaSkillGroundStardust + SkillStrong:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = MarisaLevelGroundStardust;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -322,14 +322,14 @@ void Marisa::finalize_action()
         return;
 
     case MarisaSkillGroundStardust + SkillAirborne:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = MarisaLevelGroundStardust;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         button_held = 0;
         return;
 
     case MarisaSkillDevildomTorch:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = MarisaLevelDevildomTorch;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -340,7 +340,7 @@ void Marisa::finalize_action()
         return;
 
     case MarisaSkillDevildomTorch + SkillAirborne:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = MarisaLevelDevildomTorch;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         button_held = 0;
@@ -348,7 +348,7 @@ void Marisa::finalize_action()
 
     case MarisaSkillSlot2Form2:
     case MarisaSkillSlot2Form2 + SkillStrong:
-        attack_state.skill_index = 10;
+        attack_state.skill_index = MarisaLevelSlot2Form2;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -360,7 +360,7 @@ void Marisa::finalize_action()
 
     case MarisaSkillMeteonicDebris:
     case MarisaSkillMeteonicDebris + SkillStrong:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = MarisaLevelMeteonicDebris;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_3 = 0;
@@ -371,7 +371,7 @@ void Marisa::finalize_action()
 
     case MarisaSkillMeteonicDebris + SkillAirborne:
     case MarisaSkillMeteonicDebris + SkillAirborneStrong:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = MarisaLevelMeteonicDebris;
         attack_state.collision_result = 0;
         work_short_0 = 0;
         work_short_1 = 0;
@@ -384,7 +384,7 @@ void Marisa::finalize_action()
 
     case MarisaSkillNarrowSpark:
     case MarisaSkillNarrowSpark + SkillStrong:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = MarisaLevelNarrowSpark;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_3 = 0;
@@ -395,7 +395,7 @@ void Marisa::finalize_action()
 
     case MarisaSkillNarrowSpark + SkillAirborne:
     case MarisaSkillNarrowSpark + SkillAirborneStrong:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = MarisaLevelNarrowSpark;
         attack_state.collision_result = 0;
         work_short_0 = 0;
         work_short_1 = 0;
@@ -408,7 +408,7 @@ void Marisa::finalize_action()
 
     case MarisaSkillGreenSpread:
     case MarisaSkillGreenSpread + SkillStrong:
-        attack_state.skill_index = 11;
+        attack_state.skill_index = MarisaLevelGreenSpread;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_3 = 0;
@@ -419,7 +419,7 @@ void Marisa::finalize_action()
 
     case MarisaSkillGreenSpread + SkillAirborne:
     case MarisaSkillGreenSpread + SkillAirborneStrong:
-        attack_state.skill_index = 11;
+        attack_state.skill_index = MarisaLevelGreenSpread;
         attack_state.collision_result = 0;
         work_short_0 = 0;
         work_short_1 = 0;

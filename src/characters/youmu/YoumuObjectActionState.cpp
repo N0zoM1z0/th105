@@ -230,7 +230,7 @@ void YoumuObject::update_action()
         }
         FRAME_EXIT();
     case YoumuObjectHanshaGekaiZanA:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = YoumuLevelHanshaGekaiZan;
         if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (sequence_index == 0) {
@@ -305,7 +305,7 @@ void YoumuObject::update_action()
             retire();
         return;
     case YoumuObjectGengetsuZan:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = YoumuLevelGengetsuZan;
         if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (sequence_index == 0) {
@@ -328,7 +328,7 @@ void YoumuObject::update_action()
             retire();
         return;
     case YoumuObjectShoujiRutenZan:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = YoumuLevelShoujiRutenZan;
         if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (sequence_index == 0) {
@@ -382,7 +382,7 @@ void YoumuObject::update_action()
         STEP_POSITION();
         FRAME_EXIT();
     case YoumuObjectKekkaFuzaZan:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = YoumuLevelKekkaFuzaZan;
         if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (sequence_index <= 1) {
@@ -523,7 +523,7 @@ void YoumuObject::update_action()
         STEP_POSITION();
         FRAME_EXIT();
     case YoumuObjectUnlistedSkill:
-        attack_state.skill_index = 8;
+        attack_state.skill_index = YoumuLevelSlot0Form2;
         if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (sequence_index == 0) {
@@ -919,7 +919,7 @@ void YoumuObject::update_action()
         switch (sequence_index) {
         case 0:
             color_alpha = owner_character->color_alpha;
-            attack_state.skill_index = -1;
+            attack_state.skill_index = NoSkillIndex;
             owner_character->phantom_command_status = 0;
             facing = owner_character->facing;
             if (owner_character->current_action == YoumuSenSenSankaPattern &&
@@ -977,7 +977,7 @@ void YoumuObject::update_action()
                 spawn_params[SpawnParamSpeed] = 40;
                 owner_character->phantom_command = Youmu::PHANTOM_NO_COMMAND;
                 select_sequence(3);
-                attack_state.skill_index = -1;
+                attack_state.skill_index = NoSkillIndex;
                 degrees_0 = 0;
                 owner_character->play_character_sound(2);
                 return;
@@ -1005,7 +1005,7 @@ void YoumuObject::update_action()
                     spawn_params[SpawnParamHeading] = -10;
                 spawn_params[SpawnParamSpeed] = 40;
                 select_sequence(8);
-                attack_state.skill_index = 3;
+                attack_state.skill_index = YoumuLevelYorimashiNoBaku;
                 degrees_0 = 0;
                 owner_character->play_character_sound(2);
                 return;
@@ -1312,7 +1312,7 @@ void YoumuObject::update_action()
             }
             break;
         case 11:
-            attack_state.skill_index = -1;
+            attack_state.skill_index = NoSkillIndex;
             owner_character->phantom_command_status = 0;
             facing = -1;
             velocity_x = ((640.0 - position_x) / 30.0) * -1.0;

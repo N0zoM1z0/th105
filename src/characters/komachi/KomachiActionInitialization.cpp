@@ -205,7 +205,7 @@ void Komachi::finalize_action()
 
     case KomachiSkillMayowazuIkitaHitodama:
     case KomachiSkillMayowazuIkitaHitodama + SkillStrong:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = KomachiLevelMayowazuIkitaHitodama;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         carry_dash_momentum = 0;
@@ -214,7 +214,7 @@ void Komachi::finalize_action()
 
     case KomachiSkillReaperScythe:
     case KomachiSkillReaperScythe + SkillStrong:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = KomachiLevelReaperScythe;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         carry_dash_momentum = 0;
@@ -227,7 +227,7 @@ void Komachi::finalize_action()
         velocity_x *= 0.1f;
         attack_state.remaining_hits = 0;
         carry_dash_momentum = 0;
-        attack_state.skill_index = 4;
+        attack_state.skill_index = KomachiLevelReaperScythe;
         attack_state.collision_result = CollisionHitConfirm;
         button_held = 1;
         velocity_y *= 0.1f;
@@ -236,7 +236,7 @@ void Komachi::finalize_action()
 
     case KomachiSkillPassingHitodama:
     case KomachiSkillPassingHitodama + SkillStrong:
-        attack_state.skill_index = 8;
+        attack_state.skill_index = KomachiLevelPassingHitodama;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         carry_dash_momentum = 0;
@@ -245,7 +245,7 @@ void Komachi::finalize_action()
 
     case KomachiSkillJibakurei:
     case KomachiSkillJibakurei + SkillStrong:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = KomachiLevelJibakurei;
         zero_velocity_acceleration();
         attack_state.collision_result = CollisionHitConfirm;
         carry_dash_momentum = 0;
@@ -255,7 +255,7 @@ void Komachi::finalize_action()
         return;
 
     case KomachiSkillShideNoKaze:
-        attack_state.skill_index = 5;
+        attack_state.skill_index = KomachiLevelShideNoKaze;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 8;
         attack_state.collision_result = 0;
@@ -264,7 +264,7 @@ void Komachi::finalize_action()
         return;
 
     case KomachiSkillShideNoKaze + SkillStrong:
-        attack_state.skill_index = 5;
+        attack_state.skill_index = KomachiLevelShideNoKaze;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 12;
         attack_state.collision_result = 0;
@@ -276,7 +276,7 @@ void Komachi::finalize_action()
     case KomachiSkillDakkonNoGi + SkillStrong:
     case KomachiSkillDakkonNoGi + SkillAirborne:
     case KomachiSkillDakkonNoGi + SkillAirborneStrong:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = KomachiLevelDakkonNoGi;
         work_short_4 = 0;
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
@@ -285,7 +285,7 @@ void Komachi::finalize_action()
 
     case KomachiSkillMugenNoMichi:
     case KomachiSkillMugenNoMichi + SkillStrong:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = KomachiLevelMugenNoMichi;
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         button_held = 1;
@@ -294,7 +294,7 @@ void Komachi::finalize_action()
     case KomachiSkillTrialWelcome:
         work_float_0 = 0;
         attack_state.remaining_hits = 1;
-        attack_state.skill_index = 10;
+        attack_state.skill_index = KomachiLevelTrialWelcome;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         button_held = 1;
@@ -303,7 +303,7 @@ void Komachi::finalize_action()
     case KomachiSkillTrialWelcome + SkillStrong:
         attack_state.remaining_hits = 1;
         push_0 = 1;
-        attack_state.skill_index = 10;
+        attack_state.skill_index = KomachiLevelTrialWelcome;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         button_held = 1;
@@ -311,7 +311,7 @@ void Komachi::finalize_action()
 
     case KomachiSkillLazyFuyuurei:
     case KomachiSkillLazyFuyuurei + SkillStrong:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = KomachiLevelLazyFuyuurei;
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -323,7 +323,7 @@ void Komachi::finalize_action()
 
     case KomachiSkillLonelyJibakurei:
     case KomachiSkillLonelyJibakurei + SkillStrong:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = KomachiLevelLonelyJibakurei;
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;

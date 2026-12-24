@@ -206,7 +206,7 @@ void Iku::finalize_action()
         return;
 
     case IkuSkillRyuugyoStrike:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = IkuLevelRyuugyoStrike;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -215,7 +215,7 @@ void Iku::finalize_action()
         return;
 
     case IkuSkillRyuugyoStrike + SkillStrong:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = IkuLevelRyuugyoStrike;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -225,7 +225,7 @@ void Iku::finalize_action()
 
     case IkuSkillRyuujinStrike:
     case IkuSkillRyuujinStrike + SkillStrong:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = IkuLevelRyuujinStrike;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         carry_dash_momentum = 0;
@@ -236,7 +236,7 @@ void Iku::finalize_action()
 
     case IkuSkillHagoromoWater:
     case IkuSkillHagoromoWater + SkillStrong:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = IkuLevelHagoromoWater;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -246,7 +246,7 @@ void Iku::finalize_action()
 
     case IkuSkillHagoromoWind:
     case IkuSkillHagoromoWind + SkillStrong:
-        attack_state.skill_index = 5;
+        attack_state.skill_index = IkuLevelHagoromoWind;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         attack_state.collision_result = 0;
@@ -256,7 +256,7 @@ void Iku::finalize_action()
 
     case IkuSkillRyuugyoWrath:
     case IkuSkillRyuugyoWrath + SkillStrong:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = IkuLevelRyuugyoWrath;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         button_held = 0;
@@ -264,7 +264,7 @@ void Iku::finalize_action()
 
     case IkuSkillRyuujinWrath:
     case IkuSkillRyuujinWrath + SkillStrong:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = IkuLevelRyuujinWrath;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         return;
@@ -272,7 +272,7 @@ void Iku::finalize_action()
     case IkuSkillRyuujinWrath + SkillAirborne:
         attack_state.collision_result = 0;
         button_held = 0;
-        attack_state.skill_index = 2;
+        attack_state.skill_index = IkuLevelRyuugyoWrath;
         attack_state.remaining_hits = 1;
         return;
 
@@ -280,7 +280,7 @@ void Iku::finalize_action()
     case IkuSkillStaticHomingBullet + SkillStrong:
     case IkuSkillStaticHomingBullet + SkillAirborne:
     case IkuSkillStaticHomingBullet + SkillAirborneStrong:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = IkuLevelStaticHomingBullet;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         button_held = 1;
@@ -288,7 +288,7 @@ void Iku::finalize_action()
 
     case IkuSkillRyuujinLightning:
     case IkuSkillRyuujinLightning + SkillStrong:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = IkuLevelRyuujinLightning;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_2 = 0;
@@ -299,7 +299,7 @@ void Iku::finalize_action()
 
     case IkuSkillRyuujinLightning + SkillAirborne:
     case IkuSkillRyuujinLightning + SkillAirborneStrong:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = IkuLevelRyuujinLightning;
         work_short_2 = 0;
         acceleration_y = 0;
         button_held = 1;
@@ -314,7 +314,7 @@ void Iku::finalize_action()
     case IkuSkillDragonEye + SkillStrong:
     case IkuSkillDragonEye + SkillAirborne:
     case IkuSkillDragonEye + SkillAirborneStrong:
-        attack_state.skill_index = 11;
+        attack_state.skill_index = IkuLevelDragonEye;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         button_held = 1;

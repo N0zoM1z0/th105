@@ -545,7 +545,7 @@ void YuyukoObject::update_action()
             retire();
         return;
     case YuyukoObjectMishouNoHikari:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = YuyukoLevelMishouNoHikari;
         if (sequence_index == 0) {
             if (owner_character->current_action > FighterLastBeforeHitReaction &&
                 owner_character->current_action < FighterStandingGuardFirst) {
@@ -857,7 +857,7 @@ void YuyukoObject::update_action()
             retire();
         return;
     case YuyukoObjectShikkaiHoukou:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = YuyukoLevelShikkaiHoukou;
         if (sequence_index == 0) {
             if (scatter_if_owner_hit(ScatterOnOwnerHit, 0, 4)) {
                 retire();
@@ -1149,7 +1149,7 @@ void YuyukoObject::update_action()
             retire();
         return;
     case YuyukoObjectKochouYumeNoMaiB:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = YuyukoLevelKochouYumeNoMai;
         switch (sequence_index) {
         case 1: {
             rotation_z += spin_0;

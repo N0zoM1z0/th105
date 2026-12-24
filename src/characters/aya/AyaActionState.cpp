@@ -2008,7 +2008,7 @@ void Aya::update_action()
 
     case AyaSkillShippuusen: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = AyaLevelShippuusen;
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_START(1)) {
             set_action(FighterStand);
@@ -2029,7 +2029,7 @@ void Aya::update_action()
     case AyaSkillShippuusen + SkillAirborne: {
         if (sequence_index == 1)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = AyaLevelShippuusen;
         if (!sequence_index) {
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
@@ -2061,7 +2061,7 @@ void Aya::update_action()
 
     case AyaSkillReppuusen: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = AyaLevelReppuusen;
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_START(1)) {
             set_action(FighterStand);
@@ -2100,7 +2100,7 @@ void Aya::update_action()
 
     case AyaSkillReppuusen + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = AyaLevelReppuusen;
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_START(1)) {
             set_action(FighterStand);
@@ -2140,7 +2140,7 @@ void Aya::update_action()
     case AyaSkillReppuusen + SkillAirborne: {
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = AyaLevelReppuusen;
         if (!sequence_index) {
             if (frame_index >= 8)
                 velocity_y -= acceleration_y;
@@ -2194,7 +2194,7 @@ void Aya::update_action()
     case AyaSkillReppuusen + SkillAirborneStrong: {
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = AyaLevelReppuusen;
         if (!sequence_index) {
             if (frame_index >= 8)
                 velocity_y -= acceleration_y;
@@ -2247,7 +2247,7 @@ void Aya::update_action()
 
     case AyaSkillSlot0Form2: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = AyaLevelShippuusen;
         ADVANCE_TO(FighterStand);
         if (AT_SEQUENCE_START(1)) {
             set_action(FighterStand);
@@ -2292,7 +2292,7 @@ void Aya::update_action()
     case AyaSkillShissoufuubi: {
         if (!sequence_index || sequence_index == 4 || sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = AyaLevelShissoufuubi;
         if (sequence_index == 1 &&
             (attack_state.collision_result == CollisionGuardContact ||
              attack_state.collision_result == CollisionHitBelowReactionThreshold)) {
@@ -2339,7 +2339,7 @@ void Aya::update_action()
     case AyaSkillShissoufuubi + SkillStrong: {
         if (!sequence_index || sequence_index == 6)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = AyaLevelShissoufuubi;
         if (sequence_index == 1 &&
             (attack_state.collision_result == CollisionGuardContact ||
              attack_state.collision_result == CollisionHitBelowReactionThreshold)) {
@@ -2387,7 +2387,7 @@ void Aya::update_action()
     case AyaSkillShissoufuubi + SkillAirborne: {
         if (sequence_index == 6)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = AyaLevelShissoufuubi;
         if (sequence_index == 1 &&
             (attack_state.collision_result == CollisionGuardContact ||
              attack_state.collision_result == CollisionHitBelowReactionThreshold)) {
@@ -2432,7 +2432,7 @@ void Aya::update_action()
     case AyaSkillShissoufuubi + SkillAirborneStrong: {
         if (sequence_index == 6)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = AyaLevelShissoufuubi;
         if (sequence_index == 1 &&
             (attack_state.collision_result == CollisionGuardContact ||
              attack_state.collision_result == CollisionHitBelowReactionThreshold)) {
@@ -2841,7 +2841,7 @@ void Aya::update_action()
     case AyaSkillTenguNameshi: {
         if (sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 9;
+        attack_state.skill_index = AyaLevelTenguNameshi;
         if (sequence_index == 2 || sequence_index == 3) {
             velocity_x -= 3.0;
             if (velocity_x < 3.0)
@@ -2880,7 +2880,7 @@ void Aya::update_action()
     case AyaSkillTenguNameshi + SkillAirborne: {
         if (sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 9;
+        attack_state.skill_index = AyaLevelTenguNameshi;
         if (sequence_index == 2 || sequence_index == 3) {
             velocity_x -= 3.0;
             if (velocity_x < 3.0)
@@ -2917,7 +2917,7 @@ void Aya::update_action()
     }
 
     case AyaSkillTenguTachiTsumuji: {
-        attack_state.skill_index = 2;
+        attack_state.skill_index = AyaLevelTenguTachiTsumuji;
         if (AT_SEQUENCE_FRAME(0, 5)) {
             float params[3] = {0.0f, 0.0f, 0.0f};
             play_character_sound(6);
@@ -3025,7 +3025,7 @@ void Aya::update_action()
     case AyaSkillTenguDownburst: {
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = AyaLevelTenguDownburst;
         if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             play_character_sound(23);
             shake_camera(5.0f);
@@ -3064,7 +3064,7 @@ void Aya::update_action()
     case AyaSkillTenguDownburst + SkillStrong: {
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = AyaLevelTenguDownburst;
         if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             play_character_sound(23);
             shake_camera(5.0f);
@@ -3119,7 +3119,7 @@ void Aya::update_action()
     }
 
     case AyaSkillTenguDrum: {
-        attack_state.skill_index = 10;
+        attack_state.skill_index = AyaLevelTenguDrum;
         if (!sequence_index || sequence_index == 7)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 2 && attack_state.collision_result) {
@@ -3196,7 +3196,7 @@ void Aya::update_action()
     }
 
     case AyaSkillTenguDrum + SkillStrong: {
-        attack_state.skill_index = 10;
+        attack_state.skill_index = AyaLevelTenguDrum;
         if (!sequence_index || sequence_index == 7)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 2 && attack_state.collision_result) {
@@ -3273,7 +3273,7 @@ void Aya::update_action()
     }
 
     case AyaSkillTenguDrum + SkillAirborne: {
-        attack_state.skill_index = 10;
+        attack_state.skill_index = AyaLevelTenguDrum;
         if (sequence_index == 7)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 2 && attack_state.collision_result) {
@@ -3347,7 +3347,7 @@ void Aya::update_action()
     }
 
     case AyaSkillTenguDrum + SkillAirborneStrong: {
-        attack_state.skill_index = 10;
+        attack_state.skill_index = AyaLevelTenguDrum;
         if (sequence_index == 7)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 2 && attack_state.collision_result) {
@@ -3437,7 +3437,7 @@ void Aya::update_action()
             velocity_y *= 0.25;
             acceleration_y = 0.0;
         }
-        attack_state.skill_index = 10;
+        attack_state.skill_index = AyaLevelTenguDrum;
         if (has_crossed_stage_surface_while_descending() && sequence_index < 2) {
             shake_camera(5.0f);
             float params[3];
@@ -3516,7 +3516,7 @@ void Aya::update_action()
 
     case AyaSkillAnyaNoTsubute: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = AyaLevelAnyaNoTsubute;
         if (flag_0 == 1) {
             if (!(count_1 % 4) && count_1 * 0.25 <= skill_levels[AyaLevelAnyaNoTsubute] + 5) {
                 float params[3];
@@ -3545,7 +3545,7 @@ void Aya::update_action()
 
     case AyaSkillAnyaNoTsubute + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = AyaLevelAnyaNoTsubute;
         if (flag_0 == 1) {
             if (!(count_1 % 4) && count_1 * 0.25 <= skill_levels[AyaLevelAnyaNoTsubute] + 5) {
                 float params[3];

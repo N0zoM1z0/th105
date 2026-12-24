@@ -103,7 +103,7 @@ void UdongeObject::finalize_action()
         return;
 
     case UdongeObjectMindExplosion:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = UdongeLevelMindExplosion;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
@@ -138,7 +138,7 @@ void UdongeObject::finalize_action()
         return;
 
     case UdongeObjectMindBending:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = UdongeLevelMindBending;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
@@ -164,7 +164,7 @@ void UdongeObject::finalize_action()
         return;
 
     case UdongeObjectMindDropping:
-        attack_state.skill_index = 8;
+        attack_state.skill_index = UdongeLevelMindDropping;
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
@@ -194,7 +194,7 @@ void UdongeObject::finalize_action()
 
     case UdongeObjectIllusionaryBlast: {
         float params[3];
-        attack_state.skill_index = 1;
+        attack_state.skill_index = UdongeLevelIllusionaryBlast;
         attack_state.remaining_hits = 10;
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
@@ -210,7 +210,7 @@ void UdongeObject::finalize_action()
     }
 
     case UdongeObjectEyesightCleaning:
-        attack_state.skill_index = 5;
+        attack_state.skill_index = UdongeLevelEyesightCleaning;
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 4)
@@ -221,9 +221,9 @@ void UdongeObject::finalize_action()
 
     case UdongeObjectRippleVision:
         rotation_y = 60;
-        attack_state.skill_index = 9;
+        attack_state.skill_index = UdongeLevelRippleVision;
         rotation_x = facing * spawn_params[SpawnParamTilt0];
-        attack_state.skill_index = 9;
+        attack_state.skill_index = UdongeLevelRippleVision;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             attack_state.remaining_hits = 1;
@@ -240,11 +240,11 @@ void UdongeObject::finalize_action()
         return;
 
     case UdongeObjectFieldUltraRed:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = UdongeLevelFieldUltraRed;
         goto select_skill_sequence;
 
     case UdongeObjectFieldUltraViolet:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = UdongeLevelFieldUltraViolet;
     select_skill_sequence:
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 3) {
@@ -254,7 +254,7 @@ void UdongeObject::finalize_action()
         return;
 
     case UdongeObjectUnderSenseBreak:
-        attack_state.skill_index = 10;
+        attack_state.skill_index = UdongeLevelUnderSenseBreak;
         rotation_z = random_float(360);
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
@@ -274,7 +274,7 @@ void UdongeObject::finalize_action()
 
     case UdongeObjectDisbeliefAspect: {
         float params[3];
-        attack_state.skill_index = 3;
+        attack_state.skill_index = UdongeLevelDisbeliefAspect;
         rotation_z = spawn_params[SpawnParamHeading];
         acceleration_y = 0;
         level_4 = owner_character->skill_levels[UdongeLevelDisbeliefAspect];
@@ -300,7 +300,7 @@ void UdongeObject::finalize_action()
 
     case UdongeObjectDisorderEye:
         acceleration_y = 0;
-        attack_state.skill_index = 7;
+        attack_state.skill_index = UdongeLevelDisorderEye;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1)
             attack_state.remaining_hits = 1;

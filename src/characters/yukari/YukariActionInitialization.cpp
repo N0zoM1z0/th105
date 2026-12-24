@@ -332,7 +332,7 @@ void Yukari::finalize_action()
     case YukariSkillTamatebako + SkillStrong:
     case YukariSkillTamatebako + SkillAirborne:
     case YukariSkillTamatebako + SkillAirborneStrong:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = YukariLevelTamatebako;
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         button_held = 1;
@@ -340,7 +340,7 @@ void Yukari::finalize_action()
 
     case YukariSkillItarutokoroSeizan:
     case YukariSkillItarutokoroSeizan + SkillStrong:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = YukariLevelItarutokoroSeizan;
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_3 = 0;
@@ -351,7 +351,7 @@ void Yukari::finalize_action()
 
     case YukariSkillMiwakuNoEsa:
     case YukariSkillMiwakuNoEsa + SkillStrong:
-        attack_state.skill_index = 8;
+        attack_state.skill_index = YukariLevelMiwakuNoEsa;
         attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_3 = 0;
@@ -362,7 +362,7 @@ void Yukari::finalize_action()
 
     case YukariSkillZenjiYouchou:
     case YukariSkillZenjiYouchou + SkillStrong:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = YukariLevelZenjiYouchou;
         work_short_0 = 0;
         attack_state.remaining_hits = 4;
         attack_state.collision_result = 0;
@@ -375,7 +375,7 @@ void Yukari::finalize_action()
 
     case YukariSkillZenjiYouchou + SkillAirborne:
     case YukariSkillZenjiYouchou + SkillAirborneStrong:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = YukariLevelZenjiYouchou;
         attack_state.collision_result = 0;
         velocity_x *= 0.25;
         velocity_y *= 0.25;
@@ -383,7 +383,7 @@ void Yukari::finalize_action()
 
     case YukariSkillGensouManjiGasa:
     case YukariSkillGensouManjiGasa + SkillStrong:
-        attack_state.skill_index = 5;
+        attack_state.skill_index = YukariLevelGensouManjiGasa;
         work_short_0 = 0;
         attack_state.remaining_hits = 0;
         attack_state.collision_result = CollisionHitConfirm;
@@ -395,7 +395,7 @@ void Yukari::finalize_action()
     case OPEN_RELEASE_GAP:
     case OPEN_AIR_CAPTURE_GAP:
     case OPEN_AIR_RELEASE_GAP:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = YukariLevelChinsekiSouryuu;
         zero_velocity_acceleration();
         attack_state.collision_result = CollisionHitConfirm;
         carry_dash_momentum = 0;
@@ -403,7 +403,7 @@ void Yukari::finalize_action()
 
     case CAST_PAIRED_ORB_B:
     case CAST_PAIRED_ORB_C:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = YukariLevelMatterAntimatterUniverse;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
         attack_state.collision_result = CollisionHitConfirm;
@@ -412,7 +412,7 @@ void Yukari::finalize_action()
 
     case CAST_AIR_PAIRED_ORB_B:
     case CAST_AIR_PAIRED_ORB_C:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = YukariLevelMatterAntimatterUniverse;
         zero_velocity_acceleration();
         attack_state.collision_result = CollisionHitConfirm;
         carry_dash_momentum = 0;
@@ -420,7 +420,7 @@ void Yukari::finalize_action()
 
     case YukariSkillGensouKyousouAna:
     case YukariSkillGensouKyousouAna + SkillStrong:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = YukariLevelGensouKyousouAna;
         zero_velocity_acceleration();
         work_float_1 = 0;
         attack_state.remaining_hits = 0;
@@ -430,7 +430,7 @@ void Yukari::finalize_action()
 
     case YukariSkillGensouKyousouAna + SkillAirborne:
     case YukariSkillGensouKyousouAna + SkillAirborneStrong:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = YukariLevelGensouKyousouAna;
         zero_velocity_acceleration();
         work_float_1 = 0;
         attack_state.remaining_hits = 0;
@@ -439,7 +439,7 @@ void Yukari::finalize_action()
         return;
 
     case YukariSkillNikutaiBunkaiKi:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = YukariLevelNikutaiBunkaiKi;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
         attack_state.remaining_hits = 1;
@@ -449,7 +449,7 @@ void Yukari::finalize_action()
         return;
 
     case YukariSkillNikutaiBunkaiKi + SkillStrong:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = YukariLevelNikutaiBunkaiKi;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
         attack_state.remaining_hits = 10;

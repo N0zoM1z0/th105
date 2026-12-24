@@ -2084,7 +2084,7 @@ void Sakuya::update_action()
     case SakuyaSkillCloseUpMagic: {
         if (!sequence_index || sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = SakuyaLevelCloseUpMagic;
         if (sequence_index == 1 || sequence_index == 2) {
             speed_0 -= 1.5;
             if (speed_0 < 2.0)
@@ -2136,7 +2136,7 @@ void Sakuya::update_action()
     case SakuyaSkillCloseUpMagic + SkillStrong: {
         if (!sequence_index || sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = SakuyaLevelCloseUpMagic;
         if (sequence_index == 1 || sequence_index == 2) {
             speed_0 -= 1.5;
             if (speed_0 < 2.0)
@@ -2188,7 +2188,7 @@ void Sakuya::update_action()
     case SakuyaSkillCloseUpMagic + SkillAirborne: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = SakuyaLevelCloseUpMagic;
         if (sequence_index == 1 || sequence_index == 2) {
             if (sequence_index == 2) {
                 if (attack_state.collision_result && attack_state.remaining_hits > 0 &&
@@ -2239,7 +2239,7 @@ void Sakuya::update_action()
     case SakuyaSkillCloseUpMagic + SkillAirborneStrong: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = SakuyaLevelCloseUpMagic;
         if (sequence_index == 1 || sequence_index == 2) {
             if (sequence_index == 2) {
                 if (attack_state.collision_result && attack_state.remaining_hits > 0 &&
@@ -2289,7 +2289,7 @@ void Sakuya::update_action()
     }
     case SakuyaSkillPropellingSilver: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = SakuyaLevelPropellingSilver;
         ADVANCE_TO(FighterStand);
         if (!AT_SEQUENCE_START(1))
             return;
@@ -2329,7 +2329,7 @@ void Sakuya::update_action()
     }
     case SakuyaSkillPropellingSilver + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = SakuyaLevelPropellingSilver;
         ADVANCE_TO(FighterStand);
         if (!AT_SEQUENCE_START(1))
             return;
@@ -2369,7 +2369,7 @@ void Sakuya::update_action()
     }
     case SakuyaSkillBounceNoBounce: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = SakuyaLevelBounceNoBounce;
         if (!input_b)
             button_held = 0;
         if (state_0 == 1) {
@@ -2457,7 +2457,7 @@ void Sakuya::update_action()
     }
     case SakuyaSkillBounceNoBounce + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = SakuyaLevelBounceNoBounce;
         if (!input_c)
             button_held = 0;
         if (state_0 == 1) {
@@ -2545,7 +2545,7 @@ void Sakuya::update_action()
     }
     case SakuyaSkillSquareRicochet: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 5;
+        attack_state.skill_index = SakuyaLevelSquareRicochet;
         if (!input_b)
             button_held = 0;
         ADVANCE_TO(FighterStand);
@@ -2591,7 +2591,7 @@ void Sakuya::update_action()
     }
     case SakuyaSkillSquareRicochet + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 5;
+        attack_state.skill_index = SakuyaLevelSquareRicochet;
         if (!input_c)
             button_held = 0;
         ADVANCE_TO(FighterStand);
@@ -2637,7 +2637,7 @@ void Sakuya::update_action()
     }
     case SakuyaSkillMagicStarSword: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = SakuyaLevelMagicStarSword;
         if (!input_b)
             button_held = 0;
         ADVANCE_TO(FighterStand);
@@ -2745,7 +2745,7 @@ void Sakuya::update_action()
     }
     case SakuyaSkillMagicStarSword + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = SakuyaLevelMagicStarSword;
         if (!input_b)
             button_held = 0;
         ADVANCE_TO(FighterStand);
@@ -3085,7 +3085,7 @@ void Sakuya::update_action()
     }
     case SakuyaSkillRikenNoKen: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = SakuyaLevelRikenNoKen;
         if (!input_b)
             button_held = 0;
         ADVANCE_TO(FighterStand);
@@ -3164,7 +3164,7 @@ void Sakuya::update_action()
     }
     case SakuyaSkillRikenNoKen + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = SakuyaLevelRikenNoKen;
         if (!input_b)
             button_held = 0;
         ADVANCE_TO(FighterStand);
@@ -3260,7 +3260,7 @@ void Sakuya::update_action()
     case SakuyaSkillRikenNoKen + SkillAirborne: {
         if (sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = SakuyaLevelRikenNoKen;
         if (!input_b)
             button_held = 0;
         velocity_y -= acceleration_y;
@@ -3355,7 +3355,7 @@ void Sakuya::update_action()
     case SakuyaSkillRikenNoKen + SkillAirborneStrong: {
         if (sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = SakuyaLevelRikenNoKen;
         if (!input_b)
             button_held = 0;
         velocity_y -= acceleration_y;
@@ -3466,7 +3466,7 @@ void Sakuya::update_action()
     case SakuyaSkillVanishingEverything: {
         if (!sequence_index || sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = SakuyaLevelVanishingEverything;
         if (AT_SEQUENCE_START(2)) {
             velocity_x = 0.0;
             velocity_y = 0.0;
@@ -3530,7 +3530,7 @@ void Sakuya::update_action()
     case SakuyaSkillVanishingEverything + SkillStrong: {
         if (!sequence_index || sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = SakuyaLevelVanishingEverything;
         if (AT_SEQUENCE_START(2)) {
             velocity_x = 0.0;
             velocity_y = 0.0;
@@ -3594,7 +3594,7 @@ void Sakuya::update_action()
     case SakuyaSkillVanishingEverything + SkillAirborne: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = SakuyaLevelVanishingEverything;
         velocity_y -= acceleration_y;
         if (has_crossed_stage_surface_while_descending() && sequence_index < 5) {
             select_sequence(5);
@@ -3672,7 +3672,7 @@ void Sakuya::update_action()
     }
     case SakuyaSkillPerfectMaid: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 7;
+        attack_state.skill_index = SakuyaLevelPerfectMaid;
         if (!sequence_index && attack_state.collision_result == CollisionReversalContact) {
             float params[3] = {0.0f, 20.0f, 2.0f};
             spawn_owned_object_via_manager(SakuyaObjectPerfectMaidA, position_x, position_y + 200.0,
@@ -3724,7 +3724,7 @@ void Sakuya::update_action()
     }
     case SakuyaSkillPerfectMaid + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 7;
+        attack_state.skill_index = SakuyaLevelPerfectMaid;
         if (!sequence_index && attack_state.collision_result == CollisionReversalContact) {
             float params[3] = {0.0f, 20.0f, 2.0f};
             spawn_owned_object_via_manager(SakuyaObjectPerfectMaidA, position_x, position_y + 200.0,
@@ -3777,7 +3777,7 @@ void Sakuya::update_action()
     case SakuyaSkillPerfectMaid + SkillAirborne: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 7;
+        attack_state.skill_index = SakuyaLevelPerfectMaid;
         velocity_y -= acceleration_y;
         if (has_crossed_stage_surface_while_descending() && sequence_index < 5) {
             select_sequence(5);

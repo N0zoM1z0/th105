@@ -1960,7 +1960,7 @@ void Marisa::update_action()
     case MarisaSkillWitchLeyLine:
         if (sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = MarisaLevelWitchLeyLine;
         if (sequence_index == 1) {
             if (sequence_time > 20) {
                 set_action(MarisaSkillWitchLeyLine + SkillFollowUp);
@@ -2013,7 +2013,7 @@ void Marisa::update_action()
     case MarisaSkillWitchLeyLine + SkillFollowUp:
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = MarisaLevelWitchLeyLine;
         if (sequence_index == 0 || sequence_index == 1) {
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
@@ -2028,7 +2028,7 @@ void Marisa::update_action()
     case MarisaSkillRadialStrike:
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = MarisaLevelRadialStrike;
         if (sequence_index == 1 || sequence_index == 2) {
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
@@ -2056,7 +2056,7 @@ void Marisa::update_action()
     case MarisaSkillRadialStrike + SkillStrong:
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = MarisaLevelRadialStrike;
         if (sequence_index == 1 || sequence_index == 2) {
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
@@ -2084,7 +2084,7 @@ void Marisa::update_action()
     case MarisaSkillUpSweep + SkillAirborne:
         if (sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 8;
+        attack_state.skill_index = MarisaLevelUpSweep;
         if (sequence_index == 1 || sequence_index == 2 || sequence_index == 3) {
             velocity_x -= 0.75;
             if (velocity_x < 2.0f)
@@ -2130,7 +2130,7 @@ void Marisa::update_action()
     case MarisaSkillMiasmaSweep:
         if (!sequence_index || sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = MarisaLevelMiasmaSweep;
         if (sequence_index == 1) {
             if (sequence_time > 20)
                 next_sequence_block();
@@ -2163,7 +2163,7 @@ void Marisa::update_action()
     case MarisaSkillMiasmaSweep + SkillStrong:
         if (!sequence_index || sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = MarisaLevelMiasmaSweep;
         if (sequence_index == 1) {
             if (sequence_time > 20)
                 next_sequence_block();
@@ -2196,7 +2196,7 @@ void Marisa::update_action()
     case MarisaSkillBaskySweeper:
         if (!sequence_index || sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 5;
+        attack_state.skill_index = MarisaLevelBaskySweeper;
         if (sequence_index == 1) {
             if (sequence_time > 20) {
                 next_sequence_block();
@@ -2242,7 +2242,7 @@ void Marisa::update_action()
     case MarisaSkillBaskySweeper + SkillStrong:
         if (!sequence_index || sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 5;
+        attack_state.skill_index = MarisaLevelBaskySweeper;
         if (sequence_index == 1) {
             if (sequence_time > 30)
                 next_sequence_block();
@@ -2277,7 +2277,7 @@ void Marisa::update_action()
         return;
     case MarisaSkillStellarMissile:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 9;
+        attack_state.skill_index = MarisaLevelStellarMissile;
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 5) {
@@ -2292,7 +2292,7 @@ void Marisa::update_action()
         return;
     case MarisaSkillStellarMissile + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 9;
+        attack_state.skill_index = MarisaLevelStellarMissile;
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 5) {
@@ -2307,7 +2307,7 @@ void Marisa::update_action()
         return;
     case MarisaSkillGroundStardust:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = MarisaLevelGroundStardust;
         if (sequence_index <= 1 && !input_b)
             button_held = 0;
         if (advance_animation())
@@ -2331,7 +2331,7 @@ void Marisa::update_action()
         return;
     case MarisaSkillGroundStardust + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = MarisaLevelGroundStardust;
         if (sequence_index <= 1 && !input_c)
             button_held = 0;
         if (advance_animation())
@@ -2356,7 +2356,7 @@ void Marisa::update_action()
     case MarisaSkillGroundStardust + SkillAirborne:
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = MarisaLevelGroundStardust;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
@@ -2388,7 +2388,7 @@ void Marisa::update_action()
         return;
     case MarisaSkillDevildomTorch:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = MarisaLevelDevildomTorch;
         if (sequence_index <= 1 && !input_b)
             button_held = 0;
         if (advance_animation())
@@ -2413,7 +2413,7 @@ void Marisa::update_action()
     case MarisaSkillDevildomTorch + SkillAirborne:
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = MarisaLevelGroundStardust;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
@@ -2450,7 +2450,7 @@ void Marisa::update_action()
         return;
     case MarisaSkillSlot2Form2:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 10;
+        attack_state.skill_index = MarisaLevelSlot2Form2;
         if (advance_animation())
             set_action(FighterFall);
         if (!frame_timer && frame_index == 5) {
@@ -2463,7 +2463,7 @@ void Marisa::update_action()
         return;
     case MarisaSkillSlot2Form2 + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 10;
+        attack_state.skill_index = MarisaLevelSlot2Form2;
         if (advance_animation())
             set_action(FighterFall);
         if (!frame_timer && frame_index == 5) {
@@ -2476,7 +2476,7 @@ void Marisa::update_action()
         return;
     case MarisaSkillMeteonicDebris: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = MarisaLevelMeteonicDebris;
         if ((!sequence_index || (sequence_index == 1 && sequence_time <= 9)) && !input_b)
             button_held = 0;
         meteonic_debris_burst(false, false);
@@ -2514,7 +2514,7 @@ void Marisa::update_action()
         return;
     case MarisaSkillMeteonicDebris + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = MarisaLevelMeteonicDebris;
         if ((!sequence_index || (sequence_index == 1 && sequence_time <= 9)) && !input_c)
             button_held = 0;
         meteonic_debris_burst(false, true);
@@ -2552,7 +2552,7 @@ void Marisa::update_action()
     case MarisaSkillMeteonicDebris + SkillAirborne: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = MarisaLevelMeteonicDebris;
         velocity_y -= acceleration_y;
         if (has_crossed_stage_surface_while_descending() && sequence_index < 5) {
             select_sequence(5);
@@ -2603,7 +2603,7 @@ void Marisa::update_action()
     case MarisaSkillMeteonicDebris + SkillAirborneStrong: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = MarisaLevelMeteonicDebris;
         velocity_y -= acceleration_y;
         if (has_crossed_stage_surface_while_descending() && sequence_index < 5) {
             select_sequence(5);
@@ -2653,7 +2653,7 @@ void Marisa::update_action()
         return;
     case MarisaSkillNarrowSpark: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 7;
+        attack_state.skill_index = MarisaLevelNarrowSpark;
         if (sequence_index < 2 && !input_b)
             button_held = 0;
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
@@ -2696,7 +2696,7 @@ void Marisa::update_action()
         return;
     case MarisaSkillNarrowSpark + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 7;
+        attack_state.skill_index = MarisaLevelNarrowSpark;
         if (sequence_index < 2 && !input_c)
             button_held = 0;
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
@@ -2740,7 +2740,7 @@ void Marisa::update_action()
     case MarisaSkillNarrowSpark + SkillAirborne: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 7;
+        attack_state.skill_index = MarisaLevelNarrowSpark;
         velocity_y -= acceleration_y;
         if (has_crossed_stage_surface_while_descending() && sequence_index < 5) {
             select_sequence(5);
@@ -2797,7 +2797,7 @@ void Marisa::update_action()
     case MarisaSkillNarrowSpark + SkillAirborneStrong: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 7;
+        attack_state.skill_index = MarisaLevelNarrowSpark;
         velocity_y -= acceleration_y;
         if (has_crossed_stage_surface_while_descending() && sequence_index < 5) {
             select_sequence(5);
@@ -2853,7 +2853,7 @@ void Marisa::update_action()
         return;
     case MarisaSkillGreenSpread: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 11;
+        attack_state.skill_index = MarisaLevelGreenSpread;
         if (sequence_index < 2 && !input_c)
             button_held = 0;
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
@@ -2926,7 +2926,7 @@ void Marisa::update_action()
         return;
     case MarisaSkillGreenSpread + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 11;
+        attack_state.skill_index = MarisaLevelGreenSpread;
         if (sequence_index < 2 && !input_c)
             button_held = 0;
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
@@ -3000,7 +3000,7 @@ void Marisa::update_action()
     case MarisaSkillGreenSpread + SkillAirborne: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 11;
+        attack_state.skill_index = MarisaLevelGreenSpread;
         velocity_y -= acceleration_y;
         if (has_crossed_stage_surface_while_descending() && sequence_index < 5) {
             select_sequence(5);
@@ -3088,7 +3088,7 @@ void Marisa::update_action()
     case MarisaSkillGreenSpread + SkillAirborneStrong: {
         if (sequence_index == 5)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 11;
+        attack_state.skill_index = MarisaLevelGreenSpread;
         velocity_y -= acceleration_y;
         if (has_crossed_stage_surface_while_descending() && sequence_index < 5) {
             select_sequence(5);

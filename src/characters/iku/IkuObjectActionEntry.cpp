@@ -108,7 +108,7 @@ void IkuObject::finalize_action()
 
     case IkuObjectRyuugyoStrike:
         scale_x = 2;
-        attack_state.skill_index = 0;
+        attack_state.skill_index = IkuLevelRyuugyoStrike;
         scale_y = 0.75f;
         return;
 
@@ -122,7 +122,7 @@ void IkuObject::finalize_action()
     case IkuObjectRyuugyoWrath:
         rotation_z = spawn_params[SpawnParamHeading];
         attack_state.remaining_hits = 3;
-        attack_state.skill_index = 2;
+        attack_state.skill_index = IkuLevelRyuugyoWrath;
         select_sequence(spawn_params[SpawnParamVariant]);
         offset_0 = 1000;
         if (sequence_index == 2)
@@ -133,7 +133,7 @@ void IkuObject::finalize_action()
         float params[3];
         rotation_z = spawn_params[SpawnParamHeading];
         attack_state.remaining_hits = 1;
-        attack_state.skill_index = 3;
+        attack_state.skill_index = IkuLevelStaticHomingBullet;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             params[SpawnParamHeading] = random_float(360);
@@ -145,7 +145,7 @@ void IkuObject::finalize_action()
     }
 
     case IkuObjectHagoromoWaterB:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = IkuLevelRyuujinStrike;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 3)
             attack_state.remaining_hits = 4;
@@ -162,7 +162,7 @@ void IkuObject::finalize_action()
 
     case IkuObjectHagoromoWind: {
         float params[3];
-        attack_state.skill_index = 5;
+        attack_state.skill_index = IkuLevelHagoromoWind;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 6) {
             params[SpawnParamHeading] = 0;
@@ -197,7 +197,7 @@ void IkuObject::finalize_action()
 
     case IkuObjectRyuujinWrath: {
         float params[3];
-        attack_state.skill_index = 6;
+        attack_state.skill_index = IkuLevelRyuujinWrath;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             growth_0 = 0.5f;
@@ -221,7 +221,7 @@ void IkuObject::finalize_action()
 
     case IkuObjectRyuujinLightning: {
         float params[3];
-        attack_state.skill_index = 7;
+        attack_state.skill_index = IkuLevelRyuujinLightning;
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
@@ -262,7 +262,7 @@ void IkuObject::finalize_action()
     case IkuObjectDragonEye: {
         float params[3];
         rotation_z = spawn_params[SpawnParamHeading];
-        attack_state.skill_index = 11;
+        attack_state.skill_index = IkuLevelDragonEye;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 2) {
             scale_x = 0;

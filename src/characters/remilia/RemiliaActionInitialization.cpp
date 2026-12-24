@@ -194,7 +194,7 @@ void Remilia::finalize_action()
 
     case RemiliaSkillDemonLordWalk:
     case RemiliaSkillDemonLordWalk + SkillStrong:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = RemiliaLevelDemonLordWalk;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
@@ -203,7 +203,7 @@ void Remilia::finalize_action()
 
     case RemiliaSkillVampireClaw:
     case RemiliaSkillVampireClaw + SkillStrong: {
-        attack_state.skill_index = 4;
+        attack_state.skill_index = RemiliaLevelVampireClaw;
         zero_velocity_acceleration();
         short sequence = sequence_0;
         attack_state.remaining_hits = 1;
@@ -215,7 +215,7 @@ void Remilia::finalize_action()
 
     case RemiliaSkillServantFlier:
     case RemiliaSkillServantFlier + SkillStrong:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = RemiliaLevelServantFlier;
         button_held = 1;
         zero_velocity_acceleration();
         attack_state.collision_result = CollisionHitConfirm;
@@ -224,7 +224,7 @@ void Remilia::finalize_action()
 
     case RemiliaSkillChainGang:
     case RemiliaSkillChainGang + SkillStrong:
-        attack_state.skill_index = 5;
+        attack_state.skill_index = RemiliaLevelChainGang;
         button_held = 1;
         zero_velocity_acceleration();
         attack_state.collision_result = CollisionHitConfirm;
@@ -233,7 +233,7 @@ void Remilia::finalize_action()
 
     case RemiliaSkillDemonsDinnerFork:
     case RemiliaSkillDemonsDinnerFork + SkillStrong:
-        attack_state.skill_index = 9;
+        attack_state.skill_index = RemiliaLevelDemonsDinnerFork;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         carry_dash_momentum = 0;
@@ -245,7 +245,7 @@ void Remilia::finalize_action()
     case RemiliaSkillDemonLordCradle + SkillStrong:
         work_short_0 = 0;
         attack_state.remaining_hits = 4;
-        attack_state.skill_index = 2;
+        attack_state.skill_index = RemiliaLevelDemonLordCradle;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         button_held = 1;
@@ -253,7 +253,7 @@ void Remilia::finalize_action()
 
     case RemiliaSkillDemonLordCradle + SkillAirborne:
     case RemiliaSkillRocketKickUp + SkillAirborne:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = RemiliaLevelDemonLordCradle;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         button_held = 0;
@@ -261,7 +261,7 @@ void Remilia::finalize_action()
 
     case RemiliaSkillRocketKickUp:
     case RemiliaSkillRocketKickUp + SkillStrong:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = RemiliaLevelRocketKickUp;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -273,7 +273,7 @@ void Remilia::finalize_action()
 
     case RemiliaSkillDemonLordArrow:
     case RemiliaSkillDemonLordArrow + SkillStrong:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = RemiliaLevelDemonLordArrow;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -285,7 +285,7 @@ void Remilia::finalize_action()
 
     case RemiliaSkillSealingFear:
     case RemiliaSkillSealingFear + SkillStrong:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = RemiliaLevelSealingFear;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
@@ -293,7 +293,7 @@ void Remilia::finalize_action()
         return;
 
     case RemiliaSkillSealingFear + SkillAirborne:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = RemiliaLevelSealingFear;
         attack_state.collision_result = 0;
         work_short_0 = 0;
         work_short_1 = 0;

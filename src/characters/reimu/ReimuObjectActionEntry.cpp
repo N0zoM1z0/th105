@@ -81,7 +81,7 @@ void ReimuObject::finalize_action()
         return;
     case ReimuObjectHakureiAmulet:
         params = spawn_params;
-        attack_state.skill_index = 0;
+        attack_state.skill_index = ReimuLevelHakureiAmulet;
         attack_state.remaining_hits = 2;
     zero_scales_angle_and_positive_sequence:
         scale_x = 0.0f;
@@ -94,7 +94,7 @@ void ReimuObject::finalize_action()
         }
         return;
     case ReimuObjectYoukaiBuster:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = ReimuLevelYoukaiBuster;
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         if (spawn_params[SpawnParamVariant] > 0.0f)
@@ -110,7 +110,7 @@ void ReimuObject::finalize_action()
         }
         return;
     case ReimuObjectSpreadAmulet:
-        attack_state.skill_index = 8;
+        attack_state.skill_index = ReimuLevelSpreadAmulet;
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
@@ -124,7 +124,7 @@ void ReimuObject::finalize_action()
         }
         return;
     case ReimuObjectKeiseijin:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = ReimuLevelKeiseijin;
         rotation_z = -spawn_params[SpawnParamHeading];
         if (spawn_params[SpawnParamVariant] != 0.0f)
             select_sequence(spawn_params[SpawnParamVariant]);
@@ -137,7 +137,7 @@ void ReimuObject::finalize_action()
         }
         return;
     case ReimuObjectKeibakujin:
-        attack_state.skill_index = 5;
+        attack_state.skill_index = ReimuLevelKeibakujin;
         rotation_z = spawn_params[SpawnParamHeading];
         if (spawn_params[SpawnParamVariant] > 0.0f)
             select_sequence(spawn_params[SpawnParamVariant]);
@@ -151,7 +151,7 @@ void ReimuObject::finalize_action()
         }
         return;
     case ReimuObjectJoochijin:
-        attack_state.skill_index = 9;
+        attack_state.skill_index = ReimuLevelJoochijin;
         if (spawn_params[SpawnParamVariant] > 0.0f)
             select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
@@ -184,14 +184,14 @@ void ReimuObject::finalize_action()
         }
         return;
     case ReimuObjectFuumaAkuuketsu:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = ReimuLevelFuumaAkuuketsu;
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         if (spawn_params[SpawnParamVariant] > 0.0f)
             select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case ReimuObjectSetsunaAkuuketsu:
-        attack_state.skill_index = 10;
+        attack_state.skill_index = ReimuLevelSetsunaAkuuketsu;
         rotation_z = spawn_params[SpawnParamHeading];
         if (spawn_params[SpawnParamVariant] > 0.0f)
             select_sequence(spawn_params[SpawnParamVariant]);

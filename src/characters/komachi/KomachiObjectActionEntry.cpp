@@ -67,7 +67,7 @@ void KomachiObject::finalize_action()
         }
         return;
     case KomachiObjectMayowazuIkitaHitodama:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = KomachiLevelMayowazuIkitaHitodama;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             attack_state.remaining_hits = 1;
@@ -88,12 +88,12 @@ void KomachiObject::finalize_action()
         }
         return;
     case KomachiObjectReaperScythe:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = KomachiLevelReaperScythe;
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case KomachiObjectPassingHitodama:
-        attack_state.skill_index = 8;
+        attack_state.skill_index = KomachiLevelPassingHitodama;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
@@ -117,7 +117,7 @@ void KomachiObject::finalize_action()
         }
         return;
     case KomachiObjectJibakurei:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = KomachiLevelJibakurei;
         attack_state.remaining_hits = 1;
         scale_y = scale_x = random_float(40) * 0.01f + 0.8f;
         rotation_z = mt19937_next_u32() % 360;
@@ -133,7 +133,7 @@ void KomachiObject::finalize_action()
         }
         return;
     case KomachiObjectDakkonNoGiA:
-        attack_state.skill_index = 5;
+        attack_state.skill_index = KomachiLevelShideNoKaze;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             double scale = static_cast<float>(random_float(50) * 0.01f);
@@ -152,7 +152,7 @@ void KomachiObject::finalize_action()
         return;
     case KomachiObjectDakkonNoGiB: {
         float params[3];
-        attack_state.skill_index = 2;
+        attack_state.skill_index = KomachiLevelDakkonNoGi;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             color_alpha = 0;
@@ -173,7 +173,7 @@ void KomachiObject::finalize_action()
         return;
     }
     case KomachiObjectMugenNoMichi:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = KomachiLevelMugenNoMichi;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             attack_state.remaining_hits = 1;
@@ -185,7 +185,7 @@ void KomachiObject::finalize_action()
             scale_x = spawn_params[SpawnParamScale0];
         return;
     case KomachiObjectTrialWelcome:
-        attack_state.skill_index = 10;
+        attack_state.skill_index = KomachiLevelTrialWelcome;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             roll_0 = 10.0 - random_float(20);
@@ -196,7 +196,7 @@ void KomachiObject::finalize_action()
         return;
     case KomachiObjectLazyFuyuureiB:
         attack_state.remaining_hits = 1;
-        attack_state.skill_index = 3;
+        attack_state.skill_index = KomachiLevelLazyFuyuurei;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             replace_secondary_animation(994, 20, 30, 2, RenderBlendAdditive);
@@ -426,7 +426,7 @@ void KomachiObject::finalize_action()
     }
     case KomachiStoryObjectSoulGameB: {
         float params[3];
-        attack_state.skill_index = 2;
+        attack_state.skill_index = KomachiLevelDakkonNoGi;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             color_alpha = 0;

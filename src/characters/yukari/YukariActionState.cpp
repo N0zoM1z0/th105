@@ -347,7 +347,7 @@ __forceinline void Yukari::split_shot_c(int x, double y)
 __forceinline void Yukari::ground_tamatebako(unsigned &control, int frame, int x)
 {
     resolve_stage_surface_landing_transition();
-    attack_state.skill_index = 0;
+    attack_state.skill_index = YukariLevelTamatebako;
     if (!control)
         button_held = 0;
     if (advance_animation())
@@ -371,7 +371,7 @@ __forceinline void Yukari::air_tamatebako(unsigned &control, int x)
 {
     if (sequence_index == 2)
         resolve_stage_surface_landing_transition();
-    attack_state.skill_index = 0;
+    attack_state.skill_index = YukariLevelTamatebako;
     if (!control)
         button_held = 0;
     if (advance_animation())
@@ -398,7 +398,7 @@ __forceinline void Yukari::air_tamatebako(unsigned &control, int x)
 __forceinline void Yukari::ground_itarutokoro_seizan(unsigned &control)
 {
     resolve_stage_surface_landing_transition();
-    attack_state.skill_index = 4;
+    attack_state.skill_index = YukariLevelItarutokoroSeizan;
     if (!control)
         button_held = 0;
     if (advance_animation())
@@ -419,7 +419,7 @@ __forceinline void Yukari::ground_itarutokoro_seizan(unsigned &control)
 __forceinline void Yukari::ground_miwaku_no_esa(unsigned &control, int x, double y)
 {
     resolve_stage_surface_landing_transition();
-    attack_state.skill_index = 8;
+    attack_state.skill_index = YukariLevelMiwakuNoEsa;
     if (!control)
         button_held = 0;
     if (advance_animation())
@@ -457,7 +457,7 @@ __forceinline void Yukari::air_zenji_youchou_a(float speed, float first_x, float
 {
     if (sequence_index == 5)
         resolve_stage_surface_landing_transition();
-    attack_state.skill_index = 1;
+    attack_state.skill_index = YukariLevelZenjiYouchou;
     if (sequence_index < 5) {
         if (sequence_index == 4) {
             acceleration_y = 0.6f;
@@ -506,7 +506,7 @@ __forceinline void Yukari::air_zenji_youchou_a(float speed, float first_x, float
 __forceinline void Yukari::hold_gensou_manji_gasa(unsigned &control, float angle)
 {
     resolve_stage_surface_landing_transition();
-    attack_state.skill_index = 5;
+    attack_state.skill_index = YukariLevelGensouManjiGasa;
     if (!control)
         button_held = 0;
     if (sequence_index == 1) {
@@ -542,7 +542,7 @@ __forceinline void Yukari::open_shot_stockpile_gap(bool air, StockpileGapSequenc
 {
     if (!air || sequence_index == 1)
         resolve_stage_surface_landing_transition();
-    attack_state.skill_index = 2;
+    attack_state.skill_index = YukariLevelChinsekiSouryuu;
     if (air && !sequence_index) {
         velocity_y -= acceleration_y;
         if (has_crossed_stage_surface_while_descending()) {
@@ -576,7 +576,7 @@ __forceinline void Yukari::cast_paired_orb(bool air)
 {
     if (!air || sequence_index == 1)
         resolve_stage_surface_landing_transition();
-    attack_state.skill_index = 6;
+    attack_state.skill_index = YukariLevelMatterAntimatterUniverse;
     if (air && !sequence_index) {
         velocity_y -= acceleration_y;
         if (has_crossed_stage_surface_while_descending()) {
@@ -626,7 +626,7 @@ __forceinline void Yukari::ground_gensou_kyousou_ana()
 {
     if (sequence_index > 0)
         resolve_stage_surface_landing_transition();
-    attack_state.skill_index = 3;
+    attack_state.skill_index = YukariLevelGensouKyousouAna;
     if (!sequence_index) {
         if (frame_index >= 5)
             vanish_gensou_kyousou_ana();
@@ -681,7 +681,7 @@ __forceinline void Yukari::diving_gensou_kyousou_ana()
 {
     if (sequence_index == 2)
         resolve_stage_surface_landing_transition();
-    attack_state.skill_index = 3;
+    attack_state.skill_index = YukariLevelGensouKyousouAna;
     if (!sequence_index && frame_index >= 5)
         vanish_gensou_kyousou_ana();
     if (sequence_index == 1) {
@@ -2601,7 +2601,7 @@ void Yukari::update_action()
     case YukariSkillZenjiYouchou:
         if (!sequence_index || sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = YukariLevelZenjiYouchou;
         if (!sequence_index && skill_levels[YukariLevelZenjiYouchou] >= 4)
             melee_invulnerable_time = 2;
         if (sequence_index >= 1 && sequence_index <= 3) {
@@ -2646,7 +2646,7 @@ void Yukari::update_action()
         return;
     case YukariSkillZenjiYouchou + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = YukariLevelZenjiYouchou;
         if (sequence_index == 1 || sequence_index == 2) {
             if (sequence_time % 12 == 0)
                 play_shared_sound(SystemSoundSwingHeavy);
@@ -2721,7 +2721,7 @@ void Yukari::update_action()
         diving_gensou_kyousou_ana();
         return;
     case YukariSkillNikutaiBunkaiKi:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = YukariLevelNikutaiBunkaiKi;
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (!input_b)
@@ -2758,7 +2758,7 @@ void Yukari::update_action()
             falling_nikutai_bunkai_ki();
         return;
     case YukariSkillNikutaiBunkaiKi + SkillStrong:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = YukariLevelNikutaiBunkaiKi;
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (!input_c)

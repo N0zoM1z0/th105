@@ -157,7 +157,7 @@ void AliceObject::finalize_action()
 
     case AliceObjectNingyouSousou: {
         float params[3];
-        attack_state.skill_index = 0;
+        attack_state.skill_index = AliceLevelNingyouSousou;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 4;
@@ -184,7 +184,7 @@ void AliceObject::finalize_action()
     case AliceObjectNingyouKisou: {
         float params[3];
         attack_state.remaining_hits = 1;
-        attack_state.skill_index = 4;
+        attack_state.skill_index = AliceLevelNingyouKisou;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             params[SpawnParamHeading] = 0;
@@ -205,7 +205,7 @@ void AliceObject::finalize_action()
 
     case AliceObjectNingyouMusou: {
         float params[3];
-        attack_state.skill_index = 1;
+        attack_state.skill_index = AliceLevelNingyouMusou;
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
@@ -225,7 +225,7 @@ void AliceObject::finalize_action()
 
     case AliceObjectNingyouKasou: {
         float params[3];
-        attack_state.skill_index = 5;
+        attack_state.skill_index = AliceLevelNingyouKasou;
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
@@ -249,7 +249,7 @@ void AliceObject::finalize_action()
 
     case AliceObjectOoedoKarakuriDoll: {
         float params[3];
-        attack_state.skill_index = 9;
+        attack_state.skill_index = AliceLevelOoedoKarakuriDoll;
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 9) {
@@ -272,7 +272,7 @@ void AliceObject::finalize_action()
 
     case AliceObjectNingyouOkisou: {
         float params[4];
-        attack_state.skill_index = 2;
+        attack_state.skill_index = AliceLevelNingyouOkisou;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;
@@ -291,7 +291,7 @@ void AliceObject::finalize_action()
 
     case AliceObjectNingyouSensou: {
         float params[3];
-        attack_state.skill_index = 6;
+        attack_state.skill_index = AliceLevelNingyouSensou;
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
@@ -310,7 +310,7 @@ void AliceObject::finalize_action()
 
     case Alice::COMMANDED_DOLL: {
         float params[3];
-        attack_state.skill_index = 3;
+        attack_state.skill_index = AliceLevelNingyouShinki;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 4;
@@ -335,7 +335,7 @@ void AliceObject::finalize_action()
     }
 
     case Alice::DOLL_CHAIN_PROJECTILE:
-        attack_state.skill_index = 11;
+        attack_state.skill_index = AliceLevelSeekerWire;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 3 || sequence_index == 5 ||
             sequence_index == 6)
@@ -351,7 +351,7 @@ void AliceObject::finalize_action()
 
     case AliceObjectOrbitDollActivation: {
         float params[3];
-        attack_state.skill_index = 7;
+        attack_state.skill_index = AliceLevelNingyouSp;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         select_sequence(spawn_params[SpawnParamVariant]);
@@ -372,7 +372,7 @@ void AliceObject::finalize_action()
     case AliceObjectOrbitDollAllActivation: {
         float params[3];
         attack_state.remaining_hits = 1;
-        attack_state.skill_index = 7;
+        attack_state.skill_index = AliceLevelNingyouSp;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 5) {
             params[SpawnParamHeading] = 0;
@@ -708,7 +708,7 @@ void AliceObject::finalize_action()
 
     case AliceStoryObjectSuicideSquad: {
         float params[3];
-        attack_state.skill_index = 1;
+        attack_state.skill_index = AliceLevelNingyouMusou;
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)

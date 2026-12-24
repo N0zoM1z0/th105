@@ -188,7 +188,7 @@ void Yuyuko::finalize_action()
 
     case YuyukoSkillYuukochou:
     case YuyukoSkillYuukochou + SkillStrong:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = YuyukoLevelYuukochou;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
         work_short_0 = 0;
@@ -197,7 +197,7 @@ void Yuyuko::finalize_action()
 
     case YuyukoSkillYuukochou + SkillAirborne:
     case YuyukoSkillYuukochou + SkillAirborneStrong:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = YuyukoLevelYuukochou;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
         acceleration_y = 0;
@@ -208,7 +208,7 @@ void Yuyuko::finalize_action()
 
     case YuyukoSkillKoushiNoRei:
     case YuyukoSkillKoushiNoRei + SkillStrong:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = YuyukoLevelKoushiNoRei;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
         work_short_0 = 0;
@@ -217,7 +217,7 @@ void Yuyuko::finalize_action()
 
     case YuyukoSkillKoushiNoRei + SkillAirborne:
     case YuyukoSkillKoushiNoRei + SkillAirborneStrong:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = YuyukoLevelKoushiNoRei;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
         acceleration_y = 0;
@@ -228,7 +228,7 @@ void Yuyuko::finalize_action()
 
     case YuyukoSkillSphereBloom:
     case YuyukoSkillSphereBloom + SkillStrong:
-        attack_state.skill_index = 8;
+        attack_state.skill_index = YuyukoLevelSphereBloom;
         zero_velocity_acceleration();
         attack_state.collision_result = CollisionHitConfirm;
         carry_dash_momentum = 0;
@@ -241,7 +241,7 @@ void Yuyuko::finalize_action()
         velocity_x *= 0.2f;
         carry_dash_momentum = 0;
         work_short_0 = 0;
-        attack_state.skill_index = 8;
+        attack_state.skill_index = YuyukoLevelSphereBloom;
         attack_state.collision_result = CollisionHitConfirm;
         velocity_y *= 0.2f;
         acceleration_y = 0;
@@ -250,7 +250,7 @@ void Yuyuko::finalize_action()
 
     case YuyukoSkillMishouNoHikari:
     case YuyukoSkillMishouNoHikari + SkillStrong:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = YuyukoLevelMishouNoHikari;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -261,14 +261,14 @@ void Yuyuko::finalize_action()
         velocity_x *= 0.2f;
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
-        attack_state.skill_index = 1;
+        attack_state.skill_index = YuyukoLevelMishouNoHikari;
         velocity_y *= 0.2f;
         acceleration_y = 0;
         return;
 
     case YuyukoSkillAgehaYari:
     case YuyukoSkillAgehaYari + SkillStrong:
-        attack_state.skill_index = 5;
+        attack_state.skill_index = YuyukoLevelAgehaYari;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -276,7 +276,7 @@ void Yuyuko::finalize_action()
 
     case YuyukoSkillShikkaiHoukou:
     case YuyukoSkillShikkaiHoukou + SkillStrong:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = YuyukoLevelShikkaiHoukou;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -288,7 +288,7 @@ void Yuyuko::finalize_action()
 
     case YuyukoSkillYuureiNoKanmitsu:
     case YuyukoSkillYuureiNoKanmitsu + SkillStrong:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = YuyukoLevelYuureiNoKanmitsu;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -299,7 +299,7 @@ void Yuyuko::finalize_action()
         return;
 
     case YuyukoSkillYuureiNoKanmitsu + SkillAirborne:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = YuyukoLevelShikkaiHoukou;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         button_held = 0;
@@ -307,7 +307,7 @@ void Yuyuko::finalize_action()
 
     case YuyukoSkillKochouYumeNoMai:
     case YuyukoSkillKochouYumeNoMai + SkillStrong:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = YuyukoLevelKochouYumeNoMai;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -315,7 +315,7 @@ void Yuyuko::finalize_action()
         return;
 
     case YuyukoSkillKochouYumeNoMai + SkillAirborne:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = YuyukoLevelKochouYumeNoMai;
         work_short_3 = 0;
         work_short_1 = 0;
         acceleration_y = 0;
@@ -329,7 +329,7 @@ void Yuyuko::finalize_action()
     case YuyukoSkillSakasaByoubu:
     case YuyukoSkillSakasaByoubu + SkillStrong:
     case YuyukoSkillSakasaByoubu + SkillAirborne:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = YuyukoLevelSakasaByoubu;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();

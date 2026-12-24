@@ -13,7 +13,10 @@
 namespace th105 {
 class Character;
 
-// An attack object's bounding box, allocated on first use.
+// AttackObjectState::skill_index of an attack no skill level scales, and the
+// entries in Character::skill_levels.
+enum { NoSkillIndex = -1, SkillLevelSlotCount = 32 };
+
 // An extra attack box a script attaches to an object, rotated by angle
 // degrees about (pivot_x, pivot_y) when angle is nonzero.
 struct AttackBounds {
@@ -170,7 +173,7 @@ public:
         owner_fighter = 0;
         credited_fighter = 0;
         opponent = 0;
-        skill_index = -1;
+        skill_index = th105::NoSkillIndex;
     }
 
     // The pattern record collision tests use (usually the frame on screen).
@@ -190,6 +193,7 @@ public:
     short health;
     short max_health;
     int round_damage;
+    // The entry of the owner's skill_levels that scales the damage.
     signed char skill_index;
     unsigned collision_result;
     signed char remaining_hits;

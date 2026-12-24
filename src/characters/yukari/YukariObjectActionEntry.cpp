@@ -71,7 +71,7 @@ void YukariObject::finalize_action()
         return;
     case YukariObjectTamatebako:
         attack_state.remaining_hits = 1;
-        attack_state.skill_index = 0;
+        attack_state.skill_index = YukariLevelTamatebako;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0)
             position_y = stage_surface_height_at_x(this) + 650.0;
@@ -85,7 +85,7 @@ void YukariObject::finalize_action()
         return;
     case YukariObjectItarutokoroSeizan:
         attack_state.remaining_hits = 1;
-        attack_state.skill_index = 4;
+        attack_state.skill_index = YukariLevelItarutokoroSeizan;
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
@@ -106,7 +106,7 @@ void YukariObject::finalize_action()
         return;
     case YukariObjectMiwakuNoEsa: {
         float params[3];
-        attack_state.skill_index = 8;
+        attack_state.skill_index = YukariLevelMiwakuNoEsa;
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
@@ -136,7 +136,7 @@ void YukariObject::finalize_action()
         return;
     }
     case YukariObjectZenjiYouchouB:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = YukariLevelZenjiYouchou;
         select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case YukariObjectGensouManjiGasa:
@@ -144,11 +144,11 @@ void YukariObject::finalize_action()
         if (owner_character->skill_levels[YukariLevelGensouManjiGasa] >= 3)
             attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
-        attack_state.skill_index = 5;
+        attack_state.skill_index = YukariLevelGensouManjiGasa;
         select_sequence(spawn_params[SpawnParamVariant]);
         return;
     case Yukari::SHOT_STOCKPILE_GAP:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = YukariLevelChinsekiSouryuu;
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == Yukari::CAPTURE_GAP_OPENING || sequence_index == Yukari::RELEASE_GAP)
@@ -162,7 +162,7 @@ void YukariObject::finalize_action()
         }
         return;
     case Yukari::PAIRED_ORB:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = YukariLevelMatterAntimatterUniverse;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 2)
             attack_state.remaining_hits = 0;
@@ -183,7 +183,7 @@ void YukariObject::finalize_action()
         }
         return;
     case YukariObjectGensouKyousouAna:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = YukariLevelGensouKyousouAna;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             scale_x = 0;

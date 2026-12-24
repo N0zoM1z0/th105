@@ -208,7 +208,7 @@ void Sakuya::finalize_action()
         return;
 
     case SakuyaSkillCloseUpMagic:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = SakuyaLevelCloseUpMagic;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 4;
         attack_state.collision_result = 0;
@@ -217,7 +217,7 @@ void Sakuya::finalize_action()
         return;
 
     case SakuyaSkillCloseUpMagic + SkillStrong:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = SakuyaLevelCloseUpMagic;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 5;
         attack_state.collision_result = 0;
@@ -226,7 +226,7 @@ void Sakuya::finalize_action()
         return;
 
     case SakuyaSkillCloseUpMagic + SkillAirborne:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = SakuyaLevelCloseUpMagic;
         velocity_x *= 0.25;
         velocity_y *= 0.25;
         attack_state.remaining_hits = 4;
@@ -236,7 +236,7 @@ void Sakuya::finalize_action()
         return;
 
     case SakuyaSkillCloseUpMagic + SkillAirborneStrong:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = SakuyaLevelCloseUpMagic;
         velocity_x *= 0.25;
         velocity_y *= 0.25;
         attack_state.remaining_hits = 5;
@@ -246,7 +246,7 @@ void Sakuya::finalize_action()
         return;
 
     case SakuyaSkillCloseUpMagic + SkillFollowUp:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = SakuyaLevelCloseUpMagic;
         zero_velocity_acceleration();
         velocity_x = 10.0f;
         carry_dash_momentum = 0;
@@ -259,7 +259,7 @@ void Sakuya::finalize_action()
 
     case SakuyaSkillPropellingSilver:
     case SakuyaSkillPropellingSilver + SkillStrong:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = SakuyaLevelPropellingSilver;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         carry_dash_momentum = 0;
@@ -268,7 +268,7 @@ void Sakuya::finalize_action()
 
     case SakuyaSkillBounceNoBounce:
     case SakuyaSkillBounceNoBounce + SkillStrong:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = SakuyaLevelBounceNoBounce;
         zero_velocity_acceleration();
         work_float_0 = 0;
         carry_dash_momentum = 0;
@@ -280,7 +280,7 @@ void Sakuya::finalize_action()
 
     case SakuyaSkillSquareRicochet:
     case SakuyaSkillSquareRicochet + SkillStrong:
-        attack_state.skill_index = 5;
+        attack_state.skill_index = SakuyaLevelSquareRicochet;
         zero_velocity_acceleration();
         work_float_0 = 0;
         carry_dash_momentum = 0;
@@ -292,7 +292,7 @@ void Sakuya::finalize_action()
 
     case SakuyaSkillMagicStarSword:
     case SakuyaSkillMagicStarSword + SkillStrong:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = SakuyaLevelMagicStarSword;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -312,13 +312,13 @@ void Sakuya::finalize_action()
         work_short_3 = 0;
         work_short_4 = 0;
         button_held = 0;
-        attack_state.skill_index = 2;
+        attack_state.skill_index = SakuyaLevelMagicStarSword;
         velocity_y *= 0.2f;
         return;
 
     case SakuyaSkillRikenNoKen:
     case SakuyaSkillRikenNoKen + SkillStrong:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = SakuyaLevelRikenNoKen;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -331,7 +331,7 @@ void Sakuya::finalize_action()
     case SakuyaSkillRikenNoKen + SkillAirborne:
     case SakuyaSkillRikenNoKen + SkillAirborneStrong:
         acceleration_y = 0;
-        attack_state.skill_index = 6;
+        attack_state.skill_index = SakuyaLevelRikenNoKen;
         attack_state.collision_result = 0;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
@@ -344,7 +344,7 @@ void Sakuya::finalize_action()
 
     case SakuyaSkillVanishingEverything:
     case SakuyaSkillVanishingEverything + SkillStrong:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = SakuyaLevelVanishingEverything;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         button_held = 1;
@@ -354,7 +354,7 @@ void Sakuya::finalize_action()
         return;
 
     case SakuyaSkillVanishingEverything + SkillAirborne:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = SakuyaLevelVanishingEverything;
         work_short_3 = 0;
         work_short_1 = 0;
         acceleration_y = 0;
@@ -367,7 +367,7 @@ void Sakuya::finalize_action()
 
     case SakuyaSkillPerfectMaid:
     case SakuyaSkillPerfectMaid + SkillStrong:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = SakuyaLevelPerfectMaid;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         button_held = 1;

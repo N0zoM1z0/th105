@@ -1960,7 +1960,7 @@ void MarisaObject::update_action()
                 RETIRE_AND_RETURN();
         }
         if (sequence_index == 3 || sequence_index == 4 || sequence_index == 5) {
-            attack_state.skill_index = 5;
+            attack_state.skill_index = MarisaLevelBaskySweeper;
             if (attack_state.collision_result == CollisionGrazed) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;

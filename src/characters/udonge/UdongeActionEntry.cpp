@@ -420,7 +420,7 @@ void Udonge::finalize_action()
         return;
     case UdongeSkillMindExplosion:
     case UdongeSkillMindExplosion + SkillStrong:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = UdongeLevelMindExplosion;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -428,7 +428,7 @@ void Udonge::finalize_action()
         return;
     case UdongeSkillMindBending:
     case UdongeSkillMindBending + SkillStrong:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = UdongeLevelMindBending;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -436,7 +436,7 @@ void Udonge::finalize_action()
         return;
     case UdongeSkillMindDropping:
     case UdongeSkillMindDropping + SkillStrong:
-        attack_state.skill_index = 8;
+        attack_state.skill_index = UdongeLevelMindDropping;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -444,7 +444,7 @@ void Udonge::finalize_action()
         return;
     case UdongeSkillIllusionaryBlast:
     case UdongeSkillIllusionaryBlast + SkillStrong:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = UdongeLevelIllusionaryBlast;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -455,7 +455,7 @@ void Udonge::finalize_action()
         work_float_0 = 0.0f;
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.skill_index = 5;
+        attack_state.skill_index = UdongeLevelEyesightCleaning;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -467,7 +467,7 @@ void Udonge::finalize_action()
         work_short_0 = 0;
         acceleration_y = 0.0f;
         work_short_1 = 0;
-        attack_state.skill_index = 5;
+        attack_state.skill_index = UdongeLevelEyesightCleaning;
         velocity_x *= 0.1f;
         velocity_y = 0.1f * velocity_y;
         attack_state.collision_result = 0;
@@ -480,7 +480,7 @@ void Udonge::finalize_action()
         return;
     case UdongeSkillRippleVision:
     case UdongeSkillRippleVision + SkillStrong:
-        attack_state.skill_index = 9;
+        attack_state.skill_index = UdongeLevelRippleVision;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;
@@ -488,7 +488,7 @@ void Udonge::finalize_action()
         return;
     case UdongeSkillFieldUltraRed:
     case UdongeSkillFieldUltraRed + SkillStrong:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = UdongeLevelFieldUltraRed;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -498,7 +498,7 @@ void Udonge::finalize_action()
         return;
     case UdongeSkillFieldUltraViolet:
     case UdongeSkillFieldUltraViolet + SkillStrong:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = UdongeLevelFieldUltraViolet;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -508,7 +508,7 @@ void Udonge::finalize_action()
         return;
     case UdongeSkillUnderSenseBreak:
     case UdongeSkillUnderSenseBreak + SkillStrong:
-        attack_state.skill_index = 10;
+        attack_state.skill_index = UdongeLevelUnderSenseBreak;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -523,7 +523,7 @@ void Udonge::finalize_action()
         return;
     case UdongeSkillDisbeliefAspect:
     case UdongeSkillDisbeliefAspect + SkillStrong:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = UdongeLevelDisbeliefAspect;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_short_0 = 0;
@@ -534,7 +534,7 @@ void Udonge::finalize_action()
     case UdongeSkillDisorderEye + SkillStrong:
     case UdongeSkillDisorderEye + SkillAirborne:
     case UdongeSkillDisorderEye + SkillAirborneStrong:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = UdongeLevelDisorderEye;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         work_float_0 = 0.0f;
@@ -622,7 +622,7 @@ void Udonge::finalize_action()
         work_float_0 = 0.0f;
         flag_0 = 0;
         count_1 = 0;
-        attack_state.skill_index = 5;
+        attack_state.skill_index = UdongeLevelEyesightCleaning;
         zero_velocity_acceleration();
         attack_state.collision_result = 0;
         carry_dash_momentum = 0;

@@ -2125,7 +2125,7 @@ void Patchouli::update_action()
         return;
     case PatchouliSkillSummerRed: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = PatchouliLevelSummerRed;
         if (!input_b)
             button_held = 0;
         if (velocity_x < 0.0f) {
@@ -2163,7 +2163,7 @@ void Patchouli::update_action()
     }
     case PatchouliSkillSummerRed + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = PatchouliLevelSummerRed;
         if (!input_c)
             button_held = 0;
         if (velocity_x < 0.0f) {
@@ -2202,7 +2202,7 @@ void Patchouli::update_action()
     case PatchouliSkillSummerRed + SkillAirborne: {
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = PatchouliLevelSummerRed;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
@@ -2255,7 +2255,7 @@ void Patchouli::update_action()
     case PatchouliSkillSummerRed + SkillAirborneStrong: {
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = PatchouliLevelSummerRed;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
@@ -2306,7 +2306,7 @@ void Patchouli::update_action()
         return;
     }
     case PatchouliSkillSummerFlame:
-        attack_state.skill_index = 5;
+        attack_state.skill_index = PatchouliLevelSummerFlame;
         resolve_stage_surface_landing_transition();
         if (!input_b)
             button_held = 0;
@@ -2333,7 +2333,7 @@ void Patchouli::update_action()
         }
         return;
     case PatchouliSkillSummerFlame + SkillStrong:
-        attack_state.skill_index = 5;
+        attack_state.skill_index = PatchouliLevelSummerFlame;
         resolve_stage_surface_landing_transition();
         if (!input_c)
             button_held = 0;
@@ -2361,7 +2361,7 @@ void Patchouli::update_action()
         return;
     case PatchouliSkillWinterElement:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = PatchouliLevelWinterElement;
         if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
@@ -2395,7 +2395,7 @@ void Patchouli::update_action()
         return;
     case PatchouliSkillWinterElement + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = PatchouliLevelWinterElement;
         if (advance_animation())
             set_action(FighterStand);
         if (entry(1)) {
@@ -2429,7 +2429,7 @@ void Patchouli::update_action()
         return;
     case PatchouliSkillCondensedBubble:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = PatchouliLevelCondensedBubble;
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 5) {
@@ -2445,7 +2445,7 @@ void Patchouli::update_action()
         return;
     case PatchouliSkillCondensedBubble + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = PatchouliLevelCondensedBubble;
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 5) {
@@ -2462,7 +2462,7 @@ void Patchouli::update_action()
     case PatchouliSkillSpringWind: {
         if (!sequence_index || sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = PatchouliLevelSpringWind;
         if (!input_b)
             button_held = 0;
         if (sequence_index < 4) {
@@ -2508,7 +2508,7 @@ void Patchouli::update_action()
     case PatchouliSkillSpringWind + SkillStrong: {
         if (!sequence_index || sequence_index == 4)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = PatchouliLevelSpringWind;
         if (!input_c)
             button_held = 0;
         if (sequence_index < 4) {
@@ -2553,7 +2553,7 @@ void Patchouli::update_action()
     }
     case PatchouliSkillFlashOfSpring:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 7;
+        attack_state.skill_index = PatchouliLevelFlashOfSpring;
         if (!input_b)
             button_held = 0;
         if (sequence_index == 1) {
@@ -2583,7 +2583,7 @@ void Patchouli::update_action()
         return;
     case PatchouliSkillFlashOfSpring + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 7;
+        attack_state.skill_index = PatchouliLevelFlashOfSpring;
         if (!input_c)
             button_held = 0;
         if (sequence_index == 1) {
@@ -2613,7 +2613,7 @@ void Patchouli::update_action()
         return;
     case PatchouliSkillAutumnEdge:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = PatchouliLevelAutumnEdge;
         if (!input_b)
             button_held = 0;
         if (sequence_index <= 1) {
@@ -2663,7 +2663,7 @@ void Patchouli::update_action()
 
     case PatchouliSkillAutumnEdge + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = PatchouliLevelAutumnEdge;
         if (!input_c)
             button_held = 0;
         if (sequence_index <= 1) {
@@ -2712,7 +2712,7 @@ void Patchouli::update_action()
         return;
     case PatchouliSkillAutumnBlade:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 8;
+        attack_state.skill_index = PatchouliLevelAutumnBlade;
         if (!input_b)
             button_held = 0;
         if (advance_animation())
@@ -2733,7 +2733,7 @@ void Patchouli::update_action()
         return;
     case PatchouliSkillAutumnBlade + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 8;
+        attack_state.skill_index = PatchouliLevelAutumnBlade;
         if (!input_c)
             button_held = 0;
         if (advance_animation())
@@ -2759,7 +2759,7 @@ void Patchouli::update_action()
     case PatchouliSkillAutumnBlade + SkillAirborne:
         if (sequence_index == 1)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 8;
+        attack_state.skill_index = PatchouliLevelAutumnBlade;
         velocity_y -= acceleration_y;
         if (has_crossed_stage_surface_while_descending() && sequence_index < 1) {
             select_sequence(1);
@@ -2793,7 +2793,7 @@ void Patchouli::update_action()
     case PatchouliSkillAutumnBlade + SkillAirborneStrong:
         if (sequence_index == 1)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 8;
+        attack_state.skill_index = PatchouliLevelAutumnBlade;
         velocity_y -= acceleration_y;
         if (has_crossed_stage_surface_while_descending() && sequence_index < 1) {
             select_sequence(1);
@@ -2830,7 +2830,7 @@ void Patchouli::update_action()
         return;
     case PatchouliSkillSlot3Form2:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 13;
+        attack_state.skill_index = PatchouliLevelSlot3Form2;
         if (!input_b)
             button_held = 0;
         if (!sequence_index && count_0 > 0) {
@@ -2864,7 +2864,7 @@ void Patchouli::update_action()
         return;
     case PatchouliSkillSlot3Form2 + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 13;
+        attack_state.skill_index = PatchouliLevelSlot3Form2;
         if (!input_c)
             button_held = 0;
         if (!sequence_index && count_0 > 0) {
@@ -2898,7 +2898,7 @@ void Patchouli::update_action()
         return;
     case PatchouliSkillDoyouSpear:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = PatchouliLevelDoyouSpear;
         if (flag_0 == 1) {
             float limit = 4.0f;
             if (skill_levels[PatchouliLevelDoyouSpear] == 4)
@@ -2937,7 +2937,7 @@ void Patchouli::update_action()
         return;
     case PatchouliSkillDoyouSpear + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = PatchouliLevelDoyouSpear;
         if (flag_0 == 1) {
             // The scratch cap is undefined for skill levels above 4.
             float limit;
@@ -2978,7 +2978,7 @@ void Patchouli::update_action()
     case PatchouliSkillEmeraldCity:
     case PatchouliSkillEmeraldCity + SkillStrong:
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 9;
+        attack_state.skill_index = PatchouliLevelEmeraldCity;
         if (!input_b)
             button_held = 0;
         if (sequence_index == 1 && sequence_time >= 40) {

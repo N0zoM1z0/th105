@@ -2395,7 +2395,7 @@ void Iku::update_action()
 
     case IkuSkillRyuugyoStrike: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = IkuLevelRyuugyoStrike;
         if (sequence_index == 0 && frame_index >= 7) {
             velocity_x -= 0.75;
             if (frame_index <= 11) {
@@ -2431,7 +2431,7 @@ void Iku::update_action()
 
     case IkuSkillRyuugyoStrike + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 0;
+        attack_state.skill_index = IkuLevelRyuugyoStrike;
         if (sequence_index == 0 && frame_index >= 7) {
             velocity_x -= 0.75;
             if (frame_index <= 11) {
@@ -2467,7 +2467,7 @@ void Iku::update_action()
 
     case IkuSkillRyuujinStrike: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = IkuLevelRyuujinStrike;
         if (input_b == 0)
             button_held = 0;
         advance_or_action(FighterStand);
@@ -2502,7 +2502,7 @@ void Iku::update_action()
 
     case IkuSkillRyuujinStrike + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 4;
+        attack_state.skill_index = IkuLevelRyuujinStrike;
         if (input_c == 0)
             button_held = 0;
         advance_or_action(FighterStand);
@@ -2537,7 +2537,7 @@ void Iku::update_action()
 
     case IkuSkillHagoromoWater: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = IkuLevelHagoromoWater;
         if (sequence_index == 0) {
             if (middle_frame(3))
                 consume_spirit(200, 120);
@@ -2559,7 +2559,7 @@ void Iku::update_action()
 
     case IkuSkillHagoromoWater + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 1;
+        attack_state.skill_index = IkuLevelHagoromoWater;
         if (sequence_index == 0) {
             if (middle_frame(3))
                 consume_spirit(200, 120);
@@ -2581,7 +2581,7 @@ void Iku::update_action()
 
     case IkuSkillHagoromoWind: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 5;
+        attack_state.skill_index = IkuLevelHagoromoWind;
         advance_or_action(FighterStand);
         if (sequence_index == 0 && middle_frame(9)) {
             float params[3] = {0.0f, 10.0f, 0.0f};
@@ -2596,7 +2596,7 @@ void Iku::update_action()
 
     case IkuSkillHagoromoWind + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 5;
+        attack_state.skill_index = IkuLevelHagoromoWind;
         advance_or_action(FighterStand);
         if (sequence_index == 0 && middle_frame(9)) {
             float params[3] = {0.0f, 10.0f, 6.0f};
@@ -2611,7 +2611,7 @@ void Iku::update_action()
 
     case IkuSkillRyuugyoWrath: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = IkuLevelRyuugyoWrath;
         if (input_b == 0)
             button_held = 0;
         advance_or_action(FighterStand);
@@ -2660,7 +2660,7 @@ void Iku::update_action()
 
     case IkuSkillRyuugyoWrath + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = IkuLevelRyuugyoWrath;
         if (input_c == 0)
             button_held = 0;
         advance_or_action(FighterStand);
@@ -2709,7 +2709,7 @@ void Iku::update_action()
 
     case IkuSkillRyuujinWrath: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = IkuLevelRyuujinWrath;
         advance_or_action(FighterStand);
         if (sequence_entry(1)) {
             set_action(FighterStand);
@@ -2730,7 +2730,7 @@ void Iku::update_action()
 
     case IkuSkillRyuujinWrath + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 6;
+        attack_state.skill_index = IkuLevelRyuujinWrath;
         advance_or_action(FighterStand);
         if (sequence_entry(1)) {
             set_action(FighterStand);
@@ -2752,7 +2752,7 @@ void Iku::update_action()
     case IkuSkillRyuujinWrath + SkillAirborne: {
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 2;
+        attack_state.skill_index = IkuLevelRyuugyoWrath;
         if (sequence_index < 2) {
             velocity_y -= acceleration_y;
             double projected_y = velocity_y + position_y;
@@ -2795,7 +2795,7 @@ void Iku::update_action()
 
     case IkuSkillStaticHomingBullet: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = IkuLevelStaticHomingBullet;
         if (input_b == 0)
             button_held = 0;
 
@@ -2818,7 +2818,7 @@ void Iku::update_action()
 
     case IkuSkillStaticHomingBullet + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = IkuLevelStaticHomingBullet;
         if (input_c == 0)
             button_held = 0;
 
@@ -2842,7 +2842,7 @@ void Iku::update_action()
     case IkuSkillStaticHomingBullet + SkillAirborne: {
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = IkuLevelStaticHomingBullet;
         if (input_b == 0)
             button_held = 0;
         if (sequence_index < 2) {
@@ -2881,7 +2881,7 @@ void Iku::update_action()
     case IkuSkillStaticHomingBullet + SkillAirborneStrong: {
         if (sequence_index == 2)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 3;
+        attack_state.skill_index = IkuLevelStaticHomingBullet;
         if (input_c == 0)
             button_held = 0;
         if (sequence_index < 2) {
@@ -2920,7 +2920,7 @@ void Iku::update_action()
     case IkuSkillRyuujinLightning: {
         resolve_stage_surface_landing_transition();
 
-        attack_state.skill_index = 7;
+        attack_state.skill_index = IkuLevelRyuujinLightning;
         if (input_b == 0)
             button_held = 0;
 
@@ -2962,7 +2962,7 @@ void Iku::update_action()
     case IkuSkillRyuujinLightning + SkillStrong: {
         resolve_stage_surface_landing_transition();
 
-        attack_state.skill_index = 7;
+        attack_state.skill_index = IkuLevelRyuujinLightning;
         if (input_c == 0)
             button_held = 0;
 
@@ -3014,7 +3014,7 @@ void Iku::update_action()
             }
         }
 
-        attack_state.skill_index = 7;
+        attack_state.skill_index = IkuLevelRyuujinLightning;
         if (input_b == 0)
             button_held = 0;
 
@@ -3072,7 +3072,7 @@ void Iku::update_action()
             }
         }
 
-        attack_state.skill_index = 7;
+        attack_state.skill_index = IkuLevelRyuujinLightning;
         if (input_c == 0)
             button_held = 0;
 
@@ -3119,7 +3119,7 @@ void Iku::update_action()
 
     case IkuSkillDragonEye: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 11;
+        attack_state.skill_index = IkuLevelDragonEye;
 
         advance_or_action(FighterStand);
 
@@ -3132,7 +3132,7 @@ void Iku::update_action()
 
     case IkuSkillDragonEye + SkillStrong: {
         resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 11;
+        attack_state.skill_index = IkuLevelDragonEye;
 
         advance_or_action(FighterStand);
 
@@ -3146,7 +3146,7 @@ void Iku::update_action()
     case IkuSkillDragonEye + SkillAirborne: {
         if (sequence_index == 1)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 11;
+        attack_state.skill_index = IkuLevelDragonEye;
         if (sequence_index < 1) {
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
@@ -3173,7 +3173,7 @@ void Iku::update_action()
     case IkuSkillDragonEye + SkillAirborneStrong: {
         if (sequence_index == 1)
             resolve_stage_surface_landing_transition();
-        attack_state.skill_index = 11;
+        attack_state.skill_index = IkuLevelDragonEye;
         if (sequence_index < 1) {
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {

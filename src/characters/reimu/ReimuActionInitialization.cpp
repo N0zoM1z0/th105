@@ -263,7 +263,7 @@ void Reimu::finalize_action()
         return;
     case ReimuSkillHakureiAmulet:
     case ReimuSkillHakureiAmulet + SkillStrong:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = ReimuLevelHakureiAmulet;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         state_3 = work_short_1 = work_short_0 = 0;
@@ -274,7 +274,7 @@ void Reimu::finalize_action()
     case ReimuSkillHakureiAmulet + SkillAirborneStrong:
     case ReimuSkillSpreadAmulet + SkillAirborne:
     case ReimuSkillSpreadAmulet + SkillAirborneStrong:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = ReimuLevelHakureiAmulet;
         attack_state.collision_result = 0;
         velocity_x *= 0.25;
         velocity_y *= 0.25;
@@ -284,7 +284,7 @@ void Reimu::finalize_action()
         return;
     case ReimuSkillYoukaiBuster:
     case ReimuSkillYoukaiBuster + SkillStrong:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = ReimuLevelYoukaiBuster;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         state_3 = work_short_1 = work_short_0 = 0;
@@ -293,7 +293,7 @@ void Reimu::finalize_action()
         return;
     case ReimuSkillYoukaiBuster + SkillAirborne:
     case ReimuSkillYoukaiBuster + SkillAirborneStrong:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = ReimuLevelYoukaiBuster;
         attack_state.collision_result = 0;
         velocity_x *= 0.25;
         velocity_y *= 0.25;
@@ -303,7 +303,7 @@ void Reimu::finalize_action()
         return;
     case ReimuSkillSpreadAmulet:
     case ReimuSkillSpreadAmulet + SkillStrong:
-        attack_state.skill_index = 8;
+        attack_state.skill_index = ReimuLevelSpreadAmulet;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         state_3 = work_short_1 = work_short_0 = 0;
@@ -312,14 +312,14 @@ void Reimu::finalize_action()
         return;
     case ReimuSkillKeiseijin:
     case ReimuSkillKeiseijin + SkillStrong:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = ReimuLevelKeiseijin;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         orb_charge_locked = 1;
         return;
     case ReimuSkillKeiseijin + SkillAirborne:
     case ReimuSkillKeiseijin + SkillAirborneStrong:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = ReimuLevelKeiseijin;
         attack_state.collision_result = 0;
         orb_charge_locked = 1;
         velocity_x *= 0.25;
@@ -327,7 +327,7 @@ void Reimu::finalize_action()
         return;
     case ReimuSkillKeibakujin:
     case ReimuSkillKeibakujin + SkillStrong:
-        attack_state.skill_index = 5;
+        attack_state.skill_index = ReimuLevelKeibakujin;
         work_short_4 = work_short_1 = work_short_0 = 0;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
@@ -335,13 +335,13 @@ void Reimu::finalize_action()
         return;
     case ReimuSkillJoochijin:
     case ReimuSkillJoochijin + SkillStrong:
-        attack_state.skill_index = 9;
+        attack_state.skill_index = ReimuLevelJoochijin;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();
         orb_charge_locked = 1;
         return;
     case ReimuSkillAkuuketsu:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = ReimuLevelAkuuketsu;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
         carry_dash_momentum = 0;
@@ -349,7 +349,7 @@ void Reimu::finalize_action()
         orb_charge_locked = 0;
         return;
     case ReimuSkillAkuuketsu + SkillStrong:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = ReimuLevelAkuuketsu;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 99;
         timer_2 = work_short_0 = 0;
@@ -359,7 +359,7 @@ void Reimu::finalize_action()
         return;
     case ReimuSkillFuumaAkuuketsu:
     case ReimuSkillFuumaAkuuketsu + SkillStrong:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = ReimuLevelFuumaAkuuketsu;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
         attack_state.collision_result = CollisionHitConfirm;
@@ -368,7 +368,7 @@ void Reimu::finalize_action()
         return;
     case ReimuSkillSetsunaAkuuketsu:
     case ReimuSkillSetsunaAkuuketsu + SkillStrong:
-        attack_state.skill_index = 10;
+        attack_state.skill_index = ReimuLevelSetsunaAkuuketsu;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         attack_state.collision_result = 0;
@@ -378,7 +378,7 @@ void Reimu::finalize_action()
     case ReimuSkillShoutenkyaku:
     case ReimuSkillShoutenkyaku + SkillStrong:
         velocity_y = velocity_x = 0;
-        attack_state.skill_index = 3;
+        attack_state.skill_index = ReimuLevelShoutenkyaku;
         acceleration_y = 0;
         attack_state.remaining_hits = 1;
         attack_state.collision_result = 0;
@@ -394,7 +394,7 @@ void Reimu::finalize_action()
         carry_dash_momentum = 0;
         attack_state.collision_result = 0;
         orb_charge_locked = 0;
-        attack_state.skill_index = 7;
+        attack_state.skill_index = ReimuLevelShouchiShoutenkyaku;
         attack_state.remaining_hits = 1;
         button_held = 1;
         return;

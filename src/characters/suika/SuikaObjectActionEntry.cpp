@@ -68,7 +68,7 @@ void SuikaObject::finalize_action()
         return;
     case SuikaObjectYoukiMitsu: {
         float params[3];
-        attack_state.skill_index = 0;
+        attack_state.skill_index = SuikaLevelYoukiMitsu;
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -94,7 +94,7 @@ void SuikaObject::finalize_action()
         return;
     }
     case SuikaObjectJireiMitsu:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = SuikaLevelJireiMitsu;
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
@@ -126,7 +126,7 @@ void SuikaObject::finalize_action()
         }
         return;
     case SuikaObjectYoukiSo:
-        attack_state.skill_index = 2;
+        attack_state.skill_index = SuikaLevelYoukiSo;
         attack_state.remaining_hits = 1;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
@@ -141,7 +141,7 @@ void SuikaObject::finalize_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         return;
     case SuikaObjectSuikiB:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = SuikaLevelSuiki;
         attack_state.remaining_hits = 5;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 3) {
@@ -152,7 +152,7 @@ void SuikaObject::finalize_action()
             rotation_z = random_float(360);
         return;
     case SuikaObjectGanKiDama:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = SuikaLevelGanKiDama;
         attack_state.remaining_hits = 1;
         rotation_z = spawn_params[SpawnParamHeading];
         set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -189,7 +189,7 @@ void SuikaObject::finalize_action()
         }
         return;
     case SuikaObjectJireiSo:
-        attack_state.skill_index = 5;
+        attack_state.skill_index = SuikaLevelJireiSo;
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
@@ -210,7 +210,7 @@ void SuikaObject::finalize_action()
             rotation_x = 80;
         return;
     case SuikaObjectEnmu:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = SuikaLevelEnmu;
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1 || sequence_index == 2 || sequence_index == 4 ||
@@ -225,7 +225,7 @@ void SuikaObject::finalize_action()
             attack_state.remaining_hits = 1;
         return;
     case SuikaObjectSoki:
-        attack_state.skill_index = 7;
+        attack_state.skill_index = SuikaLevelSoki;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0 || sequence_index == 3) {
             velocity_x = spawn_params[SpawnParamVelocityX0];
@@ -241,7 +241,7 @@ void SuikaObject::finalize_action()
         return;
     case SuikaObjectHiOni: {
         float params[3];
-        attack_state.skill_index = 9;
+        attack_state.skill_index = SuikaLevelHiOni;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             attack_state.remaining_hits = 1;

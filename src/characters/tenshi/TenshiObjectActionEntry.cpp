@@ -88,7 +88,7 @@ void TenshiObject::finalize_action()
         }
         return;
     case TenshiObjectKongiNoKen:
-        attack_state.skill_index = 0;
+        attack_state.skill_index = TenshiLevelKongiNoKen;
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
@@ -118,7 +118,7 @@ void TenshiObject::finalize_action()
             attack_state.remaining_hits = 1;
         return;
     case TenshiObjectSixQuakes:
-        attack_state.skill_index = 4;
+        attack_state.skill_index = TenshiLevelSixQuakes;
         rotation_z = spawn_params[SpawnParamHeading];
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 2 || sequence_index == 3 || sequence_index == 4) {
@@ -137,7 +137,7 @@ void TenshiObject::finalize_action()
             attack_state.remaining_hits = 1;
         return;
     case TenshiObjectPunishmentPillar:
-        attack_state.skill_index = 1;
+        attack_state.skill_index = TenshiLevelPunishmentPillar;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -164,7 +164,7 @@ void TenshiObject::finalize_action()
         }
         return;
     case Tenshi::SKILL_ORBITER:
-        attack_state.skill_index = 5;
+        attack_state.skill_index = TenshiLevelGuardianKeystone;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == Tenshi::ORBITER_ATTACHED) {
             color_alpha = 0;
@@ -181,7 +181,7 @@ void TenshiObject::finalize_action()
         return;
     case TenshiObjectHisouNoIkou: {
         float params[3];
-        attack_state.skill_index = 2;
+        attack_state.skill_index = TenshiLevelHisouNoIkou;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             scale_3 = 1;
@@ -230,7 +230,7 @@ void TenshiObject::finalize_action()
         return;
     }
     case TenshiObjectHeavenEarthPress:
-        attack_state.skill_index = 6;
+        attack_state.skill_index = TenshiLevelHeavenEarthPress;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             attack_state.remaining_hits = 1;
@@ -249,7 +249,7 @@ void TenshiObject::finalize_action()
             rotation_z = spawn_params[SpawnParamHeading];
         return;
     case TenshiObjectHisouNoKenA:
-        attack_state.skill_index = 3;
+        attack_state.skill_index = TenshiLevelHisouNoKen;
         select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 0) {
             scale_y = scale_x = random_float(50) * 0.01f + 0.5;
