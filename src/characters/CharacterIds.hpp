@@ -19,7 +19,8 @@ enum CharacterId {
     CharacterKomachi = 12,
     CharacterIku = 13,
     CharacterTenshi = 14,
-    CharacterCount = 15
+    CharacterCount = 15,
+    CharacterRandom = 15 // the select screen's last cell
 };
 
 } // namespace th105

@@ -3,6 +3,7 @@
 #include "battle/scenario/ScenarioEventNameResolver.hpp"
 #include "ui/menu/MenuSceneData.hpp"
 #include <windows.h>
+#include "characters/CharacterIds.hpp"
 
 namespace th105 {
 
@@ -13,7 +14,7 @@ void CSelectScenario::apply_scenario(int scenario_id)
     unsigned int height;
 
     g_title_resource_manager.release_texture(stand_texture);
-    if (scenario_id == CSelect::RANDOM_CHARACTER_ID)
+    if (scenario_id == CharacterRandom)
         return;
 
     wsprintfA(path, scenario_stand_path_format, character_key_to_name(scenario_id));

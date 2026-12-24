@@ -1,5 +1,6 @@
 #include "battle/BattleObjectManager.hpp"
 #include "battle/background/BackgroundDerived.hpp"
+#include "battle/StageIds.hpp"
 
 namespace th105 {
 
@@ -7,56 +8,56 @@ void BattleObjectManager::load_background(unsigned background_id, float fade_in_
 {
     BackgroundBase *created;
     switch (background_id) {
-    case 0:
-        created = new BGCommon(0, 0);
+    case StageCollapsedShrine:
+        created = new BGCommon(StageCollapsedShrine, 0);
         break;
-    case 1:
-        created = new BGCommon(1, 0);
+    case StageForestOfMagic:
+        created = new BGCommon(StageForestOfMagic, 0);
         break;
-    case 2:
+    case StageGenbuRavine:
         created = new BG02();
         break;
-    case 3:
-        created = new BGCommon(3, 0);
+    case StageYoukaiMountain:
+        created = new BGCommon(StageYoukaiMountain, 0);
         break;
-    case 4:
+    case StageSeaOfClouds:
         created = new BG04();
         break;
-    case 5:
-        created = new BGCommon(5, 0);
+    case StageBhavaAgra:
+        created = new BGCommon(StageBhavaAgra, 0);
         break;
-    case 6:
-        created = new BGCommon(6, 0);
+    case StageAboveTheSky:
+        created = new BGCommon(StageAboveTheSky, 0);
         break;
-    case 10:
-        created = new BGCommon(10, 86);
+    case StageHakureiShrine:
+        created = new BGCommon(StageHakureiShrine, 86);
         break;
-    case 11:
-        created = new BGCommon(11, 86);
+    case StageKirisameMagicShop:
+        created = new BGCommon(StageKirisameMagicShop, 86);
         break;
-    case 12:
-        created = new BGCommon(12, 86);
+    case StageScarletClockTower:
+        created = new BGCommon(StageScarletClockTower, 86);
         break;
-    case 13:
-        created = new BGCommon(13, 86);
+    case StageForestOfDolls:
+        created = new BGCommon(StageForestOfDolls, 86);
         break;
-    case 14:
-        created = new BGCommon(14, 0);
+    case StageScarletLibrary:
+        created = new BGCommon(StageScarletLibrary, 0);
         break;
-    case 15:
-        created = new BGCommon(15, 86);
+    case StageNetherworld:
+        created = new BGCommon(StageNetherworld, 86);
         break;
-    case 16:
+    case StageScarletLobby:
         created = new BG16();
         break;
-    case 17:
-        created = new BGCommon(17, 86);
+    case StageHakugyokurouGarden:
+        created = new BGCommon(StageHakugyokurouGarden, 86);
         break;
-    case 18:
-        created = new BGCommon(18, 0);
+    case StageBambooForest:
+        created = new BGCommon(StageBambooForest, 0);
         break;
     default:
-        created = new BGCommon(0, 0);
+        created = new BGCommon(StageCollapsedShrine, 0);
         break;
     }
 

@@ -105,15 +105,15 @@ void WeatherEffectObject::initialize_effect_action()
         rotation_z = RANDOM_FLOAT(15) + 30.0;
         color_alpha = 0;
         break;
-    case WeatherEffectStage05:
+    case WeatherEffectAurora:
         color_alpha = 0;
         scale_y = 2.0f;
         spawn_weather = g_scenery_weather;
         break;
-    case WeatherEffectStage05 + 1:
-    case WeatherEffectStage05 + 2:
-    case WeatherEffectStage05 + 3:
-    case WeatherEffectStage05 + 4:
+    case WeatherEffectAurora + 1:
+    case WeatherEffectAurora + 2:
+    case WeatherEffectAurora + 3:
+    case WeatherEffectAurora + 4:
         rotation_z = RANDOM_FLOAT(50) - 25.0;
         color_alpha = 0;
         drift = RANDOM_FLOAT(10) * 0.01f;

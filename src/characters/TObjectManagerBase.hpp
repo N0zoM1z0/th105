@@ -3,7 +3,6 @@
 #include <list>
 #include "engine/CCriticalSection.hpp"
 
-#include <list>
 #include <stddef.h>
 #include <vector>
 

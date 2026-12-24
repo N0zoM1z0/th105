@@ -3,6 +3,7 @@
 #include <deque>
 #include <stddef.h>
 #include <string.h>
+#include "battle/StageIds.hpp"
 
 namespace th105 {
 
@@ -49,8 +50,8 @@ void CDPP_ACK_INFO::parse(const unsigned char *input)
         unsigned char count = *source++;
         decks[side].clear();
         if (count > 20) {
-            stage = 0;
-            bgm_id = 0;
+            stage = StageCollapsedShrine;
+            bgm_id = BgmCollapsedShrine;
             return;
         }
         if (count > 0) {

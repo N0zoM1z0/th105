@@ -17,10 +17,10 @@
 #include "audio/BgmPlayback.hpp"
 #include "battle/BattleStageMusic.hpp"
 #include "battle/BattleState.hpp"
-#include "battle/GameMode.hpp"
 #include "battle/fighter/CharacterStageBgmLookup.hpp"
 #include "engine/Mt19937.hpp"
 #include <windows.h>
+#include "battle/StageIds.hpp"
 
 namespace th105 {
 
@@ -86,8 +86,8 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
     }
 
     mt19937_seed_u32(setup->seed);
-    int match_identifier = setup->difficulty;
-    g_battle_difficulty = match_identifier;
+    int difficulty = setup->difficulty;
+    g_battle_difficulty = difficulty;
     g_battle_object_manager->reset_render_state();
     g_fighter_roster->initialize_slot(0, &setup->sides[0], false);
     g_fighter_roster->initialize_slot(1, &setup->sides[1], false);
@@ -97,7 +97,7 @@ void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
         g_story_scenario->load_next_story_page();
     } else {
         if (setup->sides[0].character_key == CharacterRemilia) {
-            setup->stage = 16;
+            setup->stage = StageScarletLobby;
         } else {
             setup->stage = get_stage_for_character(setup->sides[1].character_key);
         }

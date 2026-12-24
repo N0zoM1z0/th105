@@ -59,7 +59,6 @@ public:
     enum {
         ALTERNATE_BGM_CONTROL = 2,
         RANDOM_STAGE_ROW = 0,
-        RANDOM_CHARACTER_ID = 15,
         BASE_ROSTER_SIZE = 13,
         FULL_ROSTER_SIZE = 15
     };

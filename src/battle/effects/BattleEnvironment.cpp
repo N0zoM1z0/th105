@@ -4,7 +4,6 @@
 #include "battle/BattleObjectManager.hpp"
 #include "WeatherSceneryEmitter.hpp"
 #include "WeatherScenery.hpp"
-#include "battle/info/InfoManager.hpp"
 #include "battle/BattleState.hpp"
 #include "battle/effects/WeatherBannerLookup.hpp"
 

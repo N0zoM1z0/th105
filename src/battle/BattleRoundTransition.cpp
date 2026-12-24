@@ -13,6 +13,7 @@
 #include "battle/fighter/FighterRoundTransition.hpp"
 #include "ui/scene/AsyncSceneLoad.hpp"
 #include "ui/scene/SceneMenus.hpp"
+#include "battle/StageIds.hpp"
 
 namespace th105 {
 
@@ -67,7 +68,7 @@ void CBattleManagerStory::enter_battle_phase(int phase)
         break;
     case BattlePhaseResult:
         if (fighters[0]->lost_match != 0) {
-            if (g_battle_stage == 6) {
+            if (g_battle_stage == StageAboveTheSky) {
                 enter_battle_phase(BattlePhaseEndMenu);
                 break;
             }

@@ -1,6 +1,5 @@
 #include "GameMode.hpp"
 #include "input/InputSelection.hpp"
-#include "battle/GameMode.hpp"
 
 namespace th105 {
 

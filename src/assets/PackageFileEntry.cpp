@@ -7,7 +7,6 @@
 #include <vector>
 #include <cstring>
 #include "assets/CaseInsensitivePathHash.hpp"
-#include "assets/FileReader.hpp"
 
 namespace th105 {
 

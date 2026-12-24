@@ -4,7 +4,6 @@
 #include "battle/info/InfoManager.hpp"
 #include <deque>
 #include "battle/animation/EffectSprite.hpp"
-#include "Spell.hpp"
 
 #include "config/ScoreData.hpp"
 

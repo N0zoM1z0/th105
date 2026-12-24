@@ -7,6 +7,7 @@
 #include "battle/effects/EffectGlobalCalls.hpp"
 #include "battle/effects/WeatherEmission.hpp"
 #include "characters/ScriptRandom.hpp"
+#include "battle/StageIds.hpp"
 class WeatherEffectObject;
 namespace th105 {
 void __cdecl update_weather_emission(int weather_id)
@@ -18,46 +19,46 @@ void __cdecl update_weather_emission(int weather_id)
     }
     short stage_weather = StageWeatherOpen;
     switch (static_cast<signed char>(g_battle_stage)) {
-    case 4:
-    case 6:
-    case 14:
-    case 16:
+    case StageSeaOfClouds:
+    case StageAboveTheSky:
+    case StageScarletLibrary:
+    case StageScarletLobby:
         stage_weather = StageWeatherSheltered;
         break;
-    case 5:
-        stage_weather = StageWeatherStage05;
+    case StageBhavaAgra:
+        stage_weather = StageWeatherAurora;
         break;
-    case 0:
+    case StageCollapsedShrine:
         stage_weather = StageWeatherOpen;
         break;
-    case 1:
+    case StageForestOfMagic:
         stage_weather = StageWeatherOpen;
         break;
-    case 2:
+    case StageGenbuRavine:
         stage_weather = StageWeatherOpen;
         break;
-    case 3:
+    case StageYoukaiMountain:
         stage_weather = StageWeatherOpen;
         break;
-    case 10:
+    case StageHakureiShrine:
         stage_weather = StageWeatherOpen;
         break;
-    case 11:
+    case StageKirisameMagicShop:
         stage_weather = StageWeatherOpen;
         break;
-    case 12:
+    case StageScarletClockTower:
         stage_weather = StageWeatherOpen;
         break;
-    case 13:
+    case StageForestOfDolls:
         stage_weather = StageWeatherOpen;
         break;
-    case 15:
+    case StageNetherworld:
         stage_weather = StageWeatherOpen;
         break;
-    case 17:
+    case StageHakugyokurouGarden:
         stage_weather = StageWeatherOpen;
         break;
-    case 18:
+    case StageBambooForest:
         stage_weather = StageWeatherOpen;
         break;
     }
@@ -68,24 +69,24 @@ void __cdecl update_weather_emission(int weather_id)
         g_weather_scenery->target_background_blue = 0.0f;
         break;
     case WEATHER_SUNNY:
-        if (stage_weather == StageWeatherStage05) {
+        if (stage_weather == StageWeatherAurora) {
             g_weather_scenery->target_background_red = -0.5f;
             g_weather_scenery->target_background_green = -0.5f;
             g_weather_scenery->target_background_blue = -0.0f;
             if (g_scenery_weather_frames == 0)
-                emit_weather_effect(WeatherEffectStage05, 0.0f, 900.0f, 1, -2);
+                emit_weather_effect(WeatherEffectAurora, 0.0f, 900.0f, 1, -2);
             if (g_scenery_weather_frames % 180u == 0)
-                emit_weather_effect(WeatherEffectStage05 + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 45)
-                emit_weather_effect(WeatherEffectStage05 + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
             if (g_scenery_weather_frames % 180u == 90)
-                emit_weather_effect(WeatherEffectStage05 + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 135)
-                emit_weather_effect(WeatherEffectStage05 + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
         } else {
             g_weather_scenery->target_background_red = 0.0f;
             g_weather_scenery->target_background_green = 0.0f;
@@ -105,24 +106,24 @@ void __cdecl update_weather_emission(int weather_id)
         }
         break;
     case WEATHER_DRIZZLE:
-        if (stage_weather == StageWeatherStage05) {
+        if (stage_weather == StageWeatherAurora) {
             g_weather_scenery->target_background_red = -0.5f;
             g_weather_scenery->target_background_green = -0.5f;
             g_weather_scenery->target_background_blue = -0.0f;
             if (g_scenery_weather_frames == 0)
-                emit_weather_effect(WeatherEffectStage05, 0.0f, 900.0f, 1, -2);
+                emit_weather_effect(WeatherEffectAurora, 0.0f, 900.0f, 1, -2);
             if (g_scenery_weather_frames % 180u == 0)
-                emit_weather_effect(WeatherEffectStage05 + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 45)
-                emit_weather_effect(WeatherEffectStage05 + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
             if (g_scenery_weather_frames % 180u == 90)
-                emit_weather_effect(WeatherEffectStage05 + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 135)
-                emit_weather_effect(WeatherEffectStage05 + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
         } else if (stage_weather == StageWeatherOpen) {
             if (g_scenery_weather_frames == 0)
                 play_system_sound(SystemSoundRainWeather);
@@ -134,24 +135,24 @@ void __cdecl update_weather_emission(int weather_id)
         }
         break;
     case WEATHER_CLOUDY:
-        if (stage_weather == StageWeatherStage05) {
+        if (stage_weather == StageWeatherAurora) {
             g_weather_scenery->target_background_red = -0.5f;
             g_weather_scenery->target_background_green = -0.5f;
             g_weather_scenery->target_background_blue = -0.0f;
             if (g_scenery_weather_frames == 0)
-                emit_weather_effect(WeatherEffectStage05, 0.0f, 900.0f, 1, -2);
+                emit_weather_effect(WeatherEffectAurora, 0.0f, 900.0f, 1, -2);
             if (g_scenery_weather_frames % 180u == 0)
-                emit_weather_effect(WeatherEffectStage05 + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 45)
-                emit_weather_effect(WeatherEffectStage05 + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
             if (g_scenery_weather_frames % 180u == 90)
-                emit_weather_effect(WeatherEffectStage05 + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 135)
-                emit_weather_effect(WeatherEffectStage05 + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
         } else if (stage_weather == StageWeatherOpen) {
             g_weather_scenery->target_background_red = -0.03f;
             g_weather_scenery->target_background_green = -0.03f;
@@ -163,24 +164,24 @@ void __cdecl update_weather_emission(int weather_id)
         }
         break;
     case WEATHER_BLUE_SKY:
-        if (stage_weather == StageWeatherStage05) {
+        if (stage_weather == StageWeatherAurora) {
             g_weather_scenery->target_background_red = -0.5f;
             g_weather_scenery->target_background_green = -0.5f;
             g_weather_scenery->target_background_blue = -0.0f;
             if (g_scenery_weather_frames == 0)
-                emit_weather_effect(WeatherEffectStage05, 0.0f, 900.0f, 1, -2);
+                emit_weather_effect(WeatherEffectAurora, 0.0f, 900.0f, 1, -2);
             if (g_scenery_weather_frames % 180u == 0)
-                emit_weather_effect(WeatherEffectStage05 + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 45)
-                emit_weather_effect(WeatherEffectStage05 + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
             if (g_scenery_weather_frames % 180u == 90)
-                emit_weather_effect(WeatherEffectStage05 + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 135)
-                emit_weather_effect(WeatherEffectStage05 + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
         } else {
             g_weather_scenery->target_background_red = 0.0f;
             g_weather_scenery->target_background_green = 0.0f;
@@ -188,24 +189,24 @@ void __cdecl update_weather_emission(int weather_id)
         }
         break;
     case WEATHER_HAIL:
-        if (stage_weather == StageWeatherStage05) {
+        if (stage_weather == StageWeatherAurora) {
             g_weather_scenery->target_background_red = -0.5f;
             g_weather_scenery->target_background_green = -0.5f;
             g_weather_scenery->target_background_blue = -0.0f;
             if (g_scenery_weather_frames == 0)
-                emit_weather_effect(WeatherEffectStage05, 0.0f, 900.0f, 1, -2);
+                emit_weather_effect(WeatherEffectAurora, 0.0f, 900.0f, 1, -2);
             if (g_scenery_weather_frames % 180u == 0)
-                emit_weather_effect(WeatherEffectStage05 + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 45)
-                emit_weather_effect(WeatherEffectStage05 + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
             if (g_scenery_weather_frames % 180u == 90)
-                emit_weather_effect(WeatherEffectStage05 + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 135)
-                emit_weather_effect(WeatherEffectStage05 + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
         } else if (stage_weather == StageWeatherOpen) {
             g_weather_scenery->target_background_red = -0.1f;
             g_weather_scenery->target_background_green = -0.1f;
@@ -227,24 +228,24 @@ void __cdecl update_weather_emission(int weather_id)
         }
         break;
     case WEATHER_SPRING_HAZE:
-        if (stage_weather == StageWeatherStage05) {
+        if (stage_weather == StageWeatherAurora) {
             g_weather_scenery->target_background_red = -0.5f;
             g_weather_scenery->target_background_green = -0.5f;
             g_weather_scenery->target_background_blue = -0.0f;
             if (g_scenery_weather_frames == 0)
-                emit_weather_effect(WeatherEffectStage05, 0.0f, 900.0f, 1, -2);
+                emit_weather_effect(WeatherEffectAurora, 0.0f, 900.0f, 1, -2);
             if (g_scenery_weather_frames % 180u == 0)
-                emit_weather_effect(WeatherEffectStage05 + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 45)
-                emit_weather_effect(WeatherEffectStage05 + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
             if (g_scenery_weather_frames % 180u == 90)
-                emit_weather_effect(WeatherEffectStage05 + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 135)
-                emit_weather_effect(WeatherEffectStage05 + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
         } else {
             g_weather_scenery->target_background_red = 0.0f;
             g_weather_scenery->target_background_green = 0.0f;
@@ -252,25 +253,25 @@ void __cdecl update_weather_emission(int weather_id)
         }
         break;
     case WEATHER_HEAVY_FOG:
-        if (stage_weather == StageWeatherStage05) {
+        if (stage_weather == StageWeatherAurora) {
             g_weather_scenery->target_background_red = -0.5f;
             g_weather_scenery->target_background_green = -0.5f;
             g_weather_scenery->target_background_blue = -0.0f;
             if (g_scenery_weather_frames == 0)
-                emit_weather_effect(WeatherEffectStage05, 0.0f, 900.0f, 1, -2);
+                emit_weather_effect(WeatherEffectAurora, 0.0f, 900.0f, 1, -2);
             if (g_scenery_weather_frames % 180u == 0)
-                emit_weather_effect(WeatherEffectStage05 + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 45)
-                emit_weather_effect(WeatherEffectStage05 + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
             if (g_scenery_weather_frames % 180u == 90)
-                emit_weather_effect(WeatherEffectStage05 + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 135)
-                emit_weather_effect(WeatherEffectStage05 + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
-        } else if (stage_weather == StageWeatherOpen || g_battle_stage == 16) {
+                emit_weather_effect(WeatherEffectAurora + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
+        } else if (stage_weather == StageWeatherOpen || g_battle_stage == StageScarletLobby) {
             g_weather_scenery->target_background_red = 0.05f;
             g_weather_scenery->target_background_green = 0.05f;
             g_weather_scenery->target_background_blue = 0.05f;
@@ -291,30 +292,30 @@ void __cdecl update_weather_emission(int weather_id)
         }
         break;
     case WEATHER_SNOW:
-        if (stage_weather == StageWeatherStage05) {
+        if (stage_weather == StageWeatherAurora) {
             g_weather_scenery->target_background_red = -0.5f;
             g_weather_scenery->target_background_green = -0.5f;
             g_weather_scenery->target_background_blue = -0.0f;
             if (g_scenery_weather_frames == 0)
-                emit_weather_effect(WeatherEffectStage05, 0.0f, 900.0f, 1, -2);
+                emit_weather_effect(WeatherEffectAurora, 0.0f, 900.0f, 1, -2);
             if (g_scenery_weather_frames % 180u == 0)
-                emit_weather_effect(WeatherEffectStage05 + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 45)
-                emit_weather_effect(WeatherEffectStage05 + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
             if (g_scenery_weather_frames % 180u == 90)
-                emit_weather_effect(WeatherEffectStage05 + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 135)
-                emit_weather_effect(WeatherEffectStage05 + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
         } else if (stage_weather == StageWeatherOpen) {
             g_weather_scenery->target_background_red = -0.1f;
             g_weather_scenery->target_background_green = -0.1f;
             g_weather_scenery->target_background_blue = -0.1f;
             if (g_scenery_weather_frames == 0)
-                emit_weather_effect(WeatherEffectStage05, 0.0f, 900.0f, 1, -2);
+                emit_weather_effect(WeatherEffectAurora, 0.0f, 900.0f, 1, -2);
             if (g_scenery_weather_frames % 6u == 0) {
                 if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
                     emit_weather_effect(WeatherEffectSnow, RANDOM_FLOAT(1280),
@@ -334,24 +335,24 @@ void __cdecl update_weather_emission(int weather_id)
         }
         break;
     case WEATHER_SUNSHOWER:
-        if (stage_weather == StageWeatherStage05) {
+        if (stage_weather == StageWeatherAurora) {
             g_weather_scenery->target_background_red = -0.5f;
             g_weather_scenery->target_background_green = -0.5f;
             g_weather_scenery->target_background_blue = -0.0f;
             if (g_scenery_weather_frames == 0)
-                emit_weather_effect(WeatherEffectStage05, 0.0f, 900.0f, 1, -2);
+                emit_weather_effect(WeatherEffectAurora, 0.0f, 900.0f, 1, -2);
             if (g_scenery_weather_frames % 180u == 0)
-                emit_weather_effect(WeatherEffectStage05 + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 45)
-                emit_weather_effect(WeatherEffectStage05 + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
             if (g_scenery_weather_frames % 180u == 90)
-                emit_weather_effect(WeatherEffectStage05 + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 135)
-                emit_weather_effect(WeatherEffectStage05 + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
         } else if (stage_weather == StageWeatherOpen) {
             g_weather_scenery->target_background_red = 0.0f;
             g_weather_scenery->target_background_green = 0.0f;
@@ -372,24 +373,24 @@ void __cdecl update_weather_emission(int weather_id)
         }
         break;
     case WEATHER_SPRINKLE:
-        if (stage_weather == StageWeatherStage05) {
+        if (stage_weather == StageWeatherAurora) {
             g_weather_scenery->target_background_red = -0.5f;
             g_weather_scenery->target_background_green = -0.5f;
             g_weather_scenery->target_background_blue = -0.0f;
             if (g_scenery_weather_frames == 0)
-                emit_weather_effect(WeatherEffectStage05, 0.0f, 900.0f, 1, -2);
+                emit_weather_effect(WeatherEffectAurora, 0.0f, 900.0f, 1, -2);
             if (g_scenery_weather_frames % 180u == 0)
-                emit_weather_effect(WeatherEffectStage05 + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 45)
-                emit_weather_effect(WeatherEffectStage05 + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
             if (g_scenery_weather_frames % 180u == 90)
-                emit_weather_effect(WeatherEffectStage05 + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 135)
-                emit_weather_effect(WeatherEffectStage05 + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
         } else if (stage_weather == StageWeatherOpen) {
             if (g_scenery_weather_frames == 0)
                 play_system_sound(SystemSoundRainWeather);
@@ -407,24 +408,24 @@ void __cdecl update_weather_emission(int weather_id)
         }
         break;
     case WEATHER_FIRST_HIT_BOOST:
-        if (stage_weather == StageWeatherStage05) {
+        if (stage_weather == StageWeatherAurora) {
             g_weather_scenery->target_background_red = -0.5f;
             g_weather_scenery->target_background_green = -0.5f;
             g_weather_scenery->target_background_blue = -0.0f;
             if (g_scenery_weather_frames == 0)
-                emit_weather_effect(WeatherEffectStage05, 0.0f, 900.0f, 1, -2);
+                emit_weather_effect(WeatherEffectAurora, 0.0f, 900.0f, 1, -2);
             if (g_scenery_weather_frames % 180u == 0)
-                emit_weather_effect(WeatherEffectStage05 + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 45)
-                emit_weather_effect(WeatherEffectStage05 + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
             if (g_scenery_weather_frames % 180u == 90)
-                emit_weather_effect(WeatherEffectStage05 + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 135)
-                emit_weather_effect(WeatherEffectStage05 + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
         } else if (stage_weather == StageWeatherOpen) {
             g_weather_scenery->target_background_red = 0.0f;
             g_weather_scenery->target_background_green = 0.0f;
@@ -440,24 +441,24 @@ void __cdecl update_weather_emission(int weather_id)
         }
         break;
     case WEATHER_WIND_AND_RAIN:
-        if (stage_weather == StageWeatherStage05) {
+        if (stage_weather == StageWeatherAurora) {
             g_weather_scenery->target_background_red = -0.5f;
             g_weather_scenery->target_background_green = -0.5f;
             g_weather_scenery->target_background_blue = -0.0f;
             if (g_scenery_weather_frames == 0)
-                emit_weather_effect(WeatherEffectStage05, 0.0f, 900.0f, 1, -2);
+                emit_weather_effect(WeatherEffectAurora, 0.0f, 900.0f, 1, -2);
             if (g_scenery_weather_frames % 180u == 0)
-                emit_weather_effect(WeatherEffectStage05 + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 45)
-                emit_weather_effect(WeatherEffectStage05 + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
             if (g_scenery_weather_frames % 180u == 90)
-                emit_weather_effect(WeatherEffectStage05 + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 135)
-                emit_weather_effect(WeatherEffectStage05 + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
         } else if (stage_weather == StageWeatherOpen) {
             if (g_scenery_weather_frames == 0)
                 play_system_sound(SystemSoundWindWeather);
@@ -474,24 +475,24 @@ void __cdecl update_weather_emission(int weather_id)
         }
         break;
     case WEATHER_MOUNTAIN_VAPOR:
-        if (stage_weather == StageWeatherStage05) {
+        if (stage_weather == StageWeatherAurora) {
             g_weather_scenery->target_background_red = -0.5f;
             g_weather_scenery->target_background_green = -0.5f;
             g_weather_scenery->target_background_blue = -0.0f;
             if (g_scenery_weather_frames == 0)
-                emit_weather_effect(WeatherEffectStage05, 0.0f, 900.0f, 1, -2);
+                emit_weather_effect(WeatherEffectAurora, 0.0f, 900.0f, 1, -2);
             if (g_scenery_weather_frames % 180u == 0)
-                emit_weather_effect(WeatherEffectStage05 + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 45)
-                emit_weather_effect(WeatherEffectStage05 + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
             if (g_scenery_weather_frames % 180u == 90)
-                emit_weather_effect(WeatherEffectStage05 + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 135)
-                emit_weather_effect(WeatherEffectStage05 + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
         } else if (stage_weather == StageWeatherOpen) {
             if (g_scenery_weather_frames == 0)
                 play_system_sound(SystemSoundWindWeather);
@@ -509,24 +510,24 @@ void __cdecl update_weather_emission(int weather_id)
         }
         break;
     case WEATHER_RIVER_MIST:
-        if (stage_weather == StageWeatherStage05) {
+        if (stage_weather == StageWeatherAurora) {
             g_weather_scenery->target_background_red = -0.5f;
             g_weather_scenery->target_background_green = -0.5f;
             g_weather_scenery->target_background_blue = -0.0f;
             if (g_scenery_weather_frames == 0)
-                emit_weather_effect(WeatherEffectStage05, 0.0f, 900.0f, 1, -2);
+                emit_weather_effect(WeatherEffectAurora, 0.0f, 900.0f, 1, -2);
             if (g_scenery_weather_frames % 180u == 0)
-                emit_weather_effect(WeatherEffectStage05 + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 45)
-                emit_weather_effect(WeatherEffectStage05 + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
             if (g_scenery_weather_frames % 180u == 90)
-                emit_weather_effect(WeatherEffectStage05 + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 135)
-                emit_weather_effect(WeatherEffectStage05 + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
         } else if (stage_weather == StageWeatherOpen) {
             g_weather_scenery->target_background_red = -0.05f;
             g_weather_scenery->target_background_green = -0.05f;
@@ -548,24 +549,24 @@ void __cdecl update_weather_emission(int weather_id)
         }
         break;
     case WEATHER_TYPHOON:
-        if (stage_weather == StageWeatherStage05) {
+        if (stage_weather == StageWeatherAurora) {
             g_weather_scenery->target_background_red = -0.5f;
             g_weather_scenery->target_background_green = -0.5f;
             g_weather_scenery->target_background_blue = -0.0f;
             if (g_scenery_weather_frames == 0)
-                emit_weather_effect(WeatherEffectStage05, 0.0f, 900.0f, 1, -2);
+                emit_weather_effect(WeatherEffectAurora, 0.0f, 900.0f, 1, -2);
             if (g_scenery_weather_frames % 180u == 0)
-                emit_weather_effect(WeatherEffectStage05 + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 45)
-                emit_weather_effect(WeatherEffectStage05 + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
             if (g_scenery_weather_frames % 180u == 90)
-                emit_weather_effect(WeatherEffectStage05 + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 135)
-                emit_weather_effect(WeatherEffectStage05 + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
         } else if (stage_weather == StageWeatherOpen) {
             if (g_scenery_weather_frames == 0)
                 play_system_sound(SystemSoundWindWeather);
@@ -582,24 +583,24 @@ void __cdecl update_weather_emission(int weather_id)
         }
         break;
     case WEATHER_RANDOM:
-        if (stage_weather == StageWeatherOpen || stage_weather == StageWeatherStage05) {
+        if (stage_weather == StageWeatherOpen || stage_weather == StageWeatherAurora) {
             g_weather_scenery->target_background_red = -0.5f;
             g_weather_scenery->target_background_green = -0.5f;
             g_weather_scenery->target_background_blue = -0.0f;
             if (g_scenery_weather_frames == 0)
-                emit_weather_effect(WeatherEffectStage05, 0.0f, 900.0f, 1, -2);
+                emit_weather_effect(WeatherEffectAurora, 0.0f, 900.0f, 1, -2);
             if (g_scenery_weather_frames % 180u == 0)
-                emit_weather_effect(WeatherEffectStage05 + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 1, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 45)
-                emit_weather_effect(WeatherEffectStage05 + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 2, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
             if (g_scenery_weather_frames % 180u == 90)
-                emit_weather_effect(WeatherEffectStage05 + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
+                emit_weather_effect(WeatherEffectAurora + 3, RANDOM_FLOAT(640) + 320.0, 1980.0f, 1,
                                     1);
             if (g_scenery_weather_frames % 180u == 135)
-                emit_weather_effect(WeatherEffectStage05 + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f,
-                                    -1, 1);
+                emit_weather_effect(WeatherEffectAurora + 4, RANDOM_FLOAT(640) + 320.0, 1980.0f, -1,
+                                    1);
         } else {
             g_weather_scenery->target_background_red = 0.0f;
             g_weather_scenery->target_background_green = 0.0f;

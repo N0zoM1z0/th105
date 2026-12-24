@@ -1,5 +1,9 @@
 #include "engine/SceneIds.hpp"
 #include "ui/menu/MenuSceneData.hpp"
+#include "battle/StageIds.hpp"
+#include "characters/CharacterIds.hpp"
+
+using namespace th105;
 
 extern "C" {
 
@@ -60,12 +64,34 @@ extern const char select_ctor_stand_format[] = "data/scene/select/character/%s/s
 extern const char select_character_portrait_format[] = "data/scene/select/character/cha_%s.bmp";
 
 // Parallel entries describe the stage's default and alternative music choices.
-extern const int select_stage_ids[16] = {99, 0, 1, 2, 3, 4, 5, 10, 11, 12, 13, 14, 15, 16, 17, 18};
-extern const int select_default_bgm_ids[16] = {99, 0,  1,  2,  3,  4,  5,  10,
-                                               11, 12, 13, 15, 14, 17, 16, 20};
-extern const int select_alternate_bgm_ids[16] = {-1, 19, 18, 22, 21, -1, -1, -1,
-                                                 -1, -1, -1, -1, -1, -1, -1, -1};
-extern const int select_character_grid_ids[16] = {0, 2,  5,  1, 3,  6,  7,  4,
-                                                  8, 10, 11, 9, 12, 13, 14, 15};
+extern const int select_stage_ids[16] = {StageRandom,
+                                         StageCollapsedShrine,
+                                         StageForestOfMagic,
+                                         StageGenbuRavine,
+                                         StageYoukaiMountain,
+                                         StageSeaOfClouds,
+                                         StageBhavaAgra,
+                                         StageHakureiShrine,
+                                         StageKirisameMagicShop,
+                                         StageScarletClockTower,
+                                         StageForestOfDolls,
+                                         StageScarletLibrary,
+                                         StageNetherworld,
+                                         StageScarletLobby,
+                                         StageHakugyokurouGarden,
+                                         StageBambooForest};
+extern const int select_default_bgm_ids[16] = {
+    BgmRandom, BgmCollapsedShrine, BgmForestOfMagic, BgmGenbuRavine, BgmYoukaiMountain,
+    BgmIku,    BgmTenshi,          BgmReimu,         BgmMarisa,      BgmSakuya,
+    BgmAlice,  BgmPatchouli,       BgmYoumu,         BgmRemilia,     BgmYuyuko,
+    BgmUdonge};
+extern const int select_alternate_bgm_ids[16] = {
+    BgmNone, BgmSuika, BgmYukari, BgmKomachi, BgmAya,  BgmNone, BgmNone, BgmNone,
+    BgmNone, BgmNone,  BgmNone,   BgmNone,    BgmNone, BgmNone, BgmNone, BgmNone};
+extern const int select_character_grid_ids[16] = {
+    CharacterReimu,   CharacterSakuya,  CharacterYoumu,  CharacterMarisa,
+    CharacterAlice,   CharacterRemilia, CharacterYuyuko, CharacterPatchouli,
+    CharacterYukari,  CharacterUdonge,  CharacterAya,    CharacterSuika,
+    CharacterKomachi, CharacterIku,     CharacterTenshi, CharacterRandom};
 
 } // extern "C"

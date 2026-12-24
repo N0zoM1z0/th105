@@ -7,7 +7,6 @@
 #include "audio/DirectSound.hpp"
 #include "audio/BgmStream.hpp"
 
-#include "audio/DirectSound.hpp"
 #pragma float_control(precise, on, push)
 #pragma fenv_access(on)
 #pragma float_control(except, off)
@@ -167,7 +166,6 @@ bool OggStreamSource::open(const char *path)
 #pragma float_control(precise, on, push)
 #pragma fenv_access(on)
 #pragma float_control(except, on)
-#include "assets/FileReader.hpp"
 
 #include <new>
 #include <cstdlib>
@@ -273,10 +271,7 @@ typedef char OggPcmLoopEndOffset[offsetof(OggStreamSource, loop_end) == 0x12f0 ?
 #pragma float_control(pop)
 
 // Stream lifetime, start, ring update and hand-off to the linked stream.
-#include "audio/DirectSound.hpp"
 #include <string>
-#include <cstring>
-#include <stddef.h>
 
 using namespace th105;
 

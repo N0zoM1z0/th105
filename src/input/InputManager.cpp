@@ -1,5 +1,4 @@
 #include "InputManager.hpp"
-#include "input/InputManager.hpp"
 
 namespace th105 {
 

@@ -10,6 +10,7 @@
 #include "battle/collision/OutcomeRandom.hpp"
 #include "ui/menu/MenuSceneData.hpp"
 #include "ui/menu/ScenarioMatchPreparation.hpp"
+#include "characters/CharacterIds.hpp"
 
 namespace th105 {
 
@@ -37,7 +38,7 @@ int CSelect::update_characters()
                     signed char selected = character_cursors[i].horizontal.selection +
                                            4 * character_cursors[i].vertical.selection;
                     if (selected >= FULL_ROSTER_SIZE)
-                        setup->sides[i].character_key = RANDOM_CHARACTER_ID;
+                        setup->sides[i].character_key = CharacterRandom;
                     else
                         setup->sides[i].character_key = select_character_grid_ids[selected];
                     bind_character(i, setup->sides[i].character_key);
@@ -62,7 +63,7 @@ int CSelect::update_characters()
             return SceneTitle;
     } else if (get_game_mode() == GAME_MODE_ARCADE) {
         if (character_confirmed[0] == 1) {
-            if (setup->sides[0].character_key == RANDOM_CHARACTER_ID) {
+            if (setup->sides[0].character_key == CharacterRandom) {
                 if (bonus_characters_locked)
                     setup->sides[0].character_key = selector_random_roll(BASE_ROSTER_SIZE);
                 else

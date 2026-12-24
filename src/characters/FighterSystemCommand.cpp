@@ -6,6 +6,7 @@
 #include "characters/FighterCommandBits.hpp"
 #include "battle/BattleState.hpp"
 #include "ui/scene/SceneTransitionState.hpp"
+#include "battle/StageIds.hpp"
 
 namespace th105 {
 
@@ -53,24 +54,24 @@ unsigned char CharacterEx::handle_system_command(int command)
     case ScenarioStopSealAura:
         seal_aura_active = 0;
         return 0;
-    case ScenarioShowStage5:
+    case ScenarioShowBhavaAgra:
         set_background_offset(0.0f, 0.0f);
-        if (g_battle_stage == 6) {
-            change_stage(5, 0);
+        if (g_battle_stage == StageAboveTheSky) {
+            change_stage(StageBhavaAgra, 0);
             play_bgm("data/bgm/st05.ogg");
         }
         return 0;
-    case ScenarioShowStage10:
+    case ScenarioShowHakureiShrine:
         set_background_offset(0.0f, 0.0f);
-        if (g_battle_stage == 6) {
-            change_stage(10, 0);
+        if (g_battle_stage == StageAboveTheSky) {
+            change_stage(StageHakureiShrine, 0);
             play_bgm("data/bgm/st05.ogg");
         }
         return 0;
-    case ScenarioShowStage0:
+    case ScenarioShowCollapsedShrine:
         set_background_offset(0.0f, 0.0f);
-        if (g_battle_stage == 6) {
-            change_stage(0, 0);
+        if (g_battle_stage == StageAboveTheSky) {
+            change_stage(StageCollapsedShrine, 0);
             play_bgm("data/bgm/st05.ogg");
         }
         return 0;

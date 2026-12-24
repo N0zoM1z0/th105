@@ -1,5 +1,4 @@
 #include "ScoreData.hpp"
-#include "config/ScoreData.hpp"
 
 namespace th105 {
 

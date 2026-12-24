@@ -1,7 +1,6 @@
 #include "ui/scene/SceneTransitionState.hpp"
 #include "engine/SceneIds.hpp"
 #include "LoadingScene.hpp"
-#include "SceneTransitionState.hpp"
 #include "Title.hpp"
 #include "engine/CRenderer.hpp"
 #include "engine/AngleLookup.hpp"

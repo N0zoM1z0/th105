@@ -18,6 +18,7 @@
 #include "characters/ObjectScriptMacros.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/tenshi/TenshiActions.hpp"
+#include "battle/StageIds.hpp"
 
 using namespace th105;
 
@@ -435,7 +436,7 @@ void Tenshi::update_action()
                 *position = *position + 40.0;
                 if (*position >= 1000.0f) {
                     set_action(TenshiScarletWeatherRhapsodyTerrainStage);
-                    change_stage(6, 0);
+                    change_stage(StageAboveTheSky, 0);
                     attack_state.opponent->position_x = 480.0f;
                     attack_state.opponent->position_y =
                         stage_surface_height_at_x(attack_state.opponent);
@@ -3230,11 +3231,11 @@ void Tenshi::update_action()
                 ++height;
                 --index;
             }
-            if (g_battle_stage != 5 || hand_count != 2)
+            if (g_battle_stage != StageBhavaAgra || hand_count != 2)
                 return;
             speed_1 = 15.0f;
         }
-        if (g_battle_stage == 5 && hand_count == 2) {
+        if (g_battle_stage == StageBhavaAgra && hand_count == 2) {
             terrain_backdrop_shift += speed_1;
             speed_1 -= 1.0;
             if (speed_1 < 0.0f)
@@ -3407,7 +3408,7 @@ void Tenshi::update_action()
             return;
         story_spell_result_eligible = 1;
         set_story_card_banner(-1);
-        if (g_battle_stage == 5)
+        if (g_battle_stage == StageBhavaAgra)
             announce_weather(WEATHER_RANDOM);
         else
             show_spell_background(2, -1);
@@ -3435,7 +3436,7 @@ void Tenshi::update_action()
         if (AT_SEQUENCE_START(1)) {
             story_spell_result_eligible = 1;
             set_story_card_banner(-1);
-            if (g_battle_stage == 5)
+            if (g_battle_stage == StageBhavaAgra)
                 announce_weather(WEATHER_RANDOM);
             restore_health_to_max();
             control_step = 0;

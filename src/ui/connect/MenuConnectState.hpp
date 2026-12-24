@@ -13,7 +13,6 @@
 #include "network/NetworkOwners.hpp"
 #include "network/NetworkDerivedConstructor.hpp"
 #include "network/NetworkSessionClear.hpp"
-#include "ui/connect/ConnectConfigFile.hpp"
 #include "ui/connect/ConnectKey.hpp"
 #include "ui/menu/ConfigClose.hpp"
 #include "ui/menu/MenuSceneData.hpp"

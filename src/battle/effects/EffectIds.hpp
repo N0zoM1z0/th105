@@ -89,14 +89,14 @@ enum WeatherEffectId {
     WeatherEffectMountainVapor = 121,
     WeatherEffectRiverMist = 131,
     WeatherEffectTyphoon = 141,
-    WeatherEffectStage05 = 151
+    WeatherEffectAurora = 151
 };
 
 // data/infoeffect/effect.pat shows weather k at First + Stride * k plus a part.
 enum WeatherDisplayEffectId { WeatherDisplayFirst = 100, WeatherDisplayStride = 10 };
 
-// How the current stage shows weather: in full, not at all, or with stage
-// 05's own sky.
-enum StageWeatherStyle { StageWeatherOpen = 0, StageWeatherSheltered = 1, StageWeatherStage05 = 2 };
+// How the current stage shows weather: in full, not at all, or with
+// Bhava-agra's aurora.
+enum StageWeatherStyle { StageWeatherOpen = 0, StageWeatherSheltered = 1, StageWeatherAurora = 2 };
 
 } // namespace th105

@@ -5,7 +5,6 @@
 #include <objbase.h>
 #include <string.h>
 #include <stdlib.h>
-#include "platform/SystemUtilities.hpp"
 
 namespace th105 {
 

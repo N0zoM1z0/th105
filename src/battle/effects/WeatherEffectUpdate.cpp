@@ -4,6 +4,7 @@
 #include "battle/BattleState.hpp"
 #include "battle/collision/OutcomeRandom.hpp"
 #include "engine/AngleLookup.hpp"
+#include "battle/StageIds.hpp"
 
 using namespace th105;
 
@@ -11,46 +12,46 @@ void WeatherEffectObject::update_action()
 {
     short stage_weather = StageWeatherOpen;
     switch (static_cast<signed char>(g_battle_stage)) {
-    case 4:
-    case 6:
-    case 14:
-    case 16:
+    case StageSeaOfClouds:
+    case StageAboveTheSky:
+    case StageScarletLibrary:
+    case StageScarletLobby:
         stage_weather = StageWeatherSheltered;
         break;
-    case 5:
-        stage_weather = StageWeatherStage05;
+    case StageBhavaAgra:
+        stage_weather = StageWeatherAurora;
         break;
-    case 0:
+    case StageCollapsedShrine:
         stage_weather = StageWeatherOpen;
         break;
-    case 1:
+    case StageForestOfMagic:
         stage_weather = StageWeatherOpen;
         break;
-    case 2:
+    case StageGenbuRavine:
         stage_weather = StageWeatherOpen;
         break;
-    case 3:
+    case StageYoukaiMountain:
         stage_weather = StageWeatherOpen;
         break;
-    case 10:
+    case StageHakureiShrine:
         stage_weather = StageWeatherOpen;
         break;
-    case 11:
+    case StageKirisameMagicShop:
         stage_weather = StageWeatherOpen;
         break;
-    case 12:
+    case StageScarletClockTower:
         stage_weather = StageWeatherOpen;
         break;
-    case 13:
+    case StageForestOfDolls:
         stage_weather = StageWeatherOpen;
         break;
-    case 15:
+    case StageNetherworld:
         stage_weather = StageWeatherOpen;
         break;
-    case 17:
+    case StageHakugyokurouGarden:
         stage_weather = StageWeatherOpen;
         break;
-    case 18:
+    case StageBambooForest:
         stage_weather = StageWeatherOpen;
         break;
     }
@@ -599,10 +600,10 @@ void WeatherEffectObject::update_action()
         }
         return;
     }
-    case WeatherEffectStage05: {
+    case WeatherEffectAurora: {
         if (spawn_weather != g_scenery_weather ||
-            (g_scenery_weather != WEATHER_RANDOM && g_battle_stage != 5) ||
-            (g_scenery_weather == WEATHER_NONE && g_battle_stage == 5) ||
+            (g_scenery_weather != WEATHER_RANDOM && g_battle_stage != StageBhavaAgra) ||
+            (g_scenery_weather == WEATHER_NONE && g_battle_stage == StageBhavaAgra) ||
             g_scenery_weather == WEATHER_TENSHI_FINALE)
             retiring = 1;
         if (retiring == 1) {
@@ -619,9 +620,9 @@ void WeatherEffectObject::update_action()
             --active;
         return;
     }
-    case WeatherEffectStage05 + 1: {
-        if ((g_scenery_weather != WEATHER_RANDOM && g_battle_stage != 5) ||
-            (g_scenery_weather == WEATHER_NONE && g_battle_stage == 5) ||
+    case WeatherEffectAurora + 1: {
+        if ((g_scenery_weather != WEATHER_RANDOM && g_battle_stage != StageBhavaAgra) ||
+            (g_scenery_weather == WEATHER_NONE && g_battle_stage == StageBhavaAgra) ||
             g_scenery_weather == WEATHER_TENSHI_FINALE)
             retiring = 1;
         if (retiring == 1) {
@@ -640,9 +641,9 @@ void WeatherEffectObject::update_action()
             --active;
         return;
     }
-    case WeatherEffectStage05 + 2: {
-        if ((g_scenery_weather != WEATHER_RANDOM && g_battle_stage != 5) ||
-            (g_scenery_weather == WEATHER_NONE && g_battle_stage == 5) ||
+    case WeatherEffectAurora + 2: {
+        if ((g_scenery_weather != WEATHER_RANDOM && g_battle_stage != StageBhavaAgra) ||
+            (g_scenery_weather == WEATHER_NONE && g_battle_stage == StageBhavaAgra) ||
             g_scenery_weather == WEATHER_TENSHI_FINALE)
             retiring = 1;
         if (retiring == 1) {
@@ -661,9 +662,9 @@ void WeatherEffectObject::update_action()
             --active;
         return;
     }
-    case WeatherEffectStage05 + 3: {
-        if ((g_scenery_weather != WEATHER_RANDOM && g_battle_stage != 5) ||
-            (g_scenery_weather == WEATHER_NONE && g_battle_stage == 5) ||
+    case WeatherEffectAurora + 3: {
+        if ((g_scenery_weather != WEATHER_RANDOM && g_battle_stage != StageBhavaAgra) ||
+            (g_scenery_weather == WEATHER_NONE && g_battle_stage == StageBhavaAgra) ||
             g_scenery_weather == WEATHER_TENSHI_FINALE)
             retiring = 1;
         if (retiring == 1) {
@@ -682,9 +683,9 @@ void WeatherEffectObject::update_action()
             --active;
         return;
     }
-    case WeatherEffectStage05 + 4: {
-        if ((g_scenery_weather != WEATHER_RANDOM && g_battle_stage != 5) ||
-            (g_scenery_weather == WEATHER_NONE && g_battle_stage == 5) ||
+    case WeatherEffectAurora + 4: {
+        if ((g_scenery_weather != WEATHER_RANDOM && g_battle_stage != StageBhavaAgra) ||
+            (g_scenery_weather == WEATHER_NONE && g_battle_stage == StageBhavaAgra) ||
             g_scenery_weather == WEATHER_TENSHI_FINALE)
             retiring = 1;
         if (retiring == 1) {

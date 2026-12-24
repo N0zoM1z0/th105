@@ -1,7 +1,6 @@
 #include "InputSelection.hpp"
 #include "MenuInput.hpp"
 #include "ui/profile/PlayerSlotRecord.hpp"
-#include "input/InputSelection.hpp"
 
 namespace th105 {
 

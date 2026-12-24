@@ -17,6 +17,7 @@
 #include "characters/CharacterObjectManager.hpp"
 #include "characters/tenshi/TenshiActions.hpp"
 #include "characters/ObjectScriptMacros.hpp"
+#include "battle/StageIds.hpp"
 
 using namespace th105;
 
@@ -2903,7 +2904,7 @@ void TenshiObject::update_action()
                                     TenshiStoryScarletWeatherRhapsody + DifficultyEasy &&
                                 owner_character->hand[0].record_id <=
                                     TenshiStoryScarletWeatherRhapsody + DifficultyLunatic &&
-                                g_battle_stage == 5) {
+                                g_battle_stage == StageBhavaAgra) {
                                 flag_4 = 1;
                                 return;
                             }
@@ -3150,7 +3151,7 @@ void TenshiObject::update_action()
         case 5:
         case 6:
         case 7:
-            if (g_announced_weather == WEATHER_RANDOM && g_battle_stage != 6) {
+            if (g_announced_weather == WEATHER_RANDOM && g_battle_stage != StageAboveTheSky) {
                 if (color_red >= 133) {
                     color_red -= 5;
                     color_green -= 5;

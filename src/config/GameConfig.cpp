@@ -1,5 +1,4 @@
 #include "GameConfig.hpp"
-#include "config/GameConfig.hpp"
 
 namespace th105 {
 

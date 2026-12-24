@@ -8,7 +8,6 @@
 #include "battle/effects/BattleEnvironment.hpp"
 #include "battle/effects/WeatherScenery.hpp"
 #include "battle/fighter/FighterRoster.hpp"
-#include "SharedBattle.hpp"
 
 #include <cstring>
 #include "battle/BattleState.hpp"

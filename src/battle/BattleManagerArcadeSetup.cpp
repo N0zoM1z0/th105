@@ -11,6 +11,7 @@
 #include "battle/collision/OutcomeRandom.hpp"
 #include "battle/fighter/CharacterStageBgmLookup.hpp"
 #include "ui/scene/AsyncSceneLoad.hpp"
+#include "battle/StageIds.hpp"
 
 namespace th105 {
 
@@ -29,7 +30,7 @@ void CBattleManagerArcade::preload_next_opponent()
 
     if ((get_score_data()->story_progress_flags & ScoreData::FINAL_STORY_ROUTE_CLEARED) != 0) {
         if (setup->sides[0].character_key == CharacterRemilia)
-            setup->stage = selector_random_roll(2) ? 14 : 16;
+            setup->stage = selector_random_roll(2) ? StageScarletLibrary : StageScarletLobby;
         else
             setup->stage = get_stage_for_character(character);
         setup->bgm_id = get_bgm_for_character(character);
@@ -37,30 +38,30 @@ void CBattleManagerArcade::preload_next_opponent()
         switch (arcade_progress.match_number) {
         case 0:
         case 1:
-            setup->stage = 0;
-            setup->bgm_id = 0;
+            setup->stage = StageCollapsedShrine;
+            setup->bgm_id = BgmCollapsedShrine;
             break;
         case 2:
         case 3:
-            setup->stage = 1;
-            setup->bgm_id = 1;
+            setup->stage = StageForestOfMagic;
+            setup->bgm_id = BgmForestOfMagic;
             break;
         case 4:
         case 5:
-            setup->stage = 2;
-            setup->bgm_id = 2;
+            setup->stage = StageGenbuRavine;
+            setup->bgm_id = BgmGenbuRavine;
             break;
         case 6:
-            setup->stage = 3;
-            setup->bgm_id = 3;
+            setup->stage = StageYoukaiMountain;
+            setup->bgm_id = BgmYoukaiMountain;
             break;
         case 7:
-            setup->stage = 4;
-            setup->bgm_id = 4;
+            setup->stage = StageSeaOfClouds;
+            setup->bgm_id = BgmIku;
             break;
         case 8:
-            setup->stage = 5;
-            setup->bgm_id = 5;
+            setup->stage = StageBhavaAgra;
+            setup->bgm_id = BgmTenshi;
             break;
         default:
             break;
@@ -68,7 +69,7 @@ void CBattleManagerArcade::preload_next_opponent()
 
         if (setup->sides[0].character_key == CharacterRemilia ||
             setup->sides[1].character_key == CharacterRemilia)
-            setup->stage = 16;
+            setup->stage = StageScarletLobby;
     }
 
     get_player_slot_record(1)->load_default_deck(&setup->sides[1].deck, character);
@@ -109,17 +110,17 @@ void CBattleManagerArcade::prepare_battle_setup(MatchSetup *setup)
 
     if ((get_score_data()->story_progress_flags & ScoreData::FINAL_STORY_ROUTE_CLEARED) != 0) {
         if (setup->sides[0].character_key == CharacterRemilia) {
-            setup->stage = selector_random_roll(2) ? 14 : 16;
+            setup->stage = selector_random_roll(2) ? StageScarletLibrary : StageScarletLobby;
         } else {
             setup->stage = get_stage_for_character(setup->sides[1].character_key);
         }
         setup->bgm_id = get_bgm_for_character(setup->sides[1].character_key);
     } else {
-        setup->stage = 0;
-        setup->bgm_id = 0;
+        setup->stage = StageCollapsedShrine;
+        setup->bgm_id = BgmCollapsedShrine;
         if (setup->sides[0].character_key == CharacterRemilia ||
             setup->sides[1].character_key == CharacterRemilia) {
-            setup->stage = 16;
+            setup->stage = StageScarletLobby;
         }
     }
 

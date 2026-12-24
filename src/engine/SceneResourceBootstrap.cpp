@@ -22,6 +22,7 @@
 #include "platform/ApplicationStartupData.hpp"
 #include "ui/profile/GameConfigProfileStartup.hpp"
 #include "engine/SceneResourceBootstrap.hpp"
+#include "battle/StageIds.hpp"
 
 // The deque body is visible, but both calls remain.
 template __declspec(noinline) void std::deque<CInputManager *>::push_back(CInputManager *const &);
@@ -40,37 +41,41 @@ void __cdecl initialize_scene_resources()
             std::pair<int, std::string>(character, std::string(names[character])));
     }
 
-    g_character_stages.insert(std::pair<int, unsigned char>(0, 0));
-    g_character_stages.insert(std::pair<int, unsigned char>(1, 11));
-    g_character_stages.insert(std::pair<int, unsigned char>(2, 12));
-    g_character_stages.insert(std::pair<int, unsigned char>(3, 13));
-    g_character_stages.insert(std::pair<int, unsigned char>(4, 14));
-    g_character_stages.insert(std::pair<int, unsigned char>(5, 15));
-    g_character_stages.insert(std::pair<int, unsigned char>(6, 16));
-    g_character_stages.insert(std::pair<int, unsigned char>(7, 17));
-    g_character_stages.insert(std::pair<int, unsigned char>(8, 0));
-    g_character_stages.insert(std::pair<int, unsigned char>(9, 5));
-    g_character_stages.insert(std::pair<int, unsigned char>(10, 18));
-    g_character_stages.insert(std::pair<int, unsigned char>(11, 3));
-    g_character_stages.insert(std::pair<int, unsigned char>(12, 2));
-    g_character_stages.insert(std::pair<int, unsigned char>(13, 4));
-    g_character_stages.insert(std::pair<int, unsigned char>(14, 5));
+    g_character_stages.insert(std::pair<int, unsigned char>(CharacterReimu, StageCollapsedShrine));
+    g_character_stages.insert(
+        std::pair<int, unsigned char>(CharacterMarisa, StageKirisameMagicShop));
+    g_character_stages.insert(
+        std::pair<int, unsigned char>(CharacterSakuya, StageScarletClockTower));
+    g_character_stages.insert(std::pair<int, unsigned char>(CharacterAlice, StageForestOfDolls));
+    g_character_stages.insert(
+        std::pair<int, unsigned char>(CharacterPatchouli, StageScarletLibrary));
+    g_character_stages.insert(std::pair<int, unsigned char>(CharacterYoumu, StageNetherworld));
+    g_character_stages.insert(std::pair<int, unsigned char>(CharacterRemilia, StageScarletLobby));
+    g_character_stages.insert(
+        std::pair<int, unsigned char>(CharacterYuyuko, StageHakugyokurouGarden));
+    g_character_stages.insert(std::pair<int, unsigned char>(CharacterYukari, StageCollapsedShrine));
+    g_character_stages.insert(std::pair<int, unsigned char>(CharacterSuika, StageBhavaAgra));
+    g_character_stages.insert(std::pair<int, unsigned char>(CharacterUdonge, StageBambooForest));
+    g_character_stages.insert(std::pair<int, unsigned char>(CharacterAya, StageYoukaiMountain));
+    g_character_stages.insert(std::pair<int, unsigned char>(CharacterKomachi, StageGenbuRavine));
+    g_character_stages.insert(std::pair<int, unsigned char>(CharacterIku, StageSeaOfClouds));
+    g_character_stages.insert(std::pair<int, unsigned char>(CharacterTenshi, StageBhavaAgra));
 
-    g_character_bgms.insert(std::pair<int, unsigned char>(0, 10));
-    g_character_bgms.insert(std::pair<int, unsigned char>(1, 11));
-    g_character_bgms.insert(std::pair<int, unsigned char>(2, 12));
-    g_character_bgms.insert(std::pair<int, unsigned char>(3, 13));
-    g_character_bgms.insert(std::pair<int, unsigned char>(4, 15));
-    g_character_bgms.insert(std::pair<int, unsigned char>(5, 14));
-    g_character_bgms.insert(std::pair<int, unsigned char>(6, 17));
-    g_character_bgms.insert(std::pair<int, unsigned char>(7, 16));
-    g_character_bgms.insert(std::pair<int, unsigned char>(8, 18));
-    g_character_bgms.insert(std::pair<int, unsigned char>(9, 19));
-    g_character_bgms.insert(std::pair<int, unsigned char>(10, 20));
-    g_character_bgms.insert(std::pair<int, unsigned char>(11, 21));
-    g_character_bgms.insert(std::pair<int, unsigned char>(12, 22));
-    g_character_bgms.insert(std::pair<int, unsigned char>(13, 4));
-    g_character_bgms.insert(std::pair<int, unsigned char>(14, 5));
+    g_character_bgms.insert(std::pair<int, unsigned char>(CharacterReimu, BgmReimu));
+    g_character_bgms.insert(std::pair<int, unsigned char>(CharacterMarisa, BgmMarisa));
+    g_character_bgms.insert(std::pair<int, unsigned char>(CharacterSakuya, BgmSakuya));
+    g_character_bgms.insert(std::pair<int, unsigned char>(CharacterAlice, BgmAlice));
+    g_character_bgms.insert(std::pair<int, unsigned char>(CharacterPatchouli, BgmPatchouli));
+    g_character_bgms.insert(std::pair<int, unsigned char>(CharacterYoumu, BgmYoumu));
+    g_character_bgms.insert(std::pair<int, unsigned char>(CharacterRemilia, BgmRemilia));
+    g_character_bgms.insert(std::pair<int, unsigned char>(CharacterYuyuko, BgmYuyuko));
+    g_character_bgms.insert(std::pair<int, unsigned char>(CharacterYukari, BgmYukari));
+    g_character_bgms.insert(std::pair<int, unsigned char>(CharacterSuika, BgmSuika));
+    g_character_bgms.insert(std::pair<int, unsigned char>(CharacterUdonge, BgmUdonge));
+    g_character_bgms.insert(std::pair<int, unsigned char>(CharacterAya, BgmAya));
+    g_character_bgms.insert(std::pair<int, unsigned char>(CharacterKomachi, BgmKomachi));
+    g_character_bgms.insert(std::pair<int, unsigned char>(CharacterIku, BgmIku));
+    g_character_bgms.insert(std::pair<int, unsigned char>(CharacterTenshi, BgmTenshi));
 
     g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_SUNNY, 100));
     g_weather_banner_effects.insert(std::pair<int, int>(WEATHER_DRIZZLE, 110));

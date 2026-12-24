@@ -1,6 +1,5 @@
 #include "AngleTangent.hpp"
 #include "engine/AngleLookup.hpp"
-#include "engine/AngleTangent.hpp"
 
 // Strict single-precision rounding without exception-sensitive scheduling.
 #pragma float_control(except, off, push)

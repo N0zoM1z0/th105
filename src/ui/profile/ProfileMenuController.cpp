@@ -1,7 +1,6 @@
 #include <string.h>
 #include "ProfileMenuController.hpp"
 #include "ui/profile/ProfileIme.hpp"
-#include "ui/profile/ProfileMenuController.hpp"
 #include <windows.h>
 #include <imm.h>
 

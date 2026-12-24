@@ -5,7 +5,6 @@
 #include <string>
 #include "assets/CaseInsensitivePathHash.hpp"
 #include "audio/BgmTransition.hpp"
-#include "audio/BgmPlayback.hpp"
 
 extern template std::string &std::string::assign(const char *, size_t);
 

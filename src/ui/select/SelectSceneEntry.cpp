@@ -9,6 +9,7 @@
 #include "ui/menu/MenuSceneData.hpp"
 #include "ui/scene/Title.hpp"
 #include "ui/scene/SceneMenus.hpp"
+#include "characters/CharacterIds.hpp"
 
 namespace th105 {
 
@@ -63,7 +64,7 @@ void CSelect::on_scene_enter(int previous_scene)
         if (setup->character_was_random[side]) {
             cursors[side].horizontal.selection = 3;
             cursors[side].vertical.selection = 3;
-            setup->sides[side].character_key = RANDOM_CHARACTER_ID;
+            setup->sides[side].character_key = CharacterRandom;
         } else {
             for (int cell = 0; cell < FULL_ROSTER_SIZE; ++cell) {
                 if (setup->sides[side].character_key == select_character_grid_ids[cell]) {

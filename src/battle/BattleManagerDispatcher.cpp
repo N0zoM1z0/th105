@@ -9,7 +9,6 @@
 #include <new>
 #include "input/ReplayStorage.hpp"
 #include "input/DirectInputScanCodes.hpp"
-#include "battle/GameMode.hpp"
 #include "ui/scene/SceneMenus.hpp"
 
 namespace th105 {

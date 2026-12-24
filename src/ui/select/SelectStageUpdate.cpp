@@ -9,6 +9,7 @@
 #include <vector>
 #include <stddef.h>
 #include "battle/collision/OutcomeRandom.hpp"
+#include "battle/StageIds.hpp"
 
 namespace th105 {
 
@@ -41,7 +42,7 @@ int CSelect::update_stage()
         else
             setup->stage_was_random = 1;
         for (int side = 0; side < 2; ++side) {
-            if (setup->sides[side].character_key == RANDOM_CHARACTER_ID) {
+            if (setup->sides[side].character_key == CharacterRandom) {
                 if (bonus_characters_locked)
                     setup->sides[side].character_key = selector_random_roll(BASE_ROSTER_SIZE);
                 else
@@ -66,11 +67,11 @@ int CSelect::update_stage()
         }
         if (setup->sides[0].character_key == CharacterRemilia ||
             setup->sides[1].character_key == CharacterRemilia) {
-            if (setup->stage != 14 && setup->stage != 16) {
+            if (setup->stage != StageScarletLibrary && setup->stage != StageScarletLobby) {
                 if (selector_random_roll(2))
-                    setup->stage = 14;
+                    setup->stage = StageScarletLibrary;
                 else
-                    setup->stage = 16;
+                    setup->stage = StageScarletLobby;
             }
         }
         play_system_sound(SystemSoundConfirm);

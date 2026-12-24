@@ -2,7 +2,6 @@
 #include "audio/SystemSounds.hpp"
 #include "battle/info/InfoManager.hpp"
 #include "battle/effects/BattleEnvironment.hpp"
-#include "battle/info/InfoManager.hpp"
 #include "battle/BattleState.hpp"
 #include "battle/collision/OutcomeRandom.hpp"
 #include "battle/effects/WeatherBannerLookup.hpp"

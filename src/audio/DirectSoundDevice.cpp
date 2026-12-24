@@ -1,5 +1,4 @@
 #include "DirectSound.hpp"
-#include "audio/DirectSound.hpp"
 #include "audio/DirectSoundDevice.hpp"
 #include <windows.h>
 

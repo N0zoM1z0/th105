@@ -2,7 +2,6 @@
 
 #include <stdlib.h>
 #include "engine/AngleLookup.hpp"
-#include "engine/AngleRatio.hpp"
 
 // Strict single-precision rounding without exception-sensitive scheduling.
 #pragma float_control(except, off, push)

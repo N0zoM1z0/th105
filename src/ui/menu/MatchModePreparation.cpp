@@ -11,6 +11,7 @@
 #ifndef TH105_INPUT_SELECTION_RUNTIME_ELSEWHERE
 #include "input/InputSelectionInitialization.cpp"
 #include "ui/menu/ScenarioMatchPreparation.cpp"
+#include "battle/StageIds.hpp"
 #endif
 
 namespace th105 {
@@ -20,7 +21,7 @@ void __cdecl prepare_title_match_mode(int mode, int option)
     g_match_setup.sides[1].character_key = CharacterMarisa;
     g_match_setup.stage_was_random = 1;
     g_match_setup.sides[0].character_key = CharacterReimu;
-    g_match_setup.stage = 0;
+    g_match_setup.stage = StageCollapsedShrine;
     g_match_setup.character_was_random[0] = 0;
     g_match_setup.character_was_random[1] = 0;
     g_game_mode = static_cast<GameMode>(mode);
