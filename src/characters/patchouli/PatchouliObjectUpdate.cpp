@@ -403,10 +403,8 @@ void PatchouliObject::update_action()
                 params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(PatchouliObjectSummerRed, position_x, position_y,
                                                 facing, 1, params, 3);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
         }
         if (sequence_index == 1) {
@@ -426,10 +424,8 @@ void PatchouliObject::update_action()
                 params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(PatchouliObjectSummerRed, position_x, position_y,
                                                 facing, 1, params, 3);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
         }
         if (sequence_index == 2) {
@@ -527,10 +523,8 @@ void PatchouliObject::update_action()
                 params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(PatchouliObjectSummerRed, position_x, position_y,
                                                 facing, 1, params, 3);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
         }
         if (sequence_index == 7) {
@@ -704,10 +698,8 @@ void PatchouliObject::update_action()
                                                     stage_surface_height_at_x(this), facing, -1,
                                                     params, 3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
         }
         if (sequence_index == 5) {
@@ -865,10 +857,8 @@ void PatchouliObject::update_action()
                             position_y,
                         facing, 1, params, 3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             if (attack_state.health < 0) {
                 owner_character->play_character_sound(13);
@@ -983,10 +973,8 @@ void PatchouliObject::update_action()
                         position_y,
                     facing, 1, params, 3);
             }
-            {
-                retire();
-                return;
-            }
+            retire();
+            return;
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
             retire();
@@ -1099,19 +1087,15 @@ void PatchouliObject::update_action()
                     float params[3] = {0.2f, 0.0f, 4.0f};
                     spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x,
                                                     position_y, facing, 1, params, 3);
-                    {
-                        retire();
-                        return;
-                    }
+                    retire();
+                    return;
                 }
             } else {
                 float params[3] = {0.2f, 0.0f, 4.0f};
                 spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x,
                                                 position_y, facing, 1, params, 3);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             if (owner_character->sequence_index == 2) {
                 float params[3] = {0.2f, 5.0f, 4.0f};
@@ -1144,10 +1128,8 @@ void PatchouliObject::update_action()
                                                         stage_surface_height_at_x(this), facing, -1,
                                                         params, 3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             break;
         }
@@ -1224,10 +1206,8 @@ void PatchouliObject::update_action()
                                                         stage_surface_height_at_x(this), facing, -1,
                                                         burst, 3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             if (attack_state.collision_result != 0) {
                 float burst[3] = {0.0f, 0.5f, 6.0f};
@@ -1246,10 +1226,8 @@ void PatchouliObject::update_action()
                                                         stage_surface_height_at_x(this), facing, -1,
                                                         burst, 3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             position_x = velocity_x * facing + position_x;
             position_y = velocity_y + position_y;
@@ -1744,10 +1722,8 @@ void PatchouliObject::update_action()
                     spawn_unparented_related_object(PatchouliObjectDoyouSpear, position_x,
                                                     position_y - 50.0, facing, 1, params, 3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             if (static_cast<unsigned>(selector_random_roll(100)) <= 5) {
                 float params[3];
@@ -1772,10 +1748,8 @@ void PatchouliObject::update_action()
                     spawn_unparented_related_object(PatchouliObjectDoyouSpear, position_x,
                                                     position_y, facing, 1, params, 3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
         }
         if (sequence_index == 3) {
@@ -2210,10 +2184,8 @@ void PatchouliObject::update_action()
                     spawn_unparented_related_object(PatchouliObjectStElmoPillarA, position_x,
                                                     position_y, facing, 1, burst, 3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             position_x = velocity_x * facing + position_x;
             position_y = velocity_y + position_y;
@@ -3526,11 +3498,9 @@ void PatchouliObject::update_action()
                 }
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            {
-                spawn_params[SpawnParamSpeed] *= 0.9f;
-                if (spawn_params[SpawnParamSpeed] < 2.0f)
-                    spawn_params[SpawnParamSpeed] = 2.0f;
-            }
+            spawn_params[SpawnParamSpeed] *= 0.9f;
+            if (spawn_params[SpawnParamSpeed] < 2.0f)
+                spawn_params[SpawnParamSpeed] = 2.0f;
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
                 position_y < -200.0) {
                 retire();
@@ -3593,10 +3563,8 @@ void PatchouliObject::update_action()
                 spawn_unparented_related_object(PatchouliObjectSatelliteHimawari, position_x,
                                                 position_y, facing, 1, params, 3);
             }
-            {
-                retire();
-                return;
-            }
+            retire();
+            return;
         }
         case 2:
         case 3:
@@ -3631,10 +3599,8 @@ void PatchouliObject::update_action()
                 spawn_unparented_related_object(PatchouliObjectSatelliteHimawari, position_x,
                                                 position_y, facing, 1, params, 3);
             }
-            {
-                retire();
-                return;
-            }
+            retire();
+            return;
         }
         case 6:
         case 7:
@@ -3819,10 +3785,8 @@ void PatchouliObject::update_action()
                         spawn_unparented_related_object(PatchouliStoryObjectAkibaSummer, position_x,
                                                         position_y, facing, 1, params, 3);
                     }
-                    {
-                        retire();
-                        return;
-                    }
+                    retire();
+                    return;
                 }
             }
             if (state_0 == 2) {
@@ -3907,10 +3871,8 @@ void PatchouliObject::update_action()
                         spawn_unparented_related_object(PatchouliStoryObjectAkibaSummer, position_x,
                                                         position_y, facing, 1, params, 3);
                     }
-                    {
-                        retire();
-                        return;
-                    }
+                    retire();
+                    return;
                 }
             }
             if (state_0 == 2) {
@@ -4235,11 +4197,9 @@ void PatchouliObject::update_action()
                 }
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            {
-                spawn_params[SpawnParamSpeed] *= 0.9f;
-                if (spawn_params[SpawnParamSpeed] < 2.0f)
-                    spawn_params[SpawnParamSpeed] = 2.0f;
-            }
+            spawn_params[SpawnParamSpeed] *= 0.9f;
+            if (spawn_params[SpawnParamSpeed] < 2.0f)
+                spawn_params[SpawnParamSpeed] = 2.0f;
             if (position_x > 1380.0f || position_x < -100.0 || position_y > 1000.0 ||
                 position_y < -200.0) {
                 retire();
@@ -4313,10 +4273,8 @@ void PatchouliObject::update_action()
                                                         3);
                     }
                     owner_character->play_character_sound(62);
-                    {
-                        retire();
-                        return;
-                    }
+                    retire();
+                    return;
                 }
                 if (attack_state.health < 0) {
                     float params[3] = {0.0f, 0.0f, 3.0f};
@@ -4352,10 +4310,8 @@ void PatchouliObject::update_action()
                                                         facing, 1, params, 3);
                     }
                     owner_character->play_character_sound(62);
-                    {
-                        retire();
-                        return;
-                    }
+                    retire();
+                    return;
                 }
             }
             break;
@@ -4395,10 +4351,8 @@ void PatchouliObject::update_action()
                                                         facing, 1, params, 3);
                     }
                     owner_character->play_character_sound(62);
-                    {
-                        retire();
-                        return;
-                    }
+                    retire();
+                    return;
                 }
                 if (attack_state.health < 0 || owner_character->attack_state.health <= 0) {
                     float params[3] = {0.0f, 0.0f, 5.0f};
@@ -4413,10 +4367,8 @@ void PatchouliObject::update_action()
                                                         3);
                     }
                     owner_character->play_character_sound(62);
-                    {
-                        retire();
-                        return;
-                    }
+                    retire();
+                    return;
                 }
             }
             break;

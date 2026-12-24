@@ -1624,33 +1624,16 @@ void Yuyuko::update_action()
         resolve_stage_surface_landing_transition();
         if (sequence_index < 2 && !input_b)
             button_held = 0;
-        {
-            if (count_0 > 0) {
-                ++count_0;
-                if (!sequence_index) {
-                    if (count_0 % 10 == 1 && count_1 < 3) {
-                        attack_state.collision_result = CollisionHitConfirm;
-                        charge_card_gauge(10);
-                        float params[3];
-                        for (n = 0; n < 5; ++n) {
-                            params[SpawnParamHeading] = tilt_2 + (count_1 + 3) * n * 5 -
-                                                        static_cast<float>(10 * (count_1 + 3));
-                            params[SpawnParamSpeed] = 1.0f;
-                            params[SpawnParamVariant] = count_1;
-                            spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
-                        }
-                        params[SpawnParamVariant] = count_1 + 16.0;
-                        spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
-                        play_character_sound(1);
-                        ++count_1;
-                    }
-                } else if (count_0 % 10 == 1 && count_1 < 4) {
+        if (count_0 > 0) {
+            ++count_0;
+            if (!sequence_index) {
+                if (count_0 % 10 == 1 && count_1 < 3) {
                     attack_state.collision_result = CollisionHitConfirm;
                     charge_card_gauge(10);
                     float params[3];
                     for (n = 0; n < 5; ++n) {
                         params[SpawnParamHeading] =
-                            tilt_2 + (count_1 + 2) * n * 5 - static_cast<float>(10 * (count_1 + 2));
+                            tilt_2 + (count_1 + 3) * n * 5 - static_cast<float>(10 * (count_1 + 3));
                         params[SpawnParamSpeed] = 1.0f;
                         params[SpawnParamVariant] = count_1;
                         spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
@@ -1660,6 +1643,21 @@ void Yuyuko::update_action()
                     play_character_sound(1);
                     ++count_1;
                 }
+            } else if (count_0 % 10 == 1 && count_1 < 4) {
+                attack_state.collision_result = CollisionHitConfirm;
+                charge_card_gauge(10);
+                float params[3];
+                for (n = 0; n < 5; ++n) {
+                    params[SpawnParamHeading] =
+                        tilt_2 + (count_1 + 2) * n * 5 - static_cast<float>(10 * (count_1 + 2));
+                    params[SpawnParamSpeed] = 1.0f;
+                    params[SpawnParamVariant] = count_1;
+                    spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
+                }
+                params[SpawnParamVariant] = count_1 + 16.0;
+                spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
+                play_character_sound(1);
+                ++count_1;
             }
         }
         if (advance_animation())
@@ -1683,32 +1681,16 @@ void Yuyuko::update_action()
         resolve_stage_surface_landing_transition();
         if (sequence_index < 2 && !input_b)
             button_held = 0;
-        {
-            if (count_0 > 0) {
-                ++count_0;
-                if (!sequence_index) {
-                    if (count_0 % 10 == 1 && count_1 < 3) {
-                        attack_state.collision_result = CollisionHitConfirm;
-                        charge_card_gauge(10);
-                        float params[3];
-                        for (n = 0; n < 5; ++n) {
-                            params[SpawnParamHeading] = tilt_2 + (count_1 + 3) * n * 5 -
-                                                        static_cast<float>(10 * (count_1 + 3));
-                            params[SpawnParamSpeed] = 1.0f;
-                            params[SpawnParamVariant] = count_1;
-                            spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
-                        }
-
-                        play_character_sound(1);
-                        ++count_1;
-                    }
-                } else if (count_0 % 10 == 1 && count_1 < 3) {
+        if (count_0 > 0) {
+            ++count_0;
+            if (!sequence_index) {
+                if (count_0 % 10 == 1 && count_1 < 3) {
                     attack_state.collision_result = CollisionHitConfirm;
                     charge_card_gauge(10);
                     float params[3];
                     for (n = 0; n < 5; ++n) {
                         params[SpawnParamHeading] =
-                            tilt_2 + (count_1 + 2) * n * 5 - static_cast<float>(10 * (count_1 + 2));
+                            tilt_2 + (count_1 + 3) * n * 5 - static_cast<float>(10 * (count_1 + 3));
                         params[SpawnParamSpeed] = 1.0f;
                         params[SpawnParamVariant] = count_1;
                         spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
@@ -1717,6 +1699,20 @@ void Yuyuko::update_action()
                     play_character_sound(1);
                     ++count_1;
                 }
+            } else if (count_0 % 10 == 1 && count_1 < 3) {
+                attack_state.collision_result = CollisionHitConfirm;
+                charge_card_gauge(10);
+                float params[3];
+                for (n = 0; n < 5; ++n) {
+                    params[SpawnParamHeading] =
+                        tilt_2 + (count_1 + 2) * n * 5 - static_cast<float>(10 * (count_1 + 2));
+                    params[SpawnParamSpeed] = 1.0f;
+                    params[SpawnParamVariant] = count_1;
+                    spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
+                }
+
+                play_character_sound(1);
+                ++count_1;
             }
         }
         if (advance_animation())
@@ -1803,33 +1799,16 @@ void Yuyuko::update_action()
             zero_velocity_acceleration();
             return;
         }
-        {
-            if (count_0 > 0) {
-                ++count_0;
-                if (!sequence_index) {
-                    if (count_0 % 10 == 1 && count_1 < 3) {
-                        attack_state.collision_result = CollisionHitConfirm;
-                        charge_card_gauge(10);
-                        float params[3];
-                        for (n = 0; n < 5; ++n) {
-                            params[SpawnParamHeading] = tilt_2 + (count_1 + 3) * n * 5 -
-                                                        static_cast<float>(10 * (count_1 + 3));
-                            params[SpawnParamSpeed] = 1.0f;
-                            params[SpawnParamVariant] = count_1;
-                            spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
-                        }
-                        params[SpawnParamVariant] = count_1 + 16.0;
-                        spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
-                        play_character_sound(1);
-                        ++count_1;
-                    }
-                } else if (count_0 % 10 == 1 && count_1 < 4) {
+        if (count_0 > 0) {
+            ++count_0;
+            if (!sequence_index) {
+                if (count_0 % 10 == 1 && count_1 < 3) {
                     attack_state.collision_result = CollisionHitConfirm;
                     charge_card_gauge(10);
                     float params[3];
                     for (n = 0; n < 5; ++n) {
                         params[SpawnParamHeading] =
-                            tilt_2 + (count_1 + 2) * n * 5 - static_cast<float>(10 * (count_1 + 2));
+                            tilt_2 + (count_1 + 3) * n * 5 - static_cast<float>(10 * (count_1 + 3));
                         params[SpawnParamSpeed] = 1.0f;
                         params[SpawnParamVariant] = count_1;
                         spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
@@ -1839,6 +1818,21 @@ void Yuyuko::update_action()
                     play_character_sound(1);
                     ++count_1;
                 }
+            } else if (count_0 % 10 == 1 && count_1 < 4) {
+                attack_state.collision_result = CollisionHitConfirm;
+                charge_card_gauge(10);
+                float params[3];
+                for (n = 0; n < 5; ++n) {
+                    params[SpawnParamHeading] =
+                        tilt_2 + (count_1 + 2) * n * 5 - static_cast<float>(10 * (count_1 + 2));
+                    params[SpawnParamSpeed] = 1.0f;
+                    params[SpawnParamVariant] = count_1;
+                    spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
+                }
+                params[SpawnParamVariant] = count_1 + 16.0;
+                spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
+                play_character_sound(1);
+                ++count_1;
             }
         }
         if (advance_animation())
@@ -1882,33 +1876,16 @@ void Yuyuko::update_action()
             zero_velocity_acceleration();
             return;
         }
-        {
-            if (count_0 > 0) {
-                ++count_0;
-                if (!sequence_index) {
-                    if (count_0 % 10 == 1 && count_1 < 3) {
-                        attack_state.collision_result = CollisionHitConfirm;
-                        charge_card_gauge(10);
-                        float params[3];
-                        for (n = 0; n < 5; ++n) {
-                            params[SpawnParamHeading] = tilt_2 + (count_1 + 3) * n * 5 -
-                                                        static_cast<float>(10 * (count_1 + 3));
-                            params[SpawnParamSpeed] = 1.0f;
-                            params[SpawnParamVariant] = count_1;
-                            spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
-                        }
-                        params[SpawnParamVariant] = count_1 + 16.0;
-                        spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
-                        play_character_sound(1);
-                        ++count_1;
-                    }
-                } else if (count_0 % 10 == 1 && count_1 < 4) {
+        if (count_0 > 0) {
+            ++count_0;
+            if (!sequence_index) {
+                if (count_0 % 10 == 1 && count_1 < 3) {
                     attack_state.collision_result = CollisionHitConfirm;
                     charge_card_gauge(10);
                     float params[3];
                     for (n = 0; n < 5; ++n) {
                         params[SpawnParamHeading] =
-                            tilt_2 + (count_1 + 2) * n * 5 - static_cast<float>(10 * (count_1 + 2));
+                            tilt_2 + (count_1 + 3) * n * 5 - static_cast<float>(10 * (count_1 + 3));
                         params[SpawnParamSpeed] = 1.0f;
                         params[SpawnParamVariant] = count_1;
                         spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
@@ -1918,6 +1895,21 @@ void Yuyuko::update_action()
                     play_character_sound(1);
                     ++count_1;
                 }
+            } else if (count_0 % 10 == 1 && count_1 < 4) {
+                attack_state.collision_result = CollisionHitConfirm;
+                charge_card_gauge(10);
+                float params[3];
+                for (n = 0; n < 5; ++n) {
+                    params[SpawnParamHeading] =
+                        tilt_2 + (count_1 + 2) * n * 5 - static_cast<float>(10 * (count_1 + 2));
+                    params[SpawnParamSpeed] = 1.0f;
+                    params[SpawnParamVariant] = count_1;
+                    spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
+                }
+                params[SpawnParamVariant] = count_1 + 16.0;
+                spawn_offset(YuyukoObjectShotB, 60, 160.0, params, 3);
+                play_character_sound(1);
+                ++count_1;
             }
         }
         if (advance_animation())

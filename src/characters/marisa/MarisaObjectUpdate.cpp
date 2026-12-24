@@ -3955,95 +3955,89 @@ void MarisaObject::update_action()
         FINISH();
     }
     case 989: {
-        {
-            if (owner_character->current_action < FighterHitCancelOnlyFirst)
-                RETIRE_AND_RETURN();
-            if (owner_character->attack_state.hit_stop > 0)
+        if (owner_character->current_action < FighterHitCancelOnlyFirst)
+            RETIRE_AND_RETURN();
+        if (owner_character->attack_state.hit_stop > 0)
+            return;
+        if (sequence_index == 0) {
+            position_x = facing * spawn_params[SpawnParamOffsetX0] + owner_character->position_x;
+            position_y = owner_character->position_y + spawn_params[SpawnParamOffsetY1];
+            scale_x += 0.001f;
+            scale_y += 0.001f;
+            if (color_blue < 250)
+                color_blue += 5;
+            else {
+                color_blue = 255;
+                color_green += 4;
+            }
+            if (sequence_time >= 120) {
+                select_sequence(2);
+                float params[3] = {0.0f, 0.0f, 3.0f};
+                spawn_parented_related_object(989, position_x, position_y, facing, 1, params, 3);
+                color_blue = 255;
+                color_green = 255;
+                color_red = 255;
                 return;
-            if (sequence_index == 0) {
-                position_x =
-                    facing * spawn_params[SpawnParamOffsetX0] + owner_character->position_x;
-                position_y = owner_character->position_y + spawn_params[SpawnParamOffsetY1];
-                scale_x += 0.001f;
-                scale_y += 0.001f;
-                if (color_blue < 250)
-                    color_blue += 5;
-                else {
-                    color_blue = 255;
-                    color_green += 4;
-                }
-                if (sequence_time >= 120) {
-                    select_sequence(2);
-                    float params[3] = {0.0f, 0.0f, 3.0f};
-                    spawn_parented_related_object(989, position_x, position_y, facing, 1, params,
-                                                  3);
-                    color_blue = 255;
-                    color_green = 255;
-                    color_red = 255;
-                    return;
-                }
             }
-            if (sequence_index == 1) {
-                if (color_alpha < 250)
-                    color_alpha += 5;
-                else
-                    color_alpha = 255;
-                scale_x -= 0.002f;
-                scale_y -= 0.002f;
-                if (parent_object) {
-                    position_x = parent_object->position_x;
-                    position_y = parent_object->position_y;
-                    if (parent_object->sequence_index == 2)
-                        RETIRE_AND_RETURN();
-                }
-            }
-            if (sequence_index == 2) {
-                if (color_alpha < 10)
-                    RETIRE_AND_RETURN();
-                scale_x *= 0.9f;
-                scale_y = scale_x;
-                color_alpha -= 10;
-                color_green -= 10;
-                color_red -= 10;
-            }
-            if (sequence_index == 3) {
-                if (color_alpha < 5)
-                    RETIRE_AND_RETURN();
-                scale_x += 0.1f;
-                scale_y += 0.1f;
-                color_alpha -= 5;
-                color_green -= 5;
-                color_red -= 5;
-            }
-            FINISH();
         }
+        if (sequence_index == 1) {
+            if (color_alpha < 250)
+                color_alpha += 5;
+            else
+                color_alpha = 255;
+            scale_x -= 0.002f;
+            scale_y -= 0.002f;
+            if (parent_object) {
+                position_x = parent_object->position_x;
+                position_y = parent_object->position_y;
+                if (parent_object->sequence_index == 2)
+                    RETIRE_AND_RETURN();
+            }
+        }
+        if (sequence_index == 2) {
+            if (color_alpha < 10)
+                RETIRE_AND_RETURN();
+            scale_x *= 0.9f;
+            scale_y = scale_x;
+            color_alpha -= 10;
+            color_green -= 10;
+            color_red -= 10;
+        }
+        if (sequence_index == 3) {
+            if (color_alpha < 5)
+                RETIRE_AND_RETURN();
+            scale_x += 0.1f;
+            scale_y += 0.1f;
+            color_alpha -= 5;
+            color_green -= 5;
+            color_red -= 5;
+        }
+        FINISH();
     }
     case MarisaObjectSparkCharge: {
-        {
-            position_x = owner_character->position_x - 82 * facing;
-            position_y = owner_character->position_y + 132.0;
-            if ((owner_character->current_action == MarisaSpellMasterSpark &&
-                 owner_character->sequence_index == 1) ||
-                (owner_character->current_action == FighterSpellActionFirst + 1 &&
-                 owner_character->sequence_index == 1) ||
-                (owner_character->current_action == MarisaSpellFinalSpark &&
-                 owner_character->sequence_index == 1) ||
-                (owner_character->current_action == MarisaSpellFruitfulMasterSpark &&
-                 owner_character->sequence_index == 4) ||
-                (owner_character->current_action == MarisaSpellFruitfulMasterSpark &&
-                 owner_character->sequence_index == 5) ||
-                (owner_character->current_action == MarisaFruitfulMasterSparkFollowUpA &&
-                 owner_character->sequence_index == 1) ||
-                (owner_character->current_action == MarisaFruitfulMasterSparkFollowUpA &&
-                 owner_character->sequence_index == 2) ||
-                (owner_character->current_action == MarisaFruitfulMasterSparkFollowUpB &&
-                 owner_character->sequence_index == 1) ||
-                (owner_character->current_action == MarisaFruitfulMasterSparkFollowUpB &&
-                 owner_character->sequence_index == 2)) {
-            } else
-                RETIRE_AND_RETURN();
-            FINISH();
-        }
+        position_x = owner_character->position_x - 82 * facing;
+        position_y = owner_character->position_y + 132.0;
+        if ((owner_character->current_action == MarisaSpellMasterSpark &&
+             owner_character->sequence_index == 1) ||
+            (owner_character->current_action == FighterSpellActionFirst + 1 &&
+             owner_character->sequence_index == 1) ||
+            (owner_character->current_action == MarisaSpellFinalSpark &&
+             owner_character->sequence_index == 1) ||
+            (owner_character->current_action == MarisaSpellFruitfulMasterSpark &&
+             owner_character->sequence_index == 4) ||
+            (owner_character->current_action == MarisaSpellFruitfulMasterSpark &&
+             owner_character->sequence_index == 5) ||
+            (owner_character->current_action == MarisaFruitfulMasterSparkFollowUpA &&
+             owner_character->sequence_index == 1) ||
+            (owner_character->current_action == MarisaFruitfulMasterSparkFollowUpA &&
+             owner_character->sequence_index == 2) ||
+            (owner_character->current_action == MarisaFruitfulMasterSparkFollowUpB &&
+             owner_character->sequence_index == 1) ||
+            (owner_character->current_action == MarisaFruitfulMasterSparkFollowUpB &&
+             owner_character->sequence_index == 2)) {
+        } else
+            RETIRE_AND_RETURN();
+        FINISH();
     }
     case FighterObjectGuardBarrier: {
         rotation_z += 5.0;

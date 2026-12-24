@@ -2655,102 +2655,86 @@ void Sakuya::update_action()
                 factor_0 = 1.15f;
             else
                 factor_0 = 1.0f;
-            {
-                params[SpawnParamHeading] = 2.0f;
-                params[SpawnParamSpeed] = factor_0 * 30.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(-2.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = 5.0f;
-                params[SpawnParamSpeed] = factor_0 * 27.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(-5.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = 5.5f;
-                params[SpawnParamSpeed] = factor_0 * 24.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(-5.5f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = 4.0f;
-                params[SpawnParamSpeed] = factor_0 * 21.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(-4.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = -2.0f;
-                params[SpawnParamSpeed] = factor_0 * 30.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(2.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = -5.0f;
-                params[SpawnParamSpeed] = factor_0 * 27.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(5.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = -5.5f;
-                params[SpawnParamSpeed] = factor_0 * 24.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(5.5f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = -4.0f;
-                params[SpawnParamSpeed] = factor_0 * 21.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(4.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
+            params[SpawnParamHeading] = 2.0f;
+            params[SpawnParamSpeed] = factor_0 * 30.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(-2.0f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
+            params[SpawnParamHeading] = 5.0f;
+            params[SpawnParamSpeed] = factor_0 * 27.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(-5.0f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
+            params[SpawnParamHeading] = 5.5f;
+            params[SpawnParamSpeed] = factor_0 * 24.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(-5.5f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
+            params[SpawnParamHeading] = 4.0f;
+            params[SpawnParamSpeed] = factor_0 * 21.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(-4.0f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
+            params[SpawnParamHeading] = -2.0f;
+            params[SpawnParamSpeed] = factor_0 * 30.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(2.0f) * 200.0 + position_y + 100.0, facing, 1,
+                params, 3);
+            params[SpawnParamHeading] = -5.0f;
+            params[SpawnParamSpeed] = factor_0 * 27.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(5.0f) * 200.0 + position_y + 100.0, facing, 1,
+                params, 3);
+            params[SpawnParamHeading] = -5.5f;
+            params[SpawnParamSpeed] = factor_0 * 24.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(5.5f) * 200.0 + position_y + 100.0, facing, 1,
+                params, 3);
+            params[SpawnParamHeading] = -4.0f;
+            params[SpawnParamSpeed] = factor_0 * 21.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(4.0f) * 200.0 + position_y + 100.0, facing, 1,
+                params, 3);
             play_character_sound(12);
         }
         if (sequence_index == 1 && !frame_index && !button_held) {
@@ -2779,102 +2763,86 @@ void Sakuya::update_action()
                 factor_0 = 1.15f;
             else
                 factor_0 = 1.0f;
-            {
-                params[SpawnParamHeading] = 3.0f;
-                params[SpawnParamSpeed] = factor_0 * 30.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(-3.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = 8.0f;
-                params[SpawnParamSpeed] = factor_0 * 27.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(-8.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = 10.0f;
-                params[SpawnParamSpeed] = factor_0 * 24.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(-10.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = 11.0f;
-                params[SpawnParamSpeed] = factor_0 * 21.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(-11.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = -3.0f;
-                params[SpawnParamSpeed] = factor_0 * 30.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(3.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = -8.0f;
-                params[SpawnParamSpeed] = factor_0 * 27.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(8.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = -10.0f;
-                params[SpawnParamSpeed] = factor_0 * 24.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(10.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = -11.0f;
-                params[SpawnParamSpeed] = factor_0 * 21.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(11.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
+            params[SpawnParamHeading] = 3.0f;
+            params[SpawnParamSpeed] = factor_0 * 30.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(-3.0f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
+            params[SpawnParamHeading] = 8.0f;
+            params[SpawnParamSpeed] = factor_0 * 27.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(-8.0f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
+            params[SpawnParamHeading] = 10.0f;
+            params[SpawnParamSpeed] = factor_0 * 24.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(-10.0f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
+            params[SpawnParamHeading] = 11.0f;
+            params[SpawnParamSpeed] = factor_0 * 21.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(-11.0f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
+            params[SpawnParamHeading] = -3.0f;
+            params[SpawnParamSpeed] = factor_0 * 30.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(3.0f) * 200.0 + position_y + 100.0, facing, 1,
+                params, 3);
+            params[SpawnParamHeading] = -8.0f;
+            params[SpawnParamSpeed] = factor_0 * 27.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(8.0f) * 200.0 + position_y + 100.0, facing, 1,
+                params, 3);
+            params[SpawnParamHeading] = -10.0f;
+            params[SpawnParamSpeed] = factor_0 * 24.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(10.0f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
+            params[SpawnParamHeading] = -11.0f;
+            params[SpawnParamSpeed] = factor_0 * 21.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(11.0f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
             play_character_sound(12);
         }
         if (sequence_index == 1 && !frame_index && !button_held) {
@@ -2913,102 +2881,86 @@ void Sakuya::update_action()
                 factor_0 = 1.15f;
             else
                 factor_0 = 1.0f;
-            {
-                params[SpawnParamHeading] = 2.0f;
-                params[SpawnParamSpeed] = factor_0 * 30.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(-2.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = 5.0f;
-                params[SpawnParamSpeed] = factor_0 * 27.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(-5.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = 5.5f;
-                params[SpawnParamSpeed] = factor_0 * 24.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(-5.5f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = 4.0f;
-                params[SpawnParamSpeed] = factor_0 * 21.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(-4.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = -2.0f;
-                params[SpawnParamSpeed] = factor_0 * 30.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(2.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = -5.0f;
-                params[SpawnParamSpeed] = factor_0 * 27.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(5.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = -5.5f;
-                params[SpawnParamSpeed] = factor_0 * 24.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(5.5f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = -4.0f;
-                params[SpawnParamSpeed] = factor_0 * 21.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(4.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
+            params[SpawnParamHeading] = 2.0f;
+            params[SpawnParamSpeed] = factor_0 * 30.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(-2.0f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
+            params[SpawnParamHeading] = 5.0f;
+            params[SpawnParamSpeed] = factor_0 * 27.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(-5.0f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
+            params[SpawnParamHeading] = 5.5f;
+            params[SpawnParamSpeed] = factor_0 * 24.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(-5.5f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
+            params[SpawnParamHeading] = 4.0f;
+            params[SpawnParamSpeed] = factor_0 * 21.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(-4.0f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
+            params[SpawnParamHeading] = -2.0f;
+            params[SpawnParamSpeed] = factor_0 * 30.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(2.0f) * 200.0 + position_y + 100.0, facing, 1,
+                params, 3);
+            params[SpawnParamHeading] = -5.0f;
+            params[SpawnParamSpeed] = factor_0 * 27.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(5.0f) * 200.0 + position_y + 100.0, facing, 1,
+                params, 3);
+            params[SpawnParamHeading] = -5.5f;
+            params[SpawnParamSpeed] = factor_0 * 24.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(5.5f) * 200.0 + position_y + 100.0, facing, 1,
+                params, 3);
+            params[SpawnParamHeading] = -4.0f;
+            params[SpawnParamSpeed] = factor_0 * 21.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(4.0f) * 200.0 + position_y + 100.0, facing, 1,
+                params, 3);
             play_character_sound(12);
         }
         if (!frame_timer && frame_index == 7)
@@ -3045,102 +2997,86 @@ void Sakuya::update_action()
                 factor_0 = 1.15f;
             else
                 factor_0 = 1.0f;
-            {
-                params[SpawnParamHeading] = 3.0f;
-                params[SpawnParamSpeed] = factor_0 * 30.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(-3.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = 8.0f;
-                params[SpawnParamSpeed] = factor_0 * 27.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(-8.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = 10.0f;
-                params[SpawnParamSpeed] = factor_0 * 24.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(-10.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = 11.0f;
-                params[SpawnParamSpeed] = factor_0 * 21.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(-11.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = -3.0f;
-                params[SpawnParamSpeed] = factor_0 * 30.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(3.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = -8.0f;
-                params[SpawnParamSpeed] = factor_0 * 27.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(8.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = -10.0f;
-                params[SpawnParamSpeed] = factor_0 * 24.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(10.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
-            {
-                params[SpawnParamHeading] = -11.0f;
-                params[SpawnParamSpeed] = factor_0 * 21.0;
-                spawn_owned_object_via_manager(
-                    SakuyaObjectMagicStarSword,
-                    (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
-                     100.0) *
-                            facing +
-                        position_x,
-                    lookup_orientation_sine_quantized_abs(11.0f) * 200.0 + position_y + 100.0,
-                    facing, 1, params, 3);
-            }
+            params[SpawnParamHeading] = 3.0f;
+            params[SpawnParamSpeed] = factor_0 * 30.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(-3.0f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
+            params[SpawnParamHeading] = 8.0f;
+            params[SpawnParamSpeed] = factor_0 * 27.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(-8.0f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
+            params[SpawnParamHeading] = 10.0f;
+            params[SpawnParamSpeed] = factor_0 * 24.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(-10.0f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
+            params[SpawnParamHeading] = 11.0f;
+            params[SpawnParamSpeed] = factor_0 * 21.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(-11.0f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
+            params[SpawnParamHeading] = -3.0f;
+            params[SpawnParamSpeed] = factor_0 * 30.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(3.0f) * 200.0 + position_y + 100.0, facing, 1,
+                params, 3);
+            params[SpawnParamHeading] = -8.0f;
+            params[SpawnParamSpeed] = factor_0 * 27.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(8.0f) * 200.0 + position_y + 100.0, facing, 1,
+                params, 3);
+            params[SpawnParamHeading] = -10.0f;
+            params[SpawnParamSpeed] = factor_0 * 24.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(10.0f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
+            params[SpawnParamHeading] = -11.0f;
+            params[SpawnParamSpeed] = factor_0 * 21.0;
+            spawn_owned_object_via_manager(
+                SakuyaObjectMagicStarSword,
+                (lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 200.0 -
+                 100.0) *
+                        facing +
+                    position_x,
+                lookup_orientation_sine_quantized_abs(11.0f) * 200.0 + position_y + 100.0, facing,
+                1, params, 3);
             play_character_sound(12);
         }
         if (!frame_timer && frame_index == 7)
@@ -3934,29 +3870,23 @@ void Sakuya::update_action()
                 params[SpawnParamSpeed] = 15.0f;
                 params[SpawnParamVariant] = 0.0f;
                 params[SpawnParamDuration3] = 90.0f;
-                {
-                    spawn_owned_object_via_manager(
-                        SakuyaObjectKillingDoll,
-                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
-                                100.0 * facing +
-                            position_x,
-                        position_y + 150.0 +
-                            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
-                                100.0,
-                        facing, 1, params, 4);
-                }
+                spawn_owned_object_via_manager(
+                    SakuyaObjectKillingDoll,
+                    lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 100.0 *
+                            facing +
+                        position_x,
+                    position_y + 150.0 +
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 100.0,
+                    facing, 1, params, 4);
                 params[SpawnParamHeading] = sequence_time * 12 + 270.0;
-                {
-                    spawn_owned_object_via_manager(
-                        SakuyaObjectKillingDoll,
-                        lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) *
-                                100.0 * facing +
-                            position_x,
-                        position_y + 150.0 +
-                            lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) *
-                                100.0,
-                        facing, 1, params, 4);
-                }
+                spawn_owned_object_via_manager(
+                    SakuyaObjectKillingDoll,
+                    lookup_orientation_cosine_quantized_abs(-params[SpawnParamHeading]) * 100.0 *
+                            facing +
+                        position_x,
+                    position_y + 150.0 +
+                        lookup_orientation_sine_quantized_abs(-params[SpawnParamHeading]) * 100.0,
+                    facing, 1, params, 4);
             }
         }
         ADVANCE_TO(FighterStand);
@@ -5080,17 +5010,15 @@ void Sakuya::update_action()
                 params[SpawnParamHeading] = counter_0 * 18.0;
                 params[SpawnParamSpeed] = 3.0f;
                 params[SpawnParamVariant] = variant;
-                {
-                    spawn_owned_object_via_manager(
-                        TIME_STOP_KNIFE_RING,
-                        lookup_orientation_cosine_quantized_abs(180.0 - params[SpawnParamHeading]) *
-                                350.0 * facing +
-                            attack_state.opponent->position_x,
-                        lookup_orientation_sine_quantized_abs(180.0 - params[SpawnParamHeading]) *
-                                350.0 +
-                            attack_state.opponent->position_y + 100.0,
-                        facing, 1, params, 3);
-                }
+                spawn_owned_object_via_manager(
+                    TIME_STOP_KNIFE_RING,
+                    lookup_orientation_cosine_quantized_abs(180.0 - params[SpawnParamHeading]) *
+                            350.0 * facing +
+                        attack_state.opponent->position_x,
+                    lookup_orientation_sine_quantized_abs(180.0 - params[SpawnParamHeading]) *
+                            350.0 +
+                        attack_state.opponent->position_y + 100.0,
+                    facing, 1, params, 3);
                 play_character_sound(0);
                 switch (g_battle_difficulty) {
                 case DifficultyHard:

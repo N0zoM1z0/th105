@@ -10,11 +10,9 @@ void CharacterObject::replace_secondary_animation(short key, float half_width,
                                                   int sample_span_limit, int subdivisions_per_span,
                                                   int blend_mode)
 {
-    {
-        if (secondary_renderer)
-            delete secondary_renderer;
-        secondary_renderer = new SecondaryAnimation;
-    }
+    if (secondary_renderer)
+        delete secondary_renderer;
+    secondary_renderer = new SecondaryAnimation;
 
     // A temporary checked iterator.
     PatGroup *const block = attack_state.action_tree->find(key)->second;

@@ -102,25 +102,19 @@ __forceinline void Tenshi::spawn_object_ring(double height)
         params[SpawnParamHeading] = params[RingAngle] + 90.0;
         params[SpawnParamSpeed] = 15.0f;
         params[SpawnParamVariant] = 0.0f;
-        {
-            spawn_owned_object_via_manager(
-                TenshiObjectShotC,
-                lookup_orientation_cosine_quantized_abs(-params[RingAngle]) * 80.0 * facing +
-                    position_x,
-                lookup_orientation_sine_quantized_abs(-params[RingAngle]) * 80.0 + position_y +
-                    height,
-                facing, 1, params, 3);
-        }
+        spawn_owned_object_via_manager(
+            TenshiObjectShotC,
+            lookup_orientation_cosine_quantized_abs(-params[RingAngle]) * 80.0 * facing +
+                position_x,
+            lookup_orientation_sine_quantized_abs(-params[RingAngle]) * 80.0 + position_y + height,
+            facing, 1, params, 3);
         params[SpawnParamVariant] = 2.0f;
-        {
-            spawn_owned_object_via_manager(
-                TenshiObjectShotC,
-                lookup_orientation_cosine_quantized_abs(-params[RingAngle]) * 80.0 * facing +
-                    position_x,
-                lookup_orientation_sine_quantized_abs(-params[RingAngle]) * 80.0 + position_y +
-                    height,
-                facing, 1, params, 3);
-        }
+        spawn_owned_object_via_manager(
+            TenshiObjectShotC,
+            lookup_orientation_cosine_quantized_abs(-params[RingAngle]) * 80.0 * facing +
+                position_x,
+            lookup_orientation_sine_quantized_abs(-params[RingAngle]) * 80.0 + position_y + height,
+            facing, 1, params, 3);
     }
 }
 
@@ -678,13 +672,11 @@ void Tenshi::update_action()
         advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
-        {
-            velocity_x = 0.0f;
-            velocity_y = 22.5f;
-            acceleration_y = 0.85f;
-            carry_dash_momentum = 0;
-            emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
-        }
+        velocity_x = 0.0f;
+        velocity_y = 22.5f;
+        acceleration_y = 0.85f;
+        carry_dash_momentum = 0;
+        emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
 
         return;
     }
@@ -709,13 +701,11 @@ void Tenshi::update_action()
         advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
-        {
-            velocity_x = 10.0f;
-            velocity_y = 18.0f;
-            acceleration_y = 0.85f;
-            carry_dash_momentum = 0;
-            emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
-        }
+        velocity_x = 10.0f;
+        velocity_y = 18.0f;
+        acceleration_y = 0.85f;
+        carry_dash_momentum = 0;
+        emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
 
         return;
     }
@@ -740,13 +730,11 @@ void Tenshi::update_action()
         advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
-        {
-            velocity_x = -10.0f;
-            velocity_y = 18.0f;
-            acceleration_y = 0.85f;
-            carry_dash_momentum = 0;
-            emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
-        }
+        velocity_x = -10.0f;
+        velocity_y = 18.0f;
+        acceleration_y = 0.85f;
+        carry_dash_momentum = 0;
+        emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
 
         return;
     }
@@ -771,13 +759,11 @@ void Tenshi::update_action()
         advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
-        {
-            velocity_x = 3.0f;
-            velocity_y = 22.5f;
-            acceleration_y = 0.85f;
-            carry_dash_momentum = 0;
-            emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
-        }
+        velocity_x = 3.0f;
+        velocity_y = 22.5f;
+        acceleration_y = 0.85f;
+        carry_dash_momentum = 0;
+        emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
 
         return;
     }
@@ -802,13 +788,11 @@ void Tenshi::update_action()
         advance_animation();
         if (!AT_SEQUENCE_START(1))
             return;
-        {
-            velocity_x = 10.0f;
-            velocity_y = 16.0f;
-            acceleration_y = 0.7f;
-            carry_dash_momentum = 0;
-            emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
-        }
+        velocity_x = 10.0f;
+        velocity_y = 16.0f;
+        acceleration_y = 0.7f;
+        carry_dash_momentum = 0;
+        emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
 
         return;
     }

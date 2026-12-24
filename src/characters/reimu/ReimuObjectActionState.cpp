@@ -319,10 +319,8 @@ void ReimuObject::update_action()
     advance_and_retire_on_completion:
         if (!advance_animation())
             return;
-        {
-            --active;
-            return;
-        }
+        --active;
+        return;
 
     case ReimuObjectShot2C:
         if (sequence_index == 0) {
@@ -365,11 +363,9 @@ void ReimuObject::update_action()
             }
         }
         position_y += velocity_y;
-        {
-            if (advance_animation())
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        return;
 
     case ReimuObjectHakureiAmulet:
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 ||
@@ -719,10 +715,8 @@ void ReimuObject::update_action()
                 ->spawn_owned_object_via_manager(ReimuObjectKeiseijin, position_x, position_y,
                                                  static_cast<unsigned char>(facing), 1, params, 3);
             owner_character->play_character_sound(5);
-            {
-                --active;
-                return;
-            }
+            --active;
+            return;
         }
         if (sequence_index == 1) {
             scale_x = lookup_orientation_cosine_quantized_abs(sequence_time * 3.0) * 0.1f + scale_x;
@@ -945,13 +939,11 @@ void ReimuObject::update_action()
             color_red -= 10;
             break;
         }
-        {
-            if (advance_animation())
-                --active;
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4)
+            --active;
+        return;
 
     case ReimuObjectJoochijin: {
         if (attack_state.collision_result == CollisionClashOverpowered) {
@@ -1545,13 +1537,11 @@ void ReimuObject::update_action()
             scale_x += 0.1f;
             scale_y *= 0.85f;
         }
-        {
-            if (advance_animation())
-                --active;
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+            --active;
+        return;
     }
 
     case ReimuObjectMelee:
@@ -1705,11 +1695,9 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-        {
-            if (advance_animation())
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        return;
 
     case ReimuObjectUnlistedSpell204:
         if (owner_character->current_action == FighterSpellActionFirst + 4) {
@@ -1753,11 +1741,9 @@ void ReimuObject::update_action()
                 return;
             }
         }
-        {
-            if (advance_animation())
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        return;
 
     case ReimuObjectOnmyouHougyoku:
         if (owner_character->current_action == ReimuSpellOnmyouHougyoku) {
@@ -1894,11 +1880,9 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-        {
-            if (advance_animation())
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        return;
 
     case ReimuObjectUnlistedSpell202:
         if (attack_state.collision_result == CollisionClashOverpowered) {
@@ -1958,11 +1942,9 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-        {
-            if (advance_animation())
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        return;
 
     case ReimuObjectUnlistedSpell205:
         if (attack_state.collision_result == CollisionClashOverpowered) {
@@ -2019,11 +2001,9 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-        {
-            if (advance_animation())
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        return;
 
     case ReimuObjectHappouKibakujin:
         if (owner_character->current_action == ReimuSpellHappouKibakujin) {
@@ -2070,11 +2050,9 @@ void ReimuObject::update_action()
                 return;
             }
         }
-        {
-            if (advance_animation())
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        return;
 
     case ReimuObjectMeijuAntou:
         if (attack_state.collision_result == CollisionClashOverpowered) {
@@ -2190,11 +2168,9 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-        {
-            if (advance_animation())
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        return;
 
     case ReimuObjectMusouFuuinB: {
         const double pulse = lookup_orientation_sine_quantized_abs(sequence_time * 6);
@@ -2205,15 +2181,13 @@ void ReimuObject::update_action()
             return;
         }
         color_alpha -= 25;
-        {
-            if (advance_animation())
-                --active;
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
-                --active;
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+            --active;
+        return;
     }
     case ReimuObjectMusouMyoujuChild: {
         const float *const params = spawn_params;
@@ -2228,15 +2202,13 @@ void ReimuObject::update_action()
         color_alpha -= 10;
         position_x = facing * velocity_x + position_x;
         position_y += velocity_y;
-        {
-            if (advance_animation())
-                --active;
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
-                --active;
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1)
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2)
+            --active;
+        return;
     }
     case ReimuObjectUnlistedSpell216:
         if (attack_state.collision_result != 0) {
@@ -2317,11 +2289,9 @@ void ReimuObject::update_action()
             }
             color_alpha -= 5;
         }
-        {
-            if (advance_animation())
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        return;
 
     case Reimu::SEVEN_ORB_OBJECT: {
         float seven_orb_sequence_params[3];
@@ -2462,11 +2432,9 @@ void ReimuObject::update_action()
             color_alpha -= 15;
             break;
         }
-        {
-            if (advance_animation())
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        return;
     }
 
     case ReimuStoryObjectYakuyokeKigan: {
@@ -2580,11 +2548,9 @@ void ReimuObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        {
-            if (advance_animation())
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        return;
     }
 
     case ReimuStoryObjectOdoruOnmyouDama: {
@@ -2984,11 +2950,9 @@ void ReimuObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        {
-            if (advance_animation())
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        return;
     }
 
     case ReimuStoryObjectShinreiHouju: {
@@ -3122,11 +3086,9 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-        {
-            if (advance_animation())
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        return;
     }
 
     case ReimuStoryObjectShinreiHoujuChild:
@@ -3153,10 +3115,8 @@ void ReimuObject::update_action()
                     spawn_unparented_related_object(ReimuStoryObjectShinreiHoujuChild, position_x,
                                                     position_y, facing, 1, params, 3);
                 }
-                {
-                    --active;
-                    return;
-                }
+                --active;
+                return;
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             spawn_params[SpawnParamSpeed] += 0.15f;
@@ -3192,11 +3152,9 @@ void ReimuObject::update_action()
             --active;
             return;
         }
-        {
-            if (advance_animation())
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        return;
 
     case ReimuStoryObjectKyoukaiMikoA:
         switch (sequence_index) {
@@ -3356,13 +3314,11 @@ void ReimuObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        {
-            if (advance_animation())
-                --active;
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+            --active;
+        return;
 
     case ReimuStoryObjectKyoukaiMikoB:
         switch (sequence_index) {
@@ -3779,13 +3735,11 @@ void ReimuObject::update_action()
         }
         position_x += facing * velocity_x;
         position_y += velocity_y;
-        {
-            if (advance_animation())
-                --active;
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 3)
+            --active;
+        return;
 
     case ReimuStoryObjectKyoukaiMikoD: {
         float story_kyoukai_miko_d_sequence_6_params[3];
@@ -4184,19 +4138,15 @@ void ReimuObject::update_action()
             rotation_z -= 35.0;
         if (sequence_index == Reimu::EFFECT_WAIT_ON_STAGE && frame_index == 4)
             return;
-        {
-            if (advance_animation())
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        return;
     }
     case FighterObjectParticle:
         update_ping_pong_motion_and_periodic_spawn();
-        {
-            if (advance_animation())
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        return;
 
     case FighterObjectGuardBarrier:
         rotation_z += 5.0;
@@ -4231,11 +4181,9 @@ void ReimuObject::update_action()
                 return;
             }
         }
-        {
-            if (advance_animation())
-                --active;
-            return;
-        }
+        if (advance_animation())
+            --active;
+        return;
 
     case FighterObjectStoryCarrier:
         switch (sequence_index) {

@@ -219,12 +219,10 @@ signed char CScenarioData::update()
     scenario.system_effects.update_and_prune(&SystemEffectObjectBase::update_state);
     scenario.update_list(&scenario.background_layers);
     scenario.update_list(&scenario.cg_layers);
-    {
-        it = scenario.actors.begin();
-        while (scenario_text_available(it, scenario.actors)) {
-            scenario_text_entry(it).update_dynamic_state();
-            scenario_next_text_entry(it);
-        }
+    it = scenario.actors.begin();
+    while (scenario_text_available(it, scenario.actors)) {
+        scenario_text_entry(it).update_dynamic_state();
+        scenario_next_text_entry(it);
     }
 
     if (scenario.dialogue_window_requested) {
@@ -243,46 +241,44 @@ signed char CScenarioData::update()
         scenario.update_list(&scenario.dialogue_text_layers);
     }
 
-    {
-        it = scenario.actors.begin();
-        while (scenario_text_available(it, scenario.actors)) {
-            if (scenario_text_entry(it).system_command_pending) {
-                if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK) {
-                    if (static_cast<unsigned short>(g_battle_frames) != scenario_peek_inline())
-                        goto keep_running;
-                    scenario_pop_inline();
-                    if (!g_fighter_roster->is_slot_active(scenario_text_entry(it).fighter_slot)) {
-                        ScopedEventWait event;
-                        while (!g_fighter_roster->finish_fighter_slot_setup(
-                            scenario_text_entry(it).fighter_slot))
-                            event.wait();
-                        const signed char active_slot = scenario_text_entry(it).fighter_slot;
-                        scenario_prepare_fighter(scenario_character(active_slot));
-                    }
-                } else {
-                    if (g_fighter_roster->is_slot_active(scenario_text_entry(it).fighter_slot))
-                        goto character_slot_ready;
-                    const signed char slot = scenario_text_entry(it).fighter_slot;
-                    if (!g_fighter_roster->finish_fighter_slot_setup(slot))
-                        goto keep_running;
+    it = scenario.actors.begin();
+    while (scenario_text_available(it, scenario.actors)) {
+        if (scenario_text_entry(it).system_command_pending) {
+            if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK) {
+                if (static_cast<unsigned short>(g_battle_frames) != scenario_peek_inline())
+                    goto keep_running;
+                scenario_pop_inline();
+                if (!g_fighter_roster->is_slot_active(scenario_text_entry(it).fighter_slot)) {
+                    ScopedEventWait event;
+                    while (!g_fighter_roster->finish_fighter_slot_setup(
+                        scenario_text_entry(it).fighter_slot))
+                        event.wait();
                     const signed char active_slot = scenario_text_entry(it).fighter_slot;
                     scenario_prepare_fighter(scenario_character(active_slot));
                 }
-            character_slot_ready:
-                if (get_session_replay_option() == SESSION_REPLAY_RECORD) {
-                    const unsigned short word = g_battle_frames;
-                    get_replay_storage()->queue_control_word(word);
-                }
-                const signed char command_slot = scenario_text_entry(it).fighter_slot;
-                scenario_text_entry(it).system_command_pending =
-                    scenario_character(command_slot)
-                        ->handle_system_command(scenario_text_entry(it).pending_system_command);
-                if (!scenario_text_entry(it).system_command_pending)
-                    scenario.command_dispatch_paused = 0;
-                goto keep_running;
+            } else {
+                if (g_fighter_roster->is_slot_active(scenario_text_entry(it).fighter_slot))
+                    goto character_slot_ready;
+                const signed char slot = scenario_text_entry(it).fighter_slot;
+                if (!g_fighter_roster->finish_fighter_slot_setup(slot))
+                    goto keep_running;
+                const signed char active_slot = scenario_text_entry(it).fighter_slot;
+                scenario_prepare_fighter(scenario_character(active_slot));
             }
-            scenario_next_text_entry(it);
+        character_slot_ready:
+            if (get_session_replay_option() == SESSION_REPLAY_RECORD) {
+                const unsigned short word = g_battle_frames;
+                get_replay_storage()->queue_control_word(word);
+            }
+            const signed char command_slot = scenario_text_entry(it).fighter_slot;
+            scenario_text_entry(it).system_command_pending =
+                scenario_character(command_slot)
+                    ->handle_system_command(scenario_text_entry(it).pending_system_command);
+            if (!scenario_text_entry(it).system_command_pending)
+                scenario.command_dispatch_paused = 0;
+            goto keep_running;
         }
+        scenario_next_text_entry(it);
     }
 
     if (scenario.story_result.update()) {
@@ -308,13 +304,11 @@ signed char CScenarioData::update()
         goto keep_running;
     }
     if (scenario.scenario_end_pending) {
-        {
-            it = scenario.actors.begin();
-            while (scenario_text_available(it, scenario.actors)) {
-                if (scenario_text_entry(it).visible)
-                    return -1;
-                scenario_next_text_entry(it);
-            }
+        it = scenario.actors.begin();
+        while (scenario_text_available(it, scenario.actors)) {
+            if (scenario_text_entry(it).visible)
+                return -1;
+            scenario_next_text_entry(it);
         }
         scenario.reset_runtime_state();
         return 0;
@@ -358,12 +352,10 @@ signed char CScenarioData::update()
         case ScenarioDialogue: {
             if (scenario.dialogue_page_reset_pending) {
                 scenario.dialogue_markup = scenario.dialogue_color_open_tag;
-                {
-                    it = scenario.actors.begin();
-                    while (scenario_text_available(it, scenario.actors)) {
-                        scenario_text_entry(it).focused = 0;
-                        scenario_next_text_entry(it);
-                    }
+                it = scenario.actors.begin();
+                while (scenario_text_available(it, scenario.actors)) {
+                    scenario_text_entry(it).focused = 0;
+                    scenario_next_text_entry(it);
                 }
                 scenario.trim_render_entries_and_begin_fade();
                 scenario.dialogue_page_reset_pending = 0;
@@ -602,21 +594,17 @@ signed char CScenarioData::update()
         }
         case ScenarioHide:
             if (static_cast<TCommand1<int> *>(command)->arg0 != 0) {
-                {
-                    it = scenario.actors.begin();
-                    while (scenario_text_available(it, scenario.actors)) {
-                        scenario_text_entry(it).show_requested = 0;
-                        scenario_next_text_entry(it);
-                    }
+                it = scenario.actors.begin();
+                while (scenario_text_available(it, scenario.actors)) {
+                    scenario_text_entry(it).show_requested = 0;
+                    scenario_next_text_entry(it);
                 }
                 scenario.dialogue_window_requested = 0;
             } else {
-                {
-                    it = scenario.actors.begin();
-                    while (scenario_text_available(it, scenario.actors)) {
-                        scenario_text_entry(it).show_requested = 1;
-                        scenario_next_text_entry(it);
-                    }
+                it = scenario.actors.begin();
+                while (scenario_text_available(it, scenario.actors)) {
+                    scenario_text_entry(it).show_requested = 1;
+                    scenario_next_text_entry(it);
                 }
             }
             break;

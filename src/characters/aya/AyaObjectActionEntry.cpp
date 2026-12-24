@@ -129,10 +129,8 @@ void AyaObject::finalize_action()
         return;
 
     case AyaObjectTenguNameshi: {
-        {
-            attack_state.skill_index = 9;
-            select_sequence(spawn_params[SpawnParamVariant]);
-        }
+        attack_state.skill_index = 9;
+        select_sequence(spawn_params[SpawnParamVariant]);
         int const sequence = sequence_index;
         switch (sequence) {
         case 2: {
@@ -177,12 +175,10 @@ void AyaObject::finalize_action()
     }
 
     case AyaObjectTenguDownburst: {
-        {
-            attack_state.skill_index = 6;
-            attack_state.remaining_hits = 1;
-            rotation_z = spawn_params[SpawnParamHeading];
-            select_sequence(spawn_params[SpawnParamVariant]);
-        }
+        attack_state.skill_index = 6;
+        attack_state.remaining_hits = 1;
+        rotation_z = spawn_params[SpawnParamHeading];
+        select_sequence(spawn_params[SpawnParamVariant]);
         if (sequence_index == 1) {
             if (selector_random_roll(100) <= 49u)
                 rate_1 = 1.0f;
@@ -203,10 +199,8 @@ void AyaObject::finalize_action()
     }
 
     case AyaObjectTenguDrum: {
-        {
-            attack_state.skill_index = 10;
-            select_sequence(spawn_params[SpawnParamVariant]);
-        }
+        attack_state.skill_index = 10;
+        select_sequence(spawn_params[SpawnParamVariant]);
         int const sequence = sequence_index;
         switch (sequence) {
         case 2: {
@@ -352,17 +346,15 @@ void AyaObject::finalize_action()
     case AyaObjectKamaitachiBailing:
         attack_state.remaining_hits = 10;
     kamaitachi_objects_shared:
-        {
-            rate_0 = 0.3f;
-            scale_x = 0.25f;
-            scale_y = 0.25f;
-            select_sequence(spawn_params[SpawnParamVariant]);
-            if (sequence_index == 1) {
-                rotation_x = spawn_params[SpawnParamTilt0];
-                rotation_y = spawn_params[SpawnParamTilt1];
-            }
-            return;
+        rate_0 = 0.3f;
+        scale_x = 0.25f;
+        scale_y = 0.25f;
+        select_sequence(spawn_params[SpawnParamVariant]);
+        if (sequence_index == 1) {
+            rotation_x = spawn_params[SpawnParamTilt0];
+            rotation_y = spawn_params[SpawnParamTilt1];
         }
+        return;
 
     case AyaObjectSarutahikoGuidance: {
         scale_x = 3.0f;

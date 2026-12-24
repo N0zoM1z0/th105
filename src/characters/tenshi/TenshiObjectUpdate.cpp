@@ -193,10 +193,8 @@ void TenshiObject::update_action()
                     shot_c_params[SpawnParamSpeed] = RANDOM_FLOAT(10) + 5.0;
                     SPAWN_UNPARENTED_WITH(TenshiObjectShotC, 1, shot_c_params);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             if (position_x < -100.0 || position_x > 1380.0f || position_y > 960.0 ||
                 position_y < -200.0) {
@@ -678,10 +676,8 @@ void TenshiObject::update_action()
                     SET_PAYLOAD(skill_orbiter_params, RANDOM_FLOAT(360), RANDOM_FLOAT(10) + 4.0, 4);
                     SPAWN_UNPARENTED_WITH(Tenshi::SKILL_ORBITER, 1, skill_orbiter_params);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             STEP_POSITION();
@@ -709,10 +705,8 @@ void TenshiObject::update_action()
                                 4);
                     SPAWN_UNPARENTED_WITH(Tenshi::SKILL_ORBITER, 1, skill_orbiter_params_2);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             set_velocity_polar(0, 5);
             anchor_x_2 += facing * velocity_x;
@@ -957,10 +951,8 @@ void TenshiObject::update_action()
                     SPAWN_UNPARENTED_WITH(TenshiObjectHeavenEarthPress, 1,
                                           heaven_earth_press_params_2);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             if (color_alpha <= 235)
                 color_alpha += 20;
@@ -1015,10 +1007,8 @@ void TenshiObject::update_action()
                     SPAWN_UNPARENTED_WITH(TenshiObjectHeavenEarthPress, 1,
                                           heaven_earth_press_params);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             position_x = (lookup_orientation_cosine_quantized_abs(-angle_2) * distance_1) * facing +
                          owner_character->position_x;
@@ -1059,10 +1049,8 @@ void TenshiObject::update_action()
                                                     owner_character->position_y + 100.0, facing, 1,
                                                     heaven_earth_press_params_3, 3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             count_projectile_graze(0);
             angle_2 *= 0.75;
@@ -1548,10 +1536,8 @@ void TenshiObject::update_action()
                 }
                 owner_character->play_character_sound(54);
                 owner_character->shake_camera(20);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             break;
         case 2:
@@ -1810,10 +1796,8 @@ void TenshiObject::update_action()
                                 4);
                     SPAWN_UNPARENTED_WITH(TenshiObjectKanameishiPress, 1, kanameishi_press_params);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             break;
         case 2:
@@ -2183,10 +2167,8 @@ void TenshiObject::update_action()
                         SPAWN_UNPARENTED_WITH(TenshiStoryObjectEarthCalmingStone, 1,
                                               story_earth_calming_stone_params_4);
                     }
-                    {
-                        retire();
-                        return;
-                    }
+                    retire();
+                    return;
                 }
             }
             if (attack_state.remaining_hits <= 0 || position_y <= stage_surface_height_at_x(this)) {
@@ -2203,10 +2185,8 @@ void TenshiObject::update_action()
                     SPAWN_UNPARENTED_WITH(TenshiStoryObjectEarthCalmingStone, 1,
                                           story_earth_calming_stone_params_3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             if (position_x < -100.0 || position_x > 1380.0f || position_y > 960.0) {
                 retire();
@@ -2384,10 +2364,8 @@ void TenshiObject::update_action()
                     SPAWN_UNPARENTED_WITH(TenshiStoryObjectWorldOverlook, 1,
                                           story_world_overlook_params);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             break;
         case 1:
@@ -2616,10 +2594,8 @@ void TenshiObject::update_action()
                     SPAWN_UNPARENTED_WITH(TenshiStoryObjectScarletWeatherRhapsody, 1,
                                           story_scarlet_weather_rhapsody_params_burst);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             if (position_x < -100.0 || position_x > 1380.0f || position_y > 960.0) {
                 retire();
@@ -2925,16 +2901,12 @@ void TenshiObject::update_action()
                                 flag_4 = 1;
                                 return;
                             }
-                            {
-                                retire();
-                                return;
-                            }
+                            retire();
+                            return;
                         }
                     }
-                    {
-                        fill_x = sequence_index * 160;
-                        fill_stage_surface_range(fill_x, 159.0 + fill_x, position_y);
-                    }
+                    fill_x = sequence_index * 160;
+                    fill_stage_surface_range(fill_x, 159.0 + fill_x, position_y);
                     owner_character->terrain_segment_heights[sequence_index] = position_y;
                 } else {
                     aux_sprite->position_y = -owner_character->terrain_backdrop_shift;
@@ -3071,15 +3043,11 @@ void TenshiObject::update_action()
                 if (position_y <= 0.0) {
                     fill_x = sequence_index * 160;
                     fill_stage_surface_range(fill_x, 159.0 + fill_x, 0);
-                    {
-                        retire();
-                        return;
-                    }
+                    retire();
+                    return;
                 }
-                {
-                    fill_x = sequence_index * 160;
-                    fill_stage_surface_range(fill_x, 159.0 + fill_x, position_y);
-                }
+                fill_x = sequence_index * 160;
+                fill_stage_surface_range(fill_x, 159.0 + fill_x, position_y);
                 owner_character->terrain_segment_heights[sequence_index] = position_y;
             } else {
                 if (position_y < owner_character->terrain_segment_heights[sequence_index]) {
@@ -3193,10 +3161,8 @@ void TenshiObject::update_action()
             }
             position_y = owner_character->terrain_segment_heights[sequence_index];
             position_x = (sequence_index * 160) + 80.0;
-            {
-                fill_x = sequence_index * 160;
-                fill_stage_surface_range(fill_x, 159.0 + fill_x, position_y);
-            }
+            fill_x = sequence_index * 160;
+            fill_stage_surface_range(fill_x, 159.0 + fill_x, position_y);
             if (flag_1 == 0) {
                 if (owner_character->current_action == FighterDefeated &&
                     owner_character->count_0 == 0 && sequence_time % 8 == 0) {

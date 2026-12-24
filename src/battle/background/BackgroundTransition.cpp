@@ -51,20 +51,16 @@ void BackgroundBase::step_transition()
             fade_alpha = 1.0f;
             fade_state = FADE_OPAQUE;
         }
-        {
-            count = detail_sprites.size();
-            for (; i < count; ++i) {
-                unsigned alpha = fade_alpha * 255.0;
-                detail_sprites[i].set_color((alpha << 24) | 0x00ffffffu);
-            }
+        count = detail_sprites.size();
+        for (; i < count; ++i) {
+            unsigned alpha = fade_alpha * 255.0;
+            detail_sprites[i].set_color((alpha << 24) | 0x00ffffffu);
         }
         i = 0;
-        {
-            count = tile_sprites.size();
-            for (; i < count; ++i) {
-                unsigned alpha = fade_alpha * 255.0;
-                tile_sprites[i].set_color((alpha << 24) | 0x00ffffffu);
-            }
+        count = tile_sprites.size();
+        for (; i < count; ++i) {
+            unsigned alpha = fade_alpha * 255.0;
+            tile_sprites[i].set_color((alpha << 24) | 0x00ffffffu);
         }
         break;
 
@@ -75,20 +71,16 @@ void BackgroundBase::step_transition()
             fade_alpha = 0.0f;
             fade_state = FADE_TRANSPARENT;
         }
-        {
-            count = detail_sprites.size();
-            for (; i < count; ++i) {
-                unsigned alpha = fade_alpha * 255.0;
-                detail_sprites[i].set_color((alpha << 24) | 0x00ffffffu);
-            }
+        count = detail_sprites.size();
+        for (; i < count; ++i) {
+            unsigned alpha = fade_alpha * 255.0;
+            detail_sprites[i].set_color((alpha << 24) | 0x00ffffffu);
         }
         i = 0;
-        {
-            count = tile_sprites.size();
-            for (; i < count; ++i) {
-                unsigned alpha = fade_alpha * 255.0;
-                tile_sprites[i].set_color((alpha << 24) | 0x00ffffffu);
-            }
+        count = tile_sprites.size();
+        for (; i < count; ++i) {
+            unsigned alpha = fade_alpha * 255.0;
+            tile_sprites[i].set_color((alpha << 24) | 0x00ffffffu);
         }
         break;
     }

@@ -556,10 +556,8 @@ void Iku::update_action()
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
-                {
-                    restore_surface_motion();
-                    return;
-                }
+                restore_surface_motion();
+                return;
             }
         }
         advance_animation();
@@ -582,10 +580,8 @@ void Iku::update_action()
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
-                {
-                    restore_surface_motion();
-                    return;
-                }
+                restore_surface_motion();
+                return;
             }
         }
         advance_animation();
@@ -608,10 +604,8 @@ void Iku::update_action()
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
-                {
-                    restore_surface_motion();
-                    return;
-                }
+                restore_surface_motion();
+                return;
             }
         }
         advance_animation();
@@ -1194,10 +1188,8 @@ void Iku::update_action()
             resolve_stage_surface_landing_transition();
         if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
-            {
-                restore_surface_motion();
-                return;
-            }
+            restore_surface_motion();
+            return;
         }
         if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0f) {
             if (melee_ward_ticks > 0)
@@ -1397,351 +1389,308 @@ void Iku::update_action()
     }
 
     case FighterAttackA: {
-        {
-            resolve_stage_surface_landing_transition();
+        resolve_stage_surface_landing_transition();
 
-            if (try_directional_high_jump(0))
-                return;
-            {
-                bool braking = carry_dash_momentum != 0;
-                if (braking) {
-                    velocity_x -= 0.5;
-                    if (velocity_x < 0.0f) {
-                        velocity_x = 0.0f;
-                        carry_dash_momentum = 0;
-                    }
-                }
-            }
-
-            advance_or_action(FighterStand);
-            if (middle_frame(4)) {
-                float params[3] = {0.0f, 0.0f, 6.0f};
-                spawn_middle(IkuObjectMelee, 96, 129.0, params);
-                play_shared_sound(SystemSoundSwingLight);
-                carry_dash_momentum = 0;
-            }
-
+        if (try_directional_high_jump(0))
             return;
-        }
-    }
-
-    case FighterAttackFarA: {
         {
-            resolve_stage_surface_landing_transition();
-
-            if (try_directional_high_jump(0))
-                return;
-            {
-                bool braking = carry_dash_momentum != 0;
-                if (braking) {
-                    velocity_x -= 0.5;
-                    if (velocity_x < 0.0f) {
-                        velocity_x = 0.0f;
-                        carry_dash_momentum = 0;
-                    }
-                }
-                if (frame_index > 4)
-                    middle_decelerate(1.5);
-            }
-
-            advance_or_action(FighterStand);
-
-            {
-                if (middle_frame(3))
-                    velocity_x = 10.0f;
-                if (middle_frame(4)) {
-                    middle_ring(IkuObjectHagoromoWaterB, 155, 25.0f, false);
-                    play_shared_sound(SystemSoundSwingMedium);
+            bool braking = carry_dash_momentum != 0;
+            if (braking) {
+                velocity_x -= 0.5;
+                if (velocity_x < 0.0f) {
+                    velocity_x = 0.0f;
                     carry_dash_momentum = 0;
                 }
             }
-
-            return;
         }
+
+        advance_or_action(FighterStand);
+        if (middle_frame(4)) {
+            float params[3] = {0.0f, 0.0f, 6.0f};
+            spawn_middle(IkuObjectMelee, 96, 129.0, params);
+            play_shared_sound(SystemSoundSwingLight);
+            carry_dash_momentum = 0;
+        }
+
+        return;
+    }
+
+    case FighterAttackFarA: {
+        resolve_stage_surface_landing_transition();
+
+        if (try_directional_high_jump(0))
+            return;
+        {
+            bool braking = carry_dash_momentum != 0;
+            if (braking) {
+                velocity_x -= 0.5;
+                if (velocity_x < 0.0f) {
+                    velocity_x = 0.0f;
+                    carry_dash_momentum = 0;
+                }
+            }
+            if (frame_index > 4)
+                middle_decelerate(1.5);
+        }
+
+        advance_or_action(FighterStand);
+
+        if (middle_frame(3))
+            velocity_x = 10.0f;
+        if (middle_frame(4)) {
+            middle_ring(IkuObjectHagoromoWaterB, 155, 25.0f, false);
+            play_shared_sound(SystemSoundSwingMedium);
+            carry_dash_momentum = 0;
+        }
+
+        return;
     }
 
     case FighterAttack6A: {
-        {
-            resolve_stage_surface_landing_transition();
+        resolve_stage_surface_landing_transition();
 
-            if (try_directional_high_jump(1))
-                return;
+        if (try_directional_high_jump(1))
+            return;
 
-            {
-                if (input_a == 0)
-                    button_held = 0;
-                if (sequence_index == 0) {
-                    if (velocity_x > 0.0f)
-                        velocity_x -= 0.5;
-                    if (velocity_x < 0.0f)
-                        velocity_x = 0.0f;
-                }
-                if (sequence_index == 1) {
-                    if (velocity_x > 0.0f)
-                        velocity_x -= 1.0;
-                    if (velocity_x < 0.0f)
-                        velocity_x = 0.0f;
-                }
-            }
+        if (input_a == 0)
+            button_held = 0;
+        if (sequence_index == 0) {
+            if (velocity_x > 0.0f)
+                velocity_x -= 0.5;
+            if (velocity_x < 0.0f)
+                velocity_x = 0.0f;
+        }
+        if (sequence_index == 1) {
+            if (velocity_x > 0.0f)
+                velocity_x -= 1.0;
+            if (velocity_x < 0.0f)
+                velocity_x = 0.0f;
+        }
 
-            advance_or_action(FighterStand);
+        advance_or_action(FighterStand);
 
-            {
-                if (sequence_entry(1)) {
-                    set_action(FighterStand);
-                    return;
-                }
-                if (sequence_index == 0) {
-                    if (middle_frame(5)) {
-                        if (button_held) {
-                            next_sequence_block();
-                            emit_effect(CommonEffectShockwave, position_x, position_y + 150.0,
-                                        facing, 1);
-                            return;
-                        }
-                        velocity_x = 11.0f;
-                    }
-                    if (middle_frame(6)) {
-                        play_shared_sound(SystemSoundSwingHeavy);
-                        middle_ring(IkuObjectHagoromoWaterB, 125, 25.0f, false);
-                    }
-                }
-                if (sequence_index == 1) {
-                    if (middle_frame(1))
-                        velocity_x = 20.0f;
-                    if (middle_frame(2)) {
-                        play_shared_sound(SystemSoundSwingHeavy);
-                        middle_ring(IkuObjectHagoromoWaterB, 125, 25.0f, false);
-                    }
-                }
-            }
-
+        if (sequence_entry(1)) {
+            set_action(FighterStand);
             return;
         }
+        if (sequence_index == 0) {
+            if (middle_frame(5)) {
+                if (button_held) {
+                    next_sequence_block();
+                    emit_effect(CommonEffectShockwave, position_x, position_y + 150.0, facing, 1);
+                    return;
+                }
+                velocity_x = 11.0f;
+            }
+            if (middle_frame(6)) {
+                play_shared_sound(SystemSoundSwingHeavy);
+                middle_ring(IkuObjectHagoromoWaterB, 125, 25.0f, false);
+            }
+        }
+        if (sequence_index == 1) {
+            if (middle_frame(1))
+                velocity_x = 20.0f;
+            if (middle_frame(2)) {
+                play_shared_sound(SystemSoundSwingHeavy);
+                middle_ring(IkuObjectHagoromoWaterB, 125, 25.0f, false);
+            }
+        }
+
+        return;
     }
 
     case FighterAttack2A: {
-        {
-            resolve_stage_surface_landing_transition();
+        resolve_stage_surface_landing_transition();
 
-            if (try_directional_high_jump(0))
-                return;
-            {
-                bool braking = carry_dash_momentum > 0;
-                if (braking) {
-                    velocity_x -= 0.6f;
-                    if (velocity_x < 0.0f) {
-                        velocity_x = 0.0f;
-                        carry_dash_momentum = 0;
-                    }
+        if (try_directional_high_jump(0))
+            return;
+        {
+            bool braking = carry_dash_momentum > 0;
+            if (braking) {
+                velocity_x -= 0.6f;
+                if (velocity_x < 0.0f) {
+                    velocity_x = 0.0f;
+                    carry_dash_momentum = 0;
                 }
             }
-
-            advance_or_action(FighterCrouch);
-
-            if (middle_frame(5))
-                play_shared_sound(SystemSoundSwingMedium);
-
-            return;
         }
+
+        advance_or_action(FighterCrouch);
+
+        if (middle_frame(5))
+            play_shared_sound(SystemSoundSwingMedium);
+
+        return;
     }
 
     case FighterAttack3A: {
-        {
-            resolve_stage_surface_landing_transition();
+        resolve_stage_surface_landing_transition();
 
-            if (try_directional_high_jump(1))
-                return;
+        if (try_directional_high_jump(1))
+            return;
 
-            {
-                if (input_a == 0)
-                    button_held = 0;
-                middle_decelerate(0.5);
-            }
+        if (input_a == 0)
+            button_held = 0;
+        middle_decelerate(0.5);
 
-            advance_or_action(FighterCrouch);
+        advance_or_action(FighterCrouch);
 
-            {
-                if (sequence_entry(1)) {
-                    set_action(FighterCrouch);
-                    return;
-                }
-                if (sequence_index == 0) {
-                    if (middle_frame(3) && button_held == 1) {
-                        next_sequence_block();
-                        emit_effect(CommonEffectShockwave, (signed_facing() * 11) + position_x,
-                                    position_y + 88.0, facing, 1);
-                        return;
-                    }
-                    if (middle_frame(4)) {
-                        velocity_x = 15.0f;
-                        play_shared_sound(SystemSoundSwingHeavy);
-                    }
-                    if (middle_frame(5))
-                        velocity_x = 7.5f;
-                }
-                if (sequence_index == 1) {
-                    if (middle_frame(2)) {
-                        velocity_x = 25.0f;
-                        play_shared_sound(SystemSoundSwingHeavy);
-                    }
-                    if (middle_frame(3)) {
-                        velocity_x = 10.0f;
-                        middle_ring(IkuObjectHagoromoWaterB, 155, 25.0f, false);
-                    }
-                }
-            }
-
+        if (sequence_entry(1)) {
+            set_action(FighterCrouch);
             return;
         }
+        if (sequence_index == 0) {
+            if (middle_frame(3) && button_held == 1) {
+                next_sequence_block();
+                emit_effect(CommonEffectShockwave, (signed_facing() * 11) + position_x,
+                            position_y + 88.0, facing, 1);
+                return;
+            }
+            if (middle_frame(4)) {
+                velocity_x = 15.0f;
+                play_shared_sound(SystemSoundSwingHeavy);
+            }
+            if (middle_frame(5))
+                velocity_x = 7.5f;
+        }
+        if (sequence_index == 1) {
+            if (middle_frame(2)) {
+                velocity_x = 25.0f;
+                play_shared_sound(SystemSoundSwingHeavy);
+            }
+            if (middle_frame(3)) {
+                velocity_x = 10.0f;
+                middle_ring(IkuObjectHagoromoWaterB, 155, 25.0f, false);
+            }
+        }
+
+        return;
     }
 
     case FighterDashAttackA: {
-        {
-            resolve_stage_surface_landing_transition();
+        resolve_stage_surface_landing_transition();
 
-            if (try_directional_high_jump(1))
-                return;
-
-            if (frame_index >= 4)
-                middle_decelerate(0.5);
-
-            advance_or_action(FighterStand);
-
-            if (middle_frame(4))
-                play_shared_sound(SystemSoundSwingHeavy);
-
+        if (try_directional_high_jump(1))
             return;
-        }
+
+        if (frame_index >= 4)
+            middle_decelerate(0.5);
+
+        advance_or_action(FighterStand);
+
+        if (middle_frame(4))
+            play_shared_sound(SystemSoundSwingHeavy);
+
+        return;
     }
 
     case FighterAirAttackA: {
-        {
-            velocity_y -= acceleration_y;
-            if (has_crossed_stage_surface_while_descending()) {
-                set_action(FighterLand);
-                {
-                    position_y = stage_surface_height_at_x(this);
-                    acceleration_y = 0.0f;
-                    velocity_y = 0.0f;
-                }
-                return;
-            }
-
-            advance_or_action(FighterFall);
-            if ((sequence_index == 0) && frame_index == 4 && frame_timer == 0)
-                play_shared_sound(SystemSoundSwingMedium);
-
+        velocity_y -= acceleration_y;
+        if (has_crossed_stage_surface_while_descending()) {
+            set_action(FighterLand);
+            position_y = stage_surface_height_at_x(this);
+            acceleration_y = 0.0f;
+            velocity_y = 0.0f;
             return;
         }
+
+        advance_or_action(FighterFall);
+        if ((sequence_index == 0) && frame_index == 4 && frame_timer == 0)
+            play_shared_sound(SystemSoundSwingMedium);
+
+        return;
     }
 
     case FighterAirAttack6A: {
-        {
-            if (input_a == 0)
-                button_held = 0;
-            velocity_y -= acceleration_y;
-            if (has_crossed_stage_surface_while_descending()) {
-                set_action(FighterLand);
-                {
-                    restore_surface_motion();
-                    return;
-                }
-            }
-
-            advance_or_action(FighterFall);
-
-            {
-                if (sequence_entry(1)) {
-                    set_action(FighterFall);
-                    return;
-                }
-                if (sequence_index == 0) {
-                    if (middle_frame(2)) {
-                        velocity_x = 3.0f;
-                        velocity_y = 5.0f;
-                        acceleration_y = 0.3f;
-                    }
-                    if (middle_frame(4))
-                        play_shared_sound(SystemSoundSwingHeavy);
-                    if (middle_frame(7))
-                        acceleration_y = 0.6f;
-                }
-            }
-
+        if (input_a == 0)
+            button_held = 0;
+        velocity_y -= acceleration_y;
+        if (has_crossed_stage_surface_while_descending()) {
+            set_action(FighterLand);
+            restore_surface_motion();
             return;
         }
+
+        advance_or_action(FighterFall);
+
+        if (sequence_entry(1)) {
+            set_action(FighterFall);
+            return;
+        }
+        if (sequence_index == 0) {
+            if (middle_frame(2)) {
+                velocity_x = 3.0f;
+                velocity_y = 5.0f;
+                acceleration_y = 0.3f;
+            }
+            if (middle_frame(4))
+                play_shared_sound(SystemSoundSwingHeavy);
+            if (middle_frame(7))
+                acceleration_y = 0.6f;
+        }
+
+        return;
     }
 
     case FighterAirAttack2A: {
-        {
-            if (input_a == 0)
-                button_held = 0;
-            velocity_y -= acceleration_y;
-            if (has_crossed_stage_surface_while_descending()) {
-                set_action(FighterLand);
-                {
-                    restore_surface_motion();
-                    return;
-                }
-            }
-
-            advance_or_action(FighterFall);
-
-            {
-                if (sequence_entry(1)) {
-                    set_action(FighterFall);
-                    return;
-                }
-                if (sequence_index == 0) {
-                    if (middle_frame(4))
-                        play_shared_sound(SystemSoundSwingHeavy);
-                    if (middle_frame(7))
-                        acceleration_y = 0.6f;
-                }
-            }
-
+        if (input_a == 0)
+            button_held = 0;
+        velocity_y -= acceleration_y;
+        if (has_crossed_stage_surface_while_descending()) {
+            set_action(FighterLand);
+            restore_surface_motion();
             return;
         }
+
+        advance_or_action(FighterFall);
+
+        if (sequence_entry(1)) {
+            set_action(FighterFall);
+            return;
+        }
+        if (sequence_index == 0) {
+            if (middle_frame(4))
+                play_shared_sound(SystemSoundSwingHeavy);
+            if (middle_frame(7))
+                acceleration_y = 0.6f;
+        }
+
+        return;
     }
 
     case FighterAirAttack8A: {
-        {
-            velocity_y -= acceleration_y;
-            if (has_crossed_stage_surface_while_descending()) {
-                set_action(FighterLand);
-                {
-                    restore_surface_motion();
-                    return;
-                }
-            }
-            if (sequence_index == 1) {
-                velocity_x = velocity_0 * 0.3f;
-                velocity_y = velocity_0;
-                velocity_0 -= 1.0;
-                if (velocity_0 <= 4.0f)
-                    velocity_0 = 4.0f;
-                if (attack_state.remaining_hits > 0 && attack_state.collision_result != 0) {
-                    if (++count_0 >= 4) {
-                        attack_state.collision_result = 0;
-                        count_0 = 0;
-                    }
-                }
-                if (sequence_time >= 15) {
-                    next_sequence_block();
-                    acceleration_y = 0.6f;
-                    return;
-                }
-            }
-            advance_or_action(FighterFall);
-
-            if (sequence_entry(1)) {
-                velocity_0 = 15.0f;
-                acceleration_y = 0.0f;
-                play_shared_sound(SystemSoundSwingHeavy);
-            }
+        velocity_y -= acceleration_y;
+        if (has_crossed_stage_surface_while_descending()) {
+            set_action(FighterLand);
+            restore_surface_motion();
             return;
         }
+        if (sequence_index == 1) {
+            velocity_x = velocity_0 * 0.3f;
+            velocity_y = velocity_0;
+            velocity_0 -= 1.0;
+            if (velocity_0 <= 4.0f)
+                velocity_0 = 4.0f;
+            if (attack_state.remaining_hits > 0 && attack_state.collision_result != 0) {
+                if (++count_0 >= 4) {
+                    attack_state.collision_result = 0;
+                    count_0 = 0;
+                }
+            }
+            if (sequence_time >= 15) {
+                next_sequence_block();
+                acceleration_y = 0.6f;
+                return;
+            }
+        }
+        advance_or_action(FighterFall);
+
+        if (sequence_entry(1)) {
+            velocity_0 = 15.0f;
+            acceleration_y = 0.0f;
+            play_shared_sound(SystemSoundSwingHeavy);
+        }
+        return;
     }
 
     case FighterAirDiveAttack: {
@@ -1781,78 +1730,70 @@ void Iku::update_action()
     }
 
     case FighterAttackAA: {
-        {
-            resolve_stage_surface_landing_transition();
+        resolve_stage_surface_landing_transition();
 
-            if (try_directional_high_jump(0))
-                return;
-
-            if (frame_index > 1)
-                middle_decelerate(2.0);
-
-            advance_or_action(FighterStand);
-
-            if (middle_frame(5)) {
-                play_shared_sound(SystemSoundSwingMedium);
-                carry_dash_momentum = 0;
-            }
-
+        if (try_directional_high_jump(0))
             return;
+
+        if (frame_index > 1)
+            middle_decelerate(2.0);
+
+        advance_or_action(FighterStand);
+
+        if (middle_frame(5)) {
+            play_shared_sound(SystemSoundSwingMedium);
+            carry_dash_momentum = 0;
         }
+
+        return;
     }
 
     case FighterAttackAAA: {
-        {
-            resolve_stage_surface_landing_transition();
+        resolve_stage_surface_landing_transition();
 
-            if (try_directional_high_jump(0))
-                return;
-
-            if (frame_index > 3)
-                middle_decelerate(0.5);
-
-            advance_or_action(FighterStand);
-
-            if (middle_frame(5)) {
-                play_shared_sound(SystemSoundSwingMedium);
-                carry_dash_momentum = 0;
-            }
-            if (middle_frame(10)) {
-                play_shared_sound(SystemSoundSwingHeavy);
-                attack_state.collision_result = 0;
-                attack_state.remaining_hits = 1;
-            }
-
+        if (try_directional_high_jump(0))
             return;
+
+        if (frame_index > 3)
+            middle_decelerate(0.5);
+
+        advance_or_action(FighterStand);
+
+        if (middle_frame(5)) {
+            play_shared_sound(SystemSoundSwingMedium);
+            carry_dash_momentum = 0;
         }
+        if (middle_frame(10)) {
+            play_shared_sound(SystemSoundSwingHeavy);
+            attack_state.collision_result = 0;
+            attack_state.remaining_hits = 1;
+        }
+
+        return;
     }
 
     case FighterAttackAAAA: {
-        {
-            resolve_stage_surface_landing_transition();
+        resolve_stage_surface_landing_transition();
 
-            if (try_directional_high_jump(1))
-                return;
-
-            if (frame_index > 5)
-                middle_decelerate(3.0);
-            advance_or_action(FighterStand);
-
-            {
-                if (middle_frame(5)) {
-                    play_shared_sound(SystemSoundSwingHeavy);
-                    velocity_x = 15.0f;
-                    carry_dash_momentum = 0;
-                }
-                if (middle_frame(6)) {
-                    float params[3] = {0.0f, 0.0f, 5.0f};
-                    spawn_middle(IkuObjectMelee, 166, 137.0, params);
-                }
-                if (middle_frame(7))
-                    velocity_x = 0.0f;
-            }
+        if (try_directional_high_jump(1))
             return;
+
+        if (frame_index > 5)
+            middle_decelerate(3.0);
+        advance_or_action(FighterStand);
+
+        if (middle_frame(5)) {
+            play_shared_sound(SystemSoundSwingHeavy);
+            velocity_x = 15.0f;
+            carry_dash_momentum = 0;
         }
+        if (middle_frame(6)) {
+            float params[3] = {0.0f, 0.0f, 5.0f};
+            spawn_middle(IkuObjectMelee, 166, 137.0, params);
+        }
+        if (middle_frame(7))
+            velocity_x = 0.0f;
+        return;
     }
 
     case FighterShotB: {
@@ -2071,105 +2012,97 @@ void Iku::update_action()
     }
 
     case FighterAirShot4B: {
-        {
-            velocity_y -= acceleration_y;
-            if (has_crossed_stage_surface_while_descending()) {
-                set_action(FighterLand);
-                {
-                    zero_velocity_acceleration();
-                    position_y = stage_surface_height_at_x(this);
-                }
-                return;
-            }
-
-            advance_or_action(FighterFall);
-
+        velocity_y -= acceleration_y;
+        if (has_crossed_stage_surface_while_descending()) {
+            set_action(FighterLand);
+            zero_velocity_acceleration();
+            position_y = stage_surface_height_at_x(this);
             return;
         }
+
+        advance_or_action(FighterFall);
+
+        return;
     }
 
     case FighterShotC: {
-        {
-            resolve_stage_surface_landing_transition();
-            if (input_c == 0)
-                button_held = 0;
+        resolve_stage_surface_landing_transition();
+        if (input_c == 0)
+            button_held = 0;
 
-            advance_or_action(FighterStand);
-            if (sequence_entry(1)) {
-                set_action(FighterStand);
-                return;
-            }
-            if (sequence_index == 0) {
-                if (frame_timer == 0) {
-                    if (frame_index == 5 && button_held) {
-                        float x = position_x;
-                        emit_effect(CommonEffectShockwave, x, position_y + 160.0, facing, 1);
-                        next_sequence_block();
-                    }
-                    if (middle_frame(6)) {
-                        attack_state.collision_result = CollisionHitConfirm;
-                        middle_cost(60, 50);
-
-                        play_character_sound(1);
-                        {
-                            float params[3] = {0.0f, 15.0f, 0.0f};
-                            spawn_middle(IkuObjectShotC, 130, 140.0, params);
-                        }
-                    }
+        advance_or_action(FighterStand);
+        if (sequence_entry(1)) {
+            set_action(FighterStand);
+            return;
+        }
+        if (sequence_index == 0) {
+            if (frame_timer == 0) {
+                if (frame_index == 5 && button_held) {
+                    float x = position_x;
+                    emit_effect(CommonEffectShockwave, x, position_y + 160.0, facing, 1);
+                    next_sequence_block();
                 }
-            }
-            if (sequence_index == 1) {
-                if (middle_frame(2)) {
-                    middle_cost(60, 50);
+                if (middle_frame(6)) {
                     attack_state.collision_result = CollisionHitConfirm;
+                    middle_cost(60, 50);
+
                     play_character_sound(1);
                     {
-                        float params[3] = {0.0f, 22.5f, 0.0f};
+                        float params[3] = {0.0f, 15.0f, 0.0f};
                         spawn_middle(IkuObjectShotC, 130, 140.0, params);
                     }
                 }
             }
-            return;
         }
+        if (sequence_index == 1) {
+            if (middle_frame(2)) {
+                middle_cost(60, 50);
+                attack_state.collision_result = CollisionHitConfirm;
+                play_character_sound(1);
+                {
+                    float params[3] = {0.0f, 22.5f, 0.0f};
+                    spawn_middle(IkuObjectShotC, 130, 140.0, params);
+                }
+            }
+        }
+        return;
     }
 
     case FighterShot6C: {
-        {
-            resolve_stage_surface_landing_transition();
-            if (input_c == 0)
-                button_held = 0;
+        resolve_stage_surface_landing_transition();
+        if (input_c == 0)
+            button_held = 0;
 
-            advance_or_action(FighterStand);
-            if (sequence_entry(1)) {
-                set_action(FighterStand);
-                return;
-            }
-            if (sequence_index == 0) {
-                if (frame_timer == 0) {
-                    if (frame_index == 5 && button_held) {
-                        float x = position_x;
-                        emit_effect(CommonEffectShockwave, x, position_y + 160.0, facing, 1);
-                        next_sequence_block();
-                    }
-                    if (middle_frame(6)) {
-                        attack_state.collision_result = CollisionHitConfirm;
-                        middle_cost(60, 50);
-
-                        play_character_sound(1);
-                        middle_scatter_shot_c(false);
-                    }
-                }
-            }
-            if (sequence_index == 1) {
-                if (middle_frame(2)) {
-                    middle_cost(60, 50);
-                    attack_state.collision_result = CollisionHitConfirm;
-                    play_character_sound(1);
-                    middle_scatter_shot_c(true);
-                }
-            }
+        advance_or_action(FighterStand);
+        if (sequence_entry(1)) {
+            set_action(FighterStand);
             return;
         }
+        if (sequence_index == 0) {
+            if (frame_timer == 0) {
+                if (frame_index == 5 && button_held) {
+                    float x = position_x;
+                    emit_effect(CommonEffectShockwave, x, position_y + 160.0, facing, 1);
+                    next_sequence_block();
+                }
+                if (middle_frame(6)) {
+                    attack_state.collision_result = CollisionHitConfirm;
+                    middle_cost(60, 50);
+
+                    play_character_sound(1);
+                    middle_scatter_shot_c(false);
+                }
+            }
+        }
+        if (sequence_index == 1) {
+            if (middle_frame(2)) {
+                middle_cost(60, 50);
+                attack_state.collision_result = CollisionHitConfirm;
+                play_character_sound(1);
+                middle_scatter_shot_c(true);
+            }
+        }
+        return;
     }
 
     case FighterShot2C: {
@@ -2179,12 +2112,10 @@ void Iku::update_action()
             if (velocity_x < 1.0f)
                 velocity_x = 1.0f;
             if (has_crossed_stage_surface_while_descending()) {
-                {
-                    zero_velocity_acceleration();
-                    position_y = stage_surface_height_at_x(this);
-                    select_sequence(2);
-                    return;
-                }
+                zero_velocity_acceleration();
+                position_y = stage_surface_height_at_x(this);
+                select_sequence(2);
+                return;
             }
         } else
             resolve_stage_surface_landing_transition();
@@ -2208,246 +2139,230 @@ void Iku::update_action()
     }
 
     case FighterAirShotC: {
-        {
-            if (sequence_index == 2)
-                resolve_stage_surface_landing_transition();
-            if (input_c == 0)
-                button_held = 0;
-            if (sequence_index < 2) {
-                velocity_y -= acceleration_y;
-                if (has_crossed_stage_surface_while_descending()) {
-                    select_sequence(2);
-                    {
-                        restore_surface_motion();
-                        return;
-                    }
-                }
-            }
-            advance_or_action(FighterStand);
-            if (sequence_entry(1)) {
-                set_action(FighterFall);
+        if (sequence_index == 2)
+            resolve_stage_surface_landing_transition();
+        if (input_c == 0)
+            button_held = 0;
+        if (sequence_index < 2) {
+            velocity_y -= acceleration_y;
+            if (has_crossed_stage_surface_while_descending()) {
+                select_sequence(2);
+                restore_surface_motion();
                 return;
             }
-            if (sequence_entry(2)) {
-                set_action(FighterFall);
-                return;
-            }
-            if (sequence_index == 0) {
-                if (frame_timer == 0 && frame_index == 5 && button_held) {
-                    emit_effect(CommonEffectShockwave, position_x, position_y + 155.0, facing, 1);
-                    next_sequence_block();
-                }
-                if (middle_frame(6)) {
-                    middle_cost(60, 50);
-                    attack_state.collision_result = CollisionHitConfirm;
-                    play_character_sound(1);
-                    {
-                        float params[3] = {0.0f, 15.0f, 0.0f};
-                        spawn_middle(IkuObjectShotC, 130, 145.0, params);
-                    }
-                }
-                if (middle_frame(9))
-                    acceleration_y = 0.5f;
-            }
-            if (sequence_index == 1) {
-                if (middle_frame(2)) {
-                    middle_cost(60, 50);
-                    attack_state.collision_result = CollisionHitConfirm;
-                    play_character_sound(1);
-                    {
-                        float params[3] = {0.0f, 22.5f, 0.0f};
-                        spawn_middle(IkuObjectShotC, 130, 145.0, params);
-                    }
-                }
-                if (middle_frame(5))
-                    acceleration_y = 0.5f;
-            }
+        }
+        advance_or_action(FighterStand);
+        if (sequence_entry(1)) {
+            set_action(FighterFall);
             return;
         }
+        if (sequence_entry(2)) {
+            set_action(FighterFall);
+            return;
+        }
+        if (sequence_index == 0) {
+            if (frame_timer == 0 && frame_index == 5 && button_held) {
+                emit_effect(CommonEffectShockwave, position_x, position_y + 155.0, facing, 1);
+                next_sequence_block();
+            }
+            if (middle_frame(6)) {
+                middle_cost(60, 50);
+                attack_state.collision_result = CollisionHitConfirm;
+                play_character_sound(1);
+                {
+                    float params[3] = {0.0f, 15.0f, 0.0f};
+                    spawn_middle(IkuObjectShotC, 130, 145.0, params);
+                }
+            }
+            if (middle_frame(9))
+                acceleration_y = 0.5f;
+        }
+        if (sequence_index == 1) {
+            if (middle_frame(2)) {
+                middle_cost(60, 50);
+                attack_state.collision_result = CollisionHitConfirm;
+                play_character_sound(1);
+                {
+                    float params[3] = {0.0f, 22.5f, 0.0f};
+                    spawn_middle(IkuObjectShotC, 130, 145.0, params);
+                }
+            }
+            if (middle_frame(5))
+                acceleration_y = 0.5f;
+        }
+        return;
     }
 
     case FighterAirShot6C: {
-        {
-            if (sequence_index == 2)
-                resolve_stage_surface_landing_transition();
-            if (input_c == 0)
-                button_held = 0;
-            if (sequence_index < 2) {
-                velocity_y -= acceleration_y;
-                if (has_crossed_stage_surface_while_descending()) {
-                    select_sequence(2);
-                    {
-                        restore_surface_motion();
-                        return;
-                    }
-                }
-            }
-            advance_or_action(FighterStand);
-            if (sequence_entry(1)) {
-                set_action(FighterFall);
+        if (sequence_index == 2)
+            resolve_stage_surface_landing_transition();
+        if (input_c == 0)
+            button_held = 0;
+        if (sequence_index < 2) {
+            velocity_y -= acceleration_y;
+            if (has_crossed_stage_surface_while_descending()) {
+                select_sequence(2);
+                restore_surface_motion();
                 return;
             }
-            if (sequence_entry(2)) {
-                set_action(FighterFall);
-                return;
-            }
-            if (sequence_index == 0) {
-                if (frame_timer == 0 && frame_index == 5 && button_held) {
-                    emit_effect(CommonEffectShockwave, position_x, position_y + 155.0, facing, 1);
-                    next_sequence_block();
-                }
-                if (middle_frame(6)) {
-                    attack_state.collision_result = CollisionHitConfirm;
-                    middle_cost(60, 50);
-
-                    play_character_sound(1);
-                    middle_scatter_shot_c(false);
-                }
-                if (middle_frame(9))
-                    acceleration_y = 0.5f;
-            }
-            if (sequence_index == 1) {
-                if (middle_frame(2)) {
-                    middle_cost(60, 50);
-                    attack_state.collision_result = CollisionHitConfirm;
-                    play_character_sound(1);
-                    middle_scatter_shot_c(true);
-                }
-                if (middle_frame(5))
-                    acceleration_y = 0.5f;
-            }
+        }
+        advance_or_action(FighterStand);
+        if (sequence_entry(1)) {
+            set_action(FighterFall);
             return;
         }
+        if (sequence_entry(2)) {
+            set_action(FighterFall);
+            return;
+        }
+        if (sequence_index == 0) {
+            if (frame_timer == 0 && frame_index == 5 && button_held) {
+                emit_effect(CommonEffectShockwave, position_x, position_y + 155.0, facing, 1);
+                next_sequence_block();
+            }
+            if (middle_frame(6)) {
+                attack_state.collision_result = CollisionHitConfirm;
+                middle_cost(60, 50);
+
+                play_character_sound(1);
+                middle_scatter_shot_c(false);
+            }
+            if (middle_frame(9))
+                acceleration_y = 0.5f;
+        }
+        if (sequence_index == 1) {
+            if (middle_frame(2)) {
+                middle_cost(60, 50);
+                attack_state.collision_result = CollisionHitConfirm;
+                play_character_sound(1);
+                middle_scatter_shot_c(true);
+            }
+            if (middle_frame(5))
+                acceleration_y = 0.5f;
+        }
+        return;
     }
 
     case FighterAirShot2C: {
-        {
-            if (sequence_index == 2)
-                resolve_stage_surface_landing_transition();
-            if (input_c == 0)
-                button_held = 0;
-            if (sequence_index < 2) {
-                velocity_y -= acceleration_y;
-                if (has_crossed_stage_surface_while_descending()) {
-                    select_sequence(2);
-                    {
-                        restore_surface_motion();
-                        return;
-                    }
-                }
-            }
-            advance_or_action(FighterStand);
-            if (sequence_entry(1)) {
-                set_action(FighterFall);
+        if (sequence_index == 2)
+            resolve_stage_surface_landing_transition();
+        if (input_c == 0)
+            button_held = 0;
+        if (sequence_index < 2) {
+            velocity_y -= acceleration_y;
+            if (has_crossed_stage_surface_while_descending()) {
+                select_sequence(2);
+                restore_surface_motion();
                 return;
             }
-            if (sequence_entry(2)) {
-                set_action(FighterFall);
-                return;
-            }
-            if (sequence_index == 0) {
-                if (frame_timer == 0 && frame_index == 3 && button_held) {
-                    emit_effect(CommonEffectShockwave, position_x - (signed_facing() * 47),
-                                position_y + 132.0, facing, 1);
-                    next_sequence_block();
-                    return;
-                }
-                if (middle_frame(4)) {
-                    middle_cost(60, 50);
-                    attack_state.collision_result = CollisionHitConfirm;
-                    play_character_sound(1);
-                    {
-                        float params[3] = {30.0f, 15.0f, 5.0f};
-                        spawn_middle(IkuObjectShotC, 62, 114.0, params);
-                    }
-                }
-                if (middle_frame(7))
-                    acceleration_y = 0.5f;
-            }
-            if (sequence_index == 1) {
-                if (middle_frame(2)) {
-                    middle_cost(60, 50);
-                    attack_state.collision_result = CollisionHitConfirm;
-                    play_character_sound(1);
-                    {
-                        float params[3] = {30.0f, 15.0f, 5.0f};
-                        spawn_middle(IkuObjectShotC, 62, 114.0, params);
-                        params[SpawnParamHeading] = 50.0f;
-                        params[SpawnParamSpeed] = 15.0f;
-                        params[SpawnParamVariant] = 5.0f;
-                        spawn_middle(IkuObjectShotC, 62, 114.0, params);
-                    }
-                }
-                if (middle_frame(6))
-                    acceleration_y = 0.5f;
-            }
+        }
+        advance_or_action(FighterStand);
+        if (sequence_entry(1)) {
+            set_action(FighterFall);
             return;
         }
+        if (sequence_entry(2)) {
+            set_action(FighterFall);
+            return;
+        }
+        if (sequence_index == 0) {
+            if (frame_timer == 0 && frame_index == 3 && button_held) {
+                emit_effect(CommonEffectShockwave, position_x - (signed_facing() * 47),
+                            position_y + 132.0, facing, 1);
+                next_sequence_block();
+                return;
+            }
+            if (middle_frame(4)) {
+                middle_cost(60, 50);
+                attack_state.collision_result = CollisionHitConfirm;
+                play_character_sound(1);
+                {
+                    float params[3] = {30.0f, 15.0f, 5.0f};
+                    spawn_middle(IkuObjectShotC, 62, 114.0, params);
+                }
+            }
+            if (middle_frame(7))
+                acceleration_y = 0.5f;
+        }
+        if (sequence_index == 1) {
+            if (middle_frame(2)) {
+                middle_cost(60, 50);
+                attack_state.collision_result = CollisionHitConfirm;
+                play_character_sound(1);
+                {
+                    float params[3] = {30.0f, 15.0f, 5.0f};
+                    spawn_middle(IkuObjectShotC, 62, 114.0, params);
+                    params[SpawnParamHeading] = 50.0f;
+                    params[SpawnParamSpeed] = 15.0f;
+                    params[SpawnParamVariant] = 5.0f;
+                    spawn_middle(IkuObjectShotC, 62, 114.0, params);
+                }
+            }
+            if (middle_frame(6))
+                acceleration_y = 0.5f;
+        }
+        return;
     }
 
     case IkuShot4C: {
-        {
-            if (sequence_index == 2)
-                resolve_stage_surface_landing_transition();
-            if (input_c == 0)
-                button_held = 0;
-            if (sequence_index < 2) {
-                velocity_y -= acceleration_y;
-                if (has_crossed_stage_surface_while_descending()) {
-                    select_sequence(2);
-                    {
-                        restore_surface_motion();
-                        return;
-                    }
-                }
-            }
-            advance_or_action(FighterStand);
-            if (sequence_entry(1)) {
-                set_action(FighterFall);
+        if (sequence_index == 2)
+            resolve_stage_surface_landing_transition();
+        if (input_c == 0)
+            button_held = 0;
+        if (sequence_index < 2) {
+            velocity_y -= acceleration_y;
+            if (has_crossed_stage_surface_while_descending()) {
+                select_sequence(2);
+                restore_surface_motion();
                 return;
             }
-            if (sequence_entry(2)) {
-                set_action(FighterFall);
-                return;
-            }
-            if (sequence_index == 0) {
-                if (frame_timer == 0 && frame_index == 3 && button_held) {
-                    emit_effect(CommonEffectShockwave, position_x - (signed_facing() * 47),
-                                position_y + 132.0, facing, 1);
-                    next_sequence_block();
-                    return;
-                }
-                if (middle_frame(4)) {
-                    middle_cost(60, 50);
-                    attack_state.collision_result = CollisionHitConfirm;
-                    play_character_sound(1);
-                    {
-                        float params[3] = {50.0f, 15.0f, 5.0f};
-                        spawn_middle(IkuObjectShotC, 46, 106.0, params);
-                    }
-                }
-                if (middle_frame(7))
-                    acceleration_y = 0.5f;
-            }
-            if (sequence_index == 1) {
-                if (middle_frame(2)) {
-                    middle_cost(60, 50);
-                    attack_state.collision_result = CollisionHitConfirm;
-                    play_character_sound(1);
-                    {
-                        float params[3] = {50.0f, 15.0f, 5.0f};
-                        spawn_middle(IkuObjectShotC, 46, 106.0, params);
-                        params[SpawnParamHeading] = 70.0f;
-                        params[SpawnParamSpeed] = 15.0f;
-                        params[SpawnParamVariant] = 5.0f;
-                        spawn_middle(IkuObjectShotC, 46, 106.0, params);
-                    }
-                }
-                if (middle_frame(6))
-                    acceleration_y = 0.5f;
-            }
+        }
+        advance_or_action(FighterStand);
+        if (sequence_entry(1)) {
+            set_action(FighterFall);
             return;
         }
+        if (sequence_entry(2)) {
+            set_action(FighterFall);
+            return;
+        }
+        if (sequence_index == 0) {
+            if (frame_timer == 0 && frame_index == 3 && button_held) {
+                emit_effect(CommonEffectShockwave, position_x - (signed_facing() * 47),
+                            position_y + 132.0, facing, 1);
+                next_sequence_block();
+                return;
+            }
+            if (middle_frame(4)) {
+                middle_cost(60, 50);
+                attack_state.collision_result = CollisionHitConfirm;
+                play_character_sound(1);
+                {
+                    float params[3] = {50.0f, 15.0f, 5.0f};
+                    spawn_middle(IkuObjectShotC, 46, 106.0, params);
+                }
+            }
+            if (middle_frame(7))
+                acceleration_y = 0.5f;
+        }
+        if (sequence_index == 1) {
+            if (middle_frame(2)) {
+                middle_cost(60, 50);
+                attack_state.collision_result = CollisionHitConfirm;
+                play_character_sound(1);
+                {
+                    float params[3] = {50.0f, 15.0f, 5.0f};
+                    spawn_middle(IkuObjectShotC, 46, 106.0, params);
+                    params[SpawnParamHeading] = 70.0f;
+                    params[SpawnParamSpeed] = 15.0f;
+                    params[SpawnParamVariant] = 5.0f;
+                    spawn_middle(IkuObjectShotC, 46, 106.0, params);
+                }
+            }
+            if (middle_frame(6))
+                acceleration_y = 0.5f;
+        }
+        return;
     }
 
     case FighterDashShotC: {
@@ -2460,12 +2375,10 @@ void Iku::update_action()
         if (sequence_index < 2)
             velocity_y -= acceleration_y;
         if (has_crossed_stage_surface_while_descending()) {
-            {
-                zero_velocity_acceleration();
-                position_y = stage_surface_height_at_x(this);
-                select_sequence(2);
-                return;
-            }
+            zero_velocity_acceleration();
+            position_y = stage_surface_height_at_x(this);
+            select_sequence(2);
+            return;
         }
         advance_or_action(FighterStand);
         if (sequence_index == 0) {
@@ -2553,77 +2466,73 @@ void Iku::update_action()
     }
 
     case IkuSkillRyuujinStrike: {
-        {
-            resolve_stage_surface_landing_transition();
-            attack_state.skill_index = 4;
-            if (input_b == 0)
-                button_held = 0;
-            advance_or_action(FighterStand);
-            if (sequence_entry(1))
-                set_action(FighterStand);
-            if (sequence_index == 0) {
-                if (frame_timer == 0 && frame_index == 7 && button_held == 1) {
-                    next_sequence_block();
-                    emit_effect(CommonEffectShockwave, position_x - (signed_facing() * 41),
-                                position_y + 192.0, facing, 1);
-                    return;
-                }
-                if (frame_timer == 0 && frame_index == 10) {
-                    float params[3] = {0.0f, 0.0f, 0.0f};
-                    spawn_middle(IkuObjectHagoromoWaterB, 150, 120.0, params);
-                    charge_card_gauge(50);
-                    consume_spirit(200, 120);
-                    middle_ring(IkuObjectHagoromoWaterB, 55, 20.0f, false, params);
-                    play_character_sound(19);
-                }
+        resolve_stage_surface_landing_transition();
+        attack_state.skill_index = 4;
+        if (input_b == 0)
+            button_held = 0;
+        advance_or_action(FighterStand);
+        if (sequence_entry(1))
+            set_action(FighterStand);
+        if (sequence_index == 0) {
+            if (frame_timer == 0 && frame_index == 7 && button_held == 1) {
+                next_sequence_block();
+                emit_effect(CommonEffectShockwave, position_x - (signed_facing() * 41),
+                            position_y + 192.0, facing, 1);
+                return;
             }
-            if (sequence_index == 1 && middle_frame(4)) {
-                float params[3] = {0.0f, 0.0f, 1.0f};
+            if (frame_timer == 0 && frame_index == 10) {
+                float params[3] = {0.0f, 0.0f, 0.0f};
                 spawn_middle(IkuObjectHagoromoWaterB, 150, 120.0, params);
                 charge_card_gauge(50);
                 consume_spirit(200, 120);
                 middle_ring(IkuObjectHagoromoWaterB, 55, 20.0f, false, params);
                 play_character_sound(19);
             }
-            return;
         }
+        if (sequence_index == 1 && middle_frame(4)) {
+            float params[3] = {0.0f, 0.0f, 1.0f};
+            spawn_middle(IkuObjectHagoromoWaterB, 150, 120.0, params);
+            charge_card_gauge(50);
+            consume_spirit(200, 120);
+            middle_ring(IkuObjectHagoromoWaterB, 55, 20.0f, false, params);
+            play_character_sound(19);
+        }
+        return;
     }
 
     case IkuSkillRyuujinStrike + SkillStrong: {
-        {
-            resolve_stage_surface_landing_transition();
-            attack_state.skill_index = 4;
-            if (input_c == 0)
-                button_held = 0;
-            advance_or_action(FighterStand);
-            if (sequence_entry(1))
-                set_action(FighterStand);
-            if (sequence_index == 0) {
-                if (frame_timer == 0 && frame_index == 7 && button_held == 1) {
-                    next_sequence_block();
-                    emit_effect(CommonEffectShockwave, position_x - (signed_facing() * 41),
-                                position_y + 192.0, facing, 1);
-                    return;
-                }
-                if (frame_timer == 0 && frame_index == 10) {
-                    float params[3] = {0.0f, 0.0f, 3.0f};
-                    spawn_middle(IkuObjectHagoromoWaterB, 150, 195.0, params);
-                    charge_card_gauge(50);
-                    consume_spirit(200, 120);
-                    middle_ring(IkuObjectHagoromoWaterB, 55, 20.0f, false, params);
-                    play_character_sound(19);
-                }
+        resolve_stage_surface_landing_transition();
+        attack_state.skill_index = 4;
+        if (input_c == 0)
+            button_held = 0;
+        advance_or_action(FighterStand);
+        if (sequence_entry(1))
+            set_action(FighterStand);
+        if (sequence_index == 0) {
+            if (frame_timer == 0 && frame_index == 7 && button_held == 1) {
+                next_sequence_block();
+                emit_effect(CommonEffectShockwave, position_x - (signed_facing() * 41),
+                            position_y + 192.0, facing, 1);
+                return;
             }
-            if (sequence_index == 1 && middle_frame(4)) {
-                float params[3] = {0.0f, 0.0f, 4.0f};
+            if (frame_timer == 0 && frame_index == 10) {
+                float params[3] = {0.0f, 0.0f, 3.0f};
                 spawn_middle(IkuObjectHagoromoWaterB, 150, 195.0, params);
                 charge_card_gauge(50);
                 consume_spirit(200, 120);
                 middle_ring(IkuObjectHagoromoWaterB, 55, 20.0f, false, params);
                 play_character_sound(19);
             }
-            return;
         }
+        if (sequence_index == 1 && middle_frame(4)) {
+            float params[3] = {0.0f, 0.0f, 4.0f};
+            spawn_middle(IkuObjectHagoromoWaterB, 150, 195.0, params);
+            charge_card_gauge(50);
+            consume_spirit(200, 120);
+            middle_ring(IkuObjectHagoromoWaterB, 55, 20.0f, false, params);
+            play_character_sound(19);
+        }
+        return;
     }
 
     case IkuSkillHagoromoWater: {
@@ -3009,9 +2918,7 @@ void Iku::update_action()
     }
 
     case IkuSkillRyuujinLightning: {
-        {
-            resolve_stage_surface_landing_transition();
-        }
+        resolve_stage_surface_landing_transition();
 
         attack_state.skill_index = 7;
         if (input_b == 0)
@@ -3053,9 +2960,7 @@ void Iku::update_action()
     }
 
     case IkuSkillRyuujinLightning + SkillStrong: {
-        {
-            resolve_stage_surface_landing_transition();
-        }
+        resolve_stage_surface_landing_transition();
 
         attack_state.skill_index = 7;
         if (input_c == 0)
@@ -3986,10 +3891,8 @@ void Iku::update_action()
             velocity_y -= 0.3f;
             if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(1);
-                {
-                    restore_surface_motion();
-                    return;
-                }
+                restore_surface_motion();
+                return;
             }
         }
         advance_or_action(FighterStoryIdle);
@@ -3997,81 +3900,73 @@ void Iku::update_action()
     }
 
     case FighterStoryEntrance: {
-        {
-            if (sequence_index == 0 || sequence_index == 1) {
-                if (velocity_y > 0.0f) {
-                    select_sequence(2);
-                    emit_six_ring(15.0f, true);
+        if (sequence_index == 0 || sequence_index == 1) {
+            if (velocity_y > 0.0f) {
+                select_sequence(2);
+                emit_six_ring(15.0f, true);
+                return;
+            }
+            velocity_y -= acceleration_y;
+        }
+        if (sequence_index == 2 || sequence_index == 3) {
+            velocity_x *= 0.93f;
+            if (velocity_x < 2.0f) {
+                ++count_0;
+                if (count_0 >= 20) {
+                    select_sequence(4);
                     return;
                 }
-                velocity_y -= acceleration_y;
             }
-            if (sequence_index == 2 || sequence_index == 3) {
-                velocity_x *= 0.93f;
-                if (velocity_x < 2.0f) {
-                    ++count_0;
-                    if (count_0 >= 20) {
-                        select_sequence(4);
-                        return;
-                    }
-                }
-                acceleration_y *= 0.95f;
-                velocity_y -= acceleration_y;
-            }
-            if (sequence_index == 4 || sequence_index == 5) {
-                velocity_y -= 0.15f;
-                velocity_x -= 0.1f;
-                if (has_crossed_stage_surface_while_descending()) {
-                    set_action(FighterLand);
-                    position_x = 480.0f;
-                    {
-                        restore_surface_motion();
-                        return;
-                    }
-                }
-            }
-            advance_animation();
-            return;
+            acceleration_y *= 0.95f;
+            velocity_y -= acceleration_y;
         }
+        if (sequence_index == 4 || sequence_index == 5) {
+            velocity_y -= 0.15f;
+            velocity_x -= 0.1f;
+            if (has_crossed_stage_surface_while_descending()) {
+                set_action(FighterLand);
+                position_x = 480.0f;
+                restore_surface_motion();
+                return;
+            }
+        }
+        advance_animation();
+        return;
     }
 
     case FighterStoryAltEntrance: {
-        {
-            if (sequence_index == 0 || sequence_index == 1) {
-                if (velocity_y > 0.0f) {
-                    select_sequence(2);
-                    emit_six_ring(15.0f, true);
+        if (sequence_index == 0 || sequence_index == 1) {
+            if (velocity_y > 0.0f) {
+                select_sequence(2);
+                emit_six_ring(15.0f, true);
+                return;
+            }
+            velocity_y -= acceleration_y;
+        }
+        if (sequence_index == 2 || sequence_index == 3) {
+            velocity_x *= 0.93f;
+            if (velocity_x < 2.0f) {
+                ++count_0;
+                if (count_0 >= 20) {
+                    select_sequence(4);
                     return;
                 }
-                velocity_y -= acceleration_y;
             }
-            if (sequence_index == 2 || sequence_index == 3) {
-                velocity_x *= 0.93f;
-                if (velocity_x < 2.0f) {
-                    ++count_0;
-                    if (count_0 >= 20) {
-                        select_sequence(4);
-                        return;
-                    }
-                }
-                acceleration_y *= 0.95f;
-                velocity_y -= acceleration_y;
-            }
-            if (sequence_index == 4 || sequence_index == 5) {
-                velocity_y -= 0.15f;
-                velocity_x -= 0.1f;
-                if (has_crossed_stage_surface_while_descending()) {
-                    set_action(FighterStoryLand);
-                    position_x = 800.0f;
-                    {
-                        restore_surface_motion();
-                        return;
-                    }
-                }
-            }
-            advance_animation();
-            return;
+            acceleration_y *= 0.95f;
+            velocity_y -= acceleration_y;
         }
+        if (sequence_index == 4 || sequence_index == 5) {
+            velocity_y -= 0.15f;
+            velocity_x -= 0.1f;
+            if (has_crossed_stage_surface_while_descending()) {
+                set_action(FighterStoryLand);
+                position_x = 800.0f;
+                restore_surface_motion();
+                return;
+            }
+        }
+        advance_animation();
+        return;
     }
 
     default:

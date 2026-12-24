@@ -548,15 +548,11 @@ void Youmu::update_action()
             return;
         }
         velocity_x = -11.0f;
-        {
-            velocity_y = 17.5f;
-            acceleration_y = 0.8f;
-            {
-                carry_dash_momentum = 0;
-                emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
-                return;
-            }
-        }
+        velocity_y = 17.5f;
+        acceleration_y = 0.8f;
+        carry_dash_momentum = 0;
+        emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
+        return;
     case FighterDashHighJump:
         if (!sequence_index)
             resolve_stage_surface_landing_transition();
@@ -580,15 +576,11 @@ void Youmu::update_action()
             return;
         }
         velocity_x = 3.0f;
-        {
-            velocity_y = 23.0f;
-            acceleration_y = 0.75f;
-            {
-                carry_dash_momentum = 0;
-                emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
-                return;
-            }
-        }
+        velocity_y = 23.0f;
+        acceleration_y = 0.75f;
+        carry_dash_momentum = 0;
+        emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
+        return;
     case FighterDashHighJumpForward:
     case FighterBorderEscapeJumpForward:
         if (!sequence_index)
@@ -615,11 +607,9 @@ void Youmu::update_action()
         velocity_x = 11.0f;
         velocity_y = 17.5f;
         acceleration_y = 0.8f;
-        {
-            carry_dash_momentum = 0;
-            emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
-            return;
-        }
+        carry_dash_momentum = 0;
+        emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
+        return;
     case FighterFlight: {
         if (advance_animation()) {
             set_action(FighterFall);
@@ -775,11 +765,9 @@ void Youmu::update_action()
             resolve_stage_surface_landing_transition();
         if (has_crossed_stage_surface_while_descending()) {
             set_action(FighterLand);
-            {
-                position_y = stage_surface_height_at_x(this);
-                zero_velocity_acceleration();
-                return;
-            }
+            position_y = stage_surface_height_at_x(this);
+            zero_velocity_acceleration();
+            return;
         }
         if (is_y_at_or_below_stage_surface(this) || velocity_y > 0.0)
             graze_time = 2;
@@ -822,15 +810,11 @@ void Youmu::update_action()
             return;
         }
         velocity_x = -11.0f;
-        {
-            velocity_y = 17.5f;
-            acceleration_y = 0.8f;
-            {
-                carry_dash_momentum = 0;
-                emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
-                return;
-            }
-        }
+        velocity_y = 17.5f;
+        acceleration_y = 0.8f;
+        carry_dash_momentum = 0;
+        emit_effect(CommonEffectSuperJump, position_x, position_y, facing, 1);
+        return;
     case FighterGroundBorderEscapeForward:
         resolve_stage_surface_landing_transition();
         carry_dash_momentum = 1;
@@ -1162,10 +1146,8 @@ void Youmu::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (sequence_entry(1)) {
-            {
-                set_action(FighterStand);
-                return;
-            }
+            set_action(FighterStand);
+            return;
         }
         if (sequence_index)
             goto dash_attack_a_decelerate;
@@ -1244,20 +1226,16 @@ void Youmu::update_action()
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
                 set_action(FighterLand);
-                {
-                    position_y = stage_surface_height_at_x(this);
-                    zero_velocity_acceleration();
-                    return;
-                }
-            }
-        }
-        if (sequence_index == 1 && has_crossed_stage_surface_while_descending()) {
-            select_sequence(2);
-            {
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
                 return;
             }
+        }
+        if (sequence_index == 1 && has_crossed_stage_surface_while_descending()) {
+            select_sequence(2);
+            position_y = stage_surface_height_at_x(this);
+            zero_velocity_acceleration();
+            return;
         }
         if (advance_animation())
             set_action(FighterStand);
@@ -1528,10 +1506,8 @@ void Youmu::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (sequence_entry(1)) {
-            {
-                set_action(FighterFall);
-                return;
-            }
+            set_action(FighterFall);
+            return;
         }
         if (!sequence_index && !frame_timer && frame_index == 4) {
             consume_spirit(200, 45);
@@ -1553,20 +1529,16 @@ void Youmu::update_action()
             if (has_crossed_stage_surface_while_descending()) {
                 next_sequence_block();
                 air_action_count = 0;
-                {
-                    position_y = stage_surface_height_at_x(this);
-                    zero_velocity_acceleration();
-                    return;
-                }
+                position_y = stage_surface_height_at_x(this);
+                zero_velocity_acceleration();
+                return;
             }
         }
         if (advance_animation())
             set_action(FighterStand);
         if (sequence_entry(1)) {
-            {
-                set_action(FighterFall);
-                return;
-            }
+            set_action(FighterFall);
+            return;
         }
         if (!sequence_index && !frame_timer && frame_index == 4) {
             consume_spirit(200, 45);
@@ -1678,30 +1650,24 @@ void Youmu::update_action()
             }
             return;
         }
-        {
-            set_action(FighterFall);
-            return;
-        }
+        set_action(FighterFall);
+        return;
     case FighterAirShot6C:
         if (sequence_index == 3)
             resolve_stage_surface_landing_transition();
         if (sequence_index == 1 && sequence_time >= 15) {
             acceleration_y = 0.60000002;
-            {
-                next_sequence_block();
-                return;
-            }
+            next_sequence_block();
+            return;
         }
         if (sequence_index < 3) {
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
                 select_sequence(3);
                 air_action_count = 0;
-                {
-                    position_y = stage_surface_height_at_x(this);
-                    zero_velocity_acceleration();
-                    return;
-                }
+                position_y = stage_surface_height_at_x(this);
+                zero_velocity_acceleration();
+                return;
             }
         }
         if (sequence_index < 2 && !input_c)
@@ -1717,10 +1683,8 @@ void Youmu::update_action()
         if (sequence_time || frame_timer || frame_index || sequence_index != 3) {
             return;
         }
-        {
-            set_action(FighterFall);
-            return;
-        }
+        set_action(FighterFall);
+        return;
     case FighterAirShot2C:
         if (sequence_index == 4)
             resolve_stage_surface_landing_transition();
@@ -2154,10 +2118,8 @@ void Youmu::update_action()
                 position_y = stage_surface_height_at_x(this);
                 velocity_x *= 0.5;
                 velocity_y = 0.0;
-                {
-                    next_sequence_block();
-                    return;
-                }
+                next_sequence_block();
+                return;
             }
         }
         if (advance_animation())
@@ -2228,10 +2190,8 @@ void Youmu::update_action()
         }
         if (sequence_index != 1)
             return;
-        {
-            set_action(FighterStand);
-            return;
-        }
+        set_action(FighterStand);
+        return;
     case YoumuSkillShoujiRutenZan: {
         float params[3];
         float second_shouji_ruten_zan_params[3];
@@ -2607,10 +2567,8 @@ void Youmu::update_action()
         resolve_stage_surface_landing_transition();
         show_spell_background(3, 2);
         if (sequence_index == 1 && sequence_time >= 40) {
-            {
-                next_sequence_block();
-                return;
-            }
+            next_sequence_block();
+            return;
         }
         if (advance_animation())
             set_action(FighterStand);
@@ -3236,10 +3194,8 @@ void Youmu::update_action()
             return;
         }
         if (sequence_entry(4)) {
-            {
-                set_action(FighterStoryIdle);
-                return;
-            }
+            set_action(FighterStoryIdle);
+            return;
         }
     sen_sen_sanka_pattern_rush_events:;
         if (sequence_index)

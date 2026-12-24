@@ -639,24 +639,22 @@ __forceinline void Yukari::ground_gensou_kyousou_ana()
     if (!sequence_index) {
         if (!frame_timer && frame_index == 2)
             opening_gensou_kyousou_ana();
-        {
-            if (!frame_timer && frame_index == 5) {
-                consume_spirit(200, 120);
-                charge_card_gauge(50);
-            }
-            if (!frame_timer && frame_index == 7) {
-                if (facing * input_horizontal > 0)
-                    position_x = 450 * facing + position_x;
-                if (facing * input_horizontal < 0)
-                    position_x -= 300 * facing;
-                if (!input_horizontal)
-                    position_x = 250 * facing + position_x;
-                if (position_x > 980.0f && facing == 1)
-                    position_x = 980.0f;
-                if (position_x < 200.0f && facing == -1)
-                    position_x = 200.0f;
-                position_y = stage_surface_height_at_x(this);
-            }
+        if (!frame_timer && frame_index == 5) {
+            consume_spirit(200, 120);
+            charge_card_gauge(50);
+        }
+        if (!frame_timer && frame_index == 7) {
+            if (facing * input_horizontal > 0)
+                position_x = 450 * facing + position_x;
+            if (facing * input_horizontal < 0)
+                position_x -= 300 * facing;
+            if (!input_horizontal)
+                position_x = 250 * facing + position_x;
+            if (position_x > 980.0f && facing == 1)
+                position_x = 980.0f;
+            if (position_x < 200.0f && facing == -1)
+                position_x = 200.0f;
+            position_y = stage_surface_height_at_x(this);
         }
     }
     if (sequence_index == 1 && !frame_timer && frame_index == 3 && count_0 == 1) {
@@ -707,19 +705,17 @@ __forceinline void Yukari::diving_gensou_kyousou_ana()
     if (!sequence_index) {
         if (!frame_timer && frame_index == 2)
             opening_gensou_kyousou_ana();
-        {
-            if (!frame_timer && frame_index == 5) {
-                consume_spirit(200, 120);
-                charge_card_gauge(50);
-            }
-            if (!frame_timer && frame_index == 7) {
-                int input = input_horizontal * facing;
-                if (input > 0)
-                    velocity_1 = 1.0f;
-                else if (input < 0)
-                    velocity_1 = -1.0f;
-                position_y = stage_surface_height_at_x(this) + 600.0;
-            }
+        if (!frame_timer && frame_index == 5) {
+            consume_spirit(200, 120);
+            charge_card_gauge(50);
+        }
+        if (!frame_timer && frame_index == 7) {
+            int input = input_horizontal * facing;
+            if (input > 0)
+                velocity_1 = 1.0f;
+            else if (input < 0)
+                velocity_1 = -1.0f;
+            position_y = stage_surface_height_at_x(this) + 600.0;
         }
     }
     if (sequence_index == 1 && sequence_time == 6) {

@@ -416,10 +416,8 @@ void YuyukoObject::update_action()
                 for (int count = 0; count < 4; ++count) {
                     emit_effect(CommonEffectSmallOrb, position_x, position_y, facing, 1);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             if (sequence_time % 3 == 0) {
                 SET_PAYLOAD(koushi_no_rei_params_2, 0, 0, 13);
@@ -492,10 +490,8 @@ void YuyukoObject::update_action()
                                 RANDOM_FLOAT(150) * 0.1f + 5.0, 3);
                     SPAWN_UNPARENTED_WITH(YuyukoObjectSphereBloom, 1, sphere_bloom_params);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             break;
         case 1:
@@ -615,10 +611,8 @@ void YuyukoObject::update_action()
                                     facing, 1);
                         n += 1.0;
                     } while (n < 12.0f);
-                    {
-                        retire();
-                        return;
-                    }
+                    retire();
+                    return;
                 }
                 if (owner_character->current_action != YuyukoSkillMishouNoHikari &&
                     owner_character->current_action != YuyukoSkillMishouNoHikari + SkillStrong &&
@@ -891,10 +885,8 @@ void YuyukoObject::update_action()
                 for (int count = 0; count < 4; ++count) {
                     emit_effect(CommonEffectSmallOrb, position_x, position_y, facing, 1);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             factor_2 *= 0.94f;
             anchor_x_0 += facing * (factor_2 * 7.5);
@@ -965,10 +957,8 @@ void YuyukoObject::update_action()
                 for (int count = 0; count < 4; ++count) {
                     emit_effect(CommonEffectSmallOrb, position_x, position_y, facing, 1);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             ++count_4;
             position_x = lookup_orientation_cosine_quantized_abs((count_4 * 4) +
@@ -1444,10 +1434,8 @@ void YuyukoObject::update_action()
             if (attack_state.remaining_hits <= 0) {
                 SET_PAYLOAD(yomotsu_hirasaka_params, 360, RANDOM_FLOAT(7) + 7.0, 2);
                 SPAWN_UNPARENTED_WITH(YuyukoObjectYomotsuHirasaka, 1, yomotsu_hirasaka_params);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
         } break;
         case 2: {
@@ -1517,10 +1505,8 @@ void YuyukoObject::update_action()
             if (attack_state.remaining_hits <= 0) {
                 SET_PAYLOAD(muju_no_yume_params_3, 360, RANDOM_FLOAT(7) + 7.0, 2);
                 SPAWN_UNPARENTED_WITH(YuyukoObjectMujuNoYume, 1, muju_no_yume_params_3);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             break;
@@ -1802,10 +1788,8 @@ void YuyukoObject::update_action()
                 SET_PAYLOAD(muju_promissory_note_params_2, 360, RANDOM_FLOAT(7) + 7.0, 2);
                 SPAWN_UNPARENTED_WITH(YuyukoObjectMujuPromissoryNote, 1,
                                       muju_promissory_note_params_2);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             break;
@@ -1858,10 +1842,8 @@ void YuyukoObject::update_action()
                         SPAWN_UNPARENTED_WITH(YuyukoObjectMujuPromissoryNote, 1,
                                               muju_promissory_note_params_4);
                     }
-                    {
-                        retire();
-                        return;
-                    }
+                    retire();
+                    return;
                 }
                 if (color_alpha <= 245)
                     color_alpha += 10;
@@ -1894,10 +1876,8 @@ void YuyukoObject::update_action()
                         SPAWN_UNPARENTED_WITH(YuyukoObjectMujuPromissoryNote, 1,
                                               muju_promissory_note_params_5);
                     }
-                    {
-                        retire();
-                        return;
-                    }
+                    retire();
+                    return;
                 }
                 if (attack_state.opponent->attack_state.health <= 0 ||
                     scatter_if_owner_hit(ScatterOnOwnerHit, 0, 0))
@@ -2249,16 +2229,12 @@ void YuyukoObject::update_action()
                 angle_3 = -atan2_degrees((attack_state.opponent->position_y + 100.0) - anchor_y_1,
                                          facing * (attack_state.opponent->position_x - anchor_x_0));
             }
-            {
-                position_x =
-                    lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamRadius1] +
-                    anchor_x_0;
-                position_y =
-                    lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamRadius1] +
-                    anchor_y_1;
-            }
+            position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                             spawn_params[SpawnParamRadius1] +
+                         anchor_x_0;
+            position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                             spawn_params[SpawnParamRadius1] +
+                         anchor_y_1;
             if (sequence_time % 6 == 0) {
                 SET_PAYLOAD(story_meikai_mystery_spot_params_2, 0, 0, 3);
                 spawn_unparented_related_object(YuyukoStoryObjectMeikaiMysterySpot,
@@ -2285,17 +2261,13 @@ void YuyukoObject::update_action()
             set_velocity_polar(angle_3, speed_4);
             anchor_x_0 += facing * velocity_x;
             anchor_y_1 += velocity_y;
-            {
-                spawn_params[SpawnParamHeading] -= 4.0;
-                position_x =
-                    lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamRadius1] +
-                    anchor_x_0;
-                position_y =
-                    lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
-                        spawn_params[SpawnParamRadius1] +
-                    anchor_y_1;
-            }
+            spawn_params[SpawnParamHeading] -= 4.0;
+            position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                             spawn_params[SpawnParamRadius1] +
+                         anchor_x_0;
+            position_y = lookup_orientation_sine_quantized_abs(-spawn_params[SpawnParamHeading]) *
+                             spawn_params[SpawnParamRadius1] +
+                         anchor_y_1;
             if (sequence_time >= 300) {
                 select_sequence(2);
                 return;
@@ -2438,10 +2410,8 @@ void YuyukoObject::update_action()
                     SPAWN_UNPARENTED_WITH(YuyukoStoryObjectChouNoHaneChild, 1,
                                           story_chou_no_hane_child_params_2);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             if (attack_state.collision_result != 0) {
                 retire();

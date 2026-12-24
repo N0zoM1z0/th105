@@ -133,10 +133,8 @@ void IkuObject::update_action()
                     shot_c_params[SpawnParamHeading] = angle + 45.0;
                     SPAWN_UNPARENTED_WITH(IkuObjectShotC, 1, shot_c_params);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             break;
         case 1:
@@ -172,10 +170,8 @@ void IkuObject::update_action()
                 SET_PAYLOAD(shot_c_params_2, RANDOM_FLOAT(360), 0, 2);
                 SPAWN_UNPARENTED_WITH(IkuObjectShotC, 1, shot_c_params_2);
                 attack_state.collision_result = 0;
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             if (attack_state.collision_result != 0) {
                 SET_PAYLOAD(shot_c_params_3, RANDOM_FLOAT(360), 0, 2);
@@ -202,10 +198,8 @@ void IkuObject::update_action()
                 opacity_0 -= 5;
                 if (opacity_0 <= 0) {
                     opacity_0 = 0;
-                    {
-                        retire();
-                        return;
-                    }
+                    retire();
+                    return;
                 }
                 set_secondary_animation_sampling(0, 1);
                 set_secondary_animation_alpha(opacity_0);
@@ -431,10 +425,8 @@ void IkuObject::update_action()
                                 (static_cast<unsigned>(selector_random_roll(30) - 15)) + position_x,
                                 facing * n * 30 + position_y + RANDOM_FLOAT(15), facing, 1);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             position_y -= 160.0;
             if (position_y < stage_surface_height_at_x(this))
@@ -1008,10 +1000,8 @@ void IkuObject::update_action()
             if (scale_x <= 0.01f && flag_0 == 0) {
                 SET_PAYLOAD(ryuujin_wrath_params, 0, spawn_params[SpawnParamSpeed], 8);
                 SPAWN_UNPARENTED_WITH(IkuObjectRyuujinWrath, 1, ryuujin_wrath_params);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             break;
         case 6:
@@ -1079,10 +1069,8 @@ void IkuObject::update_action()
                                                     owner_character->position_x, 640, facing, 1,
                                                     ryuujin_wrath_params_3, 3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             break;
         case 9:
@@ -1142,10 +1130,8 @@ void IkuObject::update_action()
                 SET_PAYLOAD(shot_c_params_5, RANDOM_FLOAT(360), 0, 2);
                 SPAWN_UNPARENTED_WITH(IkuObjectShotC, 1, shot_c_params_5);
                 attack_state.collision_result = 0;
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             if (attack_state.collision_result != 0) {
                 SET_PAYLOAD(shot_c_params_6, RANDOM_FLOAT(360), 0, 2);
@@ -1176,10 +1162,8 @@ void IkuObject::update_action()
                 opacity_0 -= 5;
                 if (opacity_0 <= 0) {
                     opacity_0 = 0;
-                    {
-                        retire();
-                        return;
-                    }
+                    retire();
+                    return;
                 }
                 set_secondary_animation_sampling(0, 1);
                 set_secondary_animation_alpha(opacity_0);
@@ -1385,10 +1369,8 @@ void IkuObject::update_action()
                 raiko_dan_params[SpawnParamVariant] = 4;
                 SPAWN_UNPARENTED_WITH(IkuObjectRaikoDan, 1, raiko_dan_params);
                 owner_character->play_character_sound(51);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (sequence_time % 5 == 0) {

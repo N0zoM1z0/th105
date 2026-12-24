@@ -50,10 +50,8 @@ void SuikaObject::update_action()
                 params[SpawnParamVariant] = 2.0f;
                 spawn_unparented_related_object(SuikaObjectShotB, position_x, position_y, facing, 1,
                                                 params, 3);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
         }
         if (sequence_index == 1) {
@@ -98,10 +96,8 @@ void SuikaObject::update_action()
                 params[SpawnParamVariant] = 6.0f;
                 spawn_unparented_related_object(SuikaObjectShotB, position_x, position_y, facing, 1,
                                                 params, 3);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
         }
         if (sequence_index == 4) {
@@ -198,10 +194,8 @@ void SuikaObject::update_action()
                 burst[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(SuikaObjectShotC, position_x, position_y, facing, 1,
                                                 burst, 3);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
         }
         if (sequence_index == 1) {
@@ -742,10 +736,8 @@ void SuikaObject::update_action()
                 spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y,
                                                 facing, 1, params, 4);
             }
-            {
-                retire();
-                return;
-            }
+            retire();
+            return;
         }
         case 1: {
             rotation_z += 40.0;
@@ -778,10 +770,8 @@ void SuikaObject::update_action()
                 spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y,
                                                 facing, 1, params, 4);
             }
-            {
-                retire();
-                return;
-            }
+            retire();
+            return;
         }
         case 2: {
             rotation_z += 40.0;
@@ -814,10 +804,8 @@ void SuikaObject::update_action()
                 spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y,
                                                 facing, 1, params, 4);
             }
-            {
-                retire();
-                return;
-            }
+            retire();
+            return;
         }
         case 3:
             scale_x += 0.4f;
@@ -935,10 +923,8 @@ void SuikaObject::update_action()
             spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing, 1,
                                             params, 3);
             owner_character->play_character_sound(17);
-            {
-                retire();
-                return;
-            }
+            retire();
+            return;
         }
         case 8: {
             if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5)) {
@@ -993,10 +979,8 @@ void SuikaObject::update_action()
             spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing, 1,
                                             params, 3);
             owner_character->play_character_sound(17);
-            {
-                retire();
-                return;
-            }
+            retire();
+            return;
         }
         case 9: {
             if (scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5)) {
@@ -1042,10 +1026,8 @@ void SuikaObject::update_action()
             spawn_unparented_related_object(SuikaObjectGanKiDama, position_x, position_y, facing, 1,
                                             params, 3);
             owner_character->play_character_sound(17);
-            {
-                retire();
-                return;
-            }
+            retire();
+            return;
         }
         case 10: {
             if (!parent_object) {
@@ -1293,11 +1275,9 @@ void SuikaObject::update_action()
                 return;
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            {
-                spawn_params[SpawnParamSpeed] -= 0.5;
-                if (spawn_params[SpawnParamSpeed] < 1.0f)
-                    spawn_params[SpawnParamSpeed] = 1.0f;
-            }
+            spawn_params[SpawnParamSpeed] -= 0.5;
+            if (spawn_params[SpawnParamSpeed] < 1.0f)
+                spawn_params[SpawnParamSpeed] = 1.0f;
             if (sequence_time >= 60 || attack_state.remaining_hits <= 0) {
                 retire();
                 return;
@@ -1652,10 +1632,8 @@ void SuikaObject::update_action()
                 spawn_unparented_related_object(SuikaObjectHiOni, position_x, position_y, facing, 1,
                                                 params, 3);
             }
-            {
-                retire();
-                return;
-            }
+            retire();
+            return;
         }
         case 1:
             scale_x += 0.2f;
@@ -1987,10 +1965,8 @@ void SuikaObject::update_action()
                     attack_state.remaining_hits <= 0) {
                     owner_character->shake_camera(10.0f);
                     owner_character->play_character_sound(52);
-                    {
-                        retire();
-                        return;
-                    }
+                    retire();
+                    return;
                 }
             }
             if (state_0 == 2) {
@@ -2186,10 +2162,8 @@ void SuikaObject::update_action()
                         deal_direct_damage(5000, 700, 1, 1);
                     owner_character->shake_camera(10.0f);
                     owner_character->play_character_sound(52);
-                    {
-                        retire();
-                        return;
-                    }
+                    retire();
+                    return;
                 }
             }
             if (state_0 == 2) {
@@ -2493,11 +2467,9 @@ void SuikaObject::update_action()
             break;
         case 2:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            {
-                spawn_params[SpawnParamSpeed] -= 0.1f;
-                if (spawn_params[SpawnParamSpeed] <= 0.0f)
-                    spawn_params[SpawnParamSpeed] = 0.0f;
-            }
+            spawn_params[SpawnParamSpeed] -= 0.1f;
+            if (spawn_params[SpawnParamSpeed] <= 0.0f)
+                spawn_params[SpawnParamSpeed] = 0.0f;
             if (flag_0 == 0) {
                 if (color_alpha <= 126)
                     color_alpha += 2;
@@ -2609,10 +2581,8 @@ void SuikaObject::update_action()
             params[SpawnParamSpeed] = 22.0f;
             spawn_unparented_related_object(SuikaObjectRinkaJutsu, position_x, position_y, facing,
                                             1, params, 3);
-            {
-                retire();
-                return;
-            }
+            retire();
+            return;
         }
         case 1:
             scale_x += 0.2f;
@@ -2820,10 +2790,8 @@ void SuikaObject::update_action()
             params[SpawnParamSpeed] = 10.0f;
             spawn_unparented_related_object(SuikaObjectRinkaJutsu, position_x, position_y, facing,
                                             1, params, 3);
-            {
-                retire();
-                return;
-            }
+            retire();
+            return;
         }
         }
         if (advance_animation()) {
@@ -2890,10 +2858,8 @@ void SuikaObject::update_action()
                 retire();
                 return;
             }
-            {
-                spawn_params[SpawnParamSpeed] *= 0.9f;
-                set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            }
+            spawn_params[SpawnParamSpeed] *= 0.9f;
+            set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             STEP_POSITION();
             break;
         case 4:
@@ -3066,11 +3032,9 @@ void SuikaObject::update_action()
                     velocity_y = 0.0f;
                     return;
                 }
-                {
-                    if (owner_character->current_action == SuikaOniDeepBreathPatternA &&
-                        owner_character->sequence_index >= 2)
-                        flag_0 = 1;
-                }
+                if (owner_character->current_action == SuikaOniDeepBreathPatternA &&
+                    owner_character->sequence_index >= 2)
+                    flag_0 = 1;
                 if (flag_0 == 1) {
                     spawn_params[SpawnParamSpeed] *= 0.98f;
                     set_velocity_polar(spawn_params[SpawnParamHeading],
@@ -3261,10 +3225,8 @@ void SuikaObject::update_action()
                                                     center_x - RANDOM_FLOAT(200), position_y,
                                                     facing, 1, params, 3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             count_projectile_graze(0);
             count_recoverable_clash(0);
@@ -3339,10 +3301,8 @@ void SuikaObject::update_action()
                 spawn_unparented_related_object(SuikaStoryObjectActiveJirei, position_x, position_y,
                                                 facing, 1, params, 3);
             }
-            {
-                retire();
-                return;
-            }
+            retire();
+            return;
         }
         case 1:
             scale_x += 0.2f;
@@ -3928,10 +3888,8 @@ void SuikaObject::update_action()
                         spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x,
                                                         position_y, facing, 1, params, 4);
                     }
-                    {
-                        retire();
-                        return;
-                    }
+                    retire();
+                    return;
                 } else {
                     attack_state.remaining_hits = 0;
                     if (color_alpha >= 6) {
@@ -3996,10 +3954,8 @@ void SuikaObject::update_action()
                         spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x,
                                                         position_y, facing, 1, params, 4);
                     }
-                    {
-                        retire();
-                        return;
-                    }
+                    retire();
+                    return;
                 } else {
                     attack_state.remaining_hits = 0;
                     if (color_alpha >= 6) {
@@ -4064,10 +4020,8 @@ void SuikaObject::update_action()
                         spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x,
                                                         position_y, facing, 1, params, 4);
                     }
-                    {
-                        retire();
-                        return;
-                    }
+                    retire();
+                    return;
                 } else {
                     attack_state.remaining_hits = 0;
                     if (color_alpha >= 6) {
@@ -4225,10 +4179,8 @@ void SuikaObject::update_action()
                 spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x, position_y,
                                                 facing, 1, params, 3);
                 owner_character->play_character_sound(17);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             case 8: {
                 if (owner_character->attack_state.health <= 0 ||
@@ -4284,10 +4236,8 @@ void SuikaObject::update_action()
                 spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x, position_y,
                                                 facing, 1, params, 3);
                 owner_character->play_character_sound(17);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             case 9: {
                 if (owner_character->attack_state.health <= 0 ||
@@ -4343,10 +4293,8 @@ void SuikaObject::update_action()
                 spawn_unparented_related_object(SuikaStoryObjectMillionOni, position_x, position_y,
                                                 facing, 1, params, 3);
                 owner_character->play_character_sound(17);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             case 10: {
                 if (!parent_object) {

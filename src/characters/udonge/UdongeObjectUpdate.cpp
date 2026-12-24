@@ -51,15 +51,11 @@ void UdongeObject::update_action()
                     spawn_unparented_related_object(UdongeObjectShotB, position_x, position_y,
                                                     facing, 1, params, 3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             break;
         }
         case 1:
@@ -90,10 +86,8 @@ void UdongeObject::update_action()
                 retire();
                 return;
             }
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             break;
         }
         case 3: {
@@ -149,15 +143,11 @@ void UdongeObject::update_action()
                     spawn_unparented_related_object(UdongeObjectShotB, position_x, position_y,
                                                     facing, 1, params, 3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             break;
         }
         }
@@ -210,10 +200,8 @@ void UdongeObject::update_action()
                                                 1, params, 3);
                 spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing,
                                                 1, params, 3);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
         }
         if (sequence_index == 1) {
@@ -354,10 +342,8 @@ void UdongeObject::update_action()
                                                 1, params, 3);
                 spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing,
                                                 1, params, 3);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
         }
         if (sequence_index == 8) {
@@ -409,10 +395,8 @@ void UdongeObject::update_action()
                                                 1, params, 3);
                 spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing,
                                                 1, params, 3);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
         }
         if (sequence_index == 9) {
@@ -467,10 +451,8 @@ void UdongeObject::update_action()
                                                 1, params, 3);
                 spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing,
                                                 1, params, 3);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
         }
         if (sequence_index == 10) {
@@ -587,10 +569,8 @@ void UdongeObject::update_action()
                     emit_effect(CommonEffectSmallOrb,
                                 RANDOM_FLOAT(15) + (offset * facing + position_x),
                                 RANDOM_FLOAT(60) + position_y, facing, 1);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             if (owner_character->current_action == FighterShot2C) {
                 position_x = owner_character->position_x;
@@ -673,10 +653,8 @@ void UdongeObject::update_action()
                                                 facing, 1, params, 3);
                 spawn_unparented_related_object(UdongeObjectMindExplosion, position_x, position_y,
                                                 facing, 1, params, 3);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             break;
         }
@@ -736,10 +714,8 @@ void UdongeObject::update_action()
                     return;
                 }
             }
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             break;
         }
         case 3: {
@@ -747,10 +723,8 @@ void UdongeObject::update_action()
             if (spawn_params[SpawnParamSpeed] < 1.0f)
                 spawn_params[SpawnParamSpeed] = 1.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             // Both writes exist in the original (0x005D68A2, 0x005D68AE).
             scale_x += 0.05f;
             scale_x = scale_y;
@@ -853,10 +827,8 @@ void UdongeObject::update_action()
                 params[SpawnParamVariant] = 2.0f;
                 spawn_unparented_related_object(UdongeObjectMindBending, position_x, position_y,
                                                 facing, 1, params, 3);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             if (sequence_time % 2 == 0) {
                 float params[3];
@@ -895,10 +867,8 @@ void UdongeObject::update_action()
                                                     facing, 1, params, 4);
                     index += 1.0;
                 } while (index < 8.0f);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             break;
         }
@@ -953,10 +923,8 @@ void UdongeObject::update_action()
             if (spawn_params[SpawnParamSpeed] < 1.0f)
                 spawn_params[SpawnParamSpeed] = 1.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             scale_x += 0.05f;
             scale_x = scale_y;
             if (color_alpha > 10) {
@@ -997,10 +965,8 @@ void UdongeObject::update_action()
                     spawn_unparented_related_object(UdongeObjectMindBending, position_x, position_y,
                                                     facing, 1, params, 3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             break;
         }
@@ -1053,10 +1019,8 @@ void UdongeObject::update_action()
                     return;
                 }
             }
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             break;
         }
         }
@@ -1128,10 +1092,8 @@ void UdongeObject::update_action()
                     spawn_unparented_related_object(UdongeObjectMindDropping, position_x,
                                                     position_y, facing, 1, params, 3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             break;
         }
@@ -1155,10 +1117,8 @@ void UdongeObject::update_action()
                 params[SpawnParamVariant] = 6.0f;
                 spawn_unparented_related_object(UdongeObjectMindDropping, position_x, position_y,
                                                 facing, 1, params, 3);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             break;
         }
@@ -1246,10 +1206,8 @@ void UdongeObject::update_action()
             if (spawn_params[SpawnParamSpeed] < 1.0f)
                 spawn_params[SpawnParamSpeed] = 1.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             scale_x += 0.05f;
             scale_x = scale_y;
             if (color_alpha > 10) {
@@ -1296,10 +1254,8 @@ void UdongeObject::update_action()
                     emit_effect(CommonEffectSmallOrb,
                                 RANDOM_FLOAT(15) + ((30 * count * facing) + position_x), position_y,
                                 facing, 1);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             rotation_z = spawn_params[SpawnParamSpin1] + rotation_z;
             if (owner_character->current_action != UdongeSkillIllusionaryBlast &&
@@ -1623,159 +1579,146 @@ void UdongeObject::update_action()
             }
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
         }
-        {
-            position_x = facing * velocity_x + position_x;
-            position_y = velocity_y + position_y;
-        }
+        position_x = facing * velocity_x + position_x;
+        position_y = velocity_y + position_y;
         if (advance_animation())
             retire();
         return;
     }
     case UdongeObjectFieldUltraRed: {
-        {
-            if (attack_state.collision_result == CollisionClashOverpowered) {
-                retire();
+        if (attack_state.collision_result == CollisionClashOverpowered) {
+            retire();
+            return;
+        }
+        if (owner_character->current_action > FighterLastBeforeHitReaction &&
+            owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 1) {
+            select_sequence(2);
+            return;
+        }
+        if (sequence_index == 0) {
+            angle_0 += 5.0;
+            if (angle_0 > 90.0f)
+                angle_0 = 90.0f;
+            scale_x =
+                lookup_orientation_sine_quantized_abs(angle_0) * spawn_params[SpawnParamScale0];
+            scale_y = scale_x;
+            if (angle_0 >= 90.0f) {
+                next_sequence_block();
                 return;
             }
-            if (owner_character->current_action > FighterLastBeforeHitReaction &&
-                owner_character->current_action < FighterStandingGuardFirst &&
-                sequence_index <= 1) {
-                select_sequence(2);
-                return;
-            }
-            if (sequence_index == 0) {
-                angle_0 += 5.0;
-                if (angle_0 > 90.0f)
-                    angle_0 = 90.0f;
-                scale_x =
-                    lookup_orientation_sine_quantized_abs(angle_0) * spawn_params[SpawnParamScale0];
-                scale_y = scale_x;
-                if (angle_0 >= 90.0f) {
-                    next_sequence_block();
-                    return;
-                }
-            }
-            if (sequence_index == 1) {
-                double y_squared =
-                    square_float_value(position_y - (attack_state.opponent->position_y + 100.0));
-                double distance_squared =
-                    square_float_value(position_x - attack_state.opponent->position_x) + y_squared;
-                if (square_float_value(scale_x * 100.0) > distance_squared) {
-                    owner_character->bullet_shroud_ticks =
-                        5 *
-                        ((owner_character->skill_levels[UdongeLevelFieldUltraRed] >= 1) +
+        }
+        if (sequence_index == 1) {
+            double y_squared =
+                square_float_value(position_y - (attack_state.opponent->position_y + 100.0));
+            double distance_squared =
+                square_float_value(position_x - attack_state.opponent->position_x) + y_squared;
+            if (square_float_value(scale_x * 100.0) > distance_squared) {
+                owner_character->bullet_shroud_ticks =
+                    5 * ((owner_character->skill_levels[UdongeLevelFieldUltraRed] >= 1) +
                          (owner_character->skill_levels[UdongeLevelFieldUltraRed] >= 3) +
                          2 * (owner_character->skill_levels[UdongeLevelFieldUltraRed] >= 4) + 1);
-                }
-                if (sequence_time % 15 == 0) {
-                    float params[3] = {spawn_params[SpawnParamScale0], 0.0f, 3.0f};
-                    spawn_unparented_related_object(UdongeObjectFieldUltraRed, position_x,
-                                                    position_y, facing, 1, params, 3);
-                }
-                if (color_alpha >= 10)
-                    color_alpha -= 10;
-                else
-                    color_alpha = 0;
-                if (sequence_time >= spawn_params[SpawnParamDuration1]) {
-                    next_sequence_block();
-                    return;
-                }
             }
-            if (sequence_index == 2) {
-                if (color_alpha >= 10) {
-                    color_alpha -= 10;
-                } else {
-                    retire();
-                    return;
-                }
+            if (sequence_time % 15 == 0) {
+                float params[3] = {spawn_params[SpawnParamScale0], 0.0f, 3.0f};
+                spawn_unparented_related_object(UdongeObjectFieldUltraRed, position_x, position_y,
+                                                facing, 1, params, 3);
             }
-            if (sequence_index == 3) {
-                scale_x += 0.02f;
-                scale_y = scale_x;
-                color_alpha = lookup_orientation_sine_quantized_abs(6 * sequence_time) * 255.0;
-                if (6 * sequence_time >= 180) {
-                    retire();
-                    return;
-                }
-            }
-            {
-                if (advance_animation())
-                    retire();
+            if (color_alpha >= 10)
+                color_alpha -= 10;
+            else
+                color_alpha = 0;
+            if (sequence_time >= spawn_params[SpawnParamDuration1]) {
+                next_sequence_block();
                 return;
             }
         }
-    }
-    case UdongeObjectFieldUltraViolet: {
-        {
-            if (attack_state.collision_result == CollisionClashOverpowered) {
+        if (sequence_index == 2) {
+            if (color_alpha >= 10) {
+                color_alpha -= 10;
+            } else {
                 retire();
                 return;
             }
-            if (owner_character->current_action > FighterLastBeforeHitReaction &&
-                owner_character->current_action < FighterStandingGuardFirst &&
-                sequence_index <= 1) {
-                select_sequence(2);
-                return;
-            }
-            if (sequence_index == 0) {
-                angle_0 += 5.0;
-                if (angle_0 > 90.0f)
-                    angle_0 = 90.0f;
-                scale_x =
-                    lookup_orientation_sine_quantized_abs(angle_0) * spawn_params[SpawnParamScale0];
-                scale_y = scale_x;
-                if (angle_0 >= 90.0f) {
-                    next_sequence_block();
-                    return;
-                }
-            }
-            if (sequence_index == 1) {
-                double y_squared =
-                    square_float_value(position_y - (attack_state.opponent->position_y + 100.0));
-                double distance_squared =
-                    square_float_value(position_x - attack_state.opponent->position_x) + y_squared;
-                if (square_float_value(scale_x * 100.0) > distance_squared) {
-                    owner_character->illusion_shot_ticks =
-                        20 * (owner_character->skill_levels[UdongeLevelFieldUltraViolet] >= 4) +
-                        30 * (owner_character->skill_levels[UdongeLevelFieldUltraViolet] >= 2) + 15;
-                }
-                if (sequence_time % 15 == 0) {
-                    float params[3] = {spawn_params[SpawnParamScale0], 0.0f, 3.0f};
-                    spawn_unparented_related_object(UdongeObjectFieldUltraViolet, position_x,
-                                                    position_y, facing, 1, params, 3);
-                }
-                if (color_alpha >= 10)
-                    color_alpha -= 10;
-                else
-                    color_alpha = 0;
-                if (sequence_time >= spawn_params[SpawnParamDuration1]) {
-                    next_sequence_block();
-                    return;
-                }
-            }
-            if (sequence_index == 2) {
-                if (color_alpha >= 10) {
-                    color_alpha -= 10;
-                } else {
-                    retire();
-                    return;
-                }
-            }
-            if (sequence_index == 3) {
-                scale_x += 0.02f;
-                scale_y = scale_x;
-                color_alpha = lookup_orientation_sine_quantized_abs(6 * sequence_time) * 255.0;
-                if (6 * sequence_time >= 180) {
-                    retire();
-                    return;
-                }
-            }
-            {
-                if (advance_animation())
-                    retire();
+        }
+        if (sequence_index == 3) {
+            scale_x += 0.02f;
+            scale_y = scale_x;
+            color_alpha = lookup_orientation_sine_quantized_abs(6 * sequence_time) * 255.0;
+            if (6 * sequence_time >= 180) {
+                retire();
                 return;
             }
         }
+        if (advance_animation())
+            retire();
+        return;
+    }
+    case UdongeObjectFieldUltraViolet: {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
+            retire();
+            return;
+        }
+        if (owner_character->current_action > FighterLastBeforeHitReaction &&
+            owner_character->current_action < FighterStandingGuardFirst && sequence_index <= 1) {
+            select_sequence(2);
+            return;
+        }
+        if (sequence_index == 0) {
+            angle_0 += 5.0;
+            if (angle_0 > 90.0f)
+                angle_0 = 90.0f;
+            scale_x =
+                lookup_orientation_sine_quantized_abs(angle_0) * spawn_params[SpawnParamScale0];
+            scale_y = scale_x;
+            if (angle_0 >= 90.0f) {
+                next_sequence_block();
+                return;
+            }
+        }
+        if (sequence_index == 1) {
+            double y_squared =
+                square_float_value(position_y - (attack_state.opponent->position_y + 100.0));
+            double distance_squared =
+                square_float_value(position_x - attack_state.opponent->position_x) + y_squared;
+            if (square_float_value(scale_x * 100.0) > distance_squared) {
+                owner_character->illusion_shot_ticks =
+                    20 * (owner_character->skill_levels[UdongeLevelFieldUltraViolet] >= 4) +
+                    30 * (owner_character->skill_levels[UdongeLevelFieldUltraViolet] >= 2) + 15;
+            }
+            if (sequence_time % 15 == 0) {
+                float params[3] = {spawn_params[SpawnParamScale0], 0.0f, 3.0f};
+                spawn_unparented_related_object(UdongeObjectFieldUltraViolet, position_x,
+                                                position_y, facing, 1, params, 3);
+            }
+            if (color_alpha >= 10)
+                color_alpha -= 10;
+            else
+                color_alpha = 0;
+            if (sequence_time >= spawn_params[SpawnParamDuration1]) {
+                next_sequence_block();
+                return;
+            }
+        }
+        if (sequence_index == 2) {
+            if (color_alpha >= 10) {
+                color_alpha -= 10;
+            } else {
+                retire();
+                return;
+            }
+        }
+        if (sequence_index == 3) {
+            scale_x += 0.02f;
+            scale_y = scale_x;
+            color_alpha = lookup_orientation_sine_quantized_abs(6 * sequence_time) * 255.0;
+            if (6 * sequence_time >= 180) {
+                retire();
+                return;
+            }
+        }
+        if (advance_animation())
+            retire();
+        return;
     }
     case UdongeObjectUnderSenseBreak: {
         if (attack_state.collision_result == CollisionClashOverpowered) {
@@ -1845,11 +1788,9 @@ void UdongeObject::update_action()
                 return;
             }
         }
-        {
-            if (advance_animation())
-                retire();
-            return;
-        }
+        if (advance_animation())
+            retire();
+        return;
     }
     case UdongeObjectDisbeliefAspect: {
         if (attack_state.collision_result == CollisionClashOverpowered) {
@@ -2005,15 +1946,11 @@ void UdongeObject::update_action()
                     spawn_unparented_related_object(UdongeObjectShotB, position_x, position_y,
                                                     facing, 1, params, 3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             break;
         }
         case 9: {
@@ -2050,10 +1987,8 @@ void UdongeObject::update_action()
                                                 1, params, 3);
                 spawn_unparented_related_object(UdongeObjectShotC, position_x, position_y, facing,
                                                 1, params, 3);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             break;
         }
@@ -2200,60 +2135,53 @@ void UdongeObject::update_action()
         return;
     }
     case UdongeObjectDisorderEye: {
-        {
-            if (attack_state.collision_result == CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
+            retire();
+            return;
+        }
+        if (sequence_index <= 3) {
+            if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 2)) {
                 retire();
                 return;
             }
-            if (sequence_index <= 3) {
-                if (scatter_if_owner_hit(ScatterOnOwnerHit, 1, 2)) {
-                    retire();
-                    return;
-                }
-                position_x =
-                    owner_character->position_x +
-                    lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) *
-                        (owner_character->distance_0 * facing);
-                position_y =
-                    owner_character->position_y +
-                    lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) *
-                        (owner_character->distance_0 * facing);
-                if (sequence_index == 1 && owner_character->count_0 == 1)
-                    next_sequence_block();
-                if (sequence_index == 2 && owner_character->count_0 >= 20)
-                    next_sequence_block();
-                if (sequence_index == 3 && owner_character->distance_0 == 0.0f) {
-                    retire();
-                    return;
-                }
-                if (owner_character->current_action < UdongeSkillDisorderEye ||
-                    owner_character->current_action >
-                        UdongeSkillDisorderEye + SkillAirborneStrong) {
-                    retire();
-                    return;
-                }
+            position_x = owner_character->position_x +
+                         lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]) *
+                             (owner_character->distance_0 * facing);
+            position_y = owner_character->position_y +
+                         lookup_orientation_sine_quantized_abs(spawn_params[SpawnParamHeading]) *
+                             (owner_character->distance_0 * facing);
+            if (sequence_index == 1 && owner_character->count_0 == 1)
+                next_sequence_block();
+            if (sequence_index == 2 && owner_character->count_0 >= 20)
+                next_sequence_block();
+            if (sequence_index == 3 && owner_character->distance_0 == 0.0f) {
+                retire();
+                return;
             }
-            if (sequence_index == 5) {
-                growth_0 -= 0.1f;
-                if (growth_0 < 0.01f)
-                    growth_0 = 0.01f;
-                scale_x += growth_0;
-                scale_y = scale_x;
-                if (color_alpha >= 10) {
-                    color_alpha -= 10;
-                    color_green -= 10;
-                    color_blue -= 10;
-                } else {
-                    retire();
-                    return;
-                }
-            }
-            {
-                if (advance_animation())
-                    retire();
+            if (owner_character->current_action < UdongeSkillDisorderEye ||
+                owner_character->current_action > UdongeSkillDisorderEye + SkillAirborneStrong) {
+                retire();
                 return;
             }
         }
+        if (sequence_index == 5) {
+            growth_0 -= 0.1f;
+            if (growth_0 < 0.01f)
+                growth_0 = 0.01f;
+            scale_x += growth_0;
+            scale_y = scale_x;
+            if (color_alpha >= 10) {
+                color_alpha -= 10;
+                color_green -= 10;
+                color_blue -= 10;
+            } else {
+                retire();
+                return;
+            }
+        }
+        if (advance_animation())
+            retire();
+        return;
     }
     case UdongeObjectMeleeA: {
         if (sequence_index <= 2) {
@@ -2478,15 +2406,11 @@ void UdongeObject::update_action()
             }
         } break;
         }
-        {
-            position_x = facing * velocity_x + position_x;
-            position_y = velocity_y + position_y;
-        }
-        {
-            if (advance_animation())
-                retire();
-            return;
-        }
+        position_x = facing * velocity_x + position_x;
+        position_y = velocity_y + position_y;
+        if (advance_animation())
+            retire();
+        return;
     }
     case UdongeObjectMindStarmine: {
         switch (sequence_index) {
@@ -2525,10 +2449,8 @@ void UdongeObject::update_action()
                     spawn_unparented_related_object(UdongeObjectMindStarmine, position_x,
                                                     position_y, facing, 1, params, 3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             break;
         }
@@ -2580,10 +2502,8 @@ void UdongeObject::update_action()
                     return;
                 }
             }
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             break;
         }
         case 3: {
@@ -2591,10 +2511,8 @@ void UdongeObject::update_action()
             if (spawn_params[SpawnParamSpeed] < 1.0f)
                 spawn_params[SpawnParamSpeed] = 1.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             scale_x += 0.05f;
             scale_x = scale_y;
             if (color_alpha > 20) {
@@ -2724,15 +2642,11 @@ void UdongeObject::update_action()
             }
         } break;
         }
-        {
-            position_x = facing * velocity_x + position_x;
-            position_y = velocity_y + position_y;
-        }
-        {
-            if (advance_animation())
-                retire();
-            return;
-        }
+        position_x = facing * velocity_x + position_x;
+        position_y = velocity_y + position_y;
+        if (advance_animation())
+            retire();
+        return;
     }
     case UdongeObjectLunaticRedEyes: {
         if (sequence_index <= 1) {
@@ -2836,10 +2750,8 @@ void UdongeObject::update_action()
                 retire();
                 return;
             }
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             break;
         case 8: {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -2962,10 +2874,8 @@ void UdongeObject::update_action()
                 retire();
                 return;
             }
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             break;
         case 8: {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
@@ -3004,10 +2914,8 @@ void UdongeObject::update_action()
                 spawn_unparented_related_object(UdongeObjectDiscarder, position_x, position_y,
                                                 facing, 1, explosion, 3);
                 owner_character->play_character_sound(55);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             if (position_x < -100.0 || position_x > 1380.0f || position_y < -200.0 ||
                 position_y > 1280.0) {
@@ -3040,10 +2948,8 @@ void UdongeObject::update_action()
         case 12:
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             spawn_params[SpawnParamSpeed] *= 0.95f;
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             scale_x += 0.01f;
             scale_y = 0.95f * scale_y;
             if (sequence_time >= 0) {
@@ -3107,10 +3013,8 @@ void UdongeObject::update_action()
                 spawn_unparented_related_object(UdongeObjectGasWeaveBall, 640.0f, -200.0f, facing,
                                                 1, params, 3);
                 owner_character->play_character_sound(52);
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
             position_x = facing * velocity_x + position_x;
             position_y += velocity_y;
@@ -3143,10 +3047,8 @@ void UdongeObject::update_action()
                 retire();
                 return;
             }
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             break;
         case 3:
             if (flag_0 == 0) {
@@ -3175,11 +3077,9 @@ void UdongeObject::update_action()
                       3.0;
             break;
         }
-        {
-            if (advance_animation())
-                retire();
-            return;
-        }
+        if (advance_animation())
+            retire();
+        return;
     }
     case UdongeObjectKokushiMusouPill: {
         if (attack_state.collision_result == CollisionClashOverpowered) {
@@ -3309,18 +3209,14 @@ void UdongeObject::update_action()
                 retire();
                 return;
             }
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             break;
         }
         }
-        {
-            if (advance_animation())
-                retire();
-            return;
-        }
+        if (advance_animation())
+            retire();
+        return;
     }
     case UdongeStoryObjectObsessioner: {
         if (attack_state.collision_result == CollisionClashOverpowered) {
@@ -3453,10 +3349,8 @@ void UdongeObject::update_action()
                     return;
                 }
             }
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             break;
         }
         case 3: {
@@ -3464,10 +3358,8 @@ void UdongeObject::update_action()
             if (spawn_params[SpawnParamSpeed] < 1.0f)
                 spawn_params[SpawnParamSpeed] = 1.0f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             // Both writes exist in the original (0x005D68A2, 0x005D68AE).
             scale_x += 0.05f;
             scale_x = scale_y;
@@ -3546,11 +3438,9 @@ void UdongeObject::update_action()
             break;
         }
         }
-        {
-            if (advance_animation())
-                retire();
-            return;
-        }
+        if (advance_animation())
+            retire();
+        return;
     }
     case UdongeStoryObjectBluffBarrage: {
         if (attack_state.collision_result == CollisionClashOverpowered) {
@@ -3586,10 +3476,8 @@ void UdongeObject::update_action()
                 retire();
                 return;
             }
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             break;
         }
         case 3: {
@@ -3641,15 +3529,11 @@ void UdongeObject::update_action()
                     spawn_unparented_related_object(UdongeStoryObjectBluffBarrage, position_x,
                                                     position_y, facing, 1, params, 3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             break;
         }
         }
@@ -3664,79 +3548,73 @@ void UdongeObject::update_action()
         return;
     }
     case UdongeStoryObjectBluffBarrageA: {
-        {
-            if (attack_state.collision_result == CollisionClashOverpowered) {
-                retire();
-                return;
-            }
-            if (owner_character->attack_state.health <= 0 && sequence_index != 2) {
-                select_sequence(2);
-                return;
-            }
-            if (sequence_index == 0) {
-                angle_0 += 5.0;
-                if (angle_0 > 90.0f)
-                    angle_0 = 90.0f;
-                scale_x =
-                    lookup_orientation_sine_quantized_abs(angle_0) * spawn_params[SpawnParamScale0];
-                scale_y = scale_x;
-                if (angle_0 >= 90.0f) {
-                    next_sequence_block();
-                    return;
-                }
-            }
-            if (sequence_index == 1) {
-                double y_squared =
-                    square_float_value(position_y - (attack_state.opponent->position_y + 100.0));
-                double distance_squared =
-                    square_float_value(position_x - attack_state.opponent->position_x) + y_squared;
-                if (square_float_value(scale_x * 100.0) > distance_squared) {
-                    owner_character->illusion_shot_ticks = 3;
-                }
-                if (sequence_time % 15 == 0) {
-                    float params[3] = {spawn_params[SpawnParamScale0], 0.0f, 3.0f};
-                    spawn_unparented_related_object(UdongeStoryObjectBluffBarrageA, position_x,
-                                                    position_y, facing, 1, params, 3);
-                }
-                if (color_alpha >= 10)
-                    color_alpha -= 10;
-                else
-                    color_alpha = 0;
-                if (sequence_time >= spawn_params[SpawnParamDuration1]) {
-                    next_sequence_block();
-                    return;
-                }
-                if (g_battle_difficulty != DifficultyEasy) {
-                    set_velocity_polar(angle_1, 3.0f);
-                    {
-                        position_x = facing * velocity_x + position_x;
-                        position_y = velocity_y + position_y;
-                    }
-                }
-            }
-            if (sequence_index == 2) {
-                if (color_alpha >= 10) {
-                    color_alpha -= 10;
-                } else {
-                    retire();
-                    return;
-                }
-            }
-            if (sequence_index == 3) {
-                scale_x += 0.02f;
-                scale_y = scale_x;
-                color_alpha = lookup_orientation_sine_quantized_abs(6 * sequence_time) * 255.0;
-                if (6 * sequence_time >= 180) {
-                    retire();
-                    return;
-                }
-            }
-            {
-                if (advance_animation())
-                    retire();
+        if (attack_state.collision_result == CollisionClashOverpowered) {
+            retire();
+            return;
+        }
+        if (owner_character->attack_state.health <= 0 && sequence_index != 2) {
+            select_sequence(2);
+            return;
+        }
+        if (sequence_index == 0) {
+            angle_0 += 5.0;
+            if (angle_0 > 90.0f)
+                angle_0 = 90.0f;
+            scale_x =
+                lookup_orientation_sine_quantized_abs(angle_0) * spawn_params[SpawnParamScale0];
+            scale_y = scale_x;
+            if (angle_0 >= 90.0f) {
+                next_sequence_block();
                 return;
             }
         }
+        if (sequence_index == 1) {
+            double y_squared =
+                square_float_value(position_y - (attack_state.opponent->position_y + 100.0));
+            double distance_squared =
+                square_float_value(position_x - attack_state.opponent->position_x) + y_squared;
+            if (square_float_value(scale_x * 100.0) > distance_squared) {
+                owner_character->illusion_shot_ticks = 3;
+            }
+            if (sequence_time % 15 == 0) {
+                float params[3] = {spawn_params[SpawnParamScale0], 0.0f, 3.0f};
+                spawn_unparented_related_object(UdongeStoryObjectBluffBarrageA, position_x,
+                                                position_y, facing, 1, params, 3);
+            }
+            if (color_alpha >= 10)
+                color_alpha -= 10;
+            else
+                color_alpha = 0;
+            if (sequence_time >= spawn_params[SpawnParamDuration1]) {
+                next_sequence_block();
+                return;
+            }
+            if (g_battle_difficulty != DifficultyEasy) {
+                set_velocity_polar(angle_1, 3.0f);
+                position_x = facing * velocity_x + position_x;
+                position_y = velocity_y + position_y;
+            }
+        }
+        if (sequence_index == 2) {
+            if (color_alpha >= 10) {
+                color_alpha -= 10;
+            } else {
+                retire();
+                return;
+            }
+        }
+        if (sequence_index == 3) {
+            scale_x += 0.02f;
+            scale_y = scale_x;
+            color_alpha = lookup_orientation_sine_quantized_abs(6 * sequence_time) * 255.0;
+            if (6 * sequence_time >= 180) {
+                retire();
+                return;
+            }
+        }
+        if (advance_animation())
+            retire();
+        return;
     }
     case UdongeStoryObjectBluffBarrageB: {
         if (attack_state.collision_result == CollisionClashOverpowered) {
@@ -3876,10 +3754,8 @@ void UdongeObject::update_action()
                 velocity_x = 0.0f;
             if (position_x < 60.0 && facing * velocity_x < 0.0)
                 velocity_x = 0.0f;
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             break;
         case 3:
         case 4:
@@ -3897,10 +3773,8 @@ void UdongeObject::update_action()
                 velocity_x = 0.0f;
             if (position_x < 60.0 && facing * velocity_x < 0.0)
                 velocity_x = 0.0f;
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             break;
         case 11:
             if (color_alpha >= 5) {
@@ -3967,15 +3841,11 @@ void UdongeObject::update_action()
                     spawn_unparented_related_object(UdongeStoryObjectParallelCross, position_x,
                                                     position_y, facing, 1, params, 3);
                 }
-                {
-                    retire();
-                    return;
-                }
+                retire();
+                return;
             }
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             break;
         case 15:
             scale_x -= 0.1f;
@@ -4005,10 +3875,8 @@ void UdongeObject::update_action()
                 retire();
                 return;
             }
-            {
-                position_x = facing * velocity_x + position_x;
-                position_y = velocity_y + position_y;
-            }
+            position_x = facing * velocity_x + position_x;
+            position_y = velocity_y + position_y;
             break;
         }
         case 17: {
@@ -4060,60 +3928,54 @@ void UdongeObject::update_action()
     }
     case FighterObjectParticle: {
         update_ping_pong_motion_and_periodic_spawn();
-        {
-            if (advance_animation())
-                retire();
-            return;
-        }
+        if (advance_animation())
+            retire();
+        return;
     }
     case FighterObjectGuardBarrier: {
-        {
-            if (owner_character->current_action > FighterCrouchingGuardFirst - 1 &&
-                owner_character->current_action < FighterAirGuard) {
+        if (owner_character->current_action > FighterCrouchingGuardFirst - 1 &&
+            owner_character->current_action < FighterAirGuard) {
+            if (spawn_params[SpawnParamSelector1] == 0.0f)
+                position_relative_to_owner_offsets(30, 80);
+            else
+                position_relative_to_owner_offsets(70, 80);
+        }
+        if (owner_character->current_action > FighterHitReactionLast &&
+            owner_character->current_action < FighterCrouchingGuardFirst) {
+            if (spawn_params[SpawnParamSelector1] == 0.0f)
+                position_relative_to_owner_offsets(20, 130);
+            else
+                position_relative_to_owner_offsets(60, 130);
+        }
+        if (owner_character->current_action == FighterAirGuard) {
+            if (spawn_params[SpawnParamSelector1] == 0.0f)
+                position_relative_to_owner_offsets(30, 150);
+            else
+                position_relative_to_owner_offsets(70, 150);
+        }
+        scale_x += 0.4f;
+        if (scale_x > 4.0f)
+            scale_x = 1.0f;
+        scale_y = scale_x;
+        if (flag_0 == 0) {
+            if (owner_character->current_action < FighterStandingGuardFirst ||
+                owner_character->current_action > FighterAirGuard) {
+                flag_0 = 1;
                 if (spawn_params[SpawnParamSelector1] == 0.0f)
-                    position_relative_to_owner_offsets(30, 80);
-                else
-                    position_relative_to_owner_offsets(70, 80);
+                    owner_character->guard_barrier_spawned = 0;
             }
-            if (owner_character->current_action > FighterHitReactionLast &&
-                owner_character->current_action < FighterCrouchingGuardFirst) {
-                if (spawn_params[SpawnParamSelector1] == 0.0f)
-                    position_relative_to_owner_offsets(20, 130);
-                else
-                    position_relative_to_owner_offsets(60, 130);
-            }
-            if (owner_character->current_action == FighterAirGuard) {
-                if (spawn_params[SpawnParamSelector1] == 0.0f)
-                    position_relative_to_owner_offsets(30, 150);
-                else
-                    position_relative_to_owner_offsets(70, 150);
-            }
-            scale_x += 0.4f;
-            if (scale_x > 4.0f)
-                scale_x = 1.0f;
-            scale_y = scale_x;
-            if (flag_0 == 0) {
-                if (owner_character->current_action < FighterStandingGuardFirst ||
-                    owner_character->current_action > FighterAirGuard) {
-                    flag_0 = 1;
-                    if (spawn_params[SpawnParamSelector1] == 0.0f)
-                        owner_character->guard_barrier_spawned = 0;
-                }
-            }
-            if (flag_0 == 1) {
-                if (color_alpha >= 10) {
-                    color_alpha -= 10;
-                } else {
-                    retire();
-                    return;
-                }
-            }
-            {
-                if (advance_animation())
-                    retire();
+        }
+        if (flag_0 == 1) {
+            if (color_alpha >= 10) {
+                color_alpha -= 10;
+            } else {
+                retire();
                 return;
             }
         }
+        if (advance_animation())
+            retire();
+        return;
     }
     default:
         advance_animation();
