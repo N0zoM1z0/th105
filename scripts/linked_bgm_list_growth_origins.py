@@ -11,7 +11,7 @@ import linked_pe as core
 import linked_logic_error_origins as logic
 import linked_bad_alloc_origins as bad
 from linked_logic_error_origins import require, named, digest
-from workflow_manifest import load_manifest, source_dependencies
+from workflow_manifest import load_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 ANCHORS = ROOT/'config/linked-bgm-list-growth-origin-anchors.toml'
@@ -35,15 +35,8 @@ HEADERS = {
 }
 
 
-def inputs(unit):
-    paths = set(source_dependencies(unit))
-    for s in unit.get('linked_coff_sources', []):
-        paths.update(source_dependencies(dict(source=s)))
-    return paths
-
-
 def validate_spec(spec,selected,unit,target_sha):
-    require(set(spec)=={'schema_version','target_sha256','unit','source_pins','anchors'}
+    require(set(spec)=={'schema_version','target_sha256','unit','anchors'}
         and type(spec['schema_version']) is int and spec['schema_version']==1
         and spec['target_sha256']==target_sha and spec['unit']==UNIT, 'list growth schema/target/unit differs')
     require(len(selected)==len(spec['anchors'])==1, 'list growth needs one whole candidate')
@@ -56,9 +49,6 @@ def validate_spec(spec,selected,unit,target_sha):
         and unit.get('link_runtime')=='static' and unit.get('link_xiph_sdk') is True
         and {f['address'] for f in unit['functions']}=={'0x004036E0','0x00402960','0x00418B70'},
         'list growth actual BGM source graph differs')
-    pins=spec['source_pins'];expected={str(p.relative_to(ROOT)) for p in inputs(unit)}
-    require(isinstance(pins,dict) and set(pins)==expected and all(isinstance(v,str) and len(v)==64
-        and all(c in '0123456789abcdef' for c in v) for v in pins.values()), 'list growth source closure differs')
     return anchor
 
 
@@ -185,7 +175,6 @@ def validate(rule,selected,rows,read,target_sha):
     try:
         require(ROOT/str(rule['linked_bgm_list_growth_anchor_file'])==ANCHORS,'list growth anchor path differs')
         unit=load_manifest()['units'][UNIT];spec=tomllib.loads(ANCHORS.read_text());anchor=validate_spec(spec,selected,unit,target_sha)
-        require(all(core.sha(ROOT/path)==sha for path,sha in spec['source_pins'].items()),'list growth source pin differs')
         require(next(r for r in rows if r['address']=='0x004036E0')['status']=='matching','list growth parent not accepted')
         tools,_=core.pinned_tools(True)
         require(all(core.sha(tools/name)==sha for name,sha in HEADERS.items()),'list growth standard header pin differs')

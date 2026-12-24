@@ -4,47 +4,36 @@ compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e86036213
 
 [[sources]]
 path = "src/battle/animation/EffectSprite.hpp"
-sha256 = "d5ae37906f406ecd3960aeb870715e78ba900449b84b778fb107b1436099775d"
 
 [[sources]]
 path = "src/network/NetworkBaseConstructor.cpp"
-sha256 = "ac5d3ea4c7c09b6c42c446f83120a8da7ca23d6047901ead074febd861bde29e"
 
 [[sources]]
 path = "src/input/InputManager.hpp"
-sha256 = "4c9c25d1eb99945f190ec5fb163dd680e2f58607d1c50a7d388efd1368eafd08"
 
 [[sources]]
 path = "src/battle/collision/Collision.hpp"
-sha256 = "a2cee65748e1301e4ff8def4a5a9bd94e0aded383fc183a002adddf03aa35581"
 
 [[sources]]
 path = "src/engine/CCriticalSection.hpp"
-sha256 = "4d5b4b8731d7fe40d8827900b877c012d12f12b6bf349153c2c9995673fbb3c5"
 
 [[sources]]
 path = "src/network/NetworkBaseMembers.hpp"
-sha256 = "22f4ffb8e82280e9b286c8ef3fab2670b8990218fe427e87db84dfb05778f894"
 
 [[sources]]
 path = "src/engine/ColorInterface.hpp"
-sha256 = "71db76e78b423b322a52fe5d0b64559238fdb1fc33170b1f2954d7efd051b093"
 
 [[sources]]
 path = "src/engine/TextureHandleValue.hpp"
-sha256 = "c8ab0afa18da3d0b27d099345ad34e57849aa5a39d6ef757549304fb26f0be84"
 
 [[sources]]
 path = "src/engine/Sprite.hpp"
-sha256 = "12a303e79f588e03be57d8571754ebbfe26c7b7a0217cf2f24d2d17a48cb95c3"
 
 [[sources]]
 path = "src/network/packets/NetworkInputPacket.hpp"
-sha256 = "7c5ef194da1e8bded84b2608ebfa272245ed6364b8618fe81ba271de7550aca9"
 
 [[sources]]
 path = "src/network/packets/NetworkPacketBase.hpp"
-sha256 = "a7df6d6cb5694058e5813f8f777bba55714672acfdd383ac3b208ce9bb91d983"
 
 [[anchors]]
 address = "0x0043BE90"

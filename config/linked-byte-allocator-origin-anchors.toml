@@ -1,14 +1,6 @@
 schema_version = 1
 target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e"
 unit = "exact-first-input-state-update"
-[source_pins]
-"src/input/InputCluster.hpp" = "8478c2f809609b71bc6283f67cd801a07890a0c6adcc17c39a4d36a5408bd4f7"
-"src/input/InputManager.hpp" = "2970fb5dbd534158fba5bdbf93969a3e723fc55f87b55e18bbf4fc2c2f4b8ee0"
-"src/input/InputStateTableUpdate.cpp" = "0a3c8be5927916ae96f444c894328a2b5a11768da05f39710278f6516e53180e"
-"src/input/InputStateTableUpdateLinked.cpp" = "f7a29c57fe5ec8e82c63c9744f81b9b116f15d37da59afe996982d21f1a806f7"
-"src/library/TrackedKeyVectorInsert.cpp" = "cdc2c4baf95425783faed173dbe2d33a120500fc2998a0f484ad9af1bc5bc744"
-"src/library/TrackedKeyVectorLength.cpp" = "052ff938e23f972397ca8e4d2f7d1cf6988fed2f4bf99199a66a530e678398af"
-
 [[anchors]]
 address = "0x0040AB70"
 size = 78

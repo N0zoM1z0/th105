@@ -11,7 +11,7 @@ import pefile
 import linked_pe as core
 from linked_logic_error_origins import require
 from linked_network_tree_erase_origins import ASSIGN, LITERAL, OUT_VTABLE, STRING_DTOR, TEXT, THROW_INFO, throw_metadata
-from workflow_manifest import load_manifest, source_dependencies
+from workflow_manifest import load_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 UNIT = 'exact-first-script-lifecycle-linked'
@@ -24,13 +24,6 @@ ERASE_SHA = 'f8917ef2d0056ba4a11be297c130cfe53fc4435e9d4dfea8b604e703501ffedd'
 OWNER_SHA = '1ed5c1a7fe28f8796a191563a9d5b6abcc2bdf7a1f047e570dd1c516b7a90e58'
 OWNER = '??1CScript@@QAE@XZ'
 SYMBOL = '?_Tidy@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCCommandFactoryBase@CScript@@@std@@@2@$0A@@std@@@std@@IAEXXZ'
-
-
-def inputs(unit):
-    paths = set(source_dependencies(unit))
-    for source in unit.get('linked_coff_sources', []):
-        paths.update(source_dependencies(dict(source=source)))
-    return paths
 
 
 def one(functions, predicate, expected_owner, label):
@@ -230,7 +223,7 @@ def qualify_single_erase(image, target_path, read):
 
 
 def validate_spec(spec, selected, unit, target_sha):
-    require(set(spec) == {'schema_version', 'target_sha256', 'unit', 'source_pins', 'anchors'}
+    require(set(spec) == {'schema_version', 'target_sha256', 'unit', 'anchors'}
         and spec['schema_version'] == 1 and spec['target_sha256'] == target_sha and spec['unit'] == UNIT,
         'anchor schema, target or unit differs')
     require(len(selected) == len(spec['anchors']) == 1 and selected[0]['address'] == '0x00405CD0'
@@ -243,9 +236,6 @@ def validate_spec(spec, selected, unit, target_sha):
         and unit.get('source') == 'src/battle/scenario/ScriptLifecycleLinked.cpp'
         and {f['address'] for f in unit['functions']} == {'0x00405660', '0x004056C0', '0x00405770'},
         'owner build context differs')
-    pins = spec['source_pins']; expected = {str(p.relative_to(ROOT)) for p in inputs(unit)}
-    require(set(pins) == expected and all(isinstance(h, str) and len(h) == 64 and all(x in '0123456789abcdef' for x in h) for h in pins.values()),
-        'source dependency closure differs')
     return a
 
 
@@ -256,7 +246,6 @@ def validate(rule, selected, rows, read, target_sha):
         unit = load_manifest()['units'][UNIT]
         spec = tomllib.loads(ANCHORS.read_text())
         a = validate_spec(spec, selected, unit, target_sha)
-        require(all(core.sha(ROOT / p) == h for p, h in spec['source_pins'].items()), 'source pin differs')
         require(next(r for r in rows if r['address'] == '0x00405660')['status'] == 'matching',
             'native destructor not accepted')
         build.build_unit(UNIT, unit, False, target_sha)

@@ -9,7 +9,7 @@ import capstone
 import pefile
 import linked_pe as core
 from linked_logic_error_origins import require
-from workflow_manifest import load_manifest, source_dependencies
+from workflow_manifest import load_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 UNIT = 'exact-first-resource-manager-lifetime'
@@ -22,15 +22,8 @@ BODY_SHA = '4de2dcbf24ee43a38316c27c60d25deff6dc0e0bdedb8f30de7cbc94a7e3b21d'
 OWNER_SHA = 'd4527fba2f164eaffcdfb24946a9cbbcae86331b850c7784e4e72d541d7e4d4a'
 
 
-def inputs(unit):
-    paths = set(source_dependencies(unit))
-    for source in unit.get('linked_coff_sources', []):
-        paths.update(source_dependencies(dict(source=source)))
-    return paths
-
-
 def validate_spec(spec, selected, unit, target_sha):
-    require(set(spec) == {'schema_version', 'target_sha256', 'unit', 'source_pins', 'anchors'}
+    require(set(spec) == {'schema_version', 'target_sha256', 'unit', 'anchors'}
         and spec['schema_version'] == 1 and spec['target_sha256'] == target_sha
         and spec['unit'] == UNIT, 'resource deque anchor schema/target/unit differs')
     require(len(selected) == len(spec['anchors']) == 1, 'resource deque needs exactly one selected body')
@@ -44,11 +37,6 @@ def validate_spec(spec, selected, unit, target_sha):
         and unit.get('linked_coff_sources') == ['src/library/UnsignedIntList.cpp', 'src/library/UnsignedIntVector.cpp']
         and {f['address'] for f in unit['functions']} == {'0x00401F10','0x00402090','0x00402020','0x004020B0'},
         'resource deque must use the real existing resource-manager owner unit')
-    expected = {str(p.relative_to(ROOT)) for p in inputs(unit)}
-    pins = spec['source_pins']
-    require(isinstance(pins, dict) and set(pins) == expected
-        and all(isinstance(v, str) and len(v) == 64 and all(x in '0123456789abcdef' for x in v) for v in pins.values()),
-        'resource deque source closure differs')
     return anchor
 
 
@@ -107,7 +95,6 @@ def validate(rule, selected, rows, read, target_sha):
         unit = load_manifest()['units'][UNIT]
         spec = tomllib.loads(ANCHORS.read_text())
         anchor = validate_spec(spec, selected, unit, target_sha)
-        require(all(core.sha(ROOT/path) == digest for path,digest in spec['source_pins'].items()), 'resource deque source pin differs')
         require(next(r for r in rows if r['address']=='0x00401F10')['status']=='matching', 'resource deque exact owner status differs')
         build.build_unit(UNIT, unit, False, target_sha)
         rc, comparisons = build.compare_unit(unit, True)

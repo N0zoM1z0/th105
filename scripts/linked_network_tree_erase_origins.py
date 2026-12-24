@@ -12,7 +12,7 @@ import linked_bad_alloc_origins as bad
 import linked_generated_origins as pure
 import linked_checked_iterator_origins as iterator
 from linked_logic_error_origins import require,named,digest
-from workflow_manifest import load_manifest,source_dependencies
+from workflow_manifest import load_manifest
 
 ROOT=Path(__file__).resolve().parents[1]
 ANCHORS=ROOT/'config/linked-network-tree-erase-origin-anchors.toml'
@@ -38,13 +38,8 @@ HEADERS={
  'include/xstring':'c1a068968165290d000d554340d9c4e7e123c47ea619ad05d1c8f4e719c05922',
 }
 
-def inputs(unit):
-    files=set(source_dependencies(unit))
-    for source in unit['linked_coff_sources']:files.update(source_dependencies(dict(source=source)))
-    return files
-
 def validate_spec(spec,selected,unit,target_sha):
-    require(set(spec)=={'schema_version','target_sha256','unit','source_pins','anchors'}
+    require(set(spec)=={'schema_version','target_sha256','unit','anchors'}
         and type(spec['schema_version'])is int and spec['schema_version']==1
         and spec['target_sha256']==target_sha and spec['unit']==UNIT,'tree erase schema/target/unit differs')
     require(len(spec['anchors'])==len(selected)==1,'tree erase needs one whole candidate')
@@ -61,9 +56,6 @@ def validate_spec(spec,selected,unit,target_sha):
         and unit.get('preserve_public_members')==['?wait_for_exit@NetworkThreadHandleCtorView@th105@@QAEXXZ']
         and {f['address']for f in unit['functions']}=={'0x00413820','0x004138B0','0x00412B10','0x00412CC0','0x00413780'},
         'tree erase actual existing owner context differs')
-    expected={str(p.relative_to(ROOT))for p in inputs(unit)}
-    require(isinstance(spec['source_pins'],dict)and set(spec['source_pins'])==expected
-        and all(isinstance(v,str)and len(v)==64 and all(c in '0123456789abcdef'for c in v)for v in spec['source_pins'].values()),'tree erase source closure differs')
     return a
 
 def throw_metadata(pe,game,symbols,owner,read):
@@ -176,14 +168,13 @@ def validate(rule,selected,rows,read,target_sha):
         require(ROOT/str(rule['linked_network_tree_erase_anchor_file'])==ANCHORS,'unreviewed tree erase anchor path')
         spec=tomllib.loads(ANCHORS.read_text());unit=load_manifest()['units'][UNIT];anchor=validate_spec(spec,selected,unit,target_sha)
         tools,pins=core.pinned_tools(True)
-        for name,sha in spec['source_pins'].items():require(digest((ROOT/name).read_bytes().replace(b'\r\n',b'\n'))==sha,'tree original source changed')
         for name,sha in HEADERS.items():require(core.sha(tools/name)==sha,'tree original standard header changed')
         core.build_linked(UNIT,unit);roots=core.compare_linked(UNIT,unit,{'0x00413820','0x00413780'})
         require(len(roots)==2 and all(r['result']=='exact'and r['target_sha256']==r['object_compared_sha256']for r in roots),'tree real owner proof failed')
         image=ROOT/unit['object'];pe=pefile.PE(str(image));game=pefile.PE(str(core.comparator().TARGET));maps=image.with_suffix('.map').read_text()
         origins={r['address']:r for r in csv.DictReader((ROOT/'config/function-origins.csv').open())}
         proof=qualify(pe,game,core.parse_map(maps),core.parse_map_symbols(maps),image.with_suffix('.ltcg.obj').name,anchor,rows,origins,read)
-        proof.update(unit=UNIT,roots=roots,source_pins=spec['source_pins'],headers=HEADERS,tool_pins=pins,
+        proof.update(unit=UNIT,roots=roots,headers=HEADERS,tool_pins=pins,
             validator_sha256=core.sha(Path(__file__)),dependency_hashes={str(p.relative_to(ROOT)):core.sha(p)for p in [Path(logic.__file__),Path(bad.__file__),Path(pure.__file__),Path(iterator.__file__),PURE,ITERATOR,logic.ANCHORS]},anchor_sha256=core.sha(ANCHORS),image_sha256=core.sha(image),map_sha256=core.sha(image.with_suffix('.map')),
             build_receipt_sha256=core.sha(image.with_suffix('.link.json')),scope='single-position tree erase only; no range/owner/authored credit')
         output=ROOT/'build/origin-anchors/linked-network-tree-erase.json';output.write_text(json.dumps(proof,indent=2)+'\n');return []

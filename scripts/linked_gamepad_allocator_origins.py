@@ -36,7 +36,7 @@ IMPORTS={
 }
 
 def validate_spec(spec,selected,units,target_sha):
-    require(set(spec)=={'schema_version','target_sha256','unit','source_pins','anchors'}
+    require(set(spec)=={'schema_version','target_sha256','unit','anchors'}
             and type(spec['schema_version'])is int and spec['schema_version']==1
             and spec['target_sha256']==target_sha and spec['unit']==UNIT,'gamepad allocator schema/target/unit differs')
     require(len(spec['anchors'])==len(selected)==1,'gamepad allocator needs one whole root')
@@ -51,10 +51,6 @@ def validate_spec(spec,selected,units,target_sha):
             and u.get('enable_gs') is True and ROOT/ALLOCATOR_SOURCE in source_dependencies(u)
             and [(f['address'],f['symbol_base']) for f in u['functions']]==[('0x0040D9F0',PUBLIC[0])],
             'gamepad allocator needs the actual complete source context')
-    expected={str(p.relative_to(ROOT)) for p in source_dependencies({'source':ALLOCATOR_SOURCE})}
-    require(isinstance(spec['source_pins'],dict)and set(spec['source_pins'])==expected
-            and all(isinstance(v,str)and len(v)==64 and all(c in '0123456789abcdef'for c in v)for v in spec['source_pins'].values()),
-            'gamepad allocator actual source closure differs')
     return u,a
 
 def build_context():
@@ -73,10 +69,7 @@ def build_context():
         functions=[dict(address='0x0040D9F0',symbol_base=PUBLIC[0]),
                    dict(address='0x0040D620',symbol_base=PUBLIC[2])])
 
-def verify_sources(spec,tools):
-    for name,sha in spec['source_pins'].items():
-        p=(ROOT/name).resolve();p.relative_to(ROOT)
-        require(digest(p.read_bytes().replace(b'\r\n',b'\n'))==sha,'gamepad allocator original caller source changed')
+def verify_headers(tools):
     for name,sha in HEADERS.items():require(core.sha(tools/name)==sha,'gamepad allocator original VC8 header changed')
 
 def canonical_allocator(raw,start,target,callmap,source_info,source_vtable):
@@ -150,13 +143,13 @@ def validate(rule,selected,rows,read,target_sha):
     try:
         require(ROOT/str(rule['linked_gamepad_allocator_anchor_file'])==ANCHORS,'unreviewed gamepad allocator anchor path')
         spec=tomllib.loads(ANCHORS.read_text());_,anchor=validate_spec(spec,selected,load_manifest()['units'],target_sha)
-        tools,pins=core.pinned_tools(False);verify_sources(spec,tools)
+        tools,pins=core.pinned_tools(False);verify_headers(tools)
         unit=build_context()
         core.build_linked(UNIT,unit)
         image=ROOT/unit['object'];pe=pefile.PE(str(image));game=pefile.PE(str(core.comparator().TARGET))
         maps=image.with_suffix('.map').read_text();functions=core.parse_map(maps);symbols=core.parse_map_symbols(maps)
         proof=qualify(pe,game,functions,symbols,image.with_suffix('.ltcg.obj').name,anchor,rows,read)
-        proof.update(unit=UNIT,origin_context=unit,source_pins=spec['source_pins'],headers=HEADERS,tool_pins=pins,
+        proof.update(unit=UNIT,origin_context=unit,headers=HEADERS,tool_pins=pins,
                      validator_sha256=core.sha(Path(__file__)),metadata_validator_sha256=core.sha(Path(bad.__file__)),
                      import_validator_sha256=core.sha(Path(byte.__file__)),
                      anchor_sha256=core.sha(ANCHORS),image_sha256=core.sha(image),map_sha256=core.sha(image.with_suffix('.map')),

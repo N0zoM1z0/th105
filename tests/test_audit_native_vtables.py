@@ -43,7 +43,7 @@ class NativeVtableAuditTests(unittest.TestCase):
         self.assertFalse(code.forwards(2, {0x401000}))
 
     def test_source_stems_follow_cpp_includes(self):
-        stems = vt.source_stems(ROOT / "src" / "ui" / "ProfileUiInfrastructure.cpp")
+        stems = vt.source_stems(ROOT / "src" / "ui" / "profile" / "ProfileUiInfrastructure.cpp")
         self.assertIn("ProfileUiMenuPresentation", stems)
 
 

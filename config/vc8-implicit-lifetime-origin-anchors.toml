@@ -4,44 +4,34 @@ compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e86036213
 
 [[sources]]
 path = "src/ui/replay/FileListFinalize.cpp"
-sha256 = "5a7d1f41a1359ec13bf8b94557625c8347406c0827fd53c3e3c760691cad3366"
 
 [[sources]]
 path = "src/ui/design/Tile.hpp"
-sha256 = "8539250fb22377018429cbd006dec8f66259ab78b74e9819634a76115fce560f"
 
 [[sources]]
 path = "src/battle/animation/EffectSprite.hpp"
-sha256 = "d5ae37906f406ecd3960aeb870715e78ba900449b84b778fb107b1436099775d"
 
 [[sources]]
 path = "src/engine/ColorInterface.hpp"
-sha256 = "71db76e78b423b322a52fe5d0b64559238fdb1fc33170b1f2954d7efd051b093"
 
 
 [[sources]]
 path = "src/characters/CharacterObjectManagerCtors.cpp"
-sha256 = "5af5285783ccf05a8af0a0471df2c72ebdedb91b3302ef8e9af96e518ebabbe7"
 
 [[sources]]
 path = "src/characters/TObjectManagerBase.hpp"
-sha256 = "fa842b74a8cd4fb70d3b813a63ecdb0e10c3178afe3e7f44f2c19e4a3c25277c"
 
 [[sources]]
 path = "src/ui/menu/ResultList.cpp"
-sha256 = "78c8c44c749c731df75147f650c4addbf6138dda12a602de685f079ff527228f"
 
 [[sources]]
 path = "src/ui/menu/ResultMenu.hpp"
-sha256 = "4d540e398e4b4027c0effa018644f36fed4f618a2c8fc217462f214258c094b6"
 
 [[sources]]
 path = "src/engine/TextureHandleValue.hpp"
-sha256 = "c8ab0afa18da3d0b27d099345ad34e57849aa5a39d6ef757549304fb26f0be84"
 
 [[sources]]
 path = "src/engine/Sprite.hpp"
-sha256 = "12a303e79f588e03be57d8571754ebbfe26c7b7a0217cf2f24d2d17a48cb95c3"
 
 [[anchors]]
 address = "0x004939C0"

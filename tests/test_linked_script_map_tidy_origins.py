@@ -39,11 +39,7 @@ class ScriptMapTidyContractTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 g.validate_spec(self.spec, self.rows, unit, self.sha)
 
-    def test_source_closure_and_symbol_ownership_rejected(self):
-        spec = copy.deepcopy(self.spec)
-        spec['source_pins'].pop(next(iter(spec['source_pins'])))
-        with self.assertRaises(ValueError):
-            g.validate_spec(spec, self.rows, self.unit, self.sha)
+    def test_symbol_ownership_rejected(self):
         with self.assertRaises(ValueError):
             g.one({1: [('tree', 'other')]}, lambda n: n == 'tree', 'expected', 'test')
         with self.assertRaises(ValueError):

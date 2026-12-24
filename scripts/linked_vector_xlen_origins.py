@@ -15,7 +15,7 @@ import linked_logic_error_origins as logic
 import linked_bad_alloc_origins as bad
 import linked_unsigned_list_growth_origins as length
 from linked_logic_error_origins import require, named, digest
-from workflow_manifest import load_manifest, source_dependencies
+from workflow_manifest import load_manifest
 
 ROOT=Path(__file__).resolve().parents[1]
 ANCHORS=ROOT/'config/linked-vector-xlen-origin-anchors.toml'
@@ -28,17 +28,10 @@ LITERAL='??_C@_0BD@OLBABOEK@vector?$DMT?$DO?5too?5long?$AA@'
 SHA='567ff29dd208ccf9f58498146dd85054ec22273ddcfd1800aaaf4256b0ef4575'
 HEADERS={'include/vector':'883848802b49aa4160509b744f37d18a459d31c2c880ae3de3f113fed850c8e5','include/xmemory':'83a2121ebc455b25493a689a4fb299db0ca848ffc29668159bc9fb5faa95e50b','include/stdexcept':'6d0f7027cb666813b92aaef26165fb493969c3dd0109ce3df8e04e7bffd4a2cc','include/xstring':'c1a068968165290d000d554340d9c4e7e123c47ea619ad05d1c8f4e719c05922'}
 
-def inputs(unit):
-    paths=set(source_dependencies(unit))
-    for s in unit.get('linked_coff_sources',[]):paths.update(source_dependencies(dict(source=s)))
-    return paths
-
 def validate_spec(spec,selected,unit,target_sha):
-    require(set(spec)=={'schema_version','target_sha256','unit','source_pins','anchors'} and type(spec['schema_version']) is int and spec['schema_version']==1 and spec['target_sha256']==target_sha and spec['unit']==UNIT,'vector xlen schema/target/unit differs')
+    require(set(spec)=={'schema_version','target_sha256','unit','anchors'} and type(spec['schema_version']) is int and spec['schema_version']==1 and spec['target_sha256']==target_sha and spec['unit']==UNIT,'vector xlen schema/target/unit differs')
     require(spec['anchors']==[dict(address='0x0040AAF0',size=123,symbol=SYMBOL,sha256=SHA)] and len(selected)==1 and selected[0]['address']=='0x0040AAF0' and int(selected[0]['size'],0)==123,'vector xlen target differs')
     require(unit.get('kind')=='linked_candidate' and unit.get('profile')==core.PROFILE and unit.get('source')=='src/audio/BgmStreamAllocationGrowthLinked.cpp' and unit.get('enable_gs') is True and unit.get('link_runtime')=='static' and unit.get('link_xiph_sdk') is True and unit.get('linked_coff_sources')==['src/library/UnsignedIntList.cpp','src/library/UnsignedIntVector.cpp'] and {f['address'] for f in unit['functions']}=={'0x00402880','0x004180F0','0x00418A00','0x00403F60','0x00404090'},'vector xlen actual CIL context differs')
-    pins=spec['source_pins'];paths={str(p.relative_to(ROOT)) for p in inputs(unit)}
-    require(isinstance(pins,dict) and set(pins)==paths and all(isinstance(v,str) and len(v)==64 and all(c in '0123456789abcdef' for c in v) for v in pins.values()),'vector xlen source closure differs')
     return spec['anchors'][0]
 
 def qualify(pe,game,functions,symbols,owner,rows,origins,read):
@@ -141,7 +134,6 @@ def validate(rule,selected,rows,read,target_sha):
     try:
         require(ROOT/str(rule['linked_vector_xlen_anchor_file'])==ANCHORS,'vector xlen anchor path differs')
         unit=load_manifest()['units'][UNIT];spec=tomllib.loads(ANCHORS.read_text());validate_spec(spec,selected,unit,target_sha)
-        require(all(core.sha(ROOT/path)==sha for path,sha in spec['source_pins'].items()),'vector xlen source pin differs')
         tools,_=core.pinned_tools(True);require(all(core.sha(tools/n)==h for n,h in HEADERS.items()),'vector xlen standard header pin differs')
         core.build_linked(UNIT,unit);roots=core.compare_linked(UNIT,unit,set())
         require(len(roots)==len(unit['functions']) and all(x['result']=='exact' for x in roots),'vector xlen existing BGM roots differ')

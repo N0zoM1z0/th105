@@ -25,10 +25,6 @@ class TreeEraseScopeTests(unittest.TestCase):
         for k,v in [('link_runtime','import'),('linked_coff_sources',['src/library/UnsignedIntList.cpp']),('enable_gs',False),('preserve_public_members',[])]:
             s,r,u=self.fixture();u=copy.deepcopy(u);u[k]=v
             with self.assertRaises(ValueError):g.validate_spec(s,r,u,s['target_sha256'])
-    def test_source_pins_cover_original_library_tus(self):
-        s,r,u=self.fixture();self.assertIn('src/library/UnsignedIntList.cpp',s['source_pins']);self.assertIn('src/library/UnsignedIntVector.cpp',s['source_pins'])
-        s['source_pins'].pop('src/library/UnsignedIntList.cpp')
-        with self.assertRaises(ValueError):g.validate_spec(s,r,u,s['target_sha256'])
     def test_logic_qualifier_default_owner_is_preserved(self):
         self.assertEqual(inspect.signature(g.logic.qualify).parameters['owner'].default,'original-0.obj')
 

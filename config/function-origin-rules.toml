@@ -232,7 +232,7 @@ disposition = "authored"
 confidence = "observed"
 evidence = "Source-present control worker4081E0 calls the complete40-instruction singleton scene handoff at4083C8. Native scene lock, old/new scene hooks, previous/pending swap, retired list/event and requested/active state propagation establish game-owned policy. Full148-byte hash and exact singleton/lock/list/event/state operands are replayed. Native checked-list source remains linked189/148 nonexact on private insertion/TU ownership. The separate281-byte retirement callback is canonical exact and uses its own baseline. Helper4089C0/Incsize40C6D0 remain in origin review; no exclusion or ABI facade is invented. See docs/APPLICATION_SCENE_LIFECYCLE_2026_10_16.md."
 required_body_hashes = [{ address = "0x00408080", size = 148, sha256 = "f8f0ee2b0f90eff8040c8263a995b83af56da12463581a95dea52bdd3a0dce5c" }]
-required_direct_edges = [{ caller = "0x004081E0", site = "0x004083C8", target = "0x00408080", caller_status = "implemented" }]
+required_direct_edges = [{ caller = "0x004081E0", site = "0x004083C8", target = "0x00408080", caller_status = "matching" }]
 required_dword_values = [
   { address = "0x00408083", value = "0x007028A0" },
   { address = "0x00408090", value = "0x007028B8" },
@@ -328,12 +328,12 @@ required_body_hashes = [
 ]
 required_direct_edges = [
   { caller = "0x00665810", site = "0x00665A6A", target = "0x00407DA0", caller_status = "matching" },
-  { caller = "0x00407DA0", site = "0x00407E43", target = "0x004147E0", caller_status = "implemented" },
-  { caller = "0x00407DA0", site = "0x00407EBE", target = "0x00418670", caller_status = "implemented" },
+  { caller = "0x00407DA0", site = "0x00407E43", target = "0x004147E0", caller_status = "matching" },
+  { caller = "0x00407DA0", site = "0x00407EBE", target = "0x00418670", caller_status = "matching" },
 ]
 required_selected_body_calls = [
   { owner = "0x00407DA0", site = "0x00407E12", target = "0x0040D020", target_status = "matching" },
-  { owner = "0x00407DA0", site = "0x00407E43", target = "0x004147E0", target_status = "implemented" },
+  { owner = "0x00407DA0", site = "0x00407E43", target = "0x004147E0", target_status = "matching" },
   { owner = "0x00407DA0", site = "0x00407EBE", target = "0x00418670", target_status = "matching" },
   { owner = "0x00407DA0", site = "0x00407DED", target = "0x00406670", target_status = "matching" },
   { owner = "0x00407DA0", site = "0x00407E51", target = "0x00414640", target_status = "matching" },
@@ -1738,7 +1738,7 @@ evidence = "The checked pointer list erases in audio listener removal and D3D re
 required_body_hashes = [{ address = "0x00414DE0", size = 96, sha256 = "87b188e73ccca99674e599038fecb2c0f297937a94dc8211281172255b93e9e3" }]
 required_direct_edges = [
   { caller = "0x00419400", site = "0x004194A6", target = "0x00414DE0", caller_status = "matching" },
-  { caller = "0x00414D50", site = "0x00414DC3", target = "0x00414DE0", caller_status = "implemented" },
+  { caller = "0x00414D50", site = "0x00414DC3", target = "0x00414DE0", caller_status = "matching" },
 ]
 
 [[rules]]
@@ -2377,7 +2377,7 @@ required_body_hashes = [
 required_direct_edges = [
   { caller = "0x00401130", site = "0x0040113F", target = "0x00404DF0", caller_status = "matching" },
   { caller = "0x00401180", site = "0x004011DF", target = "0x00404DF0", caller_status = "matching" },
-  { caller = "0x004012A0", site = "0x004013F5", target = "0x00404DF0", caller_status = "implemented" },
+  { caller = "0x004012A0", site = "0x004013F5", target = "0x00404DF0", caller_status = "matching" },
 ]
 required_selected_body_calls = [
   { owner = "0x00404DF0", site = "0x00404E37", target = "0x00417800", target_status = "matching" },
@@ -2519,7 +2519,7 @@ disposition = "authored"
 confidence = "observed"
 evidence = "Closed84-instruction/213-byte helper selects the game package reader or plain reader, owns/deletes the prior and failed reader, and initializes custom archive size/offset/position/XOR state. Canonical RTTI names CFileReader and CPackageFileReader; the latter derives from the former at offset0. Fifteen raw decoded direct callers include eleven source-present game asset/audio loaders and all three RTTI-owned CBitmapData loader slots. This is authored engine ownership, independently of the nonexact212-byte retained implementation. docs/FILEREADER_OWNER_OPEN_2026_10_19.md."
 required_body_hashes = [{ address = "0x0040CF40", size = 213, sha256 = "af6ace376e9c519262ef6ca5c5d464f7474e63eb78cac11d5495cbd84f8e1eab" }]
-required_direct_edges = [{ caller = "0x00419FF0", site = "0x0041A038", target = "0x0040CF40", caller_status = "implemented" }, { caller = "0x00418A10", site = "0x00418A41", target = "0x0040CF40", caller_status = "implemented" }]
+required_direct_edges = [{ caller = "0x00419FF0", site = "0x0041A038", target = "0x0040CF40", caller_status = "matching" }, { caller = "0x00418A10", site = "0x00418A41", target = "0x0040CF40", caller_status = "matching" }]
 
 [[accepted_evidence]]
 id = "sprite-three-axis-pivot-rotation-authored-106a"
@@ -2544,12 +2544,12 @@ required_direct_edges = [
   { caller = "0x00473CF0", site = "0x00473D80", target = "0x00407680", caller_status = "matching" },
 ]
 required_selected_body_calls = [
-  { owner = "0x00407680", site = "0x0040769F", target = "0x004063D0", target_status = "implemented" },
-  { owner = "0x00407680", site = "0x004076AF", target = "0x00406360", target_status = "implemented" },
-  { owner = "0x00407680", site = "0x00407806", target = "0x004063D0", target_status = "implemented" },
-  { owner = "0x00407680", site = "0x00407816", target = "0x00406360", target_status = "implemented" },
-  { owner = "0x00407680", site = "0x0040796D", target = "0x004063D0", target_status = "implemented" },
-  { owner = "0x00407680", site = "0x0040797D", target = "0x00406360", target_status = "implemented" },
+  { owner = "0x00407680", site = "0x0040769F", target = "0x004063D0", target_status = "matching" },
+  { owner = "0x00407680", site = "0x004076AF", target = "0x00406360", target_status = "matching" },
+  { owner = "0x00407680", site = "0x00407806", target = "0x004063D0", target_status = "matching" },
+  { owner = "0x00407680", site = "0x00407816", target = "0x00406360", target_status = "matching" },
+  { owner = "0x00407680", site = "0x0040796D", target = "0x004063D0", target_status = "matching" },
+  { owner = "0x00407680", site = "0x0040797D", target = "0x00406360", target_status = "matching" },
 ]
 
 [[accepted_evidence]]
@@ -6137,7 +6137,7 @@ required_body_hashes = [
  { address = "0x0040E780", size = 111, sha256 = "14e87791d01c7bba0ea9206214dbb68afed1bc60f1e00c5faf6cb7692775722a" },
 ]
 required_direct_edges = [
- { caller = "0x00407DA0", site = "0x00407ED1", target = "0x0040E780", caller_status = "implemented" },
+ { caller = "0x00407DA0", site = "0x00407ED1", target = "0x0040E780", caller_status = "matching" },
 ]
 
 [[rules]]

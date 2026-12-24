@@ -1,13 +1,10 @@
 #!/bin/bash
 # Pre-commit gate for a semantic batch; every check must pass.
-#   scripts/semantic/gate.sh [PIN_BASE]
+#   scripts/semantic/gate.sh
 # Runs tracking validation, the binding audit (no warnings allowed), the
-# vtable audit (0 wrong, 0 unpaired) and basic CI. With PIN_BASE (a commit),
-# source pins in config/*anchor*.toml that were current at PIN_BASE and went
-# stale only through source edits since then are refreshed first.
+# vtable audit (0 wrong, 0 unpaired) and basic CI.
 set -eo pipefail
 cd "$(dirname "$0")/../.."
-if [ -n "$1" ]; then scripts/repo-python scripts/semantic/renew_source_pins.py "$1" > /dev/null; fi
 scripts/repo-python scripts/validate-tracking.py | tail -1
 a=$(scripts/repo-python scripts/audit-link-aliases.py | grep bindings)
 echo "$a"

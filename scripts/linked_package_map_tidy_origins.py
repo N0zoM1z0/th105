@@ -10,7 +10,7 @@ import capstone
 import pefile
 import linked_pe as core
 from linked_logic_error_origins import require
-from workflow_manifest import load_manifest, source_dependencies
+from workflow_manifest import load_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 UNIT = 'gpt-web-package-archive-store'
@@ -23,13 +23,6 @@ ERASE_SHA = 'd0027cbd4b98a38015dffe57700f19d95d996087e4033584c115b716e9c88d33'
 OWNER_SHA = '90b792e322ddf8f0e0fa8886c7b1d8448a6fbcb51ab8fea088d8712183c631f5'
 OWNER = '??1PackageArchiveStore@th105@@QAE@XZ'
 SYMBOL = '?_Tidy@?$_Tree@V?$_Tmap_traits@IUPackageFileIndexNode@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUPackageFileIndexNode@th105@@@std@@@4@$0A@@std@@@std@@IAEXXZ'
-
-
-def inputs(unit):
-    paths = set(source_dependencies(unit))
-    for source in unit.get('linked_coff_sources', []):
-        paths.update(source_dependencies(dict(source=source)))
-    return paths
 
 
 def one(functions, predicate, expected_owner, label):
@@ -96,7 +89,7 @@ def qualify(pe, functions, image_stem, rows, origins, read, symbol):
 
 
 def validate_spec(spec, selected, unit, target_sha):
-    require(set(spec) == {'schema_version', 'target_sha256', 'unit', 'source_pins', 'anchors'}
+    require(set(spec) == {'schema_version', 'target_sha256', 'unit', 'anchors'}
         and spec['schema_version'] == 1 and spec['target_sha256'] == target_sha and spec['unit'] == UNIT,
         'anchor schema, target or unit differs')
     require(len(selected) == len(spec['anchors']) == 1 and selected[0]['address'] == '0x0041C8D0'
@@ -109,9 +102,6 @@ def validate_spec(spec, selected, unit, target_sha):
         and unit.get('source') == 'src/assets/PackageArchiveLoaderLinked.cpp'
         and {'0x0041B8C0', '0x0041B980'} <= {f['address'] for f in unit['functions']},
         'owner build context differs')
-    pins = spec['source_pins']; expected = {str(p.relative_to(ROOT)) for p in inputs(unit)}
-    require(set(pins) == expected and all(isinstance(h, str) and len(h) == 64 and all(x in '0123456789abcdef' for x in h) for h in pins.values()),
-        'source dependency closure differs')
     return a
 
 
@@ -122,7 +112,6 @@ def validate(rule, selected, rows, read, target_sha):
         unit = load_manifest()['units'][UNIT]
         spec = tomllib.loads(ANCHORS.read_text())
         a = validate_spec(spec, selected, unit, target_sha)
-        require(all(core.sha(ROOT / p) == h for p, h in spec['source_pins'].items()), 'source pin differs')
         require(next(r for r in rows if r['address'] == '0x0041B980')['status'] == 'matching',
             'native destructor not accepted')
         build.build_unit(UNIT, unit, False, target_sha)

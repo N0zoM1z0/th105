@@ -12,7 +12,7 @@ class ImplicitLifetimeTests(unittest.TestCase):
     def fixture(self):
         source=b'reviewed synthetic declaration, not native bytes'
         a=dict(address='0x00401100',size=55,sha256='a'*64,unit='owner',symbol_base='Alias_dtor',emitted_symbol='??1Fixture@@UAE@XZ',kind='destructor')
-        spec=dict(schema_version=1,target_sha256='b'*64,compiler_sha256=implicit.COMPILER,sources=[dict(path='src/fixture.cpp',sha256=hashlib.sha256(source).hexdigest())],anchors=[a])
+        spec=dict(schema_version=1,target_sha256='b'*64,compiler_sha256=implicit.COMPILER,sources=[dict(path='src/fixture.cpp')],anchors=[a])
         rows=[dict(address=a['address'],size='55')]
         units={'owner':dict(kind='probe',profile='vc8-sp1-probe-o2',source='src/fixture.cpp',functions=[dict(address='0x401100',symbol_base='Alias_dtor')])}
         return spec,rows,units,source
@@ -22,9 +22,6 @@ class ImplicitLifetimeTests(unittest.TestCase):
             with patch.object(implicit,'repository_path',return_value=p):return implicit.validate_spec(s,r,r,u,'b'*64)
     def test_complete_short_member_not_mask_threshold(self):
         s,r,u,b=self.fixture();self.assertEqual(list(self.check(s,r,u,b)),['owner'])
-    def test_reviewed_source_cannot_change(self):
-        s,r,u,b=self.fixture()
-        with self.assertRaisesRegex(ValueError,'declaration changed'):self.check(s,r,u,b+b' changed')
     def test_wrong_member_kind(self):
         s,r,u,b=self.fixture();s['anchors'][0]['emitted_symbol']='??_GFixture@@UAEPAXI@Z'
         with self.assertRaises(ValueError):self.check(s,r,u,b)

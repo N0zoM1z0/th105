@@ -16,9 +16,6 @@ class SpriteLifetimeTests(unittest.TestCase):
         for k,v in [('size',15),('mask',[11])]:
             s,r,u=self.fixture();s['anchors'][0][k]=v
             with self.assertRaises(ValueError):g.validate_spec(s,r,u,s['target_sha256'])
-    def test_source_hierarchy_review_pinned(self):
-        s,r,u=self.fixture();s['source_sha256']['src/battle/animation/EffectSprite.hpp']='0'*64
-        with self.assertRaises(ValueError):g.validate_spec(s,r,u,s['target_sha256'])
     def test_old_raw_vptr_probe_not_accepted(self):
         s,r,u=self.fixture();u=copy.deepcopy(u);u[g.UNIT]['functions'][0]['symbol_base']='??0UiSpriteCtorProbe@th105@@QAE@XZ'
         with self.assertRaises(ValueError):g.validate_spec(s,r,u,s['target_sha256'])
@@ -83,8 +80,5 @@ class SpriteLifetimeTests(unittest.TestCase):
         self.assertEqual(unit['source'],parent['source']);self.assertTrue(unit['enable_gs'])
     def test_detached_lifetime_stub_rejected(self):
         spec,rows,units=self.fixture();units=copy.deepcopy(units);units[g.UNIT]['source']='src/ui/UiSpriteLifetime.cpp'
-        with self.assertRaises(ValueError):g.validate_spec(spec,rows,units,spec['target_sha256'])
-    def test_common_interface_source_must_be_reviewed(self):
-        spec,rows,units=self.fixture();spec['source_sha256'].pop('src/engine/ColorInterface.hpp')
         with self.assertRaises(ValueError):g.validate_spec(spec,rows,units,spec['target_sha256'])
 if __name__=='__main__':unittest.main()

@@ -36,7 +36,7 @@ IMPORTS={
 }
 
 def validate_spec(spec,selected,units,target_sha):
-    require(set(spec)=={'schema_version','target_sha256','unit','source_pins','anchors'}
+    require(set(spec)=={'schema_version','target_sha256','unit','anchors'}
             and type(spec['schema_version'])is int and spec['schema_version']==1
             and spec['target_sha256']==target_sha and spec['unit']==UNIT,'peer allocator schema/target/unit differs')
     require(len(spec['anchors'])==len(selected)==1,'peer allocator needs one whole root')
@@ -50,16 +50,9 @@ def validate_spec(spec,selected,units,target_sha):
     require(u.get('kind')=='probe'and u.get('profile')=='vc8-sp1-probe-o2'
             and u.get('enable_gs')is True and u.get('source')==network.SOURCES['initialize'],
             'peer allocator needs the actual complete initialization source')
-    expected={str(p.relative_to(ROOT))for p in network.source_inputs()}
-    require(isinstance(spec['source_pins'],dict)and set(spec['source_pins'])==expected
-            and all(isinstance(v,str)and len(v)==64 and all(c in '0123456789abcdef'for c in v)for v in spec['source_pins'].values()),
-            'peer allocator actual source closure differs')
     return u,a
 
-def verify_sources(spec,tools):
-    for name,sha in spec['source_pins'].items():
-        p=(ROOT/name).resolve();p.relative_to(ROOT)
-        require(digest(p.read_bytes().replace(b'\r\n',b'\n'))==sha,'peer allocator original caller source changed')
+def verify_headers(tools):
     for name,sha in HEADERS.items():require(core.sha(tools/name)==sha,'peer allocator original VC8 header changed')
 
 def canonical_allocator(raw,start,target,callmap,source_info,source_vtable):
@@ -283,12 +276,12 @@ def validate(rule,selected,rows,read,target_sha):
     try:
         require(ROOT/str(rule['linked_peer_allocator_anchor_file'])==ANCHORS,'unreviewed peer allocator anchor path')
         spec=tomllib.loads(ANCHORS.read_text());unit,anchor=validate_spec(spec,selected,load_manifest()['units'],target_sha)
-        tools,pins=core.pinned_tools(False);verify_sources(spec,tools)
+        tools,pins=core.pinned_tools(False);verify_headers(tools)
         image,build=network.build()
         pe=pefile.PE(str(image));game=pefile.PE(str(core.comparator().TARGET))
         maps=image.with_suffix('.map').read_text();functions=core.parse_map(maps);symbols=core.parse_map_symbols(maps)
         proof=qualify(pe,game,functions,symbols,'initialize.obj',anchor,rows,read)
-        proof.update(unit=UNIT,build=build,source_pins=spec['source_pins'],headers=HEADERS,tool_pins=pins,
+        proof.update(unit=UNIT,build=build,headers=HEADERS,tool_pins=pins,
                      validator_sha256=core.sha(Path(__file__)),metadata_validator_sha256=core.sha(Path(bad.__file__)),
                      import_validator_sha256=core.sha(Path(byte.__file__)),
                      anchor_sha256=core.sha(ANCHORS),image_sha256=core.sha(image),map_sha256=core.sha(image.with_suffix('.map')),

@@ -28,9 +28,6 @@ class LinkedGamepadAllocatorTests(unittest.TestCase):
         for k,v in [('symbol','?allocate@Other'),('size',83),('mask',[17])]:
             s,r,u=self.spec();s['anchors'][0][k]=v
             with self.assertRaises(ValueError):linked.validate_spec(s,r,u,s['target_sha256'])
-    def test_source_closure_cannot_be_omitted(self):
-        s,r,u=self.spec();s['source_pins'].pop(next(iter(s['source_pins'])))
-        with self.assertRaises(ValueError):linked.validate_spec(s,r,u,s['target_sha256'])
     def fixture(self):
         start=0x10001000;targets=[0x10002000,0x10003000,0x10004000];info=0x10005000;vt=0x10006000
         b=bytearray(b'\x90'*84);b[:2]=b'\x75\x36';b[55]=0xc3

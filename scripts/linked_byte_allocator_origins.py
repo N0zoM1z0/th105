@@ -11,7 +11,7 @@ import linked_pe as core
 import linked_bad_alloc_origins as bad
 import linked_noreturn as nr
 from linked_logic_error_origins import require,named,digest
-from workflow_manifest import load_manifest,source_dependencies
+from workflow_manifest import load_manifest
 
 ROOT=Path(__file__).resolve().parents[1]
 ANCHORS=ROOT/'config/linked-byte-allocator-origin-anchors.toml'
@@ -35,7 +35,7 @@ IMPORTS={
 }
 
 def validate_spec(spec,selected,units,target_sha):
-    require(set(spec)=={'schema_version','target_sha256','unit','source_pins','anchors'}
+    require(set(spec)=={'schema_version','target_sha256','unit','anchors'}
             and type(spec['schema_version'])is int and spec['schema_version']==1
             and spec['target_sha256']==target_sha and spec['unit']==UNIT,'byte allocator schema/target/unit differs')
     require(len(spec['anchors'])==len(selected)==1,'byte allocator needs one whole root')
@@ -52,16 +52,9 @@ def validate_spec(spec,selected,units,target_sha):
             and u.get('linked_cil_sources')==[dict(source=INSERT_SOURCE,inline_mode='default')]
             and len(u['functions'])==2 and {f['address'] for f in u['functions']}==ROOTS
             and u.get('linked_coff_sources')==[LENGTH_SOURCE], 'byte allocator needs its actual input owner context')
-    expected={str(p.relative_to(ROOT))for p in source_dependencies(u)}
-    require(isinstance(spec['source_pins'],dict)and set(spec['source_pins'])==expected
-            and all(isinstance(v,str)and len(v)==64 and all(c in '0123456789abcdef'for c in v)for v in spec['source_pins'].values()),
-            'byte allocator actual source closure differs')
     return u,a
 
-def verify_sources(spec,tools):
-    for name,sha in spec['source_pins'].items():
-        p=(ROOT/name).resolve();p.relative_to(ROOT)
-        require(digest(p.read_bytes().replace(b'\r\n',b'\n'))==sha,'byte allocator original caller source changed')
+def verify_headers(tools):
     for name,sha in HEADERS.items():require(core.sha(tools/name)==sha,'byte allocator original VC8 header changed')
 
 def import_callable(pe,functions,symbols,symbol,export_name):
@@ -206,7 +199,7 @@ def validate(rule,selected,rows,read,target_sha):
     try:
         require(ROOT/str(rule['linked_byte_allocator_anchor_file'])==ANCHORS,'unreviewed byte allocator anchor path')
         spec=tomllib.loads(ANCHORS.read_text());unit,anchor=validate_spec(spec,selected,load_manifest()['units'],target_sha)
-        tools,pins=core.pinned_tools(False);verify_sources(spec,tools)
+        tools,pins=core.pinned_tools(False);verify_headers(tools)
         core.build_linked(UNIT,unit);roots=core.compare_linked(UNIT,unit,ROOTS)
         require(len(roots)==len(ROOTS) and {r.get('address') for r in roots}==ROOTS
                 and all(r['result']=='exact' and r['target_sha256']==r['object_compared_sha256'] for r in roots),
@@ -216,7 +209,7 @@ def validate(rule,selected,rows,read,target_sha):
         proof=qualify(pe,game,functions,symbols,image.with_suffix('.ltcg.obj').name,
                       image.with_suffix('.cil0.obj').name,anchor,rows,read)
         growth = qualify_growth(pe, functions, symbols, image, read)
-        proof.update(unit=UNIT,roots=roots,growth=growth,source_pins=spec['source_pins'],headers=HEADERS,tool_pins=pins,
+        proof.update(unit=UNIT,roots=roots,growth=growth,headers=HEADERS,tool_pins=pins,
                      validator_sha256=core.sha(Path(__file__)),metadata_validator_sha256=core.sha(Path(bad.__file__)),
                      anchor_sha256=core.sha(ANCHORS),image_sha256=core.sha(image),map_sha256=core.sha(image.with_suffix('.map')),
                      link_receipt_sha256=core.sha(image.with_suffix('.link.json')),

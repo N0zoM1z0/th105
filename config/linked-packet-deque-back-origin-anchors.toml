@@ -1,24 +1,6 @@
 schema_version = 1
 target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e"
 unit = "cross-v106a-network-winsock-send-client"
-[source_pins]
-"src/assets/ResourceHandleManager.hpp" = "1006eacfdf4e9319b0841b7942effb79d050336ced6265fa43e0a78ae82adaef"
-"src/engine/AngleLookup.cpp" = "d121c701beae20401dc3ab6902d7a9a620f734fd3e04c062db9d44f27dd62ee3"
-"src/engine/CCriticalSection.hpp" = "44f501dedac4fcab81d33bf6b080ed908f221538f73985f23d57106835c2b845"
-"src/library/UnsignedIntDeque.cpp" = "b786a31bf60b08b5302b9f03110eea452c6001af416286653d2d6c2d36a2a838"
-"src/library/UnsignedIntList.cpp" = "02b4b940764c8f15fedb915d1a44ec7a4f5912ff7366b00033c2438e0e20e1c8"
-"src/network/transport/NetworkReceiveAddress.hpp" = "4e1ef86d97f6e86053181246a319a81aa415068d34459afb57675826427bf406"
-"src/network/transport/NetworkUdpEvent.hpp" = "ac7ce3c8d4f67f94b1f7530f2ffa5595865f7752636042496205c0026b6f9806"
-"src/network/transport/NetworkUdpPacketPool.hpp" = "97490d7a6c58124b6b5730058cbd667349f80bde7f4e3ceaa05142b8400d0390"
-"src/network/transport/NetworkWinsockOwner.hpp" = "6cc31589f2aa7f9ceede334ed1aa056270d2b5e668ece165ff0df7beecabfbc4"
-"src/network/transport/NetworkWinsockProcess.cpp" = "e36887cbd24d89ef8efb1898ed55c4f4bc81f4f00ff2d235dae4be878c3d6eeb"
-"src/network/transport/NetworkWinsock.cpp" = "b209746d857de56e72cbbc5e3592d73e8ffb874ac9c94b1970eaf3f682da365e"
-"src/network/transport/NetworkWinsockSendClient.cpp" = "caf1fd9721427569d8466d1885a60338c360a18de4d054e3f918bf851032e32a"
-"src/network/transport/NetworkWinsockStorage.hpp" = "a50381f5d7e1a69033b4956bf17c219bef55201155d9c840593553b62848a348"
-"src/network/transport/NetworkWinsockTrees.hpp" = "ae7445413e4014b2b6ac38152179ff6842c225701b412c4409259c9d891f75e8"
-"src/platform/BattleThreadHandle.hpp" = "4b3230d84be5e0f3c761a330f7b0dca06884d76e125836627ce7a29e0e91440a"
-"src/platform/BattleThreadStart.cpp" = "2abe2e409f99a4ce48dc608e56bef115be828971e1797e8b69025aa6a5a11052"
-
 [[anchors]]
 address = "0x004179D0"
 size = 82

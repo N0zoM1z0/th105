@@ -1,15 +1,6 @@
 schema_version = 1
 target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e"
 unit = "exact-first-resource-manager-lifetime"
-[source_pins]
-"src/assets/ResourceHandleManager.hpp" = "1006eacfdf4e9319b0841b7942effb79d050336ced6265fa43e0a78ae82adaef"
-"src/assets/ResourceHandleManagerLifetime.cpp" = "93a9dadbf0a07b51d01369533e099d7c4d8352b6f12de0cd82eb885302def1e9"
-"src/assets/ResourceHandleManagerLifetime.hpp" = "aefaabd4c6b86414f02ceb1f36515fffc2151b60ac2ee2168911d86566996871"
-"src/engine/CCriticalSection.cpp" = "14eb993ba3eaa3e22d8d808fbae288bb0073cd4c908d89ffeb5dcd2a1a29837f"
-"src/engine/CCriticalSection.hpp" = "44f501dedac4fcab81d33bf6b080ed908f221538f73985f23d57106835c2b845"
-"src/library/UnsignedIntList.cpp" = "02b4b940764c8f15fedb915d1a44ec7a4f5912ff7366b00033c2438e0e20e1c8"
-"src/library/UnsignedIntVector.cpp" = "c199617f8b35c32a7f5d3d2af6fcbc49255deea0e2ce8b5bc80034d27c2c31c3"
-
 [[anchors]]
 address = "0x00413E10"
 size = 102

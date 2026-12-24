@@ -1,15 +1,6 @@
 schema_version = 1
 target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e"
 unit = "exact-first-script-lifecycle-linked"
-[source_pins]
-"src/battle/scenario/ScriptCommandRegistry.hpp" = "5885784b0e542ad39b3845136664da2c08b4e48cfa9ef59e009d4f4f071a56d6"
-"src/battle/scenario/ScriptCommand.hpp" = "f5c7479a84ced4fa4c6e7e97525bb68a790993707c009e2b216977ce13d9e4f2"
-"src/battle/scenario/ScriptLifecycle.cpp" = "da9bd32ba84f3cfce3c3c93d701f9d9891429dfc0e172518ab2237accd5dd894"
-"src/battle/scenario/ScriptLifecycleLinked.cpp" = "3239ebe74b8a9514931161e6fc0b4ad5709a22b660a1ada1a76027aec0da8214"
-"src/library/ScriptCommandTree.cpp" = "62d6e1411c93c7f7af0d05e446f3874a85d12768aa10e4cafffa2ac530fb5950"
-"src/library/ScriptFactoryTree.hpp" = "4165fd53b7f7597ee49e2bfa6b9b128f45af4aa528e7162ad07a9671b4eaecae"
-"src/library/ScriptFactoryTreeMax.cpp" = "990de0fd16463b92d09eb547bdd06411801c152fb9d16a37de06654f5fabed21"
-"src/library/ScriptFactoryTreeRotations.cpp" = "8236d7ef5d4e9acbd68d2569d19b54fe7a676a4f50f201a330f3cca3748e4d58"
 [[anchors]]
 address = "0x00405CD0"
 size = 56

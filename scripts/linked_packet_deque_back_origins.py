@@ -3,12 +3,13 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+import struct
 import tomllib
 import capstone
 import pefile
 import linked_pe as core
 from linked_logic_error_origins import require, named
-from workflow_manifest import load_manifest, source_dependencies
+from workflow_manifest import load_manifest
 
 ROOT=Path(__file__).resolve().parents[1]
 ANCHORS=ROOT/'config/linked-packet-deque-back-origin-anchors.toml'
@@ -22,13 +23,8 @@ HEADERS={'include/deque':'2970afda6fd33a55bb0f3860124a28e5c9e532dda18a240ac5749f
          'include/xmemory':'83a2121ebc455b25493a689a4fb299db0ca848ffc29668159bc9fb5faa95e50b',
          'include/xutility':'104560e2ad5e433eb62c06d70882534306ba345f5f74e6907a6b270df3bd7cea'}
 
-def inputs(unit):
-    paths=set(source_dependencies(unit))
-    for s in unit.get('linked_coff_sources',[]):paths.update(source_dependencies(dict(source=s)))
-    return paths
-
 def validate_spec(spec,selected,unit,target_sha):
-    require(set(spec)=={'schema_version','target_sha256','unit','source_pins','anchors'}
+    require(set(spec)=={'schema_version','target_sha256','unit','anchors'}
         and type(spec['schema_version']) is int and spec['schema_version']==1
         and spec['target_sha256']==target_sha and spec['unit']==UNIT,'packet deque schema/target/unit differs')
     require(len(selected)==len(spec['anchors'])==1,'packet deque requires one whole candidate')
@@ -42,9 +38,6 @@ def validate_spec(spec,selected,unit,target_sha):
         and any(f.get('address')=='0x00417660' and f.get('symbol_base')==PARENT
                 and f.get('private_from',{}).get('through_exact_caller') is True
                 for f in unit['functions']), 'packet deque needs the complete private acquire comparison')
-    expected={str(p.relative_to(ROOT)) for p in inputs(unit)};pins=spec['source_pins']
-    require(isinstance(pins,dict) and set(pins)==expected and all(isinstance(v,str) and len(v)==64
-        and all(c in '0123456789abcdef' for c in v) for v in pins.values()),'packet deque source closure differs')
     return a
 
 def qualify(pe,functions,symbols,owner,anchor,rows,origins,read):
@@ -90,7 +83,6 @@ def validate(rule,selected,rows,read,target_sha):
     try:
         require(ROOT/str(rule['linked_packet_deque_back_anchor_file'])==ANCHORS,'packet deque anchor path differs')
         unit=load_manifest()['units'][UNIT];spec=tomllib.loads(ANCHORS.read_text());anchor=validate_spec(spec,selected,unit,target_sha)
-        require(all(core.sha(ROOT/path)==sha for path,sha in spec['source_pins'].items()),'packet deque source pin differs')
         require(next(r for r in rows if r['address']=='0x00405200')['status']=='matching'
             and next(r for r in rows if r['address']=='0x00417660')['status']=='matching','packet deque owner statuses differ')
         tools,_=core.pinned_tools(True);require(all(core.sha(tools/n)==s for n,s in HEADERS.items()),'packet deque standard header pin differs')

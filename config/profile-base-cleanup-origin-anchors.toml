@@ -4,35 +4,27 @@ compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e86036213
 
 [[sources]]
 path = "src/config/ScoreDefaults.cpp"
-sha256 = "c5420652362c138d090340dae51e12bb0891beabe6a9f164bfa2f681765f8487"
 
 [[sources]]
 path = "src/config/ScoreData.hpp"
-sha256 = "4ed3fbc4caf0661b88aa29b14df5ab04719a3ca14647739ea68f877572387fef"
 
 [[sources]]
 path = "src/ui/profile/PlayerSlotRecord.hpp"
-sha256 = "3b15f1054f1e42744d4ee85635a8e6969cc9570b1aa043fcb197f7abd7543277"
 
 [[sources]]
 path = "src/battle/spell/SpellData.hpp"
-sha256 = "cd761d66c34cdad74151bd458688cb46251139c8add6fb9a725f3b1e1aa8ba52"
 
 [[sources]]
 path = "src/assets/CsvContext.hpp"
-sha256 = "b5570aebd15137eef77cc55cc02105e32a1cc35e4d1303b24e8e3b8b28ae0eee"
 
 [[sources]]
 path = "src/engine/Sprite.hpp"
-sha256 = "12a303e79f588e03be57d8571754ebbfe26c7b7a0217cf2f24d2d17a48cb95c3"
 
 [[sources]]
 path = "src/engine/ColorInterface.hpp"
-sha256 = "71db76e78b423b322a52fe5d0b64559238fdb1fc33170b1f2954d7efd051b093"
 
 [[sources]]
 path = "src/engine/TextureHandleValue.hpp"
-sha256 = "c8ab0afa18da3d0b27d099345ad34e57849aa5a39d6ef757549304fb26f0be84"
 
 [[anchors]]
 address = "0x0042D320"

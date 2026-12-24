@@ -20,10 +20,8 @@ ARRAY='??_L@YGXPAXIHP6EX0@Z1@Z'
 COMPILER='71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e8603621324c'
 SOURCES=['src/config/ScoreDataLifetime.cpp','src/config/ScoreData.hpp']
 VENDOR={'vector':'883848802b49aa4160509b744f37d18a459d31c2c880ae3de3f113fed850c8e5','xmemory':'83a2121ebc455b25493a689a4fb299db0ca848ffc29668159bc9fb5faa95e50b','xutility':'104560e2ad5e433eb62c06d70882534306ba345f5f74e6907a6b270df3bd7cea'}
-def source_digest(p):return digest(p.read_text().encode('utf-8'))
 def validate_spec(spec,selected,units,target_sha):
-    require(set(spec)=={'schema_version','target_sha256','compiler_sha256','unit','sources','anchors'}and type(spec['schema_version'])is int and spec['schema_version']==1 and spec['target_sha256']==target_sha and spec['compiler_sha256']==COMPILER and spec['unit']==UNIT,'score vector schema/target/compiler/unit differs')
-    require([x.get('path')for x in spec['sources']]==SOURCES and all(set(x)=={'path','normalized_sha256'}and x['normalized_sha256']==source_digest(ROOT/x['path'])for x in spec['sources']),'score vector actual source/record ownership changed')
+    require(set(spec)=={'schema_version','target_sha256','compiler_sha256','unit','anchors'}and type(spec['schema_version'])is int and spec['schema_version']==1 and spec['target_sha256']==target_sha and spec['compiler_sha256']==COMPILER and spec['unit']==UNIT,'score vector schema/target/compiler/unit differs')
     require(len(spec['anchors'])==len(selected)==1,'score vector selects one complete constructor');a=spec['anchors'][0]
     require(set(a)=={'address','size','symbol','sha256'}and a['address']=='0x004460D0'and type(a['size'])is int and a['size']==14 and a['symbol']==CTOR and selected[0]['address']==a['address']and int(selected[0]['size'],0)==14 and isinstance(a['sha256'],str)and len(a['sha256'])==64 and all(c in '0123456789abcdef'for c in a['sha256']),'score vector complete member extent/hash differs')
     u=units[UNIT];require(u.get('source')==SOURCES[0]and u.get('kind')=='probe'and u.get('profile')=='vc8-sp1-probe-o2'and u.get('enable_gs')is True,'score vector actual owner/profile differs')

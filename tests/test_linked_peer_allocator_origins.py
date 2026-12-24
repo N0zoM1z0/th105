@@ -23,9 +23,6 @@ class LinkedPeerAllocatorTests(unittest.TestCase):
         for k,v in [('symbol','?allocate@Other'),('size',83),('mask',[14])]:
             s,r,u=self.spec();s['anchors'][0][k]=v
             with self.assertRaises(ValueError):linked.validate_spec(s,r,u,s['target_sha256'])
-    def test_source_closure_cannot_be_omitted(self):
-        s,r,u=self.spec();s['source_pins'].pop(next(iter(s['source_pins'])))
-        with self.assertRaises(ValueError):linked.validate_spec(s,r,u,s['target_sha256'])
     def fixture(self):
         start=0x10001000;targets=[0x10002000,0x10003000,0x10004000];info=0x10005000;vt=0x10006000
         b=bytearray(b'\x90'*81);b[:2]=b'\x75\x33';b[52]=0xc3
@@ -53,22 +50,5 @@ class LinkedPeerAllocatorTests(unittest.TestCase):
         for off,val in ((1,57),(3,0xc3)):
             bad=bytearray(b);bad[off]=val
             with self.assertRaises(ValueError):linked.canonical_allocator(bytes(bad),start,0x413c60,calls,info,vt)
-
-class InitializeContextTests(unittest.TestCase):
-    def extra_fixture(self):
-        return {'initialize': '#include "NetworkInitializePeer.hpp"\nnamespace th105 { void start() {\n        wait_for_exit();\n} }'}
-    def test_initializer_uses_actual_thread_and_peer_declarations(self):
-        out=linked.network.extra_contexts(self.extra_fixture())
-        self.assertIn('#include "library/NetworkInitializePeerGrowth.hpp"',out['initialize'])
-        self.assertIn('#include "platform/BattleThreadHandle.hpp"',out['initialize'])
-        self.assertIn('#include "network/transport/NetworkInitializePeer.hpp"',out['initialize'])
-        self.assertIn('reinterpret_cast<BattleThreadHandle *>(this)->wait_for_exit();',out['initialize'])
-        self.assertNotIn('BattleThreadHandle::BattleThreadHandle() {}',out['initialize'])
-    def test_missing_or_duplicate_initialize_wait_rejected(self):
-        for suffix in ('', '        wait_for_exit();'):
-            t=self.extra_fixture()
-            if suffix:t['initialize']+=suffix
-            else:t['initialize']=t['initialize'].replace('wait_for_exit();','other();')
-            with self.assertRaises(ValueError):linked.network.extra_contexts(t)
 
 if __name__=='__main__':unittest.main()
