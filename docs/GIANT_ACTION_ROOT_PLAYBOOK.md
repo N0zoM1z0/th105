@@ -666,9 +666,8 @@ Two consequences:
 So when every such site already matches, the temporaries created before them
 probably match the original too, and a remaining difference elsewhere should
 come from labels or late passes. To find where an order changes, watch one
-`OPADD` across the PreLower steps with
-`build/udonge-headmerge-work/opsteps.gdb`, and print the sort keys with
-`sortkey.gdb`. Reimu 908's add has the keys `0103075A` and `01030756` both
+`OPADD` across the PreLower steps in GDB and print the sort keys (the scratch
+scripts used for this were not kept). Reimu 908's add has the keys `0103075A` and `01030756` both
 before and after the 848 split. The two subtrees trade keys, which means their
 leaf symbol numbers traded places. Such a flip cannot be fixed at the
 flipped site; the statements that create temporaries earlier in the function

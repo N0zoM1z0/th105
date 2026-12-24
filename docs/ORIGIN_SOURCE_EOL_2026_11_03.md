@@ -1,5 +1,11 @@
 # Reproducible source bytes for origin proofs
 
+**Superseded on 2026-12-24.** Origin validators no longer hash repository
+sources, and the CI test described below was removed: a source edit left the
+proofs unable to run although their compile and byte comparisons were the actual
+evidence. SDK and third-party header hashes remain. The checkout attributes in
+`.gitattributes` can stay; nothing now depends on them for origin proofs.
+
 Several origin anchors hash exact source bytes. The repository's default Git attributes check out C++ files with CRLF, while 54 currently anchored source files were pinned with LF bytes. Four had already been checked out with CRLF even though their pinned, LF-normalized contents were unchanged. This caused three source-pin gates to reject before their native proofs ran.
 
 The existing exact-byte pins are retained. Explicit Git attributes now preserve LF for those 54 source paths, while the five source paths pinned with CRLF retain the default. Four affected working files were converted back to their already-pinned LF byte representation; their Git source content did not change. A new CI test checks every source pin's actual SHA-256 and verifies that its configured checkout line ending reproduces that hash. It does not normalize or mask bytes during origin verification.

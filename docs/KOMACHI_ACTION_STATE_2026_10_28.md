@@ -4,7 +4,7 @@
 
 `exact-first-komachi-action-state` is **canonical exact** from the
 character-scoped [source](../src/characters/komachi/KomachiActionState.cpp) and
-[checked receiver](../src/characters/komachi/KomachiActionState.hpp), under VC8 SP1
+[checked receiver](../src/characters/komachi/Komachi.hpp), under VC8 SP1
 `/O2 /GS- /GR /EHsc /MT`.
 
 - All **63,993 callable code bytes** (`[0x005E20E0, 0x005F1AD9)`) and the

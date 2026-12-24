@@ -134,8 +134,6 @@ for current counts, then confirm candidates against their actual owners.
   bindings still express a known compiler boundary: some
   `TitleResourceManager::load_texture` callers keep a named result local
   to preserve the target's instruction order.
-- Generic member stems (`color`, `cursor`, `config`, ...) keep offset
-  suffixes where a base class or local makes the plain name unsafe.
 - **File layout:** the target's Rich header records 42 VC8 C++ LTCG objects
   (prodid 0x72, build 50727); it does not tell us which functions originally
   shared a translation unit. Many current files are small because the exact

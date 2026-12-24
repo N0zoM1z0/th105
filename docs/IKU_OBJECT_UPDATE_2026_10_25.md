@@ -4,7 +4,7 @@
 vtable cell `0x006C64CC`) is **canonically exact** in
 `exact-first-iku-object-update`
 ([IkuObjectUpdate.cpp](../src/characters/iku/IkuObjectUpdate.cpp),
-[IkuObjectUpdate.hpp](../src/characters/iku/IkuObjectUpdate.hpp)) under standalone
+[IkuObject.hpp](../src/characters/iku/IkuObject.hpp)) under standalone
 VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
 
 - **Callable code** `[0x00632C30, 0x0063AF81)`: **33,617** bytes (33,614

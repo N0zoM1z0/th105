@@ -1,13 +1,16 @@
 # VC8 build and exact matching
 
 The target's linker/Rich metadata establishes the VC8 family and compiler build
-50727; `config/tools.lock.toml` pins the current VC8 SP1 candidate environment.
-The exact profile remains unproven for authored 1.06a code.
+50727; `config/tools.lock.toml` pins the VC8 SP1 environment that reproduces the
+accepted units. Compiler options are chosen per unit in
+`config/match-units.toml`; the original project's TU split and options are not
+otherwise known.
 
-The cases below record measurements made at different checkpoints. Read any
-candidate count or pending status as a dated observation; obtain the live
-inventory and acceptance state from the ledgers and
-`scripts/report-reconstruction-status.py --summary`.
+The exact phase is finished apart from the package opener (`0x0041BFA0`, see
+[the note](PACKAGE_FILE_ENTRY_2026_10_19.md)). The cases below are dated
+measurements from that phase: a candidate count or "pending" status in them is
+history. The ledgers and
+`scripts/report-reconstruction-status.py --summary` give the live state.
 
 ## Acceptance boundary
 
@@ -33,9 +36,9 @@ Tracking CSV row width is part of the acceptance boundary. `scripts/validate-tra
 ## Focused loop
 
 ```bash
-python3 scripts/verify-target.py
-python3 scripts/build.py --check
-python3 scripts/build.py --unit UNIT --compare --json
+scripts/repo-python scripts/verify-target.py
+scripts/repo-python scripts/build.py --check
+scripts/repo-python scripts/build.py --unit UNIT --compare --json
 ```
 
 Start with a small natural function. Recover calling convention, member

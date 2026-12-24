@@ -19,7 +19,7 @@ WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --
 
 Key source and verifier changes that closed the root:
 - Replaced raw offset macros with the checked MI typed view in
-  [SuikaObjectUpdate.hpp](../src/characters/suika/SuikaObjectUpdate.hpp) and natural
+  [SuikaObject.hpp](../src/characters/suika/SuikaObject.hpp) and natural
   C++ in [SuikaObjectUpdate.cpp](../src/characters/suika/SuikaObjectUpdate.cpp).
 - Hoisted `int &ownerMode = owner_348->field_4b8;` before the primary dispatch
   (used by `case 853`), matching the 71-byte prologue (`lea eax, [ecx+0x4b8];

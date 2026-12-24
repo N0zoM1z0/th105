@@ -14,7 +14,7 @@ WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --
 ```
 
 Key source properties that closed the root on the MI typed view
-([TenshiObjectUpdate.hpp](../src/characters/tenshi/TenshiObjectUpdate.hpp),
+([TenshiObject.hpp](../src/characters/tenshi/TenshiObject.hpp),
 [TenshiObjectUpdate.cpp](../src/characters/tenshi/TenshiObjectUpdate.cpp)):
 
 - **MI `TenshiLifetimeBase` (`+0x330` `retire()`) + `TenshiAttackBase` (`+0x000`)**

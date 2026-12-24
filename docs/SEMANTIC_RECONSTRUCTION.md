@@ -118,8 +118,7 @@ attest it with `scripts/check-ida-mcp.py` before using its xrefs.
   of a class as one source sees it.
 - `python3 scripts/ci.py` is the ordinary local commit gate. The separate
   `scripts/semantic/gate.sh` also audits bindings and vtables in the default
-  native build; use those audits when the change warrants them. Source-pin
-  refresh is not part of routine acceptance.
+  native build; use those audits when the change warrants them.
 
 ### Folding notes
 
@@ -192,8 +191,9 @@ extents, relocations, switch data and unwind regions. Finish replay before
 the native build; do not edit active compiler inputs.
 
 **Ownership, layout, or binding changes:** relink the affected native object
-providers and compare against the preceding verified image. See
-[the handoff](RE_HANDOFF.md) for the current baseline and build fallback.
+providers and compare against the preceding verified image. The
+[handoff](RE_HANDOFF.md#check-a-source-change) shows how to link a baseline and
+a changed tree side by side.
 `compare_game_code.py OLD_EXE NEW_EXE NEW_MAP` checks normalized bodies, not
 binding identity or exactness against the original. Investigate new LTCG
 conventions, inlining and changed call targets. Run the relevant binding,

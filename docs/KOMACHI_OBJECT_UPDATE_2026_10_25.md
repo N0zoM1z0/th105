@@ -485,7 +485,7 @@ No origin pin or pending input-migration file is changed by this work.
 
 ## MI typed-view rewrite and LTCG stack-overlap finding (2026-11-28)
 
-[KomachiObjectUpdate.hpp](../src/characters/komachi/KomachiObjectUpdate.hpp) and
+[KomachiObject.hpp](../src/characters/komachi/KomachiObject.hpp) and
 [KomachiObjectUpdate.cpp](../src/characters/komachi/KomachiObjectUpdate.cpp) now use
 the verified multiple-inheritance layout (`KomachiLifetimeBase` at `+0x330`
 with `__forceinline void retire()`, `KomachiAttackBase` at `+0x000..+0x330`,

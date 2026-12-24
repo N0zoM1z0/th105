@@ -16,7 +16,7 @@ WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --
 ```
 
 Source: [YuyukoObjectUpdate.cpp](../src/characters/yuyuko/YuyukoObjectUpdate.cpp) and
-[YuyukoObjectUpdate.hpp](../src/characters/yuyuko/YuyukoObjectUpdate.hpp).
+[YuyukoObject.hpp](../src/characters/yuyuko/YuyukoObject.hpp).
 
 ## What closed it
 

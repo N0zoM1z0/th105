@@ -15,7 +15,7 @@ WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --
 Key changes closing the root:
 
 - **Typed MI receiver view**: replaced offset macros with checked `offsetof`
-  members in [PatchouliObjectUpdate.hpp](../src/characters/patchouli/PatchouliObjectUpdate.hpp)
+  members in [PatchouliObject.hpp](../src/characters/patchouli/PatchouliObject.hpp)
   (`PatchouliLifetimeBase`, `PatchouliAttackBase`, `PatchouliUpdateMotionView`,
   `PatchouliUpdateFighterView`, `PatchouliObjectUpdateView`).
 - **Case-level control-flow and `c2.dll` alignment**:

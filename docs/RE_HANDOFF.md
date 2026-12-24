@@ -6,15 +6,20 @@ locates code and owners, the [method](SEMANTIC_RECONSTRUCTION.md) states the
 rules and tools, and the [history](SEMANTIC_HISTORY.md) records evidence and
 rejected trials.
 
-## State (2026-12-23)
+## State (2026-12-24)
 
 Work is on branch `semantic-readable`. Check `git status -sb` against its
-remote, and push only when asked.
+remote, and push only when asked. Both planned stages are finished: exact
+reconstruction, apart from one function, and the semantic readability pass.
 
-- **Exact:** 1729 of 1730 authored functions compare exact. The exception is
-  the package opener at `0x0041BFA0` ([note](PACKAGE_FILE_ENTRY_2026_10_19.md));
-  its scratch probes are in `build/gpt-6.2-sol-package-opener/`.
-- **Native game:** builds from the same sources and plays under Wine.
+- **Exact:** 1729 of 1730 authored functions compare exact. A cold replay of all
+  810 units passed at `f821c1ce`; later commits change documents, ledger text and
+  local files only.
+- **Open function:** the package opener at `0x0041BFA0` is two bytes off (EAX
+  for ECX). Read [where it stands](PACKAGE_FILE_ENTRY_2026_10_19.md) before
+  trying more spellings; about 3,500 have been linked.
+- **Native game:** builds from the same sources, also as a relocatable image,
+  and plays under Wine. Five recorded battles compare frame for frame.
 - **Readability:** held to TH08's standard. `report-semantic-debt.py` is zero in
   every category apart from its listed justifications (19 link bindings and
   three narrow views). The [source cleanup](SEMANTIC_HISTORY.md#source-cleanup-to-the-th08-standard--2026-12-23)
@@ -32,6 +37,40 @@ one that agrees with a wrong reading would survive every check so far and can
 only be caught by following the statements again or watching the move in game.
 Treat a suspicious alias as a hypothesis, read every sequence of that action,
 and check both the entry and the update function.
+
+## Where to read
+
+| Need | Document |
+| --- | --- |
+| Rules for all work | [AGENTS.md](../AGENTS.md) |
+| Where code and owners are | [semantic index](SEMANTIC_INDEX.md), [action ids](ACTION_IDS.md) |
+| Naming and replay method | [semantic reconstruction](SEMANTIC_RECONSTRUCTION.md) |
+| Matching techniques | [workflow](RE_WORKFLOW.md), [VC8 matching](BUILD_MATCHING.md), [source shapes](VC8_SOURCE_SHAPE_PATTERNS.md), [giant roots](GIANT_ACTION_ROOT_PLAYBOOK.md), [linked PE](LINKED_PE_MATCHING.md) |
+| Native build and play | [native runtime](NATIVE_RUNTIME.md), [position independence](POSITION_INDEPENDENCE.md) |
+| Local files not in Git | [artifacts](ARTIFACTS.md) |
+
+Files named `docs/*_YYYY_MM_DD.md` are evidence notes from the exact phase. Their
+target observations hold, but names, paths, counts and "pending" statuses are of
+that date, and some cite scratch files that have been removed. Find the current
+code by address: `rg -n "0x00412345" src config docs`.
+
+## Known broken checks
+
+On 2026-12-24 the origin census ran to completion for the first time in a while:
+77 of the 380 rules in `config/function-origin-rules.toml` report errors. The
+ledger counts are unchanged, but those rules cannot currently be replayed.
+Earlier runs stopped at their first error and hid the rest.
+
+| Rules | What is wrong |
+| --- | --- |
+| 41 | The rule selects a function that has since become an exact authored one |
+| 23 | A probe or anchor refers to a source that was renamed or removed |
+| 7 | An expected symbol or current name is no longer emitted or present |
+| 6 | Separate proof mismatches: CSprite parent, tree erase, replay range helper, record cleanups and two allocator links |
+
+Three unit tests fail for the same reasons: two in
+`test_csprite_lifetime_origins` and one in
+`test_linked_network_tree_erase_origins`.
 
 ## Possible next work
 
@@ -63,6 +102,19 @@ strict exactness, and `config/match-units.toml` defines the reproducible units.
 A link, normalized comparison or playtest does not replace the strict unit
 comparison.
 
+Two slower checks cover the ledgers' origin decisions and the tools. Basic CI
+runs neither; each takes tens of minutes, and neither is clean (next section).
+
+```sh
+scripts/repo-python scripts/function-origins.py --check
+scripts/repo-python -m unittest discover -s tests
+```
+
+The scalar-wrapper rule reads receipts that
+`scripts/scalar_wrapper_origins.py --unit NAME` builds for each unit named in
+`config/vc8-scalar-wrapper-origin-anchors.toml`. Without them the census reports
+a missing file for that rule.
+
 ## Check a source change
 
 ```sh
@@ -70,7 +122,7 @@ git diff --check
 nice -n 8 scripts/repo-python scripts/semantic/replay_changed.py --jobs 12
 nice -n 8 scripts/repo-python scripts/probe-game-link.py --jobs 12    # ends "link: 0"
 git add -A src docs config scripts
-scripts/semantic/gate.sh "$(git rev-parse --short HEAD)"              # then commit
+scripts/semantic/gate.sh                                             # then commit
 ```
 
 - The relink matters because no exact unit compiles some sources.
@@ -105,6 +157,7 @@ scripts/semantic/gate.sh "$(git rev-parse --short HEAD)"              # then com
 
 - Reply to the user in Simplified Chinese. Repository documents and commit
   messages are in English, with plain commit subjects (see AGENTS.md).
+- Do the reconstruction yourself; do not spawn subagents for it.
 - Never play sound on the host during game runs. Route Wine's ALSA output to a
   null device, as the smoke script does.
 - Parallel compiles and replays may use about two thirds of the machine.
