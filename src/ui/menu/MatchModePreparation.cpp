@@ -1,5 +1,6 @@
 #include "characters/CharacterIds.hpp"
 #include "battle/GameMode.hpp"
+#include "battle/StageIds.hpp"
 #include "input/InputSelection.hpp"
 #include "input/MenuInput.hpp"
 #include "input/ReplayStorage.hpp"
@@ -11,7 +12,6 @@
 #ifndef TH105_INPUT_SELECTION_RUNTIME_ELSEWHERE
 #include "input/InputSelectionInitialization.cpp"
 #include "ui/menu/ScenarioMatchPreparation.cpp"
-#include "battle/StageIds.hpp"
 #endif
 
 namespace th105 {

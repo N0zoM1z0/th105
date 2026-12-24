@@ -13,8 +13,10 @@ remote, and push only when asked. Both planned stages are finished: exact
 reconstruction, apart from one function, and the semantic readability pass.
 
 - **Exact:** 1729 of 1730 authored functions compare exact. A cold replay of all
-  810 units passed at `f821c1ce`; later commits change documents, ledger text and
-  local files only.
+  810 units passed at `f821c1ce`. The second census after it changed only
+  spelling and signatures: every source that compiles alone still gives the same
+  object, the units covering the changed symbols were replayed, and the game
+  links. No full replay or recorded battle has run since.
 - **Open function:** the package opener at `0x0041BFA0` is two bytes off (EAX
   for ECX). Read [where it stands](PACKAGE_FILE_ENTRY_2026_10_19.md) before
   trying more spellings; about 3,500 have been linked.
@@ -28,7 +30,9 @@ reconstruction, apart from one function, and the semantic readability pass.
   and [alias meaning pass](SEMANTIC_HISTORY.md#alias-meaning-verification)
   cover names, the
   [name census](SEMANTIC_HISTORY.md#name-census-and-the-six-closures--2026-12-23)
-  records the last renames and the six closures, and
+  records the renames and the six closures, the
+  [second census](SEMANTIC_HISTORY.md#second-census-what-the-scanners-do-not-see)
+  covers what the scanners miss, and
   [neutral items](SEMANTIC_HISTORY.md#neutral-items-and-why-they-stay) says what
   stays `work_*`, `unread_*` or numeric on purpose.
 
