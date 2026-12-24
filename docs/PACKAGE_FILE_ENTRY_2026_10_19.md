@@ -229,6 +229,12 @@ statement (`0x10BDA404`). It advances only on the rotating pick at
 Single-exit and trailing-check spellings (about 1,400 variants, 2026-12-23/24)
 reach neither route exactly.
 
+Compiler options do not move the residual either (2026-12-24). On the selected
+source and on the two nearest walks, 31 option and library-macro variants of the
+main translation unit reproduce the same bytes, including `/Ot`, `/Ox`,
+`/Oy-`, `/G7`, `/EHa`, `/Ob1` and `/J`. `/O1`, `/Os` and `/Oi-`
+produce unrelated bodies; `/Gr`, `/Gz` and `_SECURE_SCL_THROWS` do not build.
+
 `build/gpt-6.2-sol-package-opener/probe.py` regenerates scratch variants by
 name from the selected source and the configured link's metadata. Build
 that unit first if its inputs are missing. `caller-context-audit.py` checks
