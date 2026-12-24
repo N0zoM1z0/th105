@@ -213,6 +213,22 @@ helper is ruled out too: twelve pointer, reference and out-parameter shapes all
 drop the opener's aligned frame (`and esp, -8`), so the iterator local belongs
 to the opener itself.
 
+The local rotation pointer in this `c2.dll` is at `0x10D0F854`. It returns to
+EAX at function entry (`0x10BDA34F`) and, only under `/ZI`, at each user
+statement (`0x10BDA404`). It advances only on the rotating pick at
+`0x10BDAB46`, which also skips occupied registers. That leaves two routes:
+
+- Both filenames read directly: one more rotating pick, or EDX occupied, at the
+  first comparison.
+- First filename colored globally (named or through an inline helper) and the
+  retry read directly: the range check must not advance the pointer while still
+  using ECX. One single-exit variant (helper comparison, direct retry, trailing
+  `if (node)`) gives both filenames their target registers, but keeps the
+  iterator node in EBX, so its range check differs.
+
+Single-exit and trailing-check spellings (about 1,400 variants, 2026-12-23/24)
+reach neither route exactly.
+
 `build/gpt-6.2-sol-package-opener/probe.py` regenerates scratch variants by
 name from the selected source and the configured link's metadata. Build
 that unit first if its inputs are missing. `caller-context-audit.py` checks
