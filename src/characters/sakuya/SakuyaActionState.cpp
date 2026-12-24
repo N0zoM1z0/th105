@@ -1344,7 +1344,7 @@ void Sakuya::update_action()
         if (flag_0 == 1) {
             if (!sequence_index) {
                 if (!(count_1 % 3) && count_2 < 5) {
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                     for (int i = 0; i < 15; i += 5) {
                         float params[3];
                         params[SpawnParamHeading] = aim_2 - 4.0 + count_2 * 2 + i - 5.0;
@@ -1357,7 +1357,7 @@ void Sakuya::update_action()
                     ++count_2;
                 }
             } else if (!(count_1 % 3) && count_2 < 7) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 for (int i = 0; i < 15; i += 5) {
                     float params[3];
                     params[SpawnParamHeading] = aim_2 - 4.0 + count_2 * 2 + i - 5.0;
@@ -1409,7 +1409,7 @@ void Sakuya::update_action()
             if (!frame_timer && frame_index == 7) {
                 play_character_sound(0);
                 consume_spirit(200, 60);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(50);
                 for (int i = 0, y = 0; y < 100; ++i, y += 20) {
                     float params[3];
@@ -1424,7 +1424,7 @@ void Sakuya::update_action()
         if (AT_SEQUENCE_FRAME(1, 7)) {
             play_character_sound(0);
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             for (int i = 0, y = 0; y < 105; ++i, y += 15) {
                 float params[3];
@@ -1444,7 +1444,7 @@ void Sakuya::update_action()
         if (flag_0 == 1) {
             if (!sequence_index) {
                 if (!(count_1 % 3) && count_2 < 5) {
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                     for (int i = -50; i < -35; i += 5) {
                         float params[3];
                         params[SpawnParamHeading] = i - count_2 * 6;
@@ -1457,7 +1457,7 @@ void Sakuya::update_action()
                     ++count_2;
                 }
             } else if (!(count_1 % 3) && count_2 < 5) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 for (int i = 0; i < 15; i += 5) {
                     float params[3];
                     params[SpawnParamHeading] = aim_2 - 4.0 + count_2 * 2 + i - 5.0;
@@ -1498,7 +1498,7 @@ void Sakuya::update_action()
         if (flag_0 == 1) {
             if (!sequence_index) {
                 if (!(count_1 % 3) && count_2 < 5) {
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                     for (int i = 0; i < 15; i += 5) {
                         float params[3];
                         params[SpawnParamHeading] =
@@ -1512,7 +1512,7 @@ void Sakuya::update_action()
                     ++count_2;
                 }
             } else if (sequence_index == 1 && !(count_1 % 3) && count_2 < 7) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 for (int i = 0; i < 15; i += 5) {
                     float params[3];
                     params[SpawnParamHeading] =
@@ -1573,7 +1573,7 @@ void Sakuya::update_action()
         if (flag_0 == 1) {
             if (!sequence_index) {
                 if (!(count_1 % 3) && count_2 < 5) {
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                     for (int i = 0; i < 15; i += 5) {
                         float params[3];
                         params[SpawnParamHeading] =
@@ -1587,7 +1587,7 @@ void Sakuya::update_action()
                     ++count_2;
                 }
             } else if (!(count_1 % 3) && count_2 < 5) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 for (int i = 0; i < 15; i += 5) {
                     float params[3];
                     params[SpawnParamHeading] =
@@ -1648,7 +1648,7 @@ void Sakuya::update_action()
         if (flag_0 == 1) {
             if (!sequence_index) {
                 if (!(count_1 % 3) && count_2 < 5) {
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                     for (int i = 0; i < 15; i += 5) {
                         float params[3];
                         params[SpawnParamHeading] =
@@ -1662,7 +1662,7 @@ void Sakuya::update_action()
                     ++count_2;
                 }
             } else if (sequence_index == 1 && !(count_1 % 3) && count_2 < 7) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 for (int i = 0; i < 15; i += 5) {
                     float params[3];
                     params[SpawnParamHeading] =
@@ -1729,7 +1729,7 @@ void Sakuya::update_action()
         if (frame_index == 5)
             attack_state.collision_result = 0;
         if (!frame_timer && frame_index == 6 && flag_0 == 1)
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         return;
     }
     case FighterAirShot4B: {
@@ -1774,13 +1774,13 @@ void Sakuya::update_action()
         if (AT_SEQUENCE_FRAME(0, 4)) {
             count_0 = 1;
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
         }
         if (AT_SEQUENCE_FRAME(1, 7)) {
             play_character_sound(1);
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             for (float i = 0.0f; i < 7.0; i += 1.0) {
                 float params[3];
@@ -1812,7 +1812,7 @@ void Sakuya::update_action()
             if (!frame_timer && frame_index == 7) {
                 play_character_sound(2);
                 consume_spirit(200, 60);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(50);
                 for (float i = 0.0f; i < 5.0f; i += 1.0) {
                     float params[3];
@@ -1828,7 +1828,7 @@ void Sakuya::update_action()
         if (AT_SEQUENCE_FRAME(1, 7)) {
             play_character_sound(2);
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             for (float i = 0.0f; i < 7.0; i += 1.0) {
                 float params[3];
@@ -1852,7 +1852,7 @@ void Sakuya::update_action()
         if (!AT_SEQUENCE_FRAME(0, 5))
             return;
         play_character_sound(2);
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         consume_spirit(200, 60);
         charge_card_gauge(50);
         for (float i = 0.0f; i < 5.0f; i += 1.0) {
@@ -1911,7 +1911,7 @@ void Sakuya::update_action()
             if (frame_index == 5) {
                 count_0 = 1;
                 consume_spirit(200, 60);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(50);
             }
             if (!frame_timer && frame_index == 7)
@@ -1922,7 +1922,7 @@ void Sakuya::update_action()
         if (frame_index == 2) {
             count_0 = 1;
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
         }
         if (!frame_timer && frame_index == 4)
@@ -1961,7 +1961,7 @@ void Sakuya::update_action()
                 if (frame_index == 5) {
                     play_character_sound(2);
                     consume_spirit(200, 60);
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                     charge_card_gauge(50);
                     for (float i = 0.0f; i < 5.0f; i += 1.0) {
                         float params[3];
@@ -1982,7 +1982,7 @@ void Sakuya::update_action()
         if (frame_index == 2) {
             play_character_sound(2);
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             for (float i = 0.0f; i < 7.0; i += 1.0) {
                 float params[3];
@@ -2029,7 +2029,7 @@ void Sakuya::update_action()
             if (!frame_timer && frame_index == 6) {
                 play_character_sound(2);
                 consume_spirit(200, 60);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(50);
                 for (float i = 0.0f; i < 5.0f; i += 1.0) {
                     float params[3];
@@ -2048,7 +2048,7 @@ void Sakuya::update_action()
         if (AT_SEQUENCE_FRAME(1, 2)) {
             play_character_sound(2);
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             for (float i = 0.0f; i < 7.0; i += 1.0) {
                 float params[3];
@@ -2101,7 +2101,7 @@ void Sakuya::update_action()
             }
         }
         if (sequence_index == 3 || sequence_index == 4) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
@@ -2153,7 +2153,7 @@ void Sakuya::update_action()
             }
         }
         if (sequence_index == 3 || sequence_index == 4) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
@@ -2201,7 +2201,7 @@ void Sakuya::update_action()
             }
         }
         if (sequence_index == 3 || sequence_index == 4) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
@@ -2252,7 +2252,7 @@ void Sakuya::update_action()
             }
         }
         if (sequence_index == 3 || sequence_index == 4) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             velocity_y -= acceleration_y;
             if (has_crossed_stage_surface_while_descending()) {
                 position_y = stage_surface_height_at_x(this);
@@ -2648,7 +2648,7 @@ void Sakuya::update_action()
         if (AT_SEQUENCE_FRAME(0, 7)) {
             charge_card_gauge(50);
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3];
             params[SpawnParamVariant] = 0.0f;
             if (skill_levels[SakuyaLevelMagicStarSword] >= 4)
@@ -2772,7 +2772,7 @@ void Sakuya::update_action()
         if (AT_SEQUENCE_FRAME(0, 7)) {
             charge_card_gauge(50);
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3];
             params[SpawnParamVariant] = 0.0f;
             if (skill_levels[SakuyaLevelMagicStarSword] >= 4)
@@ -2906,7 +2906,7 @@ void Sakuya::update_action()
         if (frame_index == 5) {
             charge_card_gauge(50);
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3];
             params[SpawnParamVariant] = 0.0f;
             if (skill_levels[SakuyaLevelMagicStarSword] >= 4)
@@ -3038,7 +3038,7 @@ void Sakuya::update_action()
         if (frame_index == 5) {
             charge_card_gauge(50);
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3];
             params[SpawnParamVariant] = 0.0f;
             if (skill_levels[SakuyaLevelMagicStarSword] >= 4)
@@ -3157,7 +3157,7 @@ void Sakuya::update_action()
             return;
         charge_card_gauge(50);
         consume_spirit(200, 120);
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         float params[3] = {0.0f, 15.0f, 0.0f};
         switch (skill_levels[SakuyaLevelRikenNoKen]) {
         case 1: {
@@ -3236,7 +3236,7 @@ void Sakuya::update_action()
             return;
         charge_card_gauge(50);
         consume_spirit(200, 120);
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         float params[3] = {0.0f, 15.0f, 0.0f};
         switch (skill_levels[SakuyaLevelRikenNoKen]) {
         case 1: {
@@ -3347,7 +3347,7 @@ void Sakuya::update_action()
         acceleration_y = 0.5f;
         charge_card_gauge(50);
         consume_spirit(200, 120);
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         float params[3] = {0.0f, 15.0f, 0.0f};
         switch (skill_levels[SakuyaLevelRikenNoKen]) {
         case 1: {
@@ -3442,7 +3442,7 @@ void Sakuya::update_action()
         acceleration_y = 0.5f;
         charge_card_gauge(50);
         consume_spirit(200, 120);
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         float params[3] = {0.0f, 15.0f, 0.0f};
         switch (skill_levels[SakuyaLevelRikenNoKen]) {
         case 1: {
@@ -3673,7 +3673,7 @@ void Sakuya::update_action()
         if (count_0 > 0 && (sequence_index == 2 || sequence_index == 3)) {
             if (count_0 % 4 == 1) {
                 charge_card_gauge(10);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 {
                     float dx = (attack_state.opponent->position_x - position_x) * facing;
                     tilt_2 = -(static_cast<int>(
@@ -3737,7 +3737,7 @@ void Sakuya::update_action()
     case SakuyaSkillPerfectMaid: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 7;
-        if (!sequence_index && attack_state.collision_result == th105::CollisionReversalContact) {
+        if (!sequence_index && attack_state.collision_result == CollisionReversalContact) {
             float params[3] = {0.0f, 20.0f, 2.0f};
             spawn_owned_object_via_manager(SakuyaObjectPerfectMaidA, position_x, position_y + 200.0,
                                            1, 1, params, 3);
@@ -3789,7 +3789,7 @@ void Sakuya::update_action()
     case SakuyaSkillPerfectMaid + SkillStrong: {
         resolve_stage_surface_landing_transition();
         attack_state.skill_index = 7;
-        if (!sequence_index && attack_state.collision_result == th105::CollisionReversalContact) {
+        if (!sequence_index && attack_state.collision_result == CollisionReversalContact) {
             float params[3] = {0.0f, 20.0f, 2.0f};
             spawn_owned_object_via_manager(SakuyaObjectPerfectMaidA, position_x, position_y + 200.0,
                                            1, 1, params, 3);
@@ -3864,7 +3864,7 @@ void Sakuya::update_action()
                     tilt_2 = 10;
             }
             play_character_sound(29);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
             float params[3] = {0.0f, 0.0f, 0.0f};

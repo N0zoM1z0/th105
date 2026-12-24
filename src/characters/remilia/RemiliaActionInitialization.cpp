@@ -218,7 +218,7 @@ void Remilia::finalize_action()
         attack_state.skill_index = 1;
         button_held = 1;
         zero_velocity_acceleration();
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         carry_dash_momentum = 0;
         return;
 
@@ -227,7 +227,7 @@ void Remilia::finalize_action()
         attack_state.skill_index = 5;
         button_held = 1;
         zero_velocity_acceleration();
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         carry_dash_momentum = 0;
         return;
 
@@ -237,7 +237,7 @@ void Remilia::finalize_action()
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         carry_dash_momentum = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         button_held = 1;
         return;
 
@@ -305,7 +305,7 @@ void Remilia::finalize_action()
         return;
 
     case FighterSkillActionLast:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         count_0 = 0;
         work_short_1 = 0;
@@ -315,13 +315,13 @@ void Remilia::finalize_action()
 
     case RemiliaSpellRedNightlessCastle:
         offset_0 = 240.0f;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
     case RemiliaSpellHeartBreak:
     case RemiliaSpellSpearTheGungnir:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
@@ -335,7 +335,7 @@ void Remilia::finalize_action()
         return;
 
     case RemiliaSpellScarletDevil:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         offset_0 = 320.0f;
         zero_velocity_acceleration();
         return;
@@ -351,7 +351,7 @@ void Remilia::finalize_action()
     case RemiliaSpellMiserableFate:
     case RemiliaMiserableFatePattern:
     case RemiliaMiserableFatePatternB:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_float_0 = 0;
         work_float_2 = 0;
@@ -362,13 +362,13 @@ void Remilia::finalize_action()
     case FighterSpellActionFirst + 11:
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
     case FighterSpellActionFirst + 12:
     case FighterSpellActionFirst + 15:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;

@@ -101,7 +101,7 @@ void Marisa::update_cpu_action_policy()
     case FighterAttack6A:
         ROLL_COMBO();
         if (COMBO_ROLL_IN(0, 25) && skill_levels[MarisaLevelBaskySweeper] == 0 &&
-            attack_state.collision_result != th105::CollisionHitConfirm && spirit >= 200 &&
+            attack_state.collision_result != CollisionHitConfirm && spirit >= 200 &&
             distance_x < 200.0) {
             secondary_command_flags = COMMAND_623_B;
             break;
@@ -151,7 +151,7 @@ void Marisa::update_cpu_action_policy()
             PRESS_AND_BREAK(input_b, 0, 1)
         if (COMBO_ROLL_IN(95, 100) && hand_count > 0 &&
             hand[0].record_id == MarisaCardStardustReverie &&
-            attack_state.collision_result == th105::CollisionHitConfirm) {
+            attack_state.collision_result == CollisionHitConfirm) {
             input_bc = 2;
             break;
         }
@@ -193,7 +193,7 @@ void Marisa::update_cpu_action_policy()
         break;
     case FighterDashAttackA:
         ROLL_COMBO();
-        if (attack_state.collision_result == th105::CollisionHitConfirm && distance_x < 90.0f &&
+        if (attack_state.collision_result == CollisionHitConfirm && distance_x < 90.0f &&
             COMBO_ROLL_IN(30, 65) && spirit >= 400) {
             secondary_command_flags = COMMAND_623_C;
             break;
@@ -245,7 +245,7 @@ void Marisa::update_cpu_action_policy()
             PRESS_AND_BREAK(input_c, 0, OPPONENT_ELEVATION_AT_LEAST(50))
         if (COMBO_ROLL_IN(95, 100) && hand_count > 0 &&
             hand[0].record_id == MarisaCardStardustReverie &&
-            attack_state.collision_result == th105::CollisionHitConfirm) {
+            attack_state.collision_result == CollisionHitConfirm) {
             input_bc = 2;
             break;
         }
@@ -266,7 +266,7 @@ void Marisa::update_cpu_action_policy()
         }
         if (COMBO_ROLL_IN(95, 100) && hand_count > 0 &&
             hand[0].record_id == MarisaCardStardustReverie &&
-            attack_state.collision_result == th105::CollisionHitConfirm) {
+            attack_state.collision_result == CollisionHitConfirm) {
             input_bc = 2;
             break;
         }
@@ -315,7 +315,7 @@ void Marisa::update_cpu_action_policy()
             break;
         }
         if (COMBO_ROLL_IN(75, 85) && spirit >= 400 &&
-            attack_state.collision_result != th105::CollisionHitConfirm) {
+            attack_state.collision_result != CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_B;
             break;
         }

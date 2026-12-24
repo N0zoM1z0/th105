@@ -55,8 +55,8 @@ void Reimu::update_action()
         if (attack_state.health <= 0 || attack_state.opponent->attack_state.health <= 0)
             orb_charge_ticks = 0;
         if (orb_charge_locked == 0 &&
-            (attack_state.collision_result == th105::CollisionHitConfirm ||
-             attack_state.collision_result == th105::CollisionHitBelowReactionThreshold)) {
+            (attack_state.collision_result == CollisionHitConfirm ||
+             attack_state.collision_result == CollisionHitBelowReactionThreshold)) {
             ++orb_charges;
             orb_charge_locked = 1;
         }
@@ -1779,7 +1779,7 @@ void Reimu::update_action()
             ++timer_0;
             if (button_held == 0) {
                 if (timer_0 % 3 == 1 && count_1 < 5) {
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                     if (count_1 == 0)
                         consume_spirit(200, 45);
                     const int x_offset = 114;
@@ -1794,7 +1794,7 @@ void Reimu::update_action()
                 }
             } else {
                 if (timer_0 % 3 == 1 && count_1 < 5) {
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                     if (count_1 == 0)
                         consume_spirit(200, 45);
                     const int x_offset = 114;
@@ -1873,7 +1873,7 @@ void Reimu::update_action()
             ++timer_0;
             if (button_held == 0) {
                 if (timer_0 % 3 == 1 && count_1 < 5) {
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                     if (count_1 == 0)
                         consume_spirit(200, 45);
                     charge_card_gauge(10);
@@ -1888,7 +1888,7 @@ void Reimu::update_action()
                 }
             } else {
                 if (timer_0 % 3 == 1 && count_1 < 5) {
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                     if (count_1 == 0)
                         consume_spirit(200, 45);
                     charge_card_gauge(10);
@@ -1973,7 +1973,7 @@ void Reimu::update_action()
         if (advance_animation())
             set_action(FighterCrouch);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 2) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(30);
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(ReimuObjectShot2B, (facing * 94) + position_x,
@@ -2007,7 +2007,7 @@ void Reimu::update_action()
             ++timer_0;
             if (button_held == 0) {
                 if (timer_0 % 3 == 1 && count_1 < 5) {
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                     charge_card_gauge(10);
                     if (count_1 == 0)
                         consume_spirit(200, 45);
@@ -2022,7 +2022,7 @@ void Reimu::update_action()
                 }
             } else {
                 if (timer_0 % 3 == 1 && count_1 < 5) {
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                     charge_card_gauge(10);
                     if (count_1 == 0)
                         consume_spirit(200, 45);
@@ -2117,7 +2117,7 @@ void Reimu::update_action()
             ++timer_0;
             if (button_held == 0) {
                 if (timer_0 % 3 == 1 && count_1 < 5) {
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                     charge_card_gauge(10);
                     if (count_1 == 0)
                         consume_spirit(200, 45);
@@ -2132,7 +2132,7 @@ void Reimu::update_action()
                 }
             } else {
                 if (timer_0 % 3 == 1 && count_1 < 5) {
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                     charge_card_gauge(10);
                     if (count_1 == 0)
                         consume_spirit(200, 45);
@@ -2269,7 +2269,7 @@ void Reimu::update_action()
                 tilt_2 = 10;
             play_character_sound(2);
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             const float params[4] = {tilt_2, 10.0f, 1.0f, 0.0f};
             charge_card_gauge(50);
             spawn_owned_object_via_manager(ReimuObjectShotC, (facing * 48) + position_x,
@@ -2291,7 +2291,7 @@ void Reimu::update_action()
                 tilt_2 = 10;
             play_character_sound(2);
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             const float params[4] = {tilt_2, 10.0f, 1.0f, 1.0f};
             charge_card_gauge(50);
             spawn_owned_object_via_manager(ReimuObjectShotC, (facing * 48) + position_x,
@@ -2311,7 +2311,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 0 && frame_index == 5 && frame_timer == 0) {
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(3);
             float params[3] = {0.0f, 0.0f, 0.0f};
@@ -2372,7 +2372,7 @@ void Reimu::update_action()
                     tilt_2 = 10;
                 play_character_sound(2);
                 consume_spirit(200, 60);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 const float params[4] = {tilt_2, 10.0f, 1.0f, 0.0f};
                 spawn_owned_object_via_manager(ReimuObjectShotC, (facing * 62) + position_x,
                                                position_y + 108.0, facing, 1, params,
@@ -2395,7 +2395,7 @@ void Reimu::update_action()
                 tilt_2 = 10;
             play_character_sound(2);
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             const float params[4] = {tilt_2, 10.0f, 1.0f, 1.0f};
             spawn_owned_object_via_manager(ReimuObjectShotC, (facing * 62) + position_x,
                                            position_y + 108.0, facing, 1, params, frame_threshold);
@@ -2440,7 +2440,7 @@ void Reimu::update_action()
             aim_2 = 45.0f;
             play_character_sound(2);
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             const float params[4] = {aim_2, 10.0f, 1.0f, 0.0f};
             spawn_owned_object_via_manager(ReimuObjectShotC, (facing * 55) + position_x,
@@ -2458,7 +2458,7 @@ void Reimu::update_action()
             aim_2 = 45.0f;
             play_character_sound(2);
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             const float params[4] = {aim_2, 10.0f, 1.0f, 1.0f};
             spawn_owned_object_via_manager(ReimuObjectShotC, (facing * 55) + position_x,
@@ -2509,7 +2509,7 @@ void Reimu::update_action()
             button_held = 0;
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(4);
             const int x_offset = 114;
@@ -2584,7 +2584,7 @@ void Reimu::update_action()
             button_held = 0;
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(4);
             const int x_offset = 114;
@@ -2672,7 +2672,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 1) {
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(4);
             const int x_offset = 50;
@@ -2764,7 +2764,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 1) {
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(4);
             const int x_offset = 50;
@@ -2843,7 +2843,7 @@ void Reimu::update_action()
             button_held = 0;
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(4);
             const int x_offset = 114;
@@ -2950,7 +2950,7 @@ void Reimu::update_action()
             button_held = 0;
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(4);
             const int x_offset = 114;
@@ -3071,7 +3071,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 1) {
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(4);
             const int x_offset = 50;
@@ -3196,7 +3196,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 1) {
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(4);
             const int x_offset = 50;
@@ -3307,7 +3307,7 @@ void Reimu::update_action()
             button_held = 0;
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(20);
             const int x_offset = 114;
@@ -3414,7 +3414,7 @@ void Reimu::update_action()
             button_held = 0;
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 2) {
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(20);
             const int x_offset = 114;
@@ -3535,7 +3535,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 1) {
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(20);
             const int x_offset = 50;
@@ -3660,7 +3660,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 2 && frame_timer == 0 && frame_index == 1) {
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(20);
             const int x_offset = 50;
@@ -3769,7 +3769,7 @@ void Reimu::update_action()
         attack_state.skill_index = 1;
         if (sequence_index == 3 && sequence_time == 0) {
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             const int x_offset = 114;
             const double y_offset = 96.0;
@@ -3808,7 +3808,7 @@ void Reimu::update_action()
         attack_state.skill_index = 1;
         if (sequence_index == 3 && sequence_time == 0) {
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             const int x_offset = 114;
             const double y_offset = 96.0;
@@ -3860,7 +3860,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 3 && sequence_time == 0) {
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             const int x_offset = 43;
             const double y_offset = 107.0;
@@ -3916,7 +3916,7 @@ void Reimu::update_action()
         }
         if (sequence_index == 3 && sequence_time == 0) {
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             const int x_offset = 43;
             const double y_offset = 107.0;
@@ -3967,7 +3967,7 @@ void Reimu::update_action()
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 7) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3];
             {
                 params[SpawnParamHeading] = 0.0f;
@@ -4008,7 +4008,7 @@ void Reimu::update_action()
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 7) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3];
             {
                 params[SpawnParamHeading] = 90.0f;
@@ -4048,7 +4048,7 @@ void Reimu::update_action()
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             const float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(ReimuObjectJoochijin, (facing * 10) + position_x,
                                            position_y - 10.0, facing, -1, params, 3);
@@ -4068,7 +4068,7 @@ void Reimu::update_action()
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             const float params[3] = {0.0f, 20.0f, 9.0f};
             spawn_owned_object_via_manager(ReimuObjectJoochijin, (facing * 50) + position_x,
                                            position_y - 10.0, facing, -1, params, 3);
@@ -4341,7 +4341,7 @@ void Reimu::update_action()
                 params[SpawnParamVariant] = 4.0f;
                 spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu, position_x,
                                                position_y + 100.0, facing, 1, params, 3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
             }
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
                 set_action(FighterFall);
@@ -4458,7 +4458,7 @@ void Reimu::update_action()
                 params[SpawnParamVariant] = 4.0f;
                 spawn_owned_object_via_manager(ReimuObjectFuumaAkuuketsu, position_x,
                                                position_y + 100.0, facing, 1, params, 3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
             }
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 5) {
                 goto reimu_shot_fall_exit;
@@ -4480,7 +4480,7 @@ void Reimu::update_action()
         switch (sequence_index) {
         case 0:
             resolve_stage_surface_landing_transition();
-            if (attack_state.collision_result == th105::CollisionReversalContact) {
+            if (attack_state.collision_result == CollisionReversalContact) {
                 attack_state.collision_result = 0;
                 next_sequence_block();
                 play_character_sound(18);

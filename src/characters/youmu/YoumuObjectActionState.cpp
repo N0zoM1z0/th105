@@ -93,7 +93,7 @@ void YoumuObject::update_action()
     float params[5];
     switch (current_action) {
     case YoumuObjectShotB:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (sequence_index == 0) {
             if (owner_character->current_action > FighterLastBeforeHitReaction &&
@@ -177,7 +177,7 @@ void YoumuObject::update_action()
         }
         FRAME_EXIT();
     case YoumuObjectPhantomChildA:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (sequence_index == 0) {
             if (frame_index == 0) {
@@ -231,10 +231,10 @@ void YoumuObject::update_action()
         FRAME_EXIT();
     case YoumuObjectHanshaGekaiZanA:
         attack_state.skill_index = 0;
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (sequence_index == 0) {
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -254,7 +254,7 @@ void YoumuObject::update_action()
             rotation_z += 30.0;
         }
         if (sequence_index == 1) {
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -306,7 +306,7 @@ void YoumuObject::update_action()
         return;
     case YoumuObjectGengetsuZan:
         attack_state.skill_index = 1;
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (sequence_index == 0) {
             if (owner_character->current_action != YoumuSkillGengetsuZan &&
@@ -329,7 +329,7 @@ void YoumuObject::update_action()
         return;
     case YoumuObjectShoujiRutenZan:
         attack_state.skill_index = 2;
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (sequence_index == 0) {
             if (owner_character->current_action != YoumuSkillShoujiRutenZan)
@@ -383,12 +383,12 @@ void YoumuObject::update_action()
         FRAME_EXIT();
     case YoumuObjectKekkaFuzaZan:
         attack_state.skill_index = 4;
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (sequence_index <= 1) {
             if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5))
                 RETIRE_AND_RETURN();
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 if (++graze_count < 10) {
                     ++attack_state.remaining_hits;
                     attack_state.collision_result = 0;
@@ -419,7 +419,7 @@ void YoumuObject::update_action()
         if (sequence_index <= 4 && sequence_index >= 3) {
             if (scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5))
                 RETIRE_AND_RETURN();
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 if (++graze_count < 10) {
                     ++attack_state.remaining_hits;
                     attack_state.collision_result = 0;
@@ -480,7 +480,7 @@ void YoumuObject::update_action()
     case YoumuObjectPhantomChildC:
         switch (sequence_index) {
         case 0:
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -524,7 +524,7 @@ void YoumuObject::update_action()
         FRAME_EXIT();
     case YoumuObjectUnlistedSkill:
         attack_state.skill_index = 8;
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (sequence_index == 0) {
             if (attack_state.collision_result == 0) {
@@ -555,7 +555,7 @@ void YoumuObject::update_action()
             retire();
         return;
     case YoumuObjectKeiganKen:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+        if (attack_state.collision_result == CollisionClashOverpowered ||
             (owner_character->current_action != YoumuSkillAshikiTama &&
              owner_character->current_action != YoumuSkillAshikiTama + SkillStrong))
             RETIRE_AND_RETURN();
@@ -566,7 +566,7 @@ void YoumuObject::update_action()
             scale_x = 6;
         return;
     case YoumuObjectPhantomChildD:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         switch (sequence_index) {
         case 0:
@@ -644,7 +644,7 @@ void YoumuObject::update_action()
         }
         FRAME_EXIT();
     case YoumuObjectGenseiZan:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (advance_animation())
             retire();
@@ -652,7 +652,7 @@ void YoumuObject::update_action()
             retire();
         return;
     case YoumuObjectMeisouZan:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+        if (attack_state.collision_result == CollisionClashOverpowered ||
             owner_character->current_action != YoumuSpellMeisouZan)
             RETIRE_AND_RETURN();
         position_x = facing * owner_character->velocity_x + owner_character->position_x;
@@ -690,7 +690,7 @@ void YoumuObject::update_action()
         }
         FRAME_EXIT();
     case YoumuObjectMiraiEigouZan:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (sequence_index == 1) {
             set_velocity_polar(spawn_params[SpawnParamHeading], 100);
@@ -720,7 +720,7 @@ void YoumuObject::update_action()
             retire();
         return;
     case YoumuObjectMeishinJikouZan:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+        if (attack_state.collision_result == CollisionClashOverpowered ||
             owner_character->current_action != YoumuSpellMeishinJikouZan)
             RETIRE_AND_RETURN();
         position_x = facing * owner_character->velocity_x + owner_character->position_x;
@@ -1208,7 +1208,7 @@ void YoumuObject::update_action()
         case 8:
             owner_character->phantom_command = Youmu::PHANTOM_NO_COMMAND;
             count_projectile_graze(0);
-            if (attack_state.collision_result == th105::CollisionHitConfirm)
+            if (attack_state.collision_result == CollisionHitConfirm)
                 owner_character->phantom_follow_opponent_ticks = 180;
             if (sequence_time >= 14 || position_x > 1380.0f || position_x < -100.0 ||
                 attack_state.health <=

@@ -25,7 +25,7 @@ void MarisaObject::update_action()
     int count;
     switch (current_action) {
     case MarisaObjectShotB: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
             attack_state.remaining_hits = 1;
@@ -129,7 +129,7 @@ void MarisaObject::update_action()
     case MarisaObjectShotC: {
         switch (sequence_index) {
         case 0: {
-            if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+            if (attack_state.collision_result == CollisionClashOverpowered ||
                 scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5))
                 RETIRE_AND_RETURN();
             spawn_params[SpawnParamSpeed] += 0.5;
@@ -175,7 +175,7 @@ void MarisaObject::update_action()
             break;
         }
         case 1: {
-            if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+            if (attack_state.collision_result == CollisionClashOverpowered ||
                 scatter_if_owner_hit(ScatterOnOwnerHit, 3, 5))
                 RETIRE_AND_RETURN();
             spawn_params[SpawnParamSpeed] += 0.5;
@@ -241,7 +241,7 @@ void MarisaObject::update_action()
                     }
                 }
             } else {
-                if (attack_state.collision_result == th105::CollisionGrazed) {
+                if (attack_state.collision_result == CollisionGrazed) {
                     attack_state.collision_result = 0;
                     ++attack_state.remaining_hits;
                 }
@@ -273,7 +273,7 @@ void MarisaObject::update_action()
                     }
                 }
             } else {
-                if (attack_state.collision_result == th105::CollisionGrazed) {
+                if (attack_state.collision_result == CollisionGrazed) {
                     attack_state.collision_result = 0;
                     ++attack_state.remaining_hits;
                 }
@@ -321,7 +321,7 @@ void MarisaObject::update_action()
         return;
     }
     case MarisaObjectShot2C: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
@@ -370,7 +370,7 @@ void MarisaObject::update_action()
                 if (sequence_time > 10)
                     color_alpha -= 10;
             } else {
-                if (attack_state.collision_result == th105::CollisionGrazed) {
+                if (attack_state.collision_result == CollisionGrazed) {
                     attack_state.collision_result = 0;
                     ++attack_state.remaining_hits;
                 }
@@ -475,7 +475,7 @@ void MarisaObject::update_action()
             float scale = RANDOM_FLOAT(60) * 0.01f + 0.7f;
             scale_x = scale;
             scale_y = scale;
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 attack_state.collision_result = 0;
                 ++attack_state.remaining_hits;
             }
@@ -522,7 +522,7 @@ void MarisaObject::update_action()
     case MarisaObjectRadialStrike: {
         switch (sequence_index) {
         case 0:
-            if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+            if (attack_state.collision_result == CollisionClashOverpowered ||
                 scatter_if_owner_hit(ScatterOnOwnerAirHit, 3, 7))
                 RETIRE_AND_RETURN();
             count_projectile_graze(0);
@@ -662,7 +662,7 @@ void MarisaObject::update_action()
             params[SpawnParamVariant] = mt19937_next_u32() & 3u;
             spawn_unparented_related_object(MarisaObjectWitchLeyLineA, position_x, position_y,
                                             facing, 1, params, 3);
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -684,7 +684,7 @@ void MarisaObject::update_action()
         return;
     }
     case MarisaObjectStellarMissile: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
@@ -696,7 +696,7 @@ void MarisaObject::update_action()
                     emit_effect(CommonEffectBigOrb, position_x, position_y, facing, 1);
                 RETIRE_AND_RETURN();
             }
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 attack_state.collision_result = 0;
                 ++attack_state.remaining_hits;
             }
@@ -745,7 +745,7 @@ void MarisaObject::update_action()
             if (attack_state.remaining_hits > 0 &&
                 sequence_time <=
                     20 * ((owner_character->skill_levels[MarisaLevelStellarMissile] >= 4) + 3)) {
-                if (attack_state.collision_result == th105::CollisionGrazed) {
+                if (attack_state.collision_result == CollisionGrazed) {
                     attack_state.collision_result = 0;
                     ++attack_state.remaining_hits;
                 }
@@ -806,7 +806,7 @@ void MarisaObject::update_action()
         return;
     }
     case MarisaObjectGroundStardust: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         switch (sequence_index) {
         case 0:
@@ -1045,7 +1045,7 @@ void MarisaObject::update_action()
                     }
                 }
             } else {
-                if (attack_state.collision_result == th105::CollisionGrazed) {
+                if (attack_state.collision_result == CollisionGrazed) {
                     attack_state.collision_result = 0;
                     ++attack_state.remaining_hits;
                 }
@@ -1226,7 +1226,7 @@ void MarisaObject::update_action()
         FINISH();
     }
     case MarisaObjectUnlistedSkillSlot3: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         switch (sequence_index) {
         case 0:
@@ -1331,7 +1331,7 @@ void MarisaObject::update_action()
                     emit_effect(CommonEffectBigOrb, position_x, position_y, facing, 1);
                 RETIRE_AND_RETURN();
             }
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count <= 5) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count <= 5) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -1440,7 +1440,7 @@ void MarisaObject::update_action()
         case 1:
         case 2:
         case 3: {
-            if (attack_state.collision_result == th105::CollisionClashOverpowered)
+            if (attack_state.collision_result == CollisionClashOverpowered)
                 RETIRE_AND_RETURN();
             if (owner_character->current_action > FighterLastBeforeHitReaction &&
                 owner_character->current_action < FighterStandingGuardFirst) {
@@ -1719,7 +1719,7 @@ void MarisaObject::update_action()
         FINISH();
     }
     case MarisaObjectGreenSpread: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
@@ -1961,7 +1961,7 @@ void MarisaObject::update_action()
         }
         if (sequence_index == 3 || sequence_index == 4 || sequence_index == 5) {
             attack_state.skill_index = 5;
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -2466,7 +2466,7 @@ void MarisaObject::update_action()
         FINISH();
     }
     case MarisaObjectMeteonicShower: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (frame_index == 0 && sequence_index < 4) {
             rotation_z = spin_0 + rotation_z;
@@ -2481,7 +2481,7 @@ void MarisaObject::update_action()
                 owner_character->spawn_owned_object_via_manager(
                     MarisaObjectMeteonicShower, position_x, position_y, facing, 1, params, 4);
             }
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 attack_state.collision_result = 0;
                 ++attack_state.remaining_hits;
             }
@@ -2510,7 +2510,7 @@ void MarisaObject::update_action()
         FINISH();
     }
     case MarisaObjectLuminousStrike: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (sequence_index == 0) {
             rotation_z += rate_0;
@@ -2525,7 +2525,7 @@ void MarisaObject::update_action()
                 spawn_parented_related_object(MarisaObjectLuminousStrike, position_x, position_y,
                                               facing, 1, params, 4);
             }
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 attack_state.collision_result = 0;
                 ++attack_state.remaining_hits;
             }
@@ -2599,7 +2599,7 @@ void MarisaObject::update_action()
         FINISH();
     }
     case MarisaObjectUnlistedSpell210: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (frame_index == 0 && sequence_index < 4) {
             if (flag_0 == 0) {
@@ -2678,7 +2678,7 @@ void MarisaObject::update_action()
         FINISH();
     }
     case MarisaObjectUnlistedSpell212: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             RETIRE_AND_RETURN();
         if (sequence_index <= 1) {
             rotation_z += 8.0;
@@ -2729,7 +2729,7 @@ void MarisaObject::update_action()
         }
         if (sequence_index == 3) {
             if (frame_index == 0) {
-                if (attack_state.collision_result == th105::CollisionGrazed) {
+                if (attack_state.collision_result == CollisionGrazed) {
                     attack_state.collision_result = 0;
                     ++attack_state.remaining_hits;
                 }

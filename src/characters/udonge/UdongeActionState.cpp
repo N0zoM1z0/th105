@@ -211,7 +211,7 @@ __forceinline void Udonge::begin_beams_disorder_eye(bool diagonal)
     play_character_sound(19);
     consume_spirit(200, 120);
     charge_card_gauge(50);
-    attack_state.collision_result = th105::CollisionHitConfirm;
+    attack_state.collision_result = CollisionHitConfirm;
     float params[3];
     if (diagonal) {
         params[SpawnParamHeading] = -45.0f;
@@ -1535,7 +1535,7 @@ void Udonge::update_action()
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
                 if (frame_index == 3) {
                     consume_spirit(200, 45);
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                 }
                 aim_to_peer();
                 if (angle_2 < -20.0f)
@@ -1550,7 +1550,7 @@ void Udonge::update_action()
              frame_index == 13)) {
             if (frame_index == 1) {
                 consume_spirit(200, 45);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
             }
             aim_to_peer();
             if (angle_2 < -20.0f)
@@ -1582,7 +1582,7 @@ void Udonge::update_action()
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
                 if (frame_index == 3) {
                     consume_spirit(200, 45);
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                 }
                 aim_to_peer();
                 if (angle_2 < -60.0)
@@ -1597,7 +1597,7 @@ void Udonge::update_action()
              frame_index == 13)) {
             if (frame_index == 1) {
                 consume_spirit(200, 45);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
             }
             aim_to_peer();
             if (angle_2 < -60.0)
@@ -1627,7 +1627,7 @@ void Udonge::update_action()
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
                 if (frame_index == 3) {
                     consume_spirit(200, 45);
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                 }
                 fan_shot_b(70, 64.0, false);
             }
@@ -1637,7 +1637,7 @@ void Udonge::update_action()
              frame_index == 13)) {
             if (frame_index == 1) {
                 consume_spirit(200, 45);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
             }
             fan_shot_b(70, 64.0, false);
         }
@@ -1679,7 +1679,7 @@ void Udonge::update_action()
             if (!frame_timer && (frame_index == 3 || frame_index == 6 || frame_index == 9)) {
                 if (frame_index == 3) {
                     consume_spirit(200, 45);
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                 }
                 aim_to_peer();
                 if (angle_2 < -20.0f)
@@ -1696,7 +1696,7 @@ void Udonge::update_action()
                                  frame_index == 10 || frame_index == 13)) {
                 if (frame_index == 1) {
                     consume_spirit(200, 45);
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                 }
                 aim_to_peer();
                 if (angle_2 < -20.0f)
@@ -1746,7 +1746,7 @@ void Udonge::update_action()
             if (!frame_timer && (frame_index == 4 || frame_index == 7 || frame_index == 10)) {
                 if (frame_index == 4) {
                     consume_spirit(200, 45);
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                 }
                 aim_to_peer();
                 if (angle_2 < 20.0f)
@@ -1763,7 +1763,7 @@ void Udonge::update_action()
                                  frame_index == 10 || frame_index == 13)) {
                 if (frame_index == 1) {
                     consume_spirit(200, 45);
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                 }
                 aim_to_peer();
                 if (angle_2 < 20.0f)
@@ -1831,7 +1831,7 @@ void Udonge::update_action()
         return;
     case FighterShotC:
         if (entry(0)) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             zero_velocity_acceleration();
             work_short_0 = 0;
             work_short_1 = 0;
@@ -1865,7 +1865,7 @@ void Udonge::update_action()
         return;
     case FighterShot6C:
         if (entry(0)) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             zero_velocity_acceleration();
             work_short_0 = 0;
             work_short_1 = 0;
@@ -1900,7 +1900,7 @@ void Udonge::update_action()
     case FighterShot2C:
         if (!sequence_index && frame_index == 3 && !frame_timer) {
             play_character_sound(7);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             spawn_owned_object_via_manager(UdongeObjectShot2C, position_x, position_y, facing, 1, 0,
                                            0);
             consume_spirit(200, 60);
@@ -2103,7 +2103,7 @@ void Udonge::update_action()
         if (entry(1))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             aim_to_peer();
@@ -2118,7 +2118,7 @@ void Udonge::update_action()
             play_character_sound(5);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(5);
         }
         return;
@@ -2131,7 +2131,7 @@ void Udonge::update_action()
         if (entry(1))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             aim_to_peer();
@@ -2146,7 +2146,7 @@ void Udonge::update_action()
             play_character_sound(5);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(5);
         }
         return;
@@ -2159,7 +2159,7 @@ void Udonge::update_action()
         if (entry(1))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             aim_to_peer();
@@ -2174,7 +2174,7 @@ void Udonge::update_action()
             play_character_sound(15);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(5);
         }
         return;
@@ -2187,7 +2187,7 @@ void Udonge::update_action()
         if (entry(1))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             aim_to_peer();
@@ -2201,7 +2201,7 @@ void Udonge::update_action()
             play_character_sound(15);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(5);
         }
         return;
@@ -2214,7 +2214,7 @@ void Udonge::update_action()
         if (entry(1))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             float params[3] = {-40.0f, 30.0f, 0.0f};
@@ -2224,7 +2224,7 @@ void Udonge::update_action()
             play_character_sound(5);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(5);
         }
         return;
@@ -2237,7 +2237,7 @@ void Udonge::update_action()
         if (entry(1))
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             float params[3] = {-30.0f, 50.0f, 0.0f};
@@ -2247,7 +2247,7 @@ void Udonge::update_action()
             play_character_sound(5);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(5);
         }
         return;
@@ -2261,7 +2261,7 @@ void Udonge::update_action()
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8) {
             play_character_sound(7);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             float params[3] = {0.0f, 0.0f, 0.0f};
@@ -2271,7 +2271,7 @@ void Udonge::update_action()
             next_sequence_block();
         if (sequence_index == 4 && !frame_timer && frame_index == 6) {
             play_character_sound(7);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         }
         if (sequence_index == 6 && sequence_time >= 20)
             next_sequence_block();
@@ -2286,7 +2286,7 @@ void Udonge::update_action()
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 4) {
             play_character_sound(7);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             float params[3] = {-25.0f, -0.5f, 0.0f};
@@ -2296,7 +2296,7 @@ void Udonge::update_action()
             next_sequence_block();
         if (entry(5)) {
             play_character_sound(7);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         }
         if (sequence_index == 6 && sequence_time >= 20)
             next_sequence_block();
@@ -2340,7 +2340,7 @@ void Udonge::update_action()
             flag_0 = 1;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, params, 3);
             params[SpawnParamSpread1] = 1.0f;
@@ -2389,7 +2389,7 @@ void Udonge::update_action()
             flag_0 = 1;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(UdongeObjectEyesightCleaning, 50, 110.0, params, 3);
             params[SpawnParamSpread1] = 1.0f;
@@ -2446,7 +2446,7 @@ void Udonge::update_action()
             flag_0 = 1;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, params, 3);
             params[SpawnParamSpread1] = 1.0f;
@@ -2503,7 +2503,7 @@ void Udonge::update_action()
             flag_0 = 1;
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_offset(UdongeObjectEyesightCleaning, 50, 140.0, params, 3);
             params[SpawnParamSpread1] = 1.0f;
@@ -2537,7 +2537,7 @@ void Udonge::update_action()
             if (!frame_timer && frame_index == 6) {
                 float params[3] = {0.0f, 10.0f, 0.0f};
                 spawn_offset(UdongeObjectRippleVision, 60, 100.0, params, 3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
                 play_character_sound(12);
@@ -2546,7 +2546,7 @@ void Udonge::update_action()
         if (sequence_index == 1 && !frame_timer && frame_index == 3) {
             float params[3] = {0.0f, 10.0f, 1.0f};
             spawn_offset(UdongeObjectRippleVision, 60, 100.0, params, 3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             play_character_sound(12);
@@ -2571,7 +2571,7 @@ void Udonge::update_action()
             if (!frame_timer && frame_index == 5) {
                 float params[3] = {-30.0f, 10.0f, 0.0f};
                 spawn_offset(UdongeObjectRippleVision, 25, 145.0, params, 3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
                 play_character_sound(12);
@@ -2580,7 +2580,7 @@ void Udonge::update_action()
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
             float params[3] = {-30.0f, 10.0f, 1.0f};
             spawn_offset(UdongeObjectRippleVision, 25, 145.0, params, 3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             play_character_sound(12);
@@ -2596,7 +2596,7 @@ void Udonge::update_action()
             set_action(FighterStand);
         if (entry(1)) {
             play_character_sound(8);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             float params[3] = {2.5f, skill_levels[UdongeLevelFieldUltraRed] * 45.0 + 120.0, 0.0f};
@@ -2606,7 +2606,7 @@ void Udonge::update_action()
             next_sequence_block();
         if (entry(5)) {
             play_character_sound(8);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         }
         if (sequence_index == 6 && sequence_time >= 20)
             next_sequence_block();
@@ -2621,7 +2621,7 @@ void Udonge::update_action()
             set_action(FighterStand);
         if (entry(1)) {
             play_character_sound(8);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             float params[3] = {1.5f, skill_levels[UdongeLevelFieldUltraRed] * 20.0 + 60.0, 0.0f};
@@ -2633,7 +2633,7 @@ void Udonge::update_action()
             next_sequence_block();
         if (entry(5)) {
             play_character_sound(8);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         }
         if (sequence_index == 6 && sequence_time >= 20)
             next_sequence_block();
@@ -2648,7 +2648,7 @@ void Udonge::update_action()
             set_action(FighterStand);
         if (entry(1)) {
             play_character_sound(17);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             float params[3] = {skill_levels[UdongeLevelFieldUltraViolet] * 0.3f + 2.2f, 180.0f,
@@ -2659,7 +2659,7 @@ void Udonge::update_action()
             next_sequence_block();
         if (entry(5)) {
             play_character_sound(8);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         }
         if (sequence_index == 6 && sequence_time >= 20)
             next_sequence_block();
@@ -2674,7 +2674,7 @@ void Udonge::update_action()
             set_action(FighterStand);
         if (entry(1)) {
             play_character_sound(8);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             float params[3] = {skill_levels[UdongeLevelFieldUltraViolet] * 0.25 + 1.5, 90.0f, 0.0f};
@@ -2686,7 +2686,7 @@ void Udonge::update_action()
             next_sequence_block();
         if (entry(5)) {
             play_character_sound(8);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         }
         if (sequence_index == 6 && sequence_time >= 20)
             next_sequence_block();
@@ -2703,7 +2703,7 @@ void Udonge::update_action()
             if (sequence_index != 1)
                 return;
             play_character_sound(18);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             float params[3] = {0.0f, 0.0f, 0.0f};
@@ -2724,7 +2724,7 @@ void Udonge::update_action()
             if (sequence_index != 1)
                 return;
             play_character_sound(18);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             float params[3] = {0.0f, 0.0f, 0.0f};
@@ -2756,7 +2756,7 @@ void Udonge::update_action()
         if (entry(1)) {
             color_alpha = 0;
             play_character_sound(9);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             velocity_x = -4.0f;
             velocity_y = 12.5f;
             acceleration_y = 0.45f;
@@ -2780,7 +2780,7 @@ void Udonge::update_action()
             set_action(FighterStand);
         if (entry(1)) {
             play_character_sound(9);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             color_alpha = 0;
             consume_spirit(200, 120);
             charge_card_gauge(50);

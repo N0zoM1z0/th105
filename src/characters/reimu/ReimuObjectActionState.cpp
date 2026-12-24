@@ -41,7 +41,7 @@ void ReimuObject::update_action()
 {
     switch (current_action) {
     case ReimuObjectShotB:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             --active;
             return;
         }
@@ -112,8 +112,7 @@ void ReimuObject::update_action()
 
     case ReimuObjectShotC:
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 ||
-            position_y < -240.0 ||
-            attack_state.collision_result == th105::CollisionClashOverpowered ||
+            position_y < -240.0 || attack_state.collision_result == CollisionClashOverpowered ||
             (sequence_index < 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 3, 8))) {
             --active;
             return;
@@ -203,7 +202,7 @@ void ReimuObject::update_action()
         return;
 
     case 804:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+        if (attack_state.collision_result == CollisionClashOverpowered ||
             (sequence_index < 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 5))) {
             --active;
             return;
@@ -216,8 +215,8 @@ void ReimuObject::update_action()
             rotation_z = spawn_params[SpawnParamHeading];
             set_velocity_polar(spawn_params[SpawnParamHeading], 35.0f);
             count_projectile_graze(10);
-            if (attack_state.collision_result == th105::CollisionHitConfirm ||
-                attack_state.collision_result == th105::CollisionHitObject) {
+            if (attack_state.collision_result == CollisionHitConfirm ||
+                attack_state.collision_result == CollisionHitObject) {
                 set_velocity_polar(spawn_params[SpawnParamHeading], 2.0f);
                 ++count_0;
                 if (count_0 > 3) {
@@ -225,8 +224,8 @@ void ReimuObject::update_action()
                     attack_state.collision_result = 0;
                 }
             }
-            if (attack_state.collision_result == th105::CollisionGuardContact ||
-                attack_state.collision_result == th105::CollisionClashInterrupted) {
+            if (attack_state.collision_result == CollisionGuardContact ||
+                attack_state.collision_result == CollisionClashInterrupted) {
                 select_sequence(2);
                 attack_state.remaining_hits = 0;
                 release_secondary_animation_renderer();
@@ -242,9 +241,9 @@ void ReimuObject::update_action()
             rotation_z = spawn_params[SpawnParamHeading];
             set_velocity_polar(spawn_params[SpawnParamHeading], 35.0f);
             count_projectile_graze(10);
-            if (attack_state.collision_result == th105::CollisionGuardContact ||
-                attack_state.collision_result == th105::CollisionHitConfirm ||
-                attack_state.collision_result == th105::CollisionHitObject) {
+            if (attack_state.collision_result == CollisionGuardContact ||
+                attack_state.collision_result == CollisionHitConfirm ||
+                attack_state.collision_result == CollisionHitObject) {
                 set_velocity_polar(spawn_params[SpawnParamHeading], 2.0f);
                 ++count_0;
                 if (count_0 > 3) {
@@ -252,8 +251,8 @@ void ReimuObject::update_action()
                     attack_state.collision_result = 0;
                 }
             }
-            if ((attack_state.collision_result == th105::CollisionGuardContact ||
-                 attack_state.collision_result == th105::CollisionClashInterrupted) &&
+            if ((attack_state.collision_result == CollisionGuardContact ||
+                 attack_state.collision_result == CollisionClashInterrupted) &&
                 attack_state.remaining_hits <= 0) {
                 select_sequence(2);
                 attack_state.remaining_hits = 0;
@@ -374,8 +373,7 @@ void ReimuObject::update_action()
 
     case ReimuObjectHakureiAmulet:
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 ||
-            position_y < -240.0 ||
-            attack_state.collision_result == th105::CollisionClashOverpowered ||
+            position_y < -240.0 || attack_state.collision_result == CollisionClashOverpowered ||
             (sequence_index < 3 && scatter_if_owner_hit(ScatterOnOwnerHit, 2, 8))) {
             --active;
             return;
@@ -409,7 +407,7 @@ void ReimuObject::update_action()
                 if (count_projectile_graze(20))
                     attack_state.remaining_hits = 0;
                 if (attack_state.remaining_hits == 0 ||
-                    attack_state.collision_result == th105::CollisionClashInterrupted) {
+                    attack_state.collision_result == CollisionClashInterrupted) {
                     select_sequence(3);
                     return;
                 }
@@ -434,7 +432,7 @@ void ReimuObject::update_action()
                 if (count_projectile_graze(20))
                     attack_state.remaining_hits = 0;
                 if (attack_state.remaining_hits == 0 ||
-                    attack_state.collision_result == th105::CollisionClashInterrupted) {
+                    attack_state.collision_result == CollisionClashInterrupted) {
                     select_sequence(3);
                     return;
                 }
@@ -479,7 +477,7 @@ void ReimuObject::update_action()
         return;
 
     case ReimuObjectYoukaiBuster:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             --active;
             return;
         }
@@ -607,8 +605,7 @@ void ReimuObject::update_action()
 
     case ReimuObjectSpreadAmulet: {
         if (position_x > 1380.0 || position_x < -100.0 || position_y > 1000.0 ||
-            position_y < -240.0 ||
-            attack_state.collision_result == th105::CollisionClashOverpowered ||
+            position_y < -240.0 || attack_state.collision_result == CollisionClashOverpowered ||
             (sequence_index <= 1 && scatter_if_owner_hit(ScatterOnOwnerHit, 2, 8)) ||
             (sequence_index == 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 4))) {
             --active;
@@ -712,7 +709,7 @@ void ReimuObject::update_action()
     }
 
     case ReimuObjectKeiseijin:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             --active;
             return;
         }
@@ -766,8 +763,8 @@ void ReimuObject::update_action()
             }
             count_projectile_graze(0);
             if (attack_state.remaining_hits > 0) {
-                if (attack_state.collision_result == th105::CollisionClashInterrupted ||
-                    attack_state.collision_result == th105::CollisionClashResisted)
+                if (attack_state.collision_result == CollisionClashInterrupted ||
+                    attack_state.collision_result == CollisionClashResisted)
                     attack_state.collision_result = 0;
                 if (attack_state.collision_result != 0) {
                     ++count_0;
@@ -796,7 +793,7 @@ void ReimuObject::update_action()
         return;
 
     case ReimuObjectKeibakujin:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             --active;
             return;
         }
@@ -829,7 +826,7 @@ void ReimuObject::update_action()
                 if (velocity_x > -0.5f)
                     velocity_x = -0.5f;
                 count_projectile_graze(0);
-                if (attack_state.collision_result == th105::CollisionHitConfirm ||
+                if (attack_state.collision_result == CollisionHitConfirm ||
                     (owner_character->current_action != ReimuSkillKeibakujin &&
                      owner_character->current_action != ReimuSkillKeibakujin + SkillStrong) ||
                     ((owner_character->current_action == ReimuSkillKeibakujin ||
@@ -896,7 +893,7 @@ void ReimuObject::update_action()
                         velocity_y = 1.0f;
                 }
                 count_projectile_graze(0);
-                if (attack_state.collision_result == th105::CollisionHitConfirm ||
+                if (attack_state.collision_result == CollisionHitConfirm ||
                     (owner_character->current_action != ReimuSkillKeibakujin &&
                      owner_character->current_action != ReimuSkillKeibakujin + SkillStrong) ||
                     ((owner_character->current_action == ReimuSkillKeibakujin ||
@@ -957,7 +954,7 @@ void ReimuObject::update_action()
         }
 
     case ReimuObjectJoochijin: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             --active;
             return;
         }
@@ -1228,7 +1225,7 @@ void ReimuObject::update_action()
     }
 
     case ReimuObjectFuumaAkuuketsu:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+        if (attack_state.collision_result == CollisionClashOverpowered ||
             (sequence_index == 0 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 3))) {
             --active;
             return;
@@ -1247,7 +1244,7 @@ void ReimuObject::update_action()
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             count_projectile_graze(3);
             if (attack_state.remaining_hits <= 0 &&
-                attack_state.collision_result != th105::CollisionHitConfirm) {
+                attack_state.collision_result != CollisionHitConfirm) {
                 float params[3] = {-rotation_z, 0.0f, 2.0f};
                 spawn_unparented_related_object(ReimuObjectFuumaAkuuketsu, position_x, position_y,
                                                 facing, 1, params, 3);
@@ -1337,7 +1334,7 @@ void ReimuObject::update_action()
     case ReimuObjectSetsunaAkuuketsu: {
         float setsuna_akuuketsu_health_params[4];
         float setsuna_akuuketsu_phase_params[4];
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             --active;
             return;
         }
@@ -1639,11 +1636,11 @@ void ReimuObject::update_action()
         return;
 
     case ReimuObjectMusouMyouju:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             --active;
             return;
         }
-        if (attack_state.collision_result == th105::CollisionGrazed) {
+        if (attack_state.collision_result == CollisionGrazed) {
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
         }
@@ -1785,7 +1782,7 @@ void ReimuObject::update_action()
             }
         }
         rotation_z -= 2.0;
-        if (attack_state.collision_result == th105::CollisionGrazed) {
+        if (attack_state.collision_result == CollisionGrazed) {
             ++attack_state.remaining_hits;
             attack_state.collision_result = 0;
         }
@@ -1824,7 +1821,7 @@ void ReimuObject::update_action()
         return;
 
     case ReimuObjectMusouFuuinA:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             --active;
             return;
         }
@@ -1904,11 +1901,11 @@ void ReimuObject::update_action()
         }
 
     case ReimuObjectUnlistedSpell202:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             --active;
             return;
         }
-        if (attack_state.collision_result == th105::CollisionGrazed) {
+        if (attack_state.collision_result == CollisionGrazed) {
             attack_state.collision_result = 0;
             attack_state.remaining_hits = 1;
         }
@@ -1968,11 +1965,11 @@ void ReimuObject::update_action()
         }
 
     case ReimuObjectUnlistedSpell205:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             --active;
             return;
         }
-        if (attack_state.collision_result == th105::CollisionGrazed)
+        if (attack_state.collision_result == CollisionGrazed)
             attack_state.collision_result = 0;
         degrees_3 += 5;
         if (degrees_3 > 90)
@@ -1992,7 +1989,7 @@ void ReimuObject::update_action()
         }
         if (state_0 == 1) {
             attack_state.remaining_hits = 1;
-            if (attack_state.collision_result == th105::CollisionGrazed)
+            if (attack_state.collision_result == CollisionGrazed)
                 attack_state.collision_result = 0;
             if (attack_state.collision_result != 0) {
                 ++count_2;
@@ -2080,15 +2077,15 @@ void ReimuObject::update_action()
         }
 
     case ReimuObjectMeijuAntou:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             --active;
             return;
         }
-        if (attack_state.collision_result == th105::CollisionGrazed) {
+        if (attack_state.collision_result == CollisionGrazed) {
             attack_state.collision_result = 0;
             ++attack_state.remaining_hits;
         }
-        if (attack_state.collision_result == th105::CollisionClashInterrupted &&
+        if (attack_state.collision_result == CollisionClashInterrupted &&
             attack_state.remaining_hits > 0)
             attack_state.collision_result = 0;
         if (sequence_index == 0) {
@@ -2175,7 +2172,7 @@ void ReimuObject::update_action()
         }
         if (sequence_index == 1)
             velocity_x += 0.05f;
-        if (attack_state.collision_result == th105::CollisionGrazed) {
+        if (attack_state.collision_result == CollisionGrazed) {
             ++attack_state.remaining_hits;
             attack_state.collision_result = 0;
         }
@@ -2329,7 +2326,7 @@ void ReimuObject::update_action()
     case Reimu::SEVEN_ORB_OBJECT: {
         float seven_orb_sequence_params[3];
         float seven_orb_owner_params[3];
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             --active;
             return;
         }
@@ -2649,7 +2646,7 @@ void ReimuObject::update_action()
             break;
         }
         case 1: {
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
                 attack_state.health -= 20;
@@ -2997,7 +2994,7 @@ void ReimuObject::update_action()
     case ReimuStoryObjectShinreiHouju: {
         float story_shinrei_houju_health_params[3];
         float story_shinrei_houju_burst_params[3];
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             --active;
             return;
         }
@@ -3133,7 +3130,7 @@ void ReimuObject::update_action()
     }
 
     case ReimuStoryObjectShinreiHoujuChild:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             --active;
             return;
         }
@@ -3213,7 +3210,7 @@ void ReimuObject::update_action()
                 params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoA, position_x,
                                                 position_y, facing, 1, params, 3);
-                owner_character->play_shared_sound(th105::SystemSoundBorderCrash);
+                owner_character->play_shared_sound(SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
                 pulse_1 = lookup_orientation_sine_quantized_abs(sequence_time * 3.0) * 0.2f + 1.0;
@@ -3379,7 +3376,7 @@ void ReimuObject::update_action()
                 params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoB, position_x,
                                                 position_y, facing, 1, params, 3);
-                owner_character->play_shared_sound(th105::SystemSoundBorderCrash);
+                owner_character->play_shared_sound(SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
                 pulse_1 = lookup_orientation_sine_quantized_abs(sequence_time * 3.0) * 0.2f + 1.0;
@@ -3573,7 +3570,7 @@ void ReimuObject::update_action()
                 params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoC, position_x,
                                                 position_y, facing, 1, params, 3);
-                owner_character->play_shared_sound(th105::SystemSoundBorderCrash);
+                owner_character->play_shared_sound(SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
                 pulse_1 = lookup_orientation_sine_quantized_abs(sequence_time * 3.0) * 0.2f + 1.0;
@@ -3804,7 +3801,7 @@ void ReimuObject::update_action()
                 params[SpawnParamVariant] = 3.0f;
                 spawn_unparented_related_object(ReimuStoryObjectKyoukaiMikoD, position_x,
                                                 position_y, facing, 1, params, 3);
-                owner_character->play_shared_sound(th105::SystemSoundBorderCrash);
+                owner_character->play_shared_sound(SystemSoundBorderCrash);
             }
             if (state_0 == 0) {
                 pulse_1 = lookup_orientation_sine_quantized_abs(sequence_time * 3.0) * 0.2f + 1.0;

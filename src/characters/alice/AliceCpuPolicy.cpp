@@ -54,24 +54,22 @@ void Alice::update_cpu_action_policy()
     if (attack_state.opponent->attack_state.health <= 0)
         return;
 // The action-stage windows and sequence choices are Alice's own.
-#define ROLL_CPU_COMBO_200()                                                     \
-    if (attack_state.collision_result == 0)                                      \
-        cpu_combo_roll = 0;                                                      \
-    else if (attack_state.collision_result != th105::CollisionReversalContact && \
-             cpu_combo_roll == 0)                                                \
+#define ROLL_CPU_COMBO_200()                                                                   \
+    if (attack_state.collision_result == 0)                                                    \
+        cpu_combo_roll = 0;                                                                    \
+    else if (attack_state.collision_result != CollisionReversalContact && cpu_combo_roll == 0) \
     cpu_combo_roll = selector_random_roll(200)
-#define ROLL_CPU_COMBO_WITH_DELAY()                                              \
-    if (attack_state.collision_result == 0)                                      \
-        cpu_combo_roll = 0;                                                      \
-    else if (attack_state.collision_result != th105::CollisionReversalContact && \
-             cpu_combo_roll == 0) {                                              \
-        cpu_combo_roll = selector_random_roll(100);                              \
-        control_phase = selector_random_roll(30);                                \
-        control_step = 0;                                                        \
-    }                                                                            \
-    if (attack_state.collision_result == th105::CollisionHitConfirm)             \
-        ++control_step;                                                          \
-    if (control_step < control_phase)                                            \
+#define ROLL_CPU_COMBO_WITH_DELAY()                                                              \
+    if (attack_state.collision_result == 0)                                                      \
+        cpu_combo_roll = 0;                                                                      \
+    else if (attack_state.collision_result != CollisionReversalContact && cpu_combo_roll == 0) { \
+        cpu_combo_roll = selector_random_roll(100);                                              \
+        control_phase = selector_random_roll(30);                                                \
+        control_step = 0;                                                                        \
+    }                                                                                            \
+    if (attack_state.collision_result == CollisionHitConfirm)                                    \
+        ++control_step;                                                                          \
+    if (control_step < control_phase)                                                            \
     break
 #define ALICE_SEQUENCE_SWITCH()        \
     switch (hand[0].record_id) {       \
@@ -173,19 +171,19 @@ void Alice::update_cpu_action_policy()
             break;
         }
         if (COMBO_ROLL_IN(15, 20) && spirit >= 400 &&
-            attack_state.collision_result != th105::CollisionHitConfirm) {
+            attack_state.collision_result != CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_B;
             break;
         }
         if (COMBO_ROLL_IN(20, 25) && spirit >= 400 &&
-            attack_state.collision_result != th105::CollisionHitConfirm) {
+            attack_state.collision_result != CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_C;
             break;
         }
         if (COMBO_ROLL_IN(95, 100) && hand_count > 0) {
             switch (hand[0].record_id) {
             case AliceCardArtfulSacrifice:
-                if (attack_state.collision_result != th105::CollisionHitConfirm)
+                if (attack_state.collision_result != CollisionHitConfirm)
                     input_bc = 2;
                 break;
             case AliceCardLittleLegion:
@@ -246,23 +244,23 @@ void Alice::update_cpu_action_policy()
             break;
         }
         if (COMBO_ROLL_IN(15, 20) && spirit >= 400 &&
-            attack_state.collision_result != th105::CollisionHitConfirm) {
+            attack_state.collision_result != CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_B;
             break;
         }
         if (COMBO_ROLL_IN(20, 25) && spirit >= 400 &&
-            attack_state.collision_result != th105::CollisionHitConfirm) {
+            attack_state.collision_result != CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_C;
             break;
         }
         if (COMBO_ROLL_IN(95, 100) && hand_count > 0) {
             switch (hand[0].record_id) {
             case AliceCardArtfulSacrifice:
-                if (attack_state.collision_result != th105::CollisionHitConfirm)
+                if (attack_state.collision_result != CollisionHitConfirm)
                     input_bc = 2;
                 break;
             case AliceCardReturnInanimateness:
-                if (attack_state.collision_result != th105::CollisionHitConfirm)
+                if (attack_state.collision_result != CollisionHitConfirm)
                     input_bc = 2;
                 break;
             case AliceCardLittleLegion:
@@ -301,11 +299,11 @@ void Alice::update_cpu_action_policy()
                 input_bc = 2;
                 break;
             case AliceCardShanghaiDoll:
-                if (attack_state.collision_result == th105::CollisionHitConfirm)
+                if (attack_state.collision_result == CollisionHitConfirm)
                     input_bc = 2;
                 break;
             case AliceCardHouraiDoll:
-                if (attack_state.collision_result == th105::CollisionHitConfirm)
+                if (attack_state.collision_result == CollisionHitConfirm)
                     input_bc = 2;
                 break;
             }

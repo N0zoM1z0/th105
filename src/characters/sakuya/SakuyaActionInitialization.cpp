@@ -254,7 +254,7 @@ void Sakuya::finalize_action()
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
         acceleration_y = 0.55f;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         return;
 
     case SakuyaSkillPropellingSilver:
@@ -263,7 +263,7 @@ void Sakuya::finalize_action()
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         carry_dash_momentum = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         return;
 
     case SakuyaSkillBounceNoBounce:
@@ -274,7 +274,7 @@ void Sakuya::finalize_action()
         carry_dash_momentum = 0;
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         button_held = 1;
         return;
 
@@ -286,7 +286,7 @@ void Sakuya::finalize_action()
         carry_dash_momentum = 0;
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         button_held = 1;
         return;
 
@@ -377,7 +377,7 @@ void Sakuya::finalize_action()
         return;
 
     case FighterSkillActionLast:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         count_0 = 0;
         work_short_1 = 0;
@@ -386,7 +386,7 @@ void Sakuya::finalize_action()
         return;
 
     case SakuyaSpellKillingDoll:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
@@ -409,7 +409,7 @@ void Sakuya::finalize_action()
     case SakuyaStopwatchPatternA:
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
@@ -423,7 +423,7 @@ void Sakuya::finalize_action()
 
     case FighterSpellActionFirst + 12:
     case FighterSpellActionFirst + 15:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         button_held = 1;
         work_short_4 = 0;

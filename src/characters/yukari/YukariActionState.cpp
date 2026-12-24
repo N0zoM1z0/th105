@@ -232,7 +232,7 @@ __forceinline void Yukari::fan_shot_b(double height, bool air)
         return;
     if (!sequence_index) {
         if (count_1 % 3 == 0 && count_2 < 5) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             if (air && !count_2)
                 consume_spirit(200, 45);
             float params[3];
@@ -248,7 +248,7 @@ __forceinline void Yukari::fan_shot_b(double height, bool air)
         }
     } else {
         if (count_1 % 3 == (air ? 1 : 0) && count_2 < 5) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             if (air && !count_2)
                 consume_spirit(200, 45);
             float params[3];
@@ -357,7 +357,7 @@ __forceinline void Yukari::ground_tamatebako(unsigned &control, int frame, int x
         return;
     }
     if (!sequence_index && !frame_timer && frame_index == frame) {
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         consume_spirit(200, 120);
         charge_card_gauge(50);
         float params[3] = {0.0f, 0.0f, 0.0f};
@@ -382,7 +382,7 @@ __forceinline void Yukari::air_tamatebako(unsigned &control, int x)
     }
     if (!sequence_index) {
         if (!frame_timer && frame_index == 4) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             float params[3] = {0.0f, 0.0f, 0.0f};
@@ -473,7 +473,7 @@ __forceinline void Yukari::air_zenji_youchou_a(float speed, float first_x, float
     }
     if (sequence_index == 3 && !sequence_time) {
         consume_spirit(200, 120);
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         charge_card_gauge(50);
         float params[3] = {0.0f, speed, 0.0f};
         spawn_offset(YukariObjectZenjiYouchouA, 43, 107.0, params, 3);
@@ -533,7 +533,7 @@ __forceinline void Yukari::hold_gensou_manji_gasa(unsigned &control, float angle
     }
     if (sequence_index == 2 && !frame_timer && frame_index == 8) {
         play_character_sound(18);
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
     }
 }
 
@@ -560,7 +560,7 @@ __forceinline void Yukari::open_shot_stockpile_gap(bool air, StockpileGapSequenc
     }
     if (!air || !sequence_index) {
         if (!frame_timer && frame_index == 7) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(25);
             float params[3] = {0.0f, 0.0f, sequence};
@@ -594,7 +594,7 @@ __forceinline void Yukari::cast_paired_orb(bool air)
     }
     if (!air || !sequence_index) {
         if (!frame_timer && frame_index == 7) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             ++paired_orb_count;
@@ -2242,7 +2242,7 @@ void Yukari::update_action()
         }
         if (flag_0 == 1) {
             if (!sequence_index && count_1 % 3 == 0 && counter_1 < 5.0f) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 float params[3];
                 for (float n = 0.0f; n < 3.0f; n = n + 1.0) {
                     double sweep_angle = counter_1 * 5.0;
@@ -2346,7 +2346,7 @@ void Yukari::update_action()
             if (!sequence_index && count_1 % 3 == 0 && counter_1 < 5.0f) {
                 if (counter_1 == 0.0f)
                     consume_spirit(200, 45);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 float params[3];
                 for (float n = 0.0f; n < 3.0f; n = n + 1.0) {
                     params[SpawnParamHeading] = angle_2 - counter_1 * 10.0 + n * 10.0 - 10.0;
@@ -2403,7 +2403,7 @@ void Yukari::update_action()
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
             play_character_sound(3);
@@ -2421,7 +2421,7 @@ void Yukari::update_action()
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
             play_character_sound(3);
@@ -2440,7 +2440,7 @@ void Yukari::update_action()
         }
         if (!sequence_index && frame_index == 3 && !frame_timer) {
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(3);
             float params[4];
@@ -2476,7 +2476,7 @@ void Yukari::update_action()
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
             play_character_sound(3);
@@ -2507,7 +2507,7 @@ void Yukari::update_action()
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
             play_character_sound(3);
@@ -2538,7 +2538,7 @@ void Yukari::update_action()
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 4) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
             play_character_sound(3);

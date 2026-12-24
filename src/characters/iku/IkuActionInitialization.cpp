@@ -230,7 +230,7 @@ void Iku::finalize_action()
         attack_state.remaining_hits = 0;
         carry_dash_momentum = 0;
         work_short_0 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         button_held = 1;
         return;
 
@@ -321,7 +321,7 @@ void Iku::finalize_action()
         return;
 
     case FighterSkillActionLast:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_3 = 0;
         work_short_4 = 0;
@@ -348,7 +348,7 @@ void Iku::finalize_action()
         return;
 
     case IkuSpellKouryuuBreath:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
@@ -374,13 +374,13 @@ void Iku::finalize_action()
     case IkuSpellRyuuguuMessengerSwarm + SpellAirborne:
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
     case FighterSpellActionFirst + 12:
     case FighterSpellActionFirst + 15:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_3 = 0;
         work_short_4 = 0;

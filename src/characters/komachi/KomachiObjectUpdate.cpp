@@ -153,7 +153,7 @@ void KomachiObject::update_action()
 {
     switch (current_action) {
     case KomachiObjectShotB:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         if (sequence_index <= 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 4))
             DEACTIVATE_AND_RETURN();
@@ -196,7 +196,7 @@ void KomachiObject::update_action()
         return;
 
     case KomachiObjectShotC: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
@@ -265,7 +265,7 @@ void KomachiObject::update_action()
         return;
     }
     case KomachiObjectMayowazuIkitaHitodama: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
@@ -387,7 +387,7 @@ void KomachiObject::update_action()
         DEACTIVATE_AFTER_LAST_FRAME();
     }
     case KomachiObjectReaperScythe:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
@@ -421,7 +421,7 @@ void KomachiObject::update_action()
         return;
 
     case KomachiObjectPassingHitodama:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
@@ -474,7 +474,7 @@ void KomachiObject::update_action()
         DEACTIVATE_AFTER_LAST_FRAME();
 
     case KomachiObjectJibakurei:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
@@ -507,7 +507,7 @@ void KomachiObject::update_action()
         DEACTIVATE_AFTER_LAST_FRAME();
 
     case KomachiObjectDakkonNoGiA:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
@@ -624,7 +624,7 @@ void KomachiObject::update_action()
         DEACTIVATE_AFTER_LAST_FRAME();
     }
     case KomachiObjectMugenNoMichi: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
@@ -734,7 +734,7 @@ void KomachiObject::update_action()
         DEACTIVATE_AFTER_LAST_FRAME();
 
     case KomachiObjectLazyFuyuureiB:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
@@ -745,7 +745,7 @@ void KomachiObject::update_action()
             if (spawn_burst_if_ordered())
                 DEACTIVATE_AND_RETURN();
             ORBIT_WAVE_FACING();
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -764,7 +764,7 @@ void KomachiObject::update_action()
         DEACTIVATE_AFTER_LAST_FRAME();
 
     case Komachi::BURSTABLE_ORB: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case Komachi::ORB_DRIFT: {
@@ -808,7 +808,7 @@ void KomachiObject::update_action()
         DEACTIVATE_AFTER_LAST_FRAME();
     }
     case KomachiObjectLonelyJibakureiB:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
@@ -865,7 +865,7 @@ void KomachiObject::update_action()
         return;
 
     case KomachiObjectRiverFlow:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 1:
@@ -882,7 +882,7 @@ void KomachiObject::update_action()
         DEACTIVATE_AFTER_LAST_FRAME();
 
     case KomachiObjectWanderingFuyuurei:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
@@ -1151,7 +1151,7 @@ void KomachiObject::update_action()
         DEACTIVATE_AFTER_LAST_FRAME();
 
     case KomachiObjectGrudgeJibakurei:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
@@ -1204,7 +1204,7 @@ void KomachiObject::update_action()
         return;
 
     case KomachiObjectSenbetsuScythe: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
@@ -1271,7 +1271,7 @@ void KomachiObject::update_action()
         DEACTIVATE_AFTER_LAST_FRAME();
     }
     case KomachiObjectMugenNoHazama: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
@@ -1342,7 +1342,7 @@ void KomachiObject::update_action()
         DEACTIVATE_AFTER_LAST_FRAME();
     }
     case KomachiStoryObjectAwakenedJibakurei: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
@@ -1450,7 +1450,7 @@ void KomachiObject::update_action()
         DEACTIVATE_AFTER_LAST_FRAME();
     }
     case KomachiStoryObjectSenbetsuScythe: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
@@ -1657,7 +1657,7 @@ void KomachiObject::update_action()
         DEACTIVATE_AFTER_LAST_FRAME();
     }
     case KomachiStoryObjectSoulGameA: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {

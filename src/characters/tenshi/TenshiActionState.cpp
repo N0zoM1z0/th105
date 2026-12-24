@@ -1500,7 +1500,7 @@ void Tenshi::update_action()
             float x = 50 * static_cast<signed char>(direction) + static_cast<double>(position_x);
             spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, params, 3);
             charge_card_gauge(30);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(0);
             consume_spirit(200, 45);
         }
@@ -1523,7 +1523,7 @@ void Tenshi::update_action()
             float y = position_y + 110.0;
             float x = 50 * static_cast<signed char>(direction) + static_cast<double>(position_x);
             spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, params, 3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(0);
             consume_spirit(200, 45);
             charge_card_gauge(30);
@@ -1536,7 +1536,7 @@ void Tenshi::update_action()
         if (advance_animation())
             set_action(FighterCrouch);
         if (!frame_timer && frame_index == 3) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             aim(-70.0f, -45.0f);
             flag_0 = 1;
             float params[3] = {angle_2, 17.5f, 4.0f};
@@ -1544,7 +1544,7 @@ void Tenshi::update_action()
             float y = position_y + 50.0;
             float x = 70 * static_cast<signed char>(direction) + static_cast<double>(position_x);
             spawn_owned_object_via_manager(TenshiObjectShotB, x, y, direction, 1, params, 3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(0);
             consume_spirit(200, 45);
             charge_card_gauge(30);
@@ -1575,7 +1575,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 0 && !frame_timer) {
             if (frame_index == 6) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 aim(-10.0f, 10.0f);
                 float params[3] = {angle_2, 17.5f, 4.0f};
                 int direction = static_cast<unsigned char>(facing);
@@ -1618,7 +1618,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 0 && !frame_timer) {
             if (frame_index == 6) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 aim(-20.0f, 20.0f);
                 float params[3] = {angle_2, 17.5f, 4.0f};
                 int direction = static_cast<unsigned char>(facing);
@@ -1661,7 +1661,7 @@ void Tenshi::update_action()
         }
         if (sequence_index == 0 && !frame_timer) {
             if (frame_index == 6) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 aim(25.0f, 45.0f);
                 float params[3] = {angle_2, 17.5f, 4.0f};
                 int direction = static_cast<unsigned char>(facing);
@@ -1717,7 +1717,7 @@ void Tenshi::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3] = {-10.0f, 20.0f, 4.0f};
             int direction = facing;
             float y = position_y + 115.0;
@@ -1737,7 +1737,7 @@ void Tenshi::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 8) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3] = {-10.0f, 20.0f, 4.0f};
             int direction = facing;
             float y = position_y + 115.0;
@@ -1752,7 +1752,7 @@ void Tenshi::update_action()
         if (advance_animation())
             set_action(FighterCrouch);
         if (!sequence_index && !frame_timer && frame_index == 6) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             spawn_object_ring(100.0);
             attack_state.owner_fighter->play_character_sound(1);
             consume_spirit(200, 60);
@@ -1783,7 +1783,7 @@ void Tenshi::update_action()
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 8) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3] = {-10.0f, 20.0f, 4.0f};
             int direction = facing;
             float y = position_y + 115.0;
@@ -1821,7 +1821,7 @@ void Tenshi::update_action()
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 8) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3] = {-10.0f, 20.0f, 4.0f};
             int direction = facing;
             float y = position_y + 115.0;
@@ -1854,7 +1854,7 @@ void Tenshi::update_action()
         }
         if (!sequence_index && !frame_timer) {
             if (frame_index == 6) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 spawn_object_ring(120.0);
                 attack_state.owner_fighter->play_character_sound(1);
                 consume_spirit(200, 60);
@@ -2081,7 +2081,7 @@ void Tenshi::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 6) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             orbiter_release_command = ORBITER_RELEASE_AIMED;
             consume_spirit(200, 45);
             charge_card_gauge(25);
@@ -2094,7 +2094,7 @@ void Tenshi::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!sequence_index && !frame_timer && frame_index == 6) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             orbiter_release_command = ORBITER_RELEASE_GROUP;
             consume_spirit(200, 60);
             charge_card_gauge(50);
@@ -2171,7 +2171,7 @@ void Tenshi::update_action()
             velocity_x = -4.0f;
             velocity_y = 8.0f;
             acceleration_y = 0.5f;
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             int direction = static_cast<unsigned char>(facing);
             float y = position_y + 62.0;
             float x = 30 * static_cast<signed char>(direction) + static_cast<double>(position_x);
@@ -2190,7 +2190,7 @@ void Tenshi::update_action()
         if (!sequence_index && !frame_timer && frame_index == 8)
             spawn_vertical_pair();
         if (sequence_index == 1 && sequence_time >= 12 && (sequence_time >= 40 || !button_held)) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             next_sequence_block();
         }
         return;
@@ -2204,7 +2204,7 @@ void Tenshi::update_action()
         if (!sequence_index && !frame_timer && frame_index == 8)
             spawn_vertical_pair();
         if (sequence_index == 1 && sequence_time >= 20 && (sequence_time >= 120 || !button_held)) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             next_sequence_block();
         }
         return;
@@ -2229,7 +2229,7 @@ void Tenshi::update_action()
         if (!sequence_index && !frame_timer && frame_index == 8)
             spawn_vertical_pair();
         if (sequence_index == 1 && sequence_time >= 12 && (sequence_time >= 40 || !button_held)) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             next_sequence_block();
             return;
         }
@@ -2259,7 +2259,7 @@ void Tenshi::update_action()
         if (!sequence_index && !frame_timer && frame_index == 8)
             spawn_vertical_pair();
         if (sequence_index == 1 && sequence_time >= 20 && (sequence_time >= 120 || !button_held)) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             next_sequence_block();
             return;
         }
@@ -2506,7 +2506,7 @@ void Tenshi::update_action()
             if (tilt_2 > 10)
                 tilt_2 = 10;
             play_character_sound(29);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
             float params[3] = {0.0f, 0.0f, 0.0f};
@@ -2593,7 +2593,7 @@ void Tenshi::update_action()
     case TenshiSpellHisouHiHisouNoKen:
         resolve_stage_surface_landing_transition();
         show_spell_background(2, 2);
-        if (!sequence_index && attack_state.collision_result == th105::CollisionHitConfirm) {
+        if (!sequence_index && attack_state.collision_result == CollisionHitConfirm) {
             attack_state.opponent->set_action(FighterHeldDoubledOver);
             attack_state.opponent->zero_velocity_acceleration();
             next_sequence_block();

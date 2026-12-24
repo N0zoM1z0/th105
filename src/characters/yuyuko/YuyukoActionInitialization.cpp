@@ -192,7 +192,7 @@ void Yuyuko::finalize_action()
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
         work_short_0 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         return;
 
     case YuyukoSkillYuukochou + SkillAirborne:
@@ -203,7 +203,7 @@ void Yuyuko::finalize_action()
         acceleration_y = 0;
         carry_dash_momentum = 0;
         work_short_0 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         return;
 
     case YuyukoSkillKoushiNoRei:
@@ -212,7 +212,7 @@ void Yuyuko::finalize_action()
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
         work_short_0 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         return;
 
     case YuyukoSkillKoushiNoRei + SkillAirborne:
@@ -223,14 +223,14 @@ void Yuyuko::finalize_action()
         acceleration_y = 0;
         carry_dash_momentum = 0;
         work_short_0 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         return;
 
     case YuyukoSkillSphereBloom:
     case YuyukoSkillSphereBloom + SkillStrong:
         attack_state.skill_index = 8;
         zero_velocity_acceleration();
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         carry_dash_momentum = 0;
         work_short_0 = 0;
         work_float_1 = 0;
@@ -242,7 +242,7 @@ void Yuyuko::finalize_action()
         carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.skill_index = 8;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         velocity_y *= 0.2f;
         acceleration_y = 0;
         work_float_1 = 0;
@@ -337,7 +337,7 @@ void Yuyuko::finalize_action()
         return;
 
     case FighterSkillActionLast:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         count_0 = 0;
         work_short_1 = 0;
@@ -349,7 +349,7 @@ void Yuyuko::finalize_action()
     case YuyukoSpellMujuNoYume:
     case YuyukoSpellMujuPromissoryNote:
     case YuyukoSpellChouNoHane:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
@@ -360,7 +360,7 @@ void Yuyuko::finalize_action()
     case FighterSpellActionFirst + 11:
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
@@ -369,7 +369,7 @@ void Yuyuko::finalize_action()
         work_short_0 = 0;
         velocity_y *= 0.2f;
         work_short_1 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         velocity_x *= 0.2f;
         return;
 
@@ -377,13 +377,13 @@ void Yuyuko::finalize_action()
         flag_0 = 0;
         work_float_1 = 0;
         count_1 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
     case YuyukoSpellAgehaShisou:
     case YuyukoSpellAgehaShisou + SpellAirborne:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
@@ -391,7 +391,7 @@ void Yuyuko::finalize_action()
 
     case FighterSpellActionFirst + 12:
     case FighterSpellActionFirst + 15:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;

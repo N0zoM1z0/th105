@@ -251,7 +251,7 @@ void Tenshi::finalize_action()
         acceleration_y = 0.55f;
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         return;
 
     case TenshiSkillSixQuakes:
@@ -260,7 +260,7 @@ void Tenshi::finalize_action()
         attack_state.remaining_hits = 0;
         carry_dash_momentum = 0;
         work_short_0 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         return;
 
     case TenshiSkillPunishmentPillar:
@@ -270,7 +270,7 @@ void Tenshi::finalize_action()
         carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.remaining_hits = 99;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         return;
 
     case SUMMON_SKILL_ORBITERS:
@@ -281,12 +281,12 @@ void Tenshi::finalize_action()
         attack_state.remaining_hits = 0;
         carry_dash_momentum = 0;
         work_short_0 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         return;
 
     case TenshiSkillHisouNoIkou:
         attack_state.skill_index = 2;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
@@ -298,7 +298,7 @@ void Tenshi::finalize_action()
     case TenshiSkillHisouNoIkou + SkillAirborne:
         attack_state.skill_index = 2;
         attack_state.remaining_hits = 1;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         button_held = 0;
         return;
 
@@ -307,7 +307,7 @@ void Tenshi::finalize_action()
     case TenshiSkillHeavenEarthPress + SkillAirborne:
     case TenshiSkillHeavenEarthPress + SkillAirborneStrong: {
         attack_state.skill_index = 6;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         button_held = 1;
         if (current_action == TenshiSkillHeavenEarthPress + SkillAirborne ||
@@ -343,7 +343,7 @@ void Tenshi::finalize_action()
         return;
 
     case FighterSkillActionLast:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         count_0 = 0;
         work_short_1 = 0;
@@ -421,7 +421,7 @@ void Tenshi::finalize_action()
 
     case TenshiWorldOverlookPattern:
     case TenshiWorldOverlookFollowUp:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_float_0 = 0;
         work_short_0 = 0;

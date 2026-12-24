@@ -19,16 +19,12 @@
 
 using namespace th105;
 
-namespace th105 {
-
-} // namespace th105
-
 void SuikaObject::update_action()
 {
     int &owner_weather = owner_character->weather;
     switch (current_action) {
     case SuikaObjectShotB: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -170,7 +166,7 @@ void SuikaObject::update_action()
         return;
     }
     case SuikaObjectShotC: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -258,7 +254,7 @@ void SuikaObject::update_action()
         return;
     }
     case SuikaObjectYoukiMitsu: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -361,17 +357,16 @@ void SuikaObject::update_action()
     case SuikaObjectJireiMitsu: {
         {
             int collision = attack_state.collision_result;
-            if (collision == th105::CollisionClashOverpowered) {
+            if (collision == CollisionClashOverpowered) {
                 retire();
                 return;
             }
             if (sequence_index == 0) {
-                if (collision == th105::CollisionGrazed) {
+                if (collision == CollisionGrazed) {
                     attack_state.collision_result = 0;
                     ++attack_state.remaining_hits;
                 }
-                if (attack_state.collision_result == th105::CollisionClashInterrupted &&
-                    count_0 < 5) {
+                if (attack_state.collision_result == CollisionClashInterrupted && count_0 < 5) {
                     ++count_0;
                     attack_state.collision_result = 0;
                     ++attack_state.remaining_hits;
@@ -407,12 +402,11 @@ void SuikaObject::update_action()
                 color_green -= 30;
             }
             if (sequence_index == 3) {
-                if (attack_state.collision_result == th105::CollisionGrazed) {
+                if (attack_state.collision_result == CollisionGrazed) {
                     attack_state.collision_result = 0;
                     ++attack_state.remaining_hits;
                 }
-                if (attack_state.collision_result == th105::CollisionClashInterrupted &&
-                    count_0 < 5) {
+                if (attack_state.collision_result == CollisionClashInterrupted && count_0 < 5) {
                     ++count_0;
                     attack_state.collision_result = 0;
                     ++attack_state.remaining_hits;
@@ -426,12 +420,11 @@ void SuikaObject::update_action()
                 }
             }
             if (sequence_index == 4) {
-                if (attack_state.collision_result == th105::CollisionGrazed) {
+                if (attack_state.collision_result == CollisionGrazed) {
                     attack_state.collision_result = 0;
                     ++attack_state.remaining_hits;
                 }
-                if (attack_state.collision_result == th105::CollisionClashInterrupted &&
-                    count_0 < 5) {
+                if (attack_state.collision_result == CollisionClashInterrupted && count_0 < 5) {
                     ++count_0;
                     attack_state.collision_result = 0;
                     ++attack_state.remaining_hits;
@@ -457,7 +450,7 @@ void SuikaObject::update_action()
     case SuikaObjectYoukiSo: {
         {
             int collision = attack_state.collision_result;
-            if (collision == th105::CollisionClashOverpowered) {
+            if (collision == CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -664,7 +657,7 @@ void SuikaObject::update_action()
                     scale_x += 0.1f;
                     scale_y = scale_x;
                 }
-                if (attack_state.collision_result == th105::CollisionGrazed) {
+                if (attack_state.collision_result == CollisionGrazed) {
                     if (++count_0 > 4) {
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
@@ -673,7 +666,7 @@ void SuikaObject::update_action()
                         attack_state.collision_result = 0;
                     }
                 }
-                if (attack_state.collision_result == th105::CollisionClashInterrupted)
+                if (attack_state.collision_result == CollisionClashInterrupted)
                     attack_state.collision_result = 0;
                 if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 &&
                     ++count_0 >= 10) {
@@ -714,7 +707,7 @@ void SuikaObject::update_action()
         return;
     }
     case SuikaObjectGanKiDama: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1153,7 +1146,7 @@ void SuikaObject::update_action()
         return;
     }
     case SuikaObjectJireiSo: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1245,7 +1238,7 @@ void SuikaObject::update_action()
         return;
     }
     case SuikaObjectEnmu: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1497,7 +1490,7 @@ void SuikaObject::update_action()
                     scale_x += 0.1f;
                     scale_y = scale_x;
                 }
-                if (attack_state.collision_result == th105::CollisionGrazed) {
+                if (attack_state.collision_result == CollisionGrazed) {
                     if (++count_0 > 4) {
                         attack_state.collision_result = 0;
                         ++attack_state.remaining_hits;
@@ -1506,7 +1499,7 @@ void SuikaObject::update_action()
                         attack_state.collision_result = 0;
                     }
                 }
-                if (attack_state.collision_result == th105::CollisionClashInterrupted)
+                if (attack_state.collision_result == CollisionClashInterrupted)
                     attack_state.collision_result = 0;
                 if (attack_state.collision_result != 0 && attack_state.remaining_hits > 0 &&
                     ++count_0 >= 10) {
@@ -1571,7 +1564,7 @@ void SuikaObject::update_action()
         return;
     }
     case SuikaObjectHiOni: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1904,7 +1897,7 @@ void SuikaObject::update_action()
         return;
     }
     case SuikaObjectTogakushiyamaNage: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2059,7 +2052,7 @@ void SuikaObject::update_action()
         return;
     }
     case SuikaObjectKibakuNoJutsu: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2087,7 +2080,7 @@ void SuikaObject::update_action()
         return;
     }
     case SuikaObjectMissingPower: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2108,7 +2101,7 @@ void SuikaObject::update_action()
         return;
     }
     case SuikaObjectTajikaraNage: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2258,7 +2251,7 @@ void SuikaObject::update_action()
         return;
     }
     case SuikaObjectSpiritDrainGrab: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2291,7 +2284,7 @@ void SuikaObject::update_action()
         return;
     }
     case SuikaStoryObjectMissingPurplePowerA: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2456,7 +2449,7 @@ void SuikaObject::update_action()
         return;
     }
     case SuikaObjectUnshuuMusan: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2542,7 +2535,7 @@ void SuikaObject::update_action()
         return;
     }
     case SuikaObjectRinkaJutsu: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2840,7 +2833,7 @@ void SuikaObject::update_action()
         return;
     }
     case SuikaObjectOoeyamaMinagoroshi: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -3250,7 +3243,7 @@ void SuikaObject::update_action()
         }
     }
     case SuikaStoryObjectActiveJirei: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -3558,7 +3551,7 @@ void SuikaObject::update_action()
         return;
     }
     case SuikaStoryObjectMissingPurplePowerB: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -3596,7 +3589,7 @@ void SuikaObject::update_action()
         return;
     }
     case SuikaStoryObjectMissingPurplePowerC: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -3698,7 +3691,7 @@ void SuikaObject::update_action()
         return;
     }
     case SuikaStoryObjectMouMouMeiMu: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -3879,7 +3872,7 @@ void SuikaObject::update_action()
     case SuikaStoryObjectMillionOni: {
         {
             int collision = attack_state.collision_result;
-            if (collision == th105::CollisionClashOverpowered) {
+            if (collision == CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -4618,7 +4611,7 @@ void SuikaObject::update_action()
         return;
     }
     case FighterObjectStoryCarrier: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }

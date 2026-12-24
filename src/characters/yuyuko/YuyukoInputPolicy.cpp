@@ -57,8 +57,7 @@ void Yuyuko::choose_input_action()
         return;
     if (skill_and_card_lock_frames == 0) {
         if (ON_SURFACE) {
-            if (((input_bc > 0 && input_bc < 3) ||
-                 previous_input.buttons[th105::InputButtonBC] > 0) &&
+            if (((input_bc > 0 && input_bc < 3) || previous_input.buttons[InputButtonBC] > 0) &&
                 can_afford_hand_card(0)) {
                 if (try_use_skill_or_system_card(window))
                     return;
@@ -172,8 +171,7 @@ void Yuyuko::choose_input_action()
                 }
             }
         } else {
-            if (((input_bc > 0 && input_bc < 3) ||
-                 previous_input.buttons[th105::InputButtonBC] > 0) &&
+            if (((input_bc > 0 && input_bc < 3) || previous_input.buttons[InputButtonBC] > 0) &&
                 can_afford_hand_card(0) && window <= 100 &&
                 hand[0].record_id >= FighterSpellCardFirst &&
                 hand[0].record_id <= FighterSpellCardLast && CANCEL_BY_HIT_ALLOWED) {
@@ -233,7 +231,7 @@ void Yuyuko::choose_input_action()
     }
 
     if (weather != WEATHER_SPRING_HAZE && ((released_a > 0 && released_a < 3) || input_a == 2 ||
-                                           previous_input.buttons[th105::InputButtonA] > 0)) {
+                                           previous_input.buttons[InputButtonA] > 0)) {
         if (ON_SURFACE) {
             if (current_action == FighterGroundDashForward && input_vertical == 0 && FORWARD_HELD &&
                 window <= cancel_window_of(FighterDashAttackA))
@@ -248,7 +246,7 @@ void Yuyuko::choose_input_action()
                     START_ACTION(FighterAttack6A);
             }
             if (attack_state.collision_result != 0 &&
-                attack_state.collision_result != th105::CollisionReversalContact) {
+                attack_state.collision_result != CollisionReversalContact) {
                 if (current_action == FighterAttackAA)
                     START_ACTION(FighterAttackAAA);
                 if (current_action == FighterAttackA)
@@ -277,7 +275,7 @@ void Yuyuko::choose_input_action()
         }
     }
     if ((released_b > 0 && released_b < 3) || input_b == 2 ||
-        previous_input.buttons[th105::InputButtonB] > 0) {
+        previous_input.buttons[InputButtonB] > 0) {
         if (ON_SURFACE) {
             if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE &&
                 input_vertical == 0 && FORWARD_HELD)
@@ -314,7 +312,7 @@ void Yuyuko::choose_input_action()
     }
 c_button_inputs:
     if ((released_c > 0 && released_c < 3) || input_c == 2 ||
-        previous_input.buttons[th105::InputButtonC] > 0) {
+        previous_input.buttons[InputButtonC] > 0) {
         if (ON_SURFACE) {
             if (current_action == FighterGroundDashForward && weather != WEATHER_SPRING_HAZE &&
                 input_vertical == 0 && FORWARD_HELD)

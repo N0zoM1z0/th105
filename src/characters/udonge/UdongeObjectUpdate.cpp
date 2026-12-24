@@ -22,7 +22,7 @@ void UdongeObject::update_action()
     int count;
     switch (current_action) {
     case UdongeObjectShotB: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -172,7 +172,7 @@ void UdongeObject::update_action()
         return;
     }
     case UdongeObjectShotC: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -490,7 +490,7 @@ void UdongeObject::update_action()
                     scale_x = variation + 1.0;
                     scale_y = scale_x;
                 }
-                if (attack_state.collision_result == th105::CollisionGrazed) {
+                if (attack_state.collision_result == CollisionGrazed) {
                     attack_state.collision_result = 0;
                     ++attack_state.remaining_hits;
                 }
@@ -576,7 +576,7 @@ void UdongeObject::update_action()
         return;
     }
     case UdongeObjectShot2C: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -613,7 +613,7 @@ void UdongeObject::update_action()
         return;
     }
     case UdongeObjectMindExplosion: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -699,8 +699,8 @@ void UdongeObject::update_action()
                 }
                 count_projectile_graze(0);
                 if (attack_state.collision_result != 0) {
-                    if (attack_state.collision_result == th105::CollisionClashInterrupted ||
-                        attack_state.collision_result == th105::CollisionClashResisted)
+                    if (attack_state.collision_result == CollisionClashInterrupted ||
+                        attack_state.collision_result == CollisionClashResisted)
                         count_0 = 5;
                     if (attack_state.remaining_hits > 0 && ++count_0 > 5) {
                         count_0 = 0;
@@ -828,7 +828,7 @@ void UdongeObject::update_action()
         return;
     }
     case UdongeObjectMindBending: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1072,7 +1072,7 @@ void UdongeObject::update_action()
         return;
     }
     case UdongeObjectMindDropping: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1108,7 +1108,7 @@ void UdongeObject::update_action()
             if (sequence_time < 45 && attack_state.collision_result == 0) {
                 position_x = facing * velocity_x + position_x;
                 position_y += velocity_y;
-                if (attack_state.collision_result == th105::CollisionGrazed) {
+                if (attack_state.collision_result == CollisionGrazed) {
                     attack_state.collision_result = 0;
                     ++attack_state.remaining_hits;
                 }
@@ -1167,7 +1167,7 @@ void UdongeObject::update_action()
                 float variation = (sequence_time % 2) * 0.1f;
                 scale_x = variation + 1.0;
                 scale_y = scale_x;
-                if (attack_state.collision_result == th105::CollisionGrazed) {
+                if (attack_state.collision_result == CollisionGrazed) {
                     attack_state.collision_result = 0;
                     ++attack_state.remaining_hits;
                 }
@@ -1191,7 +1191,7 @@ void UdongeObject::update_action()
                 float variation = (sequence_time % 2) * 0.1f;
                 scale_x = variation + 1.0;
                 scale_y = scale_x;
-                if (attack_state.collision_result == th105::CollisionGrazed) {
+                if (attack_state.collision_result == CollisionGrazed) {
                     attack_state.collision_result = 0;
                     ++attack_state.remaining_hits;
                 }
@@ -1275,7 +1275,7 @@ void UdongeObject::update_action()
         return;
     }
     case UdongeObjectIllusionaryBlast: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1307,7 +1307,7 @@ void UdongeObject::update_action()
                 select_sequence(2);
                 return;
             }
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 attack_state.collision_result = 0;
                 ++attack_state.remaining_hits;
             }
@@ -1338,7 +1338,7 @@ void UdongeObject::update_action()
         return;
     }
     case UdongeObjectEyesightCleaning: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1474,7 +1474,7 @@ void UdongeObject::update_action()
         return;
     }
     case UdongeObjectRippleVision: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1633,7 +1633,7 @@ void UdongeObject::update_action()
     }
     case UdongeObjectFieldUltraRed: {
         {
-            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+            if (attack_state.collision_result == CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -1707,7 +1707,7 @@ void UdongeObject::update_action()
     }
     case UdongeObjectFieldUltraViolet: {
         {
-            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+            if (attack_state.collision_result == CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -1778,7 +1778,7 @@ void UdongeObject::update_action()
         }
     }
     case UdongeObjectUnderSenseBreak: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1852,7 +1852,7 @@ void UdongeObject::update_action()
         }
     }
     case UdongeObjectDisbeliefAspect: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2201,7 +2201,7 @@ void UdongeObject::update_action()
     }
     case UdongeObjectDisorderEye: {
         {
-            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+            if (attack_state.collision_result == CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -2400,8 +2400,8 @@ void UdongeObject::update_action()
                 count_projectile_graze(0);
                 if (attack_state.collision_result != 0) {
                     if (attack_state.remaining_hits > 0) {
-                        if (attack_state.collision_result == th105::CollisionClashInterrupted ||
-                            attack_state.collision_result == th105::CollisionClashResisted)
+                        if (attack_state.collision_result == CollisionClashInterrupted ||
+                            attack_state.collision_result == CollisionClashResisted)
                             count_0 = 4;
                         if (++count_0 >= 4) {
                             count_0 = 0;
@@ -2656,8 +2656,8 @@ void UdongeObject::update_action()
                         next_sequence_frame();
                         return;
                     }
-                    if (attack_state.collision_result == th105::CollisionClashInterrupted ||
-                        attack_state.collision_result == th105::CollisionClashResisted)
+                    if (attack_state.collision_result == CollisionClashInterrupted ||
+                        attack_state.collision_result == CollisionClashResisted)
                         count_0 = 4;
                     if (++count_0 >= 4) {
                         count_0 = 0;
@@ -2753,11 +2753,11 @@ void UdongeObject::update_action()
                 position_x = owner_character->position_x;
                 position_y = owner_character->position_y + 130.0;
             }
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 attack_state.collision_result = 0;
                 ++attack_state.remaining_hits;
             }
-            if (attack_state.collision_result == th105::CollisionClashInterrupted && count_0 < 2) {
+            if (attack_state.collision_result == CollisionClashInterrupted && count_0 < 2) {
                 ++count_0;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -2888,8 +2888,8 @@ void UdongeObject::update_action()
                 spawn_unparented_related_object(UdongeObjectDemotivation, position_x, position_y,
                                                 facing, 1, params, 3);
             }
-            if ((attack_state.collision_result == th105::CollisionHitConfirm ||
-                 attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) &&
+            if ((attack_state.collision_result == CollisionHitConfirm ||
+                 attack_state.collision_result == CollisionHitBelowReactionThreshold) &&
                 attack_state.opponent->fighter_category != FighterCategoryStoryOpponent)
                 attack_state.opponent->reduce_card_gauge(500);
         }
@@ -3082,8 +3082,8 @@ void UdongeObject::update_action()
                 spawn_unparented_related_object(UdongeObjectDemotivation, position_x, position_y,
                                                 facing, 1, params, 3);
             }
-            if ((attack_state.collision_result == th105::CollisionHitConfirm ||
-                 attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) &&
+            if ((attack_state.collision_result == CollisionHitConfirm ||
+                 attack_state.collision_result == CollisionHitBelowReactionThreshold) &&
                 attack_state.opponent->fighter_category != FighterCategoryStoryOpponent) {
                 attack_state.opponent->reduce_card_gauge(500);
                 attack_state.opponent->reduce_card_gauge(500);
@@ -3092,7 +3092,7 @@ void UdongeObject::update_action()
         return;
     }
     case UdongeObjectGasWeaveBall: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -3182,7 +3182,7 @@ void UdongeObject::update_action()
         }
     }
     case UdongeObjectKokushiMusouPill: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -3323,7 +3323,7 @@ void UdongeObject::update_action()
         }
     }
     case UdongeStoryObjectObsessioner: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -3416,8 +3416,8 @@ void UdongeObject::update_action()
                 }
                 count_projectile_graze(0);
                 if (attack_state.collision_result != 0) {
-                    if (attack_state.collision_result == th105::CollisionClashInterrupted ||
-                        attack_state.collision_result == th105::CollisionClashResisted)
+                    if (attack_state.collision_result == CollisionClashInterrupted ||
+                        attack_state.collision_result == CollisionClashResisted)
                         count_0 = 5;
                     if (attack_state.remaining_hits > 0 && ++count_0 > 5) {
                         count_0 = 0;
@@ -3553,7 +3553,7 @@ void UdongeObject::update_action()
         }
     }
     case UdongeStoryObjectBluffBarrage: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -3665,7 +3665,7 @@ void UdongeObject::update_action()
     }
     case UdongeStoryObjectBluffBarrageA: {
         {
-            if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+            if (attack_state.collision_result == CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -3739,7 +3739,7 @@ void UdongeObject::update_action()
         }
     }
     case UdongeStoryObjectBluffBarrageB: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -3847,7 +3847,7 @@ void UdongeObject::update_action()
         return;
     }
     case UdongeStoryObjectParallelCross: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }

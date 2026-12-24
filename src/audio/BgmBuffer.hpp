@@ -57,9 +57,6 @@ public:
     th105::DirectSound3DBuffer *spatial_buffer;
 };
 
-namespace th105 {
-}
-
 typedef char CDSBufferLayout[sizeof(CDSBuffer) == 0x0c && offsetof(CDSBuffer, sound_buffer) == 4 &&
                                      offsetof(CDSBuffer, buffer_byte_count) == 8
                                  ? 1

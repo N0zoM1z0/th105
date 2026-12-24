@@ -709,7 +709,3 @@ void PatchouliObject::finalize_action()
         return;
     }
 }
-
-namespace th105 {
-
-} // namespace th105

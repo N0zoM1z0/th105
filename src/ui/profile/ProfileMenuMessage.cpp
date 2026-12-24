@@ -13,13 +13,13 @@ int Menu::update_profile_confirmation()
 {
     if (g_active_menu_input->hold.buttons[InputButtonA] == 1) {
         play_system_sound(SystemSoundConfirm);
-        th105::g_profile_message_main->enabled = false;
+        g_profile_message_main->enabled = false;
         return MESSAGE_ACKNOWLEDGED;
     }
     if (g_active_menu_input->hold.buttons[InputButtonB] == 1 ||
         is_menu_initial_press(ScanEscape, false, false, false)) {
         play_system_sound(SystemSoundCancel);
-        th105::g_profile_message_main->enabled = false;
+        g_profile_message_main->enabled = false;
         return MESSAGE_CANCELLED;
     }
     return MESSAGE_PENDING;

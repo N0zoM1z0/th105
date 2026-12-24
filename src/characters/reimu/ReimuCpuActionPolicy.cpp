@@ -97,7 +97,7 @@ void Reimu::update_cpu_action_policy()
         if (COMBO_ROLL_IN(30, 50) && spirit >= 400)
             PRESS_AND_BREAK(input_c, 0, 0)
         if (skill_levels[ReimuLevelShouchiShoutenkyaku] == 0 &&
-            attack_state.collision_result == th105::CollisionHitConfirm && COMBO_ROLL_IN(60, 95) &&
+            attack_state.collision_result == CollisionHitConfirm && COMBO_ROLL_IN(60, 95) &&
             spirit >= 200 &&
             ((facing == 1 && position_x > 880.0) || (facing == -1 && position_x < 300.0f))) {
             secondary_command_flags = COMMAND_623_B;
@@ -118,12 +118,12 @@ void Reimu::update_cpu_action_policy()
             break;
         }
         if (COMBO_ROLL_IN(79, 81) && spirit >= 400 &&
-            attack_state.collision_result != th105::CollisionHitConfirm) {
+            attack_state.collision_result != CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_B;
             break;
         }
         if (skill_levels[ReimuLevelKeibakujin] >= 1 && COMBO_ROLL_IN(82, 84) && spirit >= 400 &&
-            attack_state.collision_result != th105::CollisionHitConfirm) {
+            attack_state.collision_result != CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_C;
             break;
         }
@@ -139,7 +139,7 @@ void Reimu::update_cpu_action_policy()
                 input_bc = 2;
                 break;
             case FighterSpellCardFirst + 4:
-                if (attack_state.collision_result == th105::CollisionHitConfirm &&
+                if (attack_state.collision_result == CollisionHitConfirm &&
                     ((facing == 1 && position_x > 880.0) ||
                      (facing == -1 && position_x < 300.0f))) {
                     input_bc = 2;
@@ -149,14 +149,14 @@ void Reimu::update_cpu_action_policy()
                 input_bc = 2;
                 break;
             case ReimuCardHappouKibakujin:
-                if (attack_state.collision_result == th105::CollisionHitConfirm &&
+                if (attack_state.collision_result == CollisionHitConfirm &&
                     ((facing == 1 && position_x > 880.0) ||
                      (facing == -1 && position_x < 300.0f))) {
                     input_bc = 2;
                     break;
                 }
             case ReimuCardOnmyouHougyoku:
-                if (attack_state.collision_result == th105::CollisionHitConfirm &&
+                if (attack_state.collision_result == CollisionHitConfirm &&
                     ((facing == 1 && position_x > 880.0) ||
                      (facing == -1 && position_x < 300.0f))) {
                     input_bc = 2;
@@ -169,7 +169,7 @@ void Reimu::update_cpu_action_policy()
                 input_bc = 2;
                 break;
             case ReimuCardTenhaFuujinkyaku:
-                if (attack_state.collision_result == th105::CollisionHitConfirm &&
+                if (attack_state.collision_result == CollisionHitConfirm &&
                     ((facing == 1 && position_x > 980.0) || (facing == -1 && position_x < 200.0)))
                     input_bc = 2;
                 break;
@@ -191,14 +191,14 @@ void Reimu::update_cpu_action_policy()
                 input_bc = 2;
                 break;
             case ReimuCardOnmyouHougyoku:
-                if (attack_state.collision_result == th105::CollisionHitConfirm &&
+                if (attack_state.collision_result == CollisionHitConfirm &&
                     ((facing == 1 && position_x > 880.0) ||
                      (facing == -1 && position_x < 300.0f))) {
                     input_bc = 2;
                     break;
                 }
             case ReimuCardTenhaFuujinkyaku:
-                if (attack_state.collision_result == th105::CollisionHitConfirm &&
+                if (attack_state.collision_result == CollisionHitConfirm &&
                     ((facing == 1 && position_x > 980.0) || (facing == -1 && position_x < 200.0)))
                     input_bc = 2;
                 break;
@@ -249,7 +249,7 @@ void Reimu::update_cpu_action_policy()
         }
         if (COMBO_ROLL_IN(85, 100) && hand_count > 0 &&
             hand[0].record_id == ReimuCardTenhaFuujinkyaku &&
-            attack_state.collision_result == th105::CollisionHitConfirm)
+            attack_state.collision_result == CollisionHitConfirm)
             input_bc = 2;
         break;
     case FighterAirAttackA:
@@ -353,8 +353,7 @@ void Reimu::update_cpu_action_policy()
                 input_bc = 2;
                 break;
             case ReimuCardOnmyouHougyoku:
-                if (attack_state.collision_result == th105::CollisionHitConfirm &&
-                    distance_x < 300.0f)
+                if (attack_state.collision_result == CollisionHitConfirm && distance_x < 300.0f)
                     input_bc = 2;
                 break;
             }

@@ -21,7 +21,7 @@ namespace th105 {
             retire();                                                                       \
             return;                                                                         \
         }                                                                                   \
-        if (attack_state.collision_result == th105::CollisionGrazed) {                      \
+        if (attack_state.collision_result == CollisionGrazed) {                             \
             ++graze_count;                                                                  \
             ++attack_state.remaining_hits;                                                  \
             attack_state.collision_result = 0;                                              \
@@ -56,7 +56,7 @@ void RemiliaObject::update_action()
 {
     switch (current_action) {
     case RemiliaObjectShotB: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+        if (attack_state.collision_result == CollisionClashOverpowered ||
             OUTSIDE_BOUNDS(1380.0f, -100.0, 1060.0f, -100.0)) {
             retire();
             return;
@@ -112,7 +112,7 @@ void RemiliaObject::update_action()
     }
 
     case RemiliaObjectShotC: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -124,7 +124,7 @@ void RemiliaObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
                 replace_secondary_animation(991, 20, 20, 1, RenderBlendAdditive);
             }
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 10) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 10) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -184,7 +184,7 @@ void RemiliaObject::update_action()
     }
 
     case RemiliaObjectDemonLordWalkA:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -234,7 +234,7 @@ void RemiliaObject::update_action()
         return;
 
     case RemiliaObjectServantFlier: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -277,7 +277,7 @@ void RemiliaObject::update_action()
                 retire();
                 return;
             }
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 10) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 10) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -343,7 +343,7 @@ void RemiliaObject::update_action()
     }
 
     case RemiliaObjectChainGang: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -478,7 +478,7 @@ void RemiliaObject::update_action()
     }
 
     case RemiliaObjectDemonsDinnerFork:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+        if (attack_state.collision_result == CollisionClashOverpowered ||
             OUTSIDE_BOUNDS(1480.0f, -200.0, 1160.0f, -400.0)) {
             retire();
             return;
@@ -488,7 +488,7 @@ void RemiliaObject::update_action()
                 retire();
                 return;
             }
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -571,7 +571,7 @@ void RemiliaObject::update_action()
         return;
 
     case RemiliaObjectDemonLordWalkB:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -630,7 +630,7 @@ void RemiliaObject::update_action()
 
     case RemiliaObjectSealingFear: {
         if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1060.0f, -100.0) ||
-            attack_state.collision_result == th105::CollisionClashOverpowered) {
+            attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -682,7 +682,7 @@ void RemiliaObject::update_action()
             color_alpha -= 10;
             break;
         case 4: {
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -711,7 +711,7 @@ void RemiliaObject::update_action()
             break;
         }
         case 6: {
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -826,7 +826,7 @@ void RemiliaObject::update_action()
         return;
 
     case RemiliaObjectRedNightlessCastle:
-        if (attack_state.collision_result == th105::CollisionGrazed) {
+        if (attack_state.collision_result == CollisionGrazed) {
             ++graze_count;
             ++attack_state.remaining_hits;
             attack_state.collision_result = 0;
@@ -861,7 +861,7 @@ void RemiliaObject::update_action()
             position_relative_to_owner_offsets(0, 0);
             break;
         case 2: {
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -950,7 +950,7 @@ void RemiliaObject::update_action()
         return;
 
     case RemiliaObjectScarletDevil:
-        if (attack_state.collision_result == th105::CollisionGrazed) {
+        if (attack_state.collision_result == CollisionGrazed) {
             ++graze_count;
             ++attack_state.remaining_hits;
             attack_state.collision_result = 0;
@@ -1026,7 +1026,7 @@ void RemiliaObject::update_action()
             position_relative_to_owner_offsets(0, 0);
             break;
         case 2: {
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -1352,7 +1352,7 @@ void RemiliaObject::update_action()
     }
 
     case RemiliaStoryObjectMiserableFate: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1495,7 +1495,7 @@ void RemiliaObject::update_action()
 
     case RemiliaStoryObjectBombardNight: {
         if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1360.0f, -100.0) ||
-            attack_state.collision_result == th105::CollisionClashOverpowered) {
+            attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1549,7 +1549,7 @@ void RemiliaObject::update_action()
             color_alpha -= 10;
             break;
         case 4: {
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -1619,7 +1619,7 @@ void RemiliaObject::update_action()
             }
             break;
         case 7:
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 10) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 10) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -1666,7 +1666,7 @@ void RemiliaObject::update_action()
     }
 
     case RemiliaStoryObjectVampireSwoop:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1684,7 +1684,7 @@ void RemiliaObject::update_action()
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
                 replace_secondary_animation(991, 20, 10, 1, RenderBlendAdditive);
             }
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -1712,7 +1712,7 @@ void RemiliaObject::update_action()
                     replace_secondary_animation(991, 20, 10, 1, RenderBlendAdditive);
                 }
             }
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -1752,7 +1752,7 @@ void RemiliaObject::update_action()
             color_alpha -= 10;
             break;
         case 5:
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 10) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 10) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -1782,7 +1782,7 @@ void RemiliaObject::update_action()
         return;
 
     case RemiliaStoryObjectRemiliaStalker:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1857,7 +1857,7 @@ void RemiliaObject::update_action()
             color_blue -= 15;
             break;
         case 3:
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 2) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 2) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }

@@ -362,7 +362,7 @@ void Reimu::finalize_action()
         attack_state.skill_index = 6;
         zero_velocity_acceleration();
         attack_state.remaining_hits = 1;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         carry_dash_momentum = 0;
         orb_charge_locked = 1;
         return;
@@ -405,20 +405,20 @@ void Reimu::finalize_action()
     case FighterSpellActionFirst + 5:
     case ReimuSpellHappouKibakujin:
         work_short_1 = work_short_0 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         orb_charge_locked = 1;
         return;
     case ReimuSpellMeijuAntou:
     case ReimuSpellMeijuAntou + SpellAirborne:
         delay_1 = flag_0 = work_short_2 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         orb_charge_locked = 1;
         return;
     case ReimuSpellOnmyouHougyoku:
         flag_4 = work_short_1 = work_short_0 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         use_hand_card(0, 2, 60);
         advance_weather_forecast();
@@ -429,7 +429,7 @@ void Reimu::finalize_action()
         return;
     case ReimuSpellOnmyouKishinGyoku:
         work_short_1 = work_short_0 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         use_hand_card(0, 4, 60);
         advance_weather_forecast();
@@ -471,7 +471,7 @@ void Reimu::finalize_action()
     case ReimuSpellMusouMyouju + SpellAirborne:
     case ReimuSpellMusouFuuin + SpellAirborne:
         work_short_1 = work_short_0 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         orb_charge_locked = 1;
         acceleration_y = 0.25f;
@@ -480,7 +480,7 @@ void Reimu::finalize_action()
         work_short_2 = 0;
         angle_0 = 0;
         work_short_1 = work_short_0 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         orb_charge_locked = 1;
         return;

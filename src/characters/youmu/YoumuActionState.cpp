@@ -1776,7 +1776,7 @@ void Youmu::update_action()
         single_param = 0.0;
         spawn_owned_object_via_manager(YoumuObjectHanshaGekaiZanA, position_x + 30 * facing,
                                        position_y + 150.0, facing, 1, &single_param, 1);
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         play_character_sound(3);
         emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
         consume_spirit(200, 120);
@@ -1792,7 +1792,7 @@ void Youmu::update_action()
         second_single_param = 0.0;
         spawn_owned_object_via_manager(YoumuObjectHanshaGekaiZanA, position_x + 30 * facing,
                                        position_y + 150.0, facing, 1, &second_single_param, 1);
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         play_character_sound(3);
         emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
         consume_spirit(200, 120);
@@ -1812,7 +1812,7 @@ void Youmu::update_action()
             kekka_fuza_zan_params[SpawnParamVariant] = 3.0;
         spawn_owned_object_via_manager(YoumuObjectKekkaFuzaZan, position_x + 80 * facing,
                                        position_y, facing, 1, kekka_fuza_zan_params, 3);
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         play_character_sound(7);
         emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
         consume_spirit(200, 120);
@@ -1832,7 +1832,7 @@ void Youmu::update_action()
             second_kekka_fuza_zan_params[SpawnParamVariant] = 3.0;
         spawn_owned_object_via_manager(YoumuObjectKekkaFuzaZan, position_x + 80 * facing,
                                        position_y, facing, 1, second_kekka_fuza_zan_params, 3);
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         play_character_sound(7);
         emit_effect(CommonEffectSmokeB, position_x, position_y, facing, -1);
         consume_spirit(200, 120);
@@ -2004,7 +2004,7 @@ void Youmu::update_action()
                 if (!is_y_at_or_below_stage_surface(attack_state.opponent))
                     attack_state.remaining_hits = 0;
             }
-            if (attack_state.collision_result == th105::CollisionHitConfirm) {
+            if (attack_state.collision_result == CollisionHitConfirm) {
                 next_sequence_block();
                 attack_state.opponent->set_action(FighterHeldDazed);
                 attack_state.opponent->zero_velocity_acceleration();
@@ -2088,7 +2088,7 @@ void Youmu::update_action()
                 if (!is_y_at_or_below_stage_surface(attack_state.opponent))
                     attack_state.remaining_hits = 0;
             }
-            if (attack_state.collision_result == th105::CollisionHitConfirm) {
+            if (attack_state.collision_result == CollisionHitConfirm) {
                 next_sequence_block();
                 attack_state.opponent->set_action(FighterHeldDazed);
                 attack_state.opponent->zero_velocity_acceleration();
@@ -2192,7 +2192,7 @@ void Youmu::update_action()
                 charge_card_gauge(30);
                 play_character_sound(10);
             }
-            if (attack_state.collision_result == th105::CollisionReversalContact) {
+            if (attack_state.collision_result == CollisionReversalContact) {
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
                 next_sequence_block();
@@ -2433,7 +2433,7 @@ void Youmu::update_action()
                 phantom_command_status = 1;
                 phantom_command = PHANTOM_DASH_AND_FOLLOW;
                 consume_spirit(200, 120);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(50);
             }
         }
@@ -2452,7 +2452,7 @@ void Youmu::update_action()
             phantom_command_status = 1;
             phantom_command = PHANTOM_SHOT_BARRAGE;
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
         }
         return;
@@ -2469,7 +2469,7 @@ void Youmu::update_action()
             phantom_command_status = 1;
             phantom_command = PHANTOM_ANGLE_SWEEP;
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
         }
         return;
@@ -2479,7 +2479,7 @@ void Youmu::update_action()
         show_spell_background(3, 2);
         if (flag_0)
             goto spell_gensei_zan_frame_events;
-        if (attack_state.collision_result == th105::CollisionHitConfirm) {
+        if (attack_state.collision_result == CollisionHitConfirm) {
             flag_0 = 1;
             gensei_zan_params[SpawnParamHeading] = 0.0;
             gensei_zan_params[SpawnParamSpeed] = 0.0;
@@ -2677,7 +2677,7 @@ void Youmu::update_action()
             return;
         }
         if (sequence_index == 0) {
-            if (attack_state.collision_result == th105::CollisionHitConfirm) {
+            if (attack_state.collision_result == CollisionHitConfirm) {
                 second_shouji_ruten_zan_params[SpawnParamHeading] = 0.0;
                 second_shouji_ruten_zan_params[SpawnParamSpeed] = 0.0;
                 second_shouji_ruten_zan_params[SpawnParamVariant] = 0.0;
@@ -2824,7 +2824,7 @@ void Youmu::update_action()
                 velocity_x = 0.0;
                 velocity_y = 60.0;
             }
-            if (attack_state.collision_result == th105::CollisionHitConfirm) {
+            if (attack_state.collision_result == CollisionHitConfirm) {
                 shouji_ruten_zan_params[SpawnParamHeading] = -90.0;
                 shouji_ruten_zan_params[SpawnParamSpeed] = 0.0;
                 shouji_ruten_zan_params[SpawnParamVariant] = 0.0;

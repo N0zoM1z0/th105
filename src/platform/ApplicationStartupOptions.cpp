@@ -17,7 +17,7 @@ ApplicationStartupOptions::ApplicationStartupOptions()
     show_fps_in_title = false;
     encoded_assets = false;
     audio_option.value = 0;
-    initial_state = th105::SceneLogo;
+    initial_state = SceneLogo;
     application_callbacks = 0;
     secondary_callbacks = 0;
 }

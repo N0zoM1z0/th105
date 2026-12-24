@@ -3,10 +3,6 @@
 #include "audio/BgmData.hpp"
 #include <windows.h>
 
-namespace th105 {
-
-} // namespace th105
-
 using namespace th105;
 
 bool CDSBuffer::initialize(const void *format, unsigned buffer_bytes)

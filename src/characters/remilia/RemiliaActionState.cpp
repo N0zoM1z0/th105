@@ -206,7 +206,7 @@ __forceinline void Remilia::fan_shot_b(int count, int random_range, double bias,
 __forceinline void Remilia::fire_shot_b(float low, float high, int count, int range, double bias,
                                         double speed, int x, double y, bool air)
 {
-    attack_state.collision_result = th105::CollisionHitConfirm;
+    attack_state.collision_result = CollisionHitConfirm;
     aim_shot_b(low, high);
     consume_spirit(200, 45);
     if (air) {
@@ -260,7 +260,7 @@ __forceinline void Remilia::spawn_shot_c(float angle, float speed, int x, double
 
 __forceinline void Remilia::start_shot_c(int x, double y, float angle)
 {
-    attack_state.collision_result = th105::CollisionHitConfirm;
+    attack_state.collision_result = CollisionHitConfirm;
     consume_spirit(200, 60);
     charge_card_gauge(50);
     spawn_shot_c(angle, 12.0f, x, y);
@@ -291,7 +291,7 @@ __forceinline void Remilia::spawn_vampire_claw(float variant)
 __forceinline void Remilia::ring_servant_flier(float speed, bool charged)
 {
     play_character_sound(11);
-    attack_state.collision_result = th105::CollisionHitConfirm;
+    attack_state.collision_result = CollisionHitConfirm;
     consume_spirit(200, 120);
     charge_card_gauge(50);
     switch (skill_levels[RemiliaLevelServantFlier]) {
@@ -371,7 +371,7 @@ __forceinline void Remilia::ground_chain_gang(unsigned &control)
 
 __forceinline void Remilia::fan_demons_dinner_fork(double offset, bool charged)
 {
-    attack_state.collision_result = th105::CollisionHitConfirm;
+    attack_state.collision_result = CollisionHitConfirm;
     consume_spirit(200, 120);
     play_character_sound(20);
     charge_card_gauge(50);
@@ -445,7 +445,7 @@ __forceinline void Remilia::ground_demon_lord_walk_b(float angle)
     if (!sequence_index && !frame_timer && frame_index == 2) {
         charge_card_gauge(50);
         consume_spirit(200, 120);
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         float params[3] = {angle, 20.0f, 4.0f};
         if (skill_levels[RemiliaLevelRocketKickUp] <= 3)
             params[SpawnParamVariant] = 3.0f;
@@ -1496,8 +1496,8 @@ void Remilia::update_action()
             }
         }
         if (!sequence_index) {
-            if (attack_state.collision_result == th105::CollisionHitBelowReactionThreshold ||
-                attack_state.collision_result == th105::CollisionGuardContact) {
+            if (attack_state.collision_result == CollisionHitBelowReactionThreshold ||
+                attack_state.collision_result == CollisionGuardContact) {
                 select_sequence(2);
                 velocity_x = -10.0f;
                 velocity_y = 10.0f;
@@ -1695,7 +1695,7 @@ void Remilia::update_action()
                 return;
             }
             if (!frame_timer && frame_index == 5) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 aim_shot_b(-5.0f, 5.0f);
                 consume_spirit(200, 45);
                 charge_card_gauge(30);
@@ -1930,7 +1930,7 @@ void Remilia::update_action()
                 velocity_y = 8.0f;
                 acceleration_y = 0.5f;
                 float params[3] = {60.0f, 17.5f, 0.0f};
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 consume_spirit(200, 60);
                 charge_card_gauge(50);
                 spawn_offset(RemiliaObjectShotC, 30, 60.0, params, 3);
@@ -1942,7 +1942,7 @@ void Remilia::update_action()
             velocity_y = 8.0f;
             acceleration_y = 0.5f;
             float params[3] = {60.0f, 17.5f, 0.0f};
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
             spawn_offset(RemiliaObjectShotC, 30, 60.0, params, 3);
@@ -2270,7 +2270,7 @@ void Remilia::update_action()
                 return;
             }
             if (!frame_timer && frame_index == 6) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(7);
                 velocity_x = -4.0f;
                 velocity_y = 8.0f;
@@ -2337,8 +2337,8 @@ void Remilia::update_action()
                     next_sequence_block();
                 }
                 if (classify_fighter_x_boundary() ||
-                    attack_state.collision_result == th105::CollisionGuardContact ||
-                    attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) {
+                    attack_state.collision_result == CollisionGuardContact ||
+                    attack_state.collision_result == CollisionHitBelowReactionThreshold) {
                     reset_transform();
                     set_action(RemiliaSkillDemonLordArrow + 4);
                     velocity_x = -12.5f;

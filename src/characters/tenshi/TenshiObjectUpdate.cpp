@@ -22,10 +22,6 @@
 
 using namespace th105;
 
-namespace th105 {
-
-} // namespace th105
-
 void TenshiObject::update_action()
 {
     float fill_x;
@@ -54,7 +50,7 @@ void TenshiObject::update_action()
         senyuu_kouraku_no_ken_params_4[3], kongi_no_ken_params[3], heaven_earth_press_params_3[3];
     switch (current_action) {
     case TenshiObjectShotB:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -339,7 +335,7 @@ void TenshiObject::update_action()
         }
         return;
     case TenshiObjectKongiNoKen:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -446,7 +442,7 @@ void TenshiObject::update_action()
         }
         return;
     case TenshiObjectSixQuakes:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -492,7 +488,7 @@ void TenshiObject::update_action()
         }
         return;
     case TenshiObjectPunishmentPillar:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -579,7 +575,7 @@ void TenshiObject::update_action()
         }
         return;
     case Tenshi::SKILL_ORBITER:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -755,7 +751,7 @@ void TenshiObject::update_action()
         }
         return;
     case TenshiObjectHisouNoIkou:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -934,7 +930,7 @@ void TenshiObject::update_action()
         }
         return;
     case TenshiObjectHeavenEarthPress:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1102,7 +1098,7 @@ void TenshiObject::update_action()
         }
         return;
     case TenshiObjectHisouNoKenA:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1210,7 +1206,7 @@ void TenshiObject::update_action()
             retire();
         return;
     case TenshiObjectFujouDojouNoKen:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1311,7 +1307,7 @@ void TenshiObject::update_action()
         }
         return;
     case TenshiObjectHisouHiHisouNoKen:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1399,7 +1395,7 @@ void TenshiObject::update_action()
         }
         return;
     case TenshiObjectTendouZehiNoKen:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1451,7 +1447,7 @@ void TenshiObject::update_action()
         }
         return;
     case TenshiObjectSenyuuKourakuNoKen:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1599,7 +1595,7 @@ void TenshiObject::update_action()
         }
         return;
     case TenshiObjectTenkeiKishouNoKen:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1775,7 +1771,7 @@ void TenshiObject::update_action()
         }
         return;
     case TenshiObjectKanameishiPress:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1836,7 +1832,7 @@ void TenshiObject::update_action()
         }
         return;
     case TenshiObjectMunenMusou:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -3335,7 +3331,3 @@ void TenshiObject::update_action()
         return;
     }
 }
-
-namespace th105 {
-
-} // namespace th105

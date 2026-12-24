@@ -5,9 +5,6 @@
 #include "audio/WaveResourceLoad.hpp"
 #include <windows.h>
 
-namespace th105 {
-}
-
 bool CDSBuffer::load_wave_file(const char *path)
 {
     using namespace th105;

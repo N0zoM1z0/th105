@@ -118,7 +118,7 @@ void Youmu::finalize_action()
     case FighterShotC:
     case FighterShot6C:
     case FighterShot2C:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_4 = 0;
         work_short_3 = 0;
@@ -129,7 +129,7 @@ void Youmu::finalize_action()
         return;
 
     case FighterAirShotB:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         work_short_4 = 0;
         work_short_3 = 0;
         work_short_2 = 0;
@@ -153,7 +153,7 @@ void Youmu::finalize_action()
     case FighterAirShot6C:
     case FighterAirShot2C:
         acceleration_y = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
         work_short_4 = 0;

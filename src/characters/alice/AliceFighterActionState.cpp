@@ -476,7 +476,7 @@ void Alice::update_action()
         }
         if (sequence_time == 0) {
             if (frame_timer == 0 && frame_index == 0 && sequence_index == 1)
-                play_shared_sound(th105::SystemSoundDash);
+                play_shared_sound(SystemSoundDash);
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 6) {
                 set_action(FighterFall);
                 return;
@@ -1206,7 +1206,7 @@ void Alice::update_action()
                                                position_y + 104.0, facing, 1, params, 3);
                 play_character_sound(2);
                 consume_spirit(200, 45);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(30);
                 return;
             }
@@ -1215,7 +1215,7 @@ void Alice::update_action()
                                            position_y + 104.0, facing, 1, params, 3);
             play_character_sound(2);
             consume_spirit(200, 45);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(30);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
@@ -1248,7 +1248,7 @@ void Alice::update_action()
                 AliceObjectShot6B, position_x - (74 * static_cast<signed char>(facing_value)),
                 position_y + 104.0, facing_value, 1, params, 3);
             play_character_sound(2);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 45);
             charge_card_gauge(30);
         }
@@ -1281,7 +1281,7 @@ void Alice::update_action()
                 position_y + 90.0, facing_value, 1, params, 3);
             play_character_sound(2);
             consume_spirit(200, 45);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(30);
         }
         return;
@@ -1312,7 +1312,7 @@ void Alice::update_action()
                                                position_y + 104.0, facing, 1, params, 3);
                 play_character_sound(2);
                 consume_spirit(200, 45);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(30);
                 return;
             }
@@ -1321,7 +1321,7 @@ void Alice::update_action()
                                            position_y + 104.0, facing, 1, params, 3);
             play_character_sound(2);
             consume_spirit(200, 45);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(30);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
@@ -1363,7 +1363,7 @@ void Alice::update_action()
                                                position_y + 104.0, facing, 1, params, 3);
                 play_character_sound(2);
                 consume_spirit(200, 45);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(30);
                 return;
             }
@@ -1372,7 +1372,7 @@ void Alice::update_action()
                                            position_y + 104.0, facing, 1, params, 3);
             play_character_sound(2);
             consume_spirit(200, 45);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(30);
         }
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 4) {
@@ -1447,7 +1447,7 @@ void Alice::update_action()
             play_character_sound(2);
             consume_spirit(200, 60);
             charge_card_gauge(30);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             return;
         }
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
@@ -1482,7 +1482,7 @@ void Alice::update_action()
                 DEPLOYABLE_DOLL, position_x + (5 * static_cast<signed char>(facing_value)),
                 position_y + 108.0, facing_value, 1, params, 3);
             play_character_sound(2);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(30);
             return;
@@ -1522,7 +1522,7 @@ void Alice::update_action()
                     DEPLOYABLE_DOLL, position_x + (5 * static_cast<signed char>(facing_value)),
                     position_y + 108.0, facing_value, 1, params, 3);
                 play_character_sound(2);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 consume_spirit(200, 60);
                 charge_card_gauge(30);
                 return;
@@ -1567,7 +1567,7 @@ void Alice::update_action()
                                                position_y + 100.0, facing, 1, params, 3);
                 play_character_sound(2);
                 consume_spirit(200, 60);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(30);
                 return;
             }
@@ -1608,7 +1608,7 @@ void Alice::update_action()
                 spawn_owned_object_via_manager(DEPLOYABLE_DOLL, 20 * facing + position_x,
                                                position_y + 100.0, facing, 1, params, 3);
                 play_character_sound(2);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 consume_spirit(200, 60);
                 charge_card_gauge(30);
                 return;
@@ -1650,7 +1650,7 @@ void Alice::update_action()
                 spawn_owned_object_via_manager(DEPLOYABLE_DOLL, 20 * facing + position_x,
                                                position_y + 100.0, facing, 1, params, 3);
                 play_character_sound(2);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 consume_spirit(200, 60);
                 charge_card_gauge(30);
                 return;
@@ -1685,25 +1685,25 @@ void Alice::update_action()
             float params[3] = {0, 0, 21};
             spawn_owned_object_via_manager(AliceObjectMelee, position_x + 0.0, position_y + 50.0,
                                            facing, -1, params, 3);
-            play_shared_sound(th105::SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         }
         if (frame_timer == 0 && frame_index == 3) {
             float params[3] = {0, 0, 23};
             spawn_owned_object_via_manager(AliceObjectMelee, position_x + 0.0, position_y + 50.0,
                                            facing, 1, params, 3);
-            play_shared_sound(th105::SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         }
         if (frame_timer == 0 && frame_index == 4) {
             float params[3] = {0, 0, 21};
             spawn_owned_object_via_manager(AliceObjectMelee, position_x + 0.0, position_y + 50.0,
                                            facing, -1, params, 3);
-            play_shared_sound(th105::SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         }
         if (frame_timer == 0 && frame_index == 5) {
             float params[3] = {0, 0, 23};
             spawn_owned_object_via_manager(AliceObjectMelee, position_x + 0.0, position_y + 50.0,
                                            facing, 1, params, 3);
-            play_shared_sound(th105::SystemSoundSwingHeavy);
+            play_shared_sound(SystemSoundSwingHeavy);
         }
         return;
     case AliceSkillNingyouSousou: {
@@ -1716,7 +1716,7 @@ void Alice::update_action()
             params[SpawnParamHeading] = 20.0f;
             params[SpawnParamSpeed] = 30.0f;
             params[SpawnParamVariant] = 0.0f;
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
                 AliceObjectNingyouSousou, position_x + (8 * static_cast<signed char>(facing_value)),
@@ -1738,7 +1738,7 @@ void Alice::update_action()
             params[SpawnParamHeading] = -25.0f;
             params[SpawnParamSpeed] = 30.0f;
             params[SpawnParamVariant] = 0.0f;
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
                 AliceObjectNingyouSousou, position_x + (8 * static_cast<signed char>(facing_value)),
@@ -1760,7 +1760,7 @@ void Alice::update_action()
             params[SpawnParamHeading] = 0.0f;
             params[SpawnParamSpeed] = 25.0f;
             params[SpawnParamVariant] = 0.0f;
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
                 AliceObjectNingyouKisou, position_x + (8 * static_cast<signed char>(facing_value)),
@@ -1782,7 +1782,7 @@ void Alice::update_action()
             params[SpawnParamHeading] = -45.0f;
             params[SpawnParamSpeed] = 25.0f;
             params[SpawnParamVariant] = 0.0f;
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             facing_value = static_cast<unsigned char>(facing);
             spawn_owned_object_via_manager(
                 AliceObjectNingyouKisou, position_x + (8 * static_cast<signed char>(facing_value)),
@@ -1820,7 +1820,7 @@ void Alice::update_action()
                 params[SpawnParamHeading] = 0.0f;
                 params[SpawnParamSpeed] = 25.0f;
                 params[SpawnParamVariant] = 0.0f;
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 facing_value = static_cast<unsigned char>(facing);
                 spawn_owned_object_via_manager(AliceObjectNingyouKisou,
                                                position_x +
@@ -1862,7 +1862,7 @@ void Alice::update_action()
                 params[SpawnParamHeading] = 45.0f;
                 params[SpawnParamSpeed] = 25.0f;
                 params[SpawnParamVariant] = 0.0f;
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 facing_value = static_cast<unsigned char>(facing);
                 spawn_owned_object_via_manager(AliceObjectNingyouKisou,
                                                position_x +
@@ -1898,7 +1898,7 @@ void Alice::update_action()
                 break;
             }
             if (sequence_time % 6 == 0 && count_0 < limit_1) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(10);
                 ++count_0;
                 float params[3];
@@ -1927,7 +1927,7 @@ void Alice::update_action()
                 break;
             }
             if (sequence_time % 3 == 0 && count_0 < limit_1) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 ++count_0;
                 charge_card_gauge(10);
                 float params[3];
@@ -1991,7 +1991,7 @@ void Alice::update_action()
                 break;
             }
             if (sequence_time % 6 == 0 && count_0 < limit_1) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(10);
                 ++count_0;
                 float params[3];
@@ -2020,7 +2020,7 @@ void Alice::update_action()
                 break;
             }
             if (sequence_time % 3 == 0 && count_0 < limit_1) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 ++count_0;
                 charge_card_gauge(10);
                 float params[3];
@@ -2084,7 +2084,7 @@ void Alice::update_action()
                 break;
             }
             if (sequence_time % 6 == 0 && count_0 < limit_1) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(10);
                 ++count_0;
                 float params[3];
@@ -2113,7 +2113,7 @@ void Alice::update_action()
                 break;
             }
             if (sequence_time % 3 == 0 && count_0 < limit_1) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 ++count_0;
                 charge_card_gauge(10);
                 float params[3];
@@ -2177,7 +2177,7 @@ void Alice::update_action()
                 break;
             }
             if (sequence_time % 6 == 0 && count_0 < limit_1) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(10);
                 ++count_0;
                 float params[3];
@@ -2206,7 +2206,7 @@ void Alice::update_action()
                 break;
             }
             if (sequence_time % 3 == 0 && count_0 < limit_1) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 ++count_0;
                 charge_card_gauge(10);
                 float params[3];
@@ -2278,7 +2278,7 @@ void Alice::update_action()
                                                    facing, 1, params, 3);
                 }
                 play_character_sound(3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
             }
@@ -2297,7 +2297,7 @@ void Alice::update_action()
                                                position_y + 100.0, facing, 1, params, 3);
             }
             play_character_sound(3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2331,7 +2331,7 @@ void Alice::update_action()
                                                    facing, 1, params, 3);
                 }
                 play_character_sound(3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 consume_spirit(200, 120);
                 charge_card_gauge(50);
             }
@@ -2350,7 +2350,7 @@ void Alice::update_action()
                                                position_y + 100.0, facing, 1, params, 3);
             }
             play_character_sound(3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2367,7 +2367,7 @@ void Alice::update_action()
             spawn_owned_object_via_manager(AliceObjectOoedoKarakuriDoll, position_x,
                                            position_y + 100.0, facing, 1, params, 3);
             play_character_sound(3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2384,7 +2384,7 @@ void Alice::update_action()
             spawn_owned_object_via_manager(AliceObjectOoedoKarakuriDoll, position_x,
                                            position_y + 100.0, facing, 1, params, 3);
             play_character_sound(3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2401,7 +2401,7 @@ void Alice::update_action()
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             play_character_sound(3);
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             float params[4] = {4, 15, 0, 30};
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
@@ -2437,7 +2437,7 @@ void Alice::update_action()
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             play_character_sound(3);
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             float params[4] = {5, 17, 0, 0};
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
@@ -2484,7 +2484,7 @@ void Alice::update_action()
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             play_character_sound(3);
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             float params[4] = {4, 15, 0, 30};
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
@@ -2535,7 +2535,7 @@ void Alice::update_action()
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             play_character_sound(3);
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             float params[4] = {5, 17, 0, 0};
             spawn_owned_object_via_manager(AliceObjectNingyouOkisou, position_x + 0.0,
@@ -2733,7 +2733,7 @@ void Alice::update_action()
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             play_character_sound(3);
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
         }
         return;
@@ -2747,7 +2747,7 @@ void Alice::update_action()
             set_action(FighterStand);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 6) {
             play_character_sound(3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2764,7 +2764,7 @@ void Alice::update_action()
             set_action(FighterStand);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 6) {
             play_character_sound(3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -2776,7 +2776,7 @@ void Alice::update_action()
         if (frame_timer == 0 && frame_index == 8) {
             play_character_sound(3);
             consume_spirit(200, 45);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             ++doll_counters[ORBIT_DOLL_COUNT];
             if (doll_counters[ORBIT_DOLL_COUNT] >= 3)
@@ -2802,7 +2802,7 @@ void Alice::update_action()
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             play_character_sound(13);
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             float params[3];
             short const index = doll_counters[PLACED_DOLL_COUNT];
@@ -2841,7 +2841,7 @@ void Alice::update_action()
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             play_character_sound(13);
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             float params[3];
             short const index = doll_counters[PLACED_DOLL_COUNT];
@@ -2880,7 +2880,7 @@ void Alice::update_action()
             set_action(FighterStand);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             pending_time_stop = 40;
-            play_shared_sound(th105::SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
             emit_effect(CommonEffectSpellCall, position_x - 34 * facing, position_y + 114.0, facing,
                         1);
             use_hand_card(0, 1, 60);
@@ -2905,7 +2905,7 @@ void Alice::update_action()
             set_action(FighterStand);
         if (frame_timer == 0 && frame_index == 2) {
             pending_time_stop = 40;
-            play_shared_sound(th105::SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
             emit_effect(CommonEffectSpellCall, position_x - 44 * facing, position_y + 100.0, facing,
                         1);
             use_hand_card(0, 2, 60);
@@ -2938,7 +2938,7 @@ void Alice::update_action()
             return;
         if (frame_timer == 0 && frame_index == 3) {
             pending_time_stop = 40;
-            play_shared_sound(th105::SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
             emit_effect(CommonEffectSpellCall, position_x - 60 * facing, position_y + 147.0, facing,
                         1);
             use_hand_card(0, 2, 60);
@@ -2962,7 +2962,7 @@ void Alice::update_action()
             set_action(FighterStand);
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1) {
             pending_time_stop = 40;
-            play_shared_sound(th105::SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
             emit_effect(CommonEffectSpellCall, position_x - 34 * facing, position_y + 114.0, facing,
                         1);
             use_hand_card(0, 3, 60);
@@ -2988,7 +2988,7 @@ void Alice::update_action()
             set_action(FighterStand);
         if (frame_timer == 0 && frame_index == 2) {
             pending_time_stop = 40;
-            play_shared_sound(th105::SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
             emit_effect(CommonEffectSpellCall, position_x - 44 * facing, position_y + 100.0, facing,
                         1);
             use_hand_card(0, 4, 60);
@@ -3021,7 +3021,7 @@ void Alice::update_action()
             return;
         if (frame_timer == 0 && frame_index == 3) {
             pending_time_stop = 40;
-            play_shared_sound(th105::SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
             emit_effect(CommonEffectSpellCall, position_x - 60 * facing, position_y + 147.0, facing,
                         1);
             use_hand_card(0, 4, 60);
@@ -3064,7 +3064,7 @@ void Alice::update_action()
             play_character_sound(28);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 3) {
             pending_time_stop = 40;
-            play_shared_sound(th105::SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
             emit_effect(CommonEffectSpellCall, position_x - 60 * facing, position_y + 147.0, facing,
                         1);
             use_hand_card(0, 2, 60);
@@ -3079,7 +3079,7 @@ void Alice::update_action()
             set_action(FighterStand);
         if (frame_timer == 0 && frame_index == 4) {
             pending_time_stop = 40;
-            play_shared_sound(th105::SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
             emit_effect(CommonEffectSpellCall, position_x - 63 * facing, position_y + 150.0, facing,
                         1);
             use_hand_card(0, 4, 60);
@@ -3104,7 +3104,7 @@ void Alice::update_action()
             set_action(FighterStand);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 3) {
             pending_time_stop = 40;
-            play_shared_sound(th105::SystemSoundSpellDeclare);
+            play_shared_sound(SystemSoundSpellDeclare);
             emit_effect(CommonEffectSpellCall, position_x - 60 * facing, position_y + 147.0, facing,
                         1);
             use_hand_card(0, 3, 60);
@@ -3125,7 +3125,7 @@ void Alice::update_action()
         if (sequence_index == 0) {
             if (frame_timer == 0 && frame_index == 2) {
                 pending_time_stop = 40;
-                play_shared_sound(th105::SystemSoundSpellDeclare);
+                play_shared_sound(SystemSoundSpellDeclare);
                 emit_effect(CommonEffectSpellCall, 13 * facing + position_x, position_y + 110.0,
                             facing, 1);
                 use_hand_card(0, 2, 60);
@@ -3146,7 +3146,7 @@ void Alice::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 7) {
-            play_shared_sound(th105::SystemSoundSpiritualStrike);
+            play_shared_sound(SystemSoundSpiritualStrike);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
             emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
@@ -3491,13 +3491,13 @@ void Alice::update_action()
         cpu_input_plan = CPU_PLAN_UNSELECTED;
         control_delay = 0;
         cpu_combo_roll = 0;
-        play_shared_sound(th105::SystemSoundSpellDeclare);
+        play_shared_sound(SystemSoundSpellDeclare);
         return;
     case FighterStoryEntranceLeap:
         if (sequence_index == 0) {
             velocity_y -= 0.3f;
             if (CROSSED_SURFACE()) {
-                play_shared_sound(th105::SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 select_sequence(1);
                 position_y = stage_surface_height_at_x(this);
                 zero_velocity_acceleration();
@@ -3511,7 +3511,7 @@ void Alice::update_action()
         if (sequence_index <= 2) {
             velocity_y -= acceleration_y;
             if (CROSSED_SURFACE()) {
-                play_shared_sound(th105::SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 select_sequence(3);
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = 0;
@@ -3534,7 +3534,7 @@ void Alice::update_action()
         if (sequence_index <= 2) {
             velocity_y -= acceleration_y;
             if (CROSSED_SURFACE()) {
-                play_shared_sound(th105::SystemSoundLand);
+                play_shared_sound(SystemSoundLand);
                 select_sequence(3);
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = 0;

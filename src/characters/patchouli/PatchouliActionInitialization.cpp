@@ -184,7 +184,7 @@ void Patchouli::finalize_action()
         return;
 
     case FighterShot2C:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
@@ -227,7 +227,7 @@ void Patchouli::finalize_action()
         attack_state.skill_index = 0;
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         return;
 
     case PatchouliSkillSummerFlame:
@@ -237,7 +237,7 @@ void Patchouli::finalize_action()
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
         work_short_0 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         return;
 
     case PatchouliSkillWinterElement:
@@ -246,7 +246,7 @@ void Patchouli::finalize_action()
         zero_velocity_acceleration();
         carry_dash_momentum = 0;
         work_short_0 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         return;
 
     case PatchouliSkillCondensedBubble:
@@ -318,7 +318,7 @@ void Patchouli::finalize_action()
     case PatchouliSkillDoyouSpear:
     case PatchouliSkillDoyouSpear + SkillStrong:
         attack_state.skill_index = 4;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_float_2 = 0;
@@ -376,13 +376,13 @@ void Patchouli::finalize_action()
         return;
 
     case PatchouliSpellPhotosynthesis:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
     case FighterSpellActionFirst + 12:
     case FighterSpellActionFirst + 15:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         work_short_1 = 0;
@@ -401,7 +401,7 @@ void Patchouli::finalize_action()
         work_short_0 = 0;
         work_short_1 = 0;
         card_4 = hand[0].record_id;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         const int card = card_4;
         switch (card) {

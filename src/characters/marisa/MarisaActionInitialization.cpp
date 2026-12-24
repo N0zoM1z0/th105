@@ -256,7 +256,7 @@ void Marisa::finalize_action()
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
         acceleration_y = 0.55f;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         return;
 
     case MarisaSkillRadialStrike:
@@ -266,7 +266,7 @@ void Marisa::finalize_action()
         carry_dash_momentum = 0;
         work_short_0 = 0;
         attack_state.remaining_hits = 1;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         return;
 
     case MarisaSkillUpSweep:
@@ -431,7 +431,7 @@ void Marisa::finalize_action()
         return;
 
     case FighterSkillActionLast:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         count_0 = 0;
         work_short_1 = 0;
@@ -448,7 +448,7 @@ void Marisa::finalize_action()
     case MarisaSpellMeteonicShower + SpellAirborne:
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
@@ -456,7 +456,7 @@ void Marisa::finalize_action()
         float params[3];
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         if (!has_crossed_stage_surface_while_descending()) {
             params[SpawnParamHeading] = 0;
@@ -493,7 +493,7 @@ void Marisa::finalize_action()
 
     case FighterSpellActionFirst + 12:
     case SUMMON_ORBITERS:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_4 = 0;
         work_short_3 = 0;

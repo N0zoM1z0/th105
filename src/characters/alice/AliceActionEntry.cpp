@@ -203,7 +203,7 @@ void Alice::finalize_action()
                 break;
             }
         } else {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             zero_velocity_acceleration();
             work_short_0 = 0;
             work_short_1 = 0;
@@ -219,7 +219,7 @@ void Alice::finalize_action()
             case AliceSkillNingyouKisou + SkillStrong:
             case AliceSkillNingyouOkisou:
             case AliceSkillNingyouOkisou + SkillStrong:
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 zero_velocity_acceleration();
                 work_short_0 = 0;
                 work_short_1 = 0;
@@ -230,7 +230,7 @@ void Alice::finalize_action()
             case AliceSkillNingyouKisou + SkillAirborne:
             case AliceSkillNingyouKisou + SkillAirborneStrong:
                 acceleration_y = 0.0f;
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 velocity_x *= 0.25f;
                 velocity_y = 0.25f * velocity_y;
                 work_short_0 = 0;
@@ -264,7 +264,7 @@ void Alice::finalize_action()
             case AliceSkillNingyouOkisou + SkillAirborne:
             case AliceSkillNingyouOkisou + SkillAirborneStrong:
                 acceleration_y = 0.0f;
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 velocity_x *= 0.2f;
                 velocity_y = 0.2f * velocity_y;
                 work_short_0 = 0;
@@ -322,14 +322,14 @@ void Alice::finalize_action()
             case SPELL_COMMAND_PLACED_DOLLS:
                 work_short_0 = 0;
                 work_short_1 = 0;
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 zero_velocity_acceleration();
                 return;
 
             case AliceSpellShanghaiDoll:
             case AliceSpellHouraiDoll:
             case AliceSpellSeekerDolls:
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 zero_velocity_acceleration();
                 work_short_0 = 0;
                 work_short_1 = 0;

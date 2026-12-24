@@ -41,7 +41,7 @@ namespace th105 {
 
 __forceinline bool AliceObject::retire_if_overpowered()
 {
-    if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+    if (attack_state.collision_result == CollisionClashOverpowered) {
         --active;
         return true;
     }
@@ -159,7 +159,7 @@ void AliceObject::update_action()
                     if (sequence_time % 3 == 0 && count_0 <= 6) {
                         owner_character->play_character_sound(0);
                         ++count_0;
-                        th105::Character *target = attack_state.opponent;
+                        Character *target = attack_state.opponent;
                         angle_2 = -atan2_degrees(
                             target->position_y + 100.0 - position_y,
                             (target->position_x - static_cast<double>(position_x)) * facing);
@@ -377,7 +377,7 @@ void AliceObject::update_action()
                 if (sequence_time % 3 == 0 && count_0 <= 12) {
                     owner_character->play_character_sound(sequence_time % 3);
                     ++count_0;
-                    th105::Character *target = owner_character->attack_state.opponent;
+                    Character *target = owner_character->attack_state.opponent;
                     angle_2 = -atan2_degrees(
                         target->position_y + 100.0 - position_y,
                         (target->position_x - static_cast<double>(position_x)) * facing);
@@ -525,7 +525,7 @@ void AliceObject::update_action()
         }
     }
     case AliceObjectShot6BChild: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         if (sequence_index <= 6) {
             if (frame_index == 0) {
@@ -629,7 +629,7 @@ void AliceObject::update_action()
                     if (sequence_time == 0) {
                         owner_character->play_character_sound(1);
                         ++count_0;
-                        th105::Character *target = attack_state.opponent;
+                        Character *target = attack_state.opponent;
                         angle_2 = -atan2_degrees(
                             target->position_y + 100.0 - position_y,
                             (target->position_x - static_cast<double>(position_x)) * facing);
@@ -648,7 +648,7 @@ void AliceObject::update_action()
                     if (sequence_time % 3 == 0 && count_0 <= 7) {
                         owner_character->play_character_sound(0);
                         ++count_0;
-                        th105::Character *target = attack_state.opponent;
+                        Character *target = attack_state.opponent;
                         angle_2 = -atan2_degrees(
                             target->position_y + 100.0 - position_y,
                             (target->position_x - static_cast<double>(position_x)) * facing);
@@ -781,7 +781,7 @@ void AliceObject::update_action()
         }
     }
     case AliceObjectDeployableDollChild: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         if (sequence_index <= 6) {
             if (frame_index == 0) {
@@ -818,7 +818,7 @@ void AliceObject::update_action()
     }
     case AliceObjectShot6BChildB: {
         {
-            if (attack_state.collision_result == th105::CollisionClashOverpowered)
+            if (attack_state.collision_result == CollisionClashOverpowered)
                 DEACTIVATE_AND_RETURN();
             if (owner_character->current_action > FighterLastBeforeHitReaction &&
                 owner_character->current_action < FighterStandingGuardFirst && frame_index <= 1) {
@@ -1051,7 +1051,7 @@ void AliceObject::update_action()
         FINISH();
     }
     case AliceObjectNingyouMusou: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
@@ -1134,7 +1134,7 @@ void AliceObject::update_action()
         FINISH();
     }
     case AliceObjectNingyouKasou: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
@@ -1245,7 +1245,7 @@ void AliceObject::update_action()
         FINISH();
     }
     case AliceObjectOoedoKarakuriDoll: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
@@ -1501,7 +1501,7 @@ void AliceObject::update_action()
                 if (dx <= 200.0 && dx >= 0.0 && attack_state.opponent->position_y <= position_y) {
                     select_sequence(8);
                     emit_effect(CommonEffectHitA, position_x, position_y, facing, 1);
-                    owner_character->play_shared_sound(th105::SystemSoundHitA);
+                    owner_character->play_shared_sound(SystemSoundHitA);
                     velocity_x += 3.0;
                     velocity_y = 4.0f;
                     return;
@@ -2990,7 +2990,7 @@ void AliceObject::update_action()
         }
     }
     case AliceObjectArtfulSacrifice: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         if (sequence_index == 0) {
             rotation_z += 30.0;
@@ -3358,7 +3358,7 @@ void AliceObject::update_action()
         }
     }
     case AliceObjectReturnInanimateness: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         if (sequence_index == 0) {
             rotation_z += 30.0;
@@ -3802,8 +3802,7 @@ void AliceObject::update_action()
                     rotation_z = r + spin_0;
                 }
                 spin_0 *= 0.9f;
-                if (attack_state.collision_result == th105::CollisionClashOverpowered ||
-                    !parent_object)
+                if (attack_state.collision_result == CollisionClashOverpowered || !parent_object)
                     DEACTIVATE_AND_RETURN();
                 short phase = parent_object->sequence_index;
                 if (phase == 6 || phase == 5)
@@ -4802,7 +4801,7 @@ void AliceObject::update_action()
                     attack_state.collision_result = 0;
                 }
                 if (frame_timer == 0 && frame_index == 8 && flag_0 > 0)
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
             }
             return;
         }
@@ -4911,7 +4910,7 @@ void AliceObject::update_action()
         }
     }
     case AliceStoryObjectSuicideSquad: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
@@ -5348,7 +5347,7 @@ void AliceObject::update_action()
     case AliceStoryObjectSoullessFolkDanceChild: {
         {
             int collision = attack_state.collision_result;
-            if (collision == th105::CollisionClashOverpowered)
+            if (collision == CollisionClashOverpowered)
                 DEACTIVATE_AND_RETURN();
             if (sequence_index <= 6) {
                 if (frame_index == 0) {

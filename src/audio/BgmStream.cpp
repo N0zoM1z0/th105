@@ -290,7 +290,7 @@ void CDSBuffer::clear()
         sound_buffer->unlock(data, bytes, 0, 0);
     }
 }
-th105::HResult CDSBuffer::stop_if_playing()
+HResult CDSBuffer::stop_if_playing()
 {
     if (sound_buffer) {
         ULong status;
@@ -309,12 +309,12 @@ void CDSBuffer::play(bool loop)
     if (sound_buffer)
         sound_buffer->play(0, 0, loop ? DsPlayLooping : 0);
 }
-void CDSBuffer::set_current_position(th105::ULong position)
+void CDSBuffer::set_current_position(ULong position)
 {
     if (sound_buffer)
         sound_buffer->set_current_position(position);
 }
-th105::ULong CDSBuffer::get_play_position()
+ULong CDSBuffer::get_play_position()
 {
     ULong play = ~0u, write = ~0u;
     if (sound_buffer)

@@ -17,9 +17,6 @@
 
 using namespace th105;
 
-namespace th105 {
-} // namespace th105
-
 void YuyukoObject::update_action()
 {
     float story_hover_aura_params[3], koushi_no_rei_params[3], shot_b_params[3],
@@ -40,7 +37,7 @@ void YuyukoObject::update_action()
         muju_promissory_note_params_5[3], sphere_bloom_params[3], ageha_yari_params_2[3];
     switch (current_action) {
     case YuyukoObjectShotB:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -251,7 +248,7 @@ void YuyukoObject::update_action()
             retire();
         return;
     case YuyukoObjectYuukochou:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -334,7 +331,7 @@ void YuyukoObject::update_action()
             retire();
         return;
     case YuyukoObjectKoushiNoRei:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -464,7 +461,7 @@ void YuyukoObject::update_action()
             retire();
         return;
     case YuyukoObjectSphereBloom:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -649,7 +646,7 @@ void YuyukoObject::update_action()
                     if (angle_1 > 90.0f)
                         angle_1 = 90;
                     scale_y = lookup_orientation_sine_quantized_abs(angle_1) * 2.0;
-                    if (attack_state.collision_result == th105::CollisionGrazed) {
+                    if (attack_state.collision_result == CollisionGrazed) {
                         ++attack_state.remaining_hits;
                         attack_state.collision_result = 0;
                     }
@@ -670,7 +667,7 @@ void YuyukoObject::update_action()
             retire();
         return;
     case YuyukoObjectAgehaYari:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1180,7 +1177,7 @@ void YuyukoObject::update_action()
             retire();
         return;
     case YuyukoObjectSakasaByoubu:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1373,7 +1370,7 @@ void YuyukoObject::update_action()
             retire();
         return;
     case YuyukoObjectGhastlyDream:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1427,7 +1424,7 @@ void YuyukoObject::update_action()
             retire();
         return;
     case YuyukoObjectYomotsuHirasaka:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1492,7 +1489,7 @@ void YuyukoObject::update_action()
             retire();
         return;
     case YuyukoObjectMujuNoYume:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1507,8 +1504,8 @@ void YuyukoObject::update_action()
                 SPAWN_UNPARENTED_WITH(YuyukoObjectMujuNoYume, 1, muju_no_yume_params);
             }
             count_projectile_graze(0);
-            if (attack_state.collision_result == th105::CollisionHitConfirm ||
-                attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) {
+            if (attack_state.collision_result == CollisionHitConfirm ||
+                attack_state.collision_result == CollisionHitBelowReactionThreshold) {
                 position_x = attack_state.opponent->position_x;
                 position_y = attack_state.opponent->position_y + 100.0;
                 color_alpha = 0;
@@ -1610,7 +1607,7 @@ void YuyukoObject::update_action()
             retire();
         return;
     case YuyukoObjectKashoNoEimin:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1672,7 +1669,7 @@ void YuyukoObject::update_action()
             retire();
         return;
     case YuyukoObjectGensoukyouYomigaeri:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1767,7 +1764,7 @@ void YuyukoObject::update_action()
             retire();
         return;
     case YuyukoObjectMujuPromissoryNote:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1783,8 +1780,8 @@ void YuyukoObject::update_action()
                                       muju_promissory_note_params_3);
             }
             count_projectile_graze(0);
-            if (attack_state.collision_result == th105::CollisionHitConfirm ||
-                attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) {
+            if (attack_state.collision_result == CollisionHitConfirm ||
+                attack_state.collision_result == CollisionHitBelowReactionThreshold) {
                 position_x = attack_state.opponent->position_x;
                 position_y = attack_state.opponent->position_y + 100.0;
                 color_alpha = 0;
@@ -1955,7 +1952,7 @@ void YuyukoObject::update_action()
             retire();
         return;
     case YuyukoObjectChouNoHane:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2043,7 +2040,7 @@ void YuyukoObject::update_action()
             retire();
         return;
     case YuyukoObjectAgehaShisou:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2351,7 +2348,7 @@ void YuyukoObject::update_action()
         return;
     }
     case YuyukoStoryObjectChouNoHane:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2429,7 +2426,7 @@ void YuyukoObject::update_action()
             retire();
         return;
     case YuyukoStoryObjectChouNoHaneChild:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2549,7 +2546,7 @@ void YuyukoObject::update_action()
             retire();
         return;
     case Yuyuko::STORY_HOVER_AURA:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2656,7 +2653,3 @@ void YuyukoObject::update_action()
         return;
     }
 }
-
-namespace th105 {
-
-} // namespace th105

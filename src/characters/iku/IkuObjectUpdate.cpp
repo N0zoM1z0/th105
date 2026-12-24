@@ -63,7 +63,7 @@ void IkuObject::update_action()
         story_thunder_thornfish_params[3];
     switch (current_action) {
     case IkuObjectShotB:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -96,7 +96,7 @@ void IkuObject::update_action()
             retire();
         return;
     case IkuObjectShotC:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -167,8 +167,8 @@ void IkuObject::update_action()
                 spawn_params[SpawnParamHeading] = -spawn_params[SpawnParamHeading];
             count_projectile_graze(0);
             count_recoverable_clash(1);
-            if (attack_state.collision_result == th105::CollisionClashInterrupted ||
-                attack_state.collision_result == th105::CollisionClashResisted) {
+            if (attack_state.collision_result == CollisionClashInterrupted ||
+                attack_state.collision_result == CollisionClashResisted) {
                 SET_PAYLOAD(shot_c_params_2, RANDOM_FLOAT(360), 0, 2);
                 SPAWN_UNPARENTED_WITH(IkuObjectShotC, 1, shot_c_params_2);
                 attack_state.collision_result = 0;
@@ -257,7 +257,7 @@ void IkuObject::update_action()
             retire();
         return;
     case IkuObjectShot2C:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -372,7 +372,7 @@ void IkuObject::update_action()
             retire();
         return;
     case IkuObjectRyuugyoStrike:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+        if (attack_state.collision_result == CollisionClashOverpowered ||
             (owner_character->current_action != IkuSkillRyuugyoStrike &&
              owner_character->current_action != IkuSkillRyuugyoStrike + SkillStrong)) {
             retire();
@@ -389,7 +389,7 @@ void IkuObject::update_action()
             retire();
         return;
     case IkuObjectHagoromoWaterA:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -418,7 +418,7 @@ void IkuObject::update_action()
             retire();
         return;
     case IkuObjectRyuugyoWrath:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -512,7 +512,7 @@ void IkuObject::update_action()
             retire();
         return;
     case IkuObjectStaticHomingBullet:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -819,7 +819,7 @@ void IkuObject::update_action()
             retire();
         return;
     case IkuObjectHagoromoWind:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -932,7 +932,7 @@ void IkuObject::update_action()
             retire();
         return;
     case IkuObjectRyuujinWrath:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1101,7 +1101,7 @@ void IkuObject::update_action()
             retire();
         return;
     case IkuObjectRyuujinLightning:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1137,8 +1137,8 @@ void IkuObject::update_action()
             }
             count_projectile_graze(0);
             count_recoverable_clash(1);
-            if (attack_state.collision_result == th105::CollisionClashInterrupted ||
-                attack_state.collision_result == th105::CollisionClashResisted) {
+            if (attack_state.collision_result == CollisionClashInterrupted ||
+                attack_state.collision_result == CollisionClashResisted) {
                 SET_PAYLOAD(shot_c_params_5, RANDOM_FLOAT(360), 0, 2);
                 SPAWN_UNPARENTED_WITH(IkuObjectShotC, 1, shot_c_params_5);
                 attack_state.collision_result = 0;
@@ -1236,7 +1236,7 @@ void IkuObject::update_action()
             retire();
         return;
     case IkuObjectDragonEye:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1366,7 +1366,7 @@ void IkuObject::update_action()
             retire();
         return;
     case IkuObjectRaikoDan:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1489,7 +1489,7 @@ void IkuObject::update_action()
             retire();
         return;
     case IkuObjectRyuugyoDrill:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+        if (attack_state.collision_result == CollisionClashOverpowered ||
             owner_character->current_action != IkuSpellRyuugyoDrill) {
             retire();
             return;
@@ -1609,7 +1609,7 @@ void IkuObject::update_action()
             retire();
         return;
     case IkuObjectKouryuuBreath:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1732,7 +1732,7 @@ void IkuObject::update_action()
             retire();
         return;
     case IkuObjectThunderFishSwarm:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1850,7 +1850,7 @@ void IkuObject::update_action()
             retire();
         return;
     case Iku::MELEE_WARD_AURA:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1953,7 +1953,7 @@ void IkuObject::update_action()
                                 RANDOM_FLOAT(15) + 10.0, 4);
                     SPAWN_UNPARENTED_WITH(IkuObjectThunderThornfish, 1, thunder_thornfish_params);
                 }
-                if (attack_state.collision_result == th105::CollisionGrazed) {
+                if (attack_state.collision_result == CollisionGrazed) {
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                     ++timer_1;
@@ -2132,7 +2132,7 @@ void IkuObject::update_action()
             retire();
         return;
     case IkuObjectRyuuguuMessengerSwarm:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2245,7 +2245,7 @@ void IkuObject::update_action()
             retire();
         return;
     case IkuStoryObjectSpiralDescent:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2571,7 +2571,7 @@ void IkuObject::update_action()
         }
         return;
     case IkuStoryObjectKaminariHome:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -2864,17 +2864,17 @@ void IkuObject::update_action()
                     SPAWN_UNPARENTED_WITH(IkuStoryObjectThunderThornfish, 1,
                                           story_thunder_thornfish_params);
                 }
-                if (attack_state.collision_result == th105::CollisionGrazed) {
+                if (attack_state.collision_result == CollisionGrazed) {
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                     ++timer_1;
                 }
-                if (attack_state.collision_result == th105::CollisionClashInterrupted) {
+                if (attack_state.collision_result == CollisionClashInterrupted) {
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                     timer_1 += 2;
                 }
-                if (attack_state.collision_result == th105::CollisionClashResisted) {
+                if (attack_state.collision_result == CollisionClashResisted) {
                     attack_state.remaining_hits = 1;
                     attack_state.collision_result = 0;
                     timer_1 += 20;

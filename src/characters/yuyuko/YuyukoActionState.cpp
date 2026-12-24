@@ -233,7 +233,7 @@ __forceinline void Yuyuko::arc_sphere_bloom_emit(float limit, double angle_scale
 
 __forceinline void Yuyuko::spread_mishou_no_hikari(int step, double bias, bool ground_first)
 {
-    attack_state.collision_result = th105::CollisionHitConfirm;
+    attack_state.collision_result = CollisionHitConfirm;
     float params[3] = {0.0f, 0.0f, 0.0f};
     spawn_offset(YuyukoObjectMishouNoHikari, 95, 150.0, params, 3);
     params[SpawnParamVariant] = 1.0f;
@@ -256,7 +256,7 @@ __forceinline void Yuyuko::ring_shikkai_houkou(float variant)
     charge_card_gauge(50);
     consume_spirit(200, 120);
     play_character_sound(13);
-    attack_state.collision_result = th105::CollisionHitConfirm;
+    attack_state.collision_result = CollisionHitConfirm;
     float params[3];
     int n = 0;
     for (int angle = 0; angle < 360; ++n, angle += 60) {
@@ -1629,7 +1629,7 @@ void Yuyuko::update_action()
                 ++count_0;
                 if (!sequence_index) {
                     if (count_0 % 10 == 1 && count_1 < 3) {
-                        attack_state.collision_result = th105::CollisionHitConfirm;
+                        attack_state.collision_result = CollisionHitConfirm;
                         charge_card_gauge(10);
                         float params[3];
                         for (n = 0; n < 5; ++n) {
@@ -1645,7 +1645,7 @@ void Yuyuko::update_action()
                         ++count_1;
                     }
                 } else if (count_0 % 10 == 1 && count_1 < 4) {
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                     charge_card_gauge(10);
                     float params[3];
                     for (n = 0; n < 5; ++n) {
@@ -1688,7 +1688,7 @@ void Yuyuko::update_action()
                 ++count_0;
                 if (!sequence_index) {
                     if (count_0 % 10 == 1 && count_1 < 3) {
-                        attack_state.collision_result = th105::CollisionHitConfirm;
+                        attack_state.collision_result = CollisionHitConfirm;
                         charge_card_gauge(10);
                         float params[3];
                         for (n = 0; n < 5; ++n) {
@@ -1703,7 +1703,7 @@ void Yuyuko::update_action()
                         ++count_1;
                     }
                 } else if (count_0 % 10 == 1 && count_1 < 3) {
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                     charge_card_gauge(10);
                     float params[3];
                     for (n = 0; n < 5; ++n) {
@@ -1781,7 +1781,7 @@ void Yuyuko::update_action()
             if (frame_index == 2)
                 velocity_x = -15.0f;
             if (!frame_timer && frame_index == 3) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 consume_spirit(200, 45);
                 charge_card_gauge(50);
                 flag_0 = 1;
@@ -1808,7 +1808,7 @@ void Yuyuko::update_action()
                 ++count_0;
                 if (!sequence_index) {
                     if (count_0 % 10 == 1 && count_1 < 3) {
-                        attack_state.collision_result = th105::CollisionHitConfirm;
+                        attack_state.collision_result = CollisionHitConfirm;
                         charge_card_gauge(10);
                         float params[3];
                         for (n = 0; n < 5; ++n) {
@@ -1824,7 +1824,7 @@ void Yuyuko::update_action()
                         ++count_1;
                     }
                 } else if (count_0 % 10 == 1 && count_1 < 4) {
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                     charge_card_gauge(10);
                     float params[3];
                     for (n = 0; n < 5; ++n) {
@@ -1887,7 +1887,7 @@ void Yuyuko::update_action()
                 ++count_0;
                 if (!sequence_index) {
                     if (count_0 % 10 == 1 && count_1 < 3) {
-                        attack_state.collision_result = th105::CollisionHitConfirm;
+                        attack_state.collision_result = CollisionHitConfirm;
                         charge_card_gauge(10);
                         float params[3];
                         for (n = 0; n < 5; ++n) {
@@ -1903,7 +1903,7 @@ void Yuyuko::update_action()
                         ++count_1;
                     }
                 } else if (count_0 % 10 == 1 && count_1 < 4) {
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                     charge_card_gauge(10);
                     float params[3];
                     for (n = 0; n < 5; ++n) {
@@ -1987,7 +1987,7 @@ void Yuyuko::update_action()
         if (!sequence_index && flag_0 == 1) {
             if (count_1 % 5 == 0 && count_2 <= 5) {
                 play_character_sound(2);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(10);
                 float params[3] = {-135 - 10 * count_2, 8.0f, 1.0f};
                 spawn_offset(YuyukoObjectShotC, 57, 200.0, params, 3);
@@ -2002,7 +2002,7 @@ void Yuyuko::update_action()
         if (sequence_index == 1 && flag_0 == 1) {
             if (count_1 % 3 == 0 && count_2 <= 8) {
                 play_character_sound(2);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(10);
                 float params[3] = {-120 - 7 * count_2, 8.0f, 1.0f};
                 spawn_offset(YuyukoObjectShotC, 57, 200.0, params, 3);
@@ -2048,7 +2048,7 @@ void Yuyuko::update_action()
         if (!sequence_index && !frame_timer && frame_index == 6) {
             charge_card_gauge(50);
             play_character_sound(3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 60);
             float params[3] = {0.0f, 15.0f, 3.0f};
             spawn_offset(YuyukoObjectShotC, 120, 150.0, params, 3);
@@ -2060,7 +2060,7 @@ void Yuyuko::update_action()
         if (sequence_index == 1 && !frame_timer && frame_index == 4) {
             charge_card_gauge(50);
             play_character_sound(3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 60);
             float params[3] = {0.0f, 15.0f, 3.0f};
             spawn_offset(YuyukoObjectShotC, 120, 150.0, params, 3);
@@ -2103,7 +2103,7 @@ void Yuyuko::update_action()
                     charge_card_gauge(30);
                     play_character_sound(3);
                     acceleration_y = 0.0f;
-                    attack_state.collision_result = th105::CollisionHitConfirm;
+                    attack_state.collision_result = CollisionHitConfirm;
                 }
                 if (!sequence_time && !frame_timer && !frame_index && sequence_index == 3)
                     acceleration_y = 0.3f;
@@ -2128,7 +2128,7 @@ void Yuyuko::update_action()
         if (!sequence_index && flag_0 == 1) {
             if (count_1 % 5 == 0 && count_2 <= 5) {
                 play_character_sound(2);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(10);
                 float params[3] = {-135 - 10 * count_2, 8.0f, 1.0f};
                 spawn_offset(YuyukoObjectShotC, 57, 200.0, params, 3);
@@ -2143,7 +2143,7 @@ void Yuyuko::update_action()
         if (sequence_index == 1 && flag_0 == 1) {
             if (count_1 % 3 == 0 && count_2 <= 10) {
                 play_character_sound(2);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(10);
                 float params[3] = {-120 - 7 * count_2, 8.0f, 1.0f};
                 spawn_offset(YuyukoObjectShotC, 57, 200.0, params, 3);
@@ -2213,7 +2213,7 @@ void Yuyuko::update_action()
             if (!frame_timer && frame_index == 6) {
                 charge_card_gauge(50);
                 play_character_sound(3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 consume_spirit(200, 60);
                 float params[3] = {0.0f, 15.0f, 3.0f};
                 spawn_offset(YuyukoObjectShotC, 120, 150.0, params, 3);
@@ -2229,7 +2229,7 @@ void Yuyuko::update_action()
             if (!frame_timer && frame_index == 4) {
                 charge_card_gauge(50);
                 play_character_sound(3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 consume_spirit(200, 60);
                 float params[3] = {0.0f, 15.0f, 3.0f};
                 spawn_offset(YuyukoObjectShotC, 120, 150.0, params, 3);
@@ -2256,7 +2256,7 @@ void Yuyuko::update_action()
         if (!sequence_index && flag_0 == 1) {
             if (count_1 % 5 == 0 && count_2 <= 5) {
                 play_character_sound(2);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(10);
                 float params[3] = {10 * (count_2 + 12), 8.0f, 1.0f};
                 spawn_offset(YuyukoObjectShotC, 57, 200.0, params, 3);
@@ -2271,7 +2271,7 @@ void Yuyuko::update_action()
         if (sequence_index == 1 && flag_0 == 1) {
             if (count_1 % 3 == 0 && count_2 <= 10) {
                 play_character_sound(2);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(10);
                 float params[3] = {7 * (-30 - count_2), 8.0f, 1.0f};
                 spawn_offset(YuyukoObjectShotC, 57, 200.0, params, 3);
@@ -2778,7 +2778,7 @@ void Yuyuko::update_action()
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 6) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3] = {0.0f, 20.0f, 12.0f};
             spawn_offset(YuyukoObjectAgehaYari, 95, 145.0, params, 3);
             params[SpawnParamVariant] = 1.0f;
@@ -2797,7 +2797,7 @@ void Yuyuko::update_action()
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 6) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3] = {0.0f, 20.0f, 12.0f};
             spawn_offset(YuyukoObjectAgehaYari, 95, 145.0, params, 3);
             params[SpawnParamVariant] = 1.0f;
@@ -2837,7 +2837,7 @@ void Yuyuko::update_action()
             charge_card_gauge(50);
             consume_spirit(200, 120);
             play_character_sound(18);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3] = {0.0f, 10.0f, 0.0f};
             spawn_offset(YuyukoObjectYuureiNoKanmitsu, 55, 180.0, params, 3);
         }
@@ -2861,7 +2861,7 @@ void Yuyuko::update_action()
             charge_card_gauge(50);
             consume_spirit(200, 120);
             play_character_sound(18);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3] = {-90.0f, 10.0f, 0.0f};
             spawn_offset(YuyukoObjectYuureiNoKanmitsu, 55, 180.0, params, 3);
         }
@@ -2991,7 +2991,7 @@ void Yuyuko::update_action()
         if (count_0 > 0 && (sequence_index == 2 || sequence_index == 3)) {
             if (count_0 % 4 == 1) {
                 charge_card_gauge(10);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 float dx = (peer()->position_x - position_x) * signed_facing();
                 tilt_2 = -(static_cast<int>(atan2_degrees(peer()->position_y - position_y, dx)));
                 if (tilt_2 < -10)
@@ -3425,7 +3425,7 @@ void Yuyuko::update_action()
             set_action(FighterStand);
         if (!sequence_time && !frame_timer && !frame_index && sequence_index == 1) {
             play_character_sound(13);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3];
             for (int angle = 0; angle < 360; angle += 40) {
                 params[SpawnParamAngle0] = angle;

@@ -375,7 +375,7 @@ __forceinline void Komachi::fan_shot_c(double spread, double second, float secon
 {
     charge_card_gauge(50);
     play_character_sound(2);
-    attack_state.collision_result = th105::CollisionHitConfirm;
+    attack_state.collision_result = CollisionHitConfirm;
     consume_spirit(200, 60);
     aim(low, high);
     float params[3] = {angle_2 + spread, 20.0f, 2.0f};
@@ -602,7 +602,7 @@ __forceinline void Komachi::movement_trial_welcome(unsigned &control, unsigned &
         set_action(FighterStand);
     if (at_sequence_start(1)) {
         play_character_sound(20);
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
     }
     if (at_sequence_start(3))
         set_action(FighterStand);
@@ -639,12 +639,12 @@ __forceinline void Komachi::ground_lazy_fuyuurei_b(unsigned &control)
     if (flag_0 == 1) {
         if (!sequence_index) {
             if (!(count_1 % 6)) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 if (shots_2 < (skill_levels[KomachiLevelLazyFuyuurei] >= 4) + 3)
                     primary_lazy_fuyuurei_b();
             }
         } else if (!(count_1 % 6)) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             int high = skill_levels[KomachiLevelLazyFuyuurei] >= 4;
             if (shots_2 < high + 3)
                 primary_lazy_fuyuurei_b();
@@ -2640,7 +2640,7 @@ void Komachi::update_action()
         if (count_0 > 0 && (sequence_index == 2 || sequence_index == 3)) {
             if (count_0 % 4 == 1) {
                 charge_card_gauge(10);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 aim_short();
                 play_character_sound(9);
                 if (flag_4 == 1)
@@ -2703,7 +2703,7 @@ void Komachi::update_action()
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             aim_short();
             play_character_sound(29);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
             float params[3] = {0.0f, 0.0f, 0.0f};
@@ -2815,7 +2815,7 @@ void Komachi::update_action()
     case KomachiSpellShortLife:
         show_spell_background(4, 2);
         resolve_stage_surface_landing_transition();
-        if (!sequence_index && attack_state.collision_result == th105::CollisionHitConfirm) {
+        if (!sequence_index && attack_state.collision_result == CollisionHitConfirm) {
             grab_peer();
             return;
         }
@@ -2854,7 +2854,7 @@ void Komachi::update_action()
         resolve_stage_surface_landing_transition();
         if (flag_0 == 1 && !sequence_index) {
             if (!(count_1 % 5)) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 aim(-10.0f, 10.0f);
                 play_character_sound(14);
                 if (count_2 < 5) {
@@ -2935,7 +2935,7 @@ void Komachi::update_action()
     case KomachiSpellFushakuShinmyou:
         show_spell_background(4, 2);
         resolve_stage_surface_landing_transition();
-        if (!sequence_index && attack_state.collision_result == th105::CollisionHitConfirm) {
+        if (!sequence_index && attack_state.collision_result == CollisionHitConfirm) {
             grab_peer();
             return;
         }

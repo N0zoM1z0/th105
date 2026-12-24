@@ -50,7 +50,7 @@ void YukariObject::update_action()
         story_crossfire_params_4[3], story_crossfire_params_5[3], story_crossfire_params_6[3];
     switch (current_action) {
     case YukariObjectShotB:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -336,7 +336,7 @@ void YukariObject::update_action()
             retire();
         return;
     case YukariObjectTamatebako:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -744,7 +744,7 @@ void YukariObject::update_action()
                 }
             }
             if (sequence_index == Yukari::CAPTURE_GAP_ACTIVE) {
-                if (attack_state.collision_result == th105::CollisionClashResisted) {
+                if (attack_state.collision_result == CollisionClashResisted) {
                     attack_state.collision_result = 0;
                     attack_state.remaining_hits = 1;
                     ++owner_character->stored_shot_count;

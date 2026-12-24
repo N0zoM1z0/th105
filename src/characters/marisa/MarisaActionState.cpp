@@ -105,7 +105,7 @@ __forceinline void Marisa::meteonic_debris_burst(bool air, bool phase)
         if (count_0 % 4 == 1) {
             if (phase)
                 charge_card_gauge(10);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             aim_short(-10, 10);
             play_character_sound(9);
             if (!air)
@@ -156,7 +156,7 @@ __forceinline void Marisa::shot_b_fan(int xoff, double height, int angle_step)
         ++count_0;
         if (!button_held) {
             if (count_0 % 3 == 1 && count_1 < 3) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(10);
                 float params[3] = {tilt_2 + angle_step * count_1, 2.0f, 0.0f};
                 spawn_offset(MarisaObjectShotB, xoff, height, params, 3);
@@ -165,7 +165,7 @@ __forceinline void Marisa::shot_b_fan(int xoff, double height, int angle_step)
             }
         } else {
             if (count_0 % 3 == 1 && count_1 < 5) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(10);
                 float params[3] = {tilt_2 + angle_step * count_1, 2.0f, 0.0f};
                 spawn_offset(MarisaObjectShotB, xoff, height, params, 3);
@@ -1390,7 +1390,7 @@ void Marisa::update_action()
                 position_y = stage_surface_height_at_x(this);
                 velocity_y = 0.0f;
                 acceleration_y = 0.0f;
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
             }
         }
         if (advance_animation()) {
@@ -1503,7 +1503,7 @@ void Marisa::update_action()
         if (count_0 >= 0) {
             --count_0;
             if (!count_0 && sequence_index < 4) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(0);
                 charge_card_gauge(5);
                 float params[3];
@@ -1630,7 +1630,7 @@ void Marisa::update_action()
             aim_short(-20, 20);
             play_character_sound(2);
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             if (flag_4) {
                 float params[3] = {tilt_2, 5.0f, 1.0f};
@@ -1664,7 +1664,7 @@ void Marisa::update_action()
             charge_card_gauge(50);
             aim_short(-10, 10);
             play_character_sound(4);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 60);
             if (flag_4 == 1)
                 spawn_offset(MarisaObjectShot6C, 44, 85.0, 0, 0);
@@ -1684,7 +1684,7 @@ void Marisa::update_action()
         if (sequence_index == 2 && frame_index == 1 && !frame_timer) {
             play_character_sound(7);
             float params[3] = {0.0f, 0.0f, 0.0f};
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
             if (flag_4 == 1)
@@ -1712,7 +1712,7 @@ void Marisa::update_action()
             button_held = 0;
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             aim_short(-40, 40);
             play_character_sound(2);
@@ -1765,7 +1765,7 @@ void Marisa::update_action()
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             aim_short(-10, 10);
             play_character_sound(4);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
             if (flag_4 == 1) {
@@ -1814,7 +1814,7 @@ void Marisa::update_action()
             velocity_y = 8.0f;
             acceleration_y = 0.5f;
             float params[3] = {60.0f, 0.0f, 0.0f};
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 60);
             charge_card_gauge(50);
             spawn_offset(MarisaObjectShotC, 30, 30.0, params, 3);
@@ -1845,7 +1845,7 @@ void Marisa::update_action()
             return;
         }
         if (sequence_index == 2 && !frame_timer && frame_index == 2) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             orbit_attack_ticks = 40;
             orbit_command = PICK_ORBITER_TO_FIRE;
             flag_0 = 1;
@@ -1857,7 +1857,7 @@ void Marisa::update_action()
         if (advance_animation())
             set_action(FighterCrouch);
         if (sequence_index == 2 && !frame_timer && frame_index == 2) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             orbit_attack_ticks = 40;
             orbit_command = PICK_ORBITER_TO_FIRE;
             flag_0 = 1;
@@ -1882,7 +1882,7 @@ void Marisa::update_action()
             return;
         }
         if (sequence_index == 2 && !frame_timer && frame_index == 2) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             velocity_x = -6.0f;
             velocity_y = 6.0f;
             acceleration_y = 0.5f;
@@ -1902,7 +1902,7 @@ void Marisa::update_action()
             consume_spirit(200, 120);
             orbit_attack_ticks = 60;
             orbit_command = FIRE_ORBITER_BEAMS;
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
         }
         if (advance_animation())
@@ -1916,7 +1916,7 @@ void Marisa::update_action()
         if (advance_animation())
             set_action(FighterCrouch);
         if (sequence_index == 2 && !frame_timer && frame_index == 2) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             orbit_attack_ticks = 60;
             orbit_command = FIRE_ORBITER_BEAMS;
             flag_0 = 1;
@@ -1938,7 +1938,7 @@ void Marisa::update_action()
         }
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             orbit_attack_ticks = 60;
             orbit_command = FIRE_ORBITER_BEAMS;
             charge_card_gauge(50);
@@ -1981,8 +1981,8 @@ void Marisa::update_action()
                 spawn_offset(MarisaObjectWitchLeyLineA, -95, 100.0, params, 3);
             }
             if (attack_state.collision_result != 0 &&
-                attack_state.collision_result != th105::CollisionHitConfirm &&
-                attack_state.collision_result != th105::CollisionReversalContact) {
+                attack_state.collision_result != CollisionHitConfirm &&
+                attack_state.collision_result != CollisionReversalContact) {
                 next_sequence_block();
                 velocity_x = -5.0f;
                 velocity_y = 10.0f;
@@ -2240,10 +2240,10 @@ void Marisa::update_action()
             velocity_x = 7.0f;
             velocity_y = 30.0f;
             acceleration_y = 0.5f;
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         }
         if (entry(3))
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         return;
     case MarisaSkillBaskySweeper + SkillStrong:
         if (!sequence_index || sequence_index == 4)
@@ -2276,10 +2276,10 @@ void Marisa::update_action()
             velocity_x = 25.0f;
             velocity_y = 20.0f;
             acceleration_y = 0.5f;
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         }
         if (entry(3))
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         return;
     case MarisaSkillStellarMissile:
         resolve_stage_surface_landing_transition();
@@ -2293,7 +2293,7 @@ void Marisa::update_action()
             play_character_sound(30);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         }
         return;
     case MarisaSkillStellarMissile + SkillStrong:
@@ -2308,7 +2308,7 @@ void Marisa::update_action()
             play_character_sound(30);
             consume_spirit(200, 120);
             charge_card_gauge(50);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         }
         return;
     case MarisaSkillGroundStardust:
@@ -2325,7 +2325,7 @@ void Marisa::update_action()
         if (!sequence_index && !frame_timer && frame_index == 5) {
             charge_card_gauge(50);
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3] = {4.0f, 0.0f, 0.0f};
             spawn_offset(MarisaObjectGroundStardust, 70, 165.0, params, 3);
             play_character_sound(7);
@@ -2349,7 +2349,7 @@ void Marisa::update_action()
         if (!sequence_index && !frame_timer && frame_index == 5) {
             charge_card_gauge(50);
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3] = {10.0f, 0.0f, 0.0f};
             spawn_offset(MarisaObjectGroundStardust, 70, 165.0, params, 3);
             play_character_sound(7);
@@ -2385,7 +2385,7 @@ void Marisa::update_action()
             velocity_x = -4.0f;
             velocity_y = 8.0f;
             acceleration_y = 0.5f;
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3] = {0.0f, 0.0f, 1.0f};
             spawn_offset(MarisaObjectGroundStardust, 30, 62.0, params, 3);
             consume_spirit(200, 120);
@@ -2406,7 +2406,7 @@ void Marisa::update_action()
         if (!sequence_index && !frame_timer && frame_index == 5) {
             charge_card_gauge(50);
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params = 0.0f;
             spawn_offset(MarisaObjectDevildomTorchB, 70, 165.0, &params, 1);
             play_character_sound(7);
@@ -2443,7 +2443,7 @@ void Marisa::update_action()
                 return;
             }
             if (!frame_timer && frame_index == 6) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(7);
                 velocity_x = -4.0f;
                 velocity_y = 8.0f;
@@ -2669,7 +2669,7 @@ void Marisa::update_action()
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             {
                 charge_card_gauge(50);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(29);
             }
             aim_short(-10, 10);
@@ -2714,7 +2714,7 @@ void Marisa::update_action()
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             {
                 charge_card_gauge(50);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(29);
             }
             aim_short(-10, 10);
@@ -2771,7 +2771,7 @@ void Marisa::update_action()
             aim_short(-10, 10);
             {
                 play_character_sound(29);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
             }
             consume_spirit(200, 60);
             charge_card_gauge(50);
@@ -2832,7 +2832,7 @@ void Marisa::update_action()
             aim_short(-10, 10);
             {
                 play_character_sound(29);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
             }
             consume_spirit(200, 60);
             charge_card_gauge(50);
@@ -2880,7 +2880,7 @@ void Marisa::update_action()
             button_held = 0;
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             charge_card_gauge(50);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(34);
             consume_spirit(200, 60);
             float params[3] = {30.0f, 0.0f, 4.0f};
@@ -2953,7 +2953,7 @@ void Marisa::update_action()
             button_held = 0;
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             charge_card_gauge(50);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(34);
             consume_spirit(200, 60);
             float params[3] = {45.0f, 0.0f, 4.0f};
@@ -3037,7 +3037,7 @@ void Marisa::update_action()
             button_held = 0;
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             charge_card_gauge(50);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(34);
             consume_spirit(200, 60);
             float params[3] = {30.0f, 0.0f, 4.0f};
@@ -3127,7 +3127,7 @@ void Marisa::update_action()
             button_held = 0;
         if (sequence_index == 2 && frame_index == 2 && !frame_timer) {
             charge_card_gauge(50);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(34);
             consume_spirit(200, 60);
             float params[3] = {45.0f, 0.0f, 4.0f};
@@ -3403,16 +3403,16 @@ void Marisa::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index < 2)
             show_spell_background(5, 2);
-        if (attack_state.collision_result == th105::CollisionHitConfirm && !flag_1) {
+        if (attack_state.collision_result == CollisionHitConfirm && !flag_1) {
             flag_1 = 1;
             play_character_sound(14);
         }
         if (sequence_index == 1) {
             if ((classify_fighter_x_boundary() != 0 &&
-                 attack_state.collision_result != th105::CollisionHitConfirm &&
+                 attack_state.collision_result != CollisionHitConfirm &&
                  ((facing == 1 && position_x > 640.0f) || (facing == -1 && position_x < 640.0f))) ||
                 (!attack_state.remaining_hits &&
-                 attack_state.collision_result == th105::CollisionGuardContact)) {
+                 attack_state.collision_result == CollisionGuardContact)) {
                 next_sequence_block();
                 velocity_x = -2.5f;
                 velocity_y = 15.0f;

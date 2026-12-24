@@ -11,7 +11,7 @@ void AnimationObject::render_main()
 
     prepare_render_transform();
 
-    th105::FrameData *const frame = render_frame;
+    FrameData *const frame = render_frame;
     switch (static_cast<signed char>(frame->render_style)) {
     case PAT_FRAME_DOUBLE_SCALE:
         g_renderer.set_blend_mode(RenderBlendAlpha);

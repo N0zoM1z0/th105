@@ -37,7 +37,7 @@ void PatchouliObject::update_action()
             return;
         }
         if (position_x < -100.0 || position_y > 1240.0 || position_y < -240.0 ||
-            attack_state.collision_result == th105::CollisionClashOverpowered) {
+            attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -167,7 +167,7 @@ void PatchouliObject::update_action()
         return;
     }
     case PatchouliObjectShotC: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -373,7 +373,7 @@ void PatchouliObject::update_action()
         return;
     }
     case PatchouliObjectSummerRed: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -565,7 +565,7 @@ void PatchouliObject::update_action()
         return;
     }
     case PatchouliObjectSummerFlame: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -730,7 +730,7 @@ void PatchouliObject::update_action()
         return;
     }
     case PatchouliObjectCondensedBubble: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1010,7 +1010,7 @@ void PatchouliObject::update_action()
         return;
     }
     case PatchouliObjectSpringWind: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1074,7 +1074,7 @@ void PatchouliObject::update_action()
         return;
     }
     case PatchouliObjectFlashOfSpring: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1193,8 +1193,8 @@ void PatchouliObject::update_action()
             spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x - 50 * facing,
                                             position_y, facing, 1, params, 3);
             if (owner_character->skill_levels[PatchouliLevelFlashOfSpring] >= 3 &&
-                (attack_state.collision_result == th105::CollisionClashInterrupted ||
-                 attack_state.collision_result == th105::CollisionClashResisted)) {
+                (attack_state.collision_result == CollisionClashInterrupted ||
+                 attack_state.collision_result == CollisionClashResisted)) {
                 float burst[3] = {0.0f, 0.5f, 6.0f};
                 spawn_unparented_related_object(PatchouliObjectFlashOfSpring, position_x,
                                                 position_y, facing, 1, burst, 3);
@@ -1364,7 +1364,7 @@ void PatchouliObject::update_action()
         return;
     }
     case PatchouliObjectAutumnEdge: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1490,9 +1490,9 @@ void PatchouliObject::update_action()
                  0.5) *
                     spawn_params[SpawnParamSpeed]);
             if (state_0 == 0) {
-                if (attack_state.collision_result == th105::CollisionHitConfirm ||
-                    attack_state.collision_result == th105::CollisionHitBelowReactionThreshold ||
-                    attack_state.collision_result == th105::CollisionGuardContact) {
+                if (attack_state.collision_result == CollisionHitConfirm ||
+                    attack_state.collision_result == CollisionHitBelowReactionThreshold ||
+                    attack_state.collision_result == CollisionGuardContact) {
                     if (owner_character->skill_levels[PatchouliLevelAutumnEdge] >= 4) {
                         owner_character->linked_shot_redirect_ticks = 2;
                         state_0 = 1;
@@ -1553,7 +1553,7 @@ void PatchouliObject::update_action()
         return;
     }
     case PatchouliObjectAutumnBlade: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1620,7 +1620,7 @@ void PatchouliObject::update_action()
         return;
     }
     case PatchouliObjectUnlistedSkillSlot4: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1663,7 +1663,7 @@ void PatchouliObject::update_action()
             rotation_z = spawn_params[SpawnParamHeading];
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
             if (attack_state.collision_result != 0 &&
-                attack_state.collision_result == th105::CollisionGrazed) {
+                attack_state.collision_result == CollisionGrazed) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -1704,7 +1704,7 @@ void PatchouliObject::update_action()
         return;
     }
     case PatchouliObjectDoyouSpear: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1828,7 +1828,7 @@ void PatchouliObject::update_action()
         return;
     }
     case PatchouliObjectEmeraldCity: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1938,7 +1938,7 @@ void PatchouliObject::update_action()
     case PatchouliObjectMelee: {
         {
             int collision = attack_state.collision_result;
-            if (collision == th105::CollisionClashOverpowered) {
+            if (collision == CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -2291,7 +2291,7 @@ void PatchouliObject::update_action()
     case PatchouliObjectNoachianDeluge: {
         {
             int collision = attack_state.collision_result;
-            if (collision == th105::CollisionClashOverpowered) {
+            if (collision == CollisionClashOverpowered) {
                 retire();
                 return;
             }
@@ -2370,7 +2370,7 @@ void PatchouliObject::update_action()
         }
     }
     case PatchouliObjectElementalHarvester: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -3773,7 +3773,7 @@ void PatchouliObject::update_action()
         return;
     }
     case PatchouliStoryObjectAkibaSummer: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }

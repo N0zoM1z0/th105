@@ -407,7 +407,7 @@ void Udonge::finalize_action()
         work_short_1 = 0;
         work_short_3 = 0;
         velocity_x *= 0.25f;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         button_held = 1;
         velocity_y = 0.25f * velocity_y;
         acceleration_y = 0.0f;
@@ -556,7 +556,7 @@ void Udonge::finalize_action()
     case UdongeSpellLunaticRedEyes + SpellAirborne:
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
     case UdongeSpellCrownVision:

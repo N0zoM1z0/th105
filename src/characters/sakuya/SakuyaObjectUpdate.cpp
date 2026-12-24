@@ -18,17 +18,17 @@
 using namespace th105;
 
 namespace th105 {
-#define BLOCKED_GRAZED_OR_CLASHED                                         \
-    (attack_state.collision_result == th105::CollisionGuardContact ||     \
-     attack_state.collision_result == th105::CollisionClashInterrupted || \
-     attack_state.collision_result == th105::CollisionGrazed ||           \
-     attack_state.collision_result == th105::CollisionClashResisted)
-#define BLOCKED_GRAZED_CLASHED_OR_WEAK_HIT                                         \
-    (attack_state.collision_result == th105::CollisionGuardContact ||              \
-     attack_state.collision_result == th105::CollisionClashInterrupted ||          \
-     attack_state.collision_result == th105::CollisionHitBelowReactionThreshold || \
-     attack_state.collision_result == th105::CollisionGrazed ||                    \
-     attack_state.collision_result == th105::CollisionClashResisted)
+#define BLOCKED_GRAZED_OR_CLASHED                                  \
+    (attack_state.collision_result == CollisionGuardContact ||     \
+     attack_state.collision_result == CollisionClashInterrupted || \
+     attack_state.collision_result == CollisionGrazed ||           \
+     attack_state.collision_result == CollisionClashResisted)
+#define BLOCKED_GRAZED_CLASHED_OR_WEAK_HIT                                  \
+    (attack_state.collision_result == CollisionGuardContact ||              \
+     attack_state.collision_result == CollisionClashInterrupted ||          \
+     attack_state.collision_result == CollisionHitBelowReactionThreshold || \
+     attack_state.collision_result == CollisionGrazed ||                    \
+     attack_state.collision_result == CollisionClashResisted)
 #define PARENTED(a, l, c) \
     spawn_parented_related_object(a, position_x, position_y, facing, l, params, c)
 
@@ -92,7 +92,7 @@ void SakuyaObject::update_action()
     float *params;
     switch (current_action) {
     case SakuyaObjectShot6B:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         if (sequence_index <= 2) {
             if (frame_index < 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 2))
@@ -102,11 +102,10 @@ void SakuyaObject::update_action()
             else
                 velocity_y -= 0.5;
             spawn_params[SpawnParamSpeed] += 0.5;
-            if (frame_index < 2 &&
-                (attack_state.collision_result == th105::CollisionGrazed ||
-                 attack_state.collision_result == th105::CollisionGuardContact ||
-                 attack_state.collision_result == th105::CollisionClashInterrupted ||
-                 attack_state.collision_result == th105::CollisionClashResisted)) {
+            if (frame_index < 2 && (attack_state.collision_result == CollisionGrazed ||
+                                    attack_state.collision_result == CollisionGuardContact ||
+                                    attack_state.collision_result == CollisionClashInterrupted ||
+                                    attack_state.collision_result == CollisionClashResisted)) {
                 owner_character->play_character_sound(3);
                 set_sequence_frame(2);
                 const double scale = 0.5 - RANDOM_FLOAT(30) * 0.01f;
@@ -136,10 +135,9 @@ void SakuyaObject::update_action()
                 DEACTIVATE_AND_RETURN();
             if (frame_timer == 0 && frame_index == 0)
                 replace_secondary_animation(994, 4.0f, 5, 2, RenderBlendAdditive);
-            if (frame_index < 2 &&
-                (attack_state.collision_result == th105::CollisionGuardContact ||
-                 attack_state.collision_result == th105::CollisionClashInterrupted ||
-                 attack_state.collision_result == th105::CollisionClashResisted)) {
+            if (frame_index < 2 && (attack_state.collision_result == CollisionGuardContact ||
+                                    attack_state.collision_result == CollisionClashInterrupted ||
+                                    attack_state.collision_result == CollisionClashResisted)) {
                 owner_character->play_character_sound(3);
                 set_sequence_frame(2);
                 release_secondary_animation_renderer();
@@ -163,7 +161,7 @@ void SakuyaObject::update_action()
             --active;
         return;
     case SakuyaObjectShotCA:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
@@ -214,7 +212,7 @@ void SakuyaObject::update_action()
             --active;
         return;
     case SakuyaObjectShot2C:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
@@ -274,7 +272,7 @@ void SakuyaObject::update_action()
         }
         return;
     case SakuyaObjectShotCB:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         // The frame-index-1 update is shared; both alpha calls remain.
         switch (sequence_index) {
@@ -398,7 +396,7 @@ void SakuyaObject::update_action()
         }
         return;
     case 804: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+        if (attack_state.collision_result == CollisionClashOverpowered ||
             (owner_character->current_action > FighterLastBeforeHitReaction &&
              owner_character->current_action < FighterStandingGuardFirst && sequence_index == 0)) {
             --active;
@@ -425,7 +423,7 @@ void SakuyaObject::update_action()
                 spawn_params[SpawnParamSpeed] += 2.5;
                 rotation_z = spawn_params[SpawnParamHeading];
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-                if (attack_state.collision_result == th105::CollisionGrazed) {
+                if (attack_state.collision_result == CollisionGrazed) {
                     ++attack_state.remaining_hits;
                     attack_state.collision_result = 0;
                 }
@@ -471,7 +469,7 @@ void SakuyaObject::update_action()
         return;
     }
     case SakuyaObjectCloseUpMagicChild: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+        if (attack_state.collision_result == CollisionClashOverpowered ||
             (owner_character->current_action > FighterLastBeforeHitReaction &&
              owner_character->current_action < FighterStandingGuardFirst && frame_index < 2)) {
             --active;
@@ -489,7 +487,7 @@ void SakuyaObject::update_action()
             if (pace_0 < 0)
                 pace_0 = 0;
 
-            th105::Character *owner = owner_character;
+            Character *owner = owner_character;
             double cosine =
                 lookup_orientation_cosine_quantized_abs(spawn_params[SpawnParamHeading]);
             position_x = cosine * radius_1 * facing + owner->position_x;
@@ -519,7 +517,7 @@ void SakuyaObject::update_action()
 
             float params[3] = {spawn_params[SpawnParamHeading], 0, 3};
             spawn_close_up_magic_child(*this, params);
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -605,7 +603,7 @@ void SakuyaObject::update_action()
             --active;
         return;
     case SakuyaObjectBounceNoBounce:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered || is_outside_wide())
+        if (attack_state.collision_result == CollisionClashOverpowered || is_outside_wide())
             DEACTIVATE_AND_RETURN();
         if (sequence_index <= 2 && frame_index < 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 3))
             DEACTIVATE_AND_RETURN();
@@ -678,7 +676,7 @@ void SakuyaObject::update_action()
         STEP_POSITION();
         DEACTIVATE_AFTER_LAST_FRAME();
     case SakuyaObjectMagicStarSword:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0)
             replace_secondary_animation(994, 6.0f, 30, 2, RenderBlendAdditive);
@@ -688,10 +686,10 @@ void SakuyaObject::update_action()
                     DEACTIVATE_AND_RETURN();
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
                 count_projectile_graze(10);
-                if (attack_state.collision_result == th105::CollisionGuardContact ||
-                    attack_state.collision_result == th105::CollisionClashInterrupted ||
-                    attack_state.collision_result == th105::CollisionHitBelowReactionThreshold ||
-                    attack_state.collision_result == th105::CollisionClashResisted) {
+                if (attack_state.collision_result == CollisionGuardContact ||
+                    attack_state.collision_result == CollisionClashInterrupted ||
+                    attack_state.collision_result == CollisionHitBelowReactionThreshold ||
+                    attack_state.collision_result == CollisionClashResisted) {
                     release_secondary_animation_renderer();
                     next_sequence_frame();
                     owner_character->play_character_sound(3);
@@ -894,7 +892,7 @@ void SakuyaObject::update_action()
             --active;
         return;
     case SakuyaObjectSquareRicochet:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+        if (attack_state.collision_result == CollisionClashOverpowered ||
             (sequence_index <= 2 && frame_index < 2 &&
              scatter_if_owner_hit(ScatterOnOwnerAirHit, 3, 5)))
             DEACTIVATE_AND_RETURN();
@@ -996,7 +994,7 @@ void SakuyaObject::update_action()
         STEP_POSITION();
         DEACTIVATE_AFTER_LAST_FRAME();
     case SakuyaObjectRikenNoKen:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
@@ -1070,7 +1068,7 @@ void SakuyaObject::update_action()
             --active;
         return;
     case SakuyaObjectPerfectMaidA:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
@@ -1193,7 +1191,7 @@ void SakuyaObject::update_action()
             --active;
         return;
     case SakuyaObjectKillingDoll:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         if (sequence_index == 0) {
             spawn_params[SpawnParamSpeed] -= 2.0;
@@ -1280,7 +1278,7 @@ void SakuyaObject::update_action()
         STEP_POSITION();
         DEACTIVATE_AFTER_LAST_FRAME();
     case SakuyaObjectNightMistMurderer:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             --active;
             return;
         }
@@ -1413,7 +1411,7 @@ void SakuyaObject::update_action()
             --active;
         return;
     case SakuyaObjectSilverBound:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered || is_outside_wide())
+        if (attack_state.collision_result == CollisionClashOverpowered || is_outside_wide())
             DEACTIVATE_AND_RETURN();
         if (sequence_index <= 2) {
             if (frame_index == 0) {
@@ -1491,7 +1489,7 @@ void SakuyaObject::update_action()
         STEP_POSITION();
         DEACTIVATE_AFTER_LAST_FRAME();
     case SakuyaObjectEternalMeek:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         if (sequence_index == 0) {
             if (frame_index == 0)
@@ -1500,10 +1498,10 @@ void SakuyaObject::update_action()
                 velocity_y -= 0.5;
             spawn_params[SpawnParamSpeed] += 0.5;
             if (frame_index < 2 &&
-                (attack_state.collision_result == th105::CollisionGrazed ||
-                 attack_state.collision_result == th105::CollisionGuardContact ||
-                 attack_state.collision_result == th105::CollisionClashInterrupted ||
-                 attack_state.collision_result == th105::CollisionHitBelowReactionThreshold)) {
+                (attack_state.collision_result == CollisionGrazed ||
+                 attack_state.collision_result == CollisionGuardContact ||
+                 attack_state.collision_result == CollisionClashInterrupted ||
+                 attack_state.collision_result == CollisionHitBelowReactionThreshold)) {
                 set_sequence_frame(2);
                 velocity_x = -velocity_x * (0.5 - RANDOM_FLOAT(30) * 0.01f);
                 velocity_y = static_cast<float>(RANDOM_FLOAT(30) * 0.1f) + 5.0;
@@ -1524,9 +1522,9 @@ void SakuyaObject::update_action()
             spawn_params[SpawnParamSpeed] += 0.5;
             if (frame_index < 2) {
                 count_projectile_graze(0);
-                if (attack_state.collision_result == th105::CollisionGuardContact ||
-                    attack_state.collision_result == th105::CollisionClashInterrupted ||
-                    attack_state.collision_result == th105::CollisionHitBelowReactionThreshold) {
+                if (attack_state.collision_result == CollisionGuardContact ||
+                    attack_state.collision_result == CollisionClashInterrupted ||
+                    attack_state.collision_result == CollisionHitBelowReactionThreshold) {
                     set_sequence_frame(2);
                     velocity_x = -velocity_x * (0.5 - RANDOM_FLOAT(30) * 0.01f);
                     velocity_y = static_cast<float>(RANDOM_FLOAT(30) * 0.1f) + 5.0;
@@ -1555,7 +1553,7 @@ void SakuyaObject::update_action()
             DEACTIVATE_AND_RETURN();
         DEACTIVATE_AFTER_LAST_FRAME();
     case SakuyaObjectLuminesRicochet:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         if (sequence_index == 0) {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0)
@@ -1645,7 +1643,7 @@ void SakuyaObject::update_action()
         STEP_POSITION();
         DEACTIVATE_AFTER_LAST_FRAME();
     case SakuyaObjectStopwatch:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
@@ -1760,7 +1758,7 @@ void SakuyaObject::update_action()
         }
         DEACTIVATE_AFTER_LAST_FRAME();
     case SakuyaStoryObjectSilverBound:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered || is_outside_wide())
+        if (attack_state.collision_result == CollisionClashOverpowered || is_outside_wide())
             DEACTIVATE_AND_RETURN();
         if (sequence_index <= 2) {
             if (frame_index == 0) {
@@ -1858,7 +1856,7 @@ void SakuyaObject::update_action()
         STEP_POSITION();
         DEACTIVATE_AFTER_LAST_FRAME();
     case SakuyaStoryObjectStopwatch:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0: {
@@ -2006,7 +2004,7 @@ void SakuyaObject::update_action()
         }
         break;
     case Sakuya::TIME_STOP_KNIFE_VOLLEY:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:
@@ -2101,7 +2099,7 @@ void SakuyaObject::update_action()
             --active;
         return;
     case Sakuya::TIME_STOP_KNIFE_RING:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered)
+        if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         switch (sequence_index) {
         case 0:

@@ -28,7 +28,7 @@ void AyaObject::update_action()
     float scale;
     switch (current_action) {
     case AyaObjectShotB:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -64,7 +64,7 @@ void AyaObject::update_action()
         return;
 
     case AyaObjectShotC: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -80,7 +80,7 @@ void AyaObject::update_action()
                 spawn_unparented_related_object(AyaObjectShotC, position_x, position_y, facing, 1,
                                                 params, 3);
             }
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 5) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 5) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -119,7 +119,7 @@ void AyaObject::update_action()
     }
 
     case AyaObjectShot6C:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -130,7 +130,7 @@ void AyaObject::update_action()
             }
         }
         if (sequence_index == 0) {
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 10) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 10) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -159,13 +159,13 @@ void AyaObject::update_action()
         return;
 
     case AyaObjectShot2B: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+        if (attack_state.collision_result == CollisionClashOverpowered ||
             (!sequence_index && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 10))) {
             retire();
             return;
         }
         if (sequence_index == 0) {
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 5) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 5) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -211,7 +211,7 @@ void AyaObject::update_action()
     }
 
     case AyaObjectShippuusen: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -221,7 +221,7 @@ void AyaObject::update_action()
         }
         short const sequence = sequence_index;
         if (sequence == 0 || sequence == 2) {
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 10) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 10) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -244,7 +244,7 @@ void AyaObject::update_action()
             }
         }
         if (sequence_index == 1) {
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 20) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 20) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -288,7 +288,7 @@ void AyaObject::update_action()
     }
 
     case AyaObjectReppuusen: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -306,7 +306,7 @@ void AyaObject::update_action()
                                                       static_cast<unsigned char>(facing), 1, params,
                                                       3);
             }
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 15) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 15) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -346,7 +346,7 @@ void AyaObject::update_action()
     }
 
     case AyaObjectUnlistedSkill: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -388,7 +388,7 @@ void AyaObject::update_action()
                 retire();
                 return;
             }
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 10) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 10) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -421,7 +421,7 @@ void AyaObject::update_action()
     }
 
     case AyaObjectShissoufuubi: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -460,7 +460,7 @@ void AyaObject::update_action()
     }
 
     case AyaObjectShissouYuubi: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -500,7 +500,7 @@ void AyaObject::update_action()
     }
 
     case AyaObjectTenguNameshi: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -517,7 +517,7 @@ void AyaObject::update_action()
                 spawn_unparented_related_object(AyaObjectTenguNameshi, position_x, position_y,
                                                 facing, 1, params, 3);
             }
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 10) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 10) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -571,7 +571,7 @@ void AyaObject::update_action()
         return;
 
     case AyaObjectTenguTachiTsumuji: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -627,7 +627,7 @@ void AyaObject::update_action()
             color_alpha = current_alpha - 15;
         }
         if (sequence_index == 4 || sequence_index == 6) {
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 20) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 20) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -665,7 +665,7 @@ void AyaObject::update_action()
     }
 
     case AyaObjectTenguDownburst: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -713,13 +713,13 @@ void AyaObject::update_action()
             velocity_x -= 0.5;
             if (velocity_x < 10.0f)
                 velocity_x = 10.0f;
-            if (attack_state.collision_result == th105::CollisionClashOverpowered ||
+            if (attack_state.collision_result == CollisionClashOverpowered ||
                 position_x > 1480.0f || position_x < -200.0f ||
                 scatter_if_owner_hit(ScatterOnOwnerHit, 2, 5)) {
                 retire();
                 return;
             }
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 20) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 20) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -773,7 +773,7 @@ void AyaObject::update_action()
     }
 
     case AyaObjectTenguDrum: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -790,7 +790,7 @@ void AyaObject::update_action()
                 spawn_unparented_related_object(AyaObjectTenguDrum, position_x, position_y, facing,
                                                 1, params, 3);
             }
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -847,7 +847,7 @@ void AyaObject::update_action()
     }
 
     case AyaObjectAnyaNoTsubute:
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -945,7 +945,7 @@ void AyaObject::update_action()
                 spawn_unparented_related_object(AyaObjectKamaitachiBailing, position_x, position_y,
                                                 facing, 1, params, 3);
             }
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 if (++graze_count >= 5) {
                     retire();
                     return;
@@ -995,7 +995,7 @@ void AyaObject::update_action()
                 velocity_x = 0.0f;
         }
         if (sequence_index == 1) {
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -1029,7 +1029,7 @@ void AyaObject::update_action()
             }
         }
         if (sequence_index == 1) {
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -1158,7 +1158,7 @@ void AyaObject::update_action()
     }
 
     case AyaObjectTenguMacroburst: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1206,7 +1206,7 @@ void AyaObject::update_action()
             color_alpha = current_alpha - 15;
         }
         if (sequence_index == 4) {
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 20) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 20) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -1236,7 +1236,7 @@ void AyaObject::update_action()
             position_y += velocity_y;
         }
         if (sequence_index == 6) {
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 5) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 5) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -1294,7 +1294,7 @@ void AyaObject::update_action()
                 spawn_unparented_related_object(AyaObjectUnlistedSpell204, position_x, position_y,
                                                 facing, 1, params, 3);
             }
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -1336,7 +1336,7 @@ void AyaObject::update_action()
             if (!(sequence_time % 5)) {
                 emit_effect(CommonEffectSmokeB, position_x, 0.0f, facing, -1);
             }
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -1636,7 +1636,7 @@ void AyaObject::update_action()
             return;
         case 3:
             count_recoverable_clash(2);
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 5) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 5) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -1686,7 +1686,7 @@ void AyaObject::update_action()
     }
 
     case AyaStoryObjectHyouyouSen: {
-        if (attack_state.collision_result == th105::CollisionClashOverpowered) {
+        if (attack_state.collision_result == CollisionClashOverpowered) {
             retire();
             return;
         }
@@ -1703,7 +1703,7 @@ void AyaObject::update_action()
             bend_1 -= 2.0;
             if (bend_1 < 0.0f)
                 bend_1 = 0.0f;
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 5) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 5) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -1753,7 +1753,7 @@ void AyaObject::update_action()
                 spawn_unparented_related_object(AyaStoryObjectHyouyouSen, position_x, position_y,
                                                 facing, 1, params, 3);
             }
-            if (attack_state.collision_result == th105::CollisionGrazed && ++graze_count < 20) {
+            if (attack_state.collision_result == CollisionGrazed && ++graze_count < 20) {
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
             }
@@ -1814,7 +1814,7 @@ void AyaObject::update_action()
                 velocity_x = 0.0f;
         }
         if (sequence_index == 1) {
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -1874,7 +1874,7 @@ void AyaObject::update_action()
                 retire();
                 return;
             }
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -1892,7 +1892,7 @@ void AyaObject::update_action()
                 retire();
                 return;
             }
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -1923,7 +1923,7 @@ void AyaObject::update_action()
                 retire();
                 return;
             }
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;
@@ -1998,7 +1998,7 @@ void AyaObject::update_action()
                 retire();
                 return;
             }
-            if (attack_state.collision_result == th105::CollisionGrazed) {
+            if (attack_state.collision_result == CollisionGrazed) {
                 ++graze_count;
                 ++attack_state.remaining_hits;
                 attack_state.collision_result = 0;

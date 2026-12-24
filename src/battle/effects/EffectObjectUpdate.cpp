@@ -170,13 +170,13 @@ void EffectObject::update_action()
         FINISH;
     case CommonEffectGraze:
         if (sequence_time == 0) {
-            play_shared_sound(th105::SystemSoundGraze);
+            play_shared_sound(SystemSoundGraze);
             BURST(3, CommonEffectParticleA);
         }
         FINISH;
     case CommonEffectBorderCrash: {
         if (sequence_time == 0) {
-            play_shared_sound(th105::SystemSoundBorderCrash);
+            play_shared_sound(SystemSoundBorderCrash);
             emit_effect(CommonEffectRingAAlternate, position_x, position_y,
                         static_cast<unsigned char>(facing), 1);
             BURST(16, CommonEffectParticleA);
@@ -197,7 +197,7 @@ void EffectObject::update_action()
     }
     case CommonEffectCounterBanner: {
         if (sequence_time == 0) {
-            play_shared_sound(th105::SystemSoundCounter);
+            play_shared_sound(SystemSoundCounter);
             emit_effect(CommonEffectRingAAlternate, position_x, position_y,
                         static_cast<unsigned char>(facing), 1);
             BURST(8, CommonEffectParticleA);
@@ -223,7 +223,7 @@ void EffectObject::update_action()
     }
     case CommonEffectRecover:
         if (sequence_time == 0)
-            play_shared_sound(th105::SystemSoundRecover);
+            play_shared_sound(SystemSoundRecover);
         scale_x += 0.3f;
         scale_y += 0.3f;
         if (color_alpha <= 20)
@@ -234,7 +234,7 @@ void EffectObject::update_action()
         FINISH;
     case CommonEffectShockwave: {
         if (sequence_time == 0) {
-            play_shared_sound(th105::SystemSoundShockwave);
+            play_shared_sound(SystemSoundShockwave);
             emit_effect(CommonEffectRecoverAlternate, position_x, position_y,
                         static_cast<unsigned char>(facing), 1);
         }
@@ -250,7 +250,7 @@ void EffectObject::update_action()
     }
     case CommonEffectSuperJump:
         if (sequence_time == 0) {
-            play_shared_sound(th105::SystemSoundRecover);
+            play_shared_sound(SystemSoundRecover);
             emit_effect(CommonEffectShockwaveAlternate, position_x, position_y,
                         static_cast<unsigned char>(facing), -1);
         }
@@ -259,7 +259,7 @@ void EffectObject::update_action()
         FINISH;
     case CommonEffectStoryCardDefeatBanner: {
         if (sequence_time == 0) {
-            play_shared_sound(th105::SystemSoundStoryCardDefeat);
+            play_shared_sound(SystemSoundStoryCardDefeat);
             emit_effect(CommonEffectRingAAlternate, position_x, position_y,
                         static_cast<unsigned char>(facing), 1);
             BURST(16, CommonEffectParticleA);
@@ -330,7 +330,7 @@ void EffectObject::update_action()
     }
     case CommonEffectGuardCancel: {
         if (sequence_time == 0)
-            play_shared_sound(th105::SystemSoundGuardCancel);
+            play_shared_sound(SystemSoundGuardCancel);
         unsigned char alpha = color_alpha;
         scale_x += 0.3f;
         scale_y += 0.3f;
@@ -358,7 +358,7 @@ void EffectObject::update_action()
     }
     case CommonEffectCardUse:
         if (sequence_time == 0)
-            play_shared_sound(th105::SystemSoundCardUse);
+            play_shared_sound(SystemSoundCardUse);
         if (frame_index == 0) {
             scale_x *= 0.8f;
             scale_y = scale_x;
@@ -448,7 +448,7 @@ void EffectObject::update_action()
         FINISH;
     case CommonEffectComboLimit:
     case CommonEffectComboLimitB: {
-        th105::Character *context = emitter_fighter();
+        Character *context = emitter_fighter();
         if (!context)
             KILL;
         position_x = context->position_x;
@@ -787,7 +787,7 @@ void EffectObject::update_action()
                     g_weather_timer -= 40;
                 else
                     g_weather_timer = 1;
-                play_shared_sound(th105::SystemSoundWeatherOrbAbsorbed);
+                play_shared_sound(SystemSoundWeatherOrbAbsorbed);
                 KILL;
             }
         }
@@ -821,7 +821,7 @@ void EffectObject::update_action()
                     g_weather_timer -= 5;
                 else
                     g_weather_timer = 1;
-                play_shared_sound(th105::SystemSoundWeatherOrbAbsorbed);
+                play_shared_sound(SystemSoundWeatherOrbAbsorbed);
                 KILL;
             }
         }

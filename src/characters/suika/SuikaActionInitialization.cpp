@@ -255,7 +255,7 @@ void Suika::finalize_action()
         carry_dash_momentum = 0;
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         return;
 
     case SuikaSkillJireiMitsu:
@@ -286,7 +286,7 @@ void Suika::finalize_action()
         zero_velocity_acceleration();
         attack_state.remaining_hits = 0;
         carry_dash_momentum = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         return;
 
     case SuikaSkillYoukiSo:
@@ -320,7 +320,7 @@ void Suika::finalize_action()
     case SuikaSkillSuiki:
     case SuikaSkillSuiki + SkillStrong:
         attack_state.skill_index = 3;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         button_held = 1;
         return;
@@ -328,7 +328,7 @@ void Suika::finalize_action()
     case SuikaSkillSoki:
     case SuikaSkillSoki + SkillStrong:
         attack_state.skill_index = 7;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_3 = 0;
         work_short_1 = 0;
@@ -349,7 +349,7 @@ void Suika::finalize_action()
         return;
 
     case FighterSkillActionLast:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         count_0 = 0;
         work_short_1 = 0;
@@ -359,7 +359,7 @@ void Suika::finalize_action()
 
     case SuikaSpellTogakushiyamaNage:
     case SuikaSpellTogakushiyamaNage + SpellAirborne:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_0 = 0;
         return;
@@ -420,13 +420,13 @@ void Suika::finalize_action()
     case FighterSpellActionFirst + 11:
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 
     case FighterSpellActionFirst + 12:
     case FighterSpellActionFirst + 15:
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         work_short_4 = 0;
         work_short_3 = 0;

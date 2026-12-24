@@ -18,7 +18,7 @@ void CharacterEx::update_shared_state()
         seal_aura_active = 0;
     }
 
-    th105::Character *const peer = attack_state.opponent;
+    Character *const peer = attack_state.opponent;
     if (peer->current_action >= FighterSpellActionFirst &&
         peer->current_action <= FighterSpellActionLast)
         opponent_in_spell_action = 1;
@@ -194,7 +194,7 @@ void CharacterEx::update_shared_state()
     case WEATHER_RIVER_MIST:
         if (current_action <= FighterSkillActionLast &&
             (current_action <= FighterHeldDazed - 1 || current_action >= FighterHeldRangeEnd)) {
-            th105::Character *const peer = attack_state.opponent;
+            Character *const peer = attack_state.opponent;
             const float delta_x = peer->position_x - position_x;
             const float absolute_delta_x = fabs(delta_x);
             float adjustment = (absolute_delta_x - 480.0) * 0.009999999776482582;

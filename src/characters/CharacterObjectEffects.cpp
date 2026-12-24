@@ -10,10 +10,6 @@
 
 #include <math.h>
 
-namespace th105 {
-
-} // namespace th105
-
 // Replace an eligible projectile with a burst and its flash during the order window.
 bool KomachiObject::spawn_burst_if_ordered()
 {
@@ -106,11 +102,11 @@ void *CharacterObjectEx<FighterType, ObjectType>::spawn_parented_related_object(
 }
 
 template <typename FighterType, typename ObjectType>
-th105::Character *
+Character *
 CharacterObjectEx<FighterType, ObjectType>::position_relative_to_owner_offsets(int x_offset,
                                                                                int y_offset)
 {
-    th105::Character *const owner = owner_character;
+    Character *const owner = owner_character;
     facing = owner->facing;
     position_x = (velocity_x + x_offset) * owner->facing + owner->position_x;
     position_y = owner->position_y + y_offset + velocity_y;
@@ -226,7 +222,7 @@ bool CharacterObjectEx<FighterType, ObjectType>::scatter_if_owner_hit(int scatte
         int, float, float, signed char, signed char, const float *, int);                        \
     template void *CharacterObjectEx<Fighter, Fighter##Object>::spawn_parented_related_object(   \
         int, float, float, signed char, signed char, const float *, int);                        \
-    template th105::Character *                                                                  \
+    template Character *                                                                         \
     CharacterObjectEx<Fighter, Fighter##Object>::position_relative_to_owner_offsets(int, int);   \
     template void                                                                                \
     CharacterObjectEx<Fighter, Fighter##Object>::update_ping_pong_motion_and_periodic_spawn();   \

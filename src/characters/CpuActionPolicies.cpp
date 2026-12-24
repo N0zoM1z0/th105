@@ -107,7 +107,7 @@ void Komachi::update_cpu_action_policy()
             break;
         }
         if (COMBO_ROLL_IN(75, 85) && spirit >= 400 &&
-            attack_state.collision_result != th105::CollisionHitConfirm) {
+            attack_state.collision_result != CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_B;
             break;
         }
@@ -116,7 +116,7 @@ void Komachi::update_cpu_action_policy()
             case KomachiCardRiverFlow:
                 if (((position_x > 960.0 && facing == 1) ||
                      (position_x < 300.0f && facing == -1)) &&
-                    attack_state.collision_result == th105::CollisionHitConfirm) {
+                    attack_state.collision_result == CollisionHitConfirm) {
                     input_bc = 2;
                     break;
                 }
@@ -130,13 +130,13 @@ void Komachi::update_cpu_action_policy()
                 break;
             case KomachiCardGrudgeJibakurei:
                 if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
-                    attack_state.collision_result == th105::CollisionHitConfirm) {
+                    attack_state.collision_result == CollisionHitConfirm) {
                     input_bc = 2;
                     break;
                 }
             case FighterSpellCardFirst + 12:
                 if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
-                    attack_state.collision_result == th105::CollisionHitConfirm)
+                    attack_state.collision_result == CollisionHitConfirm)
                     input_bc = 2;
                 break;
             }
@@ -166,7 +166,7 @@ void Komachi::update_cpu_action_policy()
             break;
         }
         if (COMBO_ROLL_IN(75, 85) && spirit >= 400 &&
-            attack_state.collision_result != th105::CollisionHitConfirm) {
+            attack_state.collision_result != CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_B;
             break;
         }
@@ -179,7 +179,7 @@ void Komachi::update_cpu_action_policy()
                 break;
             case KomachiCardGrudgeJibakurei:
             case FighterSpellCardFirst + 12:
-                if (attack_state.collision_result == th105::CollisionHitConfirm)
+                if (attack_state.collision_result == CollisionHitConfirm)
                     input_bc = 2;
                 break;
             }
@@ -227,19 +227,19 @@ void Komachi::update_cpu_action_policy()
             break;
         }
         if (COMBO_ROLL_IN(45, 55) && spirit >= 400 &&
-            attack_state.collision_result == th105::CollisionHitConfirm) {
+            attack_state.collision_result == CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_B;
             break;
         }
         if (COMBO_ROLL_IN(95, 100) && hand_count > 0) {
             switch (hand[0].record_id) {
             case KomachiCardMugenNoHazama:
-                if (attack_state.collision_result == th105::CollisionHitConfirm) {
+                if (attack_state.collision_result == CollisionHitConfirm) {
                     input_bc = 2;
                     break;
                 }
             case FighterSpellCardFirst + 12:
-                if (attack_state.collision_result == th105::CollisionHitConfirm)
+                if (attack_state.collision_result == CollisionHitConfirm)
                     input_bc = 2;
                 break;
             }
@@ -253,7 +253,7 @@ void Komachi::update_cpu_action_policy()
             PRESS_AND_BREAK(input_c, 0, 1)
         if (COMBO_ROLL_IN(95, 100) && hand_count > 0 &&
             hand[0].record_id == KomachiCardMugenNoHazama &&
-            attack_state.collision_result == th105::CollisionHitConfirm)
+            attack_state.collision_result == CollisionHitConfirm)
             input_bc = 2;
         break;
     case FighterAttackAA:
@@ -281,7 +281,7 @@ void Komachi::update_cpu_action_policy()
             break;
         }
         if (COMBO_ROLL_IN(75, 85) && spirit >= 400 &&
-            attack_state.collision_result != th105::CollisionHitConfirm) {
+            attack_state.collision_result != CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_B;
             break;
         }
@@ -290,7 +290,7 @@ void Komachi::update_cpu_action_policy()
             case KomachiCardRiverFlow:
                 if (((position_x > 960.0 && facing == 1) ||
                      (position_x < 300.0f && facing == -1)) &&
-                    attack_state.collision_result == th105::CollisionHitConfirm) {
+                    attack_state.collision_result == CollisionHitConfirm) {
                     input_bc = 2;
                     break;
                 }
@@ -304,13 +304,13 @@ void Komachi::update_cpu_action_policy()
                 break;
             case KomachiCardGrudgeJibakurei:
                 if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
-                    attack_state.collision_result == th105::CollisionHitConfirm) {
+                    attack_state.collision_result == CollisionHitConfirm) {
                     input_bc = 2;
                     break;
                 }
             case FighterSpellCardFirst + 12:
                 if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
-                    attack_state.collision_result == th105::CollisionHitConfirm)
+                    attack_state.collision_result == CollisionHitConfirm)
                     input_bc = 2;
                 break;
             }
@@ -382,7 +382,7 @@ void Komachi::update_cpu_action_policy()
             break;
         }
         if (COMBO_ROLL_IN(75, 80) && spirit >= 400 &&
-            attack_state.collision_result != th105::CollisionHitConfirm) {
+            attack_state.collision_result != CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_B;
             break;
         }
@@ -406,7 +406,7 @@ void Komachi::update_cpu_action_policy()
                 break;
             case FighterSpellCardFirst + 12:
                 if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
-                    attack_state.collision_result == th105::CollisionHitConfirm)
+                    attack_state.collision_result == CollisionHitConfirm)
                     input_bc = 2;
                 break;
             }
@@ -421,7 +421,7 @@ void Komachi::update_cpu_action_policy()
             break;
         }
         if (COMBO_ROLL_IN(45, 55) && spirit >= 400 &&
-            attack_state.collision_result == th105::CollisionHitConfirm) {
+            attack_state.collision_result == CollisionHitConfirm) {
             secondary_command_flags = COMMAND_214_B;
             break;
         }

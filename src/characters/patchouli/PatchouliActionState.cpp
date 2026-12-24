@@ -144,7 +144,7 @@ __forceinline void Patchouli::charge_effect(int xoff, double height)
 
 __forceinline void Patchouli::fan_shot_4b_emit(int xoff, double height, double spread)
 {
-    attack_state.collision_result = th105::CollisionHitConfirm;
+    attack_state.collision_result = CollisionHitConfirm;
     charge_card_gauge(10);
     float params[3] = {-15 * shots_1 + angle_2 + spread, 12.0f, 0.0f};
     spawn_offset(PatchouliObjectShot4B, xoff, height, params, 3);
@@ -198,7 +198,7 @@ __forceinline void Patchouli::burst_back_shot_b(int xoff, double height)
         if (!sequence_index) {
             float params[3];
             float n = 0.0f;
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             for (; n < 4.0f; n = n + 1.0) {
                 params[SpawnParamHeading] = n * 40.0 - 60.0;
                 params[SpawnParamSpeed] = 15.0f;
@@ -208,7 +208,7 @@ __forceinline void Patchouli::burst_back_shot_b(int xoff, double height)
         } else {
             float params[3];
             float n = 0.0f;
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             for (; n < 7.0f; n = n + 1.0) {
                 params[SpawnParamHeading] = n * 25.0 - 75.0;
                 params[SpawnParamSpeed] = 15.0f;
@@ -221,7 +221,7 @@ __forceinline void Patchouli::burst_back_shot_b(int xoff, double height)
 
 __forceinline void Patchouli::pair_shot_c_emit(int bound, double center, int xoff, double height)
 {
-    attack_state.collision_result = th105::CollisionHitConfirm;
+    attack_state.collision_result = CollisionHitConfirm;
     charge_card_gauge(5);
     float params[3] = {static_cast<float>(static_cast<unsigned>(selector_random_roll(bound))) -
                            center,
@@ -1823,7 +1823,7 @@ void Patchouli::update_action()
             if (!sequence_index) {
                 float params[3];
                 float n = 0.0f;
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 for (; n < 4.0f; n = n + 1.0) {
                     params[SpawnParamHeading] = n * 40.0 - 60.0;
                     params[SpawnParamSpeed] = 15.0f;
@@ -1833,7 +1833,7 @@ void Patchouli::update_action()
             } else {
                 float params[3];
                 float n = 0.0f;
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 for (; n < 7.0f; n = n + 1.0) {
                     params[SpawnParamHeading] = n * 25.0 - 75.0;
                     params[SpawnParamSpeed] = 15.0f;
@@ -1935,7 +1935,7 @@ void Patchouli::update_action()
         if (advance_animation())
             set_action(FighterStand);
         if (!frame_timer && frame_index == 5) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(1);
             // The packets are initialized before consume_spirit.
@@ -1984,7 +1984,7 @@ void Patchouli::update_action()
         if (!sequence_index && frame_index == 5 && !frame_timer) {
             play_character_sound(7);
             float params[3] = {10.0f, 15.0f, 9.0f};
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 48);
             charge_card_gauge(50);
             spawn_offset(PatchouliObjectShotC, 100, 56.0, params, 3);
@@ -2012,7 +2012,7 @@ void Patchouli::update_action()
         if (frame_timer)
             return;
         if (frame_index == 5) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 48);
             charge_card_gauge(50);
             play_character_sound(1);
@@ -2089,7 +2089,7 @@ void Patchouli::update_action()
             velocity_x = -4.0f;
             velocity_y = 8.0f;
             acceleration_y = 0.5f;
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 48);
             charge_card_gauge(50);
             float params[3];
@@ -2328,7 +2328,7 @@ void Patchouli::update_action()
         if (entry(1)) {
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(11);
         }
         return;
@@ -2355,7 +2355,7 @@ void Patchouli::update_action()
         if (entry(1)) {
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(11);
         }
         return;
@@ -2440,7 +2440,7 @@ void Patchouli::update_action()
             consume_spirit(200, 60);
             charge_card_gauge(50);
             play_character_sound(12);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         }
         return;
     case PatchouliSkillCondensedBubble + SkillStrong:
@@ -2456,7 +2456,7 @@ void Patchouli::update_action()
             consume_spirit(200, 60);
             charge_card_gauge(50);
             play_character_sound(12);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         }
         return;
     case PatchouliSkillSpringWind: {
@@ -2578,7 +2578,7 @@ void Patchouli::update_action()
             consume_spirit(200, 60);
             charge_card_gauge(50);
             play_character_sound(14);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         }
         return;
     case PatchouliSkillFlashOfSpring + SkillStrong:
@@ -2608,7 +2608,7 @@ void Patchouli::update_action()
             consume_spirit(200, 60);
             charge_card_gauge(50);
             play_character_sound(14);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         }
         return;
     case PatchouliSkillAutumnEdge:
@@ -2652,7 +2652,7 @@ void Patchouli::update_action()
         if (!sequence_index && !frame_timer && frame_index == 2) {
             charge_card_gauge(50);
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             state_0 = 1;
         }
         if (sequence_index == 2 && !frame_timer && frame_index == 1) {
@@ -2702,7 +2702,7 @@ void Patchouli::update_action()
         if (!sequence_index && !frame_timer && frame_index == 2) {
             charge_card_gauge(50);
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             state_0 = 1;
         }
         if (sequence_index == 2 && !frame_timer && frame_index == 1) {
@@ -2728,7 +2728,7 @@ void Patchouli::update_action()
             spawn_offset(PatchouliObjectAutumnBlade, 70, 110.0, params, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         }
         return;
     case PatchouliSkillAutumnBlade + SkillStrong:
@@ -2753,7 +2753,7 @@ void Patchouli::update_action()
             spawn_offset(PatchouliObjectAutumnBlade, 70, 110.0, params, 3);
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         }
         return;
     case PatchouliSkillAutumnBlade + SkillAirborne:
@@ -2784,7 +2784,7 @@ void Patchouli::update_action()
                 spawn_offset(PatchouliObjectAutumnBlade, 60, 110.0, params, 3);
                 consume_spirit(200, 60);
                 charge_card_gauge(50);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
             }
             if (!frame_timer && frame_index == 9)
                 acceleration_y = 0.5f;
@@ -2822,7 +2822,7 @@ void Patchouli::update_action()
                 spawn_offset(PatchouliObjectAutumnBlade, 60, 110.0, params, 3);
                 consume_spirit(200, 60);
                 charge_card_gauge(50);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
             }
             if (!frame_timer && frame_index == 9)
                 acceleration_y = 0.5f;
@@ -2857,7 +2857,7 @@ void Patchouli::update_action()
         if (!sequence_index && !frame_timer && frame_index == 5) {
             charge_card_gauge(50);
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             count_0 = 1;
             play_character_sound(8);
         }
@@ -2891,7 +2891,7 @@ void Patchouli::update_action()
         if (!sequence_index && !frame_timer && frame_index == 5) {
             charge_card_gauge(50);
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             count_0 = 1;
             play_character_sound(8);
         }
@@ -2930,7 +2930,7 @@ void Patchouli::update_action()
         if (!sequence_index && !frame_timer && frame_index == 3) {
             charge_card_gauge(50);
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             flag_0 = 1;
             play_character_sound(9);
         }
@@ -2970,7 +2970,7 @@ void Patchouli::update_action()
         if (!sequence_index && !frame_timer && frame_index == 3) {
             charge_card_gauge(50);
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             flag_0 = 1;
             play_character_sound(9);
         }
@@ -3012,7 +3012,7 @@ void Patchouli::update_action()
             }
             consume_spirit(200, 60);
             charge_card_gauge(50);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
         }
         return;
     case FighterSkillActionLast:

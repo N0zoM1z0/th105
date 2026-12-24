@@ -188,7 +188,7 @@ __forceinline void Suika::suiki_a_burst(bool air, bool phase)
         if (count_0 % 4 == 1) {
             if (phase)
                 charge_card_gauge(10);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             aim_short(-10, 10);
             play_character_sound(9);
             if (!air)
@@ -1587,7 +1587,7 @@ void Suika::update_action()
                 spawn_offset(SuikaObjectShotB, 85, 100.0, params, 3);
                 consume_spirit(200, 45);
                 charge_card_gauge(30);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(2);
             }
         }
@@ -1599,7 +1599,7 @@ void Suika::update_action()
             }
             float params[3] = {15.0f, 10.0f, 0.0f};
             spawn_offset(SuikaObjectShotB, 85, 100.0, params, 3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(2);
         }
         return;
@@ -1619,7 +1619,7 @@ void Suika::update_action()
             aim_float(-20.0f, 20.0f);
             float params[3] = {angle_2, 30.0f, 3.0f};
             spawn_offset(SuikaObjectShotB, 85, 100.0, params, 3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(3);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) {
@@ -1632,7 +1632,7 @@ void Suika::update_action()
             spawn_offset(SuikaObjectShotB, 85, 100.0, params, 3);
             params[SpawnParamHeading] = angle_2 - 10.0;
             spawn_offset(SuikaObjectShotB, 85, 100.0, params, 3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(3);
         }
         return;
@@ -1737,7 +1737,7 @@ void Suika::update_action()
                 charge_card_gauge(30);
                 float params[3] = {15.0f, 10.0f, 0.0f};
                 spawn_offset(SuikaObjectShotB, 50, 100.0, params, 3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(2);
             }
             if (!frame_timer && frame_index == 9)
@@ -1751,7 +1751,7 @@ void Suika::update_action()
                 }
                 float params[3] = {15.0f, 10.0f, 0.0f};
                 spawn_offset(SuikaObjectShotB, 50, 100.0, params, 3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(2);
             }
             if (!frame_timer && frame_index == 16)
@@ -1784,7 +1784,7 @@ void Suika::update_action()
                 aim_float(-20.0f, 20.0f);
                 float params[3] = {angle_2, 30.0f, 3.0f};
                 spawn_offset(SuikaObjectShotB, 50, 100.0, params, 3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(3);
             }
             if (!frame_timer && frame_index == 9)
@@ -1801,7 +1801,7 @@ void Suika::update_action()
                 spawn_offset(SuikaObjectShotB, 50, 100.0, params, 3);
                 params[SpawnParamHeading] = angle_2 - 10.0;
                 spawn_offset(SuikaObjectShotB, 50, 100.0, params, 3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(3);
             }
             if (!frame_timer && frame_index == 6)
@@ -1839,7 +1839,7 @@ void Suika::update_action()
                 charge_card_gauge(30);
                 float params[3] = {15.0f, 10.0f, 0.0f};
                 spawn_offset(SuikaObjectShotB, 50, 100.0, params, 3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(2);
             }
             if (!frame_timer && frame_index == 9)
@@ -1853,7 +1853,7 @@ void Suika::update_action()
                 }
                 float params[3] = {15.0f, 10.0f, 0.0f};
                 spawn_offset(SuikaObjectShotB, 50, 100.0, params, 3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(2);
             }
             if (!frame_timer && frame_index == 16)
@@ -1910,7 +1910,7 @@ void Suika::update_action()
             charge_card_gauge(50);
             float params[3] = {10.0f, 8.0f, 0.0f};
             spawn_offset(SuikaObjectShotC, 85, 100.0, params, 3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(2);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) {
@@ -1918,7 +1918,7 @@ void Suika::update_action()
             charge_card_gauge(50);
             float params[3] = {10.0f, 8.0f, 0.0f};
             spawn_offset(SuikaObjectShotC, 85, 100.0, params, 3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(2);
         }
         return;
@@ -1937,7 +1937,7 @@ void Suika::update_action()
             charge_card_gauge(50);
             float params[3] = {30.0f, 8.0f, 0.0f};
             spawn_offset(SuikaObjectShotC, 85, 100.0, params, 3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(2);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 3) {
@@ -1945,7 +1945,7 @@ void Suika::update_action()
             charge_card_gauge(50);
             float params[3] = {30.0f, 8.0f, 0.0f};
             spawn_offset(SuikaObjectShotC, 85, 100.0, params, 3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(2);
         }
         return;
@@ -1964,7 +1964,7 @@ void Suika::update_action()
             charge_card_gauge(50);
             float params[3] = {10.0f, 17.5f, 0.0f};
             spawn_offset(SuikaObjectShotC, 18, 88.0, params, 3);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(2);
         }
         return;
@@ -1993,7 +1993,7 @@ void Suika::update_action()
                 charge_card_gauge(50);
                 float params[3] = {10.0f, 8.0f, 0.0f};
                 spawn_offset(SuikaObjectShotC, 50, 100.0, params, 3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(2);
             }
             if (!frame_timer && frame_index == 9)
@@ -2005,7 +2005,7 @@ void Suika::update_action()
                 charge_card_gauge(50);
                 float params[3] = {10.0f, 8.0f, 0.0f};
                 spawn_offset(SuikaObjectShotC, 50, 100.0, params, 3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(2);
             }
             if (!frame_timer && frame_index == 7)
@@ -2037,7 +2037,7 @@ void Suika::update_action()
                 charge_card_gauge(50);
                 float params[3] = {30.0f, 8.0f, 0.0f};
                 spawn_offset(SuikaObjectShotC, 50, 100.0, params, 3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(2);
             }
             if (!frame_timer && frame_index == 9)
@@ -2049,7 +2049,7 @@ void Suika::update_action()
                 charge_card_gauge(50);
                 float params[3] = {30.0f, 8.0f, 0.0f};
                 spawn_offset(SuikaObjectShotC, 50, 100.0, params, 3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(2);
             }
             if (!frame_timer && frame_index == 7)
@@ -2081,7 +2081,7 @@ void Suika::update_action()
                 charge_card_gauge(50);
                 float params[3] = {10.0f, 0.0f, 0.0f};
                 spawn_offset(SuikaObjectShotC, 50, 100.0, params, 3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(2);
             }
             if (!frame_timer && frame_index == 9)
@@ -2093,7 +2093,7 @@ void Suika::update_action()
                 charge_card_gauge(50);
                 float params[3] = {10.0f, 0.0f, 0.0f};
                 spawn_offset(SuikaObjectShotC, 50, 100.0, params, 3);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(2);
             }
             if (!frame_timer && frame_index == 7)
@@ -2109,12 +2109,12 @@ void Suika::update_action()
             velocity_y -= acceleration_y;
             if ((sequence_index == 1 || sequence_index == 2) &&
                 attack_state.collision_result != 0 &&
-                attack_state.collision_result != th105::CollisionReversalContact) {
+                attack_state.collision_result != CollisionReversalContact) {
                 select_sequence(3);
                 velocity_x = -3.0f;
                 velocity_y = 13.0f;
                 acceleration_y = 0.75f;
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 return;
             }
             if (has_crossed_stage_surface_while_descending()) {
@@ -2675,7 +2675,7 @@ void Suika::update_action()
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 7) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             shake_camera(8.0f);
             float params[3] = {-80.0f, 25.0f, 0.0f};
             spawn_offset(SuikaObjectHiOni, 100, 0.0, params, 3);
@@ -2697,7 +2697,7 @@ void Suika::update_action()
             return;
         }
         if (!sequence_index && !frame_timer && frame_index == 7) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             shake_camera(8.0f);
             float params[3] = {-70.0f, 35.0f, 0.0f};
             spawn_offset(SuikaObjectHiOni, 100, 0.0, params, 3);
@@ -2721,7 +2721,7 @@ void Suika::update_action()
         if (!sequence_index && !frame_timer && frame_index == 6) {
             charge_card_gauge(50);
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3];
             params[SpawnParamVariant] = 0.0f;
             for (int n = 0; n < skill_levels[SuikaLevelYoukiSo] + 6; ++n) {
@@ -2751,7 +2751,7 @@ void Suika::update_action()
         if (!sequence_index && !frame_timer && frame_index == 6) {
             charge_card_gauge(50);
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3];
             params[SpawnParamVariant] = 2.0f;
             for (int n = 0; n < skill_levels[SuikaLevelYoukiSo] + 6; ++n) {
@@ -2785,7 +2785,7 @@ void Suika::update_action()
                 roll_2 = static_cast<unsigned>(selector_random_roll(45));
                 distance_0 = 10.0f;
                 speed_1 = 15.0f;
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(19);
             }
             if (frame_index >= 2) {
@@ -2879,7 +2879,7 @@ void Suika::update_action()
             roll_2 = static_cast<unsigned>(selector_random_roll(45));
             distance_0 = 10.0f;
             speed_1 = 15.0f;
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             play_character_sound(19);
             float n = 0.0f;
             do {
@@ -2947,7 +2947,7 @@ void Suika::update_action()
                 return;
             }
             if (!frame_timer && frame_index == 6) {
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 play_character_sound(7);
                 velocity_x = -4.0f;
                 velocity_y = 8.0f;
@@ -3176,7 +3176,7 @@ void Suika::update_action()
             resolve_stage_surface_landing_transition();
         show_spell_background(5, 2);
         if (sequence_index == 2) {
-            if (attack_state.collision_result == th105::CollisionHitConfirm) {
+            if (attack_state.collision_result == CollisionHitConfirm) {
                 if (position_x > 750.0f && facing == 1)
                     position_x = 750.0f;
                 if (position_x < 550.0f && facing == -1)
@@ -3289,8 +3289,8 @@ void Suika::update_action()
                 return;
             }
             if (sequence_index == 2 &&
-                (attack_state.collision_result == th105::CollisionHitConfirm ||
-                 attack_state.collision_result == th105::CollisionHitBelowReactionThreshold)) {
+                (attack_state.collision_result == CollisionHitConfirm ||
+                 attack_state.collision_result == CollisionHitBelowReactionThreshold)) {
                 zero_velocity_acceleration();
                 next_sequence_block();
                 attack_state.opponent->zero_velocity_acceleration();
@@ -3413,7 +3413,7 @@ void Suika::update_action()
             resolve_stage_surface_landing_transition();
         show_spell_background(5, 2);
         if (sequence_index == 2) {
-            if (attack_state.collision_result == th105::CollisionHitConfirm) {
+            if (attack_state.collision_result == CollisionHitConfirm) {
                 if (position_x > 750.0f && facing == 1)
                     position_x = 750.0f;
                 if (position_x < 550.0f && facing == -1)
@@ -3510,25 +3510,25 @@ void Suika::update_action()
             }
             if (input_vertical > 0) {
                 if (((released_a > 0 && released_a < 3) || input_a == 2 ||
-                     previous_input.buttons[th105::InputButtonA] > 0) ||
+                     previous_input.buttons[InputButtonA] > 0) ||
                     ((released_b > 0 && released_b < 3) || input_b == 2 ||
-                     previous_input.buttons[th105::InputButtonB] > 0) ||
+                     previous_input.buttons[InputButtonB] > 0) ||
                     ((released_c > 0 && released_c < 3) || input_c == 2 ||
-                     previous_input.buttons[th105::InputButtonC] > 0)) {
+                     previous_input.buttons[InputButtonC] > 0)) {
                     select_sequence(15);
                     return;
                 }
             } else {
                 if ((released_a > 0 && released_a < 3) || input_a == 2 ||
-                    previous_input.buttons[th105::InputButtonA] > 0) {
+                    previous_input.buttons[InputButtonA] > 0) {
                     select_sequence(7);
                     return;
                 } else if ((released_b > 0 && released_b < 3) || input_b == 2 ||
-                           previous_input.buttons[th105::InputButtonB] > 0) {
+                           previous_input.buttons[InputButtonB] > 0) {
                     select_sequence(8);
                     return;
                 } else if ((released_c > 0 && released_c < 3) || input_c == 2 ||
-                           previous_input.buttons[th105::InputButtonC] > 0) {
+                           previous_input.buttons[InputButtonC] > 0) {
                     select_sequence(9);
                     return;
                 }
@@ -3575,19 +3575,19 @@ void Suika::update_action()
                 attack_state.remaining_hits = 1;
             }
             if ((released_a > 0 && released_a < 3) || input_a == 2 ||
-                previous_input.buttons[th105::InputButtonA] > 0) {
+                previous_input.buttons[InputButtonA] > 0) {
                 select_sequence(7);
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
                 return;
             } else if ((released_b > 0 && released_b < 3) || input_b == 2 ||
-                       previous_input.buttons[th105::InputButtonB] > 0) {
+                       previous_input.buttons[InputButtonB] > 0) {
                 select_sequence(8);
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
                 return;
             } else if ((released_c > 0 && released_c < 3) || input_c == 2 ||
-                       previous_input.buttons[th105::InputButtonC] > 0) {
+                       previous_input.buttons[InputButtonC] > 0) {
                 select_sequence(9);
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
@@ -3635,13 +3635,13 @@ void Suika::update_action()
                 return;
             }
             if ((released_a > 0 && released_a < 3) || input_a == 2 ||
-                previous_input.buttons[th105::InputButtonA] > 0) {
+                previous_input.buttons[InputButtonA] > 0) {
                 select_sequence(10);
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
                 return;
             } else if ((released_b > 0 && released_b < 3) || input_b == 2 ||
-                       previous_input.buttons[th105::InputButtonB] > 0) {
+                       previous_input.buttons[InputButtonB] > 0) {
                 select_sequence(12);
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
@@ -3649,7 +3649,7 @@ void Suika::update_action()
                 acceleration_y = 0.45f;
                 return;
             } else if ((released_c > 0 && released_c < 3) || input_c == 2 ||
-                       previous_input.buttons[th105::InputButtonC] > 0) {
+                       previous_input.buttons[InputButtonC] > 0) {
                 select_sequence(16);
                 attack_state.remaining_hits = 1;
                 attack_state.collision_result = 0;
@@ -3963,7 +3963,7 @@ void Suika::update_action()
         }
         switch (sequence_index) {
         case 0:
-            if (attack_state.collision_result == th105::CollisionHitConfirm) {
+            if (attack_state.collision_result == CollisionHitConfirm) {
                 zero_velocity_acceleration();
                 select_sequence(2);
                 attack_state.opponent->zero_velocity_acceleration();
@@ -4531,15 +4531,15 @@ void Suika::update_action()
             }
             position_y = stage_surface_height_at_x(this);
             if ((released_a > 0 && released_a < 3) || input_a == 2 ||
-                previous_input.buttons[th105::InputButtonA] > 0) {
+                previous_input.buttons[InputButtonA] > 0) {
                 select_sequence(7);
                 return;
             } else if ((released_b > 0 && released_b < 3) || input_b == 2 ||
-                       previous_input.buttons[th105::InputButtonB] > 0) {
+                       previous_input.buttons[InputButtonB] > 0) {
                 select_sequence(8);
                 return;
             } else if ((released_c > 0 && released_c < 3) || input_c == 2 ||
-                       previous_input.buttons[th105::InputButtonC] > 0) {
+                       previous_input.buttons[InputButtonC] > 0) {
                 select_sequence(9);
                 return;
             } else {
@@ -4968,7 +4968,7 @@ void Suika::update_action()
             if (velocity_0 == -1.0f) {
                 ++count_0;
                 if (count_0 <= 600) {
-                    if (attack_state.collision_result == th105::CollisionGrazed) {
+                    if (attack_state.collision_result == CollisionGrazed) {
                         attack_state.remaining_hits = 1;
                         attack_state.collision_result = 0;
                     }

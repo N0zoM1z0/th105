@@ -1417,7 +1417,7 @@ void Aya::update_action()
                 if (tilt_2 > 10)
                     tilt_2 = 10;
                 consume_spirit(200, 45);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 float params[3] = {tilt_2, 20.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x,
                                                position_y + 126.0, facing, 1, params, 3);
@@ -1432,7 +1432,7 @@ void Aya::update_action()
             if (tilt_2 > 10)
                 tilt_2 = 10;
             consume_spirit(200, 45);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             float params[3] = {tilt_2, 20.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x,
                                            position_y + 126.0, facing, 1, params, 3);
@@ -1474,7 +1474,7 @@ void Aya::update_action()
                 if (tilt_2 > -30)
                     tilt_2 = -30;
                 consume_spirit(200, 45);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(10);
                 float params[3] = {tilt_2, 20.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x,
@@ -1489,7 +1489,7 @@ void Aya::update_action()
             if (tilt_2 < -60)
                 tilt_2 = -60;
             consume_spirit(200, 45);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(30);
             float params[3] = {tilt_2, 20.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShotB, 83 * facing + position_x,
@@ -1515,7 +1515,7 @@ void Aya::update_action()
         if (!frame_timer && frame_index == 4) {
             play_character_sound(1);
             charge_card_gauge(30);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 45);
             float params[3] = {0.0f, 20.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShot2B, 100 * facing + position_x,
@@ -1557,7 +1557,7 @@ void Aya::update_action()
                 if (tilt_2 > 10)
                     tilt_2 = 10;
                 consume_spirit(200, 45);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(10);
                 float params[3] = {tilt_2, 20.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x,
@@ -1572,7 +1572,7 @@ void Aya::update_action()
             if (tilt_2 > 10)
                 tilt_2 = 10;
             consume_spirit(200, 45);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(30);
             float params[3] = {tilt_2, 20.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x,
@@ -1625,7 +1625,7 @@ void Aya::update_action()
                 if (tilt_2 > 40)
                     tilt_2 = 40;
                 consume_spirit(200, 45);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(10);
                 float params[3] = {tilt_2, 20.0f, 0.0f};
                 spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x,
@@ -1640,7 +1640,7 @@ void Aya::update_action()
             if (tilt_2 > 40)
                 tilt_2 = 40;
             consume_spirit(200, 45);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(30);
             float params[3] = {tilt_2, 20.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectShotB, 70 * facing + position_x,
@@ -1701,7 +1701,7 @@ void Aya::update_action()
             }
             if (!frame_timer && frame_index == 6) {
                 consume_spirit(200, 60);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(50);
                 play_character_sound(2);
                 float params[3] = {-40.0f, 4.0f, 0.0f};
@@ -1711,7 +1711,7 @@ void Aya::update_action()
         }
         if (AT_SEQUENCE_FRAME(1, 3)) {
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             AIM_SHORT();
             if (tilt_2 < -10)
@@ -1742,7 +1742,7 @@ void Aya::update_action()
         }
         if (AT_SEQUENCE_FRAME(0, 6)) {
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(3);
             float params[3] = {0.0f, 25.0f, 0.0f};
@@ -1751,7 +1751,7 @@ void Aya::update_action()
         }
         if (AT_SEQUENCE_FRAME(1, 3)) {
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(3);
             float params[3] = {0.0f, 25.0f, 0.0f};
@@ -1779,7 +1779,7 @@ void Aya::update_action()
             }
             if (!frame_timer && frame_index == 6) {
                 consume_spirit(200, 60);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(50);
                 play_character_sound(2);
                 float params[3] = {40.0f, -4.0f, 0.0f};
@@ -1789,7 +1789,7 @@ void Aya::update_action()
         }
         if (AT_SEQUENCE_FRAME(1, 3)) {
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             AIM_SHORT();
             if (tilt_2 < -10)
@@ -1842,7 +1842,7 @@ void Aya::update_action()
             }
             if (!frame_timer && frame_index == 6) {
                 consume_spirit(200, 60);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(50);
                 play_character_sound(2);
                 float params[3] = {-50.0f, 4.0f, 0.0f};
@@ -1852,7 +1852,7 @@ void Aya::update_action()
         }
         if (AT_SEQUENCE_FRAME(1, 3)) {
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             AIM_SHORT();
             if (tilt_2 < -10)
@@ -1894,7 +1894,7 @@ void Aya::update_action()
         }
         if (!frame_timer && frame_index == 6) {
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             play_character_sound(3);
             float params[3] = {0.0f, 25.0f, 0.0f};
@@ -1937,7 +1937,7 @@ void Aya::update_action()
             }
             if (!frame_timer && frame_index == 6) {
                 consume_spirit(200, 60);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(50);
                 play_character_sound(2);
                 float params[3] = {50.0f, -4.0f, 0.0f};
@@ -1947,7 +1947,7 @@ void Aya::update_action()
         }
         if (AT_SEQUENCE_FRAME(1, 3)) {
             consume_spirit(200, 60);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             AIM_SHORT();
             if (tilt_2 < -10)
@@ -2016,7 +2016,7 @@ void Aya::update_action()
         }
         if (AT_SEQUENCE_FRAME(0, 4)) {
             play_character_sound(4);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             float params[3] = {0.0f, 25.0f, 0.0f};
@@ -2046,7 +2046,7 @@ void Aya::update_action()
         }
         if (AT_SEQUENCE_FRAME(0, 4)) {
             play_character_sound(4);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             velocity_x = -4.0;
@@ -2070,7 +2070,7 @@ void Aya::update_action()
         if (AT_SEQUENCE_FRAME(0, 4)) {
             play_character_sound(14);
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             int count;
             if (skill_levels[AyaLevelReppuusen] >= 4)
@@ -2109,7 +2109,7 @@ void Aya::update_action()
         if (AT_SEQUENCE_FRAME(0, 4)) {
             play_character_sound(14);
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             int count;
             if (skill_levels[AyaLevelReppuusen] >= 4)
@@ -2160,7 +2160,7 @@ void Aya::update_action()
             if (!frame_timer && frame_index == 4) {
                 play_character_sound(14);
                 consume_spirit(200, 120);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(50);
                 int count;
                 if (skill_levels[AyaLevelReppuusen] >= 4)
@@ -2214,7 +2214,7 @@ void Aya::update_action()
             if (!frame_timer && frame_index == 4) {
                 play_character_sound(14);
                 consume_spirit(200, 120);
-                attack_state.collision_result = th105::CollisionHitConfirm;
+                attack_state.collision_result = CollisionHitConfirm;
                 charge_card_gauge(50);
                 int count;
                 if (skill_levels[AyaLevelReppuusen] >= 4)
@@ -2255,7 +2255,7 @@ void Aya::update_action()
         }
         if (AT_SEQUENCE_FRAME(0, 4)) {
             play_character_sound(16);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
             float params[3] = {0.0f, 0.0f, 1.0f};
@@ -2294,8 +2294,8 @@ void Aya::update_action()
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 1;
         if (sequence_index == 1 &&
-            (attack_state.collision_result == th105::CollisionGuardContact ||
-             attack_state.collision_result == th105::CollisionHitBelowReactionThreshold)) {
+            (attack_state.collision_result == CollisionGuardContact ||
+             attack_state.collision_result == CollisionHitBelowReactionThreshold)) {
             next_sequence_block();
             velocity_x = -8.0;
             velocity_y = 12.5;
@@ -2341,8 +2341,8 @@ void Aya::update_action()
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 1;
         if (sequence_index == 1 &&
-            (attack_state.collision_result == th105::CollisionGuardContact ||
-             attack_state.collision_result == th105::CollisionHitBelowReactionThreshold)) {
+            (attack_state.collision_result == CollisionGuardContact ||
+             attack_state.collision_result == CollisionHitBelowReactionThreshold)) {
             next_sequence_block();
             velocity_x = -8.0;
             velocity_y = 12.5;
@@ -2375,7 +2375,7 @@ void Aya::update_action()
             play_character_sound(5);
         }
         if (sequence_index == 1 && sequence_time > 20) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             select_sequence(4);
             acceleration_y = 0.6f;
             velocity_y *= 0.5;
@@ -2389,8 +2389,8 @@ void Aya::update_action()
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 1;
         if (sequence_index == 1 &&
-            (attack_state.collision_result == th105::CollisionGuardContact ||
-             attack_state.collision_result == th105::CollisionHitBelowReactionThreshold)) {
+            (attack_state.collision_result == CollisionGuardContact ||
+             attack_state.collision_result == CollisionHitBelowReactionThreshold)) {
             next_sequence_block();
             velocity_x = -8.0;
             velocity_y = 12.5;
@@ -2422,7 +2422,7 @@ void Aya::update_action()
             play_character_sound(5);
         }
         if (sequence_index == 1 && sequence_time > 20) {
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             select_sequence(4);
             velocity_x *= 0.5;
         }
@@ -2434,8 +2434,8 @@ void Aya::update_action()
             resolve_stage_surface_landing_transition();
         attack_state.skill_index = 1;
         if (sequence_index == 1 &&
-            (attack_state.collision_result == th105::CollisionGuardContact ||
-             attack_state.collision_result == th105::CollisionHitBelowReactionThreshold)) {
+            (attack_state.collision_result == CollisionGuardContact ||
+             attack_state.collision_result == CollisionHitBelowReactionThreshold)) {
             next_sequence_block();
             velocity_x = -8.0;
             velocity_y = 12.5;
@@ -2488,7 +2488,7 @@ void Aya::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index == 1) {
             if (attack_state.collision_result != 0 &&
-                attack_state.collision_result != th105::CollisionReversalContact) {
+                attack_state.collision_result != CollisionReversalContact) {
                 next_sequence_block();
                 return;
             }
@@ -2538,7 +2538,7 @@ void Aya::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index == 1) {
             if (attack_state.collision_result != 0 &&
-                attack_state.collision_result != th105::CollisionReversalContact) {
+                attack_state.collision_result != CollisionReversalContact) {
                 next_sequence_block();
                 return;
             }
@@ -2595,7 +2595,7 @@ void Aya::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index == 1) {
             if (attack_state.collision_result != 0 &&
-                attack_state.collision_result != th105::CollisionReversalContact) {
+                attack_state.collision_result != CollisionReversalContact) {
                 next_sequence_block();
                 return;
             }
@@ -2652,7 +2652,7 @@ void Aya::update_action()
             resolve_stage_surface_landing_transition();
         if (sequence_index == 1) {
             if (attack_state.collision_result != 0 &&
-                attack_state.collision_result != th105::CollisionReversalContact) {
+                attack_state.collision_result != CollisionReversalContact) {
                 next_sequence_block();
                 return;
             }
@@ -2922,7 +2922,7 @@ void Aya::update_action()
             float params[3] = {0.0f, 0.0f, 0.0f};
             play_character_sound(6);
             consume_spirit(200, 120);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             charge_card_gauge(50);
             spawn_owned_object_via_manager(AyaObjectTenguTachiTsumuji, position_x, position_y,
                                            facing, 1, params, 3);
@@ -3102,7 +3102,7 @@ void Aya::update_action()
             select_sequence(2);
             position_y = stage_surface_height_at_x(this);
             zero_velocity_acceleration();
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             return;
         }
         ADVANCE_TO(FighterStand);
@@ -3506,7 +3506,7 @@ void Aya::update_action()
             consume_spirit(200, 120);
             charge_card_gauge(25);
             play_character_sound(19);
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             velocity_y = 7.5;
             velocity_x = -7.5;
             acceleration_y = 0.5f;
@@ -3536,7 +3536,7 @@ void Aya::update_action()
         if (AT_SEQUENCE_FRAME(0, 1)) {
             play_character_sound(17);
             flag_0 = 1;
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -3566,7 +3566,7 @@ void Aya::update_action()
         if (AT_SEQUENCE_FRAME(0, 1)) {
             play_character_sound(17);
             flag_0 = 1;
-            attack_state.collision_result = th105::CollisionHitConfirm;
+            attack_state.collision_result = CollisionHitConfirm;
             consume_spirit(200, 120);
             charge_card_gauge(50);
         }
@@ -3853,7 +3853,7 @@ void Aya::update_action()
         if (!sequence_index || sequence_index == 4 || sequence_index == 9)
             resolve_stage_surface_landing_transition();
         show_spell_background(2, 2);
-        if (sequence_index == 1 && attack_state.collision_result == th105::CollisionHitConfirm) {
+        if (sequence_index == 1 && attack_state.collision_result == CollisionHitConfirm) {
             float params[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(AyaObjectGensouFuubi, position_x, position_y, facing, 1,
                                            params, 3);
@@ -4111,8 +4111,8 @@ void Aya::update_action()
         if (sequence_index == 1) {
             if (!(sequence_time % 5))
                 emit_effect(CommonEffectSmokeB, position_x, 0.0f, facing, -1);
-            if (attack_state.collision_result == th105::CollisionGuardContact ||
-                attack_state.collision_result == th105::CollisionHitBelowReactionThreshold ||
+            if (attack_state.collision_result == CollisionGuardContact ||
+                attack_state.collision_result == CollisionHitBelowReactionThreshold ||
                 classify_fighter_x_boundary()) {
                 next_sequence_block();
                 velocity_x = -10.0;
@@ -4195,8 +4195,8 @@ void Aya::update_action()
         if (sequence_index == 1) {
             if (!(sequence_time % 5))
                 emit_effect(CommonEffectSmokeB, position_x, 0.0f, facing, -1);
-            if (attack_state.collision_result == th105::CollisionGuardContact ||
-                attack_state.collision_result == th105::CollisionHitBelowReactionThreshold ||
+            if (attack_state.collision_result == CollisionGuardContact ||
+                attack_state.collision_result == CollisionHitBelowReactionThreshold ||
                 classify_fighter_x_boundary()) {
                 next_sequence_block();
                 velocity_x = -10.0;

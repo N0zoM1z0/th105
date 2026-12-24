@@ -313,7 +313,7 @@ void Aya::finalize_action()
     case AyaSkillTenguNameshi + SkillAirborneStrong:
         attack_state.skill_index = 9;
         zero_velocity_acceleration();
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         carry_dash_momentum = 0;
         return;
 
@@ -390,7 +390,7 @@ void Aya::finalize_action()
     case AyaSpellKamaitachiBailing + SpellAirborne:
         work_short_0 = 0;
         work_short_1 = 0;
-        attack_state.collision_result = th105::CollisionHitConfirm;
+        attack_state.collision_result = CollisionHitConfirm;
         zero_velocity_acceleration();
         return;
 

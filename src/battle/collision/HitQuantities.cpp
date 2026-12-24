@@ -13,5 +13,4 @@ int AttackObject::calculate_scaled_chip_damage()
 }
 
 // 0x0045C090 is the vector of PAT records.
-template std::vector<th105::CharacterFrameData>::size_type
-std::vector<th105::CharacterFrameData>::size() const;
+template std::vector<CharacterFrameData>::size_type std::vector<CharacterFrameData>::size() const;

@@ -131,7 +131,7 @@ void EffectObject::initialize_effect_action()
                     static_cast<unsigned char>(facing), 1);
         emit_effect(CommonEffectCardLevelUp, position_x, position_y,
                     static_cast<unsigned char>(facing), 1);
-        play_shared_sound(th105::SystemSoundCardCrash);
+        play_shared_sound(SystemSoundCardCrash);
         break;
     case CommonEffectCardCrash2:
         rotation_z = RANDOM_FLOAT(360);
