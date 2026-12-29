@@ -6,7 +6,7 @@ locates code and owners, the [method](SEMANTIC_RECONSTRUCTION.md) states the
 rules and tools, and the [history](SEMANTIC_HISTORY.md) records evidence and
 rejected trials.
 
-## State (2026-12-24)
+## Current state
 
 Work is on branch `semantic-readable`. Check `git status -sb` against its
 remote, and push only when asked. Both planned stages are finished: exact
@@ -16,12 +16,14 @@ reconstruction, apart from one function, and the semantic readability pass.
   810 units passed at `f821c1ce`. The second census after it changed only
   spelling and signatures: every source that compiles alone still gives the same
   object, the units covering the changed symbols were replayed, and the game
-  links. No full replay or recorded battle has run since.
+  links. The [follow-up](SEMANTIC_FOLLOW_UP.md) replayed the units affected by
+  the action and startup changes; no later full exact-unit replay has run.
 - **Open function:** the package opener at `0x0041BFA0` is two bytes off (EAX
   for ECX). Read [where it stands](PACKAGE_FILE_ENTRY_2026_10_19.md) before
   trying more spellings; about 3,500 have been linked.
-- **Native game:** builds from the same sources, also as a relocatable image,
-  and plays under Wine. Five recorded battles compare frame for frame.
+- **Native game:** the current default build links and plays under Wine. The
+  five silent replay fixtures passed the completed-frame smoke check on that
+  build. The earlier relocatable build also passed its link checks.
 - **Readability:** held to TH08's standard. `report-semantic-debt.py` is zero in
   every category apart from its listed justifications (19 link bindings and
   three narrow views). The [source cleanup](SEMANTIC_HISTORY.md#source-cleanup-to-the-th08-standard--2026-12-23)
@@ -78,10 +80,9 @@ Three unit tests fail for the same reasons: two in
 
 ## Possible next work
 
-Start with the [semantic follow-up](SEMANTIC_FOLLOW_UP.md): close the two
-action-naming gaps, type the startup options, and tighten replay coverage.
-It also records where to resume the weather 17 and Komachi investigations.
-None of this is required by the finished readability stage.
+The [semantic follow-up](SEMANTIC_FOLLOW_UP.md) records the completed naming,
+startup and replay work, and the evidence on weather 17 and Komachi's threshold.
+The remaining items below are independent of that pass.
 
 - `apply_matched_guard` (`0x0046D3F0`) calls the selector again on
   nonprojectile guards with a spirit cost. Trace the second selection with a
