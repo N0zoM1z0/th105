@@ -17,8 +17,8 @@ ApplicationStartupOptions::ApplicationStartupOptions()
     show_fps_in_title = false;
     encoded_assets = false;
     audio_option.value = 0;
-    initial_state = SceneLogo;
-    application_callbacks = 0;
-    secondary_callbacks = 0;
+    initial_scene_id = SceneLogo;
+    scene_manager = 0;
+    fade_controller = 0;
 }
 } // namespace th105

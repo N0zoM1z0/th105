@@ -81,8 +81,8 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *startup)
     instance = startup_instance;
     const bool mode = options.encoded_assets != 0;
     memcpy(&g_asset_format.encoded, &mode, sizeof(mode));
-    manager = static_cast<CSceneManager *>(options.application_callbacks);
-    fade = static_cast<CFade *>(options.secondary_callbacks);
+    manager = options.scene_manager;
+    fade = options.fade_controller;
     timeBeginPeriod(1);
     mt19937_seed_u32(timeGetTime());
     if (CoInitialize(0) < 0)
@@ -119,7 +119,7 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *startup)
     manager->initialize();
     if (fade)
         fade->initialize();
-    requested_scene_id = options.initial_state;
+    requested_scene_id = options.initial_scene_id;
     active_scene = pending_scene = 0;
     active_scene_id = -1;
     pending_scene = manager->create_scene(requested_scene_id);

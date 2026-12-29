@@ -54,21 +54,21 @@ extern "C" int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous, char *c
     th105::ApplicationStartupOptions options;
     options.window = window;
     options.instance = instance;
-    options.application_callbacks = new th105::CSceneManager;
-    options.secondary_callbacks = new th105::CFade;
+    options.scene_manager = new th105::CSceneManager;
+    options.fade_controller = new th105::CFade;
     options.vsync_enabled = false;
     options.ime_enabled = true;
     options.encoded_assets = true;
     if (!th105::load_package_archive(th105::startup_package_b)) {
         CloseHandle(mutex);
-        delete options.application_callbacks;
-        delete options.secondary_callbacks;
+        delete options.scene_manager;
+        delete options.fade_controller;
         return 0;
     }
     if (!th105::load_package_archive(th105::startup_package_a)) {
         CloseHandle(mutex);
-        delete options.application_callbacks;
-        delete options.secondary_callbacks;
+        delete options.scene_manager;
+        delete options.fade_controller;
         return 0;
     }
     th105::load_package_archive(th105::startup_package_c);
