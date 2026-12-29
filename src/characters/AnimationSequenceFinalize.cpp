@@ -1,4 +1,4 @@
-#include "battle/AttackObject.hpp"
+#include "battle/animation/AttackObject.hpp"
 
 void AttackObject::set_action(short action)
 {

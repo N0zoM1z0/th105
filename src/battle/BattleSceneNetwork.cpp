@@ -1,88 +1,47 @@
+#include "input/InputButtonIndex.hpp"
+#include "engine/SceneIds.hpp"
 #include "BattleScenes.hpp"
+#include "network/NetworkOwners.hpp"
+#include "input/ReplayStorage.hpp"
+#include "ui/profile/PlayerSlotRecord.hpp"
+#include "input/MenuInput.hpp"
+#include "battle/BattleManagerBase.hpp"
 
 #include "GameMode.hpp"
-#include "engine/CriticalSectionWrapper.hpp"
+#include "engine/CCriticalSection.hpp"
 #include "input/Input.hpp"
 #include "input/InputSelection.hpp"
-#include "ui/SceneTransitionState.hpp"
+#include "ui/scene/SceneTransitionState.hpp"
+#include "input/DirectInputScanCodes.hpp"
+#include "ui/scene/SceneMenus.hpp"
+#include "engine/ScopedEvent.hpp"
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) void *__stdcall CreateEventA(void *, int, int, const char *);
-extern "C" __declspec(dllimport) unsigned __stdcall WaitForSingleObject(void *, unsigned);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
-extern "C" bool __cdecl is_menu_initial_press(unsigned char, bool, bool, bool);
-extern "C" void __cdecl clear_menu_objects();
-
-struct SceneEventWait {
-    void *handle;
-    unsigned wait_ms;
-    SceneEventWait() : handle(CreateEventA(0, 0, 0, 0)), wait_ms(0x10) {}
-    ~SceneEventWait() { CloseHandle(handle); }
-    void wait() { WaitForSingleObject(handle, wait_ms); }
-};
-
-struct BattleSceneRendererView {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual int scene_phase();
-    int state_88() const {
-        return *reinterpret_cast<const int *>(reinterpret_cast<const unsigned char *>(this) + 0x88);
-    }
-};
-extern BattleSceneRendererView *g_scene_renderer;
-
-struct BattleScenePeerView {
-    virtual void slot0();
-    virtual void advance();
-};
-
-struct BattleNetworkSessionView {
-    virtual void slot0(); virtual void slot1(); virtual void slot2();
-    virtual bool accept_match_setup(MatchSetup *setup);
-    virtual void slot4(); virtual void slot5(); virtual void slot6();
-    virtual void advance_session();
-    virtual void slot8();
-    virtual bool continue_transition();
-    virtual bool reached_state(int state);
-    virtual void slot11();
-    virtual int transition_mode();
-    virtual void slot13(); virtual void slot14();
-    virtual bool disconnected();
-    void pump_watch_44d880();
-    void prepare_watch_transition_44e2c0();
-};
-
-struct PlayerSlotRecordView {
-    void *battle_peer_138() const {
-        return *reinterpret_cast<void * const *>(reinterpret_cast<const unsigned char *>(this) + 0x138);
-    }
-};
-
-static unsigned read_watch_ready_state() {
-    unsigned char *input = reinterpret_cast<unsigned char *>(get_player2_input());
-    CriticalSectionWrapper *lock = reinterpret_cast<CriticalSectionWrapper *>(input + 0x124);
+// The control words a watcher has buffered.
+static unsigned watch_buffered_control_count()
+{
+    ReplayStorage *replay = get_replay_storage();
+    CCriticalSection *lock = &replay->control_queue_lock;
     lock->enter();
-    unsigned char *state = *reinterpret_cast<unsigned char **>(input + 0x104);
-    unsigned value = *reinterpret_cast<unsigned *>(state + 0x4c);
+    unsigned value = replay->selected_slot->controls.size();
     lock->leave();
     return value;
 }
 
 int CBattle::update()
 {
-    switch (g_scene_renderer->scene_phase()) {
-    case 1:
-        if (get_session_setup_option() == 2)
-            return 2;
-        return get_game_mode() != 0 ? 3 : 16;
-    case 2:
-        return 2;
-    case 3:
-        return 20;
+    switch (g_scene_renderer->update_frame()) {
+    case BattleFrameLeave:
+        if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK)
+            return SceneTitle;
+        return get_game_mode() != GAME_MODE_STORY ? SceneSelect : SceneSelectScenario;
+    case BattleFrameQuit:
+        return SceneTitle;
+    case BattleFrameEnding:
+        return SceneEnding;
     default:
-        return 5;
+        return SceneBattle;
     }
 }
 
@@ -94,75 +53,66 @@ void CBattle::on_scene_exit(int)
 
 void CBattleSV::on_scene_enter(int)
 {
-    BattleNetworkSessionView *session =
-        reinterpret_cast<BattleNetworkSessionView *>(get_network_session());
-    SceneEventWait event;
-    while (!session->reached_state(5)) {
+    CNetworkBase *session = get_network_session();
+    ScopedEventWait event;
+    while (!session->enter_scene(SceneBattle)) {
         if (session->disconnected())
             break;
         event.wait();
     }
-    battle_peer_08 =
-        reinterpret_cast<PlayerSlotRecordView *>(get_player_slot_record(0))
-            ->battle_peer_138();
+    local_input = get_player_slot_record(0)->input_link.manager;
 }
 
 void CBattleCL::on_scene_enter(int)
 {
-    BattleNetworkSessionView *session =
-        reinterpret_cast<BattleNetworkSessionView *>(get_network_session());
-    SceneEventWait event;
-    while (!session->reached_state(5)) {
+    CNetworkBase *session = get_network_session();
+    ScopedEventWait event;
+    while (!session->enter_scene(SceneBattle)) {
         if (session->disconnected())
             break;
         event.wait();
     }
-    battle_peer_08 =
-        reinterpret_cast<PlayerSlotRecordView *>(get_player_slot_record(0))
-            ->battle_peer_138();
+    local_input = get_player_slot_record(0)->input_link.manager;
 }
 
 void CBattleWatch::on_scene_enter(int)
 {
-    BattleNetworkSessionView *session =
-        reinterpret_cast<BattleNetworkSessionView *>(get_network_session());
-    SceneEventWait event;
-    unsigned state = read_watch_ready_state();
-    if (state < 5) {
+    CNetworkClient *session = static_cast<CNetworkClient *>(get_network_session());
+    ScopedEventWait event;
+    unsigned buffered_controls = watch_buffered_control_count();
+    if (buffered_controls < 5) {
         do {
-            session->pump_watch_44d880();
+            session->poll_replay_frames();
             if (session->disconnected())
                 break;
             event.wait();
-            state = read_watch_ready_state();
-        } while (state < 5);
+            buffered_controls = watch_buffered_control_count();
+        } while (buffered_controls < 5);
     }
 }
 
 int CBattleWatch::update()
 {
-    BattleNetworkSessionView *session =
-        reinterpret_cast<BattleNetworkSessionView *>(get_network_session());
-    if (session->disconnected() ||
-        is_menu_initial_press(1, false, false, false) ||
-        *reinterpret_cast<int *>(get_combined_menu_input_counters() + 0x0c) == 1)
-        return 2;
+    CNetworkClient *session = static_cast<CNetworkClient *>(get_network_session());
+    if (session->disconnected() || is_menu_initial_press(ScanEscape, false, false, false) ||
+        get_combined_menu_hold_counters()->buttons[InputButtonB] == 1)
+        return SceneTitle;
 
-    session->pump_watch_44d880();
-    if (session->transition_mode() != 3) {
-        while (session->continue_transition()) {
-            int phase = g_scene_renderer->scene_phase();
-            if (phase > 0 && phase <= 2)
-                return 12;
-            if (g_scene_renderer->state_88() == 5) {
-                session->prepare_watch_transition_44e2c0();
-                return 12;
+    session->poll_replay_frames();
+    if (session->peer_scene() != SceneSelect) {
+        while (session->advance_frame()) {
+            int phase = g_scene_renderer->update_frame();
+            if (phase > BattleFrameContinue && phase <= BattleFrameQuit)
+                return SceneLoadingWatch;
+            if (g_scene_renderer->battle_phase == BattlePhaseResult) {
+                session->save_replay_if_enabled();
+                return SceneLoadingWatch;
             }
         }
-        return 15;
+        return SceneBattleWatch;
     }
-    session->prepare_watch_transition_44e2c0();
-    return 12;
+    session->save_replay_if_enabled();
+    return SceneLoadingWatch;
 }
 
 } // namespace th105

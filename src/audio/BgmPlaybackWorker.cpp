@@ -1,48 +1,45 @@
 #ifdef TH105_WAVE_MERGED
 #include "audio/BgmService.hpp"
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
 #else
-// JP1.06a 403B90: actual service, stream and token-queue call graph.
+// 0x00403B90: the playback worker.
 #define TH105_BGM_SEPARATE_BUFFER_VOLUME
+#include "audio/BgmPlaybackWorker.hpp"
 #define TH105_BGM_START_LOCAL_OPTIMIZATION
 #include "audio/BgmServiceLoad.cpp"
+#include <windows.h>
 #undef TH105_BGM_START_LOCAL_OPTIMIZATION
 #undef TH105_BGM_SEPARATE_BUFFER_VOLUME
 #endif
-extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
-    void *, unsigned long);
 
 namespace th105 {
 
 void run_bgm_playback_worker()
 {
-    while (g_bgm_service.running_18) {
-        WaitForSingleObject(g_bgm_service.playback_event_10, 16);
-        EnterCriticalSection(&g_bgm_service.lock_1c.critical_section_04);
-        std::list<BgmHandleResult>::iterator current =
-            g_bgm_service.active_88.begin();
-        while (current != g_bgm_service.active_88.end()) {
-            BgmStreamRuntime *stream =
-                g_bgm_service.manager_38.lookup(current->value);
+    while (g_bgm_service.running) {
+        WaitForSingleObject(g_bgm_service.playback_event, 16);
+        EnterCriticalSection(&g_bgm_service.lock.native);
+        std::list<BgmHandleResult>::iterator current = g_bgm_service.active_handles.begin();
+        while (current != g_bgm_service.active_handles.end()) {
+            BgmStream *stream = g_bgm_service.manager.lookup(current->value);
             if (stream && stream->update()) {
-                g_bgm_service.retired_a0.push_back(*current);
-                current = g_bgm_service.active_88.erase(current);
-                SetEvent(g_bgm_service.loading_event_14);
+                g_bgm_service.retired_handles.push_back(*current);
+                current = g_bgm_service.active_handles.erase(current);
+                SetEvent(g_bgm_service.loading_event);
             } else {
                 ++current;
             }
         }
-        LeaveCriticalSection(&g_bgm_service.lock_1c.critical_section_04);
+        LeaveCriticalSection(&g_bgm_service.lock.native);
     }
 }
 
-typedef char BgmWorkerPlaybackEvent[offsetof(BgmLoadServiceView, playback_event_10) == 0x10 ? 1 : -1];
-typedef char BgmWorkerLoadingEvent[offsetof(BgmLoadServiceView, loading_event_14) == 0x14 ? 1 : -1];
-typedef char BgmWorkerRunning[offsetof(BgmLoadServiceView, running_18) == 0x18 ? 1 : -1];
-typedef char BgmWorkerLock[offsetof(BgmLoadServiceView, lock_1c) +
-    offsetof(CriticalSectionWrapper, critical_section_04) == 0x20 ? 1 : -1];
-typedef char BgmWorkerManager[offsetof(BgmLoadServiceView, manager_38) == 0x38 ? 1 : -1];
-typedef char BgmWorkerActive[offsetof(BgmLoadServiceView, active_88) == 0x88 ? 1 : -1];
-typedef char BgmWorkerRetired[offsetof(BgmLoadServiceView, retired_a0) == 0xa0 ? 1 : -1];
+typedef char BgmWorkerPlaybackEvent[offsetof(BgmService, playback_event) == 0x10 ? 1 : -1];
+typedef char BgmWorkerLoadingEvent[offsetof(BgmService, loading_event) == 0x14 ? 1 : -1];
+typedef char BgmWorkerRunning[offsetof(BgmService, running) == 0x18 ? 1 : -1];
+typedef char
+    BgmWorkerLock[offsetof(BgmService, lock) + offsetof(CCriticalSection, native) == 0x20 ? 1 : -1];
+typedef char BgmWorkerManager[offsetof(BgmService, manager) == 0x38 ? 1 : -1];
+typedef char BgmWorkerActive[offsetof(BgmService, active_handles) == 0x88 ? 1 : -1];
+typedef char BgmWorkerRetired[offsetof(BgmService, retired_handles) == 0xa0 ? 1 : -1];
 
 } // namespace th105

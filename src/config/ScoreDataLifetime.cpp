@@ -6,7 +6,7 @@ typedef char ScoreDataExtent[sizeof(ScoreData) == 0x2d8 ? 1 : -1];
 
 ScoreData::ScoreData()
 {
-    initialized_00 = 0;
+    initialized = 0;
 }
 
 ScoreData g_score_data;

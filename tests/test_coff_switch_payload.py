@@ -138,6 +138,15 @@ class CompactSwitchTests(unittest.TestCase):
             with self.subTest(offset=at), self.assertRaises(ValueError):
                 payload.inspect(raw, raw, a, n, contract, r)
 
+    def test_hud_screen_space_store_preserves_the_bound_and_guard(self):
+        body, address, size, contract, relocations = fixture(
+            compare=bytes.fromhex('90 83f801 c6813401000001'))
+        payload.inspect(body, body, address, size, contract, relocations)
+        for at, value in [(5, b'\x82'), (6, b'\x35'), (10, b'\x00')]:
+            wrong, updated = changed(body, contract, at, value)
+            with self.subTest(at=at), self.assertRaisesRegex(ValueError, 'unsupported instruction'):
+                payload.inspect(wrong, wrong, address, size, updated, relocations)
+
     def test_scheduled_float_store_preserves_the_bound_and_guard(self):
         # Sakuya story730 keeps zero on x87 while writing its first packet field.
         body, address, size, contract, relocations = fixture(
@@ -387,6 +396,20 @@ class CompactSwitchTests(unittest.TestCase):
         bad3, bad3_contract = changed(body3, contract3, size3 - 7, b'\x5f')
         with self.assertRaisesRegex(ValueError, 'virtual tail'):
             payload.inspect(bad3, bad3, address3, size3, bad3_contract, relocs3)
+
+        # Sakuya, Alice and Yuyuko use different saved registers at the same slot-58 tail.
+        for tail in ('8b168b42588bce5e5d83c404ffe0',
+                     '8b168b42585f8bce5e5d83c404ffe0',
+                     '8b168b42585f8bce5e5d5b83c418ffe0'):
+            code = bytes.fromhex(tail)
+            raw, addr, length, spec, reloc = fixture(default_code=b'\x90' * ((3 - len(code)) % 4) + code)
+            spec = dict(spec, virtual_tail_jumps=[length - 2])
+            with self.subTest(tail=tail):
+                self.assertEqual(payload.inspect(raw, raw, addr, length, spec, reloc)
+                                 ['reachable_code_bytes'], length)
+                wrong, rebound = changed(raw, spec, length - 3, b'\x08')
+                with self.assertRaisesRegex(ValueError, 'virtual tail'):
+                    payload.inspect(wrong, wrong, addr, length, rebound, reloc)
 
     def test_two_tables_and_an_explicit_external_tail(self):
         address, external = 0x401000, 0x402000
@@ -858,6 +881,26 @@ class CompactSwitchTests(unittest.TestCase):
 
         # Negative: `mov esi, eax` (not ecx) is rejected.
         bad_body, bad_contract = changed(body, contract, 4, b'\x8b\xf0')
+        with self.assertRaisesRegex(ValueError, 'unsupported instruction between compact-switch bound and guard'):
+            payload.inspect(bad_body, bad_body, address, code_size, bad_contract, relocs)
+
+    def test_match_setup_switch_can_restore_esi_before_the_range_guard(self):
+        address = 0x401000
+        jump, table, code_size = 7, 24, 23
+        body = (
+            b'\x56\x83\xf9\x01\x5e\x77\x0d'
+            + b'\xff\x24\x8d' + struct.pack('<I', address + table)
+            + b'\x31\xc0\xc3\xb0\x01\xc3\x31\xc0\xc3\x90'
+            + struct.pack('<II', address + 14, address + 17)
+        )
+        contract = dict(size=len(body), sha256=hashlib.sha256(body).hexdigest(),
+                        alignment_hex='90', table_offset=table, table_entries=2,
+                        jump_offset=jump)
+        relocs = [(jump + 3, 6, '$TABLE'), (table, 6, '$CASE0'), (table + 4, 6, '$CASE1')]
+        report = payload.inspect(body, body, address, code_size, contract, relocs)
+        self.assertEqual(report['reachable_code_bytes'], code_size)
+
+        bad_body, bad_contract = changed(body, contract, 4, b'\x59')  # pop ecx overwrites the selector.
         with self.assertRaisesRegex(ValueError, 'unsupported instruction between compact-switch bound and guard'):
             payload.inspect(bad_body, bad_body, address, code_size, bad_contract, relocs)
 

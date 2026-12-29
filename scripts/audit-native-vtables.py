@@ -39,19 +39,17 @@ LINK = ROOT / 'build' / 'game-link' / 'application'
 # Native classes whose RTTI name differs from the target's. Keys are target
 # names; values are the native RTTI names that took their place.
 RENAMED = {
-    'CDPP_ACK_INFO': 'NetworkAckInfoPacket40', 'CDPP_DELAY': 'NetworkDelayPacket12',
-    'CDPP_INPUT': 'InputPacket24', 'CDPP_REPLAY': 'ReplayPacket28',
-    'CDPP_REQ_INFO': 'NetworkRequestInfo8', 'CDPP_REQ_REPLAY': 'NetworkRequestReplay10',
-    'CDPP_SCENE': 'ScenePacket0C', 'CDPP_SCENE_ACK': 'SceneAckPacket0C',
-    'CDPP_TERMINATE': 'NetworkTerminatePacket8', 'CInfoManager': 'CInfoManagerNormal',
-    'CRenderer': 'RenderModeManager', 'CBaseEffect': 'BattleBaseEffect',
-    'CCriticalSection': 'CriticalSectionWrapper', 'CharacterFrameData': 'PatRecord88',
-    'CNetworkUDP': 'NetworkWinsockState314CtorView',
-    'CNetworkWinsock': 'NetworkWinsockPolymorphicBase',
-    '?$CHandleManager@UNET_PACKET_UDP_BUFFER@@': 'NetworkUdpPacketHandleManager64',
-    '?$CHandleManagerEx@VBgmBuffer@@': 'BgmLoadManagerView',
+    'CDPP_ACK_INFO': 'CDPP_ACK_INFO', 'CDPP_DELAY': 'CDPP_DELAY',
+    'CDPP_INPUT': 'CDPP_INPUT', 'CDPP_REPLAY': 'CDPP_REPLAY',
+    'CDPP_REQ_INFO': 'CDPP_REQ_INFO', 'CDPP_REQ_REPLAY': 'CDPP_REQ_REPLAY',
+    'CDPP_SCENE': 'CDPP_SCENE', 'CDPP_SCENE_ACK': 'CDPP_SCENE_ACK',
+    'CDPP_TERMINATE': 'CDPP_TERMINATE', 'CInfoManager': 'CInfoManager',
+    'CRenderer': 'CRenderer', 'CBaseEffect': 'CBaseEffect',
+    'CCriticalSection': 'CCriticalSection', 'CharacterFrameData': 'CharacterFrameData',
+    '?$CHandleManager@UNET_PACKET_UDP_BUFFER@@': 'NetworkUdpPacketHandleManager',
+    '?$CHandleManagerEx@VBgmBuffer@@': 'BgmStreamManager',
     'ICommandFactory@CScript': 'CCommandFactoryBase@CScript',
-    'PatternData': 'EffectResourceGroup',
+    'PatternData': 'PatternData',
 }
 
 
@@ -65,13 +63,7 @@ EXACT_ELSEWHERE = {
 
 # Native slot functions whose source is a thin call into the exact body for the
 # same target address, which LTCG then inlined away. Keyed by symbol pattern.
-SOURCE_FORWARDERS = {
-    r'^\?(invoke_slot_40_each|update_objects|render_group_each|invoke_slot_30_each|render_each|'
-    r'replace_parent_each)@\?\$CharacterObjectManager@':
-        'CharacterObjectManagerCtors.cpp calls CharacterObjectManagerRuntime::<same method> explicitly',
-    r'^\?(release_all|objects)@\?\$CharacterObjectManager@':
-        'CharacterObjectManagerCtors.cpp repeats the one-statement CharacterObjectManagerRuntime body',
-}
+SOURCE_FORWARDERS = {}
 
 
 def vtables(pe: pefile.PE, is_function) -> dict[tuple[str, int], tuple[int, list[int]]]:
@@ -260,6 +252,12 @@ def audit(target_pe, native_pe, native_map):
     code = Code(native_pe, by_address, abi.demangle_all(list(by_name), tool) if tool else {})
     native_by_key = {(normalize(n), off): key for key, (_, _) in native.items() for n, off in [key]}
     problems, missing, pairs, equivalent = [], [], [], []
+    # An abstract slot must stay abstract: the original's _purecall slots hold
+    # the native _purecall, not an inherited or invented body.
+    purecall_target = next((int(row.split(',')[0], 16) for row in
+                            (ROOT / 'config/functions.csv').read_text().splitlines()
+                            if row.split(',')[3:4] == ['__purecall']), None)
+    purecall_native = by_name.get('__purecall')
     for key, (vt, slots) in sorted(original.items()):
         nkey = native_by_key.get((normalize(key[0]), key[1]))
         if nkey is None:
@@ -272,6 +270,10 @@ def audit(target_pe, native_pe, native_map):
             # an abstract base whose derived tables are compared separately.
             problems.append(('short', key, len(nslots), slots[len(nslots):], None))
         for index, (orig, new) in enumerate(zip(slots, nslots)):
+            if orig == purecall_target and purecall_native is not None:
+                if new != purecall_native:
+                    problems.append(('slot', key, index * 4, orig, new, {purecall_native}))
+                continue
             expected = native_of.get(orig)
             forwarder = next((reason for pattern, reason in SOURCE_FORWARDERS.items()
                               if any(re.match(pattern, n) for n in by_address.get(new, ()))), None)

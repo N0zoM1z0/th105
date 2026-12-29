@@ -1,0 +1,26 @@
+#include <windows.h>
+#include "SpellData.hpp"
+#include "battle/scenario/ScenarioEventNameResolver.hpp"
+
+namespace th105 {
+
+bool SpellDeck::load_spell_csv(int character_key, bool story_mode,
+                               std::deque<short> *selected_spell_ids)
+{
+    char path[260];
+    clear_spell_entries();
+    if (story_mode) {
+        wsprintfA(path, "data/csv/%s/storySpell.csv", character_key_to_name(character_key));
+    } else {
+        wsprintfA(path, "data/csv/%s/spellcard.csv", character_key_to_name(character_key));
+    }
+    parse_spell_csv(character_key_to_name(character_key), path, &owned_textures, &local_records,
+                    selected_spell_ids);
+    return true;
+}
+
+} // namespace th105
+
+#ifndef TH105_SPELL_CARD_CSV_LOAD_ELSEWHERE
+#include "battle/spell/SpellCardCsvLoad.cpp"
+#endif

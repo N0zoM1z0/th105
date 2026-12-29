@@ -1,3 +1,3 @@
 #include "D3DBackendListenerRemoval.cpp"
-#include "CriticalSectionWrapper.cpp"
-#include "battle/BattleBaseEffectLifetime.cpp"
+#include "CCriticalSection.cpp"
+#include "battle/CBaseEffectLifetime.cpp"

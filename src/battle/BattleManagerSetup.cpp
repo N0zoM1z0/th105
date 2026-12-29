@@ -1,47 +1,43 @@
 #include "BattleManagerVirtuals.hpp"
+#include "battle/CardRewards.hpp"
 #include "BattleController.hpp"
-#include "BattleObjectManagerRuntime.hpp"
-#include "BattleStageMusic.hpp"
+#include "BattleObjectManager.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
 #include "GameMode.hpp"
-#include "FighterPhaseContext.hpp"
+#include "battle/fighter/FighterRoster.hpp"
+#include "input/ReplayStorage.hpp"
+#include "audio/BgmPlayback.hpp"
+#include "battle/BattleStageMusic.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/Mt19937.hpp"
+#include <windows.h>
 
 namespace th105 {
 
-extern unsigned char g_round_counter;
-extern int g_match_identifier;
-extern "C" const char arcade_bgm_path_format[];
-extern "C" void __cdecl load_bgm_source(const char *path);
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(
-    char *buffer, const char *format, ...);
-void __cdecl mt19937_seed_u32(unsigned seed);
-int __cdecl selector_random_roll(int limit);
-
-void CBattleManager::prepare_battle_setup_472110(MatchSetup *setup)
+void CBattleManager::prepare_battle_setup(MatchSetup *setup)
 {
     char path[260];
 
-    if (get_session_setup_option() == 2) {
-        get_player2_input()->load_battle_setup_slot(0, setup);
-    } else if (get_session_setup_option() == 1) {
-        get_player2_input()->configure_session_input(
-            1, static_cast<int>(get_game_mode()));
-        get_player2_input()->save_battle_setup_slot(0, setup);
+    if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK) {
+        get_replay_storage()->load_setup_slot(0, setup);
+    } else if (get_session_replay_option() == SESSION_REPLAY_RECORD) {
+        get_replay_storage()->reset_slots(1, get_game_mode());
+        get_replay_storage()->save_setup_slot(0, setup);
     }
 
-    g_match_identifier = setup->match_identifier_00;
-    mt19937_seed_u32(setup->seed_48);
+    g_battle_difficulty = setup->difficulty;
+    mt19937_seed_u32(setup->seed);
     g_battle_object_manager->reset_render_state();
-    reinterpret_cast<BattleAudioSetupView *>(&frame_counter_04)
-        ->set_stage_music_433860(setup->stage_04, 0);
-    wsprintfA(path, arcade_bgm_path_format, setup->bgm_id_05);
+    change_stage(setup->stage, 0);
+    wsprintfA(path, arcade_bgm_path_format, setup->bgm_id);
     load_bgm_source(path);
 
-    g_fighter_phase_context->initialize_slot(0, &setup->sides_08[0], false);
-    g_fighter_phase_context->initialize_slot(1, &setup->sides_08[1], false);
-    reinterpret_cast<BattleController *>(this)
-        ->initialize_battle_fighter_pair_46a490();
-    transition_state_5b0() = 0;
-    g_round_counter = static_cast<unsigned char>(selector_random_roll(4) + 3);
+    g_fighter_roster->initialize_slot(0, &setup->sides[0], false);
+    g_fighter_roster->initialize_slot(1, &setup->sides[1], false);
+    initialize_fighter_pair();
+    round_intro_index = 0;
+    g_card_reward_rolls = selector_random_roll(4) + 3;
 }
 
 } // namespace th105

@@ -24,7 +24,7 @@ The two linked allocator proofs consume the moved declaration through their
 real source closures. Both were rebuilt and passed their complete 81-byte
 allocator, exception-support, caller and inventory checks. Their configurations
 change only the moved source pin and add the new header pin. The generated
-aggregate requires the root-relative `network/NetworkWinsockPeerRemoval.hpp`
+aggregate requires the root-relative `network/transport/NetworkWinsockPeerRemoval.hpp`
 include; a source-local include failed to resolve in that aggregate and was
 corrected before the successful replay.
 

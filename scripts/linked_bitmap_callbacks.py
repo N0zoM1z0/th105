@@ -16,7 +16,7 @@ SLOTS = {
     "?load_bitmap@CBitmapData@@UAE_NPBD@Z": 0x00419FF0,
     "?load_png@CBitmapData@@UAE_NPBD@Z": 0x0041A910,
     "?load_from_file@CBitmapData@@UAE_NPBD@Z": 0x0041ACA0,
-    "?copy_from@CBitmapData@@UAEXPBUCBitmapSourceView@th105@@@Z": 0x0041ABD0,
+    "?copy_from@CBitmapData@@UAEXPBUBitmapSource@th105@@@Z": 0x0041ABD0,
 }
 
 
@@ -41,7 +41,7 @@ def validate(unit, function, data_keys):
                  or (function.get("symbol_base") == PRIVATE_LOADER
                      and function.get("private_from") == PRIVATE_CALLER))
     if (function["bitmap_array_callbacks"] is not True
-            or unit.get("source") != "src/battle/ScriptFileLoading.cpp"
+            or unit.get("source") != "src/battle/scenario/ScriptFileLoading.cpp"
             or unit.get("link_runtime") != "static"
             or unit.get("link_runtime_data") != ["___security_cookie"]
             or unit.get("enable_gs") is not True
@@ -147,7 +147,7 @@ def witnesses(pe, game, functions, symbols, exports, owner, imports, sdk_imports
     for symbol, (target, size) in CALLBACKS.items():
         row = ledger.get(f"0x{target:08X}", {})
         if (row.get("status"), row.get("size"), row.get("source_file")) != (
-                "matching", str(size), "src/assets/CBitmapDataRuntime.cpp"):
+                "matching", str(size), "src/assets/CBitmapData.cpp"):
             raise ValueError("bitmap callback lacks its exact source record")
         start = private_entry(functions, exports, symbol, owner)
         raw = core.linked_body(pe, functions, start)

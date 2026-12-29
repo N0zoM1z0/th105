@@ -11,37 +11,37 @@ alignment_tail_hex = ""
 [[anchors]]
 address = "0x0042C960"
 size = 31
-symbol = "?size@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QBEIXZ"
+symbol = "?size@?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@QBEIXZ"
 
 [[anchors]]
 address = "0x0042CB30"
 size = 60
-symbol = "??$_Fill@PAUObservedRecord24@th105@@U12@@std@@YAXPAUObservedRecord24@th105@@0ABU12@@Z"
+symbol = "??$_Fill@PAUStoryCardResultRecord@th105@@U12@@std@@YAXPAUStoryCardResultRecord@th105@@0ABU12@@Z"
 
 [[anchors]]
 address = "0x0042CB70"
 size = 65
-symbol = "??$_Copy_backward_opt@PAUObservedRecord24@th105@@PAU12@Uforward_iterator_tag@std@@@std@@YAPAUObservedRecord24@th105@@PAU12@00Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+symbol = "??$_Copy_backward_opt@PAUStoryCardResultRecord@th105@@PAU12@Uforward_iterator_tag@std@@@std@@YAPAUStoryCardResultRecord@th105@@PAU12@00Uforward_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
 
 [[anchors]]
 address = "0x0042CD70"
 size = 95
-symbol = "??$_Copy_backward_opt@PAUObservedRecord24@th105@@PAU12@@std@@YAPAUObservedRecord24@th105@@PAU12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+symbol = "??$_Copy_backward_opt@PAUStoryCardResultRecord@th105@@PAU12@@std@@YAPAUStoryCardResultRecord@th105@@PAU12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
 
 [[anchors]]
 address = "0x0042CDD0"
 size = 67
-symbol = "??$_Uninit_copy@PAUObservedRecord24@th105@@PAU12@V?$allocator@UObservedRecord24@th105@@@std@@@std@@YAPAUObservedRecord24@th105@@PAU12@00AAV?$allocator@UObservedRecord24@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+symbol = "??$_Uninit_copy@PAUStoryCardResultRecord@th105@@PAU12@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@YAPAUStoryCardResultRecord@th105@@PAU12@00AAV?$allocator@UStoryCardResultRecord@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
 
 [[anchors]]
 address = "0x0042CEA0"
 size = 67
-symbol = "??$_Uninit_fill_n@PAUObservedRecord24@th105@@IU12@V?$allocator@UObservedRecord24@th105@@@std@@@std@@YAXPAUObservedRecord24@th105@@IABU12@AAV?$allocator@UObservedRecord24@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+symbol = "??$_Uninit_fill_n@PAUStoryCardResultRecord@th105@@IU12@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@YAXPAUStoryCardResultRecord@th105@@IABU12@AAV?$allocator@UStoryCardResultRecord@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
 
 [[anchors]]
 address = "0x0042D220"
 size = 54
-symbol = "?_Ufill@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@IAEPAUObservedRecord24@th105@@PAU34@IABU34@@Z"
+symbol = "?_Ufill@?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@IAEPAUStoryCardResultRecord@th105@@PAU34@IABU34@@Z"
 
 [[anchors]]
 address = "0x0042D920"
@@ -51,9 +51,9 @@ symbol = "?_Insert@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@
 [[anchors]]
 address = "0x0042DBE0"
 size = 713
-symbol = "?_Insert_n@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@2@IABUObservedRecord24@th105@@@Z"
+symbol = "?_Insert_n@?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@2@IABUStoryCardResultRecord@th105@@@Z"
 
 [[anchors]]
 address = "0x0042DF10"
 size = 170
-symbol = "?insert@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@2@V32@ABUObservedRecord24@th105@@@Z"
+symbol = "?insert@?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@2@V32@ABUStoryCardResultRecord@th105@@@Z"

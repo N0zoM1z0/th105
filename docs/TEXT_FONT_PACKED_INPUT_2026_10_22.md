@@ -105,7 +105,7 @@ See `build/font-markup-work/sol-turn13-render-frame-ordered.txt` and
 
 ## Packed load correction
 
-The selected `TextTextureFontView::render_text @ 412670` source now loads a
+The selected `TextFontOwner194::render_text @ 412670` source now loads a
 32-bit packed word on its multibyte path, then exchanges the low two bytes.
 The preceding source read the lead byte and trail byte separately. Both gave
 the same character on padded input, but the old read footprint did not match

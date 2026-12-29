@@ -102,7 +102,7 @@ force that frame.
 
 ## Source and strict comparison
 
-`src/network/NetworkWinsockPeerRemoval.cpp` provides the complete removal and
+`src/network/transport/NetworkWinsockPeerRemoval.cpp` provides the complete removal and
 lookup behavior with real native vector/multimap operations and two scoped
 lock objects. No shared header or existing relocation permission changed.
 Two dedicated target-attested relocations bind this function's EH handler and

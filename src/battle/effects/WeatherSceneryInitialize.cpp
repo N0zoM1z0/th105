@@ -1,0 +1,59 @@
+#include "battle/effects/WeatherScenery.hpp"
+#include "battle/WeatherIds.hpp"
+#include "assets/CsvContext.hpp"
+#include "battle/effects/EffectManager.hpp"
+#include "battle/animation/EffectSprite.hpp"
+#include "battle/effects/WeatherSceneryEmitter.hpp"
+#include "ui/scene/Title.hpp"
+#include "ui/design/DesignBaseLifetime.hpp"
+
+#include <deque>
+#include <map>
+#include <vector>
+#include "battle/BattleState.hpp"
+#include <windows.h>
+
+namespace th105 {
+
+void WeatherScenery::load_scenery()
+{
+    emitter.load_effect_resource_and_preallocate("data/weather/effect/effect.pat", 0);
+
+    resources.assign(17, 0);
+    sprites.assign(17, CEffectSprite());
+
+    for (int i = 0; i < 17; ++i) {
+        char path[260];
+        wsprintfA(path, "data/weather/%02d.bmp", i);
+        unsigned width;
+        unsigned height;
+        resources[i] = g_title_resource_manager.load_texture(path, &width, &height).value;
+        sprites[i].set_texture_options(resources[i], 0, 0, width, height, width >> 1, height);
+    }
+
+    CsvContext reader;
+    reader.load("data/csv/background/sky.csv");
+    // Advance while the row stays alive.
+    for (;;) {
+        signed char key = reader.next_int();
+        std::vector<unsigned char> row;
+        row.assign(17, 0);
+        for (int i = 0; i <= 16; ++i)
+            row[i] = reader.next_int();
+        sky_ids_by_stage.insert(std::pair<signed char, std::vector<unsigned char> >(key, row));
+        if (!reader.advance_row())
+            break;
+    }
+
+    emitter.release_all_tracked_objects();
+    selected_sky_id = -2;
+    sky_weather = WEATHER_NONE;
+    g_scenery_weather = WEATHER_NONE;
+    g_scenery_weather_frames = 0;
+    sky_layers.clear();
+    refresh_stage_sky(g_battle_stage);
+    target_background_red = 0.0f;
+    target_background_green = 0.0f;
+    target_background_blue = 0.0f;
+}
+}

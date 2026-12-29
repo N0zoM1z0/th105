@@ -1,187 +1,172 @@
 #include "BattleManagerVirtuals.hpp"
+#include "battle/GameMode.hpp"
+#include "battle/info/InfoManager.hpp"
+#include "audio/BgmPlayback.hpp"
 
 namespace th105 {
 
-extern "C" void __cdecl play_bgm(const char *path);
-void __fastcall reset_fighter_fields_6bc_728(void *context);
-void __fastcall reset_fighter_fields_6b4_728(void *context);
-void __fastcall run_post_update_callbacks_and_global_state(void *context);
-unsigned __cdecl get_session_setup_option();
-extern InfoManager *g_info_manager;
-
-namespace {
-
-struct InfoManagerPhaseCounter494View {
-    unsigned char reserved_000[0x494];
-    int counter_494;
-};
-
-} // namespace
-
-void CBattleManager::post_pipeline_slot_30()
+void CBattleManager::advance_round_resolution()
 {
-    Fighter *first = fighter_0c;
-    if (first->terminal_pending_4e9 != 0) {
-        Fighter *second = fighter_10;
-        if (second->terminal_pending_4e9 != 0) {
-            ++first->terminal_delay_4e8;
-            ++fighter_10->terminal_delay_4e8;
-            transition_state_5b0() = 2;
+    Character *first = fighters[0];
+    if (first->defeat_state != FighterDefeatNone) {
+        Character *second = fighters[1];
+        if (second->defeat_state != FighterDefeatNone) {
+            ++first->round_marks;
+            ++fighters[1]->round_marks;
+            round_intro_index = 2;
 
-            second = fighter_10;
-            first = fighter_0c;
-            if (first->terminal_delay_4e8 == second->terminal_delay_4e8) {
-                second->terminal_delay_4e8 = 1;
-                fighter_0c->terminal_delay_4e8 = 1;
-                transition_slot_34(3);
+            second = fighters[1];
+            first = fighters[0];
+            if (first->round_marks == second->round_marks) {
+                second->round_marks = 1;
+                fighters[0]->round_marks = 1;
+                enter_battle_phase(BattlePhaseKnockout);
                 return;
             }
-            if (first->terminal_delay_4e8 == 2)
-                second->terminal_finalize_4eb = 1;
+            if (first->round_marks == 2)
+                second->lost_match = 1;
             else
-                first->terminal_finalize_4eb = 1;
-            transition_slot_34(4);
+                first->lost_match = 1;
+            enter_battle_phase(BattlePhaseMatchEnd);
             return;
         }
 
-        ++second->terminal_delay_4e8;
-        if (fighter_10->terminal_delay_4e8 == 2) {
-            fighter_0c->terminal_finalize_4eb = 1;
-            transition_state_5b0() = 2;
-            transition_slot_34(4);
+        ++second->round_marks;
+        if (fighters[1]->round_marks == 2) {
+            fighters[0]->lost_match = 1;
+            round_intro_index = 2;
+            enter_battle_phase(BattlePhaseMatchEnd);
             return;
         }
-        ++transition_state_5b0();
-        transition_slot_34(3);
+        ++round_intro_index;
+        enter_battle_phase(BattlePhaseKnockout);
         return;
     }
 
-    if (fighter_10->terminal_pending_4e9 != 0) {
-        ++first->terminal_delay_4e8;
-        if (fighter_0c->terminal_delay_4e8 == 2) {
-            fighter_10->terminal_finalize_4eb = 1;
-            transition_state_5b0() = 2;
-            transition_slot_34(4);
+    if (fighters[1]->defeat_state != FighterDefeatNone) {
+        ++first->round_marks;
+        if (fighters[0]->round_marks == 2) {
+            fighters[1]->lost_match = 1;
+            round_intro_index = 2;
+            enter_battle_phase(BattlePhaseMatchEnd);
             return;
         }
-        ++transition_state_5b0();
-        transition_slot_34(3);
+        ++round_intro_index;
+        enter_battle_phase(BattlePhaseKnockout);
     }
 }
 
-int CBattleManager::constant_one_471920()
+int CBattleManager::update_end_menu()
 {
     return 1;
 }
 
-void CBattleManager::mark_terminal_pending_if_state_not_3_472490(Fighter *fighter)
+void CBattleManager::on_fighter_defeated(Character *fighter)
 {
-    if (fighter->state_72c != 3)
-        fighter->terminal_pending_4e9 = 1;
+    if (fighter->fighter_category != FighterCategoryPracticeDummy)
+        fighter->defeat_state = FighterDefeatRegular;
 }
 
 void CBattleManager::render_battle()
 {
     CBattleManagerBase::render_battle();
-    if (phase_88 == 5 || phase_88 == 6)
-        phase_object_8c.render();
+    if (battle_phase == BattlePhaseResult || battle_phase == BattlePhaseEndMenu)
+        win_quote_scenario.render();
 }
 
-int CBattleManager::run_pipeline_and_transition_472d80()
+int CBattleManager::update_entrance()
 {
-    run_global_action_owned_phase_view();
+    run_fighter_action_phase();
     resolve_fighter_body_collision();
-    run_global_position_status_timer_phase_view();
-    run_post_update_callbacks_and_global_state(this);
-    if (frame_counter_04 > 60) {
+    run_fighter_physics_phase();
+    finish_frame();
+    if (frame_counter > 60) {
         play_bgm(0);
-        transition_slot_34(1);
+        enter_battle_phase(BattlePhaseRoundIntro);
     }
-    return 0;
+    return BattleFrameContinue;
 }
 
-int CBattleManager::run_reset_pipeline_472dc0()
+int CBattleManager::update_round_intro()
 {
-    pre_reset_slot_40();
-    reset_fighter_fields_6bc_728(this);
-    run_global_action_owned_phase_view();
+    update_battle_input();
+    clear_fighter_attack_input(this);
+    run_fighter_action_phase();
     resolve_fighter_body_collision();
-    run_global_position_status_timer_phase_view();
-    run_post_update_callbacks_and_global_state(this);
-    if (pending_08 != 0)
-        transition_slot_34(2);
-    return 0;
+    run_fighter_physics_phase();
+    finish_frame();
+    if (round_start_request != 0)
+        enter_battle_phase(BattlePhaseFight);
+    return BattleFrameContinue;
 }
 
-int CBattleManager::run_full_pipeline_471630()
+int CBattleManager::update_fight()
 {
-    pre_reset_slot_40();
-    run_global_action_owned_phase_view();
-    reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
+    update_battle_input();
+    run_fighter_action_phase();
+    run_attack_projectile_collision_phase();
     resolve_fighter_body_collision();
-    run_global_position_status_timer_phase_view();
-    run_post_update_callbacks_and_global_state(this);
-    post_pipeline_slot_30();
-    return 0;
+    run_fighter_physics_phase();
+    finish_frame();
+    advance_round_resolution();
+    return BattleFrameContinue;
 }
 
-int CBattleManager::run_120_frame_pipeline_472e10()
+int CBattleManager::update_knockout()
 {
-    unsigned frame = frame_counter_04;
-    if (frame > 120 || (static_cast<unsigned char>(frame) & 3) == 0) {
-        pre_reset_slot_40();
-        if (frame_counter_04 > 120)
-            reset_fighter_fields_6bc_728(this);
-        run_global_action_owned_phase_view();
-        if (fighter_0c->unknown_4ec == 0 || fighter_10->unknown_4ec == 0)
-            reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
+    unsigned frame = frame_counter;
+    if (frame > 120 || (frame & 3) == 0) {
+        update_battle_input();
+        if (frame_counter > 120)
+            clear_fighter_attack_input(this);
+        run_fighter_action_phase();
+        if (fighters[0]->phase_ready == 0 || fighters[1]->phase_ready == 0)
+            run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();
-        run_global_position_status_timer_phase_view();
+        run_fighter_physics_phase();
     }
-    run_post_update_callbacks_and_global_state(this);
-    if (fighter_0c->unknown_4ec != 0 && fighter_10->unknown_4ec != 0)
-        transition_slot_34(1);
-    return 0;
+    finish_frame();
+    if (fighters[0]->phase_ready != 0 && fighters[1]->phase_ready != 0)
+        enter_battle_phase(BattlePhaseRoundIntro);
+    return BattleFrameContinue;
 }
 
-int CBattleManager::run_180_frame_pipeline_472ea0()
+int CBattleManager::update_match_end()
 {
-    unsigned frame = frame_counter_04;
-    if (frame > 180 || (static_cast<unsigned char>(frame) & 3) == 0) {
-        pre_reset_slot_40();
-        if (frame_counter_04 >= 180)
-            reset_fighter_fields_6b4_728(this);
-        run_global_action_owned_phase_view();
-        reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
+    unsigned frame = frame_counter;
+    if (frame > 180 || (frame & 3) == 0) {
+        update_battle_input();
+        if (frame_counter >= 180)
+            clear_fighter_input(this);
+        run_fighter_action_phase();
+        run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();
-        run_global_position_status_timer_phase_view();
+        run_fighter_physics_phase();
     }
-    run_post_update_callbacks_and_global_state(this);
-    if (frame_counter_04 > 300) {
-        unsigned option = get_session_setup_option();
-        if (option == 2)
+    finish_frame();
+    if (frame_counter > 300) {
+        unsigned option = get_session_replay_option();
+        if (option == SESSION_REPLAY_PLAYBACK)
             return option;
-        transition_slot_34(5);
+        enter_battle_phase(BattlePhaseResult);
     }
-    return 0;
+    return BattleFrameContinue;
 }
 
-int CBattleManager::run_info_phase_pipeline_472f10()
+int CBattleManager::update_result()
 {
-    pre_reset_slot_40();
-    reset_fighter_fields_6b4_728(this);
-    if (reinterpret_cast<InfoManagerPhaseCounter494View *>(g_info_manager)
-            ->counter_494 < 30) {
-        reinterpret_cast<InfoManagerPhaseCounter494View *>(g_info_manager)
-            ->counter_494 += 1;
+    update_battle_input();
+    clear_fighter_input(this);
+    if (g_info_manager->slide_progress < 30) {
+        g_info_manager->slide_progress += 1;
     }
-    if (phase_object_8c.update() <= 0)
-        transition_slot_34(6);
-    run_global_action_owned_phase_view();
+    if (win_quote_scenario.update() <= 0)
+        enter_battle_phase(BattlePhaseEndMenu);
+    run_fighter_action_phase();
     resolve_fighter_body_collision();
-    run_global_position_status_timer_phase_view();
-    run_post_update_callbacks_and_global_state(this);
-    return 0;
+    run_fighter_physics_phase();
+    finish_frame();
+    return BattleFrameContinue;
 }
 
 } // namespace th105

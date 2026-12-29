@@ -6,5 +6,5 @@ proof_roots = ["0x00405200"]
 [[anchors]]
 address = "0x00404500"
 size = 35
-symbol = "?_Ufill@?$vector@PAUNetworkUdpPacketBuffer41C@th105@@V?$allocator@PAUNetworkUdpPacketBuffer41C@th105@@@std@@@std@@IAEPAPAUNetworkUdpPacketBuffer41C@th105@@PAPAU34@IABQAU34@@Z"
+symbol = "?_Ufill@?$vector@PAUNET_PACKET_UDP_BUFFER@th105@@V?$allocator@PAUNET_PACKET_UDP_BUFFER@th105@@@std@@@std@@IAEPAPAUNET_PACKET_UDP_BUFFER@th105@@PAPAU34@IABQAU34@@Z"
 sha256 = "ce31e978f6bdd7d54f0dd8a2f7484892950cb2403a2c7f8d25c24d7729752fda"

@@ -1,0 +1,48 @@
+#ifndef TH105_SCRIPT_LIFETIME_ELSEWHERE
+#include "ScriptLifecycle.cpp"
+#else
+#include "ScriptCommandRegistry.hpp"
+#endif
+
+#include <stdlib.h>
+#include <string.h>
+
+extern "C" char *__cdecl strtok_s(char *string, const char *delimiter, char **context);
+
+extern template std::string &std::string::assign(const char *, std::size_t);
+
+namespace {
+
+inline char script_hex_nibble(char value)
+{
+    if (static_cast<unsigned char>(value - '0') <= 9)
+        return value - '0';
+    if (static_cast<unsigned char>(value - 'a') <= 5)
+        return value - 'W';
+    if (static_cast<unsigned char>(value - 'A') <= 5)
+        return value - '7';
+    return 0;
+}
+
+} // namespace
+
+void CComCharacter::parse(char *string)
+{
+    char delimiter[2] = ",";
+
+    char *token = strtok_s(string, delimiter, &string);
+    directory.assign(token, strlen(token));
+
+    token = strtok_s(0, delimiter, &string);
+    x = atol(token);
+    token = strtok_s(0, delimiter, &string);
+    y = atol(token);
+    token = strtok_s(0, delimiter, &string);
+    slot = static_cast<unsigned char>(atol(token));
+    token = strtok_s(0, delimiter, &string);
+
+    color[0] = static_cast<unsigned char>((script_hex_nibble(token[0]) << 4) |
+                                          script_hex_nibble(token[1]));
+    color[1] = (script_hex_nibble(token[2]) << 4) | script_hex_nibble(token[3]);
+    color[2] = (script_hex_nibble(token[4]) << 4) | script_hex_nibble(token[5]);
+}

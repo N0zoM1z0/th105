@@ -1,6 +1,6 @@
 # Battle information-record update
 
-`BattleInfoRecordF8::update_runtime_46ff30 @ 0x0046FF30` matches all
+`PlayerInfoPanel::update_runtime @ 0x0046FF30` matches all
 2,005 bytes in `exact-first-battle-info-record-update`. Using one real
 fighter pointer for both the state check and the deque access restores
 the target's head-first load in the final bounds check. Re-reading
@@ -30,10 +30,10 @@ See `build/info-update-work/formal-order-exact.json` and
   or subscript instead. Swapping the addition syntax, naming the iterator,
   using `std::advance`, or taking a slot reference did not change the final
   bound order in the linked body.
-- The target adds the signed state byte to the signed `+0x534` count. The
-  pointer-only view gives the count its observed width and offset. A saved
-  integer `visible_count` preserves the single word read at deque element
-  `+2` and the later signed comparisons.
+- The target adds the signed hand count to the queued-card count at
+  `+0x534`. A saved integer `cost_cutoff` preserves the single word read
+  at hand entry `+2` and the later signed comparisons. The HUD uses that
+  cutoff for slot markers and separately checks the held count for glows.
 - The direction expression `condition ? 1 : -1` gives the target SETE/LEA
   sequence and a one-byte home. Narrow arithmetic used ADD AL/SUB AL. The
   lower gauge's value-selection expression preserves the division registers

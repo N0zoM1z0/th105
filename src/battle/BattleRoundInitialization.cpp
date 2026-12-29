@@ -1,66 +1,57 @@
+#include "audio/SystemSounds.hpp"
 #include "BattleController.hpp"
+#include "battle/GameMode.hpp"
+#include "ui/menu/BattleMenu.hpp"
+#include "battle/SharedBattle.hpp"
+#include "BattleManagerStory.hpp"
 
-#include "Collision.hpp"
+#include "battle/collision/Collision.hpp"
 
+#include "input/InputManager.hpp"
 #include <new>
+#include "input/ReplayStorage.hpp"
 
 namespace th105 {
 
 struct CNetworkBase;
-CNetworkBase *__cdecl get_network_session();
 
-struct FighterRoundTransitionState {
-    unsigned char unknown_00[0x58];
-    int state_58;
-};
-
-struct FighterRoundTransitionLink {
-    FighterRoundTransitionState *state_00;
-};
-
-extern BattleInputGate *g_battle_input_gate;
-
-void BattleController::initialize_round_state_4701c0()
+void CBattleManagerStory::update_battle_input()
 {
-    if (get_session_setup_option() == 2) {
-        get_player2_input()->publish_synchronized_control_bits_427ac0();
+    if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK) {
+        get_replay_storage()->apply_replay_controls();
     }
 
-    fighter_0c->update_scripted_input_state_462e20();
-    fighter_10->update_scripted_input_state_462e20();
+    fighters[0]->update_scripted_input_state();
+    fighters[1]->update_scripted_input_state();
 
-    if (!get_network_session() && get_session_setup_option() != 2) {
-        Fighter **fighter = &fighter_0c;
+    if (!get_network_session() && get_session_replay_option() != SESSION_REPLAY_PLAYBACK) {
+        Character **fighter = &fighters[0];
         int count = 2;
         do {
-            FighterRoundTransitionLink *link =
-                reinterpret_cast<FighterRoundTransitionLink *>(
-                    (*fighter)->field_6b0);
-            if (link && link->state_00->state_58 == 1) {
-                dispatch_indexed_event(0x29);
-                SceneExitTransition *transition =
-                    new SceneExitTransition(this);
+            PlayerInputLink *link = (*fighter)->input_binding;
+            if (link && link->manager->hold.buttons[InputButtonStart] == 1) {
+                play_system_sound(SystemSoundCancel);
+                CMenuBattle *transition = new CMenuBattle(this);
                 install_menu_object(transition);
             }
             ++fighter;
         } while (--count != 0);
     }
 
-    g_battle_input_gate->update_local_practice_battle_controls_427190();
+    g_practice_settings->handle_function_keys();
 
-    if (get_session_setup_option() == 1) {
-        get_player2_input()->collect_battle_control_bits_42a560();
+    if (get_session_replay_option() == SESSION_REPLAY_RECORD) {
+        get_replay_storage()->collect_control_words();
     }
 
-    if (phase_88 == 2 || phase_88 == 3) {
+    if (battle_phase == BattlePhaseFight || battle_phase == BattlePhaseKnockout) {
         return;
     }
-    if (phase_88 != 1) {
-        reset_fighter_fields_6bc_728(
-            reinterpret_cast<CollisionContext *>(this));
+    if (battle_phase != BattlePhaseRoundIntro) {
+        clear_fighter_attack_input(this);
         return;
     }
-    reset_fighter_fields_6b4_728(reinterpret_cast<CollisionContext *>(this));
+    clear_fighter_input(this);
 }
 
 } // namespace th105

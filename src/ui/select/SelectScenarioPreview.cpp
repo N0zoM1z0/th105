@@ -1,0 +1,25 @@
+#include "ui/select/SelectConstructor.hpp"
+#include "SelectScenario.hpp"
+#include "battle/scenario/ScenarioEventNameResolver.hpp"
+#include "ui/menu/MenuSceneData.hpp"
+#include <windows.h>
+#include "characters/CharacterIds.hpp"
+
+namespace th105 {
+
+void CSelectScenario::apply_scenario(int scenario_id)
+{
+    char path[260];
+    unsigned int width;
+    unsigned int height;
+
+    g_title_resource_manager.release_texture(stand_texture);
+    if (scenario_id == CharacterRandom)
+        return;
+
+    wsprintfA(path, scenario_stand_path_format, character_key_to_name(scenario_id));
+    stand_texture = g_title_resource_manager.load_texture(path, &width, &height);
+    stand_image.set_texture_options(stand_texture, 0, 0, width, height, 64, 0);
+}
+
+} // namespace th105

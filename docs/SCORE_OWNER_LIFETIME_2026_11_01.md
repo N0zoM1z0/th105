@@ -1,12 +1,17 @@
 # ScoreData owned-prefix construction and implicit destruction
 
+Current source uses `src/config/ScoreData.hpp` and `StoryCardResultRecord`.
+The loader now matches all 1,672 bytes; see the [loader note](SCORE_LOAD_2026_10_26.md).
+The [story result batch](SEMANTIC_HISTORY.md#story-card-results-preserve-attempts-clears-and-best-remaining-time)
+also replays the constructor and destructor's remote unwind graphs.
+
 The complete ScoreData constructor 43E1A0 is canonical 306/306 and adds 306
 authored exact bytes. The separately emitted implicit destructor 43DF10 is
 canonical 393/393 but compiler-owned, with zero authored credit.
 
 ## Actual source lifetime
 
-The already-established ScoreDataDefaults.hpp members supply the source types:
+The members, now in `src/config/ScoreData.hpp`, supply the source types:
 two checked unsigned sets, four int vectors, a common int/int map, twenty
 per-character maps at+A8 and twenty 24-byte-record vectors at+198. The pointer/
 array fields and their ordering are independently consumed by exact defaults
@@ -79,9 +84,9 @@ taskset -c 0 nice -n 10 scripts/repo-python scripts/build.py --unit exact-first-
     taskset -c 0 nice -n 10 scripts/repo-python scripts/build.py --unit exact-first-score-defaults --compare --json
     taskset -c 0 nice -n 10 scripts/repo-python scripts/build.py --unit exact-first-score-persist --compare --json
 
-All six lifetime-unit functions pass; existing defaults 2428 and persistence 1155
-also freshly pass. ScoreDataDefaults.hpp and the old consumers are unchanged.
-The larger loader's known operand-order residual remains outside this scope.
+All six lifetime-unit functions passed in this checkpoint, as did defaults
+(2,428 bytes) and persistence (1,155 bytes). The loader was outside this
+checkpoint's scope; its operand-order residual was resolved later.
 
 Receipts:build/frontier-score-owner-lifetime-20261101/final.json, defaults.json,
 persist.json, static-witness.json and canonical.json.

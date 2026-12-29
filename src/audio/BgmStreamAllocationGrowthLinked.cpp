@@ -5,4 +5,4 @@
 extern template unsigned *std::_Allocate<unsigned>(size_t, unsigned *);
 template __forceinline unsigned *std::allocator<unsigned>::allocate(size_type);
 
-#include "BgmStreamAllocation.cpp"
+#include "BgmStreamAllocationLinked.cpp"

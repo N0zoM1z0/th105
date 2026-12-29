@@ -3,16 +3,8 @@ target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7
 compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e8603621324c"
 unit = "exact-first-score-data-lifetime"
 
-[[sources]]
-path = "src/config/ScoreDataLifetime.cpp"
-normalized_sha256 = "0c60818fd67f75502845f61d4468e2fbd2b14036e71a748e804e776ae21ea957"
-
-[[sources]]
-path = "src/config/ScoreData.hpp"
-normalized_sha256 = "1e80d95dcc67d3f16331b66363117d5ad656465157fe2192686c696368ceb763"
-
 [[anchors]]
 address = "0x004460D0"
 size = 14
-symbol = "??0?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAE@XZ"
+symbol = "??0?$vector@UStoryCardResultRecord@th105@@V?$allocator@UStoryCardResultRecord@th105@@@std@@@std@@QAE@XZ"
 sha256 = "4a1d018163bfff9ec6fd6634cd8743d9501ae9e10e0583e0d522a82fed53424e"

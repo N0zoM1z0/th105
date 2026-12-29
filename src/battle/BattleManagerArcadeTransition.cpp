@@ -1,43 +1,38 @@
+#include "battle/effects/EffectObjectHierarchy.hpp"
 #include "BattleManagerArcade.hpp"
-#include "PostSequenceTransition.hpp"
+#include "battle/CardRewards.hpp"
+#include "battle/info/InfoManager.hpp"
+#include "ui/menu/MenuContinueEnd.hpp"
 
 #include <new>
+#include "ui/scene/SceneMenus.hpp"
 
 namespace th105 {
 
-struct CMenuEndArcadeDispatchView {
-    unsigned char observed_extent_00[0x44];
-    explicit CMenuEndArcadeDispatchView(CBattleManager *owner);
-};
-
-void __cdecl install_menu_object(void *object);
-extern unsigned char g_round_counter;
-
-void CBattleManagerArcade::transition_slot_34(int phase)
+void CBattleManagerArcade::enter_battle_phase(int phase)
 {
-    phase_88 = phase;
+    battle_phase = phase;
 
     switch (phase) {
-    case 4:
-        reinterpret_cast<PostSequenceTransitionView *>(g_info_manager)
-            ->publish_transition_effect_46e040(17);
-        if (fighter_10->terminal_finalize_4eb != 0) {
-            finalize_arcade_round_473110();
-            if (fighter_10->terminal_delay_4e8 != 0)
-                g_round_counter += 1;
+    case BattlePhaseMatchEnd:
+        g_info_manager->show_center_effect(InfoEffectObject::MatchKnockoutBanner);
+        if (fighters[1]->lost_match != 0) {
+            preload_next_opponent();
+            if (fighters[1]->round_marks != 0)
+                g_card_reward_rolls += 1;
             else
-                g_round_counter += 2;
+                g_card_reward_rolls += 2;
         }
         break;
-    case 6:
-        install_menu_object(new CMenuEndArcadeDispatchView(this));
+    case BattlePhaseEndMenu:
+        install_menu_object(new CMenuEnd(this));
         break;
     default:
-        CBattleManager::transition_slot_34(phase);
+        CBattleManager::enter_battle_phase(phase);
         break;
     }
 
-    frame_counter_04 = 0;
+    frame_counter = 0;
 }
 
 } // namespace th105

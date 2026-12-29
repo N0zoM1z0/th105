@@ -1,4 +1,5 @@
 #include <math.h>
+#include "engine/AbsoluteScalarFloat.hpp"
 
 namespace th105 {
 

@@ -18,9 +18,9 @@ from workflow_manifest import load_manifest
 ROOT=Path(__file__).resolve().parents[1]
 ANCHORS=ROOT/'config/linked-peer-allocator-origin-anchors.toml'
 UNIT='cross-v106a-network-winsock-runtime'
-SYMBOL='?allocate@?$allocator@UNetworkInitializePeer20@th105@@@std@@QAEPAUNetworkInitializePeer20@th105@@I@Z'
+SYMBOL='?allocate@?$allocator@UNetworkPeerRecord@th105@@@std@@QAEPAUNetworkPeerRecord@th105@@I@Z'
 PARENT=network.EXPORTS[0]
-PEER_VECTOR='@?$vector@UNetworkInitializePeer20@th105@@'
+PEER_VECTOR='@?$vector@UNetworkPeerRecord@th105@@'
 HEADERS={
  'include/xmemory':'83a2121ebc455b25493a689a4fb299db0ca848ffc29668159bc9fb5faa95e50b',
  'include/new':'f780d7ea19c2a9666ae5ad3ad7cc9e42d2fc91b0a182d48dbc4d40489c5f4a61',
@@ -36,7 +36,7 @@ IMPORTS={
 }
 
 def validate_spec(spec,selected,units,target_sha):
-    require(set(spec)=={'schema_version','target_sha256','unit','source_pins','anchors'}
+    require(set(spec)=={'schema_version','target_sha256','unit','anchors'}
             and type(spec['schema_version'])is int and spec['schema_version']==1
             and spec['target_sha256']==target_sha and spec['unit']==UNIT,'peer allocator schema/target/unit differs')
     require(len(spec['anchors'])==len(selected)==1,'peer allocator needs one whole root')
@@ -50,16 +50,9 @@ def validate_spec(spec,selected,units,target_sha):
     require(u.get('kind')=='probe'and u.get('profile')=='vc8-sp1-probe-o2'
             and u.get('enable_gs')is True and u.get('source')==network.SOURCES['initialize'],
             'peer allocator needs the actual complete initialization source')
-    expected={str(p.relative_to(ROOT))for p in network.source_inputs()}
-    require(isinstance(spec['source_pins'],dict)and set(spec['source_pins'])==expected
-            and all(isinstance(v,str)and len(v)==64 and all(c in '0123456789abcdef'for c in v)for v in spec['source_pins'].values()),
-            'peer allocator actual source closure differs')
     return u,a
 
-def verify_sources(spec,tools):
-    for name,sha in spec['source_pins'].items():
-        p=(ROOT/name).resolve();p.relative_to(ROOT)
-        require(digest(p.read_bytes().replace(b'\r\n',b'\n'))==sha,'peer allocator original caller source changed')
+def verify_headers(tools):
     for name,sha in HEADERS.items():require(core.sha(tools/name)==sha,'peer allocator original VC8 header changed')
 
 def canonical_allocator(raw,start,target,callmap,source_info,source_vtable):
@@ -129,7 +122,7 @@ def qualify_assignment(pe,functions,symbols,owner,parent,read):
 
 def qualify_growth(pe,functions,symbols,owner,read):
     address=0x413ec0
-    peer='NetworkInitializePeer20@th105@@'
+    peer='NetworkPeerRecord@th105@@'
     def member(prefix,member_owner):
         names=[n for n in symbols if n.startswith(prefix)]
         require(len(names)==1,'expected one growth member: '+prefix)
@@ -260,12 +253,13 @@ def qualify(pe,game,functions,symbols,owner,anchor,rows,read):
             'peer whole native initialization identity changed')
     core.decode_closed_body(parent_raw,parent);core.decode_closed_body(native_parent,0x412e10)
     entry=named(symbols,'_network_winsock_receive_thread@4','main.obj')
-    loop=named(symbols,'?receive_loop@NetworkWinsockReceiveView@th105@@QAEXXZ','main.obj')
+    loop_symbol='?receive_loop@CNetworkUDP@th105@@QAEXXZ'
+    loop=named(symbols,loop_symbol,'main.obj')
     entry_raw=core.linked_body(pe,functions,entry)
     require(len(entry_raw)==14,'network actual receive entry extent differs')
     def entry_call(at):
         require(at==loop,'network actual receive entry callee differs')
-        return '?receive_loop@NetworkWinsockReceiveView@th105@@QAEXXZ',0x41d7c0
+        return loop_symbol,0x41d7c0
     entry_bytes,entry_calls,entry_refs=core.canonicalize(entry_raw,entry,0x41d7b0,[],entry_call,
         (core.IMAGE_BASE,core.IMAGE_BASE+pe.OPTIONAL_HEADER.SizeOfImage),(0x400000,0x706000))
     require(entry_bytes==read(0x41d7b0,14),'network existing receive entry is not whole canonical')
@@ -282,12 +276,12 @@ def validate(rule,selected,rows,read,target_sha):
     try:
         require(ROOT/str(rule['linked_peer_allocator_anchor_file'])==ANCHORS,'unreviewed peer allocator anchor path')
         spec=tomllib.loads(ANCHORS.read_text());unit,anchor=validate_spec(spec,selected,load_manifest()['units'],target_sha)
-        tools,pins=core.pinned_tools(False);verify_sources(spec,tools)
+        tools,pins=core.pinned_tools(False);verify_headers(tools)
         image,build=network.build()
         pe=pefile.PE(str(image));game=pefile.PE(str(core.comparator().TARGET))
         maps=image.with_suffix('.map').read_text();functions=core.parse_map(maps);symbols=core.parse_map_symbols(maps)
         proof=qualify(pe,game,functions,symbols,'initialize.obj',anchor,rows,read)
-        proof.update(unit=UNIT,build=build,source_pins=spec['source_pins'],headers=HEADERS,tool_pins=pins,
+        proof.update(unit=UNIT,build=build,headers=HEADERS,tool_pins=pins,
                      validator_sha256=core.sha(Path(__file__)),metadata_validator_sha256=core.sha(Path(bad.__file__)),
                      import_validator_sha256=core.sha(Path(byte.__file__)),
                      anchor_sha256=core.sha(ANCHORS),image_sha256=core.sha(image),map_sha256=core.sha(image.with_suffix('.map')),

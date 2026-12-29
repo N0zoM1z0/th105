@@ -1,10 +1,19 @@
 # Package-entry opener (`0x0041BFA0`)
 
+## Where it stands (2026-12-24)
+
+This is the only authored function without a zero-difference unit. The build is
+two bytes off: the retry loads the filename into EAX where the target uses ECX.
+About 3,500 linked source spellings and 31 compiler option variants have not
+closed it, so another blind sweep is unlikely to help. A further attempt needs a
+source form that changes one of the register-allocation events described under
+[controls](#controls-not-worth-repeating-unchanged).
+
 ## Current result and replay
 
 `open_package_file_entry` is source-present but not accepted as exact.
 The selected source is [`src/assets/PackageFileEntry.cpp`](../src/assets/PackageFileEntry.cpp),
-included through `src/assets/CsvFileLoading.cpp` by `src/battle/ScriptFileLoading.cpp`.
+included through `src/assets/CsvFileLoading.cpp` by `src/battle/scenario/ScriptFileLoading.cpp`.
 The pinned VC8 SP1 link emits the complete 356-byte body with eight REL32 and
 eight DIR32 fields. The only differences are `0x0041C04C` and `0x0041C04E`:
 the retry loads and pushes the filename in EAX instead of ECX.
@@ -17,10 +26,8 @@ scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading 
 ```
 
 The reader (213 bytes), map find (117), registrar (628) and bitmap uploader
-(954 callable bytes, 1,041 with dispatch data) remain exact. The existing
-replay is `build/gpt-6.2-sol-package-opener/shared-walk/selected-and-peers.json`.
-After a source change, rebuild the unit; compare the full opener and any
-accepted consumers of the changed inputs, including their owned extents.
+(954 callable bytes, 1,041 with dispatch data) remain exact. After a source
+change, rebuild the unit; compare the full opener and any accepted consumers of the changed inputs, including their owned extents.
 
 ## Target evidence
 
@@ -95,9 +102,6 @@ null test *after* coloring, but both name loads then use EDI because the
 cache lives across `_stricmp` (356 bytes, eight differing positions).
 Rereading the previous name in each retry avoids that cache; VC8 eliminates
 the fallback *before* coloring and returns to the selected EAX allocation.
-See `retained-status/` and `status-edge-flow/` under
-`build/gpt-6.2-sol-package-opener/`, especially `last-name-preview-controls.json`,
-`last-name-compare-merge.log` and `advance-preview-controls.json`.
 
 ### Allocating the node reload in ESI does not advance the rotation
 
@@ -128,35 +132,115 @@ raw retry and publication match. The only differences are
 preference-free, rematerialized Win32 zero, split from the later argument
 pushes. Selecting ECX just for that web in a debugger gives 356/356.
 Using the qualified slot directly assigns ECX in the local pass, spends
-the rotation, and moves the retry to EDX. See `owner-keep/`,
-`range-interference/`, and `range-forms/` in the same scratch directory.
+the rotation, and moves the retry to EDX.
 
 ## Controls not worth repeating unchanged
 
 - Sharing the walk with the registrar, function-pointer templates,
   `std::ptr_fun`, and an inlineable comparison in separate CIL preserve
-  the named EAX retry or move the raw rotation by one step (`shared-walk/`).
+  the named EAX retry or move the raw rotation by one step.
 - A borrowed `PackagePath` passed by value or through an unexported
   template callback, a typed byte pointer, and a size-output reference
   preserve the exact 213-byte reader but leave the named residual. A single
-  12-byte request can preserve the opener but changes reader inlining
-  (`request-context/`, `caller-context/`).
+  12-byte request can preserve the opener but changes reader inlining.
 - A file-local **native COFF** wrapper returning `map.find(key)` gives
   EAX/ECX to both raw filename loads, but it passes a different lookup ABI,
   holds the iterator node in EBP across the checked calls, and omits the
-  native aligned frame. The wrapper still calls the public SDK find. See
-  `native-find-return-raw@native-root.coff.txt`; this is a different body,
-  not an alternate exact unit.
+  native aligned frame. The wrapper still calls the public SDK find. This is a
+  different body, not an alternate exact unit.
 - Alternate compiler input order, reduced CIL graphs, CRT comparison
   aliases, filename wrappers, pointer widths within the same representation,
   and straightforward predicate spellings did not improve the canonical
   body. Many rotate the retry correctly only by changing the checked
   prefix or another live instruction.
 
-`build/gpt-6.2-sol-package-opener/probe.py` regenerates scratch variants by
-name from the selected source and the configured link's metadata. Build
-that unit first if its inputs are missing. `caller-context-audit.py` checks
-the reader and opener in selected scratch images; `linked_sbs.py` is only
-an instruction diff. Use the configured replay for acceptance. Earlier
-1.06a trials, analyzer history and execution probes are in this file's Git
-history; their candidate sizes and pending statuses are not current.
+- Five further walk forms, tried 2026-12-23 against the current member names,
+  do not match. A force-inlined chain search and a `for` walk with a `found`
+  label give 330 and 327 bytes. Rereading the name at the end of the loop keeps
+  the 356-byte body and the same residual. Assigning the successor inside the
+  condition, or comparing through a helper that takes the name by reference,
+  changes the control flow.
+
+A 2026-12-23 sweep linked 1383 spellings, crossing forms of the hash call, map
+lookup, node binding, collision walk, guard, output stores and `CreateFileA`
+block. None matches, and the closest two shapes bound the problem:
+
+- With the walk's `path` local, every variant of the other parts that stays at
+  356 bytes keeps the same two-byte residual.
+- With a named filename for the first comparison and `node->path` in the retry,
+  the body matches except for register names: the retry takes EDX instead of
+  ECX, and the publication and vector-index registers rotate with it (15 bytes).
+  No lookup or node spelling moved that rotation. A change that makes the local
+  allocator pick one register fewer, or two more, before the retry would close
+  this form.
+
+A second sweep of about 680 spellings started from the walk that tests the
+successor before advancing:
+
+```cpp
+if (node->next) {
+    for (; _stricmp(node->path, path) != 0; node = node->next) {
+        if (!node->next)
+            return 0;
+    }
+}
+```
+
+It matches the target except for register names: the first filename takes EDX
+and the retry EAX, where the target has EAX and ECX. One more local-allocator
+pick between the iterator range check and the first comparison would align all
+of them. Argument spellings for both `_stricmp` operands, guard and successor
+spellings, node bindings and inline walk helpers do not supply it. A
+force-inlined first comparison gives the correct head and publication registers
+(14 or 15 bytes), but then the retry takes EAX or EDX, and in the 14-byte form
+`path` moves from EBX to EDI.
+
+A register-pick trace of that walk (`head-exclusion/probe.gdb`, 2026-12-23)
+gives the whole order before the first filename: the map key address takes EAX,
+the iterator load for the range check takes ECX, the node reload takes ESI by
+preference, and the filename then takes EDX. The tuples between the range check
+and the filename are only the node address and a memory compare of the
+successor, so nothing there asks the local allocator for a register. A full-game
+link of the same walk allocates EDX and EAX as well, so the surrounding program
+does not move the rotation.
+
+To rerun the trace under the current shared Wine, start gdb on
+`/usr/lib/wine/wine` and set software breakpoints once `c2.dll` is mapped at
+`0x10B00000` (catch `mprotect`); hardware breakpoints set at `starti` no longer
+fire.
+
+Moving the whole lookup (hash, map find and walk) into one force-inlined
+helper is ruled out too: twelve pointer, reference and out-parameter shapes all
+drop the opener's aligned frame (`and esp, -8`), so the iterator local belongs
+to the opener itself.
+
+The local rotation pointer in this `c2.dll` is at `0x10D0F854`. It returns to
+EAX at function entry (`0x10BDA34F`) and, only under `/ZI`, at each user
+statement (`0x10BDA404`). It advances only on the rotating pick at
+`0x10BDAB46`, which also skips occupied registers. That leaves two routes:
+
+- Both filenames read directly: one more rotating pick, or EDX occupied, at the
+  first comparison.
+- First filename colored globally (named or through an inline helper) and the
+  retry read directly: the range check must not advance the pointer while still
+  using ECX. One single-exit variant (helper comparison, direct retry, trailing
+  `if (node)`) gives both filenames their target registers, but keeps the
+  iterator node in EBX, so its range check differs.
+
+Single-exit and trailing-check spellings (about 1,400 variants, 2026-12-23/24)
+reach neither route exactly.
+
+Compiler options do not move the residual either (2026-12-24). On the selected
+source and on the two nearest walks, 31 option and library-macro variants of the
+main translation unit reproduce the same bytes, including `/Ot`, `/Ox`,
+`/Oy-`, `/G7`, `/EHa`, `/Ob1` and `/J`. `/O1`, `/Os` and `/Oi-`
+produce unrelated bodies; `/Gr`, `/Gz` and `_SECURE_SCL_THROWS` do not build.
+
+`build/gpt-6.2-sol-package-opener/` (local, ignored) keeps only the GDB probes
+and the two diagnostic results named above; the probes read
+`build/reimu-tail-work/opnames.json`. The variant sources, logs and generator
+scripts were removed on 2026-12-24: the generator targeted older member names
+and no longer ran. `build/tools/linked_sbs.py` shows an instruction diff;
+acceptance uses the configured replay. Earlier 1.06a trials, analyzer history
+and execution probes are in this file's Git history; their candidate sizes and
+pending statuses are not current.

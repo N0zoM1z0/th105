@@ -29,7 +29,8 @@ In the original Japanese 1.06a executable, UDP owner vtable `0x006D6C5C`
 identifies `CNetworkUDP` and pool vtable `0x006D6C64` identifies
 `CHandleManager<NET_PACKET_UDP_BUFFER>`. The packet pool begins at owner
 `+0x17C`, ends before the separate event field at `+0x1E0`, and is destroyed
-at native site `0x00412D2E`. The owner ends at `+0x314`.
+at native site `0x00412D2E`. The owner is `0x200` bytes: in `CNetworkBase`
+its storage spans `+0x3B4..+0x5B3`, before the packet buffer.
 
 | Pool offset | Member | Size |
 | --- | --- | ---: |
@@ -39,7 +40,7 @@ at native site `0x00412D2E`. The owner ends at `+0x314`.
 | `28` | `vector<unsigned int>` generations | 16 |
 | `38` | `list<unsigned int>` free indices | 12 |
 | `44` | Current generation | 4 |
-| `48` | Virtual critical-section wrapper | 28 |
+| `48` | `CriticalSectionWrapper` (`CCriticalSection` in the target RTTI) | 28 |
 
 Pool acquisition zeroes `0x41C` bytes and the native deque growth uses the
 same stride. The send paths establish the payload at `+0x1C`; an independently
@@ -63,7 +64,7 @@ Three source facts recover all four:
 
 - `+0x14C` is the real `std::vector<NetworkReceiveAddress16>` used by the
   receive source, not a `vector<unsigned int>`. The 16-byte address type now
-  lives in `src/network/NetworkReceiveAddress.hpp`.
+  lives in `src/network/transport/NetworkReceiveAddress.hpp`.
 - `std::deque<unsigned int>::~deque()` keeps its ordinary ECX entry. This
   originally required COFF; the current CIL input preserves it through the
   exported `_Tidy` entry.
@@ -71,7 +72,7 @@ Three source facts recover all four:
   with inlining disabled (`src/library/NetworkWinsockTreeCleanup.cpp`).
   Instantiating the map destructors instead leaves both tree funclets in ESI.
 
-`src/network/NetworkWinsockConstructorLinked.cpp` declares those three
+`src/network/transport/NetworkWinsockConstructorLinked.cpp` declares those three
 instantiations `extern` and includes the runtime source. Both node allocations
 (`0x00412B7E`, `0x00412BEB`) replay to the folded `_Buynode` at `0x00413E80`,
 and the primary vtable binds to `.?AVCNetworkUDP@@`.

@@ -1,10 +1,10 @@
-#include "characters/CharacterSpellResource.hpp"
+#include "battle/spell/SpellData.hpp"
 
 namespace th105 {
 
-void CharacterSpellResources::clear_resources()
+void SpellDeck::clear_resources()
 {
-    core.clear_spell_entries();
+    clear_spell_entries();
 }
 
 } // namespace th105

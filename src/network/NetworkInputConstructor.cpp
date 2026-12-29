@@ -2,14 +2,14 @@
 
 namespace th105 {
 
-NetworkInputEndpoint7C::NetworkInputEndpoint7C()
+NetworkInputEndpoint::NetworkInputEndpoint()
 {
-    input_000.use_injected_input = true;
-    input_000.injected_mask = 0;
-    queue_068.clear();
+    input.use_injected_input = true;
+    input.injected_mask = 0;
+    delayed_inputs.clear();
 }
 
-NetworkInputEndpoint7C::~NetworkInputEndpoint7C()
+NetworkInputEndpoint::~NetworkInputEndpoint()
 {
 }
 

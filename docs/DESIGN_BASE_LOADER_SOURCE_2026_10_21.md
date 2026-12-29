@@ -1494,7 +1494,7 @@ The exact erase context is native COFF. See
 
 ### Retain the exact erase chain beside insertion
 
-The CSV link already compiles `src/battle/ScenarioResultLifetime.cpp` to
+The CSV link already compiles `src/battle/scenario/ScenarioResultLifetime.cpp` to
 native COFF, but discards its destructor and erase routines as unreferenced.
 Retaining just the real `ScenarioResultResource` destructor with `/INCLUDE`
 keeps both erases without exporting them or compiling them as CIL. The exact

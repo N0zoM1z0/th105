@@ -9,7 +9,7 @@ call targets).
 
 - **Status**: **100% canonically exact** under VC8 SP1 `/O2 /GS- /GR /EHsc /MT`
   in unit `gpt-web-iku-action-state`
-  ([IkuActionState.cpp](../src/characters/IkuActionState.cpp)).
+  ([IkuActionState.cpp](../src/characters/iku/IkuActionState.cpp)).
 - **Callable SHA-256**: `abc831c6ccd95986bed811694f532ad8c8b92cb49702a7f6ce4de100b8a73dea`
 - **Envelope SHA-256**: `d252f0bb5b25a4f07b03d35c6c258af3b374e236a39f03c86cdd6caee32cf98c`
 

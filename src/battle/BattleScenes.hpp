@@ -3,6 +3,8 @@
 #include "engine/SceneBase.hpp"
 #include <stddef.h>
 
+class CInputManagerEx;
+
 namespace th105 {
 
 class CBattle : public IScene {
@@ -14,7 +16,7 @@ public:
     virtual bool render();
     virtual void on_scene_exit(int next_scene);
 
-    unsigned field_04;
+    unsigned unused_value;
 };
 
 class CBattleSV : public CBattle {
@@ -23,7 +25,8 @@ public:
     virtual int update();
     virtual void on_scene_enter(int previous_scene);
 
-    void *battle_peer_08;
+    // The local player's input, read raw each frame.
+    CInputManagerEx *local_input;
 };
 
 class CBattleCL : public CBattle {
@@ -32,7 +35,7 @@ public:
     virtual int update();
     virtual void on_scene_enter(int previous_scene);
 
-    void *battle_peer_08;
+    CInputManagerEx *local_input;
 };
 
 class CBattleWatch : public CBattle {
@@ -46,7 +49,7 @@ typedef char BattleSceneSize[sizeof(CBattle) == 0x08 ? 1 : -1];
 typedef char BattleWatchSize[sizeof(CBattleWatch) == 0x08 ? 1 : -1];
 typedef char BattleServerSize[sizeof(CBattleSV) == 0x0c ? 1 : -1];
 typedef char BattleClientSize[sizeof(CBattleCL) == 0x0c ? 1 : -1];
-typedef char BattleServerPeer[offsetof(CBattleSV, battle_peer_08) == 0x08 ? 1 : -1];
-typedef char BattleClientPeer[offsetof(CBattleCL, battle_peer_08) == 0x08 ? 1 : -1];
+typedef char BattleServerPeer[offsetof(CBattleSV, local_input) == 0x08 ? 1 : -1];
+typedef char BattleClientPeer[offsetof(CBattleCL, local_input) == 0x08 ? 1 : -1];
 
 } // namespace th105

@@ -117,7 +117,7 @@ Compiler standalone/LTCG ownership is not established by this comparison.
 
 ## Complete selected source: nonexact
 
-`src/characters/AliceCpuPolicy.cpp/.hpp` now supplies the complete numeric/offset
+`src/characters/alice/AliceCpuPolicy.cpp/.hpp` now supplies the complete numeric/offset
 candidate. It contains the real first-stage action dispatch, common attack
 proposals, all four posture pairs, policy 0 probability bands, policies 1..18,
 100 and default, native timer/command widths, inactive-opponent return and actual

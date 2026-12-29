@@ -1,66 +1,80 @@
 #pragma once
 
 #include "audio/BgmHandleResult.hpp"
-#include "audio/BgmStreamRuntime.hpp"
-#include "engine/CriticalSectionWrapper.hpp"
+#include "audio/BgmStream.hpp"
+#include "engine/CCriticalSection.hpp"
 #include "platform/BattleThreadHandle.hpp"
 #include <list>
 #include <stddef.h>
 #include <vector>
+#include "audio/BgmLoadingWorker.hpp"
+#include "audio/BgmPlaybackWorker.hpp"
+#include "audio/BgmData.hpp"
 
 namespace th105 {
 
-struct BgmLoadManagerView {
-    BgmLoadManagerView();
-    virtual ~BgmLoadManagerView();
+struct BgmStreamManager {
+    BgmStreamManager();
+    virtual ~BgmStreamManager();
 
-    std::vector<BgmStreamRuntime *> streams_04;
-    std::vector<unsigned> generations_14;
-    std::list<unsigned> free_24;
-    unsigned generation_30;
-    CriticalSectionWrapper lock_34;
+    std::vector<BgmStream *> streams;
+    std::vector<unsigned> generations;
+    std::list<unsigned> free;
+    unsigned last_generation;
+    CCriticalSection lock;
 
-    BgmStreamRuntime *acquire(BgmHandleResult &result);
-    BgmStreamRuntime *lookup(unsigned handle);
+    BgmStream *acquire(BgmHandleResult &result);
+    BgmStream *lookup(unsigned handle);
     void release(unsigned handle);
 };
 
 // Single 0xb4-byte owner at 0x007026E0. The two workers, token allocator
 // and scene manager all use these events, queues and the same stream lock.
-struct BgmLoadServiceView {
-    BgmLoadServiceView();
+struct BgmService {
+    BgmService();
+    ~BgmService();
     void initialize();
     void shutdown();
     BgmHandleResult allocate_handle();
     bool play(BgmHandleResult handle, const char *path, bool queued, float gain);
-    void schedule_or_start(unsigned handle, int delay);
+    void schedule_or_start(unsigned handle, int delay_ms);
     void stop(unsigned handle);
-    void fade(unsigned handle, int duration, int delay, int retire);
-    void set_level(unsigned handle, int duration, int delay, float gain);
+    void fade(unsigned handle, int duration_ms, int delay_ms, int retire_after_fade);
+    void set_level(unsigned handle, int duration_ms, int delay_ms, float gain);
     void link_handles(unsigned first, unsigned second);
     void set_master_gain(float gain);
 
-    BattleThreadHandle workers_00[2];
-    void *playback_event_10;
-    void *loading_event_14;
-    bool running_18;
-    CriticalSectionWrapper lock_1c;
-    BgmLoadManagerView manager_38;
-    std::list<BgmHandleResult> active_88, pending_94, retired_a0;
-    float gain_ac, gain_b0;
+    BattleThreadHandle playback_thread;
+    BattleThreadHandle loading_thread;
+    void *playback_event;
+    void *loading_event;
+    bool running;
+    CCriticalSection lock;
+    BgmStreamManager manager;
+    std::list<BgmHandleResult> active_handles;
+    std::list<BgmHandleResult> pending_load_handles;
+    std::list<BgmHandleResult> retired_handles;
+    float master_gain;
+    float master_gain_scale;
 };
 
-extern BgmLoadServiceView g_bgm_service;
-extern const float bgm_minimum_gain;
+extern BgmService g_bgm_service;
 
-void run_bgm_playback_worker();
-void run_bgm_loading_worker();
-
-typedef char BgmManagerExtent[sizeof(BgmLoadManagerView) == 0x50 ? 1 : -1];
-typedef char BgmServiceExtent[sizeof(BgmLoadServiceView) == 0xb4 ? 1 : -1];
-typedef char BgmLockOffset[offsetof(BgmLoadServiceView, lock_1c) == 0x1c ? 1 : -1];
-typedef char BgmManagerOffset[offsetof(BgmLoadServiceView, manager_38) == 0x38 ? 1 : -1];
-typedef char BgmActiveOffset[offsetof(BgmLoadServiceView, active_88) == 0x88 ? 1 : -1];
-typedef char BgmGainOffset[offsetof(BgmLoadServiceView, gain_ac) == 0xac ? 1 : -1];
+typedef char BgmManagerExtent[sizeof(BgmStreamManager) == 0x50 ? 1 : -1];
+typedef char
+    BgmManagerGenerationOffset[offsetof(BgmStreamManager, last_generation) == 0x30 ? 1 : -1];
+typedef char BgmManagerLockOffset[offsetof(BgmStreamManager, lock) == 0x34 ? 1 : -1];
+typedef char BgmServiceExtent[sizeof(BgmService) == 0xb4 ? 1 : -1];
+typedef char BgmPlaybackThreadOffset[offsetof(BgmService, playback_thread) == 0x00 ? 1 : -1];
+typedef char BgmLoadingThreadOffset[offsetof(BgmService, loading_thread) == 0x08 ? 1 : -1];
+typedef char BgmLockOffset[offsetof(BgmService, lock) == 0x1c ? 1 : -1];
+typedef char BgmManagerOffset[offsetof(BgmService, manager) == 0x38 ? 1 : -1];
+typedef char BgmServiceQueuesAndGain[offsetof(BgmService, active_handles) == 0x88 &&
+                                             offsetof(BgmService, pending_load_handles) == 0x94 &&
+                                             offsetof(BgmService, retired_handles) == 0xa0 &&
+                                             offsetof(BgmService, master_gain) == 0xac &&
+                                             offsetof(BgmService, master_gain_scale) == 0xb0
+                                         ? 1
+                                         : -1];
 
 } // namespace th105

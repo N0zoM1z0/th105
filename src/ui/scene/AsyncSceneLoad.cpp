@@ -1,0 +1,55 @@
+#include "SceneTransitionState.hpp"
+#include "battle/GameMode.hpp"
+#include "battle/scenario/StoryLoad.hpp"
+#include "ui/SystemSoundResources.hpp"
+#include "ui/scene/AsyncSceneLoad.hpp"
+#include "ui/scene/SceneManagerBootstrap.hpp"
+#include "engine/ScopedEvent.hpp"
+#include <windows.h>
+#include <objbase.h>
+
+namespace th105 {
+
+unsigned char __cdecl start_async_engine_scene_load(int scene)
+{
+    ScopedEventWait event;
+    while (g_async_scene_thread.is_running())
+        event.wait();
+
+    g_async_scene_load_request = scene;
+    unsigned char started = g_async_scene_thread.start(async_scene_load_worker, 0);
+    return started;
+}
+
+unsigned long __stdcall async_scene_load_worker(void *)
+{
+    if (CoInitialize(0) >= 0) {
+        switch (g_async_scene_load_request) {
+        case SceneLoadEventSounds:
+            g_async_scene_thread.set_priority(0);
+            load_system_sounds();
+            break;
+        case SceneLoadModeResources:
+            g_async_scene_thread.set_priority(0);
+            prepare_scene_resources_by_mode();
+            break;
+        case SceneLoadMatch:
+            g_async_scene_thread.set_priority(0);
+            apply_story_match_setup(&g_match_setup);
+            break;
+        case SceneLoadStoryOpponent:
+            g_async_scene_thread.set_priority(0);
+            load_next_story_opponent();
+            break;
+        case SceneLoadBattleRelease:
+            g_async_scene_thread.set_priority(-15);
+            reset_story_loading_runtime();
+            break;
+        }
+        CoUninitialize();
+        g_async_scene_load_request = SceneLoadNone;
+    }
+    return 0;
+}
+
+} // namespace th105

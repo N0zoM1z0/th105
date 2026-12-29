@@ -1,9 +1,9 @@
 #include "TrackedObjectRelease.hpp"
 #include "CharacterObject.hpp"
 
-#define TH105_INSTANTIATE_ROSTER_RELEASE(FighterName)                         \
-    template void TObjectManagerBase<FighterName##Object, CharacterObject>:: \
-        release_all_tracked_objects()
+#define TH105_INSTANTIATE_ROSTER_RELEASE(FighterName) \
+    template void                                     \
+    TObjectManagerBase<FighterName##Object, CharacterObject>::release_all_tracked_objects()
 
 TH105_INSTANTIATE_ROSTER_RELEASE(Reimu);
 TH105_INSTANTIATE_ROSTER_RELEASE(Marisa);

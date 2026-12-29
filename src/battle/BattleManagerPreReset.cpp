@@ -1,46 +1,43 @@
+#include "audio/SystemSounds.hpp"
 #include "battle/BattleManagerVirtuals.hpp"
+#include "ui/menu/BattleMenu.hpp"
+#include "battle/SharedBattle.hpp"
 #include "battle/BattleController.hpp"
 #include "battle/GameMode.hpp"
-#include "ui/MenuPractice.hpp"
+#include "ui/menu/MenuPractice.hpp"
+#include "input/InputManager.hpp"
 #include <new>
+#include "input/ReplayStorage.hpp"
 
 namespace th105 {
 struct CNetworkBase;
-CNetworkBase *get_network_session();
-struct PreResetInputState {
-    unsigned char unknown_00[0x58];
-    int state_58;
-};
-struct PreResetInputLink {
-    PreResetInputState *state_00;
-};
-extern BattleInputGate *g_battle_input_gate;
 
-void CBattleManager::pre_reset_slot_40()
+void CBattleManager::update_battle_input()
 {
-    if(get_session_setup_option()==2)
-        get_player2_input()->publish_synchronized_control_bits_427ac0();
-    fighter_0c->update_scripted_input_state_462e20();
-    fighter_10->update_scripted_input_state_462e20();
-    if(!get_network_session() && get_session_setup_option()!=2) {
-        Fighter **fighter=&fighter_0c;
-        int count=2;
+    if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK)
+        get_replay_storage()->apply_replay_controls();
+    fighters[0]->update_scripted_input_state();
+    fighters[1]->update_scripted_input_state();
+    if (!get_network_session() && get_session_replay_option() != SESSION_REPLAY_PLAYBACK) {
+        Character **fighter = &fighters[0];
+        int count = 2;
         do {
-            PreResetInputLink *link=reinterpret_cast<PreResetInputLink *>((*fighter)->field_6b0);
-            if(link && link->state_00->state_58==1) {
-                dispatch_indexed_event(0x29);
+            PlayerInputLink *link = (*fighter)->input_binding;
+            // Pressing start (button 6) opens the pause menu.
+            if (link && link->manager->hold.buttons[InputButtonStart] == 1) {
+                play_system_sound(SystemSoundCancel);
                 void *menu;
-                if(get_game_mode()==GAME_MODE_PRACTICE)
-                    menu=new CMenuPractice(reinterpret_cast<PracticeOwnerView *>(this));
+                if (get_game_mode() == GAME_MODE_PRACTICE)
+                    menu = new CMenuPractice(this);
                 else
-                    menu=new SceneExitTransition(reinterpret_cast<BattleController *>(this));
+                    menu = new CMenuBattle(this);
                 install_menu_object(menu);
             }
             ++fighter;
-        }while(--count!=0);
+        } while (--count != 0);
     }
-    g_battle_input_gate->update_local_practice_battle_controls_427190();
-    if(get_session_setup_option()==1)
-        get_player2_input()->collect_battle_control_bits_42a560();
+    g_practice_settings->handle_function_keys();
+    if (get_session_replay_option() == SESSION_REPLAY_RECORD)
+        get_replay_storage()->collect_control_words();
 }
 }

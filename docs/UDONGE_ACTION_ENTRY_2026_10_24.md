@@ -1,7 +1,7 @@
 # Udonge action initializer at 0x005D0E60
 
 `0x005D0E60`, Udonge Fighter primary slot+3C, now has complete selected source in
-`src/characters/UdongeActionEntry.cpp/.hpp`. The pointer-only call view must never
+`src/characters/udonge/UdongeActionEntry.cpp/.hpp`. The pointer-only call view must never
 be constructed or embedded. Numeric states and typed offset accesses remain
 intentional; full nominal layout and original compiler/TU context are unknown.
 

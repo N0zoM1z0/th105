@@ -38,7 +38,7 @@ Four natural C++ fixes closed the function:
 
 `0x004B4070` is the RTTI-owned Marisa Fighter primary slot+58 CPU action-policy
 root, separate from the parked input-policy root `0x4B9FA0`. Complete source is
-selected in `src/characters/MarisaCpuPolicy.cpp/.hpp`, with numeric states, typed
+selected in `src/characters/marisa/MarisaCpuPolicy.cpp/.hpp`, with numeric states, typed
 offset accesses, pointer-only views and declaration-only helpers. Never construct
 or embed either view. No complete nominal layout or original TU is claimed.
 

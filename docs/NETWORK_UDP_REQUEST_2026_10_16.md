@@ -557,7 +557,7 @@ The source uses void because the caller discards the incidental result.
 
 ## Complete recovered policy
 
-`src/network/NetworkWinsockReceiveThread.cpp` now supplies the full request
+`src/network/transport/NetworkWinsockReceiveThread.cpp` now supplies the full request
 body beside its real receiver and private helper definitions. The owner view
 adds the observed keys+4/+14, WORD+24, active count+118 and peer limit+11C,
 and names peer+18 as response code. The limit role follows the actual

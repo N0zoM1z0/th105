@@ -2,10 +2,13 @@
 
 namespace th105 {
 
-CBattleManager::CBattleManager() {}
-CBattleManagerArcade::CBattleManagerArcade() {}
-
-// The implicit destructors tear down the scenario and opponent list without
-// republishing the derived vptrs, as in the native scalar wrappers.
+// The implicit destructors tear down the scenario and the opponent list
+// without storing the derived vptrs again.
+CBattleManager::CBattleManager()
+{
+}
+CBattleManagerArcade::CBattleManagerArcade()
+{
+}
 
 } // namespace th105

@@ -1,5 +1,6 @@
 #include "FileReader.hpp"
 #include "PackageArchiveStore.hpp"
+#include <windows.h>
 
 CFileReader::~CFileReader()
 {
@@ -45,20 +46,15 @@ bool CPackageFileReader::read(void *destination, th105::FileSize size)
 long CPackageFileReader::seek(long offset, int origin)
 {
     switch (origin) {
-    case 0:
-        position =
-            SetFilePointer(file, entry_offset.value + offset, 0, 0) - entry_offset.value;
+    case th105::StreamSeekSet:
+        position = SetFilePointer(file, entry_offset.value + offset, 0, 0) - entry_offset.value;
         return position;
-    case 1:
-        position = SetFilePointer(file, offset, 0, 1) - entry_offset.value;
+    case th105::StreamSeekCurrent:
+        position = SetFilePointer(file, offset, 0, FILE_CURRENT) - entry_offset.value;
         return position;
-    case 2:
-        position = SetFilePointer(
-                       file,
-                       entry_size - offset + entry_offset.value,
-                       0,
-                       0) -
-            entry_offset.value;
+    case th105::StreamSeekEnd:
+        position = SetFilePointer(file, entry_size - offset + entry_offset.value, 0, 0) -
+                   entry_offset.value;
         return position;
     default:
         return 0;
@@ -75,7 +71,7 @@ inline CPackageFileReader::CPackageFileReader(const char *path)
     file = th105::open_package_file_entry(path, &entry_size, &entry_offset);
     position = entry_offset.value;
     if (file != 0)
-        xor_key = static_cast<unsigned char>((entry_offset.value >> 1) | 0x23);
+        xor_key = (entry_offset.value >> 1) | 0x23;
 }
 
 namespace th105 {
@@ -90,7 +86,7 @@ bool FileReaderOwner::open(const char *path)
 {
     if (reader != 0)
         delete reader;
-    if (g_package_archive_store.count_38 != 0)
+    if (g_package_archive_store.archive_count != 0)
         reader = new CPackageFileReader(path);
     else
         reader = new CFileReader(path);

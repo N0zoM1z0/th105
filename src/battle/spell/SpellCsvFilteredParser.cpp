@@ -1,0 +1,73 @@
+#include "battle/spell/SpellData.hpp"
+#include "assets/CsvContext.hpp"
+#include "assets/TextFontOwner.hpp"
+#include "ui/scene/Title.hpp"
+#include <set>
+#include <map>
+#include <deque>
+#include <windows.h>
+
+extern template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
+
+namespace th105 {
+
+void SpellDeck::parse_spell_csv(const char *character_name, const char *path,
+                                SpellTextureHandles *image_owner, SpellRecordMap *records,
+                                std::deque<short> *selected_spell_ids)
+{
+    CsvContext reader;
+    reader.load(path);
+
+    std::set<short> selected_ids;
+    for (unsigned index = 0; index < selected_spell_ids->size(); ++index)
+        selected_ids.insert((*selected_spell_ids)[index]);
+
+    std::string atlas_text;
+    int names_in_batch = 0;
+    bool has_next_row;
+    do {
+        SpellCardRecord parsed;
+        const int key = reader.next_int();
+        reader.next_string(parsed.name);
+        parsed.kind = reader.next_int();
+        parsed.kind_payload = reader.next_int();
+        reader.next_string(parsed.description);
+        parsed.story_time_limit_frames = reader.next_int();
+        parsed.reward_tier = reader.next_int();
+
+        SpellTextureHandles *const handles = image_owner;
+        if (handles != 0) {
+            const short selected_key = key;
+            if (selected_ids.find(selected_key) != selected_ids.end()) {
+                char card_path[260];
+                wsprintfA(card_path, "data/card/%s/card%03d.bmp", character_name, key);
+                unsigned card_handle;
+                handles->push_back(*g_title_resource_manager.load_texture(
+                    &card_handle, card_path, &g_spell_card_image_width,
+                    &g_spell_card_image_height));
+                parsed.card_texture_handle = handles->back();
+                atlas_text.append(parsed.name + "<br>");
+                parsed.name_atlas_y = SPELL_NAME_ROW_HEIGHT * names_in_batch++;
+
+                records->insert(std::pair<int, SpellCardRecord>(key, parsed));
+            }
+            has_next_row = reader.advance_row();
+            if (names_in_batch == SPELL_NAMES_PER_ATLAS || !has_next_row) {
+                TextureHandleResult atlas_texture = g_title_resource_manager.create_text_texture(
+                    atlas_text.c_str(), &g_spell_name_atlas_font, 0x200, 0x100, 0, 0);
+                handles->push_back(atlas_texture.value);
+
+                SpellRecordMap::reverse_iterator current = records->rbegin();
+                for (int index = 0; index < names_in_batch; ++index)
+                    (current++)->second.name_atlas_texture = atlas_texture;
+                atlas_text.assign("", 0u);
+                names_in_batch = 0;
+            }
+        } else {
+            records->insert(std::pair<int, SpellCardRecord>(key, parsed));
+            has_next_row = reader.advance_row();
+        }
+    } while (has_next_row);
+}
+
+} // namespace th105

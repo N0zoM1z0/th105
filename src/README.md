@@ -1,16 +1,15 @@
 # Source layout
 
-The planned modules are defined in `config/modules.toml`; character-specific
-implementations belong below `src/characters/`. This taxonomy does not establish
-the original translation units or binary ownership.
+Sources are grouped by subsystem; character-specific implementations are under
+`characters/<name>/`. `config/modules.toml` describes the intended taxonomy. It
+does not establish the original translation units or binary ownership.
 
-The tree includes retained hypotheses from the former 1.06 target. For the
-original Japanese 1.06a target, `config/implemented.csv` records selected source
-and `config/matches.csv` records accepted canonical exact functions. A file's
-presence or successful compilation does not establish either status.
+Every confirmed authored 1.06a function has source here. `config/implemented.csv`
+records the selected source and `config/matches.csv` the accepted exact
+functions; a file's presence or a successful compile establishes neither.
 
 Obtain current counts with
-`python3 scripts/report-reconstruction-status.py --summary`.
+`scripts/repo-python scripts/report-reconstruction-status.py --summary`.
 Start from the [current handoff](../docs/RE_HANDOFF.md), then consult
 the [Aya](../docs/AYA_EVIDENCE.md) or [Reimu](../docs/REIMU_EVIDENCE.md)
 note before changing those large roots.

@@ -1,39 +1,30 @@
-#include "battle/CharacterWaveHandle.hpp"
-#include "CharacterSpellResource.hpp"
-#include "battle/AttackObjectLifetime.cpp"
-#include "battle/PatResourceContracts.hpp"
-#include "ui/Title.hpp"
+#include "battle/fighter/CharacterWaveHandle.hpp"
+#include "battle/spell/SpellData.hpp"
+#include "battle/animation/AttackObjectLifetime.cpp"
+#include "battle/animation/PatResourceContracts.hpp"
+#include "ui/scene/Title.hpp"
 #include "Character.hpp"
 #include "CharacterObjectManager.hpp"
 #include "audio/WaveService.hpp"
 
 namespace th105 {
 
-struct CharacterBaseResourcesView {
-    unsigned char prefix_000[0x130];
-    std::vector<DesignTextureHandle> *textures_130;
-    unsigned char gap_134[0x2c];
-    CharacterActionTree *actions_160;
-    CharacterWaveHandle4 *waves_164;
-};
-
 Character::~Character()
 {
-    CharacterBaseResourcesView *resources =
-        reinterpret_cast<CharacterBaseResourcesView *>(this);
-    for (unsigned i = 0; i < resources->textures_130->size(); ++i)
-        g_title_resource_manager.release_title_resource_handle(resources->textures_130->at(i));
-    resources->textures_130->clear();
-    for (unsigned i = 0; i < textures_68c.size(); ++i)
-        g_title_resource_manager.release_title_resource_handle(textures_68c.at(i));
-    textures_68c.clear();
-    g_title_resource_manager.release_title_resource_handle(texture_338);
+    for (unsigned i = 0; i < texture_handles->size(); ++i)
+        g_title_resource_manager.release_title_resource_handle(texture_handles->at(i));
+    texture_handles->clear();
+    for (unsigned i = 0; i < spell_background_handles.size(); ++i)
+        g_title_resource_manager.release_title_resource_handle(spell_background_handles.at(i));
+    spell_background_handles.clear();
+    g_title_resource_manager.release_title_resource_handle(face_texture.value);
+    AttackObjectState *state = &attack_state;
     for (unsigned i = 0; i < 64; ++i)
-        g_wave_service_lifetime.release_handle(resources->waves_164[i].value);
-    delete[] resources->waves_164;
-    delete owned_manager_658;
-    delete resources->textures_130;
-    delete resources->actions_160;
+        g_wave_service_lifetime.release_handle(state->wave_handles[i].value);
+    delete[] state->wave_handles;
+    delete object_manager;
+    delete texture_handles;
+    delete state->action_tree;
 }
 
 } // namespace th105

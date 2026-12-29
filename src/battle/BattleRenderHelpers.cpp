@@ -1,24 +1,23 @@
 #include "BattleRenderHelpers.hpp"
-#include "EffectSprite.hpp"
+#include "battle/animation/EffectSprite.hpp"
+#include "battle/BattleObjectManager.hpp"
 
 #include <list>
 
 namespace th105 {
 
-void BattleBackgroundLayoutRenderView::transform_sprite(CSpriteEx *sprite)
+void BattleCamera::apply_to_sprite(CSpriteEx *sprite)
 {
-    sprite->translate(offset_x_0c, offset_y_10, 0.0f);
-    sprite->scale_x(scale_14);
-    sprite->scale_y(scale_14);
+    sprite->translate(offset_x, offset_y, 0.0f);
+    sprite->scale_x(scale);
+    sprite->scale_y(scale);
 }
 
-void BattleObjectManagerRenderView::dispatch_render_sprite(CSpriteEx *sprite)
+// 0x00466AB0: hand the sprite to the topmost background renderer.
+void BattleObjectManager::apply_stage_projection(CSpriteEx *sprite)
 {
-    std::list<BackgroundBase *> &renderers =
-        *reinterpret_cast<std::list<BackgroundBase *> *>(
-            reinterpret_cast<unsigned char *>(this) + 0x28);
-    if (!renderers.empty())
-        renderers.back()->render_sprite(sprite);
+    if (!active_backgrounds.empty())
+        active_backgrounds.back()->apply_stage_projection(sprite);
 }
 
 } // namespace th105

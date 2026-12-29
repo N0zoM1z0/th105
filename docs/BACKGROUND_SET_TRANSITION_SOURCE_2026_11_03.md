@@ -1,5 +1,9 @@
 # Background transition setter
 
+This note records the nonexact 2026-11-03 trial. The current
+[background fade checkpoint](SEMANTIC_HISTORY.md#background-fades-tile-resources-and-rgb-adjustments-are-separate)
+matches the setter's complete 424-byte switch envelope.
+
 `BackgroundBase::set_transition_4654f0` is now individually selected at
 `4654F0`. The 407-byte native body is game-authored: exact battle object
 request dispatcher `467380` calls it at `4676C7`, `4676FD` and `467715`, and

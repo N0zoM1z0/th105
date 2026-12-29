@@ -10,7 +10,7 @@ from workflow_manifest import load_manifest
 
 
 UNIT = 'cross-v106a-network-winsock-send-client'
-FAMILY = '@?$vector@PAUNetworkUdpPacketBuffer41C@th105@@'
+FAMILY = '@?$vector@PAUNET_PACKET_UDP_BUFFER@th105@@'
 
 
 def qualify(pe, maps, read, owner):
@@ -29,7 +29,7 @@ def qualify(pe, maps, read, owner):
     append = entry('?push_back' + FAMILY, 0x404400, 100)
     insert = entry('?insert' + FAMILY, 0x404470, 133)
     fill = entry('?_Ufill' + FAMILY, 0x404500, 35)
-    move = entry('??$_Umove@PAPAUNetworkUdpPacketBuffer41C@th105@@' + FAMILY, 0x4027E0, 40)
+    move = entry('??$_Umove@PAPAUNET_PACKET_UDP_BUFFER@th105@@' + FAMILY, 0x4027E0, 40)
     growth, growth_va, growth_target, growth_size = entry('?_Insert_n' + FAMILY, 0x404530, 502)
     entries = (append, insert, fill, move)
     exports = {core.IMAGE_BASE + e.address for e in pe.DIRECTORY_ENTRY_EXPORT.symbols}
@@ -44,7 +44,7 @@ def qualify(pe, maps, read, owner):
         require(va in roles, f'unrecognized pointer-vector callee {va:#x}')
         return roles[va]
 
-    _, va = member('?acquire@NetworkUdpPacketHandleManager64@', owner)
+    _, va = member('?acquire@NetworkUdpPacketHandleManager@', owner)
     native_acquire = 0x417660
 
     def sites(raw, start, callee, alignment=None):

@@ -1,605 +1,1172 @@
-#include "CpuActionPolicies.hpp"
+#include "battle/spell/Spell.hpp"
+#include "characters/komachi/KomachiActions.hpp"
 #include "engine/AngleAtan2.hpp"
+#include "battle/collision/CollisionResults.hpp"
+#include "characters/CpuInputPlan.hpp"
+#include "characters/FighterCommandBits.hpp"
 
-#include "../battle/Collision.hpp"
+#include "battle/collision/Collision.hpp"
+#include "characters/RosterFighters.hpp"
 
 #include <stdlib.h>
+#include "battle/collision/OutcomeRandom.hpp"
+#include "engine/Mt19937.hpp"
+#include "characters/CpuPolicyMacros.hpp"
 
-namespace th105 {
+using namespace th105;
 
-unsigned int __cdecl mt19937_next_u32();
-int __cdecl selector_random_roll(int limit);
-
-#define FIELD(type, offset) (*reinterpret_cast<type *>(reinterpret_cast<unsigned char *>(this) + (offset)))
-#define I(o) FIELD(int,o)
-#define U(o) FIELD(unsigned,o)
-#define S(o) FIELD(short,o)
-#define B(o) FIELD(unsigned char,o)
-#define C(o) FIELD(signed char,o)
-#define F(o) FIELD(float,o)
-#define PEER(o) (*reinterpret_cast<float *>(FIELD(unsigned char *,0x170)+(o)))
-#define PEER_S(o) (*reinterpret_cast<short *>(FIELD(unsigned char *,0x170)+(o)))
-#define FRONT (*reinterpret_cast<short *>(reinterpret_cast<FighterSequenceController *>(reinterpret_cast<unsigned char *>(this)+0x55C)->entry_at_checked(0)))
-#define RNG(n) static_cast<unsigned>(selector_random_roll(n))
-#define PREPARE() if (I(0x180)==0) S(0x764)=0; else if (I(0x180)!=3 && S(0x764)==0) S(0x764)=static_cast<short>(selector_random_roll(100))
-#define RANGE(a,b) (S(0x764)>=(a) && S(0x764)<=(b))
-#define OUTPUT(button,x,y) { I(button)=2; I(0x6B4)=(x); I(0x6B8)=(y); break; }
-#define AIM(limit) (-(int)(short)(int)atan2_degrees(PEER(0xF0)-F(0xF0), (float)C(0x104)*(PEER(0xEC)-F(0xEC))) >= (limit))
-
-void CpuActionPolicyView::update_default_cpu_action_policy()
+// 0x005F1F80 is the +0x58 CPU policy of eleven fighters. Their overrides were
+// identical and the linker kept one body, next to Komachi's other code; the
+// other ten roster classes are bound to it.
+void Komachi::update_cpu_action_policy()
 {
-    U(0x724)=0; U(0x728)=0;
-    float const h=static_cast<float>(abs(static_cast<int>(PEER(0xEC)-F(0xEC))));
-    int const dy=static_cast<int>(PEER(0xF0)-F(0xF0));
-    --S(0x768);
-    float const v=static_cast<float>(abs(dy));
-    I(0x6BC)=0; I(0x6C0)=0; I(0x6C4)=0;
-    I(0x6C8)=0; I(0x6CC)=0; I(0x6D0)=0;
-    if (S(0x13C)>49 && S(0x13C)<150) {
-        S(0x76C)=0; S(0x76A)=0; S(0x766)=0; S(0x768)=0; S(0x764)=0;
-        if (mt19937_next_u32()%100<=10) { I(0x6BC)=1; I(0x6B4)=selector_random_roll(3)-1; }
+    primary_command_flags = 0;
+    secondary_command_flags = 0;
+    float const distance_x = abs(attack_state.opponent->position_x - position_x);
+    int const dy = attack_state.opponent->position_y - position_y;
+    --control_delay;
+    float const distance_y = abs(dy);
+    input_a = 0;
+    input_b = 0;
+    input_c = 0;
+    input_d = 0;
+    input_ab = 0;
+    input_bc = 0;
+    if (current_action > FighterLastBeforeHitReaction &&
+        current_action < FighterStandingGuardFirst) {
+        control_step = 0;
+        control_phase = 0;
+        cpu_input_plan = CPU_PLAN_UNSELECTED;
+        control_delay = 0;
+        cpu_combo_roll = 0;
+        if (mt19937_next_u32() % 100 <= 10) {
+            input_a = 1;
+            input_horizontal = selector_random_roll(3) - 1;
+        }
     }
-    if (S(0x13C)<=199) { S(0x76C)=0; S(0x764)=0; }
-    S(0x76E)=static_cast<short>(selector_random_roll(1000));
-    if (PEER_S(0x174)<=0) return;
+    if (current_action <= FighterGuardOrRecoveryLast) {
+        control_step = 0;
+        cpu_combo_roll = 0;
+    }
+    control_count = selector_random_roll(1000);
+    if (attack_state.opponent->attack_state.health <= 0)
+        return;
 
-    switch (S(0x13C)) {
-    case 200:
-        if (S(0x764)==0) { S(0x764)=100; if (h>=700.0f) S(0x764)=static_cast<short>(selector_random_roll(100)+1); }
-        if (((F(0xEC)>PEER(0xEC) && C(0x104)==-1) || (F(0xEC)<PEER(0xEC) && C(0x104)==1)) && S(0x764)>=50) {
-            if (h<220.0 && RNG(1000)<85 && v<50.0) { I(0x6B4)=C(0x104); I(0x6BC)=2; }
-            else if (h>=150.0f && h<=300.0f && v<50.0 && RNG(1000)<50) { I(0x6B4)=C(0x104); I(0x6C0)=2; }
-            else if (h>=250.0 && h<=300.0f && v>50.0 && v<150.0f && RNG(1000)<50) { I(0x6B4)=C(0x104); I(0x6C4)=2; }
+    switch (current_action) {
+    case FighterGroundDashForward:
+        if (cpu_combo_roll == 0) {
+            cpu_combo_roll = 100;
+            if (distance_x >= 700.0f)
+                cpu_combo_roll = selector_random_roll(100) + 1;
+        }
+        if (((position_x > attack_state.opponent->position_x && facing == -1) ||
+             (position_x < attack_state.opponent->position_x && facing == 1)) &&
+            cpu_combo_roll >= 50) {
+            if (distance_x < 220.0 && RANDOM_BELOW(1000) < 85 && distance_y < 50.0) {
+                input_horizontal = facing;
+                input_a = 2;
+            } else if (distance_x >= 150.0f && distance_x <= 300.0f && distance_y < 50.0 &&
+                       RANDOM_BELOW(1000) < 50) {
+                input_horizontal = facing;
+                input_b = 2;
+            } else if (distance_x >= 250.0 && distance_x <= 300.0f && distance_y > 50.0 &&
+                       distance_y < 150.0f && RANDOM_BELOW(1000) < 50) {
+                input_horizontal = facing;
+                input_c = 2;
+            }
         }
         break;
-    case 300:
-        PREPARE();
-        if (RANGE(10,90)) OUTPUT(0x6BC,0,0)
-        if (S(0x764)>=90) OUTPUT(0x6BC,C(0x104),1)
+    case FighterAttackA:
+        ROLL_COMBO();
+        if (COMBO_ROLL_IN(10, 90))
+            PRESS_AND_BREAK(input_a, 0, 0)
+        if (cpu_combo_roll >= 90)
+            PRESS_AND_BREAK(input_a, facing, 1)
         break;
-    case 301:
-        PREPARE();
-        if (RANGE(20,65)) OUTPUT(0x6BC,C(0x104),0)
-        if (RANGE(65,85) && S(0x482)>=400) OUTPUT(0x6C0,0,0)
-        if (RANGE(85,95) && S(0x482)>=400 && PEER(0xF0)==0.0f) OUTPUT(0x6C0,0,1)
+    case FighterAttackFarA:
+        ROLL_COMBO();
+        if (COMBO_ROLL_IN(20, 65))
+            PRESS_AND_BREAK(input_a, facing, 0)
+        if (COMBO_ROLL_IN(65, 85) && spirit >= 400)
+            PRESS_AND_BREAK(input_b, 0, 0)
+        if (COMBO_ROLL_IN(85, 95) && spirit >= 400 && attack_state.opponent->position_y == 0.0f)
+            PRESS_AND_BREAK(input_b, 0, 1)
         break;
-    case 302:
-        PREPARE();
-        if (RANGE(0,30) && S(0x482)>=300) OUTPUT(0x6C0,0,0)
-        if (RANGE(30,50) && S(0x482)>=400) OUTPUT(0x6C4,0,0)
-        if (RANGE(50,60) && S(0x482)>=400) OUTPUT(0x6C4,0,1)
-        if (RANGE(60,65) && S(0x482)>=200 && PEER(0xF0)==0.0f) OUTPUT(0x6C0,0,1)
-        if (RANGE(65,75) && S(0x482)>=400) { U(0x728)=2; break; }
-        if (RANGE(75,85) && S(0x482)>=400 && I(0x180)!=1) { U(0x728)=0x20; break; }
-        if (RANGE(95,100) && C(0x55A)>0) {
-            switch (FRONT) {
-            case 200:
-                if (((F(0xEC)>960.0 && C(0x104)==1) || (F(0xEC)<300.0f && C(0x104)==-1)) && I(0x180)==1) { I(0x6D0)=2; break; }
-            case 201:
-                if ((F(0xEC)>960.0 && C(0x104)==1) || (F(0xEC)<300.0f && C(0x104)==-1)) { I(0x6D0)=2; break; }
-            case 202:
-                I(0x6D0)=2; break;
-            case 205:
-                if (((F(0xEC)>860.0 && C(0x104)==1) || (F(0xEC)<400.0 && C(0x104)==-1)) && I(0x180)==1) { I(0x6D0)=2; break; }
-            case 212:
-                if (((F(0xEC)>860.0 && C(0x104)==1) || (F(0xEC)<400.0 && C(0x104)==-1)) && I(0x180)==1) I(0x6D0)=2;
+    case FighterAttack6A:
+        ROLL_COMBO();
+        if (COMBO_ROLL_IN(0, 30) && spirit >= 300)
+            PRESS_AND_BREAK(input_b, 0, 0)
+        if (COMBO_ROLL_IN(30, 50) && spirit >= 400)
+            PRESS_AND_BREAK(input_c, 0, 0)
+        if (COMBO_ROLL_IN(50, 60) && spirit >= 400)
+            PRESS_AND_BREAK(input_c, 0, 1)
+        if (COMBO_ROLL_IN(60, 65) && spirit >= 200 && attack_state.opponent->position_y == 0.0f)
+            PRESS_AND_BREAK(input_b, 0, 1)
+        if (COMBO_ROLL_IN(65, 75) && spirit >= 400) {
+            secondary_command_flags = COMMAND_236_B;
+            break;
+        }
+        if (COMBO_ROLL_IN(75, 85) && spirit >= 400 &&
+            attack_state.collision_result != CollisionHitConfirm) {
+            secondary_command_flags = COMMAND_214_B;
+            break;
+        }
+        if (COMBO_ROLL_IN(95, 100) && hand_count > 0) {
+            switch (hand[0].record_id) {
+            case KomachiCardRiverFlow:
+                if (((position_x > 960.0 && facing == 1) ||
+                     (position_x < 300.0f && facing == -1)) &&
+                    attack_state.collision_result == CollisionHitConfirm) {
+                    input_bc = 2;
+                    break;
+                }
+            case KomachiCardShortLife:
+                if ((position_x > 960.0 && facing == 1) || (position_x < 300.0f && facing == -1)) {
+                    input_bc = 2;
+                    break;
+                }
+            case KomachiCardWanderingFuyuurei:
+                input_bc = 2;
+                break;
+            case KomachiCardGrudgeJibakurei:
+                if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
+                    attack_state.collision_result == CollisionHitConfirm) {
+                    input_bc = 2;
+                    break;
+                }
+            case KomachiCardUnlisted212:
+                if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
+                    attack_state.collision_result == CollisionHitConfirm)
+                    input_bc = 2;
                 break;
             }
         }
         break;
-    case 303:
-        PREPARE();
-        if (RANGE(0,30) && h<80.0f) OUTPUT(0x6BC,0,1)
-        if (RANGE(30,50)) OUTPUT(0x6BC,C(0x104),0)
-        if (RANGE(50,75)) OUTPUT(0x6BC,C(0x104),1)
+    case FighterAttack2A:
+        ROLL_COMBO();
+        if (COMBO_ROLL_IN(0, 30) && distance_x < 80.0f)
+            PRESS_AND_BREAK(input_a, 0, 1)
+        if (COMBO_ROLL_IN(30, 50))
+            PRESS_AND_BREAK(input_a, facing, 0)
+        if (COMBO_ROLL_IN(50, 75))
+            PRESS_AND_BREAK(input_a, facing, 1)
         break;
-    case 304:
-        PREPARE();
-        if (RANGE(0,30) && S(0x482)>=300) OUTPUT(0x6C0,0,0)
-        if (RANGE(30,50) && S(0x482)>=400) OUTPUT(0x6C4,0,0)
-        if (RANGE(50,60) && S(0x482)>=400) OUTPUT(0x6C4,0,1)
-        if (RANGE(60,65) && S(0x482)>=200 && PEER(0xF0)==0.0f) OUTPUT(0x6C0,0,1)
-        if (RANGE(65,75) && S(0x482)>=400) { U(0x728)=2; break; }
-        if (RANGE(75,85) && S(0x482)>=400 && I(0x180)!=1) { U(0x728)=0x20; break; }
-        if (RANGE(95,100) && C(0x55A)>0) {
-            switch (FRONT) {
-            case 200: case 201: case 202: I(0x6D0)=2; break;
-            case 205: case 212: if (I(0x180)==1) I(0x6D0)=2; break;
-            }
+    case FighterAttack3A:
+        ROLL_COMBO();
+        if (COMBO_ROLL_IN(0, 30) && spirit >= 300)
+            PRESS_AND_BREAK(input_b, 0, 0)
+        if (COMBO_ROLL_IN(30, 50) && spirit >= 400)
+            PRESS_AND_BREAK(input_c, 0, 0)
+        if (COMBO_ROLL_IN(50, 60) && spirit >= 400)
+            PRESS_AND_BREAK(input_c, 0, 1)
+        if (COMBO_ROLL_IN(60, 65) && spirit >= 200 && attack_state.opponent->position_y == 0.0f)
+            PRESS_AND_BREAK(input_b, 0, 1)
+        if (COMBO_ROLL_IN(65, 75) && spirit >= 400) {
+            secondary_command_flags = COMMAND_236_B;
+            break;
         }
-        break;
-    case 305:
-        PREPARE();
-        if (RANGE(65,75) && S(0x482)>=400) { U(0x728)=2; break; }
-        break;
-    case 306:
-        PREPARE();
-        if (RANGE(0,15) && PEER(0xF0)>F(0xF0)) { I(0x6BC)=1; I(0x6B4)=C(0x104); I(0x6B8)=0; break; }
-        if (RANGE(15,25) && S(0x482)>=300) OUTPUT(0x6C0,0,AIM(30))
-        if (RANGE(25,30) && S(0x482)>=400) { U(0x728)=2; break; }
-        if (RANGE(30,35) && S(0x482)>=400 && v<80.0f) { U(0x728)=0x20; break; }
-        if (RANGE(35,40) && S(0x482)>=400 && v>100.0 && F(0xF0)>PEER(0xF0)) { U(0x728)=0x40; break; }
-        break;
-    case 307:
-        PREPARE();
-        if (RANGE(0,30) && S(0x482)>=300) OUTPUT(0x6C0,0,AIM(30))
-        if (RANGE(30,40) && S(0x482)>=300) OUTPUT(0x6C4,0,AIM(30))
-        if (RANGE(40,45) && S(0x482)>=400) { U(0x728)=2; break; }
-        if (RANGE(45,55) && S(0x482)>=400 && I(0x180)==1) { U(0x728)=0x20; break; }
-        if (RANGE(95,100) && C(0x55A)>0) {
-            switch (FRONT) {
-            case 211: if (I(0x180)==1) { I(0x6D0)=2; break; }
-            case 212: if (I(0x180)==1) I(0x6D0)=2; break;
-            }
+        if (COMBO_ROLL_IN(75, 85) && spirit >= 400 &&
+            attack_state.collision_result != CollisionHitConfirm) {
+            secondary_command_flags = COMMAND_214_B;
+            break;
         }
-        break;
-    case 308:
-        PREPARE();
-        if (RANGE(0,25) && S(0x482)>=300) OUTPUT(0x6C0,0,AIM(20))
-        if (RANGE(25,35) && S(0x482)>=300) OUTPUT(0x6C4,0,1)
-        if (RANGE(95,100) && C(0x55A)>0 && FRONT==211 && I(0x180)==1) I(0x6D0)=2;
-        break;
-    case 320:
-        PREPARE();
-        if (RANGE(0,90)) OUTPUT(0x6BC,0,0)
-        break;
-    case 321:
-        PREPARE();
-        if (RANGE(0,50)) OUTPUT(0x6BC,0,0)
-        if (RANGE(50,65)) OUTPUT(0x6BC,C(0x104),0)
-        if (RANGE(65,80)) OUTPUT(0x6BC,C(0x104),1)
-        if (RANGE(80,90) && S(0x482)>=400) OUTPUT(0x6BC,0,0)
-        if (RANGE(90,95) && S(0x482)>=400 && PEER(0xF0)==0.0f) OUTPUT(0x6BC,0,1)
-        break;
-    case 322:
-        PREPARE();
-        if (RANGE(50,75) && S(0x482)>=400) { U(0x728)=2; break; }
-        if (RANGE(75,85) && S(0x482)>=400 && I(0x180)!=1) { U(0x728)=0x20; break; }
-        if (RANGE(95,100) && C(0x55A)>0) {
-            switch (FRONT) {
-            case 200:
-                if (((F(0xEC)>960.0 && C(0x104)==1) || (F(0xEC)<300.0f && C(0x104)==-1)) && I(0x180)==1) { I(0x6D0)=2; break; }
-            case 201:
-                if ((F(0xEC)>960.0 && C(0x104)==1) || (F(0xEC)<300.0f && C(0x104)==-1)) { I(0x6D0)=2; break; }
-            case 202:
-                I(0x6D0)=2; break;
-            case 205:
-                if (((F(0xEC)>860.0 && C(0x104)==1) || (F(0xEC)<400.0 && C(0x104)==-1)) && I(0x180)==1) { I(0x6D0)=2; break; }
-            case 212:
-                if (((F(0xEC)>860.0 && C(0x104)==1) || (F(0xEC)<400.0 && C(0x104)==-1)) && I(0x180)==1) I(0x6D0)=2;
+        if (COMBO_ROLL_IN(95, 100) && hand_count > 0) {
+            switch (hand[0].record_id) {
+            case KomachiCardRiverFlow:
+            case KomachiCardShortLife:
+            case KomachiCardWanderingFuyuurei:
+                input_bc = 2;
+                break;
+            case KomachiCardGrudgeJibakurei:
+            case KomachiCardUnlisted212:
+                if (attack_state.collision_result == CollisionHitConfirm)
+                    input_bc = 2;
                 break;
             }
         }
         break;
-    case 400: case 401:
-        PREPARE();
-        if (RANGE(0,10) && S(0x482)>=400) OUTPUT(0x6C4,0,1)
-        if (RANGE(10,20) && S(0x482)>=400) { U(0x728)=2; break; }
-        if (RANGE(95,100) && C(0x55A)>0) {
-            switch (FRONT) {
-            case 202: I(0x6D0)=2; break;
-            case 205: if (v<150.0f) { I(0x6D0)=2; break; }
-            case 211: I(0x6D0)=2; break;
-            }
+    case FighterDashAttackA:
+        ROLL_COMBO();
+        if (COMBO_ROLL_IN(65, 75) && spirit >= 400) {
+            secondary_command_flags = COMMAND_236_B;
+            break;
         }
         break;
-    case 402:
-        PREPARE();
-        if (RANGE(0,10) && S(0x482)>=400) OUTPUT(0x6C4,0,0)
-        if (RANGE(10,20) && S(0x482)>=400) OUTPUT(0x6C4,0,1)
-        if (RANGE(20,30) && S(0x482)>=400 && h<450.0 && v<100.0) OUTPUT(0x6C4,C(0x104),0)
-        if (RANGE(30,45) && S(0x482)>=400) { U(0x728)=2; break; }
+    case FighterAirAttackA:
+        ROLL_COMBO();
+        if (COMBO_ROLL_IN(0, 15) && attack_state.opponent->position_y > position_y) {
+            input_a = 1;
+            input_horizontal = facing;
+            input_vertical = 0;
+            break;
+        }
+        if (COMBO_ROLL_IN(15, 25) && spirit >= 300)
+            PRESS_AND_BREAK(input_b, 0, OPPONENT_ELEVATION_AT_LEAST(30))
+        if (COMBO_ROLL_IN(25, 30) && spirit >= 400) {
+            secondary_command_flags = COMMAND_236_B;
+            break;
+        }
+        if (COMBO_ROLL_IN(30, 35) && spirit >= 400 && distance_y < 80.0f) {
+            secondary_command_flags = COMMAND_214_B;
+            break;
+        }
+        if (COMBO_ROLL_IN(35, 40) && spirit >= 400 && distance_y > 100.0 &&
+            position_y > attack_state.opponent->position_y) {
+            secondary_command_flags = COMMAND_214_C;
+            break;
+        }
         break;
-    case 404: case 405: case 406:
-        PREPARE();
-        if (RANGE(0,10) && S(0x482)>=400 && h<500.0 && v<100.0) OUTPUT(0x6C4,C(0x104),0)
-        if (RANGE(10,20) && S(0x482)>=400 && v<100.0 && F(0xF0)>PEER(0xF0)) OUTPUT(0x6C4,0,1)
-        if (RANGE(20,30) && S(0x482)>=400) OUTPUT(0x6C4,0,0)
-        if (RANGE(30,40) && S(0x482)>=400 && v>100.0 && F(0xF0)>PEER(0xF0)) { U(0x728)=2; break; }
-        if (RANGE(95,100) && C(0x55A)>0 && FRONT==211) I(0x6D0)=2;
-        break;
-    case 410: case 412:
-        PREPARE();
-        if (RANGE(50,75) && S(0x482)>=400) { U(0x728)=2; break; }
-        if (RANGE(75,80) && S(0x482)>=400 && I(0x180)!=1) { U(0x728)=0x20; break; }
-        if (RANGE(95,100) && C(0x55A)>0) {
-            switch (FRONT) {
-            case 200:
-                if ((F(0xEC)>960.0 && C(0x104)==1) || (F(0xEC)<300.0f && C(0x104)==-1)) { I(0x6D0)=2; break; }
-            case 201:
-                if ((F(0xEC)>960.0 && C(0x104)==1) || (F(0xEC)<300.0f && C(0x104)==-1)) { I(0x6D0)=2; break; }
-            case 202:
-                I(0x6D0)=2; break;
-            case 205:
-                I(0x6D0)=2; break;
-            case 212:
-                if (((F(0xEC)>860.0 && C(0x104)==1) || (F(0xEC)<400.0 && C(0x104)==-1)) && I(0x180)==1) I(0x6D0)=2;
+    case FighterAirAttack6A:
+        ROLL_COMBO();
+        if (COMBO_ROLL_IN(0, 30) && spirit >= 300)
+            PRESS_AND_BREAK(input_b, 0, OPPONENT_ELEVATION_AT_LEAST(30))
+        if (COMBO_ROLL_IN(30, 40) && spirit >= 300)
+            PRESS_AND_BREAK(input_c, 0, OPPONENT_ELEVATION_AT_LEAST(30))
+        if (COMBO_ROLL_IN(40, 45) && spirit >= 400) {
+            secondary_command_flags = COMMAND_236_B;
+            break;
+        }
+        if (COMBO_ROLL_IN(45, 55) && spirit >= 400 &&
+            attack_state.collision_result == CollisionHitConfirm) {
+            secondary_command_flags = COMMAND_214_B;
+            break;
+        }
+        if (COMBO_ROLL_IN(95, 100) && hand_count > 0) {
+            switch (hand[0].record_id) {
+            case KomachiCardMugenNoHazama:
+                if (attack_state.collision_result == CollisionHitConfirm) {
+                    input_bc = 2;
+                    break;
+                }
+            case KomachiCardUnlisted212:
+                if (attack_state.collision_result == CollisionHitConfirm)
+                    input_bc = 2;
                 break;
             }
         }
         break;
-    case 414: case 415: case 416:
-        PREPARE();
-        if (RANGE(40,45) && S(0x482)>=400) { U(0x728)=2; break; }
-        if (RANGE(45,55) && S(0x482)>=400 && I(0x180)==1) { U(0x728)=0x20; break; }
-        if (RANGE(95,100) && C(0x55A)>0) {
-            switch (FRONT) {
-            case 211: I(0x6D0)=2; break;
-            case 212: if (v<150.0f) { I(0x6D0)=2; break; }
+    case FighterAirAttack2A:
+        ROLL_COMBO();
+        if (COMBO_ROLL_IN(0, 25) && spirit >= 300)
+            PRESS_AND_BREAK(input_b, 0, OPPONENT_ELEVATION_AT_LEAST(20))
+        if (COMBO_ROLL_IN(25, 35) && spirit >= 300)
+            PRESS_AND_BREAK(input_c, 0, 1)
+        if (COMBO_ROLL_IN(95, 100) && hand_count > 0 &&
+            hand[0].record_id == KomachiCardMugenNoHazama &&
+            attack_state.collision_result == CollisionHitConfirm)
+            input_bc = 2;
+        break;
+    case FighterAttackAA:
+        ROLL_COMBO();
+        if (COMBO_ROLL_IN(0, 90))
+            PRESS_AND_BREAK(input_a, 0, 0)
+        break;
+    case FighterAttackAAA:
+        ROLL_COMBO();
+        if (COMBO_ROLL_IN(0, 50))
+            PRESS_AND_BREAK(input_a, 0, 0)
+        if (COMBO_ROLL_IN(50, 65))
+            PRESS_AND_BREAK(input_a, facing, 0)
+        if (COMBO_ROLL_IN(65, 80))
+            PRESS_AND_BREAK(input_a, facing, 1)
+        if (COMBO_ROLL_IN(80, 90) && spirit >= 400)
+            PRESS_AND_BREAK(input_a, 0, 0)
+        if (COMBO_ROLL_IN(90, 95) && spirit >= 400 && attack_state.opponent->position_y == 0.0f)
+            PRESS_AND_BREAK(input_a, 0, 1)
+        break;
+    case FighterAttackAAAA:
+        ROLL_COMBO();
+        if (COMBO_ROLL_IN(50, 75) && spirit >= 400) {
+            secondary_command_flags = COMMAND_236_B;
+            break;
+        }
+        if (COMBO_ROLL_IN(75, 85) && spirit >= 400 &&
+            attack_state.collision_result != CollisionHitConfirm) {
+            secondary_command_flags = COMMAND_214_B;
+            break;
+        }
+        if (COMBO_ROLL_IN(95, 100) && hand_count > 0) {
+            switch (hand[0].record_id) {
+            case KomachiCardRiverFlow:
+                if (((position_x > 960.0 && facing == 1) ||
+                     (position_x < 300.0f && facing == -1)) &&
+                    attack_state.collision_result == CollisionHitConfirm) {
+                    input_bc = 2;
+                    break;
+                }
+            case KomachiCardShortLife:
+                if ((position_x > 960.0 && facing == 1) || (position_x < 300.0f && facing == -1)) {
+                    input_bc = 2;
+                    break;
+                }
+            case KomachiCardWanderingFuyuurei:
+                input_bc = 2;
+                break;
+            case KomachiCardGrudgeJibakurei:
+                if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
+                    attack_state.collision_result == CollisionHitConfirm) {
+                    input_bc = 2;
+                    break;
+                }
+            case KomachiCardUnlisted212:
+                if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
+                    attack_state.collision_result == CollisionHitConfirm)
+                    input_bc = 2;
+                break;
+            }
+        }
+        break;
+    case FighterShotB:
+    case FighterShot6B:
+        ROLL_COMBO();
+        if (COMBO_ROLL_IN(0, 10) && spirit >= 400)
+            PRESS_AND_BREAK(input_c, 0, 1)
+        if (COMBO_ROLL_IN(10, 20) && spirit >= 400) {
+            secondary_command_flags = COMMAND_236_B;
+            break;
+        }
+        if (COMBO_ROLL_IN(95, 100) && hand_count > 0) {
+            switch (hand[0].record_id) {
+            case KomachiCardWanderingFuyuurei:
+                input_bc = 2;
+                break;
+            case KomachiCardGrudgeJibakurei:
+                if (distance_y < 150.0f) {
+                    input_bc = 2;
+                    break;
+                }
+            case KomachiCardMugenNoHazama:
+                input_bc = 2;
+                break;
+            }
+        }
+        break;
+    case FighterShot2B:
+        ROLL_COMBO();
+        if (COMBO_ROLL_IN(0, 10) && spirit >= 400)
+            PRESS_AND_BREAK(input_c, 0, 0)
+        if (COMBO_ROLL_IN(10, 20) && spirit >= 400)
+            PRESS_AND_BREAK(input_c, 0, 1)
+        if (COMBO_ROLL_IN(20, 30) && spirit >= 400 && distance_x < 450.0 && distance_y < 100.0)
+            PRESS_AND_BREAK(input_c, facing, 0)
+        if (COMBO_ROLL_IN(30, 45) && spirit >= 400) {
+            secondary_command_flags = COMMAND_236_B;
+            break;
+        }
+        break;
+    case FighterAirShotB:
+    case FighterAirShot6B:
+    case FighterAirShot2B:
+        ROLL_COMBO();
+        if (COMBO_ROLL_IN(0, 10) && spirit >= 400 && distance_x < 500.0 && distance_y < 100.0)
+            PRESS_AND_BREAK(input_c, facing, 0)
+        if (COMBO_ROLL_IN(10, 20) && spirit >= 400 && distance_y < 100.0 &&
+            position_y > attack_state.opponent->position_y)
+            PRESS_AND_BREAK(input_c, 0, 1)
+        if (COMBO_ROLL_IN(20, 30) && spirit >= 400)
+            PRESS_AND_BREAK(input_c, 0, 0)
+        if (COMBO_ROLL_IN(30, 40) && spirit >= 400 && distance_y > 100.0 &&
+            position_y > attack_state.opponent->position_y) {
+            secondary_command_flags = COMMAND_236_B;
+            break;
+        }
+        if (COMBO_ROLL_IN(95, 100) && hand_count > 0 &&
+            hand[0].record_id == KomachiCardMugenNoHazama)
+            input_bc = 2;
+        break;
+    case FighterShotC:
+    case FighterShot2C:
+        ROLL_COMBO();
+        if (COMBO_ROLL_IN(50, 75) && spirit >= 400) {
+            secondary_command_flags = COMMAND_236_B;
+            break;
+        }
+        if (COMBO_ROLL_IN(75, 80) && spirit >= 400 &&
+            attack_state.collision_result != CollisionHitConfirm) {
+            secondary_command_flags = COMMAND_214_B;
+            break;
+        }
+        if (COMBO_ROLL_IN(95, 100) && hand_count > 0) {
+            switch (hand[0].record_id) {
+            case KomachiCardRiverFlow:
+                if ((position_x > 960.0 && facing == 1) || (position_x < 300.0f && facing == -1)) {
+                    input_bc = 2;
+                    break;
+                }
+            case KomachiCardShortLife:
+                if ((position_x > 960.0 && facing == 1) || (position_x < 300.0f && facing == -1)) {
+                    input_bc = 2;
+                    break;
+                }
+            case KomachiCardWanderingFuyuurei:
+                input_bc = 2;
+                break;
+            case KomachiCardGrudgeJibakurei:
+                input_bc = 2;
+                break;
+            case KomachiCardUnlisted212:
+                if (((position_x > 860.0 && facing == 1) || (position_x < 400.0 && facing == -1)) &&
+                    attack_state.collision_result == CollisionHitConfirm)
+                    input_bc = 2;
+                break;
+            }
+        }
+        break;
+    case FighterAirShotC:
+    case FighterAirShot6C:
+    case FighterAirShot2C:
+        ROLL_COMBO();
+        if (COMBO_ROLL_IN(40, 45) && spirit >= 400) {
+            secondary_command_flags = COMMAND_236_B;
+            break;
+        }
+        if (COMBO_ROLL_IN(45, 55) && spirit >= 400 &&
+            attack_state.collision_result == CollisionHitConfirm) {
+            secondary_command_flags = COMMAND_214_B;
+            break;
+        }
+        if (COMBO_ROLL_IN(95, 100) && hand_count > 0) {
+            switch (hand[0].record_id) {
+            case KomachiCardMugenNoHazama:
+                input_bc = 2;
+                break;
+            case KomachiCardUnlisted212:
+                if (distance_y < 150.0f) {
+                    input_bc = 2;
+                    break;
+                }
             }
             break;
         }
         break;
     }
 
-    switch (S(0x766)) {
-    case 0:
-        if (S(0x76C)==0) S(0x76C)=static_cast<short>(selector_random_roll(100));
-        if (((F(0xEC)>PEER(0xEC) && C(0x104)==-1) || (F(0xEC)<PEER(0xEC) && C(0x104)==1)) && (PEER_S(0x13C)<=95 || PEER_S(0x13C)>=140)) {
-#define INPUT_DONE { I(0x6D0)=2; break; }
-#define TRY(condition,limit,sequence) if ((condition) && RNG(1000)<(limit) && FRONT==(sequence)) INPUT_DONE
-#define CONTROL_DONE(button,x,y) { I(button)=2; I(0x6B4)=(x); I(0x6B8)=(y); break; }
-            if (F(0xF0)==0.0f) {
-                if (PEER(0xF0)==0.0f) {
-                    if (h<=90.0f) {
-                        if (RNG(1000)<70) CONTROL_DONE(0x6BC,0,0)
-                        if (RNG(1000)<70) CONTROL_DONE(0x6BC,0,1)
+    switch (cpu_input_plan) {
+    case CPU_PLAN_UNSELECTED:
+        if (control_step == 0)
+            control_step = selector_random_roll(100);
+        if (((position_x > attack_state.opponent->position_x && facing == -1) ||
+             (position_x < attack_state.opponent->position_x && facing == 1)) &&
+            (attack_state.opponent->current_action <= FighterLastBeforeDownReaction ||
+             attack_state.opponent->current_action >= FighterFirstAfterDownReaction)) {
+            if (position_y == 0.0f) {
+                if (attack_state.opponent->position_y == 0.0f) {
+                    if (distance_x <= 90.0f) {
+                        if (RANDOM_BELOW(1000) < 70)
+                            PRESS_AND_BREAK(input_a, 0, 0)
+                        if (RANDOM_BELOW(1000) < 70)
+                            PRESS_AND_BREAK(input_a, 0, 1)
                     }
-                    if (RNG(1000)<75 && h<350.0f && h>120.0) { S(0x766)=100; S(0x768)=static_cast<short>(selector_random_roll(20)+10); break; }
-                    if (C(0x55A)>0) {
-                        TRY(h<300.0f,5,200)
-                        TRY(h<150.0f,5,201)
-                        TRY(h>200.0,3,202)
-                        TRY(h>150.0f && v<150.0f,5,205)
-                        TRY(h<150.0f,2,211)
-                        TRY(h>150.0f && v<200.0,5,212)
+                    if (RANDOM_BELOW(1000) < 75 && distance_x < 350.0f && distance_x > 120.0) {
+                        cpu_input_plan = CPU_PLAN_DASH_ATTACK_A;
+                        control_delay = selector_random_roll(20) + 10;
+                        break;
                     }
-                    if (h<=180.0f) {
-                        if (h>=90.0f && RNG(1000)<50) CONTROL_DONE(0x6BC,0,0)
-                        if (h>=120.0 && RNG(1000)<=50) { I(0x6BC)=2; I(0x6B4)=C(0x104); I(0x6B8)=1; break; }
+                    if (hand_count > 0) {
+                        TRY_SPELL(distance_x < 300.0f, 5, 200)
+                        TRY_SPELL(distance_x < 150.0f, 5, 201)
+                        TRY_SPELL(distance_x > 200.0, 3, 202)
+                        TRY_SPELL(distance_x > 150.0f && distance_y < 150.0f, 5, 205)
+                        TRY_SPELL(distance_x < 150.0f, 2, 211)
+                        TRY_SPELL(distance_x > 150.0f && distance_y < 200.0, 5, 212)
                     }
-                    if (h<=250.0 && h>=90.0f && RNG(1000)<=50) { I(0x6BC)=2; I(0x6B4)=C(0x104); I(0x6B8)=0; break; }
-                    if (h<640.0f && h>350.0f && RNG(1000)<=5 && S(0x482)>=400) { U(0x728)=0x20; break; }
-                    if (h>90.0f && RNG(1000)<=15 && S(0x482)>=400) { U(0x728)=2; break; }
-                    if (S(0x76E)<=S(0x482)) {
-                        if (h>=120.0 && RNG(1000)<=5) CONTROL_DONE(0x6C0,0,1)
-                        if (h>=180.0f) {
-                            if (RNG(1000)<=10) CONTROL_DONE(0x6C0,0,0)
-                            if (h>=240.0) {
-                                if (RNG(1000)<=5) CONTROL_DONE(0x6C4,0,0)
+                    if (distance_x <= 180.0f) {
+                        if (distance_x >= 90.0f && RANDOM_BELOW(1000) < 50)
+                            PRESS_AND_BREAK(input_a, 0, 0)
+                        if (distance_x >= 120.0 && RANDOM_BELOW(1000) <= 50) {
+                            input_a = 2;
+                            input_horizontal = facing;
+                            input_vertical = 1;
+                            break;
+                        }
+                    }
+                    if (distance_x <= 250.0 && distance_x >= 90.0f && RANDOM_BELOW(1000) <= 50) {
+                        input_a = 2;
+                        input_horizontal = facing;
+                        input_vertical = 0;
+                        break;
+                    }
+                    if (distance_x < 640.0f && distance_x > 350.0f && RANDOM_BELOW(1000) <= 5 &&
+                        spirit >= 400) {
+                        secondary_command_flags = COMMAND_214_B;
+                        break;
+                    }
+                    if (distance_x > 90.0f && RANDOM_BELOW(1000) <= 15 && spirit >= 400) {
+                        secondary_command_flags = COMMAND_236_B;
+                        break;
+                    }
+                    if (control_count <= spirit) {
+                        if (distance_x >= 120.0 && RANDOM_BELOW(1000) <= 5)
+                            PRESS_AND_BREAK(input_b, 0, 1)
+                        if (distance_x >= 180.0f) {
+                            if (RANDOM_BELOW(1000) <= 10)
+                                PRESS_AND_BREAK(input_b, 0, 0)
+                            if (distance_x >= 240.0) {
+                                if (RANDOM_BELOW(1000) <= 5)
+                                    PRESS_AND_BREAK(input_c, 0, 0)
                             } else {
-                                if (RNG(1000)<=5) CONTROL_DONE(0x6C4,0,1)
+                                if (RANDOM_BELOW(1000) <= 5)
+                                    PRESS_AND_BREAK(input_c, 0, 1)
                             }
-                            if (h<=600.0f) { if (RNG(1000)<=5) { I(0x6C4)=2; I(0x6B4)=C(0x104); I(0x6B8)=0; } }
+                            if (distance_x <= 600.0f) {
+                                if (RANDOM_BELOW(1000) <= 5) {
+                                    input_c = 2;
+                                    input_horizontal = facing;
+                                    input_vertical = 0;
+                                }
+                            }
                         }
                     }
                 } else {
-                    if (h<520.0f && h>240.0 && v<250.0 && RNG(1000)<=2 && S(0x482)>=600) { U(0x728)=0x40; break; }
-                    if (C(0x55A)>0) {
-                        TRY(h<300.0f,5,200)
-                        TRY(h<150.0f,5,201)
-                        TRY(h>200.0,3,202)
-                        TRY(h>150.0f && v<150.0f,5,205)
-                        TRY(h<150.0f,2,211)
-                        TRY(h>150.0f && v<200.0,5,212)
+                    if (distance_x < 520.0f && distance_x > 240.0 && distance_y < 250.0 &&
+                        RANDOM_BELOW(1000) <= 2 && spirit >= 600) {
+                        secondary_command_flags = COMMAND_214_C;
+                        break;
                     }
-                    if (RNG(1000)<75 && h<200.0 && h>120.0 && v<75.0f) { S(0x766)=100; S(0x768)=static_cast<short>(selector_random_roll(20)+10); break; }
-                    if (S(0x76E)<=S(0x482)) {
-                        if (RNG(1000)<10 && S(0x482)>=600 && v<200.0 && h<450.0) CONTROL_DONE(0x6C4,0,0)
-                        if (RNG(1000)<10 && S(0x482)>=600 && v<200.0 && h<450.0) { I(0x6C0)=2; I(0x6B4)=C(0x104); I(0x6B8)=0; break; }
+                    if (hand_count > 0) {
+                        TRY_SPELL(distance_x < 300.0f, 5, 200)
+                        TRY_SPELL(distance_x < 150.0f, 5, 201)
+                        TRY_SPELL(distance_x > 200.0, 3, 202)
+                        TRY_SPELL(distance_x > 150.0f && distance_y < 150.0f, 5, 205)
+                        TRY_SPELL(distance_x < 150.0f, 2, 211)
+                        TRY_SPELL(distance_x > 150.0f && distance_y < 200.0, 5, 212)
+                    }
+                    if (RANDOM_BELOW(1000) < 75 && distance_x < 200.0 && distance_x > 120.0 &&
+                        distance_y < 75.0f) {
+                        cpu_input_plan = CPU_PLAN_DASH_ATTACK_A;
+                        control_delay = selector_random_roll(20) + 10;
+                        break;
+                    }
+                    if (control_count <= spirit) {
+                        if (RANDOM_BELOW(1000) < 10 && spirit >= 600 && distance_y < 200.0 &&
+                            distance_x < 450.0)
+                            PRESS_AND_BREAK(input_c, 0, 0)
+                        if (RANDOM_BELOW(1000) < 10 && spirit >= 600 && distance_y < 200.0 &&
+                            distance_x < 450.0) {
+                            input_b = 2;
+                            input_horizontal = facing;
+                            input_vertical = 0;
+                            break;
+                        }
                     }
                 }
-            } else if (PEER(0xF0)==0.0f) {
-                if (C(0x55A)>0) {
-                    TRY(h<150.0f,2,211)
-                    TRY(h>150.0f && v<200.0,5,212)
+            } else if (attack_state.opponent->position_y == 0.0f) {
+                if (hand_count > 0) {
+                    TRY_SPELL(distance_x < 150.0f, 2, 211)
+                    TRY_SPELL(distance_x > 150.0f && distance_y < 200.0, 5, 212)
                 }
-                if (h<450.0 && h>90.0f && RNG(1000)<=5 && S(0x482)>=600) { U(0x728)=0x40; break; }
-                if (h<450.0 && F(0xF0)>PEER(0xF0) && RNG(1000)<=7 && S(0x482)>=800) { U(0x728)=2; break; }
-                if (h<=static_cast<float>(((F(0xF4)>0.0f)+1)*120)) {
-                    int const rising=(F(0xF0)<PEER(0xF0) && F(0xF8)>0.0f);
-                    if (v<static_cast<float>(rising*150+100) && RNG(1000)<50) CONTROL_DONE(0x6BC,0,0)
+                if (distance_x < 450.0 && distance_x > 90.0f && RANDOM_BELOW(1000) <= 5 &&
+                    spirit >= 600) {
+                    secondary_command_flags = COMMAND_214_C;
+                    break;
                 }
-                if (h<=180.0f && F(0xF0)>PEER(0xF0) && RNG(1000)<75) CONTROL_DONE(0x6BC,0,1)
-                if (S(0x76E)<=S(0x482)) {
-                    if (h>static_cast<float>((v<200.0)*180+120) && RNG(1000)<50) {
-                        I(0x6C0)=2;
-                        int const aim=static_cast<int>(atan2_degrees(PEER(0xF0)-F(0xF0),static_cast<float>(C(0x104))*(PEER(0xEC)-F(0xEC))));
-                        I(0x6B4)=0; I(0x6B8)=-static_cast<int>(static_cast<short>(aim))>=30;
+                if (distance_x < 450.0 && position_y > attack_state.opponent->position_y &&
+                    RANDOM_BELOW(1000) <= 7 && spirit >= 800) {
+                    secondary_command_flags = COMMAND_236_B;
+                    break;
+                }
+                if (distance_x <= (((velocity_x > 0.0f) + 1) * 120)) {
+                    int const rising =
+                        position_y < attack_state.opponent->position_y && velocity_y > 0.0f;
+                    if (distance_y < (rising * 150 + 100) && RANDOM_BELOW(1000) < 50)
+                        PRESS_AND_BREAK(input_a, 0, 0)
+                }
+                if (distance_x <= 180.0f && position_y > attack_state.opponent->position_y &&
+                    RANDOM_BELOW(1000) < 75)
+                    PRESS_AND_BREAK(input_a, 0, 1)
+                if (control_count <= spirit) {
+                    if (distance_x > ((distance_y < 200.0) * 180 + 120) &&
+                        RANDOM_BELOW(1000) < 50) {
+                        input_b = 2;
+                        int const aim = atan2_degrees(
+                            attack_state.opponent->position_y - position_y,
+                            facing * (attack_state.opponent->position_x - position_x));
+                        input_horizontal = 0;
+                        input_vertical = -(static_cast<short>(aim)) >= 30;
                     }
-                    if (h>250.0 && v<200.0 && RNG(1000)<20) { I(0x6C4)=2; I(0x6B8)=0; I(0x6B4)=0; }
-                    if (h<300.0f && v>200.0 && F(0xF0)>PEER(0xF0) && RNG(1000)<25) { I(0x6C4)=2; I(0x6B8)=1; I(0x6B4)=0; }
+                    if (distance_x > 250.0 && distance_y < 200.0 && RANDOM_BELOW(1000) < 20) {
+                        input_c = 2;
+                        input_vertical = 0;
+                        input_horizontal = 0;
+                    }
+                    if (distance_x < 300.0f && distance_y > 200.0 &&
+                        position_y > attack_state.opponent->position_y && RANDOM_BELOW(1000) < 25) {
+                        input_c = 2;
+                        input_vertical = 1;
+                        input_horizontal = 0;
+                    }
                 }
             } else {
-                if (C(0x55A)>0) {
-                    TRY(h<150.0f,2,211)
-                    TRY(h>150.0f && v<200.0,5,212)
+                if (hand_count > 0) {
+                    TRY_SPELL(distance_x < 150.0f, 2, 211)
+                    TRY_SPELL(distance_x > 150.0f && distance_y < 200.0, 5, 212)
                 }
-                if (h<=static_cast<float>(((F(0xF4)>0.0f)+1)*120)) {
-                    int const rising=(F(0xF0)<PEER(0xF0) && F(0xF8)>0.0f);
-                    if (v<static_cast<float>(rising*150+100) && RNG(1000)<50) CONTROL_DONE(0x6BC,0,0)
+                if (distance_x <= (((velocity_x > 0.0f) + 1) * 120)) {
+                    int const rising =
+                        position_y < attack_state.opponent->position_y && velocity_y > 0.0f;
+                    if (distance_y < (rising * 150 + 100) && RANDOM_BELOW(1000) < 50)
+                        PRESS_AND_BREAK(input_a, 0, 0)
                 }
-                if (h<=180.0f && F(0xF0)>PEER(0xF0) && v>60.0 && RNG(1000)<75) CONTROL_DONE(0x6BC,0,1)
-                if (h<=280.0f && h>=90.0f && v<100.0 && F(0xF0)<PEER(0xF0) && RNG(1000)<75) { I(0x6BC)=2; I(0x6B4)=C(0x104); I(0x6B8)=0; break; }
-                if (h>static_cast<float>((v<200.0)*180+120) && RNG(1000)<50) {
-                    I(0x6C0)=2;
-                    int const aim=static_cast<int>(atan2_degrees(PEER(0xF0)-F(0xF0),static_cast<float>(C(0x104))*(PEER(0xEC)-F(0xEC))));
-                    I(0x6B4)=0; I(0x6B8)=-static_cast<int>(static_cast<short>(aim))>=30;
+                if (distance_x <= 180.0f && position_y > attack_state.opponent->position_y &&
+                    distance_y > 60.0 && RANDOM_BELOW(1000) < 75)
+                    PRESS_AND_BREAK(input_a, 0, 1)
+                if (distance_x <= 280.0f && distance_x >= 90.0f && distance_y < 100.0 &&
+                    position_y < attack_state.opponent->position_y && RANDOM_BELOW(1000) < 75) {
+                    input_a = 2;
+                    input_horizontal = facing;
+                    input_vertical = 0;
+                    break;
                 }
-                if (h>250.0 && v<200.0 && RNG(1000)<20) { I(0x6C4)=2; I(0x6B8)=0; I(0x6B4)=0; }
-                if (h>150.0f && h<500.0 && v<100.0 && RNG(1000)<20) { I(0x6C4)=2; I(0x6B8)=0; I(0x6B4)=C(0x104); }
-                if (h<300.0f && v>200.0 && F(0xF0)>PEER(0xF0) && RNG(1000)<25) { I(0x6C4)=2; I(0x6B8)=0; I(0x6B4)=0; }
+                if (distance_x > ((distance_y < 200.0) * 180 + 120) && RANDOM_BELOW(1000) < 50) {
+                    input_b = 2;
+                    int const aim =
+                        atan2_degrees(attack_state.opponent->position_y - position_y,
+                                      facing * (attack_state.opponent->position_x - position_x));
+                    input_horizontal = 0;
+                    input_vertical = -(static_cast<short>(aim)) >= 30;
+                }
+                if (distance_x > 250.0 && distance_y < 200.0 && RANDOM_BELOW(1000) < 20) {
+                    input_c = 2;
+                    input_vertical = 0;
+                    input_horizontal = 0;
+                }
+                if (distance_x > 150.0f && distance_x < 500.0 && distance_y < 100.0 &&
+                    RANDOM_BELOW(1000) < 20) {
+                    input_c = 2;
+                    input_vertical = 0;
+                    input_horizontal = facing;
+                }
+                if (distance_x < 300.0f && distance_y > 200.0 &&
+                    position_y > attack_state.opponent->position_y && RANDOM_BELOW(1000) < 25) {
+                    input_c = 2;
+                    input_vertical = 0;
+                    input_horizontal = 0;
+                }
             }
-#undef CONTROL_DONE
-#undef TRY
-#undef INPUT_DONE
         }
         break;
     }
 
-#define CHOOSE(id) { S(0x766)=static_cast<short>(id); return; }
-#define DURATION(id,bound,add) { S(0x766)=static_cast<short>(id); S(0x768)=static_cast<short>(selector_random_roll(bound)+(add)); return; }
-#define WAIT(bound) { S(0x768)=static_cast<short>(selector_random_roll(bound)); return; }
-#define WALL ((C(0x104)==1 && F(0xEC)<240.0) || (C(0x104)==-1 && F(0xEC)>1040.0f))
-#define INTERIOR ((C(0x104)==1 && F(0xEC)>=240.0) || (C(0x104)==-1 && F(0xEC)<=1040.0f))
-    switch (S(0x766)) {
-    case 0: {
-        if (S(0x768)>0) return;
-        int const roll=selector_random_roll(100);
-        S(0x76A)=static_cast<short>(roll);
-#define P(a,b) (S(0x76A)>=(a) && S(0x76A)<=(b))
-        if (F(0xF0)==0.0f) {
-            if (PEER(0xF0)==0.0f) {
-                if (h<=90.0f) {
-                    if (P(0,9)) CHOOSE(4)
-                    if (P(10,14)) CHOOSE(7)
-                    if (P(15,29)) CHOOSE(5)
-                    if (P(30,39)) CHOOSE(8)
-                    if (WALL) {
-                        if (P(40,44)) CHOOSE(3)
-                        if (P(45,49)) CHOOSE(6)
+    switch (cpu_input_plan) {
+    case CPU_PLAN_UNSELECTED: {
+        if (control_delay > 0)
+            return;
+        int const roll = selector_random_roll(100);
+        control_phase = roll;
+        if (position_y == 0.0f) {
+            if (attack_state.opponent->position_y == 0.0f) {
+                if (distance_x <= 90.0f) {
+                    if (PHASE_IN(0, 9))
+                        CHOOSE_PLAN(CPU_PLAN_JUMP_NEUTRAL)
+                    if (PHASE_IN(10, 14))
+                        CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_NEUTRAL)
+                    if (PHASE_IN(15, 29))
+                        CHOOSE_PLAN(CPU_PLAN_JUMP_RIGHT)
+                    if (PHASE_IN(30, 39))
+                        CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_BACK)
+                    if (BACK_TO_WALL) {
+                        if (PHASE_IN(40, 44))
+                            CHOOSE_PLAN(CPU_PLAN_JUMP_FORWARD)
+                        if (PHASE_IN(45, 49))
+                            CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_FORWARD)
                     }
-                    if (P(50,74)) DURATION((C(0x104)==1)+1,30,15)
-                    if (P(75,89) && INTERIOR) DURATION((C(0x104)==1)+9,30,0)
-                    WAIT(10)
+                    if (PHASE_IN(50, 74))
+                        CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_WALK_RIGHT, 30, 15)
+                    if (PHASE_IN(75, 89) && AWAY_FROM_WALL)
+                        CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_DASH_FORWARD, 30, 0)
+                    WAIT_FOR(10)
                 }
-                if (h<=240.0) {
-                    if (P(0,2)) CHOOSE(4)
-                    if (P(3,5)) CHOOSE(7)
-                    if (P(6,8)) CHOOSE(5)
-                    if (P(9,11)) CHOOSE(8)
-                    if (P(12,14)) CHOOSE(3)
-                    if (P(15,17)) CHOOSE(6)
-                    if (WALL) {
-                        if (P(20,24)) CHOOSE(3)
-                        if (P(25,29)) CHOOSE(6)
+                if (distance_x <= 240.0) {
+                    if (PHASE_IN(0, 2))
+                        CHOOSE_PLAN(CPU_PLAN_JUMP_NEUTRAL)
+                    if (PHASE_IN(3, 5))
+                        CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_NEUTRAL)
+                    if (PHASE_IN(6, 8))
+                        CHOOSE_PLAN(CPU_PLAN_JUMP_RIGHT)
+                    if (PHASE_IN(9, 11))
+                        CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_BACK)
+                    if (PHASE_IN(12, 14))
+                        CHOOSE_PLAN(CPU_PLAN_JUMP_FORWARD)
+                    if (PHASE_IN(15, 17))
+                        CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_FORWARD)
+                    if (BACK_TO_WALL) {
+                        if (PHASE_IN(20, 24))
+                            CHOOSE_PLAN(CPU_PLAN_JUMP_FORWARD)
+                        if (PHASE_IN(25, 29))
+                            CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_FORWARD)
                     }
-                    if (P(30,39)) DURATION((C(0x104)==-1)+1,30,15)
-                    if (P(40,54)) DURATION((C(0x104)==-1)+9,30,15)
-                    if (P(55,69)) DURATION((C(0x104)==1)+1,30,15)
-                    if (P(70,89)) DURATION((C(0x104)==1)+9,30,0)
-                    WAIT(10)
+                    if (PHASE_IN(30, 39))
+                        CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_WALK_RIGHT, 30, 15)
+                    if (PHASE_IN(40, 54))
+                        CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_DASH_FORWARD, 30, 15)
+                    if (PHASE_IN(55, 69))
+                        CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_WALK_RIGHT, 30, 15)
+                    if (PHASE_IN(70, 89))
+                        CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_DASH_FORWARD, 30, 0)
+                    WAIT_FOR(10)
                 }
-                if (h>=520.0f) {
-                    if (P(0,4)) CHOOSE(4)
-                    if (P(5,9)) CHOOSE(7)
-                    if (P(10,14)) CHOOSE(5)
-                    if (P(15,17)) CHOOSE(8)
-                    if (P(18,24)) CHOOSE(3)
-                    if (P(25,29)) CHOOSE(6)
-                    if (P(30,44)) DURATION((C(0x104)==-1)+1,30,30)
-                    if (P(45,79)) DURATION(9,30,60)
-                    if (P(80,82) && INTERIOR) DURATION((C(0x104)==1)+1,30,15)
-                    if (P(83,89) && INTERIOR) DURATION((C(0x104)==1)+9,30,0)
-                    WAIT(10)
+                if (distance_x >= 520.0f) {
+                    if (PHASE_IN(0, 4))
+                        CHOOSE_PLAN(CPU_PLAN_JUMP_NEUTRAL)
+                    if (PHASE_IN(5, 9))
+                        CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_NEUTRAL)
+                    if (PHASE_IN(10, 14))
+                        CHOOSE_PLAN(CPU_PLAN_JUMP_RIGHT)
+                    if (PHASE_IN(15, 17))
+                        CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_BACK)
+                    if (PHASE_IN(18, 24))
+                        CHOOSE_PLAN(CPU_PLAN_JUMP_FORWARD)
+                    if (PHASE_IN(25, 29))
+                        CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_FORWARD)
+                    if (PHASE_IN(30, 44))
+                        CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_WALK_RIGHT, 30, 30)
+                    if (PHASE_IN(45, 79))
+                        CHOOSE_PLAN_FOR(CPU_PLAN_DASH_FORWARD, 30, 60)
+                    if (PHASE_IN(80, 82) && AWAY_FROM_WALL)
+                        CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_WALK_RIGHT, 30, 15)
+                    if (PHASE_IN(83, 89) && AWAY_FROM_WALL)
+                        CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_DASH_FORWARD, 30, 0)
+                    WAIT_FOR(10)
                 }
-                if (!(h>=240.0)) return;
-                if (P(0,2)) CHOOSE(4)
-                if (P(3,5)) CHOOSE(7)
-                if (P(6,8)) CHOOSE(5)
-                if (P(9,11)) CHOOSE(8)
-                if (P(12,15)) CHOOSE(3)
-                if (P(16,18)) CHOOSE(6)
-                if (WALL) {
-                    if (P(20,29)) CHOOSE(3)
-                    if (P(30,39)) CHOOSE(6)
+                if (!(distance_x >= 240.0))
+                    return;
+                if (PHASE_IN(0, 2))
+                    CHOOSE_PLAN(CPU_PLAN_JUMP_NEUTRAL)
+                if (PHASE_IN(3, 5))
+                    CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_NEUTRAL)
+                if (PHASE_IN(6, 8))
+                    CHOOSE_PLAN(CPU_PLAN_JUMP_RIGHT)
+                if (PHASE_IN(9, 11))
+                    CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_BACK)
+                if (PHASE_IN(12, 15))
+                    CHOOSE_PLAN(CPU_PLAN_JUMP_FORWARD)
+                if (PHASE_IN(16, 18))
+                    CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_FORWARD)
+                if (BACK_TO_WALL) {
+                    if (PHASE_IN(20, 29))
+                        CHOOSE_PLAN(CPU_PLAN_JUMP_FORWARD)
+                    if (PHASE_IN(30, 39))
+                        CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_FORWARD)
                 }
-                if (P(40,54)) DURATION((C(0x104)==-1)+1,30,10)
-                if (P(55,79)) DURATION((C(0x104)==-1)+9,30,0)
-                if (P(80,84)) DURATION((C(0x104)==1)+1,30,10)
-                if (P(85,99)) DURATION((C(0x104)==1)+9,30,0)
-                WAIT(10)
+                if (PHASE_IN(40, 54))
+                    CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_WALK_RIGHT, 30, 10)
+                if (PHASE_IN(55, 79))
+                    CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_DASH_FORWARD, 30, 0)
+                if (PHASE_IN(80, 84))
+                    CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_WALK_RIGHT, 30, 10)
+                if (PHASE_IN(85, 99))
+                    CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_DASH_FORWARD, 30, 0)
+                WAIT_FOR(10)
             }
-            if (h<=90.0f) {
-                if (v>100.0) {
-                    if (P(0,6)) CHOOSE(4)
-                    if (P(7,10) && v>=200.0) CHOOSE(7)
-                    if (P(11,18)) CHOOSE(5)
-                    if (P(19,24) && v>=200.0) CHOOSE(8)
+            if (distance_x <= 90.0f) {
+                if (distance_y > 100.0) {
+                    if (PHASE_IN(0, 6))
+                        CHOOSE_PLAN(CPU_PLAN_JUMP_NEUTRAL)
+                    if (PHASE_IN(7, 10) && distance_y >= 200.0)
+                        CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_NEUTRAL)
+                    if (PHASE_IN(11, 18))
+                        CHOOSE_PLAN(CPU_PLAN_JUMP_RIGHT)
+                    if (PHASE_IN(19, 24) && distance_y >= 200.0)
+                        CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_BACK)
                 }
-                if (WALL && P(25,49) && v>=250.0) DURATION((C(0x104)==-1)+9,30,15)
-                if (P(50,69)) DURATION((C(0x104)==1)+1,30,15)
-                if (P(70,74)) DURATION((C(0x104)==1)+9,30,0)
-                WAIT(10)
+                if (BACK_TO_WALL && PHASE_IN(25, 49) && distance_y >= 250.0)
+                    CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_DASH_FORWARD, 30, 15)
+                if (PHASE_IN(50, 69))
+                    CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_WALK_RIGHT, 30, 15)
+                if (PHASE_IN(70, 74))
+                    CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_DASH_FORWARD, 30, 0)
+                WAIT_FOR(10)
             }
-            if (h<=240.0) {
-                if (P(0,6)) CHOOSE(4)
-                if (P(7,10) && v>=200.0) CHOOSE(7)
-                if (P(11,18)) CHOOSE(5)
-                if (P(19,24) && v>=200.0) CHOOSE(8)
-                if (WALL && P(35,50) && v>=400.0) DURATION((C(0x104)==-1)+9,30,15)
-                if (P(50,69)) DURATION((C(0x104)==1)+1,30,15)
-                if (P(70,74)) DURATION((C(0x104)==1)+9,30,0)
-                WAIT(10)
+            if (distance_x <= 240.0) {
+                if (PHASE_IN(0, 6))
+                    CHOOSE_PLAN(CPU_PLAN_JUMP_NEUTRAL)
+                if (PHASE_IN(7, 10) && distance_y >= 200.0)
+                    CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_NEUTRAL)
+                if (PHASE_IN(11, 18))
+                    CHOOSE_PLAN(CPU_PLAN_JUMP_RIGHT)
+                if (PHASE_IN(19, 24) && distance_y >= 200.0)
+                    CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_BACK)
+                if (BACK_TO_WALL && PHASE_IN(35, 50) && distance_y >= 400.0)
+                    CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_DASH_FORWARD, 30, 15)
+                if (PHASE_IN(50, 69))
+                    CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_WALK_RIGHT, 30, 15)
+                if (PHASE_IN(70, 74))
+                    CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_DASH_FORWARD, 30, 0)
+                WAIT_FOR(10)
             }
-            if (h>=520.0f) {
-                if (P(0,9)) CHOOSE(4)
-                if (P(10,19)) CHOOSE(7)
-                if (P(20,24)) CHOOSE(5)
-                if (P(25,29)) CHOOSE(8)
-                if (P(30,39)) CHOOSE(3)
-                if (P(40,49)) CHOOSE(6)
-                if (P(50,54)) DURATION((C(0x104)==-1)+1,30,15)
-                if (P(55,95)) DURATION((C(0x104)==-1)+9,30,45)
-                WAIT(10)
+            if (distance_x >= 520.0f) {
+                if (PHASE_IN(0, 9))
+                    CHOOSE_PLAN(CPU_PLAN_JUMP_NEUTRAL)
+                if (PHASE_IN(10, 19))
+                    CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_NEUTRAL)
+                if (PHASE_IN(20, 24))
+                    CHOOSE_PLAN(CPU_PLAN_JUMP_RIGHT)
+                if (PHASE_IN(25, 29))
+                    CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_BACK)
+                if (PHASE_IN(30, 39))
+                    CHOOSE_PLAN(CPU_PLAN_JUMP_FORWARD)
+                if (PHASE_IN(40, 49))
+                    CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_FORWARD)
+                if (PHASE_IN(50, 54))
+                    CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_WALK_RIGHT, 30, 15)
+                if (PHASE_IN(55, 95))
+                    CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_DASH_FORWARD, 30, 45)
+                WAIT_FOR(10)
             }
-            if (!(h>=240.0)) return;
-            if (P(0,6)) CHOOSE(4)
-            if (P(7,12)) CHOOSE(7)
-            if (P(13,20)) CHOOSE(5)
-            if (P(21,30)) CHOOSE(8)
-            if (WALL) {
-                if (P(40,49)) CHOOSE(3)
-                if (P(50,59)) CHOOSE(6)
+            if (!(distance_x >= 240.0))
+                return;
+            if (PHASE_IN(0, 6))
+                CHOOSE_PLAN(CPU_PLAN_JUMP_NEUTRAL)
+            if (PHASE_IN(7, 12))
+                CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_NEUTRAL)
+            if (PHASE_IN(13, 20))
+                CHOOSE_PLAN(CPU_PLAN_JUMP_RIGHT)
+            if (PHASE_IN(21, 30))
+                CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_BACK)
+            if (BACK_TO_WALL) {
+                if (PHASE_IN(40, 49))
+                    CHOOSE_PLAN(CPU_PLAN_JUMP_FORWARD)
+                if (PHASE_IN(50, 59))
+                    CHOOSE_PLAN(CPU_PLAN_HIGH_JUMP_FORWARD)
             }
-            if (P(60,64)) DURATION((C(0x104)==-1)+1,30,10)
-            if (P(65,79)) DURATION((C(0x104)==-1)+9,30,20)
-            if (P(80,89)) DURATION((C(0x104)==1)+1,40,10)
-            if (P(90,99)) S(0x766)=static_cast<short>((C(0x104)==1)+9);
-            WAIT(10)
+            if (PHASE_IN(60, 64))
+                CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_WALK_RIGHT, 30, 10)
+            if (PHASE_IN(65, 79))
+                CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_DASH_FORWARD, 30, 20)
+            if (PHASE_IN(80, 89))
+                CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_WALK_RIGHT, 40, 10)
+            if (PHASE_IN(90, 99))
+                cpu_input_plan = (facing == 1) + CPU_PLAN_DASH_FORWARD;
+            WAIT_FOR(10)
         }
-        if (PEER(0xF0)==0.0f) {
-            if (PEER(0xF0)!=0.0f) return;
-            if (h<=90.0f) {
-                if (WALL) {
-                    if (P(0,29) && v>200.0) DURATION((C(0x104)==-1)+9,30,15)
-                    if (P(30,44)) DURATION(11,30,15)
+        if (attack_state.opponent->position_y == 0.0f) {
+            if (attack_state.opponent->position_y != 0.0f)
+                return;
+            if (distance_x <= 90.0f) {
+                if (BACK_TO_WALL) {
+                    if (PHASE_IN(0, 29) && distance_y > 200.0)
+                        CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_DASH_FORWARD, 30, 15)
+                    if (PHASE_IN(30, 44))
+                        CHOOSE_PLAN_FOR(CPU_PLAN_FLY_UP_FORWARD, 30, 15)
                 }
-                if (P(45,59) && v>150.0f) DURATION((C(0x104)==1)+9,30,0)
-                WAIT(60)
+                if (PHASE_IN(45, 59) && distance_y > 150.0f)
+                    CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_DASH_FORWARD, 30, 0)
+                WAIT_FOR(60)
             }
-            if (h<=240.0) {
-                if (WALL) {
-                    if (P(0,29) && v>100.0) DURATION((C(0x104)==-1)+9,30,0)
-                    if (P(30,44)) DURATION(11,30,15)
+            if (distance_x <= 240.0) {
+                if (BACK_TO_WALL) {
+                    if (PHASE_IN(0, 29) && distance_y > 100.0)
+                        CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_DASH_FORWARD, 30, 0)
+                    if (PHASE_IN(30, 44))
+                        CHOOSE_PLAN_FOR(CPU_PLAN_FLY_UP_FORWARD, 30, 15)
                 }
-                if (P(45,54)) DURATION((C(0x104)==-1)+9,30,20)
-                if (P(55,64)) DURATION((C(0x104)==1)+9,30,0)
-                WAIT(40)
+                if (PHASE_IN(45, 54))
+                    CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_DASH_FORWARD, 30, 20)
+                if (PHASE_IN(55, 64))
+                    CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_DASH_FORWARD, 30, 0)
+                WAIT_FOR(40)
             }
-            if (h>=520.0f) {
-                if (P(0,34)) DURATION((C(0x104)==-1)+9,30,20)
-                if (P(35,39)) DURATION((C(0x104)==1)+9,30,10)
-                WAIT(10)
+            if (distance_x >= 520.0f) {
+                if (PHASE_IN(0, 34))
+                    CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_DASH_FORWARD, 30, 20)
+                if (PHASE_IN(35, 39))
+                    CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_DASH_FORWARD, 30, 10)
+                WAIT_FOR(10)
             }
-            if (!(h>=240.0)) return;
-            if (P(0,9)) DURATION((C(0x104)==-1)+9,15,15)
-            if (P(10,19)) DURATION(11,30,30)
-            if (P(20,24)) DURATION(12,30,20)
-            if (P(45,54)) DURATION((C(0x104)==-1)+9,30,0)
-            if (P(55,64)) DURATION((C(0x104)==1)+9,20,15)
-            WAIT(10)
+            if (!(distance_x >= 240.0))
+                return;
+            if (PHASE_IN(0, 9))
+                CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_DASH_FORWARD, 15, 15)
+            if (PHASE_IN(10, 19))
+                CHOOSE_PLAN_FOR(CPU_PLAN_FLY_UP_FORWARD, 30, 30)
+            if (PHASE_IN(20, 24))
+                CHOOSE_PLAN_FOR(CPU_PLAN_FLY_UP, 30, 20)
+            if (PHASE_IN(45, 54))
+                CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_DASH_FORWARD, 30, 0)
+            if (PHASE_IN(55, 64))
+                CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_DASH_FORWARD, 20, 15)
+            WAIT_FOR(10)
         }
-        if (h<=90.0f) {
-            if (P(0,5)) DURATION((C(0x104)==1)+9,30,0)
-            if (!(v>320.0f)) WAIT(60)
-            if (F(0xF0)<PEER(0xF0)) {
-                if (P(5,9)) DURATION(12,30,15)
-                if (P(10,14)) DURATION(11,30,15)
-                if (P(15,24)) DURATION((C(0x104)==-1)+9,30,0)
+        if (distance_x <= 90.0f) {
+            if (PHASE_IN(0, 5))
+                CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_DASH_FORWARD, 30, 0)
+            if (!(distance_y > 320.0f))
+                WAIT_FOR(60)
+            if (position_y < attack_state.opponent->position_y) {
+                if (PHASE_IN(5, 9))
+                    CHOOSE_PLAN_FOR(CPU_PLAN_FLY_UP, 30, 15)
+                if (PHASE_IN(10, 14))
+                    CHOOSE_PLAN_FOR(CPU_PLAN_FLY_UP_FORWARD, 30, 15)
+                if (PHASE_IN(15, 24))
+                    CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_DASH_FORWARD, 30, 0)
             }
-            if (F(0xF0)>PEER(0xF0)) {
-                if (P(25,27)) DURATION(17,20,5)
-                if (P(28,31)) DURATION(16,20,5)
-                if (P(32,35)) DURATION(18,20,5)
-                if (P(36,39)) DURATION((C(0x104)==1)+9,30,0)
+            if (position_y > attack_state.opponent->position_y) {
+                if (PHASE_IN(25, 27))
+                    CHOOSE_PLAN_FOR(CPU_PLAN_FLY_DOWN, 20, 5)
+                if (PHASE_IN(28, 31))
+                    CHOOSE_PLAN_FOR(CPU_PLAN_FLY_DOWN_FORWARD, 20, 5)
+                if (PHASE_IN(32, 35))
+                    CHOOSE_PLAN_FOR(CPU_PLAN_FLY_DOWN_BACK, 20, 5)
+                if (PHASE_IN(36, 39))
+                    CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_DASH_FORWARD, 30, 0)
             }
-            WAIT(60)
+            WAIT_FOR(60)
         }
-        if (h<=240.0) {
-            if (WALL) {
-                if (P(0,14) && F(0xF0)>PEER(0xF0)) DURATION(11,30,15)
-                if (P(15,29) && v>150.0f) DURATION((C(0x104)==-1)+9,30,0)
+        if (distance_x <= 240.0) {
+            if (BACK_TO_WALL) {
+                if (PHASE_IN(0, 14) && position_y > attack_state.opponent->position_y)
+                    CHOOSE_PLAN_FOR(CPU_PLAN_FLY_UP_FORWARD, 30, 15)
+                if (PHASE_IN(15, 29) && distance_y > 150.0f)
+                    CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_DASH_FORWARD, 30, 0)
             }
-            if (P(30,34)) DURATION((C(0x104)==-1)+9,30,0)
-            if (P(35,44)) DURATION((C(0x104)==1)+9,30,0)
-            if (P(45,47)) DURATION(17,20,5)
-            if (P(48,50)) DURATION(16,20,5)
-            if (P(51,54)) DURATION(18,20,5)
-            WAIT(60)
+            if (PHASE_IN(30, 34))
+                CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_DASH_FORWARD, 30, 0)
+            if (PHASE_IN(35, 44))
+                CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_DASH_FORWARD, 30, 0)
+            if (PHASE_IN(45, 47))
+                CHOOSE_PLAN_FOR(CPU_PLAN_FLY_DOWN, 20, 5)
+            if (PHASE_IN(48, 50))
+                CHOOSE_PLAN_FOR(CPU_PLAN_FLY_DOWN_FORWARD, 20, 5)
+            if (PHASE_IN(51, 54))
+                CHOOSE_PLAN_FOR(CPU_PLAN_FLY_DOWN_BACK, 20, 5)
+            WAIT_FOR(60)
         }
-        if (h>=520.0f) {
-            if (P(0,3)) DURATION((C(0x104)==-1)+9,30,0)
-            if (P(4,5)) DURATION((C(0x104)==1)+9,30,0)
-            WAIT(30)
+        if (distance_x >= 520.0f) {
+            if (PHASE_IN(0, 3))
+                CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_DASH_FORWARD, 30, 0)
+            if (PHASE_IN(4, 5))
+                CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_DASH_FORWARD, 30, 0)
+            WAIT_FOR(30)
         }
-        if (!(h>=240.0)) return;
-        if (P(0,4)) DURATION((C(0x104)==-1)+9,30,0)
-        if (P(5,9)) DURATION((C(0x104)==1)+9,30,0)
-        if (P(45,47)) DURATION(17,20,5)
-        if (P(48,50)) DURATION(16,20,5)
-        if (P(51,54)) DURATION(18,20,5)
-        WAIT(40)
-#undef P
+        if (!(distance_x >= 240.0))
+            return;
+        if (PHASE_IN(0, 4))
+            CHOOSE_PLAN_FOR((facing == -1) + CPU_PLAN_DASH_FORWARD, 30, 0)
+        if (PHASE_IN(5, 9))
+            CHOOSE_PLAN_FOR((facing == 1) + CPU_PLAN_DASH_FORWARD, 30, 0)
+        if (PHASE_IN(45, 47))
+            CHOOSE_PLAN_FOR(CPU_PLAN_FLY_DOWN, 20, 5)
+        if (PHASE_IN(48, 50))
+            CHOOSE_PLAN_FOR(CPU_PLAN_FLY_DOWN_FORWARD, 20, 5)
+        if (PHASE_IN(51, 54))
+            CHOOSE_PLAN_FOR(CPU_PLAN_FLY_DOWN_BACK, 20, 5)
+        WAIT_FOR(40)
     }
-    case 1:
-        I(0x6B4)=1;
-        if (S(0x768)>0) break;
-        S(0x766)=0;
-        if (RNG(100)<=10) S(0x768)=static_cast<short>(selector_random_roll(60));
+    case CPU_PLAN_WALK_RIGHT:
+        input_horizontal = 1;
+        if (control_delay > 0)
+            break;
+        cpu_input_plan = CPU_PLAN_UNSELECTED;
+        if (RANDOM_BELOW(100) <= 10)
+            control_delay = selector_random_roll(60);
         break;
-    case 2:
-        I(0x6B4)=-1;
-        if (S(0x768)>0) break;
-        S(0x766)=0;
-        if (RNG(100)<=10) S(0x768)=static_cast<short>(selector_random_roll(60));
+    case CPU_PLAN_WALK_LEFT:
+        input_horizontal = -1;
+        if (control_delay > 0)
+            break;
+        cpu_input_plan = CPU_PLAN_UNSELECTED;
+        if (RANDOM_BELOW(100) <= 10)
+            control_delay = selector_random_roll(60);
         break;
-    case 3: I(0x6B4)=C(0x104); I(0x6B8)=-1; if (F(0xF0)>0.0f) { S(0x766)=0; if (RNG(100)<=100) S(0x768)=static_cast<short>(selector_random_roll(60)); } break;
-    case 4: I(0x6B4)=0; I(0x6B8)=-1; if (F(0xF0)>0.0f) { S(0x766)=0; if (RNG(100)<=100) S(0x768)=static_cast<short>(selector_random_roll(60)); } break;
-    case 5: I(0x6B4)=1; I(0x6B8)=-1; if (F(0xF0)>0.0f) { S(0x766)=0; if (RNG(100)<=100) S(0x768)=static_cast<short>(selector_random_roll(60)); } break;
-    case 6: U(0x724)=16; if (F(0xF0)>0.0f) { S(0x766)=0; if (RNG(100)<=100) S(0x768)=static_cast<short>(selector_random_roll(60)); } break;
-    case 7: U(0x724)=4; if (F(0xF0)>0.0f) { S(0x766)=0; if (RNG(100)<=100) S(0x768)=static_cast<short>(selector_random_roll(60)); } break;
-    case 8: U(0x724)=8; if (F(0xF0)>0.0f) { S(0x766)=0; if (RNG(100)<=100) S(0x768)=static_cast<short>(selector_random_roll(60)); } break;
-    case 9:
-        I(0x6B4)=C(0x104); I(0x6B8)=0; U(0x724)=(C(0x104)!=1)+1;
-        if (S(0x13C)==200 || S(0x13C)==202) {
-            if (S(0x768)<=0) { S(0x766)=0; if (RNG(100)<=100) S(0x768)=static_cast<short>(selector_random_roll(60)); }
+    case CPU_PLAN_JUMP_FORWARD:
+        input_horizontal = facing;
+        input_vertical = -1;
+        if (position_y > 0.0f) {
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+            if (RANDOM_BELOW(100) <= 100)
+                control_delay = selector_random_roll(60);
         }
-        else S(0x766)=0;
         break;
-    case 10:
-        I(0x6B4)=-C(0x104); I(0x6B8)=0; U(0x724)=(C(0x104)==-1)?1:2;
-        if (S(0x13C)==201 || S(0x13C)==203) {
-            if (S(0x768)<=0) { S(0x766)=0; if (RNG(100)<=100) S(0x768)=static_cast<short>(selector_random_roll(60)); }
+    case CPU_PLAN_JUMP_NEUTRAL:
+        input_horizontal = 0;
+        input_vertical = -1;
+        if (position_y > 0.0f) {
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+            if (RANDOM_BELOW(100) <= 100)
+                control_delay = selector_random_roll(60);
         }
-        else S(0x766)=0;
         break;
-    case 11: I(0x6B4)=C(0x104); I(0x6B8)=-1; I(0x6C8)=1; if (S(0x13C)==214) { if (S(0x768)<=0) { S(0x766)=0; if (RNG(100)<=100) S(0x768)=static_cast<short>(selector_random_roll(60)); } } else S(0x766)=0; break;
-    case 12: I(0x6B4)=0; I(0x6B8)=-1; I(0x6C8)=1; if (S(0x13C)==214) { if (S(0x768)<=0) { S(0x766)=0; if (RNG(100)<=100) S(0x768)=static_cast<short>(selector_random_roll(60)); } } else S(0x766)=0; break;
-    case 13: I(0x6B4)=-C(0x104); I(0x6B8)=-1; I(0x6C8)=1; if (S(0x13C)==214) { if (S(0x768)<=0) { S(0x766)=0; if (RNG(100)<=100) S(0x768)=static_cast<short>(selector_random_roll(60)); } } else S(0x766)=0; break;
-    case 14: I(0x6B4)=C(0x104); I(0x6B8)=0; I(0x6C8)=1; if (S(0x13C)==214) { if (S(0x768)<=0) { S(0x766)=0; if (RNG(100)<=100) S(0x768)=static_cast<short>(selector_random_roll(60)); } } else S(0x766)=0; break;
-    case 15: I(0x6B4)=-C(0x104); I(0x6B8)=0; I(0x6C8)=1; if (S(0x13C)==214) { if (S(0x768)<=0) { S(0x766)=0; if (RNG(100)<=100) S(0x768)=static_cast<short>(selector_random_roll(60)); } } else S(0x766)=0; break;
-    case 16: I(0x6B4)=C(0x104); I(0x6B8)=1; I(0x6C8)=1; if (S(0x13C)==214) { if (S(0x768)<=0) { S(0x766)=0; if (RNG(100)<=100) S(0x768)=static_cast<short>(selector_random_roll(60)); } } else S(0x766)=0; break;
-    case 17: I(0x6B4)=0; I(0x6B8)=1; I(0x6C8)=1; if (S(0x13C)==214) { if (S(0x768)<=0) { S(0x766)=0; if (RNG(100)<=100) S(0x768)=static_cast<short>(selector_random_roll(60)); } } else S(0x766)=0; break;
-    case 18: I(0x6B4)=-C(0x104); I(0x6B8)=1; I(0x6C8)=1; if (S(0x13C)==214) { if (S(0x768)<=0) { S(0x766)=0; if (RNG(100)<=100) S(0x768)=static_cast<short>(selector_random_roll(60)); } } else S(0x766)=0; break;
-    case 100:
-        I(0x6B4)=C(0x104); I(0x6B8)=0; I(0x6BC)=0; U(0x724)=(C(0x104)!=1)+1;
-        I(0x6C0)=0; I(0x6C4)=0; I(0x6C8)=0;
-        if (S(0x768)<=0) { S(0x766)=0; if (RNG(100)<=100) S(0x768)=static_cast<short>(selector_random_roll(60)); break; }
-        if (S(0x13C)==200 && h<220.0) I(0x6BC)=2;
+    case CPU_PLAN_JUMP_RIGHT:
+        input_horizontal = 1;
+        input_vertical = -1;
+        if (position_y > 0.0f) {
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+            if (RANDOM_BELOW(100) <= 100)
+                control_delay = selector_random_roll(60);
+        }
         break;
-    default: break;
+    case CPU_PLAN_HIGH_JUMP_FORWARD:
+        primary_command_flags = COMMAND_HIGH_JUMP_FORWARD;
+        if (position_y > 0.0f) {
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+            if (RANDOM_BELOW(100) <= 100)
+                control_delay = selector_random_roll(60);
+        }
+        break;
+    case CPU_PLAN_HIGH_JUMP_NEUTRAL:
+        primary_command_flags = COMMAND_HIGH_JUMP_NEUTRAL;
+        if (position_y > 0.0f) {
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+            if (RANDOM_BELOW(100) <= 100)
+                control_delay = selector_random_roll(60);
+        }
+        break;
+    case CPU_PLAN_HIGH_JUMP_BACK:
+        primary_command_flags = COMMAND_HIGH_JUMP_BACK;
+        if (position_y > 0.0f) {
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+            if (RANDOM_BELOW(100) <= 100)
+                control_delay = selector_random_roll(60);
+        }
+        break;
+    case CPU_PLAN_DASH_FORWARD:
+        input_horizontal = facing;
+        input_vertical = 0;
+        primary_command_flags = facing == 1 ? COMMAND_DOUBLE_TAP_RIGHT : COMMAND_DOUBLE_TAP_LEFT;
+        if (current_action == FighterGroundDashForward || current_action == FighterAirDashForward) {
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RANDOM_BELOW(100) <= 100)
+                    control_delay = selector_random_roll(60);
+            }
+        } else
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+        break;
+    case CPU_PLAN_DASH_BACK:
+        input_horizontal = -facing;
+        input_vertical = 0;
+        primary_command_flags = facing == -1 ? COMMAND_DOUBLE_TAP_RIGHT : COMMAND_DOUBLE_TAP_LEFT;
+        if (current_action == FighterGroundDashBack || current_action == FighterAirDashBack) {
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RANDOM_BELOW(100) <= 100)
+                    control_delay = selector_random_roll(60);
+            }
+        } else
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+        break;
+    case CPU_PLAN_FLY_UP_FORWARD:
+        input_horizontal = facing;
+        input_vertical = -1;
+        input_d = 1;
+        if (current_action == FighterFlight) {
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RANDOM_BELOW(100) <= 100)
+                    control_delay = selector_random_roll(60);
+            }
+        } else
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+        break;
+    case CPU_PLAN_FLY_UP:
+        input_horizontal = 0;
+        input_vertical = -1;
+        input_d = 1;
+        if (current_action == FighterFlight) {
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RANDOM_BELOW(100) <= 100)
+                    control_delay = selector_random_roll(60);
+            }
+        } else
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+        break;
+    case CPU_PLAN_FLY_UP_BACK:
+        input_horizontal = -facing;
+        input_vertical = -1;
+        input_d = 1;
+        if (current_action == FighterFlight) {
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RANDOM_BELOW(100) <= 100)
+                    control_delay = selector_random_roll(60);
+            }
+        } else
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+        break;
+    case CPU_PLAN_FLY_FORWARD:
+        input_horizontal = facing;
+        input_vertical = 0;
+        input_d = 1;
+        if (current_action == FighterFlight) {
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RANDOM_BELOW(100) <= 100)
+                    control_delay = selector_random_roll(60);
+            }
+        } else
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+        break;
+    case CPU_PLAN_FLY_BACK:
+        input_horizontal = -facing;
+        input_vertical = 0;
+        input_d = 1;
+        if (current_action == FighterFlight) {
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RANDOM_BELOW(100) <= 100)
+                    control_delay = selector_random_roll(60);
+            }
+        } else
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+        break;
+    case CPU_PLAN_FLY_DOWN_FORWARD:
+        input_horizontal = facing;
+        input_vertical = 1;
+        input_d = 1;
+        if (current_action == FighterFlight) {
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RANDOM_BELOW(100) <= 100)
+                    control_delay = selector_random_roll(60);
+            }
+        } else
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+        break;
+    case CPU_PLAN_FLY_DOWN:
+        input_horizontal = 0;
+        input_vertical = 1;
+        input_d = 1;
+        if (current_action == FighterFlight) {
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RANDOM_BELOW(100) <= 100)
+                    control_delay = selector_random_roll(60);
+            }
+        } else
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+        break;
+    case CPU_PLAN_FLY_DOWN_BACK:
+        input_horizontal = -facing;
+        input_vertical = 1;
+        input_d = 1;
+        if (current_action == FighterFlight) {
+            if (control_delay <= 0) {
+                cpu_input_plan = CPU_PLAN_UNSELECTED;
+                if (RANDOM_BELOW(100) <= 100)
+                    control_delay = selector_random_roll(60);
+            }
+        } else
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+        break;
+    case CPU_PLAN_DASH_ATTACK_A:
+        input_horizontal = facing;
+        input_vertical = 0;
+        input_a = 0;
+        primary_command_flags = facing == 1 ? COMMAND_DOUBLE_TAP_RIGHT : COMMAND_DOUBLE_TAP_LEFT;
+        input_b = 0;
+        input_c = 0;
+        input_d = 0;
+        if (control_delay <= 0) {
+            cpu_input_plan = CPU_PLAN_UNSELECTED;
+            if (RANDOM_BELOW(100) <= 100)
+                control_delay = selector_random_roll(60);
+            break;
+        }
+        if (current_action == FighterGroundDashForward && distance_x < 220.0)
+            input_a = 2;
+        break;
+    default:
+        break;
     }
-#undef INTERIOR
-#undef WALL
-#undef WAIT
-#undef DURATION
-#undef CHOOSE
-#undef AIM
-#undef OUTPUT
-#undef RANGE
-#undef PREPARE
-#undef RNG
-#undef FRONT
-#undef PEER_S
-#undef PEER
-#undef F
-#undef C
-#undef B
-#undef S
-#undef U
-#undef I
-#undef FIELD
 }
-
-} // namespace th105

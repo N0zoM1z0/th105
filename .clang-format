@@ -1,0 +1,27 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+ContinuationIndentWidth: 4
+ColumnLimit: 100
+BreakBeforeBraces: Custom
+BraceWrapping: {AfterFunction: true}
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: InlineOnly
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AccessModifierOffset: -4
+IndentCaseLabels: false
+NamespaceIndentation: None
+FixNamespaceComments: false
+SortIncludes: Never
+SortUsingDeclarations: Never
+ReflowComments: Never
+AlignEscapedNewlines: Left
+PointerAlignment: Right
+DerivePointerAlignment: false
+SpaceAfterTemplateKeyword: true
+KeepEmptyLines: {AtStartOfBlock: false}
+MaxEmptyLinesToKeep: 1
+Standard: c++03
+LineEnding: DeriveLF
+BreakStringLiterals: false

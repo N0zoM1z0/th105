@@ -1,22 +1,22 @@
 #pragma once
 
-#include "network/NetworkReceiveAddress.hpp"
+#include "network/transport/NetworkReceiveAddress.hpp"
 #include <vector>
 
-typedef std::vector<th105::NetworkReceiveAddress16> ReceiveAddresses;
+typedef std::vector<th105::NetworkSocketAddress> ReceiveAddresses;
 
-// Shared by the receive-list and connection-start translation units. Preserve
-// the checked SDK member's out-of-line move for edits to the existing buffer.
-template<>
-template<>
-inline __declspec(noinline) th105::NetworkReceiveAddress16 *ReceiveAddresses::_Umove<th105::NetworkReceiveAddress16 *>(
-    th105::NetworkReceiveAddress16 *first, th105::NetworkReceiveAddress16 *last,
-    th105::NetworkReceiveAddress16 *destination)
+// Shared by the receive list and connection start.
+template <>
+template <>
+inline __declspec(noinline) th105::NetworkSocketAddress *
+ReceiveAddresses::_Umove<th105::NetworkSocketAddress *>(th105::NetworkSocketAddress *first,
+                                                        th105::NetworkSocketAddress *last,
+                                                        th105::NetworkSocketAddress *destination)
 {
     return stdext::_Unchecked_uninitialized_move(first, last, destination, this->_Alval);
 }
 
-template<>
+template <>
 inline void ReceiveAddresses::_Insert_n(iterator where, size_type count, const value_type &value)
 {
 #if _HAS_ITERATOR_DEBUGGING

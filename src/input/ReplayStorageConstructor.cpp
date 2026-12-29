@@ -2,12 +2,12 @@
 
 namespace th105 {
 
-ReplayStorageLifetime::ReplayStorageLifetime()
+ReplayStorage::ReplayStorage()
 {
-    selected_0e0 = &injected_08[1];
-    selected_0d8 = &injected_08[0];
+    links[1].manager = &injected[1];
+    links[0].manager = &injected[0];
 }
 
-ReplayStorageLifetime g_replay_storage_lifetime;
+ReplayStorage g_replay_storage;
 
 } // namespace th105

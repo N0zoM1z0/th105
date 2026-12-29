@@ -1,495 +1,417 @@
-#include "CommandGates.hpp"
+#include "battle/animation/PatResourceContracts.hpp"
+#include "battle/collision/CollisionResults.hpp"
+#include "battle/WeatherIds.hpp"
+#include "characters/FighterCommandBits.hpp"
+#include "characters/CharacterEx.hpp"
 
-#include "battle/Collision.hpp"
-#include "battle/SpellRuntime.hpp"
+#include "battle/collision/Collision.hpp"
+#include "battle/spell/Spell.hpp"
 
 namespace th105 {
 
-void __fastcall initialize_fighter_phase_631e0(Fighter *fighter);
-
-namespace {
-
-typedef void (__thiscall *SetFighterAction)(Fighter *, int);
-
-struct FighterActionRepeatView {
-    virtual void slot_00();
-    virtual void slot_04();
-    virtual void set_action(int action);
-    unsigned char unknown_004[0x47b];
-    unsigned char repeat_count_47f;
-};
-
-__forceinline void set_fighter_action(Fighter *fighter, int action)
+bool Character::try_high_jump_from_direction()
 {
-    void **const vtable = *reinterpret_cast<void ***>(fighter);
-    reinterpret_cast<SetFighterAction>(vtable[2])(fighter, action);
-}
-
-__forceinline int &field_int(Fighter *fighter, unsigned offset)
-{
-    return *reinterpret_cast<int *>(
-        reinterpret_cast<unsigned char *>(fighter) + offset);
-}
-
-__forceinline unsigned char &field_byte(Fighter *fighter, unsigned offset)
-{
-    return *(reinterpret_cast<unsigned char *>(fighter) + offset);
-}
-
-__forceinline float &field_float(Fighter *fighter, unsigned offset)
-{
-    return *reinterpret_cast<float *>(
-        reinterpret_cast<unsigned char *>(fighter) + offset);
-}
-
-} // namespace
-
-unsigned char Fighter::try_dispatch_signed_gate_actions_208_210()
-{
-    if (field_6b8 < 0) {
-        int const product =
-            field_6b4 * static_cast<signed char>(facing_104);
+    if (input_vertical < 0) {
+        int const product = input_horizontal * facing;
         if (product > 0) {
-            initialize_fighter_phase_631e0(this);
-            set_fighter_action(this, 209);
-            return 1;
+            reset_input_history(this);
+            set_action(FighterHighJumpForward);
+            return true;
         }
         if (product < 0) {
-            initialize_fighter_phase_631e0(this);
-            set_fighter_action(this, 210);
-            return 1;
+            reset_input_history(this);
+            set_action(FighterHighJumpBack);
+            return true;
         }
-        if (field_6b4 == 0) {
-            initialize_fighter_phase_631e0(this);
-            set_fighter_action(this, 208);
-            return 1;
+        if (input_horizontal == 0) {
+            reset_input_history(this);
+            set_action(FighterHighJumpNeutral);
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
-unsigned char Fighter::try_dispatch_flagged_gate_actions_220_224()
+bool CharacterEx::try_ground_border_escape()
 {
-    if ((field_int(this, 0x724) & 0x20) == 0 ||
-        field_byte(this, 0x75a) != 0 ||
-        action_id_13c < 150 || action_id_13c > 157 ||
-        (unknown_484 < 200 && state_4b8 != 0)) {
-        return 0;
+    if ((primary_command_flags & COMMAND_DOUBLE_D) == 0 || opponent_in_spell_action != 0 ||
+        current_action < FighterGuardOrRecoveryFirst || current_action > FighterGroundGuardLast ||
+        (max_spirit < SpiritPerOrb && weather != WEATHER_SUNNY)) {
+        return false;
     }
 
-    if (field_6b8 > 0) {
-        int const command_value = field_6b4;
-        int const product =
-            static_cast<signed char>(facing_104) * command_value;
-        if (product <= 0) {
-            if (product < 0) {
-                initialize_fighter_phase_631e0(this);
-                set_fighter_action(this, 222);
-                if (state_4b8 != 0) {
-                    consume_counter_484_steps(1);
-                    return 1;
+    if (input_vertical > 0) {
+        int const horizontal = input_horizontal;
+        int const relative_horizontal = facing * horizontal;
+        if (relative_horizontal <= 0) {
+            if (relative_horizontal < 0) {
+                reset_input_history(this);
+                set_action(FighterBorderEscapeJumpBack);
+                if (weather != WEATHER_SUNNY) {
+                    crush_spirit_orbs(1);
+                    return true;
                 }
-                goto positive_success;
+                goto escape_started;
             }
-            if (command_value != 0) {
-                return 0;
+            if (horizontal != 0) {
+                return false;
             }
         }
-        initialize_fighter_phase_631e0(this);
-        set_fighter_action(this, 220);
-        if (state_4b8 != 0) {
-            consume_counter_484_steps(1);
+        reset_input_history(this);
+        // Down-forward and straight down both choose the vertical jump.
+        set_action(FighterBorderEscapeJump);
+        if (weather != WEATHER_SUNNY) {
+            crush_spirit_orbs(1);
         }
-positive_success:
-        return 1;
+    escape_started:
+        return true;
     }
 
-    if (static_cast<signed char>(facing_104) * field_6b4 > 0) {
-        initialize_fighter_phase_631e0(this);
-        set_fighter_action(this, 223);
+    if (facing * input_horizontal > 0) {
+        reset_input_history(this);
+        set_action(FighterGroundBorderEscapeForward);
     } else {
-        initialize_fighter_phase_631e0(this);
-        set_fighter_action(this, 224);
+        reset_input_history(this);
+        set_action(FighterGroundBorderEscapeBack);
     }
 
-    if (state_4b8 != 0) {
-        consume_counter_484_steps(1);
+    if (weather != WEATHER_SUNNY) {
+        crush_spirit_orbs(1);
     }
-    return 1;
+    return true;
 }
 
-unsigned char Fighter::try_dispatch_flagged_gate_actions_225_226()
+bool CharacterEx::try_air_border_escape()
 {
-    if ((field_int(this, 0x724) & 0x20) != 0 &&
-        field_byte(this, 0x75a) == 0 &&
-        action_id_13c == 158 &&
-        (unknown_484 >= 200 || state_4b8 == 0)) {
-        int const product =
-            static_cast<signed char>(facing_104) * field_6b4;
-        if (product > 0) {
-            initialize_fighter_phase_631e0(this);
-            set_fighter_action(this, 226);
-            if (state_4b8 != 0) {
-                consume_counter_484_steps(1);
+    if ((primary_command_flags & COMMAND_DOUBLE_D) != 0 && opponent_in_spell_action == 0 &&
+        current_action == FighterAirGuard &&
+        (max_spirit >= SpiritPerOrb || weather == WEATHER_SUNNY)) {
+        int const relative_horizontal = facing * input_horizontal;
+        if (relative_horizontal > 0) {
+            reset_input_history(this);
+            set_action(FighterAirBorderEscapeForward);
+            if (weather != WEATHER_SUNNY) {
+                crush_spirit_orbs(1);
             }
-            return 1;
+            return true;
         }
 
-        initialize_fighter_phase_631e0(this);
-        set_fighter_action(this, 225);
-        if (state_4b8 != 0) {
-            consume_counter_484_steps(1);
+        reset_input_history(this);
+        set_action(FighterAirBorderEscapeBack);
+        if (weather != WEATHER_SUNNY) {
+            crush_spirit_orbs(1);
         }
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }
 
-void Fighter::set_action_and_finalize_command(
-    int action_id,
-    int window_value)
+void Character::start_spell_card(int action_id, int window_value)
 {
-    if (window_value >= 10) {
-        flag_491 |= 0x10;
+    if (window_value >= ComboCancelWindowThreshold) {
+        combo_modifiers |= ComboSpellCardCancel;
     }
-    set_fighter_action(this, action_id);
-    initialize_fighter_phase_631e0(this);
-    *reinterpret_cast<float *>(
-        reinterpret_cast<unsigned char *>(this) + 0x12c) = 0.0f;
+    set_action(action_id);
+    reset_input_history(this);
+    rotation_z = 0.0f;
 }
 
-short Fighter::lookup_command_gate_value(short command_key)
+short Character::cancel_window_of(short command_key)
 {
     int const signed_command_key = command_key;
-    return (*reinterpret_cast<CommandGateMap **>(
-        reinterpret_cast<unsigned char *>(this) + 0x160))->find(
-            signed_command_key)->second->field_10;
+    return attack_state.action_tree->find(signed_command_key)->second->command_gate_or_clash_value;
 }
 
-unsigned char Fighter::try_dispatch_threshold_gated_actions_208_210(
-    int window_value,
-    int bypass_window_gate)
+bool Character::try_high_jump_cancel(int window_value, int bypass_window_gate)
 {
-    if (((field_byte(this, 0x724) & 0x04) != 0 ||
-         (static_cast<unsigned>(field_6c8) > 0 &&
-          field_6b8 < 0 && field_6b4 == 0) ||
-         (field_6b8 < 0 && field_6b4 == 0 && window_value >= 40)) &&
-        (window_value <= lookup_command_gate_value(208) ||
-         bypass_window_gate != 0)) {
-        short const state = action_id_13c;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
-            state < 300) {
-            initialize_fighter_phase_631e0(this);
-            set_fighter_action(this, 208);
-            return 1;
+    if (((primary_command_flags & COMMAND_HIGH_JUMP_NEUTRAL) != 0 ||
+         (input_d > 0 && input_vertical < 0 && input_horizontal == 0) ||
+         (input_vertical < 0 && input_horizontal == 0 && window_value >= 40)) &&
+        (window_value <= cancel_window_of(FighterHighJumpNeutral) || bypass_window_gate != 0)) {
+        short const state = current_action;
+        if ((state > FighterLastBeforeHitCancelOnly && attack_state.collision_result != 0 &&
+             attack_state.collision_result != th105::CollisionReversalContact) ||
+            state < FighterHitCancelOnlyFirst) {
+            reset_input_history(this);
+            set_action(FighterHighJumpNeutral);
+            return true;
         }
     }
 
-    if (((field_byte(this, 0x724) & 0x10) != 0 ||
-         (static_cast<unsigned>(field_6c8) > 0 && field_6b8 < 0 &&
-          field_6b4 * static_cast<signed char>(facing_104) > 0) ||
-         (field_6b8 < 0 &&
-          field_6b4 * static_cast<signed char>(facing_104) > 0 &&
-          window_value >= 40)) &&
-        (window_value <= lookup_command_gate_value(209) ||
-         bypass_window_gate != 0)) {
-        short const state = action_id_13c;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
-            state < 300) {
-            initialize_fighter_phase_631e0(this);
-            set_fighter_action(this, 209);
-            return 1;
+    if (((primary_command_flags & COMMAND_HIGH_JUMP_FORWARD) != 0 ||
+         (input_d > 0 && input_vertical < 0 && input_horizontal * facing > 0) ||
+         (input_vertical < 0 && input_horizontal * facing > 0 && window_value >= 40)) &&
+        (window_value <= cancel_window_of(FighterHighJumpForward) || bypass_window_gate != 0)) {
+        short const state = current_action;
+        if ((state > FighterLastBeforeHitCancelOnly && attack_state.collision_result != 0 &&
+             attack_state.collision_result != th105::CollisionReversalContact) ||
+            state < FighterHitCancelOnlyFirst) {
+            reset_input_history(this);
+            set_action(FighterHighJumpForward);
+            return true;
         }
     }
 
-    if (((field_byte(this, 0x724) & 0x08) != 0 ||
-         (static_cast<unsigned>(field_6c8) > 0 && field_6b8 < 0 &&
-          field_6b4 * static_cast<signed char>(facing_104) < 0) ||
-         (field_6b8 < 0 &&
-          field_6b4 * static_cast<signed char>(facing_104) < 0 &&
-          window_value >= 40)) &&
-        (window_value <= lookup_command_gate_value(210) ||
-         bypass_window_gate != 0)) {
-        short const state = action_id_13c;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
-            state < 300) {
-            initialize_fighter_phase_631e0(this);
-            set_fighter_action(this, 210);
-            return 1;
+    if (((primary_command_flags & COMMAND_HIGH_JUMP_BACK) != 0 ||
+         (input_d > 0 && input_vertical < 0 && input_horizontal * facing < 0) ||
+         (input_vertical < 0 && input_horizontal * facing < 0 && window_value >= 40)) &&
+        (window_value <= cancel_window_of(FighterHighJumpBack) || bypass_window_gate != 0)) {
+        short const state = current_action;
+        if ((state > FighterLastBeforeHitCancelOnly && attack_state.collision_result != 0 &&
+             attack_state.collision_result != th105::CollisionReversalContact) ||
+            state < FighterHitCancelOnlyFirst) {
+            reset_input_history(this);
+            set_action(FighterHighJumpBack);
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
-unsigned char Fighter::try_dispatch_mirrored_gate_actions_200_201(
-    int window_value,
-    int action_201_override)
+bool Character::try_ground_dash(int window_value, int bypass_back_dash_window)
 {
-    int const first_flags = field_int(this, 0x724);
-    if ((((first_flags & 1) != 0 && facing_104 == 1) ||
-         ((first_flags & 2) != 0 && facing_104 == 0xff) ||
-         (static_cast<unsigned>(field_6c8) > 0 && field_6b8 == 0 &&
-          field_6b4 * static_cast<signed char>(facing_104) > 0)) &&
-        action_id_13c != 204 &&
-        window_value <= lookup_command_gate_value(200)) {
-        short const state = action_id_13c;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
-            state < 300) {
-            initialize_fighter_phase_631e0(this);
-            set_fighter_action(this, 200);
-            return 1;
+    int const first_flags = primary_command_flags;
+    if ((((first_flags & COMMAND_DOUBLE_TAP_RIGHT) != 0 && facing == 1) ||
+         ((first_flags & COMMAND_DOUBLE_TAP_LEFT) != 0 && facing == -1) ||
+         (input_d > 0 && input_vertical == 0 && input_horizontal * facing > 0)) &&
+        current_action != FighterGroundDashForwardBrake &&
+        window_value <= cancel_window_of(FighterGroundDashForward)) {
+        short const state = current_action;
+        if ((state > FighterLastBeforeHitCancelOnly && attack_state.collision_result != 0 &&
+             attack_state.collision_result != th105::CollisionReversalContact) ||
+            state < FighterHitCancelOnlyFirst) {
+            reset_input_history(this);
+            set_action(FighterGroundDashForward);
+            return true;
         }
     }
 
-    int const second_flags = field_int(this, 0x724);
-    if ((((second_flags & 2) != 0 && facing_104 == 1) ||
-         ((second_flags & 1) != 0 && facing_104 == 0xff) ||
-         (static_cast<unsigned>(field_6c8) > 0 && field_6b8 == 0 &&
-          field_6b4 * static_cast<signed char>(facing_104) < 0)) &&
-        (window_value <= lookup_command_gate_value(201) ||
-         action_201_override != 0)) {
-        short const state = action_id_13c;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
-            state < 300) {
-            initialize_fighter_phase_631e0(this);
-            set_fighter_action(this, 201);
-            return 1;
+    int const second_flags = primary_command_flags;
+    if ((((second_flags & COMMAND_DOUBLE_TAP_LEFT) != 0 && facing == 1) ||
+         ((second_flags & COMMAND_DOUBLE_TAP_RIGHT) != 0 && facing == -1) ||
+         (input_d > 0 && input_vertical == 0 && input_horizontal * facing < 0)) &&
+        (window_value <= cancel_window_of(FighterGroundDashBack) || bypass_back_dash_window != 0)) {
+        short const state = current_action;
+        if ((state > FighterLastBeforeHitCancelOnly && attack_state.collision_result != 0 &&
+             attack_state.collision_result != th105::CollisionReversalContact) ||
+            state < FighterHitCancelOnlyFirst) {
+            reset_input_history(this);
+            set_action(FighterGroundDashBack);
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
-unsigned char Fighter::try_dispatch_action_202(
-    int window_value,
-    int bypass_window_gate,
-    int repeat_limit,
-    int same_action_minimum)
+bool Character::try_air_dash_forward(int window_value, int bypass_window_gate,
+                                     int air_movement_limit, int repeat_from_sequence)
 {
-    if (static_cast<signed char>(field_byte(this, 0x47f)) >= repeat_limit ||
-        (action_id_13c == 202 &&
-         *reinterpret_cast<short *>(
-             reinterpret_cast<unsigned char *>(this) + 0x13e) <
-             same_action_minimum)) {
-        return 0;
+    if (static_cast<signed char>(air_action_count) >= air_movement_limit ||
+        (current_action == FighterAirDashForward && sequence_index < repeat_from_sequence)) {
+        return false;
     }
 
-    int const flags = field_int(this, 0x724);
-    if ((((flags & 1) == 0 || facing_104 != 1) &&
-         ((flags & 2) == 0 || facing_104 != 0xff)) ||
-        (window_value > lookup_command_gate_value(202) &&
-         bypass_window_gate == 0) ||
-        (!(y_velocity_f8 <= 0.0f) && !(y_f0 > 100.0))) {
-        return 0;
+    int const flags = primary_command_flags;
+    if ((((flags & COMMAND_DOUBLE_TAP_RIGHT) == 0 || facing != 1) &&
+         ((flags & COMMAND_DOUBLE_TAP_LEFT) == 0 || facing != -1)) ||
+        (window_value > cancel_window_of(FighterAirDashForward) && bypass_window_gate == 0) ||
+        (!(velocity_y <= 0.0f) && !(position_y > 100.0))) {
+        return false;
     }
 
-    short const state = action_id_13c;
-    if ((state <= 299 || result_180 == 0 || result_180 == 3) &&
-        state >= 300) {
-        return 0;
+    short const state = current_action;
+    if ((state <= FighterLastBeforeHitCancelOnly || attack_state.collision_result == 0 ||
+         attack_state.collision_result == th105::CollisionReversalContact) &&
+        state >= FighterHitCancelOnlyFirst) {
+        return false;
     }
 
-    initialize_fighter_phase_631e0(this);
-    FighterActionRepeatView *const action_view =
-        reinterpret_cast<FighterActionRepeatView *>(this);
-    ++action_view->repeat_count_47f;
-    action_view->set_action(202);
-    return 1;
+    reset_input_history(this);
+    ++air_action_count;
+    set_action(FighterAirDashForward);
+    return true;
 }
 
-unsigned char Fighter::try_dispatch_action_203(
-    int window_value,
-    int bypass_window_gate,
-    int repeat_limit,
-    int same_action_minimum)
+bool Character::try_air_dash_back(int window_value, int bypass_window_gate, int air_movement_limit,
+                                  int repeat_from_sequence)
 {
-    if (static_cast<signed char>(field_byte(this, 0x47f)) >= repeat_limit ||
-        (action_id_13c == 203 &&
-         *reinterpret_cast<short *>(
-             reinterpret_cast<unsigned char *>(this) + 0x13e) <
-             same_action_minimum)) {
-        return 0;
+    if (static_cast<signed char>(air_action_count) >= air_movement_limit ||
+        (current_action == FighterAirDashBack && sequence_index < repeat_from_sequence)) {
+        return false;
     }
 
-    int const flags = field_int(this, 0x724);
-    if ((((flags & 2) == 0 || facing_104 != 1) &&
-         ((flags & 1) == 0 || facing_104 != 0xff)) ||
-        (window_value > lookup_command_gate_value(203) &&
-         bypass_window_gate == 0) ||
-        (!(y_velocity_f8 <= 0.0f) && !(y_f0 > 100.0))) {
-        return 0;
+    int const flags = primary_command_flags;
+    if ((((flags & COMMAND_DOUBLE_TAP_LEFT) == 0 || facing != 1) &&
+         ((flags & COMMAND_DOUBLE_TAP_RIGHT) == 0 || facing != -1)) ||
+        (window_value > cancel_window_of(FighterAirDashBack) && bypass_window_gate == 0) ||
+        (!(velocity_y <= 0.0f) && !(position_y > 100.0))) {
+        return false;
     }
 
-    short const state = action_id_13c;
-    if ((state <= 299 || result_180 == 0 || result_180 == 3) &&
-        state >= 300) {
-        return 0;
+    short const state = current_action;
+    if ((state <= FighterLastBeforeHitCancelOnly || attack_state.collision_result == 0 ||
+         attack_state.collision_result == th105::CollisionReversalContact) &&
+        state >= FighterHitCancelOnlyFirst) {
+        return false;
     }
 
-    initialize_fighter_phase_631e0(this);
-    FighterActionRepeatView *const action_view =
-        reinterpret_cast<FighterActionRepeatView *>(this);
-    ++action_view->repeat_count_47f;
-    action_view->set_action(203);
-    return 1;
+    reset_input_history(this);
+    ++air_action_count;
+    set_action(FighterAirDashBack);
+    return true;
 }
 
-unsigned char Fighter::try_dispatch_action_214_with_direction_angle(
-    int window_value,
-    int bypass_window_gate,
-    int maximum_count)
+bool CharacterEx::try_start_flight(int window_value, int bypass_window_gate, int air_movement_limit)
 {
-    if (static_cast<signed char>(field_byte(this, 0x47f)) >= maximum_count ||
-        static_cast<unsigned>(field_6c8) < 1 ||
-        (field_6b4 == 0 && field_6b8 == 0) ||
-        (!(y_velocity_f8 <= 0.0f) && !(y_f0 > 100.0)) ||
-        (window_value > lookup_command_gate_value(214) &&
-         bypass_window_gate == 0) ||
-        ((action_id_13c <= 299 || result_180 == 0 || result_180 == 3) &&
-         action_id_13c >= 300)) {
-        return 0;
+    if (static_cast<signed char>(air_action_count) >= air_movement_limit || input_d < 1 ||
+        (input_horizontal == 0 && input_vertical == 0) ||
+        (!(velocity_y <= 0.0f) && !(position_y > 100.0)) ||
+        (window_value > cancel_window_of(FighterFlight) && bypass_window_gate == 0) ||
+        ((current_action <= FighterLastBeforeHitCancelOnly || attack_state.collision_result == 0 ||
+          attack_state.collision_result == th105::CollisionReversalContact) &&
+         current_action >= FighterHitCancelOnlyFirst)) {
+        return false;
     }
 
-    int const vertical = field_6b8;
+    int const vertical = input_vertical;
     if (vertical > 0) {
-        int const horizontal =
-            field_6b4 * static_cast<signed char>(facing_104);
+        int const horizontal = input_horizontal * facing;
         if (horizontal > 0) {
-            field_float(this, 0x740) = -45.0f;
+            course_1 = -45.0f;
         }
         if (horizontal < 0) {
-            field_float(this, 0x740) = -135.0f;
+            course_1 = -135.0f;
         }
         if (horizontal == 0) {
-            field_float(this, 0x740) = -90.0f;
+            course_1 = -90.0f;
         }
     }
     if (vertical < 0) {
-        int const horizontal =
-            field_6b4 * static_cast<signed char>(facing_104);
+        int const horizontal = input_horizontal * facing;
         if (horizontal > 0) {
-            field_float(this, 0x740) = 45.0f;
+            course_1 = 45.0f;
         }
         if (horizontal < 0) {
-            field_float(this, 0x740) = 135.0f;
+            course_1 = 135.0f;
         }
         if (horizontal == 0) {
-            field_float(this, 0x740) = 90.0f;
+            course_1 = 90.0f;
         }
     }
     if (vertical == 0) {
-        int const horizontal =
-            field_6b4 * static_cast<signed char>(facing_104);
+        int const horizontal = input_horizontal * facing;
         if (horizontal > 0) {
-            field_float(this, 0x740) = 0.0f;
+            course_1 = 0.0f;
         }
         if (horizontal < 0) {
-            field_float(this, 0x740) = 180.0f;
+            course_1 = 180.0f;
         }
         if (horizontal == 0) {
-            field_float(this, 0x740) = 0.0f;
+            course_1 = 0.0f;
         }
     }
 
-    initialize_fighter_phase_631e0(this);
-    SetFighterAction const action =
-        reinterpret_cast<SetFighterAction>(
-            (*reinterpret_cast<void ***>(this))[2]);
-    ++field_byte(this, 0x47f);
-    action(this, 214);
-    return 1;
+    reset_input_history(this);
+    ++air_action_count;
+    set_action(FighterFlight);
+    return true;
 }
 
-unsigned char Fighter::try_dispatch_front_word_actions_690_696(
-    int window_value)
+bool Character::try_use_skill_or_system_card(int window_value)
 {
-    PatGroup *found =
-        (*reinterpret_cast<CommandGateMap **>(
-            reinterpret_cast<unsigned char *>(this) + 0x160))->find(690)->second;
+    PatGroup *found = attack_state.action_tree->find(FIGHTER_USE_SKILL_CARD)->second;
 
-    if (window_value <= found->field_10 &&
-        sequence_controller_55c.entry_at_checked(0)->record_id_00 >= 100 &&
-        sequence_controller_55c.entry_at_checked(0)->record_id_00 <= 199) {
-        short const state = action_id_13c;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
-            state < 300) {
-            initialize_fighter_phase_631e0(this);
-            set_fighter_action(this, 690);
-            return 1;
+    if (window_value <= found->command_gate_or_clash_value &&
+        (&hand[0])->record_id >= SKILL_CARD_FIRST_ID &&
+        (&hand[0])->record_id <= SKILL_CARD_LAST_ID) {
+        short const state = current_action;
+        if ((state > FighterLastBeforeHitCancelOnly && attack_state.collision_result != 0 &&
+             attack_state.collision_result != th105::CollisionReversalContact) ||
+            state < FighterHitCancelOnlyFirst) {
+            reset_input_history(this);
+            set_action(FIGHTER_USE_SKILL_CARD);
+            return true;
         }
     }
 
-    found = (*reinterpret_cast<CommandGateMap **>(
-        reinterpret_cast<unsigned char *>(this) + 0x160))->find(691)->second;
+    found = attack_state.action_tree->find(FIGHTER_USE_WEATHER_CARD)->second;
 
-    if (window_value <= found->field_10 &&
-        sequence_controller_55c.entry_at_checked(0)->record_id_00 == 0) {
-        short const state = action_id_13c;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
-            state < 300) {
-            initialize_fighter_phase_631e0(this);
-            set_fighter_action(this, 691);
-            return 1;
+    if (window_value <= found->command_gate_or_clash_value &&
+        (&hand[0])->record_id == SYSTEM_CARD_WEATHER) {
+        short const state = current_action;
+        if ((state > FighterLastBeforeHitCancelOnly && attack_state.collision_result != 0 &&
+             attack_state.collision_result != th105::CollisionReversalContact) ||
+            state < FighterHitCancelOnlyFirst) {
+            reset_input_history(this);
+            set_action(FIGHTER_USE_WEATHER_CARD);
+            return true;
         }
     }
 
-    found = (*reinterpret_cast<CommandGateMap **>(
-        reinterpret_cast<unsigned char *>(this) + 0x160))->find(695)->second;
+    found = attack_state.action_tree->find(FIGHTER_USE_SPIRITUAL_STRIKE_CARD)->second;
 
-    if (window_value <= found->field_10 &&
-        sequence_controller_55c.entry_at_checked(0)->record_id_00 == 1) {
-        short const state = action_id_13c;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
-            state < 300) {
-            initialize_fighter_phase_631e0(this);
-            set_fighter_action(this, 695);
-            return 1;
+    if (window_value <= found->command_gate_or_clash_value &&
+        (&hand[0])->record_id == SYSTEM_CARD_SPIRITUAL_STRIKE) {
+        short const state = current_action;
+        if ((state > FighterLastBeforeHitCancelOnly && attack_state.collision_result != 0 &&
+             attack_state.collision_result != th105::CollisionReversalContact) ||
+            state < FighterHitCancelOnlyFirst) {
+            reset_input_history(this);
+            set_action(FIGHTER_USE_SPIRITUAL_STRIKE_CARD);
+            return true;
         }
     }
 
-    if (window_value <= lookup_command_gate_value(696) &&
-        sequence_controller_55c.entry_at_checked(0)->record_id_00 == 2) {
-        if (action_id_13c >= 150 && action_id_13c <= 157 &&
-            ((action_id_13c > 299 && result_180 != 0 && result_180 != 3) ||
-                action_id_13c < 300)) {
-            initialize_fighter_phase_631e0(this);
-            set_fighter_action(this, 696);
-            return 1;
+    if (window_value <= cancel_window_of(FIGHTER_USE_GUARD_REVERSAL_CARD) &&
+        (&hand[0])->record_id == SYSTEM_CARD_GUARD_REVERSAL) {
+        if (current_action >= FighterGuardOrRecoveryFirst &&
+            current_action <= FighterGroundGuardLast &&
+            ((current_action > FighterLastBeforeHitCancelOnly &&
+              attack_state.collision_result != 0 &&
+              attack_state.collision_result != th105::CollisionReversalContact) ||
+             current_action < FighterHitCancelOnlyFirst)) {
+            reset_input_history(this);
+            set_action(FIGHTER_USE_GUARD_REVERSAL_CARD);
+            return true;
         }
     }
 
-    if (window_value <= lookup_command_gate_value(692) &&
-        sequence_controller_55c.entry_at_checked(0)->record_id_00 == 3) {
-        short const state = action_id_13c;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
-            state < 300) {
-            initialize_fighter_phase_631e0(this);
-            set_fighter_action(this, 692);
-            return 1;
+    if (window_value <= cancel_window_of(FIGHTER_USE_GAUGE_CARD) &&
+        (&hand[0])->record_id == SYSTEM_CARD_GAUGE) {
+        short const state = current_action;
+        if ((state > FighterLastBeforeHitCancelOnly && attack_state.collision_result != 0 &&
+             attack_state.collision_result != th105::CollisionReversalContact) ||
+            state < FighterHitCancelOnlyFirst) {
+            reset_input_history(this);
+            set_action(FIGHTER_USE_GAUGE_CARD);
+            return true;
         }
     }
 
-    if (window_value <= lookup_command_gate_value(693) &&
-        sequence_controller_55c.entry_at_checked(0)->record_id_00 == 4) {
-        short const state = action_id_13c;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
-            state < 300) {
-            initialize_fighter_phase_631e0(this);
-            set_fighter_action(this, 693);
-            return 1;
+    if (window_value <= cancel_window_of(FIGHTER_USE_HEALING_CARD) &&
+        (&hand[0])->record_id == SYSTEM_CARD_HEALING) {
+        short const state = current_action;
+        if ((state > FighterLastBeforeHitCancelOnly && attack_state.collision_result != 0 &&
+             attack_state.collision_result != th105::CollisionReversalContact) ||
+            state < FighterHitCancelOnlyFirst) {
+            reset_input_history(this);
+            set_action(FIGHTER_USE_HEALING_CARD);
+            return true;
         }
     }
 
-    if (window_value <= lookup_command_gate_value(694) &&
-        sequence_controller_55c.entry_at_checked(0)->record_id_00 == 5) {
-        short const state = action_id_13c;
-        if ((state > 299 && result_180 != 0 && result_180 != 3) ||
-            state < 300) {
-            initialize_fighter_phase_631e0(this);
-            set_fighter_action(this, 694);
-            return 1;
+    if (window_value <= cancel_window_of(FIGHTER_USE_SPIRIT_REPAIR_CARD) &&
+        (&hand[0])->record_id == SYSTEM_CARD_SPIRIT_REPAIR) {
+        short const state = current_action;
+        if ((state > FighterLastBeforeHitCancelOnly && attack_state.collision_result != 0 &&
+             attack_state.collision_result != th105::CollisionReversalContact) ||
+            state < FighterHitCancelOnlyFirst) {
+            reset_input_history(this);
+            set_action(FIGHTER_USE_SPIRIT_REPAIR_CARD);
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 } // namespace th105

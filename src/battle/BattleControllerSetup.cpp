@@ -1,150 +1,118 @@
+#include "characters/CharacterIds.hpp"
 #include "BattleController.hpp"
-#include "battle/BattlePhaseBlock.hpp"
+#include "battle/CardRewards.hpp"
+#include "battle/SharedBattle.hpp"
+#include "BattleManagerStory.hpp"
+#include "battle/info/InfoManager.hpp"
+#include "battle/StoryScenario.hpp"
 #include "input/InputSelection.hpp"
 
-#include "BattleStageMusic.hpp"
-#include "BattleObjectManagerRuntime.hpp"
-#include "FighterPhaseContext.hpp"
-#include "Collision.hpp"
-#include "GlobalBattlePairState.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
+#include "BattleObjectManager.hpp"
+#include "battle/fighter/FighterRoster.hpp"
+#include "battle/collision/Collision.hpp"
+#include "BattleCamera.hpp"
 #include "GameMode.hpp"
+#include "input/ReplayStorage.hpp"
+#include "audio/BgmPlayback.hpp"
+#include "battle/BattleStageMusic.hpp"
+#include "battle/BattleState.hpp"
+#include "battle/fighter/CharacterStageBgmLookup.hpp"
+#include "engine/Mt19937.hpp"
+#include <windows.h>
+#include "battle/StageIds.hpp"
 
 namespace th105 {
 
-typedef void (__thiscall *FighterVslot44)(Fighter *fighter);
-
-struct BattleRendererSetupView {
-    void refresh_roster_state_471470();
-};
-
-void __cdecl mt19937_seed_u32(unsigned seed);
-void __cdecl set_session_setup_option(unsigned option);
-CInputManager *__cdecl get_selected_input(unsigned side);
-unsigned char __cdecl get_stage_for_character(int character_key);
-unsigned char __cdecl get_bgm_for_character(int character_key);
-extern int g_match_identifier;
-extern unsigned char g_round_counter;
-extern "C" const char arcade_bgm_path_format[];
-extern "C" void __cdecl play_bgm(const char *path);
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(
-    char *buffer,
-    const char *format,
-    ...);
-
-inline EffectSink *effect_sink_for_setup()
-{
-    return g_effect_sink;
-}
-
 inline signed char current_phase_setup_slot()
 {
-    return *(reinterpret_cast<signed char *>(g_battle_phase_block) + 0x594);
+    return g_story_scenario->page_index;
 }
 
-void BattleController::prepare_match_roster_470060()
+void CBattleManagerStory::prepare_match_roster()
 {
-    if (get_session_setup_option() == 2) {
-        get_player2_input()->load_battle_setup_slot(
-            current_phase_setup_slot(), get_match_setup());
-    } else if (get_session_setup_option() == 1) {
-        get_player2_input()->save_battle_setup_slot(
-            current_phase_setup_slot(), get_match_setup());
+    if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK) {
+        get_replay_storage()->load_setup_slot(current_phase_setup_slot(), get_match_setup());
+    } else if (get_session_replay_option() == SESSION_REPLAY_RECORD) {
+        get_replay_storage()->save_setup_slot(current_phase_setup_slot(), get_match_setup());
     }
 
-    effect_sink_for_setup()->publish_roster_fighter_20(fighter_10);
-    g_fighter_phase_context->begin_slot(1);
-    g_fighter_phase_context->swap_slots_4642b0(1, 2);
-    fighter_10 =
-        reinterpret_cast<Fighter *>(g_fighter_phase_context->get_slot_character(1));
+    // Drop the effects the outgoing fighter spawned.
+    g_battle_effect_pool->forget_effect_emitter(fighters[1]);
+    g_fighter_roster->retire_slot(1);
+    g_fighter_roster->swap_slots(1, 2);
+    fighters[1] = g_fighter_roster->get_slot_character(1);
 
-    if (!g_fighter_phase_context->is_slot_active(1)) {
-        fighter_10->reset_for_roster_45e040(fighter_0c);
-        reinterpret_cast<FighterVslot44>(
-            (*reinterpret_cast<void ***>(fighter_10))[17])(fighter_10);
-        g_fighter_phase_context->finish_fighter_slot_setup(1);
+    if (!g_fighter_roster->is_slot_active(1)) {
+        fighters[1]->set_opponent(fighters[0]);
+        fighters[1]->initialize_battle_state();
+        g_fighter_roster->finish_fighter_slot_setup(1);
     }
 
-    fighter_0c->reset_for_roster_45e040(fighter_10);
-    g_global_battle_setup_state.copy_roster_metadata(
-        &fighter_0c->x_ec,
-        &fighter_0c->y_f0,
-        &fighter_10->x_ec,
-        &fighter_10->y_f0);
-    frame_counter_04 = 0;
-    *reinterpret_cast<int *>(unknown_08) = 0;
-    fighter_0c->health_174 = fighter_0c->max_health_176;
-    reinterpret_cast<BattleRendererSetupView *>(post_sequence_context_8c)
-        ->refresh_roster_state_471470();
-    g_battle_phase_block->advance_scenario_script_page_458d10();
-    dispatch_round_phase_34(0);
+    fighters[0]->set_opponent(fighters[1]);
+    g_battle_camera.track_positions(&fighters[0]->position_x, &fighters[0]->position_y,
+                                    &fighters[1]->position_x, &fighters[1]->position_y);
+    frame_counter = 0;
+    round_start_request = 0;
+    fighters[0]->attack_state.health = fighters[0]->attack_state.max_health;
+    info_manager->bind_story_opponent();
+    g_story_scenario->load_next_story_page();
+    enter_battle_phase(BattlePhaseEntrance);
 }
 
-void BattleController::initialize_or_transition_46fe80(MatchSetup *setup)
+void CBattleManagerStory::prepare_battle_setup(MatchSetup *setup)
 {
     char path[260];
 
-    if (static_cast<int>(get_game_mode()) == 0 &&
-        get_session_setup_option() == 0) {
-        set_session_setup_option(1);
+    if (get_game_mode() == GAME_MODE_STORY && get_session_replay_option() == SESSION_REPLAY_NONE) {
+        set_session_replay_option(SESSION_REPLAY_RECORD);
     }
 
-    if (get_session_setup_option() == 2) {
-        get_player2_input()->load_battle_setup_slot(0, setup);
+    if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK) {
+        get_replay_storage()->load_setup_slot(0, setup);
     }
 
-    post_sequence_context_8c = reinterpret_cast<PostSequenceContextView *>(g_info_manager);
-    if (g_battle_phase_block != 0) {
-        g_battle_phase_block->initialize_character_story_script_458f10(
-            setup->sides_08[0].character_key_00,
-            get_selected_input(0),
-            setup->match_identifier_00);
-        g_battle_phase_block->parse_scenario_event_row_4591d0(
-            &setup->sides_08[1]);
+    info_manager = static_cast<CInfoManagerStory *>(g_info_manager);
+    if (g_story_scenario != 0) {
+        g_story_scenario->initialize_story(setup->sides[0].character_key, get_selected_input(0),
+                                           setup->difficulty);
+        g_story_scenario->read_opponent_row(&setup->sides[1]);
     }
 
-    if (get_session_setup_option() == 1) {
-        signed char character_key = *(
-            reinterpret_cast<signed char *>(g_battle_phase_block) + 0x595);
-        get_player2_input()->configure_session_input(
-            character_key, static_cast<int>(get_game_mode()));
-        get_player2_input()->save_battle_setup_slot(0, setup);
+    if (get_session_replay_option() == SESSION_REPLAY_RECORD) {
+        signed char slot_count = g_story_scenario->page_count;
+        get_replay_storage()->reset_slots(slot_count, get_game_mode());
+        get_replay_storage()->save_setup_slot(0, setup);
     }
 
-    mt19937_seed_u32(setup->seed_48);
-    int match_identifier = setup->match_identifier_00;
-    BattleObjectManager *object_manager = g_battle_object_manager;
-    g_match_identifier = match_identifier;
-    object_manager->reset_render_state();
-    g_fighter_phase_context->initialize_slot(0, &setup->sides_08[0], false);
-    g_fighter_phase_context->initialize_slot(1, &setup->sides_08[1], false);
-    initialize_battle_fighter_pair_46a490();
+    mt19937_seed_u32(setup->seed);
+    int difficulty = setup->difficulty;
+    g_battle_difficulty = difficulty;
+    g_battle_object_manager->reset_render_state();
+    g_fighter_roster->initialize_slot(0, &setup->sides[0], false);
+    g_fighter_roster->initialize_slot(1, &setup->sides[1], false);
+    initialize_fighter_pair();
 
-    if (g_battle_phase_block != 0) {
-        g_battle_phase_block->advance_scenario_script_page_458d10();
+    if (g_story_scenario != 0) {
+        g_story_scenario->load_next_story_page();
     } else {
-        if (setup->sides_08[0].character_key_00 == 6) {
-            setup->stage_04 = 16;
+        if (setup->sides[0].character_key == CharacterRemilia) {
+            setup->stage = StageScarletLobby;
         } else {
-            setup->stage_04 = get_stage_for_character(
-                setup->sides_08[1].character_key_00);
+            setup->stage = get_stage_for_character(setup->sides[1].character_key);
         }
-        setup->bgm_id_05 = get_bgm_for_character(
-            setup->sides_08[1].character_key_00);
-        reinterpret_cast<BattleAudioSetupView *>(&frame_counter_04)
-            ->set_stage_music_433860(setup->stage_04, 0);
-        wsprintfA(
-            path,
-            arcade_bgm_path_format,
-            setup->bgm_id_05);
+        setup->bgm_id = get_bgm_for_character(setup->sides[1].character_key);
+        change_stage(setup->stage, 0);
+        wsprintfA(path, arcade_bgm_path_format, setup->bgm_id);
         play_bgm(path);
-        dispatch_round_phase_34(1);
+        enter_battle_phase(BattlePhaseRoundIntro);
     }
 
-    g_round_counter = 0;
-    phase_a0 = 3;
-    transition_a4 = 0;
-    fighter_0c->terminal_delay_4e8 = 3;
-    g_global_battle_setup_state.update_second();
+    g_card_reward_rolls = 0;
+    remaining_continues = 3;
+    continued = 0;
+    fighters[0]->round_marks = 3;
+    g_battle_camera.follow_target();
 }
 
 } // namespace th105

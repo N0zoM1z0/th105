@@ -271,8 +271,8 @@ assignments in any order, chained assignment or a zero local all interleave.
 `float portal_x_7ac[2], portal_y_7b4[2]` cleared by `for (portal = 0; portal < 2;
 ++portal)` is exact 125/125. The override also returns `int` like its slot-17
 siblings, which is byte-neutral. The same holds for `import_ack_info_tail`
-0x44E6D0: its two side-tail copies are `for (side = 0; side < 2; ++side)` over
-`NetworkStateRecord4C::sides_008`, now a real `NetworkStateSide20[2]`. The
+0x44E6D0 (now `CNetworkClient::import_setup`): its two side-tail copies are
+`for (side = 0; side < 2; ++side)` over `MatchSetup::sides`. The
 scalar copies scheduled the second store after the `leave` receiver load.
 
 **A cap written as `__min` re-evaluates its operand.** `adjust_capped_counter_558`
@@ -353,17 +353,17 @@ units / 22 functions verified exact). Similarly, adding `DesignTextureHandle`
 overloads on `CSpriteEx::set_texture` and `CSpriteEx::set_texture_options` in
 `src/engine/Sprite.hpp` (mirroring `TitleResourceManager::release_title_resource_handle`
 and `CSprite`, while keeping the `unsigned` overloads for existing callers) with
-same-TU forwarding in `src/ui/SelectConstructor.cpp` closed `CSelect_ctor`
+same-TU forwarding in `src/ui/select/SelectConstructor.cpp` closed `CSelect_ctor`
 `0x004231A0` to canonical exact 4,247/4,247 main + 461 EH code + 188 EH
 metadata (`fb54df86`, all 12 `CSpriteEx` consumer units verified exact).
 
 **Each background texture load has a separate result lifetime.** At
-`0x00467F90`, `0x00468570` and `0x00469100`, call the real
-`TitleResourceManager::load_texture` at `0x00404C90` with a result local scoped
-to the load and assignment. That emits the same code as the previous
-struct-return view without relying on a second nominal receiver type. Sharing
-one result across calls changes the frame. BG04 (335 bytes) and BG16 (868 bytes)
-remain exact, including their shared 55-byte EH code and 52-byte metadata.
+`0x00467F90`, `0x00468570` and `0x00469100`, assign the real
+`DesignTextureHandle` result from `TitleResourceManager::load_texture`
+(`0x00404C90`) straight into the checked slot. VC8 creates distinct hidden
+result temporaries; the explicit result locals used in the earlier source
+are unnecessary. BG04 (335 bytes) and BG16 (868 bytes) remain exact,
+including their shared 55-byte EH code and 52-byte metadata.
 
 **Copy the handle object after both checked lookups.** BG02 (`0x00467F90`)
 binds a reference to the checked handle slot, then a reference to the
@@ -434,13 +434,12 @@ handle token. Six source spellings change nothing. A manual `/GL` build with
 target lacks, so LTCG does not explain the register.
 
 - **Literal map keys reuse a dead parameter slot.**
-  `Fighter_try_dispatch_front_word_actions_690_696` 0x494450 stores the second
-  and later `find` keys into its own parameter's stack slot, once the parameter
-  lives in EBX. That only happens when `find(691)` takes a literal, so the key
-  is an unnamed temporary. A named `command_key` or a reassigned parameter gets
-  its own slot or forces an extra register copy. The same function needed its
-  150..157 range test written against the field (`action_id_13c >= 150 &&
-  action_id_13c <= 157`). Through a `short` local, VC8 folds the test into
+  `Character::try_use_skill_or_system_card` at `0x00494450` stores the
+  second and later `find` keys into its own parameter's stack slot once the
+  parameter lives in EBX. `find(691)` supplies an unnamed temporary; a named
+  `command_key` or a reassigned parameter gets its own slot or forces an extra
+  register copy. The same function needs the 150..157 range test written
+  against `current_action`. Through a `short` local, VC8 folds the test into
   `lea; cmp; ja` instead of the target's two signed compares.
 
 - **Duplicate-body merging stops for a branching `ACTION` body after a plain
@@ -957,7 +956,7 @@ scope. Do not move symbol numbers with inert parameters or locals.
   build shrink-wraps EDI into the outline branch. The selected render/binder
   link restores both entry saves but pads the frame to `0x54` instead of
   `0x50`, leaving 22 differences over 395 bytes. See the
-  [rectangle note](RECTANGLE_PRIMITIVE_2026_10_26.md#selected-linked-comparison).
+  [rectangle note](RECTANGLE_PRIMITIVE_2026_10_26.md).
 - **`consume_spell_sequence_entry` 0x45D230 (exact, 2026-12-09).**
   The target writes `statistic_enable_655` before `statistic_candidate_64c`
   in both exits; VC8 reverses adjacent stores here, so the source assigns
@@ -1114,8 +1113,10 @@ scope. Do not move symbol numbers with inert parameters or locals.
   remaining difference is that ours keeps zero in ECX for the offset resets and the
   first `entry_at_checked(0)` push.
 - **Battle setup slot load: payload LEA base/index order (resolved in `c502625b`).**
-  `BattleInputGate_load_battle_setup_slot` (`0x0042BAF0`) is now canonical exact
-  332/332 in `cross-v106a-fixed-slot-select`.
+  `ReplayStorage::load_setup_slot` (`0x0042BAF0`, formerly
+  `BattleInputGate_load_battle_setup_slot`) is canonical exact 332/332 in
+  `cross-v106a-fixed-slot-select`; on the real types it needs one alias of
+  `this` taken before the bounds check (see SEMANTIC_HISTORY).
 - **The 64-byte-frame island looks globally unoptimized.** The quantized angle
   lookups 0x406360/0x4063D0 share 0x418990's `and esp, -64; sub esp, 0x40`
   frame and float store/reload chain. They also compute `index % 3600` with

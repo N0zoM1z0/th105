@@ -1,39 +1,34 @@
-// Complete singleton control loop; target/EH facts and residuals in
-// docs/APPLICATION_CONTROL_WORKER_2026_10_16.md.
+// The control thread's loop.
 #include "platform/ApplicationState.hpp"
-#include "engine/RenderModeManager.hpp"
+#include "engine/CRenderer.hpp"
 #include "engine/SceneBase.hpp"
 #include "engine/SceneManager.hpp"
-#include "input/DirectInputDeviceViews.hpp"
+#include "input/DirectInputInterfaces.hpp"
 #include "input/InputManager.hpp"
-#include "ui/Fade.hpp"
+#include "ui/scene/Fade.hpp"
 #include <float.h>
 #include <string.h>
+#include "audio/AudioSchedulerListeners.hpp"
+#include "platform/ApplicationLifecycle.hpp"
+#include "platform/ApplicationSceneLifecycle.hpp"
+#include "platform/ApplicationStartupData.hpp"
+#include "platform/ApplicationThreadEntries.hpp"
+#include "platform/ApplicationControlWorker.hpp"
 
-// The worker inlines start(), but calls the separate wait_for_exit entry.
-// A combined LTCG context that already compiles the thread-handle methods
-// in another translation unit defines TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE.
+#include <windows.h>
+#include <mmsystem.h>
+// The worker inlines start() but calls wait_for_exit. A link that already
+// compiles these methods defines TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE.
 #ifndef TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE
 #define TH105_SEPARATE_BATTLE_THREAD_WAIT
-#include "platform/BattleThreadHandleRuntime.cpp"
+#include "platform/BattleThreadHandle.cpp"
 #undef TH105_SEPARATE_BATTLE_THREAD_WAIT
 #else
 #include "platform/BattleThreadHandle.hpp"
 #endif
 
 namespace th105 {
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
-extern "C" __declspec(dllimport) int __stdcall SetWindowTextA(void *, const char *);
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
-extern "C" unsigned long __stdcall bootstrap_scene_creation_thread(void *);
-extern "C" void __cdecl application_commit_pending_scene();
-void *__cdecl create_audio_scheduler_listener_event();
-int __stdcall wait_audio_scheduler_listener_event(void *);
 int __stdcall remove_audio_scheduler_listener_event(void *);
-extern const char control_fps_format[], control_fps_prefix[];
-
-extern ApplicationState g_application_state;
 
 extern "C" void __cdecl application_control_worker()
 {
@@ -48,93 +43,97 @@ extern "C" void __cdecl application_control_worker()
     _controlfp_s(&fp_state, 0, 0);
     _controlfp_s(&fp_state, _RC_UP, _MCW_RC);
     try {
-        while (self.running_04c) {
-            unsigned long previous_time = self.timestamp_038;
+        while (self.running) {
+            unsigned long previous_time = self.timestamp;
             if (timeGetTime() - previous_time >= 1000) {
-                self.control_fps_030 = self.control_count_034;
-                self.render_fps_03c = self.render_count_044;
-                self.present_fps_040 = self.present_count_048;
-                self.timestamp_038 = previous_time + 1000;
-                self.control_count_034 = 0;
-                self.render_count_044 = 0;
-                self.present_count_048 = 0;
-                if (self.options_08.flag_26) {
-                    wsprintfA(title, control_fps_format, control_fps_prefix,
-                        self.control_fps_030, self.render_fps_03c, self.present_fps_040);
-                    SetWindowTextA(self.window_00, title);
+                self.control_fps = self.control_count;
+                self.render_fps = self.render_count;
+                self.present_fps = self.present_count;
+                self.timestamp = previous_time + 1000;
+                self.control_count = 0;
+                self.render_count = 0;
+                self.present_count = 0;
+                if (self.options.show_fps_in_title) {
+                    wsprintfA(title, control_fps_format, control_fps_prefix, self.control_fps,
+                              self.render_fps, self.present_fps);
+                    SetWindowTextA(static_cast<HWND>(self.window), title);
                 }
             }
-            if (self.options_08.input_enabled_21) {
+            if (self.options.input_enabled) {
                 poll_direct_input_gamepads();
-                DirectInputDevice8View *keyboard = static_cast<DirectInputDevice8View *>(
-                    g_direct_input_backend.keyboard_device);
-                if (keyboard && keyboard->get_device_state(
-                        sizeof(g_direct_input_backend.raw_keyboard_state),
-                        g_direct_input_backend.raw_keyboard_state) < 0) {
-                    static_cast<DirectInputDevice8View *>(g_direct_input_backend.keyboard_device)->acquire();
+                IDirectInputDevice8 *keyboard =
+                    static_cast<IDirectInputDevice8 *>(g_direct_input_backend.keyboard_device);
+                if (keyboard &&
+                    keyboard->get_device_state(sizeof(g_direct_input_backend.raw_keyboard_state),
+                                               g_direct_input_backend.raw_keyboard_state) < 0) {
+                    static_cast<IDirectInputDevice8 *>(g_direct_input_backend.keyboard_device)
+                        ->acquire();
                     memset(g_direct_input_backend.raw_keyboard_state, 0,
-                        sizeof(g_direct_input_backend.raw_keyboard_state));
+                           sizeof(g_direct_input_backend.raw_keyboard_state));
                 }
-                DirectInputDevice8View *mouse = static_cast<DirectInputDevice8View *>(
-                    g_direct_input_backend.mouse_device);
-                if (mouse && mouse->get_device_state(
-                        sizeof(g_control_mouse_state), &g_control_mouse_state) < 0)
-                    static_cast<DirectInputDevice8View *>(g_direct_input_backend.mouse_device)->acquire();
+                IDirectInputDevice8 *mouse =
+                    static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device);
+                if (mouse && mouse->get_device_state(sizeof(g_control_mouse_state),
+                                                     &g_control_mouse_state) < 0)
+                    static_cast<IDirectInputDevice8 *>(g_direct_input_backend.mouse_device)
+                        ->acquire();
             }
-            self.manager_074->update();
-            if (self.active_state_0b4 == self.requested_state_0b0) {
-                if (self.fade_078)
-                    self.fade_078->update_fade();
-                if (self.previous_scene_07c) {
-                    self.requested_state_0b0 = self.previous_scene_07c->update();
-                    if (self.requested_state_0b0 == -1) {
-                        self.running_04c = false;
+            self.manager->update();
+            if (self.active_scene_id == self.requested_scene_id) {
+                if (self.fade)
+                    self.fade->update_fade();
+                if (self.active_scene) {
+                    self.requested_scene_id = self.active_scene->update();
+                    if (self.requested_scene_id == -1) {
+                        self.running = false;
                         goto frame_pacing;
                     }
-                    ++self.control_count_034;
+                    ++self.control_count;
                 }
-                if (self.requested_state_0b0 != self.active_state_0b4) {
-                    self.scene_creation_064.start(bootstrap_scene_creation_thread, 0);
+                if (self.requested_scene_id != self.active_scene_id) {
+                    self.scene_creation.start(bootstrap_scene_creation_thread, 0);
                 }
-            } else if (!self.fade_078 || self.fade_078->advance_to_midpoint()) {
+            } else if (!self.fade || self.fade->advance_to_midpoint()) {
                 application_commit_pending_scene();
             }
         frame_pacing:
-            if (!self.options_08.graphics_flag_25) {
-                if (!g_render_mode_manager.reset_flag_2a) {
-                    EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
-                    g_render_mode_manager.reset_flag_2a = 0;
-                    LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
-                    IScene *const scene = self.previous_scene_07c;
-                    ready = scene ? static_cast<unsigned char>(scene->render()) & 1 : 0;
-                    ready &= self.manager_074->render();
-                    if (self.fade_078)
-                        ready &= static_cast<unsigned char>(self.fade_078->render());
+            if (!self.options.vsync_enabled) {
+                if (!g_renderer.frame_pending_present) {
+                    EnterCriticalSection(&g_d3d_backend.native.native);
+                    g_renderer.frame_pending_present = 0;
+                    LeaveCriticalSection(&g_d3d_backend.native.native);
+                    IScene *const scene = self.active_scene;
+                    ready = scene ? scene->render() & 1 : 0;
+                    ready &= self.manager->render();
+                    if (self.fade)
+                        ready &= self.fade->render();
                     if (ready) {
-                        EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
-                        g_render_mode_manager.reset_flag_2a = 1;
-                        LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+                        EnterCriticalSection(&g_d3d_backend.native.native);
+                        g_renderer.frame_pending_present = 1;
+                        LeaveCriticalSection(&g_d3d_backend.native.native);
                         if (present_d3d_frame())
-                            ++self.render_count_044;
+                            ++self.render_count;
                         else
-                            SetEvent(self.event_060);
+                            SetEvent(self.graphics_wake_event);
                     }
                 } else {
-                    SetEvent(self.event_060);
+                    SetEvent(self.graphics_wake_event);
                 }
             }
             wait_audio_scheduler_listener_event(listener);
         }
     } catch (int) {
-        owner->running_04c = false;
+        owner->running = false;
     }
     _controlfp_s(&fp_state, _CW_DEFAULT, 0xffffffffu);
     remove_audio_scheduler_listener_event(listener);
 }
-typedef char ControlWorkerTimestampOffset[offsetof(ApplicationState, timestamp_038) == 0x38 ? 1 : -1];
-typedef char ControlWorkerRunningOffset[offsetof(ApplicationState, running_04c) == 0x4c ? 1 : -1];
-typedef char ControlWorkerSceneThreadOffset[offsetof(ApplicationState, scene_creation_064) == 0x64 ? 1 : -1];
-typedef char ControlWorkerManagerOffset[offsetof(ApplicationState, manager_074) == 0x74 ? 1 : -1];
-typedef char ControlWorkerSceneOffset[offsetof(ApplicationState, previous_scene_07c) == 0x7c ? 1 : -1];
-typedef char ControlWorkerStateOffset[offsetof(ApplicationState, requested_state_0b0) == 0xb0 ? 1 : -1];
+typedef char ControlWorkerTimestampOffset[offsetof(ApplicationState, timestamp) == 0x38 ? 1 : -1];
+typedef char ControlWorkerRunningOffset[offsetof(ApplicationState, running) == 0x4c ? 1 : -1];
+typedef char
+    ControlWorkerSceneThreadOffset[offsetof(ApplicationState, scene_creation) == 0x64 ? 1 : -1];
+typedef char ControlWorkerManagerOffset[offsetof(ApplicationState, manager) == 0x74 ? 1 : -1];
+typedef char ControlWorkerSceneOffset[offsetof(ApplicationState, active_scene) == 0x7c ? 1 : -1];
+typedef char
+    ControlWorkerStateOffset[offsetof(ApplicationState, requested_scene_id) == 0xb0 ? 1 : -1];
 } // namespace th105

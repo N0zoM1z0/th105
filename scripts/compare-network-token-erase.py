@@ -16,7 +16,7 @@ UNIT = 'cross-v106a-network-winsock-send-client'
 DEQUE = '?$deque@IV?$allocator@I@std@@@std@@'
 ITER = 'V?$_Deque_iterator@IV?$allocator@I@std@@$00@'
 UNCHECKED = 'V?$_Deque_iterator@IV?$allocator@I@std@@$0A@'
-PACKET = '?$deque@UNetworkUdpPacketBuffer41C@th105@@'
+PACKET = '?$deque@UNET_PACKET_UDP_BUFFER@th105@@'
 ERASE = f'?erase@{DEQUE}QAE?A{ITER}2@V32@'
 SPECS = {
     0x4172c0: (106, ERASE + '@Z', ''),
@@ -32,7 +32,7 @@ SPECS = {
 ABI = (0x4178d0, 0x417950, 0x417c50, 0x417d10)
 PUSH = 0x417a30
 ALLOCATE = 0x417dd0
-PACKET_TYPE = 'typedef th105::NetworkUdpPacketBuffer41C Packet;\n'
+PACKET_TYPE = 'typedef th105::NET_PACKET_UDP_BUFFER Packet;\n'
 
 
 def symbol(symbols, prefix, tag=''):
@@ -55,7 +55,7 @@ def qualify(pe, maps, owner, read, peers):
     for prefix, contributor, address in (
         ('__invalid_parameter_noinfo', 'libcmt:invarg.obj', 0x68a143),
         ('?_Xlen@' + PACKET, 'i ' + owner, 0x4054e0),
-        ('?allocate@?$allocator@PAUNetworkUdpPacketBuffer41C', 'i ' + owner, 0x410130),
+        ('?allocate@?$allocator@PAUNET_PACKET_UDP_BUFFER', 'i ' + owner, 0x410130),
         ('_memmove_s', 'libcmt:memmove_s.obj', 0x689eb0),
         ('??3@YAXPAX@Z', 'libcmt:delete.obj', 0x6898ea),
     ):
@@ -95,11 +95,11 @@ def packet_control(unit):
     work = core.ROOT / 'build/udp-packet-joined-allocation'
     work.mkdir(exist_ok=True)
     sender = work / 'SendClientPacketProvider.cpp'
-    sender.write_text('#include "network/NetworkWinsockSendClient.hpp"\n' + PACKET_TYPE +
+    sender.write_text('#include "network/transport/NetworkWinsockOwner.hpp"\n' + PACKET_TYPE +
         'extern template Packet *std::_Allocate(unsigned int, Packet *);\n'
-        '#include "network/NetworkWinsockSendClient.cpp"\n')
+        '#include "network/transport/NetworkWinsockSendClient.cpp"\n')
     provider = work / 'PacketAllocationProvider.cpp'
-    provider.write_text('#include "network/NetworkUdpPacketPool.hpp"\n' + PACKET_TYPE + '''
+    provider.write_text('#include "network/transport/NetworkUdpPacketPool.hpp"\n' + PACKET_TYPE + '''
 // The native private caller passes one. The public hint overload still
 // accepts zero, so the compiler must keep a real runtime count here.
 template<>
@@ -138,7 +138,7 @@ def qualify_packet_allocation(pe, game, maps, owner, read, peers, deque_proof, p
         return at
 
     push = role('?push_back@' + PACKET, 'i ' + owner, PUSH)
-    alloc = role('??$_Allocate@UNetworkUdpPacketBuffer41C', provider, ALLOCATE)
+    alloc = role('??$_Allocate@UNET_PACKET_UDP_BUFFER', provider, ALLOCATE)
     role('?_Growmap@' + PACKET, 'i ' + owner, 0x417af0)
     require(not {push, alloc} & exports and any(r['address'] == '0x417af0' for r in deque_proof),
             'packet push needs its private entry and complete growth body')

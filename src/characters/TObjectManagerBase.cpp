@@ -1,6 +1,5 @@
 #include "TObjectManagerBase.hpp"
 
-
 template TObjectManagerBase<ReimuObject, CharacterObject>::TObjectManagerBase();
 template TObjectManagerBase<MarisaObject, CharacterObject>::TObjectManagerBase();
 template TObjectManagerBase<SakuyaObject, CharacterObject>::TObjectManagerBase();
@@ -18,8 +17,7 @@ template TObjectManagerBase<IkuObject, CharacterObject>::TObjectManagerBase();
 template TObjectManagerBase<TenshiObject, CharacterObject>::TObjectManagerBase();
 
 #define TH105_INSTANTIATE_TOBJECT_MANAGER_BASE_DTOR(ObjectName) \
-    template TObjectManagerBase<ObjectName, CharacterObject>:: \
-        ~TObjectManagerBase()
+    template TObjectManagerBase<ObjectName, CharacterObject>::~TObjectManagerBase()
 
 TH105_INSTANTIATE_TOBJECT_MANAGER_BASE_DTOR(ReimuObject);
 TH105_INSTANTIATE_TOBJECT_MANAGER_BASE_DTOR(MarisaObject);

@@ -22,7 +22,7 @@ scripts/repo-python scripts/build.py --unit cross-v106a-candidate-fighter-resolv
 
 ## Earlier source recovery and target evidence
 
-The Oct27 source correction in src/battle/GeneralHitResolver.cpp was
+The Oct27 source correction in src/battle/collision/GeneralHitResolver.cpp was
 unselected/nonexact and added no ledger credit at that checkpoint. The Oct29
 typed-dispatch and positive authored/source selection is recorded below.
 The shared header and accepted consumers are unchanged; only this source is built.

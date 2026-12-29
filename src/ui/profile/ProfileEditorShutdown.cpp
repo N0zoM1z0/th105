@@ -1,0 +1,31 @@
+#include "ProfileMenu.hpp"
+#include "ProfileMenuController.hpp"
+#include "ui/scene/Title.hpp"
+
+#include <cstring>
+
+extern template std::string &std::string::assign(const char *, std::size_t);
+
+namespace th105 {
+
+void ProfileEditor::read_profile_name(std::string *output)
+{
+    char *text = g_profile_menu_controller.read_edit_text();
+    output->assign(text, std::strlen(text));
+}
+
+void ProfileEditor::shutdown()
+{
+    g_title_resource_manager.release_title_resource_handle(edit_texture);
+    g_title_resource_manager.release_title_resource_handle(composition_texture);
+}
+
+} // namespace th105
+
+namespace th105 {
+
+ProfileEditor::~ProfileEditor()
+{
+}
+
+} // namespace th105

@@ -1,0 +1,50 @@
+#include "ReplayMenu.hpp"
+#include "input/ReplayStorage.hpp"
+#include "input/Input.hpp"
+
+#include "input/InputManager.hpp"
+#include "input/MenuInput.hpp"
+
+namespace th105 {
+
+static inline void bind_replay_vertical_cursor(MenuCursorState *cursor, CInputManager *input,
+                                               int count)
+{
+    if (input)
+        cursor->input_counter = &input->hold.vertical;
+    else
+        cursor->input_counter = 0;
+    cursor->selection = 0;
+    cursor->window_start = 0;
+    cursor->item_count = count;
+    cursor->page_size = 16;
+}
+
+void CMenuReplay::refresh_file_list()
+{
+    unsigned int previous = file_cursor.selection;
+    CFileList *const list = &replay_list;
+    list->populate();
+
+    if (list->item_count()) {
+        int item_count = list->item_count();
+        bind_replay_vertical_cursor(&file_cursor, g_active_menu_input, item_count);
+
+        const std::string *current = &get_replay_storage()->filename;
+        int found = list->find_row(current);
+        if (found >= 0) {
+            file_cursor.selection = found;
+            if (found >= 16)
+                file_cursor.window_start = found;
+        }
+    } else {
+        bind_replay_vertical_cursor(&file_cursor, g_active_menu_input, 1);
+    }
+
+    if (previous < list->item_count()) {
+        file_cursor.selection = previous;
+        file_cursor.window_start = previous;
+    }
+}
+
+} // namespace th105

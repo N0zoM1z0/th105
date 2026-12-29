@@ -1,0 +1,39 @@
+#include "AnimationRenderVirtuals.hpp"
+#include "AttackObject.hpp"
+#include "engine/CRenderer.hpp"
+
+using namespace th105;
+
+void AnimationObject::render_main()
+{
+    if (aux_sprite)
+        aux_sprite->render_auxiliary();
+
+    prepare_render_transform();
+
+    FrameData *const frame = render_frame;
+    switch (static_cast<signed char>(frame->render_style)) {
+    case PAT_FRAME_DOUBLE_SCALE:
+        g_renderer.set_blend_mode(RenderBlendAlpha);
+        sprite.set_color(color);
+        break;
+    case PAT_FRAME_UNSCALED:
+        g_renderer.set_blend_mode(RenderBlendAlpha);
+        sprite.set_color(color);
+        break;
+    case PAT_FRAME_CUSTOM_RENDER:
+        g_renderer.set_blend_mode(frame->render_options->blend_mode);
+        sprite.set_color(frame->render_options->tint_argb);
+        sprite.multiply_color(color);
+        break;
+    default:
+        break;
+    }
+
+    render_color_mode();
+
+    if (aux_sprite) {
+        g_renderer.apply_stencil_pass(StencilToggle, 0);
+        g_stencil_reference += 2;
+    }
+}

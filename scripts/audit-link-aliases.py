@@ -44,35 +44,29 @@ def load_link_inputs():
 # Bindings whose ABI or layout difference was traced to the final consumer.
 # Each reason states why the native link still behaves like the target.
 REVIEWED = {
-    '?emit_fighter_effect_433cc0@Fighter@th105@@QAEXHMMHH@Z':
+    '?emit_effect@AttackObject@@QAEXFMMEH@Z':
         'direction is forwarded to EffectSink::emit_effect as unsigned char; '
         'CEffectManager::spawn_effect reads one byte',
-    '?spawn_unparented_related_object@CharacterObjectEffectEmitter@th105@@QAEPAXHMMHHPBIH@Z':
-        'facing/group dwords are forwarded unchanged to ICharacterObjectManager::spawn_object '
-        '(signed char facing, unsigned char group)',
-    '?spawn_parented_related_object@CharacterObjectEffectEmitter@th105@@QAEPAXHMMHHPBIH@Z':
-        'facing/group dwords are forwarded unchanged to ICharacterObjectManager::spawn_object '
-        '(signed char facing, unsigned char group)',
-    '?spawn_owned_object_via_manager@FighterOwnedObjectSpawnView@th105@@QAEHHMMHHHH@Z':
-        'arguments are forwarded unchanged to manager slot +4, ICharacterObjectManager::spawn_object '
-        '(signed char facing, unsigned char group)',
-    '?replace_secondary_animation@CharacterObjectEffectEmitter@th105@@QAEXHMHHH@Z':
+    **{f'?{helper}@?$CharacterObjectEx@V{fighter}@@V{fighter}Object@@@@QAEPAXHMMCCPBIH@Z':
+       'the facing and group bytes are forwarded unchanged to '
+       'ICharacterObjectManager::spawn_object (signed char facing, unsigned char group)'
+       for helper in ('spawn_unparented_related_object', 'spawn_parented_related_object')
+       for fighter in ('Reimu', 'Marisa', 'Sakuya', 'Alice', 'Patchouli', 'Youmu', 'Remilia', 'Yuyuko',
+                       'Yukari', 'Suika', 'Udonge', 'Komachi', 'Aya', 'Iku', 'Tenshi')},
+    '?replace_secondary_animation@CharacterObject@@QAEXFMHHH@Z':
         'the callee truncates key to short before use',
-    '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z':
+    '?queue_control_word@ReplayStorage@th105@@QAEXG@Z':
         'the callee truncates the control word to unsigned short before use',
-    '?g_global_battle_setup_state@th105@@3UGlobalBattlePairState@1@A':
-        'the 0x6C-byte pair state at 0x006FBCC0; every view keeps floats at +0x00..+0x28, +0x30..+0x40 '
-        'and enable bytes at +0x2C..+0x2E (reccmp-relocations.csv attests +0x0C/+0x10/+0x14 and +0x5C..+0x68)',
     '?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A':
         'opaque views span at most 0x68 bytes of the 0x458-byte service',
-    '?g_profile_ui_files@th105@@3VCProfileList@1@A':
+    '?g_profile_list@th105@@3VCProfileList@1@A':
         'the views declare member functions only and no storage',
-    '_profile_editor_records':
-        'both declarations name th105::TextFontOwner194',
-    '?render_debug_geometry_45e950@CollisionDebugObjectView@th105@@QAEXXZ':
+    '_g_profile_ui_font':
+        'both declarations name th105::TextFontOwner',
+    '?render_debug_geometry@AttackObject@@QAEXXZ':
         'only CharacterObjectManagerBaseRuntime::invoke_each calls it, through a member pointer, '
         'and discards the result',
-    '?apply_current_frame@AnimationSpriteFrameView@th105@@QAEXXZ':
+    '?apply_current_frame@AnimationObject@@QAEXXZ':
         'the int only travels up apply_sequence_frame and set_sequence_frame to sequence slots '
         'that every caller declares void; nothing reads it',
 }

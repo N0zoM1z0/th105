@@ -1,0 +1,30 @@
+#pragma once
+
+extern "C" const char battle_menu_normal_path[];
+extern "C" const char battle_menu_practice_path[];
+extern "C" const char battle_menu_story_path[];
+extern "C" const char battle_save_select_prompt[];
+extern "C" const char battle_save_success[];
+extern "C" const char battle_save_title_prompt[];
+extern "C" const char continue_count_prompt_format[];
+extern "C" const char continue_save_prompt[];
+extern "C" const char continue_save_success[];
+extern "C" const char ending_staffroll_path[];
+extern "C" int g_next_scene_mode;
+extern "C" int g_scene_mode;
+extern "C" const char guide_texture_path_format[];
+extern "C" const char menu_continue_design_path[];
+extern "C" const char menu_end_design_path[];
+extern "C" const char menu_select_design_path[];
+extern "C" const char profile_character_select_design_path[];
+extern "C" const char profile_stand_path_format[];
+extern "C" const char scenario_stand_path_format[];
+extern "C" const char select_background_path[];
+extern "C" const int select_character_grid_ids[];
+extern "C" const char select_character_name_path[];
+extern "C" const char select_character_portrait_format[];
+extern "C" const char select_clear_path[];
+extern "C" const char select_design_path[];
+extern "C" const char title_base_path[];
+extern "C" const char title_design_path[];
+extern "C" const char title_menu_item_path[];

@@ -1,0 +1,62 @@
+#include "battle/BattleManagerVirtuals.hpp"
+#include "battle/scenario/ScenarioData.hpp"
+#include "input/InputCluster.hpp"
+#include "input/Input.hpp"
+#include <windows.h>
+#include <string>
+#include "battle/collision/OutcomeRandom.hpp"
+#include "battle/scenario/ScenarioEventNameResolver.hpp"
+
+namespace th105 {
+
+void CBattleManager::begin_win_quote()
+{
+    char label[32];
+    char path[32];
+    char formats[4][64];
+    int loser_key;
+    int i = 0;
+    Character **cursor = fighters;
+    for (; i < 2; ++i, ++cursor) {
+        if ((*cursor)->lost_match != 0) {
+            int winner_key = fighters[i]->attack_state.opponent->character_key;
+            loser_key = fighters[i]->character_key;
+            wsprintfA(path, "data/scenario/%s/win.txt", character_key_to_name(winner_key));
+            CScenarioData *scenario = &win_quote_scenario;
+            scenario->configure(get_combined_menu_input());
+            scenario->load_story_page(path);
+            scenario->install_character("win", character_key_to_name(winner_key),
+                                        fighters[i]->attack_state.opponent->player_index, 160, 0,
+                                        160, 160, 255);
+            scenario->install_character("lose", character_key_to_name(loser_key),
+                                        fighters[i]->player_index, 160, 0, 160, 160, 255);
+            break;
+        }
+    }
+    // The phase-5 caller passes a finishing fighter; there is no fallback key
+    // when neither flag is set.
+    wsprintfA(formats[0], "%sR%%d", character_key_to_name(loser_key));
+    wsprintfA(formats[1], "%sU%%d", character_key_to_name(loser_key));
+    wsprintfA(formats[2], "%s%%d", character_key_to_name(loser_key));
+    wsprintfA(formats[3], "common%%d");
+    int weights[4] = {1, 6, 3, 10};
+    int budget = 10;
+    for (int group = 0; group < 4; ++group) {
+        if (budget > 0 && selector_random_roll(budget) >= weights[group]) {
+            budget -= weights[group];
+            continue;
+        }
+        for (int count = 0; count < 128; ++count) {
+            wsprintfA(label, formats[group], count);
+            if (!win_quote_scenario.select_label(label)) {
+                if (count != 0) {
+                    wsprintfA(label, formats[group], selector_random_roll(count));
+                    win_quote_scenario.select_label(label);
+                    return;
+                }
+                break;
+            }
+        }
+    }
+}
+}

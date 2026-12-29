@@ -1,70 +1,46 @@
-#include "engine/CriticalSectionWrapper.hpp"
-#include "NetworkAckInfoPacket.hpp"
-#include "NetworkReplayPacket.hpp"
-#include "NetworkReplayRequestPacket.hpp"
-#include <deque>
-#include <stddef.h>
+#include "NetworkOwners.hpp"
+#include "network/packets/NetworkAckInfoPacket.hpp"
+#include "network/packets/NetworkReplayPacket.hpp"
+#include "network/packets/NetworkReplayRequestPacket.hpp"
+
 namespace th105 {
-struct DispatchPeer { unsigned char reserved[4]; unsigned char value; };
-struct DispatchSide {
-    unsigned char value; unsigned char reserved1[4]; unsigned char status; unsigned char reserved2[2];
-    std::deque<short> values; DispatchPeer *peer;
-};
-struct DispatchSend {
-    void send(unsigned channel, const void *data, unsigned size, int option, unsigned *result);
-};
-struct DispatchOwner {
-    unsigned char reserved_000[0xdc]; CriticalSectionWrapper replay_lock;
-    unsigned char reserved_0f8[0x118]; unsigned char tail0,tail1; unsigned char reserved_212[2];
-    DispatchSide sides[2]; unsigned tail_value; unsigned char reserved_258[4]; CriticalSectionWrapper ack_lock;
-    unsigned char reserved_278[0x13c]; DispatchSend sender; unsigned char reserved_3b5[0x1ff];
-    unsigned char buffer[0x100]; void *input_sink; unsigned char tag; unsigned char reserved_6b9[3];
-    unsigned replay_sequence, replay_metadata, reserved_6c4; std::deque<short> history;
-    void dispatch(unsigned channel, const NetworkRequestReplay10 *request);
-};
-typedef char SideSize[sizeof(DispatchSide)==0x20?1:-1];
-typedef char AckSize[sizeof(NetworkAckInfoPacket40)==0x40?1:-1];
-typedef char ReplaySize[sizeof(ReplayPacket28)==0x28?1:-1];
-typedef char ReplayLockOff[offsetof(DispatchOwner,replay_lock)==0xdc?1:-1];
-typedef char SideOff[offsetof(DispatchOwner,sides)==0x214?1:-1];
-typedef char TailValueOff[offsetof(DispatchOwner,tail_value)==0x254?1:-1];
-typedef char SenderOff[offsetof(DispatchOwner,sender)==0x3b4?1:-1];
-typedef char BufferOff[offsetof(DispatchOwner,buffer)==0x5b4?1:-1];
-typedef char TagOff[offsetof(DispatchOwner,tag)==0x6b8?1:-1];
-typedef char MetadataOff[offsetof(DispatchOwner,replay_metadata)==0x6c0?1:-1];
-typedef char HistoryOff[offsetof(DispatchOwner,history)==0x6c8?1:-1];
-typedef char AckLockOff[offsetof(DispatchOwner,ack_lock)==0x25c?1:-1];
-void DispatchOwner::dispatch(unsigned channel, const NetworkRequestReplay10 *request)
+
+// A watcher asks for replay frames. One that has not seen this match's
+// setup gets the ACK info first; otherwise up to 60 frames from its
+// first frame go out, newest first.
+void CNetworkBase::answer_replay_request(unsigned channel, const CDPP_REQ_REPLAY *request)
 {
-    if (request->tag_00c != tag) {
-        NetworkAckInfoPacket40 packet;
-        ack_lock.enter();
-        for (int i=0;i<2;++i) {
-            packet.value_008[i]=sides[i].value;
-            packet.status_00a[i]=sides[i].status;
-            packet.values_00c[i]=sides[i].values;
-            packet.peer_034[i]=sides[i].peer->value;
+    if (request->match_serial != match_serial) {
+        CDPP_ACK_INFO packet;
+        setup_lock.enter();
+        for (int i = 0; i < 2; ++i) {
+            packet.character_keys[i] = setup.sides[i].character_key;
+            packet.palettes[i] = setup.sides[i].palette;
+            packet.decks[i] = setup.sides[i].deck;
+            packet.combo_buttons[i] = setup.sides[i].transition_link->direct_combo_buttons;
         }
-        packet.tail_036=tail0;
-        packet.tail_037=tail1;
-        packet.tail_038=tail_value;
-        packet.sequence_03c=tag;
-        NetworkPacketBase8 *view=&packet;
-        sender.send(channel,buffer,view->serialize(buffer),0,0);
-        ack_lock.leave();
+        packet.stage = setup.stage;
+        packet.bgm_id = setup.bgm_id;
+        packet.seed = setup.seed;
+        packet.match_serial = match_serial;
+        IPacket *view = &packet;
+        transport.send_server(channel, packet_buffer, view->serialize(packet_buffer), 0, 0);
+        setup_lock.leave();
     } else {
-        ReplayPacket28 packet;
-        packet.sequence_008=request->value_008;
-        packet.tag_010=tag;
-        packet.metadata_00c=replay_metadata;
-        replay_lock.enter();
-        for (unsigned i=request->value_008; i<request->value_008+60 && i<history.size(); ++i) {
-            packet.values_014.push_front(history[i]);
-            ++packet.sequence_008;
+        CDPP_REPLAY packet;
+        packet.frame_count = request->first_frame;
+        packet.match_serial = match_serial;
+        packet.replay_end = replay_end;
+        input_lock.enter();
+        for (unsigned i = request->first_frame;
+             i < request->first_frame + 60 && i < replay_inputs.size(); ++i) {
+            packet.inputs.push_front(replay_inputs[i]);
+            ++packet.frame_count;
         }
-        replay_lock.leave();
-        NetworkPacketBase8 *view=&packet;
-        sender.send(channel,buffer,view->serialize(buffer),0xa0,0);
+        input_lock.leave();
+        IPacket *view = &packet;
+        transport.send_server(channel, packet_buffer, view->serialize(packet_buffer), 0xa0, 0);
     }
 }
-}
+
+} // namespace th105

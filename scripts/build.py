@@ -97,9 +97,8 @@ def build_unit(
         text=json_mode,
     )
     if completed.returncode != 0:
-        raise RuntimeError(
-            completed.stderr.strip() if json_mode else f"compiler exited {completed.returncode}"
-        )
+        detail = (completed.stderr.strip() or completed.stdout.strip()[-2000:]) if json_mode else ""
+        raise RuntimeError(detail or f"compiler exited {completed.returncode}")
     input_digest, inputs = unit_input_digest(name, unit)
     provenance = {
         "schema_version": 1,

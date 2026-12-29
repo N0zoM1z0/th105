@@ -7,7 +7,7 @@ number getters also match independently at 7 and 15 bytes.
 
 ## Exact match: the texture result belongs to the real resource manager
 
-`src/ui/ProfileDeckConstructor.cpp` calls the existing inline
+`src/ui/profile/ProfileDeckConstructor.cpp` calls the existing inline
 `TitleResourceManager::load_texture(path, &width, &height)` overload. The
 wrapper passes a local scalar out slot to the real loader at `0x00404C90` and
 constructs the handle value from the returned pointer.

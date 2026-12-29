@@ -30,11 +30,13 @@ all 13 existing generated-container origin anchors also replay successfully.
 
 Startup and frame update now share `CInputManagerEx` at `0x006FBD60`, the
 actual gamepad vector at `0x006FCA2C` and the combined cluster at `0x006FCF80`.
-The keyboard/gamepad defaults remain a local scalar profile record. Giving
-that record an array changed GS stack placement; it should not be confused
-with the arrays in the real input objects. The 3,722-byte body, both deque
-helpers and the complete 158-byte EH envelope still match
-(`build/game-link/menu-input/bootstrap-eh.log`).
+Startup now builds its defaults in the shared `InputBindings` record and
+passes it to `CInputManager::assign_bindings`. The earlier private scalar
+record solved a stack-placement mismatch in the old compiler context; it
+is not needed with the current source and unit. The 3,722-byte callable
+body, both deque helpers and the 158-byte EH envelope match with the real
+binding array (`build/semantic/profile-input-bootstrap-complete.json` and
+`build/semantic/profile-input-eh.json`).
 
 ## Earlier stack storage and actual input-type controls
 

@@ -36,7 +36,7 @@ check the offsets and the modeled 0x148-byte prefix. This is not a complete
 transport-class definition. The UDP send view still describes another prefix,
 and the peer-removal binding is now shared as described in
 `docs/NETWORK_PEER_REMOVAL_BINDING_2026_11_09.md`.
-The follow-up in `docs/DERIVED_UDP_CALLBACKS_2026_11_09.md` connects the complete
+The follow-up in `docs/DERIVED_UDP_CALLBACKS_2026_11_09.md` (removed in `fa59fe05`; `git show fa59fe05^:docs/DERIVED_UDP_CALLBACKS_2026_11_09.md` recovers it) connects the complete
 secondary interface and native override declarations. Concrete callback
 implementations and the primary base still require owner-view unification.
 

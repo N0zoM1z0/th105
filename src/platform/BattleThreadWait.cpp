@@ -1,19 +1,14 @@
 #include "platform/BattleThreadHandle.hpp"
+#include <windows.h>
 
 namespace th105 {
-
-extern "C" __declspec(dllimport) int __stdcall GetExitCodeThread(
-    void *thread, unsigned long *exit_code);
-extern "C" __declspec(dllimport) int __stdcall SetThreadPriority(
-    void *thread, int priority);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *handle);
 
 void BattleThreadHandle::wait_for_exit()
 {
     if (handle_ != 0) {
-        SetThreadPriority(handle_, 15);
-        unsigned long exit_code = 259;
-        while (exit_code == 259)
+        SetThreadPriority(handle_, THREAD_PRIORITY_TIME_CRITICAL);
+        unsigned long exit_code = STILL_ACTIVE;
+        while (exit_code == STILL_ACTIVE)
             GetExitCodeThread(handle_, &exit_code);
         CloseHandle(handle_);
         handle_ = 0;

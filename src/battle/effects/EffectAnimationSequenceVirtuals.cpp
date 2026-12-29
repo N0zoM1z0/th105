@@ -1,0 +1,91 @@
+#include "EffectObjectHierarchy.hpp"
+
+using th105::PatternData;
+using th105::FrameData;
+
+void EffectObjectBase::apply_sequence_frame()
+{
+    PatternData *const block = sequence_block;
+    unsigned int const index = frame_index;
+    render_frame = &block->frames[index];
+    frame_timer = 0;
+    frame_duration = render_frame->duration_bits;
+    apply_current_frame();
+}
+
+void EffectObjectBase::set_sequence_frame(short frame)
+{
+    frame_index = frame;
+    apply_sequence_frame();
+}
+
+unsigned char EffectObjectBase::next_sequence_frame()
+{
+    frame_index = (frame_index + 1) % sequence_frame_count;
+    apply_sequence_frame();
+    return frame_index == 0 && sequence_block->suppress_wrap_signal == 0;
+}
+
+void EffectObjectBase::previous_sequence_frame()
+{
+    frame_index = (frame_index + sequence_frame_count - 1) % sequence_frame_count;
+    apply_sequence_frame();
+}
+
+unsigned char EffectObjectBase::next_sequence_block()
+{
+    PatternData *block = sequence_block;
+    if (block->next_block != 0) {
+        ++sequence_index;
+        sequence_time = 0;
+        sequence_block = block->next_block;
+    }
+    block = sequence_block;
+    sequence_frame_count = block->frames.size();
+    set_sequence_frame(0);
+    if (sequence_block->previous_block == 0) {
+        sequence_index = 0;
+        sequence_time = 0;
+        return 1;
+    }
+    return 0;
+}
+
+void EffectObjectBase::previous_sequence_block()
+{
+    PatternData *block = sequence_block;
+    if (block->previous_block != 0) {
+        --sequence_index;
+        sequence_time = 0;
+        sequence_block = block->previous_block;
+    }
+    block = sequence_block;
+    sequence_frame_count = block->frames.size();
+    set_sequence_frame(0);
+}
+
+void EffectObjectBase::select_sequence(short sequence)
+{
+    int const key = current_action;
+    sequence_block = action_tree->find(key)->second;
+    sequence_index = sequence;
+    sequence_time = 0;
+    while (sequence != 0) {
+        --sequence;
+        sequence_block = sequence_block->next_block;
+    }
+    PatternData *const block = sequence_block;
+    sequence_frame_count = block->frames.size();
+    set_sequence_frame(0);
+}
+
+void EffectObjectBase::reset_sequence()
+{
+    sequence_index = 0;
+    sequence_time = 0;
+    int const key = current_action;
+    sequence_block = action_tree->find(key)->second;
+    PatternData *const block = sequence_block;
+    sequence_frame_count = block->frames.size();
+    set_sequence_frame(0);
+}

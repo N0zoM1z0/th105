@@ -1,74 +1,80 @@
-#include "battle/BattleObjectManagerRuntime.hpp"
-#include "engine/RenderModeManager.hpp"
-#include "ui/Title.hpp"
-#include "battle/D3DXEffectInterface.hpp"
+#include "battle/BattleObjectManager.hpp"
+#include "engine/CRenderer.hpp"
+#include "ui/scene/Title.hpp"
+#include "battle/animation/D3DXEffectInterface.hpp"
+#include "engine/D3DRenderStates.hpp"
 
 namespace th105 {
 
-void BattleObjectManager::render_tail_4666a0()
+namespace {
+enum { BATTLE_OVERLAY_FVF = 0x244 }; // XYZRHW, diffuse color, two UV pairs
+}
+
+void BattleObjectManager::render_tail()
 {
-    if (effect_level_f8 == 0xff)
+    if (overlay_transparency == 0xff)
         return;
 
-    if (textures_d8[0] == 0)
-        textures_d8[0] = textures_d8[1];
+    if (overlay_texture_handles[0] == 0)
+        overlay_texture_handles[0] = overlay_texture_handles[1];
 
     unsigned width;
     unsigned height;
-    g_title_resource_manager.get_texture_size(textures_d8[0], &width, &height);
+    g_title_resource_manager.get_texture_size(overlay_texture_handles[0], &width, &height);
 
-    vertices_48[0].x_14 = drift_e0;
-    const float top = drift_e8;
-    vertices_48[0].y_18 = top;
-    const float right = static_cast<float>(640.0 / static_cast<float>(width) + drift_e0);
-    vertices_48[1].x_14 = right;
-    vertices_48[1].y_18 = top;
-    vertices_48[2].x_14 = vertices_48[0].x_14;
-    const float bottom = static_cast<float>(480.0 / static_cast<float>(height) + drift_e8);
-    vertices_48[2].y_18 = bottom;
-    vertices_48[3].y_18 = bottom;
-    vertices_48[3].x_14 = right;
+    overlay_quad[0].u0 = overlay_u0_scroll;
+    const float top = overlay_v0_scroll;
+    overlay_quad[0].v0 = top;
+    const float right = 640.0 / static_cast<float>(width) + overlay_u0_scroll;
+    overlay_quad[1].u0 = right;
+    overlay_quad[1].v0 = top;
+    overlay_quad[2].u0 = overlay_quad[0].u0;
+    const float bottom = 480.0 / static_cast<float>(height) + overlay_v0_scroll;
+    overlay_quad[2].v0 = bottom;
+    overlay_quad[3].v0 = bottom;
+    overlay_quad[3].u0 = right;
 
-    if (textures_d8[1] == 0)
-        textures_d8[1] = textures_d8[0];
-    g_title_resource_manager.get_texture_size(textures_d8[1], &width, &height);
+    if (overlay_texture_handles[1] == 0)
+        overlay_texture_handles[1] = overlay_texture_handles[0];
+    g_title_resource_manager.get_texture_size(overlay_texture_handles[1], &width, &height);
 
-    const float u_right = static_cast<float>(640.0 / static_cast<float>(width) + drift_e4);
-    vertices_48[0].u_1c = u_right;
-    const float v_top = drift_ec;
-    vertices_48[0].v_20 = v_top;
-    const float u_left = drift_e4;
-    vertices_48[1].u_1c = u_left;
-    vertices_48[1].v_20 = v_top;
-    vertices_48[2].u_1c = u_right;
-    const float v_bottom = static_cast<float>(480.0 / static_cast<float>(height) + drift_ec);
-    vertices_48[2].v_20 = v_bottom;
-    vertices_48[3].v_20 = v_bottom;
-    vertices_48[3].u_1c = u_left;
+    const float u_right = 640.0 / static_cast<float>(width) + overlay_u1_scroll;
+    overlay_quad[0].u1 = u_right;
+    const float v_top = overlay_v1_scroll;
+    overlay_quad[0].v1 = v_top;
+    const float u_left = overlay_u1_scroll;
+    overlay_quad[1].u1 = u_left;
+    overlay_quad[1].v1 = v_top;
+    overlay_quad[2].u1 = u_right;
+    const float v_bottom = 480.0 / static_cast<float>(height) + overlay_v1_scroll;
+    overlay_quad[2].v1 = v_bottom;
+    overlay_quad[3].v1 = v_bottom;
+    overlay_quad[3].u1 = u_left;
 
-    g_title_resource_manager.bind_texture(textures_d8[0], 0);
-    g_title_resource_manager.bind_texture(textures_d8[1], 1);
+    g_title_resource_manager.bind_texture(overlay_texture_handles[0], 0);
+    g_title_resource_manager.bind_texture(overlay_texture_handles[1], 1);
 
     float arg0[4] = {0.5f, 0.5f, 1.0f, 1.0f};
-    D3DXEffectInterface *service = effect_40.effect();
+    D3DXEffectInterface *service = effect.effect();
     float arg1[4];
-    int fade = 3 * (255 - static_cast<int>(effect_level_f8));
-    fade >>= 2;
+    int alpha = 3 * (255 - overlay_transparency);
+    alpha >>= 2;
     arg1[2] = 1.0f;
     arg1[3] = 1.0f;
-    const unsigned color = (static_cast<unsigned>(fade) << 24) | 0x00ffffffu;
+    const unsigned color = (alpha << 24) | 0x00ffffffu;
     arg1[0] = 0.5f;
     arg1[1] = 0.5f;
-    vertices_48[3].color_10 = color;
-    vertices_48[2].color_10 = color;
-    vertices_48[1].color_10 = color;
-    vertices_48[0].color_10 = color;
+    overlay_quad[3].diffuse_argb = color;
+    overlay_quad[2].diffuse_argb = color;
+    overlay_quad[1].diffuse_argb = color;
+    overlay_quad[0].diffuse_argb = color;
     service->SetVector("v4Arg0", reinterpret_cast<const D3DXVECTOR4 *>(arg0));
     service->SetVector("v4Arg1", reinterpret_cast<const D3DXVECTOR4 *>(arg1));
     service->CommitChanges();
     service->Begin(0, 0);
     service->BeginPass(0);
-    g_render_mode_manager.submit_primitive(5, 2, vertices_48, 36, 580);
+    g_renderer.submit_primitive(D3DPrimitiveTriangleStrip, 2, overlay_quad,
+                                sizeof(BattleOverlayVertex), BATTLE_OVERLAY_FVF);
     service->EndPass();
     service->End();
 }

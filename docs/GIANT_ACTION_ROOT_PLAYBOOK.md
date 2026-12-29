@@ -134,7 +134,7 @@ accesses and pin every used field with compile-time `offsetof` assertions:
 | `0x73C`, `0x740` | `float` | Per-action work floats (`field_73c`, `field_740`) |
 | `0x750`, `0x751` | `unsigned char` | Charge / guard-effect flags |
 | `0x764..0x76C` | `short` | Story/spell counters |
-| `0x78C` | `short` | `word_78c` |
+| `0x78C`, `0x78E` | two `short`s | `story_effect_phase_done`, `story_effect_resume_requested` |
 | `0x7A0`, `0x7A2` | `short` | Per-frame reset words (`0`, character constant) |
 | `0x7B0..0x7B4` | `short`/`float` | Character-specific state words/floats |
 
@@ -225,7 +225,7 @@ Detailed proofs live in [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS
 `Youmu_dispatch_action_state_vslot28` at `0x00530200` now matches all
 37,692 callable bytes and its complete 38,816-byte envelope under VC8 SP1
 `/O2 /GS- /GR /EHsc /MT`, in unit `gpt-web-youmu-vslot28-full-root`.
-[The source](../src/characters/YoumuActionState.cpp) and its
+[The source](../src/characters/youmu/YoumuActionState.cpp) and its
 [manifest contract](../config/match-units.toml) reproduce four switches,
 707 index bytes, 1,126 relocations and 98/98 instruction/edge-identical owners.
 Callable SHA-256 is
@@ -615,7 +615,7 @@ in minutes.
    `sequence_index_13e` CSE into `cx` across six cases (`801`, `807`, `820`,
    `821`, `853`, `854`) and blocked `mov al, [esi+0x113]` / `fstp [esi+0x120]`
    scheduling in `903`. Using the typed `color_b_10c..color_a_10f` fields in
-   [AnimationSpriteState.hpp](../src/battle/AnimationSpriteState.hpp) fixed all
+   [AnimationSpriteState.hpp](../src/battle/animation/AnimationSpriteState.hpp) fixed all
    seven cases immediately (verified byte-neutral on all exact consumers).
 3. **Never introduce `short const sequence = sequence_index_13e;` unless target
    actually jump-threads it.**
@@ -666,9 +666,8 @@ Two consequences:
 So when every such site already matches, the temporaries created before them
 probably match the original too, and a remaining difference elsewhere should
 come from labels or late passes. To find where an order changes, watch one
-`OPADD` across the PreLower steps with
-`build/udonge-headmerge-work/opsteps.gdb`, and print the sort keys with
-`sortkey.gdb`. Reimu 908's add has the keys `0103075A` and `01030756` both
+`OPADD` across the PreLower steps in GDB and print the sort keys (the scratch
+scripts used for this were not kept). Reimu 908's add has the keys `0103075A` and `01030756` both
 before and after the 848 split. The two subtrees trade keys, which means their
 leaf symbol numbers traded places. Such a flip cannot be fixed at the
 flipped site; the statements that create temporaries earlier in the function

@@ -9,14 +9,13 @@ local comparison of the real standard-library provider.
 
 ## Provider and native ownership
 
-The existing `SceneResourceBootstrap.cpp` defines the polymorphic
-`SceneBootstrapInputEx` record, asserts its 0x68-byte size, and declares the
-actual input vector. Its setup loop assigns profiles and publishes pointers to
-that vector's elements. The separately proven static lifetime of the same
-container is documented in `INPUT_TABLE_LIFETIME_2026_11_01.md`.
+`MenuInputRuntime.cpp` owns the vector of 0x68-byte `CInputManagerEx` records
+formerly called `SceneBootstrapInputEx`. The setup loop in
+`SceneResourceBootstrap.cpp` assigns profiles and publishes pointers to its
+elements. See [the input-table lifetime proof](INPUT_TABLE_LIFETIME_2026_11_01.md).
 
-`ResultInputRecordAccess.cpp` now instantiates only the non-const subscript
-member of that existing vector type. There is no new record-size surrogate,
+`ResultInputRecordAccess.cpp` instantiates only the non-const subscript member
+of that vector type. There is no new record-size surrogate,
 hand-written guard, compiler flag change, or synthetic calling convention.
 Under the pinned VC8 SP1 compiler it emits exactly 59 bytes, with a single
 REL32 operand at +0x2A calling `_invalid_parameter_noinfo` at `0x68A143`.

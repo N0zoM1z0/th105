@@ -1,5 +1,9 @@
 # Fighter spell-back texture handles
 
+This note records the original recovery. The
+[current fighter spell background checkpoint](SEMANTIC_HISTORY.md#fighters-own-spell-background-handles-and-a-signed-overlay-timer)
+uses the actual deque and matches the character destructor, including its EH.
+
 `Fighter::initialize_fighter_spell_resources` at `0x463070` loads up to ten
 `back/spell%03d.bmp` textures and appends each nonzero handle to the deque at
 Fighter `+0x68C`. `0x45F560` selects a handle from the same deque and publishes

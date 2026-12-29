@@ -1,0 +1,45 @@
+#include "ResultMenu.hpp"
+
+#include "input/InputManager.hpp"
+#include "battle/scenario/ScenarioEventNameResolver.hpp"
+#include "input/MenuInput.hpp"
+#include "ui/menu/MenuSceneData.hpp"
+#include <windows.h>
+
+namespace th105 {
+
+void CMenuResult::refresh_selected_character()
+{
+    char path[260];
+
+    g_title_resource_manager.release_texture(texture);
+    if (selected_character != 15) {
+        wsprintfA(path, scenario_stand_path_format, character_key_to_name(selected_character));
+        texture = g_title_resource_manager.load_texture(path, 0, 0).value;
+        if (texture != 0) {
+            character_sprite.set_texture(texture, 0, 0, 0x200, 0x1E0);
+            character_sprite.set_color(0xFF808080);
+        }
+    }
+
+    if (!initialized[selected_character]) {
+        initialized[selected_character] = true;
+        ResultList *list = &results[selected_character];
+        list->set_player_character(selected_character);
+        list->populate();
+    }
+
+    if (results[selected_character].item_count() != 0) {
+        int count = results[selected_character].item_count();
+        if (g_active_menu_input != 0)
+            result_cursor.input_counter = &g_active_menu_input->hold.vertical;
+        else
+            result_cursor.input_counter = 0;
+        result_cursor.selection = 0;
+        result_cursor.window_start = 0;
+        result_cursor.item_count = count;
+        result_cursor.page_size = 16;
+    }
+}
+
+} // namespace th105

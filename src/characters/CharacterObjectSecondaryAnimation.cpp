@@ -1,30 +1,22 @@
-#include "CharacterObjectEffects.hpp"
+#include "battle/animation/SecondaryAnimationRender.hpp"
+#include "characters/CharacterObject.hpp"
 #include "AnimationSequenceVirtuals.hpp"
 
 #include <map>
 
-namespace th105 {
+using namespace th105;
 
-void CharacterObjectEffectEmitter::replace_secondary_animation(
-    int key, float half_width, int subdivision_count,
-    int band_count, int blend_mode)
+void CharacterObject::replace_secondary_animation(short key, float half_width,
+                                                  int sample_span_limit, int subdivisions_per_span,
+                                                  int blend_mode)
 {
-    {
-        if (secondary_renderer_338)
-            delete secondary_renderer_338;
-        secondary_renderer_338 = new SecondaryAnimationRenderRuntimeView;
-    }
+    if (secondary_renderer)
+        delete secondary_renderer;
+    secondary_renderer = new SecondaryAnimation;
 
-    key = static_cast<short>(key);
-    // A real temporary checked iterator lets VC8 reuse the completed new
-    // expression's cleanup slot. An explicit out-parameter facade does not.
-    AnimationSequenceBlock *const block =
-        sequence_tree_160->find(key)->second;
-    AnimationSequenceFrame &frame = block->records_00[0];
-    secondary_renderer_338->initialize(
-        reinterpret_cast<SecondaryAnimationOwnerRuntimeView *>(this),
-        reinterpret_cast<const SecondaryAnimationFrameRuntimeView *>(&frame),
-        half_width, subdivision_count, band_count, blend_mode);
+    // A temporary checked iterator.
+    PatGroup *const block = attack_state.action_tree->find(key)->second;
+    CharacterFrameData &frame = block->records[0];
+    secondary_renderer->initialize(this, &frame, half_width, sample_span_limit,
+                                   subdivisions_per_span, blend_mode);
 }
-
-} // namespace th105

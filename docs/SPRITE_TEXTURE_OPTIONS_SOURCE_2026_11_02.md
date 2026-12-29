@@ -24,7 +24,7 @@ cef4fe718e7b4a273a2644a8a1a781a6412fdb70a7e0f8bdd31c27471990e3af.
 
 ## Source and bounded observation
 
-src/ui/SpriteTextureOptions.cpp defines the existing real CSprite virtual.
+src/ui/design/SpriteTextureOptions.cpp defines the existing real CSprite virtual.
 Signed rectangle dimensions and pivots are converted and stored before the
 texture-size query. The query receives manager 0x702798 and the original handle;
 width and height outputs reuse consumed argument storage. Corresponding signed

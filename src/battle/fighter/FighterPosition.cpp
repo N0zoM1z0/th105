@@ -1,0 +1,35 @@
+#include "battle/collision/Collision.hpp"
+#include "battle/fighter/FighterPosition.hpp"
+
+namespace th105 {
+
+void __fastcall integrate_and_clamp_fighter_position(Character *fighter)
+{
+    if (fighter->attack_state.hit_stop != 0 || fighter->attack_state.opponent->time_stop != 0) {
+        return;
+    }
+
+    const float delta_x = (fighter->facing) *
+                          (fighter->body_overlap_x + fighter->velocity_x +
+                           fighter->attack_state.opponent->outgoing_push_x) *
+                          fighter->horizontal_movement_scale;
+
+    const signed char edge = fighter->classify_fighter_x_boundary();
+    if (0.0 <= delta_x * edge && !fighter->stage_surface_blocks_x_move(delta_x)) {
+        fighter->position_x += delta_x;
+    }
+
+    if (fighter->position_x < 40.0f) {
+        fighter->position_x = 40.0f;
+    }
+    if (fighter->position_x > 1240.0f) {
+        fighter->position_x = 1240.0f;
+    }
+
+    fighter->position_y += fighter->vertical_movement_scale * fighter->velocity_y;
+    if (is_y_at_or_below_stage_surface(fighter)) {
+        fighter->position_y = stage_surface_height_at_x(fighter);
+    }
+}
+
+} // namespace th105

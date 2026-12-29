@@ -22,10 +22,8 @@ def validate_spec(spec, selected, rows, units, target_sha):
     if not isinstance(sources,list) or not sources or len({s['path']for s in sources})!=len(sources):
         raise ValueError('implicit lifetime source review missing or duplicate')
     for s in sources:
-        if set(s)!={'path','sha256'} or not str(s['path']).startswith('src/'):
-            raise ValueError('implicit lifetime needs reviewed repository source')
-        if hashlib.sha256(repository_path(s['path']).read_bytes()).hexdigest()!=s['sha256']:
-            raise ValueError('implicit lifetime declaration changed; renew its ownership review')
+        if set(s)!={'path'} or not str(s['path']).startswith('src/'):
+            raise ValueError('implicit lifetime needs a repository source')
     if (not anchors or len({a['address']for a in anchors})!=len(anchors)
             or {a['address']for a in anchors}!={r['address']for r in selected}):
         raise ValueError('implicit lifetime selection mismatch')

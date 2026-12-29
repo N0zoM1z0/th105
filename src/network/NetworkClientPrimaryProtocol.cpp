@@ -1,100 +1,60 @@
-#include "NetworkSimplePackets.hpp"
-#include "NetworkSendState.hpp"
-#include "NetworkWinsockSendClient.hpp"
-#include "NetworkInputDelayQueue.hpp"
-#include "../engine/CriticalSectionWrapper.hpp"
-#include "NetworkInputPacket.hpp"
-#include "NetworkBaseMembers.hpp"
+#include "network/packets/NetworkSimplePackets.hpp"
+#include "../engine/CCriticalSection.hpp"
+#include "network/packets/NetworkInputPacket.hpp"
+#include "NetworkOwners.hpp"
 
 #include <stddef.h>
+#include "network/transport/NetworkWinsockOwner.hpp"
 
 template short &std::deque<short>::front();
 
 namespace th105 {
 
-struct CNetworkClientPrimaryProtocolView {
-    unsigned char send_state_ready();
-    bool send_if_needed();
-    int send_delay(unsigned char value);
-
-    unsigned char reserved_000[0x48];
-    CriticalSectionWrapper critical_048;
-    ScenePacket0C packet_064;
-    ScenePacket0C packet_070;
-    unsigned char reserved_07c[4];
-    unsigned char reserved_080;
-    unsigned char delay_081;
-    unsigned char reserved_082[0x0e];
-    InputPacket24 input_packet_090;
-    unsigned char reserved_0b4[0x2f3];
-    unsigned char pending_3a7;
-    unsigned char reserved_3a8[0x0c];
-    NetworkWinsockSendClientView send_3b4;
-    unsigned char buffer_5b4[0x50];
-};
-
-unsigned char CNetworkClientPrimaryProtocolView::send_state_ready()
+unsigned char CNetworkClient::disconnected()
 {
-    int state = reinterpret_cast<NetworkSendStateView *>(&send_3b4)->status();
-    if (state == 0)
+    int state = transport.status();
+    if (state == TransportConnected)
         return false;
-    if (state == 2)
+    if (state == TransportContacting)
         return false;
-    return state != 3;
+    return state != TransportJoinPending;
 }
 
-bool CNetworkClientPrimaryProtocolView::send_if_needed()
+// Keep sending the last input until the server's terminate packet arrives.
+unsigned char CNetworkClient::finish_session()
 {
-    CriticalSectionWrapper *critical = &critical_048;
+    CCriticalSection *critical = &packet_lock;
     critical->enter();
-    const unsigned char pending = pending_3a7;
+    const unsigned char pending = terminated;
     critical->leave();
     if (pending)
         return true;
 
     critical->enter();
-    NetworkPacketBase8 *packet = &input_packet_090;
-    unsigned char *buffer = buffer_5b4;
-    send_3b4.send_client(
-        buffer, packet->serialize(buffer), 0x50, &packet->result_004.value);
+    IPacket *packet = &input_packet;
+    unsigned char *buffer = packet_buffer;
+    transport.send_client(buffer, packet->serialize(buffer), 80, &packet->result.value);
     critical->leave();
     return false;
 }
 
-int CNetworkClientPrimaryProtocolView::send_delay(unsigned char value)
+void CNetworkClient::update_delay(int value)
 {
-    delay_081 = value;
-    NetworkDelayPacket12 packet;
-    NetworkDelayPacket12 *request = &packet;
-    request->delay_008 = value;
-    return send_3b4.send_client(
-        buffer_5b4, request->serialize(buffer_5b4), 0, 0);
+    delay = value;
+    CDPP_DELAY packet;
+    CDPP_DELAY *request = &packet;
+    request->delay = value;
+    transport.send_client(packet_buffer, request->serialize(packet_buffer), 0, 0);
 }
 
-void NetworkInputDelayQueueView::advance_delay_queue()
+void NetworkInputEndpoint::advance_delay_queue()
 {
-    if (queue_068.live_count_10 != 0) {
-        ShortDeque8 *queue = &queue_068;
-        injected_mask_060 = *queue->front_checked();
-        if (queue->live_count_10 != 0) {
-            ++queue->head_0c;
-            if (queue->block_capacity_08 * 8 <= queue->head_0c)
-                queue->head_0c = 0;
-            --queue->live_count_10;
-            if (queue->live_count_10 == 0)
-                queue->head_0c = 0;
-        }
+    if (delayed_inputs.size() != 0) {
+        input.injected_mask = delayed_inputs.front();
+        delayed_inputs.pop_front();
     }
 }
 
-typedef char NetworkDelayPacket12_size[sizeof(NetworkDelayPacket12) == 0x0c ? 1 : -1];
-typedef char ClientCriticalOff[
-    offsetof(CNetworkClientPrimaryProtocolView, critical_048) == 0x48 ? 1 : -1];
-typedef char ClientDelayOff[
-    offsetof(CNetworkClientPrimaryProtocolView, delay_081) == 0x81 ? 1 : -1];
-typedef char ClientSendOff[
-    offsetof(CNetworkClientPrimaryProtocolView, send_3b4) == 0x3b4 ? 1 : -1];
-typedef char ClientBufferOff[
-    offsetof(CNetworkClientPrimaryProtocolView, buffer_5b4) == 0x5b4 ? 1 : -1];
+typedef char CDPP_DELAY_size[sizeof(CDPP_DELAY) == 0x0c ? 1 : -1];
 
 } // namespace th105
