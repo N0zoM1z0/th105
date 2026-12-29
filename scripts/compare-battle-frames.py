@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Compare battle frame traces from scripts/trace-battle-frames.py.
 
-Frames are keyed by round and frame counter (the counter restarts each
-round). Every frame both traces captured must hold identical values; a run
-that skipped a frame the reference caught is not a difference. The default
-comparison exits 1 when a common frame differs or there are no common frames.
+Frames are keyed by the local phase counter and the number of counter resets
+observed in the trace. The diagnostic's "round" label counts these resets,
+which can occur at phase transitions within a round. Shared frames must agree;
+frames missing from one trace are not differences. By default, the comparison
+exits 1 when a common frame differs or there are no common frames.
 With --min-common-frames, inconclusive comparisons exit 2 if no compared run
 has a confirmed difference.
 """

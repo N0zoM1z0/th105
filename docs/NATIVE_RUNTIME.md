@@ -5,10 +5,10 @@ and battles, a Story run through the ending, and network play and spectating.
 The tested EXE had SHA-256
 `5813b34987aeac4005952377c36a8ad549b1d94dc65cac12d59556f4882293d8`.
 A repeat build at that checkpoint differed only in the PE timestamp. That
-observation does not apply to arbitrary later links. The screenshots and most
-traces named below were local artifacts and have since been removed. For the
-current frame-by-frame check, see the
-[runtime trace](SEMANTIC_RECONSTRUCTION.md#acceptance).
+observation does not apply to later links. The screenshots and traces from
+that run were local artifacts. For the current replay procedure and results,
+see the [runtime trace](SEMANTIC_RECONSTRUCTION.md#acceptance) and
+[semantic follow-up](SEMANTIC_FOLLOW_UP.md#replay-coverage).
 
 ## Build and run
 
@@ -50,18 +50,17 @@ original shows the same boxes in the same places.
 
 ## Verified behavior
 
-- **Offline modes** (`build/game-link/run/rebuilt-cnizbhll/screens/`, base
-  data): Result menu with paging and detail, Music Room, Practice on Youkai
-  Mountain with a weather change, return to character select from the pause
+- **Offline modes** (base data): Result menu with paging and detail, Music
+  Room, Practice on Youkai Mountain with a weather change, return to character
+  select from the pause
   menu and a second match (Suika vs Remilia, Scarlet Devil Mansion), a full
   VS Com match through the win quote, Result and replay prompt back to
   character select, the Replay menu, an Arcade loss, and a Story battle loss
   through the Continue prompt into a continued battle. The session ran about
-  25 minutes and exited with status 0. The original
-  (`reference-screens/`) matches every compared screen, including the replay
-  save: without `configex.ini` both report success and write nothing, because
-  the default name `Replay/replay/<date>_<a>_<b>.rep` needs a `replay`
-  subfolder. The installation's `configex.ini` names files directly under
+  25 minutes and exited with status 0. The original matched every screen
+  compared. Without `configex.ini` both report a successful replay save but
+  write nothing: the default `Replay/replay/<date>_<a>_<b>.rep` needs a `replay`
+  subfolder. The installation's `configex.ini` writes files directly under
   `Replay/`.
 - **Replays across executables** (`build/game-link/run/rebuilt-install-replays/`):
   stages built from the whole installation (`th105a/b/c.dat`, `configex.ini`,
@@ -81,12 +80,10 @@ original shows the same boxes in the same places.
   rounds of scripted inputs including spell cards: HP, spirit orbs, the hand
   and positions agree in simultaneous screenshots. The game's single-instance
   mutex needs a second Wine prefix (`.analysis/game-link-smoke-wine-peer`) and
-  a second Xvfb display for the client; `launch_scan.py` there launches a
-  stage as a child process so its memory can be read after a crash. In
-  `spectate/`, a third native instance (prefix
-  `.analysis/game-link-smoke-wine-watch`, display `:94`) declined to fight,
-  joined as a spectator and showed the native host's match into round two
-  with the same HP, hand, orbs and positions, a fraction of a second behind.
+  a second Xvfb display for the client. A third native instance with a
+  separate Wine prefix joined as a spectator and showed the native host's
+  match into round two with the same HP, hand, orbs and positions, a fraction
+  of a second behind.
 - **Story mode to the end** (`build/game-link/run/rebuilt-story/`): Reimu's
   story with patch data, through the battles with Marisa, Alice, Komachi,
   Aya, Iku and Tenshi's multi-phase final, the ending, staff roll, END card,
@@ -102,8 +99,7 @@ original shows the same boxes in the same places.
   `pose_history.at(10)` every frame. The game ran on and exited with status 0.
   The earlier link left the deque empty, and that read would have thrown.
   Spell declaration is B+C, the D key by default; C alone is a strong shot.
-- **Menus** (`rebuilt-youmu-spell/screens/e*.png`): Config, Profile, deck
-  construction with a save, and key config.
+- **Menus:** Config, Profile, deck construction with a save, and key config.
 
 The executable, original data, screenshots and traces are local artifacts,
 not repository inputs or exact-match receipts.

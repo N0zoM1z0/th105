@@ -13,30 +13,35 @@ workspace; it would also remove ignored inputs.
 | --- | --- |
 | `game-link/local-data/` | Linux-local copies of the DATs, including patch data; `/mnt/d` is very slow ([native runtime](NATIVE_RUNTIME.md)) |
 | `game-link/smoke-fixture/` | configuration, profiles and the five replays for `scripts/semantic/replay_smoke.py`; not reproducible |
-| `game-link/application/` | current native build; the vtable and binding audits in the gate read its EXE, map and objects |
-| `game-link/run/` | saves, replays and logs of launcher and playtest stages |
+| `game-link/application/th105-game.exe` and `.map` | current linked pair; the runtime and native audits use the image and map |
+| `game-link/run/` | unique saves, replays and useful launcher or playtest evidence |
+| `game-link/smoke-run/` and `semantic-follow-up/` | keep current frame and story traces; discard copied images and superseded diagnostic runs |
 | `gpt-6.2-sol-package-opener/` | GDB probes for the one function that is not exact ([note](PACKAGE_FILE_ENTRY_2026_10_19.md)) |
 | `tools/` and the files below | compiler diagnostics |
 
 ## Disposable
 
-Everything else is reproducible or superseded, including `match-units/`,
-`origin-anchors/`, `semantic/` (folding scratch), `game-link/variants/` and
-`game-link/smoke-run/`. Old native builds, traces, screenshots and sweep outputs
-were removed on 2026-12-23 and 2026-12-24, so dated notes may cite files that no
-longer exist. Use `config/match-units.toml` to rebuild a comparison; do not
-substitute an unrelated image. `compare-linked-unit.py` reads an existing DLL
-and map and does not rebuild them.
+Unit objects and reports in `match-units/`, generated origin proofs,
+superseded native variants, and staged copies of replay inputs can be removed
+when no active comparison uses them. Keep any private probe source or special
+compiler context still needed to reproduce an open result. Dated notes may
+refer to local files that have since been removed. Use `config/match-units.toml`
+to rebuild a missing comparison; `compare-linked-unit.py` only reads the
+linked DLL and map.
+
+`game-link/application/obj/` is a reproducible native compile cache. The native
+audits do not read those object files. If the cache is removed, run the default
+`probe-game-link.py` build before using `--variant` or reusing `link.rsp`.
 
 `scripts/semantic/check_same_code.sh` needs a base image at
 `build/semantic/base.{exe,map}`. Create the directory and copy a relocatable
 relink there before a change that must leave the game's code identical.
 
-Keep a traced EXE with its own map. Do not interpret an old trace with a new
-map, or symlink a writable stage executable to the pinned target. Use separate
-game-specific Wine prefixes for the local host
-(`.analysis/game-link-smoke-wine`) and client (`-peer`), and delete any extra
-prefix made for a test once it ends.
+Keep the EXE and map from the same link. Once field values have been captured,
+comparing the text traces no longer needs the staging copies. Do not symlink a
+writable stage executable to the pinned target. Keep the repository's separate
+Wine prefixes for local host (`.analysis/game-link-smoke-wine`) and client
+(`-peer`) tests.
 
 The CSV image and its range proof are rebuilt with:
 
@@ -54,9 +59,10 @@ affected function.
 
 ## Where the space goes
 
-Most of the checkout's 3.5 GB is kept on purpose: the local DAT copies
-(1.1 GB), the pinned compiler's Wine prefix and the host and client game
-prefixes (about 0.6 GB each), and the current native build (0.3 GB). The DAT copies are needed by the replay smoke check and the launcher; confirm an original installation is still available before removing them. The client prefix is only needed for two-player network checks. The six `.analysis/gptweb_*_wt` worktrees hold uncommitted files.
+The largest retained paths are the local DATs and the pinned compiler and game
+Wine prefixes. The replay smoke check needs the DATs, and using Linux-local
+copies avoids WSL archive loading delays. Private `.analysis` worktrees can
+hold uncommitted files; do not treat them as build caches.
 
 ## Compiler diagnostics
 

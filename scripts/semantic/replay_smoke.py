@@ -8,9 +8,9 @@ build/game-link/smoke-fixture (config.dat, configex.ini, score.dat, Profile/ and
 the replays in Replay/). The rebuilt image is the default application build.
 No sound reaches the host: Wine's ALSA output goes to a null device. Disabling
 the audio drivers altogether makes TH105 exit. Allow about two minutes per
-replay, and do not build TH105 at the same time: under load the tracer can read
-a torn frame, which shows up as an isolated one-frame difference. Rerun that
-replay by name to confirm before investigating.
+replay and do not build TH105 at the same time. The tracer checks for completed
+frames; an inadequate capture is inconclusive. Rerun a differing fixture by
+name before investigating.
 """
 import os
 from pathlib import Path

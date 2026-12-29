@@ -8,9 +8,9 @@ rejected trials.
 
 ## Current state
 
-Work is on branch `semantic-readable`. Check `git status -sb` against its
-remote, and push only when asked. Both planned stages are finished: exact
-reconstruction, apart from one function, and the semantic readability pass.
+Exact reconstruction is complete apart from one function, and the semantic
+readability pass is finished. Check `git status -sb` before starting a new
+batch, and push only when asked.
 
 - **Exact:** 1729 of 1730 authored functions compare exact. A cold replay of all
   810 units passed at `f821c1ce`. The second census after it changed only
@@ -109,7 +109,7 @@ A link, normalized comparison or playtest does not replace the strict unit
 comparison.
 
 Two slower checks cover the ledgers' origin decisions and the tools. Basic CI
-runs neither; each takes tens of minutes, and neither is clean (next section).
+runs neither. Both are slow and have the known failures listed above.
 
 ```sh
 scripts/repo-python scripts/function-origins.py --check
@@ -127,7 +127,7 @@ a missing file for that rule.
 git diff --check
 nice -n 8 scripts/repo-python scripts/semantic/replay_changed.py --jobs 12
 nice -n 8 scripts/repo-python scripts/probe-game-link.py --jobs 12    # ends "link: 0"
-git add -A src docs config scripts
+# Stage only the files changed by this batch.
 scripts/semantic/gate.sh                                             # then commit
 ```
 
@@ -136,10 +136,10 @@ scripts/semantic/gate.sh                                             # then comm
   selects every consuming unit.
 - Do not edit sources while a replay or link runs; they compile the tree as
   they find it.
-- `scripts/repo-python scripts/semantic/replay_smoke.py` plays five recorded
-  battles in the original and the rebuild and compares frames. Run it when
-  non-exact code can have changed, with no TH105 build running. An isolated
-  one-frame difference under load is a torn sample; rerun that replay.
+- `scripts/repo-python scripts/semantic/replay_smoke.py` compares common
+  completed frames from five recorded battles. Run it when non-exact code can
+  have changed, with no TH105 build running. A short capture is inconclusive;
+  rerun a difference before deciding whether it is a sampling issue.
 - A rename must not change code. To settle that independently of machine load,
   link the old and new sources with `--relocatable` under two `--variant`
   names and run `scripts/semantic/compare_game_code.py OLD.exe NEW.exe

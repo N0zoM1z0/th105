@@ -101,9 +101,9 @@ attest it with `scripts/check-ida-mcp.py` before using its xrefs.
   bindings, and deletes the view. It stops, writing nothing, on a member or
   helper it cannot resolve; `--dry-run` lists those. `fold_one.sh OWNER VIEW
   [SOURCE]` runs it and replays the folded unit.
-- `scripts/semantic/old_new_diff.sh SOURCE OLD_SYMBOL NEW_SYMBOL` compiles
-  HEAD's and the working copy of a source and diffs one function. HEAD's
-  view version was exact, so the diff is the defect.
+- `scripts/semantic/old_new_diff.sh SOURCE OLD_SYMBOL NEW_SYMBOL` compares the
+  normalized disassembly from HEAD and the working copy. Use a known exact
+  HEAD as the baseline, then confirm any fix with the strict unit comparison.
 - `scripts/semantic/drop_dead_views.py [--dry-run] [--any-class]` deletes
   view classes no source line uses any more (clusters that only name each
   other included), with their checks and bindings.
