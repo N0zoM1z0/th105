@@ -5,7 +5,8 @@ The stage directory holds th105.exe and the game files (see
 scripts/run-game.py). Drive the game yourself, for example to play a replay;
 whenever the battle frame counter advances, the tracer records both
 fighters' state and the RNG word. A snapshot is kept only when three reads
-1 ms apart agree, so a frame caught mid-update is skipped rather than logged.
+1 ms apart agree and the presentation tick has completed the local frame.
+This excludes snapshots from a stalled update even if their values stay still.
 Compare traces with scripts/compare-battle-frames.py.
 
 Addresses come from the native link map (--map) or are the pinned 1.06a
@@ -23,17 +24,19 @@ import time
 
 from shared_runtime import ROOT, command
 
-ORIGINAL = {'scene': 0x007028D0, 'renderer': 0x006FBCA4, 'mt_index': 0x006FA1FC, 'mt_state': 0x006FDEF0}
+ORIGINAL = {'scene': 0x007028D0, 'renderer': 0x006FBCA4, 'battle_tick': 0x006FBC98,
+            'mt_index': 0x006FA1FC, 'mt_state': 0x006FDEF0}
 MAP_SYMBOLS = {
     'scene': ('?g_application_state@th105@@3UApplicationState@1@A', 0xB0),
     'renderer': ('?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A', 0),
+    'battle_tick': ('?g_battle_frames@th105@@3HA', 0),
     'mt_index': ('?g_mt19937_index@th105@@3HA', 0),
     'mt_state': ('?g_mt19937_state@th105@@3PAIA', 0),
 }
 # Fighter fields: name, offset, struct format. Floats compare as raw bits.
 FIELDS = [('x', 0xEC, 'I'), ('y', 0xF0, 'I'), ('vx', 0xF4, 'I'), ('vy', 0xF8, 'I'), ('ax', 0xFC, 'I'),
           ('ay', 0x100, 'I'), ('facing', 0x104, 'B'), ('action', 0x13C, 'h'), ('sequence', 0x13E, 'h'),
-          ('frame', 0x140, 'h'), ('timer', 0x142, 'h'), ('hp', 0x174, 'h'), ('hits', 0x178, 'i'),
+          ('frame', 0x140, 'h'), ('timer', 0x142, 'h'), ('hp', 0x174, 'h'), ('round_damage', 0x178, 'i'),
           ('result', 0x180, 'I'), ('c482', 0x482, 'h'), ('c484', 0x484, 'h'), ('c486', 0x486, 'h'),
           ('c488', 0x488, 'h'), ('g48c', 0x48C, 'h'), ('state4b8', 0x4B8, 'i'), ('xs', 0x4DC, 'I'),
           ('ys', 0x4E0, 'I'), ('c558', 0x558, 'h'), ('s55a', 0x55A, 'b'), ('f6b4', 0x6B4, 'i')]
@@ -95,12 +98,14 @@ def trace(process, at: dict, out: Path, status: Path | None) -> None:
         return struct.unpack('<I', mem.read(4))[0]
 
     def snapshot(mem):
+        completed_tick = u32(mem, at['battle_tick'])
         manager = u32(mem, at['renderer'])
         if not manager:
             return None
         mem.seek(manager)
-        head = mem.read(0x14)
+        head = mem.read(0x8C)
         counter = struct.unpack_from('<I', head, 4)[0]
+        phase = struct.unpack_from('<I', head, 0x88)[0]
         fighters = struct.unpack_from('<II', head, 0xC)
         if not all(fighters):
             return None
@@ -111,10 +116,13 @@ def trace(process, at: dict, out: Path, status: Path | None) -> None:
             values += [struct.unpack_from('<' + kind, raw, offset)[0] for _, offset, kind in FIELDS]
         index = u32(mem, at['mt_index'])
         values += [index, u32(mem, at['mt_state'] + 4 * (index % 624))]
-        return counter, tuple(values)
+        if u32(mem, at['battle_tick']) != completed_tick:
+            return None
+        return (manager, phase, counter, completed_tick), tuple(values)
 
     fields = [f'{side}.{name}' for side in ('p1', 'p2') for name, _, _ in FIELDS] + ['mt_index', 'mt_word']
-    frames, last_scene, last_counter, pid = 0, None, None, None
+    frames = 0
+    last_scene = last_stamp = previous_stamp = phase_tick = pid = None
     with out.open('w', buffering=1) as log:
         log.write('# frame ' + ' '.join(fields) + '\n')
         while process.poll() is None:
@@ -130,19 +138,36 @@ def trace(process, at: dict, out: Path, status: Path | None) -> None:
                         if status:
                             status.write_text(str(scene))
                     if scene != BATTLE_SCENE:
+                        last_stamp = previous_stamp = phase_tick = None
                         time.sleep(0.05)
                         continue
                     first = snapshot(mem)
-                    if not first or first[0] == last_counter:
+                    if not first:
+                        time.sleep(0.002)
+                        continue
+                    stamp, values = first
+                    _, _, counter, tick = stamp
+                    # The dispatcher increments the local counter before simulation;
+                    # presentation increments the global tick after it. Phase entry
+                    # resets only the local counter, so learn the offset per phase.
+                    same_phase = (previous_stamp is not None and stamp[:2] == previous_stamp[:2]
+                                  and counter >= previous_stamp[2] and tick >= previous_stamp[3])
+                    if not same_phase:
+                        phase_tick = None
+                    if counter == 0 or (same_phase and counter == previous_stamp[2]
+                                        and tick == previous_stamp[3] + 1):
+                        phase_tick = tick - counter
+                    previous_stamp = stamp
+                    if phase_tick is None or tick - counter != phase_tick or stamp == last_stamp:
                         time.sleep(0.002)
                         continue
                     time.sleep(0.001)
                     second = snapshot(mem)
                     time.sleep(0.001)
                     if first == second == snapshot(mem):
-                        last_counter = first[0]
+                        last_stamp = stamp
                         frames += 1
-                        log.write(f'{first[0]} ' + ' '.join(map(str, first[1])) + '\n')
+                        log.write(f'{counter} ' + ' '.join(map(str, values)) + '\n')
             except (OSError, struct.error):
                 pid = None
             time.sleep(0.002)

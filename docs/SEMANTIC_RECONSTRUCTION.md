@@ -211,11 +211,14 @@ matrix.
 
 `scripts/semantic/replay_smoke.py` does this for five recorded battles. It
 stages both executables with the local DATs and the fixture in
-`build/game-link/smoke-fixture/`, drives the menus under Xvfb and compares every
-captured frame. It never plays sound on the host: Wine's ALSA output goes to a
-null device, because disabling the audio drivers makes TH105 exit. Do not build
-TH105 while it runs; under load the tracer can read a torn frame, which appears
-as an isolated one-frame difference. Rerun that replay by name to confirm.
+`build/game-link/smoke-fixture/` and drives the menus under Xvfb. Each run must
+capture at least 1,000 frames. The smoke check requires matching trace fields
+and at least 900 common frames; all common values must agree. A short trace is
+inconclusive. The tracer uses the phase-local counter and the presentation tick
+to reject samples from a frame that has started but not completed. Wine's ALSA
+output goes to a null device, because disabling the audio drivers makes TH105
+exit. Do not build TH105 while it runs. If a replay differs, rerun it by name
+before investigating the reported frames.
 
     scripts/repo-python scripts/semantic/replay_smoke.py [NAME_SUBSTRING...]
 

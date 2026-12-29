@@ -26,6 +26,8 @@ WORK = ROOT / 'build/game-link/smoke-run'
 BUILD = ROOT / 'build/game-link/application'
 DATA = ROOT / 'build/game-link/local-data'
 DISPLAY = ':193'
+CAPTURE_FRAMES = 1000
+MIN_COMMON_FRAMES = 900  # Allow some missed samples in the roughly 1000-frame window.
 
 
 def stage(role, replay):
@@ -76,6 +78,7 @@ def press(env, name, pause=0.7):
 def play(role, replay, env):
     directory = stage(role, replay)
     out, status = WORK / f'{replay.stem}.{role}.log', WORK / 'status'
+    out.unlink(missing_ok=True)
     status.unlink(missing_ok=True)
     source = ['--original'] if role == 'original' else ['--map', str(WORK / 'th105-game.map')]
     tracer = subprocess.Popen(
@@ -108,10 +111,16 @@ def play(role, replay, env):
             press(env, 'z', 1.5)
         assert wait_for('5', 90), f'no battle, scene {scene()!r}'
         end = time.time() + 120
-        while time.time() < end and tracer.poll() is None:
-            if out.exists() and sum(1 for _ in out.open()) > 1000:
+        frames = 0
+        while time.time() < end:
+            if out.exists():
+                with out.open() as trace:
+                    frames = sum(line[0].isdigit() for line in trace)
+            if frames >= CAPTURE_FRAMES or tracer.poll() is not None:
                 break
             time.sleep(2)
+        if frames < CAPTURE_FRAMES:
+            raise AssertionError(f'{role} capture inconclusive: {frames}/{CAPTURE_FRAMES} frames')
     finally:
         stop_own_processes()
         try:
@@ -160,7 +169,8 @@ def main():
             rebuilt = play_on_display('rebuilt', replay, env)
             result = subprocess.run(
                 [str(ROOT / 'scripts/repo-python'), str(ROOT / 'scripts/compare-battle-frames.py'),
-                 str(original), str(rebuilt)], capture_output=True, text=True)
+                 '--min-common-frames', str(MIN_COMMON_FRAMES), str(original), str(rebuilt)],
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
             print(result.stdout.strip(), flush=True)
             failed += result.returncode != 0
         except AssertionError as error:
