@@ -1,5 +1,6 @@
 #include "battle/effects/EffectIds.hpp"
 #include "characters/FighterCommandBits.hpp"
+#include "characters/SpawnParams.hpp"
 #include "battle/collision/Collision.hpp"
 #include "battle/WeatherIds.hpp"
 #include <math.h>
@@ -97,19 +98,18 @@ void CharacterEx::update_shared_state()
         if (seal_aura_period <= 0) {
             seal_aura_period = selector_random_roll(60) + 60;
 
-            float parameters[3];
-            parameters[0] = static_cast<unsigned int>(selector_random_roll(360));
-            parameters[1] =
+            float params[3];
+            params[SpawnParamHeading] = static_cast<unsigned int>(selector_random_roll(360));
+            params[SpawnParamSpeed] =
                 (static_cast<float>(static_cast<unsigned int>(selector_random_roll(60)))) + 90.0;
-            parameters[2] = 0.0f;
+            params[SpawnParamVariant] = 0.0f;
 
             const float vertical_offset =
                 25.0 - (static_cast<float>(static_cast<unsigned int>(selector_random_roll(50))));
             spawn_owned_object_via_manager(
                 FighterObjectParticle,
                 ((static_cast<unsigned int>(selector_random_roll(100))) + position_x) - 50.0,
-                vertical_offset + position_y, facing, 1 - 2 * (vertical_offset >= 0.0f), parameters,
-                3);
+                vertical_offset + position_y, facing, 1 - 2 * (vertical_offset >= 0.0f), params, 3);
         } else {
             --seal_aura_period;
         }

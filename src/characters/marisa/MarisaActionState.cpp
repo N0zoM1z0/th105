@@ -4242,7 +4242,7 @@ void Marisa::update_action()
             }
         }
         if (advance_animation())
-            set_action(0);
+            set_action(FighterStand);
     }
         return;
     case FighterStoryAltEntrance: {
