@@ -6,7 +6,8 @@ on:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    # The pinned Python build is available on 24.04, not 26.04.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
