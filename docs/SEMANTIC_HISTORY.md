@@ -8625,8 +8625,9 @@ counters.
 
 `BattleThreadHandleRuntime.cpp` includes other sources inside a namespace, and
 two files have their includes inside an `#ifdef`; put new includes above both.
-No exact unit compiles `MatchModePreparation.cpp`, so only the link probe
-catches an error there.
+`MatchModePreparation.cpp` is covered by `exact-first-match-mode-preparation`.
+The [follow-up audit](SEMANTIC_FOLLOW_UP.md) confirmed all 286 bytes of
+`0x0043B8F0` match after the stage include fix.
 
 ### Readability completion audit — 2026-12-23
 

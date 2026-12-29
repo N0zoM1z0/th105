@@ -78,13 +78,14 @@ Three unit tests fail for the same reasons: two in
 
 ## Possible next work
 
-None of these is required by the finished readability stage.
+Start with the [semantic follow-up](SEMANTIC_FOLLOW_UP.md): close the two
+action-naming gaps, type the startup options, and tighten replay coverage.
+It also records where to resume the weather 17 and Komachi investigations.
+None of this is required by the finished readability stage.
 
 - `apply_matched_guard` (`0x0046D3F0`) calls the selector again on
   nonprojectile guards with a spirit cost. Trace the second selection with a
   bounded case before caching the first result.
-- Weather 17 has a HUD and boost consumer but no confirmed gameplay producer.
-  Komachi's story-card threshold has only a confirmed reset writer.
 - Merge sources towards class-sized translation units
   ([architecture](ARCHITECTURE.md#current-gates)).
 - Not established by the windowed Wine checks: a successful fullscreen Reset,
