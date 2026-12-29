@@ -3,7 +3,9 @@
 > [!NOTE]
 > **Resolved (2026-12-01, commit `72c150fa`)**: `KomachiObject_emit_owner_gated_object_826_pair`
 > (`0x005F9350`) is now **canonical exact (205/205 bytes)**. The notes below are
-> kept as historical investigation context.
+> kept as historical investigation context. The function is now named
+> `KomachiObject::spawn_burst_if_ordered`; see the
+> [burst-order evidence](SEMANTIC_HISTORY.md#komachis-burst-command-applies-to-her-existing-objects).
 
 The reviewed authored/source-present `KomachiObject_emit_owner_gated_object_826_pair @ 0x005F9350` belongs to the original Japanese TH10.5 v1.06a executable (SHA-256 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`). Hash-attested raw PE traversal covers its complete 205-byte `[5F9350,5F941D)` callable as 61 instructions, two returns, zero unowned bytes and no external jumps; body SHA-256 is `ade0a75648d270ca0424ecdf4b2781ee916068eac0ac14d7452d9333721a94bb`. Its gate reads owner `+0x7A8`, then two virtual slot `+0x04` manager calls emit action 826 with the observed `{0,1,1}` and `{0,1,2}` float payloads.
 

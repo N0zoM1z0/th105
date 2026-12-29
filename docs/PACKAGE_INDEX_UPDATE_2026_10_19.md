@@ -257,7 +257,7 @@ make_pair candidate was therefore rejected for lifetime, independently of
 byte similarity. Explicit `pair<unsigned,Node>(hash,Node(...))` retains the
 node, pair and const-key conversion pair through the insert call. That source
 now lives with the constructors/copy/destructor in
-`src/assets/PackageFileIndexRuntime.cpp`; declarations share the unchanged
+`src/assets/PackageFileIndex.cpp`; declarations share the unchanged
 20-byte physical layout in `PackageFileIndexNode.hpp`.
 
 ## Compiler controls and exactness limits

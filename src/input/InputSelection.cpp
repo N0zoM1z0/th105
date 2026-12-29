@@ -1,6 +1,6 @@
 #include "InputSelection.hpp"
-#include "MenuInputRuntime.hpp"
-#include "ui/PlayerSlotRecord.hpp"
+#include "MenuInput.hpp"
+#include "ui/profile/PlayerSlotRecord.hpp"
 
 namespace th105 {
 
@@ -12,7 +12,7 @@ PlayerSlotRecord *get_player_slot_record(unsigned slot)
 void invalidate_selected_input(unsigned slot)
 {
     g_selected_inputs[slot] = 0;
-    g_selected_input_sources[slot] = -2;
+    g_selected_input_sources[slot] = InputSourceNone;
 }
 
 CInputManager *get_selected_input(unsigned slot)
@@ -20,10 +20,9 @@ CInputManager *get_selected_input(unsigned slot)
     return g_selected_inputs[slot];
 }
 
-signed char *get_combined_menu_input_counters()
+HoldCounters *get_combined_menu_hold_counters()
 {
-    return reinterpret_cast<signed char *>(
-        g_combined_menu_input.counters);
+    return &g_combined_menu_input.hold;
 }
 
 signed char get_selected_input_source(unsigned slot)

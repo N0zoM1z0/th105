@@ -1,0 +1,89 @@
+#include "engine/Sprite.hpp"
+#include "ui/design/DesignObjects.hpp"
+#include "ProfileUiInfrastructure.hpp"
+#include "ui/select/UiMenuStackControl.hpp"
+#include "ui/design/DesignBaseLifetime.hpp"
+#include "ui/menu/Menu.hpp"
+#include "ui/profile/PlayerSlotRecord.hpp"
+#include "ui/replay/FileList.hpp"
+#include "ui/scene/Title.hpp"
+#include "network/NetworkOwners.hpp"
+
+#include "engine/CRenderer.hpp"
+#include "input/InputManager.hpp"
+#include "battle/GameMode.hpp"
+#include "input/InputSelection.hpp"
+#include "ui/profile/ProfileUiLifecycle.hpp"
+
+namespace th105 {
+
+struct CNetworkBase;
+
+void draw_profile_overlay(unsigned char alpha)
+{
+    g_renderer.draw_rect(0.0f, 0.0f, 640.0f, 480.0f, (3 * alpha / 4) << 24, true);
+    g_profile_back_design.CDesignBase::set_color((alpha << 24) | 0x00ffffffu);
+    g_profile_back_design.CDesignBase::render();
+}
+
+static CSprite *player_name_sprite(PlayerSlotRecord *player)
+{
+    return &player->name_sprite;
+}
+
+bool __cdecl render_profile_ui_frame()
+{
+    if (g_ui_menu_fade &&
+        (g_ui_suspended_menu_count < g_ui_menu_stack.size() || g_ui_suspended_menu_count <= 0)) {
+        bool result = g_renderer.begin_frame();
+        if (!result)
+            return result;
+
+        g_renderer.set_blend_mode(RenderBlendAlpha);
+        unsigned int color = (g_ui_menu_fade << 24) | 0x00ffffffu;
+        draw_profile_overlay(g_ui_menu_fade);
+        g_profile_player_design.CDesignBase::set_color(color);
+        g_profile_player_design.CDesignBase::render();
+
+        CSprite *players[2];
+        if (get_network_session() && g_show_session_names) {
+            players[0] = &get_network_session()->sprites[0];
+            players[1] = &get_network_session()->sprites[1];
+        } else {
+            players[0] = player_name_sprite(get_player_slot_record(0));
+            players[1] = player_name_sprite(get_player_slot_record(1));
+        }
+
+        int index = 0;
+        do {
+            CSprite *player = players[index];
+            player->set_color(color);
+            ::CDesignObjectBase *anchor = g_profile_name_anchors[index];
+            player->render(anchor->position_x + 88.0, anchor->position_y + 10.0);
+            player->set_color(0xffffffffu);
+            ++index;
+        } while (index < 2);
+
+        if (g_ui_menu_stack.size() != 0)
+            g_ui_menu_stack.back()->render();
+        g_renderer.finish_frame();
+    }
+    return true;
+}
+
+unsigned char __cdecl shutdown_profile_ui()
+{
+    g_ui_suspended_menu_count = 0;
+    trim_profile_ui_menu_stack();
+    g_profile_list.CFileList::shutdown();
+    g_profile_back_design.CDesignBase::virtual_cleanup();
+    g_profile_player_design.CDesignBase::virtual_cleanup();
+    g_profile_edit_design.CDesignBase::virtual_cleanup();
+    g_profile_window_design.CDesignBase::virtual_cleanup();
+    g_title_resource_manager.release_title_resource_handle(g_profile_back_texture);
+    g_title_resource_manager.release_title_resource_handle(g_profile_list_seat_texture);
+    g_title_resource_manager.release_title_resource_handle(g_profile_cursor_texture);
+    return g_title_resource_manager.release_title_resource_handle(g_profile_message_texture);
+}
+
+} // namespace th105

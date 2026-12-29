@@ -1,0 +1,22 @@
+#include <deque>
+#include "battle/animation/EffectSprite.hpp"
+#include "battle/collision/Collision.hpp"
+
+namespace th105 {
+
+// Copy the whole card, including its sprite, before removing it from the hand.
+unsigned char Character::rotate_hand()
+{
+    unsigned count = hand.size();
+    if (count > 0) {
+        HandCard card = hand.front();
+        hand.pop_front();
+        hand.push_back(card);
+        unsigned char updated_count = hand.size();
+        hand_count = updated_count;
+        return updated_count;
+    }
+    return count;
+}
+
+} // namespace th105

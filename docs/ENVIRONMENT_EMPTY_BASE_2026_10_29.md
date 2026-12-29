@@ -15,8 +15,9 @@ accepts sizeof(Environment)==1 without adding storage to either owner.
 
 AttackObject.hpp now places the old owner_field_000, flag_004/005 and unknown
 state directly in AnimationObject at unchanged 130/134/135 offsets. Historical
-field names are retained. ReimuObjectOwnerView.hpp has the same owned state;
-ScenarioDataLifetime.cpp uses the common tag instead of a local empty proxy.
+field names are retained. The former Reimu object view used the same layout;
+its update now uses the real owner. `ScenarioDataLifetime.cpp` uses the common
+tag instead of a local empty proxy.
 AnimationObject/AttackObject/Reimu sizes remain 158/330/388. Repository use
 review found no container or standalone allocation of Environment, and no
 external access to these fields through an Environment pointer.

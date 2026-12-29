@@ -3,7 +3,7 @@
 This is a **nonexact** investigation, not additional authored progress.
 Source at checkpoint `38bf8c2` remains unchanged:
 `CharacterObjectManagerBaseRuntime::update_and_prune` in
-`src/characters/CharacterObjectManagerRuntime.cpp`.
+`src/characters/CharacterObjectManager.cpp`.
 
 ## Fresh evidence
 

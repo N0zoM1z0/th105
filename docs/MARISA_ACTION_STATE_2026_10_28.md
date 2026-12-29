@@ -2,7 +2,7 @@
 
 The original Japanese TH10.5 v1.06a root is canonically exact in
 `exact-first-marisa-action-state`, built from
-[MarisaActionState.cpp](../src/characters/MarisaActionState.cpp) with VC8 SP1
+[MarisaActionState.cpp](../src/characters/marisa/MarisaActionState.cpp) with VC8 SP1
 `/O2 /GS- /GR /EHsc /MT`.
 
 The complete callable extent is `0x004A3710..0x004B3B97` (exclusive end),

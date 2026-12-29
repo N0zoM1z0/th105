@@ -1,79 +1,57 @@
 #include "BattleController.hpp"
-#include "Collision.hpp"
-#include "GlobalBattlePairState.hpp"
-#include "PairEmbeddedMode.hpp"
-#include "EventEffectStateData.hpp"
-#include "FighterPhaseContext.hpp"
-#include "SharedBattleRuntime.hpp"
+#include "battle/WeatherIds.hpp"
+#include "battle/SharedBattle.hpp"
+#include "BattleManagerStory.hpp"
+#include "battle/info/InfoManager.hpp"
+#include "battle/collision/Collision.hpp"
+#include "BattleCamera.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
+#include "battle/effects/WeatherScenery.hpp"
+#include "battle/fighter/FighterRoster.hpp"
 
 #include <cstring>
-
-extern float stage_surface_heights[0x500];
+#include "battle/BattleState.hpp"
+#include "battle/StageGeometry.hpp"
 
 namespace th105 {
 
-typedef void (__thiscall *FighterVslot44)(Fighter *fighter);
-
-struct PairRendererView;
-typedef void (__thiscall *PairRendererCallback)(PairRendererView *renderer);
-
-struct PairRendererView {
-    PairRendererCallback *vtable_00;
-};
-
-extern EventEffectStateData *g_event_effect_state;
-extern int g_pair_state;
-extern short g_info_mode_value_6fa88c;
-
-void BattleController::initialize_battle_fighter_pair_46a490()
+void CBattleManagerBase::initialize_fighter_pair()
 {
-    int zero = 0;
+    fighters[0] = g_fighter_roster->get_slot_character(0);
+    fighters[1] = g_fighter_roster->get_slot_character(1);
 
-    fighter_0c = reinterpret_cast<Fighter *>(g_fighter_phase_context->get_slot_character(zero));
-    fighter_10 = reinterpret_cast<Fighter *>(g_fighter_phase_context->get_slot_character(1));
+    fighters[0]->set_opponent(fighters[1]);
+    fighters[1]->set_opponent(fighters[0]);
 
-    fighter_0c->reset_for_roster_45e040(fighter_10);
-    fighter_10->reset_for_roster_45e040(fighter_0c);
+    fighters[0]->initialize_battle_state();
+    fighters[1]->initialize_battle_state();
 
-    reinterpret_cast<FighterVslot44>(
-        (*reinterpret_cast<void ***>(fighter_0c))[17])(fighter_0c);
-    reinterpret_cast<FighterVslot44>(
-        (*reinterpret_cast<void ***>(fighter_10))[17])(fighter_10);
+    g_fighter_roster->finish_fighter_slot_setup(0);
+    g_fighter_roster->finish_fighter_slot_setup(1);
 
-    g_fighter_phase_context->finish_fighter_slot_setup(zero);
-    g_fighter_phase_context->finish_fighter_slot_setup(1);
+    g_battle_camera.reset_tracking(&fighters[0]->position_x, &fighters[0]->position_y,
+                                   &fighters[1]->position_x, &fighters[1]->position_y);
 
-    g_global_battle_setup_state.initialize_pair_metadata(
-        &fighter_0c->x_ec,
-        &fighter_0c->y_f0,
-        &fighter_10->x_ec,
-        &fighter_10->y_f0);
+    g_battle_effect_pool->release_all_effects();
+    reset_collision_extents();
 
-    g_effect_sink->unknown_10();
-    reinterpret_cast<CollisionContext *>(this)->reset_collision_extents();
+    scene_result = 0;
+    g_battle_frames = 0;
+    frame_counter = 0;
+    round_start_request = 0;
+    std::memset(stage_surface_heights, 0, sizeof(stage_surface_heights));
 
-    result_84 = zero;
-    g_pair_state = zero;
-    frame_counter_04 = zero;
-    *reinterpret_cast<int *>(unknown_08) = zero;
-    std::memset(
-        stage_surface_heights,
-        zero,
-        sizeof(stage_surface_heights));
+    g_info_manager->bind_fighters();
 
-    PairRendererView *renderer = reinterpret_cast<PairRendererView *>(g_info_manager);
-    renderer->vtable_00[3](renderer);
+    g_weather_scenery->reset_runtime_state();
 
-    g_event_effect_state->reset_runtime_state_469f40();
+    g_weather_timer = 0;
+    set_weather(WEATHER_NONE, true);
 
-    g_info_mode_value_6fa88c = static_cast<short>(zero);
-    reinterpret_cast<PairEmbeddedModeView *>(&frame_counter_04)
-        ->select_pair_mode_434780(16, 1);
+    g_practice_settings->reset();
 
-    g_pair_input_state->reset();
-
-    result_84 = zero;
-    dispatch_round_phase_34(zero);
+    scene_result = 0;
+    enter_battle_phase(0);
 }
 
 } // namespace th105

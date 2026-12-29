@@ -1,0 +1,18 @@
+#include "assets/CsvFileLoading.cpp"
+#include "audio/WaveData.cpp"
+#include <cstring>
+#include "audio/WaveResourceLoad.hpp"
+namespace th105 {
+extern "C" bool __fastcall load_wave_resource(WaveData *output, const char *path)
+{
+    if (g_asset_format.encoded) {
+        unsigned length = std::strlen(path);
+        char filename[260];
+        strcpy_s(filename, sizeof(filename), path);
+        std::memcpy(filename + length - 4, ".cv3", 4);
+        return load_cv3_wave_data(output, filename);
+    }
+    const RiffFileName name = {path};
+    return load_wave_data(name, output->pcm_bytes, output->format_header, output->pcm_byte_count);
+}
+}

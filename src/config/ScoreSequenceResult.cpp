@@ -8,24 +8,24 @@
 
 namespace th105 {
 
-typedef char ScoreSequenceRecord_size[sizeof(ObservedRecord24) == 0x18 ? 1 : -1];
-typedef char ScoreSequenceRange_size[
-    sizeof(std::vector<ObservedRecord24>) == 0x10 ? 1 : -1];
-typedef char ScoreSequenceCount_offset[
-    offsetof(ObservedRecord24, sequence_result_count_0c) == 0x0c ? 1 : -1];
+typedef char ScoreSequenceRecord_size[sizeof(StoryCardResultRecord) == 0x18 ? 1 : -1];
+typedef char ScoreSequenceRange_size[sizeof(std::vector<StoryCardResultRecord>) == 0x10 ? 1 : -1];
+typedef char ScoreSequenceCount_offset[offsetof(StoryCardResultRecord, story_card_attempts) == 0x0c
+                                           ? 1
+                                           : -1];
 
-void ScoreData::record_sequence_result_42c060(
-    int range_selector, int key_00, int key_08)
+void ScoreData::record_story_card_attempt(int player_character, int opponent_character,
+                                          int record_id)
 {
-    if (get_game_mode() != 0 || get_session_setup_option() == 2)
+    if (get_game_mode() != GAME_MODE_STORY ||
+        get_session_replay_option() == SESSION_REPLAY_PLAYBACK)
         return;
 
-    for (std::vector<ObservedRecord24>::iterator record =
-             records_198[range_selector].begin();
-         record != records_198[range_selector].end();
-         ++record) {
-        if (record->key_00 == key_00 && record->key_08 == key_08) {
-            ++record->sequence_result_count_0c;
+    for (std::vector<StoryCardResultRecord>::iterator record =
+             story_card_results[player_character].begin();
+         record != story_card_results[player_character].end(); ++record) {
+        if (record->opponent_character == opponent_character && record->record_id == record_id) {
+            ++record->story_card_attempts;
             return;
         }
     }

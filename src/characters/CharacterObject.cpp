@@ -1,28 +1,27 @@
 #include "CharacterObject.hpp"
-#include "battle/SecondaryAnimationRender.hpp"
+#include "battle/animation/SecondaryAnimationRender.hpp"
 
 #include <new>
 
-
 CharacterObject::CharacterObject()
 {
-    copied_words_340 = 0;
-    field_338 = 0;
-    field_344 = 0;
-    field_346 = 0;
-    state_158.value_01c = 0;
-    state_158.maximum_01e = 0;
+    spawn_params = 0;
+    secondary_renderer = 0;
+    ignores_time_stop = 0;
+    unused_constructor_word = 0;
+    attack_state.health = 0;
+    attack_state.max_health = 0;
 }
 
 CharacterObject::~CharacterObject()
 {
-    if (copied_words_340 != 0) {
-        delete[] copied_words_340;
-        copied_words_340 = 0;
+    if (spawn_params != 0) {
+        delete[] spawn_params;
+        spawn_params = 0;
     }
-    if (field_338 != 0) {
-        delete reinterpret_cast<th105::SecondaryAnimationRenderRuntimeView *>(field_338);
-        field_338 = 0;
+    if (secondary_renderer != 0) {
+        delete secondary_renderer;
+        secondary_renderer = 0;
     }
 }
 

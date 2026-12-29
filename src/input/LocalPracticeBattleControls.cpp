@@ -1,64 +1,69 @@
 #include "battle/BattleController.hpp"
-#include "battle/Collision.hpp"
+#include "battle/WeatherIds.hpp"
+#include "battle/BattleManagerBase.hpp"
+#include "battle/collision/Collision.hpp"
 #include "battle/GameMode.hpp"
-#include "battle/PairEmbeddedMode.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
+#include "battle/SharedBattle.hpp"
+#include "input/BattleControlWord.hpp"
+#include "input/DirectInputScanCodes.hpp"
+#include "battle/BattleState.hpp"
 
 namespace th105 {
 struct CNetworkBase;
-CNetworkBase *get_network_session();
-struct LocalPracticeSettingsView {
-    int unknown_00,restore_04,mode_lock_08;
-};
-struct LocalPracticeSceneView {
-    unsigned char unknown_00[0x0c];
-    Fighter *first_0c,*second_10;
-};
-extern LocalPracticeSceneView *g_scene_renderer;
-extern short g_info_mode_value_6fa88c;
-extern int g_fighter_state_4b8_default;
 
-void BattleInputGate::update_local_practice_battle_controls_427190()
+namespace {
+enum TrainingScanCode {
+    ToggleRefillKey = ScanF1,
+    FillHandsKey = ScanF2,
+    CycleHandsKey = ScanF3,
+    NextWeatherKey = ScanF5,
+    PreviousWeatherKey = ScanF6,
+    ClearWeatherKey = ScanF7
+};
+} // namespace
+
+void PracticeSettings::handle_function_keys()
 {
-    if(get_network_session())return;
-    LocalPracticeSettingsView *settings=reinterpret_cast<LocalPracticeSettingsView *>(this);
-    if(get_game_mode()==GAME_MODE_VS_PLAYER || get_game_mode()==GAME_MODE_NETWORK_SERVER) {
-        if(is_menu_initial_press(65,0,0,0)) {
-            settings->mode_lock_08=0;
-            g_info_mode_value_6fa88c=0;
-            reinterpret_cast<PairEmbeddedModeView *>(this)->select_pair_mode_434780(16,1);
+    if (get_network_session())
+        return;
+    if (get_game_mode() == GAME_MODE_VS_COM || get_game_mode() == GAME_MODE_VS_PLAYER) {
+        if (is_menu_initial_press(ClearWeatherKey, false, false, false)) {
+            weather_locked = 0;
+            g_weather_timer = 0;
+            set_weather(WEATHER_NONE, true);
         }
-        if(is_menu_initial_press(64,0,0,0)) {
-            settings->mode_lock_08=1;
-            reinterpret_cast<PairEmbeddedModeView *>(this)->select_pair_mode_434780((g_fighter_state_4b8_default+13)%14,1);
+        if (is_menu_initial_press(PreviousWeatherKey, false, false, false)) {
+            weather_locked = 1;
+            set_weather((g_weather + (FIXED_WEATHER_COUNT - 1)) % FIXED_WEATHER_COUNT, true);
         }
-        if(is_menu_initial_press(63,0,0,0)) {
-            settings->mode_lock_08=1;
-            reinterpret_cast<PairEmbeddedModeView *>(this)->select_pair_mode_434780((g_fighter_state_4b8_default+1)%14,1);
+        if (is_menu_initial_press(NextWeatherKey, false, false, false)) {
+            weather_locked = 1;
+            set_weather((g_weather + 1) % FIXED_WEATHER_COUNT, true);
         }
-        if(is_menu_initial_press(59,0,0,0))
-            settings->restore_04=(settings->restore_04+1)%2;
+        if (is_menu_initial_press(ToggleRefillKey, false, false, false))
+            versus_refill = (versus_refill + 1) % 2;
     }
-    if(get_game_mode()==GAME_MODE_VS_PLAYER ||
-       get_game_mode()==GAME_MODE_NETWORK_SERVER ||
-       get_game_mode()==GAME_MODE_PRACTICE) {
-        if(is_state_13c_in_32_95(g_scene_renderer->first_0c) ||
-           is_state_13c_in_32_95(g_scene_renderer->second_10))
+    if (get_game_mode() == GAME_MODE_VS_COM || get_game_mode() == GAME_MODE_VS_PLAYER ||
+        get_game_mode() == GAME_MODE_PRACTICE) {
+        if (is_in_hit_reaction(g_scene_renderer->fighters[0]) ||
+            is_in_hit_reaction(g_scene_renderer->fighters[1]))
             return;
-        if(is_menu_initial_press(61,0,0,0)) {
-            int count=5;
+        if (is_menu_initial_press(CycleHandsKey, false, false, false)) {
+            int count = StandardHandCapacity;
             do {
-                g_scene_renderer->first_0c->advance_fighter_sequence_55c();
-                g_scene_renderer->second_10->advance_fighter_sequence_55c();
-            }while(--count!=0);
-            g_scene_renderer->first_0c->spell_lookup_4f0.set_sequence_mode(1);
-            g_scene_renderer->second_10->spell_lookup_4f0.set_sequence_mode(1);
+                g_scene_renderer->fighters[0]->discard_front_hand_card();
+                g_scene_renderer->fighters[1]->discard_front_hand_card();
+            } while (--count != 0);
+            g_scene_renderer->fighters[0]->spell_deck.reset_draw_queue(true);
+            g_scene_renderer->fighters[1]->spell_deck.reset_draw_queue(true);
         }
-        if(is_menu_initial_press(60,0,0,0)) {
-            int count=5;
+        if (is_menu_initial_press(FillHandsKey, false, false, false)) {
+            int count = StandardHandCapacity;
             do {
-                g_scene_renderer->first_0c->prepare_next_spell_sequence_entry();
-                g_scene_renderer->second_10->prepare_next_spell_sequence_entry();
-            }while(--count!=0);
+                g_scene_renderer->fighters[0]->draw_card_into_hand();
+                g_scene_renderer->fighters[1]->draw_card_into_hand();
+            } while (--count != 0);
         }
     }
 }

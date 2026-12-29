@@ -4,16 +4,16 @@ namespace th105 {
 
 PackageArchiveStore g_package_archive_store;
 
-PackageArchiveStore::PackageArchiveStore() : count_38(0)
+PackageArchiveStore::PackageArchiveStore() : archive_count(0)
 {
 }
 
 PackageArchiveStore::~PackageArchiveStore()
 {
-    // The target clears both containers and count before member destruction.
-    names_1c.clear();
-    entries_2c.clear();
-    count_38 = 0;
+    // Both containers and the count are cleared before the members are destroyed.
+    names.clear();
+    entries.clear();
+    archive_count = 0;
 }
 
 } // namespace th105

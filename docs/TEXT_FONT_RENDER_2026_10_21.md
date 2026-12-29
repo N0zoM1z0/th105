@@ -54,8 +54,8 @@ new origin or exact credit.
 
 ## Rejected retained assumptions and bounded layout
 
-The retained `CompositeTextureText.cpp` omits both output parameters and treats
-all 81..FE as double-byte leads. It is not selected as the new font provider.
+The old composite-text scaffold (now removed) omitted both output parameters
+and treated all 81..FE as double-byte leads. It was not the font provider.
 Raw begin 291 bytes/83 instructions and end 168/49 close independently, with
 native list front/pop cleanup. Their accesses establish a checked native color
 list at 15C, its sentinel at 160 and count 164. Glyph 411D3F and color/reset code
@@ -63,10 +63,9 @@ list at 15C, its sentinel at 160 and count 164. Glyph 411D3F and color/reset cod
 writes 16C/16D. Thus the old facade's `fallback_color_164` label and any inference
 that 168 is the full font size are wrong.
 
-`TextFontRuntime.hpp` models only the fields used by the two selected source
-functions: flag 11D and surface 140/144/148/14C/150. It neither inherits the old
-labels nor claims a complete font size. Its member declarations retain normal
-source ABIs. The target's private lowering is separately observed:
+At this checkpoint the source modeled only flag 11D and surface fields
+140/144/148/14C/150. The real font owner now provides these fields and their
+layout assertions. The target's private lowering was observed separately:
 
 | Provider | Target receiver / arguments |
 | --- | --- |

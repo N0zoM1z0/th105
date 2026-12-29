@@ -78,5 +78,7 @@ parser's 200 threshold does not apply. The loader then calls story refresh
 The static initializer at `0x006BEC30` calls the score constructor
 `0x0043E1A0` on `0x006FCC98`. Its native vector construction calls establish
 20 maps (stride 12, `+0xA8`) and 20 record vectors (stride 16, `+0x198`),
-though defaults initializes only 15 roster keys. These fields are shared in
-`ScoreDataDefaults.hpp`; the complete original owner size and TU are unknown.
+though defaults initializes only 15 roster keys. The current owner is
+`src/config/ScoreData.hpp`; each `StoryCardResultRecord` still occupies
+24 bytes. The original nominal class extent beyond the observed owner
+prefix and the original TU are unknown.

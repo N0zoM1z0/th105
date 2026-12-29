@@ -1,0 +1,34 @@
+#include "MenuConnectState.hpp"
+
+#include <cstring>
+
+namespace th105 {
+
+bool CMenuConnect::start_joining()
+{
+    clear_network_session();
+    network = create_connect_client();
+
+    unsigned int local_port = 0;
+    if (g_configex_ini.has_file(connect_config_file))
+        local_port = static_cast<unsigned short>(
+            g_configex_ini.read_uint(connect_config_section, connect_config_key_port));
+
+    NetworkProtocolKey key = get_connect_key();
+    network->transport.initialize(&key, local_port);
+    network->transport.peer_limit = 1;
+
+    ConnectJoinRequest request;
+    if (join_as_player) {
+        request.as_player = 1;
+        strcpy_s(request.name, 0x20, get_player_slot_record(0)->display_name.c_str());
+        request.name_length = strlen(request.name);
+    } else {
+        request.as_player = 0;
+        request.name_length = 0;
+    }
+
+    return network->transport.start_connection(host.c_str(), port, &request, sizeof(request));
+}
+
+} // namespace th105

@@ -1,5 +1,10 @@
 # Original input-record allocation and overflow boundary
 
+The current origin proof compiles `src/engine/SceneResourceBootstrap.cpp`
+with the production `CInputManagerEx` record. It still matches the same
+86-byte allocator and one-byte tail; the historical lifetime probe below
+is no longer needed to emit the allocation.
+
 Native 43B3B0 is the complete 86-byte std::_Allocate family body emitted from
 the existing actual SceneBootstrapInputEx input-record/vector source. Its
 observed type is 68 bytes (104 decimal), not a synthetic array introduced to

@@ -160,7 +160,7 @@ complete 49,744-byte switch payload
 (`ed64218fba02fe174150885db55f58797fbcb3ff7e47f79a54c4c26b9cb64e4d`, 18 switch
 tables, 176 words, 263 remap bytes across 4 remaps, 6 internal alignment spans).
 
-Four natural source updates in [MarisaObjectUpdate.cpp](../src/characters/MarisaObjectUpdate.cpp)
+Four natural source updates in [MarisaObjectUpdate.cpp](../src/characters/marisa/MarisaObjectUpdate.cpp)
 closed all remaining differences:
 
 1. Binding `const double scale_x` in `case 800 c6` (between the first `y_f0` and

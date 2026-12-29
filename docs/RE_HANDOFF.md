@@ -1,101 +1,171 @@
 # TH105 reconstruction handoff
 
-Work against the [pinned Japanese 1.06a executable](../README.md#exact-target)
-at `resources/th105.exe`. Follow [AGENTS.md](../AGENTS.md). Read the
-[canonical progress report](PROGRESS.md) or run
-`scripts/repo-python scripts/report-reconstruction-status.py --summary` for
-current counts. A successful game link or playtest does not add exact matches.
+This checkout targets the original Japanese TH10.5 v1.06a `resources/th105.exe`.
+Start with [AGENTS.md](../AGENTS.md). The [semantic index](SEMANTIC_INDEX.md)
+locates code and owners, the [method](SEMANTIC_RECONSTRUCTION.md) states the
+rules and tools, and the [history](SEMANTIC_HISTORY.md) records evidence and
+rejected trials.
 
-## Current checkpoint
+## Current state
 
-The VC8 SP1 build links a native PE32 game that plays every mode in Wine,
-including a story ending and spectating, and stays in lockstep with the
-original executable in network play. The
-vtable and binding audits pass. [Native runtime smoke](NATIVE_RUNTIME.md)
-lists the modes, the evidence directories and the data requirement below.
+Exact reconstruction is complete apart from one function, and the semantic
+readability pass is finished. Check `git status -sb` before starting a new
+batch, and push only when asked.
+
+- **Exact:** 1729 of 1730 authored functions compare exact. A cold replay of all
+  810 units passed at `f821c1ce`. The second census after it changed only
+  spelling and signatures: every source that compiles alone still gives the same
+  object, the units covering the changed symbols were replayed, and the game
+  links. The [follow-up](SEMANTIC_FOLLOW_UP.md) replayed the units affected by
+  the action and startup changes; no later full exact-unit replay has run.
+- **Open function:** the package opener at `0x0041BFA0` is two bytes off (EAX
+  for ECX). Read [where it stands](PACKAGE_FILE_ENTRY_2026_10_19.md) before
+  trying more spellings; about 3,500 have been linked.
+- **Native game:** the current default build links and plays under Wine. The
+  five silent replay fixtures passed the completed-frame smoke check on that
+  build. The earlier relocatable build also passed its link checks.
+- **Readability:** held to TH08's standard. `report-semantic-debt.py` is zero in
+  every category apart from its listed justifications (19 link bindings and
+  three narrow views). The [source cleanup](SEMANTIC_HISTORY.md#source-cleanup-to-the-th08-standard--2026-12-23)
+  covers comments, headers, names, SDK imports and formatting; the
+  [completion audit](SEMANTIC_HISTORY.md#readability-completion-audit--2026-12-23)
+  and [alias meaning pass](SEMANTIC_HISTORY.md#alias-meaning-verification)
+  cover names, the
+  [name census](SEMANTIC_HISTORY.md#name-census-and-the-six-closures--2026-12-23)
+  records the renames and the six closures, the
+  [second census](SEMANTIC_HISTORY.md#second-census-what-the-scanners-do-not-see)
+  covers what the scanners miss, and
+  [neutral items](SEMANTIC_HISTORY.md#neutral-items-and-why-they-stay) says what
+  stays `work_*`, `unread_*` or numeric on purpose.
+
+The debt report does not judge names. A slot alias is a reading of the code:
+one that agrees with a wrong reading would survive every check so far and can
+only be caught by following the statements again or watching the move in game.
+Treat a suspicious alias as a hypothesis, read every sequence of that action,
+and check both the entry and the update function.
+
+## Where to read
+
+| Need | Document |
+| --- | --- |
+| Rules for all work | [AGENTS.md](../AGENTS.md) |
+| Where code and owners are | [semantic index](SEMANTIC_INDEX.md), [action ids](ACTION_IDS.md) |
+| Naming and replay method | [semantic reconstruction](SEMANTIC_RECONSTRUCTION.md) |
+| Matching techniques | [workflow](RE_WORKFLOW.md), [VC8 matching](BUILD_MATCHING.md), [source shapes](VC8_SOURCE_SHAPE_PATTERNS.md), [giant roots](GIANT_ACTION_ROOT_PLAYBOOK.md), [linked PE](LINKED_PE_MATCHING.md) |
+| Native build and play | [native runtime](NATIVE_RUNTIME.md), [position independence](POSITION_INDEPENDENCE.md) |
+| Local files not in Git | [artifacts](ARTIFACTS.md) |
+
+Files named `docs/*_YYYY_MM_DD.md` are evidence notes from the exact phase. Their
+target observations hold, but names, paths, counts and "pending" statuses are of
+that date, and some cite scratch files that have been removed. Find the current
+code by address: `rg -n "0x00412345" src config docs`.
+
+## Known broken checks
+
+On 2026-12-24 the origin census ran to completion for the first time in a while:
+77 of the 380 rules in `config/function-origin-rules.toml` report errors. The
+ledger counts are unchanged, but those rules cannot currently be replayed.
+Earlier runs stopped at their first error and hid the rest.
+
+| Rules | What is wrong |
+| --- | --- |
+| 41 | The rule selects a function that has since become an exact authored one |
+| 23 | A probe or anchor refers to a source that was renamed or removed |
+| 7 | An expected symbol or current name is no longer emitted or present |
+| 6 | Separate proof mismatches: CSprite parent, tree erase, replay range helper, record cleanups and two allocator links |
+
+Three unit tests fail for the same reasons: two in
+`test_csprite_lifetime_origins` and one in
+`test_linked_network_tree_erase_origins`.
+
+## Possible next work
+
+The [semantic follow-up](SEMANTIC_FOLLOW_UP.md) records the completed naming,
+startup and replay work, and the evidence on weather 17 and Komachi's threshold.
+The remaining items below are independent of that pass.
+
+- `apply_matched_guard` (`0x0046D3F0`) calls the selector again on
+  nonprojectile guards with a spirit cost. Trace the second selection with a
+  bounded case before caching the first result.
+- Merge sources towards class-sized translation units
+  ([architecture](ARCHITECTURE.md#current-gates)).
+- Not established by the windowed Wine checks: a successful fullscreen Reset,
+  Japanese IME, physical gamepads and VSync. Fullscreen also fails in the
+  original under the tested Xvfb mode.
+
+## Resume from the checkout
 
 ```sh
-scripts/repo-python scripts/probe-game-link.py
-scripts/repo-python scripts/run-game.py --data-dir build/game-link/local-data
+git status -sb
+git log -5 --oneline
+scripts/repo-python scripts/verify-target.py
+scripts/repo-python scripts/report-reconstruction-status.py --summary
+scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 
-Skip the build if the verified EXE is already present. Replace the data path
-with your own local directory if the private copies are not available. On WSL,
-use Linux-local DATs: a run from `/mnt/d` was still waiting on file I/O after
-28 seconds, not stuck in game logic. Stage the patch
-archive `th105c.dat` (the launcher does when present): on 1.00 character data
-both the original and the rebuild crash when Youmu's input checks action 311.
+`config/implemented.csv` tracks source presence, `config/matches.csv` records
+strict exactness, and `config/match-units.toml` defines the reproducible units.
+A link, normalized comparison or playtest does not replace the strict unit
+comparison.
 
-The build uses the [pinned inputs in the README](../README.md#build-and-run-the-native-game)
-and the original executable for game resources. It produces the EXE, map,
-compile log, and link log in `build/game-link/application/`. See
-[local artifacts](ARTIFACTS.md) for which caches can be rebuilt.
+Two slower checks cover the ledgers' origin decisions and the tools. Basic CI
+runs neither. Both are slow and have the known failures listed above.
 
-## Where to pick up
+```sh
+scripts/repo-python scripts/function-origins.py --check
+scripts/repo-python -m unittest discover -s tests
+```
 
-- **Runtime:** every mode has been played, including a story ending and
-  spectating. Playing one replay in both executables, or a native-host vs
-  original-client network match with patch data, is the strongest gameplay
-  check; desync shows within seconds. Rerun it, and
-  the vtable audit, after a change to shared battle, input or link code.
-  Test the rebuilt EXE, not the original control or a fixture.
-- **Position independence:** [the PI notes](POSITION_INDEPENDENCE.md) describe
-  `scripts/audit-native-pi.py` and the reordered, rebased link that plays the
-  recorded replays like the original. Rerun them after changing shared data
-  declarations or `reccmp-relocations.csv`.
-- **Link audit:** a successful link does not prove the right code is bound.
-  After `scripts/probe-game-link.py`, run both audits; each exits 1 on a defect:
-  - `scripts/repo-python scripts/audit-native-vtables.py` resolves every slot
-    of the 316 target RTTI vtables to the native function built from the exact
-    source for that target address. It found Youmu's +0x40 history override,
-    the Result menu's +0x04 scene-mode reset (`0x00446F60`) and Ending's +0x14
-    menu cleanup (`0x0041FB70`) missing from the game; all three are now bound.
-    ICF-folded bodies, adjustor wrappers and the `CharacterObjectManager<T>`
-    forwarders into `CharacterObjectManagerRuntime` are accepted by code or by
-    the reason recorded in the script.
-  - `scripts/repo-python scripts/audit-link-aliases.py` checks the ABI of all
-    `/ALTERNATENAME` bindings and `extern "C"` declarations (needs
-    `llvm-undname`). It also resolves both sides of every binding to a
-    target address and fails on a mismatch; all 1,597 agree. A symbol gets
-    its address from a unit's `symbol_base`, from the unit REL32 tables
-    (resolved like `compare-function.py`: decorated name, `Class_method`,
-    then the bare method only for units that name the class), from
-    `reccmp-relocations.csv`, or, for a virtual view, from the matching slot
-    of its class's target vtable (directly or through a register-only
-    adjustor). The vtable step reads the native build. Safe width and layout
-    differences carry their reason in `REVIEWED`.
-  - 80 exact functions have no exact-unit source in the game link. The game
-    compiles the same text through another file for 67 of them. The rest are
-    hand-copied twins that match the exact logic: the BGM service lifetime and
-    stream allocator in `BgmService.cpp`, `BgmServiceLookup.cpp`,
-    `BgmLoadingWorker.cpp` and `BgmStreamRuntime.cpp` (`BgmServiceLifetime.cpp`
-    and `BgmStreamAllocation.cpp`), and the four Ogg callbacks in
-    `BgmStreamRuntime.cpp` (`DirectSound.cpp`). Change both copies together.
-- **Exactness:** the [package opener](PACKAGE_FILE_ENTRY_2026_10_19.md)
-  `0x0041BFA0` remains non-exact at `0x0041C04C` and `0x0041C04E` in its
-  356-byte body. The note has the replay command and compiler controls. The
-  playable VS Com run is not evidence that this residual caused a runtime bug.
+The scalar-wrapper rule reads receipts that
+`scripts/scalar_wrapper_origins.py --unit NAME` builds for each unit named in
+`config/vc8-scalar-wrapper-origin-anchors.toml`. Without them the census reports
+a missing file for that rule.
 
-## Integration details worth retaining
+## Check a source change
 
-- `src/engine/SceneFactoryRuntime.cpp` owns scene allocation;
-  `src/ui/AsyncSceneLoad.cpp` drives match loading. Request 3 calls the live
-  battle manager's setup path for the chosen mode. Normal and Arcade use the
-  real battle and Info managers, and Story has a separate phase block. The
-  live battle-pair state at `0x006FBCC0` owns the camera and viewport operands.
-- The roster factory (`0x004642F0`) uses `const MatchSetup::Side *` to
-  construct the native classes. `Character.hpp` and `CharacterEx.hpp` own the `0x730` and `0x7A4`
-  layers respectively; their concrete object managers and pools are linked.
-  See `build/game-link/roster-owners/` for the focused comparisons.
-- For deterministic match fixtures, mount the DATs before seeding the RNG:
-  mounting advances the shared state. See `build/game-link/match-runtime/`.
-- Replay, Result, Profile, Profile Deck and Connect all have linked menu
-  constructors. The network owners in `src/network/NetworkOwners.hpp` have
-  17 primary slots and six UDP callbacks. The callback receiver is at
-  `+0x6DC`; keep that adjustment when binding a secondary call. Full
-  network-base constructor EH replay and menu/runtime evidence are in
-  `build/game-link/network-owners/` and `build/game-link/menu-link/`.
-- `TextureLoaderRuntime.cpp` includes `SpriteTextureSetup.cpp` via
-  `DesignBaseLoadLinked.cpp`; do not add a second copy to the game link.
-  Keep narrow, address-backed ABI bindings rather than linker stubs or code
-  tied to the original executable's preferred addresses.
+```sh
+git diff --check
+nice -n 8 scripts/repo-python scripts/semantic/replay_changed.py --jobs 12
+nice -n 8 scripts/repo-python scripts/probe-game-link.py --jobs 12    # ends "link: 0"
+# Stage only the files changed by this batch.
+scripts/semantic/gate.sh                                             # then commit
+```
+
+- The relink matters because no exact unit compiles some sources.
+- `replay_changed.py` compares the working tree with `HEAD`; a shared header
+  selects every consuming unit.
+- Do not edit sources while a replay or link runs; they compile the tree as
+  they find it.
+- `scripts/repo-python scripts/semantic/replay_smoke.py` compares common
+  completed frames from five recorded battles. Run it when non-exact code can
+  have changed, with no TH105 build running. A short capture is inconclusive;
+  rerun a difference before deciding whether it is a sampling issue.
+- A rename must not change code. To settle that independently of machine load,
+  link the old and new sources with `--relocatable` under two `--variant`
+  names and run `scripts/semantic/compare_game_code.py OLD.exe NEW.exe
+  NEW.map`.
+
+## Boundaries to retain
+
+- **Roster spawns:** Aya action 811 keeps the word-slot call to preserve 817's
+  x87 order. Reimu's eight owner spawn calls preserve 869's schedule. See
+  [Aya's evidence](AYA_EVIDENCE.md) and [Reimu's evidence](REIMU_EVIDENCE.md).
+- **Texture results and PAT:** keep the texture-result boundaries in the CSV,
+  deck and timeline callers. The by-value trial reverses operands at
+  `0x0043458F`/`0x00434592`. Stock `back()` in the fighter PAT loader swaps
+  loads at `0x00461ED2`; keep `PatGroupDequeReadView` when not working on that
+  owner.
+- **Collision and DirectInput:** a direct `AttackObject` geometry view changed
+  the SIB operands at `0x0045C7C3`. The gamepad vector's checked subscript
+  emits a separate call at `0x0040D990`; checked `begin()` adds a guard.
+
+## Working preferences
+
+- Reply to the user in Simplified Chinese. Repository documents and commit
+  messages are in English, with plain commit subjects (see AGENTS.md).
+- Do the reconstruction yourself; do not spawn subagents for it.
+- Never play sound on the host during game runs. Route Wine's ALSA output to a
+  null device, as the smoke script does.
+- Parallel compiles and replays may use about two thirds of the machine.
+- Drop reproducible outputs after each checkpoint; see
+  [local artifacts](ARTIFACTS.md) before deleting anything else.

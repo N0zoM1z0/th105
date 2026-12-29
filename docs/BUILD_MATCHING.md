@@ -1,13 +1,16 @@
 # VC8 build and exact matching
 
 The target's linker/Rich metadata establishes the VC8 family and compiler build
-50727; `config/tools.lock.toml` pins the current VC8 SP1 candidate environment.
-The exact profile remains unproven for authored 1.06a code.
+50727; `config/tools.lock.toml` pins the VC8 SP1 environment that reproduces the
+accepted units. Compiler options are chosen per unit in
+`config/match-units.toml`; the original project's TU split and options are not
+otherwise known.
 
-The cases below record measurements made at different checkpoints. Read any
-candidate count or pending status as a dated observation; obtain the live
-inventory and acceptance state from the ledgers and
-`scripts/report-reconstruction-status.py --summary`.
+The exact phase is finished apart from the package opener (`0x0041BFA0`, see
+[the note](PACKAGE_FILE_ENTRY_2026_10_19.md)). The cases below are dated
+measurements from that phase: a candidate count or "pending" status in them is
+history. The ledgers and
+`scripts/report-reconstruction-status.py --summary` give the live state.
 
 ## Acceptance boundary
 
@@ -33,9 +36,9 @@ Tracking CSV row width is part of the acceptance boundary. `scripts/validate-tra
 ## Focused loop
 
 ```bash
-python3 scripts/verify-target.py
-python3 scripts/build.py --check
-python3 scripts/build.py --unit UNIT --compare --json
+scripts/repo-python scripts/verify-target.py
+scripts/repo-python scripts/build.py --check
+scripts/repo-python scripts/build.py --unit UNIT --compare --json
 ```
 
 Start with a small natural function. Recover calling convention, member
@@ -520,7 +523,7 @@ scan the canonical PE while masking only its two DIR32 fields (vtable and
 CloseHandle IAT). Exactly two bodies match: the writer clone at `0x00407BF0` and
 the reader clone at `0x0040CEB0`. Their vtables disambiguate them: the first
 leads to WriteFile, the second to the already accepted CFileReader methods.
-The CBitmapData identity is now independently exact-backed rather than remaining only a negative-control clone: current RTTI/vtable `0x006D6E10` plus `src/assets/CBitmapDataRuntime.cpp` reproduce ctor 23/23, scalar deleting destructor 47/47, normal destructor 21/21, and virtual copy-from-source 196/196. The original lesson still stands: use class/vtable ownership to reject a normalized clone before attempting source tuning.
+The CBitmapData identity is now independently exact-backed rather than remaining only a negative-control clone: current RTTI/vtable `0x006D6E10` plus `src/assets/CBitmapData.cpp` reproduce ctor 23/23, scalar deleting destructor 47/47, normal destructor 21/21, and virtual copy-from-source 196/196. The original lesson still stands: use class/vtable ownership to reject a normalized clone before attempting source tuning.
 
 Boundary correction can require adding a candidate the initial IDA export
 missed. `0x0040CEB0..0x0040CEC4` is surrounded on both sides by `INT3` padding
@@ -640,7 +643,7 @@ Current target evidence forced several natural C++ corrections before all 1075 b
 
 ### Nested PAT value lifetimes
 
-`PatRecord88_construct @ 0x00460F90` plus `PatRecord88_destroy @ 0x0045FFD0` are a useful bridge between authored lifetime code and generated checked-STL helpers. Current IDA proves the `FrameData` base plus nested `vector<PatRaw16>`/`vector<PatRaw16*>` ownership, and natural `/GS` C++ matches 300/300 for construction and 515/515 for destruction. The base constructor is not six independent assignments: target stores prove `memset(&raw_04, 0, 0x14)`, then the byte `tag_14 = 0`, then `optional_mode_payload_18 = 0`. A 0x18-byte memset is semantically tempting but moves the +0x18 write before the byte store and fails exact comparison. Destruction similarly needs the observed unsigned-index traversal and explicit null guards; an iterator loop or unconditional delete changes checked-STL scheduling. Recompile a minimal tracked nested-vector probe to classify adjacent template machinery: the 88-byte `vector<PatRaw16>::erase @ 0x0045FBD0` has an inventory-unique relocation-masked fingerprint under the SHA-pinned VC8 compiler and is excluded by the generated-origin rule. Keep authored lifetime exactness and compiler-helper origin as separate evidence paths.
+`PatRecord88_construct @ 0x00460F90` plus `PatRecord88_destroy @ 0x0045FFD0` are a useful bridge between authored lifetime code and generated checked-STL helpers. Current IDA proves the `FrameData` base plus nested `vector<LocalAabb>`/`vector<LocalAabb*>` ownership, and natural `/GS` C++ matches 300/300 for construction and 515/515 for destruction. The base constructor is not six independent assignments: target stores prove `memset(&raw_04, 0, 0x14)`, then the byte `tag_14 = 0`, then `optional_mode_payload_18 = 0`. A 0x18-byte memset is semantically tempting but moves the +0x18 write before the byte store and fails exact comparison. Destruction similarly needs the observed unsigned-index traversal and explicit null guards; an iterator loop or unconditional delete changes checked-STL scheduling. Recompile a minimal tracked nested-vector probe to classify adjacent template machinery: the 88-byte `vector<LocalAabb>::erase @ 0x0045FBD0` has an inventory-unique relocation-masked fingerprint under the SHA-pinned VC8 compiler and is excluded by the generated-origin rule. Keep authored lifetime exactness and compiler-helper origin as separate evidence paths.
 
 ### Semantic sign-bit predicates and VC8 AND/TEST folding
 
@@ -657,7 +660,7 @@ A retained function with zero non-relocation differences is still only a candida
 
 `PatRecord88` demonstrates why explicit padding fields are dangerous during both matching and origin review. Current `0x00460C90` calls an out-of-line `FrameData` copy constructor, copies the real scalar members, then copy-constructs the three checked vectors. A pinned VC8 implicit derived copy constructor initially failed because the contract used raw byte-array members and inlined the base copy. Once current disassembly established the member widths, the two 2-byte holes at +0x3A/+0x4A were left as natural alignment gaps and `FrameData(FrameData const&)` was declared out-of-line. VC8 then generated a 311-byte copy constructor whose 283 non-relocation bytes match only `0x00460C90` in the corrected inventory. Classify it as `compiler_generated`; do not promote a historical “PatRecord copy helper” name to authored code.
 
-The same rule applies to `vector<PatRaw16>::operator= @ 0x00460AD0`: a tracked nested-vector probe generates the exact 317-byte section, with 289 non-relocation bytes and a unique current fingerprint. Conversely, candidate template helpers that are semantically plausible but fail exact section/fingerprint/uniqueness checks remain review-pending. A generated-COMDAT rule is intentionally evidence-hungry; never exclude by STL-looking decompilation alone.
+The same rule applies to `vector<LocalAabb>::operator= @ 0x00460AD0`: a tracked nested-vector probe generates the exact 317-byte section, with 289 non-relocation bytes and a unique current fingerprint. Conversely, candidate template helpers that are semantically plausible but fail exact section/fingerprint/uniqueness checks remain review-pending. A generated-COMDAT rule is intentionally evidence-hungry; never exclude by STL-looking decompilation alone.
 
 ### Unused-this member ABI recovery
 
@@ -665,7 +668,7 @@ A decompiler may show a source-level member as a free/stdcall-like function when
 
 ### Generated COMDAT clone equivalence groups
 
-Compiler-origin fingerprints are normally required to be inventory-unique. Some tiny checked-container COMDATs are legitimately ICF/clone-identical, so uniqueness must not be weakened globally. `scripts/function-origins.py` supports manifest `equivalence_group` only for explicit generated anchors: all entries in one group must have the same symbol and size, and replay requires the fingerprint's complete current-inventory hit set to equal exactly the group's listed addresses. The two 42-byte `vector<PatRaw16>` destructor clones and two 90-byte `vector<PatRaw16*>` erase clones are the reference cases. An extra unlisted hit, a missing group member, mixed symbol/size, insufficient non-relocation coverage, or unsupported relocation fails the origin rule.
+Compiler-origin fingerprints are normally required to be inventory-unique. Some tiny checked-container COMDATs are legitimately ICF/clone-identical, so uniqueness must not be weakened globally. `scripts/function-origins.py` supports manifest `equivalence_group` only for explicit generated anchors: all entries in one group must have the same symbol and size, and replay requires the fingerprint's complete current-inventory hit set to equal exactly the group's listed addresses. The two 42-byte `vector<LocalAabb>` destructor clones and two 90-byte `vector<LocalAabb*>` erase clones are the reference cases. An extra unlisted hit, a missing group member, mixed symbol/size, insufficient non-relocation coverage, or unsupported relocation fails the origin rule.
 
 ### Event-bridge tail merging
 
@@ -1243,7 +1246,7 @@ The same function reinforces the unused-this rule. Current Fighter callers load 
 
 ### Missed interior boundaries can close caller/callee islands
 
-`update_fighter_counter_thresholds @ 0x0045B300` was absent from the initial IDA inventory even though its machine-code boundary is unusually strong: the preceding function returns at `0x0045B2F2`, `INT3` padding fills through `0x0045B2FF`, the 284-byte helper owns a complete prologue/body/RET through `0x0045B41B`, and the next candidate starts at `0x0045B420` after another padding run. Fresh `FighterContinuity.cpp` emits exactly 284 bytes, and exact `0x0045E500` independently calls the helper twice. Add such a boundary to the corrected inventory before canonical comparison; never compare an arbitrary interior span and then back-fill a function claim.
+`update_spirit_recovery @ 0x0045B300` was absent from the initial IDA inventory even though its machine-code boundary is unusually strong: the preceding function returns at `0x0045B2F2`, `INT3` padding fills through `0x0045B2FF`, the 284-byte helper owns a complete prologue/body/RET through `0x0045B41B`, and the next candidate starts at `0x0045B420` after another padding run. Fresh `FighterContinuity.cpp` emits exactly 284 bytes, and exact `0x0045E500` independently calls the helper twice. Add such a boundary to the corrected inventory before canonical comparison; never compare an arbitrary interior span and then back-fill a function claim.
 
 This helper also shows why semantic-global ownership must be revisited. An earlier facade called its virtual notification receiver `g_battle_scene_renderer`, but canonical comparison stopped on one DIR32 byte: target loads `0x006FBCA8`, already established as `g_info_manager`, not scene renderer `0x006FBCA4`. Replacing the source owner with the current exact-backed identity makes all 284 bytes exact. Do not paper over a wrong semantic global with a relocation alias when the target address belongs to a different established aggregate.
 
@@ -1319,7 +1322,7 @@ Physical storage type and helper ABI view can also differ truthfully. Five CProf
 
 `BattleInfoRecordF8` is a current 1.06a example where one physical 0xF8 record has different truthful source views across initialization and runtime. Normal battle code treats +0x10/+0x14/+0x18/+0x1C as gauge/effect/Fighter-or-UI state, while Story attach/update reuses those exact bytes for progress, alpha, context and Fighter publication. Model the common physical extent once and use unions or narrowly scoped views for independently observed phase meanings; do not solve the conflict with duplicate absolute objects or a permanently opaque byte array. The shared layout now backs seven canonical-exact `BattleInfoRecordF8`/InfoManager consumers before the Story-manager virtuals are counted; the broader core island is documented below.
 
-Also audit decompiler algebra before using it as source. In `BattleInfoRecord_initialize @ 0x0046FD20`, the target LEA chain computes `i + 10*mode + 205`; the decompiler rendered an apparently equivalent-looking `5*mode` expression. The factor is identity-bearing because it selects UI object ids, and correcting it removes the final body mismatch. Prefer target instruction dataflow when chained shift/add/LEA arithmetic disagrees with pseudocode.
+Also audit decompiler algebra before using it as source. In `PlayerInfoPanel::initialize @ 0x0046FD20`, the target LEA chain computes `i + 10*mode + 205`; the decompiler rendered an apparently equivalent-looking `5*mode` expression. The factor is identity-bearing because it selects UI object ids, and correcting it removes the final body mismatch. Prefer target instruction dataflow when chained shift/add/LEA arithmetic disagrees with pseudocode.
 
 ### Promote container identity at a high-leverage consumer, not everywhere
 
@@ -1490,9 +1493,11 @@ the CNetworkServer/CNetworkClient construction/factory quartet.
 
 An exact caller edge proves identity and a call-site ABI, **not callee exactness**.
 The callee can also reveal a stronger local source fact without requiring every
-caller facade to be rewritten. `BattleInputGate::queue_control_word @ 0x0042B270`
-is the reference case: its own target body proves a 32-bit argument slot whose
-low 16 bits are normalized in place before `deque<short>::push_back`, while an
+caller facade to be rewritten. `ReplayStorage::queue_control_word @ 0x0042B270`
+(formerly `BattleInputGate::queue_control_word`) is the reference case: its own
+target body proves a 32-bit argument slot whose low 16 bits are normalized in
+place before the control deque's `push_back` (the source copies its
+`unsigned short` argument to a local before the push), while an
 already-exact caller remains byte-correct with a narrower `unsigned short`
 declaration. Preserve both independently supported views and replay affected
 callers before changing a shared header. Do not “standardize” signatures merely
@@ -1531,8 +1536,11 @@ a SHA-pinned origin manifest and a complete relocation-masked search over every
 tracked candidate.  The secondary-animation TU is the reference case:
 constructor/destructor/initializer/renderer are authored exact, while
 `deque<SecondaryAnimationPoint>::operator[] @ 0x004300B0` is a unique generated
-fingerprint and excluded.  Its neighboring `push_back @ 0x004306D0` did not
-match the regenerated helper and therefore stays review-pending.
+fingerprint and excluded. The neighboring `0x004306D0` updates the deque
+head and is `push_front`, not `push_back`. It matches all 120 bytes with
+both sky-layer and trail-point types. Exact callers alone had hidden the
+wrong direction because their relocation overrides supplied the target
+address rather than checking its body.
 
 Source lifetime can be codegen-significant without being artificial.  In the
 secondary-animation initializer, rereading the stored owner member after native

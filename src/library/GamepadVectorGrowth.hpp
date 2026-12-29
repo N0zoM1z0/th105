@@ -1,8 +1,6 @@
 #pragma once
 
-// VC8 vector growth for the 80-byte DirectInput state. The two small COFF
-// entries keep the capacity fallback and throwing length check out of LTCG.
-// See docs/DIRECT_INPUT_SHUTDOWN_SOURCE_2026_10_31.md.
+// VC8 vector growth for the 80-byte DirectInput state.
 #include "input/InputManager.hpp"
 
 typedef std::vector<th105::RawGamepadState> RawGamepadStates;
@@ -10,16 +8,17 @@ typedef std::vector<th105::RawGamepadState> RawGamepadStates;
 extern template unsigned int RawGamepadStates::size() const;
 extern template void RawGamepadStates::_Xlen();
 
-template<>
-template<>
-__declspec(noinline) th105::RawGamepadState *RawGamepadStates::_Umove<th105::RawGamepadState *>(
-    th105::RawGamepadState *first, th105::RawGamepadState *last,
-    th105::RawGamepadState *destination)
+template <>
+template <>
+__declspec(noinline) th105::RawGamepadState *
+RawGamepadStates::_Umove<th105::RawGamepadState *>(th105::RawGamepadState *first,
+                                                   th105::RawGamepadState *last,
+                                                   th105::RawGamepadState *destination)
 {
     return stdext::_Unchecked_uninitialized_move(first, last, destination, this->_Alval);
 }
 
-template<>
+template <>
 void RawGamepadStates::_Insert_n(iterator where, size_type count, const value_type &value)
 {
 #if _HAS_ITERATOR_DEBUGGING
@@ -31,7 +30,8 @@ void RawGamepadStates::_Insert_n(iterator where, size_type count, const value_ty
     size_type room = capacity();
     if (count == 0) {
         // No change to storage.
-    } else if (max_size() - (_Myfirst == 0 ? 0 : static_cast<size_type>(_Mylast - _Myfirst)) < count) {
+    } else if (max_size() - (_Myfirst == 0 ? 0 : static_cast<size_type>(_Mylast - _Myfirst)) <
+               count) {
         _Xlen();
         __assume(0); // The separately compiled SDK member always throws length_error.
     } else if (room < (_Myfirst == 0 ? 0 : static_cast<size_type>(_Mylast - _Myfirst)) + count) {
@@ -83,8 +83,9 @@ void RawGamepadStates::_Insert_n(iterator where, size_type count, const value_ty
         _Orphan_range(where._Myptr, _Mylast);
 #endif
         std::_Copy_backward_opt(_VEC_ITER_BASE(where), old_end - count, old_end,
-            std::_Iter_random(_VEC_ITER_BASE(where), old_end),
-            std::_Ptr_cat(_VEC_ITER_BASE(where), old_end), std::_Range_checked_iterator_tag());
+                                std::_Iter_random(_VEC_ITER_BASE(where), old_end),
+                                std::_Ptr_cat(_VEC_ITER_BASE(where), old_end),
+                                std::_Range_checked_iterator_tag());
         fill(_VEC_ITER_BASE(where), _VEC_ITER_BASE(where) + count, copy);
     }
 }

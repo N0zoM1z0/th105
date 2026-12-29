@@ -6,7 +6,7 @@ nine virtual slots, not the eight-slot prefix used in the earlier view.
 `CTile` has four slots and a nonvirtual texture wrapper. Target RTTI and vptr
 publications identify both types.
 
-`src/ui/ProfileDeckConstructor.cpp` uses the real types and the signed-extent
+`src/ui/profile/ProfileDeckConstructor.cpp` uses the real types and the signed-extent
 `CTile::set_texture` wrapper at `0x004098B0` (37/37). The CTile relocation
 anchor checks all 16 slot bytes. Using the `CSpriteBase` handle initializer
 corrected 28 constructor bytes in five member-initialization sequences. It

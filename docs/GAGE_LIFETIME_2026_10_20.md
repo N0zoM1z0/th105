@@ -55,7 +55,7 @@ to that binding root.
 
 ## Source and comparison contract
 
-`src/ui/GageLifetime.cpp` uses ordinary typed inheritance, an owned pointer,
+`src/ui/design/GageLifetime.cpp` uses ordinary typed inheritance, an owned pointer,
 an explicit CGage member destructor and an implicit outer destructor. Color
 methods call the real member virtually. Source-local lifetime views retain
 all nine gauge and seven design slots, while reusing the existing CSpriteBase

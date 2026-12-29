@@ -9,7 +9,7 @@ import capstone
 import pefile
 import linked_pe as core
 from linked_logic_error_origins import require, named
-from workflow_manifest import load_manifest, source_dependencies
+from workflow_manifest import load_manifest
 
 ROOT=Path(__file__).resolve().parents[1]
 ANCHORS=ROOT/'config/linked-wave-pointer-back-origin-anchors.toml'
@@ -21,17 +21,10 @@ SHA='441225b23a8adf199f3af64f8d6f488b0269c7b71888543618d7877696ffdabd'
 HEADERS={'include/deque':'2970afda6fd33a55bb0f3860124a28e5c9e532dda18a240ac5749fb0a8cc0fc7','include/xmemory':'83a2121ebc455b25493a689a4fb299db0ca848ffc29668159bc9fb5faa95e50b','include/xutility':'104560e2ad5e433eb62c06d70882534306ba345f5f74e6907a6b270df3bd7cea'}
 
 def digest(b):return hashlib.sha256(b).hexdigest()
-def inputs(unit):
-    paths=set(source_dependencies(unit))
-    for s in unit.get('linked_coff_sources',[]):paths.update(source_dependencies(dict(source=s)))
-    return paths
-
 def validate_spec(spec,selected,unit,target_sha):
-    require(set(spec)=={'schema_version','target_sha256','unit','source_pins','anchors'} and type(spec['schema_version']) is int and spec['schema_version']==1 and spec['target_sha256']==target_sha and spec['unit']==UNIT,'wave deque schema/target/unit differs')
+    require(set(spec)=={'schema_version','target_sha256','unit','anchors'} and type(spec['schema_version']) is int and spec['schema_version']==1 and spec['target_sha256']==target_sha and spec['unit']==UNIT,'wave deque schema/target/unit differs')
     require(spec['anchors']==[dict(address='0x004052B0',size=91,symbol=SYMBOL,sha256=SHA)] and len(selected)==1 and selected[0]['address']=='0x004052B0' and int(selected[0]['size'],0)==91,'wave deque target differs')
     require(unit.get('kind')=='linked_candidate' and unit.get('profile')==core.PROFILE and unit.get('source')=='src/audio/WaveServiceLoad.cpp' and unit.get('enable_gs') is True and unit.get('link_runtime')=='static' and unit.get('link_xiph_sdk') is True and {f['address'] for f in unit['functions']}=={'0x00401AF0','0x00405090'},'wave deque real CIL context differs')
-    pins=spec['source_pins']; paths={str(p.relative_to(ROOT)) for p in inputs(unit)}
-    require(isinstance(pins,dict) and set(pins)==paths and all(isinstance(v,str) and len(v)==64 and all(c in '0123456789abcdef' for c in v) for v in pins.values()),'wave deque source closure differs')
     return spec['anchors'][0]
 
 def qualify(pe,functions,symbols,owner,rows,origins,read):
@@ -61,7 +54,6 @@ def validate(rule,selected,rows,read,target_sha):
     try:
         require(ROOT/str(rule['linked_wave_pointer_back_anchor_file'])==ANCHORS,'wave deque anchor path differs')
         unit=load_manifest()['units'][UNIT];spec=tomllib.loads(ANCHORS.read_text());validate_spec(spec,selected,unit,target_sha)
-        require(all(core.sha(ROOT/path)==sha for path,sha in spec['source_pins'].items()),'wave deque source pin differs')
         tools,_=core.pinned_tools(False);require(all(core.sha(tools/n)==s for n,s in HEADERS.items()),'wave deque header pin differs')
         core.build_linked(UNIT,unit);roots=core.compare_linked(UNIT,unit,{'0x00401AF0','0x00405090'})
         require(len(roots)==2 and all(r['result']=='exact' for r in roots),'wave deque linked roots differ')

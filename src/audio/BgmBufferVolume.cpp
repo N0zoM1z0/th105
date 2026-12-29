@@ -1,6 +1,7 @@
-#include "audio/BgmBufferRuntime.hpp"
+#include "audio/BgmBuffer.hpp"
 
 void CDSBuffer::set_volume(long volume)
 {
-    if (resource_04) resource_04->set_volume(volume);
+    if (sound_buffer)
+        sound_buffer->set_volume(volume);
 }

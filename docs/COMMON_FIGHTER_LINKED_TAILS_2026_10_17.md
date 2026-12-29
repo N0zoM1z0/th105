@@ -11,7 +11,7 @@ No source selection, header, ABI ledger, match unit or exact credit changed.
 
 ## Selected source and ordinary controls
 
-`src/battle/FighterCommonActionState.cpp` stays at on-disk CRLF SHA256
+`src/battle/fighter/FighterCommonActionState.cpp` stays at on-disk CRLF SHA256
 `f53478cf4aa721094a153c2c94991430e7f89007321daf599345a4bcdff23265`.
 A fresh focused build still has strict first mismatch `+0x14 / 4740D4`,
 10801 canonical section bytes and 53/66 instruction/edge-identical owners.

@@ -1,5 +1,5 @@
 #include <list>
 
-// Compiler-library context, excluded from authored progress. Compile without
-// /GL to expose the ordinary shared list ABI; the original TU is unknown.
+// Library instantiation, compiled without /GL so LTCG cannot change its
+// calling convention.
 template class std::list<unsigned int>;

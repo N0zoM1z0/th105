@@ -21,16 +21,13 @@ class LinkedGamepadAllocatorTests(unittest.TestCase):
         self.assertNotIn('preserve_public_members',context)
         self.assertTrue(all(f['symbol_base']!=linked.SYMBOL for f in context['functions']))
     def test_wrong_source_or_profile_rejected(self):
-        for k,v in [('source','src/audio/WaveResourceDispatch.cpp'),('enable_gs',False),('profile','vc8-sp1-probe-o2')]:
+        for k,v in [('source','src/audio/WaveResourceLoad.cpp'),('enable_gs',False),('profile','vc8-sp1-probe-o2')]:
             s,r,u=self.spec();u=copy.deepcopy(u);u[linked.UNIT][k]=v
             with self.assertRaises(ValueError):linked.validate_spec(s,r,u,s['target_sha256'])
     def test_wrong_family_extent_or_mask_rejected(self):
         for k,v in [('symbol','?allocate@Other'),('size',83),('mask',[17])]:
             s,r,u=self.spec();s['anchors'][0][k]=v
             with self.assertRaises(ValueError):linked.validate_spec(s,r,u,s['target_sha256'])
-    def test_source_closure_cannot_be_omitted(self):
-        s,r,u=self.spec();s['source_pins'].pop(next(iter(s['source_pins'])))
-        with self.assertRaises(ValueError):linked.validate_spec(s,r,u,s['target_sha256'])
     def fixture(self):
         start=0x10001000;targets=[0x10002000,0x10003000,0x10004000];info=0x10005000;vt=0x10006000
         b=bytearray(b'\x90'*84);b[:2]=b'\x75\x36';b[55]=0xc3

@@ -10,20 +10,20 @@ from linked_logic_error_origins import require,digest
 ROOT=Path(__file__).resolve().parents[1]
 OUTPUT=ROOT/'build/origin-anchors/network-initialize-link'
 SOURCES={
- 'peer':'src/network/NetworkWinsockPeerRemoval.cpp',
- 'accept':'src/network/NetworkWinsockAccept.cpp',
- 'thread':'src/platform/BattleThreadHandleRuntime.cpp',
- 'main':'src/network/NetworkWinsockReceiveThread.cpp',
- 'initialize':'src/network/NetworkWinsockRuntime.cpp',
- 'send':'src/network/NetworkWinsockSendClient.cpp',
- 'service':'src/network/NetworkWinsockProbeThread.cpp',
- 'start':'src/network/NetworkWinsockConnectionStart.cpp',
- 'worker':'src/network/NetworkWinsockConnectionWorker.cpp',
- 'lock':'src/network/NetworkReceiveLock.cpp',
+ 'peer':'src/network/transport/NetworkWinsockPeerRemoval.cpp',
+ 'accept':'src/network/transport/NetworkWinsockAccept.cpp',
+ 'thread':'src/platform/BattleThreadHandle.cpp',
+ 'main':'src/network/transport/NetworkWinsockReceiveThread.cpp',
+ 'initialize':'src/network/transport/NetworkWinsock.cpp',
+ 'send':'src/network/transport/NetworkWinsockSendClient.cpp',
+ 'service':'src/network/transport/NetworkWinsockProbeThread.cpp',
+ 'start':'src/network/transport/NetworkWinsockConnectionStart.cpp',
+ 'worker':'src/network/transport/NetworkWinsockConnectionWorker.cpp',
+ 'lock':'src/engine/ScopedCriticalSection.cpp',
  'queue':'src/library/UnsignedIntDeque.cpp',
 }
 GROWTH='src/library/NetworkInitializePeerGrowth.hpp'
-EXPORTS=['?initialize@NetworkUdpInitializeView@th105@@QAE_NPBUNetworkInitializeKey16@2@H@Z']
+EXPORTS=['?initialize@CNetworkUDP@th105@@QAE_NPBUNetworkProtocolKey@2@H@Z']
 SDK='PlatformSDK/Lib/WS2_32.Lib'
 SDK_SHA='fc1fbe94773a2bafd735b7123d31e5f9377d8381d704494a7757c8a2eccfec90'
 
@@ -33,12 +33,7 @@ def source_inputs():
     return sorted(out)
 
 def extra_contexts(texts):
-    initialize='#include "'+GROWTH.removeprefix('src/')+'"\n#include "platform/BattleThreadHandle.hpp"\n'+texts['initialize']
-    old='        wait_for_exit();';require(initialize.count(old)==1,'initializer actual wait call differs')
-    initialize=initialize.replace(old,'        reinterpret_cast<BattleThreadHandle *>(this)->wait_for_exit();')
-    # The generated TU lives outside src/network. Keep the real header.
-    initialize=initialize.replace('#include "NetworkInitializePeer.hpp"', '#include "network/NetworkInitializePeer.hpp"')
-    return dict(initialize=initialize)
+    return dict(initialize='#include "'+GROWTH.removeprefix('src/')+'"\n'+texts['initialize'])
 
 def build():
     c=core.comparator();target=c.verify_target();tools,pins=core.pinned_tools(False)

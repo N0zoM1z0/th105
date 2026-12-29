@@ -1,54 +1,56 @@
-// Native JP1.06a font owner: canonical lifecycle/configuration source.
+// Font owner: construction, configuration and teardown.
 #include "TextFontOwner.hpp"
 
 namespace th105 {
-TextFontOwner194::TextFontOwner194()
+TextFontOwner::TextFontOwner()
 {
-    dc_000 = 0;
-    font_004 = 0;
-    old_font_008 = 0;
-    surface_cursor_144 = 0;
-    active_color_154 = 0;
-    base_color_158 = 0;
+    render_dc = 0;
+    render_font = 0;
+    previous_font = 0;
+    output_pixels = 0;
+    active_color_rows = 0;
+    base_color_rows = 0;
 }
-TextFontOwner194::~TextFontOwner194()
+TextFontOwner::~TextFontOwner()
 {
-    while (!temporary_colors_15c.empty()) {
-        delete[] temporary_colors_15c.front();
-        temporary_colors_15c.pop_front();
+    while (!markup_color_rows.empty()) {
+        delete[] markup_color_rows.front();
+        markup_color_rows.pop_front();
     }
-    if (base_color_158) {
-        delete[] base_color_158;
-        base_color_158 = 0;
+    if (base_color_rows) {
+        delete[] base_color_rows;
+        base_color_rows = 0;
     }
 }
-void TextFontOwner194::configure(const TextFontConfig128 *config)
+void TextFontOwner::configure(const TextFontConfig *settings)
 {
-    config_00c = *config;
-    if (config_00c.colors_100[0] == config_00c.colors_100[1] &&
-        config_00c.colors_100[2] == config_00c.colors_100[3] &&
-        config_00c.colors_100[4] == config_00c.colors_100[5]) {
-        fallback_color_168 = (config_00c.colors_100[0] << 16) |
-            (config_00c.colors_100[2] << 8) | config_00c.colors_100[4];
+    config = *settings;
+    if (config.gradient.top_red == config.gradient.bottom_red &&
+        config.gradient.top_green == config.gradient.bottom_green &&
+        config.gradient.top_blue == config.gradient.bottom_blue) {
+        solid_rgb = (config.gradient.top_red << 16) | (config.gradient.top_green << 8) |
+                    config.gradient.top_blue;
     } else {
-        if (base_color_158)
-            delete[] base_color_158;
-        base_color_158 = new unsigned[config_00c.height_108];
-        int last = config_00c.height_108 - 1;
+        if (base_color_rows)
+            delete[] base_color_rows;
+        base_color_rows = new unsigned[config.height];
+        int last = config.height - 1;
         for (int y = 0; y <= last; ++y) {
-            base_color_158[y] =
-                (((config_00c.colors_100[1] - config_00c.colors_100[0]) * y / last +
-                  config_00c.colors_100[0]) << 16) |
-                (((config_00c.colors_100[3] - config_00c.colors_100[2]) * y / last +
-                  config_00c.colors_100[2]) << 8) |
-                ((config_00c.colors_100[5] - config_00c.colors_100[4]) * y / last +
-                  config_00c.colors_100[4]);
+            base_color_rows[y] =
+                (((config.gradient.bottom_red - config.gradient.top_red) * y / last +
+                  config.gradient.top_red)
+                 << 16) |
+                (((config.gradient.bottom_green - config.gradient.top_green) * y / last +
+                  config.gradient.top_green)
+                 << 8) |
+                ((config.gradient.bottom_blue - config.gradient.top_blue) * y / last +
+                 config.gradient.top_blue);
         }
-        active_color_154 = base_color_158;
+        active_color_rows = base_color_rows;
     }
-    while (!temporary_colors_15c.empty()) {
-        delete[] temporary_colors_15c.front();
-        temporary_colors_15c.pop_front();
+    while (!markup_color_rows.empty()) {
+        delete[] markup_color_rows.front();
+        markup_color_rows.pop_front();
     }
 }
 

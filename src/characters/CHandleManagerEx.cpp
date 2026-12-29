@@ -1,58 +1,41 @@
+#include "ObjectPoolHandle.hpp"
 #include "RosterObjectPools.hpp"
 #include "TObjectManagerBase.hpp"
-#include "battle/EffectObjectHierarchy.hpp"
-#include "battle/SystemEffectObject.hpp"
-
+#include "battle/effects/EffectObjectHierarchy.hpp"
+#include "battle/effects/SystemEffectObject.hpp"
 
 template <typename ObjectType>
-CHandleManagerEx<ObjectType>::CHandleManagerEx()
-    : slots_04(), generations_14(), free_slots_24(), lock_34()
+CHandleManagerEx<ObjectType>::CHandleManagerEx() : slots(), generations(), free_slots(), lock()
 {
-    generation_counter_30 = 0;
+    generation_counter = 0;
 }
 
-
-template <typename ObjectType>
-CHandleManagerEx<ObjectType>::~CHandleManagerEx()
+template <typename ObjectType> CHandleManagerEx<ObjectType>::~CHandleManagerEx()
 {
-    for (unsigned index = 0; index < slots_04.size(); ++index) {
-        ObjectType *object = slots_04[index];
+    for (unsigned index = 0; index < slots.size(); ++index) {
+        ObjectType *object = slots[index];
         if (object != 0)
             delete object;
     }
 }
 
-
-namespace {
-
-struct CHandleManagerObjectHandle32 {
-    unsigned short slot;
-    unsigned short generation;
-};
-
-} // namespace
-
-
 template <typename ObjectType>
 void CHandleManagerEx<ObjectType>::release_handle(unsigned handle_token)
 {
-    lock_34.enter();
-    const unsigned index =
-        reinterpret_cast<CHandleManagerObjectHandle32 *>(&handle_token)->slot;
-    if (generations_14[index] ==
-        reinterpret_cast<CHandleManagerObjectHandle32 *>(
-            &handle_token)->generation) {
-        generations_14[index] = 0;
-        slots_04.at(index)->~ObjectType();
+    lock.enter();
+    const unsigned index = reinterpret_cast<th105::ObjectPoolHandle *>(&handle_token)->slot;
+    if (generations[index] ==
+        reinterpret_cast<th105::ObjectPoolHandle *>(&handle_token)->generation) {
+        generations[index] = 0;
+        slots.at(index)->~ObjectType();
         handle_token = index;
-        free_slots_24.push_back(handle_token);
+        free_slots.push_back(handle_token);
     }
-    lock_34.leave();
+    lock.leave();
 }
 
-
-#define TH105_INSTANTIATE_HANDLE_MANAGER(ObjectType) \
-    template CHandleManagerEx<ObjectType>::CHandleManagerEx(); \
+#define TH105_INSTANTIATE_HANDLE_MANAGER(ObjectType)            \
+    template CHandleManagerEx<ObjectType>::CHandleManagerEx();  \
     template CHandleManagerEx<ObjectType>::~CHandleManagerEx(); \
     template void CHandleManagerEx<ObjectType>::release_handle(unsigned)
 

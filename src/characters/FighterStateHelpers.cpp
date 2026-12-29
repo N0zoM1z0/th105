@@ -1,31 +1,19 @@
-#include "../battle/Collision.hpp"
+#include "Character.hpp"
+#include "CharacterObjectManager.hpp"
 
 namespace th105 {
 
-struct FighterRosterOwner {
-    virtual void unknown_00();
-    virtual void unknown_04();
-    virtual void unknown_08();
-    virtual void unknown_0c();
-    virtual void unknown_10();
-    virtual void unknown_14();
-    virtual void unknown_18();
-    virtual void unknown_1c();
-    virtual void bind_fighters(Fighter *previous, Fighter *current);
-};
-
-void Fighter::reset_for_roster_45e040(Fighter *other)
+void Character::set_opponent(Character *opponent)
 {
-    if (other_fighter_170) {
-        reinterpret_cast<FighterRosterOwner *>(owned_manager_658)
-            ->bind_fighters(other_fighter_170, other);
+    if (attack_state.opponent) {
+        object_manager->replace_opponent_each(attack_state.opponent, opponent);
     }
-    other_fighter_170 = other;
+    attack_state.opponent = opponent;
 }
 
-void Fighter::copy_action_word_176_to_174()
+void Character::restore_health_to_max()
 {
-    health_174 = max_health_176;
+    attack_state.health = attack_state.max_health;
 }
 
 } // namespace th105

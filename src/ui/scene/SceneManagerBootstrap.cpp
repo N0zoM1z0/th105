@@ -1,0 +1,65 @@
+#include "battle/GameMode.hpp"
+#include "battle/BattleManagerArcade.hpp"
+#include "battle/BattleManagerStory.hpp"
+#include "battle/StoryScenario.hpp"
+#include "battle/info/InfoManager.hpp"
+#include "battle/scenario/StoryLoad.hpp"
+#include "ui/scene/SceneManagerBootstrap.hpp"
+
+namespace th105 {
+
+void __cdecl initialize_normal_scene_managers()
+{
+    g_scene_renderer = new CBattleManager;
+    g_info_manager = new CInfoManager;
+}
+
+void __cdecl initialize_arcade_scene_managers()
+{
+    g_scene_renderer = new CBattleManagerArcade;
+    g_info_manager = new CInfoManager;
+}
+
+void __cdecl initialize_story_scene_managers()
+{
+    g_scene_renderer = new CBattleManagerStory;
+    g_info_manager = new CInfoManagerStory;
+    g_story_scenario = new StoryScenario;
+}
+
+void __cdecl destroy_scene_managers()
+{
+    if (g_scene_renderer) {
+        delete g_scene_renderer;
+        g_scene_renderer = 0;
+    }
+    if (g_info_manager) {
+        delete reinterpret_cast<CInfoManagerBase *>(g_info_manager);
+        g_info_manager = 0;
+    }
+    if (g_story_scenario) {
+        delete g_story_scenario;
+        g_story_scenario = 0;
+    }
+}
+
+void __cdecl prepare_scene_resources_by_mode()
+{
+    destroy_scene_managers();
+    switch (g_game_mode) {
+    case GAME_MODE_STORY:
+        initialize_story_scene_managers();
+        break;
+    case GAME_MODE_ARCADE:
+        initialize_arcade_scene_managers();
+        break;
+    case GAME_MODE_SPELL_PRACTICE:
+        initialize_story_managers();
+        break;
+    default:
+        initialize_normal_scene_managers();
+        break;
+    }
+}
+
+} // namespace th105

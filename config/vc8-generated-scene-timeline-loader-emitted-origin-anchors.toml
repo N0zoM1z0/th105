@@ -1,7 +1,7 @@
 schema_version = 1
 target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e"
 compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e8603621324c"
-source = "src/ui/SceneTimelineLoader.cpp"
+source = "src/ui/scene/SceneTimelineLoader.cpp"
 enable_gs = true
 min_nonreloc_coverage = 0.70
 min_nonreloc_bytes = 24
@@ -11,7 +11,7 @@ alignment_tail_hex = ""
 [[anchors]]
 address = "0x004505E0"
 size = 87
-symbol = "?_Buynode@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th105@@@std@@$00@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tset_traits@USceneInterpolationEntry24@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th105@@@std@@$00@std@@@2@PAU342@00ABUSceneInterpolationEntry24@th105@@D@Z"
+symbol = "?_Buynode@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry@th105@@@std@@$00@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tset_traits@USceneInterpolationEntry@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry@th105@@@std@@$00@std@@@2@PAU342@00ABUSceneInterpolationEntry@th105@@D@Z"
 
 [[anchors]]
 address = "0x00450A30"

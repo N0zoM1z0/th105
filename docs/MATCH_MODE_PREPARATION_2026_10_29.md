@@ -47,7 +47,7 @@ barrier, register annotation or artificial volatile local is introduced.
 
 scripts/repo-python scripts/build.py --unit exact-first-match-mode-preparation --compare --json
 
-Source:src/ui/MatchModePreparation.cpp. The fresh changed-TU object also reproduces
+Source:src/ui/menu/MatchModePreparation.cpp. The fresh changed-TU object also reproduces
 the existing standalone selected input rebind and scenario preparation bodies
 exactly, recorded in rebind-regression.json and scenario-regression.json. No shared
 source, header, relocation key or accepted caller is changed. Mapping/source

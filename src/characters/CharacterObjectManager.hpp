@@ -2,42 +2,52 @@
 
 #include "TObjectManagerBase.hpp"
 
+class AttackObject;
+namespace th105 {
+class Character;
+}
+
 class ICharacterObjectManager {
 public:
     virtual ~ICharacterObjectManager() {}
-    virtual CharacterObject *spawn_object(
-        CharacterObject *parent, CharacterObject *related, int action,
-        float x, float y, signed char facing, unsigned char group,
-        const unsigned *words, int word_count) = 0;
+    // Credit can differ from the manager's fighter, for example after reflection.
+    virtual CharacterObject *spawn_object(CharacterObject *parent,
+                                          th105::Character *credited_fighter, int action, float x,
+                                          float y, signed char facing, unsigned char group,
+                                          const float *params, int param_count) = 0;
     virtual void release_all() = 0;
-    virtual void invoke_slot_40_each() = 0;
+    virtual void run_manager_callbacks() = 0;
     virtual void update_objects() = 0;
     virtual void render_group_each(signed char group) = 0;
-    virtual void invoke_slot_30_each() = 0;
+    virtual void render_stage_projections_each() = 0;
     virtual void render_each() = 0;
-    virtual void replace_parent_each(CharacterObject *old_parent, CharacterObject *new_parent) = 0;
-    virtual th105::CollisionList &objects() = 0;
+    // When a fighter is replaced, retarget the objects aimed at it.
+    virtual void replace_opponent_each(th105::Character *old_opponent,
+                                       th105::Character *new_opponent) = 0;
+    virtual std::list<CharacterObject *> &objects() = 0;
 };
 
 template <typename FighterType, typename ObjectType>
-class CharacterObjectManager
-    : public ICharacterObjectManager,
-      public TObjectManagerBase<ObjectType, CharacterObject> {
+class CharacterObjectManager : public ICharacterObjectManager,
+                               public TObjectManagerBase<ObjectType, CharacterObject> {
 public:
     explicit CharacterObjectManager(FighterType *owner);
 
-    virtual CharacterObject *spawn_object(
-        CharacterObject *parent, CharacterObject *related, int action,
-        float x, float y, signed char facing, unsigned char group,
-        const unsigned *words, int word_count);
+    virtual CharacterObject *spawn_object(CharacterObject *parent,
+                                          th105::Character *credited_fighter, int action, float x,
+                                          float y, signed char facing, unsigned char group,
+                                          const float *params, int param_count);
     virtual void release_all();
-    virtual void invoke_slot_40_each();
+    virtual void run_manager_callbacks();
     virtual void update_objects();
     virtual void render_group_each(signed char group);
-    virtual void invoke_slot_30_each();
+    virtual void render_stage_projections_each();
     virtual void render_each();
-    virtual void replace_parent_each(CharacterObject *old_parent, CharacterObject *new_parent);
-    virtual th105::CollisionList &objects();
+    virtual void replace_opponent_each(th105::Character *old_opponent,
+                                       th105::Character *new_opponent);
+    virtual std::list<CharacterObject *> &objects();
 
-    FighterType *owner_64;
+    // Borrowed from the fighter that owns this manager. A spawn can give
+    // hit credit to a different fighter without transferring ownership.
+    FighterType *owner_fighter;
 };

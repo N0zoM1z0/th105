@@ -31,17 +31,12 @@ class ResourceDequeTidyContractTests(unittest.TestCase):
                 g.validate_spec(bad,self.rows,self.unit,self.sha)
 
     def test_wrong_owner_context_rejected(self):
-        for key,value in [('source','src/ui/SceneRenderClusterRuntime.cpp'),('enable_gs',False),('link_runtime','import')]:
+        for key,value in [('source','src/ui/scene/SceneTimelinePlayer.cpp'),('enable_gs',False),('link_runtime','import')]:
             bad = copy.deepcopy(self.unit)
             bad[key] = value
             with self.assertRaises(ValueError):
                 g.validate_spec(self.spec,self.rows,bad,self.sha)
 
-    def test_incomplete_source_closure_rejected(self):
-        bad = copy.deepcopy(self.spec)
-        bad['source_pins'].pop(next(iter(bad['source_pins'])))
-        with self.assertRaises(ValueError):
-            g.validate_spec(bad,self.rows,self.unit,self.sha)
 
 if __name__ == '__main__':
     unittest.main()

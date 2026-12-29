@@ -42,7 +42,7 @@ class LinkedPeTests(unittest.TestCase):
 
         function = dict(address="0x00409080", symbol_base=LOADER, bitmap_array_callbacks=True,
                         eh_cleanup=dict(handler="0x006BD9C6", info="0x006E4010"))
-        unit = dict(source="src/battle/ScriptFileLoading.cpp", link_runtime="static",
+        unit = dict(source="src/battle/scenario/ScriptFileLoading.cpp", link_runtime="static",
                     link_runtime_data=["___security_cookie"], enable_gs=True,
                     functions=[function])
         validate_contract(unit, {VTABLE})
@@ -59,7 +59,7 @@ class LinkedPeTests(unittest.TestCase):
         function = dict(address="0x00409080", symbol_base=PRIVATE_LOADER,
                         bitmap_array_callbacks=True, private_from=PRIVATE_CALLER,
                         eh_cleanup=dict(handler="0x006BD9C6", info="0x006E4010"))
-        unit = dict(source="src/battle/ScriptFileLoading.cpp", link_runtime="static",
+        unit = dict(source="src/battle/scenario/ScriptFileLoading.cpp", link_runtime="static",
                     link_runtime_data=["___security_cookie"], enable_gs=True,
                     functions=[function])
         validate_contract(unit, {VTABLE})
@@ -400,7 +400,7 @@ class LinkedPeTests(unittest.TestCase):
         from linked_bitmap_callbacks import PRIVATE_CALLER, PRIVATE_LOADER
 
         root, bitmap, dds = self.start, self.start + 0x40, self.start + 0xA0
-        source = "src/battle/ScriptFileLoading.cpp"
+        source = "src/battle/scenario/ScriptFileLoading.cpp"
         title = dict(address="0x00404C90", symbol_base="_title",
                      rel32_targets=[PRIVATE_LOADER + "=0x00409080"])
         dds_symbol = "?load_dds_texture@th105@@YGJPAPAUDdsTexture9@1@PBDPAI2@Z"
@@ -829,7 +829,7 @@ class LinkedPeTests(unittest.TestCase):
     def cross_cil_path_fixture(self):
         f = self.path_fixture()
         main = "src/audio/BgmPlaybackWorker.cpp"
-        caller = "src/audio/BgmStreamRuntime.cpp"
+        caller = "src/audio/BgmStream.cpp"
         leaf = "src/audio/BgmBufferVolume.cpp"
         member, child = "?update@Stream@@QAE_NXZ", "?set_volume@Buffer@@QAEXJ@Z"
         f["unit"].update(source=main, profile=linked.PROFILE, object="build/path.dll",
@@ -861,7 +861,7 @@ class LinkedPeTests(unittest.TestCase):
     def test_cross_cil_path_requires_three_reachable_calls_and_actual_module_ownership(self):
         f = self.cross_cil_path_fixture()
         linked.validate_contract(f["unit"], set())
-        dependencies = {linked.ROOT / f["unit"]["source"], linked.ROOT / "src/audio/BgmStreamRuntime.cpp"}
+        dependencies = {linked.ROOT / f["unit"]["source"], linked.ROOT / "src/audio/BgmStream.cpp"}
         with patch("workflow_manifest.source_dependencies", return_value=dependencies):
             report = linked.private_caller_witness(**f)
         self.assertEqual(report["cross_cil_leaf"]["map_owner"], "root.cil0.obj")
@@ -1272,8 +1272,8 @@ class LinkedPeTests(unittest.TestCase):
     def test_design_vtables_require_the_real_loader_contract(self):
         from linked_design_vtables import LOADER, validate
 
-        unit = dict(source="src/battle/ScriptFileLoading.cpp", link_runtime="static",
-                    linked_coff_sources=["other.cpp"] * 7 + ["src/ui/DesignRenderNativeProviders.cpp"])
+        unit = dict(source="src/battle/scenario/ScriptFileLoading.cpp", link_runtime="static",
+                    linked_coff_sources=["other.cpp"] * 7 + ["src/ui/design/DesignRenderLinked.cpp"])
         function = dict(symbol_base=LOADER, address="0x0040B000", design_object_vtables=True,
                         eh_cleanup=dict(handler="0x006BE6A6", info="0x006E4E68"), switch_payload={})
         validate(unit, function)
@@ -2032,7 +2032,7 @@ class LinkedPeTests(unittest.TestCase):
             bad = copy.deepcopy(unit); bad["link_vtables"][0][field] = value
             with self.subTest(field=field), self.assertRaises(ValueError):
                 linked.validate_contract(bad, {"app", "pool"})
-        for source in ["src/library/UnsignedIntList.cpp", "src/battle/BackgroundInitializeCommon.cpp"]:
+        for source in ["src/library/UnsignedIntList.cpp", "src/battle/background/BackgroundInitializeCommon.cpp"]:
             linked.validate_contract({**unit, "linked_coff_sources": [source]}, {"app", "pool"})
         for sources in [None, ["src/network/Owner.cpp"], ["src/library/../Owner.cpp"],
                         ["tests/Owner.cpp"], [unit["source"]],

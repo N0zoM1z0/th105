@@ -1,0 +1,75 @@
+#include <stddef.h>
+#include "audio/SystemSounds.hpp"
+
+#include "battle/BattleCamera.hpp"
+#include "characters/Character.hpp"
+#include "characters/FighterCommandBits.hpp"
+#include "battle/StageGeometry.hpp"
+#include "battle/fighter/FighterGates.hpp"
+
+namespace th105 {
+
+bool Character::resolve_stage_surface_landing_transition()
+{
+    Character *const fighter = this;
+    if (is_y_at_or_below_stage_surface(fighter))
+        return false;
+
+    if (position_y - stage_surface_height_at_x(fighter) <= 5.0 ||
+        current_action == FighterKnockedDown || current_action == FighterDefeated) {
+        position_y = stage_surface_height_at_x(fighter);
+        return false;
+    }
+
+    if (current_action >= FighterHitReactionFirst && current_action <= FighterHitReactionLast) {
+        rotation_z = 0.0f;
+        attack_state.hit_velocity_y = 0.0f;
+        attack_state.hit_velocity_x = -velocity_x;
+        set_action(FighterAirHitLaunched);
+        rotation_z = 0.0f;
+        acceleration_y = 0.5f;
+        return true;
+    }
+
+    if (current_action >= FighterStoryIdle && current_action <= FighterStoryReturnLeft) {
+        rotation_z = 0.0f;
+        acceleration_y = 0.5f;
+        set_action(FighterStoryFall);
+        rotation_z = 0.0f;
+        velocity_y = 0.0f;
+        acceleration_y = 0.5f;
+        if (velocity_x > 10.0f)
+            velocity_x = 10.0f;
+        if (velocity_x < -10.0f)
+            velocity_x = -10.0f;
+        return true;
+    }
+
+    velocity_y = 0.0f;
+    acceleration_y = 0.5f;
+    rotation_z = 0.0f;
+    if (velocity_x > 10.0f)
+        velocity_x = 10.0f;
+    if (velocity_x < -10.0f)
+        velocity_x = -10.0f;
+    acceleration_y = 0.5f;
+    set_action(FighterFall);
+    return true;
+}
+
+} // namespace th105
+
+void AttackObject::shake_camera(float strength)
+{
+    th105::g_battle_camera.start_shake(strength);
+}
+
+void AnimationObject::play_shared_sound(unsigned index)
+{
+    th105::play_system_sound(index);
+}
+
+bool AnimationObject::has_crossed_stage_surface_while_descending()
+{
+    return position_y <= th105::stage_surface_height_at_x(this) && velocity_y < 0.0f;
+}

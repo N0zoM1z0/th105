@@ -1,54 +1,15 @@
-#include <stddef.h>
+#include "characters/Character.hpp"
+#include "characters/CharacterObjectManager.hpp"
 
 namespace th105 {
 
-// This is intentionally a narrow view.  The target only proves that every
-// Fighter has an owned-object manager pointer at +0x658, and that the
-// manager's vtable slot +0x04 consumes this exact request shape.
-struct FighterOwnedObjectSpawnView;
-
-struct OwnedObjectManagerSpawnView {
-    virtual int unknown_vslot_00();
-    virtual int spawn_owned_object(
-        void *parent,
-        FighterOwnedObjectSpawnView *related_fighter,
-        int object_id,
-        float x,
-        float y,
-        int direction,
-        int arg5,
-        int arg6,
-        int arg7);
-};
-
-struct FighterOwnedObjectSpawnView {
-    unsigned char unknown_000[0x658];
-    OwnedObjectManagerSpawnView *owned_manager_658;
-
-    int spawn_owned_object_via_manager(
-        int object_id,
-        float x,
-        float y,
-        int direction,
-        int arg5,
-        int arg6,
-        int arg7);
-};
-
-typedef char CheckFighterOwnedObjectManagerOffset[
-    offsetof(FighterOwnedObjectSpawnView, owned_manager_658) == 0x658 ? 1 : -1];
-
-int FighterOwnedObjectSpawnView::spawn_owned_object_via_manager(
-    int object_id,
-    float x,
-    float y,
-    int direction,
-    int arg5,
-    int arg6,
-    int arg7)
+// 0x00465190: spawn one of this fighter's objects through its manager, with
+// the fighter as the related object.
+CharacterObject *Character::spawn_owned_object_via_manager(int action, float x, float y,
+                                                           signed char facing, signed char group,
+                                                           const float *params, int param_count)
 {
-    return owned_manager_658->spawn_owned_object(
-        0, this, object_id, x, y, direction, arg5, arg6, arg7);
+    return object_manager->spawn_object(0, this, action, x, y, facing, group, params, param_count);
 }
 
 } // namespace th105

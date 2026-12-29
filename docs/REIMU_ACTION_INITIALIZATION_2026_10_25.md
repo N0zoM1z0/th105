@@ -1,7 +1,7 @@
 # Reimu primary slot 3C: complete action-entry source
 
 `Reimu_initialize_action_entry @ 0x00491C40` matches the complete 4,738-byte
-extent from `src/characters/ReimuActionInitialization.cpp/.hpp`. The
+extent from `src/characters/reimu/ReimuActionInitialization.cpp/.hpp`. The
 comparison includes all three switch tables, alignment and 171 relocation
 sites. The action-322 branch enters 305's reset, and action 404 jumps
 forward into 414 with both x87 operands ready.
@@ -73,7 +73,7 @@ primary vptr `6C1490`; slot `+0C @6C149C` contains `437C00`. That accepted
 115-byte provider reads direction with `MOV AL,BYTE[ESP+18] @437C3F` and copies
 the byte into the spawned object. The corresponding flag read is `437C49`.
 
-The ordinary C++ witness `scripts/native/reimu_effect_byte_forwarder.cpp`
+The ordinary C++ witness `scripts/native/reimu_effect_byte_forwarder.cpp` (removed in `fa59fe05`; `git show fa59fe05^:scripts/native/reimu_effect_byte_forwarder.cpp` recovers it)
 uses the byte direction consistently in both wrapper and virtual declaration.
 It freshly reproduces **all 52/52 bytes** of `435240`, SHA256
 `766e73525d2dfc9742f5e6e054a58e61f65b5def458e9c42a3aff78b2c075fd8`,
@@ -187,7 +187,7 @@ scripts/repo-python scripts/build.py --unit exact-first-reimu-action-initializat
 TH105_ENABLE_GS=0 TH105_FP_MODE=default TH105_INLINE_MODE=default \
   scripts/compile-unit.sh scripts/native/reimu_effect_byte_forwarder.cpp build/reimu-byte-wrapper.obj
 TH105_ENABLE_GS=0 TH105_FP_MODE=default TH105_INLINE_MODE=default \
-  scripts/compile-unit.sh src/characters/ReimuActionInitialization.cpp build/reimu-entry-cold.obj
+  scripts/compile-unit.sh src/characters/reimu/ReimuActionInitialization.cpp build/reimu-entry-cold.obj
 ```
 
 Full comparisons deliberately return 1 until exact. Five target-free negative/

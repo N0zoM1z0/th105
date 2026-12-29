@@ -1,0 +1,65 @@
+#include "characters/TObjectManagerBase.hpp"
+#include "battle/effects/EffectObjectHierarchy.hpp"
+#include "battle/animation/EffectSprite.cpp"
+#include "battle/fighter/FighterActionScratch.cpp"
+#include <new>
+#include <string.h>
+#include "engine/ScopedLock.hpp"
+
+// A token holds the slot in its low word and the generation in its high
+// word, written as bytes.
+template <>
+WeatherEffectObject *CHandleManagerEx<WeatherEffectObject>::acquire(unsigned *handle_token)
+{
+    th105::ScopedLock guard(&lock);
+    unsigned char *handle_bytes = reinterpret_cast<unsigned char *>(handle_token);
+    unsigned slot;
+    if (free_slots.empty()) {
+        slot = slots.size();
+        if (++generation_counter > 0xffff)
+            generation_counter = 1;
+        memcpy(handle_bytes, &slot, sizeof(unsigned short));
+        memcpy(handle_bytes + 2, &generation_counter, sizeof(unsigned short));
+        WeatherEffectObject *object = new WeatherEffectObject;
+        slots.push_back(object);
+        generations.push_back(*handle_token >> 16);
+    } else {
+        slot = free_slots.back();
+        if (++generation_counter > 0xffff)
+            generation_counter = 1;
+        memcpy(handle_bytes, &slot, sizeof(unsigned short));
+        memcpy(handle_bytes + 2, &generation_counter, sizeof(unsigned short));
+        free_slots.erase(--free_slots.end());
+        unsigned generation = *handle_token >> 16;
+        generations[slot] = generation;
+        new (slots.at(slot)) WeatherEffectObject;
+    }
+    return slots.at(slot);
+}
+template <> EffectObject *CHandleManagerEx<EffectObject>::acquire(unsigned *handle_token)
+{
+    th105::ScopedLock guard(&lock);
+    unsigned char *handle_bytes = reinterpret_cast<unsigned char *>(handle_token);
+    unsigned slot;
+    if (free_slots.empty()) {
+        slot = slots.size();
+        if (++generation_counter > 0xffff)
+            generation_counter = 1;
+        memcpy(handle_bytes, &slot, sizeof(unsigned short));
+        memcpy(handle_bytes + 2, &generation_counter, sizeof(unsigned short));
+        EffectObject *object = new EffectObject;
+        slots.push_back(object);
+        generations.push_back(*handle_token >> 16);
+    } else {
+        slot = free_slots.back();
+        if (++generation_counter > 0xffff)
+            generation_counter = 1;
+        memcpy(handle_bytes, &slot, sizeof(unsigned short));
+        memcpy(handle_bytes + 2, &generation_counter, sizeof(unsigned short));
+        free_slots.erase(--free_slots.end());
+        unsigned generation = *handle_token >> 16;
+        generations[slot] = generation;
+        new (slots.at(slot)) EffectObject;
+    }
+    return slots.at(slot);
+}

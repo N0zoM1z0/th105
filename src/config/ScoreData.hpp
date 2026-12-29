@@ -8,75 +8,81 @@
 
 namespace th105 {
 
-struct ObservedRecord24 {
-    int key_00;
-    int difficulty_04;
-    int key_08;
-    int sequence_result_count_0c;
-    int update_count_10;
-    int maximum_observed_14;
+// Score persistence reads and writes this 24-byte row unchanged.
+struct StoryCardResultRecord {
+    int opponent_character;
+    int difficulty;
+    int record_id;
+    int story_card_attempts;
+    int story_card_clears;
+    int best_remaining_frames;
 
-    ObservedRecord24()
-        : sequence_result_count_0c(0), update_count_10(0), maximum_observed_14(0) {}
+    StoryCardResultRecord() : story_card_attempts(0), story_card_clears(0), best_remaining_frames(0)
+    {
+    }
 };
 
-struct ObservedRecordRange16 {
-    unsigned char unknown_00[0x04];
-    ObservedRecord24 *begin_04;
-    ObservedRecord24 *end_08;
-    ObservedRecord24 *capacity_0c;
-};
+typedef char StoryCardResultRecord_layout
+    [sizeof(StoryCardResultRecord) == 0x18 &&
+             offsetof(StoryCardResultRecord, opponent_character) == 0x00 &&
+             offsetof(StoryCardResultRecord, difficulty) == 0x04 &&
+             offsetof(StoryCardResultRecord, record_id) == 0x08 &&
+             offsetof(StoryCardResultRecord, story_card_attempts) == 0x0c &&
+             offsetof(StoryCardResultRecord, story_card_clears) == 0x10 &&
+             offsetof(StoryCardResultRecord, best_remaining_frames) == 0x14
+         ? 1
+         : -1];
 
 struct ScoreData {
+    enum { FINAL_STORY_ROUTE_CLEARED = 0x100 };
+
     ScoreData();
-    bool contains_bgm_path(const char *path);
-    void publish_bgm_path(const char *path);
-    bool load_42f6f0();
-    void persist_42d3f0();
-    void initialize_defaults_42ed70();
-    void refresh_story_progress_42e3f0();
-    void record_story_event_42e750(int event_id, int selected_column);
-    bool select_story_display_name(int character_key, std::string *output);
+    bool has_played_bgm(const char *path);
+    void record_played_bgm(const char *path);
+    bool load();
+    void save();
+    void initialize_defaults();
+    void refresh_story_progress();
+    void record_story_clear(int scenario_id, int difficulty);
+    bool grant_card_reward(int character_key, std::string *name_out);
 
-    unsigned char initialized_00;
-    unsigned char unknown_01[3];
-    unsigned flags_04;
-    unsigned char event_columns_08[20];
-    unsigned char primary_available_1c[20];
-    unsigned char secondary_available_30[20];
-    std::set<unsigned> music_paths_44;
-    std::set<unsigned> available_items_50;
-    std::vector<int> primary_indices_5c;
-    std::vector<int> secondary_indices_6c;
-    std::vector<int> auxiliary_indices_7c;
-    std::vector<int> auxiliary_indices_8c;
-    std::map<int, int> common_counts_9c;
-    std::map<int, int> character_counts_a8[20];
-    std::vector<ObservedRecord24> records_198[20];
+    unsigned char initialized;
+    unsigned story_progress_flags;
+    unsigned char story_clear_difficulty_bits[20];
+    unsigned char story_route_available[20];
+    unsigned char arcade_reward_available[20];
+    std::set<unsigned> music_paths;
+    std::set<unsigned> available_items;
+    std::vector<int> available_story_route_ids;
+    std::vector<int> reward_character_ids;
+    std::vector<int> unused_route_ids;
+    std::vector<int> unused_reward_ids;
+    std::map<int, int> common_counts;
+    std::map<int, int> character_counts[20];
+    std::vector<StoryCardResultRecord> story_card_results[20];
 
-    void record_sequence_result_42c060(
-        int range_selector,
-        int key_00,
-        int key_08);
-    void update_observed_record_statistics(
-        int range_selector,
-        int key_00,
-        int key_08,
-        int observed_value);
+    void record_story_card_attempt(int player_character, int opponent_character, int record_id);
+    void record_story_card_clear(int player_character, int opponent_character, int record_id,
+                                 int remaining_frames);
 };
 
-typedef char ScoreData_music_offset[
-    offsetof(ScoreData, music_paths_44) == 0x44 ? 1 : -1];
-typedef char ScoreData_common_counts_offset[
-    offsetof(ScoreData, common_counts_9c) == 0x9c ? 1 : -1];
-typedef char ScoreData_character_counts_offset[
-    offsetof(ScoreData, character_counts_a8) == 0xa8 ? 1 : -1];
-typedef char ScoreData_records_offset[
-    offsetof(ScoreData, records_198) == 0x198 ? 1 : -1];
-typedef char ScoreData_record_vector_size[
-    sizeof(std::vector<ObservedRecord24>) == 0x10 ? 1 : -1];
+typedef char
+    ScoreDataStoryProgressOffsets[offsetof(ScoreData, story_progress_flags) == 0x04 &&
+                                          offsetof(ScoreData, story_clear_difficulty_bits) ==
+                                              0x08 &&
+                                          offsetof(ScoreData, story_route_available) == 0x1c &&
+                                          offsetof(ScoreData, arcade_reward_available) == 0x30
+                                      ? 1
+                                      : -1];
+typedef char ScoreData_music_offset[offsetof(ScoreData, music_paths) == 0x44 ? 1 : -1];
+typedef char ScoreData_common_counts_offset[offsetof(ScoreData, common_counts) == 0x9c ? 1 : -1];
+typedef char
+    ScoreData_character_counts_offset[offsetof(ScoreData, character_counts) == 0xa8 ? 1 : -1];
+typedef char ScoreData_records_offset[offsetof(ScoreData, story_card_results) == 0x198 ? 1 : -1];
+typedef char
+    ScoreData_record_vector_size[sizeof(std::vector<StoryCardResultRecord>) == 0x10 ? 1 : -1];
 
 extern ScoreData g_score_data;
-ScoreData *get_score_data();
 
+ScoreData *get_score_data();
 } // namespace th105

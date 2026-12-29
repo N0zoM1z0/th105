@@ -1,5 +1,4 @@
 #include "PackageIndexTree.hpp"
 
-// The outline preserves the SDK rotation's original entry and the stack
-// result of the calling unique-key insert.
+// Out of line: the unique-key insert calls the SDK rotation.
 template __declspec(noinline) void PackageIndexTree::_Rrotate(PackageIndexTree::_Nodeptr);

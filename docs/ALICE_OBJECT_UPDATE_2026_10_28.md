@@ -215,7 +215,7 @@ with no ledger credit or changes to the pending input work.
 
 ## Typed view promotion and 30-byte residual analysis (2026-11-28)
 
-`src/characters/AliceObjectUpdate.hpp` and `src/characters/AliceObjectUpdate.cpp`
+`src/characters/alice/AliceObjectUpdate.hpp` and `src/characters/alice/AliceObjectUpdate.cpp`
 now use a checked typed view (`AliceObjectUpdateView`, `AliceUpdateOwnerView`,
 `AliceUpdateMotionView` with compile-time `offsetof` checks) instead of raw
 offset macros. Focused VC8 SP1 replay (`exact-first-alice-object-update`) now

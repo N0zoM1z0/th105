@@ -1,7 +1,7 @@
 # AyaObject action initializer (`0x0061F0B0`): canonical exact
 
 `0x0061F0B0`, AyaObject primary slot `+0x3C`, is **100% canonical exact** in
-`src/characters/AyaObjectActionEntry.cpp` (`gpt-web-aya-object-action-entry`,
+`src/characters/aya/AyaObjectActionEntry.cpp` (`gpt-web-aya-object-action-entry`,
 commit `7e1d1c14`) across all **4,531 callable bytes** and all **4,859
 switch-payload bytes** (1 table, 32 destination words, 199 action remap bytes,
 1-byte `90` alignment, tail jump to `0x00596370`).
@@ -78,7 +78,7 @@ retained. Vtable order, receiver, four-byte argument slot, fields and root
 void-return convention are unchanged.
 
 The manual probe
-`scripts/probes/animation-sequence-word-abi.cpp` uses a real short parameter
+`scripts/probes/animation-sequence-word-abi.cpp` (removed in `fa59fe05`; `git show fa59fe05^:scripts/probes/animation-sequence-word-abi.cpp` recovers it) uses a real short parameter
 and ordinary `while (sequence != 0) { --sequence; ... }`. It inherits the
 existing data prefix and calls the real tree lookup and virtual frame setter.
 It needs no repeated cast in its loop and reproduces the complete 202-byte

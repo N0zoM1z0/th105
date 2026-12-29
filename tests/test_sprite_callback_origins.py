@@ -26,6 +26,6 @@ class SpriteCallbackTests(unittest.TestCase):
         s,r,u=self.fixture();u=copy.deepcopy(u);u[g.owner.UNIT]['functions']=[x for x in u[g.owner.UNIT]['functions']if x['address']!='0x0041F6E0']
         with self.assertRaises(ValueError):g.validate_spec(s,r,u,s['target_sha256'])
     def test_actual_owner_source_required(self):
-        s,r,u=self.fixture();u=copy.deepcopy(u);u[g.owner.UNIT]['source']='src/battle/EffectSprite.cpp'
+        s,r,u=self.fixture();u=copy.deepcopy(u);u[g.owner.UNIT]['source']='src/battle/animation/EffectSprite.cpp'
         with self.assertRaises(ValueError):g.validate_spec(s,r,u,s['target_sha256'])
 if __name__=='__main__':unittest.main()

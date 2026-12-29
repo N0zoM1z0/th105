@@ -1,115 +1,91 @@
-#include "assets/String28.hpp"
-#include "battle/BattlePhaseBlock.hpp"
+#include "ui/scene/SceneTransitionState.hpp"
+#include <string>
+#include "battle/info/InfoManager.hpp"
+#include "battle/StoryScenario.hpp"
 #include "battle/BattleController.hpp"
-#include "battle/Collision.hpp"
-#include "battle/ScenarioTransition.hpp"
-#include "battle/PostSequenceTransition.hpp"
+#include "battle/BattleManagerStory.hpp"
+#include "battle/collision/Collision.hpp"
+#include "battle/effects/EffectObjectHierarchy.hpp"
 
+#include "ui/menu/MenuContinueEnd.hpp"
 #include <new>
+#include "battle/BattleState.hpp"
+#include "battle/fighter/FighterRoundTransition.hpp"
+#include "ui/scene/AsyncSceneLoad.hpp"
+#include "ui/scene/SceneMenus.hpp"
+#include "battle/StageIds.hpp"
 
 namespace th105 {
 
-struct FighterTransitionView {
-    void reset_transition_counters_45e010();
-};
-
-struct ContinueMenu {
-    unsigned char storage_00[0x40];
-    explicit ContinueMenu(BattleController *controller);
-};
-
-struct EndMenu {
-    unsigned char storage_00[0x44];
-    explicit EndMenu(BattleController *controller);
-};
-
-extern unsigned char g_battle_transition_mode;
-unsigned char __cdecl start_async_engine_scene_load(int scene);
-void __cdecl install_menu_object_thunk(void *object);
-
-void BattleController::dispatch_round_phase_34(int phase)
+void CBattleManagerStory::enter_battle_phase(int phase)
 {
-    phase_88 = phase;
+    battle_phase = phase;
     switch (phase) {
-    case 0:
-        outcome_band_94 = 0;
-        tally_second_98 = 0;
-        tally_third_9c = 0;
-        transition_flag_91 = 0;
-        fighter_0c->accumulated_hit_quantity_178 = 0;
+    case BattlePhaseEntrance:
+        damage_rank_delta = 0;
+        time_rank_delta = 0;
+        spell_rank_delta = 0;
+        player_defeated_in_segment = 0;
+        fighters[0]->attack_state.round_damage = 0;
         break;
-    case 1:
-        reinterpret_cast<FighterTransitionView *>(fighter_0c)
-            ->reset_transition_counters_45e010();
-        reinterpret_cast<FighterTransitionView *>(fighter_10)
-            ->reset_transition_counters_45e010();
-        reinterpret_cast<PostSequenceTransitionView *>(post_sequence_context_8c)
-            ->publish_transition_effect_46e040(13);
-        reinterpret_cast<PostSequenceTransitionView *>(post_sequence_context_8c)
-            ->publish_transition_effect_at_46e130(480.0f);
+    case BattlePhaseRoundIntro:
+        reset_fighter_round_counters(fighters[0]);
+        reset_fighter_round_counters(fighters[1]);
+        info_manager->show_center_effect(InfoEffectObject::StoryRoundIntro);
+        info_manager->show_bgm_banner(480.0f);
         break;
-    case 2:
-        fighter_0c->unknown_4ec = 0;
-        fighter_10->unknown_4ec = 0;
+    case BattlePhaseFight:
+        fighters[0]->phase_ready = 0;
+        fighters[1]->phase_ready = 0;
         break;
-    case 3:
-        fighter_0c->unknown_4ec = fighter_0c->terminal_pending_4e9 == 0;
-        fighter_10->unknown_4ec = fighter_10->terminal_pending_4e9 == 0;
-        field_90 = 0;
-        if (fighter_10->terminal_pending_4e9 != 0) {
-            field_90 = reinterpret_cast<ScenarioTransitionView *>(
-                g_battle_phase_block)->consume_transition_code_458d90();
-            switch (static_cast<signed char>(field_90)) {
-            case 0:
-                reinterpret_cast<PostSequenceTransitionView *>(
-                    post_sequence_context_8c)->publish_transition_effect_46e040(22);
+    case BattlePhaseKnockout:
+        fighters[0]->phase_ready = fighters[0]->defeat_state == FighterDefeatNone;
+        fighters[1]->phase_ready = fighters[1]->defeat_state == FighterDefeatNone;
+        round_transition_code = StoryRoundTransitionFullRate;
+        if (fighters[1]->defeat_state != FighterDefeatNone) {
+            round_transition_code = g_story_scenario->consume_transition_code();
+            switch (round_transition_code) {
+            case StoryRoundTransitionFullRate:
+                info_manager->show_center_effect(InfoEffectObject::KnockoutBurst);
                 break;
-            case 1:
-                reinterpret_cast<PostSequenceTransitionView *>(
-                    post_sequence_context_8c)->publish_transition_effect_46e040(18);
+            case StoryRoundTransitionQuarterRate120:
+                info_manager->show_center_effect(InfoEffectObject::StoryKnockoutBanner);
                 break;
-            case 2:
-                reinterpret_cast<PostSequenceTransitionView *>(
-                    post_sequence_context_8c)->publish_transition_effect_46e040(17);
+            case StoryRoundTransitionQuarterRate180:
+                info_manager->show_center_effect(InfoEffectObject::MatchKnockoutBanner);
                 break;
             }
-        } else if (fighter_0c->terminal_pending_4e9 != 0) {
-            reinterpret_cast<PostSequenceTransitionView *>(post_sequence_context_8c)
-                ->publish_transition_effect_46e040(22);
+        } else if (fighters[0]->defeat_state != FighterDefeatNone) {
+            info_manager->show_center_effect(InfoEffectObject::KnockoutBurst);
         }
         break;
-    case 4:
-        if (fighter_0c->terminal_finalize_4eb == 0 &&
-            g_battle_phase_block != 0 &&
-            *(reinterpret_cast<signed char *>(g_battle_phase_block) + 0x594) <
-                *(reinterpret_cast<signed char *>(g_battle_phase_block) + 0x595)) {
-            start_async_engine_scene_load(4);
+    case BattlePhaseMatchEnd:
+        if (fighters[0]->lost_match == 0 && g_story_scenario != 0 &&
+            g_story_scenario->page_index < g_story_scenario->page_count) {
+            start_async_engine_scene_load(SceneLoadStoryOpponent);
         }
-        reinterpret_cast<PostSequenceTransitionView *>(post_sequence_context_8c)
-            ->publish_transition_effect_46e040(17);
+        info_manager->show_center_effect(InfoEffectObject::MatchKnockoutBanner);
         break;
-    case 5:
-        if (fighter_0c->terminal_finalize_4eb != 0) {
-            if (g_battle_transition_mode == 6) {
-                dispatch_round_phase_34(6);
+    case BattlePhaseResult:
+        if (fighters[0]->lost_match != 0) {
+            if (g_battle_stage == StageAboveTheSky) {
+                enter_battle_phase(BattlePhaseEndMenu);
                 break;
             }
-            reinterpret_cast<ScenarioTransitionView *>(g_battle_phase_block)
-                ->dispatch_owned_string_458e80(String28("Lose"));
+            g_story_scenario->select_script_label(std::string("Lose"));
         } else {
-            reinterpret_cast<ScenarioTransitionView *>(g_battle_phase_block)
-                ->dispatch_owned_string_458e80(String28("Win"));
+            g_story_scenario->select_script_label(std::string("Win"));
         }
         break;
-    case 6:
-        if (phase_a0 > 0) {
-            install_menu_object_thunk(new ContinueMenu(this));
+    case BattlePhaseEndMenu:
+        if (remaining_continues > 0) {
+            install_menu_object(new CMenuContinue(this));
         } else {
-            install_menu_object_thunk(new EndMenu(this));
+            install_menu_object(new CMenuEnd(this));
         }
         break;
     }
-    frame_counter_04 = 0;
+    frame_counter = 0;
 }
 
 } // namespace th105

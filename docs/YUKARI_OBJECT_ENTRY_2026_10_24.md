@@ -1,7 +1,7 @@
 # YukariObject action initializer (`0x005964C0`): canonical exact
 
 `0x005964C0`, YukariObject primary slot `+0x3C`, is **100% canonical exact** in
-`src/characters/YukariObjectActionEntry.cpp/.hpp` (`exact-first-yukari-object-entry`)
+`src/characters/yukari/YukariObjectActionEntry.cpp/.hpp` (`exact-first-yukari-object-entry`)
 across all **7,588 callable bytes** and all **7,920 switch-payload bytes** (1 table,
 33 destination words, 200 action remap bytes, tail jump to `0x00596370`).
 
@@ -24,7 +24,7 @@ scripts/repo-python scripts/build.py --unit exact-first-yukari-object-entry --co
 ## Historical note (prior nonexact checkpoint)
 
 `0x005964C0`, YukariObject primary slot+3C, now has complete selected source in
-`src/characters/YukariObjectActionEntry.cpp/.hpp`. The pointer-only receiver
+`src/characters/yukari/YukariObjectActionEntry.cpp/.hpp`. The pointer-only receiver
 views must never be constructed or embedded. Numeric states, offset accesses
 and declaration-only helpers deliberately precede readability work.
 

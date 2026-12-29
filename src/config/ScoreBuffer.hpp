@@ -8,10 +8,7 @@ struct ScoreBuffer {
     unsigned char *data;
     unsigned position;
 
-    explicit ScoreBuffer(unsigned capacity) : position(0)
-    {
-        data = new unsigned char[capacity];
-    }
+    explicit ScoreBuffer(unsigned capacity) : position(0) { data = new unsigned char[capacity]; }
 
     ~ScoreBuffer()
     {

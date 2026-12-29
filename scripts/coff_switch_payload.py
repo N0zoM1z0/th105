@@ -248,10 +248,18 @@ def inspect_table(target, address, start, contract, relocations, ins, by):
     guard = ins[number - 1]
     scheduled = []
     bound_index = number - 2
-    # VC8 can schedule flag-preserving saves, stores, loads and address setup between CMP and JA.
-    while bound_index > 0 and ins[bound_index].mnemonic in ('push', 'mov', 'movzx', 'lea', 'fst', 'fstp', 'fld'):
+    # VC8 can schedule flag-preserving stack, memory and address operations between CMP and JA.
+    while bound_index > 0 and ins[bound_index].mnemonic in ('push', 'pop', 'mov', 'movzx', 'lea', 'fst', 'fstp', 'fld'):
         store = ins[bound_index]
         dest = store.operands[0]
+        # Match setup restores ESI after comparing the biased ECX selector.
+        if store.mnemonic == 'pop':
+            if (dest.type != x.X86_OP_REG or dest.reg != x.X86_REG_ESI
+                    or selector in (x.X86_REG_ESI, x.X86_REG_ESP)):
+                raise ValueError('unsupported instruction between compact-switch bound and guard')
+            scheduled.append(store)
+            bound_index -= 1
+            continue
         # Suika object930 schedules `movzx ecx, word ptr [esi + disp]` between CMP and JA without touching CMP flags.
         if (store.mnemonic == 'movzx' and dest.type == x.X86_OP_REG
                 and dest.reg == x.X86_REG_ECX and selector != x.X86_REG_ECX
@@ -277,6 +285,12 @@ def inspect_table(target, address, start, contract, relocations, ins, by):
             scheduled.append(store)
             bound_index -= 1
             continue
+        # The background fade setter saves EBX after comparing its state selector.
+        if (store.mnemonic == 'push' and dest.type == x.X86_OP_REG
+                and dest.reg == x.X86_REG_EBX and selector != x.X86_REG_ESP):
+            scheduled.append(store)
+            bound_index -= 1
+            continue
         # Tenshi story720 (7), Reimu object869 (1), and Yukari object854 (2) initialize EBX without changing CMP flags.
         if (store.mnemonic == 'mov' and dest.type == x.X86_OP_REG and selector != x.X86_REG_EBX
                 and store.operands[1].type == x.X86_OP_IMM
@@ -298,7 +312,14 @@ def inspect_table(target, address, start, contract, relocations, ins, by):
             saves_edi = store.mnemonic == 'push' and selector != x.X86_REG_ESP
             sets_const = (store.mnemonic == 'mov' and selector != x.X86_REG_EDI
                           and store.operands[1].type == x.X86_OP_IMM and store.operands[1].imm in (1, 2, 5, 60, 0xc8, 0x190))
-            if saves_edi or sets_const:
+            # Continue loads its story owner without changing the selector or flags.
+            loads_continue_owner = (store.mnemonic == 'mov' and selector != x.X86_REG_EDI
+                                    and store.operands[1].type == x.X86_OP_MEM
+                                    and store.operands[1].size == 4
+                                    and store.operands[1].mem.base == x.X86_REG_ESI
+                                    and not store.operands[1].mem.index and not store.operands[1].mem.segment
+                                    and store.operands[1].mem.disp == 0x3c)
+            if saves_edi or sets_const or loads_continue_owner:
                 scheduled.append(store)
                 bound_index -= 1
                 continue
@@ -355,7 +376,12 @@ def inspect_table(target, address, start, contract, relocations, ins, by):
                                  and store.operands[1].reg == x.X86_REG_EDI)
                                 or (dest.mem.disp == 0x18 and store.operands[1].type == x.X86_OP_IMM
                                     and store.operands[1].imm == 1)))
-        if not receiver_store and not stack_spill and not collation_spill:
+        # The HUD initializer marks its sprite screen-space before JA.
+        hud_screen_space = (store.mnemonic == 'mov' and selector == x.X86_REG_EAX
+                            and dest.mem.base == x.X86_REG_ECX and dest.mem.disp == 0x134
+                            and dest.size == 1 and store.operands[1].type == x.X86_OP_IMM
+                            and store.operands[1].imm == 1)
+        if not (receiver_store or stack_spill or collation_spill or hud_screen_space):
             raise ValueError('unsupported instruction between compact-switch bound and guard')
         scheduled.append(store)
         bound_index -= 1
@@ -401,9 +427,12 @@ def virtual_tail_setup(ins, index):
         [('pop', 'edi'), ('pop', 'esi'), ('pop', 'ebx'), ('add', 'esp, 4')],
         [('pop', 'esi'), ('pop', 'ebp'), ('pop', 'ebx'), ('add', 'esp, 4')],
         [('pop', 'edi'), ('pop', 'esi'), ('add', 'esp, 0x10')],
+        [('pop', 'esi'), ('pop', 'ebp'), ('add', 'esp, 4')],
+        [('pop', 'edi'), ('pop', 'esi'), ('pop', 'ebp'), ('add', 'esp, 4')],
+        [('pop', 'edi'), ('pop', 'esi'), ('pop', 'ebp'), ('pop', 'ebx'), ('add', 'esp, 0x18')],
     )
     start = None
-    for span in (7, 6, 5):
+    for span in range(8, 4, -1):
         cand = index - span
         if cand < 0:
             continue

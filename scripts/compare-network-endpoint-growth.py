@@ -10,7 +10,7 @@ from linked_logic_error_origins import digest, named, require
 from workflow_manifest import load_manifest
 
 UNIT = 'exact-first-network-rejection'
-TYPE = 'NetworkReceiveAddress16@th105@@'
+TYPE = 'NetworkSocketAddress@th105@@'
 VECTOR = '@?$vector@U' + TYPE
 GROWTH = 0x4165F0
 SIZE = 567

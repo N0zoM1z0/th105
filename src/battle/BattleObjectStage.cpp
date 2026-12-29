@@ -1,22 +1,21 @@
-#include "battle/BattleObjectManagerRuntime.hpp"
+#include "battle/BattleObjectManager.hpp"
+#include "battle/BattleState.hpp"
 
 namespace th105 {
 
-extern unsigned char g_battle_transition_mode;
-
-void BattleObjectManager::publish_stage(int stage, int count, bool notify)
+void BattleObjectManager::set_stage(int stage, int fade_ticks, bool allow_queue)
 {
-    g_battle_transition_mode = static_cast<unsigned char>(stage);
-    float scale = count ? 1.0f / static_cast<float>(count) : 0.0f;
+    g_battle_stage = stage;
+    float fade_in_delta = fade_ticks ? 1.0f / fade_ticks : 0.0f;
 
-    if (notify && !renderers_28.empty() && count > 0) {
-        BattleRenderRequest request = {static_cast<unsigned>(stage), scale};
-        render_requests_00.push_back(request);
-        SetEvent(event_a_20);
+    if (allow_queue && !active_backgrounds.empty() && fade_ticks > 0) {
+        BattleRenderRequest request = {stage, fade_in_delta};
+        background_load_requests.push_back(request);
+        SetEvent(background_load_event);
         return;
     }
 
-    dispatch_request_467380(static_cast<unsigned>(stage), scale);
+    load_background(stage, fade_in_delta);
 }
 
 } // namespace th105

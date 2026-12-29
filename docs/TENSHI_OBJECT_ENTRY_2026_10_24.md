@@ -1,7 +1,7 @@
 # TenshiObject action initializer (`0x00657150`): canonical exact
 
 `0x00657150`, TenshiObject primary slot `+0x3C`, is **100% canonical exact** in
-`src/characters/TenshiObjectActionEntry.cpp/.hpp` (`exact-first-tenshi-object-entry`)
+`src/characters/tenshi/TenshiObjectActionEntry.cpp/.hpp` (`exact-first-tenshi-object-entry`)
 across all **8,590 callable bytes** and all **8,902 switch-payload bytes** (1 table,
 28 destination words, 198 action remap bytes, tail jump to `0x00596370`).
 
@@ -24,7 +24,7 @@ scripts/repo-python scripts/build.py --unit exact-first-tenshi-object-entry --co
 ## Historical note (prior nonexact checkpoint)
 
 `0x00657150`, TenshiObject primary slot+3C, now has complete selected source in
-`src/characters/TenshiObjectActionEntry.cpp/.hpp`. Formal and independent cold
+`src/characters/tenshi/TenshiObjectActionEntry.cpp/.hpp`. Formal and independent cold
 objects emit 8902 bytes against 8902. Both retain 3672 unmasked differing bytes;
 the first is+0x6A7 (`0x006577F7`, target 82/source80), a branch displacement to a
 later shared exit. Matching lengths are not exactness. No matches.csv record,
@@ -39,7 +39,7 @@ remap bytes. There are no masks or skipped relocations.
 taskset -c 0 nice -n 10 python3 scripts/build.py \
   --unit exact-first-tenshi-object-entry --compare --json
 taskset -c 0 nice -n 10 bash scripts/compile-unit.sh \
-  src/characters/TenshiObjectActionEntry.cpp \
+  src/characters/tenshi/TenshiObjectActionEntry.cpp \
   build/exact-first-tenshi-object-entry-20261024/cold.obj
 python3 scripts/compare-unit-object.py exact-first-tenshi-object-entry \
   build/exact-first-tenshi-object-entry-20261024/cold.obj --json

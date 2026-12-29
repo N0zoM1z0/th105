@@ -1,20 +1,26 @@
 #pragma once
+#include "input/DirectInputMouseBootstrap.hpp"
 
 struct HWND__;
 struct HINSTANCE__;
 
 namespace th105 {
 
-struct ModulePathTextView {
+struct ModulePathText {
     char path[260];
     unsigned char extra_bytes(unsigned char value);
     int split_path_components(char *full_path, char *directory, char *filename);
+    // 0x0040D160: copy the clipboard text, at most size - 1 characters.
+    void read_clipboard(char *destination, unsigned int size);
 };
 
-extern ModulePathTextView g_module_path_text;
-void __stdcall read_clipboard_ansi(char *destination, unsigned int size);
-unsigned char __stdcall initialize_direct_input(HWND__ *window, HINSTANCE__ *instance);
-unsigned char initialize_keyboard_device();
-unsigned char initialize_mouse_device();
+extern ModulePathText g_module_path_text;
 
+} // namespace th105
+
+struct HINSTANCE__;
+struct HWND__;
+namespace th105 {
+bool __stdcall initialize_direct_input(HWND__ *window, HINSTANCE__ *instance);
+bool initialize_keyboard_device();
 } // namespace th105

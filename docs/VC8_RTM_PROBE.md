@@ -101,7 +101,7 @@ extraction tree was removed after installing the single 57,856-byte companion.
 
 ```bash
 TH105_MSVC8_ROOT="$PWD/.tools/msvc80-rtm" bash scripts/compile-unit.sh \
-  src/battle/FighterCommonActionState.cpp build/common-rtm-baseline.obj
+  src/battle/fighter/FighterCommonActionState.cpp build/common-rtm-baseline.obj
 python3 scripts/compare-unit-object.py gpt-web-fighter-common-action-state \
   build/common-rtm-baseline.obj --address 0x004740C0 --json
 ```

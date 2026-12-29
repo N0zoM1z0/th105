@@ -1,7 +1,7 @@
 # WeatherEffectObject update 663B70: complete nonexact source
 
 The entire 4381-byte target now has a complete compiling source hypothesis,
-src/battle/WeatherEffectUpdate.cpp, configured as exact-first-weather-effect-update.
+src/battle/effects/WeatherEffectUpdate.cpp, configured as exact-first-weather-effect-update.
 It is **not exact**: source 4353 callable/full4730 versus native 4381/full4758.
 Both focused canonical comparison and the full-tail audit report mismatch at+9.
 No matches.csv row or exact bytes are added. Weather entry 664E10 remains exact.
@@ -125,7 +125,7 @@ the complete 4,758-byte switch payload
 (`1218b50586e3ea8397aa0f672cc72a6c065ef382dd04ec2413346ee2cdc33507`, 2 switch
 tables, 51 destination words, 170 index bytes).
 
-Four natural source updates in [WeatherEffectUpdate.cpp](../src/battle/WeatherEffectUpdate.cpp)
+Four natural source updates in [WeatherEffectUpdate.cpp](../src/battle/effects/WeatherEffectUpdate.cpp)
 closed every remaining difference:
 
 1. Restoring `case 42`'s two separate bounce `if` checks inside

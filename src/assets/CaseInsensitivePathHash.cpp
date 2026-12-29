@@ -1,9 +1,8 @@
-// Shared game path hash. The table is the real zlib get_crc_table provider.
+#include "library/ZlibCrcTable.hpp"
+#include "assets/CaseInsensitivePathHash.hpp"
+// Path hash of the package index, built on zlib's CRC table.
 namespace th105 {
-extern "C" const unsigned long * __cdecl get_crc_table();
-unsigned __cdecl case_insensitive_crc32(
-    const unsigned char *bytes,
-    int length)
+unsigned __cdecl case_insensitive_crc32(const unsigned char *bytes, int length)
 {
     if (bytes == 0)
         return 0;
@@ -13,7 +12,7 @@ unsigned __cdecl case_insensitive_crc32(
 
     if (length >= 8) {
         unsigned blocks = static_cast<unsigned>(length) >> 3;
-        length -= static_cast<int>(blocks * 8);
+        length -= blocks * 8;
         do {
             crc = table[(crc ^ (*bytes++ & 0xdf)) & 0xff] ^ (crc >> 8);
             crc = table[(crc ^ (*bytes++ & 0xdf)) & 0xff] ^ (crc >> 8);

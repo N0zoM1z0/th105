@@ -1,9 +1,14 @@
 #pragma once
 
-#include "battle/AttackObject.hpp"
+#include "battle/animation/AttackObject.hpp"
+#include "characters/SpawnParams.hpp"
+#include "engine/RenderBlendModes.hpp"
 
 #include <stddef.h>
 
+namespace th105 {
+class SecondaryAnimation;
+}
 
 // Initialization-bearing four-byte handle view. The ordinary unsigned API is
 // preserved while construction belongs to the value, before the base body.
@@ -22,18 +27,16 @@ public:
 
 class CObjectBase {
 public:
-    CObjectBase()
-    {
-        state_000 = 1;
-    }
+    CObjectBase() { active = 1; }
 
-    unsigned state_000;
-    ObjectHandleValue handle_token_004;
+    // Request retirement. The manager releases only zero after the update.
+    void retire() { --active; }
+
+    int active;
+    ObjectHandleValue pool_handle;
 };
 
-typedef char ObjectHandleValue_size_must_be_4[
-    sizeof(ObjectHandleValue) == 4 ? 1 : -1];
-
+typedef char ObjectHandleValue_size_must_be_4[sizeof(ObjectHandleValue) == 4 ? 1 : -1];
 
 class CharacterObject : public CObjectBase, public AttackObject {
 public:
@@ -41,20 +44,33 @@ public:
     virtual ~CharacterObject();
     virtual void on_manager_callback(); // +0x40
 
-    unsigned field_338;
-    unsigned char field_33c;
-    unsigned char unknown_33d[0x03];
-    unsigned *copied_words_340;
-    short field_344;
-    short field_346;
+    // Turn the heading in spawn_params[SpawnParamHeading] toward the opponent, by at most
+    // max_step degrees.
+    void turn_heading_toward_related(float heading_bias, float max_step, float y_offset);
+    void release_secondary_animation_renderer();
+    void render_group_callback(signed char group);
+    // 0x004937D0: the manager's per-frame update, held while the fighter's
+    // time is stopped unless the object runs through it, and while hit stop
+    // lasts.
+    void update_for_manager();
+    // 0x00493880
+    void replace_opponent(th105::Character *old_opponent, th105::Character *new_opponent);
+    void set_secondary_animation_alpha(unsigned char alpha);
+    void set_secondary_animation_sampling(bool append, bool expire);
+    void replace_secondary_animation(short key, float half_width, int sample_span_limit,
+                                     int subdivisions_per_span, int blend_mode);
+
+    th105::SecondaryAnimation *secondary_renderer;
+    signed char draw_layer;
+    // The spawner's parameter words, indexed by SpawnParam.
+    float *spawn_params;
+    short ignores_time_stop;
+    short unused_constructor_word;
 };
 
-
-typedef char CObjectBase_size_must_be_0x08[
-    sizeof(CObjectBase) == 0x08 ? 1 : -1];
-typedef char CharacterObject_state_offset_must_be_0x330[
-    offsetof(CharacterObject, state_000) == 0x330 ? 1 : -1];
-typedef char CharacterObject_handle_offset_must_be_0x334[
-    offsetof(CharacterObject, handle_token_004) == 0x334 ? 1 : -1];
-typedef char CharacterObject_size_must_be_0x348[
-    sizeof(CharacterObject) == 0x348 ? 1 : -1];
+typedef char CObjectBase_size_must_be_0x08[sizeof(CObjectBase) == 0x08 ? 1 : -1];
+typedef char
+    CharacterObject_state_offset_must_be_0x330[offsetof(CharacterObject, active) == 0x330 ? 1 : -1];
+typedef char CharacterObject_handle_offset_must_be_0x334
+    [offsetof(CharacterObject, pool_handle) == 0x334 ? 1 : -1];
+typedef char CharacterObject_size_must_be_0x348[sizeof(CharacterObject) == 0x348 ? 1 : -1];

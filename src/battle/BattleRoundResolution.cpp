@@ -1,102 +1,87 @@
+#include "battle/effects/EffectIds.hpp"
 #include "BattleController.hpp"
-#include "battle/BattlePhaseBlock.hpp"
+#include "battle/CardRewards.hpp"
+#include "BattleManagerStory.hpp"
+#include "battle/info/InfoManager.hpp"
+#include "battle/StoryScenario.hpp"
 
-#include "Collision.hpp"
+#include "battle/collision/Collision.hpp"
 
 namespace th105 {
 
-struct PostSequenceContextView {
-    void update_after_sequence_consume_4712b0();
-};
-
-struct PhaseTallyView {
-    void add_clamped_counts_4531a0(int first, int second, int third);
-};
-
-extern unsigned char g_round_counter;
-
-void BattleController::publish_fighter_terminal_effect_470300(Fighter *fighter)
+void CBattleManagerStory::on_fighter_defeated(Character *fighter)
 {
-    const signed char one = 1;
-
-    fighter->terminal_pending_4e9 = 2;
-    if (fighter->state_72c == 2) {
-        if (fighter->state_55a > one) {
-            reinterpret_cast<CollisionContext *>(this)
-                ->emit_effect_at_collision_center(64, fighter->facing_104);
+    fighter->defeat_state = FighterDefeatStory;
+    if (fighter->fighter_category == FighterCategoryStoryOpponent) {
+        if (fighter->hand_count > 1) {
+            emit_effect_at_collision_center(CommonEffectStoryCardDefeatBanner, fighter->facing);
             return;
         }
 
-        g_round_counter += one;
-        reinterpret_cast<CollisionContext *>(this)
-            ->emit_effect_at_collision_center(66, fighter->facing_104);
+        ++g_card_reward_rolls;
+        emit_effect_at_collision_center(CommonEffectStoryDefeatBanner, fighter->facing);
         return;
     }
 
-    reinterpret_cast<CollisionContext *>(this)
-        ->emit_effect_at_collision_center(67, fighter->facing_104);
+    emit_effect_at_collision_center(CommonEffectDefeatBanner, fighter->facing);
 }
 
-void BattleController::advance_round_resolution_470360()
+void CBattleManagerStory::advance_round_resolution()
 {
-    unsigned char advanced_terminal_delay = 0;
+    unsigned char spent_round = 0;
 
-    if (fighter_0c->terminal_pending_4e9 != 0) {
-        transition_flag_91 = 1;
-        if (fighter_0c->terminal_delay_4e8 <= 0) {
-            fighter_0c->terminal_finalize_4eb = 1;
-            fighter_10->finalize_sequence_entry_45bb10(0);
-            fighter_10->statistic_candidate_64c = -1;
-            dispatch_round_phase_34(4);
+    if (fighters[0]->defeat_state != FighterDefeatNone) {
+        player_defeated_in_segment = 1;
+        if (fighters[0]->round_marks <= 0) {
+            fighters[0]->lost_match = 1;
+            fighters[1]->set_story_card_banner(0);
+            fighters[1]->story_time_remaining_frames = -1;
+            enter_battle_phase(BattlePhaseMatchEnd);
             return;
         }
-        --fighter_0c->terminal_delay_4e8;
-        advanced_terminal_delay = 1;
+        --fighters[0]->round_marks;
+        spent_round = 1;
     }
 
-    if (fighter_10->terminal_pending_4e9 != 0) {
-        if (fighter_10->post_advance_value_650 > 0) {
-            if (fighter_10->statistic_enable_655 == 0 ||
-                transition_flag_91 != 0) {
-                fighter_10->statistic_enable_655 = 0;
-                --tally_third_9c;
+    if (fighters[1]->defeat_state != FighterDefeatNone) {
+        if (fighters[1]->story_time_limit_frames > 0) {
+            if (fighters[1]->story_spell_result_eligible == 0 || player_defeated_in_segment != 0) {
+                fighters[1]->story_spell_result_eligible = 0;
+                --spell_rank_delta;
             }
-            if (fighter_10->statistic_candidate_64c == 0) {
-                --tally_second_98;
+            if (fighters[1]->story_time_remaining_frames == 0) {
+                --time_rank_delta;
             }
         }
-        transition_flag_91 = 0;
+        player_defeated_in_segment = 0;
 
-        if (fighter_10->consume_spell_sequence_entry() != 0) {
-            post_sequence_context_8c->update_after_sequence_consume_4712b0();
-            dispatch_round_phase_34(3);
+        if (fighters[1]->finish_story_spell_card()) {
+            info_manager->bind_opponent_gauge_values();
+            enter_battle_phase(BattlePhaseKnockout);
             return;
         }
 
-        if (fighter_0c->accumulated_hit_quantity_178 > 5000) {
-            outcome_band_94 = -3;
-        } else if (fighter_0c->accumulated_hit_quantity_178 > 2500) {
-            outcome_band_94 = -2;
-        } else if (fighter_0c->accumulated_hit_quantity_178 > 0) {
-            outcome_band_94 = -1;
+        if (fighters[0]->attack_state.round_damage > 5000) {
+            damage_rank_delta = -3;
+        } else if (fighters[0]->attack_state.round_damage > 2500) {
+            damage_rank_delta = -2;
+        } else if (fighters[0]->attack_state.round_damage > 0) {
+            damage_rank_delta = -1;
         }
 
-        fighter_10->terminal_finalize_4eb = 1;
-        if (g_battle_phase_block != 0) {
-            reinterpret_cast<PhaseTallyView *>(
-                reinterpret_cast<unsigned char *>(g_battle_phase_block) +
-                0x3f8)
-                ->add_clamped_counts_4531a0(
-                    outcome_band_94, tally_second_98, tally_third_9c);
+        fighters[1]->lost_match = 1;
+        if (g_story_scenario != 0) {
+            g_story_scenario->script.story_result.apply_rank_deltas(
+                damage_rank_delta, time_rank_delta, spell_rank_delta);
         }
-        fighter_0c->terminal_pending_4e9 = 0;
-        fighter_0c->terminal_finalize_4eb = 0;
-        dispatch_round_phase_34(4);
+        fighters[0]->defeat_state = FighterDefeatNone;
+        fighters[0]->lost_match = 0;
+        enter_battle_phase(BattlePhaseMatchEnd);
         return;
     }
 
-    if (advanced_terminal_delay != 0) {
-        dispatch_round_phase_34(3);
+    if (spent_round != 0) {
+        enter_battle_phase(BattlePhaseKnockout);
     }
 }
 

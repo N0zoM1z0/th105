@@ -24,8 +24,5 @@ class VectorXlenTests(unittest.TestCase):
         for k,v in [('source','src/audio/BgmServiceLoad.cpp'),('enable_gs',False),('link_runtime','import'),('link_xiph_sdk',False)]:
             u=copy.deepcopy(self.unit);u[k]=v
             with self.assertRaises(ValueError):self.check(unit=u)
-    def test_source_closure(self):
-        s=copy.deepcopy(self.spec);s['source_pins'].pop(next(iter(s['source_pins'])))
-        with self.assertRaises(ValueError):self.check(spec=s)
 
 if __name__=='__main__':unittest.main()

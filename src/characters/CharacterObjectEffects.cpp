@@ -1,98 +1,46 @@
-#include "CharacterObjectEffects.hpp"
+#include "battle/effects/EffectIds.hpp"
+#include "characters/FighterCommandBits.hpp"
+#include "characters/CharacterObject.hpp"
+#include "characters/RosterFighters.hpp"
+#include "characters/RosterObjectPools.hpp"
+#include "characters/CharacterObjectManager.hpp"
+#include "battle/animation/SecondaryAnimationRender.hpp"
 #include "engine/AngleAtan2.hpp"
 #include "AnimationSequenceVirtuals.hpp"
 
 #include <math.h>
 
-namespace th105 {
-
-extern "C" void __cdecl _invalid_parameter_noinfo(void);
-
-namespace {
-
-typedef void *(__thiscall *SpawnOwnedObject)(
-    void *manager,
-    CharacterObjectEffectEmitter *parent,
-    void *related,
-    int action_id,
-    float x,
-    float y,
-    int facing,
-    int field_33c,
-    const unsigned *copied_words,
-    int copied_word_count);
-
-struct CharacterObjectPairOwnedManagerView {
-    virtual void slot00();
-    virtual void *spawn(
-        void *parent,
-        void *related,
-        int action_id,
-        float x,
-        float y,
-        unsigned char facing,
-        signed char layer,
-        const float *params,
-        int count);
-};
-
-struct CharacterObjectPairSpawnOwnerView {
-    unsigned char reserved_000[0x658];
-    CharacterObjectPairOwnedManagerView *owned_manager_658;
-    unsigned char reserved_65c[0x7a8 - 0x65c];
-    int object_826_spawn_gate_7a8;
-};
-
-typedef char CheckCharacterObjectPairSpawnManagerOffset[
-    offsetof(CharacterObjectPairSpawnOwnerView, owned_manager_658) == 0x658 ? 1 : -1];
-typedef char CheckCharacterObjectPairSpawnGateOffset[
-    offsetof(CharacterObjectPairSpawnOwnerView, object_826_spawn_gate_7a8) == 0x7a8 ? 1 : -1];
-
-} // namespace
-
-struct KomachiObjectPairEmitterView {
-    CharacterObjectEffectEmitter object_000;
-
-    unsigned char emit_owner_gated_object_826_pair();
-};
-
-unsigned char KomachiObjectPairEmitterView::emit_owner_gated_object_826_pair()
+// Replace an eligible projectile with a burst and its flash during the order window.
+bool KomachiObject::spawn_burst_if_ordered()
 {
-    if (reinterpret_cast<CharacterObjectPairSpawnOwnerView *>(
-            object_000.owner_348)->object_826_spawn_gate_7a8) {
-        float payload[3];
-        payload[0] = 0.0f;
-        payload[1] = 1.0f;
-        payload[2] = 1.0f;
-        reinterpret_cast<CharacterObjectPairSpawnOwnerView *>(
-            object_000.owner_348)->owned_manager_658->spawn(
-            0, object_000.related_16c, 826,
-            object_000.x_ec, object_000.y_f0,
-            static_cast<unsigned char>(object_000.facing_104), 1,
-            payload, 3);
-        payload[2] = 2.0f;
-        reinterpret_cast<CharacterObjectPairSpawnOwnerView *>(
-            object_000.owner_348)->owned_manager_658->spawn(
-            0, object_000.related_16c, 826,
-            object_000.x_ec, object_000.y_f0,
-            static_cast<unsigned char>(object_000.facing_104), 1,
-            payload, 3);
-        return 1;
+    if (owner_character->orb_burst_ticks) {
+        float params[3];
+        params[SpawnParamHeading] = 0.0f;
+        params[SpawnParamSpeed] = 1.0f;
+        params[SpawnParamVariant] = Komachi::ORB_BURST;
+        owner_character->object_manager->spawn_object(0, attack_state.credited_fighter,
+                                                      Komachi::BURSTABLE_ORB, position_x,
+                                                      position_y, facing, 1, params, 3);
+        params[SpawnParamVariant] = Komachi::ORB_BURST_FLASH;
+        owner_character->object_manager->spawn_object(0, attack_state.credited_fighter,
+                                                      Komachi::BURSTABLE_ORB, position_x,
+                                                      position_y, facing, 1, params, 3);
+        return true;
     }
-    return 0;
+    return false;
 }
 
-void CharacterObjectEffectEmitter::turn_heading_toward_related(
-    float heading_bias,
-    float max_step,
-    float y_offset)
+using namespace th105;
+
+void CharacterObject::turn_heading_toward_related(float heading_bias, float max_step,
+                                                  float y_offset)
 {
-    y_offset = static_cast<float>(-static_cast<double>(atan2_degrees(
-        target_170->y_f0 + y_offset - y_f0,
-        (target_170->x_ec - x_ec) * static_cast<float>(facing_104))));
+    y_offset = -static_cast<double>(
+        atan2_degrees(attack_state.opponent->position_y + y_offset - position_y,
+                      (attack_state.opponent->position_x - position_x) * facing));
     double const desired_heading = y_offset + heading_bias;
-    float delta = static_cast<float>(desired_heading - *heading_340);
-    delta = static_cast<float>(static_cast<int>(delta) % 360);
+    float delta = desired_heading - *spawn_params;
+    delta = static_cast<int>(delta) % 360;
 
     if (delta > 180.0f) {
         delta -= 360.0f;
@@ -101,139 +49,110 @@ void CharacterObjectEffectEmitter::turn_heading_toward_related(
         delta += 360.0f;
     }
 
-    float const absolute_delta = static_cast<float>(fabs(delta));
+    float const absolute_delta = fabs(delta);
     if (absolute_delta <= max_step) {
-        *heading_340 = desired_heading;
+        *spawn_params = desired_heading;
     } else if (delta < 0.0f) {
-        *heading_340 -= max_step;
+        *spawn_params -= max_step;
     } else if (delta > 0.0f) {
-        *heading_340 += max_step;
+        *spawn_params += max_step;
     }
 }
 
-void *CharacterObjectEffectEmitter::spawn_unparented_related_object(
-    int action_id,
-    float x,
-    float y,
-    int facing,
-    int field_33c,
-    const unsigned *copied_words,
-    int copied_word_count)
+void CharacterObject::set_secondary_animation_alpha(unsigned char alpha)
 {
-    void *manager = owner_348->owned_manager_658;
-    SpawnOwnedObject const spawn =
-        reinterpret_cast<SpawnOwnedObject>(
-            (*reinterpret_cast<void ***>(manager))[1]);
-    return spawn(
-        manager,
-        0,
-        related_16c,
-        action_id,
-        x,
-        y,
-        facing,
-        field_33c,
-        copied_words,
-        copied_word_count);
+    if (secondary_renderer)
+        secondary_renderer->set_vertex_color((alpha << 24) | 0x00ffffffu);
 }
 
-void *CharacterObjectEffectEmitter::spawn_parented_related_object(
-    int action_id,
-    float x,
-    float y,
-    int facing,
-    int field_33c,
-    const unsigned *copied_words,
-    int copied_word_count)
+void CharacterObject::set_secondary_animation_sampling(bool append, bool expire)
 {
-    void *manager = owner_348->owned_manager_658;
-    return reinterpret_cast<SpawnOwnedObject>(
-        (*reinterpret_cast<void ***>(manager))[1])(
-            manager,
-            this,
-            related_16c,
-            action_id,
-            x,
-            y,
-            facing,
-            field_33c,
-            copied_words,
-            copied_word_count);
-}
-
-void CharacterObjectEffectEmitter::set_secondary_animation_alpha(unsigned char alpha)
-{
-    if (secondary_renderer_338)
-        secondary_renderer_338->set_vertex_color(
-            (static_cast<unsigned int>(alpha) << 24) | 0x00ffffffu);
-}
-
-void CharacterObjectEffectEmitter::set_secondary_animation_runtime_flags(
-    unsigned char render_enabled, unsigned char update_step)
-{
-    SecondaryAnimationRenderRuntimeView *const renderer = secondary_renderer_338;
+    SecondaryAnimation *const renderer = secondary_renderer;
     if (renderer)
-        renderer->set_runtime_flags(render_enabled, update_step);
+        renderer->set_sampling(append, expire);
 }
 
-void CharacterObjectEffectEmitter::release_secondary_animation_renderer()
+void CharacterObject::release_secondary_animation_renderer()
 {
-    if (secondary_renderer_338) {
-        delete secondary_renderer_338;
-        secondary_renderer_338 = 0;
+    if (secondary_renderer) {
+        delete secondary_renderer;
+        secondary_renderer = 0;
     }
 }
 
-Fighter *CharacterObjectEffectEmitter::position_relative_to_owner_offsets(
-    int x_offset, int y_offset)
+// Child spawns still use the original manager and carry the current hit credit.
+template <typename FighterType, typename ObjectType>
+void *CharacterObjectEx<FighterType, ObjectType>::spawn_unparented_related_object(
+    int action_id, float x, float y, signed char facing_value, signed char draw_layer,
+    const float *params, int param_count)
 {
-    Fighter *const owner = owner_348;
-    facing_104 = owner->facing_104;
-    x_ec = (velocity_x_f4 + x_offset) *
-        static_cast<signed char>(owner->facing_104) + owner->x_ec;
-    y_f0 = owner->y_f0 + y_offset + velocity_y_f8;
+    return owner_character->object_manager->spawn_object(0, attack_state.credited_fighter,
+                                                         action_id, x, y, facing_value, draw_layer,
+                                                         params, param_count);
+}
+
+template <typename FighterType, typename ObjectType>
+void *CharacterObjectEx<FighterType, ObjectType>::spawn_parented_related_object(
+    int action_id, float x, float y, signed char facing_value, signed char draw_layer,
+    const float *params, int param_count)
+{
+    return owner_character->object_manager->spawn_object(this, attack_state.credited_fighter,
+                                                         action_id, x, y, facing_value, draw_layer,
+                                                         params, param_count);
+}
+
+template <typename FighterType, typename ObjectType>
+Character *
+CharacterObjectEx<FighterType, ObjectType>::position_relative_to_owner_offsets(int x_offset,
+                                                                               int y_offset)
+{
+    Character *const owner = owner_character;
+    facing = owner->facing;
+    position_x = (velocity_x + x_offset) * owner->facing + owner->position_x;
+    position_y = owner->position_y + y_offset + velocity_y;
     return owner;
 }
 
-void CharacterObjectEffectEmitter::update_ping_pong_motion_and_periodic_spawn()
+template <typename FighterType, typename ObjectType>
+void CharacterObjectEx<FighterType, ObjectType>::update_ping_pong_motion_and_periodic_spawn()
 {
-    float copied_words[3];
+    float params[3];
 
-    switch (static_cast<int>(update_mode_13e)) {
+    switch (sequence_index) {
     case 1: {
         float value;
-        if (ping_pong_direction_364 == 0) {
-            if (ping_pong_phase_113 <= 250u) {
-                ping_pong_phase_113 += 5;
+        if (flag_0 == 0) {
+            if (color_alpha <= 250u) {
+                color_alpha += 5;
             } else {
-                ping_pong_phase_113 = 0xff;
-                ping_pong_direction_364 = 1;
+                color_alpha = 0xff;
+                flag_0 = 1;
             }
         } else {
-            if (ping_pong_phase_113 >= 4u) {
-                ping_pong_phase_113 -= 4;
+            if (color_alpha >= 4u) {
+                color_alpha -= 4;
             } else {
                 goto expire;
             }
         }
 
-        value = scale_x_11c + 0.0025f;
-        scale_x_11c = value;
-        scale_y_120 = value;
-        angle_12c += 2.0f;
-        velocity_x_f4 *= 0.99f;
-        velocity_y_f8 += 0.01f;
-        if (velocity_y_f8 > 2.0f) {
-            velocity_y_f8 = 2.0f;
+        value = scale_x + 0.0025f;
+        scale_x = value;
+        scale_y = value;
+        rotation_z += 2.0f;
+        velocity_x *= 0.99f;
+        velocity_y += 0.01f;
+        if (velocity_y > 2.0f) {
+            velocity_y = 2.0f;
         }
-        *heading_340 += 3.0f;
-        spawn_phase_370 += 0.05f;
-        x_ec += static_cast<float>(facing_104) * velocity_x_f4;
-        y_f0 += velocity_y_f8;
+        *spawn_params += 3.0f;
+        offset_0 += 0.05f;
+        position_x += facing * velocity_x;
+        position_y += velocity_y;
         return;
 
     expire:
-        --lifetime_330;
+        --active;
         return;
     }
     case 0:
@@ -242,75 +161,87 @@ void CharacterObjectEffectEmitter::update_ping_pong_motion_and_periodic_spawn()
         return;
     }
 
-    float time = static_cast<float>(time_counter_144);
-    if (time >= heading_340[1]) {
-        --lifetime_330;
+    float time = sequence_time;
+    if (time >= spawn_params[SpawnParamDuration1]) {
+        --active;
         return;
     }
-    if (time_counter_144 % 2 == 0) {
-        copied_words[0] = time * spawn_rate_374 + spawn_phase_370;
-        copied_words[1] = 1.0f;
-        copied_words[2] = 1.0f;
-        spawn_unparented_related_object(
-            980,
-            x_ec,
-            y_f0,
-            static_cast<unsigned char>(facing_104),
-            spawn_field_33c,
-            reinterpret_cast<const unsigned *>(copied_words),
-            3);
+    if (sequence_time % 2 == 0) {
+        params[SpawnParamHeading] = time * rate_1 + offset_0;
+        params[SpawnParamSpeed] = 1.0f;
+        params[SpawnParamVariant] = 1.0f;
+        spawn_unparented_related_object(FighterObjectParticle, position_x, position_y, facing,
+                                        draw_layer, params, 3);
     }
 }
 
-unsigned char CharacterObjectEffectEmitter::emit_repeated_effects_for_owner_state(
-    int mode,
-    int effect_200_count,
-    int effect_201_count)
+template <typename FighterType, typename ObjectType>
+bool CharacterObjectEx<FighterType, ObjectType>::scatter_if_owner_hit(int scatter_on,
+                                                                      int big_orb_count,
+                                                                      int small_orb_count)
 {
-    if (mode == 0) {
-        short const owner_state = owner_348->action_id_13c;
-        if (owner_state <= 49 || owner_state >= 150) {
-            return 0;
+    if (scatter_on == ScatterOnOwnerHit) {
+        short const owner_state = owner_character->current_action;
+        if (owner_state <= FighterLastBeforeHitReaction ||
+            owner_state >= FighterStandingGuardFirst) {
+            return false;
         }
     } else {
-        if (mode != 1) {
-            return 0;
+        if (scatter_on != ScatterOnOwnerAirHit) {
+            return false;
         }
-        short const owner_state = owner_348->action_id_13c;
-        if (owner_state > 70) {
-            if (owner_state < 150) {
-                // Accepted mode-one owner action window.
+        short const owner_state = owner_character->current_action;
+        if (owner_state > FighterAirHit) {
+            if (owner_state < FighterStandingGuardFirst) {
+                // The owner is in an airborne hit reaction.
             } else {
-                return 0;
+                return false;
             }
         } else {
-            return 0;
+            return false;
         }
     }
 
-    if (effect_200_count > 0) {
-        int count = effect_200_count;
+    if (big_orb_count > 0) {
+        int count = big_orb_count;
         do {
-            emit_fighter_effect_433cc0(
-                200,
-                x_ec,
-                y_f0,
-                static_cast<unsigned char>(facing_104),
-                1);
+            emit_effect(CommonEffectBigOrb, position_x, position_y, facing, 1);
         } while (--count != 0);
     }
-    if (effect_201_count > 0) {
-        int count = effect_201_count;
+    if (small_orb_count > 0) {
+        int count = small_orb_count;
         do {
-            emit_fighter_effect_433cc0(
-                201,
-                x_ec,
-                y_f0,
-                static_cast<unsigned char>(facing_104),
-                1);
+            emit_effect(CommonEffectSmallOrb, position_x, position_y, facing, 1);
         } while (--count != 0);
     }
-    return 1;
+    return true;
 }
 
-} // namespace th105
+#define TH105_OBJECT_HELPERS(Fighter)                                                            \
+    template void *CharacterObjectEx<Fighter, Fighter##Object>::spawn_unparented_related_object( \
+        int, float, float, signed char, signed char, const float *, int);                        \
+    template void *CharacterObjectEx<Fighter, Fighter##Object>::spawn_parented_related_object(   \
+        int, float, float, signed char, signed char, const float *, int);                        \
+    template Character *                                                                         \
+    CharacterObjectEx<Fighter, Fighter##Object>::position_relative_to_owner_offsets(int, int);   \
+    template void                                                                                \
+    CharacterObjectEx<Fighter, Fighter##Object>::update_ping_pong_motion_and_periodic_spawn();   \
+    template bool CharacterObjectEx<Fighter, Fighter##Object>::scatter_if_owner_hit(int, int, int);
+
+TH105_OBJECT_HELPERS(Reimu)
+TH105_OBJECT_HELPERS(Marisa)
+TH105_OBJECT_HELPERS(Sakuya)
+TH105_OBJECT_HELPERS(Alice)
+TH105_OBJECT_HELPERS(Patchouli)
+TH105_OBJECT_HELPERS(Youmu)
+TH105_OBJECT_HELPERS(Remilia)
+TH105_OBJECT_HELPERS(Yuyuko)
+TH105_OBJECT_HELPERS(Yukari)
+TH105_OBJECT_HELPERS(Suika)
+TH105_OBJECT_HELPERS(Udonge)
+TH105_OBJECT_HELPERS(Komachi)
+TH105_OBJECT_HELPERS(Aya)
+TH105_OBJECT_HELPERS(Iku)
+TH105_OBJECT_HELPERS(Tenshi)
+
+#undef TH105_OBJECT_HELPERS

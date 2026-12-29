@@ -70,7 +70,7 @@ from the optional receiver-free scaffold alone.
 
 ## Source and focused acceptance
 
-`src/ui/CNumberLifetime.cpp` adds a private CDesignObjectBase lifetime view
+`src/ui/design/CNumberLifetime.cpp` adds a private CDesignObjectBase lifetime view
 and CDesignNumber owner containing the existing CNumberLifetime at+18. Its
 ordinary implicit destructor destroys that real member before its base.
 No manual vptr stores, custom ABI, padding for code generation, inert locals,

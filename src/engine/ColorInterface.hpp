@@ -1,8 +1,7 @@
 #pragma once
 
-// Native IColor is the four-byte interface. The texture handle at +4 belongs
-// to CSpriteBase, as its constructor and implicit copy lifetimes establish.
-// Native descriptor 6FA560 spells .?AUIColor@@ (struct tag).
+// IColor is four bytes (RTTI .?AUIColor@@). The texture handle at +4 belongs
+// to CSpriteBase.
 struct IColor {
 public:
     virtual ~IColor() {}

@@ -1,29 +1,27 @@
 #pragma once
 
+#include <stddef.h>
 #include <vector>
+
+#include "input/InputButtonIndex.hpp"
 
 namespace th105 {
 
-struct InputStateTable {
-    unsigned entries[256];
-
-    void set_input_state_table_entry(unsigned char index, bool state);
-};
+enum InputSourceId { InputSourceNone = -2, InputSourceKeyboard = -1 };
 
 struct InputBindings {
-    signed char source_id;
-    unsigned char reserved_01[3];
+    signed char source_id; // Nonnegative IDs index the gamepad records.
     int up;
     int down;
     int left;
     int right;
-    int buttons[8];
+    int buttons[InputButtonCount];
 };
 
 struct HoldCounters {
     int horizontal;
     int vertical;
-    int buttons[8];
+    int buttons[InputButtonCount];
 };
 
 } // namespace th105
@@ -36,13 +34,10 @@ public:
     virtual void update_player_input_counters_from_raw();
 
     th105::InputBindings bindings;
-    union {
-        th105::HoldCounters hold;
-        int counters[10];
-    };
+    th105::HoldCounters hold;
 
     void reset_counters();
-    void assign_profile(const void *source);
+    void assign_bindings(const th105::InputBindings *source);
 };
 
 class CInputManagerEx : public CInputManager {
@@ -54,28 +49,39 @@ public:
     }
 
     unsigned short injected_mask;
+    // The word from this update, whether sampled locally or injected.
     unsigned short resolved_mask;
     bool use_injected_input;
-    unsigned char reserved_65[3];
 
-    // Native slot +4 overrides the base update; there is no third slot.
+    // Slot +4 overrides the base update.
     virtual void update_player_input_counters_from_raw();
 };
 
-typedef char CInputManager_size_must_be_0x60[
-    sizeof(CInputManager) == 0x60 ? 1 : -1];
-typedef char CInputManagerEx_size_must_be_0x68[
-    sizeof(CInputManagerEx) == 0x68 ? 1 : -1];
+typedef char CInputManager_size_must_be_0x60[sizeof(CInputManager) == 0x60 ? 1 : -1];
+typedef char CInputManagerEx_control_word_layout
+    [sizeof(CInputManagerEx) == 0x68 && offsetof(CInputManagerEx, injected_mask) == 0x60 &&
+             offsetof(CInputManagerEx, resolved_mask) == 0x62 &&
+             offsetof(CInputManagerEx, use_injected_input) == 0x64
+         ? 1
+         : -1];
 
 namespace th105 {
 
 using ::CInputManager;
 using ::CInputManagerEx;
 
+// A player's input as a fighter reads it: the device manager, and whether
+// the profile maps A+B and B+C to buttons of their own (otherwise two
+// presses within two frames of each other count as the pair).
+struct PlayerInputLink {
+    CInputManagerEx *manager;
+    unsigned char direct_combo_buttons;
+};
+
 struct RawGamepadState {
     int x;
     int y;
-    unsigned char reserved_08[0x28];
+    unsigned char unused_axes_and_povs[0x28];
     unsigned char buttons[32];
 };
 
@@ -99,6 +105,6 @@ struct DirectInputBackend {
 };
 
 extern DirectInputBackend g_direct_input_backend;
-void poll_direct_input_gamepads();
 
+void poll_direct_input_gamepads();
 } // namespace th105

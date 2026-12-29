@@ -1,27 +1,14 @@
 #include <windows.h>
 #include <string.h>
 #include "platform/ApplicationState.hpp"
-#include "ui/Fade.hpp"
+#include "ui/scene/Fade.hpp"
 #include "engine/SceneManager.hpp"
+#include "assets/PackageArchiveLoader.hpp"
+#include "platform/ApplicationStartupData.hpp"
+#include "platform/ApplicationWindowMessages.hpp"
 
-namespace th105 {
-extern const char startup_mutex_name[];
-extern const char startup_icon_name[];
-extern const char startup_window_class[];
-extern const char startup_window_title[];
-extern const char startup_title_format[];
-extern const char startup_package_b[];
-extern const char startup_package_a[];
-extern const char startup_package_c[];
-extern const char startup_error_message[];
-extern const char startup_error_title[];
-
-extern "C" LRESULT __stdcall application_window_proc(HWND, UINT, WPARAM, LPARAM);
-bool __cdecl load_package_archive(const char *path);
-} // namespace th105
-
-extern "C" int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous,
-    char *command_line, int show)
+extern "C" int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous, char *command_line,
+                                 int show)
 {
     HANDLE mutex = CreateMutexA(0, TRUE, th105::startup_mutex_name);
     if (GetLastError() == ERROR_ALREADY_EXISTS)
@@ -32,10 +19,10 @@ extern "C" int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous,
     strrchr(module_path, '\\')[1] = '\0';
     SetCurrentDirectoryA(module_path);
 
-    int width = GetSystemMetrics(SM_CXEDGE) + GetSystemMetrics(SM_CXDLGFRAME)
-        + GetSystemMetrics(SM_CXBORDER) + 640;
-    int height = GetSystemMetrics(SM_CYEDGE) + GetSystemMetrics(SM_CYDLGFRAME)
-        + GetSystemMetrics(SM_CYBORDER) + GetSystemMetrics(SM_CYCAPTION) + 480;
+    int width = GetSystemMetrics(SM_CXEDGE) + GetSystemMetrics(SM_CXDLGFRAME) +
+                GetSystemMetrics(SM_CXBORDER) + 640;
+    int height = GetSystemMetrics(SM_CYEDGE) + GetSystemMetrics(SM_CYDLGFRAME) +
+                 GetSystemMetrics(SM_CYBORDER) + GetSystemMetrics(SM_CYCAPTION) + 480;
 
     WNDCLASSEXA window_class;
     window_class.cbSize = sizeof(window_class);
@@ -44,8 +31,8 @@ extern "C" int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous,
     window_class.lpfnWndProc = th105::application_window_proc;
     window_class.style = 0;
     window_class.hIcon = LoadIconA(instance, th105::startup_icon_name);
-    window_class.hIconSm = static_cast<HICON>(LoadImageA(
-        instance, MAKEINTRESOURCEA(112), IMAGE_ICON, 16, 16, 0));
+    window_class.hIconSm =
+        static_cast<HICON>(LoadImageA(instance, MAKEINTRESOURCEA(112), IMAGE_ICON, 16, 16, 0));
     window_class.hCursor = LoadCursorA(0, IDC_ARROW);
     window_class.lpszMenuName = 0;
     window_class.cbClsExtra = 0;
@@ -56,33 +43,32 @@ extern "C" int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous,
 
     char title[MAX_PATH];
     wsprintfA(title, th105::startup_title_format, th105::startup_window_title);
-    HWND window = CreateWindowExA(WS_EX_APPWINDOW,
-        th105::startup_window_class, title,
-        WS_CAPTION | WS_MINIMIZEBOX | WS_SYSMENU,
-        CW_USEDEFAULT, CW_USEDEFAULT, width, height, 0, 0, instance, 0);
+    HWND window = CreateWindowExA(WS_EX_APPWINDOW, th105::startup_window_class, title,
+                                  WS_CAPTION | WS_MINIMIZEBOX | WS_SYSMENU, CW_USEDEFAULT,
+                                  CW_USEDEFAULT, width, height, 0, 0, instance, 0);
     if (!window)
         return 0;
     ShowWindow(window, show);
     UpdateWindow(window);
 
     th105::ApplicationStartupOptions options;
-    options.window_00 = window;
-    options.instance_04 = instance;
-    options.application_callbacks_14 = new th105::CSceneManager;
-    options.secondary_callbacks_1c = new th105::CFade;
-    options.graphics_flag_25 = false;
-    options.ime_enabled_23 = true;
-    options.flag_27 = true;
+    options.window = window;
+    options.instance = instance;
+    options.scene_manager = new th105::CSceneManager;
+    options.fade_controller = new th105::CFade;
+    options.vsync_enabled = false;
+    options.ime_enabled = true;
+    options.encoded_assets = true;
     if (!th105::load_package_archive(th105::startup_package_b)) {
         CloseHandle(mutex);
-        delete static_cast<th105::CSceneManager *>(options.application_callbacks_14);
-        delete static_cast<th105::CFade *>(options.secondary_callbacks_1c);
+        delete options.scene_manager;
+        delete options.fade_controller;
         return 0;
     }
     if (!th105::load_package_archive(th105::startup_package_a)) {
         CloseHandle(mutex);
-        delete static_cast<th105::CSceneManager *>(options.application_callbacks_14);
-        delete static_cast<th105::CFade *>(options.secondary_callbacks_1c);
+        delete options.scene_manager;
+        delete options.fade_controller;
         return 0;
     }
     th105::load_package_archive(th105::startup_package_c);

@@ -1,37 +1,37 @@
 #include "battle/BattleManagerArcade.hpp"
 
 namespace th105 {
-void CBattleManagerArcade::post_pipeline_slot_30()
+void CBattleManagerArcade::advance_round_resolution()
 {
-    if (fighter_0c->terminal_pending_4e9 != 0) {
-        if (fighter_10->terminal_pending_4e9 != 0) {
-            fighter_10->terminal_delay_4e8 = 1;
-            fighter_0c->terminal_delay_4e8 = 1;
-            transition_5b0 = 2;
-            transition_slot_34(3);
+    if (fighters[0]->defeat_state != FighterDefeatNone) {
+        if (fighters[1]->defeat_state != FighterDefeatNone) {
+            fighters[1]->round_marks = 1;
+            fighters[0]->round_marks = 1;
+            round_intro_index = 2;
+            enter_battle_phase(BattlePhaseKnockout);
             return;
         }
-        ++fighter_10->terminal_delay_4e8;
-        if (fighter_10->terminal_delay_4e8 == 2) {
-            fighter_0c->terminal_finalize_4eb = 1;
-            transition_5b0 = 2;
-            transition_slot_34(4);
+        ++fighters[1]->round_marks;
+        if (fighters[1]->round_marks == 2) {
+            fighters[0]->lost_match = 1;
+            round_intro_index = 2;
+            enter_battle_phase(BattlePhaseMatchEnd);
             return;
         }
-        ++transition_5b0;
-        transition_slot_34(3);
+        ++round_intro_index;
+        enter_battle_phase(BattlePhaseKnockout);
         return;
     }
-    if (fighter_10->terminal_pending_4e9 != 0) {
-        ++fighter_0c->terminal_delay_4e8;
-        if (fighter_0c->terminal_delay_4e8 == 2) {
-            fighter_10->terminal_finalize_4eb = 1;
-            transition_5b0 = 2;
-            transition_slot_34(4);
+    if (fighters[1]->defeat_state != FighterDefeatNone) {
+        ++fighters[0]->round_marks;
+        if (fighters[0]->round_marks == 2) {
+            fighters[1]->lost_match = 1;
+            round_intro_index = 2;
+            enter_battle_phase(BattlePhaseMatchEnd);
             return;
         }
-        ++transition_5b0;
-        transition_slot_34(3);
+        ++round_intro_index;
+        enter_battle_phase(BattlePhaseKnockout);
     }
 }
 }

@@ -1,3 +1,4 @@
+#include "audio/BgmLoadingWorker.hpp"
 #ifdef TH105_WAVE_MERGED
 #include "audio/BgmService.hpp"
 #include "assets/ResourceHandleManager.hpp"
@@ -8,44 +9,28 @@
 #include "audio/BgmServiceLoad.cpp"
 #undef TH105_BGM_PLAY_LOCAL_OPTIMIZATION
 #undef TH105_BGM_SEPARATE_BUFFER_VOLUME
+#include "audio/BgmStreamRelease.cpp"
+#include <windows.h>
 #endif
-extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
-    void *, unsigned long);
 
 namespace th105 {
 
-void BgmLoadManagerView::release(unsigned handle)
-{
-    EnterCriticalSection(&lock_34.critical_section_04);
-    __declspec(align(8)) ResourceHandleToken token;
-    memcpy(&token, &handle, sizeof(token));
-    unsigned short slot = token.slot_00;
-    if (generations_14[slot] == token.generation_02) {
-        generations_14[slot] = 0;
-        streams_04.at(slot)->~BgmStreamRuntime();
-        free_24.push_back(slot);
-    }
-    LeaveCriticalSection(&lock_34.critical_section_04);
-}
-
-
 void run_bgm_loading_worker()
 {
-    std::list<BgmHandleResult> &retired = g_bgm_service.retired_a0;
-    std::list<BgmHandleResult> &active = g_bgm_service.active_88;
-    std::list<BgmHandleResult> &pending = g_bgm_service.pending_94;
-    while (g_bgm_service.running_18) {
-        WaitForSingleObject(g_bgm_service.loading_event_14, 0xffffffffUL);
+    std::list<BgmHandleResult> &retired = g_bgm_service.retired_handles;
+    std::list<BgmHandleResult> &active = g_bgm_service.active_handles;
+    std::list<BgmHandleResult> &pending = g_bgm_service.pending_load_handles;
+    while (g_bgm_service.running) {
+        WaitForSingleObject(g_bgm_service.loading_event, INFINITE);
         while (!pending.empty()) {
-            WaitForSingleObject(g_bgm_service.loading_event_14, 1);
-            BgmStreamRuntime *stream = g_bgm_service.manager_38.lookup(
-                pending.front().value);
+            WaitForSingleObject(g_bgm_service.loading_event, 1);
+            BgmStream *stream = g_bgm_service.manager.lookup(pending.front().value);
             if (stream) {
                 if (stream->start()) {
-                    EnterCriticalSection(&g_bgm_service.lock_1c.critical_section_04);
+                    EnterCriticalSection(&g_bgm_service.lock.native);
                     const BgmHandleResult &token = pending.front();
                     active.push_back(token);
-                    LeaveCriticalSection(&g_bgm_service.lock_1c.critical_section_04);
+                    LeaveCriticalSection(&g_bgm_service.lock.native);
                 } else {
                     const BgmHandleResult &token = pending.front();
                     retired.push_back(token);
@@ -54,19 +39,20 @@ void run_bgm_loading_worker()
             pending.pop_front();
         }
         while (!retired.empty()) {
-            WaitForSingleObject(g_bgm_service.loading_event_14, 1);
-            g_bgm_service.manager_38.release(retired.front().value);
+            WaitForSingleObject(g_bgm_service.loading_event, 1);
+            g_bgm_service.manager.release(retired.front().value);
             retired.pop_front();
         }
     }
 }
 
-typedef char LoadingWorkerEvent[offsetof(BgmLoadServiceView, loading_event_14)==0x14?1:-1];
-typedef char LoadingWorkerRunning[offsetof(BgmLoadServiceView, running_18)==0x18?1:-1];
-typedef char LoadingWorkerLock[offsetof(BgmLoadServiceView, lock_1c) +
-    offsetof(CriticalSectionWrapper, critical_section_04)==0x20?1:-1];
-typedef char LoadingWorkerManager[offsetof(BgmLoadServiceView, manager_38)==0x38?1:-1];
-typedef char LoadingWorkerPending[offsetof(BgmLoadServiceView, pending_94)==0x94?1:-1];
-typedef char LoadingWorkerRetired[offsetof(BgmLoadServiceView, retired_a0)==0xa0?1:-1];
+typedef char LoadingWorkerEvent[offsetof(BgmService, loading_event) == 0x14 ? 1 : -1];
+typedef char LoadingWorkerRunning[offsetof(BgmService, running) == 0x18 ? 1 : -1];
+typedef char
+    LoadingWorkerLock[offsetof(BgmService, lock) + offsetof(CCriticalSection, native) == 0x20 ? 1
+                                                                                              : -1];
+typedef char LoadingWorkerManager[offsetof(BgmService, manager) == 0x38 ? 1 : -1];
+typedef char LoadingWorkerPending[offsetof(BgmService, pending_load_handles) == 0x94 ? 1 : -1];
+typedef char LoadingWorkerRetired[offsetof(BgmService, retired_handles) == 0xa0 ? 1 : -1];
 
 } // namespace th105

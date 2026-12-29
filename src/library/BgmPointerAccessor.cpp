@@ -1,6 +1,8 @@
 #include <vector>
 
-namespace th105 { struct BgmStreamAllocationView; }
+namespace th105 {
+struct BgmStream;
+}
 
-template std::vector<th105::BgmStreamAllocationView *>::reference
-    std::vector<th105::BgmStreamAllocationView *>::at(std::size_t);
+template std::vector<th105::BgmStream *>::reference
+std::vector<th105::BgmStream *>::at(std::size_t);

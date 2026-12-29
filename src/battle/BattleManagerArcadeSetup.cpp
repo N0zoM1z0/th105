@@ -1,96 +1,94 @@
+#include "characters/CharacterIds.hpp"
+#include "ui/scene/SceneTransitionState.hpp"
 #include "battle/BattleManagerArcade.hpp"
+#include "battle/CardRewards.hpp"
 #include "battle/GameMode.hpp"
 #include "config/ScoreData.hpp"
 #include "input/InputSelection.hpp"
-#include "ui/PlayerSlotRecord.hpp"
+#include "ui/profile/PlayerSlotRecord.hpp"
 
 #include <deque>
+#include "battle/collision/OutcomeRandom.hpp"
+#include "battle/fighter/CharacterStageBgmLookup.hpp"
+#include "ui/scene/AsyncSceneLoad.hpp"
+#include "battle/StageIds.hpp"
 
 namespace th105 {
 
-int __cdecl selector_random_roll(int limit);
-unsigned char __cdecl get_stage_for_character(int character_key);
-unsigned char __cdecl get_bgm_for_character(int character_key);
-extern unsigned char g_round_counter;
-unsigned char __cdecl start_async_engine_scene_load(int scene);
-
-void CBattleManagerArcade::finalize_arcade_round_473110()
+void CBattleManagerArcade::preload_next_opponent()
 {
-    if (opponent_progress_5b4().opponents_00.empty())
+    if (arcade_progress.pending_opponents.empty())
         return;
 
-    const int character = opponent_progress_5b4().opponents_00.front();
+    const int character = arcade_progress.pending_opponents.front();
     MatchSetup *setup = get_match_setup();
-    setup->sides_08[1].character_key_00 = character;
-    if (setup->sides_08[0].character_key_00 == character)
-        setup->sides_08[1].fighter_option_05 =
-            setup->sides_08[0].fighter_option_05 == 0;
+    setup->sides[1].character_key = character;
+    if (setup->sides[0].character_key == character)
+        setup->sides[1].palette = setup->sides[0].palette == 0;
     else
-        setup->sides_08[1].fighter_option_05 = 0;
+        setup->sides[1].palette = 0;
 
-    if ((get_score_data()->flags_04 & 0x100) != 0) {
-        if (setup->sides_08[0].character_key_00 == 6)
-            setup->stage_04 = selector_random_roll(2) ? 14 : 16;
+    if ((get_score_data()->story_progress_flags & ScoreData::FINAL_STORY_ROUTE_CLEARED) != 0) {
+        if (setup->sides[0].character_key == CharacterRemilia)
+            setup->stage = selector_random_roll(2) ? StageScarletLibrary : StageScarletLobby;
         else
-            setup->stage_04 = get_stage_for_character(character);
-        setup->bgm_id_05 = get_bgm_for_character(character);
+            setup->stage = get_stage_for_character(character);
+        setup->bgm_id = get_bgm_for_character(character);
     } else {
-        switch (opponent_progress_5b4().round_0c) {
+        switch (arcade_progress.match_number) {
         case 0:
         case 1:
-            setup->stage_04 = 0;
-            setup->bgm_id_05 = 0;
+            setup->stage = StageCollapsedShrine;
+            setup->bgm_id = BgmCollapsedShrine;
             break;
         case 2:
         case 3:
-            setup->stage_04 = 1;
-            setup->bgm_id_05 = 1;
+            setup->stage = StageForestOfMagic;
+            setup->bgm_id = BgmForestOfMagic;
             break;
         case 4:
         case 5:
-            setup->stage_04 = 2;
-            setup->bgm_id_05 = 2;
+            setup->stage = StageGenbuRavine;
+            setup->bgm_id = BgmGenbuRavine;
             break;
         case 6:
-            setup->stage_04 = 3;
-            setup->bgm_id_05 = 3;
+            setup->stage = StageYoukaiMountain;
+            setup->bgm_id = BgmYoukaiMountain;
             break;
         case 7:
-            setup->stage_04 = 4;
-            setup->bgm_id_05 = 4;
+            setup->stage = StageSeaOfClouds;
+            setup->bgm_id = BgmIku;
             break;
         case 8:
-            setup->stage_04 = 5;
-            setup->bgm_id_05 = 5;
+            setup->stage = StageBhavaAgra;
+            setup->bgm_id = BgmTenshi;
             break;
         default:
             break;
         }
 
-        if (setup->sides_08[0].character_key_00 == 6 ||
-            setup->sides_08[1].character_key_00 == 6)
-            setup->stage_04 = 16;
+        if (setup->sides[0].character_key == CharacterRemilia ||
+            setup->sides[1].character_key == CharacterRemilia)
+            setup->stage = StageScarletLobby;
     }
 
-    get_player_slot_record(1)->load_default_deck(
-        &setup->sides_08[1].deck_08, character);
-    start_async_engine_scene_load(4);
+    get_player_slot_record(1)->load_default_deck(&setup->sides[1].deck, character);
+    start_async_engine_scene_load(SceneLoadStoryOpponent);
 }
 
-void CBattleManagerArcade::prepare_battle_setup_472110(MatchSetup *setup)
+void CBattleManagerArcade::prepare_battle_setup(MatchSetup *setup)
 {
-    setup->sides_08[1].fighter_option_05 = 0;
+    setup->sides[1].palette = 0;
 
     std::deque<int> available;
-    for (int character = 0; character < 13; ++character) {
-        if (character != setup->sides_08[0].character_key_00) {
+    for (int character = 0; character < CharacterIku; ++character) {
+        if (character != setup->sides[0].character_key) {
             int value = character;
             available.push_back(value);
         }
     }
 
-    std::list<int> &opponents = *reinterpret_cast<std::list<int> *>(
-        reinterpret_cast<unsigned char *>(this) + 0x5b4);
+    std::list<int> &opponents = arcade_progress.pending_opponents;
     opponents.clear();
 
     for (int count = 0; count < 7; ++count) {
@@ -99,41 +97,37 @@ void CBattleManagerArcade::prepare_battle_setup_472110(MatchSetup *setup)
         available.erase(available.begin() + index);
     }
 
-    if (get_score_data()->secondary_available_30[13])
-        opponents.push_back(13);
-    if (get_score_data()->secondary_available_30[14])
-        opponents.push_back(14);
+    if (get_score_data()->arcade_reward_available[CharacterIku])
+        opponents.push_back(CharacterIku);
+    if (get_score_data()->arcade_reward_available[CharacterTenshi])
+        opponents.push_back(CharacterTenshi);
 
-    setup->sides_08[1].character_key_00 = opponents.front();
+    setup->sides[1].character_key = opponents.front();
     opponents.erase(opponents.begin());
 
-    get_player_slot_record(1)->load_default_deck(
-        &setup->sides_08[1].deck_08, setup->sides_08[1].character_key_00);
+    get_player_slot_record(1)->load_default_deck(&setup->sides[1].deck,
+                                                 setup->sides[1].character_key);
 
-    if ((get_score_data()->flags_04 & 0x100) != 0) {
-        if (setup->sides_08[0].character_key_00 == 6) {
-            setup->stage_04 = static_cast<signed char>(
-                selector_random_roll(2) ? 14 : 16);
+    if ((get_score_data()->story_progress_flags & ScoreData::FINAL_STORY_ROUTE_CLEARED) != 0) {
+        if (setup->sides[0].character_key == CharacterRemilia) {
+            setup->stage = selector_random_roll(2) ? StageScarletLibrary : StageScarletLobby;
         } else {
-            setup->stage_04 = static_cast<signed char>(
-                get_stage_for_character(setup->sides_08[1].character_key_00));
+            setup->stage = get_stage_for_character(setup->sides[1].character_key);
         }
-        setup->bgm_id_05 = static_cast<signed char>(
-            get_bgm_for_character(setup->sides_08[1].character_key_00));
+        setup->bgm_id = get_bgm_for_character(setup->sides[1].character_key);
     } else {
-        setup->stage_04 = 0;
-        setup->bgm_id_05 = 0;
-        if (setup->sides_08[0].character_key_00 == 6 ||
-            setup->sides_08[1].character_key_00 == 6) {
-            setup->stage_04 = 16;
+        setup->stage = StageCollapsedShrine;
+        setup->bgm_id = BgmCollapsedShrine;
+        if (setup->sides[0].character_key == CharacterRemilia ||
+            setup->sides[1].character_key == CharacterRemilia) {
+            setup->stage = StageScarletLobby;
         }
     }
 
-    *reinterpret_cast<unsigned *>(
-        reinterpret_cast<unsigned char *>(this) + 0x5c0) = 1;
-    fade_transition_pending_5c4() = 0;
-    g_round_counter = 0;
-    CBattleManager::prepare_battle_setup_472110(setup);
+    arcade_progress.match_number = 1;
+    arcade_progress.opponent_swap_pending = 0;
+    g_card_reward_rolls = 0;
+    CBattleManager::prepare_battle_setup(setup);
 }
 
 } // namespace th105

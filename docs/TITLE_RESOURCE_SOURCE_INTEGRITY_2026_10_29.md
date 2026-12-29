@@ -9,7 +9,7 @@ Both Title resource entries now have independent ordinary C++ acceptances:
 
 The load acceptance was recovered on December 2; release was recovered in the
 real design-cleanup context on November 1. See the
-[selected loader context](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#selected-context)
+[selected loader context](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md)
 and the canonical `matches.csv` rows for reproduction commands.
 
 The target is original Japanese 1.06a, SHA-256
@@ -32,9 +32,7 @@ C2 select private manager protocols. Release keeps the zero-handle guard,
 eight cache cells, typed COM release and token recycling.
 
 Earlier 93-byte load and 119-byte release contexts were failed controls, not the
-selected providers. `TitleResourceRelease.cpp` remains an alternative probe;
-its old nonexact result must not be confused with the accepted release in
-`TextureHandleRuntime.cpp`.
+selected providers; the accepted release is in `TextureHandleRuntime.cpp`.
 
 The separate 167-byte manager-release acceptance at `405200`, reconstructed
 through `NetworkUdpPacketHandleManager64::release`, remains independent. The

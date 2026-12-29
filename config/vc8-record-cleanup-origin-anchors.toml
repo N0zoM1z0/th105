@@ -3,44 +3,36 @@ target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7
 compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e8603621324c"
 
 [[sources]]
-path = "src/battle/FighterSequenceRotate.cpp"
-sha256 = "f6fcffe670515df447a4780d6f13aaa5f3cf6ffabed198719f21d10f9991e07a"
+path = "src/battle/fighter/FighterSequenceRotate.cpp"
 
 [[sources]]
-path = "src/battle/InfoManagerBaseLifetime.cpp"
-sha256 = "62f349c12cd4410b5f710d0004648dc2ff80b470923bebb4b9611773a65cb7b4"
+path = "src/battle/info/InfoManagerBaseLifetime.cpp"
 
 [[sources]]
-path = "src/ui/CNumberLifetime.hpp"
-sha256 = "6b2829d372c4fb92a9d3a9a375f4242c8da81f223e977c3c3a48f4f0d8ee9051"
+path = "src/ui/design/CNumberLifetime.hpp"
 
 [[sources]]
-path = "src/ui/DesignBaseLifetime.hpp"
-sha256 = "637fd6b1614d9b89e7fc3d4e5e2a65f29835f12aa98a05f047d161466fb97c1b"
+path = "src/ui/design/DesignBaseLifetime.hpp"
 
 [[sources]]
-path = "src/battle/EffectSprite.hpp"
-sha256 = "d5ae37906f406ecd3960aeb870715e78ba900449b84b778fb107b1436099775d"
+path = "src/battle/animation/EffectSprite.hpp"
 
 [[sources]]
 path = "src/engine/ColorInterface.hpp"
-sha256 = "71db76e78b423b322a52fe5d0b64559238fdb1fc33170b1f2954d7efd051b093"
 
 [[sources]]
 path = "src/engine/TextureHandleValue.hpp"
-sha256 = "c8ab0afa18da3d0b27d099345ad34e57849aa5a39d6ef757549304fb26f0be84"
 
 [[sources]]
 path = "src/engine/Sprite.hpp"
-sha256 = "12a303e79f588e03be57d8571754ebbfe26c7b7a0217cf2f24d2d17a48cb95c3"
 
 [[anchors]]
 address = "0x0045CF50"
 size = 8
 sha256 = "51d7355ce2c8a297ef113328b2d6405d45a652055a0453c724c6d930cf512109"
 unit = "exact-first-fighter-sequence-rotate"
-symbol_base = "??1SequenceRotateCard@th105@@QAE@XZ"
-emitted_symbol = "??1SequenceRotateCard@th105@@QAE@XZ"
+symbol_base = "??1FighterSequenceSlot@th105@@QAE@XZ"
+emitted_symbol = "??1FighterSequenceSlot@th105@@QAE@XZ"
 kind = "destructor"
 
 [[anchors]]
@@ -48,24 +40,22 @@ address = "0x0046E950"
 size = 15
 sha256 = "13c246d3bcc6065db09caa3462cda670cb28700f35ea08b13ad1be865e9506e7"
 unit = "cross-v106a-info-manager-base-lifetime"
-symbol_base = "??1InfoLongRecord154Runtime@th105@@QAE@XZ"
-emitted_symbol = "??1InfoLongRecord154Runtime@th105@@QAE@XZ"
+symbol_base = "??1SpellCardBanner@th105@@QAE@XZ"
+emitted_symbol = "??1SpellCardBanner@th105@@QAE@XZ"
 kind = "destructor"
 
 
 [[sources]]
-path = "src/ui/Tile.hpp"
-sha256 = "8539250fb22377018429cbd006dec8f66259ab78b74e9819634a76115fce560f"
+path = "src/ui/design/Tile.hpp"
 
 [[sources]]
-path = "src/ui/CNumberRuntime.hpp"
-sha256 = "434d5339f8d358d7f0ad1656ee1f113787791f5500d31809dac7b2554ab15e1c"
+path = "src/ui/design/CNumber.hpp"
 
 [[anchors]]
 address = "0x0046EF30"
 size = 5
 sha256 = "297637762156706b1a1bdffa4e7de653ba49f562ed33570d30230a43fc3bd09b"
 unit = "cross-v106a-info-manager-base-lifetime"
-symbol_base = "??1InfoComboResourceRuntimeView@th105@@QAE@XZ"
-emitted_symbol = "??1InfoComboResourceRuntimeView@th105@@QAE@XZ"
+symbol_base = "??1ComboDisplay@th105@@QAE@XZ"
+emitted_symbol = "??1ComboDisplay@th105@@QAE@XZ"
 kind = "destructor"

@@ -59,7 +59,7 @@ invented in source establishes this private interface.
 
 ## Recovered behavior and owner layout
 
-`src/network/NetworkWinsockShutdown.cpp` now contains the preparation body
+`src/network/transport/NetworkWinsockShutdown.cpp` now contains the preparation body
 beside its actual shutdown caller. The method-specific owner view preserves
 the existing worker/heap/event fields and adds the supported endpoint at+C0,
 native 24-byte critical section at+E4, native 16-byte peer vector at+108 and

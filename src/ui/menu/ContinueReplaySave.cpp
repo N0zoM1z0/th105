@@ -1,0 +1,26 @@
+#include "ContinueReplaySave.hpp"
+#include "ui/profile/PlayerSlotRecord.hpp"
+#include "battle/GameMode.hpp"
+#include "network/NetworkOwners.hpp"
+#include "input/ReplayStorage.hpp"
+
+namespace th105 {
+
+void save_recorded_replay()
+{
+    if (g_session_replay_option != SESSION_REPLAY_RECORD)
+        return;
+
+    char path[260];
+    ReplayStorage *replay = &g_replay_storage;
+    if (g_network_session != 0) {
+        replay->build_filename(path, g_network_session->profile.names[0],
+                               g_network_session->profile.names[1]);
+    } else {
+        replay->build_filename(path, g_player_slot_records[0].display_name.c_str(),
+                               g_player_slot_records[1].display_name.c_str());
+    }
+    replay->save(path);
+}
+
+} // namespace th105

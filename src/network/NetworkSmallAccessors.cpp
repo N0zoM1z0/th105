@@ -1,27 +1,18 @@
-#include "NetworkSendState.hpp"
-#include <deque>
+#include "network/transport/NetworkWinsockOwner.hpp"
+#include "input/ReplayStorage.hpp"
 
-template __declspec(noinline) void std::deque<short>::_Tidy();
+template __declspec(noinline) void std::deque<unsigned short>::_Tidy();
 
 namespace th105 {
 
-int NetworkSendStateView::status()
+int CNetworkUDP::status()
 {
-    return status_144;
+    return connection_state;
 }
 
-class NetworkReplayBufferView {
-public:
-    void reset_428b70();
-
-private:
-    unsigned char reserved_000[0x3c];
-    std::deque<short> controls_03c;
-};
-
-void NetworkReplayBufferView::reset_428b70()
+void ReplayStorageSlot::clear_controls()
 {
-    controls_03c.clear();
+    controls.clear();
 }
 
 } // namespace th105

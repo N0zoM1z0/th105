@@ -70,8 +70,8 @@ primitives, four vertices at receiver+8, stride `0x1C`. COM slot offsets
 
 ## Source and strict comparison
 
-[`src/ui/UiTileRender.cpp`](../src/ui/UiTileRender.cpp) implements the real
-`CTile` from [`Tile.hpp`](../src/ui/Tile.hpp). Use the `(float, float, int, int)`
+[`src/ui/design/UiTileRender.cpp`](../src/ui/design/UiTileRender.cpp) implements the real
+`CTile` from [`Tile.hpp`](../src/ui/design/Tile.hpp). Use the `(float, float, int, int)`
 method, not the older unselected `UiTileA4` facade.
 
 The former standalone strict-FP probe also emitted 756 bytes, but reserved

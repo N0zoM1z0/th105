@@ -1,99 +1,77 @@
 #include "BattleManagerArcade.hpp"
-#include "../ui/SceneTransitionState.hpp"
+#include "battle/info/InfoManager.hpp"
+#include "../ui/scene/SceneTransitionState.hpp"
 #include "../audio/BgmTransition.hpp"
 #include "BattleController.hpp"
-#include "BattleObjectManagerRuntime.hpp"
-#include "BattleStageMusic.hpp"
+#include "BattleObjectManager.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
 #include "GameMode.hpp"
-#include "FighterPhaseContext.hpp"
+#include "battle/fighter/FighterRoster.hpp"
+#include "audio/BgmPlayback.hpp"
+#include "battle/BattleStageMusic.hpp"
+#include <windows.h>
 
-template __declspec(noinline) std::list<int>::iterator std::list<int>::erase(std::list<int>::iterator);
+template
+    __declspec(noinline) std::list<int>::iterator std::list<int>::erase(std::list<int>::iterator);
 
 namespace th105 {
 
-void __fastcall reset_fighter_fields_6b4_728(void *context);
-void __fastcall run_post_update_callbacks_and_global_state(void *context);
-extern InfoManager *g_info_manager;
-
-
-extern "C" const char arcade_bgm_path_format[];
-extern "C" void __cdecl load_bgm_source(const char *path);
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(
-    char *buffer, const char *format, ...);
-
-namespace {
-
-struct InfoManagerPhaseCounter494View {
-    unsigned char reserved_000[0x494];
-    int counter_494;
-};
-
-} // namespace
-
-
-void CBattleManagerArcade::prepare_arcade_transition_473050()
+void CBattleManagerArcade::start_next_opponent()
 {
     char path[260];
     MatchSetup *setup = get_match_setup();
 
     g_battle_object_manager->reset_render_state();
-    reinterpret_cast<BattleAudioSetupView *>(&frame_counter_04)
-        ->set_stage_music_433860(setup->stage_04, 0);
-    wsprintfA(path, arcade_bgm_path_format, setup->bgm_id_05);
+    change_stage(setup->stage, 0);
+    wsprintfA(path, arcade_bgm_path_format, setup->bgm_id);
     load_bgm_source(path);
 
-    g_fighter_phase_context->begin_slot(1);
-    g_fighter_phase_context->swap_slots_4642b0(1, 2);
-    *reinterpret_cast<unsigned char *>(
-        reinterpret_cast<unsigned char *>(this) + 0x5b0) = 0;
-    reinterpret_cast<BattleController *>(this)
-        ->initialize_battle_fighter_pair_46a490();
-    ++*reinterpret_cast<unsigned *>(
-        reinterpret_cast<unsigned char *>(this) + 0x5c0);
+    g_fighter_roster->retire_slot(1);
+    g_fighter_roster->swap_slots(1, 2);
+    round_intro_index = 0;
+    initialize_fighter_pair();
+    ++arcade_progress.match_number;
 
-    std::list<int> &list = progress_5b4.opponents_00;
+    std::list<int> &list = arcade_progress.pending_opponents;
     list.erase(list.begin());
 }
 
-int CBattleManagerArcade::run_info_phase_pipeline_472f10()
+int CBattleManagerArcade::update_result()
 {
-    ArcadeOpponentProgress &progress = opponent_progress_5b4();
-    if (progress.fade_pending_10 != 0) {
-        if (static_cast<unsigned char>(is_scene_fade_in_progress()) != 0)
-            return 0;
+    ArcadeOpponentProgress &progress = arcade_progress;
+    if (progress.opponent_swap_pending != 0) {
+        if (is_scene_fade_in_progress())
+            return BattleFrameContinue;
         if (get_async_scene_load_request() != 0)
-            return 0;
+            return BattleFrameContinue;
 
-        prepare_arcade_transition_473050();
+        start_next_opponent();
         start_scene_fade_out(0xff000000u, 60);
-        progress.fade_pending_10 = 0;
-        return 0;
+        progress.opponent_swap_pending = 0;
+        return BattleFrameContinue;
     }
 
-    pre_reset_slot_40();
-    reset_fighter_fields_6b4_728(this);
+    update_battle_input();
+    clear_fighter_input(this);
 
-    if (reinterpret_cast<InfoManagerPhaseCounter494View *>(g_info_manager)
-            ->counter_494 < 30) {
-        reinterpret_cast<InfoManagerPhaseCounter494View *>(g_info_manager)
-            ->counter_494 += 1;
+    if (g_info_manager->slide_progress < 30) {
+        g_info_manager->slide_progress += 1;
     }
 
-    if (phase_object_8c.update() <= 0) {
-        if (!progress.opponents_00.empty() &&
-            fighter_0c->terminal_finalize_4eb == 0) {
+    if (win_quote_scenario.update() <= 0) {
+        if (!progress.pending_opponents.empty() && fighters[0]->lost_match == 0) {
             fade_bgm(1000, 0);
             start_scene_fade_in(0xff000000u, 60);
-            progress.fade_pending_10 = 1;
+            progress.opponent_swap_pending = 1;
         } else {
-            transition_slot_34(6);
+            enter_battle_phase(BattlePhaseEndMenu);
         }
     }
 
-    run_global_action_owned_phase_view();
-    run_global_position_status_timer_phase_view();
-    run_post_update_callbacks_and_global_state(this);
-    return 0;
+    run_fighter_action_phase();
+    run_fighter_physics_phase();
+    finish_frame();
+    return BattleFrameContinue;
 }
 
 } // namespace th105

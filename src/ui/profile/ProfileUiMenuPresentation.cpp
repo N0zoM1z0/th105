@@ -1,0 +1,89 @@
+#include "engine/Sprite.hpp"
+#include "battle/CardRewards.hpp"
+#include "ui/design/DesignObjects.hpp"
+#include "ProfileMenu.hpp"
+#include "ProfileUiInfrastructure.hpp"
+#include "ui/replay/FileList.hpp"
+#include "ui/design/DesignBaseLifetime.hpp"
+#include "ui/select/UiMenuStackControl.hpp"
+#include "ui/profile/ProfileUiMenuPresentation.hpp"
+
+namespace th105 {
+
+void Menu::hide_profile_message()
+{
+    g_profile_message_main->enabled = false;
+    g_profile_second_choice_selected->enabled = false;
+    g_profile_first_choice_idle->enabled = false;
+    g_profile_first_choice_selected->enabled = false;
+    g_profile_second_choice_idle->enabled = false;
+}
+
+void Menu::initialize_profile_menu()
+{
+    g_profile_list.CProfileList::populate();
+    int item_count = g_profile_list.item_count();
+    if (g_active_menu_input)
+        g_profile_list_cursor.input_counter = &g_active_menu_input->hold.vertical;
+    else
+        g_profile_list_cursor.input_counter = 0;
+    g_profile_list_cursor.selection = 0;
+    g_profile_list_cursor.window_start = 0;
+    g_profile_list_cursor.item_count = item_count;
+    g_profile_list_cursor.page_size = 16;
+}
+
+void Menu::render_profile_menu_footer()
+{
+    if (g_profile_message_main->enabled) {
+        g_profile_window_design.CDesignBase::render();
+        g_profile_message_sprite.render(g_profile_message_main->position_x + 4.0,
+                                        g_profile_message_main->position_y + 10.0);
+    }
+}
+
+extern "C" void __stdcall render_menu_list(bool alternate)
+{
+    g_profile_list_seat.render(352.0f, 88.0f);
+    if (alternate) {
+        g_menu_cursor_sprite.scale_x = 0.5f;
+        g_menu_cursor_sprite.scale_y = 1.0f;
+        float y =
+            (g_profile_list_cursor.selection - g_profile_list_cursor.window_start) * 16.0 + 128.0;
+        g_menu_cursor_sprite.render(388.0f, y);
+    }
+
+    unsigned int i = 0;
+    do {
+        float row = i;
+        float y = row * 16.0 + 128.0;
+        g_profile_list.render_item(392.0f, y, i + g_profile_list_cursor.window_start);
+        ++i;
+    } while (i < 16);
+}
+
+void Menu::render_profile_player_slot(PlayerSlotRecord *player, float x, float y)
+{
+    g_profile_edit_design.CDesignBase::render_offset(x, y);
+    player->name_sprite.render(g_profile_edit_name_anchor->position_x + 88.0 + x,
+                               g_profile_edit_name_anchor->position_y + 10.0 + y);
+}
+
+void Menu::render_profile_tiles()
+{
+    int i = 0;
+    signed char count = g_card_reward_rolls;
+    if (count <= 0)
+        return;
+    do {
+        if (i >= 32)
+            break;
+        float y = (i % 16) * 16.0 + 125.0;
+        float x = (i / 16) * 260.0 + 60.0;
+        g_profile_tile.render(x, y, 0, i);
+        ++i;
+        count = g_card_reward_rolls;
+    } while (i < count);
+}
+
+} // namespace th105

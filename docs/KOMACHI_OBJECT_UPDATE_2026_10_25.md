@@ -111,7 +111,7 @@ reused only for reviewed call/return/storage contracts.
 |435D60|5|stage height, this/ST0 result|
 |435520|6|sprite UV size, two floats|
 |406540 /406580|2 /4|cdecl atan2 /square, ST0 result|
-|5F9310|5|descending surface predicate, caller consumes AL|
+|5F9310|5|shared `AnimationObject` descending surface predicate; Komachi takes the low byte at the call site|
 |4359D0|1|owner battle-layout scalar, float|
 |4E0BF0 /53CBC0|1 each|heading adjustment /ping-pong update|
 
@@ -343,7 +343,7 @@ comparisons intentionally return 1 while nonexact:
 ```sh
 taskset -c 0 nice -n 10 scripts/repo-python scripts/build.py --unit exact-first-komachi-object-update --compare --json
 TH105_ENABLE_GS=0 TH105_FP_MODE=default TH105_INLINE_MODE=default \
-  taskset -c 0 nice -n 10 scripts/compile-unit.sh src/characters/KomachiObjectUpdate.cpp build/komachi-object-update-cold.obj
+  taskset -c 0 nice -n 10 scripts/compile-unit.sh src/characters/komachi/KomachiObjectUpdate.cpp build/komachi-object-update-cold.obj
 ```
 
 Changes are local source/header/audit/tests, one nonexact unit, mapping/source
@@ -485,8 +485,8 @@ No origin pin or pending input-migration file is changed by this work.
 
 ## MI typed-view rewrite and LTCG stack-overlap finding (2026-11-28)
 
-[KomachiObjectUpdate.hpp](../src/characters/KomachiObjectUpdate.hpp) and
-[KomachiObjectUpdate.cpp](../src/characters/KomachiObjectUpdate.cpp) now use
+[KomachiObject.hpp](../src/characters/komachi/KomachiObject.hpp) and
+[KomachiObjectUpdate.cpp](../src/characters/komachi/KomachiObjectUpdate.cpp) now use
 the verified multiple-inheritance layout (`KomachiLifetimeBase` at `+0x330`
 with `__forceinline void retire()`, `KomachiAttackBase` at `+0x000..+0x330`,
 `KomachiUpdateMotionView`, `KomachiUpdateOwnerView`), `offsetof` checks,

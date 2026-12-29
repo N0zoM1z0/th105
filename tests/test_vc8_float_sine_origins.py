@@ -14,7 +14,7 @@ class FloatSineOriginTests(unittest.TestCase):
         s=tomllib.loads(sine.ANCHORS.read_text());units=sine.load_manifest()['units']
         return s,[dict(address='0x0063D3C0',size='18')],units
     def test_actual_caller_and_overload_contract(self):
-        s,rows,u=self.fixture();self.assertEqual(sine.validate_spec(s,rows,u,s['target_sha256'])['source'],'src/characters/TenshiActionState.cpp')
+        s,rows,u=self.fixture();self.assertEqual(sine.validate_spec(s,rows,u,s['target_sha256'])['source'],'src/characters/tenshi/TenshiActionState.cpp')
     def test_old_double_facade_or_other_alias_rejected(self):
         for symbol in ('?tenshi_sine_radians@th105@@YANM@Z','_sinf'):
             s,rows,u=self.fixture();s['anchors'][0]['symbol']=symbol

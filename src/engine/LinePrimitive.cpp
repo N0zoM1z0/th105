@@ -1,11 +1,15 @@
-#include "engine/RenderModeManager.hpp"
-#include "ui/Title.hpp"
+#include "engine/CRenderer.hpp"
+#include "ui/scene/Title.hpp"
+#include "engine/D3DRenderStates.hpp"
 namespace th105 {
-struct LineVertex { float x, y, z, rhw; unsigned color; };
+struct LineVertex {
+    float x, y, z, rhw;
+    unsigned color;
+};
 typedef char LineVertexSize[sizeof(LineVertex) == 20 ? 1 : -1];
-// Preserve the observed single-precision subtraction/store graph.
+// Single-precision subtraction before each store.
 #pragma fenv_access(on)
-int RenderModeManager::draw_line(float x1, float y1, float x2, float y2, unsigned color)
+int CRenderer::draw_line(float x1, float y1, float x2, float y2, unsigned color)
 {
     LineVertex vertices[2];
     vertices[0].x = x1 - 0.5f;
@@ -16,8 +20,8 @@ int RenderModeManager::draw_line(float x1, float y1, float x2, float y2, unsigne
     vertices[0].rhw = vertices[1].rhw = 1.0f;
     vertices[0].color = vertices[1].color = color;
     g_title_resource_manager.bind_texture(DesignTextureHandle(), 0);
-    device_04->SetFVF(0x44);
-    return device_04->DrawPrimitiveUP(2, 1, vertices, sizeof(vertices[0]));
+    device->SetFVF(D3DVertexScreenColor);
+    return device->DrawPrimitiveUP(D3DPrimitiveLineList, 1, vertices, sizeof(vertices[0]));
 }
 }
 

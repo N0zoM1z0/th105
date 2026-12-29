@@ -1,5 +1,6 @@
-#include "engine/RenderModeManager.hpp"
-#include "ui/Title.hpp"
+#include "engine/CRenderer.hpp"
+#include "ui/scene/Title.hpp"
+#include "engine/D3DRenderStates.hpp"
 
 namespace th105 {
 struct RectangleColorVertex {
@@ -9,14 +10,14 @@ struct RectangleColorVertex {
 
 namespace {
 // A borrowed four-vertex strip; Direct3D reads the backing array during submission.
-struct RectangleStripView {
+struct RectangleStrip {
     const RectangleColorVertex (&vertices)[4];
 
-    explicit RectangleStripView(const RectangleColorVertex (&strip)[4]) : vertices(strip) {}
-    RectangleStripView(const RectangleStripView &strip) : vertices(strip.vertices) {}
+    explicit RectangleStrip(const RectangleColorVertex (&strip)[4]) : vertices(strip) {}
+    RectangleStrip(const RectangleStrip &strip) : vertices(strip.vertices) {}
 };
 
-__forceinline const void *vertex_stream_data(RectangleStripView strip)
+__forceinline const void *vertex_stream_data(RectangleStrip strip)
 {
     return strip.vertices;
 }
@@ -24,9 +25,8 @@ __forceinline const void *vertex_stream_data(RectangleStripView strip)
 
 // Keep each coordinate subtraction and its final float store distinct.
 #pragma fenv_access(on)
-int RenderModeManager::draw_rect(
-    float left, float top, float right, float bottom,
-    unsigned color, unsigned char filled)
+int CRenderer::draw_rect(float left, float top, float right, float bottom, unsigned color,
+                         bool filled)
 {
     if (!filled) {
         draw_line(left, top, left, bottom, color);
@@ -50,9 +50,10 @@ int RenderModeManager::draw_rect(
     vertices[0].rhw = vertices[1].rhw = vertices[2].rhw = vertices[3].rhw = 1.0f;
     vertices[0].color = vertices[1].color = vertices[2].color = vertices[3].color = color;
     g_title_resource_manager.bind_texture(DesignTextureHandle(), 0);
-    device_04->SetFVF(0x44);
-    return device_04->DrawPrimitiveUP(5, 2,
-        vertex_stream_data(RectangleStripView(vertices)), sizeof(vertices[0]));
+    device->SetFVF(D3DVertexScreenColor);
+    return device->DrawPrimitiveUP(D3DPrimitiveTriangleStrip, 2,
+                                   vertex_stream_data(RectangleStrip(vertices)),
+                                   sizeof(vertices[0]));
 }
 #pragma fenv_access(off)
 } // namespace th105

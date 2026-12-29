@@ -3,13 +3,11 @@
 #include "platform/ApplicationState.hpp"
 
 struct IScene {
-    virtual ~IScene()
-    {
-    }
+    virtual ~IScene() {}
 
     virtual int update() = 0;
     virtual bool render() = 0;
-    virtual void unknown_scene_method() {}
+    virtual void uncalled_scene_hook() {}
     virtual void on_scene_enter(int previous_scene) {}
     virtual void on_scene_exit(int next_scene) {}
 };
@@ -17,9 +15,9 @@ struct IScene {
 namespace th105 {
 class CSceneBase : public IScene {
 public:
-    CSceneBase() : fade_04(g_application_state.fade_078) {}
+    CSceneBase() : fade(g_application_state.fade) {}
 
-    CFade *fade_04;
+    CFade *fade;
 };
 
 } // namespace th105

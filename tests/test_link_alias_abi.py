@@ -2,7 +2,9 @@
 import importlib.util
 from pathlib import Path
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import link_alias_abi as abi
@@ -75,15 +77,31 @@ class UnitRelocationAddressTests(unittest.TestCase):
     ROOT = Path(__file__).resolve().parents[1]
 
     def test_short_unit_keys_resolve_per_unit(self):
-        # Unit rel32 tables use the Class_method form; compare-function.py
-        # resolves a decorated relocation to it the same way.
-        view = "?pack_input@RemiliaInputPolicyView@th105@@QAEHXZ"
-        hits = abi.unit_relocation_addresses(self.ROOT, {view})
-        self.assertEqual(set(hits[view]), {0x00464200})
-
-    def test_a_bare_method_name_needs_the_class_in_the_unit(self):
-        view = "?pack_input@NoSuchViewClass@th105@@QAEHXZ"
-        self.assertNotIn(view, abi.unit_relocation_addresses(self.ROOT, {view}))
+        symbol = "?sample@FontView@@QAEHXZ"
+        unrelated = "?sample@NoSuchView@@QAEHXZ"
+        compare = abi._compare_module(self.ROOT)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "config").mkdir()
+            (root / "font.cpp").write_text("struct FontView {};\n")
+            (root / "other.cpp").write_text("struct OtherView {};\n")
+            (root / "config" / "match-units.toml").write_text('''
+[units.qualified]
+[[units.qualified.functions]]
+rel32_targets = ["FontView_sample=0x401000"]
+[units.bare]
+source = "font.cpp"
+[[units.bare.functions]]
+rel32_targets = ["sample=0x401100"]
+[units.unrelated]
+source = "other.cpp"
+[[units.unrelated.functions]]
+rel32_targets = ["sample=0x401200"]
+''')
+            with patch.object(abi, "_compare_module", return_value=compare):
+                hits = abi.unit_relocation_addresses(root, {symbol, unrelated})
+        self.assertEqual(dict(hits[symbol]), {0x401000: ["qualified"], 0x401100: ["bare"]})
+        self.assertNotIn(unrelated, hits)
 
 
 @unittest.skipUnless(abi.find_undname(), "llvm-undname is not installed")

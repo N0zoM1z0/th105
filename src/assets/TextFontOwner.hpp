@@ -1,104 +1,145 @@
 #pragma once
 
-// One native font/configuration class for observed lifecycle and rendering.
-// Original nominal spelling and TU partition remain unknown.
+// The font and its configuration.
 #include <list>
 #include <string>
 #include <string.h>
 #include <stddef.h>
 
-namespace th105 {
-struct TextFontConfig128 {
-    char face_000[256];
-    unsigned char colors_100[6];
-    int height_108;
-    int weight_10c;
-    unsigned char italic_110;
-    unsigned char outline_111;
-    unsigned char wrap_112;
-    int unknown_114;
-    int origin_x_118;
-    int origin_y_11c;
-    int spacing_x_120;
-    int spacing_y_124;
+struct HDC__;
+struct HFONT__;
 
-    TextFontConfig128()
+namespace th105 {
+struct TextFontGradient {
+    unsigned char top_red, bottom_red;
+    unsigned char top_green, bottom_green;
+    unsigned char top_blue, bottom_blue;
+};
+
+struct TextFontConfig {
+    char face_name[256];
+    TextFontGradient gradient;
+    int height;
+    int weight;
+    unsigned char italic;
+    unsigned char outline;
+    unsigned char wrap;
+    int unread_limit;
+    int origin_x;
+    int origin_y;
+    int spacing_x;
+    int spacing_y;
+
+    TextFontConfig()
     {
-        weight_10c = 400;
-        italic_110 = 0;
-        outline_111 = 0;
-        wrap_112 = 0;
-        spacing_x_120 = 0;
-        spacing_y_124 = 0;
-        origin_x_118 = 0;
-        origin_y_11c = 0;
-        unknown_114 = 100000;
+        weight = 400;
+        italic = 0;
+        outline = 0;
+        wrap = 0;
+        spacing_x = 0;
+        spacing_y = 0;
+        origin_x = 0;
+        origin_y = 0;
+        unread_limit = 100000;
     }
-    void set_face(const char *face)
+    void set_face(const char *face) { strcpy_s(face_name, sizeof(face_name), face); }
+    void set_gradient(unsigned char top_red, unsigned char top_green, unsigned char top_blue,
+                      unsigned char bottom_red, unsigned char bottom_green,
+                      unsigned char bottom_blue)
     {
-        strcpy_s(face_000, 256, face);
-    }
-    void set_colors(unsigned char r0, unsigned char g0, unsigned char b0,
-                    unsigned char r1, unsigned char g1, unsigned char b1)
-    {
-        colors_100[0] = r0;
-        colors_100[2] = g0;
-        colors_100[4] = b0;
-        colors_100[1] = r1;
-        colors_100[3] = g1;
-        colors_100[5] = b1;
+        gradient.top_red = top_red;
+        gradient.top_green = top_green;
+        gradient.top_blue = top_blue;
+        gradient.bottom_red = bottom_red;
+        gradient.bottom_green = bottom_green;
+        gradient.bottom_blue = bottom_blue;
     }
     void set_origin(int x, int y)
     {
-        origin_x_118 = x;
-        origin_y_11c = y;
+        origin_x = x;
+        origin_y = y;
     }
     void set_spacing(int x, int y)
     {
-        spacing_x_120 = x;
-        spacing_y_124 = y;
+        spacing_x = x;
+        spacing_y = y;
     }
 };
-struct TextFontPosition { int x, y; };
+struct TextFontPosition {
+    int x, y;
+};
 
-struct TextFontOwner194 {
-    void *dc_000;
-    void *font_004;
-    void *old_font_008;
-    TextFontConfig128 config_00c;
-    TextFontPosition cursor_134;
-    int font_ascent_13c;
-    void *surface_base_140;
-    void *surface_cursor_144;
-    unsigned surface_height_148;
-    unsigned surface_width_14c;
-    int surface_pitch_dwords_150;
-    unsigned *active_color_154;
-    unsigned *base_color_158;
-    std::list<unsigned *> temporary_colors_15c;
-    unsigned fallback_color_168;
-    unsigned char accent_16c;
-    unsigned char unknown_flag_16d;
-    std::string text_170;
-    TextFontPosition saved_18c;
+struct TextFontOwner {
+    HDC__ *render_dc;
+    HFONT__ *render_font;
+    HFONT__ *previous_font;
+    TextFontConfig config;
+    TextFontPosition pen_position;
+    int font_ascent;
+    unsigned *draw_pixels;
+    unsigned *output_pixels;
+    unsigned surface_height;
+    unsigned surface_width;
+    int surface_pitch_dwords;
+    unsigned *active_color_rows;
+    unsigned *base_color_rows;
+    std::list<unsigned *> markup_color_rows;
+    unsigned solid_rgb;
+    unsigned char accent;
+    unsigned char ruby_open;
+    std::string ruby_annotation;
+    TextFontPosition ruby_start;
 
-    TextFontOwner194();
+    TextFontOwner();
 #if defined(TH105_FONT_MARKUP_PROVIDER) || defined(TH105_FONT_MARKUP_CIL)
     // The parser sees the release-only destructor through its COFF boundary.
     __declspec(nothrow)
 #endif
-    ~TextFontOwner194();
-    void configure(const TextFontConfig128 *config);
+    ~TextFontOwner();
+    void configure(const TextFontConfig *settings);
     void render_text(const char *text, unsigned *width_out, unsigned *height_out);
 };
 
 typedef char PositionSize[sizeof(TextFontPosition) == 8 ? 1 : -1];
 typedef char PositionYOffset[offsetof(TextFontPosition, y) == 4 ? 1 : -1];
-typedef char ConfigSize[sizeof(TextFontConfig128) == 0x128 ? 1 : -1];
-typedef char OwnerSize[sizeof(TextFontOwner194) == 0x194 ? 1 : -1];
-typedef char ConfigOffset[offsetof(TextFontOwner194, config_00c) == 0x00c ? 1 : -1];
-typedef char CursorOffset[offsetof(TextFontOwner194, cursor_134) == 0x134 ? 1 : -1];
-typedef char SavedPositionOffset[offsetof(TextFontOwner194, saved_18c) == 0x18c ? 1 : -1];
-typedef char ListOffset[offsetof(TextFontOwner194, temporary_colors_15c) == 0x15c ? 1 : -1];
-typedef char TextOffset[offsetof(TextFontOwner194, text_170) == 0x170 ? 1 : -1];
+typedef char FontGradientLayout[sizeof(TextFontGradient) == 6 &&
+                                        offsetof(TextFontGradient, bottom_red) == 1 &&
+                                        offsetof(TextFontGradient, top_green) == 2 &&
+                                        offsetof(TextFontGradient, bottom_green) == 3 &&
+                                        offsetof(TextFontGradient, top_blue) == 4 &&
+                                        offsetof(TextFontGradient, bottom_blue) == 5
+                                    ? 1
+                                    : -1];
+typedef char FontConfigLayout[sizeof(TextFontConfig) == 0x128 &&
+                                      offsetof(TextFontConfig, face_name) == 0x000 &&
+                                      offsetof(TextFontConfig, gradient) == 0x100 &&
+                                      offsetof(TextFontConfig, height) == 0x108 &&
+                                      offsetof(TextFontConfig, italic) == 0x110
+                                  ? 1
+                                  : -1];
+typedef char OwnerSize[sizeof(TextFontOwner) == 0x194 ? 1 : -1];
+typedef char FontGdiOffsets[offsetof(TextFontOwner, render_dc) == 0x000 &&
+                                    offsetof(TextFontOwner, render_font) == 0x004 &&
+                                    offsetof(TextFontOwner, previous_font) == 0x008
+                                ? 1
+                                : -1];
+typedef char ConfigOffset[offsetof(TextFontOwner, config) == 0x00c ? 1 : -1];
+typedef char PenPositionOffset[offsetof(TextFontOwner, pen_position) == 0x134 ? 1 : -1];
+typedef char RubyStartOffset[offsetof(TextFontOwner, ruby_start) == 0x18c ? 1 : -1];
+typedef char FontColorOffsets[offsetof(TextFontOwner, active_color_rows) == 0x154 &&
+                                      offsetof(TextFontOwner, base_color_rows) == 0x158 &&
+                                      offsetof(TextFontOwner, markup_color_rows) == 0x15c &&
+                                      offsetof(TextFontOwner, solid_rgb) == 0x168
+                                  ? 1
+                                  : -1];
+typedef char RubyAnnotationOffset[offsetof(TextFontOwner, ruby_annotation) == 0x170 ? 1 : -1];
+typedef char RubyOpenOffset[offsetof(TextFontOwner, ruby_open) == 0x16d ? 1 : -1];
+typedef char TextFontAccentOffset[offsetof(TextFontOwner, accent) == 0x16c ? 1 : -1];
+typedef char TextFontSurfaceOffsets[offsetof(TextFontOwner, draw_pixels) == 0x140 &&
+                                            offsetof(TextFontOwner, output_pixels) == 0x144 &&
+                                            offsetof(TextFontOwner, surface_height) == 0x148 &&
+                                            offsetof(TextFontOwner, surface_width) == 0x14c &&
+                                            offsetof(TextFontOwner, surface_pitch_dwords) == 0x150
+                                        ? 1
+                                        : -1];
 }

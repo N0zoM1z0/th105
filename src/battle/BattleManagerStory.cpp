@@ -1,176 +1,140 @@
 #include "BattleManagerStory.hpp"
-#include "battle/BattlePhaseBlock.hpp"
+#include "battle/info/InfoManager.hpp"
+#include "battle/StoryScenario.hpp"
 #include "BattleManagerBase.hpp"
 #include "BattleController.hpp"
 #include "GameMode.hpp"
-#include "../ui/SceneTransitionState.hpp"
+#include "../ui/scene/SceneTransitionState.hpp"
+#include "battle/BattleState.hpp"
+#include "engine/ScopedEvent.hpp"
 
 namespace th105 {
 
-extern "C" __declspec(dllimport) void *__stdcall CreateEventA(
-    void *, int, int, const char *);
-extern "C" __declspec(dllimport) unsigned __stdcall WaitForSingleObject(
-    void *, unsigned);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
-
-struct StoryEventWait {
-    void *handle;
-    unsigned wait_ms;
-
-    StoryEventWait() : handle(CreateEventA(0, 0, 0, 0)), wait_ms(0x10) {}
-    ~StoryEventWait() { CloseHandle(handle); }
-    void wait() { WaitForSingleObject(handle, wait_ms); }
-};
-
-struct BattlePhaseStoryView {
-    signed char current_594() const
-    {
-        return *reinterpret_cast<const signed char *>(
-            reinterpret_cast<const unsigned char *>(this) + 0x594);
-    }
-
-    signed char limit_595() const
-    {
-        return *reinterpret_cast<const signed char *>(
-            reinterpret_cast<const unsigned char *>(this) + 0x595);
-    }
-};
-
-extern short g_info_mode_value_6fa88c;
-
 void CBattleManagerStory::update_presentation()
 {
-    g_info_mode_value_6fa88c = 0;
+    g_weather_timer = 0;
     CBattleManagerBase::update_presentation();
 }
 
-int CBattleManagerStory::run_pipeline_and_transition_472d80()
+int CBattleManagerStory::update_entrance()
 {
-    reset_fighter_fields_6b4_728_view();
-    if (!g_battle_phase_block->run_scenario_step())
-        transition_slot_34(1);
-    run_global_action_owned_phase_view();
-    run_global_position_status_timer_phase_view();
-    run_post_update_callbacks_view();
-    return 0;
+    clear_fighter_input(this);
+    if (!g_story_scenario->run_scenario_step())
+        enter_battle_phase(BattlePhaseRoundIntro);
+    run_fighter_action_phase();
+    run_fighter_physics_phase();
+    finish_frame();
+    return BattleFrameContinue;
 }
 
-int CBattleManagerStory::run_reset_pipeline_472dc0()
+int CBattleManagerStory::update_round_intro()
 {
-    if (info_8c->counter_494 != 0)
-        --info_8c->counter_494;
-    pre_reset_slot_40();
-    reset_fighter_fields_6bc_728_view();
-    run_global_action_owned_phase_view();
+    if (info_manager->slide_progress != 0)
+        --info_manager->slide_progress;
+    update_battle_input();
+    clear_fighter_attack_input(this);
+    run_fighter_action_phase();
     resolve_fighter_body_collision();
-    run_global_position_status_timer_phase_view();
-    run_post_update_callbacks_view();
-    if (pending_08 != 0)
-        transition_slot_34(2);
-    return 0;
+    run_fighter_physics_phase();
+    finish_frame();
+    if (round_start_request != 0)
+        enter_battle_phase(BattlePhaseFight);
+    return BattleFrameContinue;
 }
 
-int CBattleManagerStory::run_120_frame_pipeline_472e10()
+int CBattleManagerStory::update_knockout()
 {
-    unsigned threshold;
-    switch (mode_90) {
-    case 0:
-        threshold = 0;
+    unsigned full_rate_from_frame;
+    switch (round_transition_code) {
+    case StoryRoundTransitionFullRate:
+        full_rate_from_frame = 0;
         break;
-    case 1:
-        threshold = 120;
+    case StoryRoundTransitionQuarterRate120:
+        full_rate_from_frame = 120;
         break;
-    case 2:
-        threshold = 180;
+    case StoryRoundTransitionQuarterRate180:
+        full_rate_from_frame = 180;
         break;
     }
 
-    unsigned frame = frame_counter_04;
-    if (frame >= threshold || (static_cast<unsigned char>(frame) & 3) == 0) {
-        pre_reset_slot_40();
-        if (mode_90 == 2 && frame_counter_04 > threshold)
-            reset_fighter_fields_6b4_728_view();
+    unsigned frame = frame_counter;
+    // Slow only the battle pipeline; the frame clock still advances.
+    if (frame >= full_rate_from_frame || (frame & 3) == 0) {
+        update_battle_input();
+        if (round_transition_code == StoryRoundTransitionQuarterRate180 &&
+            frame_counter > full_rate_from_frame)
+            clear_fighter_input(this);
 
-        unsigned char was_pending = fighter_0c->terminal_pending_4e9;
-        run_global_action_owned_phase_view();
-        if (was_pending != 0 && fighter_0c->terminal_pending_4e9 == 0)
-            fighter_0c->health_174 = fighter_0c->max_health_176;
+        unsigned char previous_defeat_state = fighters[0]->defeat_state;
+        run_fighter_action_phase();
+        if (previous_defeat_state != FighterDefeatNone &&
+            fighters[0]->defeat_state == FighterDefeatNone)
+            fighters[0]->attack_state.health = fighters[0]->attack_state.max_health;
 
-        reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
+        run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();
-        run_global_position_status_timer_phase_view();
+        run_fighter_physics_phase();
     }
 
-    run_post_update_callbacks_view();
-    if ((fighter_10->unknown_4ec & fighter_0c->unknown_4ec) != 0)
-        transition_slot_34(2);
-    return 0;
+    finish_frame();
+    if ((fighters[1]->phase_ready & fighters[0]->phase_ready) != 0)
+        enter_battle_phase(BattlePhaseFight);
+    return BattleFrameContinue;
 }
 
-int CBattleManagerStory::run_180_frame_pipeline_472ea0()
+int CBattleManagerStory::update_match_end()
 {
-    unsigned frame = frame_counter_04;
-    if (frame > 180 || (static_cast<unsigned char>(frame) & 3) == 0) {
-        pre_reset_slot_40();
-        if (frame_counter_04 >= 180)
-            reset_fighter_fields_6b4_728_view();
-        run_global_action_owned_phase_view();
-        reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
+    unsigned frame = frame_counter;
+    if (frame > 180 || (frame & 3) == 0) {
+        update_battle_input();
+        if (frame_counter >= 180)
+            clear_fighter_input(this);
+        run_fighter_action_phase();
+        run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();
-        run_global_position_status_timer_phase_view();
+        run_fighter_physics_phase();
     }
 
-    run_post_update_callbacks_view();
-    if (frame_counter_04 > 300) {
-        if (get_session_setup_option() == 2) {
-            if (fighter_0c->terminal_finalize_4eb == 0) {
-                BattlePhaseStoryView *phase =
-                    reinterpret_cast<BattlePhaseStoryView *>(g_battle_phase_block);
-                if (phase->current_594() < phase->limit_595()) {
-                    // Both Story terminal gates are still open.
-                } else {
-                    return 2;
-                }
-            } else {
-                return 2;
-            }
+    finish_frame();
+    if (frame_counter > 300) {
+        if (get_session_replay_option() == SESSION_REPLAY_PLAYBACK) {
+            if (fighters[0]->lost_match != 0 ||
+                g_story_scenario->page_index >= g_story_scenario->page_count)
+                return BattleFrameQuit;
         }
-        if (static_cast<int>(get_game_mode()) == 7)
-            return 2;
-        transition_slot_34(5);
+        if (get_game_mode() == GAME_MODE_SPELL_PRACTICE)
+            return BattleFrameQuit;
+        enter_battle_phase(BattlePhaseResult);
     }
-    return 0;
+    return BattleFrameContinue;
 }
 
-int CBattleManagerStory::run_info_phase_pipeline_472f10()
+int CBattleManagerStory::update_result()
 {
-    reset_fighter_fields_6b4_728_view();
+    clear_fighter_input(this);
 
-    if (info_8c->counter_494 < 30)
-        ++info_8c->counter_494;
+    if (info_manager->slide_progress < 30)
+        ++info_manager->slide_progress;
 
-    if (g_battle_phase_block->run_scenario_step() <= 0) {
-        if (fighter_0c->terminal_finalize_4eb != 0) {
-            transition_slot_34(6);
-            return 0;
+    if (g_story_scenario->run_scenario_step() <= 0) {
+        if (fighters[0]->lost_match != 0) {
+            enter_battle_phase(BattlePhaseEndMenu);
+            return BattleFrameContinue;
         }
-        if (reinterpret_cast<BattlePhaseStoryView *>(g_battle_phase_block)
-                ->current_594() >=
-            reinterpret_cast<BattlePhaseStoryView *>(g_battle_phase_block)
-                ->limit_595())
-            return 3;
+        if (g_story_scenario->page_index >= g_story_scenario->page_count)
+            return BattleFrameEnding;
 
-        StoryEventWait event;
+        ScopedEventWait event;
         while (get_async_scene_load_request() != 0)
             event.wait();
-        prepare_match_roster_470060();
+        prepare_match_roster();
     }
 
-    run_global_action_owned_phase_view();
+    run_fighter_action_phase();
     resolve_fighter_body_collision();
-    run_global_position_status_timer_phase_view();
-    run_post_update_callbacks_view();
-    return 0;
+    run_fighter_physics_phase();
+    finish_frame();
+    return BattleFrameContinue;
 }
 
 } // namespace th105

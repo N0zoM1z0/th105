@@ -47,7 +47,7 @@ control DWORDs start at 1 and-1, rather than relying on zero input to detect
 preserved values. Other initialized actor/container states retain the native
 probe's documented scope.
 
-`tests/fixtures/cpu-policy-selection-seeds.json` contains input seeds ordered
+`tests/fixtures/cpu-policy-selection-seeds.json` (removed in `fa59fe05`; `git show fa59fe05^:tests/fixtures/cpu-policy-selection-seeds.json` recovers it) contains input seeds ordered
 by their predicted selection roll. The original MT seed, discarded warm draw,
 entry RNG 1000 call and selection RNG 100 call all execute. The target must
 confirm every predicted roll; fixture numbers never replace a helper result.

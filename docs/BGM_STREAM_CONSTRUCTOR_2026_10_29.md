@@ -50,6 +50,7 @@ the allocator itself.
 scripts/repo-python scripts/build.py --unit exact-first-bgm-service-lifetime --compare --json
 ```
 
-`src/audio/BgmStreamAllocation.cpp` contains the allocation and lifetime
-source. See [the allocation note](BGM_ALLOCATION_CONTRACT_2026_10_29.md)
+`src/audio/BgmStreamAllocation.cpp` contains the manager's allocation and
+`src/audio/BgmStreamLifetime.cpp` contains the stream constructor. Both are
+used in the game and comparison links. See [the allocation note](BGM_ALLOCATION_CONTRACT_2026_10_29.md)
 for the token and checked-container boundaries.

@@ -1,0 +1,469 @@
+#include "characters/FighterCommandBits.hpp"
+#include <cmath>
+#include "battle/collision/CollisionResults.hpp"
+#include "characters/RosterFighters.hpp"
+#include "characters/tenshi/TenshiActions.hpp"
+
+using namespace th105;
+
+// 0x0064A0A0: starting state of each action (velocity, hit state, timers).
+void Tenshi::finalize_action()
+{
+    float hisou_no_ken_params[3];
+    switch (current_action) {
+    case FighterWalkForward:
+        velocity_x = 4.5f;
+        return;
+
+    case FighterWalkBackward:
+        velocity_x = -4.5f;
+        return;
+
+    case FighterFlight:
+        count_3 = 0;
+        velocity_x = 0;
+        velocity_y = 0;
+        acceleration_y = 0.6f;
+        center_x = 0;
+        center_y = 95.0f;
+        speed_0 = 12.0f;
+        work_float_4 = 0;
+        return;
+
+    case FighterAttackA:
+    case FighterAttackFarA:
+    case FighterAttack2A:
+    case FighterAttackAAAA:
+        if (carry_dash_momentum == 0) {
+            zero_velocity_acceleration();
+        }
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 1;
+        return;
+
+    case FighterAttack6A:
+        if (carry_dash_momentum == 0) {
+            zero_velocity_acceleration();
+        }
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 1;
+        button_held = 1;
+        return;
+
+    case FighterAttack3A:
+        carry_dash_momentum = 0;
+        attack_state.remaining_hits = 1;
+        attack_state.collision_result = 0;
+        zero_velocity_acceleration();
+        button_held = 1;
+        return;
+
+    case FighterDashAttackA:
+        velocity_y = 0;
+        carry_dash_momentum = 0;
+        attack_state.collision_result = 0;
+        velocity_x = 13.5f;
+        attack_state.remaining_hits = 1;
+        acceleration_y = 0;
+        return;
+
+    case FighterAirAttackA:
+        work_short_0 = 0;
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 1;
+        return;
+
+    case FighterAirAttack6A:
+        attack_state.collision_result = 0;
+        count_0 = 0;
+        attack_state.remaining_hits = 1;
+        button_held = 1;
+        return;
+
+    case FighterAirAttack2A:
+        zero_velocity_acceleration();
+        attack_state.remaining_hits = 1;
+        attack_state.collision_result = 0;
+        button_held = 1;
+        return;
+
+    case FighterAirAttack8A:
+        attack_state.remaining_hits = 1;
+        attack_state.collision_result = 0;
+        button_held = 1;
+        return;
+
+    case FighterAirDiveAttack:
+        work_short_0 = 0;
+        acceleration_y = 0.5f;
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 4;
+        return;
+
+    case FighterAttackAA:
+        carry_dash_momentum = 0;
+        attack_state.remaining_hits = 1;
+        attack_state.collision_result = 0;
+        zero_velocity_acceleration();
+        return;
+
+    case FighterAttackAAA:
+        zero_velocity_acceleration();
+        attack_state.remaining_hits = 1;
+        attack_state.collision_result = 0;
+        return;
+
+    case FighterShotB:
+        attack_state.collision_result = 0;
+        zero_velocity_acceleration();
+        work_float_0 = 0;
+        flag_0 = 0;
+        work_short_1 = 0;
+        angle_2 = 0;
+        button_held = 1;
+        return;
+
+    case FighterShot6B:
+    case FighterShot2B:
+        attack_state.collision_result = 0;
+        zero_velocity_acceleration();
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        button_held = 1;
+        return;
+
+    case FighterAirShotB: {
+        acceleration_y = 0;
+        attack_state.collision_result = 0;
+        velocity_x *= 0.2f;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        button_held = 1;
+        velocity_y *= 0.2f;
+        hisou_no_ken_params[SpawnParamHeading] = 0;
+        hisou_no_ken_params[SpawnParamSpeed] = 0;
+        hisou_no_ken_params[SpawnParamVariant] = 2;
+        spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y, facing, -1,
+                                       hisou_no_ken_params, 3);
+        return;
+    }
+
+    case FighterAirShot2B: {
+        float params[3];
+        acceleration_y = 0;
+        attack_state.collision_result = 0;
+        velocity_x *= 0.2f;
+        velocity_y *= 0.2f;
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        button_held = 1;
+        params[SpawnParamHeading] = 0;
+        params[SpawnParamSpeed] = 0;
+        params[SpawnParamVariant] = 2;
+        spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y, facing, -1,
+                                       params, 3);
+        return;
+    }
+
+    case FighterDashShotB:
+        velocity_x = 13.5f;
+        carry_dash_momentum = 0;
+        count_0 = 0;
+        attack_state.collision_result = 0;
+        velocity_y = 0;
+        attack_state.remaining_hits = 4;
+        return;
+
+    case FighterAirShot4B:
+        carry_dash_momentum = 0;
+        acceleration_y = 0.35f;
+        work_short_0 = 0;
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 1;
+        return;
+
+    case FighterShotC:
+    case FighterShot6C:
+        attack_state.collision_result = 0;
+        zero_velocity_acceleration();
+        button_held = 1;
+        return;
+
+    case FighterShot2C:
+        attack_state.collision_result = 0;
+        zero_velocity_acceleration();
+        return;
+
+    case FighterAirShotC: {
+        float params[3];
+        acceleration_y = 0;
+        attack_state.collision_result = 0;
+        velocity_x *= 0.2f;
+        button_held = 1;
+        velocity_y *= 0.2f;
+        params[SpawnParamHeading] = 0;
+        params[SpawnParamSpeed] = 0;
+        params[SpawnParamVariant] = 2;
+        spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y, facing, -1,
+                                       params, 3);
+        return;
+    }
+
+    case FighterAirShot6C: {
+        float params[3];
+        attack_state.collision_result = 0;
+        acceleration_y = 0;
+        button_held = 1;
+        velocity_x *= 0.2f;
+        velocity_y *= 0.2f;
+        params[SpawnParamHeading] = 0;
+        params[SpawnParamSpeed] = 0;
+        params[SpawnParamVariant] = 2;
+        spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y, facing, -1,
+                                       params, 3);
+        return;
+    }
+
+    case FighterAirShot2C:
+        attack_state.collision_result = 0;
+        acceleration_y = 0;
+        velocity_x *= 0.2f;
+        velocity_y *= 0.2f;
+        return;
+
+    case FighterDashShotC:
+        velocity_x = 11.0f;
+        if (carry_dash_momentum == 0) {
+            zero_velocity_acceleration();
+        }
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 1;
+        return;
+
+    case TenshiSkillKongiNoKen:
+    case TenshiSkillKongiNoKen + SkillStrong:
+        attack_state.skill_index = TenshiLevelKongiNoKen;
+        zero_velocity_acceleration();
+        carry_dash_momentum = 0;
+        acceleration_y = 0.55f;
+        work_short_0 = 0;
+        attack_state.remaining_hits = 1;
+        attack_state.collision_result = CollisionHitConfirm;
+        return;
+
+    case TenshiSkillSixQuakes:
+        attack_state.skill_index = TenshiLevelSixQuakes;
+        zero_velocity_acceleration();
+        attack_state.remaining_hits = 0;
+        carry_dash_momentum = 0;
+        work_short_0 = 0;
+        attack_state.collision_result = CollisionHitConfirm;
+        return;
+
+    case TenshiSkillPunishmentPillar:
+    case TenshiSkillPunishmentPillar + SkillStrong:
+        attack_state.skill_index = TenshiLevelPunishmentPillar;
+        zero_velocity_acceleration();
+        carry_dash_momentum = 0;
+        work_short_0 = 0;
+        attack_state.remaining_hits = 99;
+        attack_state.collision_result = CollisionHitConfirm;
+        return;
+
+    case SUMMON_SKILL_ORBITERS:
+    case RELEASE_ONE_ORBITER:
+    case RELEASE_ALL_ORBITERS:
+        attack_state.skill_index = TenshiLevelGuardianKeystone;
+        zero_velocity_acceleration();
+        attack_state.remaining_hits = 0;
+        carry_dash_momentum = 0;
+        work_short_0 = 0;
+        attack_state.collision_result = CollisionHitConfirm;
+        return;
+
+    case TenshiSkillHisouNoIkou:
+        attack_state.skill_index = TenshiLevelHisouNoIkou;
+        attack_state.collision_result = CollisionHitConfirm;
+        zero_velocity_acceleration();
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        button_held = 0;
+        return;
+
+    case TenshiSkillHisouNoIkou + SkillAirborne:
+        attack_state.skill_index = TenshiLevelHisouNoIkou;
+        attack_state.remaining_hits = 1;
+        attack_state.collision_result = CollisionHitConfirm;
+        button_held = 0;
+        return;
+
+    case TenshiSkillHeavenEarthPress:
+    case TenshiSkillHeavenEarthPress + SkillStrong:
+    case TenshiSkillHeavenEarthPress + SkillAirborne:
+    case TenshiSkillHeavenEarthPress + SkillAirborneStrong: {
+        attack_state.skill_index = TenshiLevelHeavenEarthPress;
+        attack_state.collision_result = CollisionHitConfirm;
+        zero_velocity_acceleration();
+        button_held = 1;
+        if (current_action == TenshiSkillHeavenEarthPress + SkillAirborne ||
+            current_action == TenshiSkillHeavenEarthPress + SkillAirborneStrong) {
+            float params[3];
+            params[SpawnParamHeading] = 0;
+            params[SpawnParamSpeed] = 0;
+            params[SpawnParamVariant] = 2;
+            spawn_owned_object_via_manager(TenshiObjectHisouNoKenB, position_x, position_y, facing,
+                                           -1, params, 3);
+        }
+        return;
+    }
+
+    case TenshiSkillHisouNoKen:
+    case TenshiSkillHisouNoKen + SkillStrong:
+        attack_state.skill_index = TenshiLevelHisouNoKen;
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 1;
+        zero_velocity_acceleration();
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        button_held = 1;
+        return;
+
+    case TenshiSkillScarletThoughtSword:
+    case TenshiSkillScarletThoughtSword + SkillStrong:
+        attack_state.skill_index = TenshiLevelScarletThoughtSword;
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 0;
+        zero_velocity_acceleration();
+        return;
+
+    case FighterSkillActionLast:
+        attack_state.collision_result = CollisionHitConfirm;
+        zero_velocity_acceleration();
+        count_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        return;
+
+    case TenshiSpellFujouDojouNoKen:
+    case TenshiSpellSenyuuKourakuNoKen:
+    case TenshiSpellMunenMusou:
+    case TenshiSpellScarletWeatherRhapsody:
+    case TenshiSpellScarletWeatherRhapsody + SpellAirborne:
+        zero_velocity_acceleration();
+        attack_state.collision_result = 0;
+        carry_dash_momentum = 0;
+        return;
+
+    case TenshiSpellHisouHiHisouNoKen:
+    case TenshiSpellTenkeiKishouNoKen:
+        zero_velocity_acceleration();
+        attack_state.remaining_hits = 1;
+        attack_state.collision_result = 0;
+        carry_dash_momentum = 0;
+        return;
+
+    case TenshiSpellTendouZehiNoKen:
+        zero_velocity_acceleration();
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 1;
+        carry_dash_momentum = 0;
+        return;
+
+    case TenshiSpellKanameishiPress:
+        zero_velocity_acceleration();
+        attack_state.remaining_hits = 1;
+        attack_state.collision_result = 0;
+        carry_dash_momentum = 0;
+        count_0 = 0;
+        return;
+
+    case FighterStoryIdle:
+        return;
+
+    case TenshiMotherEarthPattern: {
+        attack_state.collision_result = 0;
+        attack_state.remaining_hits = 1;
+        zero_velocity_acceleration();
+        policy_y = 25.0f;
+        work_short_0 = 0;
+        count_1 = 0;
+        segment_2 = 0;
+        count_3 = 0;
+        float distance = (position_x - attack_state.opponent->position_x) / 45.0;
+        distance = std::fabs(distance);
+        policy_x = distance;
+        policy_scale = 0.5555555820465088f;
+        return;
+    }
+
+    case TenshiEarthCalmingStoneAlternatePattern:
+        face_opponent_and_flip_horizontal_velocity();
+        attack_state.collision_result = 0;
+        zero_velocity_acceleration();
+        count_0 = 0;
+        counter_0 = 0;
+        return;
+
+    case TenshiEarthCalmingStonePattern:
+        zero_velocity_acceleration();
+        work_short_0 = 0;
+        work_short_1 = 0;
+        work_short_3 = 0;
+        work_short_4 = 0;
+        return;
+
+    case TenshiWorldOverlookPattern:
+    case TenshiWorldOverlookFollowUp:
+        attack_state.collision_result = CollisionHitConfirm;
+        zero_velocity_acceleration();
+        work_float_0 = 0;
+        work_short_0 = 0;
+        work_float_1 = 0;
+        return;
+
+    case TenshiScarletWeatherRhapsodyTerrainStage: {
+        float params[3];
+        remaining_4 = 0;
+        params[SpawnParamHeading] = 0;
+        params[SpawnParamSpeed] = 0;
+        params[SpawnParamVariant] = 0;
+        count_0 = 0;
+        work_short_1 = 0;
+        work_short_2 = 0;
+        flag_3 = 0;
+        state_4 = 0;
+        spawn_owned_object_via_manager(TenshiStoryObjectScarletWeatherRhapsody,
+                                       position_x + facing * 30, position_y + 120.0, facing, 1,
+                                       params, 3);
+        return;
+    }
+
+    case TenshiStoryCrashLanding:
+        zero_velocity_acceleration();
+        return;
+
+    case TenshiStoryCameraRise:
+        camera_y_0 = 0;
+        return;
+
+    case FighterStoryEntranceLeap:
+    case FighterStoryEntrance:
+    case FighterStoryAltEntrance:
+        work_short_0 = 0;
+        velocity_x = 0;
+        velocity_y = -15.0f;
+        acceleration_y = 0.5f;
+        return;
+
+    default:
+        initialize_common_action_entry();
+        return;
+    }
+}

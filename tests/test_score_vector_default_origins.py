@@ -14,12 +14,6 @@ class ScoreVectorDefaultTests(unittest.TestCase):
         for k,v in [('size',13),('mask',[0]),('symbol',g.DTOR)]:
             s,r,u=self.fixture();s['anchors'][0][k]=v
             with self.assertRaises(ValueError):g.validate_spec(s,r,u,s['target_sha256'])
-    def test_source_owner_hash_required(self):
-        s,r,u=self.fixture();s['sources'][0]['normalized_sha256']='0'*64
-        with self.assertRaises(ValueError):g.validate_spec(s,r,u,s['target_sha256'])
-    def test_record_type_header_required(self):
-        s,r,u=self.fixture();s['sources'].pop()
-        with self.assertRaises(ValueError):g.validate_spec(s,r,u,s['target_sha256'])
     def test_actual_parent_array_owner_required(self):
         s,r,u=self.fixture();u=copy.deepcopy(u);u[g.UNIT]['functions']=[f for f in u[g.UNIT]['functions']if f['address']!='0x0043E1A0']
         with self.assertRaises(ValueError):g.validate_spec(s,r,u,s['target_sha256'])

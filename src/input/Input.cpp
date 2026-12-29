@@ -1,19 +1,18 @@
 #include "Input.hpp"
 #include "InputCluster.hpp"
 #include "ReplayStorage.hpp"
+#include "input/MenuInput.hpp"
 
 namespace th105 {
 
-extern CInputManagerCluster g_combined_menu_input;
-
-MenuInput *get_combined_menu_input()
+CInputManagerCluster *get_combined_menu_input()
 {
-    return reinterpret_cast<MenuInput *>(&g_combined_menu_input);
+    return &g_combined_menu_input;
 }
 
-BattleInputGate *get_player2_input()
+ReplayStorage *get_replay_storage()
 {
-    return reinterpret_cast<BattleInputGate *>(&g_replay_storage_lifetime);
+    return &g_replay_storage;
 }
 
 } // namespace th105

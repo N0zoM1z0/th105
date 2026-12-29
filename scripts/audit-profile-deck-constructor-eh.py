@@ -14,7 +14,7 @@ from linked_logic_error_origins import require
 from workflow_manifest import ROOT, load_manifest
 
 UNIT = "exact-first-profile-deck-constructor"
-OWNER = "??0ProfileDeckConstructorView@th105@@QAE@PAUPlayerSlotRecord@1@HPAVCSprite@@@Z"
+OWNER = "??0CProfileDeckEdit@th105@@QAE@PAUPlayerSlotRecord@1@HPAVCSprite@@@Z"
 ENTRY, SIZE, ALIGNMENT = 0x44AAC0, 2136, 0x44AF2D
 CLEANUP, INFO = 0x6B9EF0, 0x6DFB14
 OFFSETS = (0, 11, 25, 42, 59, 76, 93, 110, 127, 144, 161, 191, 202, 248)
@@ -25,7 +25,7 @@ COOKIE, FRAME = "@__security_check_cookie@4", "___CxxFrameHandler3"
 MAP = "??1?$map@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@@std@@QAE@XZ"
 STRING = "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
 TREE = "?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@"
-DEQUE_TYPE = "?$deque@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@"
+DEQUE_TYPE = "?$deque@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellCardRecord@"
 
 
 def audit(path, function):
@@ -47,7 +47,7 @@ def audit(path, function):
         ("??1Menu@th105@@UAE@XZ", 0x440730), ("??1CDesignBase@@UAE@XZ", 0x421890),
         ("??1CSprite@@UAE@XZ", 0x40AD50), ("??1CSprite@@UAE@XZ", 0x40AD50),
         ("??1CSprite@@UAE@XZ", 0x40AD50), ("??1CTile@@UAE@XZ", 0x40AD50),
-        ("??1CSprite@@UAE@XZ", 0x40AD50), ("??1ProfileDeckResourceGroupNative20@th105@@QAE@XZ", 0x42E900),
+        ("??1CSprite@@UAE@XZ", 0x40AD50), ("??1SpellCardResources@th105@@QAE@XZ", 0x42E900),
         (MAP, 0x43DED0), (dq, 0x448DE0), (ARRAY, 0x68A2A9), (STRING, 0x401E00),
     )
     calls = dict(cleanup_calls) | {COOKIE: 0x689D25, FRAME: 0x6899E7}

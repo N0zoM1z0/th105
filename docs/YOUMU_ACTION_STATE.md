@@ -2,7 +2,7 @@
 
 `Youmu_dispatch_action_state_vslot28` (`0x00530200`) is **100% canonically exact**
 under VC8 SP1 `/O2 /GS- /GR /EHsc /MT` in unit `gpt-web-youmu-vslot28-full-root`
-([YoumuActionState.cpp](../src/characters/YoumuActionState.cpp)).
+([YoumuActionState.cpp](../src/characters/youmu/YoumuActionState.cpp)).
 
 - Callable code `[0x00530200, 0x0053953C)`: **37,692** bytes (zero alignment
   holes, 114 returns, 598 direct calls across 29 targets), SHA-256

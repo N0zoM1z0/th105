@@ -53,7 +53,7 @@ explicit Win32 calls and the function has no main EH region; source does not
 add RAII cleanup or rollback around list allocation failures.
 
 `NetworkUdpPacketHandleManager64::release` in
-`src/network/NetworkWinsockSendClient.cpp` is ordinary C++, using the shared
+`src/network/transport/NetworkWinsockSendClient.cpp` is ordinary C++, using the shared
 two-word token view, actual native vector/list members and Win32 calls.
 The file contains its real sender and acquire definitions. No external EAX
 prototype, register variable, assembly, fake caller, copied STL implementation

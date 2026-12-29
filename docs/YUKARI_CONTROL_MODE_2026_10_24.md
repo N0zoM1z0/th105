@@ -9,7 +9,7 @@
 ## Result and reproduction
 
 Yukari Fighter primary slot `+0x5C @0x005893C0` now has complete source in
-`src/characters/YukariControlMode.cpp/.hpp`. The target owns **3934 callable
+`src/characters/yukari/YukariControlMode.cpp/.hpp`. The target owns **3934 callable
 bytes /4260 complete emitted bytes**. Selected source emits 4244 complete bytes
 and remains **nonexact** at `+0xAE /0x0058946E`: an early return displacement
 changes because of downstream physical layout. No matches row or new exact

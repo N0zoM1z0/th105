@@ -4,7 +4,7 @@
 
 namespace th105 {
 
-typedef std::map<int, SpellRecordView> SpellTreeProbe;
+typedef std::map<int, SpellCardRecord> SpellTreeProbe;
 
 __declspec(noinline) void emit_spell_tree_decrement(
     SpellTreeProbe::iterator &iterator)

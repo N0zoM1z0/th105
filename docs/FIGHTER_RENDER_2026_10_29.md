@@ -53,4 +53,4 @@ provider visibility. See `sol-fighter-real-owner-proof.json`,
 
 scripts/repo-python scripts/build.py --unit exact-first-fighter-render --compare --json
 
-Source: [`src/battle/FighterRender.cpp`](../src/battle/FighterRender.cpp).
+Source: [`src/battle/fighter/FighterRender.cpp`](../src/battle/fighter/FighterRender.cpp).

@@ -26,12 +26,12 @@ PLACEMENT_DELETE = "??3@YAXPAX0@Z"
 DEQUE = "@?$deque@V?$basic_string"
 FONT_OWNER_SOURCE = "src/assets/TextFontOwner.cpp"
 FONT_OWNER = "GptWeb_TextFontOwner.ltcg.obj"
-FONT_PARSER = "?parse_text_markup@th105@@YGHPAUTextFontOwner194@1@PBDPAI2@Z"
+FONT_PARSER = "?parse_text_markup@th105@@YGHPAUTextFontOwner@1@PBDPAI2@Z"
 FONT_REGIONS = (
-    (0x4113E0, 67, "??0TextFontConfig128@th105@@QAE@XZ"),
-    (0x411430, 138, "??0TextFontOwner194@th105@@QAE@XZ"),
-    (0x4114C0, 210, "??1TextFontOwner194@th105@@QAE@XZ"),
-    (0x4115A0, 439, "?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z"),
+    (0x4113E0, 67, "??0TextFontConfig@th105@@QAE@XZ"),
+    (0x411430, 138, "??0TextFontOwner@th105@@QAE@XZ"),
+    (0x4114C0, 210, "??1TextFontOwner@th105@@QAE@XZ"),
+    (0x4115A0, 439, "?configure@TextFontOwner@th105@@QAEXPBUTextFontConfig@2@@Z"),
     (0x4040B0, 26, "?_Buynode@?$list@PAIV?$allocator@PAI@std@@@std@@IAEPAU_Node@?$_List_nod@PAIV?$allocator@PAI@std@@@2@XZ"),
     (0x408A00, 71, "?_Tidy@?$list@PAIV?$allocator@PAI@std@@@std@@IAEXXZ"),
 )
@@ -81,11 +81,11 @@ MERGED_INPUTS = (
 )
 APPLICATION_STATE = "?g_application_state@th105@@3UApplicationState@1@A"
 SHARED_INPUTS = {
-    "src/ui/TextTextureRuntime.cpp": ("TH105_TEXT_TEXTURE_EXTERNAL_FONT", "TH105_RESOURCE_TOKEN_MANAGER_EXTERNAL"),
+    "src/ui/design/TextTexture.cpp": ("TH105_TEXT_TEXTURE_EXTERNAL_FONT", "TH105_RESOURCE_TOKEN_MANAGER_EXTERNAL"),
     "src/platform/ApplicationBootstrapGrowthLinked.cpp": ("TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE",),
     "src/platform/ApplicationLifecycle.cpp": ("TH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE",),
     # The merged wave input supplies the DirectSound gain and volume leaves.
-    "src/audio/BgmServiceRuntime.cpp": ("TH105_BGM_BUFFER_VOLUME_ELSEWHERE",),
+    "src/audio/BgmPlaybackControl.cpp": ("TH105_BGM_BUFFER_VOLUME_ELSEWHERE",),
     "src/audio/WaveServiceLoad.cpp": ("TH105_WAVE_MERGED",),
 }
 
@@ -133,7 +133,7 @@ def merged_link_inputs(unit, work, args, win, contexts, shared_inputs):
             *(x["source"] for x in unit["linked_cil_sources"])}
     # Keep one bootstrap (the gamepad-growth input), with the real thread
     # handle from ApplicationLifecycle and critical section from BGM.
-    seen.update(("src/engine/AngleLookup.cpp", "src/platform/BattleThreadHandleRuntime.cpp",
+    seen.update(("src/engine/AngleLookup.cpp", "src/platform/BattleThreadHandle.cpp",
                  "src/platform/ApplicationBootstrapLinked.cpp"))
     real_code = {
         "?mt19937_seed_u32@th105@@YAXI@Z", "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ",
@@ -146,7 +146,7 @@ def merged_link_inputs(unit, work, args, win, contexts, shared_inputs):
     stubs_seen = {}
     # CSV already owns the binder and lookup. Take only the real aligned
     # Scenario/rectangle/line caller graph from the binder's standalone unit.
-    seen.add("src/ui/TextureHandleRuntime.cpp")
+    seen.add("src/ui/design/TextureHandle.cpp")
     # Use the real CIL owner instead of the renderer unit's COFF copy.
     # The font growth COFF source already includes the shared string operations.
     seen.update((FONT_OWNER_SOURCE, "src/library/FontMarkupStringOperations.cpp"))
