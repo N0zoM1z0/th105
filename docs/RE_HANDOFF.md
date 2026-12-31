@@ -46,8 +46,10 @@ and check both the entry and the update function.
 
 ## Windows preview
 
-The first preview is packaged but not published. `build/release/2026.12.31/`
-(local) holds the ZIP, `SHA256SUMS.txt` and draft release notes. The executable
+The first preview is published as
+[reconstruction-preview-2026.12.31](https://github.com/N0zoM1z0/th105/releases/tag/reconstruction-preview-2026.12.31),
+a prerelease tagged at `04689f816`. `build/release/2026.12.31/` holds local
+copies of its files. The executable
 has SHA-256 `a34ae7b1…2fd099`, was built from `315a7770b`, and differs from the
 build checked on 2026-12-29 only in the PE timestamp.
 
@@ -89,10 +91,8 @@ matches as Patchouli ran without a crash on Normal, using the practice launcher
 and that patch data ([video](https://youtu.be/157QjBEtKts)). The recording stops
 during the ninth match.
 
-To publish: push this branch and merge it, then tag
-`reconstruction-preview-2026.12.31` as a prerelease.
-Each link writes a new timestamp, so publish the staged executable or repeat the
-checks on a new one.
+Each link writes a new timestamp, so a later release must reuse this executable
+or repeat the checks on a new one.
 
 ## Where to read
 
