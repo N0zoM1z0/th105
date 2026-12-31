@@ -1,5 +1,16 @@
 # 東方緋想天 ～ Scarlet Weather Rhapsody
 
+> [!NOTE]
+> The [Windows x86 reconstruction preview](https://github.com/N0zoM1z0/th105/releases)
+> uses data files from your own Japanese TH10.5 installation.
+> [Play on Windows](#play-on-windows) covers both the preview release and source builds.
+
+A function-by-function C++ reconstruction of the original Japanese **Touhou
+10.5: Scarlet Weather Rhapsody** v1.06a executable, rebuilt with Visual C++
+2005 SP1 (`14.00.50727.762`, whole-program `/GL` + `/LTCG`). A function counts
+as exact only when its complete extent (code bytes, switch tables and every
+relocation) compares byte-identical to the original.
+
 <p align="center">
   <img
     src="resources/title-screen.jpg"
@@ -11,17 +22,138 @@
   <img src="resources/progress.svg" alt="TH105 exact source reconstruction progress">
 </p>
 
-This project reconstructs the original Japanese TH10.5 version 1.06a
-executable with reproducible byte comparison as the acceptance criterion.
+## Play on Windows
 
-All but one of the authored functions compare exact, the source uses
-evidence-backed names and real class owners, and the native rebuild plays under
-Wine. Start with the [handoff](docs/RE_HANDOFF.md) and
-[agent rules](AGENTS.md) if you are continuing the reconstruction.
+### Run the preview
+
+Download the Windows x86 ZIP from
+[Releases](https://github.com/N0zoM1z0/th105/releases) and extract it to a
+writable folder, such as `C:\Games\th105-reconstruct`. Copy `th105a.dat` and
+`th105b.dat` from your Japanese installation into that folder (on the same NTFS
+volume, you can hard-link them instead). Then run **`Play TH105.cmd`**. It
+creates the `profile\` and `Replay\` folders the game expects and starts
+`th105-reconstructed.exe` with the original rules.
+
+- **Patch data.** The game also mounts `th105c.dat` when it is present. Copy it
+  if your Japanese installation has one. Fan translations use the same file
+  name, and their text shows up garbled in this Japanese build, so leave those
+  out. With only the 1.00 archives, the 1.06a code can crash in matches with
+  Youmu; the original executable does the same
+  ([details](docs/NATIVE_RUNTIME.md#build-and-run)).
+- **Runtime.** The game needs the 32-bit `d3dx9_33.dll` from the
+  [DirectX End-User Runtimes (June 2010)](https://www.microsoft.com/en-us/download/details.aspx?id=8109),
+  like the original.
+- **Replays.** They are saved under `Replay\replay\`. To choose the folder and
+  file names yourself, copy `configex.ini` from your installation.
+- **Updating.** Keep `config.dat`, `score.dat`, `profile\` and `Replay\`.
+
+To verify the download, compare the ZIP's hash with `SHA256SUMS.txt`:
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\th105-reconstruction-preview-windows-x86-*.zip
+```
+
+### Build from source
+
+#### 1. Prepare the Japanese game
+
+Install the Japanese full version and apply Twilight Frontier's
+[official 1.06a update](https://tasofro.net/touhou105/download.html). The
+commands below use `C:\Games\TH105-original` as the example path.
+
+| File | Used for |
+| --- | --- |
+| `th105.exe` | Original Japanese 1.06a executable. The build verifies its SHA-256 and reads the icon, manifest and two compiled Direct3D effects from it. |
+| `th105a.dat`, `th105b.dat` | Game resources and music for the playable build. |
+
+#### 2. Set up the build environment
+
+Build in an x86-64 Ubuntu 24.04 WSL 2 terminal and run the result directly on
+Windows. Keep the clone inside the WSL filesystem. If WSL is new to your
+machine, run `wsl --install -d Ubuntu-24.04` from an administrator PowerShell
+([Microsoft WSL setup](https://learn.microsoft.com/en-us/windows/wsl/install)).
+
+Install Git, 32-bit-capable Wine, LLVM's `dlltool` and the MinGW import
+libraries, plus [uv](https://docs.astral.sh/uv/) for the pinned Python:
+
+```bash
+sudo dpkg --add-architecture i386
+sudo apt update
+sudo apt install git python3 wine wine32:i386 llvm-18 mingw-w64-i686-dev
+
+mkdir -p ~/src
+cd ~/src
+git clone https://github.com/N0zoM1z0/th105.git
+cd th105
+uv venv --python "$(cat .python-version)" .venv
+uv pip install --python .venv/bin/python -r scripts/requirements-ci.txt
+```
+
+Provide Visual C++ 2005 SP1 at the revision pinned in
+[config/tools.lock.toml](config/tools.lock.toml), then the library sources the
+game links. The build checks every file against its lock:
+
+```bash
+git clone https://github.com/bananapizzuh/msvc80-sp1.git .tools/msvc80-sp1
+git -C .tools/msvc80-sp1 checkout --detach cd5f81de4228351ed9ed5b2dc8059d57da8f554a
+
+git clone --depth 1 --branch v1.5.2 https://github.com/pnggroup/libpng .tools/upstream/libpng-1.5.2
+git clone --depth 1 --branch v1.2.3 https://github.com/madler/zlib .tools/upstream/zlib-1.2.3
+git clone --depth 1 --branch v1.2.5 https://github.com/madler/zlib .tools/upstream/zlib-1.2.5-headers
+scripts/repo-python scripts/upstream_boost.py --fetch --instances
+scripts/repo-python scripts/upstream_boost_sources.py --fetch
+```
+
+The static Ogg/Vorbis 1.0.1 libraries come from an archive of the Xiph SDK.
+Extracting any one object downloads and checks the archive for the build:
+
+```bash
+scripts/repo-python scripts/fetch-xiph-sdk-object.py \
+  --component ogg --object bitwise.obj --output build/xiph-probe.obj
+```
+
+Attach the shared Wine launcher using
+[the one-time standalone Wine setup](docs/SHARED_TOOLS.md#wine-setup-for-a-standalone-build).
+
+#### 3. Verify the target and build
+
+```bash
+original='/mnt/c/Games/TH105-original'
+scripts/import-target.sh "$original/th105.exe"
+scripts/repo-python scripts/verify-target.py
+scripts/repo-python scripts/probe-game-link.py
+```
+
+This builds `build/game-link/application/th105-game.exe` and its `.map`. The
+[position-independence checks](docs/POSITION_INDEPENDENCE.md) relink the same
+objects in reverse order at another base.
+
+#### 4. Stage the executable and start the game
+
+```bash
+game='/mnt/c/Games/th105-reconstruct'
+mkdir -p "$game"
+cp -- "$original"/{th105a.dat,th105b.dat} "$game/"
+cp -- build/game-link/application/th105-game.exe "$game/th105-reconstructed.exe"
+cp -- "scripts/windows/Play TH105.cmd" "$game/"
+```
+
+Open the folder in Windows Explorer and run `Play TH105.cmd`. To run the build
+under Wine instead, with a fresh save folder each time:
+
+```bash
+scripts/repo-python scripts/run-game.py --base-only --data-dir /path/to/game-data
+```
+
+Omit `--base-only` to mount `th105c.dat` as well, and add `--reference` to run
+the pinned original as a control. On WSL, keep the DATs on the Linux filesystem;
+loading them from `/mnt/c` is slow.
 
 ## Exact target
 
-Supply your own `resources/th105.exe`:
+Place your own legal copy at the ignored path `resources/th105.exe`. Original
+executables, game data, analysis databases and downloaded tools are never
+committed.
 
 | Property | Required value |
 | --- | --- |
@@ -36,54 +168,27 @@ The [official 1.06a updater](https://tasofro.net/touhou105/download.html),
 `th105_update_106a.exe`, contains this executable. The old `th105c.exe`/1.06
 target is different and is deliberately rejected.
 
-```bash
-scripts/import-target.sh /path/to/th105.exe
-scripts/repo-python scripts/verify-target.py
-```
+## Status
 
-Copyrighted executables and game data are not included.
+Live counts come from the ledgers; see [docs/PROGRESS.md](docs/PROGRESS.md).
 
-## Build and run the native game
+- **Exact codegen:** `1,729 / 1,730` authored functions
+  (`2,308,674 / 2,309,030` bytes) compare exact. The open one is the package
+  opener at `0x0041BFA0`, two bytes off: the compiler picks EAX where the
+  original has ECX ([notes](docs/PACKAGE_FILE_ENTRY_2026_10_19.md)).
+- **Runtime parity:** five recorded battles played in the original and the
+  rebuild matched on all 43,076 sampled frames. After the readability pass, a
+  shorter check of the same battles matched on all 5,166
+  ([frame traces](docs/POSITION_INDEPENDENCE.md#frame-level-replay-check),
+  [latest check](docs/SEMANTIC_FOLLOW_UP.md#replay-coverage)).
+- **Position independence:** a build linked in reverse order at `0x10000000`
+  passes the same audit and matches the original on 43,084 sampled frames.
+- **Modes tried under Wine:** Story through the ending, Arcade, VS Com,
+  Practice, replays, profiles and decks, and network play and spectating
+  against both the rebuild and the original
+  ([native runtime](docs/NATIVE_RUNTIME.md#verified-behavior)).
 
-`scripts/repo-python scripts/probe-game-link.py` builds the native PE32 game
-at `build/game-link/application/th105-game.exe`. It requires LLVM dlltool and x86
-MinGW DirectInput data and GUID archives; see `--dlltool` and `--dx-lib-dir`.
-It also builds the [pinned PNG and zlib providers](docs/PNG_PROVIDER_VERSION_2026_11_03.md)
-from source under `.tools/upstream/` and links the static Ogg/Vorbis 1.0.1
-providers from `.tools/upstream/OggVorbis-win32sdk-1.0.1.zip`. The
-[Xiph fetch script](scripts/fetch-xiph-sdk-object.py) records the archive URL
-and hash; the probe checks both the archive and the three library members.
-The Connect menu uses pinned Boost.Regex 1.40 headers and sources. If they
-are missing, fetch them explicitly before building:
-
-```bash
-scripts/repo-python scripts/upstream_boost.py --fetch --instances
-scripts/repo-python scripts/upstream_boost_sources.py --fetch
-```
-
-The current rebuild passed five silent replay checks against the pinned
-original under Wine. See the [semantic follow-up](docs/SEMANTIC_FOLLOW_UP.md#replay-coverage)
-for the sampled-frame results and the [native runtime notes](docs/NATIVE_RUNTIME.md)
-for earlier interactive and network checks.
-
-Run the rebuilt EXE under Wine with your own original `th105a.dat`,
-`th105b.dat` and patch archive `th105c.dat`:
-
-```bash
-scripts/repo-python scripts/run-game.py --data-dir /path/to/game-data
-```
-
-The launcher prints the staged EXE's SHA-256 and uses a fresh directory under
-`build/game-link/run/` for saves and logs. It never falls back to an installed
-EXE. `--reference` explicitly runs the pinned original as a control.
-The launcher stages `th105c.dat` whenever the data directory has it, as the
-executable mounts it after the base archives. It carries the patched character
-data the 1.06a code expects: the 1.00 `youmu.pat` in `th105a.dat` has no
-action 311, and a Youmu input check for it crashes both the original and the
-rebuild in `_invalid_parameter_noinfo`. `--base-only` skips the patch archive.
-On WSL, use DATs on the Linux filesystem to avoid slow `/mnt/d` loading.
-
-## Workflow status
+### Tracking
 
 The project tracks provisional function boundaries, code origin, source presence
 and canonical exact matches separately. Auto-analysis and retained source do
@@ -124,6 +229,8 @@ test-workflow maintenance need no target/IDA preflight or native build.
 - [VC8 matching](docs/BUILD_MATCHING.md)
 - [Generated progress](docs/PROGRESS.md)
 - [Agent rules](AGENTS.md)
+
+## Development checks
 
 Basic CI needs only Python 3.11+, Git and Bash, with no package installation:
 
@@ -197,6 +304,58 @@ Use `scripts/repo-python scripts/upstream_vc8_runtime.py` to verify it;
 `--fetch` explicitly downloads/extracts the official package without running
 the installer. Optional extraction dependencies and pinned source hashes are
 documented in [runtime provenance](docs/VC8_PATCHED_RUNTIME_ORIGINS_2026_10_31.md).
+
+## Contribute
+
+This reconstruction was built with AI coding agents. Contributions and feedback
+are welcome:
+
+- **Testing and bug reports.** Try different characters, decks, weather, Story
+  routes, replays and network play.
+  [Report bugs](https://github.com/N0zoM1z0/th105/issues/new) with your release
+  or commit, OS, reproduction steps, and expected versus actual behavior
+  (replays or screenshots help). Fullscreen, gamepads and Japanese text input
+  have had the least testing.
+- **Semantics and readable code.** Improve remaining names, types and comments
+  while keeping the affected exact units green.
+- **Exact frontier.** Close the two-byte difference at `0x0041BFA0`.
+
+## Credits
+
+### Original game
+
+**黄昏フロンティア (Twilight Frontier / Tasofro)** and **ZUN / 上海アリス幻樂団
+(Team Shanghai Alice)** created *Scarlet Weather Rhapsody*. The original game's
+code, characters, art, audio and data belong to their respective creators
+([Twilight Frontier's TH10.5 page](https://tasofro.net/touhou105/) ·
+[Team Shanghai Alice](https://www16.big.or.jp/~zun/)).
+
+### Reconstruction and references
+
+- **N0zoM1z0** maintains the reconstruction. AI coding agents assisted with
+  source recovery, tooling and verification
+  ([repository history](https://github.com/N0zoM1z0/th105/commits/main/)).
+- **nmlgc and the ReC98 contributors** provided the position-independence
+  definition used here. **TH08** supplied the semantic and readability standard,
+  and **TH075** and **TH10** the layout of this page
+  ([ReC98](https://github.com/nmlgc/ReC98) ·
+  [TH08](https://github.com/N0zoM1z0/th08) ·
+  [TH075](https://github.com/N0zoM1z0/th075) ·
+  [TH10](https://github.com/N0zoM1z0/th10)).
+
+### Libraries and toolchain
+
+- The game links **libpng**, **zlib**, **Ogg Vorbis** and **Boost.Regex**, each
+  under its own license.
+- **Microsoft** provided Visual C++ 2005 SP1 and the Platform SDK. Thanks to
+  **bananapizzuh** for preserving the
+  [pinned toolchain](https://github.com/bananapizzuh/msvc80-sp1).
+- **[Wine](https://www.winehq.org/)** runs the compiler, linker and replay checks
+  on Linux. **[Touhou Reconstruction Factory](https://github.com/N0zoM1z0/touhou-reconstruction-factory)**
+  supplies the shared runtime launcher ([SHARED_TOOLS.md](docs/SHARED_TOOLS.md)).
+- **IDA Pro**, **[Ghidra](https://github.com/NationalSecurityAgency/ghidra)**,
+  **[Capstone](https://www.capstone-engine.org/)** and
+  **[Python](https://www.python.org/)** support the analysis and comparison tools.
 
 ## License
 

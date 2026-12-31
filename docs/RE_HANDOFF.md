@@ -44,6 +44,26 @@ only be caught by following the statements again or watching the move in game.
 Treat a suspicious alias as a hypothesis, read every sequence of that action,
 and check both the entry and the update function.
 
+## Windows preview
+
+The first preview is packaged but not published. `build/release/2026.12.31/`
+(local) holds the ZIP, `SHA256SUMS.txt` and draft release notes. The executable
+has SHA-256 `a34ae7b1…2fd099`, was built from `315a7770b`, and differs from the
+build checked on 2026-12-29 only in the PE timestamp.
+
+It is staged with [Play TH105.cmd](../scripts/windows/Play%20TH105.cmd) and the
+Japanese `th105a.dat` and `th105b.dat`. The available `th105c.dat` is a fan
+translation, so it is left out; the Japanese executable draws its GBK text as
+Shift-JIS. With that data, Story mode reached the first battle under Wine, and
+the five smoke replays matched the original on all 5,385 common frames. A Youmu
+match can still crash without patch data
+([native runtime](NATIVE_RUNTIME.md#build-and-run)).
+
+Before publishing: play it on Windows, add the result and video to the release
+notes and README, then tag `reconstruction-preview-2026.12.31` as a prerelease.
+Each link writes a new timestamp, so publish the staged executable or repeat the
+checks on a new one.
+
 ## Where to read
 
 | Need | Document |
