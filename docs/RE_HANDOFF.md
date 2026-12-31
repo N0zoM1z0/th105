@@ -59,6 +59,20 @@ the five smoke replays matched the original on all 5,385 common frames. A Youmu
 match can still crash without patch data
 ([native runtime](NATIVE_RUNTIME.md#build-and-run)).
 
+[Practice TH105.cmd](../scripts/windows/Practice%20TH105.cmd) starts the game
+through [practice-launcher.cpp](../scripts/windows/practice-launcher.cpp), which
+skips player one's health write at nine sites outside network modes: scripted
+damage, clean hits, both guard-chip paths, Komachi's health exchange, and the
+Udonge and Yuyuko drains. In five replays player one stayed at 10000 health
+through up to 7,761 damage; player two still lost health in the three where they
+were hit. Emulating the patched sites for both sides and all nine game modes
+gave the expected result every time.
+
+The launcher pins the executable's SHA-256, the site addresses and
+`g_game_mode`. After a relink, find each `+0x174` write again in the new map and
+image, update the pins, and compile it with the pinned VC8:
+`cl /MT /O1 /EHsc /D_CRT_SECURE_NO_WARNINGS practice-launcher.cpp /link /MANIFEST:NO AdvAPI32.Lib /OUT:th105-practice.exe`.
+
 Before publishing: play it on Windows, add the result and video to the release
 notes and README, then tag `reconstruction-preview-2026.12.31` as a prerelease.
 Each link writes a new timestamp, so publish the staged executable or repeat the

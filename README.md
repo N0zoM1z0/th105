@@ -30,9 +30,18 @@ Download the Windows x86 ZIP from
 [Releases](https://github.com/N0zoM1z0/th105/releases) and extract it to a
 writable folder, such as `C:\Games\th105-reconstruct`. Copy `th105a.dat` and
 `th105b.dat` from your Japanese installation into that folder (on the same NTFS
-volume, you can hard-link them instead). Then run **`Play TH105.cmd`**. It
-creates the `profile\` and `Replay\` folders the game expects and starts
-`th105-reconstructed.exe` with the original rules.
+volume, you can hard-link them instead). Both launchers create the `profile\`
+and `Replay\` folders the game expects.
+
+- Run **`Play TH105.cmd`** for normal gameplay with the original rules.
+- Run **`Practice TH105.cmd`** to start via `th105-practice.exe`, which keeps
+  player one's health from dropping. Hits, knockdowns, spirit loss and guard
+  crushes still happen, and player two takes normal damage. Network modes keep
+  the original rules. The launcher patches only the running process. Replays
+  recorded this way stay in sync only when played back through the practice
+  launcher, so use `Play TH105.cmd` for replays you want to share.
+
+Setup notes:
 
 - **Patch data.** The game also mounts `th105c.dat` when it is present. Copy it
   if your Japanese installation has one. Fan translations use the same file
@@ -47,7 +56,8 @@ creates the `profile\` and `Replay\` folders the game expects and starts
   file names yourself, copy `configex.ini` from your installation.
 - **Updating.** Keep `config.dat`, `score.dat`, `profile\` and `Replay\`.
 
-To verify the download, compare the ZIP's hash with `SHA256SUMS.txt`:
+To verify the download, compare the ZIP's hash with `SHA256SUMS.txt`. You can
+also check the executable with `.\th105-practice.exe --check`.
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\th105-reconstruction-preview-windows-x86-*.zip
@@ -138,7 +148,12 @@ cp -- build/game-link/application/th105-game.exe "$game/th105-reconstructed.exe"
 cp -- "scripts/windows/Play TH105.cmd" "$game/"
 ```
 
-Open the folder in Windows Explorer and run `Play TH105.cmd`. To run the build
+Open the folder in Windows Explorer and run `Play TH105.cmd`. The optional
+[practice launcher](scripts/windows/practice-launcher.cpp) pins one executable's
+SHA-256 and addresses, so update it after rebuilding
+([how](docs/RE_HANDOFF.md#windows-preview)).
+
+To run the build
 under Wine instead, with a fresh save folder each time:
 
 ```bash
