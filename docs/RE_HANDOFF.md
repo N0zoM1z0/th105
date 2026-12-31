@@ -84,8 +84,13 @@ relink, find each `+0x174` write again in the new map and
 image, update the pins, and compile it with the pinned VC8:
 `cl /MT /O1 /EHsc /D_CRT_SECURE_NO_WARNINGS practice-launcher.cpp /link /MANIFEST:NO AdvAPI32.Lib /OUT:th105-practice.exe`.
 
-Before publishing: play it on Windows, add the result and video to the release
-notes and README, then tag `reconstruction-preview-2026.12.31` as a prerelease.
+On Windows, Sakuya's Story final stage through the ending and eight Arcade
+matches as Patchouli ran without a crash on Normal, using the practice launcher
+and that patch data ([video](https://youtu.be/157QjBEtKts)). The recording stops
+during the ninth match.
+
+To publish: push this branch and merge it, then tag
+`reconstruction-preview-2026.12.31` as a prerelease.
 Each link writes a new timestamp, so publish the staged executable or repeat the
 checks on a new one.
 

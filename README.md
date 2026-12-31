@@ -12,6 +12,14 @@ as exact only when its complete extent (code bytes, switch tables and every
 relocation) compares byte-identical to the original.
 
 <p align="center">
+  <a href="https://www.youtube.com/watch?v=157QjBEtKts">
+    <img src="https://i.ytimg.com/vi/157QjBEtKts/maxresdefault.jpg" width="640" alt="Watch the TH105 rebuild's final stage and Arcade matches on YouTube">
+  </a>
+</p>
+
+[▶ Watch on YouTube](https://youtu.be/157QjBEtKts) · Sakuya Izayoi, Story final stage and ending · Patchouli Knowledge, first three Arcade matches · Normal · Player one invincibility practice launcher enabled
+
+<p align="center">
   <img
     src="resources/title-screen.jpg"
     width="640"
@@ -202,6 +210,10 @@ Live counts come from the ledgers; see [docs/PROGRESS.md](docs/PROGRESS.md).
   [latest check](docs/SEMANTIC_FOLLOW_UP.md#replay-coverage)).
 - **Position independence:** a build linked in reverse order at `0x10000000`
   passes the same audit and matches the original on 43,084 sampled frames.
+- **Played on Windows:** Sakuya's Story final stage through the ending and eight
+  Arcade matches as Patchouli, on Normal, with the practice launcher and
+  [extracted patch data](scripts/extract-patch-data.py)
+  ([video](https://youtu.be/157QjBEtKts)).
 - **Modes tried under Wine:** Story through the ending, Arcade, VS Com,
   Practice, replays, profiles and decks, and network play and spectating
   against both the rebuild and the original
