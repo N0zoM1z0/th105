@@ -16,6 +16,7 @@ workspace; it would also remove ignored inputs.
 | `game-link/application/th105-game.exe` and `.map` | current linked pair; the runtime and native audits use the image and map |
 | `game-link/run/` | unique saves, replays and useful launcher or playtest evidence |
 | `game-link/smoke-run/` and `semantic-follow-up/` | keep current frame and story traces; discard copied images and superseded diagnostic runs |
+| `release/` | the published preview's ZIP, checksum, notes and practice launcher build |
 | `gpt-6.2-sol-package-opener/` | GDB probes for the one function that is not exact ([note](PACKAGE_FILE_ENTRY_2026_10_19.md)) |
 | `tools/` and the files below | compiler diagnostics |
 

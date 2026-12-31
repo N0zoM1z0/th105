@@ -5,7 +5,7 @@ address-named functions and globals, `*View` overlays and link-time
 `/ALTERNATENAME` bindings) with evidence-backed C++, while every exact unit
 stays byte-identical and the native game keeps behaving like the original.
 The method follows TH08's
-[semantic playbook](../../../th08-reconstruction/th08/docs/SEMANTIC_PLAYBOOK.md)
+[semantic playbook](https://github.com/N0zoM1z0/th08/blob/main/docs/SEMANTIC_PLAYBOOK.md)
 and TH20's port of it; TH105 names, layouts and protocols come from TH105
 evidence only. Accepted batches are recorded in
 [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md).

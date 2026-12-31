@@ -38,8 +38,8 @@ Download the Windows x86 ZIP from
 [Releases](https://github.com/N0zoM1z0/th105/releases) and extract it to a
 writable folder, such as `C:\Games\th105-reconstruct`. Copy `th105a.dat` and
 `th105b.dat` from your Japanese installation into that folder (on the same NTFS
-volume, you can hard-link them instead). Both launchers create the `profile\`
-and `Replay\` folders the game expects.
+volume, you can hard-link them instead). Each launcher below creates the
+`profile\` and `Replay\` folders the game expects.
 
 - Run **`Play TH105.cmd`** for normal gameplay with the original rules.
 - Run **`Practice TH105.cmd`** to start via `th105-practice.exe`, which keeps
@@ -247,15 +247,19 @@ test-workflow maintenance need no target/IDA preflight or native build.
 
 ## Documentation
 
+- [Documentation index](docs/README.md): every current guide, and how to read the
+  dated evidence notes
 - [Current handoff](docs/RE_HANDOFF.md)
 - [Semantic method](docs/SEMANTIC_RECONSTRUCTION.md), [index](docs/SEMANTIC_INDEX.md) and [history](docs/SEMANTIC_HISTORY.md)
 - [Aya root functions](docs/AYA_EVIDENCE.md)
 - [Reimu root functions](docs/REIMU_EVIDENCE.md)
+- [Native runtime](docs/NATIVE_RUNTIME.md) and [position independence](docs/POSITION_INDEPENDENCE.md)
+- [Character action ids](docs/ACTION_IDS.md)
 - [Local inputs and disposable outputs](docs/ARTIFACTS.md)
 - [Architecture and TH08/TH105 differences](docs/ARCHITECTURE.md)
 - [Reverse-engineering workflow](docs/RE_WORKFLOW.md)
 - [Giant Fighter root playbook](docs/GIANT_ACTION_ROOT_PLAYBOOK.md)
-- [Tool routing](docs/TOOLS.md)
+- [Tool routing](docs/TOOLS.md) and [shared tools](docs/SHARED_TOOLS.md)
 - [IDA MCP attestation](docs/IDA_MCP.md)
 - [VC8 matching](docs/BUILD_MATCHING.md)
 - [Generated progress](docs/PROGRESS.md)

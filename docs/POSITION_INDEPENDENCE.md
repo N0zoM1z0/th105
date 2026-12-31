@@ -124,7 +124,7 @@ matched the first on all 10,934 common frames.
 | `reversed` | 43,084 | 2,240,368 | 0 |
 
 Traces, replays and the parallel drivers are in
-`build/game-link/run/pi-frame-traces/`.
+`build/game-link/run/pi-frame-traces/` (since removed).
 
 ## Scope
 

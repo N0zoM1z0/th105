@@ -49,9 +49,9 @@ and check both the entry and the update function.
 The first preview is published as
 [reconstruction-preview-2026.12.31](https://github.com/N0zoM1z0/th105/releases/tag/reconstruction-preview-2026.12.31),
 a prerelease tagged at `04689f816`. `build/release/2026.12.31/` holds local
-copies of its files. The executable
-has SHA-256 `a34ae7b1…2fd099`, was built from `315a7770b`, and differs from the
-build checked on 2026-12-29 only in the PE timestamp.
+copies of its files. The executable has SHA-256 `a34ae7b1…2fd099`, was built from
+`315a7770b`, and differs from the build checked on 2026-12-29 only in the PE
+timestamp.
 
 It is staged with [Play TH105.cmd](../scripts/windows/Play%20TH105.cmd) and the
 Japanese `th105a.dat` and `th105b.dat`. With those alone, Story mode reached the
@@ -99,16 +99,16 @@ or repeat the checks on a new one.
 | Need | Document |
 | --- | --- |
 | Rules for all work | [AGENTS.md](../AGENTS.md) |
+| Everything in `docs/` | [documentation index](README.md) |
 | Where code and owners are | [semantic index](SEMANTIC_INDEX.md), [action ids](ACTION_IDS.md) |
 | Naming and replay method | [semantic reconstruction](SEMANTIC_RECONSTRUCTION.md) |
 | Matching techniques | [workflow](RE_WORKFLOW.md), [VC8 matching](BUILD_MATCHING.md), [source shapes](VC8_SOURCE_SHAPE_PATTERNS.md), [giant roots](GIANT_ACTION_ROOT_PLAYBOOK.md), [linked PE](LINKED_PE_MATCHING.md) |
 | Native build and play | [native runtime](NATIVE_RUNTIME.md), [position independence](POSITION_INDEPENDENCE.md) |
 | Local files not in Git | [artifacts](ARTIFACTS.md) |
 
-Files named `docs/*_YYYY_MM_DD.md` are evidence notes from the exact phase. Their
-target observations hold, but names, paths, counts and "pending" statuses are of
-that date, and some cite scratch files that have been removed. Find the current
-code by address: `rg -n "0x00412345" src config docs`.
+Files named `docs/*_YYYY_MM_DD.md` are evidence notes from the exact phase. The
+[documentation index](README.md#dated-notes) says how to read them and find the
+current code.
 
 ## Known broken checks
 

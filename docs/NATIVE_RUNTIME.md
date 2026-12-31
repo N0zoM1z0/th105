@@ -1,12 +1,7 @@
-# Native TH105 runtime smoke
+# Native TH105 runtime
 
-This records historical Wine coverage for one VC8 SP1 build: offline menus
-and battles, a Story run through the ending, and network play and spectating.
-The tested EXE had SHA-256
-`5813b34987aeac4005952377c36a8ad549b1d94dc65cac12d59556f4882293d8`.
-A repeat build at that checkpoint differed only in the PE timestamp. That
-observation does not apply to later links. The screenshots and traces from
-that run were local artifacts. For the current replay procedure and results,
+How to build and run the native game, which data it needs, and what was
+exercised under Wine. For the current replay procedure and results,
 see the [runtime trace](SEMANTIC_RECONSTRUCTION.md#acceptance) and
 [semantic follow-up](SEMANTIC_FOLLOW_UP.md#replay-coverage).
 
@@ -64,6 +59,12 @@ shows some Shift-JIS glyphs and digits as boxes with its fallback font; the
 original shows the same boxes in the same places.
 
 ## Verified behavior
+
+These sessions ran in December 2026 on an earlier VC8 SP1 build (SHA-256
+`5813b34987aeac4005952377c36a8ad549b1d94dc65cac12d59556f4882293d8`), before the
+readability pass. `launch_hp.py` and `launch_story.py` were local scripts. The
+[Windows preview](RE_HANDOFF.md#windows-preview) lists what the published build
+has been through.
 
 - **Offline modes** (base data): Result menu with paging and detail, Music
   Room, Practice on Youkai Mountain with a weather change, return to character

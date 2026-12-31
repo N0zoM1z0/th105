@@ -144,12 +144,30 @@ for current counts, then confirm candidates against their actual owners.
 
 ## Former names
 
-Dated notes from the exact phase use the names of their time. The views
-folded on 2026-12-19 map as follows; earlier renames are in
-SEMANTIC_HISTORY and `config/functions.csv` keeps every address.
+Dated notes from the exact phase use the names of their time. These
+are the class names that changed most often; SEMANTIC_HISTORY records the rest,
+and `config/functions.csv` keeps every address.
 
 | Former name | Current owner |
 | --- | --- |
+| `Fighter` | `Character` (`CharacterEx`, `AnimationObject` and `AttackObject` for some methods) |
+| `RenderModeManager` | `CRenderer` |
+| `CollisionContext` | `CBattleManagerBase` |
+| `BattleController` | `CBattleManagerStory` |
+| `BattlePhaseBlock` | `StoryScenario` |
+| `EventEffectState` | `WeatherScenery` |
+| `EventSubobject130` | `Environment` |
+| `SharedEventState`, `GlobalBattlePairState`, `BattleBackgroundLayout` | `BattleCamera` |
+| `FighterPhaseContext` | `FighterRoster` |
+| `FighterPhaseRenderState` | `AfterimageTrail` |
+| `BattleInfoRecord`, `BattleInfoStoryRecord` | `PlayerInfoPanel`, `StoryOpponentPanel` |
+| `SpellDataOwner` | `SpellDeck` |
+| `SceneRenderCluster` | `SceneTimelinePlayer` |
+| `ProfileMenuBaseData` | `PlayerSlotRecord` |
+| `ProfileEditor168` | `ProfileEditor` |
+| `PatRecord88` | `CharacterFrameData` |
+| `NetworkWinsock` | `CNetworkUDP` |
+| `InputPacket24`, `ReplayPacket28`, `NetworkAckInfoPacket40` | `CDPP` packet classes |
 | `BattleInputGate`, `ReplayStorageLifetime`, `NetworkInputSinkView`, `ReplayFilenameView`, `ReplayHeaderServiceView` | `ReplayStorage` |
 | `SynchronizedInputState`, `FixedSlotEnvelope(View)`, `FixedBattleSetupSlotView` | `ReplayStorageSlot` |
 | `NetworkStateRecord4C`, `NetworkQueuePair48`, `NetworkQueueSlot20` | `MatchSetup`, `MatchSetup::Side` |
