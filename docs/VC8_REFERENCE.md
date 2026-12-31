@@ -80,7 +80,7 @@ Do not silently update the pinned hash if Microsoft changes the download.
 | x86 arguments, returns and calling conventions | 26784–26794 |
 | Per-function floating-point control | 27035–27037 |
 
-## How this informs the current giant-root investigation
+## What the manual settles, and what it does not
 
 The `/fp` topic distinguishes intermediate x87 precision from required float
 rounding at source boundaries. A decompiler's `double` temporary is therefore

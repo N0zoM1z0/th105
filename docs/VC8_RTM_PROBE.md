@@ -7,7 +7,7 @@ private toolchain is SP1 `14.00.50727.762`. Microsoft's
 [SP1 back-end change list](https://devblogs.microsoft.com/cppblog/vc2005-sp1-bug-fixes-back-end/)
 confirms that the backend changed; it does not explain this game's mismatch.
 An RTM experiment must therefore be measured, not assumed equivalent or
-assumed to fix the remaining shared giants.
+assumed to fix a given mismatch.
 
 ## Official media and pinned extracted payload
 
@@ -102,7 +102,7 @@ extraction tree was removed after installing the single 57,856-byte companion.
 ```bash
 TH105_MSVC8_ROOT="$PWD/.tools/msvc80-rtm" bash scripts/compile-unit.sh \
   src/battle/fighter/FighterCommonActionState.cpp build/common-rtm-baseline.obj
-python3 scripts/compare-unit-object.py gpt-web-fighter-common-action-state \
+scripts/repo-python scripts/compare-unit-object.py gpt-web-fighter-common-action-state \
   build/common-rtm-baseline.obj --address 0x004740C0 --json
 ```
 
@@ -110,9 +110,9 @@ With source at `3883d1e`, RTM and SP1 produce the same canonicalized
 10,219-byte comparison-window hash:
 `e738dea4320b968d3a5b217c5101f15cc07a300e96ce4bce632fa4528d898bac`.
 Both still differ from target at +0x14, have a 10,809-byte section tail and
-51/66 instruction/edge-identical diagnostic owners. RTM is **not** an
-explanation for this retained source's discrepancy. This does not exclude
-other original source, visibility or LTCG contexts.
+51/66 instruction/edge-identical diagnostic owners. RTM did not explain the
+difference; the root was later matched under SP1 by a
+[source layout change](COMMON_FIGHTER_VC8_LAYOUT_2026_11_23.md).
 
 The existing-object CLI performs no build and verifies no compiler provenance;
 it reuses only the unit's relocation and boundary contract. It must not be

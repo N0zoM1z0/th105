@@ -11,7 +11,7 @@ Use this read-only evidence layer below the semantic decompiler. Follow
 ## Generate a packet
 
 ```bash
-python3 scripts/typed-re.py ADDRESS --json > build/typed-re-ADDRESS.json
+scripts/repo-python scripts/typed-re.py ADDRESS --json > build/typed-re-ADDRESS.json
 ```
 
 Add `--decompile` when pseudocode is useful and `--max-bytes N` for a reviewed

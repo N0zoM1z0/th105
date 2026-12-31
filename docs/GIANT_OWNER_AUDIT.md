@@ -69,7 +69,7 @@ The [2026-09-12 landing recovery](COMMON_FIGHTER_LANDING_EVIDENCE_2026_09_12.md)
 reached 52 of 66 owners. The [November layout recovery](COMMON_FIGHTER_VC8_LAYOUT_2026_11_23.md)
 matched the full envelope.
 
-Target: `Fighter_update_common_action_state @ 0x004740C0`, original Japanese
+Target: `Character_update_common_action_state @ 0x004740C0`, original Japanese
 TH105 1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The callable is `[0x004740C0, 0x004768AB)`, **10,219 bytes**. Source and unit:
@@ -194,22 +194,21 @@ spans. Individual case-50/51/52 or shared-terminal exit changes were neutral.
 Nested casts and successive member updates in the rejected action-0 cohort did
 not restore its 159..162 backward-owner chain.
 
-The remaining early discrepancies include the selector encoding, the
+At this checkpoint the early discrepancies included the selector encoding, the
 case-73/75/88 sequence ownership, and the case-50 versus case-162 clamp owner.
 The case-71 publisher ownership is now recovered. Independently inlining the
 sequence followers was rejected: it restores the 73/88 span sizes but expands
 case 75 to 195/148 and misplaces shared epilogues. Rewriting the action-74
 advance terminal to `break` alone is byte-neutral. Some later differences are shared epilogue anchors and final
-alignment. These are **observed unresolved source/code-generation differences**,
-not proof that source-only recovery is exhausted or that LTCG alone explains
-every mismatch. The successful case-63 and publisher corrections are counterexamples to the
+alignment. They were later resolved in ordinary source by the
+November layout recovery linked above. The successful case-63 and publisher corrections are counterexamples to the
 older blanket blocker conclusion. Inspect instruction and edge identities
 before launching another size-only spelling matrix.
 
 ## Replay artifacts and regression tests
 
 These files contain proprietary target observations or build products and are
-intentionally not committed. The commands above regenerate the durable diagnostic
+intentionally not committed. The audit commands regenerate the diagnostic
 from a locally supplied target/toolchain.
 
 `tests/test_giant_owner_audit.py` supplies 24 synthetic, target-independent

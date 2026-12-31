@@ -1,4 +1,6 @@
-# Remaining 1.06a candidate review
+# Final 1.06a candidate review
+
+These decisions closed the last provisional candidates; none remains in review.
 
 Use `scripts/repo-python scripts/audit-candidate-boundaries.py --review` for
 reachability triage. The reported gaps in switch owners and the apparent
@@ -30,7 +32,8 @@ import to `0x00665B33`. The six direct calls in the CIL parser have the same
 inter-call spacing as the six native sites. The body implements only SDK
 range checking and SSO selection. The file-local COFF wrapper can still
 serve as a compilation witness without treating the accessor as authored
-markup logic. The parser itself remains nonexact.
+markup logic. The markup parser `0x00411FA0` is exact in
+`exact-first-text-font-renderer`.
 
 ## Short library entries
 

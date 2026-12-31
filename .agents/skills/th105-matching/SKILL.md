@@ -71,7 +71,7 @@ and exact result make it reproducible.
 ## Target-proven x87 environment control
 
 `CSpriteEx_rotate_xyz @ 0x00407680` is canonical 1095/1095 under
-`python3 scripts/build.py --unit cross-v106a-effect-sprite-transforms --compare --json`.
+`scripts/repo-python scripts/build.py --unit cross-v106a-effect-sprite-transforms --compare --json`.
 Local `fenv_access(on)` reproduces its three angle-preserving zero comparisons;
 shared real cosine/sine/x/y/z lifetimes recover its temporary stack slots.
 Immediate exception delivery is a separate contract: plain strict mode did not

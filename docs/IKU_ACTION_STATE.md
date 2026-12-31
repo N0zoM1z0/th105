@@ -15,13 +15,13 @@ call targets).
 
 ## Key source shapes proven on this root
 
-- Standalone typed `IkuActionStateView` and `IkuPeerView` layouts (with
-  compile-time `offsetof` assertions) replace `byte_at`/`float_at` casts,
-  removing aliasing barriers.
+- Typed members with compile-time `offsetof` assertions replaced
+  `byte_at`/`float_at` casts, removing aliasing barriers. The first typed views
+  have since been folded into `Iku` and `Character`.
 - Post-switch `advance_frame_and_dispatch()` reached via `break;` in
   `0, 2, 4, 5, 9, 740, 781` places the shared advance tail on `case 781`
   (`0x0062EACB`).
-- Direct `unsigned char` (`emit_fighter_effect_433cc0`) and `signed char`
+- Direct `unsigned char` (`AnimationObject_emit_effect`) and `signed char`
   (`spawn_owned_object_via_manager`) direction parameters plus `if/else` spawn
   branches for `1`/`-1` ring variants match target call counts and tail merges.
 - Inlining `case 214` and `cases 400..406` directly into the `switch` removes

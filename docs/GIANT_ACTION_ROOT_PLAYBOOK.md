@@ -13,8 +13,9 @@ Marisa (`0x004A3710`), Sakuya (`0x004CADB0`), Alice (`0x004E9F50`), Patchouli
 (`0x005BFD50`), Komachi (`0x005E20E0`), Aya (`0x00602250`), Iku (`0x00620920`),
 and Tenshi (`0x0063D3E0`).
 
-Update this playbook and [scripts/giant-root-iterate.py](../scripts/giant-root-iterate.py)
-whenever a new root reveals a reusable pattern or compiler rule.
+The examples keep the offset-suffixed field names used during that work, such as
+`velocity_x_f4` and `byte_17c`. [Section 3](#3-shared-fighter-receiver-offsets-v106a)
+maps the shared offsets to the current members.
 
 ## 1. Fast Iteration Tooling
 
@@ -96,47 +97,47 @@ five items **first**, before looking at individual small diffs:
 
 ## 3. Shared Fighter Receiver Offsets (v1.06a)
 
-Verified across all 15 exact Fighter `+0x28` roots. Check each character's
-accesses and pin every used field with compile-time `offsetof` assertions:
+These are the shared members of
+[AnimationObject and AttackObject](../src/battle/animation/AttackObject.hpp),
+[Character](../src/characters/Character.hpp) and
+[CharacterEx](../src/characters/CharacterEx.hpp). The headers hold the full
+layouts and their `offsetof` checks.
 
-| Offset | Type | Meaning |
+| Offset | Type | Current member |
 | --- | --- | --- |
-| `0x000` | vtable | Virtual slots (`+0x08 set_action_and_finalize`, `+0x0C select_sequence`, `+0x10 set_sequence_frame`, `+0x14 next_sequence_block`) |
-| `0x004` | subobject | Action scratch / motion helper base (`reset_fighter_action_scratch`, `set_oriented_components`) |
-| `0x0EC` | `float` | `x_ec` |
-| `0x0F0` | `float` | `y_f0` |
-| `0x0F4` | `float` | `velocity_x_f4` |
-| `0x0F8` | `float` | `velocity_y_f8` |
-| `0x100` | `float` | `acceleration_y_100` |
-| `0x104` | `signed char` | `facing_104` (`1` or `-1`) |
-| `0x110..0x112` | `unsigned char` | RGB tint bytes (`byte_110`, `byte_111`, `byte_112`) |
-| `0x130` | subobject | Event pair view (`set_global_pair`) |
-| `0x13C` | `short` | `action_id_13c` |
-| `0x13E` | `short` | `sequence_index_13e` |
-| `0x140` | `short` | `frame_index_140` |
-| `0x142` | `short` | `frame_timer_142` |
-| `0x144` | `int` | `time_counter_144` |
-| `0x168` | pointer | Secondary fighter/emitter view (character-specific) |
-| `0x170` | pointer | `related_170` (opponent peer view: `x_ec`, `y_f0`, `facing_104`, `word_174`, `word_48c`) |
-| `0x174` | `short` | `word_174` (active combo/guard word) |
-| `0x180` | `int` | `state_180` |
-| `0x186` | `short` | `word_186` (hitstop/freeze guard) |
-| `0x47E` | `unsigned char` | `byte_47e` (air/ground slide flag) |
-| `0x482` | `short` | `word_482` (spirit / guard meter) |
-| `0x48A` | `short` | `word_48a` (spell freeze / flash timer) |
-| `0x4A8`, `0x4AC` | `short` | Invulnerability / graze counters |
-| `0x4B8` | `int` | `field_4b8` (weather / spirit modifier) |
-| `0x606` | `unsigned char` | `byte_606` (card/skill level) |
-| `0x655` | `unsigned char` | `byte_655` (portrait/cutin flag) |
-| `0x6B4..0x6C8` | `int` | Directional & button inputs (`6b4` X, `6b8` Y, `6bc..6c8` buttons) |
-| `0x72C` | `unsigned char` | `byte_72c` (mode/round flag) |
-| `0x730..0x738` | `short` | Per-action work counters (`word_730..word_738`) |
-| `0x73C`, `0x740` | `float` | Per-action work floats (`field_73c`, `field_740`) |
-| `0x750`, `0x751` | `unsigned char` | Charge / guard-effect flags |
-| `0x764..0x76C` | `short` | Story/spell counters |
-| `0x78C`, `0x78E` | two `short`s | `story_effect_phase_done`, `story_effect_resume_requested` |
-| `0x7A0`, `0x7A2` | `short` | Per-frame reset words (`0`, character constant) |
-| `0x7B0..0x7B4` | `short`/`float` | Character-specific state words/floats |
+| `0x000` | vtable | `+0x08 set_action`, `+0x0C select_sequence`, `+0x10 reset_sequence`, `+0x14 next_sequence_block`, `+0x28 update_action`, `+0x3C finalize_action` |
+| `0x004` | base | `AnimationObjectBase`: `reset_transform`, `set_velocity_polar` |
+| `0x0EC`, `0x0F0` | `float` | `position_x`, `position_y` |
+| `0x0F4`, `0x0F8` | `float` | `velocity_x`, `velocity_y` |
+| `0x0FC`, `0x100` | `float` | `acceleration_x`, `acceleration_y` |
+| `0x104` | `signed char` | `facing` (`1` or `-1`) |
+| `0x110..0x113` | `unsigned char` | `color_blue`, `color_green`, `color_red`, `color_alpha` |
+| `0x11C`, `0x120` | `float` | `scale_x`, `scale_y` |
+| `0x130` | pointer | `texture_handles`; also the `this` of the `Environment` base |
+| `0x13C`, `0x13E` | `short` | `current_action`, `sequence_index` |
+| `0x140`, `0x142` | `short` | `frame_index`, `frame_timer` |
+| `0x144` | `int` | `sequence_time` |
+| `0x168`, `0x170` | pointer | `attack_state.owner_fighter`, `attack_state.opponent` |
+| `0x174`, `0x176` | `short` | `attack_state.health`, `attack_state.max_health` |
+| `0x180` | `unsigned` | `attack_state.collision_result` |
+| `0x186` | `short` | `attack_state.hit_stop` |
+| `0x47E` | `signed char` | `carry_dash_momentum` |
+| `0x482` | `short` | `spirit` |
+| `0x48A`, `0x48C` | `short` | `pending_time_stop`, `time_stop` |
+| `0x4A8`, `0x4AC` | `short` | `melee_invulnerable_time`, `bullet_invulnerable_time` |
+| `0x4B8` | `int` | `weather` |
+| `0x604..` | `signed char[]` | `skill_levels` |
+| `0x655` | `unsigned char` | `story_spell_result_eligible` |
+| `0x6B4`, `0x6B8` | `int` | `input_horizontal`, `input_vertical` |
+| `0x6BC..0x6C8` | `unsigned` | `input_a`, `input_b`, `input_c`, `input_d` |
+| `0x72C` | `signed char` | `fighter_category` |
+| `0x730..0x738` | `short` | `work_short_0` to `work_short_4`; each action uses them through role aliases |
+| `0x73C`, `0x740` | `float` | `work_float_0`, `work_float_1` |
+| `0x750`, `0x751` | `unsigned char` | `button_held`, `guard_barrier_spawned` |
+| `0x764..0x76C` | `short` | `cpu_combo_roll`, `cpu_input_plan`, `control_delay`, `control_phase`, `control_step` |
+| `0x78C`, `0x78E` | `short` | `story_effect_phase_done`, `story_effect_resume_requested` |
+| `0x7A0`, `0x7A2` | `short` | `default_center_x`, `default_center_y` |
+| `0x7A4` on | varies | Members of each character's own class |
 
 ## 4. Key VC8 SP1 `c2.dll` Mechanics Reference
 
@@ -453,13 +454,11 @@ SP1 `c2.dll` rules (full proofs in
 
 ## 7. Roster Object `+0x28` Update Roots: Reusable Workflow & Lessons
 
-The following table retains the target stack and LEA observations used during
-reconstruction under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`. Current
-acceptance is recorded in `matches.csv`; unresolved details belong in each
-character's note. Per-case tools live under
-`build/object-update-work/tools/{casediff,convert2,payload_contract,pretty,rawdiff}.py`.
+All fifteen Object update roots are exact under standalone VC8 SP1
+`/O2 /GS- /GR /EHsc /MT`. The table keeps the target stack and LEA observations
+used to recover them.
 
-| Character | Address | Callable B | Target `sub esp` | LEA slots | Status / remaining blocker |
+| Character | Address | Callable B | Target `sub esp` | LEA slots | Unit or commit |
 | --- | --- | ---: | --- | ---: | --- |
 | Remilia | `0x00557690` | 17,793 | `0x20` | 2 | **Exact** (`e8c10302`, 18,388 B payload) |
 | Yuyuko | `0x0056F700` | 34,278 | `0x238` | 46 | **Exact** (`b9cd676f`, 35,060 B payload) |
@@ -470,10 +469,10 @@ character's note. Per-case tools live under
 | Suika | `0x005B0460` | 52,190 | `0x360` | 67 | **Exact** (`1c6d2ace`, 53,012 B payload) |
 | Aya | `0x0061A290` | 19,522 | `0x20` | 1 | **Exact** (`d9973c69`, 19,992 B payload) |
 | Sakuya | `0x004E0D30` | 28,985 | `0xd0` | 13 | **Exact** (`exact-first-sakuya-object-update`, 29,476 B payload) |
-| Alice | `0x004FCAB0` | 62,278 | `0x348` | 40 | Nonexact: case 827 branch target and case 849 color-register choice; [current note](ALICE_OBJECT_UPDATE_2026_10_28.md) |
-| Youmu | `0x0053CEA0` | 25,944 | `0x48` | 2 | Nonexact: case 930 c4 tail merge; [current note](YOUMU_OBJECT_UPDATE_2026_10_25.md) |
-| Reimu | `0x00496540` | 46,138 | `0x438` | 77 | Nonexact: case 817 immediate shortening and block placement; [current note](REIMU_EVIDENCE.md) |
-| Udonge (Reisen) | `0x005D46C0` | 42,688 | `0x2d0` | 58 | Nonexact: case 802 receiver hoist; [current note](UDONGE_OBJECT_UPDATE_2026_10_28.md) |
+| Alice | `0x004FCAB0` | 62,278 | `0x348` | 40 | **Exact** (`exact-first-alice-object-update`; [note](ALICE_OBJECT_UPDATE_2026_10_28.md)) |
+| Youmu | `0x0053CEA0` | 25,944 | `0x48` | 2 | **Exact** (`exact-first-youmu-object-update`; [note](YOUMU_OBJECT_UPDATE_2026_10_25.md)) |
+| Reimu | `0x00496540` | 46,138 | `0x438` | 77 | **Exact** (`gpt-web-reimu-object-action-state`; [note](REIMU_EVIDENCE.md)) |
+| Udonge (Reisen) | `0x005D46C0` | 42,688 | `0x2d0` | 58 | **Exact** (`exact-first-udonge-object-update`; [note](UDONGE_OBJECT_UPDATE_2026_10_28.md)) |
 | Marisa | `0x004BBE00` | 48,771 | `0x340` | 66 | **Exact** (`exact-first-marisa-object-update`, 49,744 B payload) |
 | Komachi | `0x005F9420` | 27,874 | `0x40` | 4 | **Exact** (`exact-first-komachi-object-update`, 28,520 B payload) |
 
@@ -532,7 +531,7 @@ added four more rules:
   seq 4`, passing count 3 while storing loop angle in `p584[3]`) whenever
   standalone `sub esp` is 8 bytes larger than target and leaves an alignment
   gap.
-- Dispatch `0x00434EE0` (`fill_stage_surface_range`) as `__thiscall` on the
+- Dispatch `0x00434EE0` (`Environment_fill_stage_surface_range`) as `__thiscall` on the
   `+0x130` subobject (`surface_130`), not `__stdcall`, and expose fixed owner
   arrays (`terrain_y_7a4[8]`, `pillar_x_7c4[12]`, `pillar_y_7f4[12]`).
 - Converting all counted/float loops to natural `for` loops and removing
@@ -598,8 +597,7 @@ in minutes.
    Partial-block merges require `matched_cost + max(A->saved_bytes, B->saved_bytes) > 20`;
    full-block matches (`CanFoldBranch` at `0x10B30D90`) bypass `> 20` AND skip
    updating `saved_bytes`; when `swapped == 1`, `TailMergeLabel` restarts from the
-   head of the label's predecessor list (`0x10B307BF`). This explains Youmu's sole
-   remaining 2-hunk (`+14 B`) residual in `case 930 c4`.
+   head of the label's predecessor list (`0x10B307BF`). This explained Youmu's last 2-hunk (`+14 B`) difference, in `case 930 c4`.
 
 ### How Object `+0x28` roots differ from Fighter `+0x28` roots
 
@@ -624,7 +622,7 @@ in minutes.
    `sequence_index_13e` directly (once `char *` aliasing is eliminated!) lets
    VC8 CSE `movzx ecx, word ptr [esi+0x13e]` *after* jump-threading, keeping
    every `cmp cx, 2` intact.
-4. **Byte-width ABI on `emit_fighter_effect_433cc0` (`0x00435240`) and
+4. **Byte-width ABI on `AnimationObject_emit_effect` (`0x00435240`) and
    `spawn_unparented_related_object` (`0x0064CCB0`).**
    Declare the direction parameter as `unsigned char` (or `signed char`), not
    `int`, so negated facing emits `movzx edx, [esi+0x104]; neg dl; push edx`

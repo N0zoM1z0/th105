@@ -157,7 +157,7 @@ Proven on `CMenuConfig` constructor 0x441520.
 **AND of arithmetic sign masks.** Four `sar r, 31` results ANDed together come
 from `(a >> 31) & (b >> 31) & ...` on `int`. An unsigned
 `(a & b & ... & 0x80000000) != 0 ? -1 : 0` lowers to `neg`/`sbb` instead.
-Proven on `test_descriptor_point_inside` 0x46B8B0
+Proven on `test_point_in_rotated_box` 0x46B8B0
 ([note](COLLISION_SEMANTICS_2026_11_07.md)).
 
 **Char local at the bottom of its slot.** When a single `char` whose address is
@@ -216,7 +216,7 @@ Declaring `spawn_owned_object_via_manager`'s direction parameter as `signed char
 In `TailMerge`, when two matching tails both satisfy `0x10B30D90` (`CanFoldBranch`), the first predecessor on the target label's list stays inline while later ones jump into it. Moving `case 214` and `cases 400..406` out of `__forceinline` helpers that contained early `return;` statements restored the original `L_ret` predecessor order, fixing four simultaneous tail-merge swaps (`214 -> 309`, `650 -> 201`, `406/416/417 -> 404`, and `414 -> 9`) in `Iku_dispatch_action_state_vslot28` `0x00620920`.
 
 **`c2.dll:0x10C56F50` (`WidenBranches`) widens forward branches with `disp = 116..121` via phantom alignment slack.**
-VC8 starts all branches as 2-byte short (`0x1c6`/`0x1c8`) and widens them to 6-byte near (`0xf`/`0x10`) in a fixpoint loop (`0x10B24EE0`). For a forward branch whose target label has not yet been visited in the current pass, `0x10C56F75` adds the pass's cumulative widening delta (`[esp+0x1c]`) to the label's previous-pass offset, while loop 16-byte alignment (`0x10B25058`) adjusts `current_offset` without updating that delta. Earlier 1–2 byte size deltas change modulo-16 alignment padding upstream, which changes the phantom slack added to later forward spans (`603` `+121`, `740` `+119`, `797` `+116`). Restoring upstream exact sizes (here, nested `if (frame_timer_142 == 0) { if (frame_index_140 == 14) ... }` in `404`/`406` so `emit_fighter_effect_433cc0` emits `push 1`) automatically restores all three 6-byte `0F 85` encodings. Proven on `Iku_dispatch_action_state_vslot28` `0x00620920`.
+VC8 starts all branches as 2-byte short (`0x1c6`/`0x1c8`) and widens them to 6-byte near (`0xf`/`0x10`) in a fixpoint loop (`0x10B24EE0`). For a forward branch whose target label has not yet been visited in the current pass, `0x10C56F75` adds the pass's cumulative widening delta (`[esp+0x1c]`) to the label's previous-pass offset, while loop 16-byte alignment (`0x10B25058`) adjusts `current_offset` without updating that delta. Earlier 1–2 byte size deltas change modulo-16 alignment padding upstream, which changes the phantom slack added to later forward spans (`603` `+121`, `740` `+119`, `797` `+116`). Restoring upstream exact sizes (here, nested `if (frame_timer_142 == 0) { if (frame_index_140 == 14) ... }` in `404`/`406` so `AnimationObject_emit_effect` emits `push 1`) automatically restores all three 6-byte `0F 85` encodings. Proven on `Iku_dispatch_action_state_vslot28` `0x00620920`.
 
 **Small x87 / integer idioms proven on `Iku_dispatch_action_state_vslot28` `0x00620920`:**
 - `if (cond) spawn(..., 1, ...); else spawn(..., -1, ...);` tail-merges `call 0x465190` instead of a ternary `int` local.
@@ -444,7 +444,7 @@ target lacks, so LTCG does not explain the register.
 
 - **Duplicate-body merging stops for a branching `ACTION` body after a plain
   pair.** VC8 merges `if (a) S; if (b) S;` with identical `S` into `a`, `S`,
-  then `b` jumping back into `S`. In `Marisa_dispatch_input_policy` 0x4B9FA0
+  then `b` jumping back into `S`. In `Marisa_choose_input_action` 0x4B9FA0
   the target does this for the 308, 402 and 412 pairs. A 412 body written as
   `if (S(0x7A6) > 0) ACTION(431); ACTION(412);` (two macro returns) stops
   merging once an earlier plain `ACTION` pair has merged; the `||` and `goto`
@@ -555,7 +555,7 @@ target lacks, so LTCG does not explain the register.
 
 - **`movzx` before `movsx` of a 16-bit parameter.** Both
   `BattleCollisionPhase_run` (`0x0046DFF0`, 1,452/1,452 exact) and
-  `CollisionContext_apply_forwarded_quantity_to_pair` (`0x0046C5B0`, 301/301
+  `CBattleManagerBase_apply_direct_damage` (`0x0046C5B0`, 301/301
   exact) emit `movzx reg, word ptr [...]` followed by `movsx reg, reg16` before
   the clamped `health_174 + amount` sum. Declaring a `short`-parameter helper
   (`add_health(short)` / `add_fighter_health(Fighter *, short)`) before the
@@ -603,7 +603,7 @@ target lacks, so LTCG does not explain the register.
   `advance()` methods, anchoring the loop pointer at `esi+0x100`.
 
 - **Direct `if / else` compound subtraction matches sibling outcome paths.**
-  `CollisionContext_try_outcome_path_b` (`0x0046D610`, 542/542, `5e3464fa`)
+  `CBattleManagerBase_apply_wrong_stance_guard` (`0x0046D610`, 542/542, `5e3464fa`)
   matched once it dropped the manual wrapped `short after` local and used the
   same direct `if / else` compound subtraction (`fighter->counter_482 -= ...`)
   as its exact sibling `try_outcome_path_a`.
@@ -708,7 +708,14 @@ native addition destinations. The [UDP probe worker](NETWORK_UDP_PROBE_WORKER_20
 closes its address sum by giving the real per-peer operation an inline
 scope. Do not move symbol numbers with inert parameters or locals.
 
-## Parked residuals (tried, still nonexact)
+## Trials on stubborn residuals
+
+These trials date from the exact phase. Every function named here is now exact
+except the package opener at `0x0041BFA0`; find its unit in
+`config/matches.csv` and read the current source for the shape that worked.
+Counts such as "2 bytes" or "still differs" describe the trial, not the present
+state. The lists of neutral and worse variants remain useful when a similar
+difference appears.
 
 - **Angle-lookup `idiv` by 3600 (0x406360 / 0x4063D0).** (`MenuCursorState_update`
   `0x0041FA20` was resolved under standalone `/O2` in `feba98d6`; see above.)
@@ -831,11 +838,11 @@ scope. Do not move symbol numbers with inert parameters or locals.
   break earlier code.
   The same unexplained commutative-operand swap appears in
   `CNetworkClient_advance_frame` 0x44EAD0 (`[+0x88] + [+0x84]`; both source
-  orders and a split `=`/`+=` are neutral) and `ScoreData_load_42f6f0` 0x42F6F0
+  orders and a split `=`/`+=` are neutral) and `ScoreData_load` 0x42F6F0
   (`[eax + ecx]` addressing). An open lead is LTCG code generation: these
   units compile with plain `/O2`. A linked trial needs real callee definitions,
   which LTCG would inline where the target keeps the call.
-  `Fighter_load_pat_data_and_palette_resources` 0x461B70 (exact to +866 of 3885)
+  `Character_load_pat_data_and_palette_resources` 0x461B70 (exact to +866 of 3885)
   has the same residual in an inlined `back()` (`Character_dtor` 0x462CE0 is now
   exact). Probe results:
   - inlined VC8 deque derefs are emitted size-first;
@@ -932,7 +939,7 @@ scope. Do not move symbol numbers with inert parameters or locals.
   subobject. Reversing source operands, naming the loads, and passing the
   counters to an inline free function all loaded `+0x84` first. Merely grouping
   the fields without the member did not help. See [the pacing note](NETWORK_CLIENT_PACING_2026_11_04.md).
-- **Stack slot order in `EventEffectState_initialize_resources` 0x46A260
+- **Stack slot order in `WeatherScenery_initialize_resources` 0x46A260
   (resolved 2026-12-01, exact in `9fb1b424`).** Matched 941/941 B.
 - **No PGO markers in the target Rich header.** It lists 42
   `Utc1400_LTCG_CPP` records and no POGO product IDs. Do not assume a PGO
@@ -1001,7 +1008,7 @@ scope. Do not move symbol numbers with inert parameters or locals.
   - `/Zi`: still fails under Wine with C1902.
 
   `operator[]` instead of `at()` is worse (153 bytes).
-- **2026-12-01 / 2026-12-02 trial notes (still nonexact; avoid repeating):**
+- **Trial notes from 2026-12-01 and 2026-12-02 (all since matched):**
   - `linear_gain_to_ds_volume` (`0x00418990`, 103 B): `/Oi- /fp:strict /fp:except-`
     with `log10(gain)` produces both `fld; fstp` round-trips at 89 B (reusing
     `[esp+4]`, no aligned frame); `static_cast<float>(log10(static_cast<double>(gain)))`
@@ -1017,7 +1024,7 @@ scope. Do not move symbol numbers with inert parameters or locals.
     flips `edi`/`ebp` through `+1815` but changes `cmp 5; jl` to `cmp 4; jle`;
     shared `i`, `unsigned`, split arrays `decks_74[5]`/`tabs_60[5]`, `for (200..205)`,
     and `filtered_3cc.front()`/`at(0)`/`begin()[0]` keep the swap.
-  - `Fighter_initialize_battle_state` (`0x00460200`, 1,247 B): indexing via
+  - `Character_initialize_battle_state` (`0x00460200`, 1,247 B): indexing via
     `(*reinterpret_cast<std::deque<FighterSequenceSlot>*>(controller))[0]`
     reaches exact `1,247/1,247` (`first=853`, 25-byte `al`/`cl` cascade;
     `size()`, `state_55a` order, direct `clear()`, `int` return on
@@ -1026,7 +1033,7 @@ scope. Do not move symbol numbers with inert parameters or locals.
   - `CSelect_render` (`0x0041FF00`, 1,497 B) and `Aya_update_control_mode`
     (`0x00616800`, 1,726/2,004 B) have since been matched canonically (`554414b8`
     and `a1b398ab`).
-  - `CSelectObject_prepare_transform` (`0x0041FAD0`, 154 B): resolved
+  - `CSelectObject_prepare_render_transform` (`0x0041FAD0`, 154 B): resolved
     2026-12-08 by binding the pivots as `const float &` (see above).
   - `CScript_next_command` (`0x00405AC0`, 104 B): standalone COFF matches
     103/104 bytes (only 1-byte `mov ecx, esi` vs LTCG private-EAX `mov eax, esi`
@@ -1047,7 +1054,7 @@ scope. Do not move symbol numbers with inert parameters or locals.
     groups recover a spill choice not reproduced by VC8's automatic unroll,
     with direct indexing in the subsequent black test. See
     [the BMP loader note](CBITMAP_BMP_EH_2026_10_19.md).
-  - `CollisionContext_resolve_general_attack_hit` (`0x0046BF80`, 1,579 B):
+  - `CBattleManagerBase_resolve_general_attack_hit` (`0x0046BF80`, 1,579 B):
     `short selected_action = -1;` reaches exact `1,579/1,579` (fixing `+1339`
     `fild`/`fmul`), leaving `+485..+655` (`boosted_path` branch layout) and
     `+1165` (`scale_4d8` `fld`/`fmulp` vs `fild`/`fmul`); `switch`, pre-assign,
@@ -1064,8 +1071,8 @@ scope. Do not move symbol numbers with inert parameters or locals.
   - Confirmed narrow `c2.dll` tie-breaks (do not repeat blind retries):
     `std::deque` `_Myoff + _Mysize` 2-byte add flip in `GameConfig_save`
     (`0x00427390`, 877/877 B, `/Ob1` & `/GL` neutral) and
-    `Fighter_load_pat_data_and_palette_resources` (`0x00461B70`, 3,885/3,885 B,
-    4 B); `initialize_scene_resources_43e2e0` (`0x0043E2E0`, 3,722/3,722 B, 11 B
+    `Character_load_pat_data_and_palette_resources` (`0x00461B70`, 3,885/3,885 B,
+    4 B); `initialize_scene_resources` (`0x0043E2E0`, 3,722/3,722 B, 11 B
     `[esp+0x28]`/`[esp+0x14]` swap); `CNetworkClient_advance_frame` (`0x0044EAD0`,
     573/573 B, 2 B `[esi+0x88]+[esi+0x84]` flip).
     The shared `FILD`/`PUSH EDI` difference at `0x00435360`, `0x00435740`,
@@ -1079,8 +1086,8 @@ scope. Do not move symbol numbers with inert parameters or locals.
   What still differs is that the target calls `vector<unsigned char>::insert`
   0x40A7F0 out of line with a private EAX receiver, while the small LTCG context
   inlines it. 0x40A7F0 has no other caller in the executable, so the inlining
-  difference has another cause. These four functions need a linked unit, not
-  `/O2` source changes. (The binder's dead `push ecx` slot does come from
+  difference has another cause. These four functions were matched
+  through linked units, not `/O2` source changes. (The binder's dead `push ecx` slot does come from
   LTCG once its aligned caller chain is in the link; see above.)
 - **`CsvReader_advance_row` uses a private EDI deque access.** Ordinary COFF
   swaps ESI/EDI and passes the iterator in ECX; default LTCG inlines the access.
@@ -1104,7 +1111,7 @@ scope. Do not move symbol numbers with inert parameters or locals.
   `exact-first-wave-handle-gain` compares 109/109. This is distinct from
   aligning the product's materialized float slot, which is at a different
   offset within the frame. Other callers need their own comparisons.
-- **Sequence pop as a real `std::deque`.** `Fighter_advance_fighter_sequence_55c`
+- **Sequence pop as a real `std::deque`.** `Character_discard_front_hand_card`
   0x45D040 pops a `std::deque<FighterSequenceSlot>`: `front()` (its two range
   checks), then `pop_front()`, whose element destructor resets only the `CSprite`
   member's vptr non-virtually. The old hand-written pop called the `CSprite`
@@ -1114,7 +1121,7 @@ scope. Do not move symbol numbers with inert parameters or locals.
   first `entry_at_checked(0)` push.
 - **Battle setup slot load: payload LEA base/index order (resolved in `c502625b`).**
   `ReplayStorage::load_setup_slot` (`0x0042BAF0`, formerly
-  `BattleInputGate_load_battle_setup_slot`) is canonical exact 332/332 in
+  `ReplayStorage_load_setup_slot`) is canonical exact 332/332 in
   `cross-v106a-fixed-slot-select`; on the real types it needs one alias of
   `this` taken before the bounds check (see SEMANTIC_HISTORY).
 - **The 64-byte-frame island looks globally unoptimized.** The quantized angle
@@ -1313,7 +1320,7 @@ versus `EBX` across the entire dispatcher.
 
 **`TailMerge` 20-byte threshold (`c2.dll:0x10B30B74`) and `Color` `G_owner`/`G_act`
 priority (`c2.dll:0x10B104B0..0x10B114EA`) in `AliceObject` `0x004FCAB0`
-(63,218/63,248 nonexact checkpoint, 2026-11-28):**
+(from the 63,218/63,248 checkpoint of 2026-11-28; since matched):**
 - Under `/O2`, `TryTailMerge` (`0x10B307E0..0x10B30B76`) sums exact instruction
   sizes via `0x10C21010` and merges whenever the matching suffix exceeds 20 bytes
   (`cmp ebp, 20; jg`). `TuplesEqual` (`0x10B29EDD`) and `SingleOperandEqual`
@@ -1339,7 +1346,7 @@ initial 2026-11-28 notes):**
   in `903`. Switching to typed `AnimationSpriteState::color_b_10c..color_a_10f`
   and reading `sequence_index_13e` directly (without `short const sequence`,
   which triggers unwanted jump-threading) closed those owners immediately.
-- Declaring `emit_fighter_effect_433cc0` (`0x00435240`) with `unsigned char
+- Declaring `AnimationObject_emit_effect` (`0x00435240`) with `unsigned char
   direction` emits `movzx edx, [esi+0x104]; neg dl; push edx` without extra
   zero-extension (`850`/`851`), and avoiding `static_cast<double>` on
   `object_x_0e8` in `851` recovers `fisub dword ptr [esp+0x24]`.
@@ -1411,7 +1418,7 @@ initial 2026-11-28 notes):**
   false branch directly to `movsx eax, [esi+0x766]` (`0x5f3de1`), skipping the
   redundant `mov edi, 2` (`0x5f3ddc`).
 - **Default vs Aya delta:** `Aya_update_cpu_action_policy` (`0x006126E0`,
-  16,032/16,661 bytes) is identical to `Fighter_update_default_cpu_action_policy`
+  16,032/16,661 bytes) is identical to `Character_update_default_cpu_action_policy`
   (`0x005F1F80`, 15,910/16,541 bytes) across all of Phase 1 and Phase 3, differing
   only by two 61-byte Phase 2 branches (`U(0x728)=0x400` in `GG`, `U(0x728)=0x200`
   in `GA`).

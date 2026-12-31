@@ -119,8 +119,8 @@ trial discipline that got here still applies when a fold breaks a unit:
 - No assembly, copied target arrays, ABI lies, inert locals, fake returns or
   padding.
 
-The TH075 peer (`/home/pentester/coding/codex_ida/th075-reconstruction/th075`)
-uses VC7.1 build 3077 with `/Od /Ob0 /Gy /GR- /GX- /Zi`; TH105 uses VC8 with
+The [TH075 reconstruction](https://github.com/N0zoM1z0/th075) uses
+VC7.1 build 3077 with `/Od /Ob0 /Gy /GR- /GX- /Zi`; TH105 uses VC8 with
 42 C++ LTCG Rich records and mostly `/O2`. Copy its compile/compare
 discipline, not its addresses, fields, ABI declarations or compiler
 settings.
@@ -159,12 +159,11 @@ VC8 SP1 `c2.dll` patterns proven across all 15 Fighter `+0x28` roots.
 
 ### Sakuya action initializer
 
-`Sakuya_initialize_action_entry` at `0x004DE060` uses a narrow receiver layout
-with 19 typed members and checked offsets. Use names such as `velocity_x_f4`
-where the role is supported and names such as `field_734` where the evidence
-only establishes storage and access width. Keep the source's store order,
-comparisons and case grouping while introducing members. The default VC8 SP1
-`/O2 /GS-` probe reproduces the initializer with ordinary member access.
+`Sakuya_initialize_action_entry` at `0x004DE060` is
+`Sakuya::finalize_action()`, written with the ordinary members of `CharacterEx`
+and its bases. Keep the source's store order, comparisons and case grouping when
+editing members. The default VC8 SP1 `/O2 /GS-` probe reproduces the initializer
+with ordinary member access.
 
 ```bash
 scripts/repo-python scripts/build.py --unit exact-first-sakuya-action-initialization --compare --json
@@ -237,7 +236,7 @@ Direct CALL/JMP closure and RTTI vtables do not cover mutable function-pointer t
 
 ### Qualifying raw code islands before candidate promotion
 
-A padding-isolated, RET-terminated `.text` island is only a boundary lead. Before adding it to `functions.csv`, classify every incoming edge. EH/unwind tails that first derive a subobject from `EBP`/another live enclosing-frame register are remote cleanup chunks, even when the destination has padding on both sides. Strong independent-boundary evidence includes a normal call/thread/vtable/callback edge or an atexit wrapper that targets a complete prologue/epilogue body without inherited frame state. `0x00419000` is the positive atexit case; `0x00418A00`, `0x00426080`, and `0x004422E0` are current negative EH-funclet cases.
+A padding-isolated, RET-terminated `.text` island is only a boundary lead. Before adding it to `functions.csv`, classify every incoming edge. EH/unwind tails that first derive a subobject from `EBP`/another live enclosing-frame register are remote cleanup chunks, even when the destination has padding on both sides. Strong independent-boundary evidence includes a normal call/thread/vtable/callback edge or an atexit wrapper that targets a complete prologue/epilogue body without inherited frame state. `0x00419000` is the positive atexit case; `0x00426080` and `0x004422E0` are EH funclets. `0x00418A00` was first rejected as one too, but it is `OggStreamSource::~OggStreamSource()` with a private EAX receiver, now exact in `exact-first-bgm-stream-lifetime`: an unusual receiver register alone does not make a funclet.
 
 ### Separate third-party provenance from authored call-site constants
 
@@ -265,12 +264,12 @@ observed calls rather than normalizing the filename to `malloc`, `strdup` or
 `delete[]`. Earlier wording inferred a CRT allocation from the destructor and
 was incorrect. See [the constructor/lifetime evidence](PACKAGE_INDEX_UPDATE_2026_10_19.md).
 
-### Same-size compiler-phase witnesses are still nonexact
+### Same-size witnesses are not matches
 
-A target-sized candidate is useful diagnostic evidence, never acceptance. `FileBufferView_load_plain @ 0x00419860` becomes 234/234 when the real FileReaderOwner destructor is visible, yet canonical comparison still first differs at +0x0E because the target owns a different frame lifetime. Record such witnesses as compiler/TU-phase evidence and keep the clean source nonexact; do not add dummy locals, fake cleanup CFG, custom calling conventions, or register forcing to convert a size coincidence into a byte claim.
+A target-sized candidate is useful diagnostic evidence, never acceptance. `FileBufferView_load_plain @ 0x00419860` reached 234/234 once the real FileReaderOwner destructor was visible, yet still differed at +0x0E because the target had a different frame lifetime; it matched later in the linked unit `exact-first-csv-file-loading`. Record a same-size witness as compiler or TU evidence. Do not add dummy locals, fake cleanup CFG, custom calling conventions or register forcing to turn it into a byte claim.
 
-- When a canonical candidate is exact-sized and differs only in the condition code after `test`, inspect whether the target branch is merely an equivalent flags spelling before rewriting source. For `InputPacket24_parse`, `test bl,bl; jbe` is semantically zero-only because TEST clears CF. Natural attempts to express unsigned `<=` or nested positive gates made VC8 range-fold the whole guard and worsened the function. Prefer the clean same-size source and record the backend provenance instead of adding fake data/control dependencies.
-- A runtime ABI facade need not be reused for constructor recovery when target construction proves a more concrete physical member type. `ProfileEditor168_ctor` requires real polymorphic CTile members to obtain the target base-clear/vptr order, while runtime methods can continue using the lighter UiTile facade. Keep such constructor-only physical views isolated in their own TU and guard size/offsets with compile-time assertions.
+- When a canonical candidate is exact-sized and differs only in the condition code after `test`, inspect whether the target branch is merely an equivalent flags spelling before rewriting source. For `CDPP_INPUT_parse`, `test bl,bl; jbe` is semantically zero-only because TEST clears CF. Attempts to express unsigned `<=` or nested positive gates made VC8 range-fold the whole guard and worsened the function. Keep the clean same-size source while looking for the cause; this one is now exact in `gpt-web-network-packet-leaf-runtime`.
+- A runtime ABI facade need not be reused for constructor recovery when target construction proves a more concrete physical member type. `ProfileEditor_ctor` requires real polymorphic CTile members to obtain the target base-clear/vptr order, while runtime methods can continue using the lighter UiTile facade. Keep such constructor-only physical views isolated in their own TU and guard size/offsets with compile-time assertions.
 
 - Treat negative A/B results as **phase-scoped evidence**. A truthful source change can be wrong in isolation yet become exact after another independently proved lifetime changes the allocator/scheduler phase. The reference case is `save_battle_setup_slot`: real vector-size visibility alone was 301/305, ternary max alone was 306/305, but the two target-backed changes together are 305/305 exact. Re-test only when there is new independent target evidence; do not perform combinatorial source searching.
 

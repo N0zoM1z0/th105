@@ -8,9 +8,11 @@ otherwise known.
 
 The exact phase is finished apart from the package opener (`0x0041BFA0`, see
 [the note](PACKAGE_FILE_ENTRY_2026_10_19.md)). The cases below are dated
-measurements from that phase: a candidate count or "pending" status in them is
-history. The ledgers and
-`scripts/report-reconstruction-status.py --summary` give the live state.
+measurements from that phase, so their candidate counts are history. Function
+names follow the current ledger; class and field names in the prose are often
+those of the time (see [former names](SEMANTIC_INDEX.md#former-names)). The
+ledgers and `scripts/report-reconstruction-status.py --summary` give the live
+state.
 
 ## Acceptance boundary
 
@@ -142,7 +144,8 @@ Shared handle-token release `405200` is 167/167 from a normal member definition
 whose real sender caller lets LTCG generate the observed private EAX entry.
 The `private_from` contract checks its unique nonexported source map identity,
 complete source/target caller CFGs and sole E8 edge, then applies the same full
-callee comparison. Selecting this helper still verifies its nonexact caller;
+callee comparison. Selecting this helper also verifies its caller, whether or
+not that caller is exact;
 an export or artificial ABI declaration would destroy the evidence. See
 [the source and exact private-entry contract](HANDLE_MANAGER_RELEASE_2026_10_16.md).
 
@@ -280,7 +283,7 @@ object tail and current control-flow boundary agree, prefer correcting the stale
 ledger span over editing already-matching C++ to reproduce an artificial cut.
 
 Compiler-profile fidelity is part of semantic reconstruction, not a byte-forcing
-knob. `configure_session_input_slots` is a reference case: compiling the natural
+knob. `ReplayStorage_reset_slots` is a reference case: compiling the natural
 retained C++ with `/GS-` removed the current SEH prologue and produced a 223-byte
 body, while the retained unit metadata required `/GS`; recompiling with the
 correct `enable_gs = true` profile produced the current 238-byte body exactly.
@@ -299,7 +302,7 @@ single address delta.
 `validation=address` still records canonical destination bytes in
 `reccmp-relocations.csv`; the field is not an arbitrary placeholder. This caught
 a bad provisional deque-destructor row while recovering
-`configure_session_input_slots`. Use the actual current target bytes at the
+`ReplayStorage_reset_slots`. Use the actual current target bytes at the
 validated destination even when semantic address identity, rather than literal
 contents, is the reason the relocation is accepted.
 
@@ -395,7 +398,7 @@ objects and reports stay under `.analysis/`.
 A focused replay looks like:
 
 ```bash
-python3 scripts/rank_retained_exact.py \
+scripts/repo-python scripts/rank_retained_exact.py \
   --only-unconfigured \
   --name build_oriented_box_and_descriptor \
   --reuse-cache
@@ -425,7 +428,7 @@ global.
 
 Caller-side width is part of reconstruction. `is_y_at_or_below_stage_surface`
 remains an independently exact `int`-returning helper, but the current
-`update_common_fighter_state_window` tests only `AL`. Expressing the narrowing
+`update_air_recovery` tests only `AL`. Expressing the narrowing
 at that call site and replacing its stale 1.06 input-gate absolute with the
 verified current `g_battle_input_gate` made the full 339-byte caller exact.
 Changing the shared callee's return type would have been an ABI guess, not a
@@ -464,15 +467,14 @@ evidence explains them.
 
 Authored ownership is a separate acceptance dimension from code-byte identity.
 The retained `create_collision_list_node` implementation structurally ranks
-`0x00421F30` with zero non-relocation mismatches, but that current helper has
-dozen-scale cross-subsystem container callers and no class-specific ownership
-chain yet. It therefore remains origin-review pending. The neighboring
-`create_collision_list_sentinel` is different: exact `initialize_collision_list`
-stores the result from `0x00435E50` as its list sentinel, and accepted roster
-manager units independently reference the same helper. That current identity
-chain plus a fresh 26/26 compare is sufficient for authored promotion. Never
-turn a comparator success into an authored-origin claim without independent
-ownership evidence.
+`0x00421F30` with zero non-relocation mismatches, but that helper has
+dozens of container callers across subsystems and no class-specific owner. It
+was later classified as the compiler-generated `std::list<void*>::_Buynode`.
+Its neighbor at `0x00435E50` (`std_list_sentinel_buy_node`) was first promoted
+as authored because exact callers store its result as their list sentinel and it
+compared 26/26. That was wrong too: it is VC8's own sentinel allocation, and the
+origin ledger now excludes it. Neither a comparator success nor an exact caller
+proves authored origin.
 
 A target-proved aggregate global may legitimately accumulate additional field
 addends as sibling authored functions are recovered. The DirectSound base at
@@ -547,7 +549,7 @@ EnterCriticalSection and `0x0040AC40` calls LeaveCriticalSection after identical
 and let the ordinary comparator prove each wrapper 11/11.
 
 A field-layout migration should be corroborated by independent current use before
-changing a retained struct. `copy_session_field_6c8_if_unset` decompiles at
+changing a retained struct. `CNetworkBase_mark_replay_end` decompiles at
 `0x00426160` as a guarded `+0x6C0 <- +0x6D8` copy. Its caller first obtains the
 object through the exact network-session getter and then repeats that same guarded
 copy inline on another path. Moving the two retained fields by `+0x10` is therefore
@@ -571,12 +573,12 @@ sequences and the exact two-fighter loop establish the complete extents.
 
 When an old row already says a longer contiguous span was exact, treat that span
 as a strong boundary hypothesis rather than reusing the shorter body-set size.
-`consume_counter_484_steps` is 149 bytes rather than the old 138-byte body row,
+`Character_crush_spirit_orbs` is 149 bytes rather than the old 138-byte body row,
 and `advance_menu_item_wave` is 147 rather than 137. Fresh VC8 section tails,
 current control flow, and canonical comparison all agree on those complete
 lengths.
 
-Historical row size can lag even its own earlier evidence. Both fighter reset rows recorded 127/219 bytes while their old evidence already cited exact 130/222-byte contiguous spans; `consume_counter_484_steps` similarly recorded 138 while citing 149, and `advance_menu_item_wave` recorded 137 while citing 147. Current IDA semantics plus fresh VC8 section tails reproduce 130/222/149/147 exactly. When migrating retained exact source, parse the evidence text and object tail as well as the CSV size column.
+Historical row size can lag even its own earlier evidence. Both fighter reset rows recorded 127/219 bytes while their old evidence already cited exact 130/222-byte contiguous spans; `Character_crush_spirit_orbs` similarly recorded 138 while citing 149, and `advance_menu_item_wave` recorded 137 while citing 147. Current IDA semantics plus fresh VC8 section tails reproduce 130/222/149/147 exactly. When migrating retained exact source, parse the evidence text and object tail as well as the CSV size column.
 
 Identical-code folding does not make class ownership unknowable when a current vtable names the shared address. `CFileReader` vtable `0x006C0F34` directly points its seek slot at `0x00407C50` and its scalar-deleting-destructor slot at `0x0041B890`; the neighboring slots are already accepted reader methods. `0x00407C50` may also serve a writer through ICF, but one tracked binary function can truthfully be the shared implementation used by the reader. Current SetFilePointer/CloseHandle IAT semantics plus the vtable chain allow 25/25 and 45/45 exact promotion without pretending the bodies are class-unique.
 Six-byte global getters are the opposite of a useful structural clone family.
@@ -601,7 +603,7 @@ remote chunks.
 
 IDA tail-chunk ownership can hide a complete source-level function from candidate scanners. Exact wrappers `0x0046AF90` and `0x0046AFA0` load `g_fighter_phase_context` and tail-jump to `0x00464630` and `0x00464780`. IDA attaches each destination as a wrapper chunk, but the destinations are complete RET-terminated 323-byte and 187-byte bodies. Fresh `FighterPhases.cpp` emits sections of exactly those sizes with zero non-relocation mismatches, and canonical relocation replay is 323/323 and 187/187. Add such target-backed boundaries to `functions.csv`; do not mutate IDA merely to make its function list match the tracked ledger. Candidate-ranking tools that enumerate only standalone IDA functions will miss this class of exact source.
 
-Vtable ownership is also the preferred way to resolve scalar-deleting-destructor clone ties. Current vtables identify `CMenuResult @ 0x00447890`, `CProfileMenu @ 0x0044D6E0`, and `CEffectSprite @ 0x0041F6F0`; fresh VC8 produces exact 30/30, 30/30, and 31/31 wrappers. A structurally similar candidate is not a substitute for the class vtable edge. The `CProfileMenu` 422-byte primary destructor remains deliberately non-exact: its member offsets agree, but standalone VC8 differs in SSO free-register allocation and one member-dtor schedule, so the exact scalar wrapper does not justify forcing the primary destructor.
+Vtable ownership is also the preferred way to resolve scalar-deleting-destructor clone ties. Current vtables identify `CMenuResult @ 0x00447890`, `CProfileMenu @ 0x0044D6E0`, and `CEffectSprite @ 0x0041F6F0`; fresh VC8 produces exact 30/30, 30/30, and 31/31 wrappers. A structurally similar candidate is not a substitute for the class vtable edge. The exact scalar wrapper said nothing about the `CProfileMenu` 422-byte primary destructor, which then still differed in SSO free-register allocation and one member-dtor schedule; it was matched later in `cross-v106a-profile-menu-scalar-dtor`.
 
 Small retained absolute-address getters are best migrated as semantic globals, not rewritten constants. Current accepted callers establish `g_game_mode`, `g_match_setup`, `g_game_config`, and `g_score_data`; replacing the stale 1.06 absolutes with extern objects leaves ordinary DIR32 relocations and makes all four six-byte getters exact.
 
@@ -629,7 +631,7 @@ At this checkpoint, 15 already-exact source TUs regenerated standard-library fin
 
 A second generated-origin lane covers the current spell tree. Tracked `scripts/probes/spell_tree.cpp` emits six `SpellRecordView` `std::_Tree` COMDATs matching `_Lrotate @ 0x0042C9E0`, `_Max @ 0x0042CA30`, `_Rrotate @ 0x0042CA70`, `const_iterator::_Dec @ 0x004329B0`, `find @ 0x00432C40`, and `insert @ 0x00433890` (615 bytes total). `config/vc8-generated-spell-tree-origin-anchors.toml` applies the same SHA-pinned compiler, relocation-form, coverage, boundary, and full-inventory uniqueness checks. Their authored parser/lookup callers do not make the templates authored; compiler ownership is established by the regenerated COMDATs themselves.
 
-The same probe also proves the current 249-byte checked-vector copy constructor at `0x00461420` and 123-byte `std::_Construct<PatGroup>` at `0x00461940` are compiler-generated. The copy constructor's generated section is 250 bytes because VC8 emits one terminal `INT3` alignment byte; its first 249 relocation-masked bytes are exact, and the target is followed by `INT3` padding. `_Insert_n @ 0x00461640` and `_Assign_n @ 0x00461A30` are semantically the corresponding VC8 template machinery, but their generated bytes still depend on the incomplete nested `PatRecord88` model, so they remain review-pending rather than being excluded on prose alone.
+The same probe also proves the current 249-byte checked-vector copy constructor at `0x00461420` and 123-byte `std::_Construct<PatGroup>` at `0x00461940` are compiler-generated. The copy constructor's generated section is 250 bytes because VC8 emits one terminal `INT3` alignment byte; its first 249 relocation-masked bytes are exact, and the target is followed by `INT3` padding. `_Insert_n @ 0x00461640` and `_Assign_n @ 0x00461A30` are semantically the corresponding VC8 template machinery, but their generated bytes depended on the then-incomplete nested `PatRecord88` model, so they stayed in review until that evidence existed. Both are now excluded as compiler-generated.
 
 The neighboring roster-manager destructor family illustrates a separate batch rule. Template identity comes from the current class vtable and class-specific member destructor edges, not from normalized clone order. Fourteen 100-byte `TObjectManagerBase<ClassObject,CharacterObject>` destructors compile exact after each current SEH handler and `CHandleManagerEx<ClassObject>` destructor destination is independently reconciled. Apparent fixed address offsets are not evidence: the comparator caught provisional handler/member-dtor mappings before promotion.
 
@@ -643,28 +645,28 @@ Current target evidence forced several natural C++ corrections before all 1075 b
 
 ### Nested PAT value lifetimes
 
-`PatRecord88_construct @ 0x00460F90` plus `PatRecord88_destroy @ 0x0045FFD0` are a useful bridge between authored lifetime code and generated checked-STL helpers. Current IDA proves the `FrameData` base plus nested `vector<LocalAabb>`/`vector<LocalAabb*>` ownership, and natural `/GS` C++ matches 300/300 for construction and 515/515 for destruction. The base constructor is not six independent assignments: target stores prove `memset(&raw_04, 0, 0x14)`, then the byte `tag_14 = 0`, then `optional_mode_payload_18 = 0`. A 0x18-byte memset is semantically tempting but moves the +0x18 write before the byte store and fails exact comparison. Destruction similarly needs the observed unsigned-index traversal and explicit null guards; an iterator loop or unconditional delete changes checked-STL scheduling. Recompile a minimal tracked nested-vector probe to classify adjacent template machinery: the 88-byte `vector<LocalAabb>::erase @ 0x0045FBD0` has an inventory-unique relocation-masked fingerprint under the SHA-pinned VC8 compiler and is excluded by the generated-origin rule. Keep authored lifetime exactness and compiler-helper origin as separate evidence paths.
+`CharacterFrameData_construct @ 0x00460F90` plus `CharacterFrameData_destroy @ 0x0045FFD0` are a useful bridge between authored lifetime code and generated checked-STL helpers. Current IDA proves the `FrameData` base plus nested `vector<LocalAabb>`/`vector<LocalAabb*>` ownership, and natural `/GS` C++ matches 300/300 for construction and 515/515 for destruction. The base constructor is not six independent assignments: target stores prove `memset(&raw_04, 0, 0x14)`, then the byte `tag_14 = 0`, then `optional_mode_payload_18 = 0`. A 0x18-byte memset is semantically tempting but moves the +0x18 write before the byte store and fails exact comparison. Destruction similarly needs the observed unsigned-index traversal and explicit null guards; an iterator loop or unconditional delete changes checked-STL scheduling. Recompile a minimal tracked nested-vector probe to classify adjacent template machinery: the 88-byte `vector<LocalAabb>::erase @ 0x0045FBD0` has an inventory-unique relocation-masked fingerprint under the SHA-pinned VC8 compiler and is excluded by the generated-origin rule. Keep authored lifetime exactness and compiler-helper origin as separate evidence paths.
 
 ### Semantic sign-bit predicates and VC8 AND/TEST folding
 
-`test_aabb_against_descriptor_shape @ 0x0046B7B0` demonstrates a narrow acceptable code-generation correction. The target computes four signed separating-axis overlap terms, ANDs them together, then performs `test reg, reg; js`. A direct `overlap >= 0` spelling let standalone VC8 fold the last overlap expression into a different TEST operand even though the result was equivalent. Expressing the same real condition as `(static_cast<unsigned>(overlap) & 0x80000000u) == 0` preserves the stored 32-bit aggregate, causes the natural VC8 AND chain and `test/js`, and makes all 248 bytes exact. This is not license to test arbitrary bits for code shape: use it only when current semantics independently prove that the sign bit of the computed value is the branch predicate.
+`test_aabb_against_rotated_box @ 0x0046B7B0` demonstrates a narrow acceptable code-generation correction. The target computes four signed separating-axis overlap terms, ANDs them together, then performs `test reg, reg; js`. A direct `overlap >= 0` spelling let standalone VC8 fold the last overlap expression into a different TEST operand even though the result was equivalent. Expressing the same real condition as `(static_cast<unsigned>(overlap) & 0x80000000u) == 0` preserves the stored 32-bit aggregate, causes the natural VC8 AND chain and `test/js`, and makes all 248 bytes exact. This is not license to test arbitrary bits for code shape: use it only when current semantics independently prove that the sign bit of the computed value is the branch predicate.
 
 ### Wider historical source hypothesis queues
 
 After the historical exact-source pool is exhausted, `scripts/rank_retained_exact.py` accepts repeatable `--historical-status` filters such as `implemented` and `compiles`. This only widens the archaeology queue; it never upgrades evidence. Current candidate identity, boundary/ABI review, target-backed relocation reconciliation, and canonical zero-difference comparison remain mandatory before authored promotion.
 ### Zero-body-diff resource loaders
 
-A retained function with zero non-relocation differences is still only a candidate until current service and data identities are reconciled. `load_indexed_character_wave_resources @ 0x0045F680` is the reference: current IDA proves `record_key_330 -> 0x0043BF80`, the NUL-terminated `data/se/%s/%03d.wav` literal at `0x006C2B20`, `wsprintfA`, wave-service object `0x00702288`, loader `0x00401AF0`, and Fighter handle array `+0x164`. The natural retained `/GS` C++ then compares 132/132 exact without source changes. Prefer this relocation-reconciliation path over source shaping whenever the non-relocation body is already identical.
+A retained function with zero non-relocation differences is still only a candidate until current service and data identities are reconciled. `load_character_sounds @ 0x0045F680` is the reference: current IDA proves `record_key_330 -> 0x0043BF80`, the NUL-terminated `data/se/%s/%03d.wav` literal at `0x006C2B20`, `wsprintfA`, wave-service object `0x00702288`, loader `0x00401AF0`, and Fighter handle array `+0x164`. The natural retained `/GS` C++ then compares 132/132 exact without source changes. Prefer this relocation-reconciliation path over source shaping whenever the non-relocation body is already identical.
 
 ### Implicit copy construction as compiler-origin evidence
 
 `PatRecord88` demonstrates why explicit padding fields are dangerous during both matching and origin review. Current `0x00460C90` calls an out-of-line `FrameData` copy constructor, copies the real scalar members, then copy-constructs the three checked vectors. A pinned VC8 implicit derived copy constructor initially failed because the contract used raw byte-array members and inlined the base copy. Once current disassembly established the member widths, the two 2-byte holes at +0x3A/+0x4A were left as natural alignment gaps and `FrameData(FrameData const&)` was declared out-of-line. VC8 then generated a 311-byte copy constructor whose 283 non-relocation bytes match only `0x00460C90` in the corrected inventory. Classify it as `compiler_generated`; do not promote a historical “PatRecord copy helper” name to authored code.
 
-The same rule applies to `vector<LocalAabb>::operator= @ 0x00460AD0`: a tracked nested-vector probe generates the exact 317-byte section, with 289 non-relocation bytes and a unique current fingerprint. Conversely, candidate template helpers that are semantically plausible but fail exact section/fingerprint/uniqueness checks remain review-pending. A generated-COMDAT rule is intentionally evidence-hungry; never exclude by STL-looking decompilation alone.
+The same rule applies to `vector<LocalAabb>::operator= @ 0x00460AD0`: a tracked nested-vector probe generates the exact 317-byte section, with 289 non-relocation bytes and a unique current fingerprint. Conversely, a template helper that looks plausible but fails the exact section, fingerprint or uniqueness check stays in review. A generated-COMDAT rule is intentionally evidence-hungry; never exclude by STL-looking decompilation alone.
 
 ### Unused-this member ABI recovery
 
-A decompiler may show a source-level member as a free/stdcall-like function when the body never reads ECX. Do not repair that prototype from a single caller or to obtain a desired `mov ecx`. The spell CSV parser lane provides a target-backed test: `load_spell_csv_via_325b0 @ 0x00434300` and `load_spell_csv_via_32e20 @ 0x00434A10` both restore the owning `SpellDataOwner*` into ECX immediately before their parser calls, and independent caller `0x00434AC0` does the same before `0x004343A0`. With the parser declarations and definitions modeled as real `SpellDataOwner` members, VC8 naturally emits the missing `mov ecx, esi`, preserves ESI across the null-owner branch, and both wrappers become 148/148 and 161/161 exact. Keep the parser bodies as ordinary members even if the optimizer never consumes `this`; call-site ABI plus canonical codegen is stronger evidence than an unused-register decompiler guess.
+A decompiler may show a source-level member as a free/stdcall-like function when the body never reads ECX. Do not repair that prototype from a single caller or to obtain a desired `mov ecx`. The spell CSV parser lane provides a target-backed test: `load_spell_csv @ 0x00434300` and `load_character_card_resources @ 0x00434A10` both restore the owning `SpellDataOwner*` into ECX immediately before their parser calls, and independent caller `0x00434AC0` does the same before `0x004343A0`. With the parser declarations and definitions modeled as real `SpellDataOwner` members, VC8 naturally emits the missing `mov ecx, esi`, preserves ESI across the null-owner branch, and both wrappers become 148/148 and 161/161 exact. Keep the parser bodies as ordinary members even if the optimizer never consumes `this`; call-site ABI plus canonical codegen is stronger evidence than an unused-register decompiler guess.
 
 ### Generated COMDAT clone equivalence groups
 
@@ -679,26 +681,26 @@ The family has multiple truthful source shapes, so do not force one generic swit
 Do not translate decompiler cross-jumps directly into source gotos. Sakuya and Marisa cases 9/50 both perform the same motion suffix after selecting different action ids. Writing that suffix in both source cases causes VC8 `/O2` to merge the duplicate tail naturally, producing the target shape where one case contains the full suffix and the other pushes its action id then jumps backward into it. Writing an explicit `goto common_motion` instead gave a different block order and a nonzero compare. This is compiler-owned deduplication, not permission to duplicate unrelated work merely to force bytes.
 ### Target-proved shared-success CFG shaping
 
-`try_dispatch_flagged_gate_actions_220_224 @ 0x00493B40` is a useful counterexample to blindly avoiding every source `goto`. The retained source already had the correct gates, actions, callees, and return values; canonical comparison differed only in four short-branch displacement bytes. Current 1.06a control flow proves that action 222 owns one consume-and-return path, action 220 owns a second counter/return path, and the 223/224 branches jump into the action-220 counter check. Expressing the already-proved positive success node explicitly in ordinary C++ preserves those three lifetimes, and VC8 emits the exact 258-byte target body.
+`try_ground_border_escape @ 0x00493B40` is a useful counterexample to blindly avoiding every source `goto`. The retained source already had the correct gates, actions, callees, and return values; canonical comparison differed only in four short-branch displacement bytes. Current 1.06a control flow proves that action 222 owns one consume-and-return path, action 220 owns a second counter/return path, and the 223/224 branches jump into the action-220 counter check. Expressing the already-proved positive success node explicitly in ordinary C++ preserves those three lifetimes, and VC8 emits the exact 258-byte target body.
 
 This does not weaken the no-shaping rule. Do not add a cross-edge merely because it improves bytes, and do not use dead conditions, fabricated state, register tricks, or assembly. First prove the edge and the distinct return/counter behavior from current target control flow; then choose the smallest truthful C++ topology that preserves it. Contrast this with Sakuya/Marisa event-tail deduplication, where an explicit source `goto` was *not* supported by distinct source semantics and produced the wrong block order.
 
 ### Generated list-node clone groups
 
-Raw or relocation-masked exactness does not establish authored ownership. `0x00421F30` was deliberately left review-pending even though a retained collision-list node helper reproduced its 51-byte shape, because current xrefs show broad container use. A tracked pinned-VC8 `std::list<void*>::_Buynode` probe now emits the same 51-byte body with only the `operator new` REL32 masked. Its complete 4,004-candidate fingerprint hit set is exactly `0x004129E0` and `0x00421F30`. Record such unavoidable generated clones as one manifest `equivalence_group`; the origin validator must reject the rule if any listed clone disappears or any unlisted clone appears. Do not promote a generic node helper merely because authored wrapper source can produce identical machine code.
+Raw or relocation-masked exactness does not establish authored ownership. `0x00421F30` was first left in review even though a retained collision-list node helper reproduced its 51-byte shape, because current xrefs show broad container use. A tracked pinned-VC8 `std::list<void*>::_Buynode` probe then emitted the same 51-byte body with only the `operator new` REL32 masked. Its complete 4,004-candidate fingerprint hit set is exactly `0x004129E0` and `0x00421F30`. Record such unavoidable generated clones as one manifest `equivalence_group`; the origin validator must reject the rule if any listed clone disappears or any unlisted clone appears. Do not promote a generic node helper merely because authored wrapper source can produce identical machine code.
 
 The same rule applies to teardown helpers reached from authored destructors. Current `0x00435EB0` is called by fourteen exact roster-manager destructors, but a minimal pinned-VC8 probe that explicitly destroys `std::list<void*>` emits a separate 72-byte `_Tidy` COMDAT whose complete body is canonical exact at that address; the actual generated `~list` is only a five-byte jump to `_Tidy`. Masking only the two operator-delete REL32 fields gives exactly two 72-byte inventory hits, `0x004023E0` and `0x00435EB0`. The first is independently used as a member-container teardown inside `CHandleManager<CWaveBuffer*>`, so the tracked origin manifest declares this exact pair as one equivalence group. Caller authorship is identity context, not ownership proof for a callee.
-Iku and Tenshi add two source-shaping lessons without any assembly. Iku's cases 8 and 134 each own a distinct three-float spawn argument array; declaring both before the switch preserves their real lifetime and naturally gives VC8 the target 0x18 stack frame. Iku also proves `0x00434E10` is an unused-`this` `EventSubobject130` member: all eight current call sites keep a `+0x130` receiver in ECX, and Iku reuses that receiver across the effect and pair-setting calls. Tenshi similarly uses one member view for `0x004359D0`; case 133 inherits ECX=`this` from switch entry while case 134 reloads ECX after prior calls clobber it. Both complete bodies are exact (1553/1553 and 1412/1412). Yukari case 156 remains blocked because the target contains a redundant self-compare branch that natural standalone VC8 deletes; do not add tautological source to force it.
+Iku and Tenshi add two source-shaping lessons without any assembly. Iku's cases 8 and 134 each own a distinct three-float spawn argument array; declaring both before the switch preserves their real lifetime and naturally gives VC8 the target 0x18 stack frame. Iku also proves `0x00434E10` is an unused-`this` `EventSubobject130` member: all eight current call sites keep a `+0x130` receiver in ECX, and Iku reuses that receiver across the effect and pair-setting calls. Tenshi similarly uses one member view for `0x004359D0`; case 133 inherits ECX=`this` from switch entry while case 134 reloads ECX after prior calls clobber it. Both complete bodies are exact (1553/1553 and 1412/1412). Yukari's bridge stalled at case 156, where the target keeps a redundant self-compare branch that VC8 deleted from the natural source of the time; it was matched later in `gpt-web-yukari-event-bridge`.
 ### Exact-caller convergence and translation-unit visibility
 
 When historical ranking reaches a cluster of standalone/LTCG scheduling blockers, invert the search: enumerate REL32 destinations already named by canonical-exact match units and rank review-pending targets by independent exact callers. This is identity evidence, not exactness evidence, but it can expose authored helpers whose retained-source row was missing. The shared event-state family is the reference: fourteen exact roster event bridges all call `0x004272B0`, `0x004272D0`, and `0x004272F0`, alongside the already exact `0x00427290`. Their common receiver and argument ABI plus current bodies establish one narrow `SharedEventState` layout; compiling that contract reproduces the four functions at 17/17, 17/17, 17/17, and 33/33. All fourteen callers must be replayed after consolidating the shared header.
 
-`set_shared_second_target @ 0x00476AD0` demonstrates that source visibility can reveal an original TU boundary. The truthful wrapper only forwards `(char,float)` to `SharedEventState::set_target_24_enabled_2d`. If the setter definition is present in the same TU, VC8 `/O2` inlines it and the object contains direct global+addend relocations, unlike the target. Compiling the wrapper as a separate TU with only the setter declaration visible naturally emits the target 26-byte out-of-line call. Preserve such a boundary in the match graph; do not replace it with `__declspec(noinline)`, compiler-option changes, or assembly when normal C++ TU separation explains the linked body.
+`force_camera_center_y @ 0x00476AD0` demonstrates that source visibility can reveal an original TU boundary. The truthful wrapper only forwards `(char,float)` to `BattleCamera::force_center_y`. If the setter definition is present in the same TU, VC8 `/O2` inlines it and the object contains direct global+addend relocations, unlike the target. Compiling the wrapper as a separate TU with only the setter declaration visible naturally emits the target 26-byte out-of-line call. Preserve such a boundary in the match graph; do not replace it with `__declspec(noinline)`, compiler-option changes, or assembly when normal C++ TU separation explains the linked body.
 
-The same exact-caller lane closed `EventSubobject130::set_global_pair @ 0x00434E10`. Its receiver is independently proved at Fighter `+0x130`, yet the body intentionally leaves ECX unused. Capturing exact-backed battle object manager `0x006FBCA0` as the real return value, writing its `+0x10C` field, reloading the global for `+0x110`, and returning the captured pointer reproduces all 34 bytes. A semantically meaningful value lifetime is acceptable; a local introduced only to select a register is not.
+The same exact-caller lane closed `Environment::set_background_offset @ 0x00434E10`. Its receiver is independently proved at Fighter `+0x130`, yet the body intentionally leaves ECX unused. Capturing exact-backed battle object manager `0x006FBCA0` as the real return value, writing its `+0x10C` field, reloading the global for `+0x110`, and returning the captured pointer reproduces all 34 bytes. A semantically meaningful value lifetime is acceptable; a local introduced only to select a register is not.
 ### Loader-zero UI globals and checked-list addends
 
-`has_ui_selection_state_changed @ 0x0043B6E0` and `set_ui_selection_state_tracking @ 0x0043FFB0` show how to recover exact helpers whose globals live in the PE virtual tail rather than initialized raw data. Current IDA establishes a dword state at `0x006FD290`, byte snapshot/fade values at `0x006FD046/0x006FD047`, and a checked `std::list<UiSelectionMenu*>` object at `0x006FD288`. The executable supplies zero initialization through loader-backed virtual `.bss`; do not reject these addresses merely because the file has no initialized payload bytes there. Canonical relocation entries should therefore identify the semantic symbols while recording loader-zero provenance.
+`has_menu_above_suspended @ 0x0043B6E0` and `set_menu_stack_suspended @ 0x0043FFB0` show how to recover exact helpers whose globals live in the PE virtual tail rather than initialized raw data. Current IDA establishes a dword state at `0x006FD290`, byte snapshot/fade values at `0x006FD046/0x006FD047`, and a checked `std::list<UiSelectionMenu*>` object at `0x006FD288`. The executable supplies zero initialization through loader-backed virtual `.bss`; do not reject these addresses merely because the file has no initialized payload bytes there. Canonical relocation entries should therefore identify the semantic symbols while recording loader-zero provenance.
 
 Preserve the container base and relocation addend separately. The target tracking helper reads the list sentinel pointer at `g_ui_selection_menu_stack + 4` (`0x006FD28C`), performs the two VC8 checked-iterator invalid-parameter guards, loads the final menu pointer, and tail-jumps to vslot `+0x04`. The match unit records the list symbol with addend `4`; introducing a standalone `g_ui_selection_menu_sentinel` absolute would lose the recovered object layout. With those identities, ordinary C-linkage source gives 88/88 exact, and the companion unsigned `(state - snapshot) > 0` predicate gives 24/24. Replay exact callers after moving repeated declarations into the shared header.
 
@@ -816,7 +818,7 @@ Exact `Menu::show_profile_result @ 0x0043F810` and target `0x00404D00` support a
 
 ### Let VC8 generate hidden iterator returns; never synthesize the stack
 
-A checked STL-like call can expose enough ABI to write truthful C++ even when the callee remains review-pending. At `0x00473050`, target code passes an iterator as two dwords `{owner,current}` and reserves a hidden 8-byte result pointer before calling `0x0043FC40`. Declaring an 8-byte iterator class/struct and a member `erase(iterator)` that returns the iterator by value makes pinned VC8 emit exactly that hidden-return convention. Use this source-level ABI reconstruction rather than inline assembly, manual stack manipulation, or copied call bytes.
+A checked STL-like call can expose enough ABI to write truthful C++ before the callee itself is classified. At `0x00473050`, target code passes an iterator as two dwords `{owner,current}` and reserves a hidden 8-byte result pointer before calling `0x0043FC40`. Declaring an 8-byte iterator class/struct and a member `erase(iterator)` that returns the iterator by value makes pinned VC8 emit exactly that hidden-return convention. Use this source-level ABI reconstruction rather than inline assembly, manual stack manipulation, or copied call bytes.
 
 For external target strings, distinguish address ownership from object-owned literal bytes. `data/bgm/st%02d.ogg @ 0x006C1590` is referenced through an undefined extern in the Arcade probe, so the comparator entry uses address validation and still verifies the canonical target bytes. Literal validation is appropriate only when the probe COFF section itself supplies the literal being selected.
 
@@ -896,9 +898,9 @@ For packed RGBA multiplication, `unsigned char` components promote to `int` befo
 
 `SystemEffectObject::update_state @ 0x00660A00` also demonstrates byte-significant source case order. Cases 0 and 2 contain a genuinely identical `alpha += 3; return` tail. Source order 2,1,0 makes VC8 keep the target case-2 copy and backward-cross-jump from case 0, yielding 248/248; order 0,1,2 keeps the other copy and yields 244 bytes. Case order is legitimate source structure when each case's behavior is independently target-proved; it is not permission to insert inert branches.
 
-### Keep semantically closed stack/register/constant blockers pending
+### A correct model can still leave stack, register or constant differences
 
-A correct type/layout model does not guarantee standalone allocation. System manager spawn `0x00458340` originally retained a 12-byte frame against target 8. This stop was closed on November 9 by the already-established four-byte texture value return: normal member sret lowering reuses the dead path slot and yields complete exact 125/125 without explicit argument aliasing. System acquire/link `0x00457110` is target-length with a callee-saved receiver permutation, while pool acquire `0x00456B70` has broader allocation drift. `CSpriteEx::finalize_render @ 0x00407AD0` closes the resource/D3D9 semantics but fresh VC8 pools 0.5 as double where the target uses a single-precision dword resident on the x87 stack. Do not solve these with parameter-slot aliasing, volatile, fake locals, register variables, hand-evaluated vtables, or assembly; preserve the semantic recovery as a future TU/LTCG/codegen lead.
+A correct type/layout model does not guarantee standalone allocation. System manager spawn `0x00458340` originally retained a 12-byte frame against target 8. This stop was closed on November 9 by the already-established four-byte texture value return: normal member sret lowering reuses the dead path slot and yields complete exact 125/125 without explicit argument aliasing. Three neighbors stalled the same way: system acquire/link `0x00457110` on a callee-saved receiver permutation, pool acquire `0x00456B70` on wider register allocation, and `CSpriteEx::finalize_render @ 0x00407AD0` on 0.5 being pooled as a double. All three are now exact (`exact-first-system-effect-tracked-acquire`, `exact-first-system-effect-pool-acquire`, `exact-first-sprite-ex-finalize-render`); the last one builds with strict floating point. Keep the recovered semantics and look for a source, TU, floating-point or LTCG cause. Do not add parameter-slot aliasing, fake locals, register variables, hand-evaluated vtables or assembly.
 
 ### Use aggregate copy/clear operations when the target shows aggregate lifetime
 
@@ -929,7 +931,7 @@ The same wave closes `IDirect3DDevice9` slots 69/83/89 as
 0x00404750` is 137/137 from the cached sampler mode plus three normal
 `SetSamplerState` calls, and `draw_rect_int @ 0x00401260` is 51/51 from the
 member overload that converts four integer corners to float before forwarding
-to the still-pending float rectangle body.
+to the float rectangle body.
 
 ### Distinguish explicit false tails from preserved byte results
 
@@ -964,9 +966,11 @@ Do not treat `/fp:fast` or `/fp:strict` as a generic fix for the neighboring
 primitive renderer `0x00401180`.  Default `/O2` promotes its `0.5f` arithmetic
 to a qword literal; fast/strict keep a dword but produce different x87 or
 integer-store schedules for the same two vertices.  None reproduces the full
-148-byte target.  Keep that body and the 395-byte float rectangle renderer
-pending until truthful TU/floating-point evidence appears; do not mix profiles,
-volatile constants, or synthetic temporaries to manufacture the target.
+148-byte target. That body and the 395-byte float rectangle renderer were
+matched later in `exact-first-line-primitive` and
+`exact-first-rectangle-primitive`
+([rectangle note](RECTANGLE_PRIMITIVE_2026_10_26.md)); both sources use
+`#pragma fenv_access(on)`.
 
 ### Recover Win32 wait-object lifetime from EH and stack storage
 
@@ -1014,22 +1018,18 @@ the target's call-expression structure. For
 `session->accept_match_setup(get_match_setup())`, VC8 selects the virtual member
 before evaluating the argument getter. For the player 2-input configuration
 calls, the target evaluates game-mode/match-setup arguments before resolving
-`get_player2_input()` as the receiver. Naming receiver/argument locals changes
+`get_replay_storage()` as the receiver. Naming receiver/argument locals changes
 that order and grows the body. Likewise, the state-1 result must be an explicit
 branch; a ternary lets VC8 strength-reduce it into non-target branchless
 arithmetic. Treat observable call evaluation order as source evidence, not as a
 license for comma-expression tricks or register forcing.
 
-### Stop at closed semantics when receiver/cross-jump scheduling remains different
+### Closed semantics can still leave receiver and cross-jump differences
 
-`CBattleSV::update @ 0x00426180` and `CBattleCL::update @ 0x00426380` now have
-closed network/renderer semantics and a natural source formulation whose first
-47 target bytes match exactly. Their later loop/common-tail receiver scheduling
-still differs under standalone VC8: target reuses the same session receiver
-across success/failure edges and places cross-jumps differently. Keep these two
-review-pending. Do not introduce fake member calls, volatile state, manual
-register variables, or synthetic control flow merely to make the final schedule
-match.
+`CBattleSV::update @ 0x00426180` and `CBattleCL::update @ 0x00426380` first matched
+only their opening 47 bytes: the target reuses one session receiver across the
+success and failure edges and places its cross-jumps differently. Both now
+match in `exact-first-battle-network-update`.
 
 ### Profile-menu switch bodies: trust the RET boundary, not the COMDAT tail
 
@@ -1051,15 +1051,14 @@ The only semantic differences are the target-owned Shift-JIS prompt suffixes at
 `0x0044C380/0x0044C710`.  Both functions use the same folded current EH handler
 at `0x006B8A58`; the folded handler is codegen evidence, not class identity.
 
-Keep adjacent near-matches pending rather than shaping registers or CFG.
-`update_profile_message @ 0x0043F6E0` has closed UI/input semantics but fresh
-ordinary C++ is 291 bytes versus target 298 because the target keeps integer one
-in a different register lifetime across several absolute UI-pointer loads.
-`CProfileMenu::update_primary @ 0x0044BCF0` has matching switch semantics but
-fresh body is 246 bytes versus target 256 because VC8 folds one true-return
-case into the default epilogue; natural case/default reorderings merely move the
-folded tail.  Do not use register variables, volatile, fake branches, or cloned
-returns to force either function.
+Two adjacent near-matches waited for the right control flow instead of register
+or branch shaping. `update_profile_message @ 0x0043F6E0` was 291 bytes against
+298, and `CProfileMenu::update_primary @ 0x0044BCF0` was 246 against 256 because
+VC8 folded a true-return case into the default epilogue. The first needed one
+trailing return reached by an else-if chain
+([source shapes](VC8_SOURCE_SHAPE_PATTERNS.md#patterns-that-produced-exact-matches)).
+Both now match, in `exact-first-profile-message-update` and
+`exact-first-profile-menu-primary`.
 
 ### Profile-menu file commits: hidden returns and caller-TU destructor visibility
 
@@ -1096,7 +1095,7 @@ The same TU reproduces seven Profile render/state facades exactly: message hide 
 
 `Menu::render_profile_player_slot @ 0x0043FAF0` is a caller-proven unused-this member: callers place their Menu-derived receiver in ECX, while the body uses the player argument and shared UI globals. Keep the member ABI even though the body ignores ECX. `Menu::render_profile_tiles @ 0x0043FB60` similarly reuses the already-established shared byte at `0x006FA88E`; do not manufacture a duplicate global simply because the older semantic name is battle-oriented.
 
-`CProfileMenu::commit_state_one @ 0x0044C110` extends the exact ProfileMenu file-commit TU to 621 bytes. Its exact caller build models a real local `ProfileMenuBaseData` lifetime under `/GS` and calls the target initialization and profile-writing bodies at `0x00432050` and `0x004317A0`. Those bodies' game-authored origins are independently reviewed, while the class label remains a source model and both standalone bodies are nonexact. The same caller-TU `MenuString28` temporary-destructor visibility is needed for the other file commits. Do not flatten that local object into raw storage or hand-code EH cleanup.
+`CProfileMenu::commit_state_one @ 0x0044C110` extends the exact ProfileMenu file-commit TU to 621 bytes. Its exact caller build models a real local `ProfileMenuBaseData` lifetime under `/GS` and calls the target initialization and profile-writing bodies at `0x00432050` and `0x004317A0`. Both bodies are exact in their own units, `exact-first-profile-defaults` and `cross-v106a-profile-data-writer`. The same caller-TU `MenuString28` temporary-destructor visibility is needed for the other file commits. Do not flatten that local object into raw storage or hand-code EH cleanup.
 
 ### Profile UI lifecycle: typed stack records and checked-list `back()`
 
@@ -1159,10 +1158,8 @@ vptr stores.
 Current vtables independently own `CProfileCharacterSelect` 0x288 and
 `CProfileKeyConfig` 0x330 layouts. CharacterSelect normal/scalar destructors
 are 164/164 and 30/30 exact; KeyConfig's scalar wrapper is 30/30 exact. The
-same truthful KeyConfig TU emits a 188-byte normal destructor whose semantics,
-length and member teardown are closed but one store/load scheduling swap
-remains. Keep that normal destructor review-pending rather than forcing the
-compiler merely because its scalar wrapper is exact.
+188-byte KeyConfig normal destructor first kept one store/load scheduling swap;
+it now matches in `cross-v106a-profile-submenu-lifetimes`.
 
 ### CDesignBase lifetime: owner width, implicit destruction, and alignment blockers
 
@@ -1172,7 +1169,7 @@ Special-member visibility is byte-significant here. A user-defined empty `CDesig
 
 The color-forwarding methods at `0x0040BFE0/0x0040C040/0x0040C0A0` walk `objects_14` and invoke `UiDesignObject` color slots. Standalone COFF emitted 74-byte register-only bodies; the linked contexts reproduce the target's 81-byte bodies with an EBP frame and 8-byte stack alignment. See `gpt-web-profile-render-list-color-runtime` and `gpt-web-design-base-render`. The [iterator audit](PROFILE_COLOR_ITERATOR_ABI_2026_10_21.md) explains why iterator size alone did not predict the frame: the checked iterator is 8 bytes but aligned to 4.
 
-`CMenuContinue`/`CMenuEnd` show how the exact base lifetime composes into derived UI objects. Their visible member prefix through 0x40 is natural: `Menu`, state byte, aligned `CDesignBase @ +8`, owner pointer `+0x3C`. Their six ctor/dtor/scalar bodies compile 160/114/30 and 157/120/30 exactly using ordinary virtual design load/cleanup, Menu base lifetime, target-owned paths and caller-backed unused-this member views. Do not treat that visible prefix as proof of the complete allocation extent: all current `CMenuEnd` new-sites allocate 0x44 before ctor `0x00445100`, so the trailing four bytes remain an unresolved layout question rather than padding to fabricate.
+`CMenuContinue`/`CMenuEnd` show how the exact base lifetime composes into derived UI objects. Their visible member prefix through 0x40 is natural: `Menu`, state byte, aligned `CDesignBase @ +8`, owner pointer `+0x3C`. Their six ctor/dtor/scalar bodies compile 160/114/30 and 157/120/30 exactly using ordinary virtual design load/cleanup, Menu base lifetime, target-owned paths and caller-backed unused-this member views. Do not treat that visible prefix as proof of the complete allocation extent: all current `CMenuEnd` new-sites allocate 0x44 before ctor `0x00445100`, so the current class declares the last four bytes as `unused_tail` and asserts the 0x44 size.
 
 ### CFileList/ProfileList/ReplayList: base extent, checked-byte flags, and import visibility
 
@@ -1192,7 +1189,7 @@ ReplayMenu gives two related branch/ABI references. `render @ 0x00446650` is 282
 
 `update_mode_state @ 0x00446590` is also a boundary-recovery example. Initial IDA attached it as a distant tail chunk of `CMenuReplay::update`, but the current dispatcher restores registers/ECX and tail-jumps into a chunk that immediately owns `push esi; push edi` and later four independent RET tails. Treat such a current control-flow/prologue/return closure as source-boundary evidence and add the candidate explicitly before comparing; do not merely compare an arbitrary interior address.
 
-Stop conditions from the same island are useful. `go_parent_directory @ 0x004398B0` recovers the real expression `char slash='/'` plus `string::find_last_of(&slash,npos,1)` and reaches 91/91, but standalone VC8 places `slash` at stack-slot byte +3 while target uses byte +0. `refresh_file_list` is 231/229 on zero/EBX allocation, and the 511-byte browse helper remains 559 because target shares one `/GS` epilogue while standalone VC8 duplicates return epilogues. `finalize @ 0x0043A590` later reached canonical exact (1,106/1,106 in `ff82bf31`). Do not use arrays/unions as stack-color levers, goto-only tail shaping, opaque owner padding, or register coercion for the remaining gaps.
+Stop conditions from the same island are useful. `go_parent_directory @ 0x004398B0` reached 91/91 bytes with `slash` at stack-slot byte +3 instead of +0, `refresh_file_list` was 231/229 on zero/EBX allocation, and the 511-byte browse helper was 559 because VC8 duplicated its `/GS` return epilogues. All three and `finalize @ 0x0043A590` are now exact (`exact-first-file-list-parent`, `gpt-web-replay-menu-refresh`, `exact-first-replay-menu-browse`). The parent-directory slot came from a by-value `char` parameter of an inlined helper, not from an array or union used as a stack-color lever.
 
 ### Profile-data and platform bootstrap: folded ownership, CFG source shape, and narrow COM views
 
@@ -1202,7 +1199,7 @@ Source branch topology can be recovered from target control flow without resorti
 
 COM-heavy platform code does not require inline assembly or hand-written machine bytes. For `initialize_direct_input @ 0x0040D360` and `initialize_keyboard_device @ 0x0040D560`, define narrow structs containing only the current observed vtable slots as typed `__stdcall` function pointers. Ordinary member-pointer dereference then reproduces the target `CoCreateInstance`, `Initialize`, `CreateDevice`, `SetDataFormat`, `SetCooperativeLevel`, and `Acquire` calls exactly (138 and 188 bytes). Treat the vtable indices, current caller chain, and actual PE constants as independent evidence. Read GUIDs, format descriptors, IAT cells, and localized error strings from the canonical PE; an initially plausible remembered DirectInput constant was wrong until target bytes corrected it.
 
-Stop when the remaining difference is not explained by a truthful source distinction. Module-directory init `0x0040D020` is 137/137 but differs only because standalone VC8 moves a real global context store across already-prepared GetModuleFileName arguments. DirectInput enumeration `0x0040D620` reaches the observed 80-byte temporary but calls helper `0x0040DE50` with an unresolved unused ECX plus EDX/stack arguments. Do not add volatile dependencies, fake locals, invented prototypes, inline assembly, or copied opcodes to close either gap.
+Stop when no truthful source distinction explains the remaining difference. Module-directory init `0x0040D020` once differed only in where VC8 placed a global context store, and DirectInput enumeration `0x0040D620` in the private arguments of helper `0x0040DE50`. Both are now exact, in `cross-v106a-application-bootstrap` and, linked with its real caller, `exact-first-application-bootstrap-linked`.
 
 ### Separate authored DirectInput runtime from generated vector machinery
 
@@ -1222,7 +1219,7 @@ manifest mapping to an anonymous-namespace member whose decorated name contained
 compiler hash `?A0x0fa9c17f`; a clean compile of unchanged semantics emitted a
 different private hash and the comparator correctly failed closed before
 comparing bytes. The callee is current
-`FighterSequenceEffect_reset_and_set_color @ 0x004652B0`, independently visible
+`SpellCutIn_start @ 0x004652B0`, independently visible
 in target code. Moving the narrow ABI-only `FighterSequenceEffectView`
 declaration into namespace `th105` produces a stable decorated symbol and keeps
 the function 154/154 exact. Do not use anonymous-namespace hash fragments as
@@ -1242,7 +1239,7 @@ Scalar-deleting destructors are safe batch progress only after class ownership i
 
 `decrement_fighter_timers_and_cleanup @ 0x0045E500` is a useful case where the retained source was semantically redundant rather than merely scheduled differently. The target tests `counter_558 >= 500`, enters the prepare/dispatch path only when `state_55a < 5 && state_72c != 2`, then performs the real counter update and returns; all other paths reach one later `state_55a >= 5` zeroing test before the common update tail. Writing the retained nested `if (counter >= 500) { if (state >= 5) ... else if (...) ... }` plus a second later `if (state >= 5)` preserves a redundant test that VC8 cannot fold into the target layout. Writing the single truthful compound success condition and real early update/return reproduces 470/470 naturally. Use target control flow to remove a logically redundant source condition when the resulting C++ says the same thing; do not encode target edges with artificial `goto` labels.
 
-The same function reinforces the unused-this rule. Current Fighter callers load ECX with the Fighter receiver before `0x004359F0`; the callee body ignores ECX and tail-forwards only its stack event id to `dispatch_indexed_event`. Modeling the wrapper as a narrow Fighter member, not a free/stdcall helper, naturally emits the target receiver reload in the caller. Call-site ABI plus an exact caller is stronger evidence than a decompiler prototype that discarded an unused register.
+The same function reinforces the unused-this rule. Current Fighter callers load ECX with the Fighter receiver before `0x004359F0`; the callee body ignores ECX and tail-forwards only its stack event id to `play_system_sound`. Modeling the wrapper as a narrow Fighter member, not a free/stdcall helper, naturally emits the target receiver reload in the caller. Call-site ABI plus an exact caller is stronger evidence than a decompiler prototype that discarded an unused register.
 
 ### Missed interior boundaries can close caller/callee islands
 
@@ -1288,7 +1285,7 @@ Checked-container spelling can encode real lifetimes rather than optimizer trick
 
 ### Shared vtables can expose both layout and source-partition boundaries
 
-The current animation hierarchy provides a compact batch-recovery reference. RTTI-owned `AnimationObject`, `AttackObject`, `CharacterObject`, and fifteen `CharacterObjectEx` vtables agree on the same physical sequence slots. That repeated ownership is stronger than historical naming: it fixes base setters `0x00435200/0x00435220`, AttackObject sequence overrides `0x0045BFE0..0x0045C460`, and the four still-pending shared render slots. A narrow ABI view can therefore name only the observed `+0x13C..+0x170` state without exposing unrelated roster-object fields.
+The current animation hierarchy provides a compact batch-recovery reference. RTTI-owned `AnimationObject`, `AttackObject`, `CharacterObject`, and fifteen `CharacterObjectEx` vtables agree on the same physical sequence slots. That repeated ownership is stronger than historical naming: it fixes base setters `0x00435200/0x00435220`, AttackObject sequence overrides `0x0045BFE0..0x0045C460`, and the four shared render slots. A narrow ABI view can therefore name only the observed `+0x13C..+0x170` state without exposing unrelated roster-object fields.
 
 Source lifetime remains byte-significant inside that proven layout. `apply_sequence_frame @ 0x0045C110` computes a checked index into 0x88-byte records. Writing `frame_150 = frame_158 = begin + index` preserves one EAX frame pointer while EDI remains the index, matching the target stores and 16-bit duration load; two separate assignments let VC8 retain the frame in EDI and emit a different 107-byte body. Prefer the source expression that states the real simultaneous publication rather than adding a dummy dependency.
 
@@ -1384,7 +1381,7 @@ stack/register shaping.
 
 `BattleObjectManager` provides a useful checked-STL identity rule. Its request list stores an 8-byte `{unsigned,float}` value, so VC8 allocates a 0x10-byte list node through target `_Buynode @ 0x00464B20`; its renderer/owned-object lists store pointers and allocate 0x0C-byte nodes through the body folded at `0x00435E50`. All three element types are trivially destructible, however, so their `_Tidy` specializations fold to the same `0x00435EB0` target. Do not flatten the source type merely because a teardown REL32 is shared. Constructor allocation extent, checked consumer access, and exact caller ownership are stronger specialization evidence.
 
-The same wave is a reminder to repair stale address-shaped method names before promotion. An older source called three methods `phase_465b00/70/d0`, but current exact caller `run_shared_battle_phase_sequence @ 0x0046BE30` physically reaches `0x00466980/0x004669F0/0x00466A50`; the `0x465Bxx` bodies are separate helpers. Rename the source to current-backed identities and replay the caller. Address history is a hypothesis, not a relocation contract.
+The same wave is a reminder to repair stale address-shaped method names before promotion. An older source called three methods `phase_465b00/70/d0`, but current exact caller `render_world_layers @ 0x0046BE30` physically reaches `0x00466980/0x004669F0/0x00466A50`; the `0x465Bxx` bodies are separate helpers. Rename the source to current-backed identities and replay the caller. Address history is a hypothesis, not a relocation contract.
 
 The manager constructor passes `0x00466CF0/0x004678D0` as stdcall thread entries. Each entry wraps a member loop with COM initialization and teardown. The render loop's call established the dispatcher's ABI at `0x00467380`; the dispatcher acquired its own 986-byte exact comparison later in `cross-v106a-battle-object-dispatch`.
 
@@ -1445,7 +1442,7 @@ locals, volatile, register annotations, or stack padding.
 ### Treat unconsumed residual registers as unknown, not return values
 
 Small leaf functions often leave a useful value in AX/EAX even when their
-authored contract is `void`. `Fighter_copy_action_word_176_to_174 @ 0x0045B250`
+authored contract is `void`. `Character_restore_health_to_max @ 0x0045B250`
 loads word +0x176 into AX and stores it to +0x174; current callers discard AX.
 Declaring the method as `short` based only on the residual register makes VC8
 zero-extend the word and fails at byte zero. A void member assignment emits the
@@ -1524,8 +1521,8 @@ The same wave illustrates a stopping rule for adjacent internals. Application
 `SoundHandleManager::lookup @ 0x00417800` is semantically simple, but its success
 path calls 0x00417A90 with the receiver in EAX, an original-TU/private optimized
 boundary. Exact callers prove the lookup identity; they do not license a fake
-`__fastcall`/standard member declaration. Leave that callee pending until a
-natural higher-level source reconstruction regenerates the private boundary.
+`__fastcall`/standard member declaration. The lookup is now exact in
+`exact-first-wave-handle-gain`.
 
 ### Let one exact TU close both authored code and generated ownership
 
@@ -1559,16 +1556,15 @@ reproducible.
 
 ### Configured comparisons and exact acceptance are separate
 
-`match-units.toml` describes how to build and compare functions, including
-pending candidates such as `CDesignBase::load @ 0x0040B000`. Exact replay
-selects accepted entries from `config/matches.csv`. Keep failed trial variants
+`match-units.toml` describes how to build and compare functions, including the
+package opener, which is not exact. Exact replay selects accepted entries from
+`config/matches.csv`. Keep failed trial variants
 out of the build graph unless they are needed for a reproducible comparison.
 
 `CMenuConnect::update_state_middle @ 0x00444490` once emitted 708 bytes
 against 699. Breaking from the switch cases to one trailing `return true`
-closed the residual in `exact-first-connect-join-state`. The old pending
-Yukari event bridge and Youmu control-mode examples are also now accepted,
-in `gpt-web-yukari-event-bridge` and `gpt-web-youmu-control-mode` respectively.
+closed the residual in `exact-first-connect-join-state`. Youmu's control mode, another old
+example, is accepted in `gpt-web-youmu-control-mode`.
 
 ### Keep pointer-origin witnesses stable when exact rows graduate
 
@@ -1591,7 +1587,7 @@ When the target loads one full integer constant and then publishes its low word 
 
 Keep scalar-deleting wrapper evidence separate from normal-destructor exactness.  `CharacterObject` vtable-owned wrapper `0x00492F70` is 30/30 from the existing constructor TU because the normal dtor is only declared there and remains out of line.  Supplying an artificial empty dtor definition lets VC8 inline it and changes the wrapper to 34 bytes.  Conversely, a truthful nontrivial lifetime restores the out-of-line call.  Accept the wrapper when its vtable ownership and bytes are exact without pretending the separately compared normal dtor is solved.
 
-For shared Fighter gates, repeated source predicates may be the original ownership that preserves compiler state.  `Fighter_try_dispatch_directional_action_208_210 @ 0x00478EE0` is 184/184 when three ordinary branches each retain `vertical_input_6b8 < 0`; VC8 keeps the first vertical value in EAX, retests it before later branches, and emits the shipped virtual-action tails.  Factoring the condition merely because it is redundant at the source level would erase useful target dataflow.
+For shared Fighter gates, repeated source predicates may be the original ownership that preserves compiler state.  `Character_try_directional_high_jump @ 0x00478EE0` is 184/184 when three ordinary branches each retain `vertical_input_6b8 < 0`; VC8 keeps the first vertical value in EAX, retests it before later branches, and emits the shipped virtual-action tails.  Factoring the condition merely because it is redundant at the source level would erase useful target dataflow.
 
 A giant switch's tables are compiler metadata. Youmu `+0x28 @ 0x00530200` ends
 at RET `0x0053953B`. Its four switch tables start at `0x0053953C` and end
@@ -1600,11 +1596,11 @@ are `0..226`, `301..546`, and `565..798`. Use those tables to diagnose case
 partitioning and shared tails. Verify their bytes with the complete code and
 relocations for acceptance, and count authored bytes through the reviewed RET.
 
-Do not use matching section length as compiler-profile proof.  `Fighter_add_phase_scaled_counter_558 @ 0x00478DF0` is the positive reference.  The old flat expression made ordinary `/O2` and `/fp:strict` hoist `scale_4D0` and emit 99 bytes; `/fp:fast` happened to emit 107 but reassociated the x87 operations and was correctly rejected.  The exact solution stays on pinned ordinary `/O2` and restores source evaluation lifetime: branch-local `double x=value; x*=constant; x*=scale_4D0` emits target `fild -> constant -> scale`, while the low branch remains `scale_4D0 * value` and emits `fld/fimul`.  The result is canonical **107/107**, proving that a source-shape fix, not profile hopping, was required.
+Do not use matching section length as compiler-profile proof.  `Character_charge_card_gauge @ 0x00478DF0` is the positive reference.  The old flat expression made ordinary `/O2` and `/fp:strict` hoist `scale_4D0` and emit 99 bytes; `/fp:fast` happened to emit 107 but reassociated the x87 operations and was correctly rejected.  The exact solution stays on pinned ordinary `/O2` and restores source evaluation lifetime: branch-local `double x=value; x*=constant; x*=scale_4D0` emits target `fild -> constant -> scale`, while the low branch remains `scale_4D0 * value` and emits `fld/fimul`.  The result is canonical **107/107**, proving that a source-shape fix, not profile hopping, was required.
 
 ### Giant shared switch roots: separate callable code, metadata, and physical case ownership
 
-`Fighter_update_common_action_state @ 0x004740C0` is a 10 KB shared root
+`Character_update_common_action_state @ 0x004740C0` is a 10 KB shared root
 called by larger roster functions. VC8 emits code, destination tables, and
 byte-index tables in the same `.text` section. The target callable ends at RET
 `0x004768AA`. Use that boundary for code accounting, and use the table topology

@@ -9,16 +9,16 @@ It does not change COFF comparison or authorize partial-function matches.
 The first accepted example is scene retirement `408870`,281/281, in
 `cross-v106a-application-scene-lifecycle`. Its ordinary COFF candidate is 278
 bytes; LTCG naturally emits the target's eight-byte-aligned dual-EBP frame.
-The same source's scene-handoff producer remains 189/148 nonexact.
+The same unit's scene-handoff producer `408080`, once 189 bytes against 148, is
+now exact as well.
 
 The second accepted example is packet-handle manager destruction `413820`,
 98/98, now in `exact-first-network-udp-lifetime`. Its ordinary COFF form is 97
 bytes. A genuine ordinary COFF `std::list<unsigned int>` instantiation linked
 before the CIL input preserves the shared list helper ABI while LTCG retains
-the packet deque's private ESI helper. The pool constructor `413780` and the
-owner constructor `412B10` are exact in the same unit. The owner destructor
-`412CC0` is not: the comparator rejects its multi-state cleanup FuncInfo, so
-compare that unit by address. See [the complete evidence](NETWORK_UDP_PACKET_POOL_2026_10_16.md).
+the packet deque's private ESI helper. The pool constructor `413780`, the
+owner constructor `412B10` and the owner destructor `412CC0` are exact in the
+same unit. See [the complete evidence](NETWORK_UDP_PACKET_POOL_2026_10_16.md).
 
 The third accepted example is shared handle-token release `405200`,167/167,
 in `cross-v106a-network-winsock-send-client`. Its genuine private EAX entry is
@@ -37,7 +37,7 @@ Texture dimension query `404E60` is complete 148/148 with the genuine handle
 lookup definition visible and its ordinary thiscall export preserved. The
 ordinary COFF query is 147 bytes. Already attested Kernel32 IAT data cells
 resolve the real VC8 GS-report helper; no static-lifecycle guard changes or
-ABS code providers are used. The lookup's independent probe remains nonexact.
+ABS code providers are used. The lookup itself is not compared here.
 
 
 ## Build and reference identity
@@ -223,19 +223,19 @@ build and comparison must use the same recorded parser version. pefile is
 pinned to 2024.8.26.
 
 ```bash
-python3 scripts/build.py --unit cross-v106a-application-scene-lifecycle --json
-python3 scripts/compare-linked-unit.py cross-v106a-application-scene-lifecycle --address 0x00408870 --json
-python3 scripts/build.py --unit exact-first-network-udp-lifetime --json
-python3 scripts/compare-linked-unit.py exact-first-network-udp-lifetime --address 0x00413820 --json
-python3 scripts/build.py --unit cross-v106a-network-winsock-send-client --json
-python3 scripts/compare-linked-unit.py cross-v106a-network-winsock-send-client --address 0x00405200 --json
+scripts/repo-python scripts/build.py --unit cross-v106a-application-scene-lifecycle --json
+scripts/repo-python scripts/compare-linked-unit.py cross-v106a-application-scene-lifecycle --address 0x00408870 --json
+scripts/repo-python scripts/build.py --unit exact-first-network-udp-lifetime --json
+scripts/repo-python scripts/compare-linked-unit.py exact-first-network-udp-lifetime --address 0x00413820 --json
+scripts/repo-python scripts/build.py --unit cross-v106a-network-winsock-send-client --json
+scripts/repo-python scripts/compare-linked-unit.py cross-v106a-network-winsock-send-client --address 0x00405200 --json
 ```
 
 The normal `build.py --compare`, existing-artifact comparison and accepted-unit
 replay dispatch to this path only for linked candidates. Mixed units still
 compare every configured function when requested, while the accepted-function
-replay selects only matching rows. The two-function example intentionally fails
-its full comparison because the producer remains nonexact. These PE units use
+replay selects only matching rows. A unit passes only when
+every function it lists compares exact. These PE units use
 the canonical CLI rather than a COFF-only object viewer.
 
 `tests/test_linked_pe.py` exercises named call replay, data width/identity,
