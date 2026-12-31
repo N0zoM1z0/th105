@@ -5,17 +5,18 @@ exposed 46 allowlisted operations through Factory-owned stdio and passed a
 read-only preflight. This records that session, not the identity of the
 database a later session opens.
 
-The metadata hash is canonical JP1.06a SHA256
-56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e,
-MD52ae711a6c92c4addbdbf526bc61d8e59, file size 3129344, base 400000. The
-independently retrieved entry point is 68B9D2. Factory labels this initial check
+The metadata matched the canonical Japanese 1.06a executable: SHA-256
+`56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`, MD5
+`2ae711a6c92c4addbdbf526bc61d8e59`, 3,129,344 bytes, base `0x00400000`. The
+independently retrieved entry point was `0x0068B9D2`. Factory labels this initial check
 metadata-only; it must not be reported as full mapped-byte verification.
 
-The same five 16-byte samples as scripts/check-ida-mcp.py were read from the
-database and compared with the pinned raw PE:401000,68B9D2,420000,570000,
-and 6B0000. All agree. This is sampled mapped-byte attestation, not a whole-image
-database byte scan. The inventory probe returns 401000 with provisional size 52;
-its 17 disassembly lines and nonempty decompilation work, as do callers/callees.
+The same five 16-byte samples as `scripts/check-ida-mcp.py` were read from the
+database and compared with the pinned raw PE: `0x00401000`, `0x0068B9D2`,
+`0x00420000`, `0x00570000` and `0x006B0000`. All agreed. This checks samples, not
+the whole mapped image. The inventory probe returned `0x00401000` with a
+provisional size of 52; its 17 disassembly lines, decompilation, callers and
+callees all worked.
 The byte-read fallback followed failed global-value queries for the code probe.
 
 The legacy repository bridge failed before connecting during that check

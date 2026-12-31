@@ -13,7 +13,8 @@ One private acquisition entry now serves the same four callers as the
 original Japanese 1.06a executable: wave load `0x00401B0E`, title texture load
 `0x00404CA3`, text texture creation `0x00404D12`, and the Design loader
 `0x0040B190`. The merged CSV link reaches the shared source in
-`src/assets/TextureTokenAcquire.cpp` from all four sites. Its complete EDI
+`src/assets/TextureTokenAcquire.cpp` (now
+[WaveHandlePool.cpp](../src/audio/WaveHandlePool.cpp)) from all four sites. Its complete EDI
 entry at `0x00405090` matches **364 bytes**, ten direct calls, four absolute
 fields, four INT3 bytes, and **79 EH bytes**. The three smaller callers match
 224, 99, and 111 bytes respectively. The shared release `0x00405200` matches

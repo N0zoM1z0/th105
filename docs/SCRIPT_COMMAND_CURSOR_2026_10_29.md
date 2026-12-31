@@ -1,5 +1,10 @@
 # CScript owns commands and a checked iterator
 
+> [!NOTE]
+> **Status update (2026-12-31):** `CScript_next_command` (`0x00405AC0`, 104
+> bytes) is exact in `exact-first-script-next-command`. The note below keeps
+> the results and names of its own date.
+
 The pending deque 014 contains CCommandBase pointers, not command factories.
 The three old runtime cells 028/02C/030 are one 12-byte VC8 checked deque iterator.
 ScriptCommandRegistry.hpp and ScriptLifecycle.cpp now model those actual types.

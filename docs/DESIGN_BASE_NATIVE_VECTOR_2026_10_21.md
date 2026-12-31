@@ -1,5 +1,10 @@
 # CDesignBase native vector and binary loader
 
+> [!NOTE]
+> **Status update (2026-12-31):** `CDesignBase_load` (`0x0040B000`, 2,666
+> bytes) is exact in `exact-first-csv-file-loading`. The note below keeps the
+> results and names of its own date.
+
 Target: original Japanese TH10.5 v1.06a, SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 This checkpoint corrects a member-ownership hypothesis and positively identifies

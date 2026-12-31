@@ -1,5 +1,10 @@
 # Actual CProfileKeyConfig owner
 
+> [!NOTE]
+> **Status update (2026-12-31):** `CProfileKeyConfig_capture_binding`
+> (`0x0044B540`, 790 bytes) is exact in `exact-first-profile-key-capture`. The
+> note below keeps the results and names of its own date.
+
 CProfileKeyConfig now uses the same declaration for construction, rendering,
 update and destruction. Its design 8 is shared CDesignBase; tiles 40/E8 are global
 CTile. The local design-load, tile-render and capture-call receiver views are

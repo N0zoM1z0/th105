@@ -1,5 +1,10 @@
 # Package archive loader, 2026-10-19
 
+> [!NOTE]
+> **Status update (2026-12-31):** `load_package_archive_impl` (`0x0041BA70`,
+> 629 bytes) is exact in `exact-first-csv-file-loading`. The note below keeps
+> the results and names of its own date.
+
 ## Observed target and boundary
 
 `load_package_archive_impl @0x0041BA70` is game archive policy, now mapped and

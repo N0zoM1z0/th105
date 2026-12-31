@@ -1,5 +1,11 @@
 # Common Fighter motion execution, October 17
 
+> [!NOTE]
+> **Status update (2026-12-31):** `Character_update_common_action_state`
+> (`0x004740C0`, 10,219 bytes) is exact in
+> `gpt-web-fighter-common-action-state`. The note below keeps the results and
+> names of its own date.
+
 The active major root is again `Fighter_update_common_action_state @ 004740C0`,
 10219 callable bytes used by all 15 roster action roots. This checkpoint adds a
 bounded native execution oracle and names one related animation-context field.

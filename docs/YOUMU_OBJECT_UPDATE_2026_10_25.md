@@ -1,5 +1,10 @@
 # YoumuObject complete update `0x0053CEA0`
 
+> [!NOTE]
+> **Status update (2026-12-31):** `YoumuObject_update_action_state`
+> (`0x0053CEA0`, 25,944 bytes) is exact in `exact-first-youmu-object-update`.
+> The note below keeps the results and names of its own date.
+
 ## Observed target facts
 
 This packet covers the original Japanese 1.06a executable only, SHA256

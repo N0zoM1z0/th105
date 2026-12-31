@@ -1,5 +1,11 @@
 # Shared CPU predicate audit, 2026-09-12
 
+> [!NOTE]
+> **Status update (2026-12-31):** `Character_update_default_cpu_action_policy`
+> (`0x005F1F80`, 15,910 bytes) is exact in
+> `gpt-web-default-cpu-action-policy`. The note below keeps the results and
+> names of its own date.
+
 ## Scope and acceptance
 
 Root `0x005F1F80`, 15,910-byte comparison extent, unit

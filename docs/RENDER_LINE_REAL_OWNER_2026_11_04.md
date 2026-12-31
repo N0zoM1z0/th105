@@ -1,5 +1,11 @@
 # Line and rectangle use the real render owner
 
+> [!NOTE]
+> **Status update (2026-12-31):** `CRenderer_draw_line` (`0x00401180`, 148
+> bytes) is exact in `exact-first-line-primitive`; `CRenderer_draw_rect`
+> (`0x004012A0`, 395 bytes) is exact in `exact-first-rectangle-primitive`. The
+> note below keeps the results and names of its own date.
+
 The line renderer `0x00401180` is now a method of the existing target-backed
 `RenderModeManager`, and rectangle `0x004012A0` calls that actual member instead
 of a duplicate receiver view. Their source declarations and emitted call use

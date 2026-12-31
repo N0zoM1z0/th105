@@ -1,5 +1,10 @@
 # Native font markup: complete parent source, nonexact
 
+> [!NOTE]
+> **Status update (2026-12-31):** `TextFont_parse_text_markup` (`0x00411FA0`,
+> 1,744 bytes) is exact in `exact-first-text-font-renderer`. The note below
+> keeps the results and names of its own date.
+
 `TextFont_parse_text_markup @ 0x00411FA0` now has genuine native C++ source in
 the actual font/text TU. Complete target 1744/463 instructions versus source
 1682/459 remains **nonexact+16**, full-source canonical 065cb3b3. All 8,640 bounded

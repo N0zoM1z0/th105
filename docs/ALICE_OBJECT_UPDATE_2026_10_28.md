@@ -1,5 +1,10 @@
 # AliceObject complete update, 2026-10-28
 
+> [!NOTE]
+> **Status update (2026-12-31):** `AliceObject_update_action_state`
+> (`0x004FCAB0`, 62,278 bytes) is exact in `exact-first-alice-object-update`.
+> The note below keeps the results and names of its own date.
+
 AliceObject_update_action_state @ 004FCAB0 now has a complete manual source
 hypothesis for 38 primary actions and the default. Whole canonical replay is
 **nonexact**. Structural agreement does not earn exact-byte credit.

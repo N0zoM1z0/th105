@@ -1,5 +1,11 @@
 # Default CPU decision root: ordered boundaries, October 17
 
+> [!NOTE]
+> **Status update (2026-12-31):** `Character_update_default_cpu_action_policy`
+> (`0x005F1F80`, 15,910 bytes) is exact in
+> `gpt-web-default-cpu-action-policy`. The note below keeps the results and
+> names of its own date.
+
 The [source-ownership follow-up](CPU_SOURCE_OWNERSHIP_2026_10_17.md) carries the
 latest source and canonical comparison. Sizes/hashes below identify their
 individual ordered-boundary checkpoints.

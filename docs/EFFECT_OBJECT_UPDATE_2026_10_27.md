@@ -1,5 +1,10 @@
 # EffectObject update, 0x00659AA0: complete nonexact source
 
+> [!NOTE]
+> **Status update (2026-12-31):** `EffectObject_update_state` (`0x00659AA0`,
+> 8,895 bytes) is exact in `exact-first-effect-object-update`. The note below
+> keeps the results and names of its own date.
+
 The entire 8895-byte EffectObject update now has a reproducible source hypothesis
 and focused unit. **It is not exact.** The selected candidate contains 8899
 callable bytes and 9350 complete emitted bytes, versus native 8895/9448. Canonical

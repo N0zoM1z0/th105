@@ -1,5 +1,11 @@
 # Default CPU policy 0: native instruction coverage
 
+> [!NOTE]
+> **Status update (2026-12-31):** `Character_update_default_cpu_action_policy`
+> (`0x005F1F80`, 15,910 bytes) is exact in
+> `gpt-web-default-cpu-action-policy`. The note below keeps the results and
+> names of its own date.
+
 Follow-up: the Aya policy-tail study
 adds a genuine seed for roll 100. The live `--selection-cases` command now runs
 16160 cases for rolls 0..100. The 16000-case measurements below describe the

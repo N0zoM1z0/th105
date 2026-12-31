@@ -1,5 +1,14 @@
 # Three complete nonexact source registrations
 
+> [!NOTE]
+> **Status update (2026-12-31):** `SpellDeck_parse_filtered_spell_csv`
+> (`0x00433B30`, 1,987 bytes) is exact in `exact-first-spell-filtered-csv`;
+> `Character_load_pat_data_and_palette_resources` (`0x00461B70`, 3,885 bytes)
+> is exact in `exact-first-fighter-pat-resources`;
+> `initialize_scene_resources` (`0x0043E2E0`, 3,722 bytes) is exact in
+> `exact-first-scene-resource-bootstrap`. The note below keeps the results and
+> names of its own date.
+
 Three existing target-backed complete source hypotheses are now tracked as
 source-present. Their fresh pinned-VC8 builds and whole-target audit results
 remain nonexact, so none contributes a matching function or byte:

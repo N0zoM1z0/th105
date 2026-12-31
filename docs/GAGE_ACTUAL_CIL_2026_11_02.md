@@ -1,5 +1,10 @@
 # Actual CGage linked context: full nonexact result, 2026-11-02
 
+> [!NOTE]
+> **Status update (2026-12-31):** `CGage_render` (`0x0041B3F0`, 1,010 bytes)
+> is exact in `gpt-web-gage-render`. The note below keeps the results and
+> names of its own date.
+
 The October 21 genuine CIL context stopped at an unqualified internal numeric
 literal. The current source now has actual CGage/CSprite ownership, and the
 linked comparator has independently validated numeric-literal and static-runtime

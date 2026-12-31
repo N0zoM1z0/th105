@@ -1,5 +1,10 @@
 # Font text entry: source and provider evidence
 
+> [!NOTE]
+> **Status update (2026-12-31):** `TextFontOwner_render_text` (`0x00412670`,
+> 326 bytes) is exact in `exact-first-text-font-renderer`. The note below
+> keeps the results and names of its own date.
+
 This checkpoint recovers complete source for the normal ECX/RET12 font text
 entry `0x00412670`, including both optional output pointers. It is
 **source-present, nonexact**: ordinary COFF is 326/326 bytes and 117 instructions,

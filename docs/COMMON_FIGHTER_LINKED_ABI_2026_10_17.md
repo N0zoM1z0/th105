@@ -22,7 +22,7 @@ the attested raw PE and compiler/linker output, with no database writes.
 
 The root's source-local20-byte container at+55C is now
 `std::deque<FighterSequenceSlot>`. The existing record has 98hex-byte stride.
-The actual SDK `operator[](unsigned)` reproduces target 4399C0's complete 94
+The actual SDK subscript operator (`unsigned` index) reproduces target 4399C0's complete 94
 bytes, including ordinary ECX receiver, stack index and RET4. Its canonical
 SHA-256 is
 `5e6d9bae7c00a857a51b7ca00c03b37c95e1986a9e389d56e35924b205f7491b`.

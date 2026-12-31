@@ -1,5 +1,11 @@
 # Shared Fighter root: typed virtual tails, October 16–17
 
+> [!NOTE]
+> **Status update (2026-12-31):** `Character_update_common_action_state`
+> (`0x004740C0`, 10,219 bytes) is exact in
+> `gpt-web-fighter-common-action-state`. The note below keeps the results and
+> names of its own date.
+
 The [October17 native-animation follow-up](COMMON_FIGHTER_NATIVE_ANIMATION_2026_10_17.md)
 contains the current sequence/frame execution controls. The earlier
 [native-motion record](COMMON_FIGHTER_NATIVE_MOTION_2026_10_17.md) covers its

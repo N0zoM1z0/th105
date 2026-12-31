@@ -1,5 +1,12 @@
 # Shared Fighter root: linked frame, switch and tail evidence
 
+> [!NOTE]
+> **Status update (2026-12-31):** `Character_update_common_action_state`
+> (`0x004740C0`, 10,219 bytes) is exact in
+> `gpt-web-fighter-common-action-state`; `CHandleManager_lookup_token`
+> (`0x00417800`, 196 bytes) is exact in `exact-first-wave-handle-gain`. The
+> note below keeps the results and names of its own date.
+
 Target observations below refer only to Japanese TH105 1.06a, executable
 SHA256 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 `Fighter_update_common_action_state @ 4740C0` is a shared dependency of all

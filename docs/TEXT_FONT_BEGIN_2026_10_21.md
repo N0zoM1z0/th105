@@ -1,5 +1,10 @@
 # Native ANSI font begin provider
 
+> [!NOTE]
+> **Status update (2026-12-31):** `TextFont_start_text_render` (`0x004119A0`,
+> 291 bytes) is exact in `gpt-web-text-font-color-linked`. The note below
+> keeps the results and names of its own date.
+
 `0x004119A0` now has complete genuine C++ begin source in the actual font
 traversal TU, alongside native end 411AD0. Ordinary VC8 naturally receives the
 begin font in **ESI**, with no stack arguments. Source is **nonexact 291/291**,

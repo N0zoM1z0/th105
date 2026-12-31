@@ -1,5 +1,10 @@
 # Native font accent provider: source and ESI contract
 
+> [!NOTE]
+> **Status update (2026-12-31):** `TextFont_draw_text_accent_dot`
+> (`0x00411DF0`, 417 bytes) is exact in `gpt-web-text-font-render`. The note
+> below keeps the results and names of its own date.
+
 The complete dot rasterizer `0x00411DF0` now has genuine source in the actual
 glyph/text TU. Its file-local typed C++ definition naturally receives the font
 in ESI and pops two coordinates, matching the observed target contract.

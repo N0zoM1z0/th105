@@ -1,5 +1,13 @@
 # Object helper controls and Komachi owner countdown
 
+> [!NOTE]
+> **Status update (2026-12-31):** `ReimuObject_dispatch_action_state_vslot28`
+> (`0x00496540`, 39,853 bytes) is exact in
+> `gpt-web-reimu-object-action-state`; `KomachiObject_spawn_burst_if_ordered`
+> (`0x005F9350`, 205 bytes) is exact in
+> `cross-v106a-character-object-effects`. The note below keeps the results and
+> names of its own date.
+
 This bounded follow-up selects **no new program source or exact function**.
 ReimuObject496540 keeps CPPc79f3975/canonicalf903cc32 and remains nonexact at
 49655F/+31. Komachi 5F9350 remains source-present:203 emitted bytes versus 205

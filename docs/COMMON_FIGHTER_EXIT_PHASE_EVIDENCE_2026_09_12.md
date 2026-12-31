@@ -1,5 +1,11 @@
 # Common Fighter: exit, switch and compiler-phase discriminators
 
+> [!NOTE]
+> **Status update (2026-12-31):** `Character_update_common_action_state`
+> (`0x004740C0`, 10,219 bytes) is exact in
+> `gpt-web-fighter-common-action-state`. The note below keeps the results and
+> names of its own date.
+
 ## Result and scope
 
 This follow-up stays on common Fighter `0x004740C0..0x004768AB`

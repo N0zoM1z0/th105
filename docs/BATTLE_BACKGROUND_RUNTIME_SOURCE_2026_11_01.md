@@ -1,5 +1,11 @@
 # Complete background-runtime source registration
 
+> [!NOTE]
+> **Status update (2026-12-31):**
+> `BattleObjectManager_update_background_runtime` (`0x00466F40`, 1,074 bytes)
+> is exact in `cross-v106a-battle-object-manager-runtime`. The note below
+> keeps the results and names of its own date.
+
 The existing BattleObjectManager::update_background_runtime_466f40 body is now
 formally source-present and authored, not exact. No C++ statement, header,
 compiler flag, helper implementation or source-control variant is changed.

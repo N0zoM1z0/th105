@@ -1,5 +1,10 @@
 # Result-menu initial texture ownership, JP1.06a
 
+> [!NOTE]
+> **Status update (2026-12-31):** `CMenuResult_ctor` (`0x00447690`, 502 bytes)
+> is exact in `cross-v106a-menu-result-update`. The note below keeps the
+> results and names of its own date.
+
 The retained CMenuResult constructor omitted initialization of texture_004.
 Native 4476CF explicitly stores zero before constructing the remaining members.
 The source now initializes that real handle in its member initializer list.

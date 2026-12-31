@@ -1,5 +1,10 @@
 # MarisaObject complete update, 2026-10-28
 
+> [!NOTE]
+> **Status update (2026-12-31):** `MarisaObject_update_action_state`
+> (`0x004BBE00`, 48,771 bytes) is exact in `exact-first-marisa-object-update`.
+> The note below keeps the results and names of its own date.
+
 `MarisaObject_update_action_state @ 004BBE00` now has a complete manual source
 hypothesis for all 41 primary actions and the default. It is **not exact**.
 The first complete compilation preceded source-property controls. No case,

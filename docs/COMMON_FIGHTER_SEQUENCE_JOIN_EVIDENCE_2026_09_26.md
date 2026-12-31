@@ -1,5 +1,11 @@
 # Common Fighter sequence join at actions 73, 75, and 88
 
+> [!NOTE]
+> **Status update (2026-12-31):** `Character_update_common_action_state`
+> (`0x004740C0`, 10,219 bytes) is exact in
+> `gpt-web-fighter-common-action-state`. The note below keeps the results and
+> names of its own date.
+
 ## Scope and target
 
 This bounded review concerns `CharacterEx::update_common_action_state @

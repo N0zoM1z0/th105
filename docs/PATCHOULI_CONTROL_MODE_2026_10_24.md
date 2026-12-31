@@ -1,5 +1,11 @@
 # Patchouli control mode: complete source and parked stack-layout residual
 
+> [!NOTE]
+> **Status update (2026-12-31):** `Patchouli_update_control_mode`
+> (`0x0051CB40`, 2,686 bytes) is exact in
+> `exact-first-patchouli-control-mode`. The note below keeps the results and
+> names of its own date.
+
 ## Result and reproduction
 
 Patchouli Fighter primary slot `+0x5C @0x0051CB40` now has complete source in

@@ -1,5 +1,10 @@
 # WeatherEffectObject update 663B70: complete nonexact source
 
+> [!NOTE]
+> **Status update (2026-12-31):** `WeatherEffectObject_update_state`
+> (`0x00663B70`, 4,381 bytes) is exact in `exact-first-weather-effect-update`.
+> The note below keeps the results and names of its own date.
+
 The entire 4381-byte target now has a complete compiling source hypothesis,
 src/battle/effects/WeatherEffectUpdate.cpp, configured as exact-first-weather-effect-update.
 It is **not exact**: source 4353 callable/full4730 versus native 4381/full4758.

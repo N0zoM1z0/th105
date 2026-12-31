@@ -1,5 +1,11 @@
 # Common Fighter: landing-owner recovery
 
+> [!NOTE]
+> **Status update (2026-12-31):** `Character_update_common_action_state`
+> (`0x004740C0`, 10,219 bytes) is exact in
+> `gpt-web-fighter-common-action-state`. The note below keeps the results and
+> names of its own date.
+
 ## Scope and current result
 
 This batch works only on shared `Fighter_update_common_action_state` at

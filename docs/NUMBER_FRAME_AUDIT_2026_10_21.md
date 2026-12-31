@@ -1,5 +1,10 @@
 # CNumber frame audit after the render matches
 
+> [!NOTE]
+> **Status update (2026-12-31):** `CNumber_render_floating` (`0x00415050`, 581
+> bytes) is exact in `gpt-web-design-number-render`. The note below keeps the
+> results and names of its own date.
+
 No new exact is accepted in this audit. The selected DesignNumberRender.cpp
 remains unchanged at SHA256
 `49d44f0e7bb236da792120d1d50347a4ab4be9d69a54270b5b1adf26ee5d0f04`.

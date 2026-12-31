@@ -1,5 +1,11 @@
 # Common Fighter diagnostic refresh and TH08 x87 reference, 2026-10-02
 
+> [!NOTE]
+> **Status update (2026-12-31):** `Character_update_common_action_state`
+> (`0x004740C0`, 10,219 bytes) is exact in
+> `gpt-web-fighter-common-action-state`. The note below keeps the results and
+> names of its own date.
+
 ## Canonical result and scope
 
 **Observed:** `CharacterEx::update_common_action_state`, durably mapped as

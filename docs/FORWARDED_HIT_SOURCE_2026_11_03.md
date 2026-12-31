@@ -1,5 +1,10 @@
 # Forwarded hit quantity source, 2026-11-03
 
+> [!NOTE]
+> **Status update (2026-12-31):** `CBattleManagerBase_apply_direct_damage`
+> (`0x0046C5B0`, 301 bytes) is exact in `exact-first-forwarded-hit-quantity`.
+> The note below keeps the results and names of its own date.
+
 The complete native hit-quantity routine at `0x46C5B0` is 301 bytes, SHA-256 `6744639bcb6d16e6df7e569fc02d712bf942c90a6f3a8590d427b72339bbc35a`, with 82 decoded instructions and `RET 0x18`. The exact AttackObject forwarding method calls it at `0x45C082`; both functions in that caller unit freshly replayed.
 
 The retained source covers conditional scratch reset, dynamic quantity scaling, counter and owner updates, possible health recovery, damage and terminal handling. The former manually indexed vtable call is replaced by the existing `CBattleManager` typed virtual interface. Both actual BattleManager vtables identify slot `+0x2C` as `0x472490`, the independently reviewed depletion callback. This is the same target-backed interface used by the existing general-hit resolver; no manual vptr access or custom calling convention remains in this function.

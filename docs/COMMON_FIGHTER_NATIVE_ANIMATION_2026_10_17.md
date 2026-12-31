@@ -1,5 +1,11 @@
 # Common Fighter native animation paths, October 17
 
+> [!NOTE]
+> **Status update (2026-12-31):** `Character_update_common_action_state`
+> (`0x004740C0`, 10,219 bytes) is exact in
+> `gpt-web-fighter-common-action-state`. The note below keeps the results and
+> names of its own date.
+
 `Fighter_update_common_action_state @ 0x004740C0` remains the active major
 root: 10,219 callable bytes shared by all 15 roster action roots. This batch
 executes the previously unmodeled animation dependencies of actions 73, 75

@@ -1,5 +1,10 @@
 # UdongeObject complete update, 2026-10-28
 
+> [!NOTE]
+> **Status update (2026-12-31):** `UdongeObject_update_action_state`
+> (`0x005D46C0`, 42,688 bytes) is exact in `exact-first-udonge-object-update`.
+> The note below keeps the results and names of its own date.
+
 `UdongeObject_update_action_state @ 005D46C0` has a complete manual source
 hypothesis for 31 primary actions and the default. It is **not exact**. The
 first complete body compiled before source controls; no partial branch or

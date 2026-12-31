@@ -1,5 +1,10 @@
 # Tenshi control mode: complete source and parked constant-promotion residual
 
+> [!NOTE]
+> **Status update (2026-12-31):** `Tenshi_update_control_mode` (`0x00649330`,
+> 2,973 bytes) is exact in `exact-first-tenshi-control-mode`. The note below
+> keeps the results and names of its own date.
+
 ## Result and reproduction
 
 Tenshi Fighter primary slot `+0x5C @0x00649330` now has complete source in

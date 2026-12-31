@@ -1,5 +1,11 @@
 # Shared manager prune: bounded negative controls
 
+> [!NOTE]
+> **Status update (2026-12-31):**
+> `CharacterObjectManagerBase_update_and_prune` (`0x0058BE10`, 207 bytes) is
+> exact in `gpt-web-character-object-manager-runtime`. The note below keeps
+> the results and names of its own date.
+
 This is a **nonexact** investigation, not additional authored progress.
 Source at checkpoint `38bf8c2` remains unchanged:
 `CharacterObjectManagerBaseRuntime::update_and_prune` in

@@ -1,5 +1,11 @@
 # CPU source ownership and dispatch recovery
 
+> [!NOTE]
+> **Status update (2026-12-31):** `Character_update_default_cpu_action_policy`
+> (`0x005F1F80`, 15,910 bytes) is exact in
+> `gpt-web-default-cpu-action-policy`. The note below keeps the results and
+> names of its own date.
+
 The active target remains `Fighter_update_default_cpu_action_policy @ 005F1F80`,
 15910 callable bytes in the SHA-pinned original Japanese 1.06a executable.
 This checkpoint changes two source properties in `CpuActionPolicies.cpp`.

@@ -1,5 +1,12 @@
 # Actual CSprite interface and rendering ownership
 
+> [!NOTE]
+> **Status update (2026-12-31):** `CSprite_set_texture_options` (`0x00406A90`,
+> 334 bytes) is exact in `exact-first-sprite-texture-options`;
+> `CSprite_render_rectangle` (`0x004070C0`, 153 bytes) is exact in
+> `exact-first-sprite-rectangle-render`. The note below keeps the results and
+> names of its own date.
+
 The global CSprite declaration now models all nine native virtual slots and
 its five observed float fields, rather than an opaque 20-byte tail. Three
 existing complete render definitions now belong directly to CSprite, not an

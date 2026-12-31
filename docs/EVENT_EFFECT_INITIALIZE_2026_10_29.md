@@ -1,5 +1,10 @@
 # Weather resources and stage-row initialization
 
+> [!NOTE]
+> **Status update (2026-12-31):** `WeatherScenery_initialize_resources`
+> (`0x0046A260`, 941 bytes) is exact in `exact-first-event-effect-initialize`.
+> The note below keeps the results and names of its own date.
+
 Native 46A260 has 941 bytes. Complete selected source now models the policy,
 but remains 946 bytes and is not exact. This batch adds no authored exact bytes.
 

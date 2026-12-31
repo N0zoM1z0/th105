@@ -1,5 +1,10 @@
 # Native font markup: real private ABI and delimiter control flow
 
+> [!NOTE]
+> **Status update (2026-12-31):** `TextFont_parse_text_markup` (`0x00411FA0`,
+> 1,744 bytes) is exact in `exact-first-text-font-renderer`. The note below
+> keeps the results and names of its own date.
+
 `TextFont_parse_text_markup @ 0x00411FA0` now naturally receives font in EDX
 and height output in ECX, with cursor/width output on the stack and RET 8.
 The selected definition is a genuine file-local stdcall in its real render

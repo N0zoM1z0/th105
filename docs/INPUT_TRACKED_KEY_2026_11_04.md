@@ -1,5 +1,10 @@
 # Input tracked-key registration
 
+> [!NOTE]
+> **Status update (2026-12-31):** `initialize_scene_resources` (`0x0043E2E0`,
+> 3,722 bytes) is exact in `exact-first-scene-resource-bootstrap`. The note
+> below keeps the results and names of its own date.
+
 `InputStateTableStorage::add_tracked_key` at `0x0040A6C0` matches all 202
 bytes of Japanese TH10.5 v1.06a. It scans the checked byte vector and appends
 only a missing key. Its 13 direct calls are all in the still-nonexact scene

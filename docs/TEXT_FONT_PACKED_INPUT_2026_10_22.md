@@ -1,5 +1,10 @@
 # Text rendering: restore the observed packed input read
 
+> [!NOTE]
+> **Status update (2026-12-31):** `TextFont_parse_text_markup` (`0x00411FA0`,
+> 1,744 bytes) is exact in `exact-first-text-font-renderer`. The note below
+> keeps the results and names of its own date.
+
 ## Complete renderer match at `0x00412670`
 
 The renderer now matches all **326 bytes** in `exact-first-text-font-renderer`.
