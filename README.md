@@ -40,6 +40,8 @@ and `Replay\` folders the game expects.
   the original rules. The launcher patches only the running process. Replays
   recorded this way stay in sync only when played back through the practice
   launcher, so use `Play TH105.cmd` for replays you want to share.
+- Run **`Practice Final Stage.cmd`** for the same protection with Story starting
+  at the chosen character's final stage. Play its replays back with it too.
 
 Setup notes:
 
@@ -47,8 +49,10 @@ Setup notes:
   if your Japanese installation has one. Fan translations use the same file
   name, and their text shows up garbled in this Japanese build, so leave those
   out. With only the 1.00 archives, the 1.06a code can crash in matches with
-  Youmu; the original executable does the same
-  ([details](docs/NATIVE_RUNTIME.md#build-and-run)).
+  Youmu, Tenshi and other fighters; the original executable does the same
+  ([details](docs/NATIVE_RUNTIME.md#build-and-run)). If a translated archive is
+  all you have, `python3 scripts/extract-patch-data.py SOURCE OUTPUT` copies only
+  its fighter, effect and sound data, and the text stays Japanese.
 - **Runtime.** The game needs the 32-bit `d3dx9_33.dll` from the
   [DirectX End-User Runtimes (June 2010)](https://www.microsoft.com/en-us/download/details.aspx?id=8109),
   like the original.

@@ -38,6 +38,21 @@ but its `youmu.pat` has action 311 and 254 actions against the base file's
 251. With it, 20 rounds of the same inputs ran without a crash. An official
 untranslated patch archive was not available to test.
 
+Story mode against Tenshi crashes the same way. When her charged shot
+(object 800) has three hits left, the 1.06a code moves it to sequence 5 and
+keeps the current frame. The base `tenshi.pat` ends at sequence 4, so the block
+wraps to sequence 0, which has one frame, and frames 1 and 2 fail the checked
+index in `AttackObject::apply_sequence_frame`. The pinned original fails there
+too with base data (return address `0x0064D090`). With the patch data, it and
+the rebuild made the same switch at those frames and kept running.
+
+Base data also lacks actions for 13 of the 15 fighters and the common effects
+160 to 165, which a card crush emits, so other matches can fail as well.
+[extract-patch-data.py](../scripts/extract-patch-data.py) writes a `th105c.dat`
+with only the fighter, effect and sound files of a translated one; text and
+menus then stay Japanese. It leaves out the patch's cost changes in
+`spellcard.cv1`, because those files also hold the translated text.
+
 On WSL, put the DATs on the Linux filesystem. An earlier build was still
 servicing 9P calls 28 seconds after stage confirmation with archives on
 `/mnt/d` (`build/game-link/run/play-diagnostic-hmv7055r/trace.log`).

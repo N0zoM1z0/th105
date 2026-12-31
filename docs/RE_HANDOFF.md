@@ -52,12 +52,16 @@ has SHA-256 `a34ae7b1…2fd099`, was built from `315a7770b`, and differs from th
 build checked on 2026-12-29 only in the PE timestamp.
 
 It is staged with [Play TH105.cmd](../scripts/windows/Play%20TH105.cmd) and the
-Japanese `th105a.dat` and `th105b.dat`. The available `th105c.dat` is a fan
-translation, so it is left out; the Japanese executable draws its GBK text as
-Shift-JIS. With that data, Story mode reached the first battle under Wine, and
-the five smoke replays matched the original on all 5,385 common frames. A Youmu
-match can still crash without patch data
-([native runtime](NATIVE_RUNTIME.md#build-and-run)).
+Japanese `th105a.dat` and `th105b.dat`. With those alone, Story mode reached the
+first battle under Wine and the five smoke replays matched the original on all
+5,385 common frames, but a Windows playthrough as Sakuya crashed against Tenshi.
+The original crashes there too: the 1.00 data lacks sequences and actions that
+1.06a uses ([native runtime](NATIVE_RUNTIME.md#build-and-run)).
+
+The local copy therefore also has a `th105c.dat` (SHA-256 `1a4ce26e…98ae836`)
+written by [extract-patch-data.py](../scripts/extract-patch-data.py): the
+fighter, effect and sound data of the fan-translated archive, without its text
+and menus. The ZIP contains no game data.
 
 [Practice TH105.cmd](../scripts/windows/Practice%20TH105.cmd) starts the game
 through [practice-launcher.cpp](../scripts/windows/practice-launcher.cpp), which
@@ -68,8 +72,13 @@ through up to 7,761 damage; player two still lost health in the three where they
 were hit. Emulating the patched sites for both sides and all nine game modes
 gave the expected result every time.
 
+[Practice Final Stage.cmd](../scripts/windows/Practice%20Final%20Stage.cmd)
+passes `--final-stage`: Story setup then skips every `story.csv` opponent but
+the last, on playback too, so its replays need the same command.
+
 The launcher pins the executable's SHA-256, the site addresses and
-`g_game_mode`. After a relink, find each `+0x174` write again in the new map and
+`g_game_mode`, plus the story setup call and the globals its stub reads. After a
+relink, find each `+0x174` write again in the new map and
 image, update the pins, and compile it with the pinned VC8:
 `cl /MT /O1 /EHsc /D_CRT_SECURE_NO_WARNINGS practice-launcher.cpp /link /MANIFEST:NO AdvAPI32.Lib /OUT:th105-practice.exe`.
 

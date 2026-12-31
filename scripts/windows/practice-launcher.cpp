@@ -34,7 +34,16 @@ const DWORD GameMode = 0x00723220;    // th105::g_game_mode
 const BYTE FirstNetworkMode = 4;      // GAME_MODE_NETWORK_SERVER
 const BYTE LastNetworkMode = 6;       // GAME_MODE_NETWORK_WATCH
 const DWORD PlayerIndexOffset = 0x334; // Character::player_index
-const SIZE_T StubStride = 64;
+const SIZE_T StubStride = 128;
+
+// Story setup reads the first opponent's row here, right after it opened the
+// character's story.csv: call StoryScenario::read_opponent_row.
+const DWORD OpponentRowCall = 0x00430961;
+const BYTE OpponentRowCallBytes[] = {0xE8, 0x6A, 0xA1, 0xFF, 0xFF};
+const DWORD ReadOpponentRow = 0x0042AAD0;
+const DWORD StoryScenarioPointer = 0x00723204; // th105::g_story_scenario
+const DWORD PageIndexOffset = 0x594;           // StoryScenario::page_index
+const DWORD PageCountOffset = 0x595;           // StoryScenario::page_count
 const char ExpectedSha256[] = "a34ae7b197fee1cf503b8c777c5b2bbb163c91e76317ca438dc5c78c7a2fd099";
 
 bool VerifyImage(HANDLE file)
@@ -73,7 +82,7 @@ bool VerifyImage(HANDLE file)
 
 bool MatchesMemory(HANDLE process, DWORD address, const BYTE *expected, SIZE_T size)
 {
-    BYTE actual[64];
+    BYTE actual[StubStride];
     SIZE_T count = 0;
     return size <= sizeof(actual) &&
            ReadProcessMemory(process, reinterpret_cast<LPCVOID>(address), actual, size, &count) &&
@@ -132,6 +141,67 @@ SIZE_T BuildStub(BYTE *stub, DWORD stubAddress, const HealthSite &site)
     return p - stub;
 }
 
+void PutRelative(BYTE *&cursor, const BYTE *stub, DWORD stubAddress, DWORD target)
+{
+    PutDword(cursor, target - (stubAddress + static_cast<DWORD>(cursor - stub) + sizeof(DWORD)));
+}
+
+// Read and drop every opponent row but the last, counting the pages as the
+// game would, then read the last row for real. This also applies to playback, so
+// that replays recorded from the final stage find the same opponent.
+SIZE_T BuildFinalStageStub(BYTE *stub, DWORD stubAddress)
+{
+    BYTE *p = stub;
+    *p++ = 0x57; // push edi
+    *p++ = 0xA1; // mov eax, [StoryScenarioPointer]
+    PutDword(p, StoryScenarioPointer);
+    *p++ = 0x0F; // movzx edi, byte ptr [eax + PageCountOffset]
+    *p++ = 0xB6;
+    *p++ = 0xB8;
+    PutDword(p, PageCountOffset);
+    BYTE *const next = p;
+    *p++ = 0x4F; // next: dec edi
+    *p++ = 0x7E; // jle last
+    BYTE *const toLast = p++;
+    *p++ = 0xFF; // push dword ptr [esp + 8], the destination side
+    *p++ = 0x74;
+    *p++ = 0x24;
+    *p++ = 0x08;
+    *p++ = 0xE8; // call ReadOpponentRow
+    PutRelative(p, stub, stubAddress, ReadOpponentRow);
+    *p++ = 0xA1; // mov eax, [StoryScenarioPointer]
+    PutDword(p, StoryScenarioPointer);
+    *p++ = 0xFE; // inc byte ptr [eax + PageIndexOffset]
+    *p++ = 0x80;
+    PutDword(p, PageIndexOffset);
+    *p++ = 0xEB; // jmp next
+    *p = static_cast<BYTE>(next - (p + 1));
+    ++p;
+    *toLast = static_cast<BYTE>(p - (toLast + 1));
+    *p++ = 0x5F; // last: pop edi
+    *p++ = 0xE9; // jmp ReadOpponentRow
+    PutRelative(p, stub, stubAddress, ReadOpponentRow);
+    return p - stub;
+}
+
+bool InstallFinalStagePatch(HANDLE process)
+{
+    if (!MatchesMemory(process, OpponentRowCall, OpponentRowCallBytes, sizeof(OpponentRowCallBytes)))
+        return false;
+    LPVOID block = VirtualAllocEx(process, NULL, StubStride, MEM_COMMIT | MEM_RESERVE,
+                                  PAGE_EXECUTE_READWRITE);
+    if (!block)
+        return false;
+    const DWORD stubAddress = reinterpret_cast<DWORD>(block);
+    BYTE stub[StubStride];
+    const SIZE_T size = BuildFinalStageStub(stub, stubAddress);
+    BYTE call[sizeof(OpponentRowCallBytes)] = {0xE8};
+    const DWORD distance = stubAddress - (OpponentRowCall + sizeof(call));
+    memcpy(call + 1, &distance, sizeof(distance));
+    return WriteCode(process, stubAddress, stub, size) &&
+           WriteCode(process, OpponentRowCall, call, sizeof(call));
+}
+
 bool InstallPracticePatch(HANDLE process)
 {
     for (int i = 0; i < SiteCount; ++i)
@@ -163,9 +233,10 @@ bool InstallPracticePatch(HANDLE process)
 int wmain(int argc, wchar_t **argv)
 {
     const bool checkOnly = argc == 2 && wcscmp(argv[1], L"--check") == 0;
-    if (argc != 1 && !checkOnly)
+    const bool finalStage = argc == 2 && wcscmp(argv[1], L"--final-stage") == 0;
+    if (argc != 1 && !checkOnly && !finalStage)
     {
-        fputs("Usage: th105-practice.exe [--check]\n", stderr);
+        fputs("Usage: th105-practice.exe [--check | --final-stage]\n", stderr);
         return 1;
     }
     wchar_t folder[MAX_PATH];
@@ -206,6 +277,7 @@ int wmain(int argc, wchar_t **argv)
         return 1;
     }
     const bool ready = InstallPracticePatch(child.hProcess) &&
+                       (!finalStage || InstallFinalStagePatch(child.hProcess)) &&
                        ResumeThread(child.hThread) == 1;
     CloseHandle(file);
     if (!ready)
@@ -216,6 +288,8 @@ int wmain(int argc, wchar_t **argv)
     else
     {
         printf("Player one invincibility enabled in process %lu.\n", child.dwProcessId);
+        if (finalStage)
+            puts("Story starts at the final stage.");
     }
     CloseHandle(child.hThread);
     CloseHandle(child.hProcess);
