@@ -40,3 +40,41 @@ recorded game-specific prefix/profile.
 Read-only source access to other registered games remains available through
 Factory for cross-reference. Shared tools do not grant writes to their mutable
 state. Ordinary analysis and source browsing do not require a full replay.
+
+## Wine setup for a standalone build
+
+On a fresh TH105 clone, install 32-bit-capable Wine and Python 3 as shown
+in [Play on Windows](../README.md#play-on-windows). The following commands
+attach the public Factory launcher and select TH105's dedicated Wine prefix.
+Run them once from the TH105 checkout. If your checkout is already provisioned,
+use its existing runtime configuration.
+
+```bash
+(
+  set -eu
+  test ! -e .tools/shared-runtimes.json
+  factory="$PWD/../touhou-reconstruction-factory"
+  if [ ! -d "$factory/.git" ]; then
+    git clone https://github.com/N0zoM1z0/touhou-reconstruction-factory.git "$factory"
+    git -C "$factory" checkout --detach 1a060dbd8de80b8afb0818615c0627dc019ae471
+  fi
+
+  wine_bin="$factory/.factory/shared-tools/wine/bin"
+  mkdir -p "$wine_bin"
+  for tool in wine winepath wineserver; do
+    test -x "/usr/bin/$tool"
+    if [ ! -x "$wine_bin/$tool" ]; then
+      ln -s "/usr/bin/$tool" "$wine_bin/$tool"
+    fi
+  done
+  ln -s "$(realpath "$factory/runtime/run.py")" .tools/factory-runtime.py
+
+  printf '{"schema_version":1,"repository_id":"th105","owner_token":"%s","wine_prefix":".tools/wine-msvc8","wine_arch":"win32"}\n' \
+    "$(cat /proc/sys/kernel/random/uuid)" > .tools/shared-runtimes.json
+  python3 -B scripts/shared_runtime.py --describe wine
+)
+```
+
+This setup supports the game build and exact replay. For headless Ghidra
+queries, provision the locked Ghidra and JDK installations through Factory
+([Factory provisioning](https://github.com/N0zoM1z0/touhou-reconstruction-factory/blob/main/docs/shared-runtimes.md)).
