@@ -44,6 +44,20 @@ const DWORD ReadOpponentRow = 0x0042AAD0;
 const DWORD StoryScenarioPointer = 0x00723204; // th105::g_story_scenario
 const DWORD PageIndexOffset = 0x594;           // StoryScenario::page_index
 const DWORD PageCountOffset = 0x595;           // StoryScenario::page_count
+
+// Story setup loads its first scenario page here. A page's script switches to
+// the next page's stage as it ends, so skipping pages also skips that switch.
+const DWORD FirstPageCall = 0x004309FC;
+const BYTE FirstPageCallBytes[] = {0xE8, 0x4F, 0x9D, 0xFF, 0xFF};
+const DWORD LoadNextStoryPage = 0x0042A750;
+const DWORD ChangeStage = 0x004314A0; // Environment::change_stage: stage in esi, fade in eax
+const BYTE PlayerCharacterOffset = 8; // MatchSetup::sides[0].character_key; setup is in ebx
+// The last Stage command before each character's final page, by CharacterIds.hpp.
+const BYTE FinalStages[] = {
+    5, 5, 5, 5, 5, 5, // Reimu, Marisa, Sakuya, Alice, Patchouli, Youmu
+    16, 5, 10, 5, 0,  // Remilia, Yuyuko, Yukari, Suika, Udonge
+    3, 0, 0, 5,       // Aya, Komachi, Iku, Tenshi
+};
 const char ExpectedSha256[] = "a34ae7b197fee1cf503b8c777c5b2bbb163c91e76317ca438dc5c78c7a2fd099";
 
 bool VerifyImage(HANDLE file)
@@ -184,22 +198,55 @@ SIZE_T BuildFinalStageStub(BYTE *stub, DWORD stubAddress)
     return p - stub;
 }
 
+// Enter the final page's stage, then load the page.
+SIZE_T BuildStageStub(BYTE *stub, DWORD stubAddress)
+{
+    BYTE *p = stub;
+    *p++ = 0x56; // push esi
+    *p++ = 0x8B; // mov esi, [ebx + PlayerCharacterOffset]
+    *p++ = 0x73;
+    *p++ = PlayerCharacterOffset;
+    *p++ = 0x0F; // movzx esi, byte ptr [esi + stages]
+    *p++ = 0xB6;
+    *p++ = 0xB6;
+    BYTE *stages = p;
+    p += sizeof(DWORD);
+    *p++ = 0x33; // xor eax, eax
+    *p++ = 0xC0;
+    *p++ = 0xE8; // call ChangeStage
+    PutRelative(p, stub, stubAddress, ChangeStage);
+    *p++ = 0x5E; // pop esi
+    *p++ = 0xE9; // jmp LoadNextStoryPage
+    PutRelative(p, stub, stubAddress, LoadNextStoryPage);
+    PutDword(stages, stubAddress + static_cast<DWORD>(p - stub));
+    memcpy(p, FinalStages, sizeof(FinalStages));
+    return p + sizeof(FinalStages) - stub;
+}
+
+bool RedirectCall(HANDLE process, DWORD address, DWORD target)
+{
+    BYTE call[5] = {0xE8};
+    const DWORD distance = target - (address + sizeof(call));
+    memcpy(call + 1, &distance, sizeof(distance));
+    return WriteCode(process, address, call, sizeof(call));
+}
+
 bool InstallFinalStagePatch(HANDLE process)
 {
-    if (!MatchesMemory(process, OpponentRowCall, OpponentRowCallBytes, sizeof(OpponentRowCallBytes)))
+    if (!MatchesMemory(process, OpponentRowCall, OpponentRowCallBytes, sizeof(OpponentRowCallBytes)) ||
+        !MatchesMemory(process, FirstPageCall, FirstPageCallBytes, sizeof(FirstPageCallBytes)))
         return false;
-    LPVOID block = VirtualAllocEx(process, NULL, StubStride, MEM_COMMIT | MEM_RESERVE,
+    LPVOID block = VirtualAllocEx(process, NULL, 2 * StubStride, MEM_COMMIT | MEM_RESERVE,
                                   PAGE_EXECUTE_READWRITE);
     if (!block)
         return false;
-    const DWORD stubAddress = reinterpret_cast<DWORD>(block);
+    const DWORD rowStub = reinterpret_cast<DWORD>(block);
+    const DWORD stageStub = rowStub + StubStride;
     BYTE stub[StubStride];
-    const SIZE_T size = BuildFinalStageStub(stub, stubAddress);
-    BYTE call[sizeof(OpponentRowCallBytes)] = {0xE8};
-    const DWORD distance = stubAddress - (OpponentRowCall + sizeof(call));
-    memcpy(call + 1, &distance, sizeof(distance));
-    return WriteCode(process, stubAddress, stub, size) &&
-           WriteCode(process, OpponentRowCall, call, sizeof(call));
+    return WriteCode(process, rowStub, stub, BuildFinalStageStub(stub, rowStub)) &&
+           WriteCode(process, stageStub, stub, BuildStageStub(stub, stageStub)) &&
+           RedirectCall(process, OpponentRowCall, rowStub) &&
+           RedirectCall(process, FirstPageCall, stageStub);
 }
 
 bool InstallPracticePatch(HANDLE process)

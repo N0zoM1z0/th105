@@ -74,7 +74,9 @@ gave the expected result every time.
 
 [Practice Final Stage.cmd](../scripts/windows/Practice%20Final%20Stage.cmd)
 passes `--final-stage`: Story setup then skips every `story.csv` opponent but
-the last, on playback too, so its replays need the same command.
+the last, on playback too, so its replays need the same command. Each page's
+script switches to the next page's stage as it ends, so the launcher makes the
+final switch itself from a per-character table.
 
 The launcher pins the executable's SHA-256, the site addresses and
 `g_game_mode`, plus the story setup call and the globals its stub reads. After a
