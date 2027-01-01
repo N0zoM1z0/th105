@@ -1,13 +1,19 @@
 #include "characters/FighterCommandBits.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/sakuya/SakuyaActions.hpp"
-#include "characters/sakuya/SakuyaTimeSlow.hpp"
+#include "characters/sakuya/SakuyaPlus.hpp"
 
 using namespace th105;
 
+signed char th105::g_sakuya_knife_styles[2];
+
 void Sakuya::finalize_action()
 {
+    if ((current_action >= FighterShotB && current_action <= FighterDashShotC) ||
+        (current_action >= FighterSkillActionFirst && current_action <= FighterSkillActionLast))
+        g_sakuya_knife_styles[player_index] = selector_random_roll(KnifeStyleCount);
     switch (current_action) {
     case FighterWalkForward:
         velocity_x = 6.0f;
@@ -366,8 +372,8 @@ void Sakuya::finalize_action()
         velocity_y *= 0.2f;
         return;
 
-    case SakuyaTimeSlowShort:
-    case SakuyaTimeSlowLong:
+    case SakuyaTimeSlow:
+    case SakuyaTimeStop:
         attack_state.skill_index = NoSkillIndex;
         attack_state.collision_result = 0;
         zero_velocity_acceleration();

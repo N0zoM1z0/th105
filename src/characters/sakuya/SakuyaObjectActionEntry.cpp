@@ -5,6 +5,7 @@
 #include "engine/AngleAtan2.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/sakuya/SakuyaActions.hpp"
+#include "characters/sakuya/SakuyaPlus.hpp"
 
 using namespace th105;
 
@@ -47,6 +48,14 @@ void SakuyaObject::finalize_action()
     work_short_2 = 0;
     work_short_3 = 0;
     work_short_4 = 0;
+    switch (current_action) {
+    case SakuyaObjectShot6B:
+    case SakuyaObjectShotCA:
+    case SakuyaObjectShot2C:
+    case SakuyaObjectShotCB:
+    case SakuyaObjectMagicStarSword:
+        state_3 = g_sakuya_knife_styles[owner_character->player_index];
+    }
     switch (current_action) {
     case SakuyaObjectShot6B: {
         float params[4];

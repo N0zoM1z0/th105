@@ -53,10 +53,10 @@ CHANGES = {
     (566, 0): ((2, 2, 2, 1), 0),                          # Perfect Maid C
 }
 PROJECTILE_COUNTERS = (565, 566)  # their counter frames also take projectiles
-# New actions (sakuya/SakuyaTimeSlow.hpp) made from Private Square's frames:
+# New actions (sakuya/SakuyaPlus.hpp) made from Private Square's frames:
 # durations of the start-up (its sequences 0 and 2) and recovery (3 and 5).
 PRIVATE_SQUARE = 601
-TIME_SLOW = {
+TIME_ACTIONS = {
     580: ((2,) * 3 + (1,) * 10, (2,) * 4 + (3,) * 4),  # active after 16 frames
     581: ((3,) * 3 + (2,) * 10, (2,) * 4 + (3,) * 4),  # active after 29
 }
@@ -104,12 +104,12 @@ def sequences(data):
         raise SystemExit('sakuya.pat does not parse')
 
 
-def time_slow_entries(data):
+def time_action_entries(data):
     square = {index: frames for action, index, _, frames in sequences(data) if action == PRIVATE_SQUARE}
     low, high = square[0][-1][3]
     hurtboxes = data[low:high]  # the later frames are invulnerable and have none
     entries = []
-    for action, timings in TIME_SLOW.items():
+    for action, timings in TIME_ACTIONS.items():
         for durations, parts in zip(timings, ((0, 2), (3, 5)), strict=True):
             frames = [frame for part in parts for frame in square[part]]
             key = action if parts[0] == 0 else -2  # -2 continues the action
@@ -146,7 +146,7 @@ def strengthen(source):
         raise SystemExit(f'not in sakuya.pat: {sorted(map(str, pending))}')
     # The stored count exceeds the entries, so leave the end of the file alone.
     at = 3 + 128 * struct.unpack_from('<h', data, 1)[0]
-    added = time_slow_entries(source)
+    added = time_action_entries(source)
     count, = struct.unpack_from('<i', data, at)
     return bytes(data[:at]) + struct.pack('<i', count + len(added)) + b''.join(added) + bytes(data[at + 4:])
 

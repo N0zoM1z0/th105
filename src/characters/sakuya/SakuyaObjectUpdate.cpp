@@ -13,6 +13,9 @@
 #include "battle/collision/Collision.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/sakuya/SakuyaActions.hpp"
+#include "characters/sakuya/SakuyaPlus.hpp"
+#include "battle/animation/SecondaryAnimationRender.hpp"
+#include <math.h>
 #include "characters/ObjectScriptMacros.hpp"
 
 using namespace th105;
@@ -86,12 +89,111 @@ static __forceinline void advance_fade_scale(SakuyaObject &object)
 // How often a knife may rebound before it flies off the stage.
 enum KnifeBounceLimit { KnifeBounceLight = 1, KnifeBounceHeavy = 2 };
 
-// Rebound a knife that can still hit from the screen edges and the ground.
-// The heading follows, because most knives rebuild their velocity from it.
+static unsigned char const knife_style_colors[KnifeStyleCount][3] = {
+    {255, 255, 255}, {96, 160, 255}, {255, 88, 88}, {96, 255, 128}, {208, 120, 255}};
+
+static void tint_knife(SakuyaObject &knife, int style)
+{
+    unsigned char const *const rgb = knife_style_colors[style];
+    knife.color_red = rgb[0];
+    knife.color_green = rgb[1];
+    knife.color_blue = rgb[2];
+    if (knife.secondary_renderer)
+        knife.secondary_renderer->set_vertex_color(0xff000000u | rgb[0] << 16 | rgb[1] << 8 |
+                                                   rgb[2]);
+}
+
+static void launch_knife(SakuyaObject &knife, float speed)
+{
+    knife.rotation_z = knife.spawn_params[SpawnParamHeading];
+    knife.set_velocity_polar(knife.rotation_z, speed);
+}
+
+static float knife_speed(SakuyaObject const &knife)
+{
+    return sqrt(knife.velocity_x * knife.velocity_x + knife.velocity_y * knife.velocity_y);
+}
+
+static void turn_knife_to_opponent(SakuyaObject &knife, float max_step)
+{
+    float const speed = knife_speed(knife);
+    knife.turn_heading_toward_related(0.0f, max_step, 90.0f);
+    launch_knife(knife, speed);
+}
+
+// The heading follows a rebound, because most knives rebuild their velocity from it.
+static void finish_knife_rebound(SakuyaObject &knife)
+{
+    ++knife.count_4;
+    knife.rotation_z = -atan2_degrees(knife.velocity_y, knife.velocity_x);
+    knife.spawn_params[SpawnParamHeading] = knife.rotation_z;
+    knife.owner_character->play_character_sound(3);
+
+    if (knife.state_3 == KnifeStyleSeeker)
+        turn_knife_to_opponent(knife, 360.0f);
+    if (knife.state_3 == KnifeStyleSplit && knife.count_4 == 1) {
+        float const speed = knife_speed(knife);
+        for (int side = -1; side <= 1; side += 2) {
+            float params[3];
+            params[SpawnParamHeading] = knife.rotation_z + side * 16.0f;
+            params[SpawnParamSpeed] = speed;
+            params[SpawnParamVariant] = knife.sequence_index;
+            SakuyaObject *const piece =
+                static_cast<SakuyaObject *>(static_cast<CharacterObject *>(
+                    knife.spawn_unparented_related_object(knife.current_action, knife.position_x,
+                                                          knife.position_y, knife.facing,
+                                                          knife.draw_layer, params, 3)));
+            piece->state_3 = KnifeStyleSilver;
+            piece->count_4 = knife.count_4;
+            launch_knife(*piece, speed);
+        }
+    }
+}
+
+static bool knife_can_hit(SakuyaObject const &knife)
+{
+    return knife.attack_state.collision_result == CollisionNone &&
+           knife.attack_state.remaining_hits > 0;
+}
+
+// What the style does to a flying knife. False while it hangs in the air.
+static bool apply_knife_style(SakuyaObject &knife)
+{
+    enum { HaltAt = 10, ReleaseAt = 34, CurveFrames = 45 };
+
+    tint_knife(knife, knife.state_3);
+    int const age = knife.count_2++;
+    if (knife.state_3 == KnifeStyleCurve && age < CurveFrames)
+        turn_knife_to_opponent(knife, 2.0f);
+    if (knife.state_3 == KnifeStyleTimeLag && age >= HaltAt && age <= ReleaseAt) {
+        if (age == HaltAt)
+            knife.speed_2 = knife_speed(knife);
+        knife.spawn_params[SpawnParamSpeed] = knife.speed_2;
+        if (age < ReleaseAt) {
+            knife.velocity_x = 0.0f;
+            knife.velocity_y = 0.0f;
+            knife.rotation_z += 45.0f;
+            return false;
+        }
+        knife.turn_heading_toward_related(0.0f, 360.0f, 90.0f);
+        launch_knife(knife, knife.speed_2);
+        knife.owner_character->play_character_sound(1);
+    }
+    return true;
+}
+
+// Fly a knife in its style and rebound it from the screen edges and the ground.
 static void bounce_knife(SakuyaObject &knife, int limit)
 {
-    if (knife.count_4 >= limit || knife.attack_state.collision_result != CollisionNone ||
-        knife.attack_state.remaining_hits <= 0)
+    if (!knife_can_hit(knife))
+        return;
+    bool const styled = knife.current_action <= SakuyaObjectShotCB ||
+                        knife.current_action == SakuyaObjectMagicStarSword;
+    if (styled && !apply_knife_style(knife))
+        return;
+    if (styled && knife.state_3 == KnifeStyleSeeker)
+        ++limit;
+    if (knife.count_4 >= limit)
         return;
 
     float const forward = knife.facing * knife.velocity_x;
@@ -101,17 +203,12 @@ static void bounce_knife(SakuyaObject &knife, int limit)
     bool const at_floor_or_ceiling =
         (knife.velocity_y > 0 && knife.position_y >= g_battle_camera.viewport_top) ||
         (knife.velocity_y < 0 && knife.position_y <= stage_surface_height_at_x(&knife));
-    if (!at_wall && !at_floor_or_ceiling)
-        return;
-
     if (at_wall)
         knife.velocity_x = -knife.velocity_x;
     if (at_floor_or_ceiling)
         knife.velocity_y = -knife.velocity_y;
-    ++knife.count_4;
-    knife.rotation_z = -atan2_degrees(knife.velocity_y, knife.velocity_x);
-    knife.spawn_params[SpawnParamHeading] = knife.rotation_z;
-    knife.owner_character->play_character_sound(3);
+    if (at_wall || at_floor_or_ceiling)
+        finish_knife_rebound(knife);
 }
 
 } // namespace th105
@@ -160,6 +257,7 @@ void SakuyaObject::update_action()
             position_y = parent_object->position_y;
             facing = parent_object->facing;
             rotation_z = parent_object->rotation_z;
+            tint_knife(*this, parent_object->state_3);
         }
         if (sequence_index >= 4 && sequence_index <= 6) {
             if (frame_index < 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 4))
@@ -237,6 +335,7 @@ void SakuyaObject::update_action()
             position_y = parent_object->position_y;
             facing = parent_object->facing;
             rotation_z = parent_object->rotation_z;
+            tint_knife(*this, parent_object->state_3);
         } break;
         }
         STEP_POSITION();
@@ -295,6 +394,7 @@ void SakuyaObject::update_action()
             position_y = parent_object->position_y;
             facing = parent_object->facing;
             rotation_z = parent_object->rotation_z;
+            tint_knife(*this, parent_object->state_3);
         } break;
         }
         STEP_POSITION();
@@ -331,6 +431,8 @@ void SakuyaObject::update_action()
                     velocity_y = RANDOM_FLOAT(40) * 0.1f + 6.0;
                     return;
                 }
+                if (knife_can_hit(*this))
+                    apply_knife_style(*this);
                 if (attack_state.remaining_hits <= 0) {
                     alpha_1 -= 20.0;
                     color_alpha = alpha_1;
@@ -339,11 +441,10 @@ void SakuyaObject::update_action()
                     set_secondary_animation_alpha(alpha_1);
                 } else if (sequence_index == 0 && velocity_y < 0 &&
                            position_y <= stage_surface_height_at_x(this)) {
-                    owner_character->play_character_sound(3);
                     velocity_y = -velocity_y;
                     attack_state.collision_result = 0;
                     next_sequence_block();
-                    rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                    finish_knife_rebound(*this);
                 }
             }
             if (frame_index == 1) {
@@ -365,6 +466,7 @@ void SakuyaObject::update_action()
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             rotation_z = parent_object->rotation_z;
+            tint_knife(*this, parent_object->state_3);
             if (!(parent_object->frame_index <= 0 &&
                   parent_object->attack_state.remaining_hits > 0)) {
                 if (color_alpha < 20)
@@ -388,6 +490,8 @@ void SakuyaObject::update_action()
                     velocity_y = RANDOM_FLOAT(40) * 0.1f + 6.0;
                     return;
                 }
+                if (knife_can_hit(*this))
+                    apply_knife_style(*this);
                 if (attack_state.remaining_hits <= 0) {
                     alpha_1 -= 20.0;
                     color_alpha = alpha_1;
@@ -400,14 +504,14 @@ void SakuyaObject::update_action()
                         velocity_x = -velocity_x;
                         attack_state.collision_result = 0;
                         next_sequence_block();
-                        rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                        finish_knife_rebound(*this);
                     }
                     if (facing * velocity_x < 0 && position_x <= g_battle_camera.viewport_left) {
                         owner_character->play_character_sound(3);
                         velocity_x = -velocity_x;
                         attack_state.collision_result = 0;
                         next_sequence_block();
-                        rotation_z = -atan2_degrees(velocity_y, velocity_x);
+                        finish_knife_rebound(*this);
                     }
                 }
             }
@@ -753,6 +857,7 @@ void SakuyaObject::update_action()
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             rotation_z = parent_object->rotation_z;
+            tint_knife(*this, parent_object->state_3);
             if (parent_object->frame_index > 0)
                 DEACTIVATE_AND_RETURN();
         }
