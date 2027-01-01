@@ -1,19 +1,25 @@
 #!/usr/bin/env python3
-"""Build the stronger Sakuya: a changed executable and its th105c.dat.
+"""Build the stronger Sakuya: a changed executable, its th105c.dat and launcher.
 
-    scripts/repo-python scripts/build-sakuya-plus.py [--data-only]
+    scripts/repo-python scripts/build-sakuya-plus.py [--data-only | --practice-only]
 
 Writes build/sakuya-plus/. The default build (scripts/probe-game-link.py) must
 exist and come from main; only the sources that differ from main are compiled
 again, so that build stays as it is. The archive is the output of
 extract-patch-data.py with data/character/sakuya/sakuya.pat changed by CHANGES.
+th105-practice.exe is scripts/windows/practice-launcher.cpp for the executable
+just linked; each link needs a new one.
 """
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+import hashlib
 import importlib.util
 from pathlib import Path
+import re
 import struct
 import subprocess
+
+import pefile
 
 from linked_pe import pinned_tools
 
@@ -156,15 +162,82 @@ def build_executable():
                     [line.strip().strip('"') for line in arguments.split('\n') if line.strip()], 'link', OUT)
 
 
+def map_symbols(path):
+    """(address, name, object) of every symbol in a linker map, by address."""
+    return sorted((int(row[2], 16), row[1], row[3]) for row in re.finditer(
+        r'^ [0-9a-f]{4}:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8})\s.*?(\S+)\s*$',
+        path.read_text(errors='replace'), re.M))
+
+
+def build_practice():
+    """Move the launcher's addresses from the default build to this one."""
+    game = load_script('probe-game-link')
+    base = ROOT / 'build/game-link/application/th105-game.exe'
+    image = OUT / 'th105-sakuya-plus.exe'
+    source = (ROOT / 'scripts/windows/practice-launcher.cpp').read_text()
+    old_hash, new_hash = (hashlib.sha256(path.read_bytes()).hexdigest() for path in (base, image))
+    if source.count(old_hash) != 1:
+        raise SystemExit('practice-launcher.cpp is for another default build')
+    before, after = (map_symbols(path.with_suffix('.map')) for path in (base, image))
+    old, new = (pefile.PE(str(path), fast_load=True) for path in (base, image))
+
+    def moved(address):
+        start, *symbol = max(row for row in before if row[0] <= address)
+        places = {row[0] for row in after if list(row[1:]) == symbol}
+        if len(places) != 1:
+            raise SystemExit(f'{address:#x}: no single {symbol[0]} in the new map')
+        return places.pop() + address - start
+
+    def code(pe, address, size):
+        return pe.get_data(address - pe.OPTIONAL_HEADER.ImageBase, size)
+
+    def call_target(pe, address):
+        return address + 5 + struct.unpack('<i', code(pe, address + 1, 4))[0]
+
+    def byte_list(data):
+        return ', '.join(f'0x{value:02X}' for value in data)
+
+    for site, text in re.findall(r'\{(0x00[0-9A-F]{6}), \{([^}]*)\}\}', source):
+        expected = bytes(int(value, 16) for value in text.split(','))
+        if code(new, moved(int(site, 16)), len(expected)) != expected:
+            raise SystemExit(f'{site}: the health write changed')
+    for site, text in re.findall(r'Call = (0x00[0-9A-F]{6});\nconst BYTE \w+\[\] = \{([^}]*)\}', source):
+        address = int(site, 16)
+        call = code(new, moved(address), 5)
+        if call[0] != 0xE8 or call_target(new, moved(address)) != moved(call_target(old, address)):
+            raise SystemExit(f'{site}: the call changed')
+        source = source.replace(text, byte_list(call))
+    source = re.sub(r'0x00[4-7][0-9A-F]{5}\b', lambda m: f'0x{moved(int(m[0], 16)):08X}', source)
+    source = source.replace(old_hash, new_hash).replace('th105-reconstructed.exe', image.name)
+    generated = OUT / 'practice-launcher.cpp'
+    generated.write_text(source)
+    tools = pinned_tools(static=True)[0]
+    module = OUT / 'obj/practice-launcher.obj'
+    return game.run(tools / 'bin/cl.exe', [
+        '/nologo', '/c', '/MT', '/O1', '/EHsc', '/D_CRT_SECURE_NO_WARNINGS',
+        *('/I' + game.win(tools / name) for name in ('include', 'PlatformSDK/Include')),
+        '/Fo' + game.win(module), game.win(generated)], 'practice-compile', OUT) or game.run(
+            tools / 'bin/link.exe', [
+                '/NOLOGO', '/MANIFEST:NO',
+                *('/LIBPATH:' + game.win(tools / name) for name in ('lib', 'PlatformSDK/Lib')),
+                game.win(module), 'AdvAPI32.Lib',
+                '/OUT:' + game.win(OUT / 'th105-practice.exe')], 'practice-link', OUT)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--source', type=Path, default=ROOT / 'build/game-link/local-data/th105c.dat')
-    parser.add_argument('--data-only', action='store_true', help='write only the archive')
+    only = parser.add_mutually_exclusive_group()
+    only.add_argument('--data-only', action='store_true', help='write only the archive')
+    only.add_argument('--practice-only', action='store_true',
+                      help='write only the launcher for the executable already built')
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
+    if args.practice_only:
+        return build_practice()
     with ProcessPoolExecutor(1) as worker:
         archive = worker.submit(build_archive, args.source)
-        code = 0 if args.data_only else build_executable()
+        code = 0 if args.data_only else build_executable() or build_practice()
         archive.result()
     return code
 
