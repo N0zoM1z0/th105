@@ -12,5 +12,4 @@ rem The game does not create these folders. Without configex.ini it saves
 rem replays under Replay\replay and reports success even if that is missing.
 if not exist "profile\" mkdir "profile" || exit /b 1
 if not exist "Replay\replay\" mkdir "Replay\replay" || exit /b 1
-set "__COMPAT_LAYER=DISABLEDXMAXIMIZEDWINDOWEDMODE"
 start "" /d "%~dp0." "%~dp0th105-reconstructed.exe"
