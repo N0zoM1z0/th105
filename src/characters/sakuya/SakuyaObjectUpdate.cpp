@@ -83,6 +83,37 @@ static __forceinline void advance_fade_scale(SakuyaObject &object)
         object.growth_0 = 0.02f;
 }
 
+// How often a knife may rebound before it flies off the stage.
+enum KnifeBounceLimit { KnifeBounceLight = 1, KnifeBounceHeavy = 2 };
+
+// Rebound a knife that can still hit from the screen edges and the ground.
+// The heading follows, because most knives rebuild their velocity from it.
+static void bounce_knife(SakuyaObject &knife, int limit)
+{
+    if (knife.count_4 >= limit || knife.attack_state.collision_result != CollisionNone ||
+        knife.attack_state.remaining_hits <= 0)
+        return;
+
+    float const forward = knife.facing * knife.velocity_x;
+    bool const at_wall =
+        (forward > 0 && knife.position_x >= g_battle_camera.viewport_right) ||
+        (forward < 0 && knife.position_x <= g_battle_camera.viewport_left);
+    bool const at_floor_or_ceiling =
+        (knife.velocity_y > 0 && knife.position_y >= g_battle_camera.viewport_top) ||
+        (knife.velocity_y < 0 && knife.position_y <= stage_surface_height_at_x(&knife));
+    if (!at_wall && !at_floor_or_ceiling)
+        return;
+
+    if (at_wall)
+        knife.velocity_x = -knife.velocity_x;
+    if (at_floor_or_ceiling)
+        knife.velocity_y = -knife.velocity_y;
+    ++knife.count_4;
+    knife.rotation_z = -atan2_degrees(knife.velocity_y, knife.velocity_x);
+    knife.spawn_params[SpawnParamHeading] = knife.rotation_z;
+    knife.owner_character->play_character_sound(3);
+}
+
 } // namespace th105
 
 void SakuyaObject::update_action()
@@ -95,9 +126,10 @@ void SakuyaObject::update_action()
         if (sequence_index <= 2) {
             if (frame_index < 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 2))
                 DEACTIVATE_AND_RETURN();
-            if (frame_index == 0)
+            if (frame_index == 0) {
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            else
+                bounce_knife(*this, KnifeBounceLight);
+            } else
                 velocity_y -= 0.5;
             spawn_params[SpawnParamSpeed] += 0.5;
             if (frame_index < 2 && (attack_state.collision_result == CollisionGrazed ||
@@ -127,12 +159,15 @@ void SakuyaObject::update_action()
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             facing = parent_object->facing;
+            rotation_z = parent_object->rotation_z;
         }
         if (sequence_index >= 4 && sequence_index <= 6) {
             if (frame_index < 2 && scatter_if_owner_hit(ScatterOnOwnerHit, 0, 4))
                 DEACTIVATE_AND_RETURN();
             if (frame_timer == 0 && frame_index == 0)
                 replace_secondary_animation(994, 4.0f, 5, 2, RenderBlendAdditive);
+            if (frame_index == 0)
+                bounce_knife(*this, KnifeBounceLight);
             if (frame_index < 2 && (attack_state.collision_result == CollisionGuardContact ||
                                     attack_state.collision_result == CollisionClashInterrupted ||
                                     attack_state.collision_result == CollisionClashResisted)) {
@@ -181,6 +216,8 @@ void SakuyaObject::update_action()
                     velocity_y = static_cast<float>(RANDOM_FLOAT(30) * 0.1f) + 5.0;
                     return;
                 }
+                if (frame_index == 0)
+                    bounce_knife(*this, KnifeBounceHeavy);
             }
             if (frame_index == 2) {
                 rotation_z -= 30.0;
@@ -199,6 +236,7 @@ void SakuyaObject::update_action()
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             facing = parent_object->facing;
+            rotation_z = parent_object->rotation_z;
         } break;
         }
         STEP_POSITION();
@@ -233,6 +271,8 @@ void SakuyaObject::update_action()
                 if (frame_index == 0 || frame_index == 2)
                     set_velocity_polar(spawn_params[SpawnParamHeading],
                                        spawn_params[SpawnParamSpeed]);
+                if (frame_index == 2)
+                    bounce_knife(*this, KnifeBounceHeavy);
                 if (frame_index == 1)
                     set_velocity_polar(spawn_params[SpawnParamHeading],
                                        spawn_params[SpawnParamSpeed] * 0.05f);
@@ -254,6 +294,7 @@ void SakuyaObject::update_action()
             position_x = parent_object->position_x;
             position_y = parent_object->position_y;
             facing = parent_object->facing;
+            rotation_z = parent_object->rotation_z;
         } break;
         }
         STEP_POSITION();
@@ -696,6 +737,7 @@ void SakuyaObject::update_action()
                     velocity_y = RANDOM_FLOAT(40) * 0.1f + 6.0;
                     return;
                 }
+                bounce_knife(*this, KnifeBounceHeavy);
             } else {
                 velocity_y -= 0.35f;
                 rotation_z -= 30.0;
@@ -1017,6 +1059,8 @@ void SakuyaObject::update_action()
                 if (frame_index == 0 || frame_index == 2)
                     set_velocity_polar(spawn_params[SpawnParamHeading],
                                        spawn_params[SpawnParamSpeed]);
+                if (frame_index == 2)
+                    bounce_knife(*this, KnifeBounceHeavy);
                 if (frame_index == 1) {
                     velocity_x = 0;
                     velocity_y = 0;
@@ -1055,6 +1099,7 @@ void SakuyaObject::update_action()
             position_x = facing * parent_object->velocity_x + parent_object->position_x;
             position_y = parent_object->velocity_y + parent_object->position_y;
             facing = parent_object->facing;
+            rotation_z = parent_object->rotation_z;
         } break;
         }
         STEP_POSITION();
@@ -1101,6 +1146,7 @@ void SakuyaObject::update_action()
                     return;
                 }
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+                bounce_knife(*this, KnifeBounceHeavy);
             }
             if (frame_index == 3) {
                 velocity_x = 0;
@@ -1125,6 +1171,7 @@ void SakuyaObject::update_action()
             position_x = facing * parent_object->velocity_x + parent_object->position_x;
             position_y = parent_object->velocity_y + parent_object->position_y;
             facing = parent_object->facing;
+            rotation_z = parent_object->rotation_z;
         } break;
         case 2: {
             scale_x -= 0.15f;
@@ -1223,6 +1270,7 @@ void SakuyaObject::update_action()
         if (sequence_index == 2) {
             spawn_params[SpawnParamSpeed] += 0.2f;
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            bounce_knife(*this, KnifeBounceHeavy);
             if (OUTSIDE_BOUNDS(1680.0, -400.0, 1300.0f, -360.0f))
                 DEACTIVATE_AND_RETURN();
         }
@@ -1322,6 +1370,7 @@ void SakuyaObject::update_action()
         }
         if (sequence_index == 2) {
             set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
+            bounce_knife(*this, KnifeBounceHeavy);
             if (sequence_time >= 180)
                 DEACTIVATE_AND_RETURN();
         }
@@ -1490,9 +1539,10 @@ void SakuyaObject::update_action()
         if (attack_state.collision_result == CollisionClashOverpowered)
             DEACTIVATE_AND_RETURN();
         if (sequence_index == 0) {
-            if (frame_index == 0)
+            if (frame_index == 0) {
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            else
+                bounce_knife(*this, KnifeBounceHeavy);
+            } else
                 velocity_y -= 0.5;
             spawn_params[SpawnParamSpeed] += 0.5;
             if (frame_index < 2 &&
@@ -1513,9 +1563,10 @@ void SakuyaObject::update_action()
             }
         }
         if (sequence_index == 1) {
-            if (frame_index == 0)
+            if (frame_index == 0) {
                 set_velocity_polar(spawn_params[SpawnParamHeading], spawn_params[SpawnParamSpeed]);
-            else
+                bounce_knife(*this, KnifeBounceHeavy);
+            } else
                 velocity_y -= 0.5;
             spawn_params[SpawnParamSpeed] += 0.5;
             if (frame_index < 2) {
@@ -1545,6 +1596,7 @@ void SakuyaObject::update_action()
             position_x = facing * parent_object->velocity_x + parent_object->position_x;
             position_y = parent_object->velocity_y + parent_object->position_y;
             facing = parent_object->facing;
+            rotation_z = parent_object->rotation_z;
         }
         STEP_POSITION();
         if (OUTSIDE_BOUNDS(1380.0f, -100.0, 1000.0, -160.0f))
