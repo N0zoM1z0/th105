@@ -7,6 +7,9 @@
 #include "engine/BattleMath.hpp"
 #include "characters/RosterFighters.hpp"
 #include "characters/sakuya/SakuyaActions.hpp"
+#include "characters/CharacterObject.hpp"
+#include "characters/CharacterObjectManager.hpp"
+#include "characters/sakuya/SakuyaTimeSlow.hpp"
 #include "battle/BattleState.hpp"
 #include "characters/ObjectScriptMacros.hpp"
 
@@ -86,6 +89,31 @@ namespace th105 {
             return;                                         \
         }                                                   \
     } while (0)
+
+// Her objects normally share the opponent's half speed.
+static void set_knives_ignore_time_slow(Sakuya &sakuya, bool ignore)
+{
+    std::list<CharacterObject *> &objects = sakuya.object_manager->objects();
+    for (std::list<CharacterObject *>::iterator it = objects.begin(); it != objects.end(); ++it) {
+        switch ((*it)->current_action) {
+        case SakuyaObjectShot6B:
+        case SakuyaObjectShotCA:
+        case SakuyaObjectShot2C:
+        case SakuyaObjectShotCB:
+        case SakuyaObjectBounceNoBounce:
+        case SakuyaObjectMagicStarSword:
+        case SakuyaObjectPropellingSilver:
+        case SakuyaObjectSquareRicochet:
+        case SakuyaObjectRikenNoKen:
+        case SakuyaObjectKillingDoll:
+        case SakuyaObjectNightMistMurderer:
+        case SakuyaObjectSilverBound:
+        case SakuyaObjectEternalMeek:
+        case SakuyaObjectLuminesRicochet:
+            (*it)->ignores_time_stop = ignore;
+        }
+    }
+}
 } // namespace th105
 
 void Sakuya::update_action()
@@ -118,6 +146,7 @@ void Sakuya::update_action()
         if (!(alternating_time_stop_ticks % 2))
             pending_time_stop = 1;
         --alternating_time_stop_ticks;
+        set_knives_ignore_time_slow(*this, alternating_time_stop_ticks > 0);
     }
     if (continuous_time_stop_ticks > 0) {
         if (attack_state.opponent->attack_state.health <= 0 || attack_state.health <= 0) {
@@ -3849,6 +3878,22 @@ void Sakuya::update_action()
             play_character_sound(50);
         if (AT_SEQUENCE_FRAME(0, 3)) {
             SPELL_FLASH(position_x - 23 * facing, position_y + 158.0, 2);
+        }
+        return;
+    }
+    case SakuyaTimeSlowShort:
+    case SakuyaTimeSlowLong: {
+        resolve_stage_surface_landing_transition();
+        ADVANCE_TO(FighterStand);
+        if (AT_SEQUENCE_START(1)) {
+            bool const is_long = current_action == SakuyaTimeSlowLong;
+            charge_card_gauge(50);
+            consume_spirit(is_long ? TimeSlowLongSpirit : TimeSlowShortSpirit, 120);
+            float params[3] = {0.0f, 0.0f, 0.0f};
+            spawn_owned_object_via_manager(ALTERNATING_STOP_SCREEN_EFFECT, 640.0f, 480.0f, 1, -2,
+                                           params, 3);
+            play_character_sound(52);
+            alternating_time_stop_ticks = is_long ? TimeSlowLongTicks : TimeSlowShortTicks;
         }
         return;
     }

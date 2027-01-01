@@ -2,6 +2,7 @@
 #include "characters/RosterFighters.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "characters/sakuya/SakuyaActions.hpp"
+#include "characters/sakuya/SakuyaTimeSlow.hpp"
 
 using namespace th105;
 
@@ -363,6 +364,13 @@ void Sakuya::finalize_action()
         button_held = 1;
         velocity_x *= 0.2f;
         velocity_y *= 0.2f;
+        return;
+
+    case SakuyaTimeSlowShort:
+    case SakuyaTimeSlowLong:
+        attack_state.skill_index = NoSkillIndex;
+        attack_state.collision_result = 0;
+        zero_velocity_acceleration();
         return;
 
     case SakuyaSkillPerfectMaid:

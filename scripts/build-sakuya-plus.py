@@ -28,7 +28,7 @@ OUT = ROOT / 'build/sakuya-plus'
 PAT = b'data/character/sakuya/sakuya.pat'
 
 # State flags of a frame (battle/animation/PatResourceContracts.hpp).
-GRAZING, PROJECTILE_IMMUNE = 0x400, 0x4000
+STANDING, GRAZING, PROJECTILE_IMMUNE = 0x1, 0x400, 0x4000
 REVERSAL_WINDOW_A, REVERSAL_WINDOW_PROJECTILE = 0x8000, 0x40000
 
 # Clash value of the sequences that carry a hitbox. Other fighters' shots and
@@ -53,6 +53,13 @@ CHANGES = {
     (566, 0): ((2, 2, 2, 1), 0),                          # Perfect Maid C
 }
 PROJECTILE_COUNTERS = (565, 566)  # their counter frames also take projectiles
+# New actions (sakuya/SakuyaTimeSlow.hpp) made from Private Square's frames:
+# durations of the start-up (its sequences 0 and 2) and recovery (3 and 5).
+PRIVATE_SQUARE = 601
+TIME_SLOW = {
+    580: ((2,) * 3 + (1,) * 10, (2,) * 4 + (3,) * 4),  # active after 16 frames
+    581: ((3,) * 3 + (2,) * 10, (2,) * 4 + (3,) * 4),  # active after 29
+}
 
 
 def load_script(name):
@@ -64,7 +71,7 @@ def load_script(name):
 
 def sequences(data):
     """Yield (action, sequence, clash value offset, frames); a frame is its
-    (duration offset, state flag offset, has a hitbox)."""
+    (duration offset, state flag offset, has a hitbox, hurtbox range, range)."""
     at = 3 + 128 * struct.unpack_from('<h', data, 1)[0] + 4
     action = index = None
     while at < len(data):
@@ -78,20 +85,40 @@ def sequences(data):
         at += 9
         frames = []
         for _ in range(count):
+            start = at
             duration = at + 16
             at += 19 + (14 if data[at + 18] == 2 else 0)
             flags = at + 41
             at += 49
             at += 1 + (16 if data[at] else 0)
+            hurt = at
             at += 1 + 16 * data[at]
+            hurt = hurt, at
             boxes = data[at]
             at += 1
             for _ in range(boxes):
                 at += 17 + (16 if data[at + 16] else 0)
-            frames.append((duration, flags, boxes > 0))
+            frames.append((duration, flags, boxes > 0, hurt, (start, at)))
         yield action, index, head, frames
     if at != len(data):
         raise SystemExit('sakuya.pat does not parse')
+
+
+def time_slow_entries(data):
+    square = {index: frames for action, index, _, frames in sequences(data) if action == PRIVATE_SQUARE}
+    low, high = square[0][-1][3]
+    hurtboxes = data[low:high]  # the later frames are invulnerable and have none
+    entries = []
+    for action, timings in TIME_SLOW.items():
+        for durations, parts in zip(timings, ((0, 2), (3, 5)), strict=True):
+            frames = [frame for part in parts for frame in square[part]]
+            key = action if parts[0] == 0 else -2  # -2 continues the action
+            entries.append(struct.pack('<ihhBi', key, 50, 100, 0, len(frames)))
+            for (at, flags, _, hurt, (start, end)), duration in zip(frames, durations, strict=True):
+                entries[-1] += b''.join((
+                    data[start:at], struct.pack('<H', duration), data[at + 2:flags],
+                    struct.pack('<I', STANDING), data[flags + 4:hurt[0]], hurtboxes, data[hurt[1]:end]))
+    return entries
 
 
 def strengthen(source):
@@ -103,13 +130,13 @@ def strengthen(source):
         struct.pack_into('<I', data, at, struct.unpack_from('<I', data, at)[0] | flags)
 
     for action, index, head, frames in sequences(source):
-        if action in values and any(hits for _, _, hits in frames):
+        if action in values and any(frame[2] for frame in frames):
             struct.pack_into('<h', data, head, values[action])
             pending.discard(action)
         durations, flags = CHANGES.get((action, index), ((), 0))
-        for (at, _, _), duration in zip(frames, durations, strict=False):
+        for (at, *_), duration in zip(frames, durations, strict=False):
             struct.pack_into('<H', data, at, duration)
-        for _, at, _ in frames:
+        for _, at, *_ in frames:
             add_flags(at, flags)
             if action in PROJECTILE_COUNTERS and data[at + 1] & (REVERSAL_WINDOW_A >> 8):
                 add_flags(at, REVERSAL_WINDOW_PROJECTILE)
@@ -117,7 +144,11 @@ def strengthen(source):
         pending.discard((action, index))
     if pending:
         raise SystemExit(f'not in sakuya.pat: {sorted(map(str, pending))}')
-    return bytes(data)
+    # The stored count exceeds the entries, so leave the end of the file alone.
+    at = 3 + 128 * struct.unpack_from('<h', data, 1)[0]
+    added = time_slow_entries(source)
+    count, = struct.unpack_from('<i', data, at)
+    return bytes(data[:at]) + struct.pack('<i', count + len(added)) + b''.join(added) + bytes(data[at + 4:])
 
 
 def build_archive(source):
@@ -135,8 +166,8 @@ def build_executable():
     game = load_script('probe-game-link')
     base = ROOT / 'build/game-link/application'
     changed = [ROOT / name for name in subprocess.run(
-        ['git', 'diff', '--name-only', 'main', '--', 'src'], cwd=ROOT, check=True,
-        capture_output=True, text=True).stdout.split()]
+        ['git', 'diff', '--name-only', '--diff-filter=a', 'main', '--', 'src'], cwd=ROOT, check=True,
+        capture_output=True, text=True).stdout.split()]  # a new header is only in changed sources
     if any(path.suffix != '.cpp' for path in changed):
         raise SystemExit('a header differs from main: this script only rebuilds sources')
     objects = OUT / 'obj'

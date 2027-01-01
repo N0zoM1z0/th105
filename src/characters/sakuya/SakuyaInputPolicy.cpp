@@ -8,6 +8,7 @@
 #include <cmath>
 #include "characters/RosterFighters.hpp"
 #include "characters/sakuya/SakuyaActions.hpp"
+#include "characters/sakuya/SakuyaTimeSlow.hpp"
 #include "characters/InputPolicyMacros.hpp"
 
 using namespace th105;
@@ -98,6 +99,21 @@ void Sakuya::choose_input_action()
                 }
             }
             if (spirit >= 200 && CANCEL_BY_HIT_ALLOWED) {
+                // Test this first: its motion can also contain 214 and 236.
+                // Only a player's fighter keeps an input history.
+                if (input_binding && alternating_time_stop_ticks <= 0 &&
+                    continuous_time_stop_ticks <= 0) {
+                    unsigned char const button = match_command("246X", 4, 25);
+                    short const action = button == 2   ? SakuyaTimeSlowShort
+                                         : button == 3 ? SakuyaTimeSlowLong
+                                                       : 0;
+                    if (action && window <= cancel_window_of(action) &&
+                        (action == SakuyaTimeSlowShort || spirit >= TimeSlowLongSpirit)) {
+                        reset_input_history(this);
+                        set_action(action);
+                        return;
+                    }
+                }
                 if (secondary_command_flags & COMMAND_623_C) {
                     if (skill_levels[SakuyaLevelPropellingSilver] >= 1 &&
                         SKILL_ALLOWED(SakuyaSkillPropellingSilver + SkillStrong,
