@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Build the stronger Sakuya: a changed executable, its th105c.dat and launcher.
+"""Build the stronger Sakuya and Patchouli: executable, th105c.dat and launcher.
 
-    scripts/repo-python scripts/build-sakuya-plus.py [--data-only | --practice-only]
+    scripts/repo-python scripts/build-plus.py [--data-only | --practice-only]
 
-Writes build/sakuya-plus/. The default build (scripts/probe-game-link.py) must
+Writes build/plus/. The default build (scripts/probe-game-link.py) must
 exist and come from main; only the sources that differ from main are compiled
 again, so that build stays as it is. The archive is the output of
-extract-patch-data.py with data/character/sakuya/sakuya.pat changed by CHANGES.
+extract-patch-data.py with the .pat files of PLANS changed.
 th105-practice.exe is scripts/windows/practice-launcher.cpp for the executable
 just linked; each link needs a new one.
 """
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass, field
 import hashlib
 import importlib.util
 from pathlib import Path
@@ -24,41 +25,78 @@ import pefile
 from linked_pe import pinned_tools
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'build/sakuya-plus'
-PAT = b'data/character/sakuya/sakuya.pat'
+OUT = ROOT / 'build/plus'
 
 # State flags of a frame (battle/animation/PatResourceContracts.hpp).
-STANDING, GRAZING, PROJECTILE_IMMUNE = 0x1, 0x400, 0x4000
+STANDING, ARMORED, GRAZING, PROJECTILE_IMMUNE = 0x1, 0x80, 0x400, 0x4000
 REVERSAL_WINDOW_A, REVERSAL_WINDOW_PROJECTILE = 0x8000, 0x40000
 
-# Clash value of the sequences that carry a hitbox. Other fighters' shots and
-# skills have 10 or 20 and most of their spells 30, so these cut through the
-# former and trade with the latter.
-CLASH_VALUES = {
-    30: (800, 801, 802, 803, 811, 812, 815, 816, 817, 818),  # shots and skills
-    40: (850, 853, 856, 857, 858),                           # spell cards
-}
-# (action, sequence): durations of the first frames, flags added to all frames.
-CHANGES = {
-    (505, 0): ((1, 1, 1, 2, 1, 2, 1, 2), 0),              # Propelling Silver B, 17 -> 11
-    (506, 0): ((2, 2, 2, 2, 2, 2, 2, 2), 0),              # Propelling Silver C, 22 -> 16
-    (815, 0): ((6,), 0),                                  # its knives hit and block, 31 -> 7
-    (540, 0): ((2, 3, 3, 3, 3, 3, 2), 0),                 # Magic Star Sword B, 24 -> 19
-    (541, 0): ((2, 3, 3, 3, 3, 3, 2), 0),                 # Magic Star Sword C
-    (560, 0): ((1, 1, 1, 1, 2, 2), GRAZING),              # Vanishing Everything B, 18 -> 8
-    (561, 0): ((1, 1, 1, 1, 2, 2), GRAZING),              # Vanishing Everything C
-    (560, 3): ((), PROJECTILE_IMMUNE),                    # the fall after it
-    (561, 3): ((), PROJECTILE_IMMUNE),
-    (565, 0): ((2, 2, 2, 1), 0),                          # Perfect Maid B, 13 -> 7
-    (566, 0): ((2, 2, 2, 1), 0),                          # Perfect Maid C
-}
-PROJECTILE_COUNTERS = (565, 566)  # their counter frames also take projectiles
-# New actions (sakuya/SakuyaPlus.hpp) made from Private Square's frames:
-# durations of the start-up (its sequences 0 and 2) and recovery (3 and 5).
-PRIVATE_SQUARE = 601
-TIME_ACTIONS = {
-    580: ((2,) * 3 + (1,) * 10, (2,) * 4 + (3,) * 4),  # active after 16 frames
-    581: ((3,) * 3 + (2,) * 10, (2,) * 4 + (3,) * 4),  # active after 29
+
+@dataclass
+class Plan:
+    """Changes to one fighter's .pat. The default clash value is 10 or 20 for
+    shots and skills and mostly 30 for spells, so a shot of 30 cuts through the
+    former and trades with the latter."""
+    clash: dict  # value: object actions; raises their sequences with a hitbox
+    frames: dict  # (action, sequence): durations of the first frames, added flags
+    template: int  # action whose frames the new actions copy
+    parts: tuple  # its sequences for the new start-up and recovery
+    added: dict  # new action: (start-up durations, recovery durations)
+    added_flags: int = STANDING
+    counters: tuple = ()  # their counter frames also take projectiles
+    faster: dict = field(default_factory=dict)  # action: (duration factor, added flags)
+
+
+SAKUYA = Plan(
+    clash={
+        30: (800, 801, 802, 803, 811, 812, 815, 816, 817, 818),  # shots and skills
+        40: (850, 853, 856, 857, 858),                           # spell cards
+    },
+    frames={
+        (505, 0): ((1, 1, 1, 2, 1, 2, 1, 2), 0),  # Propelling Silver B, 17 -> 11
+        (506, 0): ((2, 2, 2, 2, 2, 2, 2, 2), 0),  # Propelling Silver C, 22 -> 16
+        (815, 0): ((6,), 0),                      # its knives hit and block, 31 -> 7
+        (540, 0): ((2, 3, 3, 3, 3, 3, 2), 0),     # Magic Star Sword B, 24 -> 19
+        (541, 0): ((2, 3, 3, 3, 3, 3, 2), 0),     # Magic Star Sword C
+        (560, 0): ((1, 1, 1, 1, 2, 2), GRAZING),  # Vanishing Everything B, 18 -> 8
+        (561, 0): ((1, 1, 1, 1, 2, 2), GRAZING),  # Vanishing Everything C
+        (560, 3): ((), PROJECTILE_IMMUNE),        # the fall after it
+        (561, 3): ((), PROJECTILE_IMMUNE),
+        (565, 0): ((2, 2, 2, 1), 0),              # Perfect Maid B, 13 -> 7
+        (566, 0): ((2, 2, 2, 1), 0),              # Perfect Maid C
+    },
+    counters=(565, 566),
+    template=601,  # Private Square, for characters/sakuya/SakuyaPlus.hpp
+    parts=((0, 2), (3, 5)),
+    added={
+        580: ((2,) * 3 + (1,) * 10, (2,) * 4 + (3,) * 4),  # active after 16 frames
+        581: ((3,) * 3 + (2,) * 10, (2,) * 4 + (3,) * 4),  # active after 29
+    },
+)
+PATCHOULI = Plan(
+    clash={
+        30: (800, 801, 810, 815, 816, 820, 821, 825, 826, 827, 830, 831, 855),
+        40: (850, 851, 854, 856, 857),
+    },
+    frames={(603, 0): ((2, 2, 2, 6, 2, 2), ARMORED)},  # Royal Flare, 33 -> 16
+    faster={
+        **dict.fromkeys((400, 401, 402, 404, 405, 406, 407, 409, 410, 411, 412, 413, 414, 415, 416),
+                        (0.6, 0)),
+        **dict.fromkeys((500, 501, 502, 503, 505, 506, 520, 521, 525, 526, 545, 546, 560, 561, 565,
+                         566, 567, 568, 580, 581, 585, 586), (0.6, ARMORED)),
+        540: (1, ARMORED), 541: (1, ARMORED),
+    },
+    template=605,  # Philosopher's Stone, for characters/patchouli/PatchouliPlus.hpp
+    parts=((0,), (2,)),
+    added={
+        595: ((2, 2, 2, 2, 2, 2), (3,) * 5),  # active after 12 frames
+        596: ((2, 3, 3, 3, 4, 3), (3,) * 5),  # active after 18
+    },
+    added_flags=STANDING | ARMORED,
+)
+PLANS = {
+    b'data/character/sakuya/sakuya.pat': SAKUYA,
+    b'data/character/patchouli/patchouli.pat': PATCHOULI,
 }
 
 
@@ -101,61 +139,75 @@ def sequences(data):
             frames.append((duration, flags, boxes > 0, hurt, (start, at)))
         yield action, index, head, frames
     if at != len(data):
-        raise SystemExit('sakuya.pat does not parse')
+        raise SystemExit('a .pat file does not parse')
 
 
-def time_action_entries(data):
-    square = {index: frames for action, index, _, frames in sequences(data) if action == PRIVATE_SQUARE}
-    low, high = square[0][-1][3]
-    hurtboxes = data[low:high]  # the later frames are invulnerable and have none
+def added_entries(data, plan):
+    template = {index: frames for action, index, _, frames in sequences(data) if action == plan.template}
+    low, high = template[0][-1][3]
+    hurtboxes = data[low:high]  # an invulnerable frame has none of its own
+    if set(plan.added) & {action for action, *_ in sequences(data)}:
+        raise SystemExit('an added action already exists')
     entries = []
-    for action, timings in TIME_ACTIONS.items():
-        for durations, parts in zip(timings, ((0, 2), (3, 5)), strict=True):
-            frames = [frame for part in parts for frame in square[part]]
-            key = action if parts[0] == 0 else -2  # -2 continues the action
+    for action, timings in plan.added.items():
+        for key, durations, parts in zip((action, -2), timings, plan.parts, strict=True):  # -2 continues
+            frames = [frame for part in parts for frame in template[part]]
             entries.append(struct.pack('<ihhBi', key, 50, 100, 0, len(frames)))
             for (at, flags, _, hurt, (start, end)), duration in zip(frames, durations, strict=True):
                 entries[-1] += b''.join((
                     data[start:at], struct.pack('<H', duration), data[at + 2:flags],
-                    struct.pack('<I', STANDING), data[flags + 4:hurt[0]], hurtboxes, data[hurt[1]:end]))
+                    struct.pack('<I', plan.added_flags), data[flags + 4:hurt[0]], hurtboxes,
+                    data[hurt[1]:end]))
     return entries
 
 
-def strengthen(source):
+def strengthen(source, plan):
     data = bytearray(source)
-    values = {action: value for value, actions in CLASH_VALUES.items() for action in actions}
-    pending = set(CHANGES) | set(values) | set(PROJECTILE_COUNTERS)
+    values = {action: value for value, actions in plan.clash.items() for action in actions}
+    pending = set(plan.frames) | set(values) | set(plan.counters) | set(plan.faster)
 
     def add_flags(at, flags):
         struct.pack_into('<I', data, at, struct.unpack_from('<I', data, at)[0] | flags)
 
     for action, index, head, frames in sequences(source):
         if action in values and any(frame[2] for frame in frames):
-            struct.pack_into('<h', data, head, values[action])
+            value, = struct.unpack_from('<h', data, head)
+            struct.pack_into('<h', data, head, max(value, values[action]))
             pending.discard(action)
-        durations, flags = CHANGES.get((action, index), ((), 0))
-        for (at, *_), duration in zip(frames, durations, strict=False):
-            struct.pack_into('<H', data, at, duration)
+        factor, flags = plan.faster.get(action, (1, 0))
+        durations = [max(1, int(struct.unpack_from('<H', data, at)[0] * factor + 0.5)) for at, *_ in frames]
+        if action in plan.faster:
+            pending.discard(action)
+        first, more = plan.frames.get((action, index), ((), 0))
+        durations[:len(first)] = first
+        if factor != 1 or first:
+            for (at, *_), duration in zip(frames, durations, strict=True):
+                struct.pack_into('<H', data, at, duration)
         for _, at, *_ in frames:
-            add_flags(at, flags)
-            if action in PROJECTILE_COUNTERS and data[at + 1] & (REVERSAL_WINDOW_A >> 8):
+            add_flags(at, flags | more)
+            if action in plan.counters and data[at + 1] & (REVERSAL_WINDOW_A >> 8):
                 add_flags(at, REVERSAL_WINDOW_PROJECTILE)
                 pending.discard(action)
         pending.discard((action, index))
     if pending:
-        raise SystemExit(f'not in sakuya.pat: {sorted(map(str, pending))}')
+        raise SystemExit(f'not in the .pat file: {sorted(map(str, pending))}')
     # The stored count exceeds the entries, so leave the end of the file alone.
     at = 3 + 128 * struct.unpack_from('<h', data, 1)[0]
-    added = time_action_entries(source)
+    added = added_entries(source, plan)
     count, = struct.unpack_from('<i', data, at)
     return bytes(data[:at]) + struct.pack('<i', count + len(added)) + b''.join(added) + bytes(data[at + 4:])
 
 
 def build_archive(source):
     patch = load_script('extract-patch-data')
-    entries = [(name, strengthen(content) if name.lower().replace(b'\\', b'/') == PAT else content)
-               for name, content in patch.read_archive(source)
-               if name.lower().replace(b'\\', b'/').startswith(patch.KEPT)]
+    entries, plans = [], dict(PLANS)
+    for name, content in patch.read_archive(source):
+        key = name.lower().replace(b'\\', b'/')
+        if key.startswith(patch.KEPT):
+            plan = plans.pop(key, None)
+            entries.append((name, strengthen(content, plan) if plan else content))
+    if plans:
+        raise SystemExit(f'not in the archive: {sorted(plans)}')
     target = OUT / 'th105c.dat'
     target.unlink(missing_ok=True)
     patch.write_archive(target, entries)
@@ -179,7 +231,7 @@ def build_executable():
         *(game.win(path) for path in changed)], 'compile', OUT)
     if code:
         return code
-    image = OUT / 'th105-sakuya-plus.exe'
+    image = OUT / 'th105-plus.exe'
     arguments = (base / 'link.rsp').read_text()
     for path in changed:
         old = game.win(base / 'obj' / f'{path.stem}.obj')
@@ -204,7 +256,7 @@ def build_practice():
     """Move the launcher's addresses from the default build to this one."""
     game = load_script('probe-game-link')
     base = ROOT / 'build/game-link/application/th105-game.exe'
-    image = OUT / 'th105-sakuya-plus.exe'
+    image = OUT / 'th105-plus.exe'
     source = (ROOT / 'scripts/windows/practice-launcher.cpp').read_text()
     old_hash, new_hash = (hashlib.sha256(path.read_bytes()).hexdigest() for path in (base, image))
     if source.count(old_hash) != 1:

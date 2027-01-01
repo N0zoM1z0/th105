@@ -5,7 +5,7 @@
 #include "engine/AngleLookup.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/RosterFighters.hpp"
-#include "characters/patchouli/PatchouliActions.hpp"
+#include "characters/patchouli/PatchouliPlus.hpp"
 #include "characters/ObjectScriptMacros.hpp"
 
 using namespace th105;
@@ -37,6 +37,8 @@ void PatchouliObject::finalize_action()
     work_short_2 = 0;
     work_short_3 = 0;
     work_short_4 = 0;
+    if (current_action == PatchouliObjectShot4B || current_action == PatchouliObjectShotC)
+        state_3 = g_shot_elements[owner_character->player_index] + 1;
     switch (current_action) {
     case PatchouliObjectShot4B:
         rotation_z = spawn_params[SpawnParamHeading];

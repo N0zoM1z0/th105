@@ -1,4 +1,6 @@
 #include "characters/RosterFighters.hpp"
+#include "characters/patchouli/PatchouliPlus.hpp"
+#include "characters/sakuya/SakuyaPlus.hpp"
 
 using namespace th105;
 
@@ -37,6 +39,7 @@ void Sakuya::initialize_battle_state()
     stage_projection_y_offset = -6.0f;
     alternating_time_stop_ticks = 0;
     continuous_time_stop_ticks = 0;
+    g_sakuya_knife_styles[player_index] = KnifeStyleSilver;
 }
 
 void Alice::initialize_battle_state()
@@ -65,6 +68,7 @@ void Patchouli::initialize_battle_state()
     linked_shot_redirect_ticks = 0;
     CharacterEx::initialize_battle_state();
     learned_skill_levels[4] = 0;
+    g_element_chains[player_index].reset();
 }
 
 void Youmu::initialize_battle_state()

@@ -6,12 +6,26 @@
 #include "battle/collision/Collision.hpp"
 #include <cmath>
 #include "characters/RosterFighters.hpp"
-#include "characters/patchouli/PatchouliActions.hpp"
+#include "characters/patchouli/PatchouliPlus.hpp"
+#include "battle/fighter/FighterInitialization.hpp"
 #include "characters/InputPolicyMacros.hpp"
 
 using namespace th105;
 namespace th105 {
 #define BACKWARD (input_horizontal * facing < 0 || previous_input.horizontal * facing < 0)
+
+// A skill may be cut short once its magic is out.
+static bool skill_released(Patchouli const &caster, short age)
+{
+    switch (caster.current_action) {
+    case PatchouliSkillFlashOfSpring:
+    case PatchouliSkillFlashOfSpring + SkillStrong:
+    case PatchouliSkillAutumnEdge:
+    case PatchouliSkillAutumnEdge + SkillStrong:
+        return caster.sequence_index >= 2 && caster.frame_index >= 2;
+    }
+    return age >= 17;
+}
 } // namespace th105
 
 void Patchouli::choose_input_action()
@@ -56,7 +70,19 @@ void Patchouli::choose_input_action()
                 return;
         }
     }
-    if (!allow_attack_input)
+    // The next element of the chain cancels the skill before it.
+    ElementChain const &chain = g_element_chains[player_index];
+    bool const chaining = chain.ticks > 0 && skill_element(current_action) == chain.element &&
+                          skill_released(*this, chain.age);
+    if (chaining) {
+        unsigned char *const blocked[ElementCount] = {
+            &skill_cancel_blocked_0, &skill_cancel_blocked_1, &skill_cancel_blocked_2,
+            &skill_cancel_blocked_3, &skill_cancel_blocked_4};
+        *blocked[next_element(chain.element)] = 0;
+        if (attack_state.collision_result == CollisionNone)
+            attack_state.collision_result = CollisionHitConfirm;
+    }
+    if (!allow_attack_input && !chaining)
         return;
     if (skill_and_card_lock_frames == 0) {
         if (ON_SURFACE) {
@@ -98,6 +124,20 @@ void Patchouli::choose_input_action()
                 }
             }
             if (spirit >= 200 && CANCEL_BY_HIT_ALLOWED) {
+                // Test this first: its motion can also contain 214 and 236.
+                // Only a player's fighter keeps an input history.
+                if (input_binding && element_orb_ticks <= 0) {
+                    unsigned char const button = match_command("246X", 4, 25);
+                    short const action = button == 2   ? PatchouliStonesShort
+                                         : button == 3 ? PatchouliStonesLong
+                                                       : 0;
+                    if (action && window <= cancel_window_of(action) &&
+                        (action == PatchouliStonesShort || spirit >= StonesLongSpirit)) {
+                        reset_input_history(this);
+                        set_action(action);
+                        return;
+                    }
+                }
                 if (secondary_command_flags & COMMAND_623_C) {
                     if (skill_levels[PatchouliLevelFlashOfSpring] >= 1 &&
                         SKILL_ALLOWED(PatchouliSkillFlashOfSpring + SkillStrong,

@@ -6,13 +6,21 @@
 #include "battle/spell/Spell.hpp"
 #include <deque>
 #include "characters/RosterFighters.hpp"
-#include "characters/patchouli/PatchouliActions.hpp"
+#include "characters/patchouli/PatchouliPlus.hpp"
+#include "battle/collision/OutcomeRandom.hpp"
 
 using namespace th105;
 
 // 0x0051D650: starting state of each action (velocity, hit state, timers).
+ElementChain th105::g_element_chains[2];
+signed char th105::g_shot_elements[2];
+
 void Patchouli::finalize_action()
 {
+    if (current_action >= FighterShotB && current_action <= FighterDashShotC)
+        g_shot_elements[player_index] = selector_random_roll(ElementCount);
+    if (skill_element(current_action) != ElementNone)
+        g_element_chains[player_index].add(skill_element(current_action));
     switch (current_action) {
     case FighterWalkForward:
         velocity_x = 4.0f;
@@ -363,6 +371,8 @@ void Patchouli::finalize_action()
         zero_velocity_acceleration();
         return;
 
+    case PatchouliStonesShort:
+    case PatchouliStonesLong:
     case CAST_ELEMENT_ORBS:
     case PatchouliSpellJellyfishPrincess:
         zero_velocity_acceleration();

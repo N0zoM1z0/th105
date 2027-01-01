@@ -121,6 +121,27 @@ unsigned char Character::match_command(const char *pattern, int length, int wind
     return 0;
 }
 
+// Forward, down, forward and down, forward end alike, and a forward still held
+// from the last move reads as the start of the former. So the first direction
+// must be a tap: this finds the samples right before the motion's last down.
+static bool tapped_before_down(std::deque<short> const &history, short direction)
+{
+    enum { MotionWindow = 20, LongestTap = 12 };
+    int at = static_cast<int>(history.size()) - 1;
+    int const oldest = at - MotionWindow;
+    while (at > oldest && !(history[at] & INPUT_SAMPLE_DOWN))
+        --at;
+    while (at > oldest && (history[at] & INPUT_SAMPLE_DOWN))
+        --at;
+    while (at > oldest && (history[at] & INPUT_SAMPLE_DIRECTION_MASK) == INPUT_SAMPLE_NEUTRAL)
+        --at;
+    int length = 0;
+    while (at - length >= 0 && length <= LongestTap &&
+           (history[at - length] & INPUT_SAMPLE_DIRECTION_MASK) == direction)
+        ++length;
+    return length > 0 && length <= LongestTap;
+}
+
 unsigned char CharacterEx::build_command_flags()
 {
     primary_command_flags = 0;
@@ -163,6 +184,15 @@ unsigned char CharacterEx::build_command_flags()
     button = match_command("2N2X", 4, 15);
     if (button)
         secondary_command_flags |= COMMAND_2N2_A << (button - 1);
+
+    unsigned const any_623 = COMMAND_623_A * 15u, any_236 = COMMAND_236_A * 15u;
+    unsigned const any_421 = COMMAND_421_A * 15u, any_214 = COMMAND_214_A * 15u;
+    if ((secondary_command_flags & any_623) && (secondary_command_flags & any_236) &&
+        !tapped_before_down(input_history, INPUT_SAMPLE_FORWARD))
+        secondary_command_flags &= ~any_623;
+    if ((secondary_command_flags & any_421) && (secondary_command_flags & any_214) &&
+        !tapped_before_down(input_history, INPUT_SAMPLE_BACK))
+        secondary_command_flags &= ~any_421;
     return button;
 }
 }

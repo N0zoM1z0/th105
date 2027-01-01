@@ -3,7 +3,7 @@
 namespace th105 {
 
 // Down, back, forward + B slows the opponent and their projectiles to half
-// speed; + C stops them. scripts/build-sakuya-plus.py adds the animations of
+// speed; + C stops them. scripts/build-plus.py adds the animations of
 // these two actions to sakuya.pat.
 enum SakuyaTimeAction { SakuyaTimeSlow = 580, SakuyaTimeStop = 581 };
 

@@ -8,7 +8,7 @@
 #include "battle/WeatherIds.hpp"
 #include "engine/BattleMath.hpp"
 #include "characters/RosterFighters.hpp"
-#include "characters/patchouli/PatchouliActions.hpp"
+#include "characters/patchouli/PatchouliPlus.hpp"
 
 using namespace th105;
 
@@ -257,10 +257,59 @@ __forceinline void Patchouli::circle_shot_c()
     spawn_offset(PatchouliObjectShotC, 100, 140.0, params, 3);
 }
 
+namespace th105 {
+
+// A chained Summer Red is three fireballs.
+static void cast_fireball(Patchouli &caster, int xoff, double yoff, float heading, float speed,
+                          float variant)
+{
+    float params[3] = {heading, speed, variant};
+    caster.spawn_offset(PatchouliObjectSummerRed, xoff, yoff, params, 3);
+    if (!g_element_chains[caster.player_index].boosts(caster.current_action))
+        return;
+    params[SpawnParamVariant] = 0.0f;
+    params[SpawnParamHeading] = heading - 14.0f;
+    caster.spawn_offset(PatchouliObjectSummerRed, xoff, yoff, params, 3);
+    params[SpawnParamHeading] = heading + 14.0f;
+    caster.spawn_offset(PatchouliObjectSummerRed, xoff, yoff, params, 3);
+}
+
+// A chained Winter Element is a row of columns.
+static void cast_outer_columns(Patchouli &caster)
+{
+    if (!g_element_chains[caster.player_index].boosts(caster.current_action))
+        return;
+    float params[3] = {0.0f, 40.0f, 4.0f};
+    for (int offset = -200; offset <= 200; offset += 400)
+        caster.spawn_owned_object_via_manager(
+            PatchouliObjectWinterElement, caster.attack_state.opponent->position_x + offset,
+            stage_surface_height_at_x(caster.attack_state.opponent), caster.facing, 1, params, 3);
+}
+
+// Every chained skill also throws homing shots of its element and returns
+// some spirit.
+static void cast_chain_volley(Patchouli &caster, ElementChain const &chain)
+{
+    int const shots = 2 * chain.links;
+    float params[3] = {0.0f, 0.25f, static_cast<float>(ElementRingVariant + chain.element)};
+    caster.spawn_offset(Patchouli::ELEMENT_ORB, 0, 100.0, params, 3);
+    params[SpawnParamVariant] = ElementShotVariant + chain.element;
+    for (int shot = 0; shot < shots; ++shot) {
+        params[SpawnParamHeading] = 360.0f * shot / shots;
+        params[SpawnParamSpeed] = 35.0f;
+        caster.spawn_offset(Patchouli::ELEMENT_ORB, 0, 100.0, params, 3);
+    }
+    caster.play_character_sound(60);
+    caster.spirit += 100;
+    if (caster.spirit > caster.max_spirit)
+        caster.spirit = caster.max_spirit;
+}
+
+} // namespace th105
+
 __forceinline void Patchouli::ground_summer_red_emit(float speed, float variant)
 {
-    float params[3] = {0.0f, speed, variant};
-    spawn_offset(PatchouliObjectSummerRed, 60, 114.0, params, 3);
+    cast_fireball(*this, 60, 114.0, 0.0f, speed, variant);
     int direction = static_cast<unsigned char>(facing);
     emit_effect(CommonEffectSmokeA, 200 * static_cast<signed char>(direction) + position_x,
                 position_y, direction, -1);
@@ -339,10 +388,16 @@ void Patchouli::update_action()
 {
     default_center_x = 0;
     default_center_y = 103;
+    ElementChain &chain = g_element_chains[player_index];
+    if (current_action != PatchouliSpellRoyalFlare)
+        chain.flare_running = false;
+    if (is_in_hit_reaction(this) || attack_state.health <= 0 ||
+        attack_state.opponent->attack_state.health <= 0)
+        chain.reset();
     if (element_orb_ticks > 0) {
         --element_orb_ticks;
         if (current_action >= FighterSpellActionFirst && current_action <= FighterSpellActionLast &&
-            (current_action != CAST_ELEMENT_ORBS || sequence_index < 1))
+            (current_action != CAST_ELEMENT_ORBS || sequence_index < 1) && !chain.flare_running)
             element_orb_ticks = 0;
         if (attack_state.owner_fighter->attack_state.health <= 0 ||
             attack_state.opponent->attack_state.health <= 0)
@@ -435,6 +490,22 @@ void Patchouli::update_action()
     }
     if (attack_state.hit_stop || attack_state.opponent->time_stop)
         return;
+    if (chain.ticks > 0 && --chain.ticks == 0)
+        chain.reset();
+    ++chain.age;
+    if (chain.flare_ready && is_y_at_or_below_stage_surface(this) &&
+        (current_action < FighterHitReactionFirst || skill_element(current_action) >= 0)) {
+        chain.reset();
+        chain.flare_running = true;
+        reset_transform();
+        set_action(PatchouliSpellRoyalFlare);
+    }
+    if (chain.boosts(current_action)) {
+        // Level 4 of the form in use; each form is five indices on.
+        skill_levels[chain.element + (current_action - FighterSkillActionFirst) % 20 / 5 * 5] = 4;
+        if (chain.age == 1)
+            cast_chain_volley(*this, chain);
+    }
     switch (current_action) {
     case FighterStand:
         resolve_stage_surface_landing_transition();
@@ -2149,8 +2220,7 @@ void Patchouli::update_action()
             play_character_sound(3);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
-            float params[3] = {0.0f, 15.0f, 1.0f};
-            spawn_offset(PatchouliObjectSummerRed, 60, 114.0, params, 3);
+            cast_fireball(*this, 60, 114.0, 0.0f, 15.0f, 1.0f);
             int direction = static_cast<unsigned char>(facing);
             emit_effect(CommonEffectSmokeA, 200 * static_cast<signed char>(direction) + position_x,
                         position_y, direction, -1);
@@ -2187,8 +2257,7 @@ void Patchouli::update_action()
             play_character_sound(3);
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 2) {
-            float params[3] = {0.0f, 25.0f, 1.0f};
-            spawn_offset(PatchouliObjectSummerRed, 60, 114.0, params, 3);
+            cast_fireball(*this, 60, 114.0, 0.0f, 25.0f, 1.0f);
             int direction = static_cast<unsigned char>(facing);
             emit_effect(CommonEffectSmokeA, 200 * static_cast<signed char>(direction) + position_x,
                         position_y, direction, -1);
@@ -2226,11 +2295,9 @@ void Patchouli::update_action()
         }
         if (!sequence_index && !frame_timer && frame_index == 3) {
             if (skill_levels[PatchouliLevelSummerRed] >= 3) {
-                float upgraded[3] = {60.0f, 15.0f, 6.0f};
-                spawn_offset(PatchouliObjectSummerRed, 40, 45.0, upgraded, 3);
+                cast_fireball(*this, 40, 45.0, 60.0f, 15.0f, 6.0f);
             } else {
-                float ordinary[3] = {60.0f, 15.0f, 0.0f};
-                spawn_offset(PatchouliObjectSummerRed, 40, 45.0, ordinary, 3);
+                cast_fireball(*this, 40, 45.0, 60.0f, 15.0f, 0.0f);
             }
             consume_spirit(200, 60);
             charge_card_gauge(50);
@@ -2240,8 +2307,7 @@ void Patchouli::update_action()
             acceleration_y = 0.45f;
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 1) {
-            float params[3] = {60.0f, 15.0f, 0.0f};
-            spawn_offset(PatchouliObjectSummerRed, 40, 45.0, params, 3);
+            cast_fireball(*this, 40, 45.0, 60.0f, 15.0f, 0.0f);
             consume_spirit(200, 60);
             charge_card_gauge(50);
             play_character_sound(3);
@@ -2279,11 +2345,9 @@ void Patchouli::update_action()
         }
         if (!sequence_index && !frame_timer && frame_index == 3) {
             if (skill_levels[PatchouliLevelSummerRed] >= 3) {
-                float upgraded[3] = {45.0f, 15.0f, 6.0f};
-                spawn_offset(PatchouliObjectSummerRed, 40, 45.0, upgraded, 3);
+                cast_fireball(*this, 40, 45.0, 45.0f, 15.0f, 6.0f);
             } else {
-                float ordinary[3] = {45.0f, 15.0f, 0.0f};
-                spawn_offset(PatchouliObjectSummerRed, 40, 45.0, ordinary, 3);
+                cast_fireball(*this, 40, 45.0, 45.0f, 15.0f, 0.0f);
             }
             consume_spirit(200, 60);
             charge_card_gauge(50);
@@ -2293,8 +2357,7 @@ void Patchouli::update_action()
             acceleration_y = 0.45f;
         }
         if (sequence_index == 1 && !frame_timer && frame_index == 1) {
-            float params[3] = {45.0f, 15.0f, 0.0f};
-            spawn_offset(PatchouliObjectSummerRed, 40, 45.0, params, 3);
+            cast_fireball(*this, 40, 45.0, 45.0f, 15.0f, 0.0f);
             consume_spirit(200, 60);
             charge_card_gauge(50);
             play_character_sound(3);
@@ -2389,6 +2452,7 @@ void Patchouli::update_action()
                     PatchouliObjectWinterElement, attack_state.opponent->position_x + 100.0,
                     stage_surface_height_at_x(attack_state.opponent), facing, 1, params, 3);
             }
+            cast_outer_columns(*this);
             consume_spirit(200, 60);
             charge_card_gauge(50);
         }
@@ -2423,6 +2487,7 @@ void Patchouli::update_action()
                     PatchouliObjectWinterElement, attack_state.opponent->position_x - 100.0,
                     stage_surface_height_at_x(attack_state.opponent), facing, 1, params, 3);
             }
+            cast_outer_columns(*this);
             consume_spirit(200, 60);
             charge_card_gauge(50);
         }
@@ -3015,6 +3080,28 @@ void Patchouli::update_action()
             attack_state.collision_result = CollisionHitConfirm;
         }
         return;
+    case PatchouliStonesShort:
+    case PatchouliStonesLong: {
+        resolve_stage_surface_landing_transition();
+        if (advance_animation())
+            set_action(FighterStand);
+        if (at_sequence_start(1)) {
+            bool const longer = current_action == PatchouliStonesLong;
+            element_orb_ticks = longer ? StonesLongTicks : StonesShortTicks;
+            attack_state.collision_result = CollisionHitConfirm;
+            charge_card_gauge(50);
+            consume_spirit(longer ? StonesLongSpirit : StonesShortSpirit, 0);
+            play_character_sound(59);
+            float params[3];
+            for (float n = 0.0f; n < 5.0f; n = n + 1.0) {
+                params[SpawnParamHeading] = 72.0 * n;
+                params[SpawnParamRadius1] = 0.0f;
+                params[SpawnParamVariant] = n;
+                spawn_offset(ELEMENT_ORB, 0, 100.0, params, 3);
+            }
+        }
+        return;
+    }
     case FighterSkillActionLast:
         if (count_0 > 0 && frame_index < 7 && count_0 < 12) {
             random_2 = mt19937_next_u32() % 35u;
@@ -3184,8 +3271,12 @@ void Patchouli::update_action()
             // Adds 20 in world X, not 20 * facing.
             spawn_owned_object_via_manager(PatchouliObjectRoyalFlare, position_x + 20.0,
                                            position_y + 240.0, facing, 1, params, 3);
-            use_hand_card(0, 5, 60);
-            advance_weather_forecast();
+            if (chain.flare_running) {
+                cut_in.start();
+            } else {
+                use_hand_card(0, 5, 60);
+                advance_weather_forecast();
+            }
             play_character_sound(53);
         }
         return;

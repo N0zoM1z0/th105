@@ -41,8 +41,7 @@ __forceinline HandCard *front_hand_card(HandCardDeque *controller)
 // behind.
 void __fastcall reset_input_history(Character *fighter)
 {
-    // A refill seeds held buttons and absolute directions. Live samples
-    // instead record button edges and use directions relative to facing.
+    // A refill seeds held buttons, where live samples record button edges.
     unsigned char packed = fighter->input_d > 0;
     packed += packed;
     packed |= fighter->input_c > 0;
@@ -55,9 +54,9 @@ void __fastcall reset_input_history(Character *fighter)
     packed += packed;
     packed |= fighter->input_vertical < 0;
     packed += packed;
-    packed |= fighter->input_horizontal > 0;
+    packed |= fighter->input_horizontal * fighter->facing > 0;
     packed += packed;
-    packed |= fighter->input_horizontal < 0;
+    packed |= fighter->input_horizontal * fighter->facing < 0;
 
     const short sample = packed;
     fighter->input_history.assign(FIGHTER_INPUT_HISTORY_SAMPLES, sample);
