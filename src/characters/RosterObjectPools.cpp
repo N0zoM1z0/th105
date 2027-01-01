@@ -1,5 +1,7 @@
 #include "characters/RosterObjectPools.hpp"
 #include "characters/ObjectPoolAcquire.hpp"
+#include "characters/tomori/Tomori.hpp"
+#include "characters/tomori/TomoriObject.hpp"
 
 // The fifteen fighters' object pools.
 template ReimuObject *CHandleManagerEx<ReimuObject>::acquire(unsigned *);
@@ -17,3 +19,4 @@ template KomachiObject *CHandleManagerEx<KomachiObject>::acquire(unsigned *);
 template AyaObject *CHandleManagerEx<AyaObject>::acquire(unsigned *);
 template IkuObject *CHandleManagerEx<IkuObject>::acquire(unsigned *);
 template TenshiObject *CHandleManagerEx<TenshiObject>::acquire(unsigned *);
+template TomoriObject *CHandleManagerEx<TomoriObject>::acquire(unsigned *);

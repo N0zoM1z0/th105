@@ -63,15 +63,7 @@ int CSelect::update_characters()
             return SceneTitle;
     } else if (get_game_mode() == GAME_MODE_ARCADE) {
         if (character_confirmed[0] == 1) {
-            if (setup->sides[0].character_key == CharacterRandom) {
-                if (bonus_characters_locked)
-                    setup->sides[0].character_key = selector_random_roll(BASE_ROSTER_SIZE);
-                else
-                    setup->sides[0].character_key = selector_random_roll(FULL_ROSTER_SIZE);
-                setup->character_was_random[0] = 1;
-            } else {
-                setup->character_was_random[0] = 0;
-            }
+            setup->character_was_random[0] = 0; // the last cell is Tomori's
             prepare_match_by_mode(0);
             fade_bgm(1000, 0);
             return SceneLoading;

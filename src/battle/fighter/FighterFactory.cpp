@@ -2,6 +2,7 @@
 #include "FighterRoster.hpp"
 #include "battle/collision/Collision.hpp"
 #include "characters/RosterFighters.hpp"
+#include "characters/tomori/Tomori.hpp"
 
 #include <new>
 
@@ -70,6 +71,10 @@ int FighterRoster::create_fighter_for_slot(int slot, const MatchSetup::Side *set
     }
     case CharacterTenshi: {
         fighter = new Tenshi(setup);
+        break;
+    }
+    case CharacterTomori: {
+        fighter = new Tomori(setup);
         break;
     }
     }

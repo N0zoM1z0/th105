@@ -42,15 +42,7 @@ int CSelect::update_stage()
         else
             setup->stage_was_random = 1;
         for (int side = 0; side < 2; ++side) {
-            if (setup->sides[side].character_key == CharacterRandom) {
-                if (bonus_characters_locked)
-                    setup->sides[side].character_key = selector_random_roll(BASE_ROSTER_SIZE);
-                else
-                    setup->sides[side].character_key = selector_random_roll(FULL_ROSTER_SIZE);
-                setup->character_was_random[side] = 1;
-            } else {
-                setup->character_was_random[side] = 0;
-            }
+            setup->character_was_random[side] = 0; // the last cell is Tomori's
         }
         if (stage_cursor.selection != RANDOM_STAGE_ROW) {
             setup->stage = stage_ids[stage_cursor.selection];

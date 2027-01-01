@@ -10,6 +10,7 @@
 #include "ui/scene/Title.hpp"
 #include "ui/scene/SceneMenus.hpp"
 #include "characters/CharacterIds.hpp"
+#include "characters/tomori/TomoriActions.hpp"
 
 namespace th105 {
 
@@ -66,7 +67,7 @@ void CSelect::on_scene_enter(int previous_scene)
             cursors[side].vertical.selection = 3;
             setup->sides[side].character_key = CharacterRandom;
         } else {
-            for (int cell = 0; cell < FULL_ROSTER_SIZE; ++cell) {
+            for (int cell = 0; cell <= CharacterTomori; ++cell) {
                 if (setup->sides[side].character_key == select_character_grid_ids[cell]) {
                     cursors[side].horizontal.selection = cell % 4;
                     cursors[side].vertical.selection = cell / 4;

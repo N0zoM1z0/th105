@@ -1,6 +1,8 @@
 #include "characters/RosterFighters.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "characters/CharacterObjectSpawn.hpp"
+#include "characters/tomori/Tomori.hpp"
+#include "characters/tomori/TomoriObject.hpp"
 
 template CharacterObject *
 CharacterObjectManager<Reimu, ReimuObject>::spawn_object(CharacterObject *, th105::Character *, int,
@@ -55,5 +57,9 @@ CharacterObjectManager<Iku, IkuObject>::spawn_object(CharacterObject *, th105::C
                                                      const float *, int);
 template CharacterObject *
 CharacterObjectManager<Tenshi, TenshiObject>::spawn_object(CharacterObject *, th105::Character *,
+                                                           int, float, float, signed char,
+                                                           unsigned char, const float *, int);
+template CharacterObject *
+CharacterObjectManager<Tomori, TomoriObject>::spawn_object(CharacterObject *, th105::Character *,
                                                            int, float, float, signed char,
                                                            unsigned char, const float *, int);

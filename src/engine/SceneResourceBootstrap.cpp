@@ -23,6 +23,7 @@
 #include "ui/profile/GameConfigProfileStartup.hpp"
 #include "engine/SceneResourceBootstrap.hpp"
 #include "battle/StageIds.hpp"
+#include "characters/tomori/TomoriActions.hpp"
 
 // The deque body is visible, but both calls remain.
 template __declspec(noinline) void std::deque<CInputManager *>::push_back(CInputManager *const &);
@@ -40,6 +41,12 @@ void __cdecl initialize_scene_resources()
         g_scenario_event_name_map.insert(
             std::pair<int, std::string>(character, std::string(names[character])));
     }
+
+    g_scenario_event_name_map.insert(
+        std::pair<int, std::string>(CharacterTomori, std::string("tomori")));
+    g_character_stages.insert(
+        std::pair<int, unsigned char>(CharacterTomori, StageHakugyokurouGarden));
+    g_character_bgms.insert(std::pair<int, unsigned char>(CharacterTomori, BgmYukari));
 
     g_character_stages.insert(std::pair<int, unsigned char>(CharacterReimu, StageCollapsedShrine));
     g_character_stages.insert(

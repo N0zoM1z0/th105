@@ -1,5 +1,7 @@
 #include "characters/RosterObjectPools.hpp"
 #include "characters/TrackedObjectList.hpp"
+#include "characters/tomori/Tomori.hpp"
+#include "characters/tomori/TomoriObject.hpp"
 
 #define TH105_INSTANTIATE_TRACKED_LIST(FighterName)                                      \
     template FighterName##Object *                                                       \
@@ -21,5 +23,6 @@ TH105_INSTANTIATE_TRACKED_LIST(Komachi);
 TH105_INSTANTIATE_TRACKED_LIST(Aya);
 TH105_INSTANTIATE_TRACKED_LIST(Iku);
 TH105_INSTANTIATE_TRACKED_LIST(Tenshi);
+TH105_INSTANTIATE_TRACKED_LIST(Tomori);
 
 #undef TH105_INSTANTIATE_TRACKED_LIST

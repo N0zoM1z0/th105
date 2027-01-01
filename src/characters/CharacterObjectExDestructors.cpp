@@ -1,4 +1,6 @@
 #include "RosterObjectPools.hpp"
+#include "characters/tomori/Tomori.hpp"
+#include "characters/tomori/TomoriObject.hpp"
 
 template <typename FighterType, typename ObjectType>
 CharacterObjectEx<FighterType, ObjectType>::~CharacterObjectEx()
@@ -47,3 +49,4 @@ template CharacterObjectEx<Komachi, KomachiObject>::~CharacterObjectEx();
 template CharacterObjectEx<Aya, AyaObject>::~CharacterObjectEx();
 template CharacterObjectEx<Iku, IkuObject>::~CharacterObjectEx();
 template CharacterObjectEx<Tenshi, TenshiObject>::~CharacterObjectEx();
+template CharacterObjectEx<Tomori, TomoriObject>::~CharacterObjectEx();

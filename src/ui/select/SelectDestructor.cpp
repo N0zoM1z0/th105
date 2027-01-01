@@ -1,12 +1,17 @@
 #include "ui/select/SelectConstructor.hpp"
 
 namespace th105 {
+extern SelectEffectManager *g_tomori_select_effects; // SelectConstructor.cpp
+
 CSelect::~CSelect()
 {
     for (int i = 0; i < 15; ++i) {
         effects[i][0].clear_effects_and_resources();
         effects[i][1].clear_effects_and_resources();
     }
+    g_tomori_select_effects->clear_effects_and_resources();
+    delete g_tomori_select_effects;
+    g_tomori_select_effects = 0;
     g_title_resource_manager.release_title_resource_handle(back_textures[0].value);
     g_title_resource_manager.release_title_resource_handle(back_textures[1].value);
     g_title_resource_manager.release_title_resource_handle(portrait_textures[0].value);

@@ -9,6 +9,7 @@
 #include "battle/fighter/CharacterStageBgmMaps.hpp"
 #include "config/ScoreData.hpp"
 #include "input/InputSelection.hpp"
+#include "characters/tomori/TomoriActions.hpp"
 #include <windows.h>
 void CSpriteEx::set_texture(th105::DesignTextureHandle handle, int x, int y, int width, int height)
 {
@@ -19,6 +20,9 @@ void CSpriteEx::set_texture(th105::DesignTextureHandle handle, int x, int y, int
 #endif
 
 namespace th105 {
+// The scene has room for fifteen fighters.
+SelectEffectManager *g_tomori_select_effects = 0;
+
 CSelect::CSelect()
     : character_backdrop_texture(0), character_name_texture(0), random_name_texture(0),
       auxiliary_title_handle(0), stage_preview_textures(), stage_name_textures(),
@@ -125,11 +129,13 @@ CSelect::CSelect()
         guides[0].load(90);
         guides[1].load(91);
     }
-    for (int i = 0; i < 15; ++i) {
+    g_tomori_select_effects = new SelectEffectManager;
+    for (int i = 0; i <= CharacterTomori; ++i) {
         wsprintfA(name, select_ctor_palette_format, character_key_to_name(i), 0);
         g_asset_format.load_palette(name, &g_texture_palette, BitmapArgb1555);
         wsprintfA(name, select_ctor_stand_format, character_key_to_name(i));
-        SelectEffectManager &manager = effects[i][0];
+        SelectEffectManager &manager =
+            i == CharacterTomori ? *g_tomori_select_effects : effects[i][0];
         manager.load_effect_resource_and_preallocate(name, 0);
         manager.spawn_effect(0, player_info_anchors[0]->position_x + 32.0,
                              player_info_anchors[0]->position_y + 8.0, 1, 0, 0);

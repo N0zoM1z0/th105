@@ -3,6 +3,8 @@
 #include "RosterObjectPools.hpp"
 #include "TrackedObjectList.hpp"
 #include "battle/animation/SecondaryAnimationRender.hpp"
+#include "characters/tomori/Tomori.hpp"
+#include "characters/tomori/TomoriObject.hpp"
 
 void CharacterObject::update_for_manager()
 {
@@ -105,5 +107,6 @@ TH105_INSTANTIATE_MANAGER_RUNTIME(Komachi);
 TH105_INSTANTIATE_MANAGER_RUNTIME(Aya);
 TH105_INSTANTIATE_MANAGER_RUNTIME(Iku);
 TH105_INSTANTIATE_MANAGER_RUNTIME(Tenshi);
+TH105_INSTANTIATE_MANAGER_RUNTIME(Tomori);
 
 #undef TH105_INSTANTIATE_MANAGER_RUNTIME

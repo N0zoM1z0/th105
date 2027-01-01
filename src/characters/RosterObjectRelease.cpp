@@ -1,5 +1,7 @@
 #include "TrackedObjectRelease.hpp"
 #include "CharacterObject.hpp"
+#include "characters/tomori/Tomori.hpp"
+#include "characters/tomori/TomoriObject.hpp"
 
 #define TH105_INSTANTIATE_ROSTER_RELEASE(FighterName) \
     template void                                     \
@@ -20,5 +22,6 @@ TH105_INSTANTIATE_ROSTER_RELEASE(Komachi);
 TH105_INSTANTIATE_ROSTER_RELEASE(Aya);
 TH105_INSTANTIATE_ROSTER_RELEASE(Iku);
 TH105_INSTANTIATE_ROSTER_RELEASE(Tenshi);
+TH105_INSTANTIATE_ROSTER_RELEASE(Tomori);
 
 #undef TH105_INSTANTIATE_ROSTER_RELEASE

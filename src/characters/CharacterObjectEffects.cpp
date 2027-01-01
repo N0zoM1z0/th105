@@ -9,6 +9,8 @@
 #include "AnimationSequenceVirtuals.hpp"
 
 #include <math.h>
+#include "characters/tomori/Tomori.hpp"
+#include "characters/tomori/TomoriObject.hpp"
 
 // Replace an eligible projectile with a burst and its flash during the order window.
 bool KomachiObject::spawn_burst_if_ordered()
@@ -243,5 +245,6 @@ TH105_OBJECT_HELPERS(Komachi)
 TH105_OBJECT_HELPERS(Aya)
 TH105_OBJECT_HELPERS(Iku)
 TH105_OBJECT_HELPERS(Tenshi)
+TH105_OBJECT_HELPERS(Tomori)
 
 #undef TH105_OBJECT_HELPERS

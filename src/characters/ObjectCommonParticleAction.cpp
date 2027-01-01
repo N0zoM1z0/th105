@@ -1,6 +1,8 @@
 #include "characters/RosterFighters.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "battle/collision/OutcomeRandom.hpp"
+#include "characters/tomori/Tomori.hpp"
+#include "characters/tomori/TomoriObject.hpp"
 
 __forceinline static float unsigned_random_as_float(int limit)
 {
@@ -52,5 +54,6 @@ TH105_OBJECT_ACTION_980(Komachi)
 TH105_OBJECT_ACTION_980(Aya)
 TH105_OBJECT_ACTION_980(Iku)
 TH105_OBJECT_ACTION_980(Tenshi)
+TH105_OBJECT_ACTION_980(Tomori)
 
 #undef TH105_OBJECT_ACTION_980

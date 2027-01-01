@@ -3,6 +3,8 @@
 #include "TObjectManagerBase.hpp"
 #include "battle/effects/EffectObjectHierarchy.hpp"
 #include "battle/effects/SystemEffectObject.hpp"
+#include "characters/tomori/Tomori.hpp"
+#include "characters/tomori/TomoriObject.hpp"
 
 template <typename ObjectType>
 CHandleManagerEx<ObjectType>::CHandleManagerEx() : slots(), generations(), free_slots(), lock()
@@ -54,6 +56,7 @@ TH105_INSTANTIATE_HANDLE_MANAGER(KomachiObject);
 TH105_INSTANTIATE_HANDLE_MANAGER(AyaObject);
 TH105_INSTANTIATE_HANDLE_MANAGER(IkuObject);
 TH105_INSTANTIATE_HANDLE_MANAGER(TenshiObject);
+TH105_INSTANTIATE_HANDLE_MANAGER(TomoriObject);
 TH105_INSTANTIATE_HANDLE_MANAGER(InfoEffectObject);
 TH105_INSTANTIATE_HANDLE_MANAGER(CSelectObject);
 TH105_INSTANTIATE_HANDLE_MANAGER(WeatherEffectObject);

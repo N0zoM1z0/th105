@@ -1,22 +1,24 @@
 #!/usr/bin/env python3
-"""Build the stronger Sakuya and Patchouli: executable, th105c.dat and launcher.
+"""Build the stronger Sakuya and Patchouli, and Tomori: executable, th105c.dat and launcher.
 
-    scripts/repo-python scripts/build-plus.py [--data-only | --practice-only]
+    scripts/repo-python scripts/build-plus.py [--changed] [--data-only | --practice-only]
 
 Writes build/plus/. The default build (scripts/probe-game-link.py) must
 exist and come from main; only the sources that differ from main are compiled
-again, so that build stays as it is. The archive is the output of
-extract-patch-data.py with the .pat files of PLANS changed.
+again and new ones added, so that build stays as it is. The archive is the output
+of extract-patch-data.py with the .pat files of PLANS changed and the files that
+scripts/tomori/make.py (system python3 with PIL and numpy) writes added.
 th105-practice.exe is scripts/windows/practice-launcher.cpp for the executable
 just linked; each link needs a new one.
 """
 import argparse
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from dataclasses import dataclass, field
 import hashlib
 import importlib.util
 from pathlib import Path
 import re
+import shutil
 import struct
 import subprocess
 
@@ -26,6 +28,7 @@ from linked_pe import pinned_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build/plus'
+PARTS = 6  # compilers at a time
 
 # State flags of a frame (battle/animation/PatResourceContracts.hpp).
 STANDING, ARMORED, GRAZING, PROJECTILE_IMMUNE = 0x1, 0x80, 0x400, 0x4000
@@ -208,29 +211,49 @@ def build_archive(source):
             entries.append((name, strengthen(content, plan) if plan else content))
     if plans:
         raise SystemExit(f'not in the archive: {sorted(plans)}')
+    made = OUT / 'tomori'
+    shutil.rmtree(made, ignore_errors=True)
+    subprocess.run(['python3', str(ROOT / 'scripts/tomori/make.py'), str(source.parent), str(made)], check=True)
+    files = {str(path.relative_to(made)).encode('cp932'): path.read_bytes()
+             for path in sorted(made.rglob('*')) if path.is_file()}
+    entries = [entry for entry in entries if entry[0].lower().replace(b'\\', b'/') not in files]
+    entries += files.items()
     target = OUT / 'th105c.dat'
     target.unlink(missing_ok=True)
     patch.write_archive(target, entries)
     print(target.relative_to(ROOT))
 
 
-def build_executable():
+def build_executable(only_changed=False):
     game = load_script('probe-game-link')
     base = ROOT / 'build/game-link/application'
-    changed = [ROOT / name for name in subprocess.run(
-        ['git', 'diff', '--name-only', '--diff-filter=a', 'main', '--', 'src'], cwd=ROOT, check=True,
-        capture_output=True, text=True).stdout.split()]  # a new header is only in changed sources
+    sources = lambda kind: [ROOT / name for name in subprocess.run(
+        ['git', 'diff', '--name-only', f'--diff-filter={kind}', 'main', '--', 'src'], cwd=ROOT, check=True,
+        capture_output=True, text=True).stdout.split()]
+    changed, added = sources('a'), [path for path in sources('A') if path.suffix == '.cpp']
     if any(path.suffix != '.cpp' for path in changed):
         raise SystemExit('a header differs from main: this script only rebuilds sources')
     objects = OUT / 'obj'
     objects.mkdir(exist_ok=True)
     flags = [line.strip('"') for line in (base / 'compile.rsp').read_text().split('\n')
              if line.startswith(('/', '"/')) and not line.startswith('/Fo')]
-    code = game.run(pinned_tools(static=True)[0] / 'bin/cl.exe', [
-        *(flag.strip() for flag in flags), '/Fo' + game.win(objects) + '\\',
-        *(game.win(path) for path in changed)], 'compile', OUT)
-    if code:
-        return code
+    compiler = pinned_tools(static=True)[0] / 'bin/cl.exe'
+    everything = sorted(changed + added, key=lambda path: -path.stat().st_size)
+    if only_changed:  # a new header counts as a change of every source that names its folder
+        age = lambda path: path.stat().st_mtime if path.exists() else 0
+        headers = {path.parent.name: 0 for path in sources('A') if path.suffix == '.hpp'}
+        for path in sources('A'):
+            if path.suffix == '.hpp':
+                headers[path.parent.name] = max(headers[path.parent.name], age(path))
+        everything = [path for path in everything if age(objects / f'{path.stem}.obj') < max(
+            [age(path), *(when for name, when in headers.items() if f'{name}/' in path.read_text())])]
+    with ThreadPoolExecutor(PARTS) as pool:
+        codes = list(pool.map(lambda part: game.run(compiler, [
+            *(flag.strip() for flag in flags), '/Fo' + game.win(objects) + '\\',
+            *(game.win(path) for path in everything[part::PARTS])], f'compile-{part}', OUT),
+            range(min(PARTS, len(everything)))))
+    if any(codes):
+        return 1
     image = OUT / 'th105-plus.exe'
     arguments = (base / 'link.rsp').read_text()
     for path in changed:
@@ -238,6 +261,7 @@ def build_executable():
         if arguments.count(old) != 1:
             raise SystemExit(f'{path.stem}.obj is not in the default link')
         arguments = arguments.replace(old, game.win(objects / f'{path.stem}.obj'))
+    arguments += ''.join(f'\n{game.win(objects / path.stem)}.obj' for path in added)
     for suffix in ('.exe', '.map'):
         arguments = arguments.replace(':' + game.win(base / f'th105-game{suffix}'),
                                       ':' + game.win(image.with_suffix(suffix)))
@@ -314,13 +338,18 @@ def main():
     only.add_argument('--data-only', action='store_true', help='write only the archive')
     only.add_argument('--practice-only', action='store_true',
                       help='write only the launcher for the executable already built')
+    parser.add_argument('--changed', action='store_true', help='reuse what an earlier run compiled')
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if args.practice_only:
         return build_practice()
+    made = OUT / 'th105c.dat'
+    if args.changed and made.exists() and made.stat().st_mtime > max(
+            path.stat().st_mtime for path in [*(ROOT / 'scripts/tomori').glob('*.py'), args.source]):
+        return build_executable(True) or build_practice()
     with ProcessPoolExecutor(1) as worker:
         archive = worker.submit(build_archive, args.source)
-        code = 0 if args.data_only else build_executable() or build_practice()
+        code = 0 if args.data_only else build_executable(args.changed) or build_practice()
         archive.result()
     return code
 

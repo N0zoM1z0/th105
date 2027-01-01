@@ -1,5 +1,7 @@
 #include "RosterFighters.hpp"
 #include "CharacterObjectManager.hpp"
+#include "characters/tomori/Tomori.hpp"
+#include "characters/tomori/TomoriObject.hpp"
 
 #define TH105_DEFINE_ROSTER_CTOR(Name)                                         \
     Name::Name(const th105::MatchSetup::Side *setup) : CharacterEx(setup)      \
@@ -19,6 +21,7 @@ TH105_DEFINE_ROSTER_CTOR(Udonge)
 TH105_DEFINE_ROSTER_CTOR(Komachi)
 TH105_DEFINE_ROSTER_CTOR(Aya)
 TH105_DEFINE_ROSTER_CTOR(Tenshi)
+TH105_DEFINE_ROSTER_CTOR(Tomori)
 
 #undef TH105_DEFINE_ROSTER_CTOR
 

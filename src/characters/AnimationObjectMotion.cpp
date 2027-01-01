@@ -3,6 +3,8 @@
 #include "characters/RosterFighters.hpp"
 #include "characters/RosterObjectPools.hpp"
 #include "engine/AngleLookup.hpp"
+#include "characters/tomori/Tomori.hpp"
+#include "characters/tomori/TomoriObject.hpp"
 
 void AnimationObjectBase::set_velocity_polar(float angle, float magnitude)
 {
@@ -71,5 +73,6 @@ TH105_OBJECT_COUNTERS(Komachi)
 TH105_OBJECT_COUNTERS(Aya)
 TH105_OBJECT_COUNTERS(Iku)
 TH105_OBJECT_COUNTERS(Tenshi)
+TH105_OBJECT_COUNTERS(Tomori)
 
 #undef TH105_OBJECT_COUNTERS
