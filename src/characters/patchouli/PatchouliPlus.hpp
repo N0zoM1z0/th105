@@ -11,7 +11,7 @@ enum PatchouliStoneAction { PatchouliStonesShort = 595, PatchouliStonesLong = 59
 enum { StonesShortTicks = 360, StonesLongTicks = 720 };
 enum { StonesShortSpirit = 200, StonesLongSpirit = 400 };
 
-// In the order of the skill slots and of the stones' sequences.
+// In the order of the skill slots.
 enum PatchouliElement {
     ElementFire,
     ElementWater,
@@ -21,8 +21,6 @@ enum PatchouliElement {
     ElementCount,
     ElementNone = -1
 };
-
-enum { ElementRingVariant = 10, ElementShotVariant = 15 }; // ELEMENT_ORB sequences
 
 inline int skill_element(short action)
 {

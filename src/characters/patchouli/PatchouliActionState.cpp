@@ -286,25 +286,6 @@ static void cast_outer_columns(Patchouli &caster)
             stage_surface_height_at_x(caster.attack_state.opponent), caster.facing, 1, params, 3);
 }
 
-// Every chained skill also throws homing shots of its element and returns
-// some spirit.
-static void cast_chain_volley(Patchouli &caster, ElementChain const &chain)
-{
-    int const shots = 2 * chain.links;
-    float params[3] = {0.0f, 0.25f, static_cast<float>(ElementRingVariant + chain.element)};
-    caster.spawn_offset(Patchouli::ELEMENT_ORB, 0, 100.0, params, 3);
-    params[SpawnParamVariant] = ElementShotVariant + chain.element;
-    for (int shot = 0; shot < shots; ++shot) {
-        params[SpawnParamHeading] = 360.0f * shot / shots;
-        params[SpawnParamSpeed] = 35.0f;
-        caster.spawn_offset(Patchouli::ELEMENT_ORB, 0, 100.0, params, 3);
-    }
-    caster.play_character_sound(60);
-    caster.spirit += 100;
-    if (caster.spirit > caster.max_spirit)
-        caster.spirit = caster.max_spirit;
-}
-
 } // namespace th105
 
 __forceinline void Patchouli::ground_summer_red_emit(float speed, float variant)
@@ -504,7 +485,7 @@ void Patchouli::update_action()
         // Level 4 of the form in use; each form is five indices on.
         skill_levels[chain.element + (current_action - FighterSkillActionFirst) % 20 / 5 * 5] = 4;
         if (chain.age == 1)
-            cast_chain_volley(*this, chain);
+            spirit = spirit + 200 > max_spirit ? max_spirit : spirit + 200; // its cost
     }
     switch (current_action) {
     case FighterStand:

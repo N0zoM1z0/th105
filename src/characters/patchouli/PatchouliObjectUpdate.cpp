@@ -12,7 +12,6 @@
 #include "characters/patchouli/PatchouliPlus.hpp"
 #include "battle/BattleCamera.hpp"
 #include "battle/collision/Collision.hpp"
-#include "battle/animation/SecondaryAnimationRender.hpp"
 #include <math.h>
 #include "characters/ScriptRandom.hpp"
 #include "characters/ObjectScriptMacros.hpp"
@@ -29,33 +28,13 @@ namespace th105 {
         }                          \
     } while (0)
 
-// state_3 of an ordinary shot is its element + 1.
-float const EarthShotScale = 1.8f;
+// state_3 of an ordinary shot is its element + 1. The element changes how the
+// shot behaves; its sprites and trail stay those of the original.
+float const EarthShotScale = 1.3f;
 
-static int element_trail(PatchouliObject const &shot)
-{
-    static int const trails[ElementCount] = {994, 991, 993, 992, 995};
-    return trails[shot.state_3 - 1];
-}
-
-static void tint_element_shot(PatchouliObject &shot)
-{
-    static unsigned char const colors[ElementCount][3] = {
-        {255, 96, 64}, {96, 160, 255}, {96, 255, 112}, {255, 240, 128}, {224, 144, 64}};
-    unsigned char const *const rgb = colors[shot.state_3 - 1];
-    shot.color_red = rgb[0];
-    shot.color_green = rgb[1];
-    shot.color_blue = rgb[2];
-}
-
-// The sequences that fly and hit; the others are splashes of them.
-static bool is_element_bullet(PatchouliObject const &shot)
-{
-    int const sequence = shot.sequence_index;
-    return shot.current_action == PatchouliObjectShot4B
-               ? sequence == 0
-               : sequence == 0 || sequence == 5 || sequence == 6;
-}
+// Only single bullets have an element. The beam of forward + C is a row of
+// pieces that must stay in line, and the other sequences are whirls and splashes.
+static bool is_element_bullet(PatchouliObject const &shot) { return shot.sequence_index == 0; }
 
 static void head_element_shot(PatchouliObject &shot)
 {
@@ -63,6 +42,17 @@ static void head_element_shot(PatchouliObject &shot)
         sqrt(shot.velocity_x * shot.velocity_x + shot.velocity_y * shot.velocity_y);
     shot.rotation_z = shot.spawn_params[SpawnParamHeading];
     shot.set_velocity_polar(shot.rotation_z, speed);
+}
+
+static PatchouliObject *spawn_element_shot(PatchouliObject &shot, float *params)
+{
+    PatchouliObject *const other =
+        static_cast<PatchouliObject *>(static_cast<CharacterObject *>(
+            shot.spawn_unparented_related_object(shot.current_action, shot.position_x,
+                                                 shot.position_y, shot.facing, 1, params, 3)));
+    other->state_3 = shot.state_3;
+    other->count_4 = shot.count_4;
+    return other;
 }
 
 static void rebound_metal_shot(PatchouliObject &shot)
@@ -88,12 +78,7 @@ static void rebound_metal_shot(PatchouliObject &shot)
     // The first rebound also breaks a piece off.
     float params[3] = {shot.rotation_z + 20.0f, shot.spawn_params[SpawnParamSpeed],
                        static_cast<float>(shot.sequence_index)};
-    PatchouliObject *const piece =
-        static_cast<PatchouliObject *>(static_cast<CharacterObject *>(
-            shot.spawn_unparented_related_object(shot.current_action, shot.position_x,
-                                                 shot.position_y, shot.facing, 1, params, 3)));
-    piece->state_3 = shot.state_3;
-    piece->count_4 = shot.count_4;
+    spawn_element_shot(shot, params);
 }
 
 // What the element does, before the shot's own handler sees the contact.
@@ -105,14 +90,12 @@ static void fly_element_shot(PatchouliObject &shot)
         return;
     if (shot.sequence_time == 0 && shot.count_1 == 0) {
         shot.count_1 = 1;
-        if (shot.current_action == PatchouliObjectShotC)
-            shot.replace_secondary_animation(element_trail(shot), 8.0f, 8, 1, RenderBlendAdditive);
         if (shot.state_3 - 1 == ElementEarth) {
             shot.spawn_params[SpawnParamSpeed] *= 0.5f;
             shot.velocity_x *= 0.5f;
             shot.velocity_y *= 0.5f;
             shot.scale_x = shot.scale_y = EarthShotScale;
-            shot.set_attack_bounds(-42, -42, 42, 42, 0, 0, 0);
+            shot.set_attack_bounds(-32, -32, 32, 32, 0, 0, 0);
         }
     }
 
@@ -124,14 +107,11 @@ static void fly_element_shot(PatchouliObject &shot)
     case ElementFire:
         if ((touched || clashed) && shot.count_4 == 0) {
             shot.count_4 = 1;
-            float params[3] = {0.0f, 0.25f, ElementRingVariant + ElementFire};
-            shot.spawn_unparented_related_object(Patchouli::ELEMENT_ORB, shot.position_x,
-                                                 shot.position_y, shot.facing, 1, params, 3);
-            params[SpawnParamHeading] = RANDOM_FLOAT(360);
-            params[SpawnParamSpeed] = 20.0f;
-            params[SpawnParamVariant] = ElementShotVariant + ElementFire;
-            shot.spawn_unparented_related_object(Patchouli::ELEMENT_ORB, shot.position_x,
-                                                 shot.position_y, shot.facing, 1, params, 3);
+            // A second shot leaves the burst and seeks like water.
+            float params[3] = {static_cast<float>(RANDOM_FLOAT(360)),
+                               shot.spawn_params[SpawnParamSpeed],
+                               static_cast<float>(shot.sequence_index)};
+            spawn_element_shot(shot, params)->state_3 = ElementWater + 1;
         }
         break;
     case ElementWater:
@@ -182,7 +162,7 @@ void PatchouliObject::update_action()
             return;
         }
         if (AT_SEQUENCE_START(0))
-            replace_secondary_animation(element_trail(*this), 10.0f, 10, 1, RenderBlendAdditive);
+            replace_secondary_animation(991, 10.0f, 10, 1, RenderBlendAdditive);
         switch (sequence_index) {
         case 0:
             if (frame_index <= 1) {
@@ -300,7 +280,6 @@ void PatchouliObject::update_action()
             STEP_POSITION();
             break;
         }
-        tint_element_shot(*this);
         if (advance_animation()) {
             retire();
             return;
@@ -512,7 +491,6 @@ void PatchouliObject::update_action()
             break;
         }
         }
-        tint_element_shot(*this);
         STEP_POSITION();
         ADVANCE_OR_RETIRE();
         return;
