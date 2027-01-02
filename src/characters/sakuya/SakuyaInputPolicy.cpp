@@ -12,6 +12,23 @@
 #include "characters/InputPolicyMacros.hpp"
 
 using namespace th105;
+
+bool th105::start_time_command(Sakuya &sakuya, short window)
+{
+    // Only a player's fighter keeps an input history.
+    if (!sakuya.input_binding || sakuya.alternating_time_stop_ticks > 0 ||
+        sakuya.continuous_time_stop_ticks > 0)
+        return false;
+    unsigned char const button = sakuya.match_command("246X", 4, 25);
+    short const action = button == 2 ? SakuyaTimeSlow : button == 3 ? SakuyaTimeStop : 0;
+    if (!action || window > sakuya.cancel_window_of(action) ||
+        (action == SakuyaTimeStop && sakuya.spirit < TimeStopSpirit))
+        return false;
+    reset_input_history(&sakuya);
+    sakuya.set_action(action);
+    return true;
+}
+
 void Sakuya::choose_input_action()
 {
     short const window = attack_state.sequence_block->input_window_or_clash_rank;
@@ -100,20 +117,8 @@ void Sakuya::choose_input_action()
             }
             if (spirit >= 200 && CANCEL_BY_HIT_ALLOWED) {
                 // Test this first: its motion can also contain 214 and 236.
-                // Only a player's fighter keeps an input history.
-                if (input_binding && alternating_time_stop_ticks <= 0 &&
-                    continuous_time_stop_ticks <= 0) {
-                    unsigned char const button = match_command("246X", 4, 25);
-                    short const action = button == 2   ? SakuyaTimeSlow
-                                         : button == 3 ? SakuyaTimeStop
-                                                       : 0;
-                    if (action && window <= cancel_window_of(action) &&
-                        (action == SakuyaTimeSlow || spirit >= TimeStopSpirit)) {
-                        reset_input_history(this);
-                        set_action(action);
-                        return;
-                    }
-                }
+                if (start_time_command(*this, window))
+                    return;
                 // Propelling Silver is the default here. Close-Up Magic needs its card.
                 bool const close_up = skill_levels[SakuyaLevelCloseUpMagic] >= 1;
                 if (secondary_command_flags & COMMAND_623_C) {

@@ -24,6 +24,14 @@ struct TomoriPose {
     TomoriCast casts[CastLimit];
 };
 
+// What the shadow and "My Yesterday" keep between frames. It is with the
+// fighter so that her objects are no larger than the others'.
+struct TomoriEcho {
+    int echo_serial; // the last pose that was repeated
+    float record_x;  // where that pose stood
+    short hunt_action, hunt_frame, hunt_ticks, hunt_pause;
+};
+
 class Tomori : public th105::CharacterEx {
 public:
     explicit Tomori(const th105::MatchSetup::Side *setup);
@@ -61,6 +69,7 @@ public:
     int serial; // of the newest pose
     TomoriPose poses[HistorySize];
     TomoriPose pending;
+    TomoriEcho echoes[2]; // of the shadow and of "My Yesterday"
 
     short lamp_state;
     short lamp_out_ticks;

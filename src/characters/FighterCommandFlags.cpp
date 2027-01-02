@@ -142,6 +142,19 @@ static bool tapped_before_down(std::deque<short> const &history, short direction
     return length > 0 && length <= LongestTap;
 }
 
+void separate_similar_commands(CharacterEx &fighter)
+{
+    unsigned &commands = fighter.secondary_command_flags;
+    unsigned const any_623 = COMMAND_623_A * 15u, any_236 = COMMAND_236_A * 15u;
+    unsigned const any_421 = COMMAND_421_A * 15u, any_214 = COMMAND_214_A * 15u;
+    if ((commands & any_623) && (commands & any_236) &&
+        !tapped_before_down(fighter.input_history, INPUT_SAMPLE_FORWARD))
+        commands &= ~any_623;
+    if ((commands & any_421) && (commands & any_214) &&
+        !tapped_before_down(fighter.input_history, INPUT_SAMPLE_BACK))
+        commands &= ~any_421;
+}
+
 unsigned char CharacterEx::build_command_flags()
 {
     primary_command_flags = 0;
@@ -185,14 +198,7 @@ unsigned char CharacterEx::build_command_flags()
     if (button)
         secondary_command_flags |= COMMAND_2N2_A << (button - 1);
 
-    unsigned const any_623 = COMMAND_623_A * 15u, any_236 = COMMAND_236_A * 15u;
-    unsigned const any_421 = COMMAND_421_A * 15u, any_214 = COMMAND_214_A * 15u;
-    if ((secondary_command_flags & any_623) && (secondary_command_flags & any_236) &&
-        !tapped_before_down(input_history, INPUT_SAMPLE_FORWARD))
-        secondary_command_flags &= ~any_623;
-    if ((secondary_command_flags & any_421) && (secondary_command_flags & any_214) &&
-        !tapped_before_down(input_history, INPUT_SAMPLE_BACK))
-        secondary_command_flags &= ~any_421;
+    separate_similar_commands(*this);
     return button;
 }
 }

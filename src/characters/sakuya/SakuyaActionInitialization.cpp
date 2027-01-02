@@ -9,11 +9,17 @@ using namespace th105;
 
 signed char th105::g_sakuya_knife_styles[2];
 
+void th105::draw_knife_style(Sakuya &sakuya)
+{
+    short const action = sakuya.current_action;
+    if ((action >= FighterShotB && action <= FighterDashShotC) ||
+        (action >= FighterSkillActionFirst && action <= FighterSkillActionLast))
+        g_sakuya_knife_styles[sakuya.player_index] = selector_random_roll(KnifeStyleCount);
+}
+
 void Sakuya::finalize_action()
 {
-    if ((current_action >= FighterShotB && current_action <= FighterDashShotC) ||
-        (current_action >= FighterSkillActionFirst && current_action <= FighterSkillActionLast))
-        g_sakuya_knife_styles[player_index] = selector_random_roll(KnifeStyleCount);
+    draw_knife_style(*this);
     switch (current_action) {
     case FighterWalkForward:
         velocity_x = 6.0f;

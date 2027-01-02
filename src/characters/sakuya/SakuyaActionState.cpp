@@ -92,7 +92,7 @@ namespace th105 {
 
 // Her objects normally share what she does to the opponent's time. Knives keep
 // their speed in slow time; in stopped time they only leave her hand.
-static void update_knife_time(Sakuya &sakuya)
+void update_knife_time(Sakuya &sakuya)
 {
     std::list<CharacterObject *> &objects = sakuya.object_manager->objects();
     for (std::list<CharacterObject *>::iterator it = objects.begin(); it != objects.end(); ++it) {

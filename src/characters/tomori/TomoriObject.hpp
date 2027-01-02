@@ -37,8 +37,5 @@ private:
     void face_opponent();
     bool out_of_stage() const;
 
-    // For the shadow and "My Yesterday".
-    int echo_serial; // the last pose that was repeated
-    float record_x;  // where that pose stood
-    short hunt_action, hunt_frame, hunt_ticks, hunt_pause;
+    TomoriEcho &echo() const;
 };

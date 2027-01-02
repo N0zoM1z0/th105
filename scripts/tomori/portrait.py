@@ -12,6 +12,7 @@ from puppet import (BLACK, BLACK_DARK, BLACK_LIGHT, EYE, EYE_LIGHT, GOLD, GOLD_D
 
 SKIN_SOFT, BLUSH = (250, 208, 186), (255, 158, 140)
 NAME = 'tomori'
+NUMBER = 22  # of the character in th123, whose own numbers end at 21
 
 
 def eye(c, x, y, w, h, look, mirror, mood):
@@ -260,7 +261,29 @@ def name_tile(w, h):
 
 
 MOODS = dict(calm='普決', smile='嬉', sly='余怒', hurt='負汗惑', open='驚')
-PARTS = 7
+PARTS = 7  # and one more for th123
+
+
+def circle():
+    """The ring that turns behind the standing figure of th123's select screen."""
+    size, middle = 512, 256
+    image = Image.new('RGB', (size, size))
+    d = ImageDraw.Draw(image)
+
+    def ring(radius, width, color):
+        d.ellipse((middle - radius, middle - radius, middle + radius, middle + radius), outline=color, width=width)
+
+    def at(radius, angle):
+        return middle + radius * cos(radians(angle)), middle + radius * sin(radians(angle))
+
+    for radius, width, color in ((246, 8, (255, 150, 50)), (226, 4, (190, 70, 30)), (150, 6, (255, 170, 70)), (58, 8, (255, 200, 110))):
+        ring(radius, width, color)
+    for k in range(16):  # the slats of a revolving lantern
+        a = k * 22.5
+        d.polygon([at(158, a - 7), at(218, a - 4), at(218, a + 4), at(158, a + 7)], outline=(230, 100, 40), width=4)
+    for k in range(8):
+        d.line([at(66, k * 45), at(146, k * 45 + 22.5), at(66, k * 45 + 45)], fill=(200, 80, 36), width=5)
+    return Image.blend(image, image.filter(ImageFilter.GaussianBlur(7)), .35).resize((128, 128), Image.LANCZOS)
 
 
 def pictures(part):
@@ -281,6 +304,15 @@ def pictures(part):
         out[f'data/stand/{NAME}.cv2'] = stand, 32
         for number in (100, 101, 102, 103, 200, 201, 202, 203):
             out[f'data/card/{NAME}/card{number}.cv2'] = card(number), 24
+    elif part == PARTS:
+        folder = 'data/scene/select/character/'
+        calm = lit(bust('calm'), (446, 410))
+        wide = calm.crop((-84, 36, 596, 291)).resize((512, 192), Image.LANCZOS)
+        strip = over(paper(32 * 4, 128 * 4, 1, (226, 120, 60)), calm.crop((196, 0, 324, 512)).resize((128, 512), Image.LANCZOS)).resize((32, 128), Image.LANCZOS)
+        out[f'{folder}09b_character/character_{NUMBER}.cv2'] = wide, 32
+        out[f'{folder}05a_selcha/selcha_{NUMBER}.cv2'] = strip, 24
+        out[f'{folder}01b_name/name_{NUMBER}.cv2'] = name_tile(256, 64), 32
+        out[f'{folder}08b_circle/circle_{NUMBER}.cv2'] = circle().convert('RGBA'), 24
     elif part == 1:
         out[f'data/stand/cutin/{NAME}.cv2'] = lit(bust('sly'), (446, 410)), 32
         for kind in range(4):

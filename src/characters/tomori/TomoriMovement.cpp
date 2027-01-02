@@ -3,6 +3,7 @@
 #include "battle/WeatherIds.hpp"
 #include "battle/collision/CollisionResults.hpp"
 #include "battle/effects/EffectIds.hpp"
+#include "battle/spell/Spell.hpp"
 #include "characters/FighterCommandBits.hpp"
 #include "characters/ObjectScriptMacros.hpp"
 #include "characters/tomori/Tomori.hpp"
@@ -861,6 +862,31 @@ void Tomori::update_movement()
         }
         if (AT_SEQUENCE_START(2))
             face_opponent_and_flip_horizontal_velocity();
+        return;
+    }
+    case FIGHTER_USE_SPIRITUAL_STRIKE_CARD: {
+        resolve_stage_surface_landing_transition();
+        ADVANCE_TO(FighterStand);
+        if (!(sequence_index == 0 && frame_timer == 0 && frame_index == 8))
+            return;
+        play_shared_sound(SystemSoundSpiritualStrike);
+        emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
+        emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
+        emit_effect(CommonEffectSpiritualStrikeRing, position_x, position_y + 100.0, facing, 1);
+        emit_effect(CommonEffectSpiritualStrikeAura, position_x, position_y + 100.0, facing, -1);
+        emit_effect(CommonEffectSpiritualStrikeBanner, position_x, position_y, facing, -1);
+        return;
+    }
+    case FIGHTER_USE_GUARD_REVERSAL_CARD: {
+        resolve_stage_surface_landing_transition();
+        velocity_x -= 0.5;
+        if (velocity_x < 0.0)
+            velocity_x = 0.0;
+        ADVANCE_TO(FighterStand);
+        if (!frame_timer && frame_index == 3) {
+            play_shared_sound(SystemSoundSwingHeavy);
+            carry_dash_momentum = 0;
+        }
         return;
     }
     default:

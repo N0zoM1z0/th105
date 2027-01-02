@@ -286,6 +286,40 @@ static void cast_outer_columns(Patchouli &caster)
             stage_surface_height_at_x(caster.attack_state.opponent), caster.facing, 1, params, 3);
 }
 
+void watch_element_chain(Patchouli &patchouli)
+{
+    ElementChain &chain = g_element_chains[patchouli.player_index];
+    if (patchouli.current_action != PatchouliSpellRoyalFlare)
+        chain.flare_running = false;
+    if (is_in_hit_reaction(&patchouli) || patchouli.attack_state.health <= 0 ||
+        patchouli.attack_state.opponent->attack_state.health <= 0)
+        chain.reset();
+}
+
+void advance_element_chain(Patchouli &patchouli)
+{
+    ElementChain &chain = g_element_chains[patchouli.player_index];
+    if (chain.ticks > 0 && --chain.ticks == 0)
+        chain.reset();
+    ++chain.age;
+    if (chain.flare_ready && is_y_at_or_below_stage_surface(&patchouli) &&
+        (patchouli.current_action < FighterHitReactionFirst ||
+         skill_element(patchouli.current_action) >= 0)) {
+        chain.reset();
+        chain.flare_running = true;
+        patchouli.reset_transform();
+        patchouli.set_action(PatchouliSpellRoyalFlare);
+    }
+    short const action = patchouli.current_action;
+    if (chain.boosts(action)) {
+        // Level 4 of the form in use; each form is five indices on.
+        patchouli.skill_levels[chain.element + (action - FighterSkillActionFirst) % 20 / 5 * 5] = 4;
+        short const refunded = patchouli.spirit + 200; // its cost
+        if (chain.age == 1)
+            patchouli.spirit = refunded > patchouli.max_spirit ? patchouli.max_spirit : refunded;
+    }
+}
+
 } // namespace th105
 
 __forceinline void Patchouli::ground_summer_red_emit(float speed, float variant)
@@ -369,12 +403,8 @@ void Patchouli::update_action()
 {
     default_center_x = 0;
     default_center_y = 103;
-    ElementChain &chain = g_element_chains[player_index];
-    if (current_action != PatchouliSpellRoyalFlare)
-        chain.flare_running = false;
-    if (is_in_hit_reaction(this) || attack_state.health <= 0 ||
-        attack_state.opponent->attack_state.health <= 0)
-        chain.reset();
+    ElementChain const &chain = g_element_chains[player_index];
+    watch_element_chain(*this);
     if (element_orb_ticks > 0) {
         --element_orb_ticks;
         if (current_action >= FighterSpellActionFirst && current_action <= FighterSpellActionLast &&
@@ -471,22 +501,7 @@ void Patchouli::update_action()
     }
     if (attack_state.hit_stop || attack_state.opponent->time_stop)
         return;
-    if (chain.ticks > 0 && --chain.ticks == 0)
-        chain.reset();
-    ++chain.age;
-    if (chain.flare_ready && is_y_at_or_below_stage_surface(this) &&
-        (current_action < FighterHitReactionFirst || skill_element(current_action) >= 0)) {
-        chain.reset();
-        chain.flare_running = true;
-        reset_transform();
-        set_action(PatchouliSpellRoyalFlare);
-    }
-    if (chain.boosts(current_action)) {
-        // Level 4 of the form in use; each form is five indices on.
-        skill_levels[chain.element + (current_action - FighterSkillActionFirst) % 20 / 5 * 5] = 4;
-        if (chain.age == 1)
-            spirit = spirit + 200 > max_spirit ? max_spirit : spirit + 200; // its cost
-    }
+    advance_element_chain(*this);
     switch (current_action) {
     case FighterStand:
         resolve_stage_surface_landing_transition();

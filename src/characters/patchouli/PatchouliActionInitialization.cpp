@@ -11,16 +11,22 @@
 
 using namespace th105;
 
-// 0x0051D650: starting state of each action (velocity, hit state, timers).
 ElementChain th105::g_element_chains[2];
 signed char th105::g_shot_elements[2];
 
+void th105::begin_element_action(Patchouli &patchouli)
+{
+    short const action = patchouli.current_action;
+    if (action >= FighterShotB && action <= FighterDashShotC)
+        g_shot_elements[patchouli.player_index] = selector_random_roll(ElementCount);
+    if (skill_element(action) != ElementNone)
+        g_element_chains[patchouli.player_index].add(skill_element(action));
+}
+
+// 0x0051D650: starting state of each action (velocity, hit state, timers).
 void Patchouli::finalize_action()
 {
-    if (current_action >= FighterShotB && current_action <= FighterDashShotC)
-        g_shot_elements[player_index] = selector_random_roll(ElementCount);
-    if (skill_element(current_action) != ElementNone)
-        g_element_chains[player_index].add(skill_element(current_action));
+    begin_element_action(*this);
     switch (current_action) {
     case FighterWalkForward:
         velocity_x = 4.0f;

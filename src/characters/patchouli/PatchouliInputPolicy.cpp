@@ -26,6 +26,40 @@ static bool skill_released(Patchouli const &caster, short age)
     }
     return age >= 17;
 }
+
+// The next element of the chain cancels the skill before it.
+bool open_element_cancel(Patchouli &patchouli)
+{
+    ElementChain const &chain = g_element_chains[patchouli.player_index];
+    if (chain.ticks <= 0 || skill_element(patchouli.current_action) != chain.element ||
+        !skill_released(patchouli, chain.age))
+        return false;
+    unsigned char *const blocked[ElementCount] = {
+        &patchouli.skill_cancel_blocked_0, &patchouli.skill_cancel_blocked_1,
+        &patchouli.skill_cancel_blocked_2, &patchouli.skill_cancel_blocked_3,
+        &patchouli.skill_cancel_blocked_4};
+    *blocked[next_element(chain.element)] = 0;
+    if (patchouli.attack_state.collision_result == CollisionNone)
+        patchouli.attack_state.collision_result = CollisionHitConfirm;
+    return true;
+}
+
+bool start_stones_command(Patchouli &patchouli, short window)
+{
+    // Only a player's fighter keeps an input history.
+    if (!patchouli.input_binding || patchouli.element_orb_ticks > 0)
+        return false;
+    unsigned char const button = patchouli.match_command("246X", 4, 25);
+    short const action = button == 2   ? PatchouliStonesShort
+                         : button == 3 ? PatchouliStonesLong
+                                       : 0;
+    if (!action || window > patchouli.cancel_window_of(action) ||
+        (action == PatchouliStonesLong && patchouli.spirit < StonesLongSpirit))
+        return false;
+    reset_input_history(&patchouli);
+    patchouli.set_action(action);
+    return true;
+}
 } // namespace th105
 
 void Patchouli::choose_input_action()
@@ -70,18 +104,7 @@ void Patchouli::choose_input_action()
                 return;
         }
     }
-    // The next element of the chain cancels the skill before it.
-    ElementChain const &chain = g_element_chains[player_index];
-    bool const chaining = chain.ticks > 0 && skill_element(current_action) == chain.element &&
-                          skill_released(*this, chain.age);
-    if (chaining) {
-        unsigned char *const blocked[ElementCount] = {
-            &skill_cancel_blocked_0, &skill_cancel_blocked_1, &skill_cancel_blocked_2,
-            &skill_cancel_blocked_3, &skill_cancel_blocked_4};
-        *blocked[next_element(chain.element)] = 0;
-        if (attack_state.collision_result == CollisionNone)
-            attack_state.collision_result = CollisionHitConfirm;
-    }
+    bool const chaining = open_element_cancel(*this);
     if (!allow_attack_input && !chaining)
         return;
     if (skill_and_card_lock_frames == 0) {
@@ -125,19 +148,8 @@ void Patchouli::choose_input_action()
             }
             if (spirit >= 200 && CANCEL_BY_HIT_ALLOWED) {
                 // Test this first: its motion can also contain 214 and 236.
-                // Only a player's fighter keeps an input history.
-                if (input_binding && element_orb_ticks <= 0) {
-                    unsigned char const button = match_command("246X", 4, 25);
-                    short const action = button == 2   ? PatchouliStonesShort
-                                         : button == 3 ? PatchouliStonesLong
-                                                       : 0;
-                    if (action && window <= cancel_window_of(action) &&
-                        (action == PatchouliStonesShort || spirit >= StonesLongSpirit)) {
-                        reset_input_history(this);
-                        set_action(action);
-                        return;
-                    }
-                }
+                if (start_stones_command(*this, window))
+                    return;
                 if (secondary_command_flags & COMMAND_623_C) {
                     if (skill_levels[PatchouliLevelFlashOfSpring] >= 1 &&
                         SKILL_ALLOWED(PatchouliSkillFlashOfSpring + SkillStrong,

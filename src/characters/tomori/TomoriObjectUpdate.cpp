@@ -39,6 +39,11 @@ bool is_attack(short action)
 
 // --- Shared ------------------------------------------------------------------
 
+TomoriEcho &TomoriObject::echo() const
+{
+    return owner_character->echoes[current_action == TomoriObjectYesterday];
+}
+
 void TomoriObject::face_opponent()
 {
     facing = attack_state.opponent->position_x < position_x ? -1 : 1;
@@ -108,11 +113,11 @@ void TomoriObject::follow_record(int delay, bool repeat_casts)
     int const newest = tomori->serial - delay;
     if (newest < 0)
         return;
-    if (newest - echo_serial > 60)
-        echo_serial = newest - 1;
-    while (echo_serial < newest) {
-        ++echo_serial;
-        TomoriPose const &pose = tomori->pose(tomori->serial - echo_serial);
+    if (newest - echo().echo_serial > 60)
+        echo().echo_serial = newest - 1;
+    while (echo().echo_serial < newest) {
+        ++echo().echo_serial;
+        TomoriPose const &pose = tomori->pose(tomori->serial - echo().echo_serial);
         if (pose.hit_reload) {
             attack_state.remaining_hits = pose.hit_reload;
             attack_state.collision_result = CollisionNone;
@@ -138,9 +143,9 @@ void TomoriObject::update_shadow()
         hunt();
         return;
     }
-    if (hunt_action || hunt_pause) { // the light is back
-        hunt_action = 0;
-        hunt_pause = 0;
+    if (echo().hunt_action || echo().hunt_pause) { // the light is back
+        echo().hunt_action = 0;
+        echo().hunt_pause = 0;
         attack_state.remaining_hits = 0;
     }
 
@@ -160,10 +165,10 @@ void TomoriObject::update_shadow()
     // it, or the lamp moves, it slides over instead of jumping.
     if (tomori->shadow_x != position_x)
         distance_0 += tomori->shadow_x - position_x;
-    float const jump = pose.position_x - record_x;
+    float const jump = pose.position_x - echo().record_x;
     if (fabs(jump) > 60.0f)
         distance_0 -= jump;
-    record_x = pose.position_x;
+    echo().record_x = pose.position_x;
     // With a wall close behind, the shadow falls back to her other side.
     float const room = side_0 > 0 ? 1240.0f - pose.position_x : pose.position_x - 40.0f;
     if (room < 80.0f)
@@ -218,10 +223,10 @@ void TomoriObject::hunt()
 
     short shown = FighterStand;
     int shown_frame = 0;
-    if (!hunt_action) {
+    if (!echo().hunt_action) {
         face_opponent();
-        if (hunt_pause > 0)
-            --hunt_pause;
+        if (echo().hunt_pause > 0)
+            --echo().hunt_pause;
         float step = near_by - 78.0f;
         if (step > 11.5f)
             step = 11.5f;
@@ -236,30 +241,30 @@ void TomoriObject::hunt()
             shown = position_y > floor + 4.0f ? FighterAirDashForward : FighterGroundDashForward;
         shown_frame = sequence_time / 4;
         attack_state.remaining_hits = 0;
-        if (!fallen && hunt_pause == 0 && near_by < 112.0f && fabs(gap_y) < 60.0f) {
-            hunt_action = position_y > 60.0f ? FighterAirAttackA : FighterAttackA;
-            hunt_frame = 0;
-            hunt_ticks = 0;
+        if (!fallen && echo().hunt_pause == 0 && near_by < 112.0f && fabs(gap_y) < 60.0f) {
+            echo().hunt_action = position_y > 60.0f ? FighterAirAttackA : FighterAttackA;
+            echo().hunt_frame = 0;
+            echo().hunt_ticks = 0;
             attack_state.collision_result = CollisionNone;
             attack_state.remaining_hits = 1;
         }
     }
-    if (hunt_action) {
-        PatGroup const *const block = actions.find(hunt_action)->second;
-        shown = hunt_action;
-        shown_frame = hunt_frame;
+    if (echo().hunt_action) {
+        PatGroup const *const block = actions.find(echo().hunt_action)->second;
+        shown = echo().hunt_action;
+        shown_frame = echo().hunt_frame;
         bool const landed = attack_state.collision_result == CollisionHitConfirm ||
                             attack_state.collision_result == CollisionGuardContact;
-        if (++hunt_ticks >= block->records[hunt_frame].duration_bits) {
-            hunt_ticks = 0;
-            ++hunt_frame;
+        if (++echo().hunt_ticks >= block->records[echo().hunt_frame].duration_bits) {
+            echo().hunt_ticks = 0;
+            ++echo().hunt_frame;
         }
-        bool const over = hunt_frame >= static_cast<int>(block->records.size());
+        bool const over = echo().hunt_frame >= static_cast<int>(block->records.size());
         bool const active = block->records[shown_frame].local_attack_boxes.size() > 0;
         if (over || (landed && !active)) {
             short next = 0;
             if (landed) {
-                switch (hunt_action) {
+                switch (echo().hunt_action) {
                 case FighterAttackA:
                     next = FighterAttackAA;
                     break;
@@ -271,13 +276,13 @@ void TomoriObject::hunt()
                     break;
                 }
             }
-            hunt_action = next;
-            hunt_frame = 0;
-            hunt_ticks = 0;
-            hunt_pause = next ? 0 : 14;
+            echo().hunt_action = next;
+            echo().hunt_frame = 0;
+            echo().hunt_ticks = 0;
+            echo().hunt_pause = next ? 0 : 14;
             attack_state.collision_result = CollisionNone;
             attack_state.remaining_hits = next ? 1 : 0;
-        } else if (hunt_action == FighterAttackAAA && shown_frame >= 3) {
+        } else if (echo().hunt_action == FighterAttackAAA && shown_frame >= 3) {
             position_x += facing * 8.0f;
         }
     }
@@ -285,7 +290,7 @@ void TomoriObject::hunt()
     PatGroup const *const block = actions.find(shown)->second;
     copy_frame(const_cast<CharacterFrameData *>(
         &block->records[shown_frame % block->records.size()]));
-    echo_serial = tomori->serial;
+    echo().echo_serial = tomori->serial;
     position_x = limited(position_x, 40.0f, 1240.0f);
     ++sequence_time;
     center_x = 0.0f;
@@ -295,8 +300,8 @@ void TomoriObject::hunt()
     scale_attack(1.25f);
     color_alpha = approach(color_alpha, 250, 12);
     color = (color & 0xFF000000) | 0x00C02038; // red, or it would be lost in the dark
-    record_x = tomori->pose(Tomori::ShadowDelay).position_x;
-    distance_0 = position_x - record_x;
+    echo().record_x = tomori->pose(Tomori::ShadowDelay).position_x;
+    distance_0 = position_x - echo().record_x;
     tomori->shadow_present = 1;
     tomori->shadow_x = position_x;
     tomori->shadow_y = position_y;
@@ -629,9 +634,9 @@ void TomoriObject::update_yesterday()
     TomoriPose const &pose = tomori->pose(count_1);
     // It repeats her steps from where she called it, drawn toward the opponent.
     if (sequence_time == 0)
-        record_x = pose.position_x;
-    float const step = (pose.position_x - record_x) * (pose.facing == facing ? 1.0f : -1.0f);
-    record_x = pose.position_x;
+        echo().record_x = pose.position_x;
+    float const step = (pose.position_x - echo().record_x) * (pose.facing == facing ? 1.0f : -1.0f);
+    echo().record_x = pose.position_x;
     if (fabs(step) < 60.0f)
         position_x += step;
     float const gap = other->position_x - position_x;

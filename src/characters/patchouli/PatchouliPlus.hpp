@@ -2,6 +2,8 @@
 
 #include "characters/patchouli/PatchouliActions.hpp"
 
+class Patchouli;
+
 namespace th105 {
 
 // Down, back, forward + B or C: the stones of Philosopher's Stone without the
@@ -73,5 +75,13 @@ struct ElementChain {
 // Both by Character::player_index. Every shot draws one element for its bullets.
 extern ElementChain g_element_chains[2];
 extern signed char g_shot_elements[2];
+
+void begin_element_action(Patchouli &patchouli);
+// Before anything else of a frame, then again when time is not stopped for her.
+void watch_element_chain(Patchouli &patchouli);
+void advance_element_chain(Patchouli &patchouli);
+// True while the current skill may be cut short by the next element.
+bool open_element_cancel(Patchouli &patchouli);
+bool start_stones_command(Patchouli &patchouli, short window);
 
 } // namespace th105

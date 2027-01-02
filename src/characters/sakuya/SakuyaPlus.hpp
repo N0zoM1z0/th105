@@ -1,5 +1,7 @@
 #pragma once
 
+class Sakuya;
+
 namespace th105 {
 
 // Down, back, forward + B slows the opponent and their projectiles to half
@@ -24,5 +26,9 @@ enum SakuyaKnifeStyle {
 
 // By Character::player_index; drawn in Sakuya::finalize_action before a throw.
 extern signed char g_sakuya_knife_styles[2];
+
+void draw_knife_style(Sakuya &sakuya);
+void update_knife_time(Sakuya &sakuya);
+bool start_time_command(Sakuya &sakuya, short window);
 
 } // namespace th105

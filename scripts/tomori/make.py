@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Draw the shadow-play puppet Kagenui Tomori and write her game files.
 
-    python3 scripts/tomori/make.py ARCHIVE_DIR OUTPUT_DIR
+    python3 scripts/tomori/make.py ARCHIVE_DIR OUTPUT_DIR [TH123_DIR]
 
 Needs Pillow and NumPy. ARCHIVE_DIR holds th105a.dat, th105b.dat and
 th105c.dat. Every picture and sound is made here. Her common actions (walking,
 guarding, reeling, ...) take their timing and boxes from Sakuya's .pat in the
-archive, so the output is for the player's own copy only.
+archive, so the output is for the player's own copy only. With the folder of
+th123a.dat to th123c.dat the select screen files are those of th123, and the
+.pat also has the common actions that game added; build-th123.py converts it.
 """
 import os
 os.environ.setdefault('OMP_NUM_THREADS', '1')  # the work is spread over processes
@@ -22,7 +24,7 @@ from PIL import Image
 
 import sounds
 from fx import effects
-from portrait import PARTS, pictures
+from portrait import NUMBER, PARTS, pictures
 from poses import GROUPS, sprite_pose
 from puppet import CENTER, draw
 
@@ -34,13 +36,13 @@ NAME = 'tomori'
 
 class Archives:
     """The game's files; a later archive overrides an earlier one."""
-    def __init__(self, folder):
+    def __init__(self, folder, game='th105'):
         spec = importlib.util.spec_from_file_location('extract', ROOT / 'scripts/extract-patch-data.py')
         self.codec = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.codec)
         self.files = {}
         for letter in 'abc':
-            file = open(folder / f'th105{letter}.dat', 'rb')
+            file = open(folder / f'{game}{letter}.dat', 'rb')
             count, size = struct.unpack('<HI', file.read(6))
             index, at = self.codec.index_cipher(file.read(size)), 0
             for _ in range(count):
@@ -57,6 +59,7 @@ class Archives:
 
 def parse_pat(data):
     """Returns (names, {action: [(clash, rank, loop, frames)]}, aliases)."""
+    blend, tail = (16, 30) if data[0] == 5 else (14, 0)  # version 5 is th123's
     count, = struct.unpack_from('<h', data, 1)
     names = [data[3 + 128 * i:131 + 128 * i].split(b'\0')[0].decode('latin1').split('.')[0] for i in range(count)]
     at, actions, aliases, current = 7 + 128 * count, {}, {}, None
@@ -75,7 +78,7 @@ def parse_pat(data):
         frames = []
         for _ in range(frame_count):
             texture, *rect, _, _, duration, style = struct.unpack_from('<i6hHB', data, at)
-            at += 19 + (14 if style == 2 else 0)
+            at += 19 + (blend if style == 2 else 0)
             values = struct.unpack_from('<20h', data, at)
             modifier, state, attack = struct.unpack_from('<BII', data, at + 40)
             at += 49
@@ -89,6 +92,7 @@ def parse_pat(data):
                     at += 16
                     if len(boxes) == 3:
                         at += 1 + 16 * data[at]
+            at += tail
             frames.append(dict(image=names[texture], duration=duration, values=values, modifier=modifier, state=state,
                                attack=attack, body=boxes[0], hurt=boxes[1], hit=boxes[2]))
         current.append((*head, frames))
@@ -221,6 +225,9 @@ STAND_INS = {
 }
 
 
+ADDED_IN_TH123 = (112, 113, 114, 217, 697, 698, 770)
+
+
 def own_name(source, action):
     group, number = source.rstrip('0123456789'), int(source[-3:])
     if group == 'dashFront' and number in (4, 5) and action in (202, 206, 214, 226):
@@ -238,11 +245,15 @@ def own_name(source, action):
     return f'{group}{min(count - 1, number + first) if first >= 0 else count - 1:03}'
 
 
-def common_actions(archives):
+def common_actions(archives, modern):
     actions, aliases = parse_pat(archives.read('data/character/sakuya/sakuya.pat'))
+    if modern:
+        newer, _ = parse_pat(modern.read('data/character/sakuya/sakuya.pat'))
+        actions.update({action: newer[action] for action in ADDED_IN_TH123})
     kept = {}
     for action, sequences in actions.items():
-        if action < 300 or 690 <= action < 700 or 700 <= action < 710 or 789 <= action < 798 or action in (799, 999):
+        if action < 300 or 690 <= action < 700 or 700 <= action < 710 or 789 <= action < 798 or action in (799, 999) or (
+                modern and action in ADDED_IN_TH123):
             kept[action] = [(clash, rank, loop, [
                 dict(f, image=own_name(f['image'], action), blend=None, color=0, scale=200, turn=0) for f in frames])
                 for clash, rank, loop, frames in sequences]
@@ -471,19 +482,22 @@ WIN = [
 ]
 
 
-def spellcard_csv():
+def spellcard_csv(modern):
     rows = ['#"番号","名前","タイプ","消費","説明","出現","レアリティ"']
-    rows += [f'{number},"{name}",{kind},{cost},"{text}",0,{tier}' for number, name, kind, cost, text, tier in CARDS]
+    for number, name, kind, cost, text, tier in CARDS:
+        more = f',0,0,0,0,0,0,{NUMBER},{number}' if modern else ''  # cards it leads to, owner, order
+        rows.append(f'{number},"{name}",{kind},{cost},"{text}",0,{tier}{more}')
     return '\n'.join(rows) + '\n'
 
 
 def main():
     source, target = Path(sys.argv[1]), Path(sys.argv[2])
     archives = Archives(source)
+    modern = Archives(Path(sys.argv[3]), 'th123') if len(sys.argv) > 3 else None
     files = {}
     keys = [(name, index) for name, (count, *_) in GROUPS.items() for index in range(count)]
     with Pool(10) as pool:
-        large = [pool.apply_async(pictures, (part,)) for part in range(PARTS)]
+        large = [pool.apply_async(pictures, (part,)) for part in range(PARTS + bool(modern))]
         drawn = pool.map(draw_sprite, keys, chunksize=6)
         large = {name: picture for part in large for name, picture in part.get().items()}
     indexed, palette = quantize([d[0] for d in drawn])
@@ -497,12 +511,14 @@ def main():
         sheet = padded(np.asarray(image))
         images[name] = len(images), sheet.shape[1], sheet.shape[0], pivot
         files[f'{home}{name}.cv2'] = cv2_color(Image.fromarray(sheet))
-    actions, aliases = common_actions(archives)
+    actions, aliases = common_actions(archives, modern)
     for sequence in actions[696]:
         for f in sequence[3]:
             if f['hit']:
                 f['hit'] = [around(points['finish003'], 'arc', 'foot', 'knee', pad=16)]
     actions.update(melee(points))
+    if modern:
+        aliases[330] = 300
     actions.update(casting())
     actions.update(props())
     files[f'{home}{NAME}.pat'] = write_pat(actions, aliases, images)
@@ -510,21 +526,27 @@ def main():
     files[f'{home}palette001.pal'] = palette_file(moonlit(palette))
     files[f'{home}palette002.pal'] = palette_file(moonlit(palette[:, [0, 2, 1]]))
 
+    if modern:  # eight colours to choose from
+        for number, order in enumerate(((1, 2, 0), (1, 0, 2), (2, 0, 1), (0, 2, 1), (2, 1, 0)), 3):
+            files[f'{home}palette{number:03}.pal'] = palette_file(palette[:, order])
     for name, (image, bits) in large.items():
         files[name] = cv2_color(image, bits)
 
     # The small figure of the select screen is the standing sprite at half size.
     select = f'data/scene/select/character/{NAME}/'
-    pat = bytearray(archives.read('data/scene/select/character/sakuya/stand.pat'))
-    pat = pat.replace(b'sakuya', NAME.encode())
+    pat = bytearray((modern or archives).read('data/scene/select/character/sakuya/stand.pat'))
+    pat = pat.replace(b'sakuya', NAME.encode())  # th123 adds ten pictures of the chosen fighter
     files[f'{select}stand.pat'] = bytes(pat)
     files[f'{select}palette000.pal'] = files[f'{home}palette000.pal']
-    for index in range(6):
-        pixels = drawn[keys.index(('stand', index))]
-        files[f'{select}{NAME}{index:03}.cv2'] = cv2_indexed(stand_icon(archives, index, indexed[keys.index(('stand', index))], pixels[1]))
+    icons = [(f'{index:03}', ('stand', index)) for index in range(6)]
+    if modern:
+        icons += [(f'b{index:03}', ('win', min(index, 10 - index))) for index in range(10)]
+    for number, key in icons:
+        at = keys.index(key)
+        files[f'{select}{NAME}{number}.cv2'] = cv2_indexed(stand_icon(modern or archives, indexed[at], drawn[at][1]))
 
     table = f'data/csv/{NAME}/'
-    files[f'{table}spellcard.cv1'] = encrypted(spellcard_csv())
+    files[f'{table}spellcard.cv1'] = encrypted(spellcard_csv(modern))
     files[f'{table}deck.cv1'] = encrypted(','.join(f'{n:03}' for n in DECK) + '\n')
     files[f'data/scenario/{NAME}/win.cv0'] = encrypted(''.join(
         f'Label:common{k}\nFace:win,{face}\n{text}\\\nEnd:\n' for k, (face, text) in enumerate(WIN)))
@@ -537,8 +559,8 @@ def main():
     print(f'{len(files)} files in {target}')
 
 
-def stand_icon(archives, index, pixels, pivot):
-    data = archives.read(f'data/scene/select/character/sakuya/sakuya{index:03}.cv2')
+def stand_icon(archives, pixels, pivot):
+    data = archives.read(f'data/scene/select/character/sakuya/sakuya000.cv2')
     _, w, h, stride, _ = struct.unpack_from('<BIIII', data)
     out = np.zeros((h, stride), np.uint8)
     top, left = h - 4 - pivot[1], 30 - pivot[0]

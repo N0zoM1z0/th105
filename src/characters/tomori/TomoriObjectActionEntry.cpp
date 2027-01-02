@@ -24,12 +24,10 @@ void TomoriObject::finalize_action()
     work_float_4 = 0.0f;
     graze_count = 0;
     clash_count = 0;
-    echo_serial = tomori->serial;
-    record_x = position_x;
-    hunt_action = 0;
-    hunt_frame = 0;
-    hunt_ticks = 0;
-    hunt_pause = 0;
+    if (current_action == TomoriObjectShadow || current_action == TomoriObjectYesterday) {
+        TomoriEcho const fresh = {tomori->serial, position_x};
+        echo() = fresh;
+    }
     attack_state.collision_result = 0;
     attack_state.remaining_hits = 0;
     attack_state.skill_index = NoSkillIndex;
@@ -125,7 +123,7 @@ void TomoriObject::finalize_action()
         ignores_time_stop = 1;
         count_1 = tomori->serial < Tomori::YesterdayFrames ? tomori->serial
                                                            : Tomori::YesterdayFrames;
-        echo_serial = tomori->serial - count_1;
+        echo().echo_serial = tomori->serial - count_1;
         face_opponent();
         color_alpha = 0;
         return;

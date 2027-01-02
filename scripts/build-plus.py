@@ -112,7 +112,9 @@ def load_script(name):
 
 def sequences(data):
     """Yield (action, sequence, clash value offset, frames); a frame is its
-    (duration offset, state flag offset, has a hitbox, hurtbox range, range)."""
+    (duration offset, state flag offset, has a hitbox, hurtbox range, range).
+    Version 3 is TH10.5's; th123's version 5 has longer frames."""
+    blend, tail = (16, 30) if data[0] == 5 else (14, 0)
     at = 3 + 128 * struct.unpack_from('<h', data, 1)[0] + 4
     action = index = None
     while at < len(data):
@@ -128,7 +130,7 @@ def sequences(data):
         for _ in range(count):
             start = at
             duration = at + 16
-            at += 19 + (14 if data[at + 18] == 2 else 0)
+            at += 19 + (blend if data[at + 18] == 2 else 0)
             flags = at + 41
             at += 49
             at += 1 + (16 if data[at] else 0)
@@ -139,6 +141,7 @@ def sequences(data):
             at += 1
             for _ in range(boxes):
                 at += 17 + (16 if data[at + 16] else 0)
+            at += tail
             frames.append((duration, flags, boxes > 0, hurt, (start, at)))
         yield action, index, head, frames
     if at != len(data):
